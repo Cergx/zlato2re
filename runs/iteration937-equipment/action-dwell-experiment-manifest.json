@@ -1,0 +1,19 @@
+{
+  "iteration": 937,
+  "purpose": "Identity-gated selected-party helmet713 unequip/return; right-click then conditional double-click only if unchanged; no save or process writes",
+  "argv": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "C:\\re\\zlato2re\\runs\\iteration937-equipment\\observe_action_retry.py"
+  ],
+  "cwd": "C:\\re\\zlato2re",
+  "shell": false,
+  "timeout_seconds": 420,
+  "source": "runs\\iteration789-slot5-load-auto.py",
+  "source_sha256": "34f7a4d51b4ea6c2ca1c7e805aa2dff98cfdf19976f52adb3277cd1a5df8b769",
+  "observer_sha256": "f212492b03557958b7e9653ecb6fd15bf478e2793f4e6fe1a13b4cf8098c7cf1",
+  "capture_sha256": "ff05cb43c0e224e6e9fd53b3174aca72fec84afae8884907937d4b59c5925afe",
+  "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "run_target": "C:\\re\\zlato2re\\runs\\iteration937-equipment\\native-slot5-action-dwell",
+  "instrumentation": "NONE; ReadProcessMemory only",
+  "item_activation_allowed": true
+}

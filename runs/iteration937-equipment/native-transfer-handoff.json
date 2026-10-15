@@ -1,0 +1,414 @@
+{
+  "status": "PASS",
+  "module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+  "scope": "Actual Client producer and primary handoff code, not Server execution. Synthetic current-item/owner/queue inputs; only the producer source-owner-map membership lookup is controlled. No captured game state injected into the port.",
+  "cases": [
+    {
+      "case": "producer_and_handoff_mode_6",
+      "queued": {
+        "queue_bitmap": 1,
+        "record": [
+          1,
+          6,
+          0,
+          68,
+          67,
+          1
+        ],
+        "current_owner": 68,
+        "amount": 1
+      },
+      "size_only": {
+        "size": 17,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            6,
+            0,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 307,
+        "actual_stack_probe_executed": true
+      },
+      "first_write": {
+        "size": 17,
+        "bytes": "0100000001000000064400000043000000",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            6,
+            100,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 386,
+        "actual_stack_probe_executed": true
+      },
+      "repeat_without_ack": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            6,
+            100,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 309,
+        "actual_stack_probe_executed": true
+      },
+      "destination_mirror_ack": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 0,
+          "record": [
+            1,
+            6,
+            100,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 67,
+          "amount": 1
+        },
+        "instructions": 281,
+        "actual_stack_probe_executed": true
+      },
+      "controlled_boundaries": [
+        {
+          "address": "0x12003600",
+          "receiver_and_key": [
+            536870920,
+            68
+          ],
+          "result": 1
+        }
+      ]
+    },
+    {
+      "case": "producer_and_handoff_mode_7",
+      "queued": {
+        "queue_bitmap": 1,
+        "record": [
+          1,
+          7,
+          0,
+          68,
+          67,
+          4294967295
+        ],
+        "current_owner": 68,
+        "amount": 1
+      },
+      "size_only": {
+        "size": 17,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            7,
+            0,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 307,
+        "actual_stack_probe_executed": true
+      },
+      "first_write": {
+        "size": 17,
+        "bytes": "01000000ffffffff074400000043000000",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            7,
+            100,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 386,
+        "actual_stack_probe_executed": true
+      },
+      "repeat_without_ack": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            7,
+            100,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 309,
+        "actual_stack_probe_executed": true
+      },
+      "destination_mirror_ack": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 0,
+          "record": [
+            1,
+            7,
+            100,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 67,
+          "amount": 1
+        },
+        "instructions": 281,
+        "actual_stack_probe_executed": true
+      },
+      "controlled_boundaries": [
+        {
+          "address": "0x12003600",
+          "receiver_and_key": [
+            536870920,
+            68
+          ],
+          "result": 1
+        }
+      ]
+    },
+    {
+      "case": "producer_and_handoff_mode_8",
+      "queued": {
+        "queue_bitmap": 1,
+        "record": [
+          1,
+          8,
+          0,
+          68,
+          67,
+          4294967295
+        ],
+        "current_owner": 68,
+        "amount": 1
+      },
+      "size_only": {
+        "size": 17,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            8,
+            0,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 307,
+        "actual_stack_probe_executed": true
+      },
+      "first_write": {
+        "size": 17,
+        "bytes": "01000000ffffffff084400000043000000",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            8,
+            100,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 386,
+        "actual_stack_probe_executed": true
+      },
+      "repeat_without_ack": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            8,
+            100,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 309,
+        "actual_stack_probe_executed": true
+      },
+      "destination_mirror_ack": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 0,
+          "record": [
+            1,
+            8,
+            100,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 67,
+          "amount": 1
+        },
+        "instructions": 281,
+        "actual_stack_probe_executed": true
+      },
+      "controlled_boundaries": [
+        {
+          "address": "0x12003600",
+          "receiver_and_key": [
+            536870920,
+            68
+          ],
+          "result": 1
+        }
+      ]
+    },
+    {
+      "case": "strict_expiry_boundary",
+      "at_tick_110": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            6,
+            100,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 309,
+        "actual_stack_probe_executed": true
+      },
+      "at_tick_111": {
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 0,
+          "record": [
+            1,
+            6,
+            100,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 301,
+        "actual_stack_probe_executed": true
+      }
+    },
+    {
+      "case": "missing_current_item_cancels_pending",
+      "size": 0,
+      "bytes": "",
+      "state": {
+        "queue_bitmap": 0,
+        "record": [
+          1,
+          6,
+          0,
+          68,
+          67,
+          1
+        ],
+        "current_owner": 68,
+        "amount": 1
+      },
+      "instructions": 256,
+      "actual_stack_probe_executed": true
+    },
+    {
+      "case": "source_owner_mismatch_rejected_before_map",
+      "queue_bitmap": 0,
+      "record": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_owner": 68,
+      "amount": 1
+    },
+    {
+      "case": "amount_field_discriminator",
+      "size": 17,
+      "bytes": "0100000044332211064400000043000000",
+      "state": {
+        "queue_bitmap": 1,
+        "record": [
+          1,
+          6,
+          100,
+          68,
+          67,
+          287454020
+        ],
+        "current_owner": 68,
+        "amount": 1
+      },
+      "instructions": 386,
+      "actual_stack_probe_executed": true
+    }
+  ],
+  "contract": {
+    "producer": "120A38E8 retains six dwords: item index, mode, unsent tick0, source owner, destination owner, amount (mode6 current quantity; modes7/8 all ones).",
+    "handoff": "Client world vtable121332A0+0xD0 ->120C70D4 ->120A2B04. Writes17-byte little-endian <IIBII>: item index, amount, mode byte, source owner, destination owner.",
+    "completion": "Queue retention is not owner mutation: repeats suppressed after tick stamp; destination owner already present in Client current-item mirror acknowledges by clearing pending occupancy. Missing item or strict timeout also clears occupancy.",
+    "limits": "Does not recover GameEXE/Server receiving path, equip admission/stat calculation, physical item gesture or original owner-role derivation. Native GUI target association failed before activation in two disposable controls."
+  }
+}

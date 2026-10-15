@@ -1,0 +1,24 @@
+{
+  "status": "PREVIOUS_HELMET_LABEL_WITHDRAWN",
+  "reference": 713,
+  "kind": 3,
+  "retained_native_provider_path": ".target_key_search.metadata_provider.records[1484]",
+  "entry": {
+    "key_hex": "424f575f315f30315f31",
+    "value": 713,
+    "node_raw_hex": "b046dc03c9020000e83bdc03"
+  },
+  "technical_key": "BOW_1_01_1",
+  "retained_source_sha256": "1459dd9345e0e2079f13e8c6b53641ce645d8c3ab39c180f82d7a804303da46b",
+  "failed_point": [
+    94,
+    335
+  ],
+  "new_candidate_point": [
+    48,
+    499
+  ],
+  "reason": "Independent retained native reference crosswalk identifies a bow, not a helmet. Earlier point had no native item association; correcting the candidate visible bow target is a concrete changed cause, not another dwell-only retry.",
+  "required_before_activation": "Live Client hover must exactly match current Server item index111/ref713/kind3/owner68/amount1. Point/icon alone never authorizes activation.",
+  "dwell_retry_source_archive": "action-dwell-source.txt"
+}

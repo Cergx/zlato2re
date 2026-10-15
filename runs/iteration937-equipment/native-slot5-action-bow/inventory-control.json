@@ -1,0 +1,73 @@
+{
+  "status": "CAPTURED_NO_ITEM_ACTIVATION",
+  "selected_party_id": 26,
+  "hud_gate_error": 0.9533333333333334,
+  "open_input": {
+    "key": "DRAG",
+    "screen_point": [
+      44,
+      686
+    ],
+    "client_point": [
+      35,
+      650
+    ],
+    "move_events": 6,
+    "down_events": 1,
+    "up_events": 1,
+    "hold_s": 0.35,
+    "count": 1
+  },
+  "no_action_owner_equality": true,
+  "eligible_item_candidates": [
+    {
+      "owner": "67",
+      "slot": 19,
+      "index": 109,
+      "kind": 9,
+      "reference": 924,
+      "amount": 50
+    },
+    {
+      "owner": "67",
+      "slot": 20,
+      "index": 110,
+      "kind": 12,
+      "reference": 290,
+      "amount": 1
+    },
+    {
+      "owner": "68",
+      "slot": 0,
+      "index": 111,
+      "kind": 3,
+      "reference": 713,
+      "amount": 1
+    },
+    {
+      "owner": "68",
+      "slot": 1,
+      "index": 112,
+      "kind": 10,
+      "reference": 919,
+      "amount": 44
+    },
+    {
+      "owner": "68",
+      "slot": 2,
+      "index": 113,
+      "kind": 11,
+      "reference": 249,
+      "amount": 1
+    },
+    {
+      "owner": "68",
+      "slot": 3,
+      "index": 114,
+      "kind": 14,
+      "reference": 371,
+      "amount": 1
+    }
+  ],
+  "limits": "Kind-compatible candidates are not admitted equip actions. No item activation or save write."
+}

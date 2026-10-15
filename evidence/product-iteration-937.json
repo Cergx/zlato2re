@@ -1,0 +1,817 @@
+{
+  "iteration": 937,
+  "status": "RESEARCH_ONLY_PRIMARY_TRANSFER_HANDOFF_RECOVERED; EQUIPMENT_STATE_APPLICATION_UNRESOLVED",
+  "missing_gameplay_contract": "One real eligible owned-item equipment transition: live identity -> actionable UI target/gesture -> Client pending command -> receiving Server owner/wear-slot/stat mutation -> runnable calculated-state integration.",
+  "why_this_method": "Reuse789 slot5 load and885 bounded owned-window focus to obtain a real carried kind-compatible item, rather than retry kind25 bracelet. Cross-check selected Client party and raw Server registry/owner membership. After rejected hover association, follow the exact global-receiver call targets to the primary command serializer; execute producer plus registered handoff bytes under declared synthetic inputs to close transport semantics independently of GUI timing.",
+  "new_executable_gameplay_behavior": false,
+  "production_files_changed": [],
+  "uncertainty_actually_reduced": [
+    "Native selected party26 matches Server key26/Hero. The UI shows Cergx level4; three queried handles66/67/68 contain0/21/4 items. The current owned candidate index111/kind3/ref713/amount1 belongs to68, not actor+0x0C=66. Full individual wear-slot binding is not established.",
+    "Reuse866 native reference table:713 is BOW_1_01_1, not a helmet. Withdraw the guessed helmet label; corrected bow-candidate point also failed the native hover gate, so bad naming was not established as the sole failure cause.",
+    "Actual native producer120A38E8 -> ClientWorld121332A0+0xD0 /120C70D4 ->120A2B04 closes the primary pending-record handoff. It packs17 bytes, stamps a sent tick, suppresses repeated sends, clears acknowledgement only when the Client item mirror already has destination owner, and cancels missing/expired entries. This is not Server owner mutation."
+  ],
+  "native_byte_execution": {
+    "status": "PASS",
+    "module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "scope": "Actual Client producer and primary handoff code, not Server execution. Synthetic current-item/owner/queue inputs; only the producer source-owner-map membership lookup is controlled. No captured game state injected into the port.",
+    "cases": [
+      {
+        "case": "producer_and_handoff_mode_6",
+        "queued": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            6,
+            0,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "size_only": {
+          "size": 17,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              6,
+              0,
+              68,
+              67,
+              1
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 307,
+          "actual_stack_probe_executed": true
+        },
+        "first_write": {
+          "size": 17,
+          "bytes": "0100000001000000064400000043000000",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              6,
+              100,
+              68,
+              67,
+              1
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 386,
+          "actual_stack_probe_executed": true
+        },
+        "repeat_without_ack": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              6,
+              100,
+              68,
+              67,
+              1
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 309,
+          "actual_stack_probe_executed": true
+        },
+        "destination_mirror_ack": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 0,
+            "record": [
+              1,
+              6,
+              100,
+              68,
+              67,
+              1
+            ],
+            "current_owner": 67,
+            "amount": 1
+          },
+          "instructions": 281,
+          "actual_stack_probe_executed": true
+        },
+        "controlled_boundaries": [
+          {
+            "address": "0x12003600",
+            "receiver_and_key": [
+              536870920,
+              68
+            ],
+            "result": 1
+          }
+        ]
+      },
+      {
+        "case": "producer_and_handoff_mode_7",
+        "queued": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            7,
+            0,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "size_only": {
+          "size": 17,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              7,
+              0,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 307,
+          "actual_stack_probe_executed": true
+        },
+        "first_write": {
+          "size": 17,
+          "bytes": "01000000ffffffff074400000043000000",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              7,
+              100,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 386,
+          "actual_stack_probe_executed": true
+        },
+        "repeat_without_ack": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              7,
+              100,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 309,
+          "actual_stack_probe_executed": true
+        },
+        "destination_mirror_ack": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 0,
+            "record": [
+              1,
+              7,
+              100,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 67,
+            "amount": 1
+          },
+          "instructions": 281,
+          "actual_stack_probe_executed": true
+        },
+        "controlled_boundaries": [
+          {
+            "address": "0x12003600",
+            "receiver_and_key": [
+              536870920,
+              68
+            ],
+            "result": 1
+          }
+        ]
+      },
+      {
+        "case": "producer_and_handoff_mode_8",
+        "queued": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            8,
+            0,
+            68,
+            67,
+            4294967295
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "size_only": {
+          "size": 17,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              8,
+              0,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 307,
+          "actual_stack_probe_executed": true
+        },
+        "first_write": {
+          "size": 17,
+          "bytes": "01000000ffffffff084400000043000000",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              8,
+              100,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 386,
+          "actual_stack_probe_executed": true
+        },
+        "repeat_without_ack": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              8,
+              100,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 309,
+          "actual_stack_probe_executed": true
+        },
+        "destination_mirror_ack": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 0,
+            "record": [
+              1,
+              8,
+              100,
+              68,
+              67,
+              4294967295
+            ],
+            "current_owner": 67,
+            "amount": 1
+          },
+          "instructions": 281,
+          "actual_stack_probe_executed": true
+        },
+        "controlled_boundaries": [
+          {
+            "address": "0x12003600",
+            "receiver_and_key": [
+              536870920,
+              68
+            ],
+            "result": 1
+          }
+        ]
+      },
+      {
+        "case": "strict_expiry_boundary",
+        "at_tick_110": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 1,
+            "record": [
+              1,
+              6,
+              100,
+              68,
+              67,
+              1
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 309,
+          "actual_stack_probe_executed": true
+        },
+        "at_tick_111": {
+          "size": 0,
+          "bytes": "",
+          "state": {
+            "queue_bitmap": 0,
+            "record": [
+              1,
+              6,
+              100,
+              68,
+              67,
+              1
+            ],
+            "current_owner": 68,
+            "amount": 1
+          },
+          "instructions": 301,
+          "actual_stack_probe_executed": true
+        }
+      },
+      {
+        "case": "missing_current_item_cancels_pending",
+        "size": 0,
+        "bytes": "",
+        "state": {
+          "queue_bitmap": 0,
+          "record": [
+            1,
+            6,
+            0,
+            68,
+            67,
+            1
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 256,
+        "actual_stack_probe_executed": true
+      },
+      {
+        "case": "source_owner_mismatch_rejected_before_map",
+        "queue_bitmap": 0,
+        "record": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "current_owner": 68,
+        "amount": 1
+      },
+      {
+        "case": "amount_field_discriminator",
+        "size": 17,
+        "bytes": "0100000044332211064400000043000000",
+        "state": {
+          "queue_bitmap": 1,
+          "record": [
+            1,
+            6,
+            100,
+            68,
+            67,
+            287454020
+          ],
+          "current_owner": 68,
+          "amount": 1
+        },
+        "instructions": 386,
+        "actual_stack_probe_executed": true
+      }
+    ],
+    "contract": {
+      "producer": "120A38E8 retains six dwords: item index, mode, unsent tick0, source owner, destination owner, amount (mode6 current quantity; modes7/8 all ones).",
+      "handoff": "Client world vtable121332A0+0xD0 ->120C70D4 ->120A2B04. Writes17-byte little-endian <IIBII>: item index, amount, mode byte, source owner, destination owner.",
+      "completion": "Queue retention is not owner mutation: repeats suppressed after tick stamp; destination owner already present in Client current-item mirror acknowledges by clearing pending occupancy. Missing item or strict timeout also clears occupancy.",
+      "limits": "Does not recover GameEXE/Server receiving path, equip admission/stat calculation, physical item gesture or original owner-role derivation. Native GUI target association failed before activation in two disposable controls."
+    }
+  },
+  "native_observations": [
+    {
+      "run": "native-slot5",
+      "native_UI": "Slot5 loaded; Cergx level4 character/inventory panel visually inspected.",
+      "selected_party_id": 26,
+      "server_name": "Hero",
+      "owner_counts": {
+        "66": 0,
+        "67": 21,
+        "68": 4
+      },
+      "no_action_owner_equality": true,
+      "equipment_action": null,
+      "cleanup": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        },
+        "remaining_experiment_processes": []
+      }
+    },
+    {
+      "run": "native-slot5-action",
+      "native_UI": "Slot5 loaded; Cergx level4 character/inventory panel visually inspected.",
+      "selected_party_id": 26,
+      "server_name": "Hero",
+      "owner_counts": {
+        "66": 0,
+        "67": 21,
+        "68": 4
+      },
+      "no_action_owner_equality": true,
+      "equipment_action": {
+        "status": "FAILED",
+        "error": "AssertionError({'active': 0, 'index': 4294967295})",
+        "item_activation_inputs": [],
+        "hover_controls": [
+          {
+            "phase": "non-item-negative",
+            "point": [
+              500,
+              28
+            ],
+            "input": {
+              "key": "HOVER",
+              "screen_point": [
+                509,
+                64
+              ],
+              "client_point": [
+                500,
+                28
+              ],
+              "duration_s": 0.5
+            },
+            "read": {
+              "active": 0,
+              "index": 4294967295
+            }
+          },
+          {
+            "phase": "helmet-positive",
+            "point": [
+              94,
+              335
+            ],
+            "input": {
+              "key": "HOVER",
+              "screen_point": [
+                103,
+                371
+              ],
+              "client_point": [
+                94,
+                335
+              ],
+              "duration_s": 0.5
+            },
+            "read": {
+              "active": 0,
+              "index": 4294967295
+            }
+          }
+        ]
+      },
+      "cleanup": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        },
+        "remaining_experiment_processes": []
+      }
+    },
+    {
+      "run": "native-slot5-action-dwell",
+      "native_UI": "Slot5 loaded; Cergx level4 character/inventory panel visually inspected.",
+      "selected_party_id": 26,
+      "server_name": "Hero",
+      "owner_counts": {
+        "66": 0,
+        "67": 21,
+        "68": 4
+      },
+      "no_action_owner_equality": true,
+      "equipment_action": {
+        "status": "FAILED",
+        "error": "AssertionError({'active': 0, 'index': 4294967295, 'ui_1d8_to_1f0': [0, 4294967295, 4294967295, 0, 4294967295, 0, 1], 'global_input_gate': 0})",
+        "item_activation_inputs": [],
+        "hover_controls": [
+          {
+            "phase": "non-item-negative",
+            "point": [
+              500,
+              28
+            ],
+            "input": {
+              "key": "HOVER",
+              "screen_point": [
+                509,
+                64
+              ],
+              "client_point": [
+                500,
+                28
+              ],
+              "duration_s": 1.5
+            },
+            "read": {
+              "active": 0,
+              "index": 4294967295,
+              "ui_1d8_to_1f0": [
+                0,
+                4294967295,
+                4294967295,
+                0,
+                4294967295,
+                0,
+                1
+              ],
+              "global_input_gate": 0
+            },
+            "screenshot": "runs\\iteration937-equipment\\native-slot5-action-dwell\\screenshots\\00-non-item-negative.png"
+          },
+          {
+            "phase": "helmet-positive",
+            "point": [
+              94,
+              335
+            ],
+            "input": {
+              "key": "HOVER",
+              "screen_point": [
+                103,
+                371
+              ],
+              "client_point": [
+                94,
+                335
+              ],
+              "duration_s": 1.5
+            },
+            "read": {
+              "active": 0,
+              "index": 4294967295,
+              "ui_1d8_to_1f0": [
+                0,
+                4294967295,
+                4294967295,
+                0,
+                4294967295,
+                0,
+                1
+              ],
+              "global_input_gate": 0
+            },
+            "screenshot": "runs\\iteration937-equipment\\native-slot5-action-dwell\\screenshots\\01-helmet-positive.png"
+          }
+        ]
+      },
+      "cleanup": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        },
+        "remaining_experiment_processes": []
+      }
+    },
+    {
+      "run": "native-slot5-action-bow",
+      "native_UI": "Slot5 loaded; Cergx level4 character/inventory panel visually inspected.",
+      "selected_party_id": 26,
+      "server_name": "Hero",
+      "owner_counts": {
+        "66": 0,
+        "67": 21,
+        "68": 4
+      },
+      "no_action_owner_equality": true,
+      "equipment_action": {
+        "status": "FAILED",
+        "error": "AssertionError({'active': 0, 'index': 4294967295, 'ui_1d8_to_1f0': [0, 4294967295, 4294967295, 0, 4294967295, 0, 1], 'global_input_gate': 0})",
+        "item_activation_inputs": [],
+        "hover_controls": [
+          {
+            "phase": "non-item-negative",
+            "point": [
+              500,
+              28
+            ],
+            "input": {
+              "key": "HOVER",
+              "screen_point": [
+                509,
+                64
+              ],
+              "client_point": [
+                500,
+                28
+              ],
+              "duration_s": 1.5
+            },
+            "read": {
+              "active": 0,
+              "index": 4294967295,
+              "ui_1d8_to_1f0": [
+                0,
+                4294967295,
+                4294967295,
+                0,
+                4294967295,
+                0,
+                1
+              ],
+              "global_input_gate": 0
+            },
+            "screenshot": "runs\\iteration937-equipment\\native-slot5-action-bow\\screenshots\\00-non-item-negative.png"
+          },
+          {
+            "phase": "bow-positive",
+            "point": [
+              48,
+              499
+            ],
+            "input": {
+              "key": "HOVER",
+              "screen_point": [
+                57,
+                535
+              ],
+              "client_point": [
+                48,
+                499
+              ],
+              "duration_s": 1.5
+            },
+            "read": {
+              "active": 0,
+              "index": 4294967295,
+              "ui_1d8_to_1f0": [
+                0,
+                4294967295,
+                4294967295,
+                0,
+                4294967295,
+                0,
+                1
+              ],
+              "global_input_gate": 0
+            },
+            "screenshot": "runs\\iteration937-equipment\\native-slot5-action-bow\\screenshots\\01-bow-positive.png"
+          }
+        ]
+      },
+      "cleanup": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        },
+        "remaining_experiment_processes": []
+      }
+    }
+  ],
+  "failed_or_nonprogress_work": [
+    "Two unverified icon-point controls failed before item activation; increasing dwell0.5->1.5 seconds did not admit a target. No timing causality established.",
+    "The bow was independently identified from retained866 provider rather than icon appearance; one new catalog-grounded target control also failed before activation. No further SetCursorPos/dwell retries launched.",
+    "A retry wrapper initially changed only the short run label, not the full output-relative path. FileExistsError refused the existing run before process launch. Corrected both constants and used a distinct directory; no existing run was overwritten.",
+    "Extra constructor/render/modal/money/current-item-ingestion queries did not close application; their roles are not counted as gameplay progress. Candidate scan stopped at120D4037 before .text end and is explicitly partial, not a negative census."
+  ],
+  "integration_decision": "Do not implement a guessed transfer/equip algorithm or add a request inspector. Receiving Server mutation, exact physical gesture/native row binding and wear/stat semantics remain unproved; calculated startup currently owns only the supported money/item paths, not an invented bow. Native outgoing bytes and captured slot state cannot be presented as executed port equipment.",
+  "remaining_limits": [
+    "Exact GUI row/item/gesture association remains unresolved: header and candidate item hovers both sampled+1D8=0/+1DC=FFFFFFFF. These fields may be the wrong live observation boundary; the input path and cache lifecycle remain hypotheses, not causes.",
+    "GameEXE/Server receiving handler for the primary17-byte command and actual owner/wear/stat effects are not recovered.",
+    "Timeout10 and tick100/110/111 are controlled oracle inputs, not an observed native delay or unit. Mode7/8 amountFFFFFFFF is a raw sentinel; Server interpretation is unresolved.",
+    "Actor+0x0C role is unproven; corrected historical product921 label while preserving its raw37. No full-game, equipment, combat, travel or save parity claimed."
+  ],
+  "verification": {
+    "native_machine_code_command": "python runs/iteration937-equipment/verify_transfer_handoff.py",
+    "result": "PASS;7 native scenarios; producer-to-handoff modes6/7/8, count-only/no-send acknowledgement, strict expiry, missing item, wrong source and amount discriminator. Native stack probe executed; only source-owner-map membership is controlled.",
+    "retained_raw_population": "200 raw0xC0 records across8 inventory-open/no-action snapshots, repeated observations of25 IDs per run, not200 identities. Parsed kind/flags/index/reference/owner/amount and SHA-256 verified.",
+    "owned_runtime_runs": 4,
+    "tool_observed_exit_codes": {
+      "native-slot5": 0,
+      "native-slot5-action": 1,
+      "retry-wrapper-prelaunch-refusal": 1,
+      "native-slot5-action-dwell": 1,
+      "native-slot5-action-bow": 1
+    },
+    "item_activation_inputs": 0,
+    "artifacts_sha256": {
+      "runs/iteration937-equipment/native-slot5/manifest.json": "ac92f29c198b4869ec2a709644490fd21f7149b6919ee00520e3a70e0ea3e8d5",
+      "runs/iteration937-equipment/native-slot5/loaded-owners.json": "81e35055a44af6ff2d51416ff95c7760152372c8501d3750f32fd247adaaada2",
+      "runs/iteration937-equipment/native-slot5/inventory-open.json": "c1fb6eaccd003e13c591b0e08f87033a3fffff8d4263a24be662fd81bc9f8c26",
+      "runs/iteration937-equipment/native-slot5/inventory-no-action-control.json": "26b4f2471985376c0a20dc1e353e48607dbbd5388844e659d5c6ce126f64eb89",
+      "runs/iteration937-equipment/native-slot5/inventory-control.json": "98797d0717b50ae58b5612ac9ec690cd105faf7e5789955777b7c5181a7c9a67",
+      "runs/iteration937-equipment/native-slot5/screenshots/inventory-open.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5/game-artifacts/dxwnd/dxwnd.ini": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+      "runs/iteration937-equipment/native-slot5/game-artifacts/dxwnd/dxwnd.gui.log": "a549ce7ef167b7adba329b423029b69004ab3d21f049b7eab75b38aaa028c762",
+      "runs/iteration937-equipment/native-slot5-action/equipment-action.json": "16b08307ea2749629dde881907040f6224e1c2f40c5dcf4bc102fce8c6589447",
+      "runs/iteration937-equipment/native-slot5-action/action-before.json": "18374a941b59a4c9450810273eaf4298bbf6de4bbe51303db4d926bb9070bbb6",
+      "runs/iteration937-equipment/native-slot5-action/manifest.json": "b1c132367d52febe1391bda406e5f9e0d7352bd818359400bd27ad95691cf5f5",
+      "runs/iteration937-equipment/native-slot5-action/loaded-owners.json": "99d835e7c81c33e768815924c62ca874aca4463275e362ae364dfc55bcc1efa7",
+      "runs/iteration937-equipment/native-slot5-action/inventory-open.json": "62b2f74db1d2537eee55876ccb87f317485370af4b6344d763971dcd30555b46",
+      "runs/iteration937-equipment/native-slot5-action/inventory-no-action-control.json": "0c71ceca2f603a6597d7bc7da3629f17704cf32db27604eabc27c530e0c75c3b",
+      "runs/iteration937-equipment/native-slot5-action/inventory-control.json": "98797d0717b50ae58b5612ac9ec690cd105faf7e5789955777b7c5181a7c9a67",
+      "runs/iteration937-equipment/native-slot5-action/screenshots/inventory-open.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5-action/game-artifacts/dxwnd/dxwnd.ini": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+      "runs/iteration937-equipment/native-slot5-action/game-artifacts/dxwnd/dxwnd.gui.log": "c9d5edbda4919c243a906a7d0591c21c63868d0973ef82eb34ad060f02e55fb3",
+      "runs/iteration937-equipment/native-slot5-action-dwell/equipment-action.json": "ed208a2233f65adaaba5cbd8af3aec4aaaf914fa9c785c9f790b282a310fae2a",
+      "runs/iteration937-equipment/native-slot5-action-dwell/action-before.json": "29d566b69cb83691751130c8a7496db8618f2a9c6024cc1aa764ff19ad66b781",
+      "runs/iteration937-equipment/native-slot5-action-dwell/manifest.json": "92b0e995ef1a0a30280ce4cccaddefa3f35d5baec0ccae4f5f3041b77e73f483",
+      "runs/iteration937-equipment/native-slot5-action-dwell/loaded-owners.json": "47a1de4cedf193946eb93adcd8123eca65c04245745d5e616ead06733efab72e",
+      "runs/iteration937-equipment/native-slot5-action-dwell/inventory-open.json": "b83d01cb507d8f4fdb0c2b9b6425640e716c37be93655c5d58a941bf5c75f8f0",
+      "runs/iteration937-equipment/native-slot5-action-dwell/inventory-no-action-control.json": "9a042a4f5d6b12518a4dac908e3b584274702e1d30ca4068d000c57dacdca857",
+      "runs/iteration937-equipment/native-slot5-action-dwell/inventory-control.json": "98797d0717b50ae58b5612ac9ec690cd105faf7e5789955777b7c5181a7c9a67",
+      "runs/iteration937-equipment/native-slot5-action-dwell/screenshots/inventory-open.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5-action-dwell/game-artifacts/dxwnd/dxwnd.ini": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+      "runs/iteration937-equipment/native-slot5-action-dwell/game-artifacts/dxwnd/dxwnd.gui.log": "4bbb8cb029d5efad9712ddffd51248820fce0358f3f23c1b8cb53cbb9dd93d49",
+      "runs/iteration937-equipment/native-slot5-action-bow/equipment-action.json": "835e67f8ae07e741fb196ec539d9ac36edea899bfbb92c16bed8c3fa8c00a561",
+      "runs/iteration937-equipment/native-slot5-action-bow/action-before.json": "788fac37744ebc48844f5d87d796f686c10d269b1d43ba800d7a6d9dc47c7908",
+      "runs/iteration937-equipment/native-slot5-action-bow/manifest.json": "7b6799f3c5e3aabde43c09d2c074b78ae6cb23d279b9fce89c2b1cf442e11e74",
+      "runs/iteration937-equipment/native-slot5-action-bow/loaded-owners.json": "3538f94b5cd5cbb98c272de2f4f91691a04c832a45c699fda1552f8ae28bf97d",
+      "runs/iteration937-equipment/native-slot5-action-bow/inventory-open.json": "32afdf0d951a5569bf20b14e6ad650715a495d58d4eaa17529a3c8e0c7435a6e",
+      "runs/iteration937-equipment/native-slot5-action-bow/inventory-no-action-control.json": "c0dec688acecc1159d05059053dad3983df3dd8cf5f6a63ad5624b34b1670998",
+      "runs/iteration937-equipment/native-slot5-action-bow/inventory-control.json": "98797d0717b50ae58b5612ac9ec690cd105faf7e5789955777b7c5181a7c9a67",
+      "runs/iteration937-equipment/native-slot5-action-bow/screenshots/inventory-open.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5-action-bow/game-artifacts/dxwnd/dxwnd.ini": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+      "runs/iteration937-equipment/native-slot5-action-bow/game-artifacts/dxwnd/dxwnd.gui.log": "5af17ebf8f2e0979db1e4657eb05ba8f80b897f3dce0a28860c202af6122f20e",
+      "runs/iteration937-equipment/native-slot5-action-dwell/screenshots/00-non-item-negative.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5-action-dwell/screenshots/01-helmet-positive.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5-action-bow/screenshots/00-non-item-negative.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/native-slot5-action-bow/screenshots/01-bow-positive.png": "e50234703fe0b73f3e4cd5ee763bda9323e2ff5676ad9eb9bb67c1e4cab8235e",
+      "runs/iteration937-equipment/capture.py": "ff05cb43c0e224e6e9fd53b3174aca72fec84afae8884907937d4b59c5925afe",
+      "runs/iteration937-equipment/observe.py": "3ed39388f079e696d9664c0cd3b56c51ce39f2eea625b2b68a855f89786ecfdf",
+      "runs/iteration937-equipment/observe_action.py": "6426e50d61689ecf640583fae3ed8c84afaa5e242c04f78eb8607e2eb1de1631",
+      "runs/iteration937-equipment/observe_action_retry.py": "f212492b03557958b7e9653ecb6fd15bf478e2793f4e6fe1a13b4cf8098c7cf1",
+      "runs/iteration937-equipment/observe_action_bow.py": "0ee2ba905704b32f2499524d9e67a7a2aefcd387d90453f48fdb4c88f2483531",
+      "runs/iteration937-equipment/action.py": "c05a6dee8a4ff4bb512c632e57128afac5276b65a61e71e1b9123596ea87f6de",
+      "runs/iteration937-equipment/action-attempt1-source.txt": "73b1014dd653569513fd014878e844f0edd4d36f31df5e3701ee55beeecea473",
+      "runs/iteration937-equipment/action-dwell-source.txt": "3f901c139cfe605f30de4366508becc604df94aa0eac2e0598910d0850a7fa18",
+      "runs/iteration937-equipment/verify_transfer_handoff.py": "95ab0e0a199527f86cdac225e0399c952d99335de891372ca19c6e87aa732e57",
+      "runs/iteration937-equipment/native-transfer-handoff.json": "7104067ba7d6d1f128345544782ce30d73178397a7991884fabd19696fcd52d5",
+      "runs/iteration937-equipment/native-transfer-handoff-mapped.json": "5f98114704645a5f23c8c4b44ec20de28eac7107a80642bc3ff743e7798e2f71",
+      "runs/iteration937-equipment/analysis-link-provenance.json": "38b658874d223695622442dd14b16734980ee7ed6cbbf55f162761f1cab80b57",
+      "runs/iteration937-equipment/item-target-correction.json": "75ce507eac48226f960e99d7d258bba48fc96772d970cba1200a28e6abe78cc3",
+      "runs/iteration937-equipment/retry-definition.json": "445b498f4c6f8a4e2c308d4b225d895ffaab3782fb7696ec1781f985dfbb3478",
+      "runs/iteration937-equipment/item-manager-registration.json": "318cfa99d866e3d58ceb22545e1bb03e7e024c24b478803d6794ab435e2d1ec7",
+      "runs/iteration937-equipment/experiment-manifest.json": "68acbb92a032a7a85aaedb68684e6822b83d8d7ead80fa747523df17788685ec",
+      "runs/iteration937-equipment/action-experiment-manifest.json": "c7f702fc800089bd18181d7709995ec3ad499a86534a73f7473d9d202def644c",
+      "runs/iteration937-equipment/action-dwell-experiment-manifest.json": "cd1d7276e9e52d41b705218ea46d45ed83a5c2de421382760347e10fa682e7a2",
+      "runs/iteration937-equipment/action-bow-experiment-manifest.json": "0527858308697b00f5df156bf8b659f5c611750e20b4d0310d8257f851e3339d"
+    }
+  },
+  "cleanup": "All four actual native runs report CLEANED, HKCU restored, disposable baseline_hashes_match, no cleanup errors and no remaining owned experiment processes. ReadProcessMemory only; no INT3/debugger/process-memory writes. Existing MCP queried read-only, not opened/modified/saved/reanalyzed/terminated; no headless project/copy run this invocation. Historical861 unknowns and unrelated changes preserved.",
+  "next": "Switch method to the concrete17-byte receiving path: trace the exact ClientWorld+0xD0 consumer in GameEXE and onward to Server application, recover ordinary6/7/8 source/destination/wear-state changes and integrate the supported calculated-state subset. Do not repeat the failed hover/dwell path or count another packet inspector as equipment."
+}

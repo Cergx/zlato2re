@@ -1,0 +1,47 @@
+{
+  "iteration": 937,
+  "new_gameplay": false,
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "runs/iteration937-equipment/verify_transfer_handoff.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "shell": false,
+      "timeout_seconds": 300,
+      "returncode": 0,
+      "duration_seconds": 0.577,
+      "log": "runs\\iteration937-equipment\\verification-command-0.log",
+      "log_sha256": "20d82e0b30dc1d014d96f818712ecf82258177761800266db157935f8b18defd"
+    },
+    {
+      "argv": [
+        "python",
+        "runs/iteration937-equipment/record.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "shell": false,
+      "timeout_seconds": 300,
+      "returncode": 0,
+      "duration_seconds": 0.191,
+      "log": "runs\\iteration937-equipment\\verification-command-1.log",
+      "log_sha256": "748a2b5463a1dfaa76f5db660ad2d995b9abc12bf6aad1aa0be2ab2b10848297"
+    },
+    {
+      "argv": [
+        "python",
+        "tools/validate_evidence.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "shell": false,
+      "timeout_seconds": 300,
+      "returncode": 0,
+      "duration_seconds": 0.896,
+      "log": "runs\\iteration937-equipment\\verification-command-2.log",
+      "log_sha256": "ece902a7bb204948fa36f327e7ac955c65fb0d2fc863d04f7e38789031088cc0"
+    }
+  ],
+  "state_single_next": true,
+  "retained_original_equipment_transition_limit": true
+}

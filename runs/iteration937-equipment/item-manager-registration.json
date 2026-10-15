@@ -1,0 +1,26 @@
+{
+  "module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+  "scope": "Full .text Capstone linear census; known inventory-global writer120CAE2D positive control",
+  "writes": [
+    {
+      "address": "0x120c9407",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x12110edc], eax"
+    },
+    {
+      "address": "0x120c9934",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x12110edc], 0"
+    },
+    {
+      "address": "0x120cae2d",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x121109a8], eax"
+    },
+    {
+      "address": "0x120cbbd1",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x121109a8], 0"
+    }
+  ]
+}

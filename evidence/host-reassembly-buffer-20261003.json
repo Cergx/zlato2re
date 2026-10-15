@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 936,
+    "recorded_at_iteration": 937,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -6740,5 +6740,24 @@
       },
       "limits": "Actual Client code. Controlled occupied item registry, row lookup and actor/service boundaries. Transfer emission observed, not Server execution or actual owner mutation. Synthetic event0x49 is not yet mapped to a physical mouse gesture."
     }
+  },
+  "ITERATION937_PRIMARY_ITEM_TRANSFER_HANDOFF": {
+    "status": "RESEARCH_ONLY_PRIMARY_TRANSFER_HANDOFF_RECOVERED; EQUIPMENT_STATE_APPLICATION_UNRESOLVED",
+    "product": "evidence/product-iteration-937.json",
+    "new_gameplay": false,
+    "uncertainty_reduced": [
+      "Native selected party26 matches Server key26/Hero. The UI shows Cergx level4; three queried handles66/67/68 contain0/21/4 items. The current owned candidate index111/kind3/ref713/amount1 belongs to68, not actor+0x0C=66. Full individual wear-slot binding is not established.",
+      "Reuse866 native reference table:713 is BOW_1_01_1, not a helmet. Withdraw the guessed helmet label; corrected bow-candidate point also failed the native hover gate, so bad naming was not established as the sole failure cause.",
+      "Actual native producer120A38E8 -> ClientWorld121332A0+0xD0 /120C70D4 ->120A2B04 closes the primary pending-record handoff. It packs17 bytes, stamps a sent tick, suppresses repeated sends, clears acknowledgement only when the Client item mirror already has destination owner, and cancels missing/expired entries. This is not Server owner mutation."
+    ],
+    "limits": [
+      "Exact GUI row/item/gesture association remains unresolved: header and candidate item hovers both sampled+1D8=0/+1DC=FFFFFFFF. These fields may be the wrong live observation boundary; the input path and cache lifecycle remain hypotheses, not causes.",
+      "GameEXE/Server receiving handler for the primary17-byte command and actual owner/wear/stat effects are not recovered.",
+      "Timeout10 and tick100/110/111 are controlled oracle inputs, not an observed native delay or unit. Mode7/8 amountFFFFFFFF is a raw sentinel; Server interpretation is unresolved.",
+      "Actor+0x0C role is unproven; corrected historical product921 label while preserving its raw37. No full-game, equipment, combat, travel or save parity claimed."
+    ],
+    "native_scenarios": 7,
+    "raw_record_observations_verified": 200,
+    "owned_runtime_cleanup_verified": true
   }
 }

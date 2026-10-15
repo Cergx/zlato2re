@@ -1,0 +1,9 @@
+{
+  "old_hover_seconds": 0.5,
+  "new_hover_seconds": 1.5,
+  "extra_settle_seconds": 0.3,
+  "reason": "Use established longer native hover dwell; capture the actual UI and all hover-cache fields before any target assertion. First attempt made no item activation; timing causality remains unproved.",
+  "action_sha256": "6da63e4c427daf4978c4b9090d5589d8c81f849580262272e4a8fa9a22532475",
+  "previous_run": "native-slot5-action",
+  "output_run": "native-slot5-action-retry"
+}
