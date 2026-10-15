@@ -70,6 +70,7 @@
     "The Client target descriptor to Server event/action transport, accepted attack input, hostility/attackability, and a native-observed target LIFE transition remain open.",
     "No death-state, loot, trade, quest, save/load delta, or integrated combat behavior was implemented or observed."
   ],
-  "next": "Iteration821: pivot to the proven host CScript opcode-3 path. Trace Server handler FUN_140294a0 from its actual script-entry index and staged parser values into a concrete state/queue consumer; implement one supported script effect only if the input, mutation, and observing consumer close end-to-end. Do not build another request inspector or infer semantics from the opcode number.",
-  "cleanup": "No native runtime, debugger, breakpoint, or other instrumentation was started; no owned process cleanup was required."
+  "next": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
+  "cleanup": "No native runtime, debugger, breakpoint, or other instrumentation was started; no owned process cleanup was required.",
+  "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
 }

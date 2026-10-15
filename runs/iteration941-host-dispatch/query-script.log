@@ -1,0 +1,77 @@
+2026-10-15 22:39:29 INFO  DispatchDump.java> ### FUNCTION 00415e88 FUN_00415e88 body [[00415e88, 00416852]] size 2507  
+2026-10-15 22:39:30 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-15 22:39:30 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415e92  CALL 0x00435ff0   -> 00435ff0  "Q="  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415eb5  JLE 0x00415ed5   -> 00415ed5  "³"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415ec3  CALL 0x00416c84   -> 00416c84  "Uìjÿh(D"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415edd  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415ee5  JZ 0x00416846   -> 00416846  "Ä"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415ef1  JA 0x00416828   -> 00416828  "$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f07  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f2d  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f38  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f43  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f4e  CALL 0x00412e90   -> 00412e90  "S "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f59  CALL 0x00412e90   -> 00412e90  "S "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f73  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f7a  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f83  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f8c  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415f9f  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415fa6  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415fb1  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00415fec  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004161b4  CALL 0x00417800   -> 00417800  "WVUSÙÃ"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004161f0  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004163b8  CALL 0x004176f8   -> 004176f8  "WVUSÙÃ"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004163f4  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004163fb  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416434  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041643b  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416474  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041647b  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004164b4  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004164e8  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004164ef  CALL 0x00412ec4   -> 00412ec4  "S "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041650b  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041651f  JL 0x00416508   -> 00416508  "$è\Éÿÿ<<"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416527  JZ 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416565  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041656c  CALL 0x00412ec4   -> 00412ec4  "S "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416588  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041659c  JL 0x00416585   -> 00416585  "$èßÈÿÿ<"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004165a4  JZ 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004165e2  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041661d  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416626  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416632  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041663e  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041664c  JNZ 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416681  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416688  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416691  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041669d  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004166a9  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004166f3  JNZ 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416729  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416730  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416742  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416751  CALL 0x0041993c   -> 0041993c  "UìjÿhÄD"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416756  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041675d  CALL 0x00412e6c   -> 00412e6c  " "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416766  CALL 0x00412e90   -> 00412e90  "S "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416771  CALL 0x00412e90   -> 00412e90  "S "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416782  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041678b  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416794  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041679d  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004167a6  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004167ab  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004167b0  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004167b5  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004167ba  JZ 0x0041681d   -> 0041681d  "ÎèÔÆÿÿÈë$("  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   004167fe  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416818  JMP 0x00415ea9   -> 00415ea9  "(!"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   0041681f  CALL 0x00412ef8   -> 00412ef8  "WU "  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416826  JMP 0x004167bc   -> 004167bc  "=0ØF"  
+2026-10-15 22:39:30 INFO  DispatchDump.java>   00416834  CALL 0x00416c84   -> 00416c84  "Uìjÿh(D"  

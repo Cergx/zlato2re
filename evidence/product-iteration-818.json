@@ -1,6 +1,6 @@
 {
   "iteration": 818,
-  "status": "SUPERSEDED_ITERATION819_RECLASSIFIED_SCRIPT_OPCODE_ROUTE",
+  "status": "SUPERSEDED_ITERATION941_NATIVE_CLIENT_HOST_SERVER_BRIDGE",
   "milestone": "Resolve the owner of the Server handler pointer found in Iteration817 and verify how the host reaches it.",
   "missing_gameplay_contract": "Does Client FUN_120c80a4's target key flow into Server FUN_140294a0, or does the observed provider call use a distinct serialized-script input?",
   "investigation_rationale": "Re-anchor the handler against the known provider object and trace the exact host callsite back through its containing function and caller. The stream receiver and explicit entry argument can distinguish a script opcode from a Client-generated action, while the other +0x3c callsite checks for a separate Server-provider route.",
@@ -8,7 +8,7 @@
     "The prior dump window beginning at 0x14092ec0 is not the table base. Ghidra decompilation of Server constructor FUN_1405cd78 shows `*param_1 = &PTR_FUN_14092ea0`, establishing provider-vtable base 0x14092ea0.",
     "A bounded 32-DWORD dump from 0x14092ea0 places FUN_140294a0 at 0x14092edc, provider vtable slot +0x3c (zero-based slot 15). The earlier Iteration817 coordinate 0x14092ec0 is base+0x20; its +0x1c-relative entry is the same slot, not a separate table base.",
     "Prior verified GetServerAPI evidence establishes that constructor FUN_1405cd78 creates the provider and publishes it through output table +0x10, aliasing host global 0x0046d830.",
-    "The 0x004167fb slot call is in FUN_00415e88's compiled-script opcode-3 path, not a generic message handler. Existing native disassembly shows FUN_00415e88 reads opcodes and values from parser object+0x11c; its sole direct caller 0x00418131 passes current entry [EDI+0x91ac]. At the callsite, param_1 is computed from the current-entry pointer minus the entry-array base this+0x2130 and converted to an index using the 0x6688 stride. Other handler values are read from the script stream. This is not evidence that param_1 is a Client target key.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "Decompilation of FUN_140294a0 shows the numeric param_2 switch spans cases 1..0x14. In case 2, param_1 and param_3 are separately resolved through the provider actor map rooted at this+0x1cf4; the branch gates on per-instance fields and calls FUN_14034228 or a resolved object's vtable +0x08. The callback's visible/gameplay effect remains unresolved."
   ],
   "new_executable_gameplay_behavior": [],
@@ -22,18 +22,24 @@
       "slot_index_zero_based": 15,
       "host_object": "GoldenLand.exe global 0x0046d830, populated by GetServerAPI output +0x10"
     },
-    "script_dispatch": {
-      "function": "GoldenLand.exe FUN_00415e88; direct caller 0x00418131 in the script-entry scan",
-      "script_opcode": 3,
+    "host_command_dispatch": {
+      "function": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
+      "host_command_opcode": 3,
       "provider_callsite": "0x004167fb",
       "provider_slot": "+0x3c",
       "input_source": "Parser stream at this+0x11c; opcode and payload values read through FUN_00412e6c, FUN_00412e90, and conditional FUN_00412ef8.",
-      "param_1": "Current script-entry index derived from current_entry - (this+0x2130) and the 0x6688-byte entry stride; not identified as the Client target key."
+      "param_1": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
     },
     "handler_case2": {
       "actor_map_root_offset": "0x1cf4",
-      "resolved_parameters": ["param_1", "param_3"],
-      "observed_calls": ["FUN_14034228", "resolved actor vtable +0x08"],
+      "resolved_parameters": [
+        "param_1",
+        "param_3"
+      ],
+      "observed_calls": [
+        "FUN_14034228",
+        "resolved actor vtable +0x08"
+      ],
       "not_proven": "Neither argument is connected to Client FUN_120c80a4's target key; these calls do not establish damage or an HP delta."
     },
     "client_target_bridge": "not established"
@@ -52,10 +58,10 @@
       "The exact host instruction at 0x004167fb is CALL [ESI+0x3c], preceded by ESI loaded from the vptr at host object [0x0046d830]."
     ],
     "runtime": "None. No native game launch, input, debugger, or instrumentation was used.",
-    "scope_limit": "Static evidence shows a compiled-script opcode calls the Server provider slot. It does not show a Client-originated request, connect the Client target descriptor key to any handler argument, or prove the Server actor operation's visible/combat effect."
+    "scope_limit": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
   },
   "remaining_limits": [
-    "The Client target descriptor key has not been connected to any argument of FUN_140294a0; the observed host route is serialized-script input, not demonstrated Client command transport.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "The other host +0x3c callsite at 0x004107eb uses a receiver loaded from distinct global 0x0046d858, not the Server provider global 0x0046d830.",
     "Case-2's actor callbacks are not decoded through their effects; no attack acceptance, damage formula/RNG, current HP delta, or combat transition is implemented or verified."
   ],
@@ -68,5 +74,6 @@
     "runs/iteration818-server-table-owner/DecompileOne.java",
     "runs/iteration818-server-table-owner/DecompileContaining.java",
     "runs/iteration818-server-table-owner/DumpInstructionRange.java"
-  ]
+  ],
+  "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
 }

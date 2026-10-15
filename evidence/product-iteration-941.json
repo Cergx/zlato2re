@@ -1,0 +1,596 @@
+{
+  "iteration": 941,
+  "status": "RECOVERED_CALLABLE_CLIENT_HOST_SERVER_TARGET_ADMISSION; LIVE_DIALOGUE_OPEN",
+  "new_executable_gameplay_behavior": false,
+  "production_files_changed": [],
+  "missing_gameplay_contract": "Which actual input/mode/selected-source path admits interaction for the identified P618 actor?",
+  "method": "Reuse814/815 input meanings and940 live identity; test the actual producer/serializer/receiver bytes rather than a third click. Pivot blank host decompiler C output to section-mapped native execution. Counterexample decisively refutes inherited818/819 script-only classification.",
+  "contracts": {
+    "path": "Client120C80A4 ->120C7358 -> host40FEE4 via Client API38/120C7324 -> emitted10-byte kind2 body ->415ED5/table481D7C command3/41675B -> call4167FB Server vptr14092EA0+3C ->140294A0 selector2",
+    "wire": "u8 command3;u8 kind2;signed16 target from low16 descriptor+4;signed16 double latch from low16 descriptor+8;u32 descriptor+C. Host writers/readers all executed, not mocked.",
+    "source": "Host param1=(entry-base)/0x6688. Server1CF4[param1] first word is selected source actor key, separate from wire target. Synthetic control host entry0 selects source22 and target5. This is not captured P618 state.",
+    "input": "Mode0 accepts host input+F4C left-press or+F58 double latch. Mode16 accepts left-press; unsupported mode4 emits nothing. Real host getter bytes execute. No right-button requirement in these examined admitted producer arms; global pre-producer polling gates remain open.",
+    "server_gates": "Selected-source FFFFFFFF rejected. Real1618C allows when manager+14 equals source or real world vtable+14/5D1BC returns605C==0; otherwise rejected. Source/target occupancy and target+150==0/type2 LIFE>0 checked. Real native guards execute.",
+    "branches": "DAT1407FAFC+8C zero calls34228 with source/target then stores target key in returned+164. Nonzero calls224D8(source,double latch) then type2 vtable+8/17AA4(target). Action builder/state helper/actor callback are declared boundaries; their effects were not stubbed into claimed gameplay.",
+    "actor_callback_static": "Read-only17AA4 decompile: type2/zero-world-mode path stores source+2670=target key, target+2674=1, calls1D50C(source,target,8), appends action0x11 via1F854. This is static context only; source movement and native dialogue admission unobserved."
+  },
+  "native_verification": {
+    "status": "PASS",
+    "module_sha256": [
+      "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    ],
+    "scope": "Synthetic input/owner/world fixtures, not live P618 or native dialogue admission. Execute actual Client producer, host input getter/writers/readers/dispatcher and Server case2 admission. Boundaries: cursor presentation, action builder, actor-state helper and actor virtual interaction. No socket/framing or dialogue/path execution.",
+    "cases": [
+      {
+        "case": "default_single_left_press_reaches_action_builder",
+        "fixture": {},
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "action_builder",
+            "ecx": "0x20050000",
+            "args": [
+              537485316,
+              537329664,
+              536936448,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 5,
+        "instructions": 565
+      },
+      {
+        "case": "no_edge_emits_nothing",
+        "fixture": {
+          "press": 0
+        },
+        "descriptor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wire_hex": "",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1
+        },
+        "action_target_word": 0,
+        "instructions": 118
+      },
+      {
+        "case": "double_latch_reaches_same_target_with_param4_one",
+        "fixture": {
+          "press": 0,
+          "double": 1
+        },
+        "descriptor": [
+          2,
+          5,
+          1,
+          0
+        ],
+        "wire_hex": "03020500010000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "action_builder",
+            "ecx": "0x20050000",
+            "args": [
+              537485316,
+              537329664,
+              536936448,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 2,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 5,
+        "instructions": 575
+      },
+      {
+        "case": "missing_selected_actor_rejected",
+        "fixture": {
+          "source": 4294967295
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1
+        },
+        "action_target_word": 0,
+        "instructions": 418
+      },
+      {
+        "case": "turn_mode_noncurrent_source_rejected",
+        "fixture": {
+          "allowed": false
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1,
+          "0x1405d1bc": 1
+        },
+        "action_target_word": 0,
+        "instructions": 458
+      },
+      {
+        "case": "dead_target_rejected",
+        "fixture": {
+          "life": 0
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 0,
+        "instructions": 538
+      },
+      {
+        "case": "target_plus150_nonzero_rejected",
+        "fixture": {
+          "blocked": 1
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 0,
+        "instructions": 531
+      },
+      {
+        "case": "explicit_mode16_single_left_reaches_action",
+        "fixture": {
+          "mode": 16
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 28
+          },
+          {
+            "boundary": "action_builder",
+            "ecx": "0x20050000",
+            "args": [
+              537485316,
+              537329664,
+              536936448,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x40c304": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 5,
+        "instructions": 499
+      },
+      {
+        "case": "turn_mode_calls_actor_virtual_interaction",
+        "fixture": {
+          "turn": 1
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "actor_state_helper",
+            "arg": 0
+          },
+          {
+            "boundary": "actor_virtual_interaction",
+            "actor": "0x20070000",
+            "target": "0x20010000"
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 0,
+        "instructions": 553
+      },
+      {
+        "case": "unsupported_mode_emits_nothing",
+        "fixture": {
+          "mode": 4
+        },
+        "descriptor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wire_hex": "",
+        "calls": [],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1
+        },
+        "action_target_word": 0,
+        "instructions": 38
+      }
+    ],
+    "ablation": {
+      "mutation": "Emulated Client descriptor writer entry replaced with ret16; no disk/process write",
+      "red": {
+        "descriptor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wire_hex": "",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "action_builder",
+            "ecx": "0x20050000",
+            "args": [
+              537485316,
+              537329664,
+              536936448,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 1,
+          "0x120c54dc": 2,
+          "0x40c304": 1,
+          "0x40c2c8": 1,
+          "0x120c7358": 1,
+          "0x40fee4": 1,
+          "0x120c7324": 1
+        },
+        "action_target_word": 0,
+        "instructions": 125
+      },
+      "restored_green": {
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "wire_hex": "03020500000000000000",
+        "calls": [
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "cursor",
+            "id": 12
+          },
+          {
+            "boundary": "action_builder",
+            "ecx": "0x20050000",
+            "args": [
+              537485316,
+              537329664,
+              536936448,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "native_entries": {
+          "0x120c80a4": 2,
+          "0x120c54dc": 4,
+          "0x40c304": 2,
+          "0x40c2c8": 2,
+          "0x120c7358": 2,
+          "0x40fee4": 2,
+          "0x120c7324": 2,
+          "0x4133e0": 2,
+          "0x412854": 2,
+          "0x41286c": 1,
+          "0x41675b": 1,
+          "0x140294a0": 1,
+          "0x1401618c": 1
+        },
+        "action_target_word": 5,
+        "instructions": 690
+      },
+      "bytes_restored": true
+    }
+  },
+  "queries": {
+    "host-receiver": {
+      "manifest": "runs/iteration941-host-receiver/run-manifest.json",
+      "query_verifier_success": true,
+      "content_unchanged": true,
+      "cleanup_verified": true
+    },
+    "host-dispatch": {
+      "manifest": "runs/iteration941-host-dispatch/run-manifest.json",
+      "query_verifier_success": true,
+      "content_unchanged": true,
+      "cleanup_verified": true
+    },
+    "server-target": {
+      "manifest": "runs/iteration941-server-target/run-manifest.json",
+      "query_verifier_success": true,
+      "content_unchanged": true,
+      "cleanup_verified": true
+    },
+    "actor-interaction": {
+      "manifest": "runs/iteration941-actor-interaction/run-manifest.json",
+      "query_verifier_success": true,
+      "content_unchanged": true,
+      "cleanup_verified": true
+    }
+  },
+  "corrections": {
+    "replaced_claim_paths": [
+      "product-iterations818-823,905,906,910 and central ledger: in-place script-only/width claim supersession"
+    ],
+    "prior_hypothesis_closed": "The4167FB path is not disjoint from Client kind2; actual writer output is accepted by its decoder. Inbound server-to-client type3/41102C remains distinct. Entry index and target key have different roles, not evidence of separate protocols.",
+    "limits": "Does not prove whole socket/framing path or identify what happened during940 input. No model world values injected into live gameplay."
+  },
+  "cleanup": {
+    "native_game_launched": false,
+    "live_input_sent": false,
+    "debugger_or_breakpoints": false,
+    "remaining_game_dxwnd_processes": [],
+    "ghidra_owned_queries_cleaned": true,
+    "unicorn_only_memory_mutation_restored": true,
+    "protected_game_inputs": "read-only; images SHA256 asserted"
+  },
+  "remaining_limits": [
+    "Actual940 Client mode/input edges/source entry were not captured at click time; reason no dialogue remains UNKNOWN.",
+    "Client86B8 early-return gates, native transport/framing and Server source acceptance must be sampled at their concrete boundaries, not inferred from hover or descriptor snapshots4s later.",
+    "Action builder/update/path-to-dialogue, actual P382/P618 authored entry, intelligence/transfer-provider/XP and port integration remain open. No tests or production gameplay added."
+  ],
+  "next_step": "Iteration942: one closed-loop source/descriptor/host4167FB/Server294A0 observer on a supported fresh cause, using an existing normal dialogue positive control. No third uninstrumented left-click/dwell retry. Locate the first missing transition before any further actor input; then close only that concrete gate.",
+  "derived_from": [
+    "evidence/product-iteration-940.json",
+    "evidence/product-iteration-814.json",
+    "evidence/product-iteration-821.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "runs/iteration941-input-contract/verify.py",
+    "runs/iteration941-input-contract/native-input-contract.json",
+    "runs/iteration941-host-receiver/run-manifest.json",
+    "runs/iteration941-host-receiver/query-console.log",
+    "runs/iteration941-host-receiver/query-script.log",
+    "runs/iteration941-host-dispatch/run-manifest.json",
+    "runs/iteration941-host-dispatch/query-console.log",
+    "runs/iteration941-host-dispatch/query-script.log",
+    "runs/iteration941-server-target/run-manifest.json",
+    "runs/iteration941-server-target/query-console.log",
+    "runs/iteration941-server-target/query-script.log",
+    "runs/iteration941-actor-interaction/run-manifest.json",
+    "runs/iteration941-actor-interaction/query-console.log",
+    "runs/iteration941-actor-interaction/query-script.log"
+  ],
+  "artifact_sha256": {
+    "runs/iteration941-input-contract/verify.py": "e9c1cf53175a40b9b6de580393f9fc15bebf992a64c686d82d4ac534ee3d8d36",
+    "runs/iteration941-input-contract/native-input-contract.json": "0383c48930adb436583ed734f8cdbc5186c3924fef3d11a41e2d7937fd179000",
+    "runs/iteration941-host-receiver/run-manifest.json": "bbab61263c744c4411f12d204e0259adf00676364aee175ba80788da077f5ca8",
+    "runs/iteration941-host-receiver/query-console.log": "5bdaaef0a19d3da520de842c8eff779fe24ce18d8592b45530d297292f5dfebe",
+    "runs/iteration941-host-receiver/query-script.log": "98e8debd194fbab09ca25a9450463be952c59a13d20d8c2c7737ad98af489b21",
+    "runs/iteration941-host-dispatch/run-manifest.json": "a50a7298e0a8f9070a46d81ab354a1f2335262e1bdd6103b39f50a6b411262b5",
+    "runs/iteration941-host-dispatch/query-console.log": "c7fc52a0190de2f246cdf775268b83814f3f2e110a0e4dccbfddbd173ebaec59",
+    "runs/iteration941-host-dispatch/query-script.log": "45f57cc73680e7b38ac4e795d865d4312089191df0688c8f91d599a01a6b871f",
+    "runs/iteration941-server-target/run-manifest.json": "6167e28bdb0669b77f04892c8907e50812bfda7155e4647eb4f06f8c95fe3bb0",
+    "runs/iteration941-server-target/query-console.log": "4ef191e6c96c1b5dda75317382ae493465f90cfee659645b52c2e71ee0a51954",
+    "runs/iteration941-server-target/query-script.log": "f6429e1445d82109f6ac7e50dbecfad9b23755ee327018bb6d681d42b6a01370",
+    "runs/iteration941-actor-interaction/run-manifest.json": "de6860d6267104f556f3c99d4ec6cdeffc0de0140e60d373f43463d7ccb18490",
+    "runs/iteration941-actor-interaction/query-console.log": "0af8af84843a921d3bd7da113202271447795b88f93dce267b7486033e77bae2",
+    "runs/iteration941-actor-interaction/query-script.log": "a7a46fc680e8097a57ddeec8bb11a176c1091231b06a56046fefa0d61cdd42e8"
+  }
+}

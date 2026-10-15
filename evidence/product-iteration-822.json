@@ -48,11 +48,12 @@
     "runtime": "None. No game process, input, debugger, or instrumentation was started."
   },
   "remaining_limits": [
-    "No concrete runtime CScript entry index was joined to its corresponding Server record, source actor, target slot, or selector2 values.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "Resource DAT_1407FB00+4 identity and the semantics of resource flags and thresholds remain unknown.",
     "The FUN_1401CCAC actor-state-handler inputs are traced, but the resulting user-visible state is not independently resolved; no target coordinate write, damage, or HP effect is claimed.",
     "No coherent implementation can yet be verified against a concrete authored executing entry; no production behavior was added."
   ],
-  "next": "Iteration823: use a single bounded, read-only native runtime observation of an actual CScript opcode-3 selector2 execution to join the current script entry index to Server this+0x1CF4, the source/target actor slots, and the registered type-4 object; observe whether the traced actor callback changes a native visible state. If no safe known selector2 scenario exists after the usual disposable-runtime/process-ownership preflight, pivot to another grounded playable route rather than guessing resource or movement semantics.",
-  "cleanup": "No runtime process or instrumentation was created; no cleanup required."
+  "next": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
+  "cleanup": "No runtime process or instrumentation was created; no cleanup required.",
+  "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
 }

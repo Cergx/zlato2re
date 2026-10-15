@@ -17,8 +17,8 @@
   "uncertainty_reduced": [
     "The successful disposable host_action_full Ghidra query identifies 0x0041102C as a 44-byte function entry. Existing full receiver evidence maps inbound Client:ParseServerMessage type 3 to this leaf and proves its reader closure is empty: it reads no stream field. Its observed body loads object [0x469BC8], gates on [object+0x8C], and invokes an indirect entry at [object+0xE8] with ECX=[0x0046D858], once or twice depending on that gate. The exact indirect callee remains unresolved; the leaf contains no direct Server provider call.",
     "The inbound message type byte belongs to the Client ParseServerMessage stream, whose types 1..32 dispatch server-to-client messages. It is not evidence that the outbound command byte 3 is received locally as the same record. Inbound type 3 has no tuple payload reads, so no descriptor dword is carried from that leaf to a provider call.",
-    "The Client target serializer contract from Iteration905 remains unchanged: when Client tuple dword0 is nonzero, host FUN_0040FEE4 emits byte 3, the low byte of tuple dword0, tuple dwords +4 and +8, and tuple dword +0xC for kinds {8,9,10,11,12,14,1,2,15}, including kind 2. Tuple dwords remain raw; no target-key or selector meaning is assigned. The built buffer has a guarded outbound sendto route, but the remote receiver is not recovered here.",
-    "The identified local Server provider call at host 0x004167FB (provider object [0x0046D830], vtable +0x3C) is in the compiled-script opcode-3 branch. Its first argument is a current CScript entry index derived from pointer/base/stride, not the Client target tuple. The other observed +0x3C host call at 0x004107EB uses receiver global 0x0046D858, not the Server provider. No explicit call/dataflow join from the outbound descriptor or inbound type-3 leaf to Server.dll FUN_140294A0 selector 2 was found.",
+    "CORRECTED Iteration941: descriptor storage is four dwords, but host40FEE4 emits u8 command3, u8 kind, low16(tuple+4), low16(tuple+8), optional u32(tuple+C). Real412854 writes16 bits and412E90 sign-extends them; kind2 body is10 bytes. Actual endpoints join Server selector2. Live transport remains open.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "A disposable-project DispatchDump query at 0x0041102C returned headless code 0, the exact function marker, unchanged disposable per-file hashes, and verified cleanup. The query emitted the function boundary but no decompiled C body; instruction-level semantics above rely on the previously preserved full receiver analysis, not on an empty query result."
   ],
   "new_executable_gameplay_behavior": [],
@@ -47,9 +47,9 @@
     "runtime": "No game launch, input, debugger, or instrumentation. No owned runtime processes remain from the query."
   },
   "remaining_limits": [
-    "The remote server receiver for outbound command byte 3 and any server-side mapping of descriptor kind 2 / tuple dwords remain unknown.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "The indirect callback target used by inbound type 3 is unresolved; no claim is made that its nested call graph can never reach the Server provider.",
-    "No explicit Client tuple to host Server provider FUN_0046D830 / Server.dll FUN_140294A0 selector-2 join, live actor mutation, or action-0x11 queue execution was established.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "Outbound tuple fields are preserved as raw values. No tuple dword is labeled as a target key, coordinate, mode, or Server selector."
   ],
   "next_milestone": "Iteration907 — Pivot from the unresolved network-command join to a current-instance actor-state route. Reuse the captured slot1/RL_5 actor-key3 baseline and the Iteration895 event producer/receiver evidence; trace state initialization/accessors into the Server LIFE/state-change consumer. Do not revisit actor+0x604/+0x608 unless a concrete consumer dataflow reaches them. Integrate one exact state mutation only if supported; otherwise report the bounded limit and change subsystem.",
@@ -61,5 +61,6 @@
     "recorded_at_iteration": 906,
     "state_max_lesson": 133,
     "state_lesson_count": 132
-  }
+  },
+  "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
 }

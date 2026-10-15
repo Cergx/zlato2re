@@ -4,11 +4,11 @@
   "title": "Combat target request remains outside the proven local Server event route",
   "status": "RESEARCH_ONLY_LOCAL_COMBAT_HANDOFF_UNRESOLVED_PIVOTED_AFTER_TWO_TARGETED_ROUTES",
   "missing_gameplay_contract": "Does a user-reachable Client combat target action identify a Server actor key and dispatch into the conditional FUN_1401bbcc -> FUN_1401ccac LIFE event?",
-  "why_this_investigation_can_resolve_it": "Compare the prior outbound target-tuple trace, the local inbound message-type-3 trace, and the distinct host CScript opcode-3 Server-provider call against the already recovered Server animation-cue producer and LIFE consumer. If these byte-valued 3 paths do not join, preserve the unknown boundary and pivot rather than repeating the serializer/receiver scan or attempting a native state mutation without a closed route.",
+  "why_this_investigation_can_resolve_it": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
   "uncertainty_reduced": [
     "Iteration905's Client context record and host serializer are statically joined: the Client getter returns the four-dword record at context+0x424; host FUN_0040FEE4 emits outbound command byte 3 plus the raw descriptor kind and tuple values, and a guarded transport branch can submit the packet through sendto. For descriptor kind 2, the serialized dwords remain raw; this does not prove that any tuple dword is a Server actor key.",
     "Iteration906's inbound Client ParseServerMessage type 3 is a separate server-to-client stream dispatch. Its leaf 0x0041102C consumes no stream fields and makes an indirect callback; its identical numeric byte is not the outbound host command byte 3 and does not carry the Client tuple into a direct Server provider call.",
-    "The observed local host call to Server provider FUN_140294A0 at 0x004167FB is within the compiled-script opcode-3 path. Its first argument is the current script-entry index and its selector/other values come from the CScript stream; this call is not a demonstrated Client target request.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "On the Server side, existing Iteration813 evidence links the type2 actor vtable+0x30 entry FUN_1401bbcc to resource-frame equality callbacks, and Iteration820 links an event with flags bit 0x400 to a conditional current-LIFE subtraction in FUN_1401ccac. The Client request, source/target key handoff, and event callback are still not joined.",
     "Iteration909's same-session actor identity control supports Client ID1/key1 and ID3/key3 joins for the observed slot1/RL_5 session. It supplies actor identity controls only; no combat request, event, or LIFE delta was captured."
   ],
@@ -28,9 +28,9 @@
     "scope": "No absence claim for indirect callbacks, remote-server handling, or unexamined transports. No native combat transition or damage formula is claimed."
   },
   "remaining_limits": [
-    "Remote receiver behavior for outbound command byte 3 and descriptor kind 2 is unavailable in the inspected local host/Client code; a remote server may have the missing mapping.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "The indirect callback invoked by inbound Client message type 3 remains unresolved; the empty reader closure and lack of a direct Server-provider call at that leaf do not disprove a nested indirect route.",
-    "No direct dataflow maps the Client target tuple to Server FUN_140294A0 selector 2 or to named source/target actor keys.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "No actual user action was joined to the Server animation cue, calculated event, FUN_1401ccac LIFE gate, current LIFE before/after, death state, loot, or other combat outcome. Template HP remains inapplicable to current-instance LIFE."
   ],
   "pivot_reason": "The targeted outbound tuple and local inbound type-3 investigations both failed to establish the same Client-to-local-Server join. They are distinct findings but materially equivalent attempts to resolve this handoff; do not repeat either route without a concrete new receiver or callsite.",
@@ -44,5 +44,6 @@
     "invocations_this_turn": 1,
     "next_milestone_started": false
   },
-  "cleanup": "No process or instrumentation was started in Iteration910; existing Ghidra MCP/backend and project databases were not opened or modified."
+  "cleanup": "No process or instrumentation was started in Iteration910; existing Ghidra MCP/backend and project databases were not opened or modified.",
+  "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
 }

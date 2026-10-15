@@ -1,0 +1,495 @@
+{
+  "status": "PASS",
+  "module_sha256": [
+    "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+  ],
+  "scope": "Synthetic input/owner/world fixtures, not live P618 or native dialogue admission. Execute actual Client producer, host input getter/writers/readers/dispatcher and Server case2 admission. Boundaries: cursor presentation, action builder, actor-state helper and actor virtual interaction. No socket/framing or dialogue/path execution.",
+  "cases": [
+    {
+      "case": "default_single_left_press_reaches_action_builder",
+      "fixture": {},
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "action_builder",
+          "ecx": "0x20050000",
+          "args": [
+            537485316,
+            537329664,
+            536936448,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 5,
+      "instructions": 565
+    },
+    {
+      "case": "no_edge_emits_nothing",
+      "fixture": {
+        "press": 0
+      },
+      "descriptor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wire_hex": "",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1
+      },
+      "action_target_word": 0,
+      "instructions": 118
+    },
+    {
+      "case": "double_latch_reaches_same_target_with_param4_one",
+      "fixture": {
+        "press": 0,
+        "double": 1
+      },
+      "descriptor": [
+        2,
+        5,
+        1,
+        0
+      ],
+      "wire_hex": "03020500010000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "action_builder",
+          "ecx": "0x20050000",
+          "args": [
+            537485316,
+            537329664,
+            536936448,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 2,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 5,
+      "instructions": 575
+    },
+    {
+      "case": "missing_selected_actor_rejected",
+      "fixture": {
+        "source": 4294967295
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1
+      },
+      "action_target_word": 0,
+      "instructions": 418
+    },
+    {
+      "case": "turn_mode_noncurrent_source_rejected",
+      "fixture": {
+        "allowed": false
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1,
+        "0x1405d1bc": 1
+      },
+      "action_target_word": 0,
+      "instructions": 458
+    },
+    {
+      "case": "dead_target_rejected",
+      "fixture": {
+        "life": 0
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 0,
+      "instructions": 538
+    },
+    {
+      "case": "target_plus150_nonzero_rejected",
+      "fixture": {
+        "blocked": 1
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 0,
+      "instructions": 531
+    },
+    {
+      "case": "explicit_mode16_single_left_reaches_action",
+      "fixture": {
+        "mode": 16
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 28
+        },
+        {
+          "boundary": "action_builder",
+          "ecx": "0x20050000",
+          "args": [
+            537485316,
+            537329664,
+            536936448,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x40c304": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 5,
+      "instructions": 499
+    },
+    {
+      "case": "turn_mode_calls_actor_virtual_interaction",
+      "fixture": {
+        "turn": 1
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "actor_state_helper",
+          "arg": 0
+        },
+        {
+          "boundary": "actor_virtual_interaction",
+          "actor": "0x20070000",
+          "target": "0x20010000"
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 0,
+      "instructions": 553
+    },
+    {
+      "case": "unsupported_mode_emits_nothing",
+      "fixture": {
+        "mode": 4
+      },
+      "descriptor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wire_hex": "",
+      "calls": [],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1
+      },
+      "action_target_word": 0,
+      "instructions": 38
+    }
+  ],
+  "ablation": {
+    "mutation": "Emulated Client descriptor writer entry replaced with ret16; no disk/process write",
+    "red": {
+      "descriptor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wire_hex": "",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "action_builder",
+          "ecx": "0x20050000",
+          "args": [
+            537485316,
+            537329664,
+            536936448,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 1,
+        "0x120c54dc": 2,
+        "0x40c304": 1,
+        "0x40c2c8": 1,
+        "0x120c7358": 1,
+        "0x40fee4": 1,
+        "0x120c7324": 1
+      },
+      "action_target_word": 0,
+      "instructions": 125
+    },
+    "restored_green": {
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "wire_hex": "03020500000000000000",
+      "calls": [
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "cursor",
+          "id": 12
+        },
+        {
+          "boundary": "action_builder",
+          "ecx": "0x20050000",
+          "args": [
+            537485316,
+            537329664,
+            536936448,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x120c80a4": 2,
+        "0x120c54dc": 4,
+        "0x40c304": 2,
+        "0x40c2c8": 2,
+        "0x120c7358": 2,
+        "0x40fee4": 2,
+        "0x120c7324": 2,
+        "0x4133e0": 2,
+        "0x412854": 2,
+        "0x41286c": 1,
+        "0x41675b": 1,
+        "0x140294a0": 1,
+        "0x1401618c": 1
+      },
+      "action_target_word": 5,
+      "instructions": 690
+    },
+    "bytes_restored": true
+  }
+}

@@ -1,14 +1,14 @@
 {
   "schema": "zlato2re.product-iteration.v1",
   "iteration": 821,
-  "title": "CScript opcode-3 selector 2 registers a routed actor object",
+  "title": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
   "status": "STATIC_OPCODE3_SELECTOR2_ROUTE_CONTRACT_RECOVERED",
-  "milestone": "Trace the known host CScript opcode-3 call through its actual entry index and staged values into a concrete Server state consumer.",
+  "milestone": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
   "missing_gameplay_contract": "What exact values does opcode 3 pass to Server FUN_140294a0, and what native state transition does selector 2 reach?",
-  "investigation_rationale": "Iteration819 established that 0x004167FB is the host CScript opcode-3 provider call and that param1 is derived from the current script-entry index. Iteration820 finished a combat-event route without closing its Client input bridge. This milestone follows the already-proven opcode path, decodes the concrete readers and locates selector 2 by the native jump-table entry, then traces both its mode branches into object/state writes rather than inferring behavior from opcode or selector names.",
+  "investigation_rationale": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
   "uncertainty_reduced": [
     "At GoldenLand.exe 0x0041675B..0x00416776, opcode 3 reads selector from FUN_00412E6C and two values from FUN_00412E90. Their bodies prove that the selector reader returns one byte and each FUN_00412E90 result is a sign-extended little-endian 16-bit value. For selector 2 the extended-case branch reads param5 via FUN_00412EF8, a little-endian unsigned dword; the handler otherwise receives -1 for this field. The call push sequence maps param1=entry index, param2=selector, param3=first signed16, param4=second signed16, param5=optional dword.",
-    "The host's param1 is calculated from current entry pointer minus CScript entry-array base this+0x2130, divided by stride 0x6688. Server FUN_140294A0 directly uses that value as an index into this+0x1CF4, then reads the indexed record's first dword as a source actor key. No actor-key equality with the CScript entry itself was sampled.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "The Server jump-table entry for selector 2 is at 0x1408F804 and contains 0x14029F4A. This avoids assigning selector semantics from decompiler case ordering. The selector-2 path validates a resolvable source key and an occupied target slot param3 in world+0x2564; it requires target+0x150==0, and if target type bits identify a type2 actor, target LIFE+0x14FC must be positive.",
     "The mode flag *(DAT_1407FAFC+0x8C)==0 branch requests resource DAT_1407FB00+4 and calls FUN_14034228 with the validated source and target actor pointers. On success it writes the original param3 target slot to returned_object+0x164. FUN_14034228 derives route values from the two object positions and calls FUN_14034064; FUN_14034064 inserts the constructed object into world+0x2564[slot] and updates the occupancy bitmap at world+0x2568. This proves a live object-table state change, not a deferred queue or a visible movement result.",
     "With the same mode flag nonzero, the selector-2 branch instead calls FUN_140224D8 on the source object with param4, then calls source vtable+0x08 with the target pointer. The meaning of param4, the callback outcome, and the optional param5's meaning are not established; param5 is not visibly consumed in this selector-2 branch."
@@ -21,13 +21,13 @@
       "callsite": "0x004167FB, indirect provider vtable slot +0x3C",
       "this": "provider global 0x0046D830",
       "argument_map": {
-        "param1": "current CScript entry index computed from entry pointer - (this+0x2130), stride 0x6688",
+        "param1": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
         "param2": "selector byte from FUN_00412E6C",
         "param3": "first signed 16-bit parser value from FUN_00412E90",
         "param4": "second signed 16-bit parser value from FUN_00412E90",
         "param5": "for selector 2, unsigned dword from FUN_00412EF8; otherwise -1 except other extended selectors"
       },
-      "unresolved": "No concrete runtime CScript entry was joined to its corresponding Server actor record."
+      "unresolved": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
     },
     "selector2_source_target_and_modes": {
       "entry_to_server_record": "Server FUN_140294A0 indexes this+0x1CF4[param1]; the record's first dword is validated/resolved as source actor key through FUN_1401618C and the occupied world+0x2564 map.",
@@ -43,12 +43,20 @@
       "GoldenLand.exe": {
         "image_base": "0x00400000",
         "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
-        "positive_controls": ["0x0041675B decodes calls to 0x00412E6C and 0x00412E90", "0x004167FB decodes as call dword ptr [ESI+0x3C]"]
+        "positive_controls": [
+          "0x0041675B decodes calls to 0x00412E6C and 0x00412E90",
+          "0x004167FB decodes as call dword ptr [ESI+0x3C]"
+        ]
       },
       "Server.dll": {
         "image_base": "0x14000000",
         "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
-        "positive_controls": ["0x1408F804 table dword is 0x14029F4A", "0x1402A0E0 calls 0x14034228 and 0x1402A0F0 writes param3 to returned object+0x164", "0x140340E0 writes the created object pointer into world+0x2564[slot]", "0x14034709 calls 0x14034064"]
+        "positive_controls": [
+          "0x1408F804 table dword is 0x14029F4A",
+          "0x1402A0E0 calls 0x14034228 and 0x1402A0F0 writes param3 to returned object+0x164",
+          "0x140340E0 writes the created object pointer into world+0x2564[slot]",
+          "0x14034709 calls 0x14034064"
+        ]
       }
     },
     "evidence_sources": [
@@ -65,11 +73,12 @@
     "runtime": "None; no game process, input, debugger, or instrumentation was started."
   },
   "remaining_limits": [
-    "The specific CScript entry index has not been joined at runtime to a live actor record or concrete parser payload.",
+    "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "The created routed object is registered in the world entity table, but its tick/update consumer and visible movement/interaction result remain unknown; do not call the creation path a queue drain.",
     "Resource DAT_1407FB00+4, mode flag semantics, param4, and the optional param5 have no proven gameplay labels.",
     "No ported behavior, native-visible result, or combat/damage/HP contract was established by this path."
   ],
   "next": "Iteration822: trace the typed update/tick consumer of the selector-2 object returned by FUN_14034228 after FUN_14034064 registers it in world+0x2564. Determine whether the registered object produces native movement or an interaction transition, and connect a concrete executing entry before implementing. Do not call it a queue or port a guessed visible effect.",
-  "cleanup": "No runtime process or instrumentation was created; no cleanup required."
+  "cleanup": "No runtime process or instrumentation was created; no cleanup required.",
+  "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
 }

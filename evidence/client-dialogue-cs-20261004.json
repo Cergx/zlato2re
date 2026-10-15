@@ -14515,16 +14515,16 @@
   },
   "SERVER_PROVIDER_SCRIPT_OPCODE3_ITER819": {
     "iteration": 819,
-    "status": "PROVEN_SCRIPT_OPCODE_ROUTE_NOT_CLIENT_TARGET_BRIDGE",
+    "status": "SUPERSEDED_ITERATION941_NATIVE_CLIENT_HOST_SERVER_BRIDGE",
     "question": "Does host callsite 0x004167fb carry the Client target key into Server FUN_140294a0, or does its first argument come from an unrelated script record?",
     "scope": "Static-only reconciliation of existing hash-validated native disassembly and bounded Ghidra evidence; no game launch, input, debugger, or instrumentation.",
     "findings": {
-      "host_script_parser": {
+      "host_command_parser": {
         "function": "GoldenLand.exe FUN_00415e88",
         "parser_stream_offset": "0x11c",
         "opcode_reader": "FUN_00412e6c",
         "opcode_table": "0x00481d7c",
-        "direct_caller": "0x00418131 in the script-entry scanner",
+        "direct_caller": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
         "caller_argument": "[EDI+0x91ac] current entry; ECX=parser object",
         "entry_array_base_offset": "0x2130",
         "entry_stride": "0x6688"
@@ -14535,8 +14535,8 @@
         "provider_slot": "+0x3c (index 15)",
         "host_provider_global": "0x0046d830",
         "host_callsite": "0x004167fb",
-        "script_opcode": 3,
-        "param_1": "current script-entry index computed from the parser entry pointer and entry-array base/stride",
+        "host_command_opcode": 3,
+        "param_1": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
         "other_arguments": "read from parser stream; subselector/value roles remain bounded as previously recorded"
       },
       "distinct_same_offset_call": {
@@ -14546,18 +14546,18 @@
       },
       "client_target_bridge": {
         "status": "NOT_ESTABLISHED",
-        "limit": "The observed script call does not carry proven Client target descriptor data; a separate host/Server route remains possible and untraced."
+        "limit": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
       }
     },
     "uncertainty_reduced": [
-      "FUN_00415e88 is a serialized-script command parser, not a generic input/message dispatcher: it reads the opcode byte from parser object+0x11c with FUN_00412e6c and dispatches through its opcode table. Existing direct-caller evidence identifies its sole caller as 0x00418131, which passes parser current entry [EDI+0x91ac] while ECX is the parser object.",
-      "The Server provider slot call at 0x004167fb lies in the parser's opcode-3 branch. Its param_1 is derived from current_entry minus the script-entry allocation base this+0x2130 and converted using the known 0x6688 entry stride; it is a script-entry index, not evidence of the Client target key.",
-      "The remaining handler values are read from the parser stream via FUN_00412e6c, FUN_00412e90, and conditional FUN_00412ef8. This callsite therefore establishes a script-command source for this provider invocation, not a Client-generated target request.",
+      "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
+      "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
+      "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
       "The other host call using generic vtable slot offset+0x3c is at 0x004107eb, but its receiver is loaded from distinct global 0x0046d858, not Server provider global 0x0046d830. It is not an alternate call to the identified Server provider object.",
-      "Client FUN_120c80a4's kind-2 descriptor still has no proven flow to FUN_140294a0. The script-route result narrows only this host call path; it does not prove that no separate combat transport exists."
+      "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
     ],
     "remaining_limits": [
-      "No Client target descriptor key is connected to the Server provider call; the target-command transport and consumer remain unresolved.",
+      "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
       "No case-2 callback effect, live actor mutation, LIFE delta, damage/RNG rule, or combat transition was recovered by this route.",
       "The Server current-instance state-change consumer downstream of the calculated source-target event remains a separate grounded route."
     ],
@@ -14579,7 +14579,8 @@
         "evidence/product-iteration-818.json"
       ],
       "runtime": "None; no owned native runtime or instrumentation was started."
-    }
+    },
+    "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
   },
   "RUNTIME_ITERATION820_COMBAT_EVENT_CONSUMER": {
     "iteration": 820,
@@ -14589,10 +14590,10 @@
   },
   "CSCRIPT_OPCODE3_SELECTOR2_SERVER_OBJECT_ROUTE": {
     "status": "PROVEN_STATIC",
-    "claim": "Host CScript opcode 3 stages a current-entry index, an 8-bit selector, two signed 16-bit values, and (for selector 2) one optional unsigned dword into Server FUN_140294a0. Selector 2 validates source/target actors and, depending on the Server mode flag, either creates/registers a routed object or dispatches an immediate actor callback.",
+    "claim": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "entry_index": "At host 0x004167C8..0x004167E9, entry pointer [this+0x2130] is subtracted from current pointer [ESP+0x1328] and divided by stride 0x6688; that index is pushed as handler param1. Server 0x140294CA..0x140294D6 directly indexes this+0x1CF4 by param1.",
     "argument_map": {
-      "param1": "computed CScript current-entry array index",
+      "param1": "CORRECTED941: host current-entry array index (not CScript); Server1CF4[index] record supplies selected source actor key.",
       "param2": "byte returned by FUN_00412E6C; selector",
       "param3": "first signed-16 result from FUN_00412E90",
       "param4": "second signed-16 result from FUN_00412E90",
@@ -14629,7 +14630,8 @@
       "runtime": "None; no native game, input, debugger, or instrumentation started."
     },
     "next": "Iteration822: trace the typed update/tick consumer of the selector-2 object returned by FUN_14034228 after FUN_14034064 registers it in world+0x2564. Determine whether the registered object produces native movement or an interaction transition, and connect a concrete executing entry before implementing. Do not call it a queue or port a guessed visible effect.",
-    "cleanup": "No runtime process or instrumentation was created; no cleanup required."
+    "cleanup": "No runtime process or instrumentation was created; no cleanup required.",
+    "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
   },
   "iteration824_item_metadata_two_map_contract": {
     "source": "evidence/product-iteration-824.json",
@@ -16189,7 +16191,7 @@
   "ITERATION905_CLIENT_TARGET_PACKET_HANDOFF": {
     "QUESTION": "Does a supported Client owner+0x418 target descriptor arrive at Server FUN_140294a0 with selector 2 and queue dialogue action 0x11?",
     "CLIENT_GETTER": "Client vtable 0x121332a0 slot +0x38 (entry at 0x121332d8) points to 0x120c7324. Its bytes decode as add ecx,0x424; mov eax,ecx; ret, returning the address of context+0x424. The existing FUN_120c7358 evidence proves this is the four-dword tuple storage context+0x424..+0x430.",
-    "HOST_SERIALIZER": "FUN_0040fee4 obtains the tuple through DAT_0046d858 vtable+0x38, emits host command byte 3, the first tuple dword as a byte, tuple dwords +4 and +8, and optional tuple dword +0xC for kinds {8,9,10,11,12,14,1,2,15}; kind 2 is included. If host object+0x2134==4 it also appends host command byte 5 and object field+0x63e0. Raw fields only; no mode semantics assigned.",
+    "HOST_SERIALIZER": "CORRECTED Iteration941: descriptor storage is four dwords, but host40FEE4 emits u8 command3, u8 kind, low16(tuple+4), low16(tuple+8), optional u32(tuple+C). Real412854 writes16 bits and412E90 sign-extends them; kind2 body is10 bytes. Actual endpoints join Server selector2. Live transport remains open.",
     "HOST_PACKET_PATH": "Host call site 0x0040fc23 builds a stack-buffer argument, calls FUN_0040fee4, then jumps to 0x0040fbf4, which passes the buffer to FUN_004135a8. That routine builds/chunks the outbound buffer and calls FUN_004147c4. FUN_004147c4 invokes sendto on socket table DAT_0047d908[param_1] when its state is 1 or 2 and the socket is nonzero; state 0 calls FUN_00414bb0 instead. This is a static outbound-network route, not proof of runtime send in a selected actor scenario.",
     "SERVER_JOIN": "The host receive-side decode and any mapping from wire command 3 / descriptor kind 2 to Server FUN_140294a0 selector 2 were not established. No Server provider call or action-0x11 queue execution was observed on this path. Server action-0x11 gates remain independent static evidence only.",
     "METHOD": "Read-only disposable headless queries on host_action_full plus direct read-only Ghidra MCP memory/disassemble dry-run for the Client table slot. The cli_p disposable runner refused because its source project was locked; no project/process was touched.",
@@ -16202,13 +16204,14 @@
       "runs/iteration905-host-output-endpoint/run-manifest.json",
       "runs/iteration905-host-transport-submit/run-manifest.json"
     ],
-    "CLASSIFICATION": "PROVEN_STATIC for getter->tuple, host command serialization, guarded outbound sendto path; UNKNOWN for receive-side Server dispatch, selector-2 interaction, action-0x11 runtime execution."
+    "CLASSIFICATION": "PROVEN_STATIC for getter->tuple, host command serialization, guarded outbound sendto path; UNKNOWN for receive-side Server dispatch, selector-2 interaction, action-0x11 runtime execution.",
+    "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
   },
   "ITERATION906_HOST_TYPE3_RECEIVER": {
     "MISSING_GAMEPLAY_CONTRACT": "Does the outbound Client target tuple (host command byte 3, raw descriptor kind 2, tuple dwords) reach the local Server provider FUN_140294A0 with selector 2?",
     "RECEIVE_SIDE_RESULT": "Client ParseServerMessage inbound type 3 maps to leaf 0x0041102C; existing reader-closure evidence shows no stream fields are consumed. The leaf loads object [0x00469BC8], uses its +0x8C field as a gate, and makes an indirect call at [object+0xE8] with ECX=[0x0046D858], once or twice depending on that gate. The exact callback target remains unresolved.",
-    "SEPARATE_PROVIDER_ROUTE": "Host call 0x004167FB uses Server provider object [0x0046D830] vtable +0x3C inside CScript opcode 3; param1 is a current script-entry index computed from the entry array, not the Client target tuple. The observed generic +0x3C call at 0x004107EB uses [0x0046D858], a different receiver.",
-    "OUTBOUND_TUPLE_PRESERVED": "Iteration905 serializer contract remains raw: nonzero tuple dword0 gates output; command byte 3, low byte of tuple dword0, tuple dwords +4/+8, and tuple dword +0xC for kinds {8,9,10,11,12,14,1,2,15} including 2. No tuple dword is assigned target-key/selector semantics.",
+    "SEPARATE_PROVIDER_ROUTE": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
+    "OUTBOUND_TUPLE_PRESERVED": "CORRECTED Iteration941: descriptor storage is four dwords, but host40FEE4 emits u8 command3, u8 kind, low16(tuple+4), low16(tuple+8), optional u32(tuple+C). Real412854 writes16 bits and412E90 sign-extends them; kind2 body is10 bytes. Actual endpoints join Server selector2. Live transport remains open.",
     "UNCERTAINTY_REDUCED": "The inbound message type-3 leaf is a payload-free Client-side notification and is not an explicit Server provider call; its identical numeric byte does not bridge the outbound Client command. The outbound command's remote receiver is not the in-process Server.dll provider.",
     "NOT_PROVEN": [
       "The indirect callback target or any nested call graph from inbound type 3.",
@@ -16221,7 +16224,8 @@
       "runs/iteration906-host-type3-receive/run-manifest.json",
       "runs/iteration906-host-type3-receive/query-script.log"
     ],
-    "NEXT": "Iteration907 pivots to current-instance actor state initialization/accessors and the known LIFE/state-change consumer, reusing the captured key3 identity and Iteration895 event evidence; no coordinate-field scan without connected dataflow."
+    "NEXT": "Iteration907 pivots to current-instance actor state initialization/accessors and the known LIFE/state-change consumer, reusing the captured key3 identity and Iteration895 event evidence; no coordinate-field scan without connected dataflow.",
+    "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
   },
   "ITERATION907_CURRENT_INSTANCE_LIFE_RESTORE": {
     "MISSING_GAMEPLAY_CONTRACT": "For saved RL_5 type-2 actors, does current LIFE come from the per-level BT_ENTS record or the fresh-object seed, and how is the restored key handed to state consumers?",
@@ -16236,7 +16240,7 @@
     "iteration": 910,
     "status": "LOCAL_CLIENT_TO_SERVER_COMBAT_HANDOFF_UNRESOLVED_PIVOTED",
     "product_evidence": "evidence/product-iteration-910.json",
-    "finding": "Iteration905 joined the Client tuple to host outbound command-byte-3 serialization and a guarded sendto path. Iteration906 established that inbound Client message type 3 is a different server-to-client dispatch with no stream-field reads at its leaf; the local Server provider call at host 0x004167FB is a compiled-CScript opcode-3 path whose first argument is an entry index. These paths do not prove the Client tuple reaches Server FUN_140294A0 selector 2.",
+    "finding": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven.",
     "existing_server_route": "FUN_1401bbcc is reached through the type2 animation callback at the resource cue-frame gate; FUN_1401ccac conditionally subtracts event dword3 from current LIFE when event flags include 0x400. The user-action/key/event join remains UNKNOWN.",
     "uncertainty_reduced": "Three numerically similar byte/opcode values (outbound host command 3, inbound Client message type 3, and CScript opcode 3) are distinguished by direction and payload/argument sources. The local target-request-to-Server-event route is not established; remote server handling and an indirect inbound callback remain unresolved.",
     "new_executable_gameplay_behavior": false,
@@ -16246,7 +16250,8 @@
       "recorded_at_iteration": 910,
       "state_max_lesson": 133,
       "state_lesson_count": 132
-    }
+    },
+    "iteration941_correction": "WITHDRAWN/SUPERSEDED Iteration941: script-only/no-Client-bridge classification. Actual native Client80A4/7358 -> host40FEE4 writers ->415E88 command3/4167FB -> Server294A0 selector2 is executable. Host entry index selects source via Server1CF4; target is a separate signed16 wire value. See product-iteration-941.json; live transport and P618 dialogue are not proven."
   },
   "ITERATION911_QUEST_ROUTE_FEASIBILITY": {
     "iteration": 911,
@@ -17554,6 +17559,602 @@
       "runs/iteration940-characteristic-get/query-console.log": "d4b98d8f7aadbb4f4ae846834dcd8d49e2128c27cc1b93dd3393fd13ac7bbe61",
       "runs/iteration940-exp-add/run-manifest.json": "a97d13a45dd71977b111425bc5b6dd9bd13951f6d5670f09c163094053d273a9",
       "runs/iteration940-exp-add/query-console.log": "93f68503d32a0e40786f763df0682cc32e9ced538450b1be88548ee47dfb629b"
+    }
+  },
+  "ITERATION941_NATIVE_INPUT_TARGET_ADMISSION": {
+    "iteration": 941,
+    "status": "RECOVERED_CALLABLE_CLIENT_HOST_SERVER_TARGET_ADMISSION; LIVE_DIALOGUE_OPEN",
+    "new_executable_gameplay_behavior": false,
+    "production_files_changed": [],
+    "missing_gameplay_contract": "Which actual input/mode/selected-source path admits interaction for the identified P618 actor?",
+    "method": "Reuse814/815 input meanings and940 live identity; test the actual producer/serializer/receiver bytes rather than a third click. Pivot blank host decompiler C output to section-mapped native execution. Counterexample decisively refutes inherited818/819 script-only classification.",
+    "contracts": {
+      "path": "Client120C80A4 ->120C7358 -> host40FEE4 via Client API38/120C7324 -> emitted10-byte kind2 body ->415ED5/table481D7C command3/41675B -> call4167FB Server vptr14092EA0+3C ->140294A0 selector2",
+      "wire": "u8 command3;u8 kind2;signed16 target from low16 descriptor+4;signed16 double latch from low16 descriptor+8;u32 descriptor+C. Host writers/readers all executed, not mocked.",
+      "source": "Host param1=(entry-base)/0x6688. Server1CF4[param1] first word is selected source actor key, separate from wire target. Synthetic control host entry0 selects source22 and target5. This is not captured P618 state.",
+      "input": "Mode0 accepts host input+F4C left-press or+F58 double latch. Mode16 accepts left-press; unsupported mode4 emits nothing. Real host getter bytes execute. No right-button requirement in these examined admitted producer arms; global pre-producer polling gates remain open.",
+      "server_gates": "Selected-source FFFFFFFF rejected. Real1618C allows when manager+14 equals source or real world vtable+14/5D1BC returns605C==0; otherwise rejected. Source/target occupancy and target+150==0/type2 LIFE>0 checked. Real native guards execute.",
+      "branches": "DAT1407FAFC+8C zero calls34228 with source/target then stores target key in returned+164. Nonzero calls224D8(source,double latch) then type2 vtable+8/17AA4(target). Action builder/state helper/actor callback are declared boundaries; their effects were not stubbed into claimed gameplay.",
+      "actor_callback_static": "Read-only17AA4 decompile: type2/zero-world-mode path stores source+2670=target key, target+2674=1, calls1D50C(source,target,8), appends action0x11 via1F854. This is static context only; source movement and native dialogue admission unobserved."
+    },
+    "native_verification": {
+      "status": "PASS",
+      "module_sha256": [
+        "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+        "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+        "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      ],
+      "scope": "Synthetic input/owner/world fixtures, not live P618 or native dialogue admission. Execute actual Client producer, host input getter/writers/readers/dispatcher and Server case2 admission. Boundaries: cursor presentation, action builder, actor-state helper and actor virtual interaction. No socket/framing or dialogue/path execution.",
+      "cases": [
+        {
+          "case": "default_single_left_press_reaches_action_builder",
+          "fixture": {},
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "action_builder",
+              "ecx": "0x20050000",
+              "args": [
+                537485316,
+                537329664,
+                536936448,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 5,
+          "instructions": 565
+        },
+        {
+          "case": "no_edge_emits_nothing",
+          "fixture": {
+            "press": 0
+          },
+          "descriptor": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wire_hex": "",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1
+          },
+          "action_target_word": 0,
+          "instructions": 118
+        },
+        {
+          "case": "double_latch_reaches_same_target_with_param4_one",
+          "fixture": {
+            "press": 0,
+            "double": 1
+          },
+          "descriptor": [
+            2,
+            5,
+            1,
+            0
+          ],
+          "wire_hex": "03020500010000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "action_builder",
+              "ecx": "0x20050000",
+              "args": [
+                537485316,
+                537329664,
+                536936448,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 2,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 5,
+          "instructions": 575
+        },
+        {
+          "case": "missing_selected_actor_rejected",
+          "fixture": {
+            "source": 4294967295
+          },
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1
+          },
+          "action_target_word": 0,
+          "instructions": 418
+        },
+        {
+          "case": "turn_mode_noncurrent_source_rejected",
+          "fixture": {
+            "allowed": false
+          },
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1,
+            "0x1405d1bc": 1
+          },
+          "action_target_word": 0,
+          "instructions": 458
+        },
+        {
+          "case": "dead_target_rejected",
+          "fixture": {
+            "life": 0
+          },
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 0,
+          "instructions": 538
+        },
+        {
+          "case": "target_plus150_nonzero_rejected",
+          "fixture": {
+            "blocked": 1
+          },
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 0,
+          "instructions": 531
+        },
+        {
+          "case": "explicit_mode16_single_left_reaches_action",
+          "fixture": {
+            "mode": 16
+          },
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 28
+            },
+            {
+              "boundary": "action_builder",
+              "ecx": "0x20050000",
+              "args": [
+                537485316,
+                537329664,
+                536936448,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x40c304": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 5,
+          "instructions": 499
+        },
+        {
+          "case": "turn_mode_calls_actor_virtual_interaction",
+          "fixture": {
+            "turn": 1
+          },
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "actor_state_helper",
+              "arg": 0
+            },
+            {
+              "boundary": "actor_virtual_interaction",
+              "actor": "0x20070000",
+              "target": "0x20010000"
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 0,
+          "instructions": 553
+        },
+        {
+          "case": "unsupported_mode_emits_nothing",
+          "fixture": {
+            "mode": 4
+          },
+          "descriptor": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wire_hex": "",
+          "calls": [],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1
+          },
+          "action_target_word": 0,
+          "instructions": 38
+        }
+      ],
+      "ablation": {
+        "mutation": "Emulated Client descriptor writer entry replaced with ret16; no disk/process write",
+        "red": {
+          "descriptor": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wire_hex": "",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "action_builder",
+              "ecx": "0x20050000",
+              "args": [
+                537485316,
+                537329664,
+                536936448,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 1,
+            "0x120c54dc": 2,
+            "0x40c304": 1,
+            "0x40c2c8": 1,
+            "0x120c7358": 1,
+            "0x40fee4": 1,
+            "0x120c7324": 1
+          },
+          "action_target_word": 0,
+          "instructions": 125
+        },
+        "restored_green": {
+          "descriptor": [
+            2,
+            5,
+            0,
+            0
+          ],
+          "wire_hex": "03020500000000000000",
+          "calls": [
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "cursor",
+              "id": 12
+            },
+            {
+              "boundary": "action_builder",
+              "ecx": "0x20050000",
+              "args": [
+                537485316,
+                537329664,
+                536936448,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "native_entries": {
+            "0x120c80a4": 2,
+            "0x120c54dc": 4,
+            "0x40c304": 2,
+            "0x40c2c8": 2,
+            "0x120c7358": 2,
+            "0x40fee4": 2,
+            "0x120c7324": 2,
+            "0x4133e0": 2,
+            "0x412854": 2,
+            "0x41286c": 1,
+            "0x41675b": 1,
+            "0x140294a0": 1,
+            "0x1401618c": 1
+          },
+          "action_target_word": 5,
+          "instructions": 690
+        },
+        "bytes_restored": true
+      }
+    },
+    "queries": {
+      "host-receiver": {
+        "manifest": "runs/iteration941-host-receiver/run-manifest.json",
+        "query_verifier_success": true,
+        "content_unchanged": true,
+        "cleanup_verified": true
+      },
+      "host-dispatch": {
+        "manifest": "runs/iteration941-host-dispatch/run-manifest.json",
+        "query_verifier_success": true,
+        "content_unchanged": true,
+        "cleanup_verified": true
+      },
+      "server-target": {
+        "manifest": "runs/iteration941-server-target/run-manifest.json",
+        "query_verifier_success": true,
+        "content_unchanged": true,
+        "cleanup_verified": true
+      },
+      "actor-interaction": {
+        "manifest": "runs/iteration941-actor-interaction/run-manifest.json",
+        "query_verifier_success": true,
+        "content_unchanged": true,
+        "cleanup_verified": true
+      }
+    },
+    "corrections": {
+      "replaced_claim_paths": [
+        "product-iterations818-823,905,906,910 and central ledger: in-place script-only/width claim supersession"
+      ],
+      "prior_hypothesis_closed": "The4167FB path is not disjoint from Client kind2; actual writer output is accepted by its decoder. Inbound server-to-client type3/41102C remains distinct. Entry index and target key have different roles, not evidence of separate protocols.",
+      "limits": "Does not prove whole socket/framing path or identify what happened during940 input. No model world values injected into live gameplay."
+    },
+    "cleanup": {
+      "native_game_launched": false,
+      "live_input_sent": false,
+      "debugger_or_breakpoints": false,
+      "remaining_game_dxwnd_processes": [],
+      "ghidra_owned_queries_cleaned": true,
+      "unicorn_only_memory_mutation_restored": true,
+      "protected_game_inputs": "read-only; images SHA256 asserted"
+    },
+    "remaining_limits": [
+      "Actual940 Client mode/input edges/source entry were not captured at click time; reason no dialogue remains UNKNOWN.",
+      "Client86B8 early-return gates, native transport/framing and Server source acceptance must be sampled at their concrete boundaries, not inferred from hover or descriptor snapshots4s later.",
+      "Action builder/update/path-to-dialogue, actual P382/P618 authored entry, intelligence/transfer-provider/XP and port integration remain open. No tests or production gameplay added."
+    ],
+    "next_step": "Iteration942: one closed-loop source/descriptor/host4167FB/Server294A0 observer on a supported fresh cause, using an existing normal dialogue positive control. No third uninstrumented left-click/dwell retry. Locate the first missing transition before any further actor input; then close only that concrete gate.",
+    "derived_from": [
+      "evidence/product-iteration-940.json",
+      "evidence/product-iteration-814.json",
+      "evidence/product-iteration-821.json",
+      "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+      "runs/iteration941-input-contract/verify.py",
+      "runs/iteration941-input-contract/native-input-contract.json",
+      "runs/iteration941-host-receiver/run-manifest.json",
+      "runs/iteration941-host-receiver/query-console.log",
+      "runs/iteration941-host-receiver/query-script.log",
+      "runs/iteration941-host-dispatch/run-manifest.json",
+      "runs/iteration941-host-dispatch/query-console.log",
+      "runs/iteration941-host-dispatch/query-script.log",
+      "runs/iteration941-server-target/run-manifest.json",
+      "runs/iteration941-server-target/query-console.log",
+      "runs/iteration941-server-target/query-script.log",
+      "runs/iteration941-actor-interaction/run-manifest.json",
+      "runs/iteration941-actor-interaction/query-console.log",
+      "runs/iteration941-actor-interaction/query-script.log"
+    ],
+    "artifact_sha256": {
+      "runs/iteration941-input-contract/verify.py": "e9c1cf53175a40b9b6de580393f9fc15bebf992a64c686d82d4ac534ee3d8d36",
+      "runs/iteration941-input-contract/native-input-contract.json": "0383c48930adb436583ed734f8cdbc5186c3924fef3d11a41e2d7937fd179000",
+      "runs/iteration941-host-receiver/run-manifest.json": "bbab61263c744c4411f12d204e0259adf00676364aee175ba80788da077f5ca8",
+      "runs/iteration941-host-receiver/query-console.log": "5bdaaef0a19d3da520de842c8eff779fe24ce18d8592b45530d297292f5dfebe",
+      "runs/iteration941-host-receiver/query-script.log": "98e8debd194fbab09ca25a9450463be952c59a13d20d8c2c7737ad98af489b21",
+      "runs/iteration941-host-dispatch/run-manifest.json": "a50a7298e0a8f9070a46d81ab354a1f2335262e1bdd6103b39f50a6b411262b5",
+      "runs/iteration941-host-dispatch/query-console.log": "c7fc52a0190de2f246cdf775268b83814f3f2e110a0e4dccbfddbd173ebaec59",
+      "runs/iteration941-host-dispatch/query-script.log": "45f57cc73680e7b38ac4e795d865d4312089191df0688c8f91d599a01a6b871f",
+      "runs/iteration941-server-target/run-manifest.json": "6167e28bdb0669b77f04892c8907e50812bfda7155e4647eb4f06f8c95fe3bb0",
+      "runs/iteration941-server-target/query-console.log": "4ef191e6c96c1b5dda75317382ae493465f90cfee659645b52c2e71ee0a51954",
+      "runs/iteration941-server-target/query-script.log": "f6429e1445d82109f6ac7e50dbecfad9b23755ee327018bb6d681d42b6a01370",
+      "runs/iteration941-actor-interaction/run-manifest.json": "de6860d6267104f556f3c99d4ec6cdeffc0de0140e60d373f43463d7ccb18490",
+      "runs/iteration941-actor-interaction/query-console.log": "0af8af84843a921d3bd7da113202271447795b88f93dce267b7486033e77bae2",
+      "runs/iteration941-actor-interaction/query-script.log": "a7a46fc680e8097a57ddeec8bb11a176c1091231b06a56046fefa0d61cdd42e8"
     }
   }
 }
