@@ -1,0 +1,79 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 933,
+  "title": "Admitted initial dialogue reset verified; zero/zero dialogue state alone cannot select initial Kotar output",
+  "status": "RESEARCH_ONLY_INITIAL_RESET_AND_FINITE_TAG11_CONTRACT_VERIFIED; INITIAL_PAGE_INTEGRATION_BLOCKED_ON_WORLD_INPUTS",
+  "new_executable_gameplay_behavior": "NONE. Production code, initial captured-page control and UI are intentionally unchanged. No fresh world-variable defaults, recorded branch paths or initial output were substituted as calculated behavior.",
+  "missing_gameplay_contract": "The admitted initial LastPhrase/LastAnswer and generation seed, and the resource entry inputs required to replace the captured initial Kotar page with calculated output.",
+  "method": "Reuse retained931 OpenDialog441D8 decompilation and932 normal output machinery, then execute the entire native admitted successful-load initialization with declared service/VM boundaries and discriminating ablations. Reuse903 expression dispatcher evidence; execute native Tag7/Tag11/Tag2 with finite numeric leaves and inspect section-mapped jump-table arms. Probe the exact packaged initial graph with explicit hypothetical world inputs only. One new hardened disposable read-only loader query resolves wrapper/root forwarding limits rather than repeating an inventory.",
+  "uncertainty_reduced": {
+    "initial_reset": "Actual OpenDialog140441D8 accepted-load path stores active2CC=1, zeroes2C0 and5528, clears0xAF words fromcontext+4 through+2BC, then calls43A74(this,0). The real numeric bridge calls observe LastAnswer=0.0 followed by LastPhrase=0.0; existing preparation increments generation0->1. Four stale counter inputs all produce generation1 under controlled initial output.",
+    "discriminating_controls": "Suppressing native2C0 reset preserves stale counter and changes first generation. Suppressing the clear loop makes actual LastPhrase write retain12345. Changing pushed initial answer0 to1 changes actual LastAnswer to1. Three UC patches restored/read back. Already-active and ineligible positive-field controls reject before VM/numeric writes.",
+    "new_finite_operator": "Tag11 jump-table arm1403A448 evaluates left then right, reloads left, fcompp/fnstsw/sahf and uses jb at1403A472 to emit0/1. For admitted finite ordered numeric operands it is strict less-than. Native cases cover0/6/7/8 against7, negative and fractional inputs; equality boundary is false. No NaN/unordered semantics are claimed. Tag7 equality and Tag2 short-circuit AND were already established; reused and independently exercised here, not new discoveries.",
+    "initial_resource_blocker": "With LastPhrase=0, root node1 enters921/922. Node922 is Tag2: left923 is Tag11(L23_IvlisHome_HelpIvlis,7), right926 is Tag7(Kotar_povtor,3). Later initial conditions also depend on those numeric world inputs. Merely resetting LastPhrase/LastAnswer does not determine the initial D_Say.",
+    "counterexample_to_zero_zero_sufficiency": "Exact resource probe with explicitly hypothetical inputs(L23=0,Kotar=0) reaches D_Say40A2; same dialogue reset with(0,1) reaches3203, and(7,0) reaches3520. These are calculated resource routes under controls, NOT observed fresh defaults. Thus hardcoding the native initial40A2 output or adding zero defaults would conceal the actual missing world bootstrap.",
+    "loader_boundary": "New query38958 confirms required non-null buffer/nonzero length/provider, owned controller allocation, and binary-vs-text loader branching by buffer length/firstword. Wrapper38904 forwards script+4 to dispatcher3D944 using script+8 context. Complete binary resource-root binding and fresh global population are not closed by those facts; no further adjacent-loader tracing was performed."
+  },
+  "verification": {
+    "native_initial_command": "python runs/iteration933-initial-dialogue/native_initial.py",
+    "initial_positive_cases": 4,
+    "rejection_controls": 2,
+    "restored_native_ablations": 3,
+    "initial_numeric_writes": [
+      {
+        "name": "LastAnswer",
+        "value": 0.0
+      },
+      {
+        "name": "LastPhrase",
+        "value": 0.0
+      }
+    ],
+    "controlled_initial_prefix": [
+      1,
+      16546,
+      1
+    ],
+    "native_initial_limits": "Entire441D8/43A74/43220/handlers/list executed. Resource lookup/formatting, actor action, successful script parse, numeric provider, heap and VM are explicit ABI boundaries. Staged VM invokes actual D_Say40A2 and D_Answer3551, NOT a proof that the full native VM selected them. The unnamed actor+150==0/+14FC>0 admission fields are not interpreted as current HP.",
+    "predicate_command": "python runs/iteration933-initial-dialogue/predicate_oracle.py",
+    "actual_native_predicate_cases": 17,
+    "resource_command": "python runs/iteration933-initial-dialogue/initial_resource_route.py",
+    "native_predicate_comparisons": 17,
+    "explicit_resource_controls": 10,
+    "resource_limits": "Research probe stops at first D_Say and fails on unmodeled effects/operators. Inputs at16 require Tag10, which remains unrecovered here; it was not silently guessed. Current production evaluator still rejects initial node922 Tag2, and only LastPhrase/LastAnswer are established initial inputs. No captured world values were available in the inspected879/881/885/922/923/924 artifacts; this is a scoped lookup result, not a global corpus absence claim.",
+    "headless": "runs/iteration933-script-entry/run-manifest.json retains exact argv/cwd, exit0, stable logs, positive control/verifier true,16803 output bytes, disposable content hashes unchanged, and owned unique-copy process/lock cleanup. Post-query source hashes also match the baseline in that manifest.",
+    "surface_and_tests": "Investigation only: no production/UI surface changed, no GUI/native game launched, no new permanent tests or documentation. Verification ran the actual native initialization and predicate bytes and real resource probe; passing the old full suite was not used as gameplay progress."
+  },
+  "remaining_blocker": "Fresh-session values/types/provenance of L23_IvlisHome_HelpIvlis and Kotar_povtor at the initial admitted Kotar page, plus complete initial entry binding. Native reset and generation are no longer the blocker. No unsupported initial page was integrated.",
+  "cleanup": "No GoldenLand/DXWnd/live debugger/instrumentation or foreground input launched. Three UC byte patches restored/read back; emulation uses copied immutable Server bytes only. Hardened headless copy process/locks cleaned and both copy/source per-file content integrity checked. Original project and MCP backend preserved. Original861 launch/matcher causes remain unresolved historical findings, with no speculative rollback. Unrelated changes preserved.",
+  "research_streak": "One research-only milestone after implementation931/932; this milestone materially narrows the named blocker and refutes the sufficiency of zero/zero dialogue reset. No claim of restored gameplay.",
+  "artifacts": [
+    "runs/iteration933-initial-dialogue/native_initial.py",
+    "runs/iteration933-initial-dialogue/native-initial.json",
+    "runs/iteration933-initial-dialogue/predicate_oracle.py",
+    "runs/iteration933-initial-dialogue/predicates.json",
+    "runs/iteration933-initial-dialogue/predicate-arms-bounded.json",
+    "runs/iteration933-initial-dialogue/initial_resource_route.py",
+    "runs/iteration933-initial-dialogue/resource-entry.json",
+    "runs/iteration933-initial-dialogue/open-instructions.json",
+    "runs/iteration933-initial-dialogue/state-name-xrefs.json",
+    "runs/iteration933-initial-dialogue/cleanup.json",
+    "runs/iteration933-script-entry/run-manifest.json",
+    "runs/iteration933-script-entry/query-console.log"
+  ],
+  "next": "Iteration934: obtain a same-session no-reply native initial-page sample of the two named numeric world variables/types and provenance using existing typed-registry/BT_VARS readers and proven disposable startup. Use screenshot content as the gate. Combine supported finite predicates/initial entry with existing normal/close calculation and actual UI integration only when those inputs are grounded; do not restart counter/actor/adjacent-loader tracing.",
+  "artifact_sha256": {
+    "runs/iteration933-initial-dialogue/native_initial.py": "c7eeadb097ee12643a6e83ca95b16580d7a5a7bd74034ed04f1c4346b27ff077",
+    "runs/iteration933-initial-dialogue/native-initial.json": "7f1ef989f3bb89b4f5c73bdc7616553012cd88e8a3ed1cd40b262af6d1668ea3",
+    "runs/iteration933-initial-dialogue/predicate_oracle.py": "ea9b73e8bcad16dcc91adbb8d2cb0ef578152bd1f70b9ba18557dcc6b1b51f01",
+    "runs/iteration933-initial-dialogue/predicates.json": "3962b913090a7b4b1feaddac6acf341fc2d02b0d52e54c4962a1702ee43f5e11",
+    "runs/iteration933-initial-dialogue/predicate-arms-bounded.json": "17179425d83af5a7e9dbc16f481e378c1530a99a1f3e4accc9ce6052f6683142",
+    "runs/iteration933-initial-dialogue/initial_resource_route.py": "1f7af2722dac9d770880f1b3cc75608c6424f2b36e3b77e805e84e0edb719217",
+    "runs/iteration933-initial-dialogue/resource-entry.json": "93984934ea13d119ccbbca27cf6aca5439550f4db36688b0479afd8e1ded2381",
+    "runs/iteration933-initial-dialogue/open-instructions.json": "53d42ff4bbe15484b25ac3e79fe71eed8bfbba5b509dad3c24939cb487bac426",
+    "runs/iteration933-initial-dialogue/state-name-xrefs.json": "09cbc0ffd921f289f007fe22222ec21b83402b2db3249836fd09ad92ce5a719d",
+    "runs/iteration933-initial-dialogue/cleanup.json": "b8db543eb59256ee9b85ad1dbd1352c54ae33ae9585232e06fefcf33293ab900",
+    "runs/iteration933-script-entry/run-manifest.json": "738fe5bb62db9332d3ebbf2ddc15e76d2c4b6f45a2316937d1e05ee85afafe4a",
+    "runs/iteration933-script-entry/query-console.log": "f5dac6064a03bf85ca744b1d5f20ffde01c4f66c5f40cf54c48ee20b86784772"
+  }
+}
