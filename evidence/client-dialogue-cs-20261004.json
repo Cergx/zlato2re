@@ -16337,5 +16337,251 @@
       "No entry consumption or actor state handoff",
       "No code, test, Ghidra DB, protected input, or persistent runtime modification"
     ]
+  },
+  "NATIVE_ITERATION938_PRIMARY_RECEIVER_OWNER_MUTATION_AND_CURRENT_ITEM_REJECTION": {
+    "iteration": 938,
+    "status": "RESEARCH_ONLY_RECEIVER_APPLICATION_RECOVERED; CURRENT_CALCULATED_ITEMS_REJECT_MODES7_AND8",
+    "missing_gameplay_contract": "Exact primary command receiving route and owner/wear application, plus whether current calculated-session items can support an honest equipment cutover.",
+    "why_this_method": "Continue retained937 producer bytes through the host opcode8 receiver and actual Server registry/owner mutators. Compare resource-calculated session items at the same receiver instead of retrying failed hover coordinates.",
+    "new_executable_gameplay_behavior": false,
+    "production_files_changed": [],
+    "derived_from": [
+      "evidence/product-iteration-937.json",
+      "evidence/product-iteration-922.json",
+      "evidence/product-iteration-923.json",
+      "runs/iteration938-item-contract/verify_native_application.py",
+      "runs/iteration938-item-contract/native-application.json",
+      "runs/iteration938-item-contract/mapped-routing.json",
+      "runs/iteration938-item-contract/verify_current_owner_admission.py",
+      "runs/iteration938-item-contract/current-owner-admission.json",
+      "runs/iteration938-server-api/run-manifest.json",
+      "runs/iteration938-server-api/query-console.log",
+      "runs/iteration938-item-apply/run-manifest.json",
+      "runs/iteration938-item-apply/query-console.log",
+      "runs/iteration938-mode6/run-manifest.json",
+      "runs/iteration938-mode6/query-console.log",
+      "runs/iteration938-mode78/run-manifest.json",
+      "runs/iteration938-mode78/query-console.log",
+      "runs/iteration938-owner-remove/run-manifest.json",
+      "runs/iteration938-owner-remove/query-console.log",
+      "runs/iteration938-owner-insert/run-manifest.json",
+      "runs/iteration938-owner-insert/query-console.log",
+      "runs/iteration938-equip-central/run-manifest.json",
+      "runs/iteration938-equip-central/query-console.log"
+    ],
+    "proven_static": [
+      "Host primary consumer40EE11 uses Client API+D0. Host opcode8 jump target41656A calls Server API vtable+E8; GetServerAPI1405CBF0 binds vptr14092EA0 whose+E8 entry is1402D7E8. Receiver decodes17-byte records and calls1404A04C after source/destination/current-owner admission.",
+      "Dispatcher mode6 reaches14044B20; modes7/8 reach14044F80. The latter kind switch rejects18 and25 before140455C0. This is a receiving-path rejection, distinct from936 Client UI gates.",
+      "Receiver1402DA66/1402DA71 writes queue words5/FFFFFFFF after processing records, independently of the item application return value. These writes must not be labeled equipment success."
+    ],
+    "native_byte_execution": {
+      "status": "PASS",
+      "scope": "Real mapped host/Server bytes in Unicorn with synthetic connection/player/registry/owner memory, not a live native-game gesture. Items for admission checks calculated from actual packaged resource loaders; never injected into the port.",
+      "module_sha256": {
+        "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+        "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      },
+      "declared_boundaries": {
+        "host_slice": "Start415ED5 with a declared connection/stream/stack. Stop at415EA9 after the completed Server callback. This is not a socket/gameplay input test.",
+        "0x412E6C": "Read next unsigned stream byte; declared byte-reader boundary.",
+        "0x412EC4": "Read next little-endian unsigned16 stream value; declared reader boundary.",
+        "0x1400CB64": "Return declared actor1 characteristic0x17 scalar. This is not a recovered skill/stat formula.",
+        "0x14025F84": "Record exact notification arguments; UI delivery not emulated."
+      },
+      "not_stubbed": [
+        "Host opcode jump table and payload copy",
+        "Server world+E8 receiver1402D7E8",
+        "Item dispatcher1404A04C",
+        "Mode6 application14044B20",
+        "Owner lookup1404BF8C/14004F14",
+        "Current-item owner check1404DBEC",
+        "Source removal1404D2E0",
+        "Destination insertion1404D04C and owner+AC writes",
+        "Native Server stack probe1406AA40"
+      ],
+      "mode6_cases": [
+        "primary_bow_moves_matching_ammo_before_weapon",
+        "ammo_prefers_actor_backpack_not_requested_weapon_destination",
+        "secondary_weapon_slot_selects_secondary_ammo_mask",
+        "no_weapon_slot_bits_does_not_move_ammo",
+        "bit40_weapon_denied_below_characteristic10",
+        "bit40_weapon_admitted_at_characteristic10",
+        "later_protected_ammo_rejection_does_not_rollback_earlier_ammo_move",
+        "wrong_source_owner_rejected_before_application"
+      ],
+      "new_current_owner_cases": [
+        {
+          "kind": 18,
+          "reference": 812,
+          "mode": 7,
+          "reaches_mode78": true,
+          "reaches_wear_mutator": false,
+          "owners_items_unchanged": true,
+          "receiver_queue_after": [
+            5,
+            4294967295
+          ]
+        },
+        {
+          "kind": 18,
+          "reference": 812,
+          "mode": 8,
+          "reaches_mode78": true,
+          "reaches_wear_mutator": false,
+          "owners_items_unchanged": true,
+          "receiver_queue_after": [
+            5,
+            4294967295
+          ]
+        },
+        {
+          "kind": 25,
+          "reference": 1019,
+          "mode": 7,
+          "reaches_mode78": true,
+          "reaches_wear_mutator": false,
+          "owners_items_unchanged": true,
+          "receiver_queue_after": [
+            5,
+            4294967295
+          ]
+        },
+        {
+          "kind": 25,
+          "reference": 1019,
+          "mode": 8,
+          "reaches_mode78": true,
+          "reaches_wear_mutator": false,
+          "owners_items_unchanged": true,
+          "receiver_queue_after": [
+            5,
+            4294967295
+          ]
+        }
+      ],
+      "mode6_effects": [
+        "Nonstackable weapon moves source68 to requested destination67; matching primary ammo moves first; flags clear withFF000FFF; item+AC and owner slots/dirty fields change through native mutators.",
+        "Ammo uses actor+10 owner67 even if requested weapon destination77; secondary weapon flags select secondary ammo mask; absent weapon slot bits leave ammo in source.",
+        "Flag40 denies below characteristic17 value10 and admits at10; a later protected ammo rejection leaves an earlier unprotected ammo move applied, not an atomic transaction.",
+        "Wrong source owner rejects before mode6 application."
+      ],
+      "ablation": {
+        "method": "Replace emulated1404D04C entry withRET4 to suppress insertion only. Positive mutation assertion turns RED; restore/read back original bytes; pristine execution GREEN. No live instrumentation.",
+        "result": true
+      },
+      "diagnostic_corrections": [
+        "Initial central-mutator expectation was wrong: modes7/8 reject kinds18/25 in14044F80 before140455C0.",
+        "Whole-snapshot no-change assertion was too broad: owners/items are unchanged but receiver queue becomes5/FFFFFFFF. No gameplay-success semantics inferred from that queue or host final EAX."
+      ]
+    },
+    "closed_route": "Directly equipping the currently calculated money812 or granted bracelet1019 through received modes7/8 is CLOSED for these kind/template inputs. This is not a global item-use or future eligible-equipment refutation.",
+    "integration_decision": "No fake equipment action or detached transfer API. The calculated session has no eligible equipped weapon/source owner; the real saved bow713 is not an admissible substitute for a native-backed fresh or scripted producer. Mode6 memory application is recovered but not naturally reachable with an eligible calculated item in the playable slice.",
+    "queries": [
+      {
+        "path": "runs/iteration938-server-api/run-manifest.json",
+        "address": "0x1405CBF0",
+        "output_bytes": 13106,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "path": "runs/iteration938-item-apply/run-manifest.json",
+        "address": "0x1404A04C",
+        "output_bytes": 117953,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "path": "runs/iteration938-mode6/run-manifest.json",
+        "address": "0x14044B20",
+        "output_bytes": 40712,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "path": "runs/iteration938-mode78/run-manifest.json",
+        "address": "0x14044F80",
+        "output_bytes": 49315,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "path": "runs/iteration938-owner-remove/run-manifest.json",
+        "address": "0x1404D2E0",
+        "output_bytes": 42028,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "path": "runs/iteration938-owner-insert/run-manifest.json",
+        "address": "0x1404D04C",
+        "output_bytes": 26833,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "path": "runs/iteration938-equip-central/run-manifest.json",
+        "address": "0x140455C0",
+        "output_bytes": 224387,
+        "exit": 0,
+        "verifier": true,
+        "per_file_content_unchanged": true,
+        "cleanup_verified": true
+      }
+    ],
+    "verification_commands": [
+      "python runs/iteration938-item-contract/verify_current_owner_admission.py"
+    ],
+    "cleanup": {
+      "process_inventory_positive_control": "Current Python PID present",
+      "game_dxwnd_processes_after": [],
+      "query_copies_cleanup_verified": true,
+      "live_input_or_debugger_started": false,
+      "emulated_patch_restored": true,
+      "protected_input_writes": false,
+      "protected_roots_rehashed": false
+    },
+    "remaining_limits": [
+      "Native row/gesture binding",
+      "Eligible calculated item/owner producer",
+      "Full mode7/8 wear and actor-stat effects",
+      "General stack split/merge",
+      "Gameplay network timing and permission branches",
+      "Persistence"
+    ],
+    "next_step": "Iteration939: recover and integrate a resource-backed fresh-Hero eligible item/owner producer from14018990 and its authored inventory path; reuse existing mode6 application proof and do not inject the saved bow or deepen packet serialization.",
+    "artifact_sha256": {
+      "runs/iteration938-item-contract/verify_native_application.py": "bbed18061563433535bd23a60f9260518ce96e734a765308c24d5b5cdf24dc51",
+      "runs/iteration938-item-contract/native-application.json": "a13509ca3ab8a881e92b3f15ee0bf6c9abd9d49a7c0bde83a3ea2d1571673c0b",
+      "runs/iteration938-item-contract/mapped-routing.json": "c581bedec7a6a0726f6c6fa33b8467ae626d5eb0dbe510d4aed528dd65c37c65",
+      "runs/iteration938-item-contract/verify_current_owner_admission.py": "07b0cb17f3202126c4c6ebdfc764d3310a9d949a6d01fbe24726123e8ed0085b",
+      "runs/iteration938-item-contract/current-owner-admission.json": "d44eb663e117c329d34176adbd8f17106d8033da2a59b7a316e70e060fe443fd",
+      "runs/iteration938-server-api/run-manifest.json": "4c3f6ece07e9a59f01a14df86ce9274d5982dc35851db15ccbb525375e3a2284",
+      "runs/iteration938-server-api/query-console.log": "808b446ca88576e603c1742bb8015deae58eb3ef0a47692eb72e289171dd40c8",
+      "runs/iteration938-item-apply/run-manifest.json": "36991f9d0718ceb6a01d9fd32b2c1c4831ffa6d4eaf599568abef491433e7509",
+      "runs/iteration938-item-apply/query-console.log": "3fc7e791661fb39b629fd75a03321e9e0b757b79576276bce59e9f15439f8197",
+      "runs/iteration938-mode6/run-manifest.json": "5eec512af3f00a832c2058e385bf30dea4ce18a8ac01db4e72bb9ac6d38a145a",
+      "runs/iteration938-mode6/query-console.log": "14e219b8ad351a4e4d58eecf2e3e53423750efa87a7a086499e86f69e6654242",
+      "runs/iteration938-mode78/run-manifest.json": "db14582d73785fa2bb7b8583e2ca52c60e77bbc8c60b740e280f9627758d0901",
+      "runs/iteration938-mode78/query-console.log": "b903de94d06b6c63d591d982b993ad314619e6b7d8508751151577e1eac6270e",
+      "runs/iteration938-owner-remove/run-manifest.json": "cfae5b6c8bc3300cab8e6a7096f5bee9760fe47b5c88a127f8e7f52280679f65",
+      "runs/iteration938-owner-remove/query-console.log": "832d236560f2e1a6bab99c3978c3d5a36468381797842f4ab42e616702a353a6",
+      "runs/iteration938-owner-insert/run-manifest.json": "8d628f7596440a5b7d958638711d512a972dcb5d0cbc14467283be29dad3f517",
+      "runs/iteration938-owner-insert/query-console.log": "5a6060ee4bd4501221e366727d18c1e2044c24c2a8c708b00a598e7dac5a4d06",
+      "runs/iteration938-equip-central/run-manifest.json": "40e89999f1142bf747d02560205d6b0deb4ae01cb7736e5f091d82f4015f44af",
+      "runs/iteration938-equip-central/query-console.log": "2cf201d60dc5b66bcd58a92075088ad30cf6fb4836bf96c2bd5efcb706490e34"
+    }
   }
 }

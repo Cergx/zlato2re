@@ -1,0 +1,992 @@
+{
+  "status": "PASS",
+  "module_sha256": {
+    "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+  },
+  "boundaries": {
+    "host_slice": "Start415ED5 with a declared connection/stream/stack. Stop at415EA9 after the completed Server callback. This is not a socket/gameplay input test.",
+    "0x412E6C": "Read next unsigned stream byte; declared byte-reader boundary.",
+    "0x412EC4": "Read next little-endian unsigned16 stream value; declared reader boundary.",
+    "0x1400CB64": "Return declared actor1 characteristic0x17 scalar. This is not a recovered skill/stat formula.",
+    "0x14025F84": "Record exact notification arguments; UI delivery not emulated."
+  },
+  "not_stubbed": [
+    "Host opcode jump table and payload copy",
+    "Server world+E8 receiver1402D7E8",
+    "Item dispatcher1404A04C",
+    "Mode6 application14044B20",
+    "Owner lookup1404BF8C/14004F14",
+    "Current-item owner check1404DBEC",
+    "Source removal1404D2E0",
+    "Destination insertion1404D04C and owner+AC writes",
+    "Native Server stack probe1406AA40"
+  ],
+  "cases": [
+    {
+      "case": "primary_bow_moves_matching_ammo_before_weapon",
+      "stream_hex": "0811000100000001000000064400000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4245,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3,
+              2,
+              1
+            ],
+            "dirty": 2
+          },
+          "68": {
+            "items_in_slot_order": [],
+            "dirty": 2
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 67,
+            "flags": 149,
+            "amount": 1
+          },
+          "2": {
+            "owner": 67,
+            "flags": 3221225752,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 0
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 7,
+        "0x14004f14": 7,
+        "0x1404dbec": 2,
+        "0x1404d2e0": 2,
+        "0x1404d04c": 2,
+        "0x1406aa40": 3
+      },
+      "instruction_count": 3354
+    },
+    {
+      "case": "ammo_prefers_actor_backpack_not_requested_weapon_destination",
+      "stream_hex": "081100010000000100000006440000004d000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4245,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3,
+              2
+            ],
+            "dirty": 1
+          },
+          "68": {
+            "items_in_slot_order": [],
+            "dirty": 2
+          },
+          "77": {
+            "items_in_slot_order": [
+              1
+            ],
+            "dirty": 1
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 77,
+            "flags": 149,
+            "amount": 1
+          },
+          "2": {
+            "owner": 67,
+            "flags": 3221225752,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 0
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 7,
+        "0x14004f14": 7,
+        "0x1404dbec": 2,
+        "0x1404d2e0": 2,
+        "0x1404d04c": 2,
+        "0x1406aa40": 3
+      },
+      "instruction_count": 3359
+    },
+    {
+      "case": "secondary_weapon_slot_selects_secondary_ammo_mask",
+      "stream_hex": "0811000100000001000000064400000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 8341,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3229614360,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3,
+              2,
+              1
+            ],
+            "dirty": 2
+          },
+          "68": {
+            "items_in_slot_order": [],
+            "dirty": 2
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 67,
+            "flags": 149,
+            "amount": 1
+          },
+          "2": {
+            "owner": 67,
+            "flags": 3221225752,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 0
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 7,
+        "0x14004f14": 7,
+        "0x1404dbec": 2,
+        "0x1404d2e0": 2,
+        "0x1404d04c": 2,
+        "0x1406aa40": 3
+      },
+      "instruction_count": 3353
+    },
+    {
+      "case": "no_weapon_slot_bits_does_not_move_ammo",
+      "stream_hex": "0811000100000001000000064400000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 149,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3,
+              1
+            ],
+            "dirty": 1
+          },
+          "68": {
+            "items_in_slot_order": [
+              2
+            ],
+            "dirty": 1
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 67,
+            "flags": 149,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 0
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 6,
+        "0x14004f14": 6,
+        "0x1404dbec": 2,
+        "0x1404d2e0": 1,
+        "0x1404d04c": 1,
+        "0x1406aa40": 2
+      },
+      "instruction_count": 1955
+    },
+    {
+      "case": "bit40_weapon_denied_below_characteristic10",
+      "stream_hex": "0811000100000001000000064400000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4309,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4309,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 9
+        },
+        {
+          "boundary": "notification",
+          "args": [
+            1,
+            6,
+            177
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 4,
+        "0x14004f14": 4,
+        "0x1404dbec": 2,
+        "0x1406aa40": 1
+      },
+      "instruction_count": 876
+    },
+    {
+      "case": "bit40_weapon_admitted_at_characteristic10",
+      "stream_hex": "0811000100000001000000064400000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4309,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3,
+              2,
+              1
+            ],
+            "dirty": 2
+          },
+          "68": {
+            "items_in_slot_order": [],
+            "dirty": 2
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 67,
+            "flags": 213,
+            "amount": 1
+          },
+          "2": {
+            "owner": 67,
+            "flags": 3221225752,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 10
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 7,
+        "0x14004f14": 7,
+        "0x1404dbec": 2,
+        "0x1404d2e0": 2,
+        "0x1404d04c": 2,
+        "0x1406aa40": 3
+      },
+      "instruction_count": 3355
+    },
+    {
+      "case": "later_protected_ammo_rejection_does_not_rollback_earlier_ammo_move",
+      "stream_hex": "0811000100000001000000064400000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2,
+              4
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4245,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3,
+              2
+            ],
+            "dirty": 1
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              4
+            ],
+            "dirty": 1
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4245,
+            "amount": 1
+          },
+          "2": {
+            "owner": 67,
+            "flags": 3221225752,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [
+        {
+          "boundary": "characteristic17",
+          "args": [
+            1,
+            23
+          ],
+          "value": 9
+        },
+        {
+          "boundary": "notification",
+          "args": [
+            1,
+            6,
+            177
+          ]
+        }
+      ],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1,
+        "0x1404a04c": 1,
+        "0x14044b20": 1,
+        "0x1404bf8c": 6,
+        "0x14004f14": 6,
+        "0x1404dbec": 2,
+        "0x1404d2e0": 1,
+        "0x1404d04c": 1,
+        "0x1406aa40": 2
+      },
+      "instruction_count": 2186
+    },
+    {
+      "case": "wrong_source_owner_rejected_before_application",
+      "stream_hex": "0811000100000001000000064300000043000000",
+      "before": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4245,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "owners": {
+          "67": {
+            "items_in_slot_order": [
+              3
+            ],
+            "dirty": 0
+          },
+          "68": {
+            "items_in_slot_order": [
+              1,
+              2
+            ],
+            "dirty": 0
+          },
+          "77": {
+            "items_in_slot_order": [],
+            "dirty": 0
+          }
+        },
+        "items": {
+          "1": {
+            "owner": 68,
+            "flags": 4245,
+            "amount": 1
+          },
+          "2": {
+            "owner": 68,
+            "flags": 3225420056,
+            "amount": 44
+          },
+          "3": {
+            "owner": 67,
+            "flags": 3221225472,
+            "amount": 3993
+          },
+          "4": {
+            "owner": 68,
+            "flags": 3225420120,
+            "amount": 2
+          }
+        },
+        "player_queue_words": [
+          5,
+          4294967295
+        ]
+      },
+      "declared_boundaries": [],
+      "native_entries": {
+        "0x41656a": 1,
+        "0x1402d7e8": 1
+      },
+      "instruction_count": 272
+    }
+  ],
+  "scope": "Native host command8 routing and Server mode6 mutate actual emulated registry/owner memory. Ordinary nonstackable weapon limit1 subset and coupled ammo path only. No port gameplay, live UI gesture, stat recalculation or general equip/stack split semantics are claimed."
+}
