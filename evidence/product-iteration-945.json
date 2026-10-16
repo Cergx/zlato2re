@@ -433,8 +433,8 @@
   "artifacts": [
     {
       "path": "runs/iteration945-characteristics-constructor/inspect_vtable.py",
-      "bytes": 916,
-      "sha256": "f1a0ad1fe8c837cd2b412dc0a62b6455048b022245aad1038ecd88b4bdfd44c4"
+      "bytes": 1336,
+      "sha256": "3125ae2e0d4ec0eb2ed676691961cefacce61470c9f0c6bca704462c58684946"
     },
     {
       "path": "runs/iteration945-characteristics-constructor/query-console.log",
@@ -460,6 +460,11 @@
       "path": "runs/iteration945-characteristics-constructor/run-manifest.json",
       "bytes": 6423,
       "sha256": "7a0f1a28ab43061357ecaf5f0c3cf7c9c4cf0ec516beb37a6670b3405dc3a68a"
+    },
+    {
+      "path": "runs/iteration945-characteristics-constructor/vtable.json",
+      "bytes": 681,
+      "sha256": "da26ea9d55b9a4408e10a7525a5ac4254891d4a518c1d0b5fa5065c16807ee17"
     },
     {
       "path": "runs/iteration945-characteristics-record/query-console.log",
@@ -585,96 +590,6 @@
       "path": "runs/iteration945-intelligence-value/run-manifest.json",
       "bytes": 6342,
       "sha256": "fbcc2994a5435981ea17fb0ab54071272d8a2f328221e2a6f5c3e0524a1f46de"
-    },
-    {
-      "path": "runs/iteration945-p382/drive.py",
-      "bytes": 5682,
-      "sha256": "749374645ff3d7b2baceb5cb5e328ac8be31a01bea70f0814e8d396b2143c5ec"
-    },
-    {
-      "path": "runs/iteration945-p382/game-artifacts/dxwnd/dxwnd.gui.log",
-      "bytes": 771,
-      "sha256": "2ba587617f948cd685f5c82daa012a444ef93df1b636228d515847096f691358"
-    },
-    {
-      "path": "runs/iteration945-p382/game-artifacts/dxwnd/dxwnd.ini",
-      "bytes": 5136,
-      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459"
-    },
-    {
-      "path": "runs/iteration945-p382/manifest.json",
-      "bytes": 391660,
-      "sha256": "16c34748eb65acdad0db369b9a46ee0023f56235010504e2ddec2a6660d51590"
-    },
-    {
-      "path": "runs/iteration945-p382/navigation.json",
-      "bytes": 6932,
-      "sha256": "f3f92c61b66ecbc3487cff8168c71f88c047c4bd2831d00ea786b9f67c7260d3"
-    },
-    {
-      "path": "runs/iteration945-p382/observation.json",
-      "bytes": 11031,
-      "sha256": "a54669fdb01c8e655c9d41687167fb81b90905e678ff63369708c3fbd0e0b0f9"
-    },
-    {
-      "path": "runs/iteration945-p382/observe.py",
-      "bytes": 2750,
-      "sha256": "6dff86a3bcf107686a656a176d147893ba10820c07872e7966a5a9b75a5b46a6"
-    },
-    {
-      "path": "runs/iteration945-p382/plan.json",
-      "bytes": 800,
-      "sha256": "5b89f5a9a6b4a794334fd1711b8130ee492ffeb10e720db46440a659f364e2f1"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/loaded.png",
-      "bytes": 541640,
-      "sha256": "e99bac0c542234bbef98a751b82bffbf4bdbbb1dfacbfc13b08077b76d801d2b"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/navigation-start.png",
-      "bytes": 541506,
-      "sha256": "ff50d7f508c79c1d6b4f94c4b365723607480ab47048612553944e6d66faa51d"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/pan-0.png",
-      "bytes": 541713,
-      "sha256": "f04a57e3925ef41c51fc4a5d9cd1625fc0966732bb2735e16de4872083b92631"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/pre-step-001-menu.png",
-      "bytes": 937695,
-      "sha256": "60b131bd50821954fb21ee0ad93282de161146bba87a3086cbac0fcb5f5ee2ac"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/pre-step-002-load_menu.png",
-      "bytes": 940839,
-      "sha256": "bf75a900f3c30127845ec8d744dd7125b1817a55a47ab6db8239ce4df1ad996e"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/pre-step-003-slot0_selected.png",
-      "bytes": 940611,
-      "sha256": "ce32599ede450894081671ca897fb6c09c3ef6844d29d9934f1a917e5ecb7a07"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/step-000-menu.png",
-      "bytes": 926306,
-      "sha256": "f40faafd04c70c535115127bc5b784871ede7f954a44c02931eb3c01f2ace7da"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/step-001-load_menu.png",
-      "bytes": 940839,
-      "sha256": "bf75a900f3c30127845ec8d744dd7125b1817a55a47ab6db8239ce4df1ad996e"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/step-002-slot0_selected.png",
-      "bytes": 940611,
-      "sha256": "ce32599ede450894081671ca897fb6c09c3ef6844d29d9934f1a917e5ecb7a07"
-    },
-    {
-      "path": "runs/iteration945-p382/screenshots/step-003-loaded_candidate.png",
-      "bytes": 541639,
-      "sha256": "16d3d9964239d710d347651435d91e6cb9b8811b8431a3f0a3a05cb5f7ad76e2"
     },
     {
       "path": "runs/iteration945-p382-native-motion/drive.py",
@@ -815,6 +730,96 @@
       "path": "runs/iteration945-p382-native-motion/verify_publish.py",
       "bytes": 11483,
       "sha256": "05538986420be261e768acfdce87bac6cbe1fb6359975bd22a6ecbb184f07c01"
+    },
+    {
+      "path": "runs/iteration945-p382/drive.py",
+      "bytes": 5682,
+      "sha256": "749374645ff3d7b2baceb5cb5e328ac8be31a01bea70f0814e8d396b2143c5ec"
+    },
+    {
+      "path": "runs/iteration945-p382/game-artifacts/dxwnd/dxwnd.gui.log",
+      "bytes": 771,
+      "sha256": "2ba587617f948cd685f5c82daa012a444ef93df1b636228d515847096f691358"
+    },
+    {
+      "path": "runs/iteration945-p382/game-artifacts/dxwnd/dxwnd.ini",
+      "bytes": 5136,
+      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459"
+    },
+    {
+      "path": "runs/iteration945-p382/manifest.json",
+      "bytes": 391660,
+      "sha256": "16c34748eb65acdad0db369b9a46ee0023f56235010504e2ddec2a6660d51590"
+    },
+    {
+      "path": "runs/iteration945-p382/navigation.json",
+      "bytes": 6932,
+      "sha256": "f3f92c61b66ecbc3487cff8168c71f88c047c4bd2831d00ea786b9f67c7260d3"
+    },
+    {
+      "path": "runs/iteration945-p382/observation.json",
+      "bytes": 11031,
+      "sha256": "a54669fdb01c8e655c9d41687167fb81b90905e678ff63369708c3fbd0e0b0f9"
+    },
+    {
+      "path": "runs/iteration945-p382/observe.py",
+      "bytes": 2750,
+      "sha256": "6dff86a3bcf107686a656a176d147893ba10820c07872e7966a5a9b75a5b46a6"
+    },
+    {
+      "path": "runs/iteration945-p382/plan.json",
+      "bytes": 800,
+      "sha256": "5b89f5a9a6b4a794334fd1711b8130ee492ffeb10e720db46440a659f364e2f1"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/loaded.png",
+      "bytes": 541640,
+      "sha256": "e99bac0c542234bbef98a751b82bffbf4bdbbb1dfacbfc13b08077b76d801d2b"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/navigation-start.png",
+      "bytes": 541506,
+      "sha256": "ff50d7f508c79c1d6b4f94c4b365723607480ab47048612553944e6d66faa51d"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pan-0.png",
+      "bytes": 541713,
+      "sha256": "f04a57e3925ef41c51fc4a5d9cd1625fc0966732bb2735e16de4872083b92631"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pre-step-001-menu.png",
+      "bytes": 937695,
+      "sha256": "60b131bd50821954fb21ee0ad93282de161146bba87a3086cbac0fcb5f5ee2ac"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pre-step-002-load_menu.png",
+      "bytes": 940839,
+      "sha256": "bf75a900f3c30127845ec8d744dd7125b1817a55a47ab6db8239ce4df1ad996e"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pre-step-003-slot0_selected.png",
+      "bytes": 940611,
+      "sha256": "ce32599ede450894081671ca897fb6c09c3ef6844d29d9934f1a917e5ecb7a07"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-000-menu.png",
+      "bytes": 926306,
+      "sha256": "f40faafd04c70c535115127bc5b784871ede7f954a44c02931eb3c01f2ace7da"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-001-load_menu.png",
+      "bytes": 940839,
+      "sha256": "bf75a900f3c30127845ec8d744dd7125b1817a55a47ab6db8239ce4df1ad996e"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-002-slot0_selected.png",
+      "bytes": 940611,
+      "sha256": "ce32599ede450894081671ca897fb6c09c3ef6844d29d9934f1a917e5ecb7a07"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-003-loaded_candidate.png",
+      "bytes": 541639,
+      "sha256": "16d3d9964239d710d347651435d91e6cb9b8811b8431a3f0a3a05cb5f7ad76e2"
     }
   ]
 }
