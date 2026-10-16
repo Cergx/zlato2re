@@ -1,123 +1,115 @@
-<!-- re-plan {"cycle_id":"RE-C012","revision":1,"status":"active","type":"bounded fresh-Hero INTELLIGENCE producer recovery + conditional consumer integration","global_milestone":"G2","baseline_iteration":959,"review_baseline":959,"N":2,"latest_review":"reviews/review-RE-C011.md"} -->
+<!-- re-plan {"cycle_id":"RE-C013","revision":1,"status":"active","type":"bounded host-dispatch/selector provenance decision + conditional query integration","global_milestone":"G2","baseline_iteration":961,"review_baseline":961,"N":1,"latest_review":"reviews/review-RE-C012.md"} -->
 
-# RE-C012 — Ground one fresh-Hero characteristic query from its producer
+# RE-C013 — Decide the known Server-provider dispatch's fresh-Hero relevance
 
 ## Coherent target and activation
 
-Close the source-input dependency for the fresh calculated Hero's
-`RS_GetPersonParameterI(Hero, INTELLIGENCE)` query, consumed by the exact
-packaged P382 entry's `intel` assignment. Follow initialization into the
-actor-backed characteristic record and the context/configuration actually read
-by this one calculation; integrate through the real evaluator only when those
-inputs are independently grounded. This is a bounded source-to-query dependency
-slice, not a promise of a new playable weapon route or complete actor subsystem.
+Establish the supplying host call and argument provenance for the known Server
+provider +0x08 method `FUN_14035368`, and determine whether its fresh-create
+selector actually belongs to the Hero consumed by packaged P382. This is the
+immediate missing identity/input dependency, not another getter or vtable census.
+Only if that relevance and all required initialized inputs close, calculate the
+real packaged `RS_GetPersonParameterI(Hero,INTELLIGENCE)` assignment through the
+strict evaluator. No new playable P382 admission/weapon route is promised.
 
-Baseline/review baseline959; revision1; maximum N=2 unique started substantive
-iterations, including research-only, failed and interrupted work. N is a maximum,
-not separate research/setup/implementation quotas. Integrate immediately when
-the recovered contract permits; do not stop at another located getter.
+Baseline/review baseline961; revision1; N=1 maximum unique started substantive
+iteration, including research-only, failed or interrupted work. One bounded
+host-side dispatch decision is justified; this is not a fresh five-step budget
+for the already fragmented characteristic investigation.
 
-C011 revision1 closes completed at959, using1/1. Activate only after default
-verifies/activates `reviews/transitions/RE-C011.json` and aligns factual STATE's
-sole Current NEXT. Iteration959 already ran in this external invocation:
-do not start960 or another substantive milestone now. Reporting is separate.
+C012 revision1 closes partial at960–961, using2/2, with no gameplay added.
+Activate only after default verifies/activates `reviews/transitions/RE-C012.json`,
+aligns STATE's sole Current NEXT and handles the separate closed-C012 reporting.
+Iteration961 already ran in this invocation: do not start962 now.
 
 ## Independent basis and necessary reuse
 
-Latest review: `reviews/review-RE-C011.md`. Closed-C011 final plan, complete
-verbatim reports and closure: `reviews/archive/RE-C011/`. Product959 supports
-the actual calculated-owner inventory presentation, not characteristic inputs.
-C010's `ScriptPersonOwnerBinding` closes only literal Hero/current-owner
-association; it is not a native key, visible-player or characteristic record.
+Latest review: `reviews/review-RE-C012.md`; immutable C012 inputs/closure:
+`reviews/archive/RE-C012/`. Products960/961 establish the selected-record copy,
+fresh descriptor+0x220=0, selector forwarding from the first stack input of
+`FUN_14035368` to argument4 of `FUN_1403665C`, and the distinct nonfresh -1 path.
+Its selected record, calculation context/configuration and P382 link remain open.
 
-Reuse product957 and reviewC009's exact unsupported boundary, rather than
-repeating their getter/port audit. Products940/945 already establish the
-registered query, actor-backed manager synchronization and calculation chain.
-Product945 identifies the record-to-manager71-dword copy and structural source
-of the sampled scalar; selector aggregation, rounding, optional modifier,
-characteristic15 threshold and ceiling are known dependencies, not supplied
-fresh-Hero production inputs. Product921 identifies the fresh Hero initialization
-branch used successfully for the separate name/current-owner contract.
+Reuse the already recovered provider identity from product846:
+constructor-installed vtable0x14092EA0, +0x08 entry0x14092EA8 -> FUN_14035368,
+and GetServerAPI publication of the same object. Primary retained output:
+`runs/iteration846-entry-key-handoff/server-object-api-table.log` (constructor
+and exact DATA entry), `server-global-pointer-writer.log` in that directory.
+Product845 supplies entry-key selection/create-or-reposition context. Product862
+bounds the unsuccessful immediate-finalizer/direct-callback hypothesis; do not
+reopen adjacent transition helpers or infer absence of indirect invocation.
 
-The new route is producer-first: from that fresh branch, follow the actual
-characteristic source/initialization and the query's required context/config
-writers. Do not rescan registrations, reread the getter as the milestone, infer
-current intelligence from `person_script.py`, or equate native stored5 with a
-production seed. Existing packaged P382 graph and native945/946 observations
-are independent comparisons; captured pages and locals are not calculator inputs.
+Reuse products957/945/940 for the query/formula and missing production inputs;
+C010's name/owner binding is not a native actor/client/characteristic identity.
+Use existing resource readers, strict evaluator and immutable publication
+patterns if integration becomes supported. No detached callback/getter API,
+parallel actor model, generic vtable framework or whole actor subsystem.
 
-Reuse current resource readers, strict CScript evaluator, immutable owner
-binding and production effect publication patterns. Add only the initialized
-context needed for this one query if supported; do not build a generic actor,
-characteristic VM, world framework or detached inspection API.
+## Observable acceptance and honest partial outcome
 
-## Observable acceptance and honest closure
-
-1. **Grounded production source.** Identify the fresh Hero initialization
-   source and exact writes feeding this query's actor-backed characteristic
-   record. Enumerate the context/configuration values the executed calculation
-   needs and follow their actual producers. Distinguish source-backed initialized
-   state from authored templates, native snapshots and PORT_ONLY bootstrap
-   choices. A literal5, supplied fixture or binding to an unrelated actor is not
-   a production source. Record exact unresolved writer/branch if closure fails.
-2. **Minimum executable query, conditional on1.** Calculate the signed integer
-   with the recovered manager/context/rounding/modifier/threshold/cap contract,
-   not a raw scalar read. Route the exact packaged P382 `intel` assignment
-   through the real strict evaluator with that explicit initialized Hero
-   context, and compare supported entry output to existing independent resource/
-   native evidence. Accept only the closed local/command/state subset. Missing,
-   identity-free, wrong-person or stale source must reject before effects publish.
-   If1 is not closed, keep production `intel` rejection unchanged; no fabricated
-   callback, template default, captured5 or permissive fallback.
-3. **Observing discrimination.** When implemented, use actual packaged graph
-   output and source-derived inputs, known-positive native-byte/differential
-   controls where appropriate, and an input/producer or calculation ablation
-   that changes/rejects the real query. Restore/recheck and preserve focused
-   regressions for existing Kotar initial/farewell/repeat ownership and display.
-   Synthetic states are controls only. A getter unit fixture alone is not a
-   production integration. Actual GUI verification is required only if the
-   implementation changes a supported GUI behavior; this plan does not authorize
-   manufacturing a new P382 scene/admission control merely to obtain a screenshot.
-4. **Factual result.** Update existing docs/evidence for any implemented surface.
-   Explicitly distinguish an executable initialized query from a newly playable
-   route. No gameplay added if work remains research-only or calculator-only.
-   Without1–3, close partial with the precise materially narrowed producer edge,
-   not completed for reconfirming known getter facts. Preserve all C011 labels,
-   seed1/reset0, native admission and selected-repeat parity limits.
+1. **Supplying invocation/value.** Resolve the host-side provider+0x08 call
+   with object provenance and exact stack/argument dataflow. Follow the input
+   producer sufficiently to distinguish a client/entry index from actor/resource
+   identity and to establish whether the fresh-create branch is relevant to the
+   actual Hero used by P382. Record exact path/branch/value origin and limits.
+   A vtable entry, CALLERS:none, index coincidence or generic fresh-Hero label
+   alone does not prove invocation or P382 association.
+2. **Relevant initialized source, conditional on1.** If the association closes,
+   follow only the selected manager record and context/configuration producers
+   necessary for this INTELLIGENCE calculation. Preserve explicit identity and
+   source lifetime. Authored template fields, captured native5, selector -1,
+   arbitrary client0 or fixtures cannot supply production inputs. Do not expand
+   to every characteristic, XP, equipment transfer or full world startup.
+3. **Real consumer, conditional on1–2.** Integrate immediately only when all
+   required inputs are grounded. Apply the known synchronization/calculation/
+   rounding/modifier/threshold/cap contract and execute the exact packaged P382
+   intel assignment through the real evaluator, accepting only a closed subset.
+   Missing/wrong-person/stale inputs reject before effects publish. Observe real
+   graph output, independent existing comparisons and discriminating producer
+   or calculation ablation; restore/recheck focused Kotar/owner regressions.
+   Actual GUI verification is required only if a supported GUI behavior changes.
+   No manually added P382 scene/button merely to obtain a screenshot.
+4. **Decision and labels.** Completed means1–3, not locating another function.
+   If unsupported, preserve strict intel rejection and close partial/blocked
+   with the exact unresolved supplying path/input, scoped method and positive
+   control; a negative search is not a global absence claim. A research-only
+   boundary is useful but adds no executable gameplay. Update factual evidence/
+   docs for the exercised result and request review; do not renew this static
+   walk under another cycle without a materially different justified method.
 
 ## Ordered work, checkpoints and early review
 
-- In a later external invocation, record the durable start. Read the retained
-  fresh initializer and targeted characteristic/context/config producer chain.
-  Name the missing input and why each selected query can resolve it. Avoid
-  broad binary inventories and historical corpus rereads.
-- Recover only the dependencies needed by the single INTELLIGENCE query.
-  Existing section-mapped/Ghidra/native-byte methods may be reused under their
-  safety/positive-control rules; this plan permits no live game/debugger run.
-  Integrate immediately through the packaged consumer if production inputs close.
-- Stop and request review on achieved outcome, a decisive unsupported producer
-  boundary, material departure, guessed production input, contradiction, repeated
-  no-information work or N exhaustion. A research-only result must materially
-  narrow a named writer/branch/input; do not spend another iteration restating957.
+- On a later permitted external invocation, run workflow preflight and record
+  the durable iteration start. Read the retained846/862 anchors before querying.
+  Name the missing host call/input and why the selected method can resolve it.
+- Change method to the host provider consumer and argument source, using only
+  bounded section-mapped/read-only existing-project methods with controls.
+  Do not repeat FUN_14035368 entry xrefs, getter inventories, provider ownership
+  discovery or a broad module scan as the milestone.
+- At the relevance checkpoint, stop unrelated record/context work if the actual
+  P382-Hero association cannot be grounded. If it can, follow only the remaining
+  query dependencies and integrate in the same milestone when supported.
+- Review on achieved outcome, decisive unsupported edge, contradiction, guessed
+  input, repeated no-information work, material departure or N exhaustion.
+  If this one milestone cannot close the route, the next review must select a
+  materially different method or playable-spine target, not adjacent-helper drift.
 
 ## Boundaries, optimization and recommendations
 
-No GoldenLand/DXWnd, native focus/input/capture, debugger/instrumentation, C006
-retry or repeat-reply campaign. No manual NPC/reward button, saved/native item
-bootstrap, seeded LastPhrase/LastAnswer checkpoint or fabricated actor key.
-Do not expand to XP/allocation, full equipment/transfer, every characteristic,
-complete world initialization, startup RNG provenance or native save restore.
-P382 natural admission and later request/reward effects remain separate; no
-new playable route is authorized by a calculated entry regression alone.
+No GoldenLand/DXWnd, game focus/input/capture, debugger/instrumentation or native
+retry is authorized. No focus/repeat harness campaign, forced code path, direct
+dialogue invocation, captured-page/reward injection, manual NPC placement or
+seeded LastPhrase/LastAnswer checkpoint. Natural P382 admission and later reward/
+equipment-route effects remain separate unsupported contracts.
 
-Respect STATE's current mode for any port UI work. Intentional writes stay inside
-resolved project_root, outside protected authoritative/legacy/base inputs.
-Preserve unrelated checkout changes, raw evidence, archives and accounting.
+Respect STATE's mode for any port UI work. All writes stay inside resolved
+project_root, outside authoritative/legacy/base roots. Preserve prior archives,
+raw evidence, unrelated checkout changes, seed1/reset0 and all C011 labels.
 
-No measured optimization benefit or comparable timing baseline exists. The
-observable proxy is a supported producer feeding the actual query, not test
-counts, another inspector or speculative speedup. No harness/caching rewrite.
+Comparable optimization benefit is unmeasured. The demonstrated operational
+problem is retained-context fragmentation; reuse the named sources and existing
+runner, not new caching/harness infrastructure. No speculative speedup claim.
 USER_ACTIONS: “Сейчас помощь пользователя не требуется.” No useful unresolved
-action IDs found; optional assistance cannot block independent work.
+action IDs; optional assistance cannot block independent autonomous work.
 No recursive agents, model-role mapping changes or `/loop`. Default separately
-dispatches the CLOSED-C011 results reporter after verified activation.
+dispatches the CLOSED-C012 results reporter after verified activation.

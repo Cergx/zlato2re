@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C012",
+  "final_revision": 1,
+  "iteration_range": [
+    960,
+    961
+  ],
+  "started_iterations": [
+    960,
+    961
+  ],
+  "iteration_outcomes": {
+    "960": "research-only",
+    "961": "research-only"
+  },
+  "budget_N": 2,
+  "counted_iterations": 2,
+  "status": "partial",
+  "outcome": "Fresh characteristic selector narrowed to FUN_14035368 first stack input via fresh descriptor construction. No supplying host invocation/P382-Hero association, selected-record provenance or calculation context/configuration closure; strict intel rejection unchanged. No port integration or gameplay added.",
+  "acceptance_met": false,
+  "acceptance_assessment": {
+    "1": "partial: selected-record copy and descriptor selector forwarding recovered; actual fresh P382-Hero input, source record and context/configuration producers unresolved",
+    "2": "unmet and correctly withheld: initialized query/P382 intel integration unsupported; strict rejection retained",
+    "3": "conditional integration controls not applicable: no code or GUI change; bounded static windows and existing Ghidra-copy marker/positive/hash/cleanup records inspected",
+    "4": "met for honest partial closure: reports distinguish research-only result and exact unresolved producer boundary; no gameplay claim"
+  },
+  "new_executable_gameplay_behavior": false,
+  "production_code_changed": [],
+  "behavior_classification": "PROVEN_STATIC bounded producer dataflow only; no new native runtime observation or calculated port query",
+  "review_reconciliation": "Product961 leaves its isolated DATA query owner unknown. Retained product846 and constructor/table/publication logs already establish the Server provider vtable0x14092EA0 +0x08 entry0x14092EA8 -> FUN_14035368. Reuse that identity; actual supplying call/value and fresh/P382 association remain unproved. No original evidence was rewritten.",
+  "remaining_limits": "No P382 query/reply/equipment route, natural port admission/visible-player identity, native selected-repeat parity, current characteristic/XP producer, item actions, full travel or save restoration. Existing admitted/calculated Kotar, captured bindings/comparisons and PORT_ONLY presentation/bootstrap limits remain.",
+  "next_cycle": "RE-C013",
+  "next_cycle_type": "bounded host-dispatch/selector provenance decision + conditional query integration",
+  "next_cycle_N": 1,
+  "review_path": "reviews/review-RE-C012.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C012/task-plan-r1.md",
+    "sha256": "e6ee16a8cdd474b9d6a3e516e96c3e75bd39552bbccaedac12d9d05686c3b2b7"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C012/iteration-reports.md",
+    "sha256": "788f24c0e8394ad6a8113a15fc0ececa5288760c1e17694741d3e359f7c55a40"
+  },
+  "canonical_iteration_body_sha256": {
+    "960": "bca813afca0fb31b0cd281deadc9456b78b126862914025dc0bfd71a48b53550",
+    "961": "a1128e25aa4a69fd8e0883ace7ca8fe1f9708993c5e3f6ed34b104addf186fbd"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical_before_replacement": true,
+    "reports_byte_identical_before_reset": true,
+    "started_and_final_report_iterations": [
+      960,
+      961
+    ],
+    "canonical_body_sha256_matches": true,
+    "canonical_body_normalization": "UTF-8 with CRLF normalized to LF and strip(), matching workflow finish"
+  },
+  "accounting_note": "Entire active REPORTS preserved, including stale C011-reporting/no-review-dispatched preamble. Exactly960 and961 starts and research-only reports; no omitted or renamed substantive work.",
+  "evidence_paths": [
+    "evidence/product-iteration-960.json",
+    "evidence/product-iteration-961.json",
+    "evidence/native-server-full-disassembly-20260916.txt",
+    "runs/iteration960-fresh-hero-intel-source/iteration-report.md",
+    "runs/iteration961-fresh-hero-selector-xrefs/analysis.json",
+    "runs/iteration961-fresh-hero-selector-xrefs/iteration-report.md",
+    "runs/iteration961-fresh-hero-selector-xrefs/query-script.log",
+    "runs/iteration961-fresh-hero-selector-xrefs/run-manifest.json",
+    "runs/iteration961-fresh-hero-init-xrefs/query-script.log",
+    "runs/iteration961-fresh-hero-init-xrefs/run-manifest.json"
+  ],
+  "missing_requested_artifact": "runs/iteration961-fresh-hero-init-xrefs/analysis.json is absent; directory listing and query log/manifest inspected. Combined analysis exists in selector-xrefs/analysis.json. Not a closure blocker.",
+  "next_subset_basis": [
+    "evidence/product-iteration-957.json",
+    "evidence/product-iteration-845.json",
+    "evidence/product-iteration-846.json",
+    "evidence/product-iteration-862.json",
+    "runs/iteration846-entry-key-handoff/server-object-api-table.log",
+    "runs/iteration846-entry-key-handoff/server-global-pointer-writer.log",
+    "replay/cs_dialogue.py:184-188"
+  ],
+  "verification_limits": "Reviewer read retained artifacts and workflow status only; no new RE/runtime/UI/test/build or evidence validator.1298 files/0 failures is product961-reported, not rerun. Different8.668s/9.146s query durations are not a comparable optimization baseline; benefit unmeasured. Parent verifies transition and actual routing metadata.",
+  "results_reporting": "Default verifies/activates C012 receipt, aligns STATE/NEXT and dispatches separate task-role C012 results reporter using immutable archives/review/closure. No962 in current961 invocation. STATE, RESULTS_RU and workflow status untouched by reviewer."
+}

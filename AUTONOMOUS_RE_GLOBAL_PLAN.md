@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port baseline: Iteration959; review baseline959. Latest strategic review: `reviews/review-RE-C011.md`.
+Port baseline: Iteration959; research/review baseline961. Latest strategic review: `reviews/review-RE-C012.md`.
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -140,13 +140,22 @@ plus1019/1; reopen matches, retained repeat preserves ownership and destination
 switch invalidates it. Stale-render ablation discriminates/restores the output.
 No new native inventory, item action or reward route follows from presentation.
 
+Iterations960–961 / RE-C012 close partial at2/2, research-only. The fresh
+initializer copies a selected manager record into the actor-backed area;
+descriptor+0x21C comes from FUN_14035368's first stack input via argument4 of
+FUN_1403665C with +0x220=0. P382-Hero association, actual selector, record
+provenance and calculation context/config remain unresolved; intel rejection
+and all959 behavior/limits are unchanged. Retained846 already identifies the
+DATA entry as Server-provider vtable+0x08, not an unknown table. Its supplying
+host call/value and actual fresh/P382 invocation still are not established.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review959 / necessary dependency |
+| ID | Observable integrated outcome | Status at review961 / necessary dependency |
 | --- | --- | --- |
 | G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat/close in actual Tk. Native opening observed951/953; selected reply/effects remain unobserved. C007–C008 did not bind the actual consumer;956 repaired only an offline guard. Preserve this fidelity gap; no further observer-only cycle or unchanged native retry. |
 | G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; natural admission/visible player-world identity remain open. C010 achieved the smaller fresh script Hero/current-owner binding through actual admitted farewell effects and retained Tk repeat958. No native key, resolver eligibility or complete startup follows. |
-| G3 | Owned item actions, combat and loot/trade affect current actors and owners | Calculated bound-owner grants exist958; C011 completed live read-only rows/art in the actual inventory surface959. Native slots/actions/characteristics/transfer remain open. C012 investigates only the fresh-Hero initialized INTELLIGENCE producer and its P382 query consumer; no sampled5/template substitution or whole XP/equipment/world prerequisite. |
+| G3 | Owned item actions, combat and loot/trade affect current actors and owners | Calculated bound-owner grants exist958; C011 completed live read-only rows/art959. Native slots/actions/characteristics/transfer remain open. C012 narrowed the fresh characteristic selector without enabling integration. C013 permits one known-provider host-dispatch relevance decision, then conditional integration only if initialized query inputs close; no sampled5/template substitution or whole XP/equipment/world prerequisite. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
 | G5 | Save/load resumes integrated progression and repeat interactions | Previews/resource loading do not establish restoration. Depends on the actual state exercised by G1–G4 and native-backed round-trip contracts. |
 | G6 | Whole-game comparison and usable presentation close the final objective | Incomplete. Integrate rendering/input/UI/audio and compare real routes as they become playable; do not defer all integration to a final big bang. |
@@ -170,13 +179,13 @@ remain unknown. This campaign now stops: no blind route retry or observer-only
 replacement. A future native proposal needs materially new integrated evidence
 and independent authorization, not another inherited restore/attachment strategy.
 
-RE-C012 (N=2 maximum, baseline959) returns to the named G2 production dependency
-with a materially different producer-first method, not another getter inventory.
-C010 supplies script Hero/current-owner association, not characteristic state.
-Reuse945's actor-backed manager-copy and query formula findings; follow the fresh
-Hero initialization source into the characteristic record and only the context/
-configuration consumed by this one INTELLIGENCE calculation. Authored templates
-and sampled5 remain evidence, never initialized production substitutes.
+RE-C012's producer-first method narrowed a named selector across960/961 but
+did not supply a production INTELLIGENCE query. C013 (N=1, baseline961) switches
+to the host-side +0x08 consumer of the already constructor-identified Server
+provider, reusing846 and862 rather than rediscovering the table or adjacent
+transition helpers. Establish supplying argument provenance and actual fresh/
+P382-Hero relevance before further selected-record/context recovery. C010's
+script name/owner binding alone supplies neither characteristic nor actor identity.
 
 The immediate bounded consumer is packaged P382's actual
 RS_GetPersonParameterI(Hero,INTELLIGENCE) assignment to local intel. Close its
@@ -186,9 +195,10 @@ calculation ablation. No new playable P382 route is promised or implied by a
 dependency test. Native/port actor admission, further equipment-request replies,
 transfer/allocation/XP and world initialization remain separate. A detached
 getter, seeded checkpoint, manually placed NPC or reward button is not success.
-If producer/context/configuration inputs remain unresolved, preserve strict intel
-rejection and review the exact newly narrowed edge rather than spending N on
-restating the getter. No native launch or focus/repeat campaign is authorized.
+If production inputs remain open, preserve strict intel rejection and close
+C013 honestly. One milestone must decide this dispatch route; another unresolved
+boundary requires a materially different method or playable-spine target, not
+renewed adjacent-helper tracing. No native launch/focus/repeat campaign is authorized.
 Do not reopen whole startup RNG, saved-state restoration or every characteristic.
 
 Earlier reference drift, broad-crop rejection, dropped result persistence and
@@ -212,5 +222,9 @@ C011 achieved that proxy959: live owned rows/art changed with farewell and
 remained stable across retained repeat; stale rendering was discriminated.
 Comparable performance benefit remains unmeasured; small fitted raw-row text is a
 presentation limitation, not justification for speculative caching or another
-UI-polishing cycle. C012's proxy is a grounded producer-to-real-query contract,
-not another metadata count or unsupported claim of a playable weapon route.
+UI-polishing cycle. C012 did not achieve the grounded producer-to-query proxy.
+C013's bounded proxy is a relevant supplying invocation/argument contract, then
+the real query only if supported.961's8.668s/9.146s runs are different queries,
+not a comparable before/after baseline or demonstrated optimization benefit.
+Retained-context fragmentation justifies explicit reuse of846/862, not a new
+infrastructure cycle or a claim of a playable weapon route.

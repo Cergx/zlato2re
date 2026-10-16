@@ -1,0 +1,64 @@
+{
+  "iteration": 961,
+  "cycle_id": "RE-C012",
+  "status": "FRESH_SELECTOR_REDUCED_TO_UNRESOLVED_METHOD_INPUT",
+  "intended_outcome": "Trace the fresh-Hero descriptor+0x21C producer into the relevant actor-construction chain and distinguish the packaged P382 path from other initializer callers.",
+  "new_executable_gameplay_behavior": false,
+  "classification": "PROVEN_STATIC bounded Server.dll instruction dataflow plus existing read-only Ghidra function-xref queries. No native runtime, port code, or gameplay change.",
+  "finding": {
+    "fresh_branch_caller": {
+      "function": "FUN_1403665C",
+      "entry": "0x1403665C",
+      "body": "0x1403665C-0x140368D2",
+      "descriptor": "At 0x14036720-0x14036727, local address EBP-0x5AC is passed to FUN_14018990. The function stores argument 4 from EBP+0x14 at EBP-0x390 (local descriptor+0x21C), and stores zero at EBP-0x38C (descriptor+0x220). The branch is therefore the initializer's descriptor+0x220==0 path.",
+      "direct_caller": "Ghidra FuncAt.java reports the sole direct caller/reference at 0x14035579 in FUN_14035368. Full disassembly confirms CALL 0x1403665C at that address."
+    },
+    "selector_producer": {
+      "function": "FUN_14035368",
+      "entry": "0x14035368",
+      "stack_argument": "The frameless body saves four registers and subtracts 0x638; its read at 0x14035390 of [ESP+0x64C] equals the entry stack's first argument at [entry ESP+4]. At 0x14035399 the same value indexes a pointer array loaded from this+0x1CF4. On the create path it is reloaded at 0x14035556 and pushed as FUN_1403665C's fourth stack argument before the call at 0x14035579.",
+      "xref_limit": "Ghidra reports no direct callers to FUN_14035368 and one entry DATA reference from 0x14092EA8. This is a candidate function-pointer/data-table relationship only; the owning structure, dispatch semantics, supplying caller and argument value are unresolved. CALLERS:none is not treated as proof of no invocation.",
+      "P382_relation": "No execution/evidence ties this particular factory entry or its selector to the naturally admitted P382 Hero. Do not label the parameter as a resource key or infer its value."
+    },
+    "nonfresh_discriminator": {
+      "caller_function_entry": "Unknown/not recovered in this bounded query",
+      "callsite": "0x1400EECD in a caller of FUN_14036978",
+      "descriptor_base": "EBP-0xACC",
+      "writes": "At 0x1400EBD3, descriptor+0x220 (EBP-0x8AC) is written 2. At 0x1400EE94, descriptor+0x21C (EBP-0x8B0) is written -1. It calls FUN_14036978 at 0x1400EECD; this is not the descriptor+0x220==0 branch and does not provide the P382 fresh-Hero selector.",
+      "alternate_wrapper_caller": "A distinct loop calls FUN_14036978 at 0x1400E26C with pointers in a manager+0x2794-stride-0x578 table. Its record's +0x21C/+0x220 producers and relation to P382 were not traced."
+    }
+  },
+  "source_ranges": [
+    "evidence/native-server-full-disassembly-20260916.txt:65970-66011",
+    "evidence/native-server-full-disassembly-20260916.txt:66103-66118",
+    "evidence/native-server-full-disassembly-20260916.txt:67318-67364",
+    "evidence/native-server-full-disassembly-20260916.txt:67552-67569",
+    "evidence/native-server-full-disassembly-20260916.txt:18717-18720",
+    "evidence/native-server-full-disassembly-20260916.txt:18855-18904"
+  ],
+  "ghidra_queries": {
+    "function-entry-query": "runs/iteration961-fresh-hero-selector-xrefs/query-script.log",
+    "initializer-caller-query": "runs/iteration961-fresh-hero-init-xrefs/query-script.log",
+    "query-verification": "Both existing FuncAt.java queries against isolated copies of srv_p3 matched the target marker and positive control, exited 0, left disposable project content unchanged, and verified no owned process/lock remained. See both run-manifest.json files."
+  },
+  "interpretation": "This materially narrows the fresh record selector to the argument of one actor-factory entry and distinguishes a different wrapper path whose descriptor explicitly has +0x220=2. It does not identify the selector's upstream dispatch/value for the P382 Hero, establish that FUN_14035368's branch is the observed P382 route, identify the selected record's data producer, or close calculator context/configuration inputs.",
+  "port_decision": "No implementation support. Keep strict rejection of packaged P382 intel; do not use selector -1, authored defaults, or sampled native5.",
+  "next_action": "Resolve the specific data-reference dispatch supplying FUN_14035368's first argument and test only whether that call path corresponds to the admitted packaged P382 Hero. If the relation/source cannot be established, preserve the exact blocker for C012 review and do not claim absence from CALLERS:none.",
+  "verification": {
+    "method": "Read the full-disassembly's complete relevant function/caller ranges; reused product960 and product945 rather than re-running getter/formula recovery; ran two bounded existing FuncAt.java queries using the documented read-only project-copy runner.",
+    "evidence_validator": "Passed `python tools/validate_evidence.py` on 2026-10-16: 1298 evidence files, 0 failures.",
+    "tests": "Not run; research-only static result."
+  },
+  "boundaries": {
+    "native_runtime_launched": false,
+    "native_debugger_or_instrumentation_used": false,
+    "ghidra_headless_used": true,
+    "ghidra_source_project_modified": false,
+    "ghidra_query_owned_processes_and_locks_cleaned": true,
+    "ghidra_query_disposable_copies_retained_as_run_artifacts": true,
+    "port_code_changed": false,
+    "P382_intel_behavior_added": false,
+    "unrelated_tree_changes_touched": false
+  },
+  "usage_and_time": "Unavailable"
+}
