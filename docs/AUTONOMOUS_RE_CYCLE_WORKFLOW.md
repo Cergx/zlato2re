@@ -34,9 +34,10 @@ routing must remain pending, never silently fall back to default.
    inputs and resume that transition in a **fresh** task session only after verifying
    no prior reviewer remains active. Update the pending agent ID. Never infer
    completion from files appearing or from an old agent name after restart.
-4. Review is mandatory before exceeding N (1..10), or earlier on achieved outcome,
-   material departure, invalidated route, two equivalent failures, contradicted
-   assumption, protected-file change or demonstrated operational bottleneck.
+4. Review is mandatory before exceeding N (hard maximum10 unique starts, including
+   failed/interrupted work), or early only on achieved outcome, materially
+   invalidated route/scope, necessary protected-file change, or repeated equivalent
+   failures with no useful in-plan alternative. Keep immediate safety stops.
    Use `request-review --reason <specific-reason>` and dispatch slow; do not begin
    another RE iteration while it is pending. N is a maximum, not a quota.
 5. An editorial results-reporting failure remains durably pending but need not
@@ -45,7 +46,15 @@ routing must remain pending, never silently fall back to default.
 6. Otherwise maintain the OMP execution plan and run
    `python tools/re_workflow.py begin --iteration <number>` **before** substantive
    RE. It appends one durable start marker, not an outcome claim. Routine choices
-   within the active plan need no strategic consultation. Never manufacture N steps.
+   within the active target/boundaries need no strategic consultation: default may
+   fix local query/harness errors, follow new dependencies and change methods.
+   A missing input, failed query or local contradiction is not automatically a
+   materially invalidated route. Pivot after equivalent failures when a useful
+   in-plan alternative remains; do not review every iteration/local obstacle.
+   Cycles normally span3–5 dependent iterations through source/caller analysis,
+   actual required-input producers, supported implementation and actual intended-
+   consumer verification. Checkpoints are not one-query tasks. Standalone fixtures
+   are intermediate unless explicitly independently useful. Never manufacture N steps.
 
 ## Iteration close
 
@@ -97,25 +106,29 @@ Bootstrap is `BOOTSTRAP-946`, baseline946, no closed RE cycle and no historical
 reports fabricated. Slow finalizes initial plans and Russian user actions, reviews
 initial strategy, then writes a ready bootstrap receipt. Initial N defaults5.
 
-For a normal close/material revision:
+For a genuinely closed cycle/replaced outcome:
 
 1. Independently inspect actual results, selectively checking code/evidence. Write
-   `reviews/review-<cycle-id>.md`, normally500–900 words when useful: candid verdict,
-   supported behavior/remaining labels, necessary dependencies, repeated research,
-   fragmentation/setup failures, corrections, next outcome, escalation conditions,
-   optimization assessment and useful user assistance. Recommendations are advisory
-   unless a real prerequisite/authorization boundary applies.
+   `reviews/review-<cycle-id>.md`: candid verdict, supported behavior/remaining
+   labels, necessary dependencies, repeated research/fragmentation/setup failures,
+   corrections, next coherent outcome, escalation, optimization and useful user
+   assistance. Reviews may be short when the decision is straightforward; there
+   is no word minimum. Recommendations are advisory unless a genuine prerequisite/
+   authorization boundary applies; no new user gate beyond standing authorization
+   and safety rules. Optional help never blocks independent autonomous work.
 2. Archive the **verbatim final task-plan revision and active REPORTS** first:
    `reviews/archive/<cycle-id>/task-plan-r<revision>.md` and `iteration-reports.md`.
    Add `closure.json` with cycle, final revision, actual iteration range, outcome and
    status `completed|partial|blocked|superseded`. Never overwrite different archives;
-   identical retry reuses them. A material replacement closes the old cycle and uses
-   a fresh cycle ID; do not erase its budget by renaming preparation.
+   identical retry reuses them. A genuinely closed/replaced outcome uses a fresh
+   cycle ID, but a same-outcome plan revision does not close the cycle (see below).
+   Never erase budget by renaming preparation, failed starts or unresolved edges.
 3. Update GLOBAL_PLAN where justified; write the next TASK_PLAN with N<=10 and
-   refresh Russian USER_ACTIONS. Required plan fields are in its `re-plan` metadata
-   plus human sections: ID/revision/type/global milestone, coherent target,
-   baseline iteration/review baseline, N, observable acceptance, necessary reuse,
-   short ordered work, checkpoints/early review/stops, boundaries, latest review and
+   refresh Russian USER_ACTIONS. Normally N=3–5 (max10); bounded optimization
+   exceptions are below. Required plan fields are in its `re-plan` metadata plus
+   human sections: ID/revision/type/global milestone, coherent target, baseline/
+   review baseline, N, observable consumer acceptance, necessary reuse, short
+   dependent work/checkpoints, early review/stops, boundaries, latest review and
    relevant recommendations. Archive even an unexecuted superseded plan honestly.
 4. Validate review, archives/hashes and next plan. **Only then** reset REPORTS to
    its next-cycle header. If interruption occurs at any point, the pending review
@@ -139,13 +152,50 @@ Receipt JSON fields: `schema:1`, `status:"ready"`, `transition_id`, `closed_cycl
 The archived plan and reports must name `closed_cycle`; the new plan/report header
 must name `next_cycle`. A pending incomplete transition never counts as active.
 
+### In-cycle revision without outcome replacement
+
+Same-outcome revisions preserve the cycle ID, baseline and **all** unique starts,
+failed/interrupted IDs, reports and counts. Do not create a cycle per missing edge
+or rename to escape N. A budget revision must be explicit and retain consumed
+starts; it is not permission to continue after an unreviewed exhausted budget.
+Only a genuinely replaced/closed outcome uses the cycle-close protocol above.
+
+1. Inspect current STATE, active plan/REPORTS and workflow status. Reconcile any
+   started work; never infer zero from an empty final-report list. If review is
+   pending, preserve its inputs/agent identity and block new RE until verified
+   completion; never duplicate a running reviewer.
+2. Before replacing files, archive the verbatim prior plan revision and pre-edit
+   reports (and any compacted detailed global history) under clearly named paths.
+   Record hashes and a **revision** closure: superseded revision, successor,
+   actual starts/count/range and `cycle_closed:false`. For a zero-start revision,
+   state `superseded-before-iteration`, zero and no iteration range. Do not create
+   a cycle closure or overwrite different immutable archives. Verify archives and
+   retain a pre-revision recovery record before replacement.
+3. Finalize plan/global/user actions and update REPORTS metadata only, preserving
+   every start/report verbatim; **no reset**. Verify files/hashes/accounting, then
+   write a ready **revision receipt last**, explicitly `closed_cycle:null`,
+   `cycle_remains_open:true`, no reporter, no closed-cycle activation. Keep the
+   prior activation receipt historical; do not overwrite it with new plan hashes.
+4. Default checks the revision receipt, aligns factual STATE/NEXT and resolves any
+   pending review only after verified completion under its status ownership.
+   Do not pass this receipt to closed-cycle `activate`/`verify-transition`, create
+   pending reporting or restart acknowledged reporting. On interruption preserve
+   accounting/recovery inputs and finish the same revision; no fabricated close.
+
+The authorized C017 revision1→2 correction has zero starts and no pending review/
+reporting. It leaves workflow-status unchanged; its historical C016 activation
+remains intact. No RE begin/finish, reporter or new cycle occurs for that correction.
+
 ## Results reporting after new planning
 
-Default dispatches fresh `re-results-reporter` after successful activation and waits.
-Supply old archived plan/reports, completed review, closure and selectively relevant
-evidence paths. New plan is direction context only. Reporter writes **only** RESULTS_RU
-and its own temporary artifacts; never code/evidence/plans/STATE/LOOP, experiments,
-new direction or further agents. Normally60–120 Russian words per closed cycle:
+Only after a genuine cycle close and successful successor activation, default
+dispatches one fresh `re-results-reporter` for that closed cycle and waits. A
+superseded plan revision is not a cycle close and produces no result block.
+Supply old archived plan/reports, completed review, closure and selectively
+relevant evidence paths. New plan is direction context only. Reporter writes
+**only** RESULTS_RU and its own temporary artifacts; never code/evidence/plans/
+STATE/LOOP, experiments, new direction or further agents. Normally60–120 Russian
+words per closed cycle:
 cycle/range, goal, concrete result/acceptance, meaningful user check if available,
 main limitation and detailed review reference. Say explicitly if no gameplay was
 added. Optimization results require measured comparison or honest `unmeasured`.
@@ -175,7 +225,8 @@ TASK_PLAN has one JSON comment `<!-- re-plan {"cycle_id":"RE-C001","revision":1,
 "status":"active","type":"investigation+gameplay integration","global_milestone":"G...",
 "baseline_iteration":946,"review_baseline":946,"N":5,"latest_review":"reviews/..."} -->`
 (on one line). REPORTS begins `<!-- re-reports {"cycle_id":"RE-C001",
-"review_baseline":946} -->` on one line. The helper emits start/report markers.
+"revision":1,"review_baseline":946,"N":5} -->` on one line. The helper emits
+start/report markers; cycle/baseline remain authoritative for accounting.
 `reviews/workflow-status.json` stores active cycle, pending review agent/reason,
 last transition and pending results reporting. No token/time estimates are fabricated.
 

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C017",
+  "revision": 1,
+  "status": "superseded-before-iteration",
+  "cycle_closed": false,
+  "superseded_by_revision": 2,
+  "baseline_iteration": 965,
+  "review_baseline": 965,
+  "N_at_revision": 1,
+  "unique_started_iterations": [],
+  "counted_iterations": 0,
+  "actual_iteration_range": null,
+  "outcome": "Workflow correction only; no C017 RE iteration started or closed. Same actor-reference-to-admitted-open outcome remains active.",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C017/task-plan-r1.md",
+      "sha256": "c91cea1ee7154254189117e9f05f95d1e037a61d028a87b1d02b0b5976ec4729"
+    },
+    {
+      "path": "reviews/archive/RE-C017/global-plan-before-c017-r2.md",
+      "sha256": "5c4398b82a82a1db5cb99e76065419d1c4848d062815a2b0b426f3b0f376aff7"
+    },
+    {
+      "path": "reviews/archive/RE-C017/reports-before-r2.md",
+      "sha256": "3adb05a1b005995781665e4937379ccbd4b1d88f6a0ce4f7d3332fb93b53a6c7"
+    }
+  ],
+  "historical_activation_receipt": "reviews/transitions/RE-C016.json",
+  "reporter_required": false
+}

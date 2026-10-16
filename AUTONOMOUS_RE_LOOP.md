@@ -160,21 +160,35 @@ persistent cycle section of AGENTS.md; existing runtime/safety boundaries remain
 On each **later external invocation**, read STATE, TASK_PLAN, REPORTS and workflow
 status and run `python tools/re_workflow.py status` before substantive work.
 Reconcile every started iteration, including failures/interruption; record begin
-before RE and finish afterward. N is a maximum (<=10), not a task checklist.
+before RE and finish afterward. N counts all unique starts, including failed and
+interrupted work; it is a hard maximum (<=10), not a task checklist. Cycles normally
+span 3–5 dependent iterations through source/caller analysis, required producers,
+supported implementation and actual intended-consumer verification. A standalone
+fixture is intermediate unless independently useful, not a substitute consumer.
 
-When review is pending or required (budget, achieved outcome, material departure,
-invalidated route, two equivalent failures, contradiction, protected edit or
-demonstrated bottleneck), default records pending and dispatches a fresh
-`re-strategist` through the existing slow role, with compact file-path context.
+Review is required before exceeding N, or early only on achieved outcome,
+materially invalidated route/scope, necessary protected-file change, or repeated
+equivalent failures with no useful in-plan alternative. Keep immediate safety
+stops. Default may repair local queries/harnesses, follow new dependencies and
+change methods within target/boundaries without review; neither each iteration
+nor each local obstacle triggers review. When required, default records pending
+and dispatches a fresh `re-strategist` through slow with compact file-path context.
 If its recorded reviewer is still running, wait: never dispatch a duplicate.
 Recover interrupted transitions only after confirming the old session is inactive.
 Slow owns plans/LOOP/USER_ACTIONS, review, archive-before-reset and ready receipt;
 default alone aligns factual STATE/NEXT and verifies/activates the transition.
 
-After activation default explicitly dispatches a fresh `re-results-reporter`
-through the existing task role for the **previous archived cycle**, and waits for
-its completed RESULTS_RU block before acknowledging it. Bootstrap instead reports
-BOOTSTRAP-946 status, excluded from closed-cycle results, with no invented archives.
+Same-outcome plan revisions preserve the cycle ID and every started/failed ID and
+count; never evade N by renaming or create a cycle per unresolved edge. Archive
+replaced revisions verbatim with hash/closure status before replacement; a
+superseded revision alone does not close the cycle or reset REPORTS.
+
+After a genuine cycle close and successor activation, default dispatches one fresh
+`re-results-reporter` through task for the **previous archived closed cycle**, and
+waits for its completed RESULTS_RU block before acknowledging it. No reporter for
+an in-cycle revision. Reviews can be short, with no imposed word minimum.
+Bootstrap instead reports BOOTSTRAP-946 status, excluded from closed-cycle results,
+with no invented archives.
 Keep failed editorial reporting pending and retry before the next transition;
 it need not block valid independent RE within the new budget. Never rerun strategy
 merely to repair a report. Verify actual routing metadata; do not alter user role
@@ -188,3 +202,5 @@ Routine in-cycle work needs no consultation; standing authorization survives ret
 Review/reporting consume no RE iterations and do not themselves force a new
 external invocation. Only THIS bootstrap setup must end without Iteration947.
 Never start `/loop` yourself.
+No new user approval gate is introduced beyond standing authorization and safety
+rules. Optional user assistance must not block independent autonomous work.
