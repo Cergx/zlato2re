@@ -1,0 +1,23 @@
+2026-10-16 04:58:20 INFO  DispatchDump.java> ### FUNCTION 14007fb0 FUN_14007fb0 body [[14007fb0, 1400888a]] size 2267  
+2026-10-16 04:58:20 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-16 04:58:20 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-16 04:58:20 INFO  DispatchDump.java>   14007fce  CALL 0x1406aa40   -> 1406aa40  "Q="  
+2026-10-16 04:58:20 INFO  DispatchDump.java>   140080a2  JZ 0x14008881   -> 14008881  "¿t×é"øÿÿÙD$T$B¨@tÛBÞÁ©"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   1400810a  JNZ 0x14008156   -> 14008156  "MìPèa]"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   1400816c  JZ 0x14008179   -> 14008179  "EìPH;ÚÖ"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   140081dd  JNZ 0x140084f6   -> 140084f6  "½lÓÿÿ}´Áï¹"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   140081f9  JNZ 0x1400824b   -> 1400824b  "÷Á"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   140082ee  JZ 0x1400830c   -> 1400830c  "Æ;ñrÒé."  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008305  JNZ 0x140082fe   -> 140082fe  "ÑèÆ¨u÷éü"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008311  JC 0x140082e5   -> 140082e5  "¶2=ÿ"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   1400832e  JNZ 0x14008371   -> 14008371  "Eì@DEÐP÷Â"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   140083ae  JNZ 0x140083fa   -> 140083fa  "Û@Ý]ÈéZ"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   1400841c  JNZ 0x14008468   -> 14008468  "Û@ÝEÈPÙÉÙáÙÉÙáÞÙßàÛ"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   1400849b  JNZ 0x140084eb   -> 140084eb  "U ÛE Ý]Èëi½lÓÿÿ}´Áï¹"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008526  JZ 0x1400854d   -> 1400854d  "MÄÁMÄ;Ïr¿éé"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008546  JNZ 0x1400853d   -> 1400853d  "EÄÑéöÁuõé9"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008558  JC 0x14008519   -> 14008519  "MÄ¶ùÿ"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008567  JC 0x14008055   -> 14008055  "EìPH;Úü"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   14008685  JMP 0x140085fe   -> 140085fe  ";ÚssµpÓÿÿÃÁè¶0Ëá¿"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   1400870a  JC 0x1400871b   -> 1400871b  "pÓÿÿÙE¸þÁï¸"  
+2026-10-16 04:58:21 INFO  DispatchDump.java>   140087ff  JC 0x14008810   -> 14008810  "pÓÿÿuÄÝE¸þÁï¸"  

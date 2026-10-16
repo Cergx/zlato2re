@@ -1,0 +1,11 @@
+2026-10-16 05:07:00 INFO  DispatchDump.java> ### FUNCTION 140508cc FUN_140508cc body [[140508cc, 14050980]] size 181  
+2026-10-16 05:07:00 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-16 05:07:00 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   140508e6  JL 0x140508f3   -> 140508f3  "°"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   140508f1  JL 0x140508f7   -> 140508f7  "Eh%"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   140508f5  JMP 0x1405093a   -> 1405093a  "Àu3ÒëUd%"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   1405092d  JZ 0x14050933   -> 14050933  "°"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   14050931  JMP 0x14050935   -> 14050935  "ÀÀÀu3ÒëUd%"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   1405093c  JNZ 0x14050942   -> 14050942  "Ud%"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   14050950  JZ 0x14050970   -> 14050970  "]èuä}ì3Àå]Â"  
+2026-10-16 05:07:00 INFO  DispatchDump.java>   14050957  JZ 0x14050970   -> 14050970  "]èuä}ì3Àå]Â"  

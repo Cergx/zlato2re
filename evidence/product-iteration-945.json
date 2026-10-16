@@ -1,0 +1,820 @@
+{
+  "iteration": 945,
+  "status": "PROVEN_NATIVE_P382_ORDINARY_APPROACH_AND_INITIAL_DIALOGUE",
+  "named_missing_contract": "Actual P382 actor interaction admission for the authored GetWeapon route and authentic intelligence record source",
+  "completion_boundary": "Normal native viewport navigation, exact actor association, path movement and initial P382 dialogue observed end to end. No reply selected. Full equipment effects and executable port semantics remain unsupported.",
+  "new_executable_gameplay_behavior": false,
+  "new_native_gameplay_observation": "Hero22 approaches P382 key1 and opens the visible initial equipment-request dialogue through the ordinary click path",
+  "production_files_changed": [],
+  "contract": {
+    "initial": {
+      "label": "navigation-start",
+      "time": 630983.3365318,
+      "camera": [
+        2842,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3460,
+        952
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104596b8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2496,
+          445
+        ],
+        "cell": [
+          208,
+          49
+        ],
+        "client_pointer": "0x111883a0",
+        "client_pixel": [
+          2496,
+          445
+        ],
+        "client_hit_coords": [
+          208,
+          49
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x406f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x406c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    "admitted": {
+      "label": "approach-after-input",
+      "time": 630998.7401568,
+      "camera": [
+        2319,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2416,
+        381
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104596b8",
+        "pixel": [
+          2400,
+          511
+        ],
+        "cell": [
+          200,
+          56
+        ],
+        "destination": [
+          202,
+          49
+        ],
+        "action": 0,
+        "route_initialized": 1,
+        "route_last_index": 6,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 3,
+        "queue_write": 3,
+        "queue_current": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "route_cells": [
+          [
+            244,
+            99
+          ],
+          [
+            243,
+            100
+          ],
+          [
+            242,
+            101
+          ],
+          [
+            240,
+            101
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            202,
+            49
+          ],
+          [
+            202,
+            49
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2432,
+          445
+        ],
+        "cell": [
+          202,
+          49
+        ],
+        "client_pointer": "0x111883a0",
+        "client_pixel": [
+          2432,
+          445
+        ],
+        "client_hit_coords": [
+          202,
+          49
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x406f7a8",
+        "generation": 1,
+        "active": 1,
+        "script": "0x12c10860",
+        "caller": 22
+      },
+      "characteristics": {
+        "pointer": "0x406c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    "camera_transitions": [
+      {
+        "kind": "camera-only-hover",
+        "edge": [
+          0,
+          300
+        ],
+        "before": [
+          2842,
+          259
+        ],
+        "after": [
+          2716,
+          259
+        ],
+        "screenshot": "runs\\iteration945-p382-native-motion\\screenshots\\pan-0.png"
+      },
+      {
+        "kind": "camera-only-hover",
+        "edge": [
+          0,
+          300
+        ],
+        "before": [
+          2716,
+          259
+        ],
+        "after": [
+          2578,
+          259
+        ],
+        "screenshot": "runs\\iteration945-p382-native-motion\\screenshots\\pan-1.png"
+      },
+      {
+        "kind": "camera-only-hover",
+        "edge": [
+          0,
+          300
+        ],
+        "before": [
+          2578,
+          259
+        ],
+        "after": [
+          2447,
+          259
+        ],
+        "screenshot": "runs\\iteration945-p382-native-motion\\screenshots\\pan-2.png"
+      },
+      {
+        "kind": "camera-only-hover",
+        "edge": [
+          0,
+          300
+        ],
+        "before": [
+          2447,
+          259
+        ],
+        "after": [
+          2319,
+          259
+        ],
+        "screenshot": "runs\\iteration945-p382-native-motion\\screenshots\\pan-3.png"
+      }
+    ],
+    "settled_button_delivery": {
+      "key": "SETTLED_HOLD",
+      "client_point": [
+        97,
+        122
+      ],
+      "cursor_reposition_events": 0,
+      "hold_s": 0.35,
+      "samples": [
+        {
+          "phase": "immediately_before_down",
+          "hit_pointer": "0x111883a0"
+        },
+        {
+          "phase": "held_100ms",
+          "hit_pointer": "0x111883a0"
+        },
+        {
+          "phase": "before_release",
+          "hit_pointer": "0x111883a0"
+        }
+      ],
+      "down_events": 1,
+      "up_events": 1
+    },
+    "visible_text_exact_sdb_matches": {
+      "Ты чего-то хотел, ученик?": {
+        "key": 2033,
+        "text": "Ты чего-то хотел, ученик?"
+      },
+      "Нет. Всего хорошего.": {
+        "key": 2034,
+        "text": "Нет. Всего хорошего."
+      },
+      "Могу ли я получить какое-нибудь вооружение?": {
+        "key": 2036,
+        "text": "Да. Могу ли я получить какое-нибудь вооружение?"
+      }
+    },
+    "resource": {
+      "path": "scripts\\dialogs\\l1_1\\l1_2.p382_weaponary_leader.d382.age.cs",
+      "sha256": "21521f69cedec1a7611e5acc0d92a58c1212852bb886d57ab6a65c4b815b7353",
+      "nodes": 474,
+      "exact_closure": true,
+      "independent_corpus_byte_match": true
+    },
+    "sdb_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+    "characteristics": {
+      "runtime": {
+        "pointer": "0x406c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      },
+      "constructor": "1402FE96 calls140584F4; latter calls1400D7E4 and assigns vtable140928C0",
+      "record_accessor": "vtable+4=140508CC uses occupied Server world slots, requires actor flags+14 bit2, returns actor+FF0 or0",
+      "sync": "14007E20 copies71 dwords record->manager+50 through168; non-null updates cache key+14 and invokes slots+C/+10; null clears block without updating key/callbacks",
+      "scalar_source": "manager+60 comes from record+10, structurally actor+1000; sampled raw5 is not a claimed final INTELLIGENCE result",
+      "remaining_formula": "14007FB0 aggregates selector10 context entries, including integer and scalar-weighted contributions;1400619C rounds; optional manager+17C, stat15 threshold fromCB64, floor/cap. Configuration/initializer and final native return remain unresolved"
+    }
+  },
+  "attempts": [
+    {
+      "run": "runs/iteration945-p382",
+      "outcome": "Stops before actor click: SetCursorPos hover12,300 did not change sampled origin; not a P382 admission failure"
+    },
+    {
+      "run": "runs/iteration945-p382-native-motion",
+      "outcome": "Native relative motion plus exact boundary0,300 moves camera; four pans then fresh pointer-gated hold; real approach and visible dialogue",
+      "causal_limit": "Boundary coordinate and native motion both changed; necessity of either alone is not isolated"
+    },
+    {
+      "outcome": "Adapter preflight stopped on missing automation import path before launching second native run; fixed before native execution"
+    },
+    {
+      "outcome": "Standalone vtable decoder lacked pefile; changed to existing tools.pedis section mapper; no native runtime affected"
+    }
+  ],
+  "cleanup": {
+    "runs/iteration945-p382": {
+      "status": "CLEANED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "remaining_experiment_processes": [],
+      "disposable_reset_after": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "work_root": "runtime/disposable/work",
+        "external_writes": false
+      }
+    },
+    "runs/iteration945-p382-native-motion": {
+      "status": "CLEANED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "remaining_experiment_processes": [],
+      "disposable_reset_after": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "work_root": "runtime/disposable/work",
+        "external_writes": false
+      }
+    }
+  },
+  "instrumentation": "ReadProcessMemory only in both native runs; no debugger, code/data writes or forced calls. Six read-only disposable Ghidra queries separately cleanup/hash-verified.",
+  "queries": {
+    "iteration945-intelligence-sync": {
+      "cleanup_verified": true,
+      "source_project_content_unchanged": null,
+      "disposable_project_content_unchanged": true
+    },
+    "iteration945-intelligence-value": {
+      "cleanup_verified": true,
+      "source_project_content_unchanged": null,
+      "disposable_project_content_unchanged": true
+    },
+    "iteration945-intelligence-arithmetic": {
+      "cleanup_verified": true,
+      "source_project_content_unchanged": null,
+      "disposable_project_content_unchanged": true
+    },
+    "iteration945-intelligence-round": {
+      "cleanup_verified": true,
+      "source_project_content_unchanged": null,
+      "disposable_project_content_unchanged": true
+    },
+    "iteration945-characteristics-constructor": {
+      "cleanup_verified": true,
+      "source_project_content_unchanged": null,
+      "disposable_project_content_unchanged": true
+    },
+    "iteration945-characteristics-record": {
+      "cleanup_verified": true,
+      "source_project_content_unchanged": null,
+      "disposable_project_content_unchanged": true
+    }
+  },
+  "limits": [
+    "No dialogue reply selected; GetWeapon transition, QST transfer, provider28, allocation/notification and quest/XP effects are NOT observed here.",
+    "No captured raw5 stat, actor state, LastPhrase/Answer or item seed is supplied to port gameplay.",
+    "No production integration: initial strict evaluator intel-call contract and fresh characteristic initializer/formula remain unresolved; native scene admission is not a restored port actor/world.",
+    "P618 unchanged-scene terrain boundary from944 remains; no door identity or persistent reachability claim.",
+    "Prior owner/ammo, wear/stat/stack/travel/combat/Ivlis/persistence/art/identity and861 historical limits remain."
+  ],
+  "artifacts": [
+    {
+      "path": "runs/iteration945-characteristics-constructor/inspect_vtable.py",
+      "bytes": 916,
+      "sha256": "f1a0ad1fe8c837cd2b412dc0a62b6455048b022245aad1038ecd88b4bdfd44c4"
+    },
+    {
+      "path": "runs/iteration945-characteristics-constructor/query-console.log",
+      "bytes": 4344,
+      "sha256": "9427a0908fce65c5827bb0e53fa1c86a7f6bbdda68c611ad5584185053139595"
+    },
+    {
+      "path": "runs/iteration945-characteristics-constructor/query-ghidra.log",
+      "bytes": 4931,
+      "sha256": "d5f69c302157634a65c0993e857b705c68b1ca532ba23d52190be7da3d3ee4b7"
+    },
+    {
+      "path": "runs/iteration945-characteristics-constructor/query-script.log",
+      "bytes": 370,
+      "sha256": "e617c0eda9d4cdb2f9275f8edf7688b79806a5014afe7c385ac095464dff570d"
+    },
+    {
+      "path": "runs/iteration945-characteristics-constructor/query-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration945-characteristics-constructor/run-manifest.json",
+      "bytes": 6423,
+      "sha256": "7a0f1a28ab43061357ecaf5f0c3cf7c9c4cf0ec516beb37a6670b3405dc3a68a"
+    },
+    {
+      "path": "runs/iteration945-characteristics-record/query-console.log",
+      "bytes": 5572,
+      "sha256": "5ffcdb2cb06b5c6d609c8040e9cc86b1a4206f3a69351ce9bb385ff22b3769bb"
+    },
+    {
+      "path": "runs/iteration945-characteristics-record/query-ghidra.log",
+      "bytes": 6319,
+      "sha256": "f03979c1689b6fd5931393348a8b248472af574623417947d87f897425e4261a"
+    },
+    {
+      "path": "runs/iteration945-characteristics-record/query-script.log",
+      "bytes": 1134,
+      "sha256": "b5bd7944d4f69c1ca7cb9177eb5e4c60269100e97717c966725ce6b1932491c0"
+    },
+    {
+      "path": "runs/iteration945-characteristics-record/query-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration945-characteristics-record/run-manifest.json",
+      "bytes": 6378,
+      "sha256": "b5cf4d30c8cd41462f2a2d233132493c1d4322ffcefbe30dd86665a40d9a0b8d"
+    },
+    {
+      "path": "runs/iteration945-intelligence-arithmetic/query-console.log",
+      "bytes": 29277,
+      "sha256": "6a40062e7112454bd597aa546f681b33fe60f7b2e2deae4232670e4e2ba63b33"
+    },
+    {
+      "path": "runs/iteration945-intelligence-arithmetic/query-ghidra.log",
+      "bytes": 31244,
+      "sha256": "66e1b6e8b7f29bda3e817c442f4f6d9425d99096933dc50de5fb8efd3a9aff9a"
+    },
+    {
+      "path": "runs/iteration945-intelligence-arithmetic/query-script.log",
+      "bytes": 2582,
+      "sha256": "13117baac613ba7b2aadb99cb7ed6790e850bb5df83fd74c0b7993232769e478"
+    },
+    {
+      "path": "runs/iteration945-intelligence-arithmetic/query-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration945-intelligence-arithmetic/run-manifest.json",
+      "bytes": 6387,
+      "sha256": "5682a96a58e00e411c300b86d349018f43f4f5c90fa793217221c255a32a638e"
+    },
+    {
+      "path": "runs/iteration945-intelligence-round/query-console.log",
+      "bytes": 4552,
+      "sha256": "d065f08e234a35955c6a22ec35651ac59cf0cd195fa02af5efb3d4c0d9ee7738"
+    },
+    {
+      "path": "runs/iteration945-intelligence-round/query-ghidra.log",
+      "bytes": 5159,
+      "sha256": "7df31634abac9df5788555010b81f41917ea200c747a1fecd81ea8c4130ffd2d"
+    },
+    {
+      "path": "runs/iteration945-intelligence-round/query-script.log",
+      "bytes": 265,
+      "sha256": "0639b21b73cc8a66530b8ac10fb63355b874585ada392f48dcf6d1cbd8a4f551"
+    },
+    {
+      "path": "runs/iteration945-intelligence-round/query-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration945-intelligence-round/run-manifest.json",
+      "bytes": 6342,
+      "sha256": "9a109d297ca242381ab67b85511c342639809ee803170c79c2fc2a76af72894f"
+    },
+    {
+      "path": "runs/iteration945-intelligence-sync/query-console.log",
+      "bytes": 7657,
+      "sha256": "3465421633f5dfdc678a6b4a12e7b8429c0c17f7264eef0dc739d0cb39ae4f02"
+    },
+    {
+      "path": "runs/iteration945-intelligence-sync/query-ghidra.log",
+      "bytes": 8224,
+      "sha256": "0ebed7cf424680b4e00696873bf1ba3f8890a34c5b0eeacb49af868352ac6f4e"
+    },
+    {
+      "path": "runs/iteration945-intelligence-sync/query-script.log",
+      "bytes": 266,
+      "sha256": "65b0cd76dc1f10f6549537a3fb3d6fa82e68578563199d25495bd10c9916a001"
+    },
+    {
+      "path": "runs/iteration945-intelligence-sync/query-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration945-intelligence-sync/run-manifest.json",
+      "bytes": 6334,
+      "sha256": "e48b239dabbfd224cc88cd4b43823ecca91ba737efc6663bc7362c932c7d9155"
+    },
+    {
+      "path": "runs/iteration945-intelligence-value/query-console.log",
+      "bytes": 5230,
+      "sha256": "b26bd95b2a4dd6df3ad3027edece7fd0369f6ebd01bc34b0372cfc8f56d0c272"
+    },
+    {
+      "path": "runs/iteration945-intelligence-value/query-ghidra.log",
+      "bytes": 5917,
+      "sha256": "ba2895383305ca7f5598be023cc5d4eb020661df4e6bd29bc5949d489359ca55"
+    },
+    {
+      "path": "runs/iteration945-intelligence-value/query-script.log",
+      "bytes": 670,
+      "sha256": "54fe51865c721ad7c3c4f91cc06e763f47113ba3212924227c912dbf6a188a46"
+    },
+    {
+      "path": "runs/iteration945-intelligence-value/query-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration945-intelligence-value/run-manifest.json",
+      "bytes": 6342,
+      "sha256": "fbcc2994a5435981ea17fb0ab54071272d8a2f328221e2a6f5c3e0524a1f46de"
+    },
+    {
+      "path": "runs/iteration945-p382/drive.py",
+      "bytes": 5682,
+      "sha256": "749374645ff3d7b2baceb5cb5e328ac8be31a01bea70f0814e8d396b2143c5ec"
+    },
+    {
+      "path": "runs/iteration945-p382/game-artifacts/dxwnd/dxwnd.gui.log",
+      "bytes": 771,
+      "sha256": "2ba587617f948cd685f5c82daa012a444ef93df1b636228d515847096f691358"
+    },
+    {
+      "path": "runs/iteration945-p382/game-artifacts/dxwnd/dxwnd.ini",
+      "bytes": 5136,
+      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459"
+    },
+    {
+      "path": "runs/iteration945-p382/manifest.json",
+      "bytes": 391660,
+      "sha256": "16c34748eb65acdad0db369b9a46ee0023f56235010504e2ddec2a6660d51590"
+    },
+    {
+      "path": "runs/iteration945-p382/navigation.json",
+      "bytes": 6932,
+      "sha256": "f3f92c61b66ecbc3487cff8168c71f88c047c4bd2831d00ea786b9f67c7260d3"
+    },
+    {
+      "path": "runs/iteration945-p382/observation.json",
+      "bytes": 11031,
+      "sha256": "a54669fdb01c8e655c9d41687167fb81b90905e678ff63369708c3fbd0e0b0f9"
+    },
+    {
+      "path": "runs/iteration945-p382/observe.py",
+      "bytes": 2750,
+      "sha256": "6dff86a3bcf107686a656a176d147893ba10820c07872e7966a5a9b75a5b46a6"
+    },
+    {
+      "path": "runs/iteration945-p382/plan.json",
+      "bytes": 800,
+      "sha256": "5b89f5a9a6b4a794334fd1711b8130ee492ffeb10e720db46440a659f364e2f1"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/loaded.png",
+      "bytes": 541640,
+      "sha256": "e99bac0c542234bbef98a751b82bffbf4bdbbb1dfacbfc13b08077b76d801d2b"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/navigation-start.png",
+      "bytes": 541506,
+      "sha256": "ff50d7f508c79c1d6b4f94c4b365723607480ab47048612553944e6d66faa51d"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pan-0.png",
+      "bytes": 541713,
+      "sha256": "f04a57e3925ef41c51fc4a5d9cd1625fc0966732bb2735e16de4872083b92631"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pre-step-001-menu.png",
+      "bytes": 937695,
+      "sha256": "60b131bd50821954fb21ee0ad93282de161146bba87a3086cbac0fcb5f5ee2ac"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pre-step-002-load_menu.png",
+      "bytes": 940839,
+      "sha256": "bf75a900f3c30127845ec8d744dd7125b1817a55a47ab6db8239ce4df1ad996e"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/pre-step-003-slot0_selected.png",
+      "bytes": 940611,
+      "sha256": "ce32599ede450894081671ca897fb6c09c3ef6844d29d9934f1a917e5ecb7a07"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-000-menu.png",
+      "bytes": 926306,
+      "sha256": "f40faafd04c70c535115127bc5b784871ede7f954a44c02931eb3c01f2ace7da"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-001-load_menu.png",
+      "bytes": 940839,
+      "sha256": "bf75a900f3c30127845ec8d744dd7125b1817a55a47ab6db8239ce4df1ad996e"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-002-slot0_selected.png",
+      "bytes": 940611,
+      "sha256": "ce32599ede450894081671ca897fb6c09c3ef6844d29d9934f1a917e5ecb7a07"
+    },
+    {
+      "path": "runs/iteration945-p382/screenshots/step-003-loaded_candidate.png",
+      "bytes": 541639,
+      "sha256": "16d3d9964239d710d347651435d91e6cb9b8811b8431a3f0a3a05cb5f7ad76e2"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/drive.py",
+      "bytes": 2741,
+      "sha256": "20da414d9fbbb9e0673b26d397645fb16a28c26e37f8ae0b39c0e599d9afbf51"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/game-artifacts/dxwnd/dxwnd.gui.log",
+      "bytes": 771,
+      "sha256": "91a576fe85dee24dd9045564a46944bba5e46fdff8350afcd2034f8156da6671"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/game-artifacts/dxwnd/dxwnd.ini",
+      "bytes": 5136,
+      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/manifest.json",
+      "bytes": 391886,
+      "sha256": "261a6034f94a5e301cdba4d0b4eafc6102d23c563e2bbae21f8f54b31781ab05"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/mapped-bodies.json",
+      "bytes": 33838,
+      "sha256": "7cb8b2f40e5c7eeb9a1655e1c7420e8f6a6e2b8bf7d3e9c0e31794afd6dcbd6d"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/navigation.json",
+      "bytes": 162581,
+      "sha256": "ae9c6ae757fd535db282aa7c689343c04eb941ca053aedba141e0ca00af6d7b4"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/observation.json",
+      "bytes": 32462,
+      "sha256": "f47a0ebbcb93a0e5aae3848ce79954d57ddfc11e0b42d3d1263f379387e96fa0"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/observe.py",
+      "bytes": 554,
+      "sha256": "1f86a102136a8fb2a81f5f51ca45df8af3196959d3cefc9128b130e79ef263a0"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/plan.json",
+      "bytes": 800,
+      "sha256": "5b89f5a9a6b4a794334fd1711b8130ee492ffeb10e720db46440a659f364e2f1"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/loaded.png",
+      "bytes": 541398,
+      "sha256": "e08f602a6881d93e980f3fa7ef50d6a3c19c1c176e679906ff594f7797ed6f14"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/navigation-start.png",
+      "bytes": 541441,
+      "sha256": "1899edec03fa6bd93a992acdc6edb4f72c4f9da75a5a73546663903e0dffdb84"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/p382-associated-hit.png",
+      "bytes": 674437,
+      "sha256": "c16a4a1c0bee2c127a9ef1b727bb11452bb7e2453b757fa3a0d4704544b2bd54"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/p382-dialogue-active.png",
+      "bytes": 701512,
+      "sha256": "7a25edf5b833b5e30f146fc10f2785b86eef370dfb48829843b6d17c8edff9e7"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/p382-dialogue-visible.png",
+      "bytes": 701536,
+      "sha256": "1702258951894fc730fc0fd65c0fe104e8e7d072c4321c42370f2a08ad15c96d"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/p382-final-dialogue.png",
+      "bytes": 701583,
+      "sha256": "b0dae15bbefd1e328bbb428696b649444e441fe4574925bcab64f759a7b0273e"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/p382-preclick.png",
+      "bytes": 674042,
+      "sha256": "d4e974e85b782ad0646f1a89ea2725a90135bf941b6030c92a18a80e489a651b"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pan-0.png",
+      "bytes": 587828,
+      "sha256": "bfad3e394a5cc1255405fbd55570b4eeb231bbd7e8d69f31313590a804cee822"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pan-1.png",
+      "bytes": 623214,
+      "sha256": "62982d51468da6c5fab40cfcf98f3bf777c1e498f56af868a0b79b5e6a74cbf1"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pan-2.png",
+      "bytes": 650949,
+      "sha256": "79cee236839bb0292fb1d57e63f47ba314a5c0442b50320219016407fdd5f827"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pan-3.png",
+      "bytes": 673279,
+      "sha256": "188754f9b3275892b73eacfb7332b7cad9928d67a6df5eb1109f91a6f74fc048"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pre-step-001-menu.png",
+      "bytes": 928572,
+      "sha256": "1f8ae694f5a78649367353fd14d21c5df864ed097b8cc5cb5265fe5ce862561f"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pre-step-002-load_menu.png",
+      "bytes": 940833,
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/pre-step-003-slot0_selected.png",
+      "bytes": 940605,
+      "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/step-000-menu.png",
+      "bytes": 730338,
+      "sha256": "c53a04c2228fb430a5b5ca0ab1a87a295364342187a38b80ef14125d4dacdd4f"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/step-001-load_menu.png",
+      "bytes": 940833,
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/step-002-slot0_selected.png",
+      "bytes": 940605,
+      "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/screenshots/step-003-loaded_candidate.png",
+      "bytes": 541435,
+      "sha256": "7b73a62199eee09ef5d4933fea4f8ca6eddc301163bde2af34c8ab5d1c4d36ed"
+    },
+    {
+      "path": "runs/iteration945-p382-native-motion/verify_publish.py",
+      "bytes": 11483,
+      "sha256": "05538986420be261e768acfdce87bac6cbe1fb6359975bd22a6ecbb184f07c01"
+    }
+  ]
+}

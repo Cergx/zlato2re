@@ -20503,5 +20503,31 @@
       "Do not repeat unchanged P618 holds or extend waits; a terrain-changing normal world action would need its own identity/causality evidence."
     ],
     "next": "Iteration945: Pivot to the authored GetWeapon route through actual L1_2.P382_Weaponary_Leader, Serverkey1/ClientID1, rather than retrying terrain-disconnected P618 in the unchanged slot0 scene. Reuse944 exact Hero22 source, P382 cell207,44 in the relaxed terrain component and P618 cell276,114 outside it; component membership is NOT native route/admission proof. Use bounded normal ground navigation/viewport pan with fresh null-hit/cursor-world/screenshot gates and exact P382 Client hit association, never stale pixels/manual actors/forced paths. Observe native path success and ordinary interaction/dialogue entry; recover actual world/intelligence inputs and full authored GetWeapon transfer/provider28/allocation/notifications/quest/XP effects before integrating bow713+50 arrows. After two materially equivalent failures choose another implementation-ready playable-spine subset, not more P618 input/wait or predicate micro-milestones. Do not infer a door identity or persistently unreachable actor from944 terrain alone. Preserve938 owner/ammo and unknown wear/stat/stack/travel/combat/Ivlis/persistence/art/identity and861 historical causes. No captured actor/items/seeds, direct dialogue invocation, flag forcing/fake stats/detached grants/unconditional XP. Inputs immutable, disposable-only runtime, verified owned cleanup, unrelated changes preserved. One coherent milestone then evidence/verification/scoped commit/update single NEXT and END; no /loop."
+  },
+  "ITERATION945_P382_NATIVE_APPROACH_INITIAL_DIALOGUE_AND_CHARACTERISTIC_RECORD": {
+    "classification": "PROVEN_RUNTIME_AND_STATIC",
+    "product": "evidence/product-iteration-945.json",
+    "native_dialogue": {
+      "pointer": "0x406f7a8",
+      "generation": 1,
+      "active": 1,
+      "script": "0x12c10860",
+      "caller": 22
+    },
+    "source_cell": [
+      200,
+      56
+    ],
+    "target_key": 1,
+    "characteristic_record_offset": "0xFF0",
+    "scalar_source_offset": "0x1000",
+    "port_gameplay_added": false,
+    "limits": [
+      "No dialogue reply selected; GetWeapon transition, QST transfer, provider28, allocation/notification and quest/XP effects are NOT observed here.",
+      "No captured raw5 stat, actor state, LastPhrase/Answer or item seed is supplied to port gameplay.",
+      "No production integration: initial strict evaluator intel-call contract and fresh characteristic initializer/formula remain unresolved; native scene admission is not a restored port actor/world.",
+      "P618 unchanged-scene terrain boundary from944 remains; no door identity or persistent reachability claim.",
+      "Prior owner/ammo, wear/stat/stack/travel/combat/Ivlis/persistence/art/identity and861 historical limits remain."
+    ]
   }
 }
