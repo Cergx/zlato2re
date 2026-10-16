@@ -1,0 +1,167 @@
+"""Cycle budget and recoverable transitions; isolated project-local fixtures only."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from automation.host_paths import assert_writable_target, resolve_host_path
+from tools import re_workflow as w
+
+
+class TestCycleWorkflow(unittest.TestCase):
+    def setUp(self):
+        base = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        self.temp = tempfile.TemporaryDirectory(prefix='workflow-tests-', dir=base)
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.put(w.STATE, 'Iteration: 946\nCurrent NEXT: fixture only\n')
+        self.set_plan('C1', 946, 5)
+        self.put(w.REPORTS, self.header('C1', 946))
+        self.put(w.STATUS, json.dumps({'schema': 1, 'active_cycle': 'C1', 'review': None,
+                                      'reporting': None, 'last_transition': None}))
+        for p in ('AUTONOMOUS_RE_GLOBAL_PLAN.md', 'AUTONOMOUS_RE_USER_ACTIONS.md', 'AUTONOMOUS_RE_LOOP.md'):
+            self.put(p, 'Fixture: not a real plan or RE outcome.\n')
+        self.put('body.md', 'Intended: fixture. Actual: interrupted sample. No port gameplay. '
+                 'Evidence: fixture only. Verification: accounting assertions. Next: fixture. '
+                 'Usage/time: unavailable.\n')
+
+    def put(self, p, value):
+        f = assert_writable_target(self.root / p); f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(value, encoding='utf-8')
+
+    def get(self, p):
+        return (self.root / p).read_text(encoding='utf-8')
+
+    def header(self, cycle, baseline):
+        return '<!-- re-reports ' + json.dumps({'cycle_id': cycle, 'review_baseline': baseline}) + ' -->\n'
+
+    def set_plan(self, cycle, baseline, n, review='reviews/review-C1.md'):
+        self.put(w.PLAN, '<!-- re-plan ' + json.dumps({'cycle_id': cycle, 'revision': 1,
+                 'status': 'active', 'type': 'investigation', 'global_milestone': 'G1',
+                 'baseline_iteration': baseline, 'review_baseline': baseline, 'N': n,
+                 'latest_review': review}) + ' -->\nFixture target/acceptance.\n')
+
+    def complete(self, n, outcome='completed'):
+        w.begin(self.root, n)
+        self.put(w.STATE, 'Iteration: %d\nCurrent NEXT: fixture only\n' % n)
+        w.finish(self.root, n, outcome, 'body.md')
+
+    def test_budget_counts_failures_research_and_interrupted_iterations(self):
+        for n, outcome in zip(range(947, 952), ('failed', 'research-only', 'interrupted', 'partial', 'completed')):
+            self.complete(n, outcome)
+        self.assertEqual(w.status(self.root)['counted_iterations'], 5)
+        self.assertEqual(w.status(self.root)['decision'], 'review_due')
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 952)
+
+    def test_started_interruption_counts_and_start_retry_cannot_authorize_more_work(self):
+        w.begin(self.root, 947)
+        before = self.get(w.REPORTS)
+        self.assertEqual(w.begin(self.root, 947)['decision'], 'already_started')
+        self.assertEqual(self.get(w.REPORTS), before)
+        self.assertEqual(w.status(self.root)['counted_iterations'], 1)
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 948)
+        self.put(w.STATE, 'Iteration: 947\n')
+        w.finish(self.root, 947, 'interrupted', 'body.md')
+        self.assertEqual(w.status(self.root)['decision'], 'execute')
+
+    def test_final_report_is_idempotent_but_conflicting_retry_is_rejected(self):
+        self.complete(947, 'failed'); before = self.get(w.REPORTS)
+        self.assertEqual(w.finish(self.root, 947, 'failed', 'body.md')['decision'], 'already_reported')
+        self.assertEqual(self.get(w.REPORTS), before)
+        self.put('body.md', 'A different claim. Usage/time unavailable.')
+        with self.assertRaises(w.WorkflowError): w.finish(self.root, 947, 'completed', 'body.md')
+        self.assertEqual(self.get(w.REPORTS), before)
+
+    def test_early_review_holds_execution_and_duplicate_request_preserves_owner(self):
+        w.request_review(self.root, 'two materially equivalent attempts failed')
+        state = w.read_status(self.root); state['review']['agent_id'] = 'ExistingReviewer'
+        w.write_status(self.root, state)
+        result = w.request_review(self.root, 'another reason')
+        self.assertEqual(result['review']['agent_id'], 'ExistingReviewer')
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 947)
+
+    def test_lost_start_or_report_cannot_evade_budget_by_renaming_preparation(self):
+        self.put(w.STATE, 'Iteration: 948\n')
+        result = w.status(self.root)
+        self.assertEqual(result['decision'], 'reconcile_accounting')
+        self.assertEqual(result['unreported_highwater'], [947, 948])
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 949)
+
+    def test_invalid_budget_and_duplicate_report_block_new_work(self):
+        for n in (0, 11):
+            self.set_plan('C1', 946, n)
+            with self.assertRaises(w.WorkflowError): w.status(self.root)
+        self.set_plan('C1', 946, 5); self.complete(947)
+        source = self.get(w.REPORTS)
+        self.put(w.REPORTS, source + source[source.index('<!-- re-report '):])
+        with self.assertRaises(w.WorkflowError): w.status(self.root)
+
+    def transition(self):
+        self.complete(947, 'research-only')
+        old_plan, old_reports = self.get(w.PLAN), self.get(w.REPORTS)
+        w.request_review(self.root, 'bounded outcome reached')
+        self.put('reviews/archive/C1/task-plan-r1.md', old_plan)
+        self.put('reviews/archive/C1/iteration-reports.md', old_reports)
+        self.put('reviews/archive/C1/closure.json', json.dumps({'cycle_id': 'C1',
+                 'final_revision': 1, 'status': 'partial', 'outcome': 'Fixture observation, no port gameplay',
+                 'iteration_range': [947, 947]}))
+        self.put('reviews/review-C1.md', 'Fixture review; no real RE happened.\n')
+        self.set_plan('C2', 947, 2)
+        self.put(w.REPORTS, self.header('C2', 947))
+        archives = [{'kind': kind, 'path': path, 'sha256': w.digest(self.root, path)} for kind, path in (
+            ('task_plan', 'reviews/archive/C1/task-plan-r1.md'),
+            ('reports', 'reviews/archive/C1/iteration-reports.md'),
+            ('closure', 'reviews/archive/C1/closure.json'))]
+        r = {'schema': 1, 'status': 'ready', 'transition_id': 'C1', 'closed_cycle': 'C1',
+             'next_cycle': 'C2', 'review_path': 'reviews/review-C1.md',
+             'review_sha256': w.digest(self.root, 'reviews/review-C1.md'),
+             'next_plan_sha256': w.digest(self.root, w.PLAN),
+             'global_plan_sha256': w.digest(self.root, 'AUTONOMOUS_RE_GLOBAL_PLAN.md'),
+             'user_actions_sha256': w.digest(self.root, 'AUTONOMOUS_RE_USER_ACTIONS.md'),
+             'reports_sha256': w.digest(self.root, w.REPORTS),
+             'closure_path': 'reviews/archive/C1/closure.json', 'archives': archives}
+        self.put('receipt.json', json.dumps(r))
+        return r
+
+    def test_missing_archive_prevents_activation_without_clearing_pending_review(self):
+        self.transition(); before = self.get(w.STATUS); reports = self.get(w.REPORTS)
+        (self.root / 'reviews/archive/C1/iteration-reports.md').unlink()
+        with self.assertRaises((w.WorkflowError, OSError)): w.activate(self.root, 'receipt.json')
+        self.assertEqual(self.get(w.STATUS), before)
+        self.assertEqual(self.get(w.REPORTS), reports)
+
+    def test_interrupted_review_and_completed_activation_are_recoverable(self):
+        r = self.transition(); r['status'] = 'preparing'; self.put('receipt.json', json.dumps(r))
+        self.assertEqual(w.status(self.root)['decision'], 'review_pending')
+        with self.assertRaises(w.WorkflowError): w.activate(self.root, 'receipt.json')
+        r['status'] = 'ready'; self.put('receipt.json', json.dumps(r))
+        self.assertEqual(w.activate(self.root, 'receipt.json')['active_cycle'], 'C2')
+        self.assertEqual(w.status(self.root)['decision'], 'execute_reporting_pending')
+        self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'already_activated')
+        self.assertIsNotNone(w.read_status(self.root)['reporting'])
+
+    def test_incomplete_reporting_is_retained_and_ack_retry_does_not_reopen_it(self):
+        self.transition(); w.activate(self.root, 'receipt.json')
+        prefix = '<!-- re-result {"kind":"cycle_result","cycle_id":"C1"} -->\n'
+        self.put(w.RESULTS, prefix + 'Незавершённая запись.')
+        with self.assertRaises(w.WorkflowError): w.reported(self.root, 'C1')
+        self.assertIsNotNone(w.read_status(self.root)['reporting'])
+        self.put(w.RESULTS, prefix + 'Результат учебной фикстуры, не игровое исследование.\n<!-- /re-result -->\n')
+        self.assertEqual(w.reported(self.root, 'C1')['decision'], 'report_acknowledged')
+        self.assertEqual(w.reported(self.root, 'C1')['decision'], 'already_acknowledged')
+        self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'already_activated')
+        self.assertIsNone(w.read_status(self.root)['reporting'])
+
+    def test_default_accounting_does_not_rewrite_owner_plans_or_russian_results(self):
+        self.put(w.RESULTS, 'Existing reporter-owned result.\n')
+        owned = [w.PLAN, w.RESULTS, 'AUTONOMOUS_RE_GLOBAL_PLAN.md',
+                 'AUTONOMOUS_RE_USER_ACTIONS.md', 'AUTONOMOUS_RE_LOOP.md']
+        before = {p: self.get(p) for p in owned}
+        self.complete(947, 'failed'); w.request_review(self.root, 'precise blocker invalidates route')
+        self.assertEqual({p: self.get(p) for p in owned}, before)
+
+
+if __name__ == '__main__':
+    unittest.main()

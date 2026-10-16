@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "BOOTSTRAP-946",
+  "closed_cycle": null,
+  "next_cycle": "RE-C001",
+  "review_path": "reviews/review-bootstrap-946.md",
+  "review_sha256": "d002f9dcb0e4cbcf3401b194ecc62ce0ac8b0abf7da76705923407f391ec3cbb",
+  "next_plan_sha256": "777582da657b388d8bf0311ac57202e9db7344bc73f5be7ea31952ca342fd2ec",
+  "global_plan_sha256": "61fe2ffefe2bde3f25fc07067ad9b47a267214913d65d63d7aa672fa00940172",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "reports_sha256": "2cb805515b3f400724ffe0f234f689ff64e84182a560c57e71bf9fd605624c8a",
+  "closure_path": null,
+  "archives": []
+}

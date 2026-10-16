@@ -1,0 +1,169 @@
+{
+  "kind": "workflow_setup_not_RE_iteration",
+  "baseline_iteration": 946,
+  "closed_cycles": [],
+  "active_cycle": {
+    "cycle_id": "RE-C001",
+    "revision": 1,
+    "status": "active",
+    "type": "investigation+gameplay integration",
+    "global_milestone": "G1",
+    "baseline_iteration": 946,
+    "review_baseline": 946,
+    "N": 5,
+    "latest_review": "reviews/review-bootstrap-946.md"
+  },
+  "live_status": {
+    "cycle_id": "RE-C001",
+    "N": 5,
+    "counted_iterations": 0,
+    "iteration_ids": [],
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 947
+  },
+  "verification": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_re_workflow.py"
+      ],
+      "returncode": 0,
+      "log": "runs/workflow-bootstrap-946/check-01.log",
+      "seconds": 1.604
+    },
+    {
+      "command": [
+        "python",
+        "tools/re_workflow.py",
+        "verify-transition",
+        "--receipt",
+        "reviews/transitions/bootstrap-946.json"
+      ],
+      "returncode": 0,
+      "log": "runs/workflow-bootstrap-946/check-02.log",
+      "seconds": 0.098
+    },
+    {
+      "command": [
+        "python",
+        "tools/re_workflow.py",
+        "reported",
+        "--cycle",
+        "BOOTSTRAP-946"
+      ],
+      "returncode": 0,
+      "log": "runs/workflow-bootstrap-946/check-03.log",
+      "seconds": 0.095
+    },
+    {
+      "command": [
+        "python",
+        "tools/re_workflow.py",
+        "activate",
+        "--receipt",
+        "reviews/transitions/bootstrap-946.json"
+      ],
+      "returncode": 0,
+      "log": "runs/workflow-bootstrap-946/check-04.log",
+      "seconds": 0.1
+    },
+    {
+      "command": [
+        "python",
+        "tools/re_workflow.py",
+        "status"
+      ],
+      "returncode": 0,
+      "log": "runs/workflow-bootstrap-946/check-05.log",
+      "seconds": 0.093
+    },
+    {
+      "command": [
+        "python",
+        "tools/validate_evidence.py"
+      ],
+      "returncode": 0,
+      "log": "runs/workflow-bootstrap-946/check-06.log",
+      "seconds": 0.899
+    }
+  ],
+  "final_receipt_verification": "runs/workflow-bootstrap-946/check-final-transition.log",
+  "role_routing": {
+    "strategist": "runs/workflow-bootstrap-946/strategist-routing.json",
+    "reporter_initial": "runs/workflow-bootstrap-946/reporter-routing.json",
+    "reporter_recovery": "runs/workflow-bootstrap-946/reporter-recovery-routing.json"
+  },
+  "routing_verified": {
+    "strategist": "@slow -> openai-codex/gpt-6.1-sol:high",
+    "reporter": "@task -> openai-codex/gpt-6-luna:medium",
+    "fallback": false,
+    "model_role_mappings_changed": false,
+    "shared_parent_checkout_edits_observed": true,
+    "automatic_child_repo_rules_observed": false,
+    "explicit_child_AGENTS_and_protocol_reads_observed": true
+  },
+  "reporting_incident": {
+    "original_status_was_written": true,
+    "clarification_attempt_overwrote_original": true,
+    "cause": "unknown; fresh child read appeared empty despite prior parent read",
+    "success_claim_not_trusted": true,
+    "pending_retained_until_verified_recovery": true,
+    "recovery": "task-role reporter appended its retained original text after unchanged clarification",
+    "prior_prefix_bytes_unchanged": true,
+    "source_artifact_CRLF_normalized_for_text_comparison": true,
+    "ordinary_write_tool_withheld_in_recovery_session": true,
+    "complete_unique_bootstrap_blocks": 1,
+    "source_paths": [
+      "runs/workflow-bootstrap-946/reporter-original-output.md",
+      "runs/workflow-bootstrap-946/reporter-clarification-before-recovery.md"
+    ]
+  },
+  "recovery_checks": [
+    "failed/research-only/interrupted starts count toward N",
+    "N exhaustion blocks next start",
+    "early review holds execution and retains existing reviewer",
+    "lost accounting requires reconciliation",
+    "duplicate report retries idempotent; conflicting reports reject",
+    "missing archives and preparing receipts do not activate",
+    "ready transition activation retry does not reopen reporting",
+    "incomplete reporter block retains pending; ack retry idempotent",
+    "default accounting preserves owner plans and results"
+  ],
+  "preservation": {
+    "unrelated_inventory": "runs/workflow-bootstrap-946/working-tree-before.txt",
+    "loop_original_worktree_prefix_bytes": 22726,
+    "loop_original_prefix_unchanged": true,
+    "single_STATE_Current_NEXT": true,
+    "stage_LOOP_strategy": "original HEAD bytes plus only slow-owned appended suffix; retain user dirty prefix unstaged"
+  },
+  "runtime_cleanup": {
+    "native_game_launches": 0,
+    "debugger_or_instrumentation_installs": 0,
+    "owned_agent_jobs_completed": [
+      "ReStrategyBootstrap946",
+      "ReResultsBootstrap946",
+      "ReResultsStatusCorrection946",
+      "ReResultsRecovery946"
+    ],
+    "fixture_directories_removed_by_TemporaryDirectory": true
+  },
+  "limits": [
+    "Instruction-driven loop entry/dispatch, not hooks or autonomous scheduler",
+    "Ownership is workflow policy, not filesystem ACL enforcement",
+    "96 mounted MCP tools remain visible to reporter; not a security sandbox",
+    "No real future closed cycle has yet been processed; transition failures exercised with isolated project-local fixtures",
+    "No gameplay, native state or full unchanged port UI was reverified by setup",
+    "No new task-cycle outcome fabricated; bootstrap result excluded"
+  ],
+  "measured_usage": "model token/cost usage unavailable; per-command wall times in verification records",
+  "next_external_action": "Read authoritative files and run python tools/re_workflow.py status before planning the one permitted substantive Iteration947 milestone"
+}

@@ -147,3 +147,44 @@ Abandon the risky path and choose a different task when an action would require:
 - terminating a process whose ownership cannot be established.
 
 A single blocked experiment is not a reason to stop the whole session: move to another useful direction and record what blocked the first one.
+
+
+## 12. Persistent cycle dispatch (bootstrap946 addition)
+
+This appended section clarifies planning authority without replacing the policy
+above: STATE is factual authority and contains the only Current NEXT; GLOBAL_PLAN
+owns global outcomes and TASK_PLAN owns the active bounded cycle. OMP todo is the
+iteration execution plan. Follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` and the
+persistent cycle section of AGENTS.md; existing runtime/safety boundaries remain.
+
+On each **later external invocation**, read STATE, TASK_PLAN, REPORTS and workflow
+status and run `python tools/re_workflow.py status` before substantive work.
+Reconcile every started iteration, including failures/interruption; record begin
+before RE and finish afterward. N is a maximum (<=10), not a task checklist.
+
+When review is pending or required (budget, achieved outcome, material departure,
+invalidated route, two equivalent failures, contradiction, protected edit or
+demonstrated bottleneck), default records pending and dispatches a fresh
+`re-strategist` through the existing slow role, with compact file-path context.
+If its recorded reviewer is still running, wait: never dispatch a duplicate.
+Recover interrupted transitions only after confirming the old session is inactive.
+Slow owns plans/LOOP/USER_ACTIONS, review, archive-before-reset and ready receipt;
+default alone aligns factual STATE/NEXT and verifies/activates the transition.
+
+After activation default explicitly dispatches a fresh `re-results-reporter`
+through the existing task role for the **previous archived cycle**, and waits for
+its completed RESULTS_RU block before acknowledging it. Bootstrap instead reports
+BOOTSTRAP-946 status, excluded from closed-cycle results, with no invented archives.
+Keep failed editorial reporting pending and retry before the next transition;
+it need not block valid independent RE within the new budget. Never rerun strategy
+merely to repair a report. Verify actual routing metadata; do not alter user role
+mappings or silently fall back. Neither specialist recursively launches agents.
+
+After normal review and reporting, read the finalized handoff/plan and update the
+execution todo. Once pending review/accounting is resolved, default may continue
+the one permitted substantive milestone in the current external invocation if none
+has started. If a substantive milestone already ran, end the invocation instead.
+Routine in-cycle work needs no consultation; standing authorization survives return.
+Review/reporting consume no RE iterations and do not themselves force a new
+external invocation. Only THIS bootstrap setup must end without Iteration947.
+Never start `/loop` yourself.

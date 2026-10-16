@@ -12,6 +12,13 @@ Research selection rule (user steering, iteration811): Every research milestone 
 Iteration: 946
 Last completed: **Iteration946 — One ordinary P382 equipment request consumed; next dialogue and named-state transition observed, six owners/eleven items unchanged. Reusable runner and compact Luna handoff preserved. No new port gameplay.**
 
+## Persistent cycle workflow — setup only
+
+- Gameplay baseline remains Iteration946; setup did not start Iteration947, close a task cycle or add gameplay. Active slow-finalized cycle: `RE-C001`, revision1, investigation + gameplay integration, G1, maximum N=5. Target/acceptance: `AUTONOMOUS_RE_TASK_PLAN.md`; strategic baseline: `reviews/review-bootstrap-946.md`. The existing single Current NEXT below remains aligned.
+- Before substantive RE, run `python tools/re_workflow.py status` and follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`. Real shared-checkout invocations verified `re-strategist` → `@slow` / `openai-codex/gpt-6.1-sol:high` and `re-results-reporter` → `@task` / `openai-codex/gpt-6-luna:medium`; mappings were not changed. Child assignments explicitly read AGENTS/protocol because automatic child project-context injection was not observed.
+- Plans/reviews and user recommendations are slow-owned; `AUTONOMOUS_RE_USER_ACTIONS.md` currently requires no user assistance. Reporter-owned `AUTONOMOUS_RE_RESULTS_RU.md` contains bootstrap status only, expressly not a completed cycle. Its initially overwritten entry was recovered by the reporter from retained source, with pending acknowledgement withheld until actual prefix/unique-block checks passed. Detailed setup/routing/accounting proof: `runs/workflow-bootstrap-946/verification.json`.
+- Dispatch and review are instruction-driven through AGENTS/LOOP, not an automatic scheduler or filesystem ownership enforcement. No gameplay/native process or instrumentation was launched during setup. Preserve the unrelated inventory in `runs/workflow-bootstrap-946/working-tree-before.txt`; the preexisting dirty LOOP prefix is excluded from the setup commit.
+
 ## Luna handoff — active summary
 
 - **Launch from repository root:** `python -m replay.input_play --play` (default L1_3); measured movement scenario: `python -m replay.input_play --play rl_5`. Current headless resource/captured-checkpoint smoke passed: `python -m replay.input_play --smoke --output runs/iteration946-port-smoke`. This invocation did not reverify the unchanged full Tk calculated chain; its prior observing evidence is in products934/935.

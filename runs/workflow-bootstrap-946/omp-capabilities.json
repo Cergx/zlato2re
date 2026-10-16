@@ -1,0 +1,26 @@
+{
+  "omp_version": "18.11.1",
+  "role_mappings_observed": {
+    "slow": "openai-codex/gpt-6.1-sol:high",
+    "task": "openai-codex/gpt-6-luna:medium"
+  },
+  "agentModelOverrides": {},
+  "agentPrewalk": {},
+  "agentAdvisor": {
+    "task": "off"
+  },
+  "isolation_enabled": false,
+  "extensions": [],
+  "disabled_context_extensions": [],
+  "role_mappings_changed": false,
+  "loading": "Root AGENTS is the loaded top-level project convention; tested task child omitted repo-rules and explicitly read AGENTS instead. Both agent definitions now mandate this read.",
+  "sources": [
+    "omp://task-agent-discovery.md",
+    "omp://tools/task.md",
+    "omp://context-files.md",
+    "cfg://modelRoles",
+    "cfg://task"
+  ],
+  "ownership": "instruction rules, not filesystem enforcement",
+  "automatic_triggers": "none; checked and dispatched at loop entry"
+}

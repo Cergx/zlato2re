@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "active_cycle": "RE-C001",
+  "last_transition": {
+    "id": "BOOTSTRAP-946",
+    "receipt": "reviews/transitions/bootstrap-946.json"
+  },
+  "review": null,
+  "reporting": null
+}

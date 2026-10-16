@@ -1,0 +1,45 @@
+{
+  "agent_id": "ReResultsRecovery946",
+  "agent": "re-results-reporter",
+  "modelRole": "task",
+  "resolvedModel": "openai-codex/gpt-6-luna:medium",
+  "model_changes": [
+    {
+      "model": "openai-codex/gpt-6-luna",
+      "resolvedModelIsFallback": false
+    }
+  ],
+  "thinking_levels": [
+    "medium"
+  ],
+  "spawns": "",
+  "has_task_tool": false,
+  "automatic_repo_rules": false,
+  "supplied_assignment_chars": 1202,
+  "authoritative_read_paths": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md:1-100",
+    "runs/workflow-bootstrap-946/reporter-original-output.md:1-100",
+    "runs/workflow-bootstrap-946/reporter-clarification-before-recovery.md:1-100",
+    "reviews/transitions/bootstrap-946.json",
+    "reviews/workflow-status.json",
+    "reviews/review-bootstrap-946.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md:1-5"
+  ],
+  "write_tools": [
+    {
+      "tool": "edit",
+      "path": null
+    }
+  ],
+  "complete_session_log": "C:\\Users\\serfe\\.omp\\agent\\sessions\\--C--re-zlato2re--\\2026-10-08T23-34-25-278Z_01a11dde-38fe-7171-beb2-a6b56a148bee\\ReResultsRecovery946.jsonl",
+  "ordinary_write_tool_available": false,
+  "mounted_mcp_tool_count": 96,
+  "preservation": {
+    "existing_prefix_bytes_unchanged": true,
+    "original_reporter_text_restored": true,
+    "artifact_crlf_normalized": true,
+    "complete_unique_bootstrap_blocks": 1
+  }
+}

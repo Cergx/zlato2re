@@ -1,0 +1,72 @@
+[
+  {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_re_workflow.py"
+    ],
+    "returncode": 0,
+    "log": "runs/workflow-bootstrap-946/check-01.log",
+    "seconds": 1.604
+  },
+  {
+    "command": [
+      "python",
+      "tools/re_workflow.py",
+      "verify-transition",
+      "--receipt",
+      "reviews/transitions/bootstrap-946.json"
+    ],
+    "returncode": 0,
+    "log": "runs/workflow-bootstrap-946/check-02.log",
+    "seconds": 0.098
+  },
+  {
+    "command": [
+      "python",
+      "tools/re_workflow.py",
+      "reported",
+      "--cycle",
+      "BOOTSTRAP-946"
+    ],
+    "returncode": 0,
+    "log": "runs/workflow-bootstrap-946/check-03.log",
+    "seconds": 0.095
+  },
+  {
+    "command": [
+      "python",
+      "tools/re_workflow.py",
+      "activate",
+      "--receipt",
+      "reviews/transitions/bootstrap-946.json"
+    ],
+    "returncode": 0,
+    "log": "runs/workflow-bootstrap-946/check-04.log",
+    "seconds": 0.1
+  },
+  {
+    "command": [
+      "python",
+      "tools/re_workflow.py",
+      "status"
+    ],
+    "returncode": 0,
+    "log": "runs/workflow-bootstrap-946/check-05.log",
+    "seconds": 0.093
+  },
+  {
+    "command": [
+      "python",
+      "tools/validate_evidence.py"
+    ],
+    "returncode": 0,
+    "log": "runs/workflow-bootstrap-946/check-06.log",
+    "seconds": 0.899
+  }
+]

@@ -1,0 +1,189 @@
+# Persistent autonomous RE cycle workflow
+
+This is instruction-driven dispatch at each external loop entry, not a scheduler,
+background daemon, hook, filesystem ACL or automatic model switch. Existing safety,
+native-evidence, real-surface verification and one-RE-milestone-per-invocation rules
+remain. Workflow setup/reviews/results reporting are not RE iterations. STATE is
+factual authority and contains the **only** `Current NEXT`; plans describe outcomes,
+not a second iteration-level NEXT. OMP `todo` remains the per-iteration execution plan.
+
+## Ownership after bootstrap
+
+| Surface | Writer |
+| --- | --- |
+| GLOBAL_PLAN, TASK_PLAN, LOOP, USER_ACTIONS; reviews, plan/report archives, transition receipts | `re-strategist`, through existing `slow` role only |
+| Factual STATE and its single NEXT; appended iteration start/report entries; workflow pending/ack status | default agent |
+| RESULTS_RU, including bootstrap status and incomplete-entry repair | `re-results-reporter`, through existing `task` role only |
+
+Other agents cannot edit these surfaces. Default may propose changes and commit
+completed owner edits without rewriting them. Slow returns factual/NEXT alignment
+to default rather than editing STATE. Ownership is a workflow rule, not technical
+filesystem enforcement. Do not change user model-role mappings. Missing/mismatched
+routing must remain pending, never silently fall back to default.
+
+## Before substantive work
+
+1. Read LOOP, factual STATE/compact handoff, active TASK_PLAN, REPORTS and
+   `reviews/workflow-status.json`; run `python tools/re_workflow.py status`.
+2. Resolve unfinished reports from STATE and selected evidence. Never call failed,
+   research-only or interrupted substantive work mere preparation. The budget uses
+   unique started iteration IDs, including unfinished ones. A STATE high-water
+   without matching accounting blocks new work until reconciled.
+3. Pending review/transition: inspect the recorded agent once. If still running,
+   wait; do not spawn another reviewer. If failed/interrupted/dead, preserve all
+   inputs and resume that transition in a **fresh** task session only after verifying
+   no prior reviewer remains active. Update the pending agent ID. Never infer
+   completion from files appearing or from an old agent name after restart.
+4. Review is mandatory before exceeding N (1..10), or earlier on achieved outcome,
+   material departure, invalidated route, two equivalent failures, contradicted
+   assumption, protected-file change or demonstrated operational bottleneck.
+   Use `request-review --reason <specific-reason>` and dispatch slow; do not begin
+   another RE iteration while it is pending. N is a maximum, not a quota.
+5. An editorial results-reporting failure remains durably pending but need not
+   block valid work within the next cycle budget. Retry before the next cycle
+   transition. Do not rerun strategic review to repair a Russian summary.
+6. Otherwise maintain the OMP execution plan and run
+   `python tools/re_workflow.py begin --iteration <number>` **before** substantive
+   RE. It appends one durable start marker, not an outcome claim. Routine choices
+   within the active plan need no strategic consultation. Never manufacture N steps.
+
+## Iteration close
+
+Verify the changed surface, preserve evidence, clean verified owned runtime and
+instrumentation, and update factual STATE/NEXT. Append exactly one compact report:
+
+```text
+python tools/re_workflow.py finish --iteration <number> --outcome <outcome> --body runs/<id>/iteration-report.md
+```
+
+Outcomes: `completed`, `partial`, `failed`, `research-only`, `interrupted`. Normally
+<=200 words: intended outcome; actual result; new executable port behavior (or none);
+native/static findings and meaning; blocker/refutation; meaningful verification and
+code/evidence/commit references; proposed action; measured usage/time or `unavailable`.
+Distinguish native, calculated port, captured/admitted, PORT_ONLY and unsupported.
+No raw logs here. The canonical report markers carry iteration/cycle IDs. Identical
+retry is a no-op; a different second final report is rejected. Correct a factual
+mistake explicitly, preserving its original report. A started interrupted iteration
+must be accounted accurately before another starts, not reused for indefinite work.
+Commit only coherent owned changes. The helper never changes protected plans,
+resets REPORTS or executes a task/model/game. It cannot infer semantic early-review
+conditions: default must request them. Run status after closing; at N or achieved
+outcome dispatch slow. Preserve the existing external invocation stop boundary.
+
+## Fresh, compact OMP task dispatch
+
+Project definitions: `.omp/agents/re-strategist.md` (`model: "@slow"`) and
+`.omp/agents/re-results-reporter.md` (`model: "@task"`). No prewalk, advisor or child
+spawns. Verify effective `task.agentModelOverrides`, agent prewalk/advisor settings
+and resolved model metadata before trusting the route. Do not change role mappings.
+Current installed version/discovery evidence: `runs/workflow-bootstrap-946/`.
+
+Use `task` with the agent name, a fresh unique invocation name, shared compact
+context and one assignment. Supply repository path, cycle ID/reason and authoritative
+file paths, explicitly including `AGENTS.md` and this workflow document; require
+their reads before work. Do **not** attach the main conversation, all evidence or
+raw logs. OMP18.11.1's tested task child received normal system/skills/task context
+but no automatic repo-rules block: project instructions must be read explicitly.
+New top-level sessions discover the root AGENTS through the installed context
+loader; this does not imply that an already-running child reloads it. Tool lists
+may also receive additive MCP tools: ownership is not an access-control sandbox.
+Omit isolation (verified disabled at bootstrap); confirm edits appear in the actual checkout. Recheck if settings change. After dispatch persist returned
+agent ID in workflow status. Completion auto-delivers; use `wait` only when blocked,
+then inspect the completed handoff and files. No recursive reviews/advisor sessions.
+
+## Strategic transition (slow only)
+
+Bootstrap is `BOOTSTRAP-946`, baseline946, no closed RE cycle and no historical
+reports fabricated. Slow finalizes initial plans and Russian user actions, reviews
+initial strategy, then writes a ready bootstrap receipt. Initial N defaults5.
+
+For a normal close/material revision:
+
+1. Independently inspect actual results, selectively checking code/evidence. Write
+   `reviews/review-<cycle-id>.md`, normally500–900 words when useful: candid verdict,
+   supported behavior/remaining labels, necessary dependencies, repeated research,
+   fragmentation/setup failures, corrections, next outcome, escalation conditions,
+   optimization assessment and useful user assistance. Recommendations are advisory
+   unless a real prerequisite/authorization boundary applies.
+2. Archive the **verbatim final task-plan revision and active REPORTS** first:
+   `reviews/archive/<cycle-id>/task-plan-r<revision>.md` and `iteration-reports.md`.
+   Add `closure.json` with cycle, final revision, actual iteration range, outcome and
+   status `completed|partial|blocked|superseded`. Never overwrite different archives;
+   identical retry reuses them. A material replacement closes the old cycle and uses
+   a fresh cycle ID; do not erase its budget by renaming preparation.
+3. Update GLOBAL_PLAN where justified; write the next TASK_PLAN with N<=10 and
+   refresh Russian USER_ACTIONS. Required plan fields are in its `re-plan` metadata
+   plus human sections: ID/revision/type/global milestone, coherent target,
+   baseline iteration/review baseline, N, observable acceptance, necessary reuse,
+   short ordered work, checkpoints/early review/stops, boundaries, latest review and
+   relevant recommendations. Archive even an unexecuted superseded plan honestly.
+4. Validate review, archives/hashes and next plan. **Only then** reset REPORTS to
+   its next-cycle header. If interruption occurs at any point, the pending review
+   blocks new RE; the original reports must remain in place or in verified archives.
+5. Last, write `reviews/transitions/<closed-cycle-id>.json`, `status:"ready"`, with
+   next-cycle/plan/review hashes, immutable archive paths/hashes and closure path.
+   Bootstrap uses `bootstrap-946.json`, `closed_cycle:null`, no fabricated archives.
+   Use the receipt schema below. This is a completion record, not a checkbox
+   replacing verification. Return paths and recommended STATE/NEXT alignment.
+6. Default verifies with `verify-transition --receipt <path>`, aligns factual
+   STATE/NEXT without rewriting owner edits, then `activate --receipt <path>`.
+   Activation clears pending review and creates pending reporting for the **old**
+   cycle (bootstrap status only initially). Retry of the same activation is a no-op;
+   never reset reports or restart reporting after acknowledged completion.
+
+Receipt JSON fields: `schema:1`, `status:"ready"`, `transition_id`, `closed_cycle`
+(string or null), `next_cycle`, `review_path`, `review_sha256`,
+`next_plan_sha256`, `global_plan_sha256`, `user_actions_sha256`,
+`reports_sha256` (new empty active report file), `closure_path` (or null),
+`archives:[{kind:"task_plan"|"reports"|"closure",path,sha256}]` (empty on bootstrap).
+The archived plan and reports must name `closed_cycle`; the new plan/report header
+must name `next_cycle`. A pending incomplete transition never counts as active.
+
+## Results reporting after new planning
+
+Default dispatches fresh `re-results-reporter` after successful activation and waits.
+Supply old archived plan/reports, completed review, closure and selectively relevant
+evidence paths. New plan is direction context only. Reporter writes **only** RESULTS_RU
+and its own temporary artifacts; never code/evidence/plans/STATE/LOOP, experiments,
+new direction or further agents. Normally60–120 Russian words per closed cycle:
+cycle/range, goal, concrete result/acceptance, meaningful user check if available,
+main limitation and detailed review reference. Say explicitly if no gameplay was
+added. Optimization results require measured comparison or honest `unmeasured`.
+
+Use one block per cycle:
+`<!-- re-result {"kind":"cycle_result","cycle_id":"..."} -->` ...
+`<!-- /re-result -->`. Before append, check cycle ID. Completed duplicate is a no-op;
+repair incomplete tail on retry, never append another copy. Initial bootstrap uses
+`kind:"bootstrap_status",cycle_id:"BOOTSTRAP-946"` and explicitly says it is excluded
+from closed-cycle results. After verifying the completed block, default runs
+`python tools/re_workflow.py reported --cycle <id>`. On failure keep pending marker
+and immutable source archives; retry reporter, not review. Read the new plan and
+slow handoff, update OMP iteration plan, and continue on the next permitted external
+invocation. Setup must end without Iteration947 or `/loop`.
+
+Reporter preservation guard: use explicit ranged reads and fresh hash-anchored gap
+edits, never a whole-file overwrite of existing results. The reporter definition
+withholds the ordinary `write` tool. This is a scoped tool restriction, not a
+filesystem ACL. Bootstrap caught a clarification overwriting the prior block;
+the pending marker was retained and a fresh reporter restored its own logged text
+by appending after the unchanged clarification. Parent verifies the actual prefix
+and complete unique marker before acknowledgement, not the agent's success claim.
+
+## Machine-readable headers
+
+TASK_PLAN has one JSON comment `<!-- re-plan {"cycle_id":"RE-C001","revision":1,
+"status":"active","type":"investigation+gameplay integration","global_milestone":"G...",
+"baseline_iteration":946,"review_baseline":946,"N":5,"latest_review":"reviews/..."} -->`
+(on one line). REPORTS begins `<!-- re-reports {"cycle_id":"RE-C001",
+"review_baseline":946} -->` on one line. The helper emits start/report markers.
+`reviews/workflow-status.json` stores active cycle, pending review agent/reason,
+last transition and pending results reporting. No token/time estimates are fabricated.
+
+## Optimization restraint
+
+Assess demonstrated expensive setup/context, duplicate scans/validation, unreliable
+observation and overly broad tests. An optimization cycle may be1–2 iterations: name
+observed bottleneck, bounded change, measured baseline or honest observable proxy,
+acceptance/regressions, benefit and limits. No speculative optimization, weaker gates
+or repeated infrastructure polishing. Workflow operations do not consume RE N, but
+must not become the main workload. Optional user assistance never stops other work.
