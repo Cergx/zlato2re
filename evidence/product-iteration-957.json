@@ -1,0 +1,45 @@
+{
+  "iteration": 957,
+  "cycle_id": "RE-C009",
+  "status": "RESEARCH_ONLY_CURRENT_ACTOR_PRODUCER_UNSUPPORTED",
+  "intended_outcome": "Recover the minimum portable current-actor INTELLIGENCE producer used by packaged P382 and integrate only if its production inputs and exact calculated integer are grounded.",
+  "new_executable_gameplay_behavior": false,
+  "production_code_changed": [],
+  "finding": {
+    "native_query": "Existing Iteration940 static evidence maps 0x04000000 to RS_GetPersonParameterI/handler 0x140404F0; its INTELLIGENCE arm resolves an actor via 0x1402914C, reads actor+0x04 as a key, then routes through DAT_14088E00 and helper 0x1400D4C0; signed EAX is converted to numeric result with FILD. This proves query shape, not a reproducible current-actor input.",
+    "calculation_boundary": "The existing helper record documents manager synchronization, selector-10 aggregation, conversion/rounding, optional modifier, a separate characteristic-15 threshold, and a configured ceiling. Exact current Hero initialization, required context/config values and final production output are unresolved. Iteration945's sampled manager scalar 5 is actor-record-backed cache input, explicitly not a final result or seed.",
+    "port_consumer": "replay/input_play.py start_kotar_dialogue -> _initial_kotar_page passes only _kotar_initial_world_inputs (the three packaged dialogue globals), phrase/answer reset, inventory and resources. _kotar_page_from_state invokes evaluate_supported_dialogue with that state. replay/scene_render.py Player contains scene, x and y only; this admitted call does not supply an actor identity or characteristic source.",
+    "fail_closed_edge": "The evaluator accepts only call-result target 'result'. The exact packaged P382 graph writes 0x04000000(Hero, INTELLIGENCE) into script-local 'intel', so it is rejected before page/continuation calculation. Adding the target name alone would still have no supported actor producer, initialization or input.",
+    "authored_person_boundary": "person_script.py parses an authored intelligence scalar at offset 0x1000, but no current actor identity/resource binding or native initialization contract joins that scalar to this admitted viewer path. It is not a permissible production substitution."
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-939.json:321-323",
+    "evidence/product-iteration-940.json:343-347",
+    "evidence/product-iteration-945.json:331-347",
+    "evidence/product-iteration-946.json:247-293",
+    "replay/cs_dialogue.py:133-188",
+    "replay/input_play.py:1860-1875",
+    "replay/input_play.py:2309-2395",
+    "replay/person_script.py:35-43",
+    "replay/scene_render.py:206-219"
+  ],
+  "decision": {
+    "integration": "Not supported in this cycle; preserve strict rejection. Do not seed sampled native 5, inject a person fixture, add a detached callback/getter, or play captured dialogue/rewards.",
+    "native_observation": "Iteration946's native intel=5 remained stable across the first request reply and is only a captured observation; no new native observation was performed.",
+    "scope_limits": [
+      "No native game, DXWnd, input, capture, debugger or instrumentation used in this cycle.",
+      "No intelligence formula, XP, allocation, notification, equipment transfer or world initialization expansion.",
+      "No current actor/admission semantics added to the runnable port."
+    ],
+    "next_review_question": "Choose whether an independently evidenced current-actor identity and fresh characteristic initialization source can be closed without requiring whole-subsystem recovery; otherwise pivot to a different supported gameplay contract."
+  },
+  "verification": {
+    "method": "Targeted inspection of the existing registered-query evidence, exact P382 call-result evidence, evaluator, admitted caller, packaged dialogue-input builder, person parser and Player model.",
+    "runtime_or_test_run": false,
+    "reason_not_run": "No production behavior changed; repeating the existing Iteration946 port smoke would not test a changed surface. Existing exact consumer rejection and prior evidence remain linked above.",
+    "owned_runtime_processes": [],
+    "instrumentation": "none",
+    "preexisting_integrity_mismatch": "Initial validator run reported STATE header 956 versus recorded_at_iteration 953. After updating STATE to Iteration957, the established evidence writer corrected recorded_at_iteration to 957; lesson maximum/count remain 133/132. The final validator passed with 1294 evidence files and zero failures.",
+    "final_evidence_validation": "python tools/validate_evidence.py passed: evidence files=1294, failures=0."
+  }
+}
