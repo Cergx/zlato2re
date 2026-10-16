@@ -14,6 +14,9 @@ BT_HERO wallet/owner rows. On non-`rl_5` views, a selected exact saved area
 can load into the generic debug mover only after an explicit user-entered
 source-pixel start; it does not restore actor identity, position, or world
 state. The viewer never writes native saves.
+`--play --checkpoint-path PATH` saves and `--play --resume-checkpoint PATH`
+resumes only the calculated closed Kotar l1_3 session. The project-local JSON
+checkpoint is PORT_ONLY, resource-checked, and not a native save or world restore.
 `--smoke` checks only the record-backed l1_3 checkpoints and exits without
 launching GoldenLand. `--play rl_5` runs the native-supported movement corridor
 at scale 1. Left clicks command entity1; the frozen occupancy control enables
@@ -373,14 +376,25 @@ def load_saved_scene_for_port(slot, levels_pak, start_pixels,
 
 def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
-         levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None):
-    """Open viewer; dialogue execution is limited to a proven CScript slice."""
+         levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None,
+         checkpoint_path=None, resume_checkpoint_path=None):
+    """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
 
     if scene.lightmap_bytes is None:
         raise ValueError('no layer.jpg for %s' % scene.name)
     port_only_mode = port_only_seed is not None
+    if resume_checkpoint_path is not None:
+        if (scene.name.casefold() != 'l1_3' or port_only_mode
+                or not dialogue_pages):
+            raise ValueError('Kotar checkpoint resume is supported only on l1_3')
+        resume_checkpoint_path = _project_output_dir(resume_checkpoint_path)
+    if checkpoint_path is None:
+        checkpoint_path = os.path.join(
+            _REPO, 'runs', 'port-checkpoints', 'kotar-l1_3-v1.json')
+    if dialogue_pages and not port_only_mode:
+        checkpoint_path = _project_output_dir(checkpoint_path)
     movement = None
     if scene.name.casefold() == 'rl_5':
         from ground_movement import GroundMovement
@@ -441,29 +455,39 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     current_diary = None
     current_clock = None
     items_pak = None
+    resumed_session = None
     if dialogue_pages and not port_only_mode:
         from inventory import (bind_fresh_hero_current_owner,
                                initialize_fresh_hero_inventory)
         from pak_reader import Pak
-        # Select the recovered fresh-Hero branch, not a saved owner. The
-        # Server reset writes world+0x26c4=0. Seed1 is an explicit PORT_ONLY
-        # bootstrap, not recovered native startup RNG provenance or sequence.
-        items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
-        current_person_owner = bind_fresh_hero_current_owner(
-            initialize_fresh_hero_inventory(
-                scripts_pak, sdb_pak, items_pak,
-                world_level=0, rng_seed=1))
         from quest_registration import (DiaryRegistrations, QuestCatalog,
                                         QuestRegistrations)
         from game_clock import GameClock
-        # Native zero-variant startup inputs/default rate; scheduling below
-        # is PORT_ONLY, not restored native frame/pause or speed-control logic.
-        current_clock = GameClock.fresh(tick_ms=int(time.monotonic() * 1000))
+        from kotar_checkpoint import load_checkpoint
+
+        items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
         quest_catalog = QuestCatalog.from_pak(sdb_pak)
-        # Fresh registration projection, matching the native pre-farewell
-        # empty-map control. This is not a saved BT_DIARY restore.
-        current_quests = QuestRegistrations()
-        current_diary = DiaryRegistrations()
+        if resume_checkpoint_path is not None:
+            resumed_session = load_checkpoint(
+                resume_checkpoint_path,
+                lambda references: _kotar_checkpoint_resource_blobs(
+                    levels_pak, scripts_pak, sdb_pak, items_pak, references),
+                int(time.monotonic() * 1000) & 0xffffffff)
+            current_person_owner = resumed_session.current_person_owner
+            current_clock = resumed_session.clock
+            current_quests = resumed_session.quests
+            current_diary = resumed_session.diary
+        else:
+            # Seed1 is a PORT_ONLY fresh-Hero bootstrap, not recovered native
+            # startup RNG provenance. It is bypassed when restoring a checkpoint.
+            current_person_owner = bind_fresh_hero_current_owner(
+                initialize_fresh_hero_inventory(
+                    scripts_pak, sdb_pak, items_pak,
+                    world_level=0, rng_seed=1))
+            current_clock = GameClock.fresh(
+                tick_ms=int(time.monotonic() * 1000))
+            current_quests = QuestRegistrations()
+            current_diary = DiaryRegistrations()
     audio_backend = None
     audio_backend_error = None
     if dialogue_pages:
@@ -489,17 +513,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     state = {
         'done': False, 'dialogue_index': None,
         'dialogue_page_kind': None, 'dialogue_page': None,
-        'dialogue_admission': None, 'dialogue_error': None,
+        'dialogue_admission': (resumed_session.admission_phase
+                               if resumed_session is not None else None),
+        'dialogue_error': None,
         'dialogue_choice_buttons': [],
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
         'current_person_owner': current_person_owner,
-        'script_state': {}, 'current_quests': current_quests,
+        'script_state': (resumed_session.script_state
+                         if resumed_session is not None else {}),
+        'current_quests': current_quests,
         'current_diary': current_diary, 'game_clock': current_clock,
         'quest_window': None, 'quest_body': None,
-        'dialogue_delivery': None,
+        'dialogue_delivery': (resumed_session.delivery
+                              if resumed_session is not None else None),
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
@@ -512,7 +541,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     }
     from interaction import DialoguePresentation
     from dialogue_delivery import DialogueDelivery
-    presentation = DialoguePresentation(cached_id=None)  # PORT_ONLY bootstrap.
+    presentation = DialoguePresentation(
+        cached_id=(resumed_session.presentation_cached_id
+                   if resumed_session is not None else None))  # PORT_ONLY scope.
     clear_record = None
     if dialogue_pages:
         import json
@@ -1794,6 +1825,77 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and quests is not None and quests.notification_count == 0
             and state['current_diary'] is not None
             and state['game_clock'] is not None)
+    def kotar_checkpoint_ready():
+        phase = state['dialogue_admission']
+        expected_repeat = 1.0 if phase == 'closed_initial' else 2.0
+        script_state = state['script_state']
+        delivery = state['dialogue_delivery']
+        owner = state['current_person_owner']
+        quests = state['current_quests']
+        diary = state['current_diary']
+        clock = state['game_clock']
+        return (
+            scene.name.casefold() == 'l1_3'
+            and phase in ('closed_initial', 'closed_repeat')
+            and not state['done'] and not state['scene_changed']
+            and not state['walking'] and presentation.closed
+            and presentation.unsupported is None
+            and state['dialogue_index'] is None
+            and state['dialogue_page_kind'] is None
+            and state['dialogue_page'] is None
+            and delivery is not None and not delivery.active
+            and delivery.generation == presentation.cached_id
+            and delivery.generation == presentation.mirror_id
+            and script_state.get('L23_IvlisHome_HelpIvlis') == 0.0
+            and script_state.get('Kotar_povtor') == expected_repeat
+            and script_state.get('L1_Svetlograd_n1_GetWeapon') == 0.0
+            and script_state.get('L1_Svetlograd_s1_MainQuest') == 1.0
+            and owner is not None
+            and owner.current_owner.count_reference(1019) == 1
+            and quests is not None and not quests.pending
+            and diary is not None and quests.roots == diary.roots
+            and clock is not None and clock.active is True)
+
+    def refresh_checkpoint_button():
+        if checkpoint_button is not None:
+            enabled = kotar_checkpoint_ready()
+            checkpoint_button.configure(
+                state='normal' if enabled else 'disabled',
+                text=('Save calculated Kotar checkpoint (PORT_ONLY)'
+                      if enabled else
+                      'Checkpoint waits for a drained closed Kotar session'))
+
+    def save_kotar_checkpoint():
+        if not kotar_checkpoint_ready():
+            checkpoint_status_label.configure(
+                text='Checkpoint refused: session is not at a supported closed boundary.')
+            return
+        from kotar_checkpoint import KotarSessionCheckpoint, save_checkpoint
+
+        updated_clock = state['game_clock'].update(
+            int(time.monotonic() * 1000) & 0xffffffff)
+        session = KotarSessionCheckpoint(
+            scene.name.casefold(), state['dialogue_admission'],
+            state['current_person_owner'], dict(state['script_state']),
+            state['current_quests'], state['current_diary'], updated_clock,
+            state['dialogue_delivery'], presentation.cached_id,
+            presentation.mirror_id)
+        try:
+            blobs = _kotar_checkpoint_resource_blobs(
+                levels_pak, scripts_pak, sdb_pak, items_pak,
+                tuple(sorted({item.item_reference
+                              for item in session.current_person_owner.current_owner.items})))
+            path = _project_output_dir(checkpoint_path)
+            length = save_checkpoint(path, session, blobs)
+        except (OSError, ValueError, KeyError) as error:
+            checkpoint_status_label.configure(
+                text='Checkpoint refused: %s' % error)
+            return
+        state['game_clock'] = updated_clock
+        checkpoint_status_label.configure(
+            text='Saved %d-byte calculated session to %s (PORT_ONLY; not a native save).'
+                 % (length, path))
+        refresh_checkpoint_button()
 
     def refresh_kotar_admission_button():
         if kotar_button is None:
@@ -1823,6 +1925,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             kotar_button.configure(
                 text='Start admitted Kotar (packaged initial world state)',
                 state='normal')
+        refresh_checkpoint_button()
 
     def receive_calculated_close(calculated):
         delivery = state['dialogue_delivery']
@@ -2149,6 +2252,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     travel_button = None
     kotar_button = None
     kotar_notice_label = None
+    checkpoint_button = None
+    checkpoint_status_label = None
     travel_notice_label = None
     if travel_edge is not None:
         travel_notice_label = tkinter.Label(
@@ -2191,6 +2296,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'timing remain unsupported.',
                 wraplength=max(260, frame_width))
             kotar_notice_label.pack()
+            checkpoint_status_label = tkinter.Label(
+                root,
+                text=('Resumed a calculated closed Kotar session (PORT_ONLY); '
+                      'clock baseline rebased. This is not a native save/world restore.'
+                      if resumed_session is not None else
+                      'PORT_ONLY checkpoint: save is enabled only after a supported '
+                      'closed dialogue and drained quest queue.'),
+                wraplength=max(260, frame_width))
+            checkpoint_status_label.pack()
+            checkpoint_button = tkinter.Button(
+                root, text='Checkpoint waits for a drained closed Kotar session',
+                command=save_kotar_checkpoint, state='disabled')
+            checkpoint_button.pack()
     spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
         command=open_spell_effect_preview)
@@ -2239,6 +2357,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if current_clock is not None:
         root.after(50, clock_tick)
     refresh()
+    refresh_kotar_admission_button()
     root.mainloop()
     if audio_backend is not None:
         audio_backend.close()
@@ -2317,6 +2436,30 @@ def _validated_stage2_capture(capture):
 
 _KOTAR_CSCRIPT_RESOURCE = (
     'scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs')
+
+def _kotar_checkpoint_resource_blobs(levels_pak, scripts_pak, sdb_pak,
+                                    items_pak, item_references):
+    """Hash only the exact packaged inputs that define this port session."""
+    members = {
+        'levels:levels\\lvl\\l1_3.lvl': (levels_pak, 'levels\\lvl\\l1_3.lvl'),
+        'scripts:' + _KOTAR_CSCRIPT_RESOURCE: (
+            scripts_pak, _KOTAR_CSCRIPT_RESOURCE),
+        'scripts:scripts\\inventory\\hero_items.inv': (
+            scripts_pak, 'scripts\\inventory\\hero_items.inv'),
+        'sdb:sdb\\dialogs\\dialogsphrases.sdb': (
+            sdb_pak, 'sdb\\dialogs\\dialogsphrases.sdb'),
+        'sdb:sdb\\diary\\single_quest_tech.sdb': (
+            sdb_pak, 'sdb\\diary\\single_quest_tech.sdb'),
+        'sdb:sdb\\diary\\single_quest_lit.sdb': (
+            sdb_pak, 'sdb\\diary\\single_quest_lit.sdb'),
+        'sdb:sdb\\items\\tech_names.sdb': (
+            sdb_pak, 'sdb\\items\\tech_names.sdb'),
+    }
+    result = {key: pak.read(member) for key, (pak, member) in members.items()}
+    for reference in item_references:
+        member = 'items\\data\\%d.itm' % reference
+        result['items:' + member] = items_pak.read(member)
+    return result
 
 def _kotar_initial_world_inputs(pak_scripts):
     """Load the supported int declarations, not captured slots or absent defaults.
@@ -3154,6 +3297,12 @@ def main(argv=None):
                        help='render real l1_3 resources and captured Kotar pages')
     parser.add_argument('--scale', type=int)
     parser.add_argument('--output', default=OUT_DIR)
+    parser.add_argument(
+        '--checkpoint-path',
+        help='project-local destination for a calculated l1_3 Kotar checkpoint')
+    parser.add_argument(
+        '--resume-checkpoint',
+        help='resume a validated PORT_ONLY calculated l1_3 Kotar checkpoint')
     parser.add_argument('level', nargs='?')
     args = parser.parse_args(argv)
 
@@ -3163,6 +3312,12 @@ def main(argv=None):
     scale = args.scale if args.scale is not None else default_scale
     if scale < 1:
         parser.error('--scale must be a positive integer')
+    if args.resume_checkpoint is not None:
+        if not args.play or level.casefold() != 'l1_3':
+            parser.error('--resume-checkpoint requires --play l1_3')
+    if args.checkpoint_path is not None:
+        if not args.play or level.casefold() != 'l1_3':
+            parser.error('--checkpoint-path requires --play l1_3')
     if args.smoke and level.lower() != 'l1_3':
         parser.error('--smoke is pinned to the recovered l1_3 checkpoint')
 
@@ -3190,7 +3345,9 @@ def main(argv=None):
             pages = _observed_kotar_pages(levels, sdb, level)
             play(scene, scale, args.output, dialogue_pages=pages,
                  levels_pak=levels, scripts_pak=scripts,
-                 persons_pak=persons, sdb_pak=sdb)
+                 persons_pak=persons, sdb_pak=sdb,
+                 checkpoint_path=args.checkpoint_path,
+                 resume_checkpoint_path=args.resume_checkpoint)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

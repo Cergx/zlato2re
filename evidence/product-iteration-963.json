@@ -1,0 +1,76 @@
+{
+  "iteration": 963,
+  "cycle_id": "RE-C014",
+  "status": "COMPLETED_PORT_ONLY_CHECKPOINT_CONTINUATION",
+  "intended_outcome": "Save a settled calculated L1_3/Kotar closed-initial session under project_root, resume it in a fresh Tk process, continue the already-supported retained repeat without replaying initial effects, then checkpoint/resume the closed-repeat terminal guard.",
+  "new_executable_gameplay_behavior": true,
+  "classification": "PORT_ONLY calculated Tk viewer continuity. This is not native SAV loading, native save parity, natural game admission, or whole-world persistence.",
+  "implementation": {
+    "checkpoint_codec": "replay/kotar_checkpoint.py: strict versioned JSON, complete supported owner/script/quest/diary/clock/delivery/presentation/admission fields, exact packaged-resource and item-template identity, closed-phase validation, atomic project-local write, monotonic clock rebase on resume.",
+    "viewer_consumer": "replay/input_play.py: explicit --checkpoint-path and --resume-checkpoint entry points for L1_3 only; path guard confines outputs to resolved project_root and rejects protected-root destinations. UI enables save only for a settled closed synchronized boundary.",
+    "regressions": [
+      "tests/test_kotar_session_checkpoint.py (9 tests)",
+      "tests/run_all.py observed floor for test_kotar_session_checkpoint.py: 9",
+      "tests/run_all.py observed floor for the existing test_kotar_reply_focus_preflight.py: 7"
+    ]
+  },
+  "observed_calculated_port_effects": {
+    "evidence": "runs/iteration963-kotar-checkpoint/verified/initial.json; runs/iteration963-kotar-checkpoint/verified/resume-initial-repeat.json; runs/iteration963-kotar-checkpoint/verified/resume-closed-repeat.json",
+    "separate_fresh_processes": [
+      27336,
+      20616,
+      20080
+    ],
+    "closed_initial": "HelpIvlis=0, Kotar_povtor=1, GetWeapon=0, MainQuest=1; Hero current owner has item ref1019 kind25 amount1 exactly once; existing ref812 kind18 amount1000, world_level0 and RNG state3357800067 remain present; quest and dated diary root key482 with child483/date1124-05-11 match; no pending requests; delivery/presentation closed and synchronized.",
+    "retained_repeat": "A fresh process resumes the valid closed-initial checkpoint and presents the already-calculated repeat. Selecting 0x321A closes the page and changes Kotar_povtor 1→2; owner item rows/RNG, quest roots, diary rows, and calendar date remain the same; no pending request or delivery opens. No item1019 bow/arrow meaning is inferred.",
+    "terminal_guard": "Saving/resuming closed-repeat leaves the further-repeat control disabled; invoking the disabled actual Tk control leaves the sampled state unchanged.",
+    "clock_policy": "Calendar date is preserved across the runs. Codec test verifies monotonic last_tick rebases at load; process downtime is deliberately uncharged by this PORT_ONLY policy, not claimed as native timing parity."
+  },
+  "checkpoint_sha256": {
+    "closed_initial": "17e125158e52aa5719a32ecd3909b81abac48cee9d866e510f6197adf0847d61",
+    "closed_repeat": "9888315d9109e1497429a25d6fe6388ae1a1e07957d6084f7f42fe1fcc99930e"
+  },
+  "discriminating_rejections": {
+    "resource_mismatch": "runs/iteration963-kotar-checkpoint/verified/resume-closed-repeat.json; rejected before active Tk UI: checkpoint resource identity does not match this port.",
+    "truncated_json": "runs/iteration963-kotar-checkpoint/verified/resume-closed-repeat.json; rejected before active Tk UI: checkpoint is not complete UTF-8 JSON.",
+    "owner_component": "runs/iteration963-kotar-checkpoint/verified/owner-ablation-01/summary.json; changed session.owner.person_name to NotHero; rejected before active UI with UnsupportedInventory: only the source-backed fresh Hero name is supported; untouched valid closed-repeat checkpoint was then accepted in a new Tk process and terminal guard reverified."
+  },
+  "visual_and_run_evidence": {
+    "runner": "runs/iteration963-kotar-checkpoint/ui_smoke.py; successful lifecycle command: python runs/iteration963-kotar-checkpoint/ui_smoke.py; owner ablation + restore command: python runs/iteration963-kotar-checkpoint/ui_smoke.py --owner-ablation.",
+    "summary": "runs/iteration963-kotar-checkpoint/verified/summary.json",
+    "owner_ablation_summary": "runs/iteration963-kotar-checkpoint/verified/owner-ablation-01/summary.json",
+    "screenshots": [
+      "runs/iteration963-kotar-checkpoint/verified/initial-ui/authored_farewell.png",
+      "runs/iteration963-kotar-checkpoint/verified/initial-ui/closed_initial.png",
+      "runs/iteration963-kotar-checkpoint/verified/repeat-ui/repeat_page.png",
+      "runs/iteration963-kotar-checkpoint/verified/repeat-ui/closed_repeat.png",
+      "runs/iteration963-kotar-checkpoint/verified/terminal-ui/fresh_process_closed_repeat.png",
+      "runs/iteration963-kotar-checkpoint/verified/owner-ablation-01/restored-ui/fresh_process_closed_repeat.png"
+    ],
+    "complete_logs": "runs/iteration963-kotar-checkpoint/verified/logs/; helper-ablation attempts are retained in runs/iteration963-kotar-checkpoint/verified/owner-ablation*/logs/ and the original run logs."
+  },
+  "verification": {
+    "focused": "python tests/test_kotar_session_checkpoint.py: 9 passed; focused dialogue, delivery/presentation, inventory, quest, clock and CScript regression scripts passed.",
+    "full_suite": "python tests/run_all.py passed all 353 discovered tests. First run reported only the existing seven-test C007 preflight file had no floor; added its observed floor of 7 and reran successfully.",
+    "py_compile": "replay/input_play.py, replay/kotar_checkpoint.py, tests/test_kotar_session_checkpoint.py and runs/iteration963-kotar-checkpoint/ui_smoke.py compiled successfully.",
+    "runtime_boundary": "Only the actual Python/Tk calculated port was launched. No GoldenLand/DXWnd process, native input/capture, debugger, or instrumentation was used; subprocesses exited synchronously.",
+    "full_plan_acceptance_gaps": {
+      "matched_uninterrupted_control_under_controlled_elapsed_input": false,
+      "live_owner_inventory_and_dated_journal_consumer_controls_invoked_after_resume": false,
+      "replay_README_checkpoint_launch_instructions_added": false,
+      "reason": "These are explicit active C014 acceptance requirements; the Iteration963 smoke exercised save/resume/repeat/terminal guard and sampled state but not the listed comparisons, visible controls, or README update."
+    }
+  },
+  "native_observation": false,
+  "native_static_finding": null,
+  "remaining_limit": "Natural native dialogue admission/reply effect, native save compatibility, whole-world persistence and behavior outside the explicitly supported Kotar closed initial/repeat states remain unsupported. The displayed authored-choice and item effects are calculated PORT_ONLY; no bow/arrows, native grant, or completed equipment route is claimed. Full RE-C014 plan acceptance is also partial: this smoke did not run a matched uninterrupted-control comparison with controlled elapsed input, did not open/invoke the live inventory and dated-journal consumer controls after resume, and did not add checkpoint launch instructions to replay/README.md. The existing state snapshots do not satisfy those explicit UI/control criteria.",
+  "boundaries": {
+    "native_game_started": false,
+    "dxwnd_started": false,
+    "debugger_or_instrumentation_used": false,
+    "native_input_or_capture_used": false,
+    "external_persistent_state_changed": false,
+    "unrelated_worktree_changes_modified": false
+  },
+  "usage_and_time": "Final full-suite wall time: 232.43 seconds. First pre-floor full-suite attempt: 233.16 seconds. Iteration total usage and token count unavailable."
+}

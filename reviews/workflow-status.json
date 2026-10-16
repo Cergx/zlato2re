@@ -5,6 +5,11 @@
     "id": "RE-C013-to-RE-C014",
     "receipt": "reviews/transitions/RE-C013.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C014",
+    "reason": "Iteration963 integrated the bounded calculated PORT_ONLY checkpoint/continuation core, but full C014 plan acceptance remains partial. Explicit gaps: no matched uninterrupted control under controlled elapsed input; no actual post-resume invocation of live owner/inventory and dated-journal consumer controls; no checkpoint launch instructions in replay/README.md. The slow reviewer wrote reviews/review-RE-C014.md, archived the task plan and iteration reports, and drafted RE-C015, but usage_limit_reached interrupted transition closure: closure.json and reviews/transitions/RE-C014.json are absent. Keep the existing C014 review pending; on a later invocation resume closure/receipt verification without duplicating the review or treating the RE-C015 draft as active. No reporter or further RE iteration until a verified transition.",
+    "agent_id": "RE-C014-close"
+  },
   "reporting": null
 }
