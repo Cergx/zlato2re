@@ -1,0 +1,94 @@
+{
+  "iteration": 947,
+  "cycle_id": "RE-C001",
+  "status": "REPEAT_OPEN_NOT_OBSERVED",
+  "named_missing_contract": "Same-session ordinary Kotar re-entry after the terminal farewell, including visible repeated dialogue and retained named-state/item-owner brackets",
+  "new_executable_gameplay_behavior": false,
+  "production_gameplay_files_changed": [],
+  "observed": {
+    "run": "runs/20261016T072105.429569Z-input-1705279d",
+    "reused_navigation_route": "15 ordinary DRAG interactions from disposable reset, ending at authored Kotar farewell; the bounded observer screenshot-gated the farewell content before the terminal reply",
+    "post_farewell_baseline": "In the root run the terminal click was sent, the farewell page was confirmed closed at +1s and after an 8s no-input interval, then a repeat-before-input screenshot was captured. The planned repeat click was not sent because an incorrect pinned screenshot-reference SHA check aborted before input. The in-memory named/context sample was not persisted before that exception.",
+    "repeat_attempt": "A fresh attempt under attempt-3 reached the farewell page through an updated stable reply-row gate, sent one ordinary terminal click at client (300,553), manifest screen point (309,589), and captured the same farewell paragraph and '1. Прощайте.' row at +1s. The immediate closure gate failed; no +8s sample or repeat-open input followed.",
+    "ui_coordinate_observation": {
+      "client_click": [
+        300,
+        553
+      ],
+      "manifest_screen_point": [
+        309,
+        589
+      ],
+      "visible_reply_row_screen_y_approx": 653,
+      "interpretation": "The screen-point mapping places the sent click above the visible reply row. This supports a target-coordinate mismatch hypothesis but does not prove the game's hit-test or causal no-op. The root run did close after the same route, so behavior is not refuted."
+    },
+    "hero_item_owner_bracket": {
+      "server_actor_key": 22,
+      "actor_name": "Hero",
+      "actor_header_fields_at_0x0c_0x10": [
+        37,
+        39
+      ],
+      "current_owner_key": 39,
+      "current_owner_occupied_slots": [
+        {
+          "slot": 0,
+          "registry_index": 66,
+          "kind": 18,
+          "item_reference": 812,
+          "amount_signed": 1000,
+          "raw_sha256": "a537a1d39d68b71afc6d31b01f77e6e6061cae7b97fccac912224906db4b3b60"
+        }
+      ],
+      "comparison": "Hero key22, owner keys37/39, and the sampled current-owner slot/item record were byte-stable across the attempt-3 farewell-open pre-wait, post-wait, and +1-second-after-click snapshots.",
+      "scope_limit": "The original snapshot resolved only the current-owner map at key39; equipment-owner container37 was not independently resolved or enumerated."
+    },
+    "named_state": "No post-terminal named-state sample was persisted. In the root run, re-entry was not clicked because the reference-hash check aborted before storing its local pre-input sample. Attempt-3 stopped at the +1s open-dialogue frame. Kotar_povtor/MainQuest/GetWeapon changes and repeat dialogue generation remain unknown.",
+    "reward_notification": "Attempt-3's existing image matcher did not accept a reward notification. This is not evidence that no reward occurred; the farewell page remained open in the captured frame."
+  },
+  "attempts": [
+    {
+      "path": "runs/iteration947-kotar-reentry/",
+      "result": "Full native route and terminal input succeeded; closure confirmed at +1s and +8s. Repeat-before screenshot captured, then a wrong reference SHA aborted before repeat input. The immediate re-invocation collided with the existing output guard and launched no game."
+    },
+    {
+      "path": "runs/iteration947-kotar-reentry/attempt-2/",
+      "result": "Full native route reached the authored farewell screen; the broad screenshot-motion gate falsely rejected it before terminal input. The actual screenshot visibly shows the correct farewell paragraph and reply."
+    },
+    {
+      "path": "runs/iteration947-kotar-reentry/attempt-3/",
+      "result": "Narrow stable reply-row gate passed; one terminal input sent; the same farewell page remained visibly open at +1s. The run stopped before +8s and before any repeat-open input."
+    }
+  ],
+  "implementation_boundary": {
+    "result": "No coherent port behavior integrated; same-session repeat-open output was not observed.",
+    "exact_blocker": "The root run confirmed a closed-page precondition but stopped on a false reference-hash error before the repeat click. Attempt-3's terminal selection had no confirmed closure at +1s, so no re-entry dialogue/named-state generation bracket was taken. Existing captured terminal/farewell records and reset behavior do not establish repeat-open semantics.",
+    "next_research_hint": "Use the retained root post-farewell screenshot and verify client-to-screen mapping at the visible reply row before another ordinary input. Do not repeat the same (300,553) click. If a bounded selection closes the page, sample the repeat result and named state before implementing."
+  },
+  "verification": {
+    "runner_source": "runs/iteration947-kotar-reentry/observe_reentry.py",
+    "runner_syntax": "python -m py_compile runs/iteration947-kotar-reentry/observe_reentry.py passed",
+    "runtime": "Fresh disposable runtime; reset and baseline hashes matched before/after; HKCU restored; no cleanup errors; no game artifacts/process left; external_writes=false; see runtime manifest.",
+    "runtime_manifest": "runs/20261016T072105.429569Z-input-1705279d/manifest.json",
+    "screenshots": [
+      "runs/iteration947-kotar-reentry/attempt-3/iteration885-farewell-closed-after-reply.png",
+      "runs/iteration947-kotar-reentry/repeat-before-input.png"
+    ],
+    "complete_observer_logs": [
+      "runs/iteration947-kotar-reentry/harness-stdout.log",
+      "runs/iteration947-kotar-reentry/attempt-3/harness-stdout.log"
+    ],
+    "test_effect": "No code change or production gameplay verification; screenshots and native memory reads are preserved as bounded observational evidence."
+  },
+  "attempt_wall_times_seconds": [
+    191.19,
+    165.39,
+    176.22
+  ],
+  "unrelated_working_tree": "Preserve all preexisting changes; only this iteration's report/state/evidence/run artifacts are owned by this iteration.",
+  "state_integrity": {
+    "recorded_at_iteration": 947,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

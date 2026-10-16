@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C001",
+  "final_revision": 1,
+  "iteration_range": [947, 947],
+  "started_iterations": [947],
+  "status": "superseded",
+  "outcome": "Research-only early close: attempt-3 terminal input did not close the visible farewell dialogue; no repeat-opening input or port integration followed. Earlier first-attempt closure succeeded but re-entry stopped on a reference-hash mismatch. Replace fixed terminal targeting with screenshot-derived visible-row targeting and independently confirmed closure; G1 remains unmet.",
+  "acceptance_met": false,
+  "next_cycle": "RE-C002",
+  "review_path": "reviews/review-RE-C001.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C001/task-plan-r1.md", "sha256": "777582da657b388d8bf0311ac57202e9db7344bc73f5be7ea31952ca342fd2ec"},
+    {"kind": "reports", "path": "reviews/archive/RE-C001/iteration-reports.md", "sha256": "a8eaefd559e1a826f5b651605893778bb01b923e7b4bbc3c5c70f708f666adec"}
+  ],
+  "accounting_note": "The original report is preserved verbatim, including its overbroad description of the two earlier aborts as no-input/setup. The review explicitly corrects that description without rewriting historical accounting."
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C001",
+  "final_revision": 1,
+  "iteration_range": [947, 947],
+  "started_iterations": [947],
+  "status": "superseded",
+  "outcome": "Research-only early close, G1 unmet and no new port gameplay. Root run confirmed ordinary terminal closure at +1s/+8s but aborted on a wrong reference SHA before repeat input. Attempt-2 refused terminal input at a false-negative content gate; attempt-3 remained visibly open at +1s and stopped before a later sample. Native terminal behavior is not refuted. RE-C002 materially replaces fixed targeting/immediate-only closure assumptions with screenshot-localized ordinary selection, bounded settled closure/context gates and reference-provenance correction, then retains the same stateful repeat integration target.",
+  "acceptance_met": false,
+  "next_cycle": "RE-C002",
+  "review_path": "reviews/review-RE-C001.md",
+  "final_task_plan": {"path": "reviews/archive/RE-C001/task-plan-r1.md", "sha256": "777582da657b388d8bf0311ac57202e9db7344bc73f5be7ea31952ca342fd2ec"},
+  "final_reports": {"path": "reviews/archive/RE-C001/correction-r1/iteration-reports.md", "sha256": "a1b2f54f31e11a5d3e76d1dbc290302446b0b5a244c7180ac9622e2a74bb10ad"},
+  "correction_provenance": {
+    "original_reports_path": "reviews/archive/RE-C001/iteration-reports.md",
+    "original_reports_sha256": "a8eaefd559e1a826f5b651605893778bb01b923e7b4bbc3c5c70f708f666adec",
+    "superseded_pre_correction_closure": "reviews/archive/RE-C001/closure.json",
+    "note": "The parent corrected the sole active report body/hash after the original report was already archived. Both report revisions remain verbatim and immutable. This correction-r1 closure supersedes the pre-correction closure; the ready receipt uses this closure and the corrected final report archive, never overwrites the originals. The preserved original statement that both earlier aborts were no-input/setup is corrected by the final report, product-iteration-947 evidence and review. The extra output-guard collision was a no-launch wrapper invocation, not attempt-2's runtime."
+  }
+}

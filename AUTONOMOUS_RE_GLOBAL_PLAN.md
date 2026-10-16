@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Baseline: Iteration946. Latest strategic review: `reviews/review-bootstrap-946.md`.
+Port baseline: Iteration946, unchanged by947. Latest strategic review: `reviews/review-RE-C001.md` (review baseline947).
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -58,11 +58,19 @@ Natural equipment/combat/trade, full travel/save/load/world initialization and
 unrestricted script execution are not currently supported. Kotar reopening is
 disabled in the actual close callback.
 
+Iteration947 added no port behavior and made no repeat-opening input. Its first
+native run confirmed ordinary farewell closure but stopped on reference-hash
+drift before re-entry; attempt-3 still showed farewell at +1s after terminal
+input and stopped before a later sample. Thus the native route is not refuted.
+RE-C001 is superseded; RE-C002 makes screenshot-localized reply targeting,
+bounded settled closure/context confirmation and correct reference provenance
+explicit dependencies of the same retained-state integration outcome.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at baseline946 / necessary dependency |
+| ID | Observable integrated outcome | Status at review947 / necessary dependency |
 | --- | --- | --- |
-| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Initial-to-farewell subset implemented; repeat opening unproven and disabled. RE-C001 closes this bounded lifecycle gap, not natural actor admission. |
+| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Initial-to-farewell subset implemented; repeat opening unproven and disabled. RE-C002 supersedes RE-C001's fixed-target route with visible-row/closure gates, then integrates the same bounded lifecycle gap, not natural actor admission. |
 | G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native interaction procedures exist; port actor admission and player/world identity remain open. Extend only a concrete route after supported contracts. |
 | G3 | Owned item actions, combat and loot/trade affect current actors and owners | Grants exist; action/characteristic/transfer integration gaps remain. P382 needs a portable current-actor characteristic producer, not captured intel5; it is not a prerequisite for G1. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
@@ -77,9 +85,12 @@ two equivalent failures or a material departure trigger review, not relabeling.
 ## Uncertainties and optimization restraint
 
 G1 still requires an ordinary post-farewell native repeat control: page/replies,
-retained named values and per-conversation reset/generation. Successful-load reset
-from933 alone does not establish repeated-open behavior. Full pre-dialogue write
-history was not recovered by935. No later P382 reward/transfer is established by946;
+retained named values and per-conversation reset/generation. First947 closure
+does not establish repeat; attempt-3 immediate nonclosure does not refute it.
+Use live screenshot row bounds and a recorded image/client/screen transform,
+not unchanged inherited terminal coordinates. Successful-load reset from933
+alone does not establish repeated-open behavior. Full pre-dialogue write history
+was not recovered by935. No later P382 reward/transfer is established by946;
 do not retry unchanged terrain-disconnected P618 or restart camera diagnosis.
 
 The failed946 pre-input LastPhrase assertion and both cleaned runtime wall-clock
@@ -87,3 +98,8 @@ spans remain review evidence, not optimized-away accounting. Reuse the retained
 procedures and narrow comparisons; there is no measured performance improvement
 or evidence supporting a separate optimization cycle now. Record actual costs
 when a demonstrated bottleneck justifies a bounded measured change.
+
+Iteration947's three launch spans191/165/176s (~532s total) are a whole-run cost
+proxy. Reference drift and a false-negative broad content crop are demonstrated
+observation/setup friction; no speedup is measured. Resolve the bounded reference/
+visible-row gates for their immediate G1 consumer, not a generic harness rewrite.
