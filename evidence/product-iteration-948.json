@@ -1,0 +1,88 @@
+{
+  "iteration": 948,
+  "cycle_id": "RE-C002",
+  "status": "PARTIAL_NATIVE_TERMINAL_REPLY_AND_REPEAT_NOT_CONFIRMED",
+  "named_missing_contract": "Visible Kotar farewell closure plus same-session retained-state repeat dialogue and named/context/owner effects",
+  "new_executable_gameplay_behavior": false,
+  "production_gameplay_files_changed": [],
+  "reusable_runner": {
+    "invocation": "python runs/iteration948-kotar-repeat/observe_repeat.py",
+    "adapter": "runs/iteration948-kotar-repeat/observe_repeat.py",
+    "adapter_sha256": "e1d5ffd9fb1597dd6e8c650db2bf99d39c565982f293b8ededa5096b95512586",
+    "pinned_template": "runs/iteration947-kotar-reentry/observe_reentry.py",
+    "pinned_template_sha256": "b40609011e0de37a2a4a92971d3d149f363d4ed0e82f90ea740586455fe05a38",
+    "pinned_farewell_reference_sha256": "86b5bf0d36ae89beb885d64bc539f4de2c9d7e39ef5bef0f2a077b5caedbb80b",
+    "preflight": "python -m py_compile runs/iteration948-kotar-repeat/observe_repeat.py && ITER948_VALIDATE_ONLY=1 python runs/iteration948-kotar-repeat/observe_repeat.py; passed"
+  },
+  "native_observation": {
+    "farewell": {
+      "initial_screen_gate": "Visible farewell page and reply-row crop accepted before input and again after 8.195 seconds without input.",
+      "ordinary_terminal_input_client_xy": [300, 655],
+      "coordinate_basis": "Screenshot crop is client-relative; wrapper applies ClientToScreen once. Corrected from the inherited y=553 point to the visible reply row.",
+      "closed_after_reply": true,
+      "closed_after_no_input_seconds": 8.195,
+      "notification_visible": "Получен предмет: Браслет Алдана",
+      "screenshots": {
+        "farewell_open": "runs/iteration948-kotar-repeat/attempt-1/iteration885-farewell-open-before-wait.png",
+        "farewell_closed": "runs/iteration948-kotar-repeat/attempt-1/iteration885-farewell-closed-after-reply.png"
+      }
+    },
+    "hero_current_owner_interval": {
+      "identity": "Unique Server type-2 Hero actor key22 maps through actor+0x10 to current-owner key39; identity stable in the before/after bracket.",
+      "new_owner_record": {
+        "owner_slot": 1,
+        "registry_index": 54,
+        "kind": 25,
+        "reference": 1019,
+        "amount": 1,
+        "raw_sha256": "59aa9a237edd90a2b6ca984cdb49510b7c06994ac611bcc7bbb4beedc8dc5806"
+      },
+      "unchanged_record": {
+        "owner_slot": 0,
+        "registry_index": 53,
+        "kind": 18,
+        "reference": 812,
+        "amount": 1000,
+        "raw_sha256": "ed16a34f0916661b64e6665039b638d42bdc776c40427cc7620913856a45b97e"
+      },
+      "bracket": "Before terminal input to +2.509s notification sample and +10.697s settled sample. Read-only snapshots; no save written.",
+      "interpretation_limit": "A temporal owner-map delta paired with one reply is observed, not a traced CScript/allocator causal proof, save persistence, equipment-owner result, or completion of the equipment route. No bow/arrows claim."
+    },
+    "repeat_candidate": {
+      "ordinary_click_client_xy": [570, 320],
+      "gates": "A no-active-dialogue check, red/white pixel threshold over region [550,290,600,350], and foreground check preceded the click; the color threshold did not identify an actor.",
+      "visible_result": "No dialogue panel in the +1s or +5s screenshots.",
+      "screenshots": [
+        "runs/iteration948-kotar-repeat/attempt-1/repeat-before-input.png",
+        "runs/iteration948-kotar-repeat/attempt-1/repeat-after-1s.png",
+        "runs/iteration948-kotar-repeat/attempt-1/repeat-after-settle.png"
+      ],
+      "unresolved": "No actor-to-client identity join; the observer's perform_reentry local item object was never attached to OBSERVATION before save(), so its input record and post-input named/context snapshots were lost. The interaction does not establish Kotar admission or any Kotar_povtor/MainQuest/GetWeapon/LastPhrase/LastAnswer transition."
+    }
+  },
+  "implementation_boundary": {
+    "result": "No new executable port behavior; do not enable re-entry from this incomplete control.",
+    "next_blocker": "Repair the existing observer to persist pre/post named/context/input brackets and establish the candidate's identity before another bounded native admission attempt.",
+    "do_not_infer": [
+      "repeat dialogue admission or exact clicked actor",
+      "bow/arrows or equipment-owner changes",
+      "save persistence",
+      "whole equipment-route completion",
+      "named-state values after the repeat candidate interaction"
+    ]
+  },
+  "verification": {
+    "native_runner": "15/15 ordinary navigation steps completed; one corrected terminal farewell row input at client (300,655); farewell visibly closed and remained closed at the 8.195s sample.",
+    "adapter": "py_compile plus ITER948_VALIDATE_ONLY=1 passed before native launch.",
+    "runtime_manifest": "runs/20261016T081551.204045Z-input-8764fd59/manifest.json: status COMPLETED, disposable_reset_after=true, baseline_hashes_match=true, hkcu_restored=true, cleanup_errors=[], game_artifacts=[], external_writes=false.",
+    "post_run_process_inventory": "python -m automation.goldenctl inspect --exe GoldenLand.exe -> no_match, processes [].",
+    "measured_run_seconds": 198.03
+  },
+  "derived_from": [
+    "runs/iteration948-kotar-repeat/attempt-1/item-observation.json",
+    "runs/iteration948-kotar-repeat/attempt-1/harness-stdout.log",
+    "runs/20261016T081551.204045Z-input-8764fd59/manifest.json",
+    "runs/iteration947-kotar-reentry/observe_reentry.py"
+  ],
+  "unrelated_working_tree_inventory": "runs/iteration946-p382-request/working-tree-before.txt"
+}

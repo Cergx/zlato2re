@@ -20561,5 +20561,16 @@
       "No second dialogue reply. The result asks why a weapon is wanted, not route completion.",
       "Captured native intel5 is an observation, never a production seed."
     ]
+  },
+  "ITERATION948_KOTAR_FAREWELL_CLOSE_REPEAT_UNOBSERVED": {
+    "iteration": 948,
+    "cycle_id": "RE-C002",
+    "status": "PARTIAL_NATIVE_OBSERVATION_REPEAT_UNCONFIRMED",
+    "evidence": "evidence/product-iteration-948.json",
+    "observation": "One screenshot-gated client click at (300,655) on the visible authored farewell row closes the native dialogue; the +8.195s no-input sample remains closed. Hero actor22 -> current-owner39 has a stable new slot1/index54 kind25/ref1019/amount1 record in the post-reply bracket. The existing kind18/ref812/amount1000 record is unchanged. This is a temporal observation, not traced causality, save persistence, an equipment-owner result, bow/arrows, or route completion.",
+    "repeat": "The subsequent candidate click at (570,320) is not identity-joined to Kotar. Its screenshots at +1s and +5s show no dialogue panel. The observer's local input/state object was not persisted, so post-input named/context values are unknown.",
+    "new_executable_gameplay_behavior": false,
+    "raw_observation": "runs/iteration948-kotar-repeat/attempt-1/item-observation.json",
+    "runtime_manifest": "runs/20261016T081551.204045Z-input-8764fd59/manifest.json"
   }
 }
