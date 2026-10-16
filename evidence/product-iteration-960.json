@@ -1,0 +1,68 @@
+{
+  "iteration": 960,
+  "cycle_id": "RE-C012",
+  "status": "FRESH_HERO_INTELLIGENCE_RECORD_SOURCE_NARROWED_STATIC_ONLY",
+  "intended_outcome": "Trace the fresh-Hero initialization branch to its actor-backed characteristic record source and narrow the remaining producer edge for P382's packaged INTELLIGENCE query.",
+  "new_executable_gameplay_behavior": false,
+  "behavior_classification": "Research-only static Server.dll disassembly analysis. No game runtime, native debugger, Ghidra session, instrumentation, port code change, or production query integration.",
+  "finding": {
+    "source_artifact": "evidence/native-server-full-disassembly-20260916.txt",
+    "source_artifact_description": "Existing full Server.dll .text disassembly; function bodies decoded from the PE-derived VMA view in the artifact.",
+    "fresh_hero_branch": {
+      "function": "FUN_14018990",
+      "lines": "31175-31307",
+      "branch": "Input descriptor +0x220 == 0; this branch assigns literal Hero and creates/records the fresh owner path.",
+      "record_selector": "At 0x14018B2B the code loads input descriptor +0x21C, stores the value at actor +0x1518, and passes it as the argument to the 0x14088DC4 object's virtual method at vtable +0x50 (call at 0x14018B39).",
+      "record_write": "The virtual result pointer is copied for 0x47 dwords (71 dwords) to actor +0xFF0 at 0x14018B40-0x14018B4D. Product945 establishes actor +0x1000 as the corresponding structurally actor-backed raw characteristic field at record +0x10.",
+      "interpretation_limit": "This proves the fresh-Hero branch initializes the actor-backed record by copying a selected manager record. It does not prove the selector's semantic name, the selector value for the actual P382 Hero, the table record's production provenance/content, or that this record alone closes the query's context/configuration dependencies. Do not treat an authored template or native sampled scalar as the production value."
+    },
+    "distinguished_non_source_helper": {
+      "function": "FUN_140368D4",
+      "lines": "67497-67521",
+      "callsite": "0x14018A9B (input/this actor pointer passed to manager at 0x14088DC4)",
+      "effect": "Adds the passed pointer to a bounded unique pointer list at manager +0x26E8/+0x2768; it is separate from the vtable +0x50 record lookup and does not itself write the characteristic record."
+    },
+    "caller_context": {
+      "fresh_initializer_callsite_1": "0x14036727 in FUN_1403665C, lines 67318-67365; the input descriptor is a stack-local structure passed by pointer.",
+      "fresh_initializer_callsite_2": "0x140369AE in FUN_14036978, lines 67552-67570.",
+      "unresolved_input_producer": "The actual descriptor +0x21C producer/value on the fresh P382 Hero path and the selected manager record's data source are not recovered. The calculator's remaining context/config producers are also not recovered."
+    }
+  },
+  "method": {
+    "read_ranges": [
+      "evidence/native-server-full-disassembly-20260916.txt:31162-31310",
+      "evidence/native-server-full-disassembly-20260916.txt:31308-31510",
+      "evidence/native-server-full-disassembly-20260916.txt:67244-67555",
+      "evidence/native-server-full-disassembly-20260916.txt:66064-66155"
+    ],
+    "checks": [
+      "Confirmed the 0x220 == 0 fresh-Hero branch and exact selector-load, vtable call, and 71-dword record copy in the full function body.",
+      "Inspected both direct calls to FUN_14018990 and their surrounding caller instructions; the descriptor is passed into the initializer, but the required +0x21C production value remains upstream.",
+      "Inspected FUN_140368D4's complete bounded body to discriminate unique-pointer registration from the characteristic-record source.",
+      "Reused product945 for the actor+0x1000 record mapping and formula boundary; did not rescan or reinterpret the getter formula."
+    ],
+    "positive_control": "The matched full-function path itself is the positive code-path control: exact direct calls and all relevant copy/lookup instructions are present in the opened disassembly ranges.",
+    "negative_claim_scope": "No exhaustive scan for absent writers or global initialization is claimed."
+  },
+  "port_decision": "No integration: exact fresh-Hero selector, source record provenance, and calculator context/configuration inputs remain unresolved. Preserve strict rejection of packaged P382 local intel; no fixture, template, or sampled5 fallback.",
+  "next_action": "Trace how descriptor +0x21C is produced on the fresh-Hero path through the already identified actor-construction call chain; identify the selected record's producer only as needed. If this closes, then follow only remaining INTELLIGENCE query context/config writers. Otherwise stop at that exact unresolved edge and request review at the C012 boundary.",
+  "boundaries": {
+    "native_runtime_launched": false,
+    "native_debugger_or_instrumentation_used": false,
+    "port_code_changed": false,
+    "playable_route_added": false,
+    "p382_intel_behavior_added": false,
+    "actor_template_or_sample_substitution": false,
+    "unrelated_tree_changes_touched": false
+  },
+  "verification": {
+    "workflow_preflight": "python tools/re_workflow.py status before start reported RE-C012, N=2, count=0; iteration 960 start recorded before substantive RE.",
+    "static_source": "The bounded function and caller ranges above were inspected from the existing full-disassembly artifact; no binary scan or runtime claim is made.",
+    "tests": "Not run; research-only static change."
+  },
+  "run_artifacts": [
+    "runs/iteration960-fresh-hero-intel-source/iteration-report.md",
+    "runs/iteration960-fresh-hero-intel-source/analysis.json"
+  ],
+  "usage_and_time": "Unavailable"
+}
