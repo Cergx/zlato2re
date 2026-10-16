@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C011",
+  "final_revision": 1,
+  "iteration_range": [959, 959],
+  "started_iterations": [959],
+  "iteration_outcomes": {"959": "completed"},
+  "budget_N": 1,
+  "counted_iterations": 1,
+  "status": "completed",
+  "outcome": "Live calculated Hero-owner raw records and exact safe template artwork now reach the normal L1_3 inventory display. Actual Tk farewell refreshes the already-open panel, reopen matches, retained repeat preserves ownership, and destination switch invalidates it. Bounded presentation target completed; no new native inventory or item-action behavior.",
+  "acceptance_met": true,
+  "acceptance_assessment": {
+    "1": "met: current bound owner only, kind/reference/amount and exact safe art, explicit missing art; samples separate and slots empty/PORT_ONLY",
+    "2": "met: live close/refresh path and actual Tk initial/farewell/reopen/repeat; saved wallet separate by source and unloaded GUI control; destination invalidation exercised, saved-area invalidation inspected in source",
+    "3": "met: actual Tk callbacks/screenshots and five guards; stale-render output discrimination restored; empty/None/unsupported art pixel tests inspected; reported focused tests not rerun",
+    "4": "met: README and evidence distinguish calculated presentation, source-backed contracts, captured/admitted and PORT_ONLY limitations"
+  },
+  "new_executable_gameplay_behavior": true,
+  "behavior_classification": "Calculated port read-only presentation addition only; no new grant, item action or native gameplay behavior",
+  "production_code_changed": ["replay/ui_panel.py", "replay/input_play.py"],
+  "remaining_limits": "No native inventory slots/names/selection/equipment/use/drop/spending, native selected-repeat reply parity, natural actor admission, initialized characteristics/XP, bow/arrows route, full world initialization, natural travel or save restoration. Seed1/reset0, placement and layout remain PORT_ONLY.959 loaded no saved wallet; saved-area invalidation reviewed in source, not separately GUI-exercised.",
+  "next_cycle": "RE-C012",
+  "next_cycle_type": "bounded fresh-Hero INTELLIGENCE producer recovery + conditional consumer integration",
+  "next_cycle_N": 2,
+  "review_path": "reviews/review-RE-C011.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C011/task-plan-r1.md",
+    "sha256": "837187e02a95727284e570c260108441ade1ccb68d107061fbaa8976d2408990"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C011/iteration-reports.md",
+    "sha256": "6a21517297e229c3aba9a834c3c56cce983b1643da20e40778b5b47aeb3de18c"
+  },
+  "canonical_iteration_body_sha256": "76614a37d41e7e6aa14912b61081fd9f1d885a061e127ad19c1229974ca698fb",
+  "archive_verification": {
+    "task_plan_byte_identical_before_replacement": true,
+    "reports_byte_identical_before_reset": true,
+    "sole_iteration_markers": 959,
+    "canonical_body_sha256_matches": true,
+    "canonical_body_normalization": "UTF-8 text with CRLF normalized to LF and strip(), matching tools/re_workflow.py finish"
+  },
+  "accounting_note": "Complete active REPORTS archived verbatim, including stale no-C011-start/Iteration958 preamble. Exactly one959 start and completed report; no failed/interrupted iteration omitted. STATE workflow paragraph still says0/1 and requires default alignment.",
+  "evidence_paths": [
+    "evidence/product-iteration-959.json",
+    "runs/iteration959-calculated-owner-inventory/iteration-report.md",
+    "runs/iteration959-calculated-owner-inventory/ui/smoke-result.json",
+    "runs/iteration959-calculated-owner-inventory/ui_smoke.py",
+    "runs/iteration959-calculated-owner-inventory/ui/calculated-initial-open.png",
+    "runs/iteration959-calculated-owner-inventory/ui/farewell-calculated-closed.png"
+  ],
+  "next_subset_basis": [
+    "reviews/review-RE-C009.md",
+    "evidence/product-iteration-957.json",
+    "evidence/product-iteration-945.json",
+    "evidence/product-iteration-940.json",
+    "evidence/product-iteration-939.json",
+    "evidence/product-iteration-921.json",
+    "replay/cs_dialogue.py:184-188",
+    "replay/inventory.py:47-69"
+  ],
+  "verification_limits": "Strategist inspected existing code/tests, recorded manifests, smoke source and two actual-Tk screenshots; no test/runtime/build or new binary research. UI15/inventory12/CScript19 are iteration-reported passes. Comparable performance is unmeasured. Parent verifies transition/routing and any final project checks.",
+  "results_reporting": "Default verifies/activates receipt and aligns STATE/NEXT; separate task-role reporter writes archived C011 result. No new substantive milestone in the959 invocation. Strategist leaves STATE, RESULTS_RU and workflow status untouched."
+}
