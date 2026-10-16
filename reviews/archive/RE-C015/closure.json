@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C015",
+  "final_revision": 1,
+  "iteration_range": [
+    964,
+    964
+  ],
+  "started_iterations": [
+    964
+  ],
+  "iteration_outcomes": {
+    "964": "completed"
+  },
+  "budget_N": 1,
+  "counted_iterations": 1,
+  "status": "completed",
+  "acceptance_met": true,
+  "outcome": "Iteration964 completed the bounded PORT_ONLY checkpoint acceptance: four actual Tk processes matched uninterrupted/save/resume/repeat/terminal supported semantic state under controlled elapsed inputs, actual restored inventory/journal output matched control, owner-row omission discriminated and restored rendering, terminal guard remained disabled/state-neutral, and normal README launch instructions were added. No production gameplay behavior or native observation was added. C014 remains partial.",
+  "acceptance_assessment": {
+    "1": "met: matched real-session differential with elapsed-only next-day carry and resumed tick-origin rebase",
+    "2": "met: complete supported semantic equality; only process-local monotonic origin/PID/Tk handles excluded",
+    "3": "met: actual restored inventory and journal controls, exact rendered viewport/text comparisons and state-neutral close/reopen observations",
+    "4": "met: test-only owner-row omission failed observing assertion and changed viewport; restoration reproduced baseline; retained963 rejection controls not rerun",
+    "5": "met: normal README commands/path/default/phases/invalid-data/pause policy and honest PORT_ONLY handoff"
+  },
+  "new_executable_gameplay_behavior": false,
+  "behavior_classification": "PORT_ONLY verification/documentation of existing calculated closed-Kotar continuity, not native save/gameplay parity",
+  "remaining_limits": "Native admission/selected-repeat effects, native SAV/world/actor restore, natural player/actor identity, P382 intelligence/equipment, item actions, combat/trade and general travel remain unsupported. Captured row/name bindings/oracles, seed1/reset0, placement/HUD/inferred slots/manual switches and checkpoint admission/pause policy retain their limits.",
+  "next_cycle": "RE-C016",
+  "next_cycle_type": "quest-progression entry-contract investigation with conditional integration",
+  "next_cycle_N": 1,
+  "next_baseline_iteration": 964,
+  "next_review_baseline": 964,
+  "next_global_milestone": "G4",
+  "next_outcome_boundary": "One real packaged Ivlis entry-to-road-completion path using existing calculated quest/diary consumers, conditional on independently supported entry/inputs/operations. Integrate in the same milestone when ready; otherwise stop partial at an exact indispensable producer/operation frontier without fabricated state or a native fallback.",
+  "review_path": "reviews/review-RE-C015.md",
+  "review_sha256": "66aa13f4893386753b30238fb8e1c9e1378161504b7b071d7c689633d2ea5e3b",
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C015/task-plan-r1.md",
+    "sha256": "94e05690c317db81c77b3799e1bec08ba3566179f10b0d83b950bb20323df57d"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C015/iteration-reports.md",
+    "sha256": "b12bff7cac511a63e433a24db63ec791502cacd70652f5854c7eda4d59d30ba0"
+  },
+  "canonical_iteration_body_sha256": {
+    "964": "a322ef0d06a376210b7e8c5dedb370655af1ba8660774144c248300fa4424d4c"
+  },
+  "archive_verification": {
+    "task_plan_matches_prior_transition_next_plan_sha256": true,
+    "task_plan_provenance_receipt": "reviews/transitions/RE-C014.json",
+    "reports_byte_identical_before_reset": true,
+    "started_and_final_report_iterations": [
+      964
+    ],
+    "canonical_body_sha256_matches": true,
+    "canonical_body_normalization": "UTF-8 with CRLF normalized to LF and strip(), matching workflow finish",
+    "historical_C014_partial_record_preserved": true
+  },
+  "accounting_note": "Entire final C015 plan and active REPORTS archived verbatim, including historical preactivation preambles and exactly one964 start/completed report. Budget is exhausted1/1 and acceptance completed. No prior-cycle accounting is relabelled or erased.",
+  "evidence_paths": [
+    "evidence/product-iteration-964.json",
+    "runs/iteration964-kotar-differential/verified/summary.json",
+    "runs/iteration964-kotar-differential/ui_smoke.py",
+    "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-initial-inventory.png",
+    "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-initial-journal.png",
+    "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-repeat-journal.png",
+    "runs/iteration964-kotar-differential/verified/terminal-ui/resumed-terminal-repeat.png",
+    "replay/README.md"
+  ],
+  "verification_limits": "Review inspected retained evidence/screenshots and focused driver/test source only; no experiment/game/native runtime, tests/build, implementation, evidence validation, staging or commit. Reported9/9 checkpoint,6/6 clock and1301/0 evidence checks are prior iteration observations. Runner27.126s is verification cost, not optimization baseline; benefit unmeasured.",
+  "routing_verification": {
+    "session_id": "01a14668-3a9e-71e5-bd0e-74fd4f71f509",
+    "agent": "re-strategist",
+    "modelRole": "slow",
+    "resolvedModel": "openai-codex/gpt-6.1-sol:high",
+    "resolvedModelIsFallback": false,
+    "source": "Actual current C015StrategicReview.jsonl model_change/thinking_level_change/session_init and configured modelRoles.slow inspected; no mapping changes"
+  },
+  "results_reporting": "Default alone verifies/activates reviews/transitions/RE-C015.json, aligns factual STATE/NEXT preserving high-water964, then dispatches one fresh task-role CLOSED-C015 results reporter using immutable plan/reports/closure plus review and selected evidence. Report explicitly no gameplay added and optimization unmeasured. Preserve editorial failure pending; no further RE iteration in this invocation."
+}

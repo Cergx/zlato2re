@@ -1,15 +1,10 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C015",
+  "active_cycle": "RE-C016",
   "last_transition": {
-    "id": "RE-C014-to-RE-C015",
-    "receipt": "reviews/transitions/RE-C014.json"
+    "id": "RE-C015-to-RE-C016",
+    "receipt": "reviews/transitions/RE-C015.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C015",
-    "reason": "C015 N=1 outcome achieved in Iteration964; matched uninterrupted/resumed controlled-time semantic differential, live restored inventory and dated journal controls, terminal guard and README acceptance all verified. Review the evidence, close the cycle and prepare the next plan; do not start another RE iteration in this invocation.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null
 }

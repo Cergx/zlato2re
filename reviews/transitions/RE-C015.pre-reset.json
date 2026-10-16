@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "validated_before_reports_reset",
+  "transition_id": "RE-C015-to-RE-C016",
+  "activation_authority": "Default only; this preparation record is not a ready receipt and cannot activate a cycle.",
+  "source_reports_sha256": "b12bff7cac511a63e433a24db63ec791502cacd70652f5854c7eda4d59d30ba0",
+  "source_plan_sha256": "94e05690c317db81c77b3799e1bec08ba3566179f10b0d83b950bb20323df57d",
+  "archives_verified": true,
+  "canonical_report_body_verified": true,
+  "new_plan_review_and_user_actions_verified": true,
+  "intended_reports_text": "<!-- re-reports {\"cycle_id\":\"RE-C016\",\"review_baseline\":964} -->\n\n# Active autonomous RE iteration reports\n\nRE-C016 revision1, G4, N=1 maximum: one source-backed packaged Ivlis entry-to-road-completion path into the existing calculated quest/diary consumer, conditional on real entry/input/operation readiness. Missing indispensable producer means partial close and immediate review, not fabricated state or another subsystem campaign.\n\nC015 revision1 closed completed at Iteration964, 1/1: verification/documentation of the existing PORT_ONLY checkpoint, with no new gameplay or native observation. Final plan and exact reports are preserved under `reviews/archive/RE-C015/`, alongside closure.json; review: `reviews/review-RE-C015.md`. C014 remains partial.\n\nThis empty header is not activation or an iteration start. Default alone verifies/activates `reviews/transitions/RE-C015.json`, aligns STATE/NEXT preserving high-water964, then dispatches one separate CLOSED-C015 task-role results reporter from the immutable archive/review. Keep failed editorial reporting pending. No further RE iteration is authorized in the review invocation.\n\nOnly default appends canonical starts/outcomes; only slow archives/resets reports.\n",
+  "intended_ready_receipt": {
+    "schema": 1,
+    "status": "ready",
+    "transition_id": "RE-C015-to-RE-C016",
+    "closed_cycle": "RE-C015",
+    "next_cycle": "RE-C016",
+    "review_path": "reviews/review-RE-C015.md",
+    "review_sha256": "66aa13f4893386753b30238fb8e1c9e1378161504b7b071d7c689633d2ea5e3b",
+    "next_plan_sha256": "48bb8b24fe29fd4fb5ef3eab987b3a7f8359338129252fde66a876d56971e6fb",
+    "global_plan_sha256": "4a7f7c67ddbaca5f700028a590425ea636f0ff4f354b5ee10ec77eec78025079",
+    "user_actions_sha256": "6a74664d9861c11914b95dd18640d8856eb9a9e3a0097fccbc2c47055556b1ea",
+    "reports_sha256": "fcc47a71012f3ca6f6a3a4a2b60ce2f9cc04e6012af2a8701d13131cb3143651",
+    "closure_path": "reviews/archive/RE-C015/closure.json",
+    "archives": [
+      {
+        "kind": "task_plan",
+        "path": "reviews/archive/RE-C015/task-plan-r1.md",
+        "sha256": "94e05690c317db81c77b3799e1bec08ba3566179f10b0d83b950bb20323df57d"
+      },
+      {
+        "kind": "reports",
+        "path": "reviews/archive/RE-C015/iteration-reports.md",
+        "sha256": "b12bff7cac511a63e433a24db63ec791502cacd70652f5854c7eda4d59d30ba0"
+      },
+      {
+        "kind": "closure",
+        "path": "reviews/archive/RE-C015/closure.json",
+        "sha256": "b936a0d5d5165790f36b3be465ff981140556cab76a309d2607806344c1c2f57"
+      }
+    ]
+  },
+  "recovery": "If final RE-C015.json is absent, keep pending review. Verify all immutable archives and candidate hashes; active REPORTS must equal source_reports_sha256 or intended reports_sha256. A fresh sole slow owner may complete the exact reset/ready receipt after verification. Never overwrite a differing archive or erase accounting. Default then verify-transition, align STATE, activate and report CLOSED-C015; no iteration in this invocation."
+}
