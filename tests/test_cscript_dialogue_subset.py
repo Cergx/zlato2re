@@ -15,8 +15,9 @@ from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
 from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_farewell_choice,
     _calculated_kotar_page, _calculated_retained_kotar_repeat,
-    _kotar_native_anchor_records, _kotar_script_nodes, _observed_kotar_pages,
-    _initial_kotar_page, _kotar_initial_world_inputs)
+    _kotar_dialogue_binding, _kotar_native_anchor_records,
+    _kotar_script_nodes, _observed_kotar_pages, _initial_kotar_page,
+    _kotar_initial_world_inputs)
 import input_play
 from pak_reader import Pak
 from inventory import (
@@ -70,12 +71,59 @@ class TestKotarCscriptSubset(unittest.TestCase):
         cls.scripts = Pak(data / 'scripts.pak')
         cls.sdb = Pak(data / 'sdb.pak')
         cls.items = Pak(data / 'items.pak')
-        cls.nodes = _kotar_script_nodes(cls.scripts)
+        cls.binding = _kotar_dialogue_binding(cls.levels, cls.scripts)
+        cls.nodes = _kotar_script_nodes(cls.levels, cls.scripts)
         cls.pages = _observed_kotar_pages(cls.levels, cls.sdb, 'l1_3')
         cls.native = json.loads(
             (ROOT / 'evidence' / 'client-dialogue-cs-20261004.json')
             .read_text(encoding='utf-8')
         )['RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE']['runtime']['host_type12']
+
+    def test_authored_actor_reference_matches_guarded_core_trigger_and_exact_asset(self):
+        binding = self.binding
+        self.assertEqual(binding['actor_resource'], 'L1_3.P1_Kotar')
+        self.assertEqual(binding['caller_target'], binding['actor_resource'])
+        self.assertEqual(binding['caller_key'].casefold(),
+                         binding['dialogue_key'].casefold())
+        self.assertEqual(binding['caller'],
+                         'levels\\single\\l1_3\\scripts\\core.scr')
+        self.assertEqual(binding['script_resource'],
+                         input_play._KOTAR_CSCRIPT_RESOURCE)
+        self.assertEqual(binding['resolution'], 'path')
+        self.assertEqual(binding['admission'], 'PORT_ONLY')
+
+    def test_actor_reference_and_trigger_mutations_fail_closed_before_consumer(self):
+        class Overlay:
+            def __init__(self, base, overrides):
+                self.base = base
+                self.entries = base.entries
+                self.by_name = base.by_name
+                self.overrides = overrides
+
+            def read(self, name):
+                return (self.overrides[name] if name in self.overrides
+                        else self.base.read(name))
+
+        sef_name = 'levels\\single\\l1_3\\l1_3.sef'
+        sef = self.levels.read(sef_name)
+        old_key = b'l1_1\\l1_3.p1_kotar.d1.age'
+        self.assertIn(old_key, sef)
+        changed_sef = sef.replace(old_key, b'l1_1\\unsupported.age', 1)
+        self.assertNotEqual(changed_sef, sef)
+        with self.assertRaises(ValueError):
+            _kotar_dialogue_binding(
+                Overlay(self.levels, {sef_name: changed_sef}), self.scripts)
+
+        core_name = self.binding['caller']
+        core = self.levels.read(core_name)
+        old_call_key = b'L1_1\\L1_3.P1_Kotar.D1.age'
+        self.assertIn(old_call_key, core)
+        changed_core = core.replace(
+            old_call_key, b'l1_1\\unsupported.age', 1)
+        self.assertNotEqual(changed_core, core)
+        with self.assertRaises(ValueError):
+            _kotar_dialogue_binding(
+                Overlay(self.levels, {core_name: changed_core}), self.scripts)
 
     def test_initial_compiled_page_matches_independent_native_header(self):
         import struct

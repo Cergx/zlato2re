@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 966,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "L1_3 Kotar SEF reference bound to guarded core trigger and strict dialogue consumer",
+  "status": "STATIC_ACTOR_CALLER_BINDING_INTEGRATED_PORT_ONLY; NATIVE_ADMISSION_OPEN",
+  "intended_outcome": "Connect one placed actor's declared dialogue reference through a caller/target-associated admitted entry to the existing strict calculated dialogue consumer, integrating only supported behavior.",
+  "actual_result": "The packaged L1_3 SEF contains exactly one placed L1_3.P1_Kotar with scr_dialog l1_1\\l1_3.p1_kotar.d1.age at position 284 68. The exact l1_3 core.scr contains a matching RS_IsPersonExistsI(\"L1_3\",\"L1_3.P1_Kotar\") guard and one RS_StartDialog(\"L1_3.P1_Kotar\",\"L1_1\\L1_3.P1_Kotar.D1.age\") call. DialogueResolver resolves the SEF key by exact path to scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs. The strict port graph is now selected through this checked link, then executed by the existing calculated-entry/delivery/presentation path.",
+  "new_executable_behavior": [
+    "_kotar_dialogue_binding fails closed unless the exact L1_3 actor, declared scr_dialog, guarded core caller/target pair and exact supported CScript path agree. _kotar_script_nodes and the checkpoint resource profile use that resolved resource.",
+    "The actual Tk l1_3 viewer start control reached the calculated initial consumer: generation 1, phrase 0x40A2 and reply 0x3551. The visible screenshot shows the calculated Kotar greeting and reply text. This remains an explicitly admitted PORT_ONLY UI path."
+  ],
+  "recovered_contracts": {
+    "claim_level": "PROVEN_STATIC source/content association; PORT_ONLY for viewer admission/evaluation; no native invocation claim.",
+    "sef_member": "levels\\single\\l1_3\\l1_3.sef",
+    "actor": {
+      "resource": "L1_3.P1_Kotar",
+      "position": "284 68",
+      "scr_dialog": "l1_1\\l1_3.p1_kotar.d1.age",
+      "matching_record_count": 1
+    },
+    "caller_member": "levels\\single\\l1_3\\scripts\\core.scr",
+    "guard": "RS_IsPersonExistsI(\"L1_3\",\"L1_3.P1_Kotar\")",
+    "start_dialog": "RS_StartDialog(\"L1_3.P1_Kotar\",\"L1_1\\L1_3.P1_Kotar.D1.age\")",
+    "surrounding_core_conditions": "Exact source nesting: L1_Svetlograd_s1_MainQuest == 0, dialog1 == 0, Kotar exists in L1_3, Hero exists in L1_3, then dialog1 = 1 and RS_StartDialog(target,key). These are observed core.scr source gates; this bounded port binding checks the actor/key association but does not execute the full level script.",
+    "resolved_member": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+    "resolution_method": "DialogueResolver exact path",
+    "consumer": "Existing strict compiled Kotar evaluator -> calculated DialogueDelivery -> DialoguePresentation -> actual Tk l1_3 viewer"
+  },
+  "verification": {
+    "positive_control": "python tests/test_cscript_dialogue_subset.py: 21 tests OK, including exact binding and real source-member mutation rejection.",
+    "checkpoint_regression": "python tests/test_kotar_session_checkpoint.py: 9 tests OK; exact resource identity remains enforced.",
+    "gui_run": "runs/iteration966-actor-trigger-binding/gui/gui-smoke.json records success=true, clean_exit=true, steps Start admitted Kotar then Quit viewer, no errors, and normal page generation1 keys [0x40A2,0x3551].",
+    "visual_inspection": "runs/iteration966-actor-trigger-binding/gui/calculated-initial-page.png was visually inspected; 600x1057, SHA-256 1aef6951e7ee28df1b0c899e12328a13d56993c37775bf5db9bfc79ffe8931c6.",
+    "runner_note": "The retained Tk report records successful own-Quit cleanup. The adapted historical runner's final console summary then raised KeyError('journal_keys') because this bounded initial-only run did not create that optional field; corrected post-run assertions on the persisted report passed. No UI/game failure occurred.",
+    "native_activity": "No native game, DXWnd, native input, debugger or probe was launched. No reply was selected; no reward/equipment effect was tested."
+  },
+  "necessary_reuse": [
+    "evidence/client-dialogue-cs-20261004.json: RS_StartDialog dispatch and its limit as a scripted trigger, not proven natural placement admission.",
+    "evidence/product-iteration-943.json: existing resource/actor-call boundary; do not rediscover broad graphs.",
+    "evidence/product-iteration-931.json and evidence/product-iteration-934.json: existing opener/reset/strict consumer and admitted initial calculation.",
+    "replay/cs_dialogue.py, replay/dialogue_delivery.py, replay/dialogue_presentation.py, replay/input_play.py"
+  ],
+  "remaining_blocker": "The source match does not establish that this core call executed in the sampled native session, any BLK_MDSC placement association, natural player interaction, engine actor/client admission, or actual player identity. The existing explicit Start admitted Kotar control remains PORT_ONLY. Startup producer provenance limitations from Iteration934/935 remain unchanged. No reply/equipment grant was observed.",
+  "artifacts": [
+    "replay/input_play.py",
+    "tests/test_cscript_dialogue_subset.py",
+    "tests/run_all.py",
+    "replay/README.md",
+    "runs/iteration966-actor-trigger-binding/gui/gui-smoke.json",
+    "runs/iteration966-actor-trigger-binding/gui/calculated-initial-page.png",
+    "runs/iteration966-actor-trigger-binding/gui/observing-smoke-source.py"
+  ],
+  "state_integrity": {"recorded_at_iteration": 966},
+  "next": "Iteration967 should trace only the exact L1_3 core.scr load/start edge into the existing script dispatcher/OpenDialog evidence, deciding whether this guarded source call is executed by level startup or remains a static caller link. Reuse this binding and products 931/933/934; do not census dispatchers, repeat the native placement/interact experiment, or claim natural admission."
+}

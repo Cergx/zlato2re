@@ -26,6 +26,18 @@ native samples. Native admitted reset supplies LastPhrase0, LastAnswer0 and
 Server generation0; actor/client admission remains explicit and the blank Client
 cache stays a PORT_ONLY bootstrap.
 
+The strict entry graph now resolves through the placed `L1_3.P1_Kotar`
+record's SEF `scr_dialog`, after checking the matching entity/key pair in the
+guarded `RS_StartDialog` call in
+`levels\\single\\l1_3\\scripts\\core.scr`. That authored source-to-port-consumer
+binding is `PROVEN_STATIC`; the viewer's explicit start control remains
+`PORT_ONLY`. The source also conditions this call on `MainQuest==0`, `dialog1==0`, and both
+Kotar and Hero existence; the port binding does not execute those script gates.
+It establishes neither native call execution, a BLK_MDSC placement join, nor
+natural player interaction.
+Evidence: `evidence/product-iteration-966.json` and
+`runs/iteration966-actor-trigger-binding/gui/`.
+
 The initial reply is a calculated `Choose 0x3551` control. All subsequent normal
 headers and close generation are calculated; captured records supply independent
 comparisons and known row/name bindings, never output bytes or generation IDs.

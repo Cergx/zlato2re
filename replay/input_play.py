@@ -447,7 +447,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if sdb_pak is None:
             from pak_reader import Pak
             sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
-        dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
+        dialogue_script_nodes = _kotar_script_nodes(
+            levels_pak, scripts_pak, scene.name)
         dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
     current_person_owner = None
     current_quests = None
@@ -2437,13 +2438,85 @@ def _validated_stage2_capture(capture):
 _KOTAR_CSCRIPT_RESOURCE = (
     'scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs')
 
+def _kotar_dialogue_binding(pak_levels, pak_scripts, level='l1_3'):
+    """Resolve only the authored Kotar core trigger into the strict port slice.
+
+    This binds the level's declared actor resource and scr_dialog key to the
+    guarded RS_StartDialog call and exact packaged CScript.  It does not recover
+    the engine's placement/interact admission rule; the viewer's entry control
+    remains PORT_ONLY.
+    """
+    import re
+    from dialogue_key import CALL, DialogueResolver
+    from sef_text import persons_of
+
+    if level.casefold() != 'l1_3':
+        raise ValueError('the bounded dialogue binding supports only l1_3')
+    actors = [person for person in persons_of(pak_levels, level)
+              if str(person.get('resource', '')).casefold()
+              == 'l1_3.p1_kotar']
+    if len(actors) != 1 or 'position' not in actors[0]:
+        raise ValueError('l1_3 must declare exactly one placed Kotar actor')
+    actor = actors[0]
+    target = actor['resource']
+    key = actor.get('scr_dialog')
+    if not isinstance(key, str) or not key:
+        raise ValueError('Kotar actor lacks its declared scr_dialog reference')
+
+    core = 'levels\\single\\l1_3\\scripts\\core.scr'
+    if core not in pak_levels.by_name:
+        raise ValueError('l1_3 scripted trigger source is unavailable')
+    source = pak_levels.read(core).decode('cp1251', 'ignore')
+    guarded = re.search(
+        r'RS_IsPersonExistsI\s*\(\s*"l1_3"\s*,\s*"%s"\s*\)'
+        % re.escape(target), source, re.IGNORECASE)
+    calls = [(match.group(1), match.group(2))
+             for match in CALL.finditer(source)]
+    exact = [(entity, dialogue_key) for entity, dialogue_key in calls
+             if entity.casefold() == target.casefold()
+             and dialogue_key.casefold() == key.casefold()]
+    if guarded is None or len(exact) != 1:
+        raise ValueError(
+            'Kotar core trigger no longer guards and starts its declared actor/key')
+
+    resource, method = DialogueResolver(pak_scripts).resolve(key)
+    if method != 'path' or resource is None:
+        raise ValueError('Kotar scr_dialog does not resolve by exact dialogue path')
+    if resource.casefold() != _KOTAR_CSCRIPT_RESOURCE.casefold():
+        raise ValueError(
+            'resolved CScript is outside the supported strict Kotar evaluator')
+    return {
+        'level': level.casefold(),
+        'actor_resource': target,
+        'dialogue_key': key,
+        'caller': core,
+        'caller_target': exact[0][0],
+        'caller_key': exact[0][1],
+        'script_resource': resource,
+        'resolution': method,
+        'admission': 'PORT_ONLY',
+    }
+
+
+def _kotar_script_nodes(pak_levels, pak_scripts, level='l1_3'):
+    """Load the strict graph through its declared actor/caller resource link."""
+    from cs_reader import read_cs
+    binding = _kotar_dialogue_binding(pak_levels, pak_scripts, level)
+    parsed = read_cs(pak_scripts.read(binding['script_resource']))
+    if (parsed['tier'] != 'A' or parsed['end'] != parsed['size']
+            or parsed['out_of_range_links']):
+        raise ValueError('Kotar CScript graph is not a closed Tier-A stream')
+    return parsed['nodes']
+
+
 def _kotar_checkpoint_resource_blobs(levels_pak, scripts_pak, sdb_pak,
                                     items_pak, item_references):
     """Hash only the exact packaged inputs that define this port session."""
+    dialogue_resource = _kotar_dialogue_binding(
+        levels_pak, scripts_pak)['script_resource']
     members = {
         'levels:levels\\lvl\\l1_3.lvl': (levels_pak, 'levels\\lvl\\l1_3.lvl'),
-        'scripts:' + _KOTAR_CSCRIPT_RESOURCE: (
-            scripts_pak, _KOTAR_CSCRIPT_RESOURCE),
+        'scripts:' + dialogue_resource: (scripts_pak, dialogue_resource),
         'scripts:scripts\\inventory\\hero_items.inv': (
             scripts_pak, 'scripts\\inventory\\hero_items.inv'),
         'sdb:sdb\\dialogs\\dialogsphrases.sdb': (
@@ -2460,6 +2533,7 @@ def _kotar_checkpoint_resource_blobs(levels_pak, scripts_pak, sdb_pak,
         member = 'items\\data\\%d.itm' % reference
         result['items:' + member] = items_pak.read(member)
     return result
+
 
 def _kotar_initial_world_inputs(pak_scripts):
     """Load the supported int declarations, not captured slots or absent defaults.
@@ -2490,14 +2564,6 @@ def _kotar_initial_world_inputs(pak_scripts):
 
 
 
-def _kotar_script_nodes(pak_scripts):
-    """Load the closed Tier-A graph used by the bounded Kotar evaluator."""
-    from cs_reader import read_cs
-    parsed = read_cs(pak_scripts.read(_KOTAR_CSCRIPT_RESOURCE))
-    if (parsed['tier'] != 'A' or parsed['end'] != parsed['size']
-            or parsed['out_of_range_links']):
-        raise ValueError('Kotar CScript graph is not a closed Tier-A stream')
-    return parsed['nodes']
 
 
 def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
