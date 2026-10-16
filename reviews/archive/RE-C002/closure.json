@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C002",
+  "final_revision": 1,
+  "iteration_range": [948, 949],
+  "started_iterations": [948, 949],
+  "iteration_outcomes": {"948": "partial", "949": "partial"},
+  "budget_N": 3,
+  "counted_iterations": 2,
+  "status": "superseded",
+  "outcome": "Partial native progress, G1 acceptance unmet, no new executable port gameplay. Iteration948 confirmed ordinary visible farewell closure and a bounded current-owner bracelet-record delta, but its repeat input/named/context result was not persisted and candidate identity was not established. Iteration949 repaired persistence and verified same-session actor identity, visible Kotar status, cursor-ID12 and module gates; its single ordinary interaction produced no dialogue at +1s/+5s, with named/context/owner brackets unchanged. The cited iter559 run independently records a materially equivalent cursor-ID12 interaction with no dialogue/type12 result during its bounded 15-second window. Close early after two of three available iterations and supersede the cursor-gated candidate-click method with RE-C003's bounded action-admission localization. Neither all Kotar interaction nor resource repeat semantics is refuted.",
+  "acceptance_met": false,
+  "new_executable_gameplay_behavior": false,
+  "next_cycle": "RE-C003",
+  "review_path": "reviews/review-RE-C002.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C002/task-plan-r1.md",
+    "sha256": "49a5b71f009d6f9338372aacd2314ecbf8d7881d59299308020643868096f54f"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C002/iteration-reports.md",
+    "sha256": "4772cf63a5bd226ad6ed044ec64c9336655f9ec5727633a267e6565aef143e5b"
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-948.json",
+    "evidence/product-iteration-949.json",
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TALK_CURSOR_CLICK_15S_SETTLE_20261009"
+  ],
+  "citation_limit": "The historical ledger entry has iteration=551 but run_id=kotar-type12-cursor-iter559 and iter559 manifest/trace paths. This closure refers to that exact run/key as cited by product949; it does not silently correct the ledger metadata or count historical work against RE-C002."
+}

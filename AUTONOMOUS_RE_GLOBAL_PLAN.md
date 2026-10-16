@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port baseline: Iteration946, unchanged by947. Latest strategic review: `reviews/review-RE-C001.md` (review baseline947).
+Port baseline: Iteration946, unchanged by947–949. Latest strategic review: `reviews/review-RE-C002.md` (review baseline949).
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -58,20 +58,25 @@ Natural equipment/combat/trade, full travel/save/load/world initialization and
 unrestricted script execution are not currently supported. Kotar reopening is
 disabled in the actual close callback.
 
-Iteration947 added no port behavior and made no repeat-opening input. Its first
-native run confirmed ordinary farewell closure but stopped on reference-hash
-drift before re-entry; attempt-3 still showed farewell at +1s after terminal
-input and stopped before a later sample. Thus the native route is not refuted.
-RE-C001 is superseded; RE-C002 makes screenshot-localized reply targeting,
-bounded settled closure/context confirmation and correct reference provenance
-explicit dependencies of the same retained-state integration outcome.
+Iterations947–949 added no port behavior. Iteration948 confirmed ordinary visible
+farewell closure after corrected row targeting and a bounded Hero current-owner
+bracelet-record delta, not traced grant causality, equipment or save persistence.
+Its candidate-repeat named/context/input bracket was not persisted. Iteration949
+repaired persistence and established actor-name/position, visible Kotar status,
+cursor-ID12 and module gates, but one ordinary interaction produced no dialogue
+at +1s/+5s and named/context/owner state stayed unchanged. The exact cited iter559
+run also records no dialogue/Type12 result after an equivalent cursor-ID12 gesture.
+This stops the candidate-click method, not every interaction path or the resource
+repeat branch. RE-C002 is superseded with partial native progress and G1 unmet.
+RE-C003 targets the actual consumed actor command/source and first unclosed action
+disposition, reusing existing admission controls before any further native input.
 
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review947 / necessary dependency |
+| ID | Observable integrated outcome | Status at review949 / necessary dependency |
 | --- | --- | --- |
-| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Initial-to-farewell subset implemented; repeat opening unproven and disabled. RE-C002 supersedes RE-C001's fixed-target route with visible-row/closure gates, then integrates the same bounded lifecycle gap, not natural actor admission. |
-| G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native interaction procedures exist; port actor admission and player/world identity remain open. Extend only a concrete route after supported contracts. |
+| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Initial-to-farewell subset implemented; repeat unproven and disabled. Native closure observed, but no repeat producer/effect. RE-C002 superseded; integrate retained repeat only after an independent ordinary repeat contract. |
+| G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native interaction procedures exist; port actor admission and player/world identity remain open. RE-C003 isolates the bounded Kotar action-admission gap using existing producer/source and successful P382 controls; it does not require full natural-world reconstruction. |
 | G3 | Owned item actions, combat and loot/trade affect current actors and owners | Grants exist; action/characteristic/transfer integration gaps remain. P382 needs a portable current-actor characteristic producer, not captured intel5; it is not a prerequisite for G1. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
 | G5 | Save/load resumes integrated progression and repeat interactions | Previews/resource loading do not establish restoration. Depends on the actual state exercised by G1–G4 and native-backed round-trip contracts. |
@@ -84,22 +89,32 @@ two equivalent failures or a material departure trigger review, not relabeling.
 
 ## Uncertainties and optimization restraint
 
-G1 still requires an ordinary post-farewell native repeat control: page/replies,
-retained named values and per-conversation reset/generation. First947 closure
-does not establish repeat; attempt-3 immediate nonclosure does not refute it.
-Use live screenshot row bounds and a recorded image/client/screen transform,
-not unchanged inherited terminal coordinates. Successful-load reset from933
-alone does not establish repeated-open behavior. Full pre-dialogue write history
-was not recovered by935. No later P382 reward/transfer is established by946;
-do not retry unchanged terrain-disconnected P618 or restart camera diagnosis.
+G1 still needs ordinary post-farewell repeat output and retained named/context/
+owner brackets. A same-sample actor roster join, status name and cursor12 do not
+establish the hit/source/descriptor consumed during a gesture or completed action.
+Successful-load reset from933 is reusable, not repeat proof. First isolate the
+earliest unobserved boundary using941 producer/host/Server controls,942's observed
+ground-versus-actor emission distinction and945's successful ordinary P382
+approach/dialogue. These are method controls, not Kotar results. A native diagnostic
+must discriminate a named command/action hypothesis, not repeat the stopped
+candidate click plus longer passive wait. At the first sufficient repeat contract,
+integrate through existing retained state without captured-output production,
+fresh world reseeding or duplicated one-time effects.
 
-The failed946 pre-input LastPhrase assertion and both cleaned runtime wall-clock
-spans remain review evidence, not optimized-away accounting. Reuse the retained
-procedures and narrow comparisons; there is no measured performance improvement
-or evidence supporting a separate optimization cycle now. Record actual costs
-when a demonstrated bottleneck justifies a bounded measured change.
+The exact historical no-dialogue citation is product949's ledger key
+`RUNTIME__KOTAR_TALK_CURSOR_CLICK_15S_SETTLE_20261009`; its run/artifacts name
+iter559 while its iteration field says551. Keep that provenance discrepancy
+explicit. Full pre-dialogue write history and repeat semantics remain open.
+P382's portable current-actor characteristic producer is a separate bounded gap;
+no later reward/transfer is established by946. Do not retry unchanged
+terrain-disconnected P618 or restart camera diagnosis.
 
-Iteration947's three launch spans191/165/176s (~532s total) are a whole-run cost
-proxy. Reference drift and a false-negative broad content crop are demonstrated
-observation/setup friction; no speedup is measured. Resolve the bounded reference/
-visible-row gates for their immediate G1 consumer, not a generic harness rewrite.
+Reference drift/false broad-crop rejection in947, dropped result persistence in948
+and pre-input adapter KeyError in949 are demonstrated setup/observation friction.
+Reuse the narrow working contracts and persist checkpoints before later gates;
+do not create generic harness infrastructure. Successful948/949 run durations
+198.03s/198.75s sum to396.78s as a whole-run cost proxy, excluding failed setup
+and offline effort. The older947 proxy is about532s across three launches.
+No comparative speedup is measured; neither an optimization claim nor a separate
+optimization cycle is justified. Record actual costs if a later bounded change
+targets a demonstrated bottleneck.

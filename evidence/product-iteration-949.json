@@ -1,0 +1,97 @@
+{
+  "iteration": 949,
+  "cycle_id": "RE-C002",
+  "status": "IDENTITY_GATED_KOTAR_REPEAT_INTERACTION_DID_NOT_OPEN_DIALOGUE; EARLY_REVIEW",
+  "named_missing_contract": "Same-session retained-state Kotar repeat admission with independently observed dialogue and named/context/owner brackets",
+  "new_executable_gameplay_behavior": false,
+  "production_gameplay_files_changed": [],
+  "reusable_runner": {
+    "invocation": "python runs/iteration949-kotar-identity/observe_identity.py",
+    "adapter": "runs/iteration949-kotar-identity/observe_identity.py",
+    "adapter_sha256": "125819653955957a3359a9c3a092834e941682048d3b1c94622a14fdf443c1c5",
+    "pinned_iteration948_adapter_sha256": "e1d5ffd9fb1597dd6e8c650db2bf99d39c565982f293b8ededa5096b95512586",
+    "pinned_iteration947_navigation_sha256": "b40609011e0de37a2a4a92971d3d149f363d4ed0e82f90ea740586455fe05a38",
+    "preflight": "python -m py_compile runs/iteration949-kotar-identity/observe_identity.py && ITER949_VALIDATE_ONLY=1 python runs/iteration949-kotar-identity/observe_identity.py; passed twice after observer correction",
+    "procedure": "15-step Iteration947/948 ordinary admission/farewell route; inspect same-session actor join, client-local scene crop, foreground and inactive dialogue state; use P382-proven relative-move hover; require Kotar status-bar visual gate, cursor current/applied ID12 and pinned Client.dll SHA/base before one ordinary click; save pre/post named/context/current/equipment-owner state; stop after one settled result; verify owned run cleanup/reset/HKCU and process inventory."
+  },
+  "attempts": {
+    "attempt_1": {
+      "status": "FAILED_BEFORE_HOVER_OR_CLICK",
+      "error": "KeyError: 'controller'",
+      "manifest": "runs/20261016T085214.735664Z-input-5e9a11c0/manifest.json",
+      "cleanup_errors": [],
+      "disposable_reset_after": true,
+      "hkcu_restored": true
+    },
+    "attempt_2": {
+      "status": "COMPLETED",
+      "runtime_manifest": "runs/20261016T085905.269380Z-input-79f093af/manifest.json",
+      "adapter_output": "runs/iteration949-kotar-identity/attempt-2/item-observation.json",
+      "harness_log": "runs/iteration949-kotar-identity/attempt-2/harness-stdout.log",
+      "ordinary_click": {
+        "client_xy": [570, 315],
+        "screen_xy": [579, 351],
+        "gesture": "DRAG: six move events, one down/up, 0.35s hold",
+        "input_count": 1
+      },
+      "visible_result": "No dialogue panel at the +1s or settled +5s sample; the same-frame screenshot shows the status name Верховный Жрец Котар.",
+      "screenshots": [
+        "runs/iteration949-kotar-identity/attempt-2/repeat-before-hover.png",
+        "runs/iteration949-kotar-identity/attempt-2/repeat-hover-identity.png",
+        "runs/iteration949-kotar-identity/attempt-2/repeat-after-1s.png",
+        "runs/iteration949-kotar-identity/attempt-2/repeat-after-settle.png"
+      ]
+    }
+  },
+  "native_observation": {
+    "admission_identity_and_gates": {
+      "same_sample_unique_client": "ID2, name Верховный Жрец Котар, raw position [3414,616]",
+      "same_sample_unique_server_type2": "actor key2, resource name L1_3.P1_Kotar, raw position [3414,616]",
+      "join_rule": "same-sample unique Client entity_id == Server type-2 actor_key, matching name and raw position",
+      "status_bar_gate": "pass; crop [205,700,600,728] has zero mean-luma/changed-pixel difference from the previously verified Kotar hover reference; visible hover screenshot displays Верховный Жрец Котар",
+      "cursor_gate": "pass; current_id=12 and applied_id=12 before and after hover",
+      "module_gate": "pass; Client.dll SHA256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16 at base 0x12000000 before and after hover",
+      "dialogue_before_input": "inactive context generation5"
+    },
+    "named_and_context_bracket": {
+      "fields_in_order": ["Kotar_povtor", "L1_Svetlograd_s1_MainQuest", "L1_Svetlograd_n1_GetWeapon", "LastPhrase", "LastAnswer"],
+      "before": [1, 1, 0, 15151, 13699],
+      "after_1s": [1, 1, 0, 15151, 13699],
+      "settled_after_5s": [1, 1, 0, 15151, 13699],
+      "context_generation_active": [[5, 0], [5, 0], [5, 0]]
+    },
+    "hero_owner_bracket": {
+      "identity": "Unique Server type-2 Hero actor key22; same-sample Client ID22 and Server key22 positions match at both post-input samples.",
+      "equipment_owner_key37": "resolved empty container before, +1s and settled samples",
+      "current_owner_key39": {
+        "before_after_unchanged": true,
+        "records": [
+          {"slot": 0, "registry_index": 59, "kind": 18, "reference": 812, "amount": 1000, "record_sha256": "c8f8f40049efee5116e8f4d6ab231368541b986f7e8c247d524a8be7651a44c0"},
+          {"slot": 1, "registry_index": 60, "kind": 25, "reference": 1019, "amount": 1, "record_sha256": "8275b1b22c2ea8dd8023fc7b064da4f2fd32aea9ce534a148cede0221cd1f0ce"}
+        ]
+      }
+    },
+    "interpretation_limit": "This is a cursor/status/actor-identity-gated ordinary interaction with no dialogue at the +1s and +5s samples. It does not prove the clicked actor rejected admission, completion of any movement/action, repeat-resource semantics, bow/arrows, save persistence, or absence of delayed effects beyond the bounded samples. No item-owner change was observed in this bracket."
+  },
+  "implementation_boundary": {
+    "result": "No new executable port behavior; do not enable repeat admission or inject captured output.",
+    "pivot": "A second materially equivalent Kotar cursor-ID12 interaction has now produced no dialogue, following the Iteration559 no-dialogue attempt. Stop repeating this click experiment and invoke early strategic review.",
+    "next_blocker": "Reviewer to choose a materially different bounded route or a different grounded task; no further candidate click until plan revision."
+  },
+  "verification": {
+    "runner": "15/15 ordinary navigation steps completed. Observer adapter py_compile and ITER949_VALIDATE_ONLY dry-run passed twice before the live run.",
+    "cleanup": "Runtime manifest status COMPLETED, error null, cleanup_errors=[], disposable_reset_after=true, hkcu_restored=true, game_artifacts=[], external_writes=false; harness reset summary reports baseline_hashes_match=true. Post-run automation.goldenctl inspect --exe GoldenLand.exe returned no_match, processes [].",
+    "measured_run_seconds": 198.75
+  },
+  "derived_from": [
+    "runs/iteration949-kotar-identity/attempt-1/item-observation.json",
+    "runs/iteration949-kotar-identity/attempt-2/item-observation.json",
+    "runs/iteration949-kotar-identity/attempt-2/harness-stdout.log",
+    "runs/20261016T085214.735664Z-input-5e9a11c0/manifest.json",
+    "runs/20261016T085905.269380Z-input-79f093af/manifest.json",
+    "runs/kotar-type12-cursor-iter559/screenshots/step-043-kotar-stage6-hover.png",
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TALK_CURSOR_CLICK_15S_SETTLE_20261009",
+    "evidence/product-iteration-948.json"
+  ],
+  "unrelated_working_tree_inventory": "runs/iteration946-p382-request/working-tree-before.txt"
+}
