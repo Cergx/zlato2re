@@ -1,0 +1,91 @@
+{
+  "iteration": 950,
+  "cycle_id": "RE-C003",
+  "status": "research-only",
+  "type": "offline-evidence-reconciliation",
+  "new_executable_gameplay_behavior": false,
+  "production_gameplay_files_changed": [],
+  "intended_outcome": "Reconcile the Iteration949 no-dialogue attempt with Iterations941/942/945 admission controls; identify its earliest unobserved input/action edge and an observer with a relevant positive control.",
+  "iteration949_reconciliation": {
+    "source": "runs/iteration949-kotar-identity/attempt-2/item-observation.json#/repeat_reentry",
+    "pre_hover": {
+      "hero_client_id22_name": "Вертас",
+      "hero_position_raw": [3354, 643],
+      "hero_action_dword_plus_0x24": 0,
+      "kotar_client_id2_position_raw": [3414, 616],
+      "kotar_action_dword_plus_0x24": 0
+    },
+    "hover": {
+      "hero_position_raw": [3354, 643],
+      "hero_action_dword_plus_0x24": 0,
+      "kotar_position_raw": [3414, 616],
+      "kotar_status_cursor_actor_and_module_gates": "passed"
+    },
+    "after_1s": {
+      "hero_position_raw": [3473, 596],
+      "hero_action_dword_plus_0x24": 5,
+      "kotar_position_raw": [3414, 616],
+      "dialogue_active": false
+    },
+    "after_settle_5s": {
+      "hero_position_raw": [3510, 607],
+      "hero_action_dword_plus_0x24": 0,
+      "kotar_position_raw": [3414, 616],
+      "dialogue_active": false,
+      "named_state": [1, 1, 0, 15151, 13699],
+      "context_generation_active": [5, 0],
+      "hero_current_owner39_unchanged": true,
+      "hero_equipment_owner37_empty": true
+    },
+    "interpretation": "A native Hero position and Client action-dword change is temporally after the ordinary drag. The action dword is not semantically decoded; absent a click-time hit pointer, selected-source/descriptor capture and Hero route/interaction/queue sample, this does not establish causation, target-specific action admission or a completed approach. No dialogue was visible at +1s/+5s."
+  },
+  "earliest_unclosed_edge": {
+    "name": "actual Kotar hit at button delivery and its mapping into selected-source/action state",
+    "why_949_cannot_decide": "The identity, name/status, cursor-ID12 and module gates were sampled before input, but the exact owner hit pointer at down/held/release and the selected-source/producer descriptor were not recorded. The observed Hero movement is not target-specific proof.",
+    "distinguishable_outcomes": [
+      "At the pre-down gate the live hit pointer is not the uniquely joined Client Kotar pointer: send no input and classify the coordinate as unverified for this run.",
+      "The hit pointer equals the uniquely joined Client Kotar pointer through down/held/release, and the post-input Hero target/route/queue fields identify actor-key2 admission: record bounded native action progress, without inferring dialogue or repeat completion.",
+      "The hit pointer matches but no target-specific Hero action state is observed in the bounded samples: this does not alone prove rejection; preserve the exact residual event/consumer boundary for review."
+    ]
+  },
+  "selected_observer_and_controls": {
+    "click_time_hit": {
+      "path": "runs/iteration940-settled-admission/observe.py",
+      "lines": "16-42",
+      "contract": "Checks foreground and cursor location, samples owner+0x418 immediately before down, requires it equal the expected client pointer, sends one down/up with the recorded hold, and samples again at held 100ms and before release. For Kotar, supply the fresh unique Client ID2 pointer; do not reuse the P382 pointer.",
+      "positive_control": "evidence/product-iteration-942.json#/contract/settled_result: the same 3-phase hit-pointer observer retained the settled P618 client hit pointer, paired with descriptor kind2/target5, host and Server entry args, selected source22 and actor virtual entry. It proves that this observer can see a P618 hit/command path, not Kotar repeat semantics or function completion."
+    },
+    "post_input_action_state": {
+      "path": "runs/iteration945-p382/drive.py",
+      "lines": "17-24,48-61",
+      "contract": "Read-only sample records owner hit pointer plus Hero position/action/destination/route/interaction_target/queue and dialogue context; samples after input at bounded 250ms cadence until dialogue or stationary stop.",
+      "positive_control": "evidence/product-iteration-945.json#/contract/admitted: the ordinary P382 control records interaction_target=1, route and queue state, and active dialogue generation1. This establishes observer sensitivity on P382, not on a Kotar repeat."
+    },
+    "source_selection": "For a future diagnostic, persist the world selection-table first record/key alongside the hit/action samples; Iteration941/942 establish that selected source is distinct from the wire target. Do not infer the selected source from the UI roster or hero identity alone.",
+    "debugger_scope": "None used in Iteration950. Do not reuse the 11-site Iteration942 INT3 set as a single-site probe. If state sampling cannot resolve the next edge, request review and design one justified single-arm probe under the runtime-probe discipline before any further input."
+  },
+  "actual_iteration950_work": {
+    "method": "Offline-only comparison of saved Iteration949 snapshots, existing Iteration941/942 producer/admission controls, Iteration945 P382 state observer, and Iteration940 settled hit sampler.",
+    "result": "Found the post-input Hero position/action-dword transition and selected the exact first missing observation: hit pointer at input plus target/source/action-state correlation. The normal P382 controls show these fields can be sampled; no new runtime attempt was necessary to choose this discriminator.",
+    "implementation_decision": "No port integration: no sufficient retained-state repeat or causal native action contract was recovered.",
+    "runtime_input": false,
+    "instrumentation": false,
+    "measured_time": "unavailable"
+  },
+  "next_diagnostic": "Iteration951 may run one predeclared bounded observation only if current same-session Kotar identity/module/foreground/context gates pass and the exact live owner hit pointer before down equals the uniquely joined Kotar client pointer. Preserve click-phase hit samples, selected source, and the existing 945 Hero action/route/interaction_target/queue/context/named/owner bracket. A mismatch means stop before input. Do not extend passive waits or treat an unobserved disposition as refutation.",
+  "derived_from": [
+    {"path": "evidence/product-iteration-941.json", "sha256": "3d012eefa136a287f2e6ccde41786cd1f2ae72d6c071023b9df0e0d9b548bdb7", "reference": "contracts producer/host/Server selector and selected-source distinction"},
+    {"path": "evidence/product-iteration-942.json", "sha256": "7da8076fca51a64cb253ddacd25e1c26b24d6fd296761e7b0969a20816c14675", "reference": "contract.settled_result and normal_control"},
+    {"path": "evidence/product-iteration-945.json", "sha256": "b88aa2f2b92e3cb8cbfff9a4e9d273656d59f9968de3c9c8ce8cebf439749817", "reference": "contract.initial/admitted"},
+    {"path": "evidence/product-iteration-949.json", "sha256": "a86da1f6fc4b6916ebb40c09359261d651e11191e18d950ed1521f9c978a355e", "reference": "attempts.attempt_2 and native_observation"},
+    {"path": "runs/iteration949-kotar-identity/attempt-2/item-observation.json", "sha256": "6cfca53d68c892af1c8970e0685ac1065e13bc6c31b7a754c2d3212b8615f555", "reference": "repeat_reentry snapshots and input"},
+    {"path": "runs/iteration940-settled-admission/observe.py", "sha256": "18b4f3d8fedfd4b49351b8f33c0dcb80f6911ffc70361c2bb2131fb7d8ee5ae8", "reference": "settled_click lines16-42"},
+    {"path": "runs/iteration945-p382/drive.py", "sha256": "749374645ff3d7b2baceb5cb5e328ac8be31a01bea70f0814e8d396b2143c5ec", "reference": "state sampler and post-input loop"},
+    {"path": "runs/iteration942-live-boundary/probe.py", "sha256": "43d8df3e0326eec36a8456be3db9e8d500e2de75108148c82f48858eb4f59591", "reference": "historical multi-site observer; not selected for reuse"}
+  ],
+  "remaining_limits": [
+    "The SDB record for a repeat, whether Kotar_povtor branch executes, and any repeat reset/duplicate-effect contract remain unsupported.",
+    "Iteration949 does not prove the click hit Kotar or that Hero action_dword_plus_0x24=5 means movement/action admission.",
+    "No captured result, arbitrary game-state injection, actor placement, or manual scene switching is added to the port."
+  ]
+}
