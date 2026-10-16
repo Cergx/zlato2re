@@ -77,6 +77,55 @@ class KotarReplyFocusPreflightTests(unittest.TestCase):
         self.assertFalse(record["terminal_predicate"]["capture_may_continue_to_separate_content_gate"])
         self.assertIn("target_hwnd_owner_pid_mismatch", record["initial_identity_errors"])
 
+
+    def test_after_focus_identity_error_is_terminal_despite_later_recovery(self):
+        expected = focus._fixture_expected()
+
+        def observations():
+            before = focus._observation(expected)
+            after_show = focus._observation(expected)
+            changed_after_focus = focus._observation(expected, "0xA1234", expected["pid"])
+            changed_after_focus["window"]["thread_id"] = 903
+            recovered_after_detach = focus._observation(expected, "0xA1234", expected["pid"])
+            return [before, after_show, changed_after_focus, recovered_after_detach]
+
+        outcomes = [{
+            "attach_thread_input": {"return": True}, "bring_window_to_top": {"return": True},
+            "set_foreground_window": {"return": True}, "detach_thread_input": {"return": True},
+        }]
+        persisted = []
+        api = focus.FixtureApi(observations(), outcomes)
+        record = focus.run_preflight(expected, api, persisted.append)
+        downstream = []
+        if record["terminal_predicate"]["capture_may_continue_to_separate_content_gate"]:
+            downstream.append("capture/navigation/input")
+
+        self.assertEqual(record["terminal_status"], "REJECTED_TARGET_CHANGED_AFTER_FOCUS")
+        self.assertEqual(record["terminal_observation_stage"], "attempt-1-after-focus-apis")
+        self.assertIn("target_thread_id_changed", record["attempts"][0]["identity_errors_after_focus"])
+        self.assertTrue(record["attempts"][0]["identity_error_recovered_after_detach"])
+        self.assertFalse(record["terminal_predicate"]["capture_may_continue_to_separate_content_gate"])
+        self.assertFalse(record["terminal_predicate"]["target_identity_and_window_checks_passed"])
+        self.assertFalse(record["input_sent"])
+        self.assertFalse(record["screenshot_captured"])
+        self.assertEqual(persisted, [record])
+        self.assertEqual(downstream, [])
+
+        # Deliberately remove the transient after-focus observation check; the
+        # nominal after-detach sample then demonstrates the unsafe admission.
+        original = focus._identity_errors
+
+        def suppress_transient(observation, expected_identity, pinned_hwnd):
+            if observation.get("window", {}).get("thread_id") == 903:
+                return []
+            return original(observation, expected_identity, pinned_hwnd)
+
+        from unittest.mock import patch
+        with patch.object(focus, "_identity_errors", side_effect=suppress_transient):
+            mutant = focus.run_preflight(expected, focus.FixtureApi(observations(), outcomes), lambda _: None)
+        self.assertEqual(mutant["terminal_status"], "FOCUS_CONFIRMED_AFTER_TARGET_ONLY_ACQUISITION")
+        self.assertTrue(mutant["terminal_predicate"]["capture_may_continue_to_separate_content_gate"])
+
     def test_show_window_false_is_previous_visibility_not_api_failure(self):
         expected = focus._fixture_expected()
         no_focus = focus._observation(expected)

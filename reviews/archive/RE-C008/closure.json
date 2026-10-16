@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C008",
+  "final_revision": 1,
+  "iteration_range": [
+    956,
+    956
+  ],
+  "started_iterations": [
+    956
+  ],
+  "iteration_outcomes": {
+    "956": "partial"
+  },
+  "budget_N": 1,
+  "counted_iterations": 1,
+  "status": "partial",
+  "outcome": "Iteration956 makes transient after-focus identity errors terminal in the offline observer and preserves the invalid observation despite later recovery. Saved output records29 focus controls and retained exact-row positive/29 negative reply-gate controls; seven focused test passes are reported. Actual C006 still binds the historical Iteration885 override; no shared live adapter or persistence binding was implemented. Native criteria1–3 were unmet, so no menu-only run was authorized or attempted. No new port gameplay or native reply/effects evidence.",
+  "acceptance_met": false,
+  "acceptance_assessment": {
+    "1": "unmet: actual consumer cutover and shared menu/reply preflight binding not implemented",
+    "2": "partial: transient after-focus identity rejection and cleanup shown within injected fixtures only; no live adapter",
+    "3": "partial: standalone29 controls and observing ablation plus saved reply gates; not integrated through actual consumer",
+    "4": "not authorized: prerequisite criteria1–3 unmet; no native run attempted",
+    "5": "met for candid partial/no-launch reporting, not technical outcome completion"
+  },
+  "new_executable_gameplay_behavior": false,
+  "route_blocker": "C006 retains Iteration885 focus override; live binding absent. Historical954 focus cause UNKNOWN. End repeated observer-only campaign; preserve native selected-reply gap.",
+  "next_cycle": "RE-C009",
+  "next_cycle_type": "bounded portable contract recovery + consumer integration",
+  "next_cycle_N": 1,
+  "review_path": "reviews/review-RE-C008.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C008/task-plan-r1.md",
+    "sha256": "ab73baa5a6ec30a9630981c8bdf962643ea733a7b07d89a21f6e07d4bcf544a4"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C008/iteration-reports.md",
+    "sha256": "d37402a6db12f4ab47c76520c18bfeb7df9aaadf8f9e7195b1b6e8861fa3dbc0"
+  },
+  "canonical_iteration_body_sha256": "e095e9acd175369194c36749f2765ec49b5f3afd0438490687deb7f6ad6f08ab",
+  "evidence_paths": [
+    "evidence/product-iteration-956.json",
+    "runs/iteration956-kotar-consumer/iteration-report.md",
+    "runs/iteration956-kotar-consumer/offline-controls.json",
+    "tools/kotar_reply_focus_preflight.py",
+    "tests/test_kotar_reply_focus_preflight.py"
+  ],
+  "interpretation_limits": "29 focus controls include expected successes and deliberately unsafe mutant admissions, not29 rejected inputs. Recorded tests were not rerun by strategist. Offline fixture constants do not prove actual consumer routing or live safety. No native diagnostic, focus-cause recovery, selected-reply parity, port gameplay, reliability gain or speedup. Baseline952 calculated/admitted/PORT_ONLY limits persist.",
+  "results_reporting": "Default verifies and activates ready transition then dispatches a separate reporter for archived RE-C008; strategist did not edit RESULTS_RU."
+}

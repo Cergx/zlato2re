@@ -299,11 +299,18 @@ def run_preflight(expected: dict[str, Any], api: Any,
                     final_observation = _observe(api, record, f"attempt-{index}-after-detach")
                     attempt["identity_errors_after_detach"] = _identity_errors(
                         final_observation, expected, pinned_hwnd)
+                    record["terminal_observation_stage"] = f"attempt-{index}-after-detach"
                     attempt["foreground_after_detach"] = final_observation.get("foreground")
                     if not attempt["attachment_cleanup_resolved"]:
                         terminal = "REJECTED_ATTACHMENT_CLEANUP_FAILED"
                         break
                     if attempt["identity_errors_after_detach"]:
+                        terminal = "REJECTED_TARGET_CHANGED_AFTER_FOCUS"
+                        break
+                    if attempt["identity_errors_after_focus"]:
+                        attempt["identity_error_recovered_after_detach"] = not attempt["identity_errors_after_detach"]
+                        record["terminal_observation_stage"] = f"attempt-{index}-after-focus-apis"
+                        final_observation = after_focus
                         terminal = "REJECTED_TARGET_CHANGED_AFTER_FOCUS"
                         break
                     focused = _foreground_is_target(final_observation, pinned_hwnd, expected["pid"])
@@ -447,7 +454,8 @@ def _load_saved_reply_controls() -> dict[str, Any]:
         tempfile.tempdir = previous_tempdir
 
 
-def run_offline_controls(durable_sink: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
+def run_offline_controls(durable_sink: Callable[[dict[str, Any]], None] | None = None, *,
+                         iteration: int = 955, cycle_id: str = "RE-C007") -> dict[str, Any]:
     provenance = source_provenance()
     expected = _fixture_expected()
     output_records: list[dict[str, Any]] = []
@@ -555,6 +563,39 @@ def run_offline_controls(durable_sink: Callable[[dict[str, Any]], None] | None =
     assert record["terminal_status"] == "REJECTED_FOCUS_NOT_CONFIRMED_WITHIN_BUDGET"
     assert record["attempts"][0]["foreground_after_detach"] == {"hwnd": "0x999", "pid": 777}
     assert record["input_sent"] is False
+    transient_identity = [_observation(expected), _observation(expected),
+                          _observation(expected, "0xA1234", 9001), _observation(expected, "0xA1234", 9001)]
+    transient_identity[2]["window"]["thread_id"] = 903
+    record, api = exercise("after-focus-identity-error-then-recovery", transient_identity, [
+        {"attach_thread_input": {"return": True}, "bring_window_to_top": {"return": True},
+         "set_foreground_window": {"return": True}, "detach_thread_input": {"return": True}}
+    ])
+    assert record["terminal_status"] == "REJECTED_TARGET_CHANGED_AFTER_FOCUS"
+    assert record["terminal_observation_stage"] == "attempt-1-after-focus-apis"
+    assert record["attempts"][0]["identity_error_recovered_after_detach"] is True
+    assert not record["terminal_predicate"]["capture_may_continue_to_separate_content_gate"]
+    assert record["input_sent"] is False and record["screenshot_captured"] is False
+
+    # Ablate only the check for the mutated after-focus observation. The nominal
+    # after-detach recovery then exposes the unsafe acceptance this regression guards.
+    from unittest.mock import patch
+    original_identity_errors = _identity_errors
+
+    def suppress_transient_thread_change(observation, expected_identity, pinned_hwnd):
+        if observation.get("window", {}).get("thread_id") == 903:
+            return []
+        return original_identity_errors(observation, expected_identity, pinned_hwnd)
+
+    with patch(f"{__name__}._identity_errors", side_effect=suppress_transient_thread_change):
+        mutant, _ = exercise("after-focus-identity-guard-ablation-negative-control",
+                             transient_identity, [
+            {"attach_thread_input": {"return": True}, "bring_window_to_top": {"return": True},
+             "set_foreground_window": {"return": True}, "detach_thread_input": {"return": True}}
+        ])
+    assert mutant["terminal_status"] == "FOCUS_CONFIRMED_AFTER_TARGET_ONLY_ACQUISITION"
+    assert mutant["terminal_predicate"]["capture_may_continue_to_separate_content_gate"] is True
+    results[-1]["negative_control_conclusion"] = "DETECTED_UNSAFE_ADMISSION_AFTER_FOCUS_GUARD_ABLATION"
+
 
     record, api = exercise("foreground-target-with-wrong-owner-pid",
         [_observation(expected, "0xA1234", 777)] * (1 + 3 * MAX_ATTEMPTS), [
@@ -613,11 +654,11 @@ def run_offline_controls(durable_sink: Callable[[dict[str, Any]], None] | None =
         raise AssertionError("preserved Iteration954 exact-row/one-use/fresh-state controls regressed")
 
     summary = {
-        "iteration": 955,
-        "cycle_id": "RE-C007",
+        "iteration": iteration,
+        "cycle_id": cycle_id,
         "classification": "OFFLINE_CONTROL_EXECUTION_NOT_NATIVE_EVIDENCE",
         "status": "PASS",
-        "invocation": "python tools/kotar_reply_focus_preflight.py --offline-controls",
+        "invocation": f"python tools/kotar_reply_focus_preflight.py --offline-controls --iteration {iteration} --cycle-id {cycle_id}",
         "scope": {
             "native_launch": False, "live_focus": False, "screenshot_capture": False,
             "input": False, "debugger_or_probe": False,
@@ -649,23 +690,31 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline-controls", action="store_true",
                         help="run only deterministic fixtures; there is no live/native mode")
+    parser.add_argument("--iteration", type=int, default=955)
+    parser.add_argument("--cycle-id", default="RE-C007")
+    parser.add_argument("--output", type=Path, default=OUTPUT,
+                        help="fresh project-local JSON path; existing files are never overwritten")
     args = parser.parse_args(argv)
     if not args.offline_controls:
         parser.error("--offline-controls is required; this artifact has no live mode")
-    if OUTPUT.exists():
-        raise FileExistsError(f"refusing to overwrite Iteration955 evidence: {OUTPUT}")
-    _atomic_write(OUTPUT, {"iteration": 955, "cycle_id": "RE-C007", "status": "RUNNING",
+    output = args.output if args.output.is_absolute() else ROOT / args.output
+    output = assert_writable_target(output)
+    if output.exists():
+        raise FileExistsError(f"refusing to overwrite existing evidence: {output}")
+    _atomic_write(output, {"iteration": args.iteration, "cycle_id": args.cycle_id, "status": "RUNNING",
                            "classification": "OFFLINE_CONTROL_EXECUTION_NOT_NATIVE_EVIDENCE"})
     try:
-        summary = run_offline_controls(durable_sink=lambda partial: _atomic_write(OUTPUT, partial))
+        summary = run_offline_controls(
+            durable_sink=lambda partial: _atomic_write(output, partial),
+            iteration=args.iteration, cycle_id=args.cycle_id)
     except Exception as exc:
-        partial = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        partial = json.loads(output.read_text(encoding="utf-8"))
         partial.update({"status": "FAILED", "error": f"{type(exc).__name__}: {exc}"})
-        _atomic_write(OUTPUT, partial)
+        _atomic_write(output, partial)
         raise
-    _atomic_write(OUTPUT, summary)
+    _atomic_write(output, summary)
     print(json.dumps({"status": summary["status"], "controls": len(summary["controls"]),
-                      "evidence": str(OUTPUT.relative_to(ROOT)),
+                      "evidence": str(output.relative_to(ROOT)),
                       "retained_reply_negative_controls": summary["retained_reply_gate_controls"]["negative_control_count"]},
                      ensure_ascii=False, separators=(",", ":")), flush=True)
     return 0 if summary["status"] == "PASS" else 1

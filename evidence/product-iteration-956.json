@@ -1,0 +1,31 @@
+{
+  "iteration": 956,
+  "cycle_id": "RE-C008",
+  "classification": "OFFLINE_FOCUS_OBSERVER_CONTROL_EXECUTION_NOT_NATIVE_EVIDENCE",
+  "target_outcome": "Integrate the retained-reply consumer with a shared fail-closed focus/persistence binding, discriminate transient after-focus identity failure, and conditionally run one menu-only diagnostic only if the integrated controls pass.",
+  "result": {
+    "implemented_contract": "tools/kotar_reply_focus_preflight.py now treats identity_errors_after_focus as terminal after guaranteed attachment cleanup. It records terminal_observation_stage at after-focus, retains that invalid observation as final evidence even when after-detach recovers, and denies continuation to a separate content/readiness gate.",
+    "source_trace": "The historical C006 chain remains attempt4 -> attempt3 -> prior generated runners -> Iteration885. Iteration885 assigns menu.focus=iteration885_focus_target, overriding automation.lifecycle.focus. The C007 offline observer has only injected FixtureApi controls and no live Win32 adapter; this milestone did not cut that actual consumer over.",
+    "offline_controls": "29 focus/API control records passed. The transient after-focus target-thread mutation followed by a valid after-detach sample is rejected with REJECTED_TARGET_CHANGED_AFTER_FOCUS and capture_may_continue=false. Ablating only the after-focus guard admits the recovered sample, proving the control is discriminating.",
+    "retained_reply_gate": "The preserved exact-row same-row/different-full-frame positive case and all 29 negative cases passed unchanged.",
+    "native_and_gameplay": "No native observation, port gameplay behavior, selected dialogue/reply, named-state change, item-owner change, equipment grant, or route completion. No game/DXWnd launch, live focus, screenshot, input, debugger, probe, or instrumentation. The native menu-only diagnostic criteria 1-3 were not met, so no runtime attempt was made."
+  },
+  "verification": {
+    "focused_tests": "PASS: python tests/test_kotar_reply_focus_preflight.py (7 tests).",
+    "offline_cli": "PASS: python tools/kotar_reply_focus_preflight.py --offline-controls --iteration 956 --cycle-id RE-C008 --output runs/iteration956-kotar-consumer/offline-controls.json; 29 controls and 29 retained-reply negative controls.",
+    "control_evidence": "runs/iteration956-kotar-consumer/offline-controls.json",
+    "iteration_report": "runs/iteration956-kotar-consumer/iteration-report.md",
+    "implementation_and_tests": [
+      "tools/kotar_reply_focus_preflight.py",
+      "tests/test_kotar_reply_focus_preflight.py"
+    ],
+    "cleanup": "Offline only; no owned runtime process, registry change, instrumentation, or external output was created."
+  },
+  "acceptance_limits": [
+    "The retained-reply route still uses the historical Iteration885 focus override; the new observer is not the actual runtime consumer binding.",
+    "No native adapter, menu-only diagnostic, live readiness proof, or input authorization is established.",
+    "The after-focus guard fix is an offline executable contract only and does not close the actual-consumer cutover criterion."
+  ],
+  "remaining_blocker_and_next_action": "RE-C008 N=1 is exhausted. Slow review must assess the candid partial result, archive it, and select one next bounded implementation or evidence route. Do not repeat the C006 native route unchanged.",
+  "measured_usage_or_time": "unavailable"
+}
