@@ -1,0 +1,7 @@
+scene=l1_3 source=authoritative_zlato2 size=4176x3132 actors=8 resolved_actors=8
+frame=C:\re\zlato2re\runs\iteration946-port-smoke\l1_3-scene-player.png sha256=de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4 renderable=yes
+captured Kotar checkpoint 1/4 speaker=Р’РµСЂС…РѕРІРЅС‹Р№ Р–СЂРµС† РљРѕС‚Р°СЂ keys=0x40a2,0x3551 frame_sha256=a9f18058bedbae70b8ae29a026b16833d503d60f15bcbf528c06a14cd4cc67f0
+captured Kotar checkpoint 2/4 speaker=Р’РµСЂС…РѕРІРЅС‹Р№ Р–СЂРµС† РљРѕС‚Р°СЂ keys=0x31a7,0x3aad,0x31ad frame_sha256=5297297fb00d904e1947df209b6622ad5cc808c81001530b40bcb2d39421596d
+captured Kotar stage-2 verified reply speaker=Р’РµСЂС…РѕРІРЅС‹Р№ Р–СЂРµС† РљРѕС‚Р°СЂ keys=0x31b3,0x31b4 frame_sha256=7cf9590f1f0b6bc0c13ac554b3078801da858991520699f155affe69fbca3b39
+captured Kotar phrase 0x52 with visible reply rows speaker=Р’РµСЂС…РѕРІРЅС‹Р№ Р–СЂРµС† РљРѕС‚Р°СЂ keys=0x52,0x31b7,0x3aad frame_sha256=23a08342d871ec9e2081cf60b4a3be68246f8c8d129107a0272d6fd75ce7fccf
+playable resource smoke passed; process exits without game launch

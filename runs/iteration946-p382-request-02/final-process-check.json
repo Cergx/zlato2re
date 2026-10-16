@@ -1,0 +1,5 @@
+{
+  "method": "System process inventory filtered to GoldenLand.exe/dxwnd.exe; unrelated processes untouched",
+  "remaining_game_dxwnd_processes": [],
+  "instrumentation": "None installed in Iteration946"
+}

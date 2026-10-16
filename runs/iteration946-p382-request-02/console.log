@@ -1,0 +1,244 @@
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{
+  "status": "AT_MENU",
+  "run": "iteration946-p382-request-02",
+  "pid": 10948,
+  "dxwnd_pid": 14236,
+  "window": {
+    "hwnd": 1508902,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "class": "GX-Class",
+    "client_size": [
+      1024,
+      768
+    ],
+    "foreground": true
+  },
+  "screenshot": "runs/iteration946-p382-request-02/screenshots/step-000-menu.png",
+  "menu_gate": {
+    "path": "runs/iteration946-p382-request-02/screenshots/step-000-menu.png",
+    "sha256": "f9e8a09efd7dd0e6d5a56d7301cdd43945f5527c97794151608ab452532fea81",
+    "stage": "menu",
+    "gate": "PASS",
+    "reference_gray_mad": null,
+    "sampled_pixels": 3072,
+    "distinct_colors": 2668,
+    "black_ratio": 0.0,
+    "content_ratio": 1.0,
+    "max_channel": 170,
+    "mean_channel": 77.826,
+    "image_size": [
+      1024,
+      768
+    ]
+  }
+}
+{
+  "index": 1,
+  "source_stage": "menu",
+  "destination_stage": "load_menu",
+  "input": {
+    "key": "DRAG",
+    "screen_point": [
+      779,
+      271
+    ],
+    "client_point": [
+      770,
+      235
+    ],
+    "move_events": 6,
+    "down_events": 1,
+    "up_events": 1,
+    "hold_s": 0.35,
+    "count": 1
+  },
+  "pre_screenshot": "runs/iteration946-p382-request-02/screenshots/pre-step-001-menu.png",
+  "post_screenshot": "runs/iteration946-p382-request-02/screenshots/step-001-load_menu.png",
+  "post_sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+  "delta_from_pre": {
+    "changed_ratio": 1.0
+  },
+  "post_gate": {
+    "stage": "load_menu",
+    "gate": "PASS",
+    "reference_gray_mad": null,
+    "sampled_pixels": 3072,
+    "distinct_colors": 2378,
+    "black_ratio": 0.041667,
+    "content_ratio": 0.958333,
+    "max_channel": 184,
+    "mean_channel": 90.153,
+    "image_size": [
+      1024,
+      768
+    ]
+  },
+  "post_gate_error": null,
+  "window_alive": true,
+  "post_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 2378,
+    "black_ratio": 0.041667,
+    "content_ratio": 0.958333,
+    "max_channel": 184,
+    "mean_channel": 90.153,
+    "image_size": [
+      1024,
+      768
+    ]
+  }
+}
+{
+  "index": 2,
+  "source_stage": "load_menu",
+  "destination_stage": "slot0_selected",
+  "input": {
+    "key": "DRAG",
+    "screen_point": [
+      219,
+      166
+    ],
+    "client_point": [
+      210,
+      130
+    ],
+    "move_events": 6,
+    "down_events": 1,
+    "up_events": 1,
+    "hold_s": 0.35,
+    "count": 1
+  },
+  "pre_screenshot": "runs/iteration946-p382-request-02/screenshots/pre-step-002-load_menu.png",
+  "post_screenshot": "runs/iteration946-p382-request-02/screenshots/step-002-slot0_selected.png",
+  "post_sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723",
+  "delta_from_pre": {
+    "changed_ratio": 0.048503
+  },
+  "post_gate": {
+    "stage": "slot0_selected",
+    "gate": "PASS",
+    "reference_gray_mad": null,
+    "sampled_pixels": 3072,
+    "distinct_colors": 2367,
+    "black_ratio": 0.041667,
+    "content_ratio": 0.958333,
+    "max_channel": 184,
+    "mean_channel": 90.267,
+    "image_size": [
+      1024,
+      768
+    ]
+  },
+  "post_gate_error": null,
+  "window_alive": true,
+  "post_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 2367,
+    "black_ratio": 0.041667,
+    "content_ratio": 0.958333,
+    "max_channel": 184,
+    "mean_channel": 90.267,
+    "image_size": [
+      1024,
+      768
+    ]
+  }
+}
+C:\re\zlato2re\runs\iteration940-native-admission\observe.py:54: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert sum(max(p)<80 for p in image.crop((60,99,367,177)).getdata())>100
+{
+  "index": 3,
+  "source_stage": "slot0_selected",
+  "destination_stage": "loaded_candidate",
+  "input": {
+    "key": "DRAG",
+    "screen_point": [
+      627,
+      729
+    ],
+    "client_point": [
+      618,
+      693
+    ],
+    "move_events": 6,
+    "down_events": 1,
+    "up_events": 1,
+    "hold_s": 0.35,
+    "count": 1
+  },
+  "pre_screenshot": "runs/iteration946-p382-request-02/screenshots/pre-step-003-slot0_selected.png",
+  "post_screenshot": "runs/iteration946-p382-request-02/screenshots/step-003-loaded_candidate.png",
+  "post_sha256": "5e2ab8205004099b2d65db89025d0cf836acb8f278c4f272f6713aa9a3e46d34",
+  "delta_from_pre": {
+    "changed_ratio": 0.994141
+  },
+  "post_gate": {
+    "stage": "loaded_candidate",
+    "gate": "PASS",
+    "reference_gray_mad": null,
+    "sampled_pixels": 3072,
+    "distinct_colors": 1487,
+    "black_ratio": 0.239258,
+    "content_ratio": 0.760742,
+    "max_channel": 177,
+    "mean_channel": 29.959,
+    "image_size": [
+      1024,
+      768
+    ]
+  },
+  "post_gate_error": null,
+  "window_alive": true,
+  "post_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 1487,
+    "black_ratio": 0.239258,
+    "content_ratio": 0.760742,
+    "max_channel": 177,
+    "mean_channel": 29.959,
+    "image_size": [
+      1024,
+      768
+    ]
+  }
+}
+{
+  "status": "CLEANED",
+  "cleanup_errors": [],
+  "hkcu_restored": true,
+  "disposable_reset_after": {
+    "reset": true,
+    "baseline_hashes_match": true,
+    "work_root": "runtime/disposable/work",
+    "external_writes": false
+  },
+  "remaining_processes": [],
+  "preserved_runtime_artifacts": [
+    {
+      "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.gui.log",
+      "path": "runs/iteration946-p382-request-02/game-artifacts/dxwnd/dxwnd.gui.log",
+      "size": 771,
+      "sha256": "2385e3800e3913b155ef86f8f220f56be5706495d40a87971e68eb60c7fc1dc6",
+      "change": "modified"
+    },
+    {
+      "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.ini",
+      "path": "runs/iteration946-p382-request-02/game-artifacts/dxwnd/dxwnd.ini",
+      "size": 5136,
+      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+      "change": "modified"
+    }
+  ]
+}
+{
+  "status": "P382_EQUIPMENT_REQUEST_OBSERVED",
+  "error": null,
+  "cleanup_error": null,
+  "remaining_processes": []
+}

@@ -20529,5 +20529,37 @@
       "P618 unchanged-scene terrain boundary from944 remains; no door identity or persistent reachability claim.",
       "Prior owner/ammo, wear/stat/stack/travel/combat/Ivlis/persistence/art/identity and861 historical limits remain."
     ]
+  },
+  "ITERATION946_P382_EQUIPMENT_REQUEST_NAMED_STATE_AND_OWNER_BRACKETS": {
+    "classification": "PROVEN_RUNTIME_BOUNDED",
+    "product": "evidence/product-iteration-946.json",
+    "reply_binding": {
+      "LastPhrase_before": 0,
+      "LastPhrase_after": 2033,
+      "LastAnswer_before": 0,
+      "LastAnswer_after": 2036
+    },
+    "dialogue_generation": [
+      1,
+      2
+    ],
+    "result_text_keys": [
+      2037,
+      2038,
+      2040
+    ],
+    "GetWeapon_unchanged": 0,
+    "native_intel_unchanged": 5,
+    "sampled_owner_count": 6,
+    "sampled_item_count": 11,
+    "sampled_items_byte_identical": true,
+    "port_gameplay_added": false,
+    "limits": [
+      "Only named slots listed here and six sampled current/equipment owners are covered; no full-world-state or registry-mutation census.",
+      "No bow, arrows or QST transfer observed in sampled owners. This does not prove no item creation elsewhere.",
+      "No XP/allocation/notification/quest-completion or full intelligence initializer/formula inference.",
+      "No second dialogue reply. The result asks why a weapon is wanted, not route completion.",
+      "Captured native intel5 is an observation, never a production seed."
+    ]
   }
 }

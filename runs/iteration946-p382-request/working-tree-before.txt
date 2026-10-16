@@ -1,0 +1,32 @@
+ M AUTONOMOUS_RE_LOOP.md
+ M automation/disposable.py
+ M automation/host_paths.py
+ M automation/test_host_paths.py
+ M config/host.example.json
+ M evidence/product-iteration-802.json
+ M evidence/scenarios/kotar-stage2-selection.json
+ M tests/test_dialogue.py
+ M tests/test_dialogue_viewer_pages.py
+ M tools/_native_menu_input.py
+ M tools/capture_pe_inventory.py
+ M tools/pak/README.md
+ M tools/pak/manifest.json
+ M tools/snapshot_runtime.py
+?? evidence/product-iteration-774.json
+?? evidence/product-iteration-775.json
+?? evidence/product-iteration-776.json
+?? evidence/product-iteration-777.json
+?? evidence/product-iteration-778.json
+?? evidence/product-iteration-779.json
+?? evidence/product-iteration-782.json
+?? evidence/product-iteration-783.json
+?? evidence/product-iteration-784.json
+?? evidence/product-iteration-785.json
+?? evidence/product-iteration-786.json
+?? evidence/product-iteration-787.json
+?? evidence/product-iteration-788.json
+?? reference/
+?? rezlato2rerunsiteration799-quest-drain-decompile.txt
+?? tests/_tmp_exits_l1_2.png
+?? tests/_tmp_exits_l1_3.png
+?? tools/observe_p382_equipment_request.py

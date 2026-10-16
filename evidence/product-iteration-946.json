@@ -1,0 +1,658 @@
+{
+  "iteration": 946,
+  "status": "BOUNDED_NATIVE_EQUIPMENT_REQUEST_OBSERVATION_COMPLETE",
+  "named_missing_contract": "Actual result of the authored initial P382 equipment-request selection, including relevant named values and current/equipment owners",
+  "new_executable_gameplay_behavior": false,
+  "production_gameplay_files_changed": [],
+  "reusable_runtime_tool": "tools/observe_p382_equipment_request.py",
+  "procedure": "docs/P382_EQUIPMENT_REQUEST_RUN.md",
+  "observed": {
+    "status": "PASS",
+    "ordinary_reply_input_count": 1,
+    "observed_dialogue": {
+      "before_generation": 1,
+      "after_generation": 2,
+      "caller": 22,
+      "LastPhrase": [
+        0,
+        2033,
+        2033
+      ],
+      "LastAnswer": [
+        0,
+        2036,
+        2036
+      ],
+      "visible_result_exact_sdb_text": {
+        "В принципе можешь. А зачем оно тебе?": {
+          "key": 2037,
+          "text": "Отчего ж... В принципе можешь. А зачем оно тебе?"
+        },
+        "Это не важно. Просто выдай мне оружие.": {
+          "key": 2038,
+          "text": "Это не важно. Просто выдай мне оружие."
+        },
+        "Ладно, я пошутил. Пока.": {
+          "key": 2040,
+          "text": "Ладно, я пошутил. Пока."
+        }
+      },
+      "key_provenance": "Result-page keys are unique exact text joins, not a Type12 record capture. Named post-selection LastPhrase2033/LastAnswer2036 directly observed."
+    },
+    "observed_named_state": {
+      "L1_Svetlograd_n1_GetWeapon": [
+        0,
+        0,
+        0
+      ],
+      "intel": [
+        5,
+        5,
+        5
+      ],
+      "Kotar_povtor": [
+        1,
+        1,
+        1
+      ]
+    },
+    "owner_comparison": {
+      "sampled_actors": {
+        "22": {
+          "name": "Hero",
+          "pointer": "0x10450450",
+          "equipment_owner_key": 42,
+          "current_owner_key": 43
+        },
+        "1": {
+          "name": "L1_2.P382_Weaponary_Leader",
+          "pointer": "0x10564e60",
+          "equipment_owner_key": 6,
+          "current_owner_key": 7
+        },
+        "5": {
+          "name": "L1.P618_Svet_1Zav",
+          "pointer": "0x10af4fe8",
+          "equipment_owner_key": 22,
+          "current_owner_key": 23
+        }
+      },
+      "owners": {
+        "42": {
+          "pointer": "0x10453630",
+          "items": []
+        },
+        "43": {
+          "pointer": "0x10f019f0",
+          "items": [
+            {
+              "owner_slot": 0,
+              "registry_index": 82,
+              "pointer": "0x10453a38",
+              "kind": 18,
+              "reference": 812,
+              "amount": 1000,
+              "max_stack_raw": 100000000
+            },
+            {
+              "owner_slot": 1,
+              "registry_index": 83,
+              "pointer": "0x10453b00",
+              "kind": 25,
+              "reference": 1019,
+              "amount": 1,
+              "max_stack_raw": 1
+            }
+          ]
+        },
+        "6": {
+          "pointer": "0x1078a338",
+          "items": [
+            {
+              "owner_slot": 0,
+              "registry_index": 15,
+              "pointer": "0x1078a580",
+              "kind": 18,
+              "reference": 812,
+              "amount": 89,
+              "max_stack_raw": 100000000
+            },
+            {
+              "owner_slot": 1,
+              "registry_index": 16,
+              "pointer": "0x1078a6c8",
+              "kind": 2,
+              "reference": 638,
+              "amount": 1,
+              "max_stack_raw": 1
+            },
+            {
+              "owner_slot": 2,
+              "registry_index": 17,
+              "pointer": "0x1078a790",
+              "kind": 12,
+              "reference": 289,
+              "amount": 1,
+              "max_stack_raw": 1
+            },
+            {
+              "owner_slot": 3,
+              "registry_index": 18,
+              "pointer": "0x10469900",
+              "kind": 14,
+              "reference": 372,
+              "amount": 1,
+              "max_stack_raw": 1
+            }
+          ]
+        },
+        "7": {
+          "pointer": "0x10655870",
+          "items": [
+            {
+              "owner_slot": 0,
+              "registry_index": 19,
+              "pointer": "0x1078a480",
+              "kind": 18,
+              "reference": 812,
+              "amount": 98,
+              "max_stack_raw": 100000000
+            },
+            {
+              "owner_slot": 1,
+              "registry_index": 20,
+              "pointer": "0x10655a08",
+              "kind": 12,
+              "reference": 295,
+              "amount": 1,
+              "max_stack_raw": 1
+            },
+            {
+              "owner_slot": 2,
+              "registry_index": 21,
+              "pointer": "0x1082d538",
+              "kind": 14,
+              "reference": 372,
+              "amount": 1,
+              "max_stack_raw": 1
+            }
+          ]
+        },
+        "22": {
+          "pointer": "0x10ce2f08",
+          "items": [
+            {
+              "owner_slot": 0,
+              "registry_index": 44,
+              "pointer": "0x10ce3108",
+              "kind": 18,
+              "reference": 812,
+              "amount": 105,
+              "max_stack_raw": 100000000
+            }
+          ]
+        },
+        "23": {
+          "pointer": "0x10ce3288",
+          "items": [
+            {
+              "owner_slot": 0,
+              "registry_index": 45,
+              "pointer": "0x10d06298",
+              "kind": 18,
+              "reference": 812,
+              "amount": 117,
+              "max_stack_raw": 100000000
+            }
+          ]
+        }
+      },
+      "owner_handle_and_semantic_item_changes": false,
+      "all_raw_item_records_identical": true,
+      "resolved_owner_count": 6,
+      "item_count": 11,
+      "reference_names": {
+        "BOW_1_01_1": 713,
+        "ARW_1_0_2": 919,
+        "QST_1_0_1": 971
+      }
+    },
+    "observation_interval_seconds": 6.851410300005227,
+    "cleanup": {
+      "runs/iteration946-p382-request": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "cleanup_errors": [],
+        "remaining_experiment_processes": [],
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        }
+      },
+      "runs/iteration946-p382-request-02": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "cleanup_errors": [],
+        "remaining_experiment_processes": [],
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        }
+      }
+    },
+    "limits": [
+      "Only named slots listed here and six sampled current/equipment owners are covered; no full-world-state or registry-mutation census.",
+      "No bow, arrows or QST transfer observed in sampled owners. This does not prove no item creation elsewhere.",
+      "No XP/allocation/notification/quest-completion or full intelligence initializer/formula inference.",
+      "No second dialogue reply. The result asks why a weapon is wanted, not route completion.",
+      "Captured native intel5 is an observation, never a production seed."
+    ],
+    "text_provenance": {
+      "resource": "sdb\\dialogs\\dialogsphrases.sdb",
+      "payload_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+      "payload_bytes": 854634,
+      "decoder": "replay.sdb_text.walk_sdb, exact-closure walk"
+    }
+  },
+  "static_expectations_not_observed_effects": {
+    "later_authored_route": "Earlier exact graph work identifies later GetWeapon writes, QST971 transfer and conditional P618 bow713/arrows919 paths. None is attributed to this first equipment-request selection. See product-iteration-939.json.",
+    "computed_intelligence": "Named native intel5 is sampled, not a portable producer/initializer or a general formula. No intelligence/XP/allocation/notification/world-init recovery was attempted."
+  },
+  "implementation_boundary": {
+    "result": "No coherent new port gameplay subset integrated in this bounded observation.",
+    "exact_blocker": "The portable evaluator rejects P382 at call-result target intel before it can calculate its entry/continuation. No portable current-actor characteristic producer exists for that getter. Supplying captured5, manual dialogue-page playback or a reward button would bypass the missing contract.",
+    "excluded_scope": "First request only changes protocol slots and dialogue page in the sampled scope; later equipment selection/transfer and complete route are unobserved. Do not require complete unrelated subsystems to work on a separately supported behavior."
+  },
+  "attempts": [
+    {
+      "run": "runs/iteration946-p382-request",
+      "outcome": "P382 admitted, but an added unsupported LastPhrase==2033 pre-input assertion failed: native LastPhrase was0. No equipment-request reply input. Full source/logs retained."
+    },
+    {
+      "run": "runs/iteration946-p382-request-02",
+      "outcome": "Same successful navigation reused; unsupported assertion removed, visual/context gates retained. Exactly one normal request reply and two post-input snapshots; no follow-up selection."
+    }
+  ],
+  "verification": {
+    "native": "One ordinary row2 selection, text gate exact-match, generation1->2, named slots0/0->2033/2036, stable GetWeapon0/intel5; six owners/eleven items unchanged byte-for-byte.",
+    "offline": "python runs/iteration946-p382-request-02/verify_observation.py PASS",
+    "runner_cli": "python tools/observe_p382_equipment_request.py --help PASS",
+    "port_smoke": {
+      "command": "python -m replay.input_play --smoke --output runs/iteration946-port-smoke",
+      "return_code": 0,
+      "limit": "Headless resource/captured-checkpoint smoke only; not a new GUI/full calculated-path verification."
+    },
+    "remaining_game_dxwnd_processes": []
+  },
+  "handoff": {
+    "next_behavior": "Enable admitted Kotar re-entry after the calculated farewell without fresh-world reseeding or duplicate grants.",
+    "necessary_blocker_only": "First establish one ordinary native post-farewell Kotar re-entry control: actual repeat page/selection bindings, preserved named state and per-conversation reset/generation. Reuse existing evaluator/current owner/quest/clock/presentation models; no intelligence subsystem prerequisite.",
+    "reusable_code": [
+      "replay/input_play.py:start_kotar_dialogue/receive_calculated_close",
+      "replay/cs_dialogue.py:evaluate_supported_dialogue",
+      "replay/dialogue_delivery.py:DialogueDelivery",
+      "replay/interaction.py:DialoguePresentation",
+      "replay/inventory.py",
+      "replay/quest_registration.py"
+    ],
+    "guard": "Do not merely re-enable the existing fresh initializer: it rereads initial world declarations and requires initial anchor index0. Preserve calculated script/inventory/dated quest state and calculate the actual repeat branch.",
+    "sol_escalation": "Only for a concrete unresolved re-entry/reset/opcode question, with exact evidence, attempted methods and the specific value/contract needed; unfamiliarity or size alone is not a reason."
+  },
+  "unrelated_working_tree_inventory": "runs/iteration946-p382-request/working-tree-before.txt",
+  "artifacts": [
+    {
+      "path": "docs/P382_EQUIPMENT_REQUEST_RUN.md",
+      "bytes": 5341,
+      "sha256": "2c9e4544435e91b5acfdc22ccf0e1c3a9b2c86ff60c834ca0d3094bd695a054f"
+    },
+    {
+      "path": "runs/iteration946-p382-request/console.log",
+      "bytes": 6918,
+      "sha256": "c6d06e6e6c8dd96d14c29896c38af0e6374bc77d07bb37a723acadfac9522eb4"
+    },
+    {
+      "path": "runs/iteration946-p382-request/game-artifacts/dxwnd/dxwnd.gui.log",
+      "bytes": 771,
+      "sha256": "30ab3fcb3c9722dc869875dfc142928be727535cd467b4586b9694529a8b5c3f"
+    },
+    {
+      "path": "runs/iteration946-p382-request/game-artifacts/dxwnd/dxwnd.ini",
+      "bytes": 5136,
+      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459"
+    },
+    {
+      "path": "runs/iteration946-p382-request/manifest.json",
+      "bytes": 391791,
+      "sha256": "60d49ae117ac124022ddbf9a35227f34ca5e955710200cc1c16e12d849672dcc"
+    },
+    {
+      "path": "runs/iteration946-p382-request/navigation.json",
+      "bytes": 161508,
+      "sha256": "c324dcd4f850701e5d06154911d7a7530b77268a51465929ea980348abdcc437"
+    },
+    {
+      "path": "runs/iteration946-p382-request/observation.json",
+      "bytes": 32345,
+      "sha256": "031bab4da051c12bc560335ff4938497e3e56f61a6f60885713e1288fc35d7d2"
+    },
+    {
+      "path": "runs/iteration946-p382-request/request-observation.json",
+      "bytes": 16652,
+      "sha256": "6d91388ec2ee18729d45935bd826258635eac6d216aca00b7f1ca034d3978e5a"
+    },
+    {
+      "path": "runs/iteration946-p382-request/request-plan.json",
+      "bytes": 1365,
+      "sha256": "ac7ca7acfdb8199d878133b0bc3a510159222e37d5ad7a0254e7173e41f9bf90"
+    },
+    {
+      "path": "runs/iteration946-p382-request/runner-at-attempt.py",
+      "bytes": 11048,
+      "sha256": "3525b32123bc7cea852505c5d309c8d388b0fdc56c83c51b6e39a6c6fa2df36d"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/loaded.png",
+      "bytes": 541695,
+      "sha256": "2db929ba43bea97556455c7d4902fc639561d100c28e01210668c16874b25281"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/navigation-start.png",
+      "bytes": 541642,
+      "sha256": "caa43b5fad964770e8fbe6ec1272ea07ba627b53de5c9cfa7894d35f2fc7cfa1"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/p382-associated-hit.png",
+      "bytes": 653327,
+      "sha256": "c20b899018fc26e5d23dcc77ef173ef45bf557a46a52b5ec5deea5c4ba5dbc95"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/p382-dialogue-active.png",
+      "bytes": 676207,
+      "sha256": "c949258ada4b7db68b9ba95233c6c384b6e99a18ca506bcb2a95b43566d94c21"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/p382-dialogue-visible.png",
+      "bytes": 676176,
+      "sha256": "b9d77d672d35a187692ba798e523ecae7cce6d9afa2681932de622cc2cc38622"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/p382-final-dialogue.png",
+      "bytes": 675993,
+      "sha256": "f65c60447b2148665c05d99887145b78fe0022a3b2616639846bdb6ce21d3cee"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/p382-preclick.png",
+      "bytes": 653359,
+      "sha256": "3bf82c395e5ae81080bb777fd0a6b164f17629ebf9457bd95d0f2cf331d6310c"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/pan-0.png",
+      "bytes": 588539,
+      "sha256": "e9123c814f4a3044f30d8d8714e8ebf3f9dde1d7b52399de0a541d26bd31d006"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/pan-1.png",
+      "bytes": 623111,
+      "sha256": "6d15da98730f851990f261531c6765bd938f255fd7c58ccd7b613c834d9b7a5a"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/pan-2.png",
+      "bytes": 652207,
+      "sha256": "b4588177fd2ebda27ba3068387f45409100cb7393768cb20b3ce201777146d43"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/pre-step-001-menu.png",
+      "bytes": 928654,
+      "sha256": "bcaff42481ad40a8631e310ccc718b3ec07d1a59ae775dc9edccba3d677112ed"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/pre-step-002-load_menu.png",
+      "bytes": 940833,
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/pre-step-003-slot0_selected.png",
+      "bytes": 940605,
+      "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/request-before.png",
+      "bytes": 676009,
+      "sha256": "1ba740c2da4a9f70750158a20a9c628c94e73bb5326b8eb6c096c220c55aad1b"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/step-000-menu.png",
+      "bytes": 769627,
+      "sha256": "3dbe68f583dab1536855e31c64185e39b05800ff45c35f3fd929b27f01ba985b"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/step-001-load_menu.png",
+      "bytes": 940833,
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/step-002-slot0_selected.png",
+      "bytes": 940605,
+      "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723"
+    },
+    {
+      "path": "runs/iteration946-p382-request/screenshots/step-003-loaded_candidate.png",
+      "bytes": 541603,
+      "sha256": "1d119ad846f913f967f2ba5e6d1cd60d0056020661be675ec18bbe57a8699b26"
+    },
+    {
+      "path": "runs/iteration946-p382-request/working-tree-before.txt",
+      "bytes": 1149,
+      "sha256": "f360e283125f787e9fbdcd0796abc9ff3407e1cd43f8d09aef8b9e950b726dfc"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/console.log",
+      "bytes": 6339,
+      "sha256": "31e58fbfc7dde3a99a0d3f5ad327a2ca6beda07004e86e024ffe45e8fa6f8e67"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/final-process-check.json",
+      "bytes": 211,
+      "sha256": "f34a42d0715d44ecc1647191a8ccc661acf97f2b785d5a30c2c8a99cb1ade40d"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/game-artifacts/dxwnd/dxwnd.gui.log",
+      "bytes": 771,
+      "sha256": "2385e3800e3913b155ef86f8f220f56be5706495d40a87971e68eb60c7fc1dc6"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/game-artifacts/dxwnd/dxwnd.ini",
+      "bytes": 5136,
+      "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/manifest.json",
+      "bytes": 391838,
+      "sha256": "cd84ad753191c86356a1db1f19bc5c9004c2e512b45b8e6dd25fc2cb79e34867"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/navigation.json",
+      "bytes": 165116,
+      "sha256": "b0758e8c1a891cb69a23de5092cf681b689dac2ad25828b41f6599fd7bfc9673"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/observation.json",
+      "bytes": 32480,
+      "sha256": "bd55bd2c8f777df3d7f981eee99060624f7419bcdbbf33fb85d0dc42485733de"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/publish.py",
+      "bytes": 7492,
+      "sha256": "3be60b09ad7b249579fad90ebd9e19a5b2bbc7970393041eb0dfd99a33203682"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/request-observation.json",
+      "bytes": 59686,
+      "sha256": "8c91a208a350ea9e883385e8352f21c8718ab7f6f5e569322652ccb7643ad43d"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/request-plan.json",
+      "bytes": 1368,
+      "sha256": "0fa6fbe1ca8f281ddb6eb59c5dc95ef493f6188ceab4a33d4a7ed9f9c873f391"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/loaded.png",
+      "bytes": 541453,
+      "sha256": "fa509b68509af36a79c7036fce1065c27706c2d33e12a76e0a05f9d0492b9f2a"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/navigation-start.png",
+      "bytes": 541540,
+      "sha256": "4e360464200d031f985779bbb5129cec8475d6a43a92d392a3bc75787521df19"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/p382-associated-hit.png",
+      "bytes": 674833,
+      "sha256": "bf599dfaf8bcd2d91c7c2a6bc299937265f0045ccc6df72756640299bccaba91"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/p382-dialogue-active.png",
+      "bytes": 674273,
+      "sha256": "537721daff1d8b68059bc91dc9443c2d9d1eed6cd879689bb967c0f17a33e18a"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/p382-dialogue-visible.png",
+      "bytes": 704174,
+      "sha256": "104e8123dc4693aab83c821a5741f47e5753f7dea9f0582dacd48e5ce56966f2"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/p382-final-dialogue.png",
+      "bytes": 704160,
+      "sha256": "d5e88295a9ae46196de90d10e8e2da225e38baa79fccfb111bdf16d9f55d241d"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/p382-preclick.png",
+      "bytes": 674903,
+      "sha256": "f0bf6e5ff780cfb8e0562a1b0cd6b1afd4c2e0b120fab8e7ffa9e9160b71dffd"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pan-0.png",
+      "bytes": 591964,
+      "sha256": "b792d1e468bf2d94d5e977723d9218cfca53233313e7c3900e6f9eb8b46fb663"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pan-1.png",
+      "bytes": 626079,
+      "sha256": "9f6a9014b0fdd4ed61110af3a88a8ccb83b6eaef9752132f480fdd8c3a8c3e0b"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pan-2.png",
+      "bytes": 654766,
+      "sha256": "5ee987e6d170d492634de3e56056effb93f72138a05a915673aa7eb57f4de16c"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pan-3.png",
+      "bytes": 674027,
+      "sha256": "c98beef1d5804a7b9bc71e1cf51586ebdebb0ba6ca9d48c268552b87039e6016"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pre-step-001-menu.png",
+      "bytes": 932205,
+      "sha256": "91bc5064f28550b9f3db32dbb8e2cbae2698bf7e100d4d7fec7e23a2233a99e2"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pre-step-002-load_menu.png",
+      "bytes": 940833,
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/pre-step-003-slot0_selected.png",
+      "bytes": 940605,
+      "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/request-after-1s.png",
+      "bytes": 704525,
+      "sha256": "80271c2d2113c24a8e3c38ca9999a9a6d8abeadd49d973cc82cd3a83b3d27869"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/request-after-settle.png",
+      "bytes": 704476,
+      "sha256": "a2c397568809524672c279fe4d2082c64310638487c7f28c11bcd85f1cde6c14"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/request-before.png",
+      "bytes": 704323,
+      "sha256": "5913f3662dc1404ef5b53d8de75c2e3eb3512ff188fe0bef8e8157239114ea8a"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/request-immediate-gate.png",
+      "bytes": 704259,
+      "sha256": "adf65157b367b08b5e15a9db6bb95b7d5511e9f8a7aef3f2165f11ad9a680efc"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/step-000-menu.png",
+      "bytes": 888658,
+      "sha256": "f9e8a09efd7dd0e6d5a56d7301cdd43945f5527c97794151608ab452532fea81"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/step-001-load_menu.png",
+      "bytes": 940833,
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/step-002-slot0_selected.png",
+      "bytes": 940605,
+      "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/screenshots/step-003-loaded_candidate.png",
+      "bytes": 541338,
+      "sha256": "5e2ab8205004099b2d65db89025d0cf836acb8f278c4f272f6713aa9a3e46d34"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/verified-result.json",
+      "bytes": 7031,
+      "sha256": "9a991044415e48f9e9682211c0ce0c0830def74f525a6647f406c0953215ea84"
+    },
+    {
+      "path": "runs/iteration946-p382-request-02/verify_observation.py",
+      "bytes": 6472,
+      "sha256": "505385c5bde65ddd9de07a02794e400da29d5ad9052d1a7c953210baa97fd544"
+    },
+    {
+      "path": "runs/iteration946-port-smoke/console.log",
+      "bytes": 1222,
+      "sha256": "0a1215c56fc42e72ba1731743cf84cc4024f86f1fb4c55b9f4d27946c7e9fe3c"
+    },
+    {
+      "path": "runs/iteration946-port-smoke/kotar-checkpoint-1.png",
+      "bytes": 671164,
+      "sha256": "a9f18058bedbae70b8ae29a026b16833d503d60f15bcbf528c06a14cd4cc67f0"
+    },
+    {
+      "path": "runs/iteration946-port-smoke/kotar-checkpoint-2.png",
+      "bytes": 687113,
+      "sha256": "5297297fb00d904e1947df209b6622ad5cc808c81001530b40bcb2d39421596d"
+    },
+    {
+      "path": "runs/iteration946-port-smoke/kotar-checkpoint-3.png",
+      "bytes": 693215,
+      "sha256": "7cf9590f1f0b6bc0c13ac554b3078801da858991520699f155affe69fbca3b39"
+    },
+    {
+      "path": "runs/iteration946-port-smoke/kotar-checkpoint-4.png",
+      "bytes": 684788,
+      "sha256": "23a08342d871ec9e2081cf60b4a3be68246f8c8d129107a0272d6fd75ce7fccf"
+    },
+    {
+      "path": "runs/iteration946-port-smoke/l1_3-scene-player.png",
+      "bytes": 855737,
+      "sha256": "de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4"
+    },
+    {
+      "path": "tools/observe_p382_equipment_request.py",
+      "bytes": 11059,
+      "sha256": "5e876f343c8866ebafbe8e518ba9d0c370b98ce6ef2ec293e164e74f542a24fe"
+    }
+  ]
+}

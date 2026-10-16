@@ -1,0 +1,8084 @@
+{
+  "method": "Normal mouse camera pan/associated actor hold; ReadProcessMemory only",
+  "events": [
+    {
+      "kind": "start",
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\navigation-start.png",
+      "state": {
+        "label": "navigation-start",
+        "time": 645522.2493691,
+        "camera": [
+          2842,
+          259
+        ],
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "cursor_world": [
+          3460,
+          952
+        ],
+        "hit": "0x0",
+        "hero": {
+          "pointer": "0x104592d8",
+          "pixel": [
+            3354,
+            643
+          ],
+          "cell": [
+            279,
+            71
+          ],
+          "destination": [
+            0,
+            0
+          ],
+          "action": 0,
+          "route_initialized": 0,
+          "route_last_index": 0,
+          "route_remaining": 0,
+          "cancel5dc": 0,
+          "interaction_target": 4294967295,
+          "queue_read": 0,
+          "queue_write": 0,
+          "queue_current": [
+            0,
+            33686018,
+            33686018,
+            33686018
+          ],
+          "route_cells": [
+            [
+              33686018,
+              33686018
+            ]
+          ]
+        },
+        "target": {
+          "pointer": "0x1055f108",
+          "pixel": [
+            2493,
+            426
+          ],
+          "cell": [
+            207,
+            47
+          ],
+          "client_pointer": "0x111881c0",
+          "client_pixel": [
+            2493,
+            426
+          ],
+          "client_hit_coords": [
+            207,
+            47
+          ]
+        },
+        "dialogue": {
+          "pointer": "0x407f7a8",
+          "generation": 0,
+          "active": 0,
+          "script": "0x0",
+          "caller": 4294967295
+        },
+        "characteristics": {
+          "pointer": "0x407c8c0",
+          "vtable": "0x140928c0",
+          "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+          "cache_key": 22,
+          "scalar60": 5,
+          "modeC": 0,
+          "modifier17C": 0,
+          "raw_intelligence_D0": 0,
+          "modifier1EC": 0
+        }
+      }
+    },
+    {
+      "kind": "during-viewport-edge",
+      "state": {
+        "label": "pan-during-edge",
+        "time": 645522.6253921,
+        "camera": [
+          2714,
+          259
+        ],
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "cursor_world": [
+          2730,
+          559
+        ],
+        "hit": "0x0",
+        "hero": {
+          "pointer": "0x104592d8",
+          "pixel": [
+            3354,
+            643
+          ],
+          "cell": [
+            279,
+            71
+          ],
+          "destination": [
+            0,
+            0
+          ],
+          "action": 0,
+          "route_initialized": 0,
+          "route_last_index": 0,
+          "route_remaining": 0,
+          "cancel5dc": 0,
+          "interaction_target": 4294967295,
+          "queue_read": 0,
+          "queue_write": 0,
+          "queue_current": [
+            0,
+            33686018,
+            33686018,
+            33686018
+          ],
+          "route_cells": [
+            [
+              33686018,
+              33686018
+            ]
+          ]
+        },
+        "target": {
+          "pointer": "0x1055f108",
+          "pixel": [
+            2494,
+            398
+          ],
+          "cell": [
+            207,
+            44
+          ],
+          "client_pointer": "0x111881c0",
+          "client_pixel": [
+            2494,
+            398
+          ],
+          "client_hit_coords": [
+            207,
+            44
+          ]
+        },
+        "dialogue": {
+          "pointer": "0x407f7a8",
+          "generation": 0,
+          "active": 0,
+          "script": "0x0",
+          "caller": 4294967295
+        },
+        "characteristics": {
+          "pointer": "0x407c8c0",
+          "vtable": "0x140928c0",
+          "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+          "cache_key": 22,
+          "scalar60": 5,
+          "modeC": 0,
+          "modifier17C": 0,
+          "raw_intelligence_D0": 0,
+          "modifier1EC": 0
+        }
+      }
+    },
+    {
+      "kind": "camera-only-hover",
+      "edge": [
+        0,
+        300
+      ],
+      "before": [
+        2842,
+        259
+      ],
+      "after": [
+        2714,
+        259
+      ],
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\pan-0.png"
+    },
+    {
+      "kind": "during-viewport-edge",
+      "state": {
+        "label": "pan-during-edge",
+        "time": 645523.1180108,
+        "camera": [
+          2595,
+          259
+        ],
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "cursor_world": [
+          2612,
+          559
+        ],
+        "hit": "0x0",
+        "hero": {
+          "pointer": "0x104592d8",
+          "pixel": [
+            3354,
+            643
+          ],
+          "cell": [
+            279,
+            71
+          ],
+          "destination": [
+            0,
+            0
+          ],
+          "action": 0,
+          "route_initialized": 0,
+          "route_last_index": 0,
+          "route_remaining": 0,
+          "cancel5dc": 0,
+          "interaction_target": 4294967295,
+          "queue_read": 0,
+          "queue_write": 0,
+          "queue_current": [
+            0,
+            33686018,
+            33686018,
+            33686018
+          ],
+          "route_cells": [
+            [
+              33686018,
+              33686018
+            ]
+          ]
+        },
+        "target": {
+          "pointer": "0x1055f108",
+          "pixel": [
+            2516,
+            381
+          ],
+          "cell": [
+            209,
+            42
+          ],
+          "client_pointer": "0x111881c0",
+          "client_pixel": [
+            2516,
+            381
+          ],
+          "client_hit_coords": [
+            209,
+            42
+          ]
+        },
+        "dialogue": {
+          "pointer": "0x407f7a8",
+          "generation": 0,
+          "active": 0,
+          "script": "0x0",
+          "caller": 4294967295
+        },
+        "characteristics": {
+          "pointer": "0x407c8c0",
+          "vtable": "0x140928c0",
+          "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+          "cache_key": 22,
+          "scalar60": 5,
+          "modeC": 0,
+          "modifier17C": 0,
+          "raw_intelligence_D0": 0,
+          "modifier1EC": 0
+        }
+      }
+    },
+    {
+      "kind": "camera-only-hover",
+      "edge": [
+        0,
+        300
+      ],
+      "before": [
+        2714,
+        259
+      ],
+      "after": [
+        2578,
+        259
+      ],
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\pan-1.png"
+    },
+    {
+      "kind": "during-viewport-edge",
+      "state": {
+        "label": "pan-during-edge",
+        "time": 645523.5983375,
+        "camera": [
+          2434,
+          259
+        ],
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "cursor_world": [
+          2452,
+          559
+        ],
+        "hit": "0x0",
+        "hero": {
+          "pointer": "0x104592d8",
+          "pixel": [
+            3354,
+            643
+          ],
+          "cell": [
+            279,
+            71
+          ],
+          "destination": [
+            0,
+            0
+          ],
+          "action": 0,
+          "route_initialized": 0,
+          "route_last_index": 0,
+          "route_remaining": 0,
+          "cancel5dc": 0,
+          "interaction_target": 4294967295,
+          "queue_read": 0,
+          "queue_write": 0,
+          "queue_current": [
+            0,
+            33686018,
+            33686018,
+            33686018
+          ],
+          "route_cells": [
+            [
+              33686018,
+              33686018
+            ]
+          ]
+        },
+        "target": {
+          "pointer": "0x1055f108",
+          "pixel": [
+            2516,
+            381
+          ],
+          "cell": [
+            209,
+            42
+          ],
+          "client_pointer": "0x111881c0",
+          "client_pixel": [
+            2516,
+            381
+          ],
+          "client_hit_coords": [
+            209,
+            42
+          ]
+        },
+        "dialogue": {
+          "pointer": "0x407f7a8",
+          "generation": 0,
+          "active": 0,
+          "script": "0x0",
+          "caller": 4294967295
+        },
+        "characteristics": {
+          "pointer": "0x407c8c0",
+          "vtable": "0x140928c0",
+          "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+          "cache_key": 22,
+          "scalar60": 5,
+          "modeC": 0,
+          "modifier17C": 0,
+          "raw_intelligence_D0": 0,
+          "modifier1EC": 0
+        }
+      }
+    },
+    {
+      "kind": "camera-only-hover",
+      "edge": [
+        0,
+        300
+      ],
+      "before": [
+        2578,
+        259
+      ],
+      "after": [
+        2434,
+        259
+      ],
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\pan-2.png"
+    },
+    {
+      "kind": "P382-identity-gated-hold",
+      "point": [
+        66,
+        58
+      ],
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\p382-associated-hit.png",
+      "state": {
+        "label": "p382-pre-down",
+        "time": 645524.2978679,
+        "camera": [
+          2434,
+          259
+        ],
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "cursor_world": [
+          2500,
+          317
+        ],
+        "hit": "0x111881c0",
+        "hero": {
+          "pointer": "0x104592d8",
+          "pixel": [
+            3354,
+            643
+          ],
+          "cell": [
+            279,
+            71
+          ],
+          "destination": [
+            0,
+            0
+          ],
+          "action": 0,
+          "route_initialized": 0,
+          "route_last_index": 0,
+          "route_remaining": 0,
+          "cancel5dc": 0,
+          "interaction_target": 4294967295,
+          "queue_read": 0,
+          "queue_write": 0,
+          "queue_current": [
+            0,
+            33686018,
+            33686018,
+            33686018
+          ],
+          "route_cells": [
+            [
+              33686018,
+              33686018
+            ]
+          ]
+        },
+        "target": {
+          "pointer": "0x1055f108",
+          "pixel": [
+            2516,
+            381
+          ],
+          "cell": [
+            209,
+            42
+          ],
+          "client_pointer": "0x111881c0",
+          "client_pixel": [
+            2516,
+            381
+          ],
+          "client_hit_coords": [
+            209,
+            42
+          ]
+        },
+        "dialogue": {
+          "pointer": "0x407f7a8",
+          "generation": 0,
+          "active": 0,
+          "script": "0x0",
+          "caller": 4294967295
+        },
+        "characteristics": {
+          "pointer": "0x407c8c0",
+          "vtable": "0x140928c0",
+          "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+          "cache_key": 22,
+          "scalar60": 5,
+          "modeC": 0,
+          "modifier17C": 0,
+          "raw_intelligence_D0": 0,
+          "modifier1EC": 0
+        }
+      }
+    },
+    {
+      "kind": "native-dialogue-active",
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\p382-dialogue-active.png",
+      "state": {
+        "label": "approach-after-input",
+        "time": 645538.456376,
+        "camera": [
+          2434,
+          259
+        ],
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "cursor_world": [
+          2500,
+          317
+        ],
+        "hit": "0x0",
+        "hero": {
+          "pointer": "0x104592d8",
+          "pixel": [
+            2458,
+            446
+          ],
+          "cell": [
+            204,
+            49
+          ],
+          "destination": [
+            209,
+            42
+          ],
+          "action": 0,
+          "route_initialized": 1,
+          "route_last_index": 5,
+          "route_remaining": 1,
+          "cancel5dc": 0,
+          "interaction_target": 1,
+          "queue_read": 3,
+          "queue_write": 3,
+          "queue_current": [
+            0,
+            17,
+            0,
+            0
+          ],
+          "route_cells": [
+            [
+              237,
+              93
+            ],
+            [
+              198,
+              64
+            ],
+            [
+              197,
+              63
+            ],
+            [
+              207,
+              44
+            ],
+            [
+              209,
+              42
+            ],
+            [
+              209,
+              42
+            ]
+          ]
+        },
+        "target": {
+          "pointer": "0x1055f108",
+          "pixel": [
+            2516,
+            381
+          ],
+          "cell": [
+            209,
+            42
+          ],
+          "client_pointer": "0x111881c0",
+          "client_pixel": [
+            2516,
+            381
+          ],
+          "client_hit_coords": [
+            209,
+            42
+          ]
+        },
+        "dialogue": {
+          "pointer": "0x407f7a8",
+          "generation": 1,
+          "active": 1,
+          "script": "0x12a11338",
+          "caller": 22
+        },
+        "characteristics": {
+          "pointer": "0x407c8c0",
+          "vtable": "0x140928c0",
+          "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+          "cache_key": 22,
+          "scalar60": 5,
+          "modeC": 0,
+          "modifier17C": 0,
+          "raw_intelligence_D0": 0,
+          "modifier1EC": 0
+        }
+      }
+    },
+    {
+      "kind": "final-dialogue-frame",
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\p382-final-dialogue.png"
+    }
+  ],
+  "states": [
+    {
+      "label": "navigation-start",
+      "time": 645522.2493691,
+      "camera": [
+        2842,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3460,
+        952
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2493,
+          426
+        ],
+        "cell": [
+          207,
+          47
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2493,
+          426
+        ],
+        "client_hit_coords": [
+          207,
+          47
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-pre",
+      "time": 645522.3740503,
+      "camera": [
+        2842,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3460,
+        952
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2489,
+          416
+        ],
+        "cell": [
+          207,
+          46
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2489,
+          416
+        ],
+        "client_hit_coords": [
+          207,
+          46
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-during-edge",
+      "time": 645522.6253921,
+      "camera": [
+        2714,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2730,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2494,
+          398
+        ],
+        "cell": [
+          207,
+          44
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2494,
+          398
+        ],
+        "client_hit_coords": [
+          207,
+          44
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-post",
+      "time": 645522.7320763,
+      "camera": [
+        2714,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3226,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2503,
+          391
+        ],
+        "cell": [
+          208,
+          43
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2503,
+          391
+        ],
+        "client_hit_coords": [
+          208,
+          43
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-pre",
+      "time": 645522.8669573,
+      "camera": [
+        2714,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3226,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2512,
+          384
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2512,
+          384
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-during-edge",
+      "time": 645523.1180108,
+      "camera": [
+        2595,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2612,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-post",
+      "time": 645523.2256417,
+      "camera": [
+        2578,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3090,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-pre",
+      "time": 645523.3470013,
+      "camera": [
+        2578,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        3090,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-during-edge",
+      "time": 645523.5983375,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2452,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-post",
+      "time": 645523.7062513,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2946,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "pan-pre",
+      "time": 645523.8350232,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2946,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "target-in-view",
+      "time": 645523.8352545,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2946,
+        559
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "p382-pre-down",
+      "time": 645524.2978679,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3354,
+          643
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "action": 0,
+        "route_initialized": 0,
+        "route_last_index": 0,
+        "route_remaining": 0,
+        "cancel5dc": 0,
+        "interaction_target": 4294967295,
+        "queue_read": 0,
+        "queue_write": 0,
+        "queue_current": [
+          0,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645524.8155277,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3351,
+          647
+        ],
+        "cell": [
+          279,
+          71
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 6,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645525.0717113,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3338,
+          670
+        ],
+        "cell": [
+          278,
+          74
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 6,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645525.3287128,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3325,
+          692
+        ],
+        "cell": [
+          277,
+          76
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 6,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645525.5845503,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3315,
+          710
+        ],
+        "cell": [
+          276,
+          78
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 6,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645525.8423814,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3302,
+          733
+        ],
+        "cell": [
+          275,
+          81
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 6,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645526.0986922,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3289,
+          755
+        ],
+        "cell": [
+          274,
+          83
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 6,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645526.3554584,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3272,
+          776
+        ],
+        "cell": [
+          272,
+          86
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 5,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645526.6123987,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3250,
+          793
+        ],
+        "cell": [
+          270,
+          88
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 5,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645526.869455,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3227,
+          808
+        ],
+        "cell": [
+          268,
+          89
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645527.1272293,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3200,
+          817
+        ],
+        "cell": [
+          266,
+          90
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645527.3836362,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3178,
+          824
+        ],
+        "cell": [
+          264,
+          91
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645527.641035,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3151,
+          832
+        ],
+        "cell": [
+          262,
+          92
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645527.8970091,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3123,
+          841
+        ],
+        "cell": [
+          260,
+          93
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645528.1537083,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3096,
+          850
+        ],
+        "cell": [
+          258,
+          94
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645528.4108504,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3068,
+          859
+        ],
+        "cell": [
+          255,
+          95
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645528.6668113,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3041,
+          867
+        ],
+        "cell": [
+          253,
+          96
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645528.9249389,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          3014,
+          876
+        ],
+        "cell": [
+          251,
+          97
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645529.1808684,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2992,
+          883
+        ],
+        "cell": [
+          249,
+          98
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645529.4377184,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2964,
+          892
+        ],
+        "cell": [
+          247,
+          99
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645529.6942883,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2937,
+          901
+        ],
+        "cell": [
+          244,
+          100
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645529.9509093,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2909,
+          909
+        ],
+        "cell": [
+          242,
+          101
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645530.208246,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2882,
+          907
+        ],
+        "cell": [
+          240,
+          100
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645530.4650688,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2858,
+          893
+        ],
+        "cell": [
+          238,
+          99
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 7,
+        "route_remaining": 2,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            273,
+            85
+          ],
+          [
+            269,
+            89
+          ],
+          [
+            241,
+            101
+          ],
+          [
+            239,
+            100
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            208,
+            43
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645530.7226381,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2846,
+          873
+        ],
+        "cell": [
+          237,
+          97
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645530.9804073,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2849,
+          849
+        ],
+        "cell": [
+          237,
+          94
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 4,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645531.2382427,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2835,
+          835
+        ],
+        "cell": [
+          236,
+          92
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645531.4954351,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2811,
+          821
+        ],
+        "cell": [
+          234,
+          91
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645531.7526761,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2786,
+          808
+        ],
+        "cell": [
+          232,
+          89
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645532.0107798,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2762,
+          794
+        ],
+        "cell": [
+          230,
+          88
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645532.2694722,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2737,
+          780
+        ],
+        "cell": [
+          228,
+          86
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645532.5270327,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2713,
+          766
+        ],
+        "cell": [
+          226,
+          85
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645532.7838633,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2693,
+          755
+        ],
+        "cell": [
+          224,
+          83
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645533.0417527,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2669,
+          741
+        ],
+        "cell": [
+          222,
+          82
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645533.2984742,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2644,
+          727
+        ],
+        "cell": [
+          220,
+          80
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645533.5562339,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2619,
+          714
+        ],
+        "cell": [
+          218,
+          79
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645533.8144705,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2595,
+          700
+        ],
+        "cell": [
+          216,
+          77
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645534.0720973,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2570,
+          686
+        ],
+        "cell": [
+          214,
+          76
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645534.329063,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2546,
+          672
+        ],
+        "cell": [
+          212,
+          74
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645534.586223,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2526,
+          661
+        ],
+        "cell": [
+          210,
+          73
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645534.844282,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2502,
+          647
+        ],
+        "cell": [
+          208,
+          71
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645535.1005163,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2477,
+          633
+        ],
+        "cell": [
+          206,
+          70
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645535.3603019,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2453,
+          619
+        ],
+        "cell": [
+          204,
+          68
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645535.6178309,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2428,
+          606
+        ],
+        "cell": [
+          202,
+          67
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645535.8758659,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2404,
+          592
+        ],
+        "cell": [
+          200,
+          65
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 3,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645536.132381,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2380,
+          577
+        ],
+        "cell": [
+          198,
+          64
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 2,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645536.39213,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2380,
+          558
+        ],
+        "cell": [
+          198,
+          62
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645536.6495677,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2395,
+          536
+        ],
+        "cell": [
+          199,
+          59
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645536.9083714,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2410,
+          515
+        ],
+        "cell": [
+          200,
+          57
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645537.1665082,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2422,
+          498
+        ],
+        "cell": [
+          201,
+          55
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645537.4239589,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2437,
+          476
+        ],
+        "cell": [
+          203,
+          52
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645537.6809803,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x111881c0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2452,
+          454
+        ],
+        "cell": [
+          204,
+          50
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 4,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 1,
+        "queue_write": 3,
+        "queue_current": [
+          4,
+          4,
+          209,
+          42
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645537.9406261,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2458,
+          446
+        ],
+        "cell": [
+          204,
+          49
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 0,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 3,
+        "queue_write": 3,
+        "queue_current": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645538.1979201,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2458,
+          446
+        ],
+        "cell": [
+          204,
+          49
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 0,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 3,
+        "queue_write": 3,
+        "queue_current": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 0,
+        "active": 0,
+        "script": "0x0",
+        "caller": 4294967295
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    },
+    {
+      "label": "approach-after-input",
+      "time": 645538.456376,
+      "camera": [
+        2434,
+        259
+      ],
+      "viewport": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "cursor_world": [
+        2500,
+        317
+      ],
+      "hit": "0x0",
+      "hero": {
+        "pointer": "0x104592d8",
+        "pixel": [
+          2458,
+          446
+        ],
+        "cell": [
+          204,
+          49
+        ],
+        "destination": [
+          209,
+          42
+        ],
+        "action": 0,
+        "route_initialized": 1,
+        "route_last_index": 5,
+        "route_remaining": 1,
+        "cancel5dc": 0,
+        "interaction_target": 1,
+        "queue_read": 3,
+        "queue_write": 3,
+        "queue_current": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "route_cells": [
+          [
+            237,
+            93
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            207,
+            44
+          ],
+          [
+            209,
+            42
+          ],
+          [
+            209,
+            42
+          ]
+        ]
+      },
+      "target": {
+        "pointer": "0x1055f108",
+        "pixel": [
+          2516,
+          381
+        ],
+        "cell": [
+          209,
+          42
+        ],
+        "client_pointer": "0x111881c0",
+        "client_pixel": [
+          2516,
+          381
+        ],
+        "client_hit_coords": [
+          209,
+          42
+        ]
+      },
+      "dialogue": {
+        "pointer": "0x407f7a8",
+        "generation": 1,
+        "active": 1,
+        "script": "0x12a11338",
+        "caller": 22
+      },
+      "characteristics": {
+        "pointer": "0x407c8c0",
+        "vtable": "0x140928c0",
+        "vtable_raw": "9c0f0514cc08051484090514380a0514d00d0514083e0514344205140416051424460514",
+        "cache_key": 22,
+        "scalar60": 5,
+        "modeC": 0,
+        "modifier17C": 0,
+        "raw_intelligence_D0": 0,
+        "modifier1EC": 0
+      }
+    }
+  ]
+}

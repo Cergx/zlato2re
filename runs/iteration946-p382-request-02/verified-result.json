@@ -1,0 +1,252 @@
+{
+  "status": "PASS",
+  "ordinary_reply_input_count": 1,
+  "observed_dialogue": {
+    "before_generation": 1,
+    "after_generation": 2,
+    "caller": 22,
+    "LastPhrase": [
+      0,
+      2033,
+      2033
+    ],
+    "LastAnswer": [
+      0,
+      2036,
+      2036
+    ],
+    "visible_result_exact_sdb_text": {
+      "В принципе можешь. А зачем оно тебе?": {
+        "key": 2037,
+        "text": "Отчего ж... В принципе можешь. А зачем оно тебе?"
+      },
+      "Это не важно. Просто выдай мне оружие.": {
+        "key": 2038,
+        "text": "Это не важно. Просто выдай мне оружие."
+      },
+      "Ладно, я пошутил. Пока.": {
+        "key": 2040,
+        "text": "Ладно, я пошутил. Пока."
+      }
+    },
+    "key_provenance": "Result-page keys are unique exact text joins, not a Type12 record capture. Named post-selection LastPhrase2033/LastAnswer2036 directly observed."
+  },
+  "observed_named_state": {
+    "L1_Svetlograd_n1_GetWeapon": [
+      0,
+      0,
+      0
+    ],
+    "intel": [
+      5,
+      5,
+      5
+    ],
+    "Kotar_povtor": [
+      1,
+      1,
+      1
+    ]
+  },
+  "owner_comparison": {
+    "sampled_actors": {
+      "22": {
+        "name": "Hero",
+        "pointer": "0x10450450",
+        "equipment_owner_key": 42,
+        "current_owner_key": 43
+      },
+      "1": {
+        "name": "L1_2.P382_Weaponary_Leader",
+        "pointer": "0x10564e60",
+        "equipment_owner_key": 6,
+        "current_owner_key": 7
+      },
+      "5": {
+        "name": "L1.P618_Svet_1Zav",
+        "pointer": "0x10af4fe8",
+        "equipment_owner_key": 22,
+        "current_owner_key": 23
+      }
+    },
+    "owners": {
+      "42": {
+        "pointer": "0x10453630",
+        "items": []
+      },
+      "43": {
+        "pointer": "0x10f019f0",
+        "items": [
+          {
+            "owner_slot": 0,
+            "registry_index": 82,
+            "pointer": "0x10453a38",
+            "kind": 18,
+            "reference": 812,
+            "amount": 1000,
+            "max_stack_raw": 100000000
+          },
+          {
+            "owner_slot": 1,
+            "registry_index": 83,
+            "pointer": "0x10453b00",
+            "kind": 25,
+            "reference": 1019,
+            "amount": 1,
+            "max_stack_raw": 1
+          }
+        ]
+      },
+      "6": {
+        "pointer": "0x1078a338",
+        "items": [
+          {
+            "owner_slot": 0,
+            "registry_index": 15,
+            "pointer": "0x1078a580",
+            "kind": 18,
+            "reference": 812,
+            "amount": 89,
+            "max_stack_raw": 100000000
+          },
+          {
+            "owner_slot": 1,
+            "registry_index": 16,
+            "pointer": "0x1078a6c8",
+            "kind": 2,
+            "reference": 638,
+            "amount": 1,
+            "max_stack_raw": 1
+          },
+          {
+            "owner_slot": 2,
+            "registry_index": 17,
+            "pointer": "0x1078a790",
+            "kind": 12,
+            "reference": 289,
+            "amount": 1,
+            "max_stack_raw": 1
+          },
+          {
+            "owner_slot": 3,
+            "registry_index": 18,
+            "pointer": "0x10469900",
+            "kind": 14,
+            "reference": 372,
+            "amount": 1,
+            "max_stack_raw": 1
+          }
+        ]
+      },
+      "7": {
+        "pointer": "0x10655870",
+        "items": [
+          {
+            "owner_slot": 0,
+            "registry_index": 19,
+            "pointer": "0x1078a480",
+            "kind": 18,
+            "reference": 812,
+            "amount": 98,
+            "max_stack_raw": 100000000
+          },
+          {
+            "owner_slot": 1,
+            "registry_index": 20,
+            "pointer": "0x10655a08",
+            "kind": 12,
+            "reference": 295,
+            "amount": 1,
+            "max_stack_raw": 1
+          },
+          {
+            "owner_slot": 2,
+            "registry_index": 21,
+            "pointer": "0x1082d538",
+            "kind": 14,
+            "reference": 372,
+            "amount": 1,
+            "max_stack_raw": 1
+          }
+        ]
+      },
+      "22": {
+        "pointer": "0x10ce2f08",
+        "items": [
+          {
+            "owner_slot": 0,
+            "registry_index": 44,
+            "pointer": "0x10ce3108",
+            "kind": 18,
+            "reference": 812,
+            "amount": 105,
+            "max_stack_raw": 100000000
+          }
+        ]
+      },
+      "23": {
+        "pointer": "0x10ce3288",
+        "items": [
+          {
+            "owner_slot": 0,
+            "registry_index": 45,
+            "pointer": "0x10d06298",
+            "kind": 18,
+            "reference": 812,
+            "amount": 117,
+            "max_stack_raw": 100000000
+          }
+        ]
+      }
+    },
+    "owner_handle_and_semantic_item_changes": false,
+    "all_raw_item_records_identical": true,
+    "resolved_owner_count": 6,
+    "item_count": 11,
+    "reference_names": {
+      "BOW_1_01_1": 713,
+      "ARW_1_0_2": 919,
+      "QST_1_0_1": 971
+    }
+  },
+  "observation_interval_seconds": 6.851410300005227,
+  "cleanup": {
+    "runs/iteration946-p382-request": {
+      "status": "CLEANED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "remaining_experiment_processes": [],
+      "disposable_reset_after": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "work_root": "runtime/disposable/work",
+        "external_writes": false
+      }
+    },
+    "runs/iteration946-p382-request-02": {
+      "status": "CLEANED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "remaining_experiment_processes": [],
+      "disposable_reset_after": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "work_root": "runtime/disposable/work",
+        "external_writes": false
+      }
+    }
+  },
+  "limits": [
+    "Only named slots listed here and six sampled current/equipment owners are covered; no full-world-state or registry-mutation census.",
+    "No bow, arrows or QST transfer observed in sampled owners. This does not prove no item creation elsewhere.",
+    "No XP/allocation/notification/quest-completion or full intelligence initializer/formula inference.",
+    "No second dialogue reply. The result asks why a weapon is wanted, not route completion.",
+    "Captured native intel5 is an observation, never a production seed."
+  ],
+  "text_provenance": {
+    "resource": "sdb\\dialogs\\dialogsphrases.sdb",
+    "payload_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+    "payload_bytes": 854634,
+    "decoder": "replay.sdb_text.walk_sdb, exact-closure walk"
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "method": "One screenshot/context-gated ordinary equipment-request reply; ReadProcessMemory only",
+  "snapshots": [
+    {
+      "label": "request-before",
+      "monotonic": 645540.0264688,
+      "context_before": {
+        "pointer": "0x407f7a8",
+        "generation": 1,
+        "active": 1,
+        "script": "0x12a11338",
+        "caller": 22
+      },
+      "named": {
+        "provider": "0x407ccf0",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000a0f30704",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L1_Svetlograd_n1_GetWeapon": {
+            "bucket": 1,
+            "node": "0x1045cba0",
+            "node_raw": "b8cb451088cb451000000000",
+            "slot": "0x1045cb88",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "intel": {
+            "bucket": 49,
+            "node": "0x1044dac0",
+            "node_raw": "d8da4410a8da441000000000",
+            "slot": "0x1044daa8",
+            "raw": "000000000000144000000000",
+            "double": 5.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10468370",
+            "node_raw": "8883461058834610502d4610",
+            "slot": "0x10468358",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x1045cc50",
+            "node_raw": "68cc451038cc451008db4410",
+            "slot": "0x1045cc38",
+            "raw": "000000000000f03f00000000",
+            "double": 1.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x104683b8",
+            "node_raw": "d0834610a0834610b87d4610",
+            "slot": "0x104683a0",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      },
+      "owners": {
+        "manager": "0x407ce08",
+        "owner_map_count": 47,
+        "actors": {
+          "22": {
+            "name": "Hero",
+            "pointer": "0x104592d8",
+            "equipment_owner_key": 42,
+            "current_owner_key": 43
+          },
+          "1": {
+            "name": "L1_2.P382_Weaponary_Leader",
+            "pointer": "0x1055f108",
+            "equipment_owner_key": 6,
+            "current_owner_key": 7
+          },
+          "5": {
+            "name": "L1.P618_Svet_1Zav",
+            "pointer": "0x10d3dcc0",
+            "equipment_owner_key": 22,
+            "current_owner_key": 23
+          }
+        },
+        "containers": {
+          "42": {
+            "status": "resolved",
+            "pointer": "0x1045c4b8",
+            "items": []
+          },
+          "43": {
+            "status": "resolved",
+            "pointer": "0x1087d718",
+            "items": [
+              {
+                "owner_slot": 0,
+                "registry_index": 82,
+                "pointer": "0x1045c6c8",
+                "kind": 18,
+                "reference": 812,
+                "amount": 1000,
+                "max_stack_raw": 100000000,
+                "stable": true,
+                "raw_0xc0": "482209147012120412000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000583d35100000000000000000000000000000000000000000c0ca6410000000000000000000000000e8d544102a000000b8c445102200002231ac2a004834ed107012120403020000000000001f00011e520000002c0300002b000000e8030000640000000000000000000000",
+                "sha256": "b481974e6e0c991725e895fc255a3d86b9df9fdd5598e407d198eb0f5221de22"
+              },
+              {
+                "owner_slot": 1,
+                "registry_index": 83,
+                "pointer": "0x1045c790",
+                "kind": 25,
+                "reference": 1019,
+                "amount": 1,
+                "max_stack_raw": 1,
+                "stable": true,
+                "raw_0xc0": "48220914701212041900000028000000000000000100000000000000000000000f000000000000000000000000000000ffffffff0100000001000000010000000100000001000000010000000100000001000000681d120400000000d01d1204010000000000000000000000f034ed10000000009039ed1000000000a012120402020202020202020900000903ac2a0080d54410b043881002020202020202020202020253000000fb0300002b00000001000000640000000000000000000000",
+                "sha256": "319450dd7dc1e0f49eb840a40ee611915ca0359be1bae1f194c1b1e05503cbb4"
+              }
+            ]
+          },
+          "6": {
+            "status": "resolved",
+            "pointer": "0x108441e0",
+            "items": [
+              {
+                "owner_slot": 0,
+                "registry_index": 15,
+                "pointer": "0x10844428",
+                "kind": 18,
+                "reference": 812,
+                "amount": 89,
+                "max_stack_raw": 100000000,
+                "stable": true,
+                "raw_0xc0": "48220914689b771012000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000583d35100000000000000000000000000000000000000000c0ca64100000000000000000000000002032a4106f6f645c776f6f645f35220d0a0977617665090922736f756e64735c706572736f6e735c0f0000002c0300000600000059000000640000000000000000000000",
+                "sha256": "130f04fd4bd1225b1a0f29a1f3b2726af66a345c5b4789a832e62c568a8c0872"
+              },
+              {
+                "owner_slot": 1,
+                "registry_index": 16,
+                "pointer": "0x10a43238",
+                "kind": 2,
+                "reference": 638,
+                "amount": 1,
+                "max_stack_raw": 1,
+                "stable": true,
+                "raw_0xc0": "4822091400688e03020000000502008013010000260000002e00000014000000040000000a00000000000000410000000100000001000000010000000a0000000100000001000000010000000100000001000000083e6b108034a41000000000000000000000000000000000303e6b10d034a41000000000010000009833a41000000000000000000000000000000000060000000e0000000a0d0a736e645f7368616465100000007e0200000600000001000000640000000000000000000000",
+                "sha256": "3177b8cc3fdafbe5a863e900a650919a4c19353a6e03c8d0abe60b948e207ac1"
+              },
+              {
+                "owner_slot": 2,
+                "registry_index": 17,
+                "pointer": "0x106b4da0",
+                "kind": 12,
+                "reference": 289,
+                "amount": 1,
+                "max_stack_raw": 1,
+                "stable": true,
+                "raw_0xc0": "48220914989377100c0000000402000018010000560000003000000000000000010000000000000000000000000000000d00000001000000010000000100000009000000010000000100000001000000010000009893771060416b1000000000000000000000000000000000980d841028038410000000000100000028028410090000000000000006000000000000000c0000000000000070010000770100007e01000011000000210100000600000001000000640000000000000000000000",
+                "sha256": "ee689736117e9ecc7b84b7fc9f6957abec41694ff2f874abf4b6ece6dd586bfc"
+              },
+              {
+                "owner_slot": 3,
+                "registry_index": 18,
+                "pointer": "0x10843c20",
+                "kind": 14,
+                "reference": 372,
+                "amount": 1,
+                "max_stack_raw": 1,
+                "stable": true,
+                "raw_0xc0": "482209140033a4100e000000040200c0c8000000180000003200000000000000030000000000000000000000000000000e00000001000000010000000100000006000000010000000100000001000000010000004033a4105002841000000000000000000000000000000000303f8410583e84100000000001000000f0d4951004000000000000000a000000000000000700000000000000b8050000d5050000f305000012000000740100000600000001000000640000000000000000000000",
+                "sha256": "a2bc5b56c0bfbaa56bd4287bc37c71a14d4dc53005199be6912ad889795de50e"
+              }
+            ]
+          },
+          "7": {
+            "status": "resolved",
+            "pointer": "0x10843550",
+            "items": [
+              {
+                "owner_slot": 0,
+                "registry_index": 19,
+                "pointer": "0x10844328",
+                "kind": 18,
+                "reference": 812,
+                "amount": 98,
+                "max_stack_raw": 100000000,
+                "stable": true,
+                "raw_0xc0": "482209149836841012000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000583d35100000000000000000000000000000000000000000c0ca6410000000000000000000000000c0108410010000000100000001000000f8d5fe1240b7111300000000000000000000000000000000130000002c0300000700000062000000640000000000000000000000",
+                "sha256": "3828baebdf8cf6451b3c6ad4325122415dbbea479a71b27d94939eacf76bad83"
+              },
+              {
+                "owner_slot": 1,
+                "registry_index": 20,
+                "pointer": "0x1095be48",
+                "kind": 12,
+                "reference": 295,
+                "amount": 1,
+                "max_stack_raw": 1,
+                "stable": true,
+                "raw_0xc0": "48220914983684100c000000840200c0b8010000550000002e0000000000000004000000000000000000000000000000010000000100000001000000010000000a00000001000000010000000100000001000000e0ca9510d81084100000000000000000000000000000000020cb9510f0bf95100000000001000000e83c84100c000000000000000f0000000000000009000000000000004e002536430027394600233314000000270100000700000001000000640000000000000000000000",
+                "sha256": "ee9d047be5aecdf2698a93704d3623caef525c106472ec6599c068f7252b3940"
+              },
+              {
+                "owner_slot": 2,
+                "registry_index": 21,
+                "pointer": "0x1088ba80",
+                "kind": 14,
+                "reference": 372,
+                "amount": 1,
+                "max_stack_raw": 1,
+                "stable": true,
+                "raw_0xc0": "48220914103d84100e000000840000c0c8000000180000003200000000000000030000000000000000000000000000000e00000001000000010000000100000006000000010000000100000001000000010000004033a4105002841000000000000000000000000000000000303f8410583e84100000000000000000b8bf951004000000000000000a000000000000000700000000000000c3d073789277d05655935f6015000000740100000700000001000000640000000000000000000000",
+                "sha256": "cc6315ff6728ab432098aa0ed7bce38d412c1855495ec245d647e6a4ae2d0635"
+              }
+            ]
+          },
+          "22": {
+            "status": "resolved",
+            "pointer": "0x10e3b6f0",
+            "items": [
+              {
+                "owner_slot": 0,
+                "registry_index": 44,
+                "pointer": "0x10e2f960",
+                "kind": 18,
+                "reference": 812,
+                "amount": 105,
+                "max_stack_raw": 100000000,
+                "stable": true,
+                "raw_0xc0": "4822091438b8e31012000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000583d35100000000000000000000000000000000000000000c0ca641000000000000000000000000060fae210090922706572736f6e735c4c302e50313036315f48756e746572735f4d616c6530335c642c0000002c0300001600000069000000640000000000000000000000",
+                "sha256": "122cfc31b0845106e1bfda7f7e543f100779c877dae72ceeef0e5ef2d0db2151"
+              }
+            ]
+          },
+          "23": {
+            "status": "resolved",
+            "pointer": "0x10e2fa78",
+            "items": [
+              {
+                "owner_slot": 0,
+                "registry_index": 45,
+                "pointer": "0x10e319d8",
+                "kind": 18,
+                "reference": 812,
+                "amount": 117,
+                "max_stack_raw": 100000000,
+                "stable": true,
+                "raw_0xc0": "48220914a8f8e21012000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000583d35100000000000000000000000000000000000000000c0ca641000000000000000000000000030f9e210617465725c77617465725f34220d0a0977617665090922736f756e64735c706572736f6e2d0000002c0300001700000075000000640000000000000000000000",
+                "sha256": "c11003f65e30bce7fbb6c3d98ee170b868bb4426bcf153a721f7e46d5b155cc7"
+              }
+            ]
+          }
+        },
+        "bitmap_probes": [
+          {
+            "label": "current-item registry",
+            "manager": "0x407ce08",
+            "count": 1000,
+            "table": "0x4084ce0",
+            "bitmap": "0x407cf80",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0x18",
+            "count_offset": "0x1c",
+            "bitmap_offset": "0x20",
+            "status": "read_ok",
+            "occupied_count": 84
+          },
+          {
+            "label": "owner 42",
+            "manager": "0x1045c4b8",
+            "count": 0,
+            "table": "0x0",
+            "bitmap": "0x0",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0xc",
+            "count_offset": "0x10",
+            "bitmap_offset": "0x14",
+            "status": "read_ok",
+            "occupied_count": 0
+          },
+          {
+            "label": "owner 43",
+            "manager": "0x1087d718",
+            "count": 10,
+            "table": "0x108843b0",
+            "bitmap": "0x1044d580",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0xc",
+            "count_offset": "0x10",
+            "bitmap_offset": "0x14",
+            "status": "read_ok",
+            "occupied_count": 2
+          },
+          {
+            "label": "owner 6",
+            "manager": "0x108441e0",
+            "count": 10,
+            "table": "0x10779b68",
+            "bitmap": "0x10a431b8",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0xc",
+            "count_offset": "0x10",
+            "bitmap_offset": "0x14",
+            "status": "read_ok",
+            "occupied_count": 4
+          },
+          {
+            "label": "owner 7",
+            "manager": "0x10843550",
+            "count": 10,
+            "table": "0x108443f0",
+            "bitmap": "0x10843048",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0xc",
+            "count_offset": "0x10",
+            "bitmap_offset": "0x14",
+            "status": "read_ok",
+            "occupied_count": 3
+          },
+          {
+            "label": "owner 22",
+            "manager": "0x10e3b6f0",
+            "count": 10,
+            "table": "0x10e3b838",
+            "bitmap": "0x10e3b870",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0xc",
+            "count_offset": "0x10",
+            "bitmap_offset": "0x14",
+            "status": "read_ok",
+            "occupied_count": 1
+          },
+          {
+            "label": "owner 23",
+            "manager": "0x10e2fa78",
+            "count": 10,
+            "table": "0x10e2f8a8",
+            "bitmap": "0x10e2fc88",
+            "bitmap_semantics": "direct byte-array pointer",
+            "table_offset": "0xc",
+            "count_offset": "0x10",
+            "bitmap_offset": "0x14",
+            "status": "read_ok",
+            "occupied_count": 1
+          }
+        ]
+      },
+      "context_after": {
+        "pointer": "0x407f7a8",
+        "generation": 1,
+        "active": 1,
+        "script": "0x12a11338",
+        "caller": 22
+      },
+      "screenshot": "runs\\iteration946-p382-request\\screenshots\\request-before.png",
+      "screenshot_sha256": "1ba740c2da4a9f70750158a20a9c628c94e73bb5326b8eb6c096c220c55aad1b"
+    }
+  ],
+  "reply_inputs": [],
+  "status": "FAILED",
+  "error": "AssertionError: "
+}
