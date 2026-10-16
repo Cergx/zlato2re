@@ -1,115 +1,126 @@
-<!-- re-plan {"cycle_id":"RE-C013","revision":1,"status":"active","type":"bounded host-dispatch/selector provenance decision + conditional query integration","global_milestone":"G2","baseline_iteration":961,"review_baseline":961,"N":1,"latest_review":"reviews/review-RE-C012.md"} -->
+<!-- re-plan {"cycle_id":"RE-C014","revision":1,"status":"active","type":"bounded calculated-session checkpoint/continuation integration","global_milestone":"G5","baseline_iteration":962,"review_baseline":962,"N":2,"latest_review":"reviews/review-RE-C013.md"} -->
 
-# RE-C013 — Decide the known Server-provider dispatch's fresh-Hero relevance
+# RE-C014 — Resume the supported calculated Kotar session across viewer restart
 
-## Coherent target and activation
+## Coherent outcome and activation
 
-Establish the supplying host call and argument provenance for the known Server
-provider +0x08 method `FUN_14035368`, and determine whether its fresh-create
-selector actually belongs to the Hero consumed by packaged P382. This is the
-immediate missing identity/input dependency, not another getter or vtable census.
-Only if that relevance and all required initialized inputs close, calculate the
-real packaged `RS_GetPersonParameterI(Hero,INTELLIGENCE)` assignment through the
-strict evaluator. No new playable P382 admission/weapon route is promised.
+One executable outcome: save a settled, closed calculated L1_3/Kotar session to
+a project-local checkpoint, quit the viewer, resume in a fresh viewer process,
+and continue the already supported retained repeat without regranting item1019,
+duplicating road registrations or losing dated diary/current-owner state.
+Preserve the terminal closed-repeat guard on a later checkpoint/resume too.
 
-Baseline/review baseline961; revision1; N=1 maximum unique started substantive
-iteration, including research-only, failed or interrupted work. One bounded
-host-side dispatch decision is justified; this is not a fresh five-step budget
-for the already fragmented characteristic investigation.
+This is an explicitly **PORT_ONLY port checkpoint**, not native `.sav` loading,
+native save/write parity, natural actor admission or whole-world persistence.
+It adds continuity to the existing admitted spine, not new dialogue content or
+an unsupported completion/reward button. G5 remains incomplete after this subset.
 
-C012 revision1 closes partial at960–961, using2/2, with no gameplay added.
-Activate only after default verifies/activates `reviews/transitions/RE-C012.json`,
-aligns STATE's sole Current NEXT and handles the separate closed-C012 reporting.
-Iteration961 already ran in this invocation: do not start962 now.
+Revision1; baseline/review baseline962; N=2 maximum unique started substantive
+iterations, including failed/research-only/interrupted work. Prefer one integrated
+milestone; the second is only for a concrete remaining end-to-end defect within
+this same outcome, not a serializer-only delivery followed by artificial phases.
+Review immediately on completion; N is not a quota.
+
+C013 revision1 closes partial at962, using1/1, with no executable behavior added.
+Activate only after default verifies/activates `reviews/transitions/RE-C013.json`,
+aligns STATE's sole Current NEXT and handles separate closed-C013 reporting.
+No RE iteration is authorized by the mere appearance of these files. If962
+already ran in the current external invocation, do not start963 in it.
 
 ## Independent basis and necessary reuse
 
-Latest review: `reviews/review-RE-C012.md`; immutable C012 inputs/closure:
-`reviews/archive/RE-C012/`. Products960/961 establish the selected-record copy,
-fresh descriptor+0x220=0, selector forwarding from the first stack input of
-`FUN_14035368` to argument4 of `FUN_1403665C`, and the distinct nonfresh -1 path.
-Its selected record, calculation context/configuration and P382 link remain open.
+Latest review: `reviews/review-RE-C013.md`; immutable prior-cycle inputs/closure:
+`reviews/archive/RE-C013/`. C013 preserves strict P382 intel rejection and the
+bounded no-dispatch-found result; it does not establish global absence.
 
-Reuse the already recovered provider identity from product846:
-constructor-installed vtable0x14092EA0, +0x08 entry0x14092EA8 -> FUN_14035368,
-and GetServerAPI publication of the same object. Primary retained output:
-`runs/iteration846-entry-key-handoff/server-object-api-table.log` (constructor
-and exact DATA entry), `server-global-pointer-writer.log` in that directory.
-Product845 supplies entry-key selection/create-or-reposition context. Product862
-bounds the unsuccessful immediate-finalizer/direct-callback hypothesis; do not
-reopen adjacent transition helpers or infer absence of indirect invocation.
+Product952 proves the calculated farewell-to-repeat state/consumer and exact
+inventory, quest, pending and dated-diary retention in actual Tk. Products958/959
+ground the script-person/current-owner association and observable live rows/art.
+Reuse `CurrentInventory`, `ScriptPersonOwnerBinding`, `QuestRegistrations`,
+`DiaryRegistrations`, `GameClock`, `DialogueDelivery`, the existing presentation
+receiver and `input_play.py` closed-session/admission/scene guards.
 
-Reuse products957/945/940 for the query/formula and missing production inputs;
-C010's name/owner binding is not a native actor/client/characteristic identity.
-Use existing resource readers, strict evaluator and immutable publication
-patterns if integration becomes supported. No detached callback/getter API,
-parallel actor model, generic vtable framework or whole actor subsystem.
+The supported models already own calculated values. Preserve their real state,
+not screenshots, captured native values or a reconstructed expected reward.
+Use the existing project-local writable-target guard and normal resource resolvers.
+Keep resource references logical; rebuild resource handles/UI rather than saving
+native/process pointers or Tk objects. Do not add a second actor/VM/quest model,
+generic persistence framework, native save writer or dependency package.
 
-## Observable acceptance and honest partial outcome
+## Observable acceptance
 
-1. **Supplying invocation/value.** Resolve the host-side provider+0x08 call
-   with object provenance and exact stack/argument dataflow. Follow the input
-   producer sufficiently to distinguish a client/entry index from actor/resource
-   identity and to establish whether the fresh-create branch is relevant to the
-   actual Hero used by P382. Record exact path/branch/value origin and limits.
-   A vtable entry, CALLERS:none, index coincidence or generic fresh-Hero label
-   alone does not prove invocation or P382 association.
-2. **Relevant initialized source, conditional on1.** If the association closes,
-   follow only the selected manager record and context/configuration producers
-   necessary for this INTELLIGENCE calculation. Preserve explicit identity and
-   source lifetime. Authored template fields, captured native5, selector -1,
-   arbitrary client0 or fixtures cannot supply production inputs. Do not expand
-   to every characteristic, XP, equipment transfer or full world startup.
-3. **Real consumer, conditional on1–2.** Integrate immediately only when all
-   required inputs are grounded. Apply the known synchronization/calculation/
-   rounding/modifier/threshold/cap contract and execute the exact packaged P382
-   intel assignment through the real evaluator, accepting only a closed subset.
-   Missing/wrong-person/stale inputs reject before effects publish. Observe real
-   graph output, independent existing comparisons and discriminating producer
-   or calculation ablation; restore/recheck focused Kotar/owner regressions.
-   Actual GUI verification is required only if a supported GUI behavior changes.
-   No manually added P382 scene/button merely to obtain a screenshot.
-4. **Decision and labels.** Completed means1–3, not locating another function.
-   If unsupported, preserve strict intel rejection and close partial/blocked
-   with the exact unresolved supplying path/input, scoped method and positive
-   control; a negative search is not a global absence claim. A research-only
-   boundary is useful but adds no executable gameplay. Update factual evidence/
-   docs for the exercised result and request review; do not renew this static
-   walk under another cycle without a materially different justified method.
+1. **Closed supported boundary.** Checkpoint the actual closed-initial session
+   only after farewell effects and deferred registration drain; also support
+   closed-repeat. Scope is unchanged L1_3, bound current owner, closed synchronized
+   presentation/delivery, established script state and empty pending queue.
+   Active dialogue, undrained queue, manual destination/saved-area switches and
+   other viewer modes remain unsupported; saving must not consume pending work.
+2. **Complete portable state.** Round-trip owner binding and all item raw fields,
+   world-level/RNG continuation, script variables, quest roots/children and dates,
+   diary projection, clock calendar/weekday state, closed delivery/cache generation
+   and admission phase. Persist enough resource/version identity to reject
+   incompatible data rather than inventing defaults. Rebase the monotonic tick
+   when resuming: elapsed time while the viewer is absent is not charged, an
+   explicitly PORT_ONLY policy, not native pause/save timing parity.
+3. **Actual consumer.** Add clearly labelled checkpoint/save and resume entry
+   points to the normal port viewer. Store only under resolved project_root;
+   never write native saves or configured input roots. A fresh process must
+   publish the decoded complete supported session before exposing continuation.
+   Do not replay initial/farewell effects or overwrite loaded values with fresh
+   initialization. Invalid/truncated/incompatible checkpoints or unsupported
+   phases reject before active session replacement; no half-restored UI.
+4. **End-to-end continuation.** In the actual Tk viewer: calculate farewell,
+   save/quit, resume in a fresh process, inspect live owner rows and dated journal,
+   open retained repeat and select its already calculated reply. Compare exact
+   semantic state with an uninterrupted control under controlled elapsed input:
+   money812/1000 and item1019/1 remain once, owner/RNG and quest/diary roots remain,
+   no pending work appears, and only supported repeat dialogue state changes.
+   Save/resume closed-repeat and prove further repeat stays disabled/rejected.
+   Do not make object-address equality a cross-process requirement.
+5. **Discriminating checks and labels.** Omit/corrupt a required restored
+   ownership/admission/state component and demonstrate rejection or a genuinely
+   observing mismatch; restore and recheck. Cover focused existing Kotar,
+   owner/inventory, quest/diary, clock and delivery regressions. Preserve original
+   initial/farewell/same-session repeat and scene invalidation behavior. Record
+   actual UI/file artifacts, update normal launch/docs and evidence/STATE/report
+   through their proper owners. A standalone codec, test fixture or captured
+   page is not acceptance. Native save, natural interaction and P382 stay unsupported.
 
-## Ordered work, checkpoints and early review
+## Ordered work, checkpoints and stops
 
-- On a later permitted external invocation, run workflow preflight and record
-  the durable iteration start. Read the retained846/862 anchors before querying.
-  Name the missing host call/input and why the selected method can resolve it.
-- Change method to the host provider consumer and argument source, using only
-  bounded section-mapped/read-only existing-project methods with controls.
-  Do not repeat FUN_14035368 entry xrefs, getter inventories, provider ownership
-  discovery or a broad module scan as the milestone.
-- At the relevance checkpoint, stop unrelated record/context work if the actual
-  P382-Hero association cannot be grounded. If it can, follow only the remaining
-  query dependencies and integrate in the same milestone when supported.
-- Review on achieved outcome, decisive unsupported edge, contradiction, guessed
-  input, repeated no-information work, material departure or N exhaustion.
-  If this one milestone cannot close the route, the next review must select a
-  materially different method or playable-spine target, not adjacent-helper drift.
+- On the next permitted substantive invocation, perform workflow preflight and
+  durable begin. Inspect current state construction/publication and the named
+  models together; identify the minimum complete closed-session representation.
+- Implement the bounded state codec and actual viewer save/resume consumer
+  coherently, reusing existing guards/publication. Validate complete replacement
+  state before publishing it. No general mid-frame/queue/world snapshot campaign.
+- Exercise file round-trip, fresh-process actual continuation, terminal-repeat
+  guard and the required observing ablation; fix within this outcome and close
+  early when accepted. Compare clock state under the same elapsed inputs.
+- Request review on missing indispensable state, contradiction, protected edit,
+  material scope departure, two equivalent failures, achieved outcome or N
+  exhaustion. If the existing models cannot support truthful continuation,
+  preserve partial accounting and stop; do not fabricate restored values.
 
 ## Boundaries, optimization and recommendations
 
-No GoldenLand/DXWnd, game focus/input/capture, debugger/instrumentation or native
-retry is authorized. No focus/repeat harness campaign, forced code path, direct
-dialogue invocation, captured-page/reward injection, manual NPC placement or
-seeded LastPhrase/LastAnswer checkpoint. Natural P382 admission and later reward/
-equipment-route effects remain separate unsupported contracts.
+No GoldenLand/DXWnd, game focus/input/capture, debugger/instrumentation, remote
+calls or native route retry. Actual port Tk verification follows STATE's live
+desktop mode; otherwise finish background-safe work and record the exact remaining
+UI prerequisite, without asking the user to run the game. Do not modify role
+mappings, run recursive agents or start `/loop`.
 
-Respect STATE's mode for any port UI work. All writes stay inside resolved
-project_root, outside authoritative/legacy/base roots. Preserve prior archives,
-raw evidence, unrelated checkout changes, seed1/reset0 and all C011 labels.
+Keep seed1/reset0, captured row/name bindings, explicit admission, art/layout,
+movement and saved-preview limits. Do not bind a checkpoint to native key22,
+assume BT_HERO root equals visible Hero, enable further repeat or implement
+intel by accepting its target name. No static provider-prefix/xref/ownership
+campaign or fresh-Hero/XP/equipment/full-save subsystem prerequisite.
 
-Comparable optimization benefit is unmeasured. The demonstrated operational
-problem is retained-context fragmentation; reuse the named sources and existing
-runner, not new caching/harness infrastructure. No speculative speedup claim.
-USER_ACTIONS: “Сейчас помощь пользователя не требуется.” No useful unresolved
-action IDs; optional assistance cannot block independent autonomous work.
-No recursive agents, model-role mapping changes or `/loop`. Default separately
-dispatches the CLOSED-C012 results reporter after verified activation.
+No comparable performance baseline exists; optimization benefit is unmeasured.
+The decision proxy is an actual fresh-process continuation with identical supported
+state and no repeated effects, not elapsed-time speedup. Do not add caching,
+telemetry, compression or harness infrastructure without a demonstrated need.
+USER_ACTIONS remains “Сейчас помощь пользователя не требуется.” No useful pending
+action IDs; optional assistance cannot block autonomous background-safe work.
+Default separately dispatches the CLOSED-C013 task-role results reporter after
+verified activation; new planning does not erase its pending reporting.

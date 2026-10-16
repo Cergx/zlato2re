@@ -1,0 +1,53 @@
+{
+  "iteration": 962,
+  "cycle_id": "RE-C013",
+  "status": "SCOPED_HOST_DISPATCH_BLOCKER_REMAINS",
+  "intended_outcome": "Establish the actual host-side invocation/argument for Server provider vtable +0x08 -> FUN_14035368, its selector origin, and relevance to the packaged P382 Hero; otherwise record a bounded blocker.",
+  "new_executable_gameplay_behavior": false,
+  "classification": "RESEARCH_ONLY, bounded static cross-check of retained host disassembly and prior verified provider/transition evidence. No runtime, debugger, instrumentation, code change, or broad module scan.",
+  "finding": {
+    "known_provider_positive_control": {
+      "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26783-26790",
+      "callsite": "GoldenLand.exe 0x00415F70",
+      "receiver": "global [0x0046D830], the already-proven Server API provider object",
+      "slot_and_arguments": "The host calls vtable +0x64 after loading the vptr from [0x0046D830]; it pushes a pointer to its local payload and a setup-derived EBP value. This is a positive control for direct host/provider dispatch, not slot +0x08."
+    },
+    "nearby_slot08_candidate_refuted": {
+      "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26343-26359",
+      "candidate_callsite": "0x004159F9",
+      "observed_receiver": "The vptr used by the +0x08 call is loaded from global [0x00454810] at 0x004159F0; ESI is pushed as the argument. Global [0x0046D830] is not loaded until 0x004159FC, after the call.",
+      "decision": "This nearby +0x08 call is a different host interface, not the Server provider slot +0x08 -> FUN_14035368."
+    },
+    "unresolved_target": {
+      "reused_products": [
+        "evidence/product-iteration-846.json",
+        "evidence/product-iteration-862.json",
+        "evidence/product-iteration-961.json"
+      ],
+      "established": "GetServerAPI publishes the provider object at host global 0x0046D830; its vtable 0x14092EA0 slot +0x08 contains FUN_14035368. WD_LoadArea stages entry-name bytes at Server+0x5F58, which FUN_14035368 reads. Existing bounded transition/finalizer analysis does not directly show this method call. Its first argument becomes a fresh-record selector within FUN_14035368's actor factory path.",
+      "not_established": "No actual supplying invocation/argument value, no upstream selector producer, and no static or native identity join to the naturally admitted packaged P382 Hero. No inference from CALLERS:none, pointer coincidence, or a generic Hero label."
+    }
+  },
+  "search_scope_and_control": {
+    "positive_control": "The exact known direct host call through [0x0046D830] at 0x00415F70 appears in the raw retained listing.",
+    "bounded_result": "A targeted cross-line query found no direct [0x0046D830]-load followed within eight listing instructions by call *0x08 in the searchable prefix of the retained 4.9 MB listing. The grep tool reports a 4 MB search limit; the tail and indirect/table-mediated paths were not excluded.",
+    "interpretation": "Only the nearby candidate is refuted. The host-supplying dispatch and P382 association remain unresolved; this is not a global no-caller or no-invocation result."
+  },
+  "port_decision": "No supported implementation subset. Keep strict packaged P382 intelligence rejection. Do not substitute the separate nonfresh selector -1, authored defaults, sampled native5, or captured state.",
+  "next_action": "Strategic review must choose a materially different bounded method or a playable-spine behavior; do not repeat the same prefix pattern search, vtable-owner discovery, provider transition tail, or selector xref census without a new concrete dispatch/source anchor.",
+  "verification": {
+    "method": "Reused exact retained disassembly ranges and prior C012 findings; host provider +0x64 path is the positive control, while 0x004159F9 receiver bytes distinguish the tempting +0x08 call. No native runtime or Ghidra headless invocation.",
+    "evidence_validator": "Passed `python tools/validate_evidence.py`: 1299 evidence files, 0 failures, 2026-10-16.",
+    "tests": "Not run; research-only static result.",
+    "analysis": "runs/iteration962-host-slot08-provenance/analysis.json"
+  },
+  "boundaries": {
+    "native_runtime_started": false,
+    "debugger_or_instrumentation_used": false,
+    "Ghidra_source_project_modified": false,
+    "port_code_changed": false,
+    "P382_intel_behavior_added": false,
+    "unrelated_tree_changes_touched": false
+  },
+  "usage_and_time": "Unavailable"
+}

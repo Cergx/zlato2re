@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C013",
+  "active_cycle": "RE-C014",
   "last_transition": {
-    "id": "RE-C012-to-RE-C013",
-    "receipt": "reviews/transitions/RE-C012.json"
+    "id": "RE-C013-to-RE-C014",
+    "receipt": "reviews/transitions/RE-C013.json"
   },
   "review": null,
   "reporting": null

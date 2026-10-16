@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C013",
+  "final_revision": 1,
+  "iteration_range": [
+    962,
+    962
+  ],
+  "started_iterations": [
+    962
+  ],
+  "iteration_outcomes": {
+    "962": "research-only"
+  },
+  "budget_N": 1,
+  "counted_iterations": 1,
+  "status": "partial",
+  "outcome": "Refuted one nearby different-receiver host +0x08 candidate; known Server-provider +0x64 dispatch supplies a positive control. Bounded searchable-prefix/proximity query did not establish supplying +0x08 invocation, selector origin/value or P382-Hero relevance. Strict intel rejection unchanged; no executable gameplay added.",
+  "acceptance_met": false,
+  "acceptance_assessment": {
+    "1": "unmet: no supplying invocation/argument or actual P382-Hero association; one candidate refuted only",
+    "2": "unmet and conditional: relevance/initialized selected-record and calculator inputs not established",
+    "3": "unmet and correctly withheld: no strict evaluator query, code or GUI behavior change",
+    "4": "met for honest partial closure: scoped blocker, positive direct-provider control and explicit search limits; research-only result recorded"
+  },
+  "new_executable_gameplay_behavior": false,
+  "production_code_changed": [],
+  "behavior_classification": "Bounded retained-static-disassembly cross-check; no new native observation or portable intelligence query",
+  "search_limit": "Reported 4-MB searchable prefix of retained 4.9-MB host listing, direct global load followed within eight listing instructions by +0x08 call; unsearched tail, alias/longer dataflow and indirect/table dispatch remain open. Not a global no-caller result.",
+  "remaining_limits": "Existing959 calculated/admitted Kotar and live owner view unchanged. Captured binding/comparison, PORT_ONLY bootstrap/admission/presentation, separate saved previews retained. Natural actor/visible-player identity, P382 query/equipment route, native selected-repeat parity, item actions, general travel and native save restoration remain unsupported.",
+  "next_cycle": "RE-C014",
+  "next_cycle_type": "bounded calculated-session checkpoint/continuation integration",
+  "next_cycle_N": 2,
+  "next_outcome_boundary": "Explicit PORT_ONLY port checkpoint of supported settled closed Kotar state, consumed by real fresh-process retained-repeat continuation; no native .sav or world-persistence claim.",
+  "review_path": "reviews/review-RE-C013.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C013/task-plan-r1.md",
+    "sha256": "898ca39d04a5443ecd775cec1c865c42db195760b3124f08f482f3c06e1fd57c"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C013/iteration-reports.md",
+    "sha256": "67654c1f9f7290144eed9702c80cf1fe78566810617b960969d378a099599706"
+  },
+  "canonical_iteration_body_sha256": {
+    "962": "25279e0857dc91d720a8eab2eab7bdd0572f148bf2baa1c473974d4df5e18187"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical_before_replacement": true,
+    "reports_byte_identical_before_reset": true,
+    "started_and_final_report_iterations": [
+      962
+    ],
+    "canonical_body_sha256_matches": true,
+    "canonical_body_normalization": "UTF-8 with CRLF normalized to LF and strip(), matching workflow finish"
+  },
+  "accounting_note": "Entire final active REPORTS preserved verbatim, including stale no-C013-iteration/activation preamble; exactly one962 start and research-only report. No failure or substantive work omitted/renamed.",
+  "evidence_paths": [
+    "evidence/product-iteration-962.json",
+    "runs/iteration962-host-slot08-provenance/analysis.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26343-26359,26783-26790",
+    "evidence/product-iteration-846.json",
+    "evidence/product-iteration-862.json",
+    "evidence/product-iteration-961.json"
+  ],
+  "next_subset_basis": [
+    "evidence/product-iteration-952.json",
+    "evidence/product-iteration-958.json",
+    "evidence/product-iteration-959.json",
+    "replay/input_play.py:1773-1818,1830-1905",
+    "replay/inventory.py",
+    "replay/quest_registration.py",
+    "replay/game_clock.py",
+    "replay/dialogue_delivery.py"
+  ],
+  "verification_limits": "Reviewer inspected retained evidence/source and verified workflow archives/files/hashes only; no RE/runtime/tests/build/evidence-validator execution.1299/0 is product962-reported. Optimization benefit unmeasured; actual routing is parent-verified, not inferred from reviewer label.",
+  "results_reporting": "Default verifies/activates C013 receipt, aligns factual STATE/NEXT with high-water962 unchanged and dispatches separate closed-C013 task-role reporter from immutable archive/review/closure. Reviewer does not activate, alter pending/ack status, STATE or RESULTS_RU."
+}
