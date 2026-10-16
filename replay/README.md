@@ -348,6 +348,24 @@ inventory, item names, slot placement, equipment, tooltips, or interaction.
 The corpus proof and GUI evidence are under
 `runs/iteration893-owner-item-template/`.
 
+Iteration 959 integrates the active calculated `ScriptPersonOwnerBinding` into
+that existing L1_3 inventory surface. The formerly blank inferred slot grid
+remains empty; its separate “ART SAMPLES - NOT PLAYER INVENTORY” strip is
+unchanged. A PORT_ONLY side panel refreshes from each current-owner record and
+shows raw kind/reference/amount with art only when that exact template
+reference safely resolves. Unsupported art keeps the row without substituted
+images. In the actual Tk run, the visible initial owner was currency reference
+812/1000 with no 1019; the calculated farewell changed the live view to the
+additional 1019/1 once, kept money and fill RNG unchanged, and close/reopen
+reproduced the same refreshed panel. An injected stale-render control displayed
+the pre-farewell panel while the model already had 1019/1; the observing gate
+detected it, then the original renderer was restored. The existing PORT_ONLY
+destination control invalidated the owner and disabled this view. This is a
+calculated-record presentation, not native slots/equipment or item action.
+The complete result and actual screenshots are under
+`runs/iteration959-calculated-owner-inventory/ui/`; native Game/DXWnd was not
+launched.
+
 
 Iteration 866 ties the installed currency technical-name table to the
 native provider: the 1,848 `sdb\\items\\tech_names.sdb` records use an

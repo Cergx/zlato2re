@@ -1,0 +1,101 @@
+{
+  "iteration": 959,
+  "cycle_id": "RE-C011",
+  "status": "CALCULATED_OWNER_ROWS_INTEGRATED_INTO_L1_3_INVENTORY_PORT_ONLY",
+  "intended_outcome": "Integrate the active calculated Hero-owner item rows and safe matching art into the actual L1_3 inventory viewer, retaining a separate saved-wallet view.",
+  "new_executable_gameplay_behavior": true,
+  "behavior_classification": "Calculated port presentation only. The owner and items are existing calculated port state; UI geometry remains PORT_ONLY. No native inventory or item-action behavior is claimed.",
+  "implementation": [
+    "replay/ui_panel.py:render_current_owner_records projects raw owner kind/reference/amount and exact-template-resolved art, leaving unsupported art explicit and raw rows visible.",
+    "replay/input_play.py refreshes the normal current-owner panel from the live ScriptPersonOwnerBinding on view rendering; the separate saved-wallet preview remains separate.",
+    "tests/test_ui_panel.py observes exact template art, empty initial state, unavailable owner invalidation, and unsupported-reference row behavior."
+  ],
+  "observed_port_result": {
+    "source": "Actual Tk application/viewer sequence using existing calculated initial/farewell/retained-repeat callbacks; screenshots captured from desktop via Pillow ImageGrab. No GoldenLand/DXWnd was launched.",
+    "initial_owner": {
+      "person": "Hero",
+      "items": [
+        {"kind": 18, "reference": 812, "amount": 1000}
+      ],
+      "reference_1019_count": 0,
+      "money": 1000,
+      "rng_state_after_fill": 3357800067,
+      "owner_panel_sha256": "a260f62f9d065b55be73f4ec6b2e3a8a41236cbe1393392fb444c378ac922139"
+    },
+    "after_calculated_farewell": {
+      "person": "Hero",
+      "items": [
+        {"kind": 18, "reference": 812, "amount": 1000},
+        {"kind": 25, "reference": 1019, "amount": 1}
+      ],
+      "reference_1019_count": 1,
+      "money": 1000,
+      "rng_state_after_fill": 3357800067,
+      "main_quest_flag": 1.0,
+      "get_weapon_flag": 0.0,
+      "kotar_repeat_flag": 1.0,
+      "owner_panel_sha256": "5e324434e424bff3af8ca7605df70fed5414aac488739d31fc32c32855ee66df"
+    },
+    "view_behavior": {
+      "inventory_opened_before_dialogue": true,
+      "already_open_panel_refreshed_after_farewell": true,
+      "close_reopen_panel_hash_matches_farewell": true,
+      "repeat_owner_binding_identity_stable": true,
+      "repeat_kept_reference_1019_count": 1,
+      "repeat_money": 1000,
+      "saved_wallet_loaded": false,
+      "saved_wallet_preview_control_disabled": true,
+      "scene_change_invalidated_current_owner": true,
+      "inventory_open_render_signature_unchanged": true
+    },
+    "negative_controls": [
+      "Injected stale pre-farewell panel while the live owner had reference1019 count1; gate detected different panel/model projection. Original rendering was restored and produced the expected farewell panel hash.",
+      "PORT_ONLY destination-scene control invalidated owner binding and disabled inventory rather than exposing prior-scene rows.",
+      "Unavailable reference test leaves a visible raw row and does not substitute a different item icon."
+    ],
+    "guard_checks": [
+      "stale current-owner render ablation: stale output detected; restored output changed",
+      "closed-initial prior-scene guard: unchanged",
+      "active repeat duplicate-open guard: unchanged",
+      "closed-repeat further-open guard: unchanged",
+      "PORT_ONLY destination owner invalidation: owner invalidated and inventory disabled"
+    ],
+    "evidence_paths": [
+      "runs/iteration959-calculated-owner-inventory/ui/smoke-result.json",
+      "runs/iteration959-calculated-owner-inventory/ui/calculated-initial-open.png",
+      "runs/iteration959-calculated-owner-inventory/ui/farewell-calculated-closed.png",
+      "runs/iteration959-calculated-owner-inventory/ui/inventory-after-farewell-reopen.png",
+      "runs/iteration959-calculated-owner-inventory/ui/inventory-stale-ablation.png",
+      "runs/iteration959-calculated-owner-inventory/ui/inventory-after-port-only-scene-owner-panel.png"
+    ],
+    "native_game_launched": false,
+    "clean_exit": true,
+    "event_count": 5,
+    "errors": []
+  },
+  "limitations": [
+    "This calculated presentation is not native inventory layout, slots, equipment, actor identity, or item use/drop/spending semantics.",
+    "Matching artwork is only an exact template/resource join; no item name or action semantics is inferred.",
+    "Saved-wallet preview is not production current-owner state.",
+    "No native P382 dialogue/equipment request, bow/arrows grant, equipment transfer, intelligence/XP/allocation/formula, notifications, or whole-world initialization is added or claimed."
+  ],
+  "verification": {
+    "gui_smoke": "python runs/iteration959-calculated-owner-inventory/ui_smoke.py: clean_exit=true, five observations, five guard checks, no errors",
+    "tests": {
+      "python tests/test_ui_panel.py": "15 passed",
+      "python tests/test_inventory.py": "12 passed",
+      "python tests/test_cscript_dialogue_subset.py": "19 passed"
+    },
+    "instrumentation": "none",
+    "owned_game_or_dxwnd_processes": []
+  },
+  "evidence_and_changes": [
+    "runs/iteration959-calculated-owner-inventory/iteration-report.md",
+    "runs/iteration959-calculated-owner-inventory/ui_smoke.py",
+    "replay/ui_panel.py",
+    "replay/input_play.py",
+    "tests/test_ui_panel.py",
+    "replay/README.md"
+  ],
+  "next_review_question": "The single C011 presentation integration target is met and N=1 is exhausted. Slow should review acceptance and unresolved unsupported boundaries, archive C011, and select the next bounded target."
+}

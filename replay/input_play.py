@@ -494,6 +494,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
+        'inventory_items_pak': None,
         'current_person_owner': current_person_owner,
         'script_state': {}, 'current_quests': current_quests,
         'current_diary': current_diary, 'game_clock': current_clock,
@@ -621,7 +622,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_status_label.pack_forget()
     inventory_notice = (
         'PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay '
-        'empty. Resource icons are samples, not owned item icons. Equipment, '
+        'empty. The adjacent rows are the calculated bound owner records; '
+        'icons appear only when their exact item reference resolves safely. '
+        'The separate ART SAMPLES strip is not owned inventory. Equipment, '
         'item names, selection, and native item-click semantics are UNKNOWN. '
         'V/button toggles this display; saved-wallet previews remain separate.')
 
@@ -669,9 +672,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
             scripts, _persons = _appearance_paks()
             items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+            state['inventory_items_pak'] = items
             state['inventory_panel'] = render_inventory_preview(
                 scripts, items, scale=2)
-        return state['inventory_panel']
+        from ui_panel import render_current_owner_records
+
+        return render_current_owner_records(
+            state['inventory_panel'], state['current_person_owner'],
+            state['inventory_items_pak'])
 
     def close_trade_preview():
         window = state['trade_window']

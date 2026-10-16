@@ -287,5 +287,57 @@ class TestUiPanel(unittest.TestCase):
                     and y < sample_box[3] and y + height > sample_box[1])
 
 
+    def test_current_owner_records_refresh_and_use_exact_template_art(self):
+        import io
+
+        from PIL import Image, ImageChops
+        from inventory import (CurrentInventory, CurrentItem,
+                               bind_fresh_hero_current_owner)
+        from item_catalog import resolve_item_icon
+        from ui_panel import render_current_owner_records
+
+        items = Pak(os.path.join(BASE, 'items.pak'))
+        base = Image.new('RGB', (80, 60), (3, 4, 5))
+        empty_inventory = CurrentInventory((), 0, 0x12345678)
+        empty_binding = bind_fresh_hero_current_owner(empty_inventory)
+        empty_view = render_current_owner_records(base, empty_binding, items)
+
+        granted_inventory = CurrentInventory((
+            CurrentItem(0x19, 1019, 1, 0x28, 1),
+        ), 0, 0x12345678)
+        granted_binding = bind_fresh_hero_current_owner(granted_inventory)
+        granted_view = render_current_owner_records(
+            base, granted_binding, items)
+
+        self.assertEqual(empty_binding.current_owner, empty_inventory)
+        self.assertEqual(granted_binding.current_owner, granted_inventory)
+        icon = resolve_item_icon(items, 1019)
+        expected = Image.open(io.BytesIO(icon.image_bytes)).convert('RGB')
+        expected.thumbnail((30, 30), Image.NEAREST)
+        self.assertIsNone(
+            ImageChops.difference(
+                granted_view.crop((90, 39, 120, 69)), expected).getbbox())
+        self.assertIsNotNone(
+            ImageChops.difference(empty_view, granted_view).getbbox())
+        invalidated_view = render_current_owner_records(base, None, items)
+        self.assertIsNotNone(
+            ImageChops.difference(granted_view, invalidated_view).getbbox())
+        self.assertNotEqual(
+            invalidated_view.crop((90, 39, 120, 69)), expected)
+
+        unsupported_inventory = CurrentInventory((
+            CurrentItem(0x19, 0xffffffff, 2, 0, 1),
+        ), 0, 0x12345678)
+        unsupported_view = render_current_owner_records(
+            base, bind_fresh_hero_current_owner(unsupported_inventory), items)
+        self.assertEqual(
+            unsupported_view.crop((90, 39, 120, 69)).getcolors(maxcolors=901),
+            [(900, (18, 18, 28))])
+        row_text = unsupported_view.crop((128, 37, 400, 74))
+        row_background = Image.new('RGB', row_text.size, (18, 18, 28))
+        self.assertIsNotNone(
+            ImageChops.difference(row_text, row_background).getbbox())
+
+
 if __name__ == '__main__':
     unittest.main()
