@@ -1,0 +1,47 @@
+{
+  "iteration": 965,
+  "cycle_id": "RE-C016",
+  "cycle_revision": 1,
+  "status": "RESEARCH_ONLY_PRECISE_BLOCKER",
+  "target": "One source-backed Ivlis dialogue path to the existing road quest/diary completion consumer; integrate only if the real entry, inputs and operations are supported.",
+  "method": "Exact current PAK resolver/read/CScript parse for only the authored Ivlis dialogue plus the established exact Kotar resolver control. Selectively reused product928 scene/owner/consumer evidence and product935 packaged initial declaration evidence. No native launch/input, broad scan, synthetic state execution or code edit.",
+  "new_static_facts": {
+    "resource": {
+      "key": "zlato_czen_1\\l2_2.p71_ivlis.d71.age",
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_2.p71_ivlis.d71.age.cs",
+      "resolution": "exact path",
+      "sha256": "d40db297ba4de8a1b8de4f49b95abd55ada83e8a4db88ef762d6044d1af82247",
+      "size_bytes": 25476,
+      "closed_tier_a": true,
+      "nodes": 1546,
+      "out_of_range_links": 0
+    },
+    "entry_shape": "Node0 tag49 continues to node1; node1 tag7 compares LastPhrase to numeric0, with true edge node1337 and false edge node4. This is static graph layout, not proof of native invocation or actual LastPhrase.",
+    "variable_refs": {
+      "LastPhrase": 47,
+      "LastAnswer": 46,
+      "L23_IvlisHome_HelpIvlis": 8,
+      "L23_Ivlis_povtor": 14
+    },
+    "state_writes": "The graph contains tag50 state-write records for L23_IvlisHome_HelpIvlis=1 (nodes1036,1098,1130) and L23_Ivlis_povtor=1/3/5 (nodes328,516,763,983,1008,1022,1254,1296,1330). These are static source records, not proof of branch feasibility or execution.",
+    "resolver_control": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs resolved by the existing exact-path resolver."
+  },
+  "reused_evidence": {
+    "product928": "Exact L23 SEF person/dialogue ownership and 132-byte initializer; initializer checks person existence and conditionally sets undead state but does not initialize the target dialogue vars. It does not prove live actor identity or current call state. Eight completion sites statically follow L21_1 access and road_5 enable. The existing quest/diary subset integrates command sequences, not a natural Ivlis interaction. See evidence/product-iteration-928.json.",
+    "product935": "Packaged scripts\\dialogs_special\\zlato_vars.scr declares int L23_IvlisHome_HelpIvlis 0 and the native loader applies the authored integer; the current initial-Kotar subset reads this declaration. It does not establish call-time value at L23 or the producer for L23_Ivlis_povtor. See evidence/product-iteration-935.json.",
+    "product929": "The prior diagnostic state reached node253's existing numeric location setter/readback for 0x07000008 and then failed at node267/0x04000005. Its LastPhrase/LastAnswer values remain ineligible as production state. See evidence/product-iteration-929.json."
+  },
+  "new_executable_behavior": "None. No implementation, test or native behavior changed. The existing evaluator requires finite LastPhrase/LastAnswer, but its admitted production page caller is Kotar-specific. The verified exact path has no source-backed native input handoff.",
+  "acceptance": "C016 acceptance not met. Exact resource layout, state write sites, one packaged initial declaration, scene initializer limit, and already-integrated downstream consumer are bounded; actual Ivlis entry/caller and call-time state are not source-backed.",
+  "earliest_blocker": "Bind ordinary L23 person admission to node0 and obtain native/source-backed LastPhrase, LastAnswer, L23_IvlisHome_HelpIvlis and L23_Ivlis_povtor values/owners at that entry. The exact scene initializer does not produce them, and the packaged HelpIvlis startup declaration is not proof of value at interaction time. Without this, no execution of a completion-bearing reply is eligible for the port.",
+  "remaining_secondary_limit": "Product929 implements the existing-finite-numeric-variable setter/readback subset for 0x07000008. Lifecycle/permission fidelity, map eligibility/travel, node267/0x04000005 and complete selected-path effects remain unsupported; keep these separate.",
+  "review_correction": "The initial Iteration965 evidence and report overstated 0x07000008 receiver support as wholly unsupported. Product929 already implements its existing numeric-variable setter/readback subset. This correction narrows the evidence statement while preserving the original report and archived cycle records.",
+  "verification": {
+    "resolver_control": "PASS: target and known Kotar key resolve through the existing exact-path resolver.",
+    "container_closure": "PASS: header size equals 25476 bytes and pass1 cursor ends at 25476; all 1546 nodes are parsed and no links are out of range.",
+    "existing_evidence_review": "PASS: products928/935/929 used selectively for scene initializer, exact startup declaration, source sequence and consumer limits.",
+    "runtime": "No native game/DXWnd launch, debugger, input, capture or instrumented process used."
+  },
+  "artifacts": ["runs/iteration965-ivlis-entry-contract/iteration-analysis.json"],
+  "next": "RE-C016 is closed partial after its planned single iteration. Default verified the C016 review transition; it must align STATE, activate, then dispatch one CLOSED-C016 task-role reporter. Do not rerun diagnostic13009/15196 or expand into broader world/characteristic subsystems."
+}

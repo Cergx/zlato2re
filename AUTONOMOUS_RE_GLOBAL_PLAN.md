@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port/research/review baseline: Iteration964. Latest strategic review: `reviews/review-RE-C015.md`.
+Port/research/review baseline: Iteration965. Latest strategic review: `reviews/review-RE-C016.md`.
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -179,14 +179,25 @@ or native observation was added. C014's partial accounting remains unchanged.
 Stop checkpoint acceptance expansion; RE-C016 tests readiness of one real
 packaged Ivlis completion path into the existing road quest/diary consumer.
 
+Iteration965 / RE-C016 closes partial at1/1, research-only. Exact Ivlis graph
+closure and startup HelpIvlis declaration were reconciled, but no eligible
+actor/script-to-open or call-time state handoff, completion-bearing execution or
+new gameplay exists. Most findings reconfirm928/935; another resource recount
+is not justified. Product929 already implements existing-numeric-variable
+location mutation/readback; actual lifecycle/permission, map eligibility/travel
+and diagnostic node267/0x04000005 remain open. Preserve the original965 report
+and correct this distinction factually through owners. RE-C017 changes method
+to the concrete selected-actor dialogue-reference/open association using retained
+actor-side and opener evidence; no natural-world subsystem is demanded first.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review964 / necessary dependency |
+| ID | Observable integrated outcome | Status at review965 / necessary dependency |
 | --- | --- | --- |
 | G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat/close in actual Tk. Native opening observed951/953; selected reply/effects remain unobserved. C007–C008 did not bind the actual consumer;956 repaired only an offline guard. Preserve this fidelity gap; no further observer-only cycle or unchanged native retry. |
-| G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; natural admission/visible player-world identity remain open. C010 achieved the smaller fresh script Hero/current-owner binding through actual admitted farewell effects and retained Tk repeat958. No native key, resolver eligibility or complete startup follows. |
+| G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement/native procedures exist; natural admission/player-world identity remain open. C010 achieved script Hero/current-owner binding958. C017 targets one actor-dialogue-reference to admitted-open contract using existing consumers, not full movement/world restoration; explicit supported PORT_ONLY admission remains permissible. |
 | G3 | Owned item actions, combat and loot/trade affect current actors and owners | Calculated bound-owner grants exist958; C011 completed live read-only rows/art959. Native slots/actions/characteristics/transfer remain open. C012/C013 did not establish supplying selector/P382 relevance or initialized query inputs. Pause this static route; do not substitute sampled5/templates or require all XP/equipment/world machinery. |
-| G4 | Travel and quest progression connect playable areas through to the ending | Dated registration/completion projections exist, but manual switches are not natural travel. C016 targets one Ivlis entry-to-road-completion contract using existing consumers; real entry/state handoff and required operations must first be supported, not diagnostic IDs/defaults. Complete world/travel machinery is not a prerequisite to every bounded admitted subset. |
+| G4 | Travel and quest progression connect playable areas through to the ending | Dated registration/completion and existing-numeric location effects exist; manual switches are not natural travel. C016 partial965: no eligible Ivlis entry/state/completion path. Pause full route integration at the actual actor/script/state frontier; diagnostic IDs/defaults and a whole-world prerequisite are both invalid substitutes. |
 | G5 | Save/load resumes integrated progression and repeat interactions | C014 integrated PORT_ONLY closed-Kotar checkpoint/fresh-process continuation963; C015 completed its matched semantic/visible-consumer/documentation acceptance964. Native save/world/actor restoration and complete G5 remain unsupported; checkpoint pause/admission policy is PORT_ONLY. No further checkpoint-polishing cycle is selected. |
 | G6 | Whole-game comparison and usable presentation close the final objective | Incomplete. Integrate rendering/input/UI/audio and compare real routes as they become playable; do not defer all integration to a final big bang. |
 
@@ -219,22 +230,26 @@ Do not renew adjacent-helper tracing, global prefix scans or ownership discovery
 Current characteristic/P382 query, natural admission and later equipment effects
 remain separate unsupported dependencies, not prerequisites to all port progress.
 
-RE-C016 (revision1, N=1, baseline/review baseline964) targets one packaged Ivlis
-road-completion path into the existing calculated quest/diary pipeline. Retained
-927–929 identifies content ownership and executable admitted-root completion/date
-and numeric-location effects, not actual entry/state handoff. Diagnostic IDs and
-supplied location state remain hypotheses; the recorded node267 operation remains
-unsupported. First determine the real selected path, entry and required producers
-with bounded resource/consumer inspection. If independently supported, integrate
-that path and actual journal completion while retaining calculated Kotar owner and
-quest state in the same milestone. Explicit admission is PORT_ONLY, not natural
-travel. If an indispensable dependency remains missing, stop partial at its exact
-frontier and request review; no brute-force IDs, manual completion, fabricated
-state, adjacent-helper campaign or whole-subsystem prerequisite. See the task
-plan's observable gates; readiness is not assumed by this strategic choice.
-The successor remains unactivated until default verifies/activates the C015
-receipt. Native launch/focus/repeat and characteristic-provider campaigns remain
-excluded; do not expand the accepted checkpoint profile.
+RE-C016 closes partial965 at1/1; its exact graph/declaration work did not bind
+the ordinary Ivlis invocation or eligible call-time world state. Retained933/934
+already supplies admitted reset and stream-first root contracts; these are not
+entirely unknown and must not be rediscovered. Product929 supports the numeric
+location setter/readback subset, not map/travel or missing-variable lifecycle.
+No new completion-bearing path or natural Ivlis gameplay was executed.
+
+RE-C017 (revision1, N=1, baseline/review baseline965, G2) targets the selected
+actor's declared dialogue-reference to admitted-open caller/target association.
+Change from graph parsing to the concrete actor/open caller source edge: reuse
+943's dedicated interaction boundary and931/933/934's opener/reset/root contracts,
+with established normal dialogue positive controls. Resolve only the necessary
+reference/identity/state ownership; if supported inputs enable an existing strict
+page/delivery consumer, integrate that bounded subset in the same milestone.
+Explicit resource-backed PORT_ONLY admission does not require full natural
+movement/world initialization, but cannot borrow Kotar state or invent Ivlis
+values. If the concrete edge/required inputs remain unbound, close partial there;
+no second renamed adjacent-helper cycle. No full completion route, global scan,
+brute-force IDs, generic VM, live-native fallback or renewed focus/characteristic/
+checkpoint campaign. Default alone verifies/activates the C016 receipt before RE.
 
 Earlier reference drift, broad-crop rejection, dropped result persistence and
 adapter KeyError were demonstrated setup friction. Reused settled observers
@@ -266,5 +281,8 @@ continuation;964 closes the matched state/visible-consumer acceptance proxy.
 The232.43s963 suite,233.16s earlier floor-failure run and27.126s964 four-process
 runner are verification costs for different work, not a comparable serializer
 baseline or speedup. Benefit remains unmeasured; no test-framework/caching cycle
-is justified. C016's proxy is source-backed producer-to-dialogue-to-journal
-progression or a precise missing readiness contract, not more checkpoint polish.
+is justified. C016 did not achieve its producer-to-dialogue-to-journal proxy;
+closure/control proved resource lookup, not admission. C017's proxy is the exact
+selected-actor reference/open association discriminated at an existing bounded
+consumer, or a concrete refuted/missing source edge. More graph counts or isolated
+opener dumps do not close it. Performance benefit remains unmeasured.

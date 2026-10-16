@@ -1,137 +1,131 @@
-<!-- re-plan {"cycle_id":"RE-C016","revision":1,"status":"active","activation_status":"draft_pending_default_activation","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C015.json","type":"quest-progression entry-contract investigation with conditional integration","global_milestone":"G4","baseline_iteration":964,"review_baseline":964,"N":1,"latest_review":"reviews/review-RE-C015.md"} -->
+<!-- re-plan {"cycle_id":"RE-C017","revision":1,"status":"active","activation_status":"activated","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C016.json","type":"actor-script admission handoff investigation with conditional integration","global_milestone":"G2","baseline_iteration":965,"review_baseline":965,"N":1,"latest_review":"reviews/review-RE-C016.md"} -->
 
-# RE-C016 — Establish one real Ivlis road-completion consumer path
+# RE-C017 — Bind one declared actor dialogue to admitted open
 
 ## Outcome, accounting and activation
 
-Revision1; baseline/review baseline964; **N=1** maximum unique started substantive
-iteration, including failed, research-only and interrupted work. Close on achieved
-outcome or a concrete missing prerequisite; N is not a quota.
+Revision1; baseline/review baseline965; **N=1** maximum unique started substantive
+iteration, including failed, research-only and interrupted work. Review on outcome
+or a decisive missing source edge; N is not a quota.
 
-**UNACTIVATED DRAFT.** Schema-required `status=active` describes a complete eligible
-plan, not execution authority. The immutable activation marker records its drafting
-state. Default alone verifies and activates `reviews/transitions/RE-C015.json`;
-`reviews/workflow-status.json` is activation authority. Until then C015's pending
-review blocks RE. No further iteration is authorized in the review invocation.
+**ACTIVE — verified and activated by default.** `reviews/workflow-status.json`
+records active cycle `RE-C017` and transition `RE-C016-to-RE-C017`, with receipt
+`reviews/transitions/RE-C016.json`; workflow status is activation authority.
+C016 closed partial at965 (1/1), no gameplay; its result is acknowledged.
+No Iteration966 has begun; C017 has counted0/1 and awaits the next permitted external invocation.
 
-C015 revision1 closes **completed at964, 1/1**: matched calculated checkpoint
-continuity and real restored inventory/journal acceptance, not new gameplay.
-C014 remains partial at963, 1/2. Preserve both immutable archives and results.
+C016 revision1 closes **partial at965, 1/1**, canonical outcome research-only:
+no gameplay, no executed Ivlis completion-bearing path, no new native observation.
+C015 remains completed at964 and C014 partial at963; immutable accounting remains.
 
-One target: determine and, only when independently supported, integrate the
-source-backed entry-to-command contract for **one packaged Ivlis dialogue path
-that completes the already registered road quest**. Its immediate consumer is the
-existing calculated quest/diary pipeline, not a new quest simulator. The aim is
-resource-calculated progression with visible dated journal completion; production
-readiness is not assumed. Do not add another checkpoint feature or isolated
-opcode model without proving its relevance to this path.
+One target: close the **selected actor's declared dialogue-reference → admitted
+open request** contract, including caller/target identity and script-state ownership.
+The immediate consumer is the existing strict calculated dialogue entry/delivery,
+not another standalone registry, loader or completion-command model. This is a
+method change from C016's resource reparse: start at the concrete open caller and
+trace its selected reference/source arguments. The retained Ivlis resource remains
+the motivating unsupported consumer, not an asserted naturally reachable route.
 
-## Independent basis and necessary dependencies
+## Evidence basis and necessary reuse
 
-`reviews/review-RE-C015.md` is the latest review; `AUTONOMOUS_RE_STATE.md` remains
-factual authority and owns the sole Current NEXT. `replay/README.md` sections
-“Admitted-root completion projection” and “Existing numeric location-state effect”
-describe the retained927–929 basis and its explicit limits. Read selected
-`evidence/product-iteration-927.json`, `product-iteration-928.json` and
-`product-iteration-929.json` as needed, not the historical corpus.
+`reviews/review-RE-C016.md` is latest review. STATE remains factual authority and
+owns the sole Current NEXT. Read selected retained evidence and exact artifacts:
 
-The retained resource join identifies `levels\single\l23\l23.sef` person
-`L2_2.P71_Ivlis`, name Бессмертный Ивлис, and
-`scripts\dialogs\zlato_czen_1\l2_2.p71_ivlis.d71.age.cs`.
-Eight recorded completion sites follow road_5 enable and L21_1 access mutation.
-This establishes content ownership, **not** natural actor admission, visible
-geometry or executable entry. Diagnostic13009/15196 plus supplied numeric location
-state previously passed node253 and stopped at node267's unsupported0x04000005.
-Those inputs remain hypotheses; neither that diagnostic path nor any other path
-is authorized as a production state seed.
+- Products931/933/934: opener/lifecycle, admitted zero/zero reset and stream-first
+  graph-root binding are already recovered bounded contracts. Reuse them; do not
+  rediscover generation, node0, binary loader or reset as the claimed milestone.
+- Product943's dedicated queued-interaction path identifies the actor-script/open
+  boundary, including the recorded `target+0x2680` script reference and action18
+  candidate calls. Its `0x1404410C` boundary and931's retained `0x140441D8` output
+  are investigation anchors, not an assertion that their full connection is proven.
+  Use retained941/942/945 only for selected-source/target and ordinary positive
+  controls when necessary. Do not re-investigate P618's closed terrain route944.
+- Products928/965: exact L23 SEF person `L2_2.P71_Ivlis` and exact
+  `scripts\dialogs\zlato_czen_1\l2_2.p71_ivlis.d71.age.cs`; graph closure is
+  already established. The exact initializer does not supply call-time dialogue
+  state. Startup HelpIvlis=0 from935 is not a later interaction-state guarantee.
+- Product929 already supports the existing-numeric-variable location setter and
+  readback subset. Actual lifecycle/permission, map/travel and diagnostic
+  node267/0x04000005 remain open. Do not describe the entire handler as missing.
 
-Reuse the existing strict CScript evaluator/resource resolvers, calculated script
-mapping, current owner, `QuestRegistrations`, `DiaryRegistrations`, `GameClock`,
-`DialogueDelivery`/presentation and normal journal consumer. Actual calculated
-Kotar farewell supplies registered road root482/child483; do not inject a
-completed quest, diagnostic state or captured journal output. Existing admitted-root
-completion/date projection and numeric-location setter are reusable contracts,
-not proof that the full dialogue is executable.
-
-Required dependency is the selected path's actual entry/caller state and every
-producer/operation it consumes. Recover only that bounded subset. Whole travel,
-L23 actor simulation, all characteristics, equipment and unrestricted VM are
-neither assumed available nor compulsory prerequisites.
+Reuse existing resource resolvers, strict evaluator, calculated entry/delivery/
+presentation and current script/owner/quest state. Recover **only** the required
+caller/reference ownership edge and inputs actually consumed by one selected entry.
+Natural movement, full actor/world initialization, all L23 variables, unrestricted
+VM, equipment, characteristics, travel and native saves are not prerequisites to
+every explicitly admitted bounded subset.
 
 ## Observable acceptance and truthful disposition
 
-1. **One real path and source-backed inputs.** Identify the declared entry and a
-   completion-bearing reply path in the full original graph. Record exact resource
-   identity and relevant nodes/branches. For each required initial numeric value,
-   reference, actor association or command, name its actual producer and current
-   consumer support. Separate packaged declarations and retained calculated state
-   from diagnostic hypotheses. A bag of extracted completion call arguments is
-   not graph execution. Do not enumerate unrelated content.
-2. **Execute the bounded contract when ready.** Feed source-backed entry/input state
-   into the existing strict evaluator; preserve rejected unsupported paths. If a
-   missing operation can be recovered and implemented with the available bounded
-   evidence, carry it through this real path in the same milestone. No hardcoded
-   success IDs, no invented location defaults, no manually completed quest or
-   synthetic callback substituted for a dialogue transition.
-3. **Actual integrated progression.** If criteria1–2 establish readiness, consume
-   the path through the existing calculated presentation/quest pipeline, retaining
-   the real Kotar owner and registered road state. Any explicit scene/dialogue
-   admission must be labelled PORT_ONLY, resource-backed and distinct from natural
-   travel. Do not weaken current scene-invalidation guards as a substitute for an
-   explicit supported state handoff. Observe normal journal text/root/stage/date
-   after the real calculated command drain, with appropriate completion partition,
-   retained start date and calculated end date; inventory must not acquire duplicate
-   1019 or lose812/1000. Show an actual consumer, not a new “complete quest” button.
-4. **Discrimination and bounded regression.** For landed behavior, suppress one
-   necessary input/effect or delivery edge in a test-only control and demonstrate
-   an observing failure/rejection, restore and demonstrate acceptance. Cover only
-   affected evaluator/quest/diary/clock/presentation consumers plus existing Kotar
-   farewell/repeat/checkpoint invariants. Preserve unrelated/native boundaries.
-5. **Honest close.** Record actual executable change or none, path/producer evidence,
-   checks exercised and remaining missing contract in evidence, factual STATE and
-   a canonical report through their owners. Full integration criteria unmet means
-   **partial/blocked cycle**, never completed gameplay or a false readiness claim.
-   If readiness fails, the required investigation deliverable is the precise
-   earliest producer/operation frontier, its evidence and a discriminating bounded
-   rejection—not another adjacent-helper campaign. Request review immediately;
-   do not spend another renamed cycle repeating the same approach.
+1. **Concrete source-to-open association.** Show from retained/native source how
+   the selected actor's declared reference becomes the opener's script argument,
+   and how actual caller/target are associated. Record the exact supplying edge
+   and eligibility/state ownership, not only proximity, a string match, a filename
+   join or the already known loader/root. Use an independently established normal
+   dialogue case as a positive control, keeping its state distinct from Ivlis.
+2. **Discriminating bounded contract.** Where static source closes the edge,
+   exercise its actual bounded contract through existing project conventions
+   (offline real-byte fixture only if needed), declaring controlled boundaries.
+   Suppress/change the necessary reference or caller association and observe
+   rejection/different consumed output; restore and observe acceptance. Do not
+   stub the selected edge into existence or claim a live/native interaction.
+3. **Use the consumer when ready.** If the association and required entry values
+   are independently supported, carry them into the existing strict calculated
+   page/delivery consumer in the same milestone, with an observing regression and
+   actual affected port surface check. Any manual scene/admission boundary remains
+   explicitly resource-backed PORT_ONLY, not natural player interaction. Native
+   ordinary admission need not be fully simulated first. No borrowed Kotar world
+   values, blanket zero defaults, seeded diagnostic replies or captured output.
+4. **State and integration safety.** Only inputs consumed by the chosen bounded
+   entry require producers. Distinguish new admitted reset from retained world
+   state; keep existing owner, road registration/diary/date and pending delivery
+   unchanged unless the real supported path calculates a change. Reject unsupported
+   graph operations before committing partial state. Do not weaken scene guards,
+   checkpoint profile or repeat limits. Full road completion is not C017 acceptance.
+5. **Honest disposition.** Completed means the source-to-open contract is
+   discriminated and its available bounded consumer is exercised; any conditional
+   gameplay integration not enabled must be explicitly marked unavailable. If the
+   named supplying edge or indispensable state remains unresolved, close **partial**
+   at that exact frontier with source/control evidence, no renamed second helper
+   cycle. Merely reading/recounting resources or producing another opener dump
+   without the association/control is not completed acceptance.
 
-## Ordered work and early review
+## Short ordered work, checkpoints and stops
 
-- On the next permitted external invocation, default performs workflow preflight
-  and durable begin. Reuse the selected927–929 outputs and inspect the original
-  path/entry together with actual current consumers first.
-- Before extending VM support or UI, determine whether a source-backed path and
-  input handoff exist. Pick one path only. Stop at an indispensable missing
-  producer/actor/world input; do not brute-force dialogue IDs, broaden a global
-  static scan or seed state to get past the gate.
-- If the dependency closes, integrate and observe the complete bounded path in
-  that same milestone, including real journal and invariant/ablation checks.
-  Normal launch documentation is updated only for actually delivered behavior.
-- Review on success, N exhaustion, decisive blocker, contradiction, material
-  departure, protected-file need or two equivalent failures. There is no automatic
-  second research step, native fallback or new subsystem campaign.
+- Default performs workflow preflight and durable begin on the next permitted
+  external invocation. Reconcile existing931/933/934 opener inputs with943's
+  recorded actor-side source before requesting new targeted static output.
+- Inspect only the concrete caller/reference handoff and its required supplying
+  field/resource producer. Prefer retained complete artifacts; if insufficient,
+  one bounded static contract investigation may follow actual calls/dataflow.
+  No broad PE/string/prologue census or adjacent-function chain by proximity.
+- At the first missing indispensable edge, either close it with the scoped method
+  and carry through the existing consumer, or preserve the exact positive control/
+  failed hypothesis and stop partial. Do not turn this into all action/pathfinding
+  recovery, all numeric variable initialization or a new framework.
+- Review on achieved outcome, N exhaustion, decisive blocker, contradiction,
+  material departure, protected-file need or two equivalent failures. Another
+  resource parse or unchanged diagnostic is not a new method.
 
-## Scope, optimization and recommendations
+## Boundaries, optimization and recommendations
 
-No GoldenLand/DXWnd, native launch/input/focus/capture, debugger/probe, renewed
-P382/characteristic provider search or native retained-reply harness campaign.
-Use current STATE desktop mode for actual port UI; background-safe path analysis
-can proceed independently. No new user authorization/launch chore is assumed.
-No actor/whole-world/native save restore, natural travel, invented movement,
-completion shortcut, generic VM framework, extra repeat count or checkpoint-format
-expansion. Current supported checkpoint profile remains unchanged.
+No GoldenLand/DXWnd launch, native input/focus/capture, live debugger/probe or
+repeat-reply harness. No renewed P382 intelligence/provider/XP search, checkpoint
+polish, manual quest completion or world-map simulation. Targeted offline static
+inspection/declared native-byte contract work is allowed to default under this
+plan; existing host/disposable-source integrity conventions still apply. Actual
+port UI follows current STATE desktop mode; do not steal an active user's desktop.
 
-Performance benefit is **unmeasured**.964's27.126s four-process verification and
-963's232.43s suite are different workloads, not a speedup. No optimization cycle,
-caching, new framework, telemetry or broad repeated suite is justified. The useful
-proxy is one source-backed producer-to-dialogue-to-journal path, or a precise
-readiness blocker that prevents fake integration.
+Performance benefit is **unmeasured**. No comparable baseline justifies caching,
+telemetry, infrastructure or broad repeated suites. The useful proxy is the exact
+actor-reference-to-open association discriminated at its existing consumer, or a
+concrete refuted/missing source edge, not a smaller runtime claim inferred from
+different verification workloads.
 
-Recommendations: `AUTONOMOUS_RE_USER_ACTIONS.md` remains
-“Сейчас помощь пользователя не требуется.” No unresolved useful action IDs.
-Optional user assistance cannot block independent work. Default verifies/activates
-the C015 receipt, aligns STATE/NEXT while retaining high-water964, then dispatches
-the separate task-role CLOSED-C015 reporter from `reviews/archive/RE-C015/`
-and `reviews/review-RE-C015.md`. Reporting failure stays durably pending; this
-plan neither activates itself nor edits STATE/RESULTS_RU.
+`AUTONOMOUS_RE_USER_ACTIONS.md`: “Сейчас помощь пользователя не требуется.”
+No useful unresolved action IDs; optional help cannot block independent work.
+Default verifies/activates C016 receipt, aligns STATE/NEXT preserving high-water965
+and dispatches one fresh CLOSED-C016 task-role reporter from the immutable archive
+and review. Report partial/no gameplay/optimization unmeasured; keep editorial
+failure pending. Parent verifies actual OMP routing metadata, never role labels or
+changed mappings. This plan neither activates itself nor edits STATE/RESULTS_RU.
