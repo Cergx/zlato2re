@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port baseline: Iteration952. Latest strategic review: `reviews/review-RE-C004.md` (review baseline952).
+Port baseline: Iteration952; review baseline953. Latest strategic review: `reviews/review-RE-C005.md`.
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -73,11 +73,21 @@ further repeats remain disabled. This is resource-calculated PORT_ONLY admission
 not captured output injection, natural port actor interaction or native reply
 parity. RE-C004 closes completed at one of five iterations, not whole G1 fidelity.
 
+Iteration953 / RE-C005 closes partial at one of two iterations. The ordinary
+settled route again reached the sole visible retained reply, but exact full-frame
+preinput equality stopped BEFORE any reply input; the target row was exact-equal
+and fresh identity/state/owner brackets stable. No native reply result or new port
+behavior. RE-C006 materially replaces that barrier with exact row pixels plus all
+fresh same-session state/identity/foreground/geometry/owner gates; full screenshot
+approval/provenance remains, not whole-frame equality. No differing-pixel cause
+or native rejection is established. C005 accounting remains archived, not reset
+under the old cycle ID.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review952 / necessary dependency |
+| ID | Observable integrated outcome | Status at review953 / necessary dependency |
 | --- | --- | --- |
-| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat and calculated return in the actual Tk session. Native opening independently observed951; selected repeat reply/effects remain unobserved. RE-C005 compares that exact implemented reply, with bounded correction only if required. Further repeat counts and persistence are not covered. |
+| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat and calculated return in actual Tk. Native opening independently observed951/953; selected repeat reply/effects remain unobserved. C005 closes partial on an overbroad preinput gate; C006 compares that exact implemented reply with a bounded exact-row/state gate correction. Further repeat counts and persistence are not covered. |
 | G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; port natural admission/player-world identity remain open. C003 decisively reached ordinary Kotar admission, not dynamic source or full route recovery. Those larger gaps do not block explicitly admitted G1 integration. |
 | G3 | Owned item actions, combat and loot/trade affect current actors and owners | Grants exist; action/characteristic/transfer integration gaps remain. P382 needs a portable current-actor characteristic producer, not captured intel5; it is not a prerequisite for G1. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
@@ -96,10 +106,11 @@ attempt as a standalone milestone, Type12 fabrication, fresh state reseeding or
 further repeat-count expansion.952 completed the full entry/reply contract and
 deliberately reused the existing receiver/cache and owner/quest/date models.
 G1's remaining immediate fidelity gap is the native selected0x321A reply and close.
-RE-C005 (N=2) uses951's successful settled identity-gated procedure to compare
-that one boundary to952's calculated result, correcting only evidenced mismatch.
-Unavailable native queue/date coverage stays unknown; unchanged sampled items
-are not universal effect-absence proof.
+RE-C006 (N=2, baseline953) reuses951/953's successful settled admission and bounded
+observers, replacing only the demonstrated overbroad full-frame barrier with
+exact target-row approval plus fresh native/safety gates. It compares that one
+boundary to952, correcting only evidenced mismatch. Unsupported native queue/date
+coverage stays unknown; unchanged sampled items are not universal effect absence.
 
 This bounded comparison completes a native/port contract for an immediate existing
 consumer, not a new disconnected dialogue chain. Then prefer a new playable-spine
@@ -111,8 +122,10 @@ Do not retry terrain-disconnected P618 or stopped cursor-only Kotar gestures.
 
 Earlier reference drift, broad-crop rejection, dropped result persistence and
 adapter KeyError were demonstrated setup friction. Reused settled observers
-resolved951 admission;952 integrated without another native run. No C004 failed
-substantive attempt is recorded. Preserve that reuse, not a generic harness rebuild.
-The11.85s Tk smoke is an observation-cost datum; earlier198–210s native whole-run
-proxies perform different work. Total costs and comparable optimization baseline
-are unavailable. No speedup or separate optimization cycle is justified.
+resolved951 admission;952 integrated without another native run.953 added two
+distinct adapter errors before the whole-frame gate stop: use the successful
+assembled route rather than another generic harness/transform rewrite. Full-frame
+equality rejected an exact-equal visible row; exact cause of other changes is
+unknown. The264.90s953 whole-run proxy and11.85s952 Tk smoke measure different
+work, not speedup. Total attempt costs/comparable baseline remain unavailable;
+no separate optimization cycle is justified.

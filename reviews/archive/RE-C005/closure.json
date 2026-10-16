@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C005",
+  "final_revision": 1,
+  "iteration_range": [953, 953],
+  "started_iterations": [953],
+  "iteration_outcomes": {"953": "partial"},
+  "budget_N": 2,
+  "counted_iterations": 1,
+  "status": "partial",
+  "outcome": "Ordinary settled Kotar admission reused successfully after two distinct adapter errors. The sole repeat reply was visible and fresh identity/named/context/module/owner-item brackets were stable, but exact full-frame equality stopped before reply input despite an exact-equal target row. No native reply result, post-reply comparison or new executable port behavior. Method-blocked partial outcome; successor materially replaces this gate without erasing Iteration953 accounting.",
+  "acceptance_met": false,
+  "acceptance_assessment": {"1": "partial: page reached; reply and close unobserved", "2": "preinput brackets only; no reply delta", "3": "resource calculation retained; native comparison unmet", "4": "no parity promotion or evidence-backed correction possible", "5": "native cleanup recorded; no changed port behavior"},
+  "new_executable_gameplay_behavior": false,
+  "route_blocker": "Immediate preinput requires exact full-frame pixels and matching full PNG hash, although the approved visible reply row remains exact; differing pixels/cause outside the row are not fully established.",
+  "next_cycle": "RE-C006",
+  "review_path": "reviews/review-RE-C005.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C005/task-plan-r1.md",
+    "sha256": "edb5722985f940794cffbd7c1ec8e9e13021b431e289d90f3c6bdc94c01821f3"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C005/iteration-reports.md",
+    "sha256": "a56a8d9908aac3c4c65463b7001bec914f413f11a6d321230788240ed8ec0809"
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-953.json",
+    "runs/iteration953-kotar-selected-reply/attempt-1/item-observation.json",
+    "runs/iteration953-kotar-selected-reply/attempt-2/item-observation.json",
+    "runs/iteration953-kotar-selected-reply/attempt-3/item-observation.json",
+    "runs/iteration953-kotar-selected-reply/attempt-3/reply-ready.json",
+    "runs/iteration953-kotar-selected-reply/attempt-3/reply-approval.json",
+    "runs/iteration953-kotar-selected-reply/attempt-3/reply-ready.png",
+    "runs/iteration953-kotar-selected-reply/attempt-3/reply-pre-input.png",
+    "runs/iteration953-kotar-selected-reply/attempt-3/execution-manifest.json",
+    "runs/20261016T113409.734067Z-input-a7275f8e/manifest.json",
+    "evidence/product-iteration-952.json"
+  ],
+  "interpretation_limits": "No native reply input, rejection, effects or native reply parity. Queue/date semantics unavailable; no reward or effect-absence inference. Port unchanged from952 calculated/admitted PORT_ONLY scope. Recorded264.90s is a whole-run proxy, not comparable optimization gain. Product953 runner hash/invocation disagree with preserved root runner/manifest; review identifies precise correction for evidence owner without rewriting raw artifacts.",
+  "results_reporting": "Not performed by strategist; default activates transition then dispatches separate task-role reporter for this closed cycle."
+}

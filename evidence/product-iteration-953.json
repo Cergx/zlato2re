@@ -1,0 +1,118 @@
+{
+  "iteration": 953,
+  "cycle_id": "RE-C005",
+  "classification": "NATIVE_REPEAT_REPLY_GATE_STOPPED_NO_REPLY_INPUT",
+  "target_outcome": "Reuse the settled native Kotar repeat admission route, select its sole authored reply once, and compare sampled state/owner effects with the calculated Iteration952 boundary.",
+  "result": {
+    "native_reply_selected": false,
+    "reply_input_count": 0,
+    "reason": "The final pre-input gate required the entire captured frame to be pixel-identical to the screenshot-bound approval. All read-only identity, named/context, module, visibility, and item-owner checks passed, but 4,665 pixels differed. The target reply-row crop itself was byte-identical (0/8,050 differing pixels), so the exact whole-frame predicate stopped before any reply input.",
+    "native_reply_effects": "UNOBSERVED; no post-reply state, item, quest, queue, or date claim is made."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED_BEFORE_TARGET_STAGE",
+      "error": "UnboundLocalError: local variable time referenced before assignment",
+      "artifacts": [
+        "runs/iteration953-kotar-selected-reply/attempt-1/item-observation.json",
+        "runs/iteration953-kotar-selected-reply/attempt-1/execution-manifest.json",
+        "runs/iteration953-kotar-selected-reply/attempt-1/harness-stdout.log"
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED_BEFORE_REPLY_STAGE",
+      "error": "NameError: settled_extra is not defined",
+      "artifacts": [
+        "runs/iteration953-kotar-selected-reply/attempt-2/item-observation.json",
+        "runs/iteration953-kotar-selected-reply/attempt-2/execution-manifest.json",
+        "runs/iteration953-kotar-selected-reply/attempt-2/harness-stdout.log"
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "REPLY_STAGE_READY_THEN_STOPPED_FRESH_PRE_INPUT_GATE",
+      "invocation": "python runs/iteration953-kotar-selected-reply/run_selected_reply_attempt3.py",
+      "runner_sha256": "6510a4a81586c86c344a35e7b3868599a0eb79f5cb1d51fbe95316acff31a480",
+      "reply_ready_sha256": "fa500156bce36a0ed88eddebd026889cd983a61c6e1813d55135ec62625c48ab",
+      "reply_pre_input_sha256": "c4923384fccae41e3714958969700921d52f45fc887d286768ceb43e538d2d59",
+      "item_observation_sha256": "eaa7dd102a91150d6e528bb3e48aa3b949449ac98e11940f9b48de4cefce4814",
+      "execution_manifest_sha256": "70a7189f0be36462b422c01ce1c605ca81757afda9b15f1d208b3479614a602a",
+      "execution_manifest_caveat": "This preserved nested manifest inherits stale descriptive metadata from an earlier observer (attempt=1, prior farewell/re-entry purpose, PREPARED_BEFORE_LAUNCH and prior stdout/stderr path). The actual outer_process.argv and observer_script path identify this attempt3 runner; its manifest-recorded source hash is verified above. Do not treat inherited purpose/status/output labels as attempt3 execution facts.",
+      "artifacts": [
+        "runs/iteration953-kotar-selected-reply/attempt-3/item-observation.json",
+        "runs/iteration953-kotar-selected-reply/attempt-3/execution-manifest.json",
+        "runs/iteration953-kotar-selected-reply/attempt-3/harness-stdout.log",
+        "runs/iteration953-kotar-selected-reply/attempt-3/reply-ready.json",
+        "runs/iteration953-kotar-selected-reply/attempt-3/reply-ready.png",
+        "runs/iteration953-kotar-selected-reply/attempt-3/reply-pre-input.png",
+        "runs/iteration953-kotar-selected-reply/attempt-3/reply-approval.json"
+      ]
+    }
+  ],
+  "native_ready_observation": {
+    "screen": "The screenshot visibly shows 'Верховный Жрец Котар: Не задерживайся здесь.' and the sole reply '1. Да, учитель...'; target client point [284,553] was visually verified inside that row.",
+    "screen_sha256": "fa500156bce36a0ed88eddebd026889cd983a61c6e1813d55135ec62625c48ab",
+    "same_sample_identity": "Unique Client ID2 / Server type-2 key2 join; names and raw positions match; same actor as the earlier hover gate. Screenshot review was bound to the visible reply.",
+    "named": {
+      "Kotar_povtor": 1.0,
+      "L1_Svetlograd_s1_MainQuest": 1.0,
+      "L1_Svetlograd_n1_GetWeapon": 0.0,
+      "LastPhrase": 0.0,
+      "LastAnswer": 0.0
+    },
+    "dialogue_context": {"generation": 1, "active": 1, "caller": 22},
+    "hero_owner_observation": {
+      "equipment_owner_key37": {"status": "resolved", "items": []},
+      "current_owner_key39": {
+        "status": "resolved",
+        "sampled_items": [
+          {"owner_slot": 0, "registry_index": 68, "kind": 18, "reference": 812, "amount_signed": 1000, "record_sha256": "fd8562262b08e4ab77bcfc78e2d5287044f093407eae94fbb969ef05598271be"},
+          {"owner_slot": 1, "registry_index": 69, "kind": 25, "reference": 1019, "amount_signed": 1, "record_sha256": "b5190594f03f8cc7cbfef0f83f353c19a884a127671f87d2633fc01594dc22d6"}
+        ]
+      }
+    },
+    "immediate_pre_input": {
+      "visible_dialogue": true,
+      "same_native_identity_and_named_context": true,
+      "same_owner_and_item_records": true,
+      "module_identity_stable": true,
+      "same_pixels_as_approved_screenshot": false,
+      "input_sent": false
+    }
+  },
+  "visual_gate_diagnostic": {
+    "method": "PIL pixel difference of the two actual 1024x768 screenshots; matching coordinate boxes, no registration or search-space asymmetry",
+    "whole_frame": {"unequal_pixels": 4665, "total_pixels": 786432, "fraction": 0.005932, "mean_abs_channel": 0.221127},
+    "dialogue_panel_xyxy_190_500_830_730": {"unequal_pixels": 184, "total_pixels": 147200, "fraction": 0.00125, "mean_abs_channel": 0.016268},
+    "reply_row_xyxy_220_535_450_570": {"unequal_pixels": 0, "total_pixels": 8050, "fraction": 0.0, "mean_abs_channel": 0.0},
+    "world_scene_xyxy_0_0_1024_500": {"unequal_pixels": 2295, "total_pixels": 512000, "fraction": 0.004482, "mean_abs_channel": 0.085182},
+    "bottom_hud_xyxy_0_700_1024_768": {"unequal_pixels": 866, "total_pixels": 69632, "fraction": 0.012437, "mean_abs_channel": 0.255266},
+    "interpretation": "The full-frame equality predicate rejected a visibly unchanged and pixel-exact reply row. Cause of other frame differences is not established; no claim that animation specifically caused them. This supports review of the gate, not a native rejection or reply effect."
+  },
+  "port_and_native_scope": {
+    "new_executable_port_behavior": "NONE. Iteration953 did not modify the port or select the native reply.",
+    "native_observation": "The established ordinary farewell/re-entry procedure reached the same visible retained-repeat page; this is setup/reuse, not new reply semantics.",
+    "resource_calculation_reference": "evidence/product-iteration-952.json; the calculated sole-reply result remains Kotar_povtor=2 and close, with no item/quest/deferred-command effects in that bounded calculation.",
+    "calculated_vs_native": "No native comparison of the reply result occurred. Calculated input/effects remain distinct from native observation.",
+    "queue_and_date": "Raw actor queue words only; no semantic quest/date reader. No queue/date absence is asserted.",
+    "equipment_route": "No bow/arrows or complete equipment-route result is established."
+  },
+  "verification_and_cleanup": {
+    "dry_run": "python runs/iteration953-kotar-selected-reply/run_selected_reply_attempt3.py --validate-only passed after the method change; this was syntax/anchor verification, not gameplay behavior.",
+    "native_run": "The bounded 15-step input harness completed with status COMPLETED and error=null; the observer correctly stopped before the reply input.",
+    "runtime_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false, "work_root": "runtime/disposable/work"},
+    "owned_processes_after_reset": [],
+    "instrumentation": "None installed or used; ReadProcessMemory only.",
+    "measured_wall_time_seconds": 264.90,
+    "usage_tokens": "unavailable"
+  },
+  "remaining_blocker_and_next_action": "The active exact-whole-frame pre-input check is stricter than needed for a static reply row. Slow review must decide whether to revise the route to bind approval to the actual visible row/crop plus the existing fresh same-session identity, named/context, module, item-owner and foreground gates, while retaining one-use screenshot approval and immediate pre-input recapture. Do not approve another input or alter the protected task plan before that review.",
+  "preserved_raw_evidence": [
+    "runs/iteration953-kotar-selected-reply/attempt-1/",
+    "runs/iteration953-kotar-selected-reply/attempt-2/",
+    "runs/iteration953-kotar-selected-reply/attempt-3/",
+    "runs/20261016T113409.734067Z-input-a7275f8e/manifest.json"
+  ]
+}
