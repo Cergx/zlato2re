@@ -1,0 +1,69 @@
+{
+  "iteration": 954,
+  "cycle_id": "RE-C006",
+  "classification": "NATIVE_REPLY_ATTEMPT_STOPPED_BEFORE_READY_NO_INPUT",
+  "target_outcome": "Correct the retained Kotar reply gate using an exact-row positive control and adversarial controls, then make at most one same-session native reply attempt only if all fresh gates pass.",
+  "result": {
+    "gate_controls_passed": true,
+    "saved_positive_control": "The Iteration953 ready/preinput screenshots have identical exact reply-row pixels in [220,535,450,570], although their full frames differ; the exact-row gate accepts this pair while retaining the ready full-frame hash as provenance.",
+    "negative_controls_rejected": 29,
+    "native_attempt_started": true,
+    "native_ready_screenshot": false,
+    "reply_input_count": 0,
+    "reason": "The one disposable same-session launch validated the packaged Client module, then could not focus the GX-Class window. It failed before any screenshot gate or visible dialogue sample; no reply approval was created and no input was sent.",
+    "native_reply_effects": "UNOBSERVED. No named-state, actor, owner/item, queue, equipment-route, notification, or persistence result is claimed."
+  },
+  "attempts": [
+    {
+      "kind": "saved-screenshot-controls",
+      "status": "PASS",
+      "evidence": "runs/iteration954-kotar-selected-reply/saved-gate-controls.jsonl",
+      "implementation": "runs/iteration954-kotar-selected-reply/reply_gate.py"
+    },
+    {
+      "kind": "no-native adapter dry-run",
+      "status": "PASS",
+      "command": "python runs/iteration954-kotar-selected-reply/run_selected_reply_attempt4.py --validate-only",
+      "evidence": "runs/iteration954-kotar-selected-reply/run_selected_reply_attempt4.py"
+    },
+    {
+      "kind": "single native attempt",
+      "status": "FAILED_BEFORE_READY_OR_INPUT",
+      "run": "runs/20261016T121423.768957Z-input-24616ea6/manifest.json",
+      "harness": "runs/iteration954-kotar-selected-reply/attempt-1/harness-stdout.log",
+      "detail": "RuntimeError: could not focus the GX-Class window"
+    }
+  ],
+  "native_ready_observation": {
+    "visible_speaker_or_reply": "NOT_OBSERVED; the process exited before screenshot capture/focus acquisition.",
+    "same_session_identity_named_context_owner": "NOT_OBSERVED for this attempt.",
+    "effect_comparison_to_iteration952": "NOT POSSIBLE; no reply was selected."
+  },
+  "port_and_native_scope": {
+    "new_executable_port_behavior": "NONE. The exact-row consumer-specific gate exists only as Iteration954 scratch verification tooling; no port gameplay code was changed.",
+    "native_observation": "No new dialogue or reply effect was observed.",
+    "calculated_reference": "evidence/product-iteration-952.json remains a calculated result only: Kotar_povtor=2 and close, without item/quest/deferred-command effects in that bounded evaluation.",
+    "equipment_route": "No bow, arrows, or full equipment-route completion is established."
+  },
+  "verification_and_cleanup": {
+    "saved_controls": "PASS: exact-row same-pixel/different-full-frame positive control plus 29 rejected negative controls.",
+    "adapter_dry_run": "PASS: generated source parses and retains exact-row and fresh-state anchors; this is not native gameplay evidence.",
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false, "work_root": "runtime/disposable/work"},
+    "hkcu_restored": true,
+    "cleanup_errors": [],
+    "game_artifacts": [],
+    "owned_runtime_processes_after_close": [],
+    "instrumentation": "None; read-only memory observation only on the failed launch path.",
+    "usage_tokens": "unavailable"
+  },
+  "remaining_blocker_and_next_action": "Early strategic review is required because the route's foreground prerequisite failed before the visible dialogue gate. Assess whether a materially changed, safe focus/readiness procedure is available; do not rerun the same route unchanged or claim native rejection. Preserve the exact-row gate controls and all failed-run evidence.",
+  "preserved_raw_evidence": [
+    "runs/iteration954-kotar-selected-reply/reply_gate.py",
+    "runs/iteration954-kotar-selected-reply/saved-gate-controls.jsonl",
+    "runs/iteration954-kotar-selected-reply/run_selected_reply_attempt4.py",
+    "runs/iteration954-kotar-selected-reply/attempt-1/execution-manifest.json",
+    "runs/iteration954-kotar-selected-reply/attempt-1/item-observation.json",
+    "runs/iteration954-kotar-selected-reply/attempt-1/harness-stdout.log",
+    "runs/20261016T121423.768957Z-input-24616ea6/manifest.json"
+  ]
+}

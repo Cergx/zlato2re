@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port baseline: Iteration952; review baseline953. Latest strategic review: `reviews/review-RE-C005.md`.
+Port baseline: Iteration952; review baseline954. Latest strategic review: `reviews/review-RE-C006.md`.
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -83,11 +83,19 @@ approval/provenance remains, not whole-frame equality. No differing-pixel cause
 or native rejection is established. C005 accounting remains archived, not reset
 under the old cycle ID.
 
+Iteration954 / RE-C006 closes partial at one of two iterations. Saved exact-row
+positive and29 adversarial case controls passed; the one disposable launch failed
+to focus GX-Class before any screenshot/dialogue/approval/input. Cleanup passed;
+no new gameplay or native reply/effect evidence exists. The focus cause is UNKNOWN:
+the saved logs lack foreground/API/readiness traces. RE-C007 is one offline
+consumer-specific harness recovery milestone, not another native attempt or a
+claim that a changed focus method works. No native launch is authorized by C007.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review953 / necessary dependency |
+| ID | Observable integrated outcome | Status at review954 / necessary dependency |
 | --- | --- | --- |
-| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat and calculated return in actual Tk. Native opening independently observed951/953; selected repeat reply/effects remain unobserved. C005 closes partial on an overbroad preinput gate; C006 compares that exact implemented reply with a bounded exact-row/state gate correction. Further repeat counts and persistence are not covered. |
+| G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat and calculated return in actual Tk. Native opening independently observed951/953; selected repeat reply/effects remain unobserved. C006 saved row controls passed, but focus stopped954 before ready. C007 recovers one auditable offline observer/preflight; it cannot establish native focus or reply parity. Further repeat counts and persistence are not covered. |
 | G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; port natural admission/player-world identity remain open. C003 decisively reached ordinary Kotar admission, not dynamic source or full route recovery. Those larger gaps do not block explicitly admitted G1 integration. |
 | G3 | Owned item actions, combat and loot/trade affect current actors and owners | Grants exist; action/characteristic/transfer integration gaps remain. P382 needs a portable current-actor characteristic producer, not captured intel5; it is not a prerequisite for G1. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
@@ -106,15 +114,21 @@ attempt as a standalone milestone, Type12 fabrication, fresh state reseeding or
 further repeat-count expansion.952 completed the full entry/reply contract and
 deliberately reused the existing receiver/cache and owner/quest/date models.
 G1's remaining immediate fidelity gap is the native selected0x321A reply and close.
-RE-C006 (N=2, baseline953) reuses951/953's successful settled admission and bounded
-observers, replacing only the demonstrated overbroad full-frame barrier with
-exact target-row approval plus fresh native/safety gates. It compares that one
-boundary to952, correcting only evidenced mismatch. Unsupported native queue/date
-coverage stays unknown; unchanged sampled items are not universal effect absence.
+RE-C006 (N=2, baseline953) validated saved exact-row controls, but954 failed the
+earlier focus prerequisite. RE-C007 (N=1, baseline954) first recovers the effective
+consumer/focus binding and fail-closed diagnostic preflight offline, with
+discriminating controls. No changed live method is yet established; adding the
+already inherited restore/top/target-thread attachment or longer waits is not a
+new reason to retry. Native queue/date coverage remains unknown; unchanged prior
+sampled items are not universal effect absence. No launch or gameplay expansion
+is required by this bounded dependency.
 
-This bounded comparison completes a native/port contract for an immediate existing
-consumer, not a new disconnected dialogue chain. Then prefer a new playable-spine
-dependency rather than indefinite Kotar polishing. G2 natural start/interaction and
+The deferred bounded native comparison would complete a native/port contract for
+an immediate existing consumer, not a new disconnected dialogue chain. After this
+single recovery milestone, review must choose a concrete changed live method or
+a new independently supported playable-spine dependency, not indefinite Kotar
+polishing.
+G2 natural start/interaction and
 G3 portable current-actor characteristic production remain real gaps. P382 native
 intel5 is evidence, never a production seed; complete intelligence/XP/allocation/
 world subsystems must not be imposed when a bounded supported producer can execute.
@@ -123,9 +137,12 @@ Do not retry terrain-disconnected P618 or stopped cursor-only Kotar gestures.
 Earlier reference drift, broad-crop rejection, dropped result persistence and
 adapter KeyError were demonstrated setup friction. Reused settled observers
 resolved951 admission;952 integrated without another native run.953 added two
-distinct adapter errors before the whole-frame gate stop: use the successful
-assembled route rather than another generic harness/transform rewrite. Full-frame
-equality rejected an exact-equal visible row; exact cause of other changes is
-unknown. The264.90s953 whole-run proxy and11.85s952 Tk smoke measure different
-work, not speedup. Total attempt costs/comparable baseline remain unavailable;
-no separate optimization cycle is justified.
+adapter errors before a whole-frame gate stop;954's corrected row fixture gate
+did not resolve the earlier focus failure. One consumer-specific auditable source
+and durable preflight diagnostics are justified, not a general harness rewrite.
+The existing target-thread focus helper already retries ten times. The failed954
+manifest spans about68.41s including cleanup but preserves no per-focus trace;
+it is not a focus-duration baseline. The264.90s953 whole-run proxy and11.85s952
+Tk smoke measure different work, not speedup. Comparable before/after cost remains
+unavailable. C007's acceptance proxy is diagnostic/fail-closed discrimination in
+offline controls; no runtime reliability or performance gain is claimed.

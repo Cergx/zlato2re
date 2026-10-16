@@ -1,26 +1,26 @@
-<!-- re-reports {"cycle_id":"RE-C006","review_baseline":953} -->
+<!-- re-reports {"cycle_id":"RE-C007","review_baseline":954} -->
 
 # Active autonomous RE iteration reports
 
-RE-C006 starts after factual Iteration953. No substantive iteration has started
-in this cycle. Strategic review and results reporting are workflow operations,
-not gameplay RE iterations.
+RE-C007 is planned after factual Iteration954; no substantive iteration has
+started in this cycle. Type: offline consumer-specific harness recovery, N=1.
+No native launch, live focus, screenshot capture or input is authorized here.
+Review and results reporting are workflow operations, not RE iterations.
 
-RE-C005 revision1 closes partial after Iteration953, early at 1 of N=2:
-ordinary settled Kotar admission reached the correct sole reply, but whole-frame
-preinput equality stopped before any reply input despite an exact-equal target
-row and stable fresh identity/state/owner brackets. Native reply effects and new
-port behavior: none. This is a method blocker, not native rejection.
+RE-C006 revision1 closes partial at Iteration954, early at 1 of N=2. Saved
+exact-row controls passed, but the single disposable attempt failed GX-Class
+focus before ready screenshot, dialogue, same-session bracket, approval or input.
+No native reply/effects or new port gameplay were observed. Cleanup succeeded.
+This is an unresolved route prerequisite, not native reply rejection.
 
-The final C005 task plan and complete reports (including durable start and partial
-outcome) are preserved verbatim under `reviews/archive/RE-C005/`, with closure
-there and independent assessment in `reviews/review-RE-C005.md`. Exact bytes/
-SHA-256 and closure/accounting/next-plan fields were verified before this reset.
-Earlier archives remain unchanged. RE-C006 materially changes the gate; it does
-not erase or relabel C005 accounting. Closed-cycle results reporting is still
-to be dispatched by default after transition activation.
+The exact final C006 plan and complete start/partial reports are archived verbatim
+under `reviews/archive/RE-C006/`, with closure and recorded SHA-256 values.
+Review, archive byte equality/hashes, closure/accounting and new plan were
+verified before this reset. Earlier archives remain unchanged.
+See `reviews/review-RE-C006.md` and `reviews/transitions/RE-C006.json`.
 
-Default appends durable starts and one final report per iteration through
-`tools/re_workflow.py`; only slow archives/resets this file after verified archives.
-This header becomes active only after default verifies and activates
-`reviews/transitions/RE-C005.json`; the pending review blocks substantive RE.
+This header/new plan becomes active only after default verifies/activates that
+receipt; the pending review blocks new substantive work until then. Default
+then dispatches the separate results reporter for CLOSED RE-C006; reporting
+has not been performed by this review. Default appends starts/outcomes with
+`tools/re_workflow.py`; only slow archives/resets reports after verification.

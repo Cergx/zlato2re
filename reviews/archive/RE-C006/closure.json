@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C006",
+  "final_revision": 1,
+  "iteration_range": [
+    954,
+    954
+  ],
+  "started_iterations": [
+    954
+  ],
+  "iteration_outcomes": {
+    "954": "partial"
+  },
+  "budget_N": 2,
+  "counted_iterations": 1,
+  "status": "partial",
+  "outcome": "Saved exact-row same-pixel/different-frame positive control and 29 adversarial cases passed. One disposable native attempt failed GX-Class focus before screenshot, same-session bracket, approval or input. No dialogue, reply or effects observed and no port gameplay added. Cleanup succeeded. Close early on route prerequisite failure; preserve Iteration954 as partial, not preparation or native rejection.",
+  "acceptance_met": false,
+  "acceptance_assessment": {
+    "1": "met for saved fixture controls only; no live reader/freshness proof",
+    "2": "unmet: no ready screenshot, same-session bracket, approval or reply",
+    "3": "unmet: no native post-reply comparison",
+    "4": "unmet: no fidelity promotion or supported port correction",
+    "5": "saved controls/dry-run and native cleanup recorded; no completed live conjunction"
+  },
+  "new_executable_gameplay_behavior": false,
+  "route_blocker": "Failed GX-Class focus before content capture; no per-focus foreground/API/target-readiness trace preserves a cause. Effective changed live method remains unestablished.",
+  "next_cycle": "RE-C007",
+  "next_cycle_type": "offline consumer-specific harness recovery",
+  "next_cycle_N": 1,
+  "review_path": "reviews/review-RE-C006.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C006/task-plan-r1.md",
+    "sha256": "daf1949e4ab7e4f90ee6816df98ad360a452b77ca91af693f28543419aba1bf0"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C006/iteration-reports.md",
+    "sha256": "11541d1cd7cf01fc97706d4734323a5b46d955bd7546d30c4fab26157a828d08"
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-954.json",
+    "runs/iteration954-kotar-selected-reply/saved-gate-controls.jsonl",
+    "runs/iteration954-kotar-selected-reply/reply_gate.py",
+    "runs/iteration954-kotar-selected-reply/run_selected_reply_attempt4.py",
+    "runs/iteration954-kotar-selected-reply/attempt-1/execution-manifest.json",
+    "runs/iteration954-kotar-selected-reply/attempt-1/item-observation.json",
+    "runs/iteration954-kotar-selected-reply/attempt-1/harness-stdout.log",
+    "runs/20261016T121423.768957Z-input-24616ea6/manifest.json"
+  ],
+  "interpretation_limits": "29 negative cases, not 29 distinct predicates; controlled state is not live admission. No reply input/effect/parity/rejection. Source helpers and diagnostic patterns are not demonstrated focus cures. Native queue/date/item/notification/persistence results unobserved. About68.41s failed-run interval includes cleanup, not focus duration or optimization gain. Existing952 calculated/admitted and PORT_ONLY limits persist. Inherited method/purpose/stdout labels require explicit provenance clarification by evidence owner, not raw rewrites.",
+  "results_reporting": "Not performed by strategist. Default verifies and activates transition, then dispatches separate task-role reporter for archived C006."
+}
