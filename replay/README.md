@@ -72,6 +72,34 @@ button IDs directly to CScript `LastAnswer`. The bounded local flag, item grant
 and quest registration are calculated; native input/writeback and general
 quest semantics remain unsupported.
 
+### Settled Kotar checkpoint/resume (PORT_ONLY)
+
+The calculated L1_3 viewer can write one supported Kotar session to a
+project-local JSON checkpoint and reopen it in a fresh process:
+
+```text
+python -m replay.input_play --play --checkpoint-path runs/port-checkpoints/kotar-l1_3-v1.json l1_3
+python -m replay.input_play --play --resume-checkpoint runs/port-checkpoints/kotar-l1_3-v1.json --checkpoint-path runs/port-checkpoints/kotar-l1_3-v1.json l1_3
+```
+
+In the first window, use the calculated admitted initial/farewell controls and
+wait until dialogue, deferred registrations, and presentation are closed and
+synchronized. Click **Save calculated Kotar checkpoint (PORT_ONLY)**. The
+second command resumes only a settled L1_3 session in the supported
+`closed_initial` or `closed_repeat` phase, with exact packaged-resource and
+item-template identity checks. Active dialogue, pending requests, unsupported
+owners/phases, corrupt data, and paths outside project_root or within immutable
+inputs are rejected; the write is atomic. Resume rebases the process-local
+monotonic tick, so viewer downtime is not charged under this PORT_ONLY policy.
+
+This is calculated viewer-session continuity, not a native `.sav`, actor or
+whole-world restore, natural dialogue admission, or native item grant. Item
+IDs remain raw; no bow/arrow identity or equipment behavior is inferred. The
+closed-repeat terminal control remains disabled. C015's matched-Tk evidence is
+under `runs/iteration964-kotar-differential/verified/`; the prior fresh-process
+boundary/rejection checks are under `runs/iteration963-kotar-checkpoint/`.
+
+
 Captured incoming pages pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
 mirror without replacing or clearing content. A changed ID updates both caches

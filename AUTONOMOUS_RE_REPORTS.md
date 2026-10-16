@@ -1,43 +1,48 @@
-<!-- re-reports {"cycle_id":"RE-C014","review_baseline":962} -->
+<!-- re-reports {"cycle_id":"RE-C015","review_baseline":963} -->
 
 # Active autonomous RE iteration reports
 
-RE-C014 revision1, G5, N=2 maximum: bounded calculated-session
-checkpoint/continuation integration. Persist the supported settled closed Kotar
-state and resume its real retained-repeat consumer in a fresh viewer process,
-without duplicate grants/registrations or lost owner/RNG/dated journal state.
-Checkpoint format/admission and pause-on-disk timing are PORT_ONLY, not native
-`.sav` or world restoration. P382 intel remains strictly unsupported.
+RE-C015 revision1, G5, N=1 maximum: complete acceptance of the existing PORT_ONLY
+closed-Kotar checkpoint through one matched uninterrupted/resumed controlled-time
+semantic differential, actual restored inventory/dated-journal controls and normal
+launch documentation. Reuse the real viewer/codec; fix demonstrated defects only.
+Native save/world restoration, natural admission and P382 remain unsupported.
 
-C013 revision1 closed partial at Iteration962, using1/1. Its only iteration
-was research-only; no executable gameplay or new native observation was added.
-The nearby +0x08 candidate has a different receiver; the retained-prefix query
-does not exclude tail/indirect dispatch or establish a supplying selector/Hero join.
-The complete final plan and active REPORTS, including stale preamble, were
-archived VERBATIM under `reviews/archive/RE-C013/` with partial `closure.json`.
-Byte equality, SHA-256, canonical962 body hash, review, closure, next plan and
-Russian user recommendations were verified BEFORE this reset. See
-`reviews/review-RE-C013.md` and `reviews/transitions/RE-C013.json`.
+C014 revision1 closed **partial** at Iteration963, using1/2. Its one canonical
+iteration outcome remains **completed**: actual fresh-process checkpoint/repeat
+continuation, retained owner/quest/diary state and terminal guard were implemented.
+Full plan acceptance was not demonstrated. The final C014 plan and reports,
+including the unchanged963 report and stale preamble, remain verbatim under
+`reviews/archive/RE-C014/`, with verified partial `closure.json`.
+Archive byte equality/provenance, SHA-256, canonical report-body hash, closure,
+preserved review and complete C015 draft were verified BEFORE this reset.
 
-This header is initialized empty, not a claim of activation or a new iteration.
-Default must verify/activate the ready receipt and align STATE's sole Current NEXT.
-Until activation, the transition remains incomplete and substantive RE is blocked.
-Default separately dispatches the task-role reporter for CLOSED C013 using its
-archived plan/reports, closure and review. Keep any editorial failure durably
-pending; do not repeat strategic review or erase accounting to repair it.
-If962 ran in the current external invocation, do not start963 in it.
-Review/reporting are workflow operations, not substantive RE iterations.
+This header is initialized empty, not an activation or a started iteration.
+Default must verify `reviews/transitions/RE-C014.json`, align factual STATE's
+sole Current NEXT without changing high-water963, then activate the receipt.
+Until then C014 remains review_pending and C015 remains an unactivated draft.
+Its schema-required plan status does not override workflow activation authority.
+Default then dispatches the separate CLOSED-C014 task-role results reporter from
+the archived plan/reports/closure and `reviews/review-RE-C014.md`; preserve any
+editorial failure pending rather than rerunning review or erasing accounting.
+If963 ran in the current external invocation, do not start964 in it.
 
 Default appends starts/outcomes through `tools/re_workflow.py`; slow alone
-archives/resets reports. This strategist did not edit STATE, RESULTS_RU or
-workflow status. Previous archives and unrelated changes remain untouched.
+archives/resets reports. Recovery did not edit STATE, RESULTS_RU, workflow status,
+implementation or evidence, and ran no RE/game/test/build or reporter dispatch.
 
-<!-- re-start {"iteration": 963, "iteration_id": "Iteration963", "cycle_id": "RE-C014", "started_utc": "2026-10-16T16:29:47.357498+00:00"} -->
+<!-- re-start {"iteration": 964, "iteration_id": "Iteration964", "cycle_id": "RE-C015", "started_utc": "2026-10-16T20:12:16.674769+00:00"} -->
 
-<!-- re-report {"iteration": 963, "iteration_id": "Iteration963", "cycle_id": "RE-C014", "outcome": "completed", "body_sha256": "03ded07ec82766b9e4f3fcbb1cfd5769fdfba27851e704f936f2b347a7dd1fd1"} -->
-Iteration963 / RE-C014 (1/2). Intended outcome: save a settled calculated L1_3/Kotar closed session, resume it in a fresh viewer process, continue one supported repeat, and preserve the terminal repeat guard.
+<!-- re-report {"iteration": 964, "iteration_id": "Iteration964", "cycle_id": "RE-C015", "outcome": "completed", "body_sha256": "a322ef0d06a376210b7e8c5dedb370655af1ba8660774144c248300fa4424d4c"} -->
+# Iteration964 — RE-C015
 
-Result: implemented a strict resource-bound, atomic, project-local PORT_ONLY checkpoint codec and actual `input_play.py` save/resume consumer. Fresh Tk processes resumed closed-initial and closed-repeat states; selecting calculated reply 0x321A changed `Kotar_povtor` 1→2 without another owner item/quest/diary registration or pending delivery. Hero item ref1019 remained exactly once, ref812/1000, RNG and quest/diary roots/date matched. Invalid resource hash, truncated JSON, and a mutated owner-name component were rejected before UI; the unmodified terminal checkpoint was then reopened and the disabled repeat control left state unchanged. No bow/arrow meaning is inferred.
+Goal: close the matched controlled-time and restored-consumer acceptance gaps for the calculated Kotar checkpoint.
 
-Evidence: `evidence/product-iteration-963.json`; `runs/iteration963-kotar-checkpoint/verified/` and `verified/owner-ablation-01/`; reusable commands `python runs/iteration963-kotar-checkpoint/ui_smoke.py` and `python runs/iteration963-kotar-checkpoint/ui_smoke.py --owner-ablation`. Codec 9 tests, focused regressions and final full suite 353 tests passed. The first suite attempt exposed a missing floor for an existing seven-test C007 preflight file; recorded floor 7 and reran cleanly. Full-suite wall time 232.43 s. Native game/save, natural admission, world restore and equipment route remain unsupported; no native runtime, debugger or instrumentation. Next: slow early review/close C014 before further RE. Usage/token count unavailable.
+Result: completed. Four fresh Tk processes proved closed-initial control = saved/resumed and closed-repeat control = resumed/terminal across supported semantic fields, excluding PID, Tk handles and process-local monotonic tick origin. After resume, actual inventory showed refs/amounts 812/1000 and 1019/1; its rendered viewport matched control. Actual journal showed 12.05.1124 and authored root/stage 482/483 text; closing preserved session state. Test-only owner-row omission changed the actual panel; restore reproduced baseline. The terminal repeat control remained disabled and state-neutral.
+
+New gameplay behavior: none; verification only. replay/README documents the existing PORT_ONLY launch. Native observations/static findings: none; no native runtime/instrumentation. Calendar carry is calculated-port behavior.
+
+Checks: `runs/iteration964-kotar-differential/verified/summary.json`; screenshots under `runs/iteration964-kotar-differential/verified/{resumed-ui,control-ui,terminal-ui}/`; checkpoint 9/9, clock 6/6; evidence validation 1,301/0; product evidence `evidence/product-iteration-964.json`. Runner 27.126s; total time/tokens unavailable.
+
+Limits: native saves/world, admission/reply, equipment and bow/arrow remain unsupported. Next: mandatory slow review at N=1; no new RE iteration this invocation.
 <!-- /re-report -->

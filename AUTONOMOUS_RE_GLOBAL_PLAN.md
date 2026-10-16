@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port baseline: Iteration959; research/review baseline962. Latest strategic review: `reviews/review-RE-C013.md`.
+Port/research/review baseline: Iteration963. Latest strategic review: `reviews/review-RE-C014.md`.
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -158,15 +158,26 @@ Stop this static characteristic campaign. RE-C014 instead integrates a bounded
 PORT_ONLY checkpoint of the already calculated closed Kotar session, consumed
 by actual fresh-process retained-repeat continuation, not native save restoration.
 
+Iteration963 / RE-C014 closes partial at1/2; its canonical iteration result remains
+completed. The real PORT_ONLY closed Kotar session now saves and resumes in fresh
+Tk processes, then executes the supported retained repeat without another item or
+quest/diary grant. Owner/RNG, dated roots and terminal-repeat guard are retained;
+resource/truncation/owner rejection and subsequent valid restore are recorded.
+Full cycle acceptance is incomplete: no matched uninterrupted controlled-time
+comparison, actual restored inventory/journal interaction or normal README launch
+instructions. RE-C015 is one coherent acceptance-completion milestone, not a new
+codec or broader persistence subsystem; it remains a draft until default activates
+the verified C014 transition.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review962 / necessary dependency |
+| ID | Observable integrated outcome | Status at review963 / necessary dependency |
 | --- | --- | --- |
 | G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat/close in actual Tk. Native opening observed951/953; selected reply/effects remain unobserved. C007–C008 did not bind the actual consumer;956 repaired only an offline guard. Preserve this fidelity gap; no further observer-only cycle or unchanged native retry. |
 | G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; natural admission/visible player-world identity remain open. C010 achieved the smaller fresh script Hero/current-owner binding through actual admitted farewell effects and retained Tk repeat958. No native key, resolver eligibility or complete startup follows. |
 | G3 | Owned item actions, combat and loot/trade affect current actors and owners | Calculated bound-owner grants exist958; C011 completed live read-only rows/art959. Native slots/actions/characteristics/transfer remain open. C012/C013 did not establish supplying selector/P382 relevance or initialized query inputs. Pause this static route; do not substitute sampled5/templates or require all XP/equipment/world machinery. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
-| G5 | Save/load resumes integrated progression and repeat interactions | Native save restoration remains unsupported; resource/wallet previews are not restoration. C014 targets a PORT_ONLY calculated-session checkpoint and fresh-process continuation of the already admitted Kotar spine, preserving supported owner/quest/date/admission state. This bounded subset does not complete G5 or establish native format/world parity. |
+| G5 | Save/load resumes integrated progression and repeat interactions | C014 integrated PORT_ONLY calculated closed-Kotar checkpoint/fresh-process continuation963, but closed partial. C015 targets the remaining matched semantic differential, actual restored owner/journal consumers and normal launch documentation in one bounded milestone. Native save/world/actor restoration and complete G5 remain unsupported; preview files are not restoration. |
 | G6 | Whole-game comparison and usable presentation close the final objective | Incomplete. Integrate rendering/input/UI/audio and compare real routes as they become playable; do not defer all integration to a final big bang. |
 
 Milestones are dependency outcomes, not a fixed research queue or compulsory
@@ -198,20 +209,20 @@ Do not renew adjacent-helper tracing, global prefix scans or ownership discovery
 Current characteristic/P382 query, natural admission and later equipment effects
 remain separate unsupported dependencies, not prerequisites to all port progress.
 
-RE-C014 (N=2, baseline962) changes target to executable continuity of the supported
-calculated Kotar session: checkpoint settled closed farewell state, quit/resume
-in a fresh viewer process, then execute the existing retained repeat without
-duplicated grant/registration or lost owner, RNG, dates and terminal guards.
-Reuse existing models, resource resolvers and viewer publication; persist actual
-calculated state rather than replaying effects, captured pages or fixtures.
-Closed-repeat continuation must remain terminal after restoration. Restrict this
-to unchanged L1_3 closed sessions with an empty queue, not a whole-world snapshot.
-The checkpoint format/admission and pause-on-disk clock policy are PORT_ONLY,
-not recovered native `.sav`, actor restoration, input or save/load timing parity.
-Native save format/identity/world persistence and complete G5 remain open.
-Actual file round-trip plus fresh-process Tk continuation and discriminating
-missing-state controls are acceptance; a codec or preview alone is insufficient.
-No native launch/focus/repeat research campaign is authorized.
+RE-C015 (N=1, baseline/review baseline963) completes acceptance of the existing
+calculated Kotar checkpoint. Match uninterrupted and fresh-process resumed
+sessions under identical logical elapsed inputs, including calendar carry, at
+closed-initial and closed-repeat boundaries. Compare the complete supported
+semantic state, invoke and observe the normal restored inventory and dated
+journal controls, discriminate missing/corrupt state or stale output, and document
+the normal save/resume commands. Reuse963's codec, real viewer and driver plus
+the established owner/quest/clock/delivery consumers; fix only demonstrated defects.
+The successor is not active before default verifies/activates its ready receipt.
+Do not weaken comparison to calendar date, substitute snapshots for visible UI,
+expand the closed L1_3/empty-queue scope or replay initial effects on restoration.
+Checkpoint/admission and pause-on-disk policy remain PORT_ONLY; native `.sav`,
+actor/world restoration, natural interaction and P382 stay unsupported.
+No native launch/focus/repeat or static provider campaign is authorized.
 
 Earlier reference drift, broad-crop rejection, dropped result persistence and
 adapter KeyError were demonstrated setup friction. Reused settled observers
@@ -238,5 +249,9 @@ UI-polishing cycle. C012/C013 did not achieve the grounded producer-to-query pro
 962 records no comparable timing baseline;961's8.668s/9.146s runs are different
 queries, not before/after optimization. Benefit remains unmeasured. Retained-context
 fragmentation and repeated research without executable query justify stopping
-this route, not new infrastructure. C014's proxy is a real cross-process supported
-continuation with exact state and no repeated effects; it is not a speedup claim.
+that route, not new infrastructure.963 demonstrates cross-process supported
+continuation, not complete acceptance or speedup. Its final232.43s suite and
+first233.16s floor-failure run measure verification cost, not serializer cost or a
+comparable before/after optimization. Benefit remains unmeasured; do not introduce
+a test framework or caching campaign. C015's proxy is complete matched semantic
+state and visibly correct restored consumers through the existing executable spine.

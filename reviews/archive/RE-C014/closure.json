@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C014",
+  "final_revision": 1,
+  "iteration_range": [963, 963],
+  "started_iterations": [963],
+  "iteration_outcomes": {"963": "completed"},
+  "budget_N": 2,
+  "counted_iterations": 1,
+  "status": "partial",
+  "outcome": "Iteration963 integrated the strict resource-bound, project-local PORT_ONLY closed-Kotar checkpoint and real fresh-process Tk save/resume/retained-repeat consumer, preserving owner/RNG, dated quest/diary roots and the terminal-repeat guard without duplicate grants. Its completed iteration result is retained. Full C014 acceptance remains partial: no matched uninterrupted controlled-time differential, actual restored inventory/journal consumer invocation or normal README launch instructions were demonstrated.",
+  "acceptance_met": false,
+  "acceptance_assessment": {
+    "1": "met for the bounded implementation: supported settled closed-initial/closed-repeat L1_3 boundary and empty pending work; unsupported boundaries rejected",
+    "2": "met for implemented supported state: owner/items/world-level/RNG, script, quest/diary/date, clock, delivery/presentation and admission fields with exact resource identity and PORT_ONLY monotonic-clock rebase; complete matched end-to-end equivalence not yet demonstrated",
+    "3": "met: actual normal viewer save/resume consumer, project-local atomic checkpoint and fresh-process continuation; validation precedes active UI publication",
+    "4": "partial: fresh-process repeat and terminal guard observed with retained owner/quest/diary and calendar date; matched uninterrupted branch under controlled elapsed inputs and actual restored inventory/journal output were not exercised",
+    "5": "partial: resource/truncation/owner rejection, valid restore and reported codec/focused/full regressions retained; normal README launch documentation and full observing visible-consumer acceptance remain incomplete"
+  },
+  "new_executable_gameplay_behavior": true,
+  "behavior_classification": "PORT_ONLY calculated/admitted closed-Kotar continuity through actual fresh-process Tk continuation; not native SAV, natural interaction or whole-world restoration",
+  "remaining_limits": "Captured row/name bindings and comparison oracles, seed1/reset0, explicit admission, placement/layout/inferred slots, manual switches and separate saved-wallet previews retain their limits. Native selected-repeat reply/effect parity, native save/world/actor restoration, natural actor/visible-player identity, P382 intel/equipment, item actions, combat/trade and general travel remain unsupported. G5 and whole-game completion remain open.",
+  "next_cycle": "RE-C015",
+  "next_cycle_type": "resumed-session differential and visible-consumer acceptance completion",
+  "next_cycle_N": 1,
+  "next_baseline_iteration": 963,
+  "next_review_baseline": 963,
+  "next_global_milestone": "G5",
+  "next_outcome_boundary": "One coherent acceptance completion of the existing checkpoint: controlled-time uninterrupted-versus-resumed complete semantic comparison, actual restored inventory/dated-journal output and normal launch documentation; fix demonstrated defects only, without expanding persistence or native scope. Successor remains unactivated until default verifies and activates the ready receipt.",
+  "review_path": "reviews/review-RE-C014.md",
+  "review_sha256": "9b903f988f01024a6e11dc99d97a784a7db0ec79c37057672b5fcb554cc3899c",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C014/task-plan-r1.md",
+    "sha256": "5b3d566c36ff04a1e696f50855cb704e4bed299943a183d9c3a00a60f34a4703"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C014/iteration-reports.md",
+    "sha256": "c9a5f8c3691697ba4f09e06a6851ba15703e62f647b1da995c8c0371cff40440"
+  },
+  "canonical_iteration_body_sha256": {
+    "963": "03ded07ec82766b9e4f3fcbb1cfd5769fdfba27851e704f936f2b347a7dd1fd1"
+  },
+  "archive_verification": {
+    "task_plan_matches_prior_transition_next_plan_sha256": true,
+    "task_plan_provenance_receipt": "reviews/transitions/RE-C013.json",
+    "reports_byte_identical_before_reset": true,
+    "started_and_final_report_iterations": [963],
+    "canonical_body_sha256_matches": true,
+    "canonical_body_normalization": "UTF-8 with CRLF normalized to LF and strip(), matching workflow finish",
+    "existing_review_and_archive_inputs_preserved": true
+  },
+  "accounting_note": "Entire final C014 REPORTS is archived verbatim, including stale prior activation preamble and exactly one963 start/completed report. Cycle closes partial at1/2, not completed or exhausted. Recovery is continuation of the existing pending review, not another review, RE iteration or renamed budget.",
+  "evidence_paths": [
+    "evidence/product-iteration-963.json",
+    "runs/iteration963-kotar-checkpoint/verified/summary.json",
+    "runs/iteration963-kotar-checkpoint/verified/owner-ablation-01/summary.json",
+    "runs/iteration963-kotar-checkpoint/ui_smoke.py"
+  ],
+  "verification_limits": "Transition recovery read the existing review, archived inputs, product963 and retained run summaries and verified workflow files/hashes only; it did not repeat the completed source/runtime review or run RE, game, debugger, tests, builds or evidence validators. The353 tests and232.43s final suite are product/report observations, not recovery execution. Optimization benefit remains unmeasured; effective model routing must be verified by default from OMP metadata.",
+  "results_reporting": "Default verifies/activates reviews/transitions/RE-C014.json, aligns factual STATE and its sole Current NEXT without changing high-water963, then dispatches the separate closed-C014 reporter from immutable plan/reports/closure and the preserved review. Recovery does not activate, change workflow status, edit STATE or RESULTS_RU, or dispatch the reporter."
+}

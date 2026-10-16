@@ -1,0 +1,80 @@
+{
+  "iteration": 964,
+  "cycle_id": "RE-C015",
+  "status": "COMPLETED_PORT_ONLY_RESUME_ACCEPTANCE_VERIFICATION",
+  "intended_outcome": "Close the RE-C015 gaps with a matched uninterrupted-control versus save/resume Kotar session under identical controlled elapsed time, compare supported semantic state, invoke live owner inventory and dated journal consumers after resume, verify the terminal repeat guard, and document the truthful launch route.",
+  "new_executable_gameplay_behavior": false,
+  "classification": "PORT_ONLY actual-Tk verification of the existing calculated checkpoint/session. No production game code changed and no new gameplay feature is claimed.",
+  "observed_calculated_port_effects": {
+    "evidence": "runs/iteration964-kotar-differential/verified/summary.json",
+    "elapsed_input_ms": {
+      "fresh_to_initial_close": 30000000,
+      "initial_to_repeat_close": 10000,
+      "resumed_process_tick_base_offset_rebased_not_charged": 4000000000
+    },
+    "date_carry": {
+      "initial": "1124-05-11 06:12",
+      "after_elapsed_only": "1124-05-12 02:12",
+      "visible_journal_date": "12.05.1124"
+    },
+    "four_fresh_tk_processes": [23348, 12176, 7316, 15240],
+    "semantic_differentials": {
+      "closed_initial_control_equals_saved_and_resumed": true,
+      "closed_repeat_control_equals_resumed_and_terminal": true,
+      "excluded_only_process_local_monotonic_tick_origin_pid_and_tk_handles": true,
+      "compared": [
+        "owner binding and every item field/order",
+        "world level and RNG",
+        "full script mapping",
+        "complete quest roots/children/start/end dates",
+        "diary roots",
+        "complete pending state",
+        "calendar and clock fields including weekday, sub-day, bias and active flag",
+        "delivery generation and active state",
+        "presentation cache/content/closed/unsupported fields",
+        "admission phase and dialogue page"
+      ]
+    },
+    "actual_resumed_consumers": {
+      "inventory": "Rendered from restored owner: 1000 money; 2 item records; refs/amounts 812/1000 and 1019/1. Actual restored and uninterrupted viewport SHA-256 matched. Test-only temporary omission of ref1019 changed actual label and viewport; restoring the owner reproduced the baseline viewport SHA-256.",
+      "journal": "Actual titled journal window showed 12.05.1124, root 482, stage 483, title 'Дорога в Марвию', and the authored stage text. It was closed with its actual UI control; session semantic state remained unchanged.",
+      "screenshots": [
+        "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-initial-inventory.png",
+        "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-initial-journal.png",
+        "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-repeat-inventory.png",
+        "runs/iteration964-kotar-differential/verified/resumed-ui/resumed-repeat-journal.png",
+        "runs/iteration964-kotar-differential/verified/terminal-ui/resumed-terminal-repeat.png"
+      ]
+    },
+    "terminal_guard": "After fresh-process terminal resume, the further-repeat actual Tk control was disabled and invoking it left state unchanged.",
+    "checkpoint_sha256": {
+      "closed_initial": "e5ddad9ae908c5921fb4f2420b29786e7f32e9b17f99923d2848e1b0f664a112",
+      "closed_repeat": "3868576a09b39bc5b4c701b6ebadacb3e146e718d7d47006ed110b95beb74796"
+    }
+  },
+  "implementation": null,
+  "verification": {
+    "runner": "python runs/iteration964-kotar-differential/ui_smoke.py; final run completed successfully, four Tk children exited synchronously; runner_wall_seconds=27.126.",
+    "focused_regressions": "python tests/test_kotar_session_checkpoint.py: 9 passed; python tests/test_game_clock.py: 6 passed.",
+    "visual_review": "The resumed inventory and dated journal screenshots were opened and visually checked. The journal displayed 12.05.1124 and the matching authored Russian entry; inventory displayed the two calculated owner references.",
+    "readme": "replay/README.md now documents only the settled PORT_ONLY Kotar checkpoint save/resume invocation and its limits.",
+    "native_boundary": "No native game or DXWnd, native input/capture, debugger, or instrumentation was used. Production clock code was not modified; external persistent state was unchanged."
+  },
+  "native_observation": false,
+  "native_static_finding": null,
+  "remaining_limit": "This verifies only the implemented calculated L1_3/Kotar checkpoint contract and its real Python/Tk consumers. Native admission/reply effects, native saves, world initialization/persistence, equipment semantics, and bow/arrow identity remain unsupported; no native equipment request/reward or completed equipment route is claimed.",
+  "boundaries": {
+    "native_game_started": false,
+    "dxwnd_started": false,
+    "debugger_or_instrumentation_used": false,
+    "native_input_or_capture_used": false,
+    "external_persistent_state_changed": false,
+    "unrelated_worktree_changes_modified": false
+  },
+  "full_plan_acceptance_gaps": {
+    "matched_uninterrupted_control_under_controlled_elapsed_input": true,
+    "live_owner_inventory_and_dated_journal_consumer_controls_invoked_after_resume": true,
+    "README_checkpoint_launch_instructions_added": true
+  },
+  "usage_and_time": "Final four-process runner wall time: 27.126 seconds. Total iteration time and token usage unavailable."
+}
