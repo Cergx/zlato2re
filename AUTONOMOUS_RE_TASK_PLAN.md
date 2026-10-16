@@ -1,126 +1,106 @@
-<!-- re-plan {"cycle_id":"RE-C003","revision":1,"status":"active","type":"investigation+conditional gameplay integration","global_milestone":"G2","baseline_iteration":949,"review_baseline":949,"N":3,"latest_review":"reviews/review-RE-C002.md"} -->
+<!-- re-plan {"cycle_id":"RE-C005","revision":1,"status":"active","type":"native comparison+bounded correction","global_milestone":"G1","baseline_iteration":952,"review_baseline":952,"N":2,"latest_review":"reviews/review-RE-C004.md"} -->
 
-# RE-C003 — Actual Kotar action admission before retained-state repeat
+# RE-C005 — Native comparison for the integrated retained-repeat reply
 
 ## Coherent target and activation
 
-Recover the first missing ordinary post-farewell Kotar action-admission contract:
-which actor target and selected source are actually consumed, and where the
-resulting command/action first proceeds or stops before dialogue. Replace the
-failed cursor-gated candidate-click method with a discriminating command/action
-observation. This bounded G2 dependency serves G1 retained-state repeat; it is not
-an entire natural-interaction, pathfinding, characteristics or world subsystem.
-If it supplies a real repeat contract, integrate supported retained-state reopening
-in the existing playable port, not a separate demonstration.
+Close the native selected-reply comparison gap for the ONE retained Kotar repeat
+already implemented in the runnable session: the visible “Не задерживайся здесь.”
+and “Да, учитель...” page, followed by its sole reply and close. Compare the
+resource-calculated Kotar_povtor1→2/close boundary to a bounded ordinary native
+observation; correct the integrated behavior only if independent evidence requires
+it. This is fidelity closure of G1, not another repeat-count extension, new
+equipment route or complete natural port interaction.
 
-Baseline/review baseline949; revision1; maximum N=3 unique substantive iterations,
-including failed/research-only/interrupted work. Three is sufficient for bounded
-localization, one justified diagnostic and conditional integration, not a quota
-or mandatory separation into three invocations. RE-C002 revision1 is superseded,
-with partial native progress and unmet G1 acceptance after948–949.
-This plan is pending until default verifies/activates the ready transition.
-STATE alone owns Current NEXT; planning does not create a second iteration NEXT.
+Baseline/review baseline952; revision1; maximum N=2 unique substantive iterations,
+including failed/research-only/interrupted work. N is not a quota. RE-C004 closes
+completed at952 (1 of5), with all five acceptance gates met in its admitted/
+calculated scope. This plan becomes active only after default verifies/activates
+`reviews/transitions/RE-C004.json`. STATE alone owns Current NEXT.
 
 ## Independent basis and necessary reuse
 
-Latest review: `reviews/review-RE-C002.md`. Products948/949 establish ordinary
-farewell closure and, in949, a persisted identity/status/cursor-gated no-dialogue
-bracket with unchanged named/context/owner state at +1s/+5s. The exact historical
-ledger key `RUNTIME__KOTAR_TALK_CURSOR_CLICK_15S_SETTLE_20261009` cites the iter559
-run (its iteration field says551); the equivalent gesture also yielded no dialogue/
-Type12 result there. Stop uninstrumented candidate clicks. Neither resource repeat
-semantics nor all admission paths is refuted.
+Latest review: `reviews/review-RE-C004.md`. Product952 and its complete resource
+evaluation establish the calculated entry and full offered-reply route. Actual
+Tk smoke exercises initial/farewell/retained-repeat/close, preserving exact item,
+quest/pending and dated diary records. Native951 independently shows the same
+visible repeat text, but its reply was NOT selected. Do not promote that screenshot
+to a captured Type12 record, reply-side-effect trace or native reply parity.
 
-Reuse only the relevant contracts/artifacts:
-- `evidence/product-iteration-941.json`: actual-byte producer/host/Server admission
-  controls and selected-source/target distinction, not live Kotar behavior.
-- `evidence/product-iteration-942.json`: live stale-hit ground emission versus
-  settled actor emission, and source/target handoff; P618 downstream admission
-  was not completed. Do not retry its terrain-disconnected route.
-- `evidence/product-iteration-945.json`: successful ordinary P382 approach/dialogue,
-  existing navigation and queue/path/context snapshots as a positive method control.
-- Product949 and its exact saved input/native-state sections; existing ordinary
-  15-step route, screenshot/identity gates, module checks and cleanup.
-- Existing resource evaluator, DialogueDelivery/DialoguePresentation, current-owner
-  inventory, queued/datable quest and game-clock models if integration is enabled.
-
-First read retained data and relevant implementations offline. Roster identity/
-cursor12 before a DRAG does not prove hit identity during its moves/down/up, emitted
-descriptor, selected source or completed action. Determine which of these is
-already supported and choose the earliest unclosed edge, not a new full-chain scan.
-Consult deeper evidence only for that edge. Full equipment/intelligence/XP recovery
-and a generic tracing framework are not necessary prerequisites.
+Reuse:
+- `evidence/product-iteration-951.json` and
+  `runs/iteration951-kotar-admission/attempt-1/`: successful settled identity-gated
+  ordinary opening; exact navigation, screenshot/state and cleanup provenance.
+- Existing post-farewell observer/owner/context brackets and the settled
+  same-sample Client Kotar identity gate. No new pointer census, camera diagnosis,
+  selected-source campaign or moving-cursor gate is required.
+- Product952; `runs/iteration952-retained-repeat/resource-evaluation.json`;
+  actual UI results/driver; existing evaluator, inventory/quest/date models and
+  `DialogueDelivery`/`DialoguePresentation`. Keep initial anchors independent.
 
 ## Observable acceptance
 
-1. Name one concrete missing edge and mutually distinguishable outcomes before
-   execution. A positive control must show that the chosen observer actually sees
-   the relevant hit/command/action; synthetic controls remain labeled synthetic,
-   P382 controls remain P382. Explain why retained949 observations cannot decide it.
-2. Preserve an attributable source/target/input bracket plus the selected edge's
-   actual outcome. Depending on that edge, inspect hit identity at delivery,
-   producer kind/target and selected source, or downstream queue/path/cancellation/
-   admission disposition. Do not demand every layer once the first decisive
-   boundary is found. Pre/post context and named/current/equipment-owner samples
-   retain the949 safeguards. Save checkpoints before later assertions can fail.
-3. A negative requires a functioning positive control and bounded observation
-   scope. Establish an actual rejected hypothesis or concrete disposition, not
-   merely another screenshot without dialogue, one address, an unvalidated zero,
-   longer passive wait or a guessed condition. Carry the remaining exact contract
-   and immediately usable next route into evidence/STATE; no generic subsystem gap.
-4. If ordinary repeat admission succeeds, preserve visible phrase/replies and
-   independent named Kotar_povtor/MainQuest/GetWeapon, LastPhrase/LastAnswer,
-   context reset/generation, actor and owner brackets. Distinguish resource text
-   joins from captured protocol output and temporal deltas from traced causality.
-   Integrate in the same meaningful milestone when sufficient: retain script,
-   owners/items, dated quests/journal and pending-command accounting; resource-
-   calculate repeat output without captured-output production, fresh declarations
-   or duplicate one-time effects. Default verifies the actual visible port lifecycle
-   and observing retention/reset/duplicate-effect regressions, including initial
-   behavior and discriminating ablations where practical. A button toggle or
-   headless-only captured-checkpoint smoke is not gameplay acceptance.
-5. If a decisive bounded disposition is established but repeat remains unavailable,
-   request early review immediately with that result; do not spend spare N extending
-   the whole chain. This is an honest investigation outcome, not completed G1 or
-   newly playable behavior. Continue to label admission/captured/PORT_ONLY and
-   unsupported effects accurately.
+1. A bounded native run reaches the same settled, screenshot-confirmed repeat
+   from the established ordinary farewell route. Preserve explicit pre-reply
+   named state, active context/generation and stable actor/owner identity brackets.
+   Send exactly the sole visible reply once, then observe close and settled
+   follow-up. A failed gate is an observation failure, not native rejection.
+2. Record whether native LastPhrase/LastAnswer, Kotar_povtor, MainQuest/GetWeapon/
+   L23 and active context/generation agree with the calculated boundary; sample
+   current/equipment owner records and relevant observable pending quest/date
+   state before/after. Define each population and unsupported reader precisely.
+   Unknown queue/date coverage remains unknown; no absence-of-notification proof.
+   Do not require a whole queue/save decoder merely to compare supported fields.
+3. Compare to the COMPLETE952 route: entry has no script/item/deferred effects;
+   reply writes only Kotar_povtor2 and closes, no item/quest/audio command. Distinguish
+   native observation, resource calculation, admission and unobserved effects.
+   A bounded native sample cannot prove unrestricted effect absence or causality.
+4. If comparison agrees, preserve the native contract and update docs/evidence/
+   factual STATE with only the newly supported parity labels. The already runnable
+   port is the immediate consumer; no gratuitous implementation change is needed.
+   If it disagrees, reconcile the exact script input/route/receiver and implement
+   the smallest independently supported correction in that same session surface,
+   with observing regression and actual UI output verification. An unresolved
+   prerequisite triggers early review, never a captured-state seed or fake return.
+5. Default verifies any changed port behavior plus the initial/farewell/repeat/
+   close chain, retained dated quest/item/pending data and active/prior-scene/
+   double-open guards. Preserve discriminating controls; perform targeted ablation
+   where practical, naming what it observes. Native owned-runtime/HKCU/input-root/
+   instrumentation cleanup is explicit even on failed attempts.
 
-## Short ordered work and checkpoints
+## Short ordered work and early review
 
-- Offline first: reconcile the existing941/942/945 contracts with saved949 data;
-  choose the earliest unobserved edge and a minimal existing observer/control.
-  Pin its implementation/resources and output persistence before runtime.
-- Only then, when live mode permits, run a predeclared bounded diagnostic whose
-  evidence distinguishes the command/action hypothesis. A native input is allowed
-  only with this new observation basis, never a third unchanged candidate-click
-  experiment. No coordinate/click sweep or guessed alternative button.
-- Prefer read-only snapshots where adequate. If a chosen edge genuinely requires
-  debugger instrumentation, first satisfy the existing single-arm/screenshot/
-  staged-persistence/restore-and-cleanup discipline; no broad multi-site tracing.
-  Do not weaken identity, foreground, protected-input or cleanup gates.
-- At a sufficient contract integrate immediately through existing session models;
-  otherwise close the concrete hypothesis and review. Default owns verification,
-  evidence, STATE/single NEXT and report accounting; this strategic review performs
-  no experiment or implementation.
+- First inspect the pinned951 route and952 expected complete result, select the
+  smallest existing observer covering reply→close and declare its sample scope.
+- Execute one permitted ordinary native selected-reply comparison, using settled
+  screenshot/identity/foreground gates. Do not recapture the already proven
+  opening as a standalone milestone or select another conversation afterwards.
+- Compare immediately; publish supported fidelity or land the bounded correction
+  and observing regression. Record all failed/interrupted attempts in accounting.
+- Review immediately on achieved outcome, contradiction/material departure,
+  unsafe/unavailable prerequisite, two equivalent failures, demonstrated bottleneck,
+  protected edit, or before exceeding N. No spare-iteration spending.
 
-## Stops, boundaries and recommendations
+## Boundaries and recommendations
 
-Review on decisive bounded localization without repeat, achieved integration,
-unchanged no-dialogue-only result, failed observation/control that invalidates
-the route, two materially equivalent failures, material departure, contradiction,
-protected edit, demonstrated operational bottleneck or before exceeding N.
-No more cursor-ID12-only retries, passive-wait extensions, camera diagnosis,
-P618 terrain work or generic harness rebuilding. If offline localization cannot
-yield a discriminating diagnostic, report that exact limitation for early review,
-not an unobserved all-subsystem requirement.
+Respect factual STATE mode and immutable configured inputs; native execution uses
+only owned disposable runtime, project-local outputs, verified identity/foreground,
+reversible instrumentation if genuinely necessary and cleanup gates. Prefer the
+existing read-only/no-INT3 procedure. No runtime action occurs during this review.
+Do not wait for optional user help; if mode forbids runtime, use bounded saved
+comparison work that materially narrows this exact dependency and review rather
+than pretending a new observation occurred.
 
-Immutable configured inputs; disposable-only native writes; verified ownership,
-snapshot persistence and cleanup/HKCU restoration. Respect current STATE mode.
-USER_ACTIVE_BACKGROUND_ONLY forbids native launch/input; useful offline contract
-work remains autonomous and must not fabricate runtime acceptance.
-Successful948/949 durations198.03s/198.75s are whole-run proxies, not a measured
-optimization result; failed setup/offline cost is unavailable. No optimization
-cycle is authorized by this plan. Preserve unrelated working-tree changes.
-One meaningful milestone per external invocation; never start `/loop`.
-Russian USER_ACTIONS remains “Сейчас помощь пользователя не требуется.”
-There are no unresolved user-action IDs or user-only prerequisites.
+No natural port actor admission, dynamic selected-source proof, further repeat
+counts, bow/arrows/equipment/combat, unrestricted VM, full travel/world initialization
+or save/load is required or implied. Seed1/reset0 inventory, manual scenes,
+placement/HUD/audio retain their labels until independently resolved. P382's portable
+current-actor characteristic producer remains separate; captured intel5 is not a seed.
+
+No optimization cycle:952's11.85s Tk smoke and earlier roughly198–210s native runs
+measure different work, not speedup. Reuse bounded observers; no generic harness
+rewrite. Preserve unrelated changes and one substantive milestone per external
+invocation; never start `/loop`.
+
+USER_ACTIONS: “Сейчас помощь пользователя не требуется.” No unresolved user-action
+IDs or user-only prerequisites; optional assistance cannot block autonomous work.

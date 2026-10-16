@@ -1,0 +1,96 @@
+{
+  "iteration": 952,
+  "cycle_id": "RE-C004",
+  "classification": "PORT_CALCULATED_RETAINED_REPEAT_INTEGRATED_NATIVE_REPLY_UNOBSERVED",
+  "target_outcome": "Connect the calculated initial Kotar farewell session to one explicit retained-state repeat with packaged text and fully calculated close effects.",
+  "new_executable_behavior": {
+    "surface": "replay.input_play Tk viewer, L1_3",
+    "entry": "After calculated farewell close and quest-queue drain, one explicit same-session repeat reuses current inventory, script, quest, diary, clock, and DialoguePresentation objects; resets only supported LastPhrase/LastAnswer and initializes admitted DialogueDelivery generation for the first page.",
+    "page": [
+      {"key": "0x3203", "text": "Не задерживайся здесь. "},
+      {"key": "0x321A", "text": "Да, учитель..."}
+    ],
+    "reply": "0x321A computes Kotar_povtor=2 and closes generation2. No item, inventory, quest, diary, or deferred-command effect is calculated. Further repeat is disabled.",
+    "classification_boundary": "PORT_ONLY explicit UI admission and resource-calculated reply; no captured page injection, no claimed native actor admission or reply parity. The initial farewell answer is also explicitly labelled calculated-only because it was not selected in native. Repeat sound is PORT_ONLY."
+  },
+  "native_checkpoint_reused": {
+    "iteration": 951,
+    "screenshot": "runs/iteration951-kotar-admission/attempt-1/repeat-after-250ms.png",
+    "sha256": "9c2b639a62086035d70e5094e810215b04cd2217cec0fe5953fec44a1bc0414a",
+    "visible_text": ["Верховный Жрец Котар: Не задерживайся здесь.", "1. Да, учитель..."],
+    "reply_selected": false,
+    "meaning": "Native visible-text checkpoint only. It does not establish a native selected reply, script route, or reply-side-effect parity."
+  },
+  "resource_calculation": {
+    "script": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+    "script_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+    "declarations": "scripts\\dialogs_special\\zlato_vars.scr",
+    "declarations_sha256": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726",
+    "phrases": "sdb\\dialogs\\dialogsphrases.sdb",
+    "phrases_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+    "complete_visited_node_count": 130,
+    "post_farewell_retained_state": {
+      "L1_Svetlograd_n1_GetWeapon": 0.0,
+      "Kotar_povtor": 1.0,
+      "L23_IvlisHome_HelpIvlis": 0.0,
+      "L1_Svetlograd_s1_MainQuest": 1.0
+    },
+    "repeat_entry_effects": {
+      "state_writes": [],
+      "item_commands": [],
+      "deferred_commands": [],
+      "audio": {"name": "Kotar\\ne_zaderzhyvajasa.ogg", "status": "PORT_ONLY"}
+    },
+    "repeat_reply_effects": {
+      "state_writes": [["Kotar_povtor", 2.0]],
+      "item_commands": [],
+      "deferred_commands": [],
+      "audio_commands": [],
+      "close_requested": true,
+      "next_delivery": {"generation": 2, "active": false}
+    },
+    "inventory_baseline_limit": "The tested fresh-Hero inventory model remains PORT_ONLY (world_level=0, rng_seed=1); this invocation carries its already calculated session object and does not claim native initialization parity."
+  },
+  "actual_viewer_verification": {
+    "invocation": "python runs/iteration952-retained-repeat/ui_smoke.py",
+    "driver": "Pillow ImageGrab of the actual Tk viewer desktop window; GoldenLand.exe and DXWnd.exe not launched.",
+    "result": "5 visible state checkpoints; clean exit; errors=[]; exact item-object, quest-root, pending-record, and dated-diary-root equality across repeat-open and repeat-close assertions.",
+    "ui_smoke_record": "runs/iteration952-retained-repeat/ui/smoke-result.json",
+    "screenshots": [
+      {"name": "farewell-calculated-closed", "path": "runs/iteration952-retained-repeat/ui/farewell-calculated-closed.png", "sha256": "742f82a8f95b55c5d71a8b96f7ccd20b4048f8739d3a0eb9b945e12b58acebce"},
+      {"name": "retained-repeat-open", "path": "runs/iteration952-retained-repeat/ui/retained-repeat-open.png", "sha256": "b1fede5b3daa0b557476981b561e1be40b9b4c812d22ce07d412699f897fa867"},
+      {"name": "retained-repeat-closed", "path": "runs/iteration952-retained-repeat/ui/retained-repeat-closed.png", "sha256": "fc6f2ea363d643c770b49399056000c6ffae512ae3e6e107f8801393250a9b05"}
+    ],
+    "guard_controls": [
+      "Closed initial admission plus a test-only scene_changed flip: start callback left session signature unchanged.",
+      "Active repeat: duplicate start callback left session signature unchanged.",
+      "Closed repeat: further-repeat button is disabled and direct callback left session signature unchanged."
+    ]
+  },
+  "detailed_calculation_and_run_artifacts": {
+    "resource_calculation_runner": "runs/iteration952-retained-repeat/evaluate_repeat.py",
+    "resource_calculation_output": "runs/iteration952-retained-repeat/resource-evaluation.json",
+    "viewer_smoke_runner": "runs/iteration952-retained-repeat/ui_smoke.py",
+    "viewer_output_directory": "runs/iteration952-retained-repeat/ui/"
+  },
+  "verification": {
+    "tests": "python -m unittest tests.test_cscript_dialogue_subset tests.test_dialogue_delivery: 27 passed. python tests/run_all.py: TOTAL 336 tests OK; changed dialogue count floors were raised to 19/8 afterwards; preexisting save-corpus/travel floor advisories remain non-failing.",
+    "cleanup": "The Tk viewer exited cleanly. No GoldenLand/DXWnd process, debugger, or instrumentation was launched by Iteration952."
+  },
+  "remaining_limits": [
+    "The Iteration951 native repeat phrase/reply remains unselected; Iteration952 did not perform native input or record native reply side effects.",
+    "The calculated-only initial farewell choice and repeat admission are not recovered natural actor interaction.",
+    "Native repeat sound playback, further repeat counts, bow/arrows, equipment route, unrestricted CScript, world initialization, and save/load persistence remain unsupported."
+  ],
+  "code_and_docs": [
+    "replay/input_play.py",
+    "replay/README.md",
+    "tests/test_cscript_dialogue_subset.py",
+    "tests/test_dialogue_delivery.py",
+    "tests/run_all.py"
+  ],
+  "measured_usage": {
+    "actual Tk smoke wall time seconds": 11.85,
+    "research_time_or_token_usage": "unavailable"
+  }
+}

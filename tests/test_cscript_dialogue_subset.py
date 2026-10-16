@@ -6,15 +6,18 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
+from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
-from input_play import (_anchor_calculated_kotar_page, _calculated_kotar_page,
-                        _kotar_native_anchor_records, _kotar_script_nodes,
-                        _observed_kotar_pages, _initial_kotar_page,
-                        _kotar_initial_world_inputs)
+from input_play import (
+    _anchor_calculated_kotar_page, _calculated_kotar_farewell_choice,
+    _calculated_kotar_page, _calculated_retained_kotar_repeat,
+    _kotar_native_anchor_records, _kotar_script_nodes, _observed_kotar_pages,
+    _initial_kotar_page, _kotar_initial_world_inputs)
+import input_play
 from pak_reader import Pak
 from inventory import initialize_fresh_hero_inventory
 
@@ -277,6 +280,84 @@ class TestKotarCscriptSubset(unittest.TestCase):
                 (0x07000004, 'road', None),
                 (0x07000001, 'road', 'road_1')])
         self.assertNotIn('quest_state', terminal['script_state'])
+
+    def test_retained_repeat_is_resource_calculated_and_reuses_only_retained_state(self):
+        before = initialize_fresh_hero_inventory(
+            self.scripts, self.sdb, self.items, world_level=0, rng_seed=1)
+        initial = _initial_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes,
+            _kotar_initial_world_inputs(self.scripts),
+            current_inventory=before, items_pak=self.items)
+        first = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, initial,
+            selected_reply_key=0x3551,
+            current_inventory=initial['current_inventory'], items_pak=self.items)
+        second = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, first,
+            selected_reply_key=0x3AAD,
+            current_inventory=first['current_inventory'], items_pak=self.items)
+        farewell_page, farewell_anchor = _anchor_calculated_kotar_page(
+            second, _kotar_native_anchor_records(self.pages))
+        self.assertEqual(farewell_page['keys'], [0x3B2F, 0x3583])
+        self.assertNotIn(0x3583, farewell_anchor['selectable_keys'])
+        farewell_choice = _calculated_kotar_farewell_choice(
+            self.levels, self.sdb, 'l1_3', self.nodes, farewell_page,
+            items_pak=self.items)
+        self.assertEqual(farewell_choice['selectable_keys'], [0x3583])
+        self.assertEqual(
+            farewell_choice['calculated_only_selectable_keys'], [0x3583])
+        farewell = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, farewell_choice,
+            selected_reply_key=0x3583,
+            current_inventory=second['current_inventory'], items_pak=self.items)
+        retained_inventory = farewell['current_inventory']
+        retained_state = farewell['script_state']
+        self.assertTrue(farewell['close_requested'])
+        self.assertEqual(retained_state, {
+            'L1_Svetlograd_n1_GetWeapon': 0.0,
+            'Kotar_povtor': 1.0,
+            'L23_IvlisHome_HelpIvlis': 0.0,
+            'L1_Svetlograd_s1_MainQuest': 1.0,
+        })
+        self.assertEqual(retained_inventory.count_reference(1019), 1)
+
+        with patch.object(
+                input_play, '_anchor_calculated_kotar_page',
+                side_effect=AssertionError('native anchor must not supply repeat page')):
+            repeat = _calculated_retained_kotar_repeat(
+                self.levels, self.sdb, 'l1_3', self.nodes, retained_state,
+                current_inventory=retained_inventory, items_pak=self.items)
+        self.assertEqual(repeat['keys'], [0x3203, 0x321A])
+        self.assertEqual(repeat['lines'], ['Не задерживайся здесь. ', 'Да, учитель...'])
+        self.assertEqual(repeat['state_writes'], ())
+        self.assertEqual(repeat['item_commands'], ())
+        self.assertEqual(repeat['deferred_commands'], ())
+        self.assertEqual(repeat['current_inventory'], retained_inventory)
+        self.assertEqual(repeat['selectable_keys'], [0x321A])
+        self.assertTrue(repeat['repeat_reply_resource_calculated'])
+
+        reply = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, repeat,
+            selected_reply_key=0x321A, current_inventory=retained_inventory,
+            items_pak=self.items)
+        self.assertTrue(reply['close_requested'])
+        self.assertEqual(reply['script_state']['Kotar_povtor'], 2.0)
+        self.assertEqual(reply['item_commands'], ())
+        self.assertEqual(reply['deferred_commands'], ())
+        self.assertEqual(reply['current_inventory'], retained_inventory)
+        self.assertEqual(retained_inventory.count_reference(1019), 1)
+        self.assertEqual(reply['script_state']['L1_Svetlograd_s1_MainQuest'], 1.0)
+        self.assertEqual(reply['script_state']['L1_Svetlograd_n1_GetWeapon'], 0.0)
+        self.assertEqual(reply['script_state']['L23_IvlisHome_HelpIvlis'], 0.0)
+
+    def test_retained_repeat_rejects_a_non_farewell_state(self):
+        state = _kotar_initial_world_inputs(self.scripts)
+        with self.assertRaisesRegex(ValueError, 'farewell boundary'):
+            _calculated_retained_kotar_repeat(
+                self.levels, self.sdb, 'l1_3', self.nodes, state,
+                current_inventory=initialize_fresh_hero_inventory(
+                    self.scripts, self.sdb, self.items, world_level=0, rng_seed=1),
+                items_pak=self.items)
     def test_unoffered_user_reply_is_rejected(self):
         stage1 = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])

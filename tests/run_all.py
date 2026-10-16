@@ -41,9 +41,9 @@ def run(path):
 # because a lost test is not a failure. These floors turn that into a failure.
 FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 12, 'test_dialogue_corpus.py': 6,
-    'test_cscript_dialogue_subset.py': 17,
+    'test_cscript_dialogue_subset.py': 19,
     'test_dialogue_presentation.py': 6,
-    'test_dialogue_delivery.py': 7,
+    'test_dialogue_delivery.py': 8,
     'test_global_map.py': 2, 'test_interaction.py': 4, 'test_movement.py': 8,
     'test_person_placement.py': 33,
     'test_render_debug.py': 7,
@@ -65,6 +65,7 @@ FLOORS = {
     'test_quest_registration.py': 11,
     'test_game_clock.py': 6,
     'test_save_vars.py': 4,
+    'test_re_workflow.py': 10,
     # Iteration845 replaced obsolete assertions for the previously swapped
     # cell_groups/points_entrance layouts; the corrected contract set is 25.
     'test_script_parser_contract.py': 25,

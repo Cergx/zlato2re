@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C004",
+  "final_revision": 1,
+  "iteration_range": [
+    952,
+    952
+  ],
+  "started_iterations": [
+    952
+  ],
+  "iteration_outcomes": {
+    "952": "completed"
+  },
+  "budget_N": 5,
+  "counted_iterations": 1,
+  "status": "completed",
+  "outcome": "One explicitly admitted retained-state Kotar repeat is integrated into the existing runnable Tk session after calculated farewell and quest drain. Complete packaged entry matches independent native951 visible text; exact retained inventory, dated quest/diary and pending records survive entry and calculated reply/close. Reply calculates only Kotar_povtor=2 and close. Native selected-reply, natural port admission and further-repeat parity remain unclaimed. Early achieved-outcome close; unused iterations not spent.",
+  "acceptance_met": true,
+  "new_executable_gameplay_behavior": true,
+  "next_cycle": "RE-C005",
+  "review_path": "reviews/review-RE-C004.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C004/task-plan-r1.md",
+    "sha256": "415c24a25f06560f87cfd9ebcd2ae4d614afc583b2e439df1f7ac7bcc3ea84c1"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C004/iteration-reports.md",
+    "sha256": "8df4d77da4d77c447f03f94685920ddc7df94a34491c4e831f234b45159257af"
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-952.json",
+    "runs/iteration952-retained-repeat/resource-evaluation.json",
+    "runs/iteration952-retained-repeat/ui/smoke-result.json",
+    "runs/iteration952-retained-repeat/ui_smoke.py",
+    "runs/iteration951-kotar-admission/attempt-1/repeat-after-250ms.png"
+  ],
+  "interpretation_limits": "Resource-calculated reply, explicit PORT_ONLY admission/audio and inventory bootstrap. Native951 reply unselected; no native effect, actor-route, wire, layout, further-repeat or save/load parity. Reported tests were inspected, not rerun by reviewer; no new production-ablation sequence claimed."
+}

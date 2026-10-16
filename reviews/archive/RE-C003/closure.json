@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C003",
+  "final_revision": 1,
+  "iteration_range": [950, 951],
+  "started_iterations": [950, 951],
+  "iteration_outcomes": {"950": "research-only", "951": "partial"},
+  "budget_N": 3,
+  "counted_iterations": 2,
+  "status": "partial",
+  "outcome": "The bounded admission investigation reached a decisive ordinary native post-farewell Kotar reopening in Iteration951 after Iteration950 reconciled the missing hit-at-delivery edge. One settled down/up was gated on the same-sample unique Kotar Client ID2 pointer before down and observed equal at held100ms; the pointer was null before release. Visible repeat phrase and unselected reply persisted at +250ms/+1s/+5s with active caller22/generation1, LastPhrase/LastAnswer reset to zero and unchanged named quest/item-owner brackets. Dynamic selected source and reply effects remain unobserved. Conditional retained-state port integration and G1 acceptance are unmet; no new executable gameplay. Close early at two of three iterations and transition to bounded admitted repeat integration, not additional source/action tracing.",
+  "acceptance_met": false,
+  "admission_investigation_decisive": true,
+  "new_executable_gameplay_behavior": false,
+  "next_cycle": "RE-C004",
+  "review_path": "reviews/review-RE-C003.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C003/task-plan-r1.md",
+    "sha256": "b333727f16bf701451934a75c5bc2bc0fe621ec4a0d487299611c8e6c5f816b9"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C003/iteration-reports.md",
+    "sha256": "d5ae890971e0c1c34528341fa780e8158919cece8c23f66b2bb06c132369b6da"
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-950.json",
+    "evidence/product-iteration-951.json",
+    "runs/iteration951-kotar-admission/iteration-report.md",
+    "runs/iteration951-kotar-admission/attempt-1/item-observation.json",
+    "runs/iteration951-kotar-admission/attempt-1/repeat-after-250ms.png",
+    "runs/iteration951-kotar-admission/attempt-1/harness-stdout.log",
+    "runs/20261016T095003.542767Z-input-8f8ffba3/manifest.json",
+    "evidence/product-iteration-949.json",
+    "evidence/product-iteration-942.json"
+  ],
+  "interpretation_limits": "No reply selected, no captured Type12 repeat record, no new item/reward/bow/arrows/equipment/port behavior; world identity-list candidate is not the dynamic selected source. Product933's retained hypothetical resource control reaches only the first repeat phrase, not a fully validated repeat/return route. No original iteration report or evidence was rewritten."
+}

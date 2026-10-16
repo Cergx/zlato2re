@@ -487,7 +487,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     state = {
         'done': False, 'dialogue_index': None,
         'dialogue_page_kind': None, 'dialogue_page': None,
-        'dialogue_error': None, 'dialogue_choice_buttons': [],
+        'dialogue_admission': None, 'dialogue_error': None,
+        'dialogue_choice_buttons': [],
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
@@ -1411,15 +1412,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if dialogue_choice_frame is None:
             return
         selectable = set(page.get('selectable_keys', ()))
+        calculated_only = set(page.get('calculated_only_selectable_keys', ()))
         line_by_key = dict(zip(page.get('display_keys', ())[1:],
                                page.get('lines', ())[1:]))
         for key in page.get('display_keys', ())[1:]:
             if key not in selectable:
                 continue
             line = line_by_key[key]
+            prefix = ('Choose calculated PORT_ONLY (native reply not observed) '
+                      if key in calculated_only else 'Choose ')
             button = tkinter.Button(
                 dialogue_choice_frame,
-                text='Choose 0x%04X: %s' % (key, line),
+                text=prefix + '0x%04X: %s' % (key, line),
                 anchor='w', justify='left',
                 wraplength=max(240, frame_width - 24),
                 command=lambda selected_key=key:
@@ -1436,7 +1440,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = state['dialogue_index']
         is_calculated_choice_page = (
             state['dialogue_page_kind'] == 'calculated'
-            and index in (0, 1, 2, 3, 4, 5))
+            and (index in (0, 1, 2, 3, 4, 5)
+                 or (index == 'retained_repeat'
+                     and state['dialogue_admission'] == 'retained_repeat')
+                 or (index == 'calculated_farewell'
+                     and state['dialogue_admission'] == 'initial')))
         if is_calculated_choice_page:
             if (dialogue_choice_frame is not None
                     and state['dialogue_choice_buttons']
@@ -1544,16 +1552,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return True
 
 
-    def receive_calculated_kotar_page(calculated, required_index=None):
-        page, anchor = _anchor_calculated_kotar_page(
-            calculated, dialogue_anchor_records)
+    def receive_calculated_kotar_page(calculated, required_index=None,
+                                      admission=None):
+        retained_repeat = admission == 'retained_repeat'
+        if retained_repeat:
+            if (state['dialogue_admission'] != 'closed_initial'
+                    or state['dialogue_delivery'] is None
+                    or state['dialogue_delivery'].active
+                    or not presentation.closed
+                    or not kotar_repeat_state_ready()):
+                raise ValueError('retained repeat lacks a completed admitted farewell state')
+            page = calculated
+            anchor = {
+                'viewer_index': 'retained_repeat',
+                'selectable_keys': page.get('selectable_keys', ()),
+            }
+            delivery = DialogueDelivery(0, True)
+        else:
+            page, anchor = _anchor_calculated_kotar_page(
+                calculated, dialogue_anchor_records)
+            if (page.get('keys') == [0x3B2F, 0x3583]
+                    and 0x3583 not in anchor.get('selectable_keys', ())):
+                page = _calculated_kotar_farewell_choice(
+                    levels_pak, sdb_pak, scene.name, dialogue_script_nodes, page,
+                    items_pak=items_pak)
+                anchor = {
+                    **anchor,
+                    'viewer_index': 'calculated_farewell',
+                    'selectable_keys': page['selectable_keys'],
+                }
+            delivery = state['dialogue_delivery']
         if required_index is not None and anchor['viewer_index'] != required_index:
             raise ValueError('calculated page matched an unexpected native checkpoint')
-        delivery = state['dialogue_delivery']
-        bootstrap = (delivery is not None and delivery.generation == 0
+        bootstrap = (not retained_repeat and delivery is not None
+                     and delivery.generation == 0
                      and presentation.cached_id is None and presentation.closed)
         if (delivery is None or
-                (not bootstrap and delivery.generation != presentation.cached_id)):
+                (not retained_repeat and not bootstrap
+                 and delivery.generation != presentation.cached_id)):
             raise ValueError('calculated page lacks a synchronized active dialogue')
         next_delivery, header = delivery.page(page['keys'][0], page['keys'][1:])
         result = presentation.receive(header, lambda _record: page)
@@ -1563,9 +1599,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_index'] = anchor['viewer_index']
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page
+        if retained_repeat:
+            state['dialogue_admission'] = 'retained_repeat'
+        elif state['dialogue_admission'] is None:
+            state['dialogue_admission'] = 'initial'
         state['dialogue_error'] = None
         state['script_state'] = calculated['script_state']
         state['current_inventory'] = calculated['current_inventory']
+        if kotar_button is not None:
+            kotar_button.configure(
+                text=('Kotar retained repeat active (calculated; native actor '
+                      'admission and reply effects remain unobserved)'
+                      if retained_repeat else
+                      'Kotar initial admitted conversation active'),
+                state='disabled')
         if audio_status_label is not None:
             commands = page.get('audio_commands', ())
             playbacks = page.get('audio_playbacks', ())
@@ -1582,7 +1629,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 audio_status_label.configure(
                     text='No D_PlaySound command on this calculated path.')
         deferred_commands = page.get('deferred_commands', ())
-        if deferred_command_label is not None and deferred_commands:
+        if deferred_command_label is not None and retained_repeat:
+            deferred_command_label.configure(text=(
+                'Explicitly admitted retained-state repeat calculated from the '
+                'compiled resource; visible page matches Iteration951 native '
+                'screenshot. No item/quest effect on entry. The single reply is '
+                'enabled only because its full resource route calculates the '
+                'supported Kotar_povtor increment and close; that reply has not '
+                'been selected in native play. Audio remains PORT_ONLY.'))
+            deferred_command_label.pack(before=label)
+        elif (deferred_command_label is not None
+              and page.get('calculated_only_selectable_keys')):
+            deferred_command_label.configure(text=(
+                'The visible farewell reply is enabled as a resource-calculated '
+                'PORT_ONLY action because its complete supported route grants '
+                'reference1019, queues the known road/road_1 requests and closes. '
+                'Native selection of this reply is not claimed.'))
+            deferred_command_label.pack(before=label)
+        elif deferred_command_label is not None and deferred_commands:
             references = ', '.join(
                 command['reference'] for command in deferred_commands)
             deferred_command_label.configure(
@@ -1678,6 +1742,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # ordinary processing. Only the registration projection is modeled.
         count = quests.notification_count
         if not count:
+            refresh_kotar_admission_button()
             return
         state['current_quests'], notifications = quests.consume()
         state['current_diary'] = state['current_diary'].receive(notifications)
@@ -1692,12 +1757,67 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'full Type12, persistence and close/pause timing remain unsupported.'
                 % (state['script_state']['L1_Svetlograd_s1_MainQuest'], keys, count,
                    state['dialogue_delivery'].generation)))
+        refresh_kotar_admission_button()
+    def kotar_repeat_state_ready():
+        script_state = state['script_state']
+        expected = {
+            'L23_IvlisHome_HelpIvlis': 0.0,
+            'Kotar_povtor': 1.0,
+            'L1_Svetlograd_n1_GetWeapon': 0.0,
+            'L1_Svetlograd_s1_MainQuest': 1.0,
+        }
+        inventory = state['current_inventory']
+        quests = state['current_quests']
+        return (
+            scene.name.lower() == 'l1_3'
+            and not state['scene_changed']
+            and presentation.closed
+            and state['dialogue_delivery'] is not None
+            and not state['dialogue_delivery'].active
+            and state['dialogue_admission'] == 'closed_initial'
+            and all(script_state.get(name) == value
+                    for name, value in expected.items())
+            and inventory is not None
+            and inventory.count_reference(1019) == 1
+            and quests is not None and quests.notification_count == 0
+            and state['current_diary'] is not None
+            and state['game_clock'] is not None)
+
+    def refresh_kotar_admission_button():
+        if kotar_button is None:
+            return
+        mode = state['dialogue_admission']
+        if mode == 'closed_initial' and kotar_repeat_state_ready():
+            kotar_button.configure(
+                text='Open admitted retained-state Kotar repeat (calculated)',
+                state='normal')
+        elif mode == 'closed_initial':
+            kotar_button.configure(
+                text='Kotar repeat waits for exact retained state and empty quest queue',
+                state='disabled')
+        elif mode == 'closed_repeat':
+            kotar_button.configure(
+                text='Further Kotar repeat counts are unsupported',
+                state='disabled')
+        elif mode in ('initial', 'retained_repeat'):
+            kotar_button.configure(
+                text='Kotar calculated conversation active',
+                state='disabled')
+        elif state['scene_changed']:
+            kotar_button.configure(
+                text='Admitted dialogue belongs to prior scene; disabled',
+                state='disabled')
+        else:
+            kotar_button.configure(
+                text='Start admitted Kotar (packaged initial world state)',
+                state='normal')
 
     def receive_calculated_close(calculated):
         delivery = state['dialogue_delivery']
         if (delivery is None or presentation.closed
                 or delivery.generation != presentation.cached_id):
             raise ValueError('calculated close lacks a synchronized active dialogue')
+        closed_admission = state['dialogue_admission']
         next_delivery, close_header = delivery.close()
         next_clock = state['game_clock'].update(int(time.monotonic() * 1000))
         queued_quests = state['current_quests'].enqueue(
@@ -1709,42 +1829,63 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['script_state'] = calculated['script_state']
         state['current_quests'] = queued_quests
         state['dialogue_delivery'] = next_delivery
+        state['dialogue_admission'] = (
+            'closed_initial' if closed_admission == 'initial' else 'closed_repeat')
         clear_dialogue_choice_buttons()
         state['dialogue_index'] = None
         state['dialogue_page_kind'] = None
         state['dialogue_page'] = None
         state['dialogue_error'] = None
-        if kotar_button is not None:
-            kotar_button.configure(
-                text='Kotar reopening after the handoff is unsupported',
-                state='disabled')
         if deferred_command_label is not None:
-            deferred_command_label.configure(text=(
-                'Calculated MainQuest=%g and item grant. Quest requests queued: %d. '
-                'Calculated close prefix delivered through the presentation cache; '
-                'full Type12 payload and host/event-turn timing remain unsupported.'
-                % (state['script_state']['L1_Svetlograd_s1_MainQuest'],
-                   queued_quests.notification_count)))
+            if closed_admission == 'retained_repeat':
+                deferred_command_label.configure(text=(
+                    'Calculated retained-repeat reply closed the page and wrote '
+                    'Kotar_povtor=2; it produced no item or quest commands. Native '
+                    'reply selection/effects and further repeat counts remain '
+                    'unsupported.'))
+            else:
+                deferred_command_label.configure(text=(
+                    'Calculated MainQuest=%g and item grant. Quest requests queued: %d. '
+                    'Calculated close prefix delivered through the presentation cache; '
+                    'full Type12 payload and host/event-turn timing remain unsupported.'
+                    % (state['script_state']['L1_Svetlograd_s1_MainQuest'],
+                       queued_quests.notification_count)))
             deferred_command_label.pack(before=label)
         if state['inventory_visible']:
             inventory_status_label.configure(text=inventory_caption())
+        refresh_kotar_admission_button()
         refresh()
         # Do not drain within the VM or merely by opening the journal.
         root.after_idle(pull_quest_registrations)
-
     def start_kotar_dialogue():
         if (not dialogue_pages or state['scene_changed']
-                or state['dialogue_delivery'] is not None):
+                or state['dialogue_admission'] not in (None, 'closed_initial')):
             return
         try:
-            calculated = _initial_kotar_page(
-                levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
-                _kotar_initial_world_inputs(scripts_pak), audio_player=audio_backend,
+            if state['dialogue_admission'] is None:
+                if state['dialogue_delivery'] is not None:
+                    return
+                calculated = _initial_kotar_page(
+                    levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
+                    _kotar_initial_world_inputs(scripts_pak),
+                    audio_player=audio_backend,
+                    current_inventory=state['current_inventory'], items_pak=items_pak)
+                # Native admitted successful-load reset, not actor/client admission.
+                state['dialogue_delivery'] = DialogueDelivery(0, True)
+                receive_calculated_kotar_page(calculated, required_index=0)
+                return
+            if not kotar_repeat_state_ready():
+                raise ValueError(
+                    'retained Kotar repeat requires the calculated farewell state '
+                    'and an empty quest queue')
+            retained = dict(state['script_state'])
+            retained.update({'LastPhrase': 0, 'LastAnswer': 0})
+            calculated = _calculated_retained_kotar_repeat(
+                levels_pak, sdb_pak, scene.name, dialogue_script_nodes, retained,
+                audio_player=audio_backend,
                 current_inventory=state['current_inventory'], items_pak=items_pak)
-            # Native admitted successful-load reset, not actor/client admission.
-            # Client cache None stays the explicitly PORT_ONLY viewer bootstrap.
-            state['dialogue_delivery'] = DialogueDelivery(0, True)
-            receive_calculated_kotar_page(calculated, required_index=0)
+            receive_calculated_kotar_page(
+                calculated, admission='retained_repeat')
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
             refresh()
@@ -1752,9 +1893,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def select_calculated_choice(selected_key):
         index = state['dialogue_index']
         page = state['dialogue_page']
+        valid_index = (
+            index in (0, 1, 2, 3, 4, 5)
+            or (index == 'retained_repeat'
+                and state['dialogue_admission'] == 'retained_repeat')
+            or (index == 'calculated_farewell'
+                and state['dialogue_admission'] == 'initial'))
         if (state['scene_changed']
                 or state['dialogue_page_kind'] != 'calculated'
-                or index not in (0, 1, 2, 3, 4, 5)
+                or not valid_index
                 or selected_key not in page.get('selectable_keys', ())):
             return
         try:
@@ -2644,6 +2791,132 @@ def _anchor_calculated_kotar_page(page, anchors):
         'selectable_keys': list(anchor.get('selectable_keys', ())),
         'lines': display_lines,
     }, anchor)
+
+
+def _calculated_kotar_farewell_choice(
+        pak_levels, pak_sdb, level, nodes, page, items_pak=None):
+    """Expose only the fully calculated authored farewell action.
+
+    The matching Type12 anchor establishes the visible row, not a selected
+    native reply. This opt-in port action is separately gated on the complete
+    resource route and its existing inventory/quest projections.
+    """
+    if page.get('keys') != [0x3B2F, 0x3583]:
+        raise ValueError('calculated farewell action requires the authored 0x3B2F row')
+    before = page.get('current_inventory')
+    if before is None or items_pak is None:
+        raise ValueError('calculated farewell action requires owner and item templates')
+    expected_state = dict(page['script_state'])
+    expected_state['L1_Svetlograd_s1_MainQuest'] = 1.0
+    expected_items = ({
+        'command_id': 0x05000004,
+        'person': 'Hero',
+        'reference': 'QST_1_0_51',
+        'amount': 1,
+    },)
+    expected_deferred = (
+        {'command_id': 0x07000004, 'reference': 'road'},
+        {'command_id': 0x07000001, 'reference': 'road',
+         'stage_reference': 'road_1'},
+    )
+    result = _calculated_kotar_page(
+        pak_levels, pak_sdb, level, nodes, page,
+        selected_reply_key=0x3583, audio_player=None,
+        current_inventory=before, items_pak=items_pak)
+    after = result.get('current_inventory')
+    if (result.get('source') != 'CSCRIPT_CALCULATED'
+            or not result.get('close_requested')
+            or result.get('keys')
+            or result.get('script_state') != expected_state
+            or result.get('state_writes') != (
+                ('L1_Svetlograd_s1_MainQuest', 1.0),)
+            or result.get('item_commands') != expected_items
+            or result.get('deferred_commands') != expected_deferred
+            or result.get('audio_commands')
+            or after is None or before.count_reference(1019) != 0
+            or after.count_reference(1019) != 1
+            or after.money != before.money):
+        raise ValueError(
+            'farewell reply no longer matches the fully supported calculated effect route')
+    return {
+        **page,
+        'selectable_keys': [0x3583],
+        'calculated_only_selectable_keys': [0x3583],
+        'farewell_reply_resource_calculated': True,
+    }
+
+
+def _calculated_retained_kotar_repeat(
+        pak_levels, pak_sdb, level, nodes, retained_state, audio_player=None,
+        current_inventory=None, items_pak=None):
+    """Admit one explicitly requested, resource-calculated retained repeat.
+
+    This is not native actor/party admission and it does not manufacture a
+    Type12 anchor. The exact visible row is gated by the Iteration951 native
+    screenshot; the reply is offered only after its complete packaged route
+    independently calculates the supported state increment and close.
+    """
+    if level.lower() != 'l1_3' or nodes is None:
+        raise ValueError('retained Kotar CScript graph is unavailable')
+    if not isinstance(retained_state, dict):
+        raise ValueError('retained Kotar script state is not a mapping')
+    expected = {
+        'L23_IvlisHome_HelpIvlis': 0.0,
+        'Kotar_povtor': 1.0,
+        'L1_Svetlograd_n1_GetWeapon': 0.0,
+        'L1_Svetlograd_s1_MainQuest': 1.0,
+    }
+    if any(retained_state.get(name) != value
+           for name, value in expected.items()):
+        raise ValueError('retained Kotar state differs from the calculated farewell boundary')
+    if current_inventory is None or current_inventory.count_reference(1019) != 1:
+        raise ValueError('retained repeat requires the single calculated farewell owner item')
+    if items_pak is None:
+        raise ValueError('retained repeat requires the active item-template archive')
+
+    reset_state = dict(retained_state)
+    reset_state.update({'LastPhrase': 0, 'LastAnswer': 0})
+    page = _kotar_page_from_state(
+        pak_levels, pak_sdb, level, nodes, reset_state, audio_player,
+        current_inventory, items_pak)
+    expected_lines = ['Не задерживайся здесь. ', 'Да, учитель...']
+    if (page.get('source') != 'CSCRIPT_CALCULATED'
+            or page.get('keys') != [0x3203, 0x321A]
+            or page.get('lines') != expected_lines
+            or page.get('state_writes')
+            or page.get('deferred_commands')
+            or page.get('item_commands')
+            or page.get('close_requested')):
+        raise ValueError(
+            'retained repeat differs from the Iteration951 native visible row '
+            'or has entry-side effects')
+
+    selectable = list(page['keys'][1:])
+    if selectable != [0x321A]:
+        raise ValueError('retained repeat reply set differs from observed visible row')
+    close_result = _calculated_kotar_page(
+        pak_levels, pak_sdb, level, nodes, page,
+        selected_reply_key=selectable[0], audio_player=None,
+        current_inventory=page['current_inventory'], items_pak=items_pak)
+    expected_state = dict(page['script_state'])
+    expected_state['Kotar_povtor'] = 2.0
+    if (close_result.get('source') != 'CSCRIPT_CALCULATED'
+            or close_result.get('keys')
+            or not close_result.get('close_requested')
+            or close_result.get('state_writes') != (('Kotar_povtor', 2.0),)
+            or close_result.get('script_state') != expected_state
+            or close_result.get('audio_commands')
+            or close_result.get('deferred_commands')
+            or close_result.get('item_commands')
+            or close_result.get('current_inventory') is not page['current_inventory']):
+        raise ValueError(
+            'retained repeat reply no longer calculates the supported close boundary')
+    return {
+        **page,
+        'display_keys': list(page['keys']),
+        'selectable_keys': selectable,
+        'repeat_reply_resource_calculated': True,
+    }
 
 
 def _smoke(scene, sprite, pages, output_dir, scale=4):

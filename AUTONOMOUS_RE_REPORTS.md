@@ -1,23 +1,20 @@
-<!-- re-reports {"cycle_id":"RE-C003","review_baseline":949} -->
+<!-- re-reports {"cycle_id":"RE-C005","review_baseline":952} -->
 
 # Active autonomous RE iteration reports
 
-RE-C003 starts after factual Iteration949. No substantive iteration has started
+RE-C005 starts after factual Iteration952. No substantive iteration has started
 in this cycle. Strategic review and results reporting are workflow operations,
 not gameplay RE iterations.
 
-RE-C002 revision1 is superseded with partial native progress, G1 unmet and no new
-port gameplay. Its verbatim final plan and complete Iteration948/949 reports are
-preserved under `reviews/archive/RE-C002/`, with closure metadata there and review
-at `reviews/review-RE-C002.md`. Archives were read and byte/hash verified before
-this reset. Earlier RE-C001 corrected sources remain immutable in its archive.
+RE-C004 revision1 closes completed after Iteration952, early at 1 of N=5:
+one retained-state, explicitly admitted Kotar repeat and resource-calculated close
+now execute in the actual Tk session. Native selected-reply/effect parity and
+natural port actor admission remain unclaimed. The exact final C004 plan and
+complete reports, including start/outcome, are preserved under
+`reviews/archive/RE-C004/`, with closure there and independent assessment in
+`reviews/review-RE-C004.md`. Archives were read and byte/hash verified, and closure,
+review and next plan validated before this reset. Earlier archives are retained.
 
 Default appends durable starts and one final report per iteration through
 `tools/re_workflow.py`; only slow archives/resets this file after verified archives.
 This header becomes active only after verified transition activation.
-
-<!-- re-start {"iteration": 950, "iteration_id": "Iteration950", "cycle_id": "RE-C003", "started_utc": "2026-10-16T09:25:03.623731+00:00"} -->
-
-<!-- re-report {"iteration": 950, "iteration_id": "Iteration950", "cycle_id": "RE-C003", "outcome": "research-only", "body_sha256": "a11f85a11f7a4e1c0143daac14c97147baa148a451ce87d7b3a7760e9ae688dc"} -->
-Iteration950 / RE-C003 — intended outcome: offline reconcile Iteration949 with the 941/942/945 admission controls and choose a discriminating observer. Actual result: the 949 saved snapshots show Hero ID22 at raw positions (3354,643), then (3473,596) with Client action dword 5 at +1s, then (3510,607) with dword 0 at +5s; Kotar stayed (3414,616), dialogue remained absent, and named/context/owner brackets were unchanged. This is a temporal post-input movement/action-field change, not proof that the click hit Kotar or that the dword means actor admission. The earliest unobserved edge is hit pointer at button delivery and its mapping to selected-source/action state. Reuse Iter940 settled-click pointer samples and the Iter945 read-only Hero route/interaction/queue sampler; their P618/P382 controls are distinct positive controls, not Kotar-repeat evidence. No code, native runtime, or instrumentation changed. Evidence: `evidence/product-iteration-950.json`; prior data hashes and exact controls are linked there. Next: one gated diagnostic only if live hit pointer equals the unique Kotar client pointer. Usage/time unavailable.
-<!-- /re-report -->

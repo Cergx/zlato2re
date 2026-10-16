@@ -1,0 +1,543 @@
+{
+  "iteration": 951,
+  "cycle": "RE-C003",
+  "classification": "DECISIVE_NATIVE_DIALOGUE_ADMISSION_OBSERVED_NO_PORT_CHANGE",
+  "target_outcome": "Observe one ordinary Kotar hit-gated input after farewell and determine whether it opens a dialogue and which native state changes accompany that interval.",
+  "new_executable_behavior": false,
+  "observation": {
+    "result": "REENTRY_DIALOGUE_VISIBLE_AND_ACTIVE",
+    "native_dialogue": {
+      "speaker_and_phrase": "Верховный Жрец Котар: Не задерживайся здесь.",
+      "visible_reply": "1. Да, учитель...",
+      "reply_selected": false,
+      "basis": "direct visual inspection of repeat-after-250ms.png"
+    },
+    "input": {
+      "client_point": [
+        570,
+        315
+      ],
+      "screen_point": [
+        579,
+        351
+      ],
+      "gesture": "single settled left-button down/up at the unchanged verified cursor point; no cursor movement",
+      "owner_pointer": "0x40b2e60",
+      "expected_same_sample_kotar_client_id2_pointer": "0x10fce100",
+      "foreground_before_down": 4196162,
+      "down_delivered": true,
+      "down_events": 1,
+      "up_events": 1,
+      "release_confirmed": true,
+      "samples": [
+        {
+          "phase": "pre_down",
+          "hit_pointer": "0x10fce100",
+          "owner_selection_raw_plus_0x41c": 0,
+          "owner_action_dwords_raw_plus_0x424": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "world_identity_list_candidate": {
+            "world_pointer": "0x4113910",
+            "identity_table_pointer": "0x3f8efa8",
+            "first_record_pointer": "0x40b3990",
+            "first_record_actor_key": 22,
+            "interpretation": "world actor-identity-list candidate; not asserted to be the dynamic producer selected-source row"
+          }
+        },
+        {
+          "phase": "held_100ms",
+          "hit_pointer": "0x10fce100",
+          "owner_selection_raw_plus_0x41c": 0,
+          "owner_action_dwords_raw_plus_0x424": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "world_identity_list_candidate": {
+            "world_pointer": "0x4113910",
+            "identity_table_pointer": "0x3f8efa8",
+            "first_record_pointer": "0x40b3990",
+            "first_record_actor_key": 22,
+            "interpretation": "world actor-identity-list candidate; not asserted to be the dynamic producer selected-source row"
+          }
+        },
+        {
+          "phase": "held_before_release_350ms",
+          "hit_pointer": "0x0",
+          "owner_selection_raw_plus_0x41c": 0,
+          "owner_action_dwords_raw_plus_0x424": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "world_identity_list_candidate": {
+            "world_pointer": "0x4113910",
+            "identity_table_pointer": "0x3f8efa8",
+            "first_record_pointer": "0x40b3990",
+            "first_record_actor_key": 22,
+            "interpretation": "world actor-identity-list candidate; not asserted to be the dynamic producer selected-source row"
+          }
+        },
+        {
+          "phase": "after_release",
+          "hit_pointer": "0x0",
+          "owner_selection_raw_plus_0x41c": 0,
+          "owner_action_dwords_raw_plus_0x424": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "world_identity_list_candidate": {
+            "world_pointer": "0x4113910",
+            "identity_table_pointer": "0x3f8efa8",
+            "first_record_pointer": "0x40b3990",
+            "first_record_actor_key": 22,
+            "interpretation": "world actor-identity-list candidate; not asserted to be the dynamic producer selected-source row"
+          }
+        }
+      ]
+    },
+    "actor_identity": {
+      "rule": "same-sample unique Client entity_id 2 and Server type-2 actor_key 2; both names and raw positions must match",
+      "pre_hover": {
+        "valid": true,
+        "client_row_count": 1,
+        "client": {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fce100",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        "server_type2_count_for_key2": 1,
+        "server": {
+          "slot": 2,
+          "pointer": "0x106ab690",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "join_rule": "same-sample unique Client entity_id 2 and Server type-2 actor_key 2; both names and raw positions must match"
+      },
+      "pre_input_same_actor_pointers_from_hover": true,
+      "post_250ms": {
+        "valid": true,
+        "client_row_count": 1,
+        "client": {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fce100",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        "server_type2_count_for_key2": 1,
+        "server": {
+          "slot": 2,
+          "pointer": "0x106ab690",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "join_rule": "same-sample unique Client entity_id 2 and Server type-2 actor_key 2; both names and raw positions must match"
+      },
+      "modules_stable_pre_input": true,
+      "owner_pointer_stable_pre_input": true
+    },
+    "dialogue_visibility_samples": [
+      {
+        "delay": "250ms",
+        "visible": true,
+        "context": {
+          "pointer": "0x411f7c8",
+          "generation": 1,
+          "active": 1,
+          "script": "0x11189478",
+          "caller": 22
+        },
+        "screenshot": {
+          "phase": "repeat-after-250ms",
+          "path": "runs/iteration951-kotar-admission/attempt-1/repeat-after-250ms.png",
+          "sha256_observer": "9c2b639a62086035d70e5094e810215b04cd2217cec0fe5953fec44a1bc0414a"
+        }
+      },
+      {
+        "delay": "1s",
+        "visible": true,
+        "context": {
+          "pointer": "0x411f7c8",
+          "generation": 1,
+          "active": 1,
+          "script": "0x11189478",
+          "caller": 22
+        },
+        "screenshot": {
+          "phase": "repeat-after-1s",
+          "path": "runs/iteration951-kotar-admission/attempt-1/repeat-after-1s.png",
+          "sha256_observer": "f758127c469a0c328888174d430c6cfc13edbd2050e2cb44d5d2a3ed68b2471b"
+        }
+      },
+      {
+        "delay": "5s",
+        "visible": true,
+        "context": {
+          "pointer": "0x411f7c8",
+          "generation": 1,
+          "active": 1,
+          "script": "0x11189478",
+          "caller": 22
+        },
+        "screenshot": {
+          "phase": "repeat-after-settle",
+          "path": "runs/iteration951-kotar-admission/attempt-1/repeat-after-settle.png",
+          "sha256_observer": "e38179e112a1c4ec0b1a2bbc042167ff42dbedfff69256d5a105c7162df45abd"
+        }
+      }
+    ],
+    "named_variables_before_input": {
+      "Kotar_povtor": {
+        "raw": "000000000000f03f00000000",
+        "double": 1.0,
+        "type_word": 0,
+        "stable": true
+      },
+      "L1_Svetlograd_s1_MainQuest": {
+        "raw": "000000000000f03f00000000",
+        "double": 1.0,
+        "type_word": 0,
+        "stable": true
+      },
+      "L1_Svetlograd_n1_GetWeapon": {
+        "raw": "000000000000000000000000",
+        "double": 0.0,
+        "type_word": 0,
+        "stable": true
+      },
+      "LastPhrase": {
+        "raw": "000000008097cd4001000000",
+        "double": 15151.0,
+        "type_word": 1,
+        "stable": true
+      },
+      "LastAnswer": {
+        "raw": "0000000080c1ca4001000000",
+        "double": 13699.0,
+        "type_word": 1,
+        "stable": true
+      }
+    },
+    "named_variables_after_input": [
+      {
+        "Kotar_povtor": {
+          "raw": "000000000000f03f00000000",
+          "double": 1.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "L1_Svetlograd_s1_MainQuest": {
+          "raw": "000000000000f03f00000000",
+          "double": 1.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "L1_Svetlograd_n1_GetWeapon": {
+          "raw": "000000000000000000000000",
+          "double": 0.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "LastPhrase": {
+          "raw": "000000000000000001000000",
+          "double": 0.0,
+          "type_word": 1,
+          "stable": true
+        },
+        "LastAnswer": {
+          "raw": "000000000000000001000000",
+          "double": 0.0,
+          "type_word": 1,
+          "stable": true
+        }
+      },
+      {
+        "Kotar_povtor": {
+          "raw": "000000000000f03f00000000",
+          "double": 1.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "L1_Svetlograd_s1_MainQuest": {
+          "raw": "000000000000f03f00000000",
+          "double": 1.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "L1_Svetlograd_n1_GetWeapon": {
+          "raw": "000000000000000000000000",
+          "double": 0.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "LastPhrase": {
+          "raw": "000000000000000001000000",
+          "double": 0.0,
+          "type_word": 1,
+          "stable": true
+        },
+        "LastAnswer": {
+          "raw": "000000000000000001000000",
+          "double": 0.0,
+          "type_word": 1,
+          "stable": true
+        }
+      },
+      {
+        "Kotar_povtor": {
+          "raw": "000000000000f03f00000000",
+          "double": 1.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "L1_Svetlograd_s1_MainQuest": {
+          "raw": "000000000000f03f00000000",
+          "double": 1.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "L1_Svetlograd_n1_GetWeapon": {
+          "raw": "000000000000000000000000",
+          "double": 0.0,
+          "type_word": 0,
+          "stable": true
+        },
+        "LastPhrase": {
+          "raw": "000000000000000001000000",
+          "double": 0.0,
+          "type_word": 1,
+          "stable": true
+        },
+        "LastAnswer": {
+          "raw": "000000000000000001000000",
+          "double": 0.0,
+          "type_word": 1,
+          "stable": true
+        }
+      }
+    ],
+    "hero_action_state": {
+      "samples": [
+        {
+          "delay": "250ms",
+          "hero_pixel_position": [
+            3354,
+            643
+          ],
+          "hero_cell": [
+            279,
+            71
+          ],
+          "hero_destination": [
+            0,
+            0
+          ],
+          "hero_action": 0,
+          "route_initialized": 0,
+          "route_last_index_signed": 0,
+          "route_remaining": 0,
+          "interaction_target_raw": 2,
+          "queue_read_index": 3,
+          "queue_write_index": 3,
+          "queue_current": [
+            0,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "delay": "1s",
+          "hero_pixel_position": [
+            3354,
+            643
+          ],
+          "hero_cell": [
+            279,
+            71
+          ],
+          "hero_destination": [
+            0,
+            0
+          ],
+          "hero_action": 0,
+          "route_initialized": 0,
+          "route_last_index_signed": 0,
+          "route_remaining": 0,
+          "interaction_target_raw": 2,
+          "queue_read_index": 3,
+          "queue_write_index": 3,
+          "queue_current": [
+            0,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "delay": "5s",
+          "hero_pixel_position": [
+            3354,
+            643
+          ],
+          "hero_cell": [
+            279,
+            71
+          ],
+          "hero_destination": [
+            0,
+            0
+          ],
+          "hero_action": 0,
+          "route_initialized": 0,
+          "route_last_index_signed": 0,
+          "route_remaining": 0,
+          "interaction_target_raw": 2,
+          "queue_read_index": 3,
+          "queue_write_index": 3,
+          "queue_current": [
+            0,
+            17,
+            0,
+            0
+          ]
+        }
+      ],
+      "route_cells": "not interpreted; route_initialized=0 and route_last_index_signed=0"
+    },
+    "hero_owner_item_bracket": {
+      "before_input": {
+        "roles": {
+          "equipment_owner": 37,
+          "current_owner": 39
+        },
+        "containers": {},
+        "equipment_owner": {
+          "owner_key": 37,
+          "map_matches": 1,
+          "status": "resolved",
+          "items": []
+        },
+        "current_owner": {
+          "owner_key": 39,
+          "map_matches": 1,
+          "status": "resolved",
+          "items": [
+            {
+              "owner_slot": 0,
+              "registry_index": 60,
+              "sha256": "88dcfa5c714c1f7589f67e555e73f654764ca764336385b259a7bc7f8bf924ea",
+              "kind": 18,
+              "reference": 812,
+              "amount_signed": 1000
+            },
+            {
+              "owner_slot": 1,
+              "registry_index": 61,
+              "sha256": "1afd1bfed6e381bd680335c281a341a40ce942867f76fe6da67e3c23357a4421",
+              "kind": 25,
+              "reference": 1019,
+              "amount_signed": 1
+            }
+          ]
+        }
+      },
+      "after_250ms_1s_5s_equal_to_before": true,
+      "no_observed_item_owner_change": true
+    },
+    "source_association": {
+      "direct_dynamic_selected_source_record_observed": false,
+      "world_identity_list_record": {
+        "world_pointer": "0x4113910",
+        "identity_table_pointer": "0x3f8efa8",
+        "first_record_pointer": "0x40b3990",
+        "first_record_actor_key": 22,
+        "interpretation": "world actor-identity-list candidate; not asserted to be the dynamic producer selected-source row"
+      },
+      "limitation": "The listed row is only a table candidate, not the dynamically selected producer source row."
+    },
+    "meaning": {
+      "supported": "A single ordinary settled native left-button down/up, gated on owner+0x418 equalling the same-sample uniquely joined Kotar Client ID2 pointer, is followed by an active visible native dialogue. The Hero-associated current raw interaction target is 2 at all three post-input samples, coinciding numerically with Kotar Client ID2.",
+      "not_supported": [
+        "That raw interaction target 2 is a decoded target semantic or proves selected source.",
+        "That a reward, bow, arrows, equipment request, item transfer, or GetWeapon update occurred.",
+        "That the visible reply was selected or its downstream effects are known.",
+        "That the route buffer is valid or Hero moved along it.",
+        "A runnable port implementation; no gameplay code changed."
+      ]
+    }
+  },
+  "positive_control": {
+    "path": "runs/iteration942-settled-boundary-fixed/observation.json",
+    "target": "P618 Client ID5 / Server type-2 actor key5",
+    "pointer_gate": "same pointer equality observed pre-down, held_100ms and before release in the established 942 control",
+    "observer_reuse": "runs/iteration940-settled-admission/observe.py and pinned Iteration949 identity route",
+    "prior_no-dialogue_comparison": "evidence/product-iteration-949.json"
+  },
+  "runner_and_artifacts": {
+    "invocation": "python runs/iteration951-kotar-admission/run_admission.py",
+    "runner": "runs/iteration951-kotar-admission/run_admission.py",
+    "derived_from": "runs/iteration949-kotar-identity/observe_identity.py",
+    "derived_from_sha256": "125819653955957a3359a9c3a092834e941682048d3b1c94622a14fdf443c1c5",
+    "run_manifest": "runs/20261016T095003.542767Z-input-8f8ffba3/manifest.json",
+    "run_status": "COMPLETED",
+    "harness_stdout": "runs/iteration951-kotar-admission/attempt-1/harness-stdout.log",
+    "raw_observation": "runs/iteration951-kotar-admission/attempt-1/item-observation.json",
+    "raw_observation_sha256": "7e00af1b3887cf702ed42918abab312a7e6b0c4e3c2066c2ff9679e3bc6f2e22",
+    "screenshots": [
+      "runs/iteration951-kotar-admission/attempt-1/repeat-after-250ms.png",
+      "runs/iteration951-kotar-admission/attempt-1/repeat-after-1s.png",
+      "runs/iteration951-kotar-admission/attempt-1/repeat-after-settle.png"
+    ]
+  },
+  "cleanup": {
+    "disposable_work_root": true,
+    "baseline_hashes_match_before_run": true,
+    "hkcu_restored": true,
+    "cleanup_errors": [],
+    "game_artifacts": [],
+    "external_writes": false,
+    "instrumentation": "none",
+    "owned_runtime_processes": "harness completed; no game/DXWnd process retained"
+  },
+  "evidence": {
+    "product_previous_positive_control": "evidence/product-iteration-942.json",
+    "static_resources_or_resource_formula_claimed": false
+  }
+}

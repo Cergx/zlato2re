@@ -66,6 +66,32 @@ class TestDialogueDelivery(unittest.TestCase):
             delivery.page(1,(2,))
         self.assertEqual(delivery,DialogueDelivery(8,False))
 
+    def test_explicit_re_admission_resets_only_dialogue_generation(self):
+        import struct
+        delivery=DialogueDelivery(0,True)
+        presentation=DialoguePresentation(0,content=None)
+        delivery,first_header=delivery.page(0x3203,(0x321A,))
+        self.assertEqual(struct.unpack('<III',first_header),(1,0x3203,1))
+        self.assertEqual(presentation.receive(
+            first_header,lambda _: {'phrase':0x3203}),'DISPLAYED')
+        delivery,close_header=delivery.close()
+        self.assertEqual(struct.unpack('<III',close_header),(2,0,0))
+        self.assertEqual(presentation.receive(
+            close_header,lambda _:self.fail('clear must not resolve content')),'CLEARED')
+        self.assertTrue(presentation.closed)
+        self.assertEqual(delivery,DialogueDelivery(2,False))
+
+        # The next explicitly admitted session gets generation one while the
+        # existing presentation cache still holds close generation two.
+        repeat_delivery=DialogueDelivery(0,True)
+        repeat_delivery,repeat_header=repeat_delivery.page(0x3203,(0x321A,))
+        self.assertEqual(struct.unpack('<III',repeat_header),(1,0x3203,1))
+        self.assertEqual(presentation.receive(
+            repeat_header,lambda _: {'phrase':0x3203}),'DISPLAYED')
+        self.assertEqual(presentation.content,{'phrase':0x3203})
+        self.assertEqual((presentation.cached_id,presentation.mirror_id),(1,1))
+        self.assertEqual(repeat_delivery,DialogueDelivery(1,True))
+
 
 if __name__=='__main__':
     unittest.main()

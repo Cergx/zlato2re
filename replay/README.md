@@ -573,14 +573,46 @@ modeled conversation is released, and the three-word `(generation,0,0)` prefix
 clears both cache mirrors and visible dialogue. Iteration934 calculates initial
 generation1 from the admitted native reset0; normal pages and close advance
 calculated state. Actor/client admission, full payload and scheduling remain
-unknown. Reopening after this handoff is disabled
-rather than resetting state and granting again. Native item actions, modifiers,
-quest completion and save/load persistence remain unsupported. Seed1/reset0 and
-visible-player identity retain the Iteration922 limits. Verification exercises
-the real Tk controls, compares retained raw native records and proves that
-ablating the grant fails the owner-count regression.
-Evidence: `evidence/product-iteration-923.json`; artifacts under
-`runs/iteration923-farewell/`.
+unknown. Retained-repeat user input was unsupported before Iteration952.
+Iteration952 adds one calculated retained-state repeat affordance after the initial
+supported quest requests drain. It reuses the session inventory, quest and diary
+registrations; resets only dialogue LastPhrase/LastAnswer and starts a fresh
+DialogueDelivery generation. The resource-derived repeat page is SDB-exact to
+Iteration951's visible native page; its own reply calculates only
+`Kotar_povtor=2` and close. Native repeat input/effects remain unobserved; the
+repeat page sound is PORT_ONLY. The initial farewell reply is an explicit
+calculated-only UI choice, not a newly discovered native selectable key.
+Native item actions, modifiers, quest completion, save/load persistence, further
+repeats and equipment-route semantics remain unsupported. Seed1/reset0 and
+visible-player identity retain the Iteration922 limits. Verification drives the
+actual Tk viewer through initial farewell, retained repeat and close, and compares
+exact inventory records, pending quest records and dated diary/quest roots across
+the repeat.
+Evidence: `evidence/product-iteration-952.json`; artifacts under
+`runs/iteration952-retained-repeat/`.
+
+## Iteration952 retained-state Kotar repeat
+
+The first farewell is calculated from the exact packaged route; its selectable
+UI reply is labelled PORT_ONLY because the native answer was not selected in the
+admission run. Its close retains the calculated item1019 grant and queues the
+known `road`/`road_1` registrations, which drain before the repeat affordance is
+enabled. The repeat re-entry is a distinct same-session UI operation: it does not
+rerun fresh-Hero inventory initialization or quest setup. It resets only
+`LastPhrase`/`LastAnswer` to zero and admits a fresh delivery generation.
+
+The complete packaged repeat branch resolves keys `0x3203/0x321A` to the exact
+SDB strings visible in the Iteration951 native screenshot. No script state,
+inventory or deferred-command effects occur on entry. Reply `0x321A` calculates
+only `Kotar_povtor=2` followed by dialogue close; there is no item, queue or
+reward result, and no native reply/side-effect parity observation. The actual
+Tk viewer presents this explicitly as a calculated repeat; open/close screenshots
+record exact equal inventory records, quest roots and pending records, and dated
+diary roots. The repeat audio command remains PORT_ONLY. A further repeat is not
+implemented. Tests cover the exact resource path, rejected wrong state and
+generation reset after close; native dialogue remained visible and unclicked.
+Evidence: `evidence/product-iteration-952.json`; complete runtime-UI state and
+screenshots: `runs/iteration952-retained-repeat/ui/`.
 
 ## Calculated quest registration and partial storyline journal
 
