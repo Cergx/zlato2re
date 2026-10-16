@@ -1,0 +1,98 @@
+{
+  "iteration": 958,
+  "cycle_id": "RE-C010",
+  "status": "SOURCE_BACKED_HERO_OWNER_BINDING_INTEGRATED_AND_VERIFIED",
+  "intended_outcome": "Integrate the source-supported script-person/current-owner association into the runnable calculated L1_3 Kotar farewell and retained-repeat path, rejecting identity-free ownership before effects.",
+  "new_executable_gameplay_behavior": true,
+  "behavior_classification": "Calculated port behavior only; no native runtime/interaction behavior is newly claimed.",
+  "production_code_changed": [
+    "replay/inventory.py",
+    "replay/input_play.py"
+  ],
+  "contract": {
+    "static_basis": [
+      {
+        "claim": "The fresh Hero branch of Server FUN_14018990 writes the literal Hero actor name and stores the hero_items.inv loader result as the same actor's current-owner handle at actor+0x10.",
+        "grade": "PROVEN_STATIC",
+        "evidence": [
+          "evidence/product-iteration-921.json:12-24",
+          "evidence/native-server-full-disassembly-20260916.txt:31162-31307"
+        ]
+      },
+      {
+        "claim": "The RS_PersonAddItem path resolves the exact person name, then routes through the resolved actor's +0x10 owner handle to the item-container lookup; this is static path evidence, not runtime call causality or proof which native actor the UI selects.",
+        "grade": "PROVEN_STATIC",
+        "evidence": [
+          "evidence/product-iteration-769.json:12-24",
+          "evidence/product-iteration-767.json"
+        ]
+      }
+    ],
+    "port_contract": "ScriptPersonOwnerBinding carries the fresh calculated CurrentInventory under the literal script person name Hero. The application passes this binding through the actual calculated item-command consumer. The native actor key/owner handle is not represented or guessed. Missing bindings and bare identity-free CurrentInventory values are rejected. Commands for a different person name are rejected atomically."
+  },
+  "observed_port_result": {
+    "source": "Actual runnable Tk viewer callbacks using the existing Iteration952 smoke sequence, adapted only to inspect the new binding; not GoldenLand/DXWnd and not native input.",
+    "initial_open": {
+      "admission": "initial",
+      "script_person": "Hero",
+      "item_reference_1019_count": 0,
+      "money": 1000
+    },
+    "after_calculated_farewell": {
+      "admission": "closed_initial",
+      "script_person": "Hero",
+      "item_reference_1019_count": 1,
+      "money": 1000,
+      "main_quest_flag": 1.0,
+      "fresh_rng_state_unchanged": true
+    },
+    "retained_repeat": {
+      "admission_open": "retained_repeat",
+      "admission_closed": "closed_repeat",
+      "person_owner_binding_same_object_as_post_farewell": true,
+      "item_reference_1019_count": 1,
+      "repeat_flag_after_close": 2.0
+    },
+    "screenshots": [
+      "runs/iteration958-hero-owner-binding/ui/calculated-initial-open.png",
+      "runs/iteration958-hero-owner-binding/ui/farewell-calculated-closed.png",
+      "runs/iteration958-hero-owner-binding/ui/farewell-retained-before-repeat.png",
+      "runs/iteration958-hero-owner-binding/ui/retained-repeat-open.png",
+      "runs/iteration958-hero-owner-binding/ui/retained-repeat-closed.png"
+    ],
+    "full_state_and_screenshot_manifest": "runs/iteration958-hero-owner-binding/ui/smoke-result.json"
+  },
+  "negative_controls": {
+    "missing_binding": "The real packaged farewell consumer rejects None before any item-owner projection changes; the same packaged route succeeds when restored with the bound fresh Hero owner.",
+    "identity_free_owner": "Passing a bare CurrentInventory instead of ScriptPersonOwnerBinding is rejected by the same consumer.",
+    "other_person_name": "Unit control applies one valid command followed by a command for Unknown; the whole immutable owner result is rejected and the original binding remains unchanged.",
+    "tests": [
+      "python tests/test_inventory.py: 12 passed",
+      "python tests/test_cscript_dialogue_subset.py: 19 passed"
+    ]
+  },
+  "limitations": [
+    "The binding is an explicit port script-name-to-calculated-owner association, not a recovered native actor key, native owner handle, party admission or visible sprite identity.",
+    "Static resolver/handler dataflow does not prove native runtime selection or item-call causality.",
+    "No weapon/bow/arrows grant, equipment transfer, intelligence/XP/allocation/formula, notifications, world initialization, native dialogue reply or gameplay effect was investigated or implemented.",
+    "The UI smoke uses ordinary Tk callback invocation; it does not claim native mouse input or a GoldenLand GUI observation."
+  ],
+  "native_observation_this_iteration": "None. No GoldenLand/DXWnd launch, native input, debugger, memory probe, instrumentation, save/config mutation or authoritative/legacy-root access.",
+  "cleanup": {
+    "owned_game_or_dxwnd_processes": [],
+    "instrumentation": "none",
+    "tk_viewer": "clean_exit=true"
+  },
+  "verification": {
+    "targeted_tests": "python tests/test_inventory.py and python tests/test_cscript_dialogue_subset.py both passed (12 and 19 tests respectively).",
+    "actual_port_surface": "Existing runnable Tk viewer launch and start/farewell/repeat callbacks passed; binding name and identity, item-owner changes and guards were recorded; three screenshots visually checked.",
+    "evidence_validator": "Final run after STATE/accounting update: python tools/validate_evidence.py reported evidence files=1295, failures=0."
+  },
+  "evidence_paths": [
+    "runs/iteration958-hero-owner-binding/iteration-report.md",
+    "runs/iteration958-hero-owner-binding/ui_smoke.py",
+    "runs/iteration958-hero-owner-binding/ui/smoke-result.json",
+    "replay/README.md"
+  ],
+  "next_review_question": "C010's one coherent integration target is met. Slow review must assess partial/completed closure and choose one supported next behavior; no second RE iteration starts in this invocation."
+}

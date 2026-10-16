@@ -540,6 +540,19 @@ with native samples is not proof of matching RNG input/causality. The model is
 discarded on manual destination or saved-area scene switches. Saved BT_HERO
 previews remain separate and do not replace this current owner.
 
+Iteration958 closes the source-side name/current-owner edge without introducing
+a native actor key. The fresh `FUN_14018990` branch writes the literal `Hero`
+name and stores the `hero_items.inv` loader result at that same actor's `+0x10`.
+The static `RS_PersonAddItem` path resolves the exact script name, then follows
+the resolved actor's `+0x10` through the owner map (`evidence/product-iteration-769.json`).
+The port now carries `ScriptPersonOwnerBinding("Hero", CurrentInventory)` from
+the fresh calculated initializer through the admitted Kotar item consumer and
+retained repeat. Missing bindings, identity-free owners, and other person names
+fail before the immutable owner projection changes. This is a portable
+source-backed association only: resolver eligibility, native actor/client
+admission, visible sprite identity, and runtime item-call causality remain
+unproved. Evidence: `evidence/product-iteration-958.json`.
+
 This closes calculated baseline initialization, not a playable inventory UI.
 Non-degenerate random quantities, multi-row first fill, regeneration, equipment,
 spending, native startup RNG provenance and persistence remain unsupported.
@@ -551,7 +564,8 @@ Slot art is a PORT_ONLY preview, not an owned-item layout. Evidence:
 Iteration923 connects the selectable `0x3583` reply to the compiled CScript
 branch instead of its captured-clear shortcut. It calculates
 `L1_Svetlograd_s1_MainQuest=1`, dispatches
-`RS_PersonAddItem(Hero,QST_1_0_51,1)` to the current owner, retains
+`RS_PersonAddItem(Hero,QST_1_0_51,1)` through that explicit current-owner
+binding, retains
 `RS_StorylineQuestEnable(road)` and `RS_StageEnable(road,road_1)` in order,
 and calculates the `D_CloseDialog(0)` request.
 

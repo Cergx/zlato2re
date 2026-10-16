@@ -20572,5 +20572,22 @@
     "new_executable_gameplay_behavior": false,
     "raw_observation": "runs/iteration948-kotar-repeat/attempt-1/item-observation.json",
     "runtime_manifest": "runs/20261016T081551.204045Z-input-8764fd59/manifest.json"
+  },
+  "PORT_ITERATION958_HERO_CURRENT_OWNER_BINDING": {
+    "status": "PROVEN_RUNTIME",
+    "environment": "Calculated runnable port/Tk only; not native runtime",
+    "summary": "The source-backed Hero script-name/current-owner binding is carried by the actual L1_3 port session through the farewell item command and retained repeat. Missing and identity-free owners are rejected before the original owner changes.",
+    "static_basis": [
+      "evidence/product-iteration-921.json:12-24",
+      "evidence/product-iteration-769.json:12-24",
+      "evidence/product-iteration-767.json"
+    ],
+    "verification": [
+      "tests/test_inventory.py:12 passed",
+      "tests/test_cscript_dialogue_subset.py:19 passed",
+      "runs/iteration958-hero-owner-binding/ui/smoke-result.json",
+      "evidence/product-iteration-958.json"
+    ],
+    "limits": "No native actor key, admission, visible sprite identity or native item-call causality is claimed. No weapon route, intelligence, XP, allocation or world initialization semantics added."
   }
 }

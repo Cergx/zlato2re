@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'replay'))
 from inventory import (CurrentInventory, CurrentItem, NativeRandom32,
                        UnsupportedInventory, apply_person_item_commands,
+                       bind_fresh_hero_current_owner,
                        initialize_fresh_hero_inventory)
 
 
@@ -111,14 +112,19 @@ class InventoryBehavior(unittest.TestCase):
             CurrentItem(0x12, 812, 1000, 0xc0000000, 100000000),
         ), 7, 0x12345678)
         sdb, items = grant_resources()
-        result = apply_person_item_commands(inventory, ({
+        binding = bind_fresh_hero_current_owner(inventory)
+        self.assertIs(binding.current_owner, inventory)
+        result = apply_person_item_commands(binding, ({
             'command_id': 0x05000004, 'person': 'Hero',
             'reference': 'QST_1_0_51', 'amount': 1,
         },), sdb, items)
-        self.assertEqual(result.count_reference(1019), 1)
-        self.assertEqual(result.money, 1000)
-        self.assertEqual(result.world_level, 7)
-        self.assertEqual(result.rng_state_after_fill, 0x12345678)
+        self.assertIsNot(result.current_owner, inventory)
+        self.assertEqual(result.person_name, 'Hero')
+        self.assertEqual(result.current_owner.count_reference(1019), 1)
+        self.assertEqual(result.current_owner.money, 1000)
+        self.assertEqual(result.current_owner.world_level, 7)
+        self.assertEqual(result.current_owner.rng_state_after_fill, 0x12345678)
+        self.assertEqual(binding.current_owner.count_reference(1019), 0)
         self.assertEqual(inventory.count_reference(1019), 0)
 
     def test_person_item_grant_repeats_cap_one_records_without_merging(self):
@@ -126,16 +132,21 @@ class InventoryBehavior(unittest.TestCase):
             CurrentItem(0x19, 1019, 1, 0x28, 1),
         ), 0, 1)
         sdb, items = grant_resources()
-        result = apply_person_item_commands(inventory, ({
+        binding = bind_fresh_hero_current_owner(inventory)
+        result = apply_person_item_commands(binding, ({
             'command_id': 0x05000004, 'person': 'Hero',
             'reference': 'QST_1_0_51', 'amount': 1,
         },), sdb, items)
-        self.assertEqual(result.items, inventory.items + (
+        self.assertEqual(result.current_owner.items, inventory.items + (
             CurrentItem(0x19, 1019, 1, 0x28, 1),))
+        self.assertIsNot(result.current_owner, inventory)
 
     def test_unsupported_person_item_commands_are_atomic(self):
         inventory = CurrentInventory((), 0, 1)
+        binding = bind_fresh_hero_current_owner(inventory)
         sdb, items = grant_resources()
+        with self.assertRaises(UnsupportedInventory):
+            bind_fresh_hero_current_owner(None)
         commands = (
             {'command_id': 0x05000004, 'person': 'Hero',
              'reference': 'QST_1_0_51', 'amount': 1},
@@ -143,8 +154,10 @@ class InventoryBehavior(unittest.TestCase):
              'reference': 'QST_1_0_51', 'amount': 1},
         )
         with self.assertRaises(UnsupportedInventory):
-            apply_person_item_commands(inventory, commands, sdb, items)
-        self.assertEqual(inventory.items, ())
+            apply_person_item_commands(None, commands[:1], sdb, items)
+        with self.assertRaises(UnsupportedInventory):
+            apply_person_item_commands(binding, commands, sdb, items)
+        self.assertEqual(binding.current_owner.items, ())
 
 
 if __name__ == '__main__':

@@ -1,116 +1,118 @@
-<!-- re-plan {"cycle_id":"RE-C010","revision":1,"status":"active","type":"bounded source-side actor/owner contract recovery + gameplay integration","global_milestone":"G2","baseline_iteration":957,"review_baseline":957,"N":2,"latest_review":"reviews/review-RE-C009.md"} -->
+<!-- re-plan {"cycle_id":"RE-C011","revision":1,"status":"active","type":"bounded calculated-owner inventory presentation integration","global_milestone":"G3","baseline_iteration":958,"review_baseline":958,"N":1,"latest_review":"reviews/review-RE-C010.md"} -->
 
-# RE-C010 — Script Hero and its current owner bind the admitted session
+# RE-C011 — Actual calculated Hero items reach the inventory surface
 
 ## Coherent target and activation
 
-Ground and integrate the smallest script Hero-to-current-owner binding consumed
-by the existing admitted Kotar conversation and farewell item effect. The target
-is production initialization/resolution -> bound session actor/current owner ->
-actual dialogue item consumer -> retained same-session owner. It is not a generic
-actor framework, a detached identity record or the complete P382 equipment route.
+Expose the current calculated Hero owner's actual item records and safe
+template-resolved art through the existing runnable L1_3 inventory surface.
+The target is fresh binding -> live inventory output -> calculated farewell
+refresh -> unchanged retained repeat, not another resource/saved-state inspector.
+This is read-only calculated-state presentation with PORT_ONLY layout, not a
+recovered native inventory UI, item-action subsystem or new reward route.
 
-Baseline/review baseline957; revision1; maximum N=2 unique started substantive
-iterations, including research-only, failed and interrupted work. Default five is
-narrowed because this is one source-to-consumer feasibility/integration decision:
-the exact lookup edge must close before implementation, not invite five rounds
-of getter research. Integrate in the same milestone as enabling recovery; N is
-not a research iteration followed by a reserved implementation iteration.
+Baseline/review baseline958; revision1; maximum N=1 unique started substantive
+iteration, including research-only, failed or interrupted work. The owner,
+template-to-icon resolver and saved-record rendering pattern already exist;
+one consumer-integration milestone is appropriate, not a research/setup quota.
 
-RE-C009 closes partial at957, research-only, 1/1. Activate only after default
-verifies `reviews/transitions/RE-C009.json`, aligns factual STATE/NEXT and activates
-the receipt. STATE alone owns Current NEXT. Iteration957 already consumed this
-external invocation's substantive milestone; no new RE until a later invocation.
+C010 revision1 closes completed at958, using1/2. Activate only after default
+verifies and activates `reviews/transitions/RE-C010.json` and aligns factual
+STATE's sole Current NEXT. Iteration958 already ran in this external invocation;
+do not start959 or another substantive milestone now. Reporting is separate.
 
 ## Independent basis and necessary reuse
 
-Review: `reviews/review-RE-C009.md`; immutable C009 final plan, full active reports
-(including stale preamble and actual957 markers) and closure:
-`reviews/archive/RE-C009/`. Preserve products939/940/945/946/957 and raw comparisons.
+Latest review: `reviews/review-RE-C010.md`. C010 final plan, complete verbatim
+REPORTS and completed closure: `reviews/archive/RE-C010/`. Product958 and
+`runs/iteration958-hero-owner-binding/ui/smoke-result.json` establish the actual
+Tk fresh/farewell/repeat owner sequence; preserve all evidence and raw captures.
 
-Product921 identifies the fresh initializer's Hero naming branch and
-resource-produced current-owner handoff; product922 implements bounded first fill.
-The port's `apply_person_item_commands` currently checks the literal Hero but
-receives an identity-free inventory. The admitted caller/Player supplies no actor
-context. These existing effects are the immediate consumer of a bounded identity/
-owner binding; no characteristic or equipment subsystem is needed to execute it.
+`replay/input_play.py` currently prints calculated counts/references in the
+inventory caption, while `replay/ui_panel.py:render_inventory_preview` shows
+empty inferred slots plus three unrelated art samples. This is the immediate
+user-visible integration gap, not a missing owner producer.
+`replay/item_catalog.py:resolve_item_icon` already resolves a current item
+reference through its exact embedded-ID-checked template and safe icon resource.
+The existing saved-owner view shows raw kind/reference/amount and available art;
+reuse relevant patterns without mixing saved data into the calculated session.
 
-Reuse retained fresh-initializer and actor-name/current-Hero lookup evidence,
-existing inventory/current-owner calculations, strict evaluator, dialogue
-delivery, deferred quest/date and retained-repeat objects. Target only the
-unclosed name/actor/current-owner resolution edge. Existing source/evidence must
-establish its semantics before implementation; this plan does not assert the
-whole binding is already recovered. Do not infer current Hero from a template,
-visible sprite, inventory amount, arbitrary registration ordinal or native key22.
+Reuse `ScriptPersonOwnerBinding`, immutable `CurrentInventory`, the real
+application state/receive path, existing template resolver and UI lifecycle.
+Do not create a second owner model, parse more item formats, guess item names,
+or adopt saved-wallet records/native handles as fresh production inputs.
 
 ## Observable acceptance
 
-1. **Source-grounded bounded actor/owner contract.** Trace the supported fresh
-   script Hero identity, its resolution and current-owner association from actual
-   initialization/lookup evidence. Name the precise supported lifecycle and
-   exclusions. Portable identity need not reproduce native addresses/handles,
-   but its association must not be a fixture key or a guessed visible-player
-   join. Preserve the current calculated first-fill inputs and explicit PORT_ONLY
-   seed1/zero-reset limits; do not claim recovered native startup RNG.
-2. **Real production integration.** Have the actual admitted session establish
-   the supported actor/owner binding and route its existing calculated Kotar
-   dialogue item effect through it. The farewell bracelet reaches that actor's
-   current owner; subsequent one retained repeat/close uses the same association
-   and retained inventory/script/quest/date/presentation state, without reseeding
-   or duplicate reward. Migrate affected callers; no second parallel owner model,
-   unused actor record, hardcoded return value or manual actor/reward control.
-   Native actor/client admission and visible debug-sprite identity remain open.
-3. **Observing discrimination.** Exercise real packaged initial/farewell/repeat
-   calculation through the application consumer. Reject missing/wrong identity,
-   absent/mismatched owner and unsupported alias before effects, preserving
-   caller state on rejection. Use controls appropriate to the recovered contract,
-   not fabricated second production actors. Ablate the binding/resolution or
-   exchange the owner and demonstrate the consumer regression fails; restore and
-   recheck. Retain exact inventory, script, deferred/date and one-repeat guards.
-   Run focused regressions and update existing consumer docs/evidence together.
-   Headless actual-application checks suffice for this bounded ownership claim;
-   do not claim newly verified GUI behavior without exercising that surface.
-4. **Truthful boundaries and outcome.** Report whether a production actor-bound
-   owner consumer now executes; retain admitted/calculated/PORT_ONLY/native
-   distinctions. Keep P382's `intel` rejection: its local result support and
-   initialized INTELLIGENCE/context/configuration are separate missing inputs.
-   No native stored5, authored scalar alias or callback substitutes for them.
-   No natural interaction, characteristic parity, bow/arrows, XP, equipment,
-   full startup, save restoration or unrestricted script execution follows.
-   If bounded source recovery cannot support the association, preserve the exact
-   edge and request review without shipping a synthetic fallback.
+1. **Real current ownership output.** The normal L1_3 inventory control displays
+   records from the active `ScriptPersonOwnerBinding` only, with raw kind,
+   reference and amount. Fresh calculated state shows currency812/1000 and no
+   owned1019; after actual farewell it shows the additional1019/1 exactly once.
+   Resolve art only from each owned reference's safe matching template. No sample
+   icon may be presented as owned. For unavailable/unsupported art, keep the real
+   raw owned row and explicit unavailable status; never substitute unrelated art.
+   Layout/ordering remain labeled PORT_ONLY, not native slots/equipment.
+2. **Live application integration.** An already-open inventory view refreshes
+   from the new binding after the real calculated farewell, without manual
+   reload/reseed, and remains correct on close/reopen and retained repeat/close.
+   No new grant, duplicate reward or owner/RNG/script/quest/diary/deferred-state
+   mutation results from opening/refreshing/closing inventory. Invalidation on
+   manual destination/saved-area scene change must not expose the prior owner.
+   The saved-wallet view remains explicitly separate and cannot overwrite or
+   masquerade as current calculated ownership. Do not add a parallel inspector
+   while leaving the session's advertised inventory surface sample-only.
+3. **Observing discrimination and actual surface.** Exercise real packaged
+   initial/farewell/repeat through the application consumer and inspect inventory
+   output before/after, including an already-open view. Cover absent/identity-free
+   binding, stale/prior-scene owner, separate saved preview and unavailable art.
+   Synthetic invalid resources are controls only, not production state. Ablate
+   live binding/refresh or substitute stale pre-farewell rows and show the
+   observing regression fails; restore/recheck. Run focused relevant regressions
+   and actual Tk callback/screenshot verification when current mode permits.
+   A pure formatter test does not prove the requested live UI behavior.
+4. **Honest result and limits.** Update existing README/product evidence together.
+   Distinguish source-backed owner/reference/art joins from PORT_ONLY
+   presentation, explicit dialogue admission and native comparisons. No native
+   inventory layout/selection/tooltip/equipment/use/drop/spending, save restore,
+   natural actor identity or new P382 support is claimed. Preserve seed1/reset0
+   bootstrap limits, all one-repeat guards and strict `intel` rejection.
 
 ## Ordered work, checkpoints and early review
 
-- In the later invocation, record start and inspect the retained fresh-Hero
-  naming/current-owner handoff plus the exact name/current-actor resolver. State
-  what is missing and why targeted existing evidence/static recovery can close it.
-- Establish the supported source contract before edits; when supported, integrate
-  it through the actual admission/item consumer immediately, not a standalone API.
-- Exercise the complete bounded calculated flow and rejection/ablation controls;
-  preserve evidence, documentation and factual report. Review on achieved outcome.
+- In a later external invocation, record the durable start. Inspect only the
+  current inventory consumer, owner-update callbacks and existing safe row/art
+  patterns; no historical corpus scan or new owner/characteristic investigation.
+- Integrate the existing current binding into the normal inventory output and
+  its refresh/invalidation lifecycle in the same milestone. Keep unrelated
+  static/saved previews useful and clearly separate; avoid generic UI frameworks.
+- Exercise the actual fresh/farewell/repeat sequence with inventory already open,
+  preserve exact state comparisons and deliberate stale-output ablation, update
+  docs/evidence/accounting, and request early review on achieved outcome.
 
-Early review on unsupported alias/owner producer, guessed input, contradiction,
-two equivalent failed methods, scope expansion to whole world/characteristics,
-detached-fixture progress, material departure, missing safety prerequisite or N
-exhaustion. Do not fill N or split routine dependent recovery into milestones.
+Review immediately on guessed native mapping or production input, contradiction,
+scope expansion to item actions/characteristics/full world, missing safety/UI
+mode prerequisite, material departure, achieved outcome or N exhaustion. Do not
+split this into a standalone row API followed by a later application milestone.
+If an actual UI check is not permitted, finish reachable background-safe work
+and report precisely which acceptance remains unverified; do not claim completion.
 
-## Boundaries, cost and recommendations
+## Boundaries, optimization and recommendations
 
-This plan authorizes background-safe portable/static work only. No GoldenLand,
-DXWnd, native input/capture/focus/debugger/instrumentation or historical C006 retry.
-Any port UI check must respect STATE's current mode; headless application checks
-do not need desktop ownership. Keep writes inside resolved project_root and
-outside immutable authoritative/legacy/base roots; preserve unrelated changes.
+This plan authorizes portable integration only: no GoldenLand/DXWnd, native
+focus/capture/input, debugger/instrumentation, C006 retries or further focus
+archaeology. Port UI checks must respect STATE's current mode and desktop
+ownership; headless work remains independent. All intentional writes stay
+inside resolved project_root, outside immutable authoritative/legacy/base roots.
+Preserve unrelated checkout changes, original evidence and prior-cycle archives.
 
-No optimization claim: comparable cost baseline is unavailable. Observable proxy
-is the same bound owner reached by actual admitted effects and retained repeat,
-with wrong-binding controls, not more getter addresses or fixture test counts.
-P382 may be reconsidered only after production binding AND initialized
-characteristic/context inputs are grounded; no full subsystem is required if
-a supported bounded calculation later suffices. Do not reopen focus archaeology,
-terrain-disconnected P618 or cursor-only Kotar.
+No optimization result is claimed; comparable cost baseline is unavailable.
+The observable benefit proxy is actual live owned records/art changing with
+farewell and staying stable through repeat, not test counts, speculative speedup
+or additional detached metadata. No new caching/benchmark infrastructure is
+required. A full item-action/world/characteristic subsystem is not a prerequisite.
+P382 remains deferred until its initialized calculation inputs are grounded.
 
-USER_ACTIONS: “Сейчас помощь пользователя не требуется.” Optional assistance is not
-a prerequisite. Do not launch recursive agents, alter role mappings or start
-`/loop`. Reporting for closed C009 is a separate default-dispatched task.
+USER_ACTIONS: “Сейчас помощь пользователя не требуется.” No useful unresolved
+action IDs were found; optional assistance cannot block independent work.
+No recursive agents, model-role mapping changes or `/loop`. Default separately
+dispatches the closed-C010 results reporter after verified activation.

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C010",
+  "final_revision": 1,
+  "iteration_range": [958, 958],
+  "started_iterations": [958],
+  "iteration_outcomes": {"958": "completed"},
+  "budget_N": 2,
+  "counted_iterations": 1,
+  "status": "completed",
+  "outcome": "Source-backed fresh Hero name/current-owner binding is integrated through the actual calculated L1_3 Kotar item consumer and retained Tk session. Farewell adds reference1019 once, preserving money/RNG; repeat retains the post-farewell binding. Missing/bare-owner ablations reject before the original owner changes. This completes the bounded C010 target, not native actor admission or G2.",
+  "acceptance_met": true,
+  "acceptance_assessment": {
+    "1": "met for the fresh calculated single-Hero lifecycle: initializer naming/current-owner and exact-name item-handler dataflow are grounded by retained evidence; native resolver eligibility and sprite join excluded",
+    "2": "met: production initialization, packaged item consumer, actual Tk farewell and retained repeat carry the explicit binding; no parallel owner projection",
+    "3": "met within supported contract: None/bare-owner packaged-consumer rejection then restored success; wrong-person mixed-command atomic rejection; absent-owner constructor rejection; recorded focused tests and actual Tk retained-state/guard checks",
+    "4": "met: calculated/admitted/PORT_ONLY/native limits preserved; P382 intel and initialized characteristic/context/configuration inputs remain unsupported"
+  },
+  "new_executable_gameplay_behavior": true,
+  "behavior_classification": "Calculated port ownership-consumer behavior only; no newly recovered natural/native actor interaction",
+  "production_code_changed": ["replay/inventory.py", "replay/input_play.py"],
+  "remaining_limits": "No native actor key/handle, registry eligibility, visible-player identity, runtime item-call causality, selected-repeat native reply parity, intelligence/equipment/bow/arrows, full world initialization or save restoration. Seed1/world-reset0 remain PORT_ONLY. Arbitrary cross-actor owner provenance is outside the single-Hero association.",
+  "next_cycle": "RE-C011",
+  "next_cycle_type": "bounded calculated-owner inventory presentation integration",
+  "next_cycle_N": 1,
+  "review_path": "reviews/review-RE-C010.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C010/task-plan-r1.md",
+    "sha256": "5477cd9d8f49b3a41c397e7ab200de9cce112c44c71b49a875f18c988e671df3"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C010/iteration-reports.md",
+    "sha256": "5a9643592e79279735a15d402ca3b7f8f7ff23d014883ee4265aae21a63f571d"
+  },
+  "canonical_iteration_body_sha256": "9281ca47127b74db40fbcf9e847f3fb1c9b25ec7a6611b4937a5d1e4ce94340a",
+  "evidence_paths": [
+    "evidence/product-iteration-958.json",
+    "runs/iteration958-hero-owner-binding/iteration-report.md",
+    "runs/iteration958-hero-owner-binding/ui/smoke-result.json",
+    "runs/iteration958-hero-owner-binding/ui_smoke.py",
+    "evidence/product-iteration-921.json",
+    "evidence/product-iteration-769.json"
+  ],
+  "next_subset_basis": [
+    "replay/input_play.py:619-654",
+    "replay/input_play.py:1200-1278",
+    "replay/ui_panel.py:92-135",
+    "replay/item_catalog.py:87-116",
+    "replay/README.md:330-349"
+  ],
+  "accounting_note": "Full active C010 REPORTS archived verbatim, including stale no-start/Iteration957 preamble, exactly one958 start and one completed report. Durable markers and STATE determine accounting; no source history rewritten.",
+  "archive_verification": {
+    "task_plan_byte_identical_before_replacement": true,
+    "reports_byte_identical_before_reset": true,
+    "sole_iteration_markers": 958,
+    "canonical_body_sha256_matches": true,
+    "canonical_body_normalization": "UTF-8 text with CRLF normalized to LF and strip(), as tools/re_workflow.py finish",
+    "previous_C009_immutable_archives_verified": true
+  },
+  "verification_limits": "Strategist inspected existing code, tests, manifest, smoke source and two screenshots, not new execution. Product958 evidence-validator field remains pending; parent records actual final check. Performance unmeasured. Native/static findings attributed to existing evidence, not new binary research.",
+  "results_reporting": "Default verifies and activates transition, aligns STATE/NEXT and dispatches separate task-role reporter for archived C010. Strategist does not edit STATE, RESULTS_RU or workflow-status.json."
+}

@@ -435,22 +435,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
         dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
-    current_inventory = None
+    current_person_owner = None
     current_quests = None
     quest_catalog = None
     current_diary = None
     current_clock = None
     items_pak = None
     if dialogue_pages and not port_only_mode:
-        from inventory import initialize_fresh_hero_inventory
+        from inventory import (bind_fresh_hero_current_owner,
+                               initialize_fresh_hero_inventory)
         from pak_reader import Pak
         # Select the recovered fresh-Hero branch, not a saved owner. The
         # Server reset writes world+0x26c4=0. Seed1 is an explicit PORT_ONLY
         # bootstrap, not recovered native startup RNG provenance or sequence.
         items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
-        current_inventory = initialize_fresh_hero_inventory(
-            scripts_pak, sdb_pak, items_pak,
-            world_level=0, rng_seed=1)
+        current_person_owner = bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                scripts_pak, sdb_pak, items_pak,
+                world_level=0, rng_seed=1))
         from quest_registration import (DiaryRegistrations, QuestCatalog,
                                         QuestRegistrations)
         from game_clock import GameClock
@@ -492,7 +494,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
-        'current_inventory': current_inventory,
+        'current_person_owner': current_person_owner,
         'script_state': {}, 'current_quests': current_quests,
         'current_diary': current_diary, 'game_clock': current_clock,
         'quest_window': None, 'quest_body': None,
@@ -624,7 +626,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'V/button toggles this display; saved-wallet previews remain separate.')
 
     def inventory_caption():
-        current = state['current_inventory']
+        person_owner = state['current_person_owner']
+        current = (person_owner.current_owner
+                   if person_owner is not None else None)
         current_text = (
             'Calculated Hero current owner: %d money; %d item records.\n'
             'References/amounts: %s.\n'
@@ -1036,7 +1040,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 person for person in scene.persons if person.get('scr_inv')
             ]
             state['scene_changed'] = True
-            state['current_inventory'] = None
+            state['current_person_owner'] = None
             disable_quest_session()
             state['port_only_active'] = False
             state['port_only_speaker'] = None
@@ -1605,7 +1609,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['dialogue_admission'] = 'initial'
         state['dialogue_error'] = None
         state['script_state'] = calculated['script_state']
-        state['current_inventory'] = calculated['current_inventory']
+        state['current_person_owner'] = calculated['current_person_owner']
         if kotar_button is not None:
             kotar_button.configure(
                 text=('Kotar retained repeat active (calculated; native actor '
@@ -1766,7 +1770,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'L1_Svetlograd_n1_GetWeapon': 0.0,
             'L1_Svetlograd_s1_MainQuest': 1.0,
         }
-        inventory = state['current_inventory']
+        person_owner = state['current_person_owner']
         quests = state['current_quests']
         return (
             scene.name.lower() == 'l1_3'
@@ -1777,8 +1781,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and state['dialogue_admission'] == 'closed_initial'
             and all(script_state.get(name) == value
                     for name, value in expected.items())
-            and inventory is not None
-            and inventory.count_reference(1019) == 1
+            and person_owner is not None
+            and person_owner.current_owner.count_reference(1019) == 1
             and quests is not None and quests.notification_count == 0
             and state['current_diary'] is not None
             and state['game_clock'] is not None)
@@ -1825,7 +1829,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if presentation.receive(close_header, lambda _record: None) != 'CLEARED':
             raise ValueError('calculated close header did not clear presentation')
         state['game_clock'] = next_clock
-        state['current_inventory'] = calculated['current_inventory']
+        state['current_person_owner'] = calculated['current_person_owner']
         state['script_state'] = calculated['script_state']
         state['current_quests'] = queued_quests
         state['dialogue_delivery'] = next_delivery
@@ -1869,7 +1873,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
                     _kotar_initial_world_inputs(scripts_pak),
                     audio_player=audio_backend,
-                    current_inventory=state['current_inventory'], items_pak=items_pak)
+                    current_person_owner=state['current_person_owner'], items_pak=items_pak)
                 # Native admitted successful-load reset, not actor/client admission.
                 state['dialogue_delivery'] = DialogueDelivery(0, True)
                 receive_calculated_kotar_page(calculated, required_index=0)
@@ -1883,7 +1887,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             calculated = _calculated_retained_kotar_repeat(
                 levels_pak, sdb_pak, scene.name, dialogue_script_nodes, retained,
                 audio_player=audio_backend,
-                current_inventory=state['current_inventory'], items_pak=items_pak)
+                current_person_owner=state['current_person_owner'], items_pak=items_pak)
             receive_calculated_kotar_page(
                 calculated, admission='retained_repeat')
         except ValueError as exc:
@@ -1909,7 +1913,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
                 {**page, 'script_state': state['script_state']},
                 selected_reply_key=selected_key, audio_player=audio_backend,
-                current_inventory=state['current_inventory'], items_pak=items_pak)
+                current_person_owner=state['current_person_owner'], items_pak=items_pak)
             if calculated['close_requested']:
                 receive_calculated_close(calculated)
             else:
@@ -1961,7 +1965,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             person for person in scene.persons if person.get('scr_inv')
         ]
         state['scene_changed'] = True
-        state['current_inventory'] = None
+        state['current_person_owner'] = None
         disable_quest_session()
         if scene.entry_point is None:
             state['travel_status'] = (
@@ -2347,7 +2351,7 @@ def _kotar_script_nodes(pak_scripts):
 
 def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
                            selected_reply_key=None, audio_player=None,
-                           current_inventory=None, items_pak=None):
+                           current_person_owner=None, items_pak=None):
     """Calculate one supported Kotar output page from explicit reply state."""
 
     if level.lower() != 'l1_3' or nodes is None:
@@ -2368,32 +2372,33 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     initial_state.update(carried_state)
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
-        current_inventory, items_pak)
+        current_person_owner, items_pak)
 
 
 def _initial_kotar_page(pak_levels, pak_sdb, level, nodes, world_state,
-                        audio_player=None, current_inventory=None, items_pak=None):
+                        audio_player=None, current_person_owner=None, items_pak=None):
     """Evaluate admitted initial entry with supplied world inputs and native reset."""
     if level.lower() != 'l1_3' or nodes is None or not isinstance(world_state, dict):
         raise ValueError('admitted Kotar entry or world inputs unavailable')
     initial_state = {**world_state, 'LastPhrase': 0, 'LastAnswer': 0}
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
-        current_inventory, items_pak)
+        current_person_owner, items_pak)
 
 
 def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
-                           audio_player, current_inventory, items_pak):
+                           audio_player, current_person_owner, items_pak):
     from cs_dialogue import evaluate_supported_dialogue
     from interaction import dialogue_content_for_keys
 
     result = evaluate_supported_dialogue(nodes, initial_state)
     if result['item_commands']:
         from inventory import apply_person_item_commands
-        if current_inventory is None or items_pak is None:
-            raise ValueError('calculated item command requires a current owner and templates')
-        current_inventory = apply_person_item_commands(
-            current_inventory, result['item_commands'], pak_sdb, items_pak)
+        if items_pak is None:
+            raise ValueError(
+                'calculated item command requires active item templates')
+        current_person_owner = apply_person_item_commands(
+            current_person_owner, result['item_commands'], pak_sdb, items_pak)
     keys = ([] if result['phrase_key'] is None else
             [result['phrase_key'], *result['reply_keys']])
     rows = (dialogue_content_for_keys(
@@ -2433,7 +2438,7 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
         },
         'state_writes': result['state_writes'],
         'item_commands': result['item_commands'],
-        'current_inventory': current_inventory,
+        'current_person_owner': current_person_owner,
         'close_requested': result['close_requested'],
     }
 
@@ -2803,7 +2808,7 @@ def _calculated_kotar_farewell_choice(
     """
     if page.get('keys') != [0x3B2F, 0x3583]:
         raise ValueError('calculated farewell action requires the authored 0x3B2F row')
-    before = page.get('current_inventory')
+    before = page.get('current_person_owner')
     if before is None or items_pak is None:
         raise ValueError('calculated farewell action requires owner and item templates')
     expected_state = dict(page['script_state'])
@@ -2822,8 +2827,8 @@ def _calculated_kotar_farewell_choice(
     result = _calculated_kotar_page(
         pak_levels, pak_sdb, level, nodes, page,
         selected_reply_key=0x3583, audio_player=None,
-        current_inventory=before, items_pak=items_pak)
-    after = result.get('current_inventory')
+        current_person_owner=before, items_pak=items_pak)
+    after = result.get('current_person_owner')
     if (result.get('source') != 'CSCRIPT_CALCULATED'
             or not result.get('close_requested')
             or result.get('keys')
@@ -2833,9 +2838,9 @@ def _calculated_kotar_farewell_choice(
             or result.get('item_commands') != expected_items
             or result.get('deferred_commands') != expected_deferred
             or result.get('audio_commands')
-            or after is None or before.count_reference(1019) != 0
-            or after.count_reference(1019) != 1
-            or after.money != before.money):
+            or after is None or before.current_owner.count_reference(1019) != 0
+            or after.current_owner.count_reference(1019) != 1
+            or after.current_owner.money != before.current_owner.money):
         raise ValueError(
             'farewell reply no longer matches the fully supported calculated effect route')
     return {
@@ -2848,7 +2853,7 @@ def _calculated_kotar_farewell_choice(
 
 def _calculated_retained_kotar_repeat(
         pak_levels, pak_sdb, level, nodes, retained_state, audio_player=None,
-        current_inventory=None, items_pak=None):
+        current_person_owner=None, items_pak=None):
     """Admit one explicitly requested, resource-calculated retained repeat.
 
     This is not native actor/party admission and it does not manufacture a
@@ -2869,7 +2874,9 @@ def _calculated_retained_kotar_repeat(
     if any(retained_state.get(name) != value
            for name, value in expected.items()):
         raise ValueError('retained Kotar state differs from the calculated farewell boundary')
-    if current_inventory is None or current_inventory.count_reference(1019) != 1:
+    from inventory import ScriptPersonOwnerBinding
+    if (not isinstance(current_person_owner, ScriptPersonOwnerBinding)
+            or current_person_owner.current_owner.count_reference(1019) != 1):
         raise ValueError('retained repeat requires the single calculated farewell owner item')
     if items_pak is None:
         raise ValueError('retained repeat requires the active item-template archive')
@@ -2878,7 +2885,7 @@ def _calculated_retained_kotar_repeat(
     reset_state.update({'LastPhrase': 0, 'LastAnswer': 0})
     page = _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, reset_state, audio_player,
-        current_inventory, items_pak)
+        current_person_owner, items_pak)
     expected_lines = ['Не задерживайся здесь. ', 'Да, учитель...']
     if (page.get('source') != 'CSCRIPT_CALCULATED'
             or page.get('keys') != [0x3203, 0x321A]
@@ -2897,7 +2904,7 @@ def _calculated_retained_kotar_repeat(
     close_result = _calculated_kotar_page(
         pak_levels, pak_sdb, level, nodes, page,
         selected_reply_key=selectable[0], audio_player=None,
-        current_inventory=page['current_inventory'], items_pak=items_pak)
+        current_person_owner=page['current_person_owner'], items_pak=items_pak)
     expected_state = dict(page['script_state'])
     expected_state['Kotar_povtor'] = 2.0
     if (close_result.get('source') != 'CSCRIPT_CALCULATED'
@@ -2908,7 +2915,8 @@ def _calculated_retained_kotar_repeat(
             or close_result.get('audio_commands')
             or close_result.get('deferred_commands')
             or close_result.get('item_commands')
-            or close_result.get('current_inventory') is not page['current_inventory']):
+            or close_result.get('current_person_owner')
+            is not page['current_person_owner']):
         raise ValueError(
             'retained repeat reply no longer calculates the supported close boundary')
     return {

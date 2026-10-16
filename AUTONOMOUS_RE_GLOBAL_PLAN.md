@@ -1,6 +1,6 @@
 # Autonomous RE global plan
 
-Port baseline: Iteration952; review baseline957. Latest strategic review: `reviews/review-RE-C009.md`.
+Port baseline: Iteration958; review baseline958. Latest strategic review: `reviews/review-RE-C010.md`.
 This is outcome/dependency planning, not a second Current NEXT. Factual authority
 and the single iteration-level NEXT remain in `AUTONOMOUS_RE_STATE.md`; cycle
 ownership, accounting and transitions follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`.
@@ -123,13 +123,22 @@ Kotar item-effect and retained-session consumer. Complete binding readiness is
 conditional on the exact resolver edge, not asserted. Keep seed1/zero-reset
 PORT_ONLY, visible-player identity open and P382 deferred.
 
+Iteration958 / RE-C010 closes completed at 1/2 maximum iterations. Source-backed
+fresh script Hero/current-owner binding now flows through actual calculated
+Kotar farewell and retained Tk repeat. Packaged-consumer missing/bare-owner
+ablations reject; restoring the binding grants reference1019 once, preserving
+money/RNG and the post-farewell binding across repeat. Products921/769 supply
+the retained source basis; product958 records actual port verification.
+This is a single-Hero name/owner association, not native registry eligibility,
+actor/client admission or visible-player identity. P382 remains unsupported.
+
 ## Dependency milestones and present status
 
-| ID | Observable integrated outcome | Status at review957 / necessary dependency |
+| ID | Observable integrated outcome | Status at review958 / necessary dependency |
 | --- | --- | --- |
 | G1 | Admitted Kotar conversation can close and reopen while retaining world/owner/journal state | Bounded integration achieved952: one retained repeat/close in actual Tk. Native opening observed951/953; selected reply/effects remain unobserved. C007–C008 did not bind the actual consumer;956 repaired only an offline guard. Preserve this fidelity gap; no further observer-only cycle or unchanged native retry. |
-| G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; natural admission/visible player-world identity remain open. RE-C010 targets a smaller script Hero/current-owner binding consumed by existing admitted Kotar effects and retained repeat; it does not establish natural admission or complete startup. Source-edge recovery precedes integration. |
-| G3 | Owned item actions, combat and loot/trade affect current actors and owners | Grants exist; action/characteristic/transfer gaps remain. RE-C009 closed partial/research-only957: known getter and manager path do not supply fresh Hero/context/config inputs, and `intel` remains rejected. A bounded P382 query can be integrated later only after production binding and initialized calculation inputs are grounded; no native5/template substitution or full XP/equipment/world prerequisite. |
+| G2 | Natural start/movement/actor interaction feeds supported dialogue and effects | Partial resource/movement and native procedures exist; natural admission/visible player-world identity remain open. C010 achieved the smaller fresh script Hero/current-owner binding through actual admitted farewell effects and retained Tk repeat958. No native key, resolver eligibility or complete startup follows. |
+| G3 | Owned item actions, combat and loot/trade affect current actors and owners | Calculated bound-owner grants exist958; action/characteristic/transfer gaps remain. C011 integrates read-only live calculated-owner rows/art into the runnable inventory surface, not native slots or item actions. C009's initialized INTELLIGENCE/context/config inputs remain missing; intel stays rejected. Production owner binding does not supply those inputs; no native5/template substitute or whole XP/equipment/world prerequisite. |
 | G4 | Travel and quest progression connect playable areas through to the ending | Bounded dated quest registration/completion projections exist; manual resource switches are not natural travel. Depends on route-specific world/entry/action contracts, not a whole-subsystem prerequisite for each slice. |
 | G5 | Save/load resumes integrated progression and repeat interactions | Previews/resource loading do not establish restoration. Depends on the actual state exercised by G1–G4 and native-backed round-trip contracts. |
 | G6 | Whole-game comparison and usable presentation close the final objective | Incomplete. Integrate rendering/input/UI/audio and compare real routes as they become playable; do not defer all integration to a final big bang. |
@@ -153,18 +162,18 @@ remain unknown. This campaign now stops: no blind route retry or observer-only
 replacement. A future native proposal needs materially new integrated evidence
 and independent authorization, not another inherited restore/attachment strategy.
 
-RE-C010 (N=2, baseline957) changes the immediate target from the full P382 query
-to G2's script Hero/current-owner production association in the already admitted
-session. Product921 supplies fresh-branch naming/current-owner provenance;
-product922 supplies calculated first fill, not native RNG startup parity.
-The exact actor-name/current-Hero resolver association still needs grounded
-recovery. Integrate a supported binding through the actual Kotar farewell grant
-and retained repeat; do not stop at actor metadata or a detached getter. This
-subset may execute without characteristic initialization or full world recovery.
-Keep visible sprite identity, natural admission and bootstrap limitations explicit.
-P382 stays fail-closed until both actor binding and initialized characteristic/
-context/configuration inputs exist. No native launch is authorized, no C006
-observer campaign reopened, and no whole-subsystem requirement is imposed.
+RE-C011 (N=1, baseline958) uses the now-supported calculated owner immediately:
+replace the current session's unrelated inventory art samples with live owned
+records and safe template-resolved art in the existing runnable inventory surface.
+An already-open view must refresh on farewell and retain the exact rows through
+repeat; saved-wallet previews stay distinct and cannot seed the current owner.
+Reuse the existing safe item-icon resolver and saved-row presentation patterns.
+Presentation/order remain PORT_ONLY, not recovered native slots, names, selection,
+use/equip/drop or persistence. This is bounded integration, not another parser,
+detached inspector or whole inventory/equipment subsystem campaign.
+P382 stays fail-closed until initialized characteristic/context/configuration
+inputs are grounded. No native launch is authorized and no C006 observer campaign
+is reopened. Natural actor admission and startup RNG remain separate gaps.
 
 Earlier reference drift, broad-crop rejection, dropped result persistence and
 adapter KeyError were demonstrated setup friction. Reused settled observers
@@ -181,7 +190,9 @@ unavailable. C007–C008 demonstrate standalone diagnostic/guard discrimination,
 not real consumer safety.956's29 controls include expected successes and unsafe
 mutant admissions, not29 rejected cases. No native reliability/performance gain is
 claimed. The campaign pivot reflects repeated missing integration, not a measured
-speedup.957 supplied no new calculated query or cost baseline. C010's proxy is
-production actor/owner binding observed through existing admitted effects and
-retained ownership with discriminating rejection controls, not detached records
-or another getter inventory. Comparable performance benefit remains unmeasured.
+speedup.957 supplied no new calculated query or cost baseline.958 closed the
+production name/owner consumer proxy with discriminating rejection controls.
+C011's observable proxy is live owned rows/art at the actual inventory surface,
+changing with the real farewell and remaining stable through repeat, not fixture
+counts or inferred native slot fidelity. Comparable performance benefit remains
+unmeasured; no optimization cycle is justified.

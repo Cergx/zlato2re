@@ -44,6 +44,32 @@ class CurrentInventory:
         return total - 0x100000000 if total & 0x80000000 else total
 
 
+@dataclass(frozen=True)
+class ScriptPersonOwnerBinding:
+    """Source-grounded script name bound to its current-owner projection.
+
+    This is a portable name-to-owner association, not a native actor handle or
+    claim of actor/client admission. The only recovered initializer identity
+    currently supported is its literal fresh-branch name ``Hero``.
+    """
+    person_name: str
+    current_owner: CurrentInventory
+
+    def __post_init__(self):
+        if self.person_name != 'Hero':
+            raise UnsupportedInventory(
+                'only the source-backed fresh Hero name is supported')
+        if not isinstance(self.current_owner, CurrentInventory):
+            raise UnsupportedInventory(
+                'script person requires a calculated current owner')
+
+
+def bind_fresh_hero_current_owner(current_owner):
+    """Bind FUN_14018990's literal Hero name to its resource-produced owner."""
+    return ScriptPersonOwnerBinding('Hero', current_owner)
+
+
+
 def _f32(value):
     return struct.unpack('<f', struct.pack('<f', value))[0]
 
@@ -144,13 +170,16 @@ def initialize_fresh_hero_inventory(scripts_pak, sdb_pak, items_pak, *,
     return CurrentInventory(tuple(items), world_level, rng.state)
 
 
-def apply_person_item_commands(inventory, commands, sdb_pak, items_pak):
-    """Apply the closed RS_PersonAddItem subset to the named current owner."""
+def apply_person_item_commands(current_person_owner, commands, sdb_pak, items_pak):
+    """Apply the closed item-command subset through an explicit Hero binding."""
+    if not isinstance(current_person_owner, ScriptPersonOwnerBinding):
+        raise UnsupportedInventory(
+            'person item command requires an explicit name/current-owner binding')
     additions = []
     references = None
     for command in commands:
         if (command.get('command_id') != 0x05000004
-                or command.get('person') != 'Hero'
+                or command.get('person') != current_person_owner.person_name
                 or command.get('amount') != 1
                 or not isinstance(command.get('reference'), str)):
             raise UnsupportedInventory('unsupported person item command')
@@ -169,5 +198,10 @@ def apply_person_item_commands(inventory, commands, sdb_pak, items_pak):
         if kind != 0x19 or flags != 0x28 or limit != 1:
             raise UnsupportedInventory('item is outside the recovered cap-one grant path')
         additions.append(CurrentItem(kind, reference, 1, flags, limit))
-    return CurrentInventory(inventory.items + tuple(additions),
-                            inventory.world_level, inventory.rng_state_after_fill)
+    if not additions:
+        return current_person_owner
+    owner = current_person_owner.current_owner
+    updated_owner = CurrentInventory(
+        owner.items + tuple(additions), owner.world_level,
+        owner.rng_state_after_fill)
+    return ScriptPersonOwnerBinding(current_person_owner.person_name, updated_owner)

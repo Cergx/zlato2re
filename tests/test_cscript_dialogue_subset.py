@@ -19,7 +19,9 @@ from input_play import (
     _initial_kotar_page, _kotar_initial_world_inputs)
 import input_play
 from pak_reader import Pak
-from inventory import initialize_fresh_hero_inventory
+from inventory import (
+    UnsupportedInventory, bind_fresh_hero_current_owner,
+    initialize_fresh_hero_inventory)
 
 def location_graph(word):
     def node(tag, value=None, text=None, links=None):
@@ -260,19 +262,30 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(stage5_anchor['viewer_index'], 5)
         self.assertEqual(stage5_page['selectable_keys'], [0x3583])
 
-        before = initialize_fresh_hero_inventory(
-            self.scripts, self.sdb, self.items, world_level=0, rng_seed=1)
+        before = bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                self.scripts, self.sdb, self.items, world_level=0, rng_seed=1))
+        for unbound_owner in (None, before.current_owner):
+            with self.assertRaises(UnsupportedInventory):
+                _calculated_kotar_page(
+                    self.levels, self.sdb, 'l1_3', self.nodes, stage5_page,
+                    selected_reply_key=0x3583,
+                    current_person_owner=unbound_owner, items_pak=self.items)
+        self.assertEqual(before.current_owner.count_reference(1019), 0)
         terminal = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, stage5_page,
-            selected_reply_key=0x3583, current_inventory=before, items_pak=self.items)
+            selected_reply_key=0x3583, current_person_owner=before, items_pak=self.items)
         self.assertEqual(terminal['script_state']['L1_Svetlograd_s1_MainQuest'], 1.0)
         self.assertTrue(terminal['close_requested'])
         self.assertEqual(terminal['keys'], [])
-        after = terminal['current_inventory']
-        self.assertEqual(before.count_reference(1019), 0)
-        self.assertEqual(after.count_reference(1019), 1)
-        self.assertEqual((before.money, after.money), (1000, 1000))
-        self.assertEqual(after.rng_state_after_fill, before.rng_state_after_fill)
+        after = terminal['current_person_owner']
+        self.assertEqual(before.current_owner.count_reference(1019), 0)
+        self.assertEqual(after.current_owner.count_reference(1019), 1)
+        self.assertEqual(
+            (before.current_owner.money, after.current_owner.money), (1000, 1000))
+        self.assertEqual(
+            after.current_owner.rng_state_after_fill,
+            before.current_owner.rng_state_after_fill)
         self.assertEqual([
             (command['command_id'], command['reference'],
              command.get('stage_reference'))
@@ -282,20 +295,21 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertNotIn('quest_state', terminal['script_state'])
 
     def test_retained_repeat_is_resource_calculated_and_reuses_only_retained_state(self):
-        before = initialize_fresh_hero_inventory(
-            self.scripts, self.sdb, self.items, world_level=0, rng_seed=1)
+        before = bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                self.scripts, self.sdb, self.items, world_level=0, rng_seed=1))
         initial = _initial_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes,
             _kotar_initial_world_inputs(self.scripts),
-            current_inventory=before, items_pak=self.items)
+            current_person_owner=before, items_pak=self.items)
         first = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, initial,
             selected_reply_key=0x3551,
-            current_inventory=initial['current_inventory'], items_pak=self.items)
+            current_person_owner=initial['current_person_owner'], items_pak=self.items)
         second = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, first,
             selected_reply_key=0x3AAD,
-            current_inventory=first['current_inventory'], items_pak=self.items)
+            current_person_owner=first['current_person_owner'], items_pak=self.items)
         farewell_page, farewell_anchor = _anchor_calculated_kotar_page(
             second, _kotar_native_anchor_records(self.pages))
         self.assertEqual(farewell_page['keys'], [0x3B2F, 0x3583])
@@ -309,8 +323,8 @@ class TestKotarCscriptSubset(unittest.TestCase):
         farewell = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, farewell_choice,
             selected_reply_key=0x3583,
-            current_inventory=second['current_inventory'], items_pak=self.items)
-        retained_inventory = farewell['current_inventory']
+            current_person_owner=second['current_person_owner'], items_pak=self.items)
+        retained_person_owner = farewell['current_person_owner']
         retained_state = farewell['script_state']
         self.assertTrue(farewell['close_requested'])
         self.assertEqual(retained_state, {
@@ -319,33 +333,34 @@ class TestKotarCscriptSubset(unittest.TestCase):
             'L23_IvlisHome_HelpIvlis': 0.0,
             'L1_Svetlograd_s1_MainQuest': 1.0,
         })
-        self.assertEqual(retained_inventory.count_reference(1019), 1)
+        self.assertEqual(retained_person_owner.current_owner.count_reference(1019), 1)
 
         with patch.object(
                 input_play, '_anchor_calculated_kotar_page',
                 side_effect=AssertionError('native anchor must not supply repeat page')):
             repeat = _calculated_retained_kotar_repeat(
                 self.levels, self.sdb, 'l1_3', self.nodes, retained_state,
-                current_inventory=retained_inventory, items_pak=self.items)
+                current_person_owner=retained_person_owner, items_pak=self.items)
         self.assertEqual(repeat['keys'], [0x3203, 0x321A])
         self.assertEqual(repeat['lines'], ['Не задерживайся здесь. ', 'Да, учитель...'])
         self.assertEqual(repeat['state_writes'], ())
         self.assertEqual(repeat['item_commands'], ())
         self.assertEqual(repeat['deferred_commands'], ())
-        self.assertEqual(repeat['current_inventory'], retained_inventory)
+        self.assertIs(repeat['current_person_owner'], retained_person_owner)
         self.assertEqual(repeat['selectable_keys'], [0x321A])
         self.assertTrue(repeat['repeat_reply_resource_calculated'])
 
         reply = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, repeat,
-            selected_reply_key=0x321A, current_inventory=retained_inventory,
+            selected_reply_key=0x321A,
+            current_person_owner=retained_person_owner,
             items_pak=self.items)
         self.assertTrue(reply['close_requested'])
         self.assertEqual(reply['script_state']['Kotar_povtor'], 2.0)
         self.assertEqual(reply['item_commands'], ())
         self.assertEqual(reply['deferred_commands'], ())
-        self.assertEqual(reply['current_inventory'], retained_inventory)
-        self.assertEqual(retained_inventory.count_reference(1019), 1)
+        self.assertIs(reply['current_person_owner'], retained_person_owner)
+        self.assertEqual(retained_person_owner.current_owner.count_reference(1019), 1)
         self.assertEqual(reply['script_state']['L1_Svetlograd_s1_MainQuest'], 1.0)
         self.assertEqual(reply['script_state']['L1_Svetlograd_n1_GetWeapon'], 0.0)
         self.assertEqual(reply['script_state']['L23_IvlisHome_HelpIvlis'], 0.0)
@@ -355,8 +370,10 @@ class TestKotarCscriptSubset(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'farewell boundary'):
             _calculated_retained_kotar_repeat(
                 self.levels, self.sdb, 'l1_3', self.nodes, state,
-                current_inventory=initialize_fresh_hero_inventory(
-                    self.scripts, self.sdb, self.items, world_level=0, rng_seed=1),
+                current_person_owner=bind_fresh_hero_current_owner(
+                    initialize_fresh_hero_inventory(
+                        self.scripts, self.sdb, self.items,
+                        world_level=0, rng_seed=1)),
                 items_pak=self.items)
     def test_unoffered_user_reply_is_rejected(self):
         stage1 = _calculated_kotar_page(
