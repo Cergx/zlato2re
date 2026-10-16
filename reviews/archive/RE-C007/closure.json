@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C007",
+  "final_revision": 1,
+  "iteration_range": [955, 955],
+  "started_iterations": [955],
+  "iteration_outcomes": {"955": "partial"},
+  "budget_N": 1,
+  "counted_iterations": 1,
+  "status": "partial",
+  "outcome": "Iteration955 delivered a standalone offline-only injected focus/readiness model with pinned source provenance, durable records, 27 control cases, six reported focused-test passes and retained exact-row positive/29 negative fixture controls. The active historical C006 consumer was not rewired or live-validated. No native observation, focus cause, reply/effects or port gameplay was added. Close at exhausted N=1 with active-consumer integration explicitly unmet.",
+  "acceptance_met": false,
+  "acceptance_assessment": {
+    "1": "partial: inspectable standalone model and pinned dependencies; active-consumer routing, executable stage consolidation and cutover unmet",
+    "2": "met within injected fixtures only; no real API/readiness observations or active failure/input propagation proof",
+    "3": "substantial offline controls and identity-guard ablation; no active-consumer controls, transient after-focus identity recovery control or durable-write ablation demonstrated",
+    "4": "retained exact-row positive and 29 negative fixture cases pass; integration/live conjunction not demonstrated",
+    "5": "offline invocation and honest UNKNOWN conclusion documented; immediate consumer reuse and changed native efficacy not established"
+  },
+  "new_executable_gameplay_behavior": false,
+  "route_blocker": "Native954 focus cause remains UNKNOWN. Standalone955 model has no OS adapter and is not consumed by the historical route. A recorded after-focus identity-error list is not a terminal branch in that model; cutover must not admit transient ownership/window changes.",
+  "next_cycle": "RE-C008",
+  "next_cycle_type": "consumer integration + bounded menu-only diagnostic",
+  "next_cycle_N": 1,
+  "review_path": "reviews/review-RE-C007.md",
+  "final_task_plan": {
+    "path": "reviews/archive/RE-C007/task-plan-r1.md",
+    "sha256": "56d5640a817b7dab79a635e8c0eda48269ea2e8edacf656ca354bac01884a4b3"
+  },
+  "final_reports": {
+    "path": "reviews/archive/RE-C007/iteration-reports.md",
+    "sha256": "2ef599437c45134d713c8968b22e58a5b5cff637ac96e35dcdae0e9a786fc474"
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-955.json",
+    "runs/iteration955-kotar-observer/offline-controls.json",
+    "tools/kotar_reply_focus_preflight.py",
+    "tests/test_kotar_reply_focus_preflight.py",
+    "evidence/product-iteration-954.json",
+    "runs/iteration954-kotar-selected-reply/run_selected_reply_attempt4.py",
+    "runs/iteration954-kotar-selected-reply/reply_gate.py"
+  ],
+  "interpretation_limits": "27 cases include expected successes and a deliberately admitted identity-guard mutant, not 27 rejected inputs. Six tests/29 negatives are recorded955 results, not strategist reruns. Offline no-input constants are not active input-gate evidence. No native focus/reply efficacy, universal absence of effects, reliability or speedup follows. Baseline952 calculated/admitted and PORT_ONLY limits persist.",
+  "results_reporting": "Not performed by strategist. Default verifies and activates the transition, then dispatches a fresh task-role reporter for archived RE-C007."
+}

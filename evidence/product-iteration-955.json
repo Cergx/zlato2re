@@ -1,0 +1,33 @@
+{
+  "iteration": 955,
+  "cycle_id": "RE-C007",
+  "classification": "OFFLINE_FOCUS_OBSERVER_CONTROL_EXECUTION_NOT_NATIVE_EVIDENCE",
+  "target_outcome": "Recover the effective C006 retained-reply focus source/diagnostic chain with one inspectable, fail-closed, offline-only observer and durable failure records; preserve exact-row reply-gate controls.",
+  "result": {
+    "offline_observer": "tools/kotar_reply_focus_preflight.py provides a standalone fixture-driven target-only focus/readiness observer and CLI. It verifies pinned source hashes and records target/process/module/window/readiness provenance, monotonic timing, per-call results and error scopes, foreground identity, attachment cleanup, terminal predicates and exceptions.",
+    "source_chain": "The tool pins Iteration954 attempt4 through Iteration953 attempt3/base, Iteration951, Iteration949, Iteration948, Iteration947, Iteration885 focus helper, Iteration934 named-state helper, _native_menu_input.py, automation/lifecycle.py and the preserved reply_gate.py. Effective focus binding is Iteration885's target-only ShowWindow/AttachThreadInput/BringWindowToTop/SetForegroundWindow loop (10 attempts); this is reused provenance, not a new fix.",
+    "controls": "27 offline controls passed, including already-focused success, bounded acquisition, 10-attempt exhaustion, wrong target/window/module/geometry/readiness, changed/vanished HWND/thread, attachment failure, foreground loss/wrong owner, required-API false despite foreground match, cleanup failure, API exception with detach, and an intentionally suppressed identity-guard unsafe-admission negative control.",
+    "reply_gate": "The preserved Iteration954 saved exact-row positive control and all 29 negative controls passed unchanged.",
+    "native_and_gameplay": "No new native observation or executable port gameplay. No game/DXWnd launch, live focus, screenshot, user input, debugger, probe, or instrumentation. C006's actual focus-failure cause remains UNKNOWN. No selected dialogue/reply, named-state change, item-owner change, equipment grant, or equipment-route completion is inferred."
+  },
+  "verification": {
+    "focused_tests": "PASS: python -m unittest tests.test_kotar_reply_focus_preflight -v (6 tests).",
+    "offline_cli": "PASS: python tools/kotar_reply_focus_preflight.py --offline-controls; 27 controls, 29 retained reply-gate negative controls.",
+    "first_direct_invocation": "FAILED before execution because direct-script sys.path omitted project root (ModuleNotFoundError: automation); fixed with project-relative bootstrap, then reran successfully.",
+    "evidence": "runs/iteration955-kotar-observer/offline-controls.json",
+    "implementation_and_tests": ["tools/kotar_reply_focus_preflight.py", "tests/test_kotar_reply_focus_preflight.py"],
+    "cleanup": "Offline-only; no native/runtime process, instrumentation, or external temporary output used."
+  },
+  "acceptance_limits": [
+    "The offline observer is not wired into or runtime-validated by the historical C006 consumer; its stricter required-API and attachment-cleanup predicates remain a proposed model pending strategic review.",
+    "Focus confirmation does not prove content readiness; this tool does not sample a screenshot or authorize input.",
+    "No live causal result or changed focus method was established."
+  ],
+  "remaining_blocker_and_next_action": "N=1 is exhausted; request the mandatory RE-C007 slow review. The reviewer should assess whether the standalone offline observer satisfies the planned source/diagnostic recovery, preserve any unmet routing/integration criterion as partial, and choose one next bounded behavior or implementation blocker without retrying C006's unchanged native route.",
+  "measured_usage_or_time": "unavailable",
+  "state_integrity": {
+    "recorded_at_iteration": 955,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
