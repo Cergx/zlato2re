@@ -1,0 +1,66 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 998,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 3,
+  "global_milestone": "G4",
+  "title": "C023 final T11 observer integration; attach prerequisite absent",
+  "status": "RESEARCH_ONLY_NO_LIVE_T11_OBSERVATION",
+  "intended_outcome": "Passively observe the exact authored class-0x10 T11 through the live Server/Client hit-target join, then at most one gated ordinary transition and actual destination consumers.",
+  "actual_result": "The Iteration998 adapter now applies C023/998 provenance to the reused native observer in memory and patches the inherited hover-only gate to permit at most one ordinary move-then-hold transition only after unchanged direct Server/Client identity, descriptor, hit-pointer, screenshot, Hero, owner, named-state, and foreground gates. It also adds a screenshot-gated read-only destination hover of the visually identified item1019 row before the actual destination Journal check. The exact adapter compiles; its --dry-run reports syntax-ok, the conditional click summary, and screenshot-gated destination consumers. The route metadata rewrite was separately inspected in memory and resolves iteration998 / RE-C023 with zero stale iter984 sample prefixes. No GoldenLand or DXWnd process was present. The applicable safe-native capture procedure is attach-only; no game was launched, attached, instrumented, or given input. Therefore no live T11 identity, target/delivery, transition, continuity, or destination consumer was observed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "No matching GoldenLand.exe or dxwnd.exe process existed. Safe-native capture requires an already-running approved process and prohibits agent launch in this procedure; no native observation was made."
+  },
+  "reused_static_evidence": [
+    {
+      "path": "evidence/product-iteration-994.json",
+      "meaning": "authored T11 tuple, resource, and script identity; not a live object"
+    },
+    {
+      "path": "evidence/product-iteration-997.json",
+      "meaning": "Server class-0x10 text-trigger construction, parser, and manager enrollment route; not live admission or Client delivery"
+    }
+  ],
+  "adapter_verification": {
+    "path": "runs/iteration998-c023-trigger-live-observer/run_native_t11_c023.py",
+    "sha256": "53430bd16611ef45604201fe6e4b059419ef71e3ab23af2f6fa9ff790c42a4ae",
+    "run_path": "runs/iteration998-c023-trigger-live-observer/adapter-validation.json",
+    "syntax_and_dry_run": "python -m py_compile passed; python -X utf8 ... --dry-run --run-id=iteration998-t11-native-patch-dryrun7 reported syntax-ok",
+    "scope": "observer/harness only; no production gameplay code or captured-state injection"
+  },
+  "preserved_prelaunch_failure": {
+    "path": "runs/iteration998-t11-native-attempt10/execution-manifest.json",
+    "status": "PREPARED",
+    "companion_path": "runs/iteration998-t11-native-attempt10/item-observation.json",
+    "companion_status": "PREPARED_BEFORE_LAUNCH",
+    "interpretation": "inherited manifest retained stale Iteration984/C021 fields and contains no screenshots, gates, or captured samples; it was not converted into a live observation"
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "No native same-session continuity or actual destination consumer contract was observed; carrying state or claiming the gated port transition would invent unsupported behavior."
+  },
+  "verification": {
+    "dry_run": "passed; no runtime launched and no adapter provenance file written",
+    "effective_metadata": "in-memory route transformation checked for iteration998, RE-C023, observer revision, adapter path, and product994/product997 source references",
+    "process_inventory": "automation.goldenctl.process_rows filtered for game/DXWnd names and executable paths returned [] before and after dry-run",
+    "cleanup": "No owned GoldenLand/DXWnd process or instrumentation was started; no disposable runtime mutation occurred."
+  },
+  "remaining_limits": [
+    "Live T11 admission/name/descriptor remains unobserved.",
+    "Direct Client target, actual hit-pointer, and ordinary delivery remain unobserved.",
+    "No source-to-L1_2 transition or native logical-Hero/owner/named-state/dated-Journal continuity was tested.",
+    "The in-memory adapter is compile/dry-run checked only; its manual screenshot gates and live input branch were not exercised."
+  ],
+  "next_action": "Iteration998 consumes the final C023 r3 start (10/10). Record this research-only result and invoke the mandatory re-strategist review before any further RE start. The review must assess the attach-only missing-process prerequisite and decide a useful coherent next outcome; do not repeat the class4-only filter, sampled type20 census, or failed DispatchDump. No Iteration999 start is authorized before review.",
+  "state_integrity": {
+    "recorded_at_iteration": 998,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
