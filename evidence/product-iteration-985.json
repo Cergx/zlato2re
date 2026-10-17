@@ -1,0 +1,136 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 985,
+  "cycle_id": "RE-C021",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Native Kotar route followed by journal tooltip gate; click withheld",
+  "status": "NATIVE_RUNTIME_OBSERVED; JOURNAL_PAGE_UNOBSERVED; CLICK_WITHHELD_AT_VISUAL_GATE",
+  "intended_outcome": "Reuse the verified native 31B4 → phrase52/3AAD → farewell0x3583 route and observe the actual native Journal page/date in the same session; integrate only supported behavior.",
+  "actual_result": "The three state- and screenshot-gated ordinary replies reached the expected transitions. Goodbye closed dialogue and set MainQuest 0→1 while GetWeapon stayed 0; current owner39 gained one item record kind25/ref1019/amount1 while retaining kind18/ref812/amount1000. The same-session Journal HUD state was stable; hovering the previously evidenced client point (902,648) did not display the required visible Журнал [J] tooltip. The explicit ABORT withheld the Journal click. No native Journal page/date was captured in this iteration.",
+  "observation_class": {
+    "native_runtime": "PROVEN_SAME_SESSION_ORDINARY_INPUT_AND_READ_ONLY_SAMPLES",
+    "dialogue_route": "Native screenshots and LastPhrase/LastAnswer samples; ordinary 31B4, 3AAD and visible farewell clicks manually confirmed",
+    "owner_contract": "Native read-only current-owner snapshot; type/reference/amount observed, item identity is not inferred",
+    "journal_attempt": "Known Journal control point hovered; required tooltip not visible; click not sent",
+    "port_behavior": "Existing calculated PORT_ONLY consumer unchanged; no gameplay implementation added"
+  },
+  "native_transitions": [
+    {
+      "selected_reply": "0x31B4",
+      "before": {
+        "LastPhrase": "0x31A7",
+        "LastAnswer": "0x31AD"
+      },
+      "after": {
+        "LastPhrase": "0x31B3",
+        "LastAnswer": "0x31B4",
+        "MainQuest": 0,
+        "GetWeapon": 0,
+        "Kotar_povtor": 1,
+        "current_owner": 39,
+        "items": [
+          [
+            18,
+            812,
+            1000
+          ]
+        ]
+      },
+      "evidence": "runs/iteration985-kotar-journal-attempt1/item-observation.json:C021_route.stage2_reply_0x31B4"
+    },
+    {
+      "selected_reply": "0x3AAD",
+      "visible_text": "2. Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+      "after": {
+        "LastPhrase": "0x52",
+        "LastAnswer": "0x3AAD",
+        "MainQuest": 0,
+        "GetWeapon": 0,
+        "Kotar_povtor": 1,
+        "current_owner": 39,
+        "items": [
+          [
+            18,
+            812,
+            1000
+          ]
+        ]
+      },
+      "evidence": "runs/iteration985-kotar-journal-attempt1/item-observation.json:C021_route.early_reply_0x3AAD; runs/iteration985-kotar-journal-attempt1/iter984-early_reply_0x3AAD-no-input.png"
+    },
+    {
+      "selected_visible_row": "Прощайте",
+      "after_settle": {
+        "LastPhrase": "0x3B2F",
+        "LastAnswer": "0x3583",
+        "MainQuest": 1,
+        "GetWeapon": 0,
+        "Kotar_povtor": 1,
+        "current_owner": 39,
+        "items": [
+          [
+            18,
+            812,
+            1000
+          ],
+          [
+            25,
+            1019,
+            1
+          ]
+        ],
+        "equipment_owner": 37,
+        "equipment_owner_items": []
+      },
+      "dialogue_closed": true,
+      "evidence": "runs/iteration985-kotar-journal-attempt1/item-observation.json:C021_route.terminal_reply_0x3583; runs/iteration985-kotar-journal-attempt1/iter984-terminal_reply_0x3583-after-settle.png"
+    }
+  ],
+  "port_comparison": {
+    "result": "This run repeats the already documented native terminal effects; existing calculated port behavior remains unchanged. The actual native dated Journal presentation was not obtained, so consumer conformance is not newly established.",
+    "no_code_changed": true,
+    "prior_native_route": "evidence/product-iteration-984.json:17-38",
+    "prior_calculated_consumer": "evidence/product-iteration-974.json:10-16,31-44"
+  },
+  "attempt_notes": {
+    "method_change": "Reused the established reset, state/identity/owner gates and ordinary route. At the Journal step, the prior hover helper did not yield the visually required tooltip; explicit ABORT stopped before the click. Next use the prior validated point and ordinary screenshot-gated click, without repeating hover.",
+    "preserved_outcome": "runs/iteration985-kotar-journal-attempt1/harness-stdout.log records input withheld on ABORT; the screenshots and read-only snapshots remain preserved."
+  },
+  "verification": {
+    "adapter_dry_run": "Passed syntax/transform check; route contains one journal step and manual visual gate.",
+    "disposable_reset": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "memory_access": "Read-only process memory; no game-state writes or debugger",
+    "journal_gate": "Same-context/named/owner and foreground gates passed; hover screenshot did not show Журнал [J]; no click sent.",
+    "post_run_game_or_dxwnd_processes": [],
+    "gameplay_code_changed": false,
+    "native_journal_acceptance_met": false,
+    "usage_time": "unavailable"
+  },
+  "evidence_paths": [
+    "runs/iteration985-kotar-journal-attempt1/item-observation.json",
+    "runs/iteration985-kotar-journal-attempt1/execution-manifest.json",
+    "runs/iteration985-kotar-journal-attempt1/harness-stdout.log",
+    "runs/iteration985-kotar-journal-attempt1/iter985-journal-tooltip.png",
+    "runs/iteration985-kotar-journal/iteration-report-detail.md",
+    "runs/iteration985-kotar-journal/run_native_journal.py",
+    "runs/iteration874-journal-ui/screenshots/step-016-journal-hover.png",
+    "runs/iteration874-journal-ui/screenshots/step-017-journal-click.png",
+    "evidence/product-iteration-984.json",
+    "evidence/product-iteration-974.json"
+  ],
+  "artifact_hashes": {
+    "item_observation_sha256": "de7ef1cd79a2521581b9d4a73c854627ca1b7296d9a13281363d376ffc20fa9d",
+    "execution_manifest_sha256": "267f6e004e533d2eb2358550d6f6478047a109110970d912a42f4393e8feb083",
+    "harness_stdout_sha256": "01988173000fc38f918928d24e3796262a4a3ff14f8b55d7ee0ccee0e87beffe",
+    "journal_tooltip_screenshot_sha256": "61276e3c5c887c374e7b4a8f304833abb1df199548fe30de9d037c5c0978bb4a",
+    "runner_script_sha256": "c541e6ea5cb9ca31b88a10f581c204c2ef8867c7c9af7c51c18d9a9ff1fb8a7e"
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 985,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

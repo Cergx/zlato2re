@@ -45,3 +45,9 @@ Port: these native checkpoints match the existing calculated phrase52 route and 
 
 Verification: reset/base hashes passed, external writes false, three ordinary target clicks manually screenshot-gated; helper exited and no game/DXWnd process remained. Remaining cycle blocker: native dated journal/date presentation and actual journal consumer check. Next: resolve that checkpoint using retained event evidence and only the necessary native UI observation. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 985, "iteration_id": "Iteration985", "cycle_id": "RE-C021", "started_utc": "2026-10-17T07:43:40.469372+00:00"} -->
+
+<!-- re-report {"iteration": 985, "iteration_id": "Iteration985", "cycle_id": "RE-C021", "outcome": "research-only", "body_sha256": "c8364ecb7c44071fd0f64258e68bfdc07dea409e241256a1d38b5491ee6957ac"} -->
+Iteration985 (RE-C021): Goal—observe the native Journal/date after the accepted Kotar farewell route. Reset, baseline hashes and read-only memory access passed. The screenshot/state-gated 31B4→3AAD→3583 route reproduced known native checkpoints: MainQuest changed 0→1 only at goodbye, GetWeapon stayed 0, and owner39 gained kind25/ref1019/1 while retaining kind18/ref812/1000. After dialogue closure, same-session identity/context/owner gates held, but the existing hover helper did not visibly produce Журнал [J]. Explicit ABORT withheld the Journal click. No native Journal date/page was obtained and no gameplay implementation changed. Evidence: evidence/product-iteration-985.json and runs/iteration985-kotar-journal-attempt1/. Next: use the prior validated client point 902,648 and an ordinary screenshot-gated Journal click after verifying the same HUD/state; inspect the resulting native page, without repeating hover. Usage/time: unavailable.
+<!-- /re-report -->
