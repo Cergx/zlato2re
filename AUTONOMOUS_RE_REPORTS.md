@@ -42,3 +42,19 @@ required; only default appends new starts/reports.
 <!-- re-report {"iteration": 989, "iteration_id": "Iteration989", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "7a7636beb52fe6723de8f27dc691cddb4c40c843e9a1cad2cff294ccf08b1841"} -->
 Iteration989 (C023). Intended outcome: identify native L1_3 T11 cursor hit geometry without blind coordinates. Result: research-only; the SHA-verified Client.dll static trace proves the mouse-to-scene transform, reverse scene-object dispatcher, constructor-selected trigger vptr, vtable +0x10 point test, strict rectangle, and descriptor mask gate. Runtime offsets/mask and same-session transition remain unobserved; no game input or code integration. Evidence: `runs/iteration989-t11-hit-geometry/static-trace.md`; `evidence/product-iteration-989.json`, with prior TDSC/owner traces referenced there. Verification: exact disposable Client.dll SHA-256 and Capstone 5.0.7 section-mapped decoding. Next: Iteration990 capture live context and identity-linked T11 descriptor/mask in admitted L1_3; derive and gate a candidate hover, then click only if identity is confirmed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 990, "iteration_id": "Iteration990", "cycle_id": "RE-C023", "started_utc": "2026-10-17T12:09:41.891708+00:00"} -->
+
+<!-- re-report {"iteration": 990, "iteration_id": "Iteration990", "cycle_id": "RE-C023", "outcome": "partial", "body_sha256": "db1c614c004e6dbf568859a9dccf2d6eda692a8d4bf8c66b6ce66613f10d9067"} -->
+# Iteration990 — RE-C023 r1
+
+**Intended outcome:** Capture same-session type-0x20 T11 identity/descriptor/mask at the admitted L1_3 route, derive a gated candidate, then observe hover/transition only if identity permits.
+
+**Actual result:** Partial native observation; no port behavior. Attempt7 failed because the new observer treated the pinned module dictionary as a list; corrected attempt8 reused the existing screenshot/state/identity gates and captured the dialogue farewell/inventory state. The final sample had inactive context generation6, LastPhrase15151/LastAnswer13699, MainQuest1, Kotar_povtor1, Hero/key22, current owner39 items812/1000 and1019/1, and empty equipment owner37. Inventory open left named/context/owner samples stable. T11 lookup then failed with `T11_READ_FAILED: out-of-bounds read 0x54+0x4`: the assumed `DAT_12111360+0x3d8` table pointer was null. This refutes the receiver assumption only; it does not show T11 absent. No T11 hover/click or destination transition; no feature was added.
+
+**Meaning:** Static `FUN_120c6130` stores keyed objects through `this+0x3d8`; its receiver is still unidentified. Do not reuse the mouse-transform global as registrar receiver.
+
+**Verification/cleanup:** Observer dry-run passed after adapter correction; attempt8 state comparisons and safety bounds are recorded; both native runs exited and no GoldenLand/DXWnd processes remained. Detailed evidence: `evidence/product-iteration-990.json`, `runs/iteration990-t11-native-attempt7/`, `runs/iteration990-t11-native-attempt8/item-observation.json`, `runs/iteration990-t11-live-runtime/registration-owner-trace.md`.
+
+**Next:** Resolve the real type-0x20 registry receiver/accessor before another live T11 sample. Usage/time: unavailable.
+<!-- /re-report -->

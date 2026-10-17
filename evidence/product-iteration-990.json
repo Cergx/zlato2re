@@ -1,0 +1,62 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 990,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 1,
+  "global_milestone": "G4",
+  "title": "Identity-gated T11 live observer attempt and registration-owner blocker",
+  "status": "PARTIAL_NATIVE_ROUTE_OBSERVED_T11_IDENTITY_UNRESOLVED_NO_PORT_CHANGE",
+  "intended_outcome": "Capture same-session L1_3 transform values and the identity-linked T11 object, descriptor and hit-mask data; derive a candidate only if proven, then observe hover and destination effects.",
+  "actual_result": "Reused the screenshot/state/identity-gated Kotar route in fresh disposable runs. The corrected observer captured the dialogue exit and final owner state, but no T11 identity or descriptor was verified. It incorrectly treated DAT_12111360 (the mouse-transform context) as the type-0x20 registration receiver; that read yielded a zero table pointer and was stopped by the bounds guard at 0x54+0x4. This is a receiver-assumption failure, not evidence that T11 is absent. No T11 hover/click or scene transition occurred; no port behavior changed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": true,
+    "attempts": [
+      {
+        "run": "runs/iteration990-t11-native-attempt7/",
+        "result": "Observer adapter expected a list but the pinned observer supplies a module dictionary; T11 capture returned AttributeError before any target input. The file-gated route was aborted and its runtime cleaned up."
+      },
+      {
+        "run": "runs/iteration990-t11-native-attempt8/",
+        "result": "Corrected the module-dictionary adapter. Screenshot-gated route observed stage2 12711/12717, follow-up 12723/12724 and farewell 82/15021; after farewell the context was inactive at generation6 with LastPhrase15151/LastAnswer13699. Named values included MainQuest=1, Kotar_povtor=1 and GetWeapon=0. The final inventory sample retained Hero/key22, owner39 items kind18/ref812/1000 and kind25/ref1019/1, equipment owner37 empty. Named/context/owner samples were stable around inventory open. T11 table lookup failed at the assumed receiver before any T11 input."
+      }
+    ],
+    "screenshots": [
+      "runs/iteration990-t11-native-attempt8/iter990-stage2_reply_0x31B4-no-input.png",
+      "runs/iteration990-t11-native-attempt8/iter990-early_reply_0x3AAD-no-input.png",
+      "runs/iteration990-t11-native-attempt8/iter990-terminal_reply_0x3583-no-input.png",
+      "runs/iteration990-t11-native-attempt8/iter990-inventory-after-open.png"
+    ],
+    "inventory_after_open_sha256": "7f1f9ae0dcfdc218412e19b762072df3900aec698f40bfecacc3859f0956f2be",
+    "observation_json_sha256": "0652e5204698fca44b6a197a47b46cf421f12e329eb850fb79d18203c3eda38c",
+    "state_or_owner_changes": "No T11 input was sent, so no transition/exit effects were observed. Opening inventory did not change the sampled named/context/owner state. The item roster is a repeat of the bounded prior native owner observation, not a new semantic claim.",
+    "cleanup": "Both runners exited; final positive-controlled process inventory found no GoldenLand.exe or dxwnd.exe. No debugger or INT3 instrumentation was launched."
+  },
+  "recovered_contracts": {
+    "static_receiver": "Ghidra decompilation of Client FUN_120c6130 confirms type-0x20 registration stores object pointers at receiver this+0x3d8 keyed by descriptor dword0; the presence bitmap is receiver-relative. This receiver is not established to equal DAT_12111360.",
+    "runtime_failure": "At the corrected observer sample, reading the assumed table through DAT_12111360 produced a null table pointer; the candidate read at 0x54+4 was rejected. The runtime T11 object, +0x184 record, +0x188 descriptor, mask, visual candidate and actual hit pointer remain unobserved.",
+    "detailed_trace": "runs/iteration990-t11-live-runtime/registration-owner-trace.md",
+    "prior_static_contracts": [
+      "evidence/product-iteration-989.json",
+      "runs/iteration989-t11-hit-geometry/static-trace.md",
+      "evidence/product-iteration-873.json"
+    ]
+  },
+  "verification": {
+    "adapter": "ITER990_T11_DRY_RUN=1 python runs/iteration990-t11-live-runtime/run_native_t11.py passed syntax and nested-source-anchor checks after the module mapping fix.",
+    "runtime": "The second run's item-observation.json shows stable named/context/owner comparisons around inventory open and the exact T11_READ_FAILED cause. Read-only process inventory after exit found no game/DXWnd process.",
+    "code_changed": false,
+    "raw_runs": [
+      "runs/iteration990-t11-live-runtime/run_native_t11.py",
+      "runs/iteration990-t11-native-attempt7/",
+      "runs/iteration990-t11-native-attempt8/",
+      "runs/iteration990-t11-live-runtime/registration-owner-trace.md"
+    ]
+  },
+  "next_action": "Within RE-C023, first resolve the actual Client receiver instance or supported accessor for FUN_120c6130's this+0x3d8 table, reusing the exact registration and hit-dispatch evidence above. Do not query DAT_12111360+0x3d8 again. After identifying the receiver, return to a fresh screenshot/state/identity-gated L1_3 sample; require tuple, vptr, descriptor and mask verification before any no-button T11 hover, and observe destination only if a real hit is confirmed.",
+  "state_integrity": {
+    "recorded_at_iteration": 990,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
