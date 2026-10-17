@@ -5,8 +5,9 @@ levels/lvl/l1_3.lvl plus full-corpus closure): `[u32 count][packed
 records of 5xu32 + bare name]` with fields (param1, param2, x, y,
 number). Headers open with param1 0 or 5; names run in
 [A-Za-z0-9_.'!-]; exact-residue closure holds on 175/175 levels.
-The l1_3 exit record carries number=11 with x/y as stored
-(-1/2933); projection to screen/world is not claimed.
+# The L1_3 T11 tuple has param2=11 and number=21 at name-registry
+# ordinal 21; these are distinct fields. Stored x/y are (-1, 2933);
+# projection to screen/world is not claimed.
 """
 import struct
 

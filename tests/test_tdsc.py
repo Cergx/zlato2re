@@ -37,6 +37,14 @@ class TestTdsc(unittest.TestCase):
         self.assertEqual(exits[0], (5, 11, -1, 2933, 21,
                                     'L1_3_T11_exit_to_L1_2'))
 
+    def test_t11_name_record_ordinal_and_asset_number(self):
+        matches = [(index, record) for index, record in enumerate(self.records)
+                   if record[5] == 'L1_3_T11_exit_to_L1_2']
+        self.assertEqual(matches, [(21, (5, 11, -1, 2933, 21,
+                                         'L1_3_T11_exit_to_L1_2'))])
+        self.assertEqual([index for index, record in enumerate(self.records)
+                          if record[1] == 11], [21])
+
     def test_every_record_opens_with_param1_5(self):
         self.assertTrue(all(rec[0] == 5 for rec in self.records))
 

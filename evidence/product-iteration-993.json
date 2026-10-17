@@ -1,0 +1,114 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 993,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 1,
+  "global_milestone": "G4",
+  "title": "L1_3 TDSC-to-Client type-0x20 field mapping",
+  "status": "RESEARCH_ONLY_RUNTIME_FIELD_MAP_RECOVERED_T11_NOT_OBSERVED",
+  "intended_outcome": "Establish how authored L1_3 TDSC record/resource fields map to the registered Client type-0x20 record and descriptor pointers, then use that mapping without assuming TDSC number, ordinal, or registration key equivalence.",
+  "actual_result": "Targeted Ghidra decompilation of Client FUN_12038d94 and FUN_120c20cc shows descriptor dword0 is copied to object+0x04, while the two expanded TDSC records are stored at object+0x198/+0x19c and their descriptor-table pointers at +0x1a4/+0x1a8; each descriptor pointer is table_base + record[+0x110]*200. On the admitted native route, the corrected read-only observer found 23 occupied manager slots and two type-0x20 entries at registry keys20/21. Across20 samples, the four record resource indices/coordinates match exact L1_3 TDSC rows T13–T16; neither authored T11 asset index11 nor its tuple matched either entry. Thus the field mapping is recovered for the observed registrations, while T11 is not present among those sampled type-0x20 references. A valid owner-1019 no-button tooltip identifies the item as Браслет Алдана, with no owner/named/context mutation. No T11 hover or destination scene/consumer was reached.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": true,
+    "run_paths": [
+      "runs/iteration993-t11-native-attempt8/",
+      "runs/iteration993-t11-native-attempt9/"
+    ],
+    "runner_source": "runs/iteration993-t11-mapping/run_native_t11_c023.py",
+    "provenance_limit": "Both attempts reuse the established C021-derived screenshot/state-gated dialogue route only to reach the current L1_3 scene. No C023 source-to-destination handoff was observed. Attempt8 used a defective manager-global observer; attempt9 used the corrected pointer and initializer-field observer.",
+    "runtime_manager": {
+      "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "module_base": "0x12000000",
+      "manager_pointer": "0x41954e8",
+      "manager_vtable": "0x121332a0",
+      "manager_global_rva": "0x110f28",
+      "manager_vtable_rva": "0x1332a0",
+      "registry_limit": 256,
+      "occupied_registry_slots": 23,
+      "type20_entry_count": 2,
+      "stable_across_snapshots": 20
+    },
+    "type20_initializer_references": [
+      {
+        "registry_index": 20,
+        "copied_descriptor_dword0": 20,
+        "members": [
+          {"member": "first", "object_record_field": "0x198", "object_descriptor_field": "0x1a4", "record_resource_index_110": 14, "record_xy_108_10c_i32": [3242, 686], "authored_tdsc_ordinal": 20, "authored_name": "L1_3_T14_to_close_mainkelya", "authored_tuple": [5, 14, 3242, 686, 27]},
+          {"member": "second", "object_record_field": "0x19c", "object_descriptor_field": "0x1a8", "record_resource_index_110": 15, "record_xy_108_10c_i32": [3265, 680], "authored_tdsc_ordinal": 19, "authored_name": "L1_3_T15_to_open_mainkelya", "authored_tuple": [5, 15, 3265, 680, 26]}
+        ]
+      },
+      {
+        "registry_index": 21,
+        "copied_descriptor_dword0": 21,
+        "members": [
+          {"member": "first", "object_record_field": "0x198", "object_descriptor_field": "0x1a4", "record_resource_index_110": 13, "record_xy_108_10c_i32": [3000, 901], "authored_tdsc_ordinal": 12, "authored_name": "L1_3_T13_to_close_sklad", "authored_tuple": [5, 13, 3000, 901, 23]},
+          {"member": "second", "object_record_field": "0x19c", "object_descriptor_field": "0x1a8", "record_resource_index_110": 16, "record_xy_108_10c_i32": [3042, 928], "authored_tdsc_ordinal": 22, "authored_name": "L1_3_T16_to_open_sklad", "authored_tuple": [5, 16, 3042, 928, 22]}
+        ]
+      }
+    ],
+    "authored_t11": {"name": "L1_3_T11_exit_to_L1_2", "tdsc_ordinal": 21, "tuple_param1_param2_x_y_number_i32": [5, 11, -1, 2933, 21]},
+    "t11_sample_status": "T11_TRIGGER_INDEX11_NOT_FOUND in all 20 attempt9 captures; no claim that the trigger is globally absent or that its hit region/transition was tested.",
+    "native_state_after_farewell": {
+      "L1_Svetlograd_s1_MainQuest": 1,
+      "L1_Svetlograd_n1_GetWeapon": 0,
+      "Kotar_povtor": 1,
+      "LastPhrase": 15151,
+      "LastAnswer": 13699,
+      "current_owner_key": 39,
+      "current_owner_items_before": [[18, 812, 1000]],
+      "current_owner_items_after": [[18, 812, 1000], [25, 1019, 1]],
+      "equipment_owner_key": 37,
+      "equipment_owner_items_before_and_after": [],
+      "interpretation_limit": "These are native observations on the reused dialogue route only; the item presence does not prove equipment intent, equip action, or cross-scene continuity."
+    },
+    "item_1019_hover": {
+      "result": "HOVER_OBSERVED",
+      "visible_tooltip": "Браслет Алдана",
+      "screenshot": "runs/iteration993-t11-native-attempt8/iter993-inventory-item1019-after-hover.png",
+      "owner_named_context_unchanged": true,
+      "input": "one ordinary no-button hover; no click/use/equip input"
+    },
+    "attempts": [
+      {
+        "run": "iteration993-t11-native-attempt8",
+        "result": "The early observer incorrectly read the pointer value stored in ClientBase+0x110f28 as if that global address were the manager object. It reported a manager-vptr mismatch; this was an observer bug, not a native mismatch. Attempt8 then safely aborted at the still-open inventory/HUD screenshot gate before T11 input. Its independent owner-1019 no-button hover produced the bracelet tooltip with owner/named/context unchanged."
+      },
+      {
+        "run": "iteration993-t11-native-attempt9",
+        "result": "The corrected observer dereferenced the manager global and sampled the initializer-written fields +0x198/+0x19c and +0x1a4/+0x1a8. Twenty samples consistently mapped current-scene T13–T16 records and showed no index11 type-0x20 reference. The route passed the dialogue and inventory gates and observed the native 812 money tooltip, then the finite screenshot-confirmation gate timed out before the next action. No T11 hover was sent. The corrected visible-X close patch was syntax/dry-run checked but was not reached in this runtime."
+      }
+    ]
+  },
+  "recovered_contracts": {
+    "initializer_field_map": "FUN_12038d94 writes expanded TDSC record pointers to object+0x198/+0x19c and descriptor pointers to +0x1a4/+0x1a8. Each descriptor pointer is indexed by the record dword at +0x110 with a 200-byte stride. FUN_120c20cc copies descriptor dword0 to object+0x04; this registry key is distinct from record resource index and TDSC name ordinal.",
+    "native_cross_map": "Observed objects at registry keys20/21 independently agree with their copied dword0s; the four referenced records map by resource index and coordinates to L1_3 T13–T16. This establishes the mapping on those samples only.",
+    "t11": "Still unresolved at object level: the authored row is [5,11,-1,2933,21], but neither sampled type-0x20 entry references resource index11. No target, descriptor mask, hit or transition is claimed."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The map is established for the observed T13–T16 registrations, but the authored T11 object was not registered among sampled type-0x20 references and no destination behavior was observed. Guessing a target or transition would not be supported."
+  },
+  "verification": {
+    "static_trace": "runs/iteration993-t11-mapping/static-trace.md; targeted Ghidra decompilations of Client.dll FUN_12038d94 and FUN_120c20cc; prior manager/registry evidence runs/iteration991-t11-registration-owner/static-trace.md.",
+    "parser_result": "runs/iteration993-t11-mapping/tdsc-index-query.json; exact-closure parser invocation recorded by runs/iteration993-t11-mapping/query_tdsc.py.",
+    "runtime_capture": "runs/iteration993-t11-native-attempt9/item-observation.json; all 20 snapshots and full gates preserved with screenshots and manifest. Attempt8 retains the separate valid bracelet hover screenshot/state.",
+    "runner_validation": "python runs/iteration993-t11-mapping/run_native_t11_c023.py --dry-run returned syntax-ok with the live manager dereference, exact initializer fields, bounded candidate gate and no-click behavior. The C023 wrapper's post-inventory close was changed to the visible X at 952,731, but that action was not reached.",
+    "cleanup": "Attempt8/9 harness logs report reset=true, baseline_hashes_match=true, external_writes=false; project-root host process check returned no GoldenLand or DXWnd process.",
+    "code_changed": false
+  },
+  "remaining_limits": [
+    "C023 target continuity across L1_3→L1_2 and destination inventory/Journal consumer is unverified.",
+    "The exact T11 type-0x20 object is not present among the 20 observed sample snapshots. It may be unregistered in the sampled scene/route; global absence is not established.",
+    "No T11 descriptor mask candidate, context-hit match, target hover, scene switch or destination state was observed.",
+    "The reused native dialogue route is C021-derived and is not evidence for the authored C023 scene transition.",
+    "No gameplay port code changed; bracelet owner presence/label does not establish item intent or equipment semantics."
+  ],
+  "next_action": "Mandatory slow review is due now at C023 5/5 before any further RE iteration. Review whether to spend the next bounded cycle finding a native route/state in which T11 is actually registered or choose another grounded G4 outcome. Do not infer T11 from key21 or issue a target hover until one exact live object/descriptor/mask candidate and a visible screenshot gate pass.",
+  "state_integrity": {
+    "recorded_at_iteration": 993,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

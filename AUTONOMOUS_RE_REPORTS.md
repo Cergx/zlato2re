@@ -74,3 +74,9 @@ Research-only. A first runner check had the wrong vptr RVA; the observed manager
 
 Verified: `evidence/product-iteration-992.json`, `runs/iteration992-t11-native-attempt9/`; no GoldenLand/DXWnd process remained, disposable baseline hashes matched, external_writes=false. Next: recover the exact TDSC-to-registration field mapping and verify a C023-specific source runner before another runtime. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 993, "iteration_id": "Iteration993", "cycle_id": "RE-C023", "started_utc": "2026-10-17T14:02:44.536966+00:00"} -->
+
+<!-- re-report {"iteration": 993, "iteration_id": "Iteration993", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "ade89344714b8d8ea3d683466a1c835685cc44d56bf969571c1bb7daad4cb23d"} -->
+Iteration993 — RE-C023 r1. Targeted Client decompilation of FUN_12038d94/FUN_120c20cc and corrected native observation established the mapping on the sampled registrations: expanded TDSC record refs at object+198/+19c, descriptor refs +1a4/+1a8, descriptor table indexed by record+110; copied descriptor dword0 is the independent registry key. Twenty stable samples map keys20/21 to L1_3 T13–T16 by resource index/coordinates; authored T11 [5,11,-1,2933,21] was not among those sampled type-0x20 refs. No T11 hover/transition or gameplay implementation. Native farewell observed MainQuest0→1, GetWeapon0; owner39 gained kind25/ref1019/1, equipment owner37 empty; read-only hover identified Браслет Алдана. Attempt8 had a manager-global observer bug; attempt9 timed out at the 812-tooltip visual gate before closing the inventory or any T11 input. Evidence: runs/iteration993-t11-mapping/static-trace.md, query_tdsc.py/tdsc-index-query.json, runs/iteration993-t11-native-attempt8 and -attempt9, evidence/product-iteration-993.json. Focused tests and harness cleanup results recorded there. Mandatory slow review now due at C023 N=5/5; no next iteration started.
+<!-- /re-report -->
