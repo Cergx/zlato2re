@@ -1,0 +1,65 @@
+{
+  "iteration": 976,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Does Client's L1_3 debug-cell resource vocabulary identify the map terrain/walkability producer needed by the integrated Kotar mover?",
+  "result": {
+    "ghidra_program": {
+      "name": "Client.dll",
+      "image_base": "0x12000000",
+      "language": "x86:LE:32:default",
+      "function_count": 2120,
+      "analyzed_executable_path": "/G:/ws/zlato2re/runtime/disposable/base/game/Client.dll",
+      "module_sha256": null,
+      "module_sha256_note": "Not supplied by the open Ghidra MCP program listing."
+    },
+    "resource_strings": [
+      {
+        "address": "0x12124f48",
+        "value": "engineres\\_debug\\cell_noway_small",
+        "data_xref": "0x1202d249",
+        "function": "FUN_1202d1ec",
+        "stored_object_offset": "0x955c"
+      },
+      {
+        "address": "0x12124f6c",
+        "value": "engineres\\_debug\\cell_noview_small",
+        "data_xref": "0x1202d25b",
+        "function": "FUN_1202d1ec",
+        "stored_object_offset": "0x9560"
+      }
+    ],
+    "classification_consumer": "Not recovered. Exact direct-operand searches for offsets 0x955c and 0x9560 scanned 282970 parsed Client instructions and each returned 4 matches: loader store, destructor read/clear, and object reset. Loader's constructor store is the positive control. Other aliases or indirect uses are not refuted. Map-width/height diagnostic strings xref to FUN_1202bf60, a debug/person-list viewport function, not established movement logic.",
+    "l1_3_packaged_inputs": {
+      "level_member": "levels\\lvl\\l1_3.lvl",
+      "level_sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+      "mhdr_bytes": 726632,
+      "mhdr_closure": "8 + 174*174*24",
+      "mhdr_grid": [174, 174],
+      "layer_member": "levels\\pack\\l1_3\\bitmaps\\layer.jpg",
+      "layer_sha256": "98ed8b25a5a0c89976f20c009d721c653d5e8463e857b6b3d4776882ee8b5f5c",
+      "layer_dimensions": [4176, 3132],
+      "cell_pixel_dimensions": [24, 18],
+      "decoded_mhdr_value_distinct_counts_per_unit": [208, 215, 201, 199],
+      "dominant_value_per_unit": {
+        "value": 65412,
+        "counts": [19825, 19375, 20251, 20264],
+        "mean_cell_luminance": [9.15, 8.86, 9.19, 9.12],
+        "cells_at_luminance_le_12": [14730, 14558, 15095, 15104]
+      },
+      "luminance_limit": "12 was a descriptive statistic only; no game threshold or walkability meaning is claimed."
+    },
+    "conclusion": "Debug asset names prove resource loading only. Per-unit MHDR value versus layer-image luminance is not a walkability source; no terrain/collision rule or movement-coordinate transform can be implemented from these observations."
+  },
+  "behavior_added": false,
+  "code_changed": false,
+  "runtime": "No game launch, native input, debugger, instrumentation or persistent runtime state change.",
+  "verification": "Targeted Ghidra string/xref/decompile and parsed-instruction positive control; exact-closure existing Pak/Level readers and dimension/hash checks for L1_3 members.",
+  "evidence_paths": [
+    "runs/iteration976_l13_3_debugcell-xref/terrain-source-probe.md",
+    "runs/iteration976_l13_3_debugcell-xref/ghidra-responses.txt",
+    "runs/iteration976_l13_3_debugcell-xref/iteration-report.md"
+  ],
+  "next": "Trace a specific native movement/collision consumer to its terrain data producer and coordinate transform, then integrate only the supported subset into replay.input_play's actual L1_3 consumer.",
+  "usage_time": "unavailable"
+}
