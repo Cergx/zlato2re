@@ -50,6 +50,87 @@ class TestGroundMovement(unittest.TestCase):
         self.assertEqual(world.controlled.world_position, (690, 625))
         self.assertEqual(world.camera, (176, 326))
 
+
+    def test_port_only_camera_follow_clamps_and_preserves_movement_contract(self):
+        with open(os.path.join(
+                _ROOT, 'evidence', 'scenarios',
+                'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
+            capture = json.load(stream)
+        sample = next(row for row in capture['route_observations']
+                      if row['label'] == 'iteration759-occupancy-driven-detour')
+        self.assertEqual(sample['occupancy_snapshot_id'],
+                         'movement759-distinct-detour-command')
+        followed = GroundMovement(use_native_occupancy=True)
+        manual = GroundMovement(use_native_occupancy=True)
+        target = tuple(sample['target_cell'])
+        initial_pose = followed.controlled.float_world
+        self.assertTrue(followed.set_camera_follow(True, 630))
+        self.assertEqual(followed.camera, (176, 342))
+        self.assertEqual(followed.controlled.float_world, initial_pose)
+        self.assertTrue(followed.camera_follow_enabled)
+
+        for movement in (followed, manual):
+            wx, wy = target[0] * 12 + 6, target[1] * 9 + 4
+            self.assertTrue(movement.command_screen(
+                wx - movement.camera[0], wy - movement.camera[1], 0))
+        self.assertEqual(
+            [list(cell) for cell in followed.route],
+            sample['native_route_buffer'])
+
+
+        def movement_contract(movement):
+            route_world = movement.route_world
+            return (
+                movement.controlled.float_world,
+                movement.controlled.world_position,
+                movement.current_cell, movement.next_cell,
+                movement.destination, movement.velocity, movement.heading,
+                movement.tick_ms, movement.moving, movement.turning,
+                movement._turn_target, movement._turn_sign,
+                movement._last_tick, movement._next_world, movement._stop_world,
+                movement.route, movement.route_index,
+                movement.intermediate_target, movement.route_retry,
+                movement._cell_pending, movement.route_error,
+                tuple(sorted(route_world.occupancy.items())),
+                route_world.terrain, route_world.footprint,
+                route_world.control_cell, route_world.ignored_entity_id,
+                route_world.native_occupancy_enabled,
+                route_world.frozen_occupancy_enabled)
+
+        for now_ms in range(0, 8000, 16):
+            followed.advance(now_ms)
+            manual.advance(now_ms)
+            followed.update_camera_follow(630)
+            self.assertEqual(movement_contract(followed),
+                             movement_contract(manual))
+            if now_ms and not followed.moving and not manual.moving:
+                break
+        self.assertEqual(followed.destination, target)
+        self.assertEqual(followed.current_cell, target)
+        self.assertFalse(followed.moving)
+        self.assertEqual(followed.controlled.float_world,
+                         tuple(sample['native_arrival']['float_world']))
+        self.assertEqual(followed.camera, (156, 321))
+        self.assertEqual(manual.camera, (176, 294))
+        self.assertEqual(followed.route_world.occupancy,
+                         manual.route_world.occupancy)
+
+        arrived_pose = followed.controlled.float_world
+        followed.pan_camera(0, 16)
+        self.assertFalse(followed.camera_follow_enabled)
+        self.assertEqual(followed.controlled.float_world, arrived_pose)
+        self.assertEqual(followed.camera, (156, 337))
+        self.assertTrue(followed.set_camera_follow(True, 630))
+        self.assertTrue(followed.camera_follow_enabled)
+        self.assertEqual(followed.camera, (156, 321))
+
+        edge = GroundMovement()
+        edge.controlled.float_world = (10.0, 10.0)
+        self.assertTrue(edge.set_camera_follow(True, 630))
+        self.assertEqual(edge.camera, (0, 0))
+        with self.assertRaises(ValueError):
+            edge.update_camera_follow(721)
+
     def test_unsupported_terrain_and_hud_do_not_issue_world_commands(self):
         world = GroundMovement()
         for x, y in ((0, 0), (1024, 331), (514, 720), (-1, 331)):

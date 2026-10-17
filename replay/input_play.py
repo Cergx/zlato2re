@@ -509,8 +509,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     frame_height = (movement.scenario['frame_size'][1] if movement is not None else scene.height) // scale
     viewport_size = (frame_width, frame_height)
     _crop_width, _crop_height, max_view_x, max_view_y = viewport_geometry(viewport_size)
-    viewport = {'offset': (movement.camera if movement is not None else
-                           (max_view_x // 2, max_view_y // 2))}
+    viewport = {
+        'offset': (None if movement is not None else
+                   (max_view_x // 2, max_view_y // 2))}
     state = {
         'done': False, 'dialogue_index': None,
         'dialogue_page_kind': None, 'dialogue_page': None,
@@ -601,9 +602,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'indirect routing is limited to the recovered southwest/axis slice. '
                   'Commands retarget while moving and may return after arrival. Entity 1 '
                   'turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. '
-                  'H/J/K/L pan the camera only. Frozen synthetic occupancy is a separate '
-                  'test control. NPCs do not move; formation and following are unsupported. '
-                  'Actor art and HUD remain previews.'),
+                  'PORT_ONLY follow is opt-in, centers the actor in the unobscured '
+                  'ground band, and clamps to the map. H/J/K/L and pan buttons disable '
+                  'follow. Native camera-follow semantics remain unsupported. Frozen '
+                  'synthetic occupancy is separate. NPCs do not move; formation, actor '
+                  'art and HUD remain previews.'),
             wraplength=max(260, frame_width)).pack()
     dialogue_notice_label = None
     if port_only_mode:
@@ -653,6 +656,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         wraplength=max(260, frame_width))
     viewport_status_label.pack()
     viewport_controls = tkinter.Frame(root)
+    # The render label is already packed; insert the toolbar above it so it
+    # stays visible with the RL_5 viewport on screen.
+    viewport_controls.pack(before=label)
 
     inventory_status_label = tkinter.Label(
         root, text='', wraplength=max(260, frame_width))
@@ -1694,18 +1700,41 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root.update()
         root.focus_force()
 
+    follow_camera_button = None
+    follow_ground_band = (
+        min(630, movement.scenario['viewport_extent'][1])
+        if movement is not None else None)
+
+    def update_follow_button():
+        if follow_camera_button is not None:
+            follow_camera_button.configure(text=(
+                'Disable camera follow (PORT_ONLY)'
+                if movement.camera_follow_enabled else
+                'Enable camera follow (PORT_ONLY)'))
+
+    def toggle_camera_follow():
+        enabled = not movement.camera_follow_enabled
+        movement.set_camera_follow(enabled, follow_ground_band)
+        update_follow_button()
+        viewport_status_label.configure(text=movement.status())
+        refresh()
+
     def pan_viewport(dx, dy):
         if state['walking'] or state['done']:
             return
-        old_offset = viewport['offset']
         if movement is not None:
+            old_camera = movement.camera
             movement.pan_camera(dx, dy)
-            viewport['offset'] = movement.camera
+            update_follow_button()
             viewport_status_label.configure(text=movement.status())
-        else:
-            viewport['offset'] = _pan_viewport_offset(viewport_size, old_offset, dx, dy)
-            viewport_status_label.configure(
-                text=_viewport_status(viewport_size, viewport['offset']))
+            if movement.camera != old_camera:
+                refresh()
+            return
+        old_offset = viewport['offset']
+        viewport['offset'] = _pan_viewport_offset(
+            viewport_size, old_offset, dx, dy)
+        viewport_status_label.configure(
+            text=_viewport_status(viewport_size, viewport['offset']))
         if viewport['offset'] != old_offset:
             refresh()
 
@@ -2388,7 +2417,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         import time
         if state['done']:
             return
-        if movement.advance(int(time.monotonic() * 1000)):
+        changed = movement.advance(int(time.monotonic() * 1000))
+        camera_changed = movement.update_camera_follow(follow_ground_band)
+        if changed or camera_changed:
             refresh()
         if not state['done']:
             root.after(16, movement_tick)
@@ -2406,7 +2437,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             viewport_controls, text=text,
             command=lambda dx=dx, dy=dy: pan_viewport(dx, dy)).pack(
                 side='left')
-    viewport_controls.pack()
+    if movement is not None:
+        follow_camera_button = tkinter.Button(
+            viewport_controls, text='Enable camera follow (PORT_ONLY)',
+            command=toggle_camera_follow)
+        follow_camera_button.pack(side='left')
+
     travel_button = None
     kotar_button = None
     kotar_notice_label = None

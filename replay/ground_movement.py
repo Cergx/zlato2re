@@ -49,7 +49,7 @@ class Entity:
 
 
 class GroundMovement:
-    """One registered controlled entity with an independent view origin."""
+    """One registered entity with a separate, optionally tracked view origin."""
 
     def __init__(self, use_native_occupancy=False):
         self.scenario = load_scenario()
@@ -59,6 +59,7 @@ class GroundMovement:
         self.entities = {entity_id: Entity(entity_id, tuple(self.scenario['initial_world']))}
         self.selected_slot = self.scenario['party_slot']
         self.camera = tuple(self.scenario['camera_origin'])
+        self.camera_follow_enabled = False
         self.route_world = (
             NativeRouteWorld.load_native_occupancy() if use_native_occupancy
             else NativeRouteWorld.load())
@@ -116,11 +117,38 @@ class GroundMovement:
         return x + self.camera[0], y + self.camera[1]
 
     def pan_camera(self, dx, dy):
+        self.camera_follow_enabled = False
         width, height = self.scenario['scene_size']
         view_width, view_height = self.scenario['viewport_extent']
         self.camera = (
             min(max(self.camera[0] + dx, 0), width - view_width),
             min(max(self.camera[1] + dy, 0), height - view_height))
+
+    def set_camera_follow(self, enabled, ground_band_height):
+        """Opt into PORT_ONLY tracking within the unobscured viewport band."""
+        self.camera_follow_enabled = bool(enabled)
+        if not self.camera_follow_enabled:
+            return False
+        return self.update_camera_follow(ground_band_height)
+
+    def update_camera_follow(self, ground_band_height):
+        """Center the selected entity in the ground band, clamped to the scene."""
+        if not self.camera_follow_enabled:
+            return False
+        scene_width, scene_height = self.scenario['scene_size']
+        view_width, view_height = self.scenario['viewport_extent']
+        if not 0 < ground_band_height <= view_height:
+            raise ValueError('ground band must fit inside the captured viewport')
+        max_x, max_y = scene_width - view_width, scene_height - view_height
+        anchor_x = view_width / 2
+        anchor_y = ground_band_height / 2
+        x, y = self.controlled.float_world
+        next_camera = (
+            min(max(int(round(x - anchor_x)), 0), max_x),
+            min(max(int(round(y - anchor_y)), 0), max_y))
+        changed = next_camera != self.camera
+        self.camera = next_camera
+        return changed
 
     def command_screen(self, x, y, now_ms):
         width, height = self.scenario['viewport_extent']
@@ -336,11 +364,14 @@ class GroundMovement:
             'indirect routes are limited to the recovered southwest/axis slice. '
             if self.route_world.native_occupancy_enabled else
             'Captured terrain patch; only clear direct rays are enabled. ')
+        camera_mode = (
+            'PORT_ONLY follow active' if self.camera_follow_enabled else
+            'PORT_ONLY follow disabled')
         return ('RL_5 entity %d: world %s; destination %s; intermediate %s; %s; '
-                'camera %s (independent). %s%s' % (
+                'camera %s (%s; native camera policy unsupported). %s%s' % (
                     self.controlled.entity_id, self.controlled.world_position,
                     self.destination, self.intermediate_target,
                     'turning' if self.turning else ('moving' if self.moving else 'idle'),
-                    self.camera, mode,
+                    self.camera, camera_mode, mode,
                     self.route_error or
-                    'Non-southwest indirect routes, dynamic NPC simulation, formation and following are unsupported.'))
+                    'Non-southwest indirect routes, dynamic NPC simulation and formation remain unsupported.'))

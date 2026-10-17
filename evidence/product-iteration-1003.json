@@ -1,0 +1,112 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1003,
+  "cycle_id": "RE-C025",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "title": "Integrate an opt-in follow camera through the RL_5 viewer",
+  "status": "PORT_ONLY_FOLLOW_INTEGRATED_AND_VERIFIED",
+  "intended_outcome": "Integrate an opt-in camera-follow policy for the calculated controlled RL_5 entity through the existing Tk viewer compositor and current-camera ground-click transform; preserve the manual behavior and movement contract, and exercise real viewer callbacks at scales 1 and 2.",
+  "actual_result": "Added disabled-by-default PORT_ONLY follow controls and a selected-entity camera update clamped to the scene and centered within the unobscured ground band where bounds permit. The RL_5 tick updates follow after calculated movement; rendering and ground click use the same current camera. Manual pan buttons and H/J/K/L disable follow without changing entity state; toggling follow reacquires the entity. Corrected the viewer pack order so the toolbar is above the rendered image. Actual Tk runs at scales 1 and 2 each reached native-sample arrival at (55,70), then a second click at (56,70) using the changed camera and the expected calculated arrival. In each run, a stale-transform ablation accepted the wrong target (57,67); restoring the transform returned to (56,70).",
+  "new_executable_behavior": [
+    {
+      "behavior": "RL_5 viewer opt-in PORT_ONLY follow-camera policy",
+      "implementation": "replay/ground_movement.py:GroundMovement.set_camera_follow/update_camera_follow; replay/input_play.py:movement_tick, compose_world_view, on_ground_click, pan_viewport and visible follow control",
+      "limits": "Calculated port policy only; native camera semantics/smoothing, dead-zone, lag and parity are unsupported. The control does not inject captured position or movement state. Existing terrain and fixed occupancy limitations remain."
+    }
+  ],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "No native game or debugger was launched. Verification exercised the runnable port's real Tk window, buttons, key handler, click handler and calculated movement only."
+  },
+  "reused_evidence": [
+    {
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "meaning": "Iteration759 native occupancy-driven movement route and native-arrival float used as an independent existing expectation, not as a movement/position input."
+    },
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "meaning": "The active C025 revision 1 outcome and acceptance criteria used for this work; still open pending its early outcome review."
+    }
+  ],
+  "new_runtime_evidence": [
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale1-attempt8/smoke-result.json",
+      "meaning": "Successful actual Tk scale-1 session: mapped toolbar geometry, two world-correct clicks and arrivals, manual override/reacquire, producer and stale-transform ablations/restoration, 71 movement-invariance checks, no failures, clean quit."
+    },
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale1-attempt8/follow-off-initial.png",
+      "meaning": "Direct captured actual Tk top-level HWND at scale 1; visible terrain, actor, HUD preview, follow control and disabled-default status; SHA-256 02628a23510e1dc0bcf78ebdc023bf034c114da9ce2c7918f322b9aa46b0cf25."
+    },
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale2-attempt2/smoke-result.json",
+      "meaning": "Successful actual Tk scale-2 session: mapped toolbar geometry, correct retarget/camera transform, manual override/reacquire, ablations/restoration, 83 movement-invariance checks, no failures, clean quit."
+    },
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale2-attempt2/follow-off-initial.png",
+      "meaning": "Direct captured actual Tk top-level HWND at scale 2; visible world, HUD preview and follow control; SHA-256 5ca5cf9f4ebb3b1d707c8c8574c80f0cce4de431c86ec62700bb928cd9fca07c."
+    },
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale1-attempt8/runner-trace.txt",
+      "meaning": "Bounded harness sequence, direct Tk-window capture, native foreground API outcome, and lifecycle/cleanup trace."
+    },
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale2-attempt2/runner-trace.txt",
+      "meaning": "Bounded scale-2 harness sequence and clean Tk quit trace."
+    },
+    {
+      "path": "runs/iteration1003-rl5-follow/follow-ui-scale1-attempt4/runner-trace.txt",
+      "meaning": "The first actual-viewer gate failed before a result JSON: the new toolbar was mapped below the already-packed render label. This owned trace preserves that observation; pack(before=label) fixed the layout and later actual Tk runs passed at both scales."
+    }
+  ],
+  "method_change": "Reused the sampled native-supported RL_5 movement arrival and existing actual viewer. Integrated the camera policy into the real tick/compositor/input callers rather than testing a helper alone. The initial UI visibility gate exposed Tk pack order: the render Label was already packed before the controls Frame, so normal pack() placed the toolbar below the image. Changed only the production layout call to pack the toolbar before the existing label. Improved the throwaway viewer harness to raise/map the actual Tk window, verify real widget bounds and mapped controls, and capture the actual Tk HWND directly through Pillow ImageGrab; this produced readable evidence without a desktop-overlay ambiguity.",
+  "implementation": {
+    "production_code_changed": true,
+    "calculated_port_behavior_added": true,
+    "native_behavior_recovered": false,
+    "files": [
+      "replay/ground_movement.py",
+      "replay/input_play.py",
+      "tests/test_ground_movement.py",
+      "replay/README.md"
+    ],
+    "details": "No captured-state injection or manual movement shortcut. Follow state is default off. camera-only updates do not mutate calculated entity pose, route, target, heading, occupancy or tick clock. The existing transform is authoritative for rendering and on-ground clicks; existing HUD/modal guards and unsupported-target behavior remain intact."
+  },
+  "verification": {
+    "unit_tests": "python tests/test_ground_movement.py — 18 tests passed, including native-arrival float/route parity, camera map clamp and movement/occupancy/tick invariance with follow enabled/disabled; existing HUD command rejection remains covered.",
+    "syntax": "python -m py_compile replay/ground_movement.py replay/input_play.py runs/iteration1003-rl5-follow/follow_ui_smoke.py — passed.",
+    "actual_consumer": [
+      {
+        "run": "runs/iteration1003-rl5-follow/follow-ui-scale1-attempt8/smoke-result.json",
+        "status": "passed",
+        "toolbar_visible_and_mapped_above_render": true,
+        "movement_invariance_checks": 71,
+        "invariance_failures": 0,
+        "clean_exit": true
+      },
+      {
+        "run": "runs/iteration1003-rl5-follow/follow-ui-scale2-attempt2/smoke-result.json",
+        "status": "passed",
+        "toolbar_visible_and_mapped_above_render": true,
+        "movement_invariance_checks": 83,
+        "invariance_failures": 0,
+        "clean_exit": true
+      }
+    ],
+    "runtime_cleanup": "Both actual Tk sessions exited through their production Quit control. No GoldenLand/DXWnd process, native instrumentation or debugger was started; no owned viewer remained."
+  },
+  "remaining_limits": [
+    "PORT_ONLY camera positioning is not a recovered native camera policy; native smoothing, lag, dead-zone and clipping parity are unsupported.",
+    "Normal RL_5 actor art and HUD remain visual previews. The port still has the bounded sampled terrain/fixed occupancy model and does not simulate NPC movement/formation.",
+    "This iteration did not alter native game code or claim native runtime parity."
+  ],
+  "next_action": "C025's actual-consumer acceptance was achieved in Iteration1003, before its N=3 maximum. Request an early re-strategist review of the completed C025 result; do not manufacture the remaining two starts or begin another substantive RE iteration until the review/transition is verified.",
+  "state_integrity": {
+    "recorded_at_iteration": 1003,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

@@ -1,142 +1,139 @@
-<!-- re-plan {"cycle_id":"RE-C025","revision":1,"status":"active","type":"PORT_ONLY movement/view integration","global_milestone":"G6","baseline_iteration":1002,"review_baseline":1002,"N":3,"latest_review":"reviews/review-RE-C024-final-after-1002.md"} -->
+<!-- re-plan {"cycle_id":"RE-C026","revision":1,"status":"active","type":"native-backed bounded movement integration","global_milestone":"G2","baseline_iteration":1003,"review_baseline":1003,"N":4,"latest_review":"reviews/review-RE-C025.md"} -->
 
-# RE-C025 — Keep the calculated RL_5 mover in view and commands world-correct
+# RE-C026 — Execute one native-backed non-southwest RL_5 indirect detour
 
 ## Coherent outcome, baseline and budget
 
-Deliver an explicitly opt-in **PORT_ONLY follow-controlled-entity camera**
-through the existing playable RL_5 viewer. Calculated movement must feed the
-actual viewport, and subsequent ground clicks must use that updated view to
-command the intended supported world cell. A camera helper or image fixture
-without the real movement/input consumer is not completion.
+Deliver one independently native-supported **non-southwest indirect detour**
+through the existing calculated RL_5 playable mover: actual known terrain and
+occupancy produce a route outside the currently recovered directional slice,
+the mover traverses it to the expected arrival, and the actual viewer remains
+commandable afterward. A route fixture, static branch description or removed
+direction guard without the real movement/render/input consumer is not completion.
 
-**G6; baseline/review baseline1002; N=3 unique substantive starts**, including
-failed/interrupted/research-only work; initially0. N is a maximum, not a quota.
+**G2; baseline/review baseline1003; N=4 unique substantive starts**, initially0,
+including failed/interrupted/research-only work. N is a maximum, not a quota.
 Activation awaits default's independent verification/activation of
-`reviews/transitions/RE-C024.json`; no substantive start before activation.
-The three dependent checkpoints below are not three one-query assignments.
+`reviews/transitions/RE-C025.json`; no new RE work in the C025 transition invocation.
+No prior C025 start is transferred or erased.
 
-RE-C024 r1 genuinely closed **blocked999–1002,4/4 research-only** with voice
-acceptance unmet and no production/audio/gameplay change. Its native voice
-outcome is not continued, renamed or budget-extended here. Final review:
-`reviews/review-RE-C024-final-after-1002.md`; exact plan/reports/closure:
-`reviews/archive/RE-C024/`. The earlier review remains unchanged.
+RE-C025 r1 genuinely completed early in **Iteration1003,1/3**, adding opt-in
+PORT_ONLY follow through the real viewer. Final plan/full reports/closure:
+`reviews/archive/RE-C025/`; review: `reviews/review-RE-C025.md`. Native follow,
+natural world admission and wider terrain were not established.
 
-## Actual baseline and required reuse
+## Supported baseline and necessary reuse
 
-- `replay/ground_movement.py:GroundMovement.controlled` resolves the selected
-  registered entity. Its calculated position, route and clock are existing
-  production inputs; captured native samples/arrivals are comparison data,
-  never follower/position/command inputs.
-- Reuse `camera`, `screen_to_world`, `pan_camera`, `command_screen` and `advance`
-  coherently; keep one authoritative view origin rather than a competing
-  renderer/input camera. A camera-only action must not mutate entity float,
-  route, destination, heading, occupancy or processed tick clock.
-- `replay/input_play.py:compose_movement_view` crops the composed world using
-  that camera. `movement_tick`, `on_ground_click` and `pan_viewport` are the
-  actual tick/input/render callers. Read their refresh/status and all affected
-  callers before changing them, including scale1/2 and manual controls.
-- The existing RL_5 frame is1024×768 with world viewport1024×720; the current
-  ground-input exclusion begins at y630 to protect the HUD. Reuse the actual
-  unobscured ground band, scenario scene dimensions and frame/scale transform,
-  not the central-80% crop of other modes. Maintain screen-space HUD/controls.
-- `tests/test_ground_movement.py` and the retained RL_5 scenario/route
-  comparisons independently observe calculated positions, ticks and target
-  transforms. Reuse those expectations, without requiring their independent
-  manual-camera assertions to become native-follow assertions.
-- `replay/README.md` documents bounded terrain/fixed native occupancy and
-  southwest/axis indirect-route support. Preserve those exact limits, rejected
-  targets and the separately labelled frozen synthetic occupancy control.
-  Do not turn this into a new movement, save/admission or L1_3 terrain campaign.
+- `replay/ground_routes.py:NativeRouteWorld` consumes existing bounded terrain,
+  fixed native occupancy/footprints, selected ignored entity and ordered route
+  search/compression. `direct_route`, `visible`, `plan` and `plan_southwest` are
+  the existing contracts. Current indirect rejection includes north/east targets
+  and routes/compressed visibility outside the southwest/axis slice. A direct
+  north/east move is not the selected missing behavior.
+- `replay/ground_movement.py:GroundMovement.command_screen` selects the route;
+  segment selection/advance calculate turns, velocity, tick phase, occupancy and
+  arrivals. Read both route and segment consumers: lifting only the planning
+  guard cannot establish a traversable newly supported leg.
+- Reuse `evidence/scenarios/slot1-rl5-movement.json`,
+  `slot1-rl5-terrain-routing.json`, `slot1-rl5-terrain-detours.json` and
+  `slot1-rl5-route-comparison.json`, their linked raw runs and existing native
+  capture procedures selectively. The original iteration758 reconstructed
+  occupancy remains inference; it cannot supply a new native observation.
+- The normally admitted viewer occupancy is the retained movement759 distinct
+  snapshot. Fresh native observations may have different NPC positions: retain
+  raw command-time occupancy/terrain/identity and exact snapshot association,
+  never copy only a route over unrelated world inputs. Reuse captured scenario
+  admission with explicit labels; no natural fresh-world loader is required.
+- `replay/input_play.py` actual scaled ground callback, tick/compositor and
+  follow/manual camera must consume the supported mover coherently.
+  `tests/test_ground_movement.py`, existing routing controls and README supply
+  independent expectations, fail-closed limits and intended launch surface.
 
-## Dependent work and intended-consumer acceptance
+## Dependent work and observable acceptance
 
-1. **Close the existing position→view→command contract.** Read the selected
-   entity, scene/viewport dimensions, composition, tick/refresh, scaled event
-   conversion and HUD exclusion together. Establish an observing baseline for
-   an existing supported RL_5 movement and manual-pan/second-click sequence.
-   Use existing admitted inputs and independent expected movement states.
-   Implement the bounded policy in this same work when the interfaces suffice;
-   do not spend an iteration merely naming the camera methods or building a
-   fixture. No new native launch/Ghidra prerequisite is selected.
-2. **Integrate one supported PORT_ONLY follow action end to end.** Add a
-   visibly labelled opt-in viewer control, off by default so existing manual
-   behavior remains. On enable/re-enable, center the current controlled entity
-   in the unobscured ground band and clamp the camera to scene/viewport bounds;
-   on calculated position changes, apply that same policy. At clamped edges,
-   obey bounds rather than promise an impossible exact center. Manual
-   H/J/K/L/buttons disable follow before panning; re-enable reacquires the
-   same selected entity. This explicit port policy has no native smoothing,
-   lag, dead-zone or camera-parity claim. Reuse the existing world compositor,
-   current camera input transform, refresh/status and lifecycle; migrate all
-   affected callers/tests and launch/coverage documentation together. Avoid
-   another camera framework or per-tick world-state mutation.
-3. **Exercise actual intended consumers and observing controls.** In fresh
-   actual Tk RL_5 sessions at scale1 and2, enable follow, send an existing
-   supported ground command through its real callback, observe calculated
-   position and rendered camera change, then issue a second supported click
-   after that camera change. Verify the exact intended destination and
-   calculated arrival, not merely a changed screenshot or helper return.
-   Observe the actor in the unobscured ground region, expected clamping, fixed
-   HUD, manual disable/pan, and re-enable/reacquire without changing world
-   state. Keep unsupported/blocked terrain, HUD and modal-input rejection;
-   do not bypass a guard to make the scenario pass. Compare the same world
-   command/tick sequence with follow off/on: float position, route, heading,
-   occupancy and clock must agree. Reuse independent native movement
-   expectations without claiming native camera fidelity. Ablate the follow
-   producer→render connection and separately stale the post-pan click origin
-   in controlled observing checks; acceptance must fail, then pass on restore.
-   Keep all ablations out of production and close owned Tk callbacks/windows.
+1. **Resolve a bounded missing directional contract and its inputs.**
+   Trace the actual route callers, direction-dependent visibility/compression
+   and segment consumers, and identify one north/east indirect target/family
+   inside the known terrain/occupancy domain. Establish why a direct path is
+   blocked and the existing port rejects it. Use targeted native/static evidence
+   with positive controls; do not assume mirrored southwest arithmetic or a
+   generic A* is native behavior. Follow the exact required footprint/occupancy
+   producer only as far as this route needs. If existing interfaces suffice,
+   implement within the same start rather than stop at a fixture.
+2. **Retain an independent native command-to-arrival observation.**
+   Reuse existing ownership-checked disposable slot-load/capture procedures and
+   settled screenshot gates under standing authorization. Capture controlled
+   entity/current position, command/current camera, exact required terrain and
+   occupancy/footprints, route buffer/intermediate legs and settled arrival.
+   Choose a supported in-domain start/target; ordinary native movement may
+   reach the start, not fabricated native state. If NPC positions differ from
+   older snapshots, retain the actual matched inputs. Native route/arrival
+   outputs are comparison oracles, never port route/position producers.
+   A bounded subset suffices; do not demand every quadrant or a full planner.
+3. **Integrate the supported directional subset end to end.**
+   Implement only established route/segment behavior through existing production
+   interfaces, all affected callers/tests and launch/coverage documentation.
+   Admit the captured world-input scenario coherently through the real viewer
+   when necessary, explicitly labelling it captured/admitted. Keep unknown
+   directions/cases rejected; do not hardcode a captured waypoint list, target
+   exception, route-output lookup, generic fallback or swallowed unsupported
+   error. Preserve direct and southwest/axis behavior, tick/turn semantics,
+   fixed occupancy and separate frozen synthetic control.
+4. **Exercise the actual intended consumer and observing controls.**
+   In fresh actual Tk RL_5 sessions at scales1 and2, send the newly supported
+   indirect command through the real callback, observe calculated route legs
+   and independently expected arrival with no captured-position injection.
+   Exercise the completed follow policy and a subsequent supported world-correct
+   command/arrival after camera movement; preserve manual/default behavior.
+   Compare the same exact world inputs and commands against independent native
+   route/arrival observations and existing direct/SW controls. Keep blocked/
+   occupied/out-of-domain and still-unknown cases rejected, plus HUD/modal
+   input exclusion. Deliberately ablate the new directional producer/consumer
+   connection in observing checks: acceptance must fail, then pass on restore.
+   Keep ablations out of production and close owned runtime/Tk/instrumentation.
 
-**Completed means** a usable labelled action through calculated movement,
-actual scene composition and subsequent world-correct commands, with actual
-Tk evidence at both supported scales, independent movement regressions and
-observing ablation/restore. No helper-only test, prerecorded moving sprite,
-camera coordinates logged without rendered output, or screenshot without
-command/arrival observation meets acceptance.
+**Completed means** the previously rejected bounded indirect movement is usable
+through the actual viewer from supported captured inputs, with independently
+native-backed route/arrival and post-route command continuity. Tests or a fixture
+alone, direct north/east movement, synthetic occupancy alone, arbitrary state
+copying, or source-only notes do not satisfy consumer acceptance.
 
-Required documentation must distinguish native-supported bounded movement,
-captured scenario/occupancy admission, proxy actor art, and the new PORT_ONLY
-camera policy. It is a presentation/input improvement, not new world areas,
-natural actor admission, native camera following or whole-game progression.
-No physical performance or speedup claim is selected or implied.
+One supported directional family is enough, with its actual limits documented.
+Do not expand to all quadrants, whole-world terrain, dynamic NPCs or native camera
+parity merely because adjacent branches exist. No performance/speedup claim is
+selected; any genuine extra algorithmic cost must be measured, not guessed.
 
 ## Review, stops and boundaries
 
-Default may repair local tests/harnesses, follow needed existing callers and
-change implementation methods within this target without per-iteration review.
-Review on achieved outcome/N, materially invalidated route/scope, necessary
-protected-file change, or repeated equivalent failures with no useful in-plan
-alternative; immediate safety stops remain. Do not manufacture three starts.
+Default may repair local queries/harnesses, follow required producers and change
+methods within this outcome without per-iteration review. Review on achieved
+outcome/N, materially invalidated route/scope, necessary protected-file change,
+or repeated equivalent failures with no useful in-plan alternative. N hard max10
+and immediate safety stops remain; this plan budgets4, not an automatic extension.
+Do not rename each missing directional edge into another cycle.
 
-Do not resume C024 source/Type12/voice/resource tracing or alter calculated
-audio timing. C023 travel, C017 admission, C020 terrain, P382 equipment, Ivlis
-invocation, checkpoint polish and repeated farewell/tooltip conformance remain
-paused. No full native camera subsystem, unrestricted terrain, dynamic NPCs,
-new save format, cache/telemetry/optimization framework or user approval gate.
-Optional dormant `UA-C023-ATTACH` cannot block this executable port route.
+C017 admission, C020 L1_3 terrain, C023 travel continuity, C024 voice/transport,
+P382 equipment, Ivlis invocation, checkpoint polish and repeated farewell/item
+tooltip conformance stay paused. This is not a L1_3 terrain reopening or a
+C025 camera-polish cycle. No generic VM, unrestricted planner, new actor
+simulation/save format, telemetry/cache framework or user approval gate.
 
-Resolve project roots through existing host configuration; immutable inputs
-remain read-only and intentional outputs stay under project_root. Follow
-applicable Tk ownership/smoke rules when the implementation owner verifies.
-Any separately justified native experiment requires its own applicable safety
-procedure and does not revive exhausted budgets. No protected-input writes,
-policy/model-map changes, `/loop` or invented native state.
+Resolve host roots through existing configuration; immutable inputs stay
+read-only and intentional outputs stay under project_root. Native work must
+apply its relevant launch/capture/probe ownership, screenshot and cleanup skills;
+prefer existing noninstrumented capture when sufficient. No protected writes,
+privilege bypass, policy/model-map changes, invented native state or `/loop`.
+Optional dormant `UA-C023-ATTACH` does not block this autonomous route.
 
 ## Strategic handoff
 
-The integration change is deliberate: the selected position producer and real
-render/input consumers already exist, so the bounded implementation does not
-wait on another unidentified native serializer/service. PORT_ONLY policy is
-honest and independently useful, not a claim that C024 succeeded.
+The real limitation is now a named rejected movement path with working required-
+input formats, planner and intended consumer, not an unidentified voice/travel
+service. Missing native directional semantics and matched new input observations
+remain work to establish; no successor result is claimed by this plan.
 
-C024 consumed4 starts with0 voice contracts/production changes; C023 consumed10
-with0 continuity observations. These are observable fragmentation proxies,
-not CPU measurements or proof either native feature is impossible. Usage/time
-unavailable; no measured speedup. Reuse existing actual-viewer lifecycle rather
-than select another query/harness-only cycle.
-
-Default verifies/activates the ready C024 transition, aligns STATE high-water1002
-and its sole NEXT without compaction, and dispatches exactly one C024 reporter
-from the final-r1 archive, complete reports, final review and blocked closure.
-No new RE before verified activation; parent checks actual OMP routing metadata.
+Default independently verifies/activates the ready C025 transition, preserves
+STATE high-water1003/history/lessons without compaction and aligns its sole NEXT.
+Dispatch exactly one closed-C025 task-role reporter from its final-r1 archives,
+review and completed closure. End this invocation without Iteration1004.
+Parent verifies actual OMP routing metadata; standing authorization is unchanged.

@@ -249,11 +249,7 @@ does not simulate NPC movement, collision response, formation or following.
 The optional control retains the separately exercised synthetic replanning
 contract; disable it before ordinary movement.
 
-Other visibility branches, dynamic occupancy changes, the full native route
-planner, collision dynamics, formation, other actor simulation, camera
-following, native animation and save loading remain unsupported. Terrain and
-occupancy marks are visual aids; movement changes the entity's world position
-rather than nudging its sprite.
+Native camera-follow behavior, dynamic NPC simulation, formation and native animation remain unsupported. The RL_5 viewer has a separately labelled opt-in **PORT_ONLY** follow policy: it tracks the calculated selected entity in the unobscured ground band and clamps the camera to the scene bounds. This camera-only policy does not move or otherwise mutate world state. Terrain and occupancy marks are visual aids; movement changes the entity's world position rather than nudging its sprite.
 
 `evidence/scenarios/slot1-rl5-terrain-routing.json`,
 `slot1-rl5-terrain-detours.json` and `slot1-rl5-route-comparison.json`
@@ -315,16 +311,9 @@ The evidence validator explicitly decodes committed Git state as UTF-8 on Window
 An unreadable Git history fails closed; live-state lesson/high-water checks are
 computed independently and still reject an empty or truncated lesson set.
 
-Default scale is 1; `--scale 2` reduces the display while preserving the world
-coordinate transform. The world viewport is 1024x720 inside a 1024x768 frame,
-not the other modes' central-80% enlarged crop. `H/J/K/L` and pan buttons move
-the camera only. Their manual 16-world-pixel step is PORT_ONLY; automatic native
-camera following is not implemented. Arrow debug nudges are disabled here.
+Default scale is 1; `--scale 2` reduces the display while preserving the world coordinate transform. The world viewport is 1024x720 inside a 1024x768 frame, not the other modes' central-80% enlarged crop. RL_5 camera follow is opt-in and disabled by default. When enabled, it centers the calculated controlled entity in the unobscured ground band (y<630) where map bounds permit; the compositor and ground-click conversion use the same updated camera origin. Manual `H/J/K/L` and pan buttons disable follow before moving the camera; re-enabling reacquires the selected entity. This is a PORT_ONLY view policy, not recovered native camera behavior. Arrow debug nudges are disabled here.
 
-The actual viewer retains GUI modes, HUD/static previews and the original
-direct-movement target behavior. `H/J/K/L` and pan buttons change only camera;
-arrow debug nudges remain disabled for RL_5. The character-generator image
-remains a limited visual proxy, not native world appearance or identity proof.
+The actual viewer retains GUI modes, HUD/static previews and the original direct-movement target behavior. The follow and pan controls remain above the render surface at both supported scales. Arrow debug nudges remain disabled for RL_5. The character-generator image remains a limited visual proxy, not native world appearance or identity proof.
 
 ### PORT_ONLY viewport pan in other modes
 

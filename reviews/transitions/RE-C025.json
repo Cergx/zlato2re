@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C025-to-RE-C026",
+  "closed_cycle": "RE-C025",
+  "next_cycle": "RE-C026",
+  "review_path": "reviews/review-RE-C025.md",
+  "review_sha256": "82bfd5e0280200f2ca95c5223bf3fa6d3819428789380ceb36cf00b47ebf90b4",
+  "next_plan_sha256": "007f8b2d060206446e7f7f3fb52fc2e5e99015e10364153f3c273f55c56dbefe",
+  "global_plan_sha256": "f97f70a3c35d7788ce0e4b8f157f2ad942f732b901a4566b77a104f742271aae",
+  "user_actions_sha256": "40a0309fb1ad7be85233c8993b1d586b91b721f474e72b61550a81cef1b71cc9",
+  "reports_sha256": "2a205672b445574c5365e77a267f7104a3ebeb3dd6caded8900ce2e51631277f",
+  "closure_path": "reviews/archive/RE-C025/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C025/task-plan-r1.md",
+      "sha256": "59f41c1773821aaca71c370059b0ed7249aa067ab518b4da40b6129a3d769808"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C025/iteration-reports.md",
+      "sha256": "205329193a982df0e2088a00153f7da287337f8c11cf2b184124440fdf851477"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C025/closure.json",
+      "sha256": "86d02845c61de2778c43505b42afa74d5faae78b5d8c1118dd38eff6cc3772c1"
+    }
+  ],
+  "recovery": {
+    "prepared_before_reports_reset": true,
+    "source_reports_sha256": "205329193a982df0e2088a00153f7da287337f8c11cf2b184124440fdf851477",
+    "next_reports_content": "<!-- re-reports {\"cycle_id\":\"RE-C026\",\"revision\":1,\"review_baseline\":1003,\"N\":4} -->\r\n\r\n# Active autonomous RE iteration reports\r\n\r\nRE-C026 r1, G2, baseline/review baseline1003, N=4; **0/4 starts consumed**.\r\nTarget: one native-backed non-southwest indirect RL_5 detour through matched\r\nbounded world inputs, actual calculated movement and subsequent viewer command.\r\nNo new directional result, natural admission or native camera parity is claimed.\r\n\r\nRE-C025 genuinely completed early in Iteration1003, final r1, **1/3 starts**;\r\nno unfinished iteration and no N-exhaustion claim. Its verbatim final plan and\r\ncomplete reports, accounting and hashes were verified before this reset:\r\n`reviews/archive/RE-C025/task-plan-r1.md`, `iteration-reports.md`, `closure.json`.\r\nReview: `reviews/review-RE-C025.md`. The closure/review explicitly retain the\r\nold stale0/3 prose header, failed local attempts, wrong product scale2 screenshot\r\nhash and absent attempt4 failure JSON; successful consumer evidence is independent.\r\n\r\nActual added behavior: default-off PORT_ONLY calculated-entity camera follow,\r\nmanual disable/reacquire and world-correct post-view clicks in the real Tk\r\nviewer at scales1/2. The long first route was a producer ablation; the second\r\nreal route used restored production follow. Captured admission/fixed occupancy,\r\nproxy art/HUD and bounded southwest/axis indirect support remain; no native\r\ncamera behavior, expanded terrain or whole-game progression was recovered.\r\n\r\nTransition: `reviews/transitions/RE-C025.json`. No new RE in the C025 transition\r\ninvocation. Default must independently verify/activate, align factual STATE\r\nhigh-water1003 and sole NEXT, then dispatch one closed-C025 task-role reporter.\r\nNo completed Russian result is claimed here. Default owns pending/reporting status.\r\n\r\nAppend canonical start/report markers below through `tools/re_workflow.py`.\r\n",
+    "instructions": "Pending review continues to block RE until default independently verifies/activates. Archives are authoritative immutable old-cycle recovery inputs. Finalize ready only after active REPORTS exactly matches next_reports_content and every recorded hash still matches. No new RE iteration in this invocation."
+  }
+}
