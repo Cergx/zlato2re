@@ -96,6 +96,13 @@ read-only project-copy runner, e.g. `--script-name CoreFieldRefs.java --address
 or semantic consumers; review each owner and its call path. Output is capped and
 reports truncation explicitly.
 
+### `ServerCallbackProviderRefs.java <callbackFieldAddr>`
+Queries xrefs to the single callback global `0x140891bc` and its observed
+`+0x98` field, and reports the two image dwords without modifying the
+program. Intended only to trace the callback site already recovered in
+`FUN_14034d3c`; this is not a vtable census or evidence that a target is called.
+The read-only copy runner accepts this script and checks the exact query marker.
+
 The script was added after broad disassembly text output could not reliably
 cover the full module. It is a targeted query, not a general reference census.
 

@@ -1,0 +1,53 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 973,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Trace parsed-record callback through its API provider",
+  "status": "RESEARCH_ONLY_CALLER_SUPPLIED_CALLBACK_FIELD_TARGET_UNKNOWN",
+  "intended_outcome": "Follow the concrete FUN_14034d3c entry+0x5e0 callback through DAT_140891bc+0x98 and determine whether it connects L1_3 core records to the registered RS_StartDialog/strict consumer; integrate only if supported.",
+  "actual_result": {
+    "callback_site": {
+      "claim_level": "PROVEN_STATIC",
+      "finding": "Reused Iteration967 decompilation: FUN_14034d3c loops param_1+0x2768 entries and calls an indirect function using each entry+0x5e0 argument, loading the callback through DAT_140891bc+0x98. Its body contains no direct parsed-core-object or RS_StartDialog reference."
+    },
+    "provider_binding": {
+      "claim_level": "PROVEN_STATIC_SERVER_SIDE; CALLBACK_SEMANTICS_UNKNOWN",
+      "finding": "FUN_1405cbf0 is exported as GetServerAPI. It stores its first argument param_1 into DAT_140891bc, then uses that same pointer to read interface data at offsets including +0x8c, +0x94, +0xa4, +0x04, +0x1c, +0x10, +0x24, +0x34, +0x40, +0x4c, +0x70, +0x74, and +0x84. Thus the FUN_14034d3c call dereferences an indirect callback at +0x98 relative to the caller-supplied base. The concrete provider target and the meaning of the entry+0x5e0 value are not recoverable from this Server.dll boundary alone."
+    },
+    "xref_boundary": {
+      "claim_level": "PROVEN_STATIC_QUERY_SCOPE",
+      "finding": "A bounded query of references to DAT_140891bc found 200 reference sites, including the MOV at FUN_14034d3c+0x1c. The fixed image address DAT_140891bc+0x98 (0x14089254) has no direct reference and both image dwords read as zero. This is consistent with a runtime pointer base, not a negative claim about dynamic consumers or the value supplied at runtime. No xref-based target resolution resulted."
+    },
+    "integration": "No dialogue/source execution edge, call-time state producer, or strict consumer connection was established. No native runtime or gameplay/production change is supported. Added a narrowly targeted read-only Server callback-provider xref query, integrated with the existing disposable-project runner and exercised on the target field."
+  },
+  "verification": {
+    "workflow_preflight": "Before work, python tools/re_workflow.py status returned RE-C017 revision3, N=8, counted7/8 (966-972), no unfinished/unreported/reporting work, decision execute, next973.",
+    "durable_begin": "python tools/re_workflow.py begin --iteration 973 recorded unique start 2026-10-17T03:03:59.706224+00:00 before substantive RE.",
+    "queries": [
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration973-core-callback-provider-refs --project-name srv_p3 --script-name ServerCallbackProviderRefs.java --address 0x14089254",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration973-core-callback-getter --project-name srv_p3 --script-name DispatchDump.java --address 0x1405cbf0"
+    ],
+    "query_results": "Both bounded read-only Ghidra runs returned exit code 0, positive-control/query markers, unchanged disposable project hashes and cleanup_verified=true. The callback xref query produced 200 references to the global, including FUN_14034d3c+0x1c, zero references to the fixed image slot address, and the two getter field dwords. The getter decompilation directly shows DAT_140891bc=param_1.",
+    "evidence_paths": [
+      "evidence/product-iteration-967.json",
+      "evidence/product-iteration-972.json",
+      "runs/iteration967-core-script-dispatch/query-console.log",
+      "runs/iteration973-core-callback-provider-refs/query-console.log",
+      "runs/iteration973-core-callback-provider-refs/run-manifest.json",
+      "runs/iteration973-core-callback-getter/query-console.log",
+      "runs/iteration973-core-callback-getter/run-manifest.json"
+    ],
+    "runtime": "No game/DXWnd, native input, debugger, probe or live instrumentation was used. The Ghidra runner used disposable project copies; manifests verified cleanup and unchanged source-project hashes."
+  },
+  "analysis_tooling": [
+    "tools/ghidra/ServerCallbackProviderRefs.java",
+    "tools/ghidra/run_readonly_project_copy.py",
+    "tools/ghidra/README.md"
+  ],
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "The callback base is supplied through GetServerAPI's first argument and its offset+0x98 indirect target is not present as a static Server.dll reference. The target's behavior, record+0x5e0 payload semantics, connection to source statements/RS_StartDialog, and admitted strict consumer all remain unknown. Exact L1_3 core path selection and call-time gates are also unresolved.",
+  "next": "RE-C017 has reached its mandatory N=8 limit. Invoke re-strategist through @slow to review the actual C017 outcome and evidence, archive the final plan and all reports before reset, close C017 partial unless evidence proves full acceptance, and create a coherent successor cycle within ownership. Do not start another substantive iteration before the transition receipt is verified and activated. The callback/provider frontier may motivate a targeted host-API-provider task, but the reviewer should compare its expected gain against stronger playable-spine implementation opportunities and avoid repeating parser/callback discovery. After activation, invoke the task-role Russian reporter once for archived C017 and wait for completion."
+}

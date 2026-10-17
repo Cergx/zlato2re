@@ -63,3 +63,13 @@ Result: research-only; no executable or production change. `FUN_140311d8` uses a
 
 Both read-only Ghidra queries passed positive-control, source-hash and cleanup checks. Evidence: `evidence/product-iteration-972.json`; raw runs: `runs/iteration972-core-source-parser/` and `runs/iteration972-core-path-callback/`; reused Iterations966/967/970/971. No game runtime. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 973, "iteration_id": "Iteration973", "cycle_id": "RE-C017", "started_utc": "2026-10-17T03:03:59.706224+00:00"} -->
+
+<!-- re-report {"iteration": 973, "iteration_id": "Iteration973", "cycle_id": "RE-C017", "outcome": "research-only", "body_sha256": "829996f0f096ea4c435b72ea102a548b543e1c091206528ec46f37cac9899805"} -->
+Iteration973 — RE-C017 r3/G2. Intended: trace the FUN_14034d3c record callback at DAT_140891bc+0x98 toward an actual consumer; integrate only if supported.
+
+Result: research-only; no gameplay or production behavior. FUN_1405cbf0 (`GetServerAPI`) stores its first argument in DAT_140891bc. FUN_14034d3c calls an indirect function at offset +0x98 relative to that caller-supplied pointer, passing each entry+0x5e0. A targeted xref query found 200 references to the global, including the callback site, but none to the fixed image address +0x98; the image dwords are zero. This supports a runtime-supplied interface field, not its target or semantics. No edge to parsed-core execution, RS_StartDialog, state producers or strict consumer was proved.
+
+Added a narrow read-only callback-field query to the existing project-copy runner. Both Ghidra queries passed positive-control, source-hash and cleanup checks. Evidence: `evidence/product-iteration-973.json`; raw runs `runs/iteration973-core-callback-provider-refs/` and `runs/iteration973-core-callback-getter/`. No game runtime; usage/time unavailable. C017 reached N=8; mandatory slow review next.
+<!-- /re-report -->
