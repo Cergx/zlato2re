@@ -1,0 +1,76 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 970,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Resolve interpreter context lookup and identify API dispatch boundary",
+  "status": "RESEARCH_ONLY_CONTEXT_SLOT_RESOLVED_API_ID_DISPATCH_FOUND_SOURCE_CALL_MAPPING_UNKNOWN",
+  "intended_outcome": "Resolve shared script-context slot +0x0c and trace the source call node/name/argument route to registered RS_StartDialog; integrate only an end-to-end supported path.",
+  "actual_result": {
+    "context_slot": {
+      "claim_level": "PROVEN_STATIC",
+      "finding": "The script context vtable at 0x1408c410 has slot +0x0c target 0x1400220c. The bounded target body resolves a named value through FUN_14006014 using the context map at this+4, returns the stored value unless its type tag is 3, and otherwise returns the default global. This is a variable/value lookup, not the callable dispatch bridge. The target had no pre-existing function boundary; a transaction-scoped boundary was created only in a disposable project and rolled back."
+    },
+    "api_operation": {
+      "claim_level": "PROVEN_STATIC_COMPONENTS",
+      "finding": "Evaluator operation 0x30 calls FUN_14039888 with the node's numeric value and node. That helper prepares the node's arguments via FUN_14038fa8, rounds the numeric value, looks it up in DAT_14088ddc through FUN_14004f14, and invokes the returned function pointer when found. FUN_14038fa8 also resolves the numeric ID to its registered name and evaluates up to nine argument nodes. Prior Iteration968 evidence establishes RS_StartDialog ID 0x3000004 mapped to FUN_14041ff0 and its guarded dialogue loader. This establishes an ID-based API dispatch component; it does not establish how the parsed source identifier becomes operation 0x30 with that ID or prove that this path executes the L1_3 call."
+    },
+    "source_mapping": {
+      "claim_level": "UNKNOWN",
+      "finding": "Targeted reads of FUN_14038958, FUN_1403d9d8, FUN_14039614, FUN_1403d340 and FUN_140393fc covered interpreter setup, lexical dispatch, label handling and assignment parsing, but did not recover the source-token-to-operation-0x30/ID construction path. L1_3 path selection, gate-state producers and delivery to the strict port consumer therefore remain unconnected."
+    },
+    "integration": "No gameplay or production behavior is supported. The reusable vtable-slot query was integrated into the existing read-only project-copy runner and invoked against the actual vtable; it used a temporary function boundary with transaction rollback. No native runtime or captured-state injection was used."
+  },
+  "verification": {
+    "workflow": "python tools/re_workflow.py status before substantive analysis reported RE-C017 revision3 N=8, counted4/8, starts/reports966-969, no pending review/reporting, decision execute, next970. python tools/re_workflow.py begin --iteration 970 recorded the unique start before analysis.",
+    "queries": [
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-context-vtable-slot-0c --project-name srv_p3 --script-name VtableSlotDump.java --address 0x1408c410",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-context-vtable-slot-0c-transient-boundary --project-name srv_p3 --script-name VtableSlotDump.java --address 0x1408c410",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-context-slot-target --project-name srv_p3 --script-name FuncAt.java --address 0x1400220c",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-context-slot-value-resolver --project-name srv_p3 --script-name DispatchDump.java --address 0x14006014",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-script-operation-30-helper --project-name srv_p3 --script-name DispatchDump.java --address 0x14039888",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-script-operation-30-preparation --project-name srv_p3 --script-name DispatchDump.java --address 0x14038fa8",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-core-parser-call-node --project-name srv_p3 --script-name DispatchDump.java --address 0x14038958",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-core-ast-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x1403d9d8",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-core-named-statement-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x14039614",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-core-expression-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x1403d340",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration970-core-statement-expression-dispatch --project-name srv_p3 --script-name DispatchDump.java --address 0x140393fc"
+    ],
+    "query_results": "The final bounded slot query established the previously undefined candidate function boundary from the vtable pointer and then rolled it back; all listed final queries returned success with positive query controls, unchanged per-file hashes and cleanup_verified=true. The first transient slot query exposed the undefined boundary and prompted the transaction-safe rerun. A local runner script-name allowlist rejection was fixed before the successful run. No second query failure or refuted parser hypothesis was recorded.",
+    "evidence_paths": [
+      "runs/iteration970-context-vtable-slot-0c/query-console.log",
+      "runs/iteration970-context-vtable-slot-0c/run-manifest.json",
+      "runs/iteration970-context-vtable-slot-0c-transient-boundary/query-console.log",
+      "runs/iteration970-context-vtable-slot-0c-transient-boundary/run-manifest.json",
+      "runs/iteration970-context-slot-target/query-console.log",
+      "runs/iteration970-context-slot-target/run-manifest.json",
+      "runs/iteration970-context-slot-value-resolver/query-console.log",
+      "runs/iteration970-context-slot-value-resolver/run-manifest.json",
+      "runs/iteration970-script-operation-30-helper/query-console.log",
+      "runs/iteration970-script-operation-30-helper/run-manifest.json",
+      "runs/iteration970-script-operation-30-preparation/query-console.log",
+      "runs/iteration970-script-operation-30-preparation/run-manifest.json",
+      "runs/iteration970-core-parser-call-node/query-console.log",
+      "runs/iteration970-core-parser-call-node/run-manifest.json",
+      "runs/iteration970-core-ast-parser/query-console.log",
+      "runs/iteration970-core-ast-parser/run-manifest.json",
+      "runs/iteration970-core-named-statement-parser/query-console.log",
+      "runs/iteration970-core-named-statement-parser/run-manifest.json",
+      "runs/iteration970-core-expression-parser/query-console.log",
+      "runs/iteration970-core-expression-parser/run-manifest.json",
+      "runs/iteration970-core-statement-expression-dispatch/query-console.log",
+      "runs/iteration970-core-statement-expression-dispatch/run-manifest.json"
+    ],
+    "reused_evidence": [
+      "evidence/product-iteration-969.json",
+      "evidence/product-iteration-968.json",
+      "evidence/product-iteration-966.json"
+    ],
+    "runtime": "No game/DXWnd, native input, debugger, probe or live instrumentation was used. The disposable read-only Server.dll Ghidra query copies were cleaned up; the final slot run reports per-file hashes unchanged and cleanup_verified=true."
+  },
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "Trace the concrete source call identifier and arguments to evaluator operation 0x30 with ID 0x3000004, then connect the actual L1_3 core source and necessary gate/state producers through the existing strict calculated dialogue consumer. Do not treat slot +0x0c as a callable dispatcher.",
+  "next": "Continue the same RE-C017 r3/G2 outcome with one bounded investigation of the source-token/call-node construction that yields operation 0x30 and its numeric registry ID, reusing Iteration970 and Iteration968 evidence. Keep the route open to necessary dependent producer analysis and consumer integration within the existing cycle; do not repeat slot/registry facts, broaden into VM recovery, or start native P382/runtime work. No code behavior, native runtime, captured-state injection or /loop."
+}

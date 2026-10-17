@@ -76,6 +76,16 @@ references to the function entry. If no function contains the address, it prints
 bounded nearby instruction listing without modifying the program. Use for locating
 candidate boundaries; validate by forward-decode before assigning ownership.
 
+### `VtableSlotDump.java <vtableAddr>`
+Reads the function pointer at vtable slot `+0x0c`, prints its four bytes and
+target, and reports a bounded target function's instructions and decompilation.
+If the target has no function boundary, it creates one inside a Ghidra
+transaction and rolls the transaction back before exit. Use with the
+read-only project-copy runner, e.g. `--script-name VtableSlotDump.java --address
+0x1408c410`. This queries one supplied table/slot only; it is not a vtable
+census or proof that other instances use the same table.
+
+
 ### `CoreFieldRefs.java <positiveControlAddr>`
 Scans executable Server instructions for direct base-register-plus-scalar
 displacements `+0x1a64` and `+0x1a48`, reports candidate owning functions and
@@ -96,11 +106,11 @@ negative; do not treat its output as a shortlist.
 
 ## Open work
 
-The bounded open question is whether the parsed generic core-script object
-reaches an interpreter operation that dispatches named script APIs such as
-`RS_StartDialog`, and whether the loader's `%s` path source selects L1_3.
-Iteration968 links generic parse/context execution to a node evaluator and
-separately links the registered `RS_StartDialog` handler to its OpenDialog
-consumer; the bridge and L1_3 path selection are not established. Reuse
-`evidence/product-iteration-968.json` and the `runs/iteration968-*/` logs before
-querying again.
+The bounded open question is how a parsed source-level API identifier becomes
+evaluator operation `0x30` with its numeric registry ID, and whether that path
+executes L1_3's `RS_StartDialog` call. Iteration970 established that shared
+context slot `+0x0c` resolves a context value, while operation `0x30` performs
+ID-based registry dispatch with argument preparation. The source-token mapping,
+L1_3 path selection and connection to the strict port consumer remain unknown.
+Reuse `evidence/product-iteration-970.json` and its linked `runs/iteration970-*`
+logs; do not repeat the vtable-slot or registry queries.

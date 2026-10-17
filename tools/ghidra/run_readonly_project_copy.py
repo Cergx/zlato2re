@@ -25,7 +25,7 @@ parser.add_argument(
 )
 parser.add_argument(
     "--script-name",
-    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java"),
+    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java"),
     default="DispatchDump.java",
 )
 parser.add_argument("--run-id", default="iteration862-tooling-recovery")
@@ -55,11 +55,12 @@ MANIFEST_PATH = RUN_DIR / "run-manifest.json"
 def positive_control_matches(
     address: str, logs: list[Path], script_name: str = "DispatchDump.java"
 ) -> list[str]:
-    marker = (
-        f"=== query for {address.removeprefix('0x')}"
-        if script_name == "FuncAt.java"
-        else f"### FUNCTION {address.removeprefix('0x')}"
-    )
+    if script_name == "FuncAt.java":
+        marker = f"=== query for {address.removeprefix('0x')}"
+    elif script_name == "VtableSlotDump.java":
+        marker = f"### VTABLE QUERY {address.removeprefix('0x')}"
+    else:
+        marker = f"### FUNCTION {address.removeprefix('0x')}"
     needle = marker.casefold()
     return [
         path.name for path in logs
