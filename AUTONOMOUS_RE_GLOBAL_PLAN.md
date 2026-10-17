@@ -1,12 +1,14 @@
 # Autonomous RE global plan
 
-Baseline/review baseline: Iteration983. **RE-C021 revision1, G1, N=4,0/4**:
-native-to-port early-farewell session conformance, pending verified activation.
-**RE-C020 genuinely closed partial976–983,8/8, all research-only**; no L1_3 mover
-or new gameplay. Its r1→r2 extension preserved every start; r1 is superseded, not
-a cycle close. C019 completed975,1/4 (resource names STRONG_INFERENCE, UI PORT_ONLY,
-native use unknown); C018 completed974,1/4; C017 partial966–973,8/8. Exact replaced
-plans/reports and truthful closure metadata remain archived.
+Baseline/review baseline: Iteration986. **RE-C022 revision1, G3, N=4,0/4**:
+native-backed earned-item selection/inspection in the existing live inventory,
+pending verified activation. **RE-C021 completed984–986,3/4**, all research-only:
+native52/3AAD→3583 owner/close and dated Journal observations match the bounded
+existing calculated consumers; no new gameplay/code. Journal-row causality and
+native item-name/action semantics remain unknown. **RE-C020 partial976–983,8/8**,
+all research-only/no mover; C019 completed975,1/4; C018 completed974,1/4; C017
+partial966–973,8/8. Exact final plans/reports and failures remain archived; no
+superseded revision counts as another closed cycle.
 This is not a second Current NEXT.
 Factual authority is `AUTONOMOUS_RE_STATE.md`; accounting/ownership follow
 `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` and `reviews/workflow-status.json`.
@@ -33,9 +35,9 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
-| G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, source-bound Hero/owner grant, dated road registration and one retained repeat/close. C018 completed974,1/4: both0x31B3/0x52 early-farewell0x3AAD choices reach the gated terminal pipeline in actual Tk consumers. Early selection/results remain native-unknown/PORT_ONLY. C021 targets independent native0x52/0x3AAD selection/effect evidence and actual session differential, not another branch. G1 as a whole is incomplete. |
+| G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open.966 adds checked Kotar SEF/core-source reference at actual admitted consumer. C017 partial8/8 did not establish exact L1_3/core/gate admission. RL_5 has a measured bounded mover; L1_3 still uses debug movement. C020 partial976–983,8/8: dimensions/grid, host-mask candidates and Client display-table path did not supply terrain/domain/movement semantics; no mover integrated. This campaign is paused, not renamed. |
-| G3 | Owned item actions, combat and loot/trade | Live-owner rows/safe art959, calculated grant958/974 and C019 completed975,1/4: exact-key localized candidates for owned812/1019 rendered in actual live UI with reopen/invalidation controls. Resource association STRONG_INFERENCE; UI PORT_ONLY, native lookup unknown. Actions/slots/characteristics/equipment/transfer remain open. C012/C013 did not supply P382 selector/context/initialized query; campaign remains paused. |
+| G3 | Owned item actions, combat and loot/trade | Live-owner rows/safe art959, calculated grant958/974 and resource-derived names975 in actual UI; exact-key name association STRONG_INFERENCE, presentation PORT_ONLY. C021 independently observes current-owner812/1000 plus earned1019/1, not native name lookup or equipment intent. C022 targets actual read-only selection/detail for that live earned record, not another list label. Actions/slots/characteristics/equipment/transfer remain open; C012/C013/P382 campaign stays paused. |
 | G4 | Travel/quests connect playable areas through ending | Dated registration/completion and numeric-location setter/readback subsets exist. C016 partial965: no eligible Ivlis invocation/call-time state or completion-bearing execution. Map eligibility/travel/lifecycle and node267/0x04000005 remain open. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
 | G6 | Whole-game fidelity and usable presentation | Incomplete. Integrate and compare real playable routes incrementally, not a final big bang. |
@@ -88,20 +90,34 @@ Explicit PORT_ONLY terrain-only movement remains a useful future subset once its
 domain/mapping and required inputs are established; full occupancy/planner/native
 click parity need not block it. Its actual consumer acceptance is still unmet.
 
-**C021 targets native-backed early-farewell session conformance.** Product974
-records a concrete native-visible0x52 choice pair0x31B7/0x3AAD and the calculated
-resource-to-Tk pipeline; it does not observe the native early selection or effect.
-Ordinary native input with same-session identity/state/owner brackets, exact
-context/content gates and settled inventory/journal/close observations can supply
-that missing contract. Reuse normal-farewell contracts958/923–926 and working
-Kotar navigation/passive readers, but do not count their already-proven effects
-as new evidence for the early branch. Correct only necessary supported differences
-in the existing evaluator/callers/owner/quest/date/presentation paths, then compare
-the actual calculated consumers. A proven match may add conformance without code
-or new gameplay. This is a different outcome from paused movement, not a new
-missing-edge cycle or another authored reply/label. Native fixtures and Tk-only
-repeats are not acceptance. Do not inject captured game state, broaden manual
-admission into native identity, or rerun P382/equipment/repeat-input campaigns.
+**C021 completed bounded native-backed early-farewell conformance984–986,3/4.**
+The screenshot/state-gated ordinary52/3AAD reply produced the Marvia/Aldan response
+without sampled named/owner effects; the subsequent visible3583 changed MainQuest
+0→1 and added observed kind25/ref1019/1 beside kind18/ref812/1000 in the same Hero
+current owner. GetWeapon0/Kotar_povtor1 and resolved empty equipment owner were
+retained; context closed. The actual native Journal displayed11.05.1124 «Дорога в
+Марвию» and its description, matching retained actual calculated output, not
+layout/pixel parity. Existing974/931/975 consumers, rejection/ablation and
+continuity evidence were reused; no new gameplay was necessary. Native queue
+ordering and the displayed row's creation cause remain unknown; no bow/arrows,
+equipment transfer, native-name or general parity upgrade.985's hover failure,
+986's withheld-input attempt1 and earlier984 retries remain accounted in archives.
+Do not repeat native farewell conformance or manufacture a fourth start.
+
+**C022 targets earned-item live inventory inspection, G3,N4.** The existing panel
+already lists resource names/art/raw rows. Add actual read-only selection bound
+to the earned current-owner1019 record, with812 as initial control, calculate
+useful supported detail through the existing packaged catalog/caller, and compare
+independently observed native inventory inspection. Reuse products986/975/864/778
+and working native navigation/passive owner readers. Native1019 inspection/detail
+association is a required input to establish, not an assumed consequence of
+bracelet dialogue or a similarly named resource. Keep unsupported fields unknown.
+An explicit PORT_ONLY selection-list/layout can be independently useful; full
+native slots, all callbacks, item use or equipment are not prerequisites. Actual
+viewer selection/grant/reopen/invalidation and observing negative/ablation checks
+are acceptance, not a native fixture, another label or a template-art browser.
+No captured state injection, item-use/transfer experiment, unchanged P382/repeat
+campaign or resumption of C020/C017 under a new cycle name.
 
 Cycles normally span3–5 dependent iterations (max10), not one unresolved edge.
 N counts every unique start including failures/interruption. Local query/harness
@@ -119,16 +135,18 @@ association is open. Explicit supported PORT_ONLY subsets need not wait for ever
 natural-world subsystem, but their actual consumers must be exercised.
 
 968–971's runner/query problems and C020's eight research-only starts demonstrate
-fragmented semantic closure, not a measured CPU bottleneck.980 reports29 manifests
-(one local positive-control address failure);982/983 retain summaries but no raw
-MCP response logs. Reuse retained outputs and working runners, and preserve full
-bounded query output when needed. Do not turn manifest/query counts into failed
-iteration counts or speedup measurements. Performance benefit is **unmeasured**;
-prior query durations and C018/C019 Tk smokes are different workloads. The useful
-proxy remains independent native-to-port contract closure through actual consumers,
-not dumps produced. No separate optimization/framework/cache/telemetry cycle or
-weaker gates are justified. Default may repair local harness/gate issues and
-follow necessary dependencies without strategic review at each obstacle.
+fragmented semantic closure, not a measured CPU bottleneck. C021 then completed
+independent conformance with retained actual consumers, but985's hover failure and
+986's queued blank gate response exposed repeated scenario setup/observation cost.
+Direct validated-control input and prompt-by-prompt confirmation resolved that
+local obstacle without weaker gates. Reuse actual successful snapshots/observer
+gates; inherited PREPARED manifest metadata is not a final execution contract.
+Do not equate attempts/query counts with failed iteration counts or measurements.
+Performance benefit is **unmeasured**; no matched speedup baseline exists. The
+useful proxy is independent input-to-actual-consumer closure, not dumps produced.
+No optimization/framework/cache/telemetry cycle or weaker safety gates is justified.
+Default may repair local harness/gate/query issues and follow necessary
+dependencies without strategic review at each obstacle.
 
 ## Provenance and retained history
 
@@ -138,19 +156,19 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review: `reviews/review-RE-C020.md` (mandatory8/8, genuine partial close).
-Exact final r2 task plan, full reports and global summary:
-`reviews/archive/RE-C020/task-plan-r2.md`, `iteration-reports.md`,
-`global-plan-final-r2.md`; `closure.json` preserves all starts976–983 and outcomes.
-Planning-time4/8 prose is intentionally archived verbatim, not silently corrected.
-R1 archives, revision closure and `reviews/transitions/RE-C020-r2-review.json`
-remain historical; they do not close another cycle. Verified pre-reset recovery:
-`reviews/transitions/RE-C020.pre-reset.json`; ready receipt written last:
-`reviews/transitions/RE-C020.json`. Default verifies/aligns STATE/activates, then
-dispatches exactly one closed-C020 reporter and acknowledges its unique result.
-High-water remains983;984 is only a future eligible start after activation on a
-later permitted invocation. STATE requires no compaction; preserve lesson history.
-C019/C018/C017 closures/results remain intact. Current user actions:
-`AUTONOMOUS_RE_USER_ACTIONS.md` — no help required or useful unresolved IDs.
+Latest review: `reviews/review-RE-C021.md` (early achieved-outcome close,3/4).
+Exact final r1 task plan, full reports and global summary:
+`reviews/archive/RE-C021/task-plan-r1.md`, `iteration-reports.md`,
+`global-plan-final-r1.md`; `closure.json` records actual starts984–986,
+research-only outcomes and failed attempts. Planning-time0/4/pending prose is
+archived verbatim, not silently rewritten. Verified pre-reset recovery:
+`reviews/transitions/RE-C021.pre-reset.json`; ready receipt written last:
+`reviews/transitions/RE-C021.json`. Default verifies/aligns factual STATE/activates,
+then dispatches exactly one closed-C021 reporter and acknowledges its unique result.
+High-water remains986;987 is only a future eligible start after activation on a
+later permitted invocation. STATE needs no compaction; preserve lesson history.
+C020 partial and C019/C018/C017 closures/results remain intact. Current user
+actions: `AUTONOMOUS_RE_USER_ACTIONS.md` — reassessed, no help required or useful
+unresolved IDs.
 LOOP/workflow policy, role mappings, implementation/evidence/results and unrelated
 work are intentionally unchanged. Pending status remains default-owned.

@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C021",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "iteration_range": [
+    984,
+    986
+  ],
+  "started_iterations": [
+    984,
+    985,
+    986
+  ],
+  "iteration_outcomes": {
+    "984": "research-only",
+    "985": "research-only",
+    "986": "research-only"
+  },
+  "research_only_iterations": [
+    984,
+    985,
+    986
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "budget_N": 4,
+  "counted_iterations": 3,
+  "status": "completed",
+  "acceptance_met": true,
+  "outcome": "Independent ordinary native phrase52/3AAD selection, terminal3583 same-session owner/named/close effects and visible dated Journal agree with the bounded existing calculated production consumers. Existing code already supplies the measured result; no production gameplay/code was added. Native Journal-row causality, item intent/equipment, native-name lookup and general parity remain unknown.",
+  "acceptance_assessment": {
+    "native_selection_and_terminal": "observed in attempt2 with actual screenshots and stable identity/context/owner brackets",
+    "no_input_controls": "three route phases record same context/named/owner before input",
+    "owner_and_named": "MainQuest0 and owner812/1000 unchanged at3AAD; terminal3583 changes MainQuest1 and adds observed1019/1 once; GetWeapon0/Kotar_povtor1 and empty resolved equipment owner retained",
+    "native_journal": "actual same-session visible11.05.1124 title and description; creation cause unproven",
+    "actual_calculated_consumers": "retained974 context-b Tk route/events/terminal output;931 actual Journal/close;975 live-owner reopen/invalidation/stale-render controls",
+    "observing_controls": "retained974 rejection controls,931 close/cache ablations and975 stale-consumer ablation; not rerun",
+    "no_code_change": "allowed by plan because supported existing implementation matches; no new gameplay claim"
+  },
+  "remaining_limits": [
+    "No Journal-row creation/branch-causality or native quest queue/write-order proof",
+    "No native item-name selector/use, bow/arrows, item-intent, transfer or equipping inference",
+    "No alternate31B3 native result, general parity, natural actor/world admission, travel/combat or native save",
+    "Actual Tk evidence is retained earlier execution, not a fresh986 smoke; native/port layout and pixels differ"
+  ],
+  "accounting_note": "All3 unique starts984–986 have final research-only reports and matching body hashes. Planning-time0/4/pending prose is archived verbatim. Failed986 attempt1,985 hover and earlier984 retries remain accounted inside these starts, not erased or counted as extra iteration IDs.",
+  "failed_native_attempts": [
+    {
+      "iteration": 986,
+      "attempt": 1,
+      "status": "FAILED",
+      "failure": "Unexpected blank visual-gate response; early3AAD input_count0 and AWAITING_VISUAL_CONFIRMATION. No3AAD/3583/Journal input.",
+      "observation": {
+        "path": "runs/iteration986-kotar-journal-attempt1/item-observation.json",
+        "sha256": "99586e70fda0165ca857757c70b794a01c360bb212a2e3dc0c53d462fbef93d5"
+      },
+      "child_manifest": {
+        "path": "runs/20261017T081433.689465Z-input-ae61aea9/manifest.json",
+        "sha256": "4f26aa10c09cc48eef323d509fe799f9af97741f638e7a2929c14fd950a5fac4"
+      },
+      "cleanup": {
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "hkcu_restore_errors": [],
+        "cleanup_errors": []
+      },
+      "positive_observation": false
+    },
+    {
+      "iteration": 985,
+      "attempt": 1,
+      "status": "Journal click withheld; no Journal/date observed",
+      "source": "reviews/archive/RE-C021/iteration-reports.md:51-53",
+      "raw_run": "runs/iteration985-kotar-journal-attempt1/"
+    },
+    {
+      "iteration": 984,
+      "status": "Earlier unsuccessful native attempts remain in canonical report and referenced raw runs",
+      "source": "reviews/archive/RE-C021/iteration-reports.md:39-47"
+    }
+  ],
+  "successful_native_attempt": {
+    "iteration": 986,
+    "attempt": 2,
+    "observation": {
+      "path": "runs/iteration986-kotar-journal-attempt2/item-observation.json",
+      "sha256": "9c8941fee0d387bdea169f57a7b4851bc8dbadf3c227723951892a4a0e34934b"
+    },
+    "child_manifest": {
+      "path": "runs/20261017T082003.732496Z-input-6ee25227/manifest.json",
+      "sha256": "ef0ef587f899a3993ee9b9e7aaa7280dd46004e1ddc72532ab964143969ea50e"
+    },
+    "cleanup": {
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "hkcu_restore_errors": [],
+      "cleanup_errors": []
+    },
+    "steps": 15
+  },
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C021/task-plan-r1.md",
+    "sha256": "e403890ed6a3960f784af729f3165a14351e8833d8b65ad954c40646f0d252de"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C021/iteration-reports.md",
+    "sha256": "03a9d39aee71e4e02a13f4321ac2ca34f724f14702b355c119473dfced39ad8d"
+  },
+  "final_global_plan": {
+    "path": "reviews/archive/RE-C021/global-plan-final-r1.md",
+    "sha256": "7364a966e268790913a813de43b30c4778c57c72e503920f1be8f1f87d0bafab"
+  },
+  "canonical_iteration_body_sha256": {
+    "984": "04960bba4601566ce51d56189bebc50e0a544e8ee93499b19d2bb9e386453b70",
+    "985": "c8364ecb7c44071fd0f64258e68bfdc07dea409e241256a1d38b5491ee6957ac",
+    "986": "a6ecb4c207966eb7462f2b26d54b5159cc207aaab2b1d1fbc5ad2a7d4c54c5da"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical": true,
+    "reports_byte_identical_before_reset": true,
+    "global_plan_byte_identical": true,
+    "all_start_and_report_ids_verified": true,
+    "canonical_body_sha256_matches": true,
+    "body_normalization": "UTF-8; CRLF normalized to LF; strip(), matching workflow finish"
+  },
+  "review_path": "reviews/review-RE-C021.md",
+  "review_sha256": "f504d41b177799488df03b6529c6cc6b57bd01d8e8833b2c5ab370b9cf3dbada",
+  "next_cycle": "RE-C022",
+  "next_cycle_type": "native-backed inventory interaction integration",
+  "next_cycle_N": 4,
+  "next_baseline_iteration": 986,
+  "next_review_baseline": 986,
+  "next_global_milestone": "G3",
+  "next_outcome_boundary": "Read-only selection/inspection of earned current-owner1019 in the actual existing L1_3 inventory,812 initial control, independently associated native inspection output and supported packaged detail producer, real viewer continuity/negative/ablation checks. PORT_ONLY selection layout allowed; native slots/all callbacks/equipment not prerequisites. Another row-label/fixture result is not acceptance.",
+  "evidence_paths": [
+    "evidence/product-iteration-986.json",
+    "evidence/product-iteration-974.json",
+    "evidence/product-iteration-931.json",
+    "evidence/product-iteration-975.json",
+    "runs/iteration974-kotar-early-farewell-ui/smoke-result.json",
+    "runs/iteration986-kotar-journal-attempt1/item-observation.json",
+    "runs/20261017T081433.689465Z-input-ae61aea9/manifest.json",
+    "runs/iteration986-kotar-journal-attempt2/item-observation.json",
+    "runs/20261017T082003.732496Z-input-6ee25227/manifest.json",
+    "runs/iteration986-kotar-journal-attempt2/iter986-early_reply_0x3AAD-no-input.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-terminal_reply_0x3583-no-input.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-journal-after-open.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-journal-after-settle.png",
+    "runs/iteration931-close-delivery/gui/journal-after-close.png"
+  ],
+  "reviewed_artifact_sha256": [
+    {
+      "path": "runs/iteration986-kotar-journal-attempt1/item-observation.json",
+      "sha256": "99586e70fda0165ca857757c70b794a01c360bb212a2e3dc0c53d462fbef93d5"
+    },
+    {
+      "path": "runs/20261017T081433.689465Z-input-ae61aea9/manifest.json",
+      "sha256": "4f26aa10c09cc48eef323d509fe799f9af97741f638e7a2929c14fd950a5fac4"
+    },
+    {
+      "path": "runs/iteration986-kotar-journal-attempt2/item-observation.json",
+      "sha256": "9c8941fee0d387bdea169f57a7b4851bc8dbadf3c227723951892a4a0e34934b"
+    },
+    {
+      "path": "runs/20261017T082003.732496Z-input-6ee25227/manifest.json",
+      "sha256": "ef0ef587f899a3993ee9b9e7aaa7280dd46004e1ddc72532ab964143969ea50e"
+    },
+    {
+      "path": "runs/iteration986-kotar-journal-attempt2/iter986-early_reply_0x3AAD-no-input.png",
+      "sha256": "6dd467b08324253523cffa4db238584aa10af5a74536e4858510b29cf014dd7b"
+    },
+    {
+      "path": "runs/iteration986-kotar-journal-attempt2/iter986-terminal_reply_0x3583-no-input.png",
+      "sha256": "ff3687661b1b37c2a2db38a387598f2b9f8a071aff6f6b88ed5cf0f2da8c08f1"
+    },
+    {
+      "path": "runs/iteration986-kotar-journal-attempt2/iter986-journal-after-open.png",
+      "sha256": "e72ead6300cc5ea591ecc7514a85df7d53d0ad65fb80ceb149d73f6423d53279"
+    },
+    {
+      "path": "runs/iteration986-kotar-journal-attempt2/iter986-journal-after-settle.png",
+      "sha256": "e72ead6300cc5ea591ecc7514a85df7d53d0ad65fb80ceb149d73f6423d53279"
+    },
+    {
+      "path": "runs/iteration931-close-delivery/gui/journal-after-close.png",
+      "sha256": "4095955a2c55e172146ec33da2dddde71a46083819832908cfad2bddb189eb4a"
+    }
+  ],
+  "user_actions_review": "Exact Russian no-help statement reassessed and retained; no useful unresolved IDs or prerequisite.",
+  "verification_limits": "Read-only retained-evidence/image review, normal workflow status, exact archive/accounting/artifact hashes and successor metadata only. No game/debugger/research/test/build/formatter/other agent, staging or commit. STATE/RESULTS_RU/LOOP/evidence/code/model mappings unchanged. Pending review agent_id set only at explicit default request; no activation performed. Optimization unmeasured.",
+  "results_reporting": "After successful successor verification/activation default dispatches one fresh closed-C021 reporter from immutable final plan/reports/closure, review and selected evidence. Successor plan is direction only."
+}

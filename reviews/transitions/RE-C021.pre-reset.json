@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "archives-verified-before-report-reset",
+  "transition_id": "RE-C021-to-RE-C022",
+  "closed_cycle": "RE-C021",
+  "next_cycle": "RE-C022",
+  "source_report_sha256": "03a9d39aee71e4e02a13f4321ac2ca34f724f14702b355c119473dfced39ad8d",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C021/task-plan-r1.md",
+      "sha256": "e403890ed6a3960f784af729f3165a14351e8833d8b65ad954c40646f0d252de"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C021/iteration-reports.md",
+      "sha256": "03a9d39aee71e4e02a13f4321ac2ca34f724f14702b355c119473dfced39ad8d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C021/closure.json",
+      "sha256": "61d46694de14c97b212d499d70cc7b71dbca9894dea512719d48b2140c30d9c7"
+    }
+  ],
+  "supplemental_global_archive": {
+    "path": "reviews/archive/RE-C021/global-plan-final-r1.md",
+    "sha256": "7364a966e268790913a813de43b30c4778c57c72e503920f1be8f1f87d0bafab"
+  },
+  "unique_started_iterations": [
+    984,
+    985,
+    986
+  ],
+  "final_outcomes": {
+    "984": "research-only",
+    "985": "research-only",
+    "986": "research-only"
+  },
+  "old_budget_N": 4,
+  "counted_starts": 3,
+  "closed_status": "completed",
+  "review_path": "reviews/review-RE-C021.md",
+  "review_sha256": "f504d41b177799488df03b6529c6cc6b57bd01d8e8833b2c5ab370b9cf3dbada",
+  "next_plan_sha256": "7608c412212ec8d1de3fa4ecaaf7362bd349516e6e658c58b161a59b7227b47c",
+  "global_plan_sha256": "b708d32c3c73d6f49a6f63d73f1c543ca5872a62148b29d0b66d307f26e7a4bb",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "user_actions_review": "Reassessed; exact Russian no-help statement retained; no useful unresolved IDs or prerequisite.",
+  "verified_before_reset": {
+    "all_archives_byte_identical": true,
+    "canonical_start_report_and_body_hashes": true,
+    "completed_closure_review_hash": true,
+    "failed_attempt1_and_cleanup_preserved": true,
+    "successor_plan_metadata": true,
+    "factual_highwater986_retained": true
+  },
+  "recovery_instruction": "Keep C021 review pending until default verifies and activates the ready genuine-close receipt. Complete this same transition using immutable archives; no new RE or duplicate review. One closed-C021 reporter follows successful successor activation. Source reports preserve all984–986 starts/reports and failed native attempts."
+}

@@ -1,15 +1,10 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C021",
+  "active_cycle": "RE-C022",
   "last_transition": {
-    "id": "RE-C020-to-RE-C021",
-    "receipt": "reviews/transitions/RE-C020.json"
+    "id": "RE-C021-to-RE-C022",
+    "receipt": "reviews/transitions/RE-C021.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C021",
-    "reason": "Iteration986 met C021 native-route and actual-consumer conformance acceptance; independently assess exact observations, close cycle with archives if supported, and choose the next coherent outcome without claiming unresolved item intent or journal-row causality.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null
 }
