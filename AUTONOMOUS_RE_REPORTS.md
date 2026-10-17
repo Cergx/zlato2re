@@ -58,3 +58,9 @@ Iteration989 (C023). Intended outcome: identify native L1_3 T11 cursor hit geome
 
 **Next:** Resolve the real type-0x20 registry receiver/accessor before another live T11 sample. Usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 991, "iteration_id": "Iteration991", "cycle_id": "RE-C023", "started_utc": "2026-10-17T13:17:38.217911+00:00"} -->
+
+<!-- re-report {"iteration": 991, "iteration_id": "Iteration991", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "3d4d446232b0b53c968b050986e88c453317e158014f7fcdffce1853c3eb5a1a"} -->
+Iteration991, RE-C023 r1. Research-only: resolved the native Client type-0x20 registry receiver statically. `FUN_120caac0` constructs the 0x718-byte manager, publishes `DAT_12110f28`, and `GetClientAPI` returns it in output slot6; constructor vptr/base and receiver-relative table/bitmap/count are documented in `runs/iteration991-t11-registration-owner/static-trace.md` and `evidence/product-iteration-991.json`. No gameplay behavior or port code added; no runtime or input was used. Live pointer, T11 registry identity/descriptor/mask and destination effects remain open. Next: use the proven manager accessor in a fresh gated L1_3 sample and scan occupied keys by authored tuple, not assumed index21. Verification was targeted Client.dll decompilation and xrefs. Time/usage unavailable.
+<!-- /re-report -->

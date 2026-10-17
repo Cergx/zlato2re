@@ -1,0 +1,47 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 991,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 1,
+  "global_milestone": "G4",
+  "title": "Resolve Client type-0x20 registration receiver and published accessor",
+  "status": "RESEARCH_ONLY_STATIC_RECEIVER_ACCESSOR_ESTABLISHED_NO_LIVE_T11_CAPTURE",
+  "intended_outcome": "Identify the real receiver/accessor for FUN_120c6130's receiver-relative type-0x20 object table before a fresh screenshot/state-gated T11 sample.",
+  "actual_result": "Targeted Client.dll Ghidra decompilation identifies FUN_120caac0 as allocating a 0x718-byte manager, constructing it with FUN_120c6870, and publishing it to DAT_12110f28. GetClientAPI calls that initializer and returns the manager in output slot param_2[6]. FUN_120c6870 installs vtable base 0x121332a0 and initializes the table/bitmap/count fields at +0x3d8/+0x3dc/+0x3e0. FUN_120c6130 is at 0x121332f0, a method slot at +0x50 from that base. This replaces the failed DAT_12111360 receiver assumption and static pointer-search route. No runtime was launched; live T11 identity/mask and scene continuity remain open.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "input_steps": [],
+    "screenshots": [],
+    "state_or_owner_changes": [],
+    "cleanup": "No owned runtime, debugger or instrumentation was started in Iteration991."
+  },
+  "static_analysis": {
+    "program": "Client.dll",
+    "image_base": "0x12000000",
+    "binary_identity_reference": "evidence/product-iteration-989.json",
+    "initializer": "FUN_120caac0 allocates the manager (size 0x718), calls FUN_120c6870 and writes DAT_12110f28.",
+    "constructor": "FUN_120c6870 sets object vptr to 0x121332a0; member +0x3d8 receives the table allocation, +0x3dc the presence structure, +0x3e0 the 0x100 index limit.",
+    "receiver_accessor": "GetClientAPI calls FUN_120caac0 and assigns DAT_12110f28 to param_2[6].",
+    "method_slot": "FUN_120c6130 is referenced at vtable address 0x121332f0, exactly +0x50 from the constructor-installed vtable base.",
+    "cross_reference_checks": "get_xrefs_to(0x120c6870) returned FUN_120caac0+0x2a2; get_xrefs_to(0x121332a0) returned FUN_120c6870+0x2a and FUN_120c6e08+0x53; get_xrefs_to(0x12110f28) showed the FUN_120caac0 write and GetClientAPI read, plus consumer reads."
+  },
+  "recovered_contracts": {
+    "static_receiver": "The registry receiver is the Client manager published as DAT_12110f28 and Client API output slot 6; DAT_12111360 is the distinct mouse-transform context.",
+    "table_shape": "Receiver-relative object table at +0x3d8, presence structure at +0x3dc and count bound +0x3e0; type-0x20 method FUN_120c6130 is a slot at vtable base+0x50.",
+    "runtime_limit": "The process-local manager pointer, live occupied registry index, authored T11 tuple, object vptr, descriptor/mask data, hit pointer and destination effects were not sampled."
+  },
+  "clarification": "The Iteration990 search treating 0x121332f0 as a candidate object vptr confused a virtual method slot with the vtable base. It does not imply that T11 is absent. The prior DAT_12111360+0x3d8 null-table read remains a failed-owner-assumption result.",
+  "verification": {
+    "ghidra": "Read-only decompilation of FUN_120c6870, FUN_120caac0 and GetClientAPI; targeted xrefs to the vtable base, constructor and manager global. Program explicitly Client.dll.",
+    "runtime": "Not run; no native interaction or state effect is claimed.",
+    "code_changed": false,
+    "detailed_trace": "runs/iteration991-t11-registration-owner/static-trace.md"
+  },
+  "next_action": "Use the established fresh screenshot/state/identity-gated L1_3 route. Read the live manager from ClientBase+0x110f28 or API output slot 6, validate manager vptr 0x121332a0 and bounds, then scan only occupied entries for the expected authored T11 tuple and type-0x20 object vptr. Do not assume registry index 21; require tuple, descriptor, mask and screenshot gates before any no-button hover.",
+  "state_integrity": {
+    "recorded_at_iteration": 991,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
