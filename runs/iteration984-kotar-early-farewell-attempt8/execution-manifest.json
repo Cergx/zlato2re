@@ -1,0 +1,170 @@
+{
+  "attempt": 1,
+  "method_change": "Use native FUN_1404cd28 dataflow: owner container +0x14 and manager +0x20 are direct bitmap byte-array pointers; occupied owner-container +0x0c values are numeric current-item indices, resolved through manager +0x18 pointer table bounded by +0x1c. Earlier reads erroneously treated either direct bitmap pointer as a pointer root, producing 0xffffffff.",
+  "iteration": 984,
+  "observer_script": "C:\\re\\zlato2re\\runs\\iteration984-kotar-early-farewell\\run_native_route8.py",
+  "observer_script_sha256": "b43c9d6f0bc94cc22129b0900cd58e40e2b731b64f0636248378e6f680b7fc07",
+  "native_contract_source": {
+    "path": "evidence/native-server-full-disassembly-20260916.txt",
+    "line_range": [
+      95392,
+      95484
+    ],
+    "function": "Server FUN_1404cd28 at 0x1404cd28; direct owner/registry bitmap access, numeric item index, item field reads"
+  },
+  "named_contract": "After native 31B4 selection, determine whether the visually mapped phrase52 reply3AAD leads to terminal3583 and measure named/current-owner effects; no item grant assumed.",
+  "purpose": "Native ordinary Kotar route: verify phrase52 reply3AAD from its actual reply-page screenshot/state, then observe terminal3583 only if its actual page is reached; passive named/context/current-owner samples around each gated input.",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration984-kotar-early-farewell\\run_native_route8.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 540,
+    "stdout": "C:\\re\\zlato2re\\runs\\iteration984-kotar-early-farewell-attempt8\\runner.stdout.log",
+    "stderr": "C:\\re\\zlato2re\\runs\\iteration984-kotar-early-farewell-attempt8\\runner.stderr.log"
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@255:695,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@330:660,DRAG@330:670,DRAG@330:650",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.8",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration984-kotar-early-farewell-attempt8",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "input_scope": {
+    "route": [
+      "DRAG@768:147",
+      "DRAG@847:724",
+      "DRAG@255:573",
+      "DRAG@255:695",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@330:660",
+      "DRAG@330:670",
+      "DRAG@330:650"
+    ],
+    "terminal_reply": "DRAG@300:553 exactly once, only after two screenshots confirm the farewell row; sample the same selected actor's live item owner before and after, with no other gameplay input"
+  },
+  "screenshot_gate": {
+    "farewell_open_region": [
+      230,
+      520,
+      700,
+      575
+    ],
+    "item_notification_region": [
+      200,
+      700,
+      500,
+      717
+    ],
+    "item_notification_positive_control": {
+      "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-reply.png",
+      "sha256": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a"
+    },
+    "item_notification_blank_control": {
+      "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-wait.png",
+      "sha256": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d"
+    },
+    "item_notification_gate": {
+      "positive_mean_abs_luma_lt": 2.0,
+      "blank_mean_abs_luma_gt_positive_plus": 5.0,
+      "positive_vs_blank_reference_mean_abs_luma": 14.8029
+    },
+    "reference_screenshots": {
+      "farewell_open": {
+        "path": "runs\\iteration874-journal-ui\\screenshots\\step-014-choice.png",
+        "sha256": "5893e9c1cdb8a88989d8e03a9bb9dc07133869aa338090297eb57d61603df7a9"
+      },
+      "farewell_closed": {
+        "path": "runs\\iteration874-journal-ui\\screenshots\\step-015-goodbye.png",
+        "sha256": "0bdf8f49673423a396bb1f14c9063341b24fd3036c29d4825da178074fa8ec4a"
+      },
+      "item_notification_positive": {
+        "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-reply.png",
+        "sha256": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a"
+      },
+      "item_notification_blank": {
+        "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-wait.png",
+        "sha256": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d"
+      }
+    },
+    "text_similarity_thresholds": {
+      "mean_abs_luma_lt": 2.0,
+      "changed_gt8_fraction_lt": 0.02
+    },
+    "calibration": {
+      "positive_same_route_farewell": {
+        "path": "runs/20261013T155251.860415Z-input-0b71e1d8/screenshots/step-014-DRAG.png",
+        "sha256": "7ec156306bd9871d683f7b8096eee1a6d11a256c011c4fbd6ffd6717de1f1986",
+        "mean_abs_luma": 0.0,
+        "changed_gt8_fraction": 0.0
+      },
+      "negative_different_dialogue": {
+        "path": "runs/iteration874-journal-ui/screenshots/step-013-scroll.png",
+        "sha256": "329ef677c95b568b5bffdea109d753aeb5477997e587e9aafa0ac4ff354d9610",
+        "mean_abs_luma": 15.8038,
+        "changed_gt8_fraction": 0.1188
+      },
+      "positive_same_route_closed": {
+        "path": "runs/20261013T155251.860415Z-input-0b71e1d8/screenshots/step-015-DRAG.png",
+        "sha256": "078de45a0fc81f6dfe006df7ffdb634079d68f9214070fe1fa600c6c8ea883cf",
+        "mean_abs_luma": 0.0032,
+        "changed_gt8_fraction": 0.0002
+      }
+    }
+  },
+  "focus_acquisition": "Iteration885 targets only the validated disposable GX-Class HWND: ShowWindow(SW_RESTORE), attach only to the target game input thread, BringWindowToTop, SetForegroundWindow, bounded retries; every input still requires GetForegroundWindow()==hwnd.",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "prelaunch_checks": {
+    "game_or_dxwnd_processes": [],
+    "runtime_work_sha256": {
+      "game_executable": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "dxwnd_executable": "dfd643c4c8983e6352a718905aa4b8cbe63a5fbf5021d31ebf57c6faffa06f61",
+      "client_module": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "server_module": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "disposable_baseline_metadata_exists": true,
+    "disposable_reset_preflight": {
+      "status": "RUNNER_WILL_RESET_BEFORE_LAUNCH",
+      "source": "tools/_native_menu_input.py:367"
+    },
+    "run_target_under_project_root": true,
+    "run_target_outside_protected_roots": true,
+    "run_target_path_characters": 62
+  },
+  "status": "PREPARED",
+  "cycle_id": "RE-C021",
+  "observer_revision": "iteration984-c021-observed-dialogue-state-gates",
+  "template_observer": "runs/iteration885-kotar-owner-bracket/observe.py",
+  "template_observer_sha256": "f1a22ecaf17e3b99b6d2dba1bb2bbae35f385d50266e3ff56ed7273fb8ac16e6",
+  "gate_contract": "Gate LastPhrase31A7/LastAnswer31AD before visible31B4; after selection gate LastPhrase31B3/LastAnswer31B4 and verify retained phrase52 row-map plus matching screenshot before selecting3AAD; terminal3583 only if LastPhrase3B2F/LastAnswer3AAD is observed. Same-context named/unique Kotar/Hero current-owner stable no-input brackets and exact manual screenshot confirmation before every target click."
+}

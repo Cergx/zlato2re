@@ -1,0 +1,50 @@
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{"index": 1, "monotonic_s": 37.141, "content_ratio": 0.999674, "distinct_colors": 2268, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{"index": 2, "monotonic_s": 43.585, "content_ratio": 0.765625, "distinct_colors": 1183, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{"index": 3, "monotonic_s": 50.072, "content_ratio": 0.76888, "distinct_colors": 1627, "delta_from_previous_step": {"changed_ratio": 0.631836}}
+{"index": 4, "monotonic_s": 56.525, "content_ratio": 0.76888, "distinct_colors": 1602, "delta_from_previous_step": {"changed_ratio": 0.143555}}
+{"index": 5, "monotonic_s": 62.991, "content_ratio": 0.76888, "distinct_colors": 1619, "delta_from_previous_step": {"changed_ratio": 0.155924}}
+{"index": 6, "monotonic_s": 69.459, "content_ratio": 0.76888, "distinct_colors": 1615, "delta_from_previous_step": {"changed_ratio": 0.138346}}
+{"index": 7, "monotonic_s": 75.923, "content_ratio": 0.76888, "distinct_colors": 1611, "delta_from_previous_step": {"changed_ratio": 0.141602}}
+{"index": 8, "monotonic_s": 82.39, "content_ratio": 0.76888, "distinct_colors": 1635, "delta_from_previous_step": {"changed_ratio": 0.148763}}
+{"index": 9, "monotonic_s": 88.863, "content_ratio": 0.76888, "distinct_colors": 1636, "delta_from_previous_step": {"changed_ratio": 0.151693}}
+{"index": 10, "monotonic_s": 95.358, "content_ratio": 0.76888, "distinct_colors": 1633, "delta_from_previous_step": {"changed_ratio": 0.025065}}
+{"index": 11, "monotonic_s": 101.872, "content_ratio": 0.76888, "distinct_colors": 1636, "delta_from_previous_step": {"changed_ratio": 0.024089}}
+{"index": 12, "monotonic_s": 136.671, "content_ratio": 0.76888, "distinct_colors": 1643, "delta_from_previous_step": {"changed_ratio": 0.154948}}
+{"index": 13, "monotonic_s": 169.508, "content_ratio": 0.76888, "distinct_colors": 1618, "delta_from_previous_step": {"changed_ratio": 0.128906}}
+{"index": 14, "monotonic_s": 209.28, "content_ratio": 0.760742, "distinct_colors": 1493, "delta_from_previous_step": {"changed_ratio": 0.238932}}
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{
+  "run": "C:\\re\\zlato2re\\runs\\20261017T073240.969223Z-input-57efd007",
+  "status": "COMPLETED",
+  "result": {
+    "steps": 14,
+    "changed_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "error": null
+}

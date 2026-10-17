@@ -1,0 +1,83 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 984,
+  "cycle_id": "RE-C021",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Native Kotar phrase52/3AAD route observed through ordinary farewell and owner grant",
+  "status": "NATIVE_RUNTIME_OBSERVED; CALCULATED_PORT_CONFORMANCE_AT_CHECKPOINTS; JOURNAL_UNOBSERVED",
+  "intended_outcome": "Observe the native phrase52/3AAD early-farewell route with before/after named-state, same-session Hero-owner items, dialogue response and terminal close; integrate only a supported behavior difference.",
+  "actual_result": "After ordinary 31B4 selection the native screen/state progressed to LastPhrase31B3/LastAnswer31B4 with MainQuest0/GetWeapon0/Kotar_povtor1 and current owner39 unchanged (only kind18 reference812 amount1000 sampled). Selecting visible phrase52 reply3AAD then produced a native text response telling Vertas to find the Marvia passage and saying the Aldan bracelet is given; state became LastPhrase52/LastAnswer3AAD, but those named fields and both sampled Hero owner containers were unchanged. A single visible farewell reply was selected after a state-gated run showed that the first coordinate hit blank UI; the corrected row coordinate produced LastPhrase3B2F/LastAnswer3583, MainQuest1, GetWeapon0, Kotar_povtor1. The same current owner39 retained kind18/reference812/amount1000 and gained kind25/reference1019/amount1; equipment owner37 remained empty. Dialogue closed in the settled screenshot. No bow/arrows, full equipment-route or journal/date claim is made. The observed native terminal effects agree with the existing calculated route; no port code change was needed.",
+  "observation_class": {
+    "native_runtime": "PROVEN_RUNTIME_SAME_SESSION_ORDINARY_INPUT",
+    "phrase52_reply_mapping": "PROVEN_STATIC_RESOURCE_MAPPING; live visible text and LastPhrase/LastAnswer were independently sampled",
+    "terminal_reply_identity": "Verified after input by native LastAnswer=0x3583",
+    "port_behavior": "Previously calculated PORT_ONLY behavior and actual Tk consumer, cross-referenced to product974"
+  },
+  "native_transitions": [
+    {
+      "selected_reply": "0x31B4",
+      "before": {"LastPhrase": "0x31A7", "LastAnswer": "0x31AD"},
+      "after": {"LastPhrase": "0x31B3", "LastAnswer": "0x31B4", "MainQuest": 0, "GetWeapon": 0, "Kotar_povtor": 1, "current_owner": 39, "current_owner_items": [[18, 812, 1000]]},
+      "evidence": "runs/iteration984-kotar-early-farewell-attempt8/item-observation.json:C021_route.stage2_reply_0x31B4"
+    },
+    {
+      "selected_reply": "0x3AAD",
+      "visible_offer_mapping": "Static phrase0x52 reply record has row1 0x31B7 and row2 0x3AAD; native screenshot visibly shows row2 and a manually verified ordinary click selected it.",
+      "after": {"LastPhrase": "0x52", "LastAnswer": "0x3AAD", "MainQuest": 0, "GetWeapon": 0, "Kotar_povtor": 1, "current_owner": 39, "current_owner_items": [[18, 812, 1000]]},
+      "resulting_dialogue": "Kotar says to find a passage to Marvia and the sorcerer Shurba-Khala, states that he is to give Vertas the Aldan bracelet, and mentions Siger, Gertrang and Molchun; visible next row is Прощайте.",
+      "evidence": "runs/iteration984-kotar-early-farewell-attempt8/item-observation.json:C021_route.early_reply_0x3AAD"
+    },
+    {
+      "selected_visible_row": "Прощайте",
+      "numeric_result": "LastAnswer=0x3583 (confirmed post-input, not inferred from screenshot)",
+      "before": {"LastPhrase": "0x52", "LastAnswer": "0x3AAD", "MainQuest": 0, "GetWeapon": 0, "Kotar_povtor": 1, "current_owner": 39, "current_owner_items": [[18, 812, 1000]]},
+      "after_settle": {"LastPhrase": "0x3B2F", "LastAnswer": "0x3583", "MainQuest": 1, "GetWeapon": 0, "Kotar_povtor": 1, "current_owner": 39, "current_owner_items": [[18, 812, 1000], [25, 1019, 1]], "equipment_owner": 37, "equipment_owner_items": []},
+      "dialogue_closed": true,
+      "evidence": "runs/iteration984-kotar-early-farewell-attempt8/item-observation.json:C021_route.terminal_reply_0x3583; runs/iteration984-kotar-early-farewell-attempt8/iter984-terminal_reply_0x3583-after-settle.png"
+    }
+  ],
+  "port_comparison": {
+    "result": "Observed native checkpoints agree with the existing resource-calculated phrase52 route and terminal contract: no branch-side MainQuest/GetWeapon/item change on 3AAD; terminal reply changes MainQuest to1, leaves GetWeapon0, and adds reference1019 once to current owner while retaining reference812/amount1000.",
+    "no_code_changed": true,
+    "prior_calculated_consumer_evidence": "evidence/product-iteration-974.json:10-16,31-44; runs/iteration974-kotar-early-farewell-ui.py and its context-b artifacts",
+    "not_yet_observed_native": ["dated journal row/date and native journal presentation", "repeat eligibility/route", "any bow/arrows or other unrelated equipment route"]
+  },
+  "attempt_notes": {
+    "method_changes": ["attempt3 stopped before wrong MENU_ARGV input after wrapper schema failure", "attempt4 closed before target input on wrong expected page", "attempt5 corrected the 31B4 gate but still expected LastPhrase0x52 before 3AAD", "attempt6/7 corrected observed LastPhrase/LastAnswer prerequisites; attempt7's y700 farewell point was visually outside the row and caused no state change", "attempt8 changed only the farewell row point to y650 from the screenshot and observed the actual terminal result"],
+    "preserved_failures": ["runs/iteration984-kotar-early-farewell-attempt2", "runs/iteration984-kotar-early-farewell-attempt3", "runs/iteration984-kotar-early-farewell-attempt4", "runs/iteration984-kotar-early-farewell-attempt5", "runs/iteration984-kotar-early-farewell-attempt6", "runs/iteration984-kotar-early-farewell-attempt7"]
+  },
+  "verification": {
+    "attempt8_dry_run": "Passed: exact14 ordinary menu steps, pinned observer SHA, observed-state gates",
+    "disposable_reset": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "read_only_process_memory": true,
+    "screenshot_gate": "Manual visual confirmation before all three intended target clicks; stable no-input context/named/owner, unique Kotar/Hero identity and foreground gates passed",
+    "clicks": ["31B4 x330,y660", "3AAD x330,y670", "visible goodbye x330,y650"],
+    "terminal_reply_id_verified_after_click": true,
+    "post_run_game_or_dxwnd_processes": [],
+    "current_native_implementation_added": false,
+    "native_journal_acceptance_met": false,
+    "usage_time": "unavailable"
+  },
+  "evidence_paths": [
+    "runs/iteration984-kotar-early-farewell-attempt8/item-observation.json",
+    "runs/iteration984-kotar-early-farewell-attempt8/execution-manifest.json",
+    "runs/iteration984-kotar-early-farewell-attempt8/harness-stdout.log",
+    "runs/iteration984-kotar-early-farewell-attempt8/iter984-early_reply_0x3AAD-after-settle.png",
+    "runs/iteration984-kotar-early-farewell-attempt8/iter984-terminal_reply_0x3583-after-settle.png",
+    "runs/kotar-type12-phrase52-iter546-retry1/awaiting-stage3-selection.json",
+    "runs/iteration984-kotar-early-farewell/run_native_route8.py",
+    "evidence/product-iteration-974.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md"
+  ],
+  "artifact_hashes": {
+    "attempt8_item_observation_sha256": "f707d2a07e6b8fc0c59d1e6aadb2f4fe0c5647863db787ba8cf881370a3d77fb",
+    "attempt8_execution_manifest_sha256": "a4a632274a185be034552b7d8b3068235246d88070cc72e58cdd38b2f4547d45",
+    "attempt8_harness_stdout_sha256": "01a11072f747f79fde3ad9d2aed2690ca7e2347c46290646e1e931f25efd3808",
+    "after_settle_screenshot_sha256": "d3aeba0617f6e65b8ed855fb068c1986de2e24d9d9afbd045514c2c7bb565679",
+    "route8_adapter_sha256": "b43c9d6f0bc94cc22129b0900cd58e40e2b731b64f0636248378e6f680b7fc07"
+  },
+  "state_integrity": {"recorded_at_iteration": 984, "state_max_lesson": 133, "state_lesson_count": 132}
+}
