@@ -1,0 +1,17 @@
+# Iteration995 — Server registry root and initialized layout
+
+## Question and result
+
+Identify the real Server.dll root used by the class-code-4 registry scan, rather than treating the sampled Client type-0x20 manager as that registry. Static code identifies `DAT_14088dc4` as the Server manager pointer published by `GetServerAPI`; its constructor initializes a separate 256-entry table and occupancy bitmap used by `FUN_14033f84`.
+
+## Evidence-backed path
+
+- `runs/iteration995-server-registry-root/query-console.log` queries exact xrefs to `DAT_14088dc4` (`0x14088dc4`). It observed an assignment at `0x1405cd01` in `GetServerAPI`; this function allocates `0x6060` bytes through `FUN_140057cc`, invokes `FUN_1405cd78`, stores the returned pointer in `DAT_14088dc4`, and returns the same pointer in output slot `param_2[4]`. The global-reference query is capped at 256 and explicitly reports truncation; do not claim a complete writer census or sole writer.
+- `runs/iteration995-server-registry-owner/query-console.log` contains the targeted decompilation of `GetServerAPI` at `0x1405cbf0`.
+- `runs/iteration995-server-registry-init/query-console.log` contains the targeted decompilation of `FUN_1405cd78` at `0x1405cd78`. It stores the registry table pointer at dword index `0x959` (object offset `0x2564`), allocates that table as `0x400` bytes (256 dwords); stores an allocated 16-byte bitmap descriptor at dword index `0x95a` (offset `0x2568`); and sets dword index `0x95b` (offset `0x256c`) to `0x100`. The descriptor's first dword points to an explicitly zeroed `0x21`-byte allocation; its second and third dwords are initialized to `0x100` and `0x21` respectively. These are observed constructor values; only the occupancy/limit interpretation is grounded by the scan below.
+- `runs/iteration994-t11-server-trace/static-trace.md` and `runs/iteration994-t11-trigger-scan-consumer/query-console.log` establish that `FUN_14033f84` obtains registry iteration through manager vtable slots `+0xf8/+0xfc`, bounds the key walk by `param_1[0x95b]`, checks the occupancy structure at `param_1[0x95a]`, and retrieves the object from `param_1[0x959]`. It selects `(object+0x14)&0x3e == 4` and calls `FUN_14022de4`. The caller `FUN_14015eb0` uses this on a scheduled path. This does not establish mouse hit/hover eligibility or prove that T11 is present/eligible.
+- `evidence/pe-inventory.json` identifies the tested `Server.dll` as x86, SHA-256 `418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837`, preferred image base `0x14000000`; the global therefore has RVA `0x88dc4`. The same file hash is recorded in the prior Iter993 disposable-run prelaunch manifest.
+
+## Limits and next use
+
+This recovers a distinct static Server root and safe bounds for the intended read-only observer; it is not a runtime observation. No game process was sampled, no T11 entry/flags/record/descriptor was observed live, no Client target or projection join was established, and no input or gameplay behavior was added. Next C023 sample should verify the Server module hash/base, dereference `base+0x88dc4`, validate the published manager/table/bitmap bounds, then match exact authored T11 fields and capture only a directly supported Client hit-target join. No hover until its ordinary-input target is proven. All three Iter995 headless query manifests report passed, positive control found, read-only project hashes unchanged, cleanup verified, and no remaining copied-project processes.

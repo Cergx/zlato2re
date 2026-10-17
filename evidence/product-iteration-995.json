@@ -1,0 +1,79 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 995,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 2,
+  "global_milestone": "G4",
+  "title": "Server registry root and occupancy layout",
+  "status": "RESEARCH_ONLY_STATIC_SERVER_REGISTRY_ROOT_RECOVERED",
+  "intended_outcome": "Recover the actual Server.dll registry owner/root and bounded table layout needed by the C023 authored T11 observer, without conflating it with the sampled Client type-0x20 manager.",
+  "actual_result": "Targeted Server.dll analysis established that GetServerAPI allocates a 0x6060-byte manager, initializes it with FUN_1405cd78, stores its pointer in DAT_14088dc4, and returns it in output slot4. The constructor initializes a 0x400-byte 256-dword registry table at manager+0x2564, a 16-byte occupancy descriptor at manager+0x2568 whose first dword points to 0x21 explicitly zeroed bytes, and a 0x100 entry bound at manager+0x256c. Existing FUN_14033f84 scan evidence uses those fields and class code4 before calling FUN_14022de4 on a scheduled caller. The root global is Server RVA 0x88dc4 for the hash-pinned x86 Server.dll. GlobalDataRefs returned 256 references and explicitly truncated; only the observed GetServerAPI assignment is claimed, not a complete or unique-writer census. No live T11 entry, eligibility outcome, Client target join, native handoff, or port gameplay behavior was observed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "reason": "This bounded iteration resolved the static registry-root dependency only; no T11 target or hit geometry was directly supported, so no native input or scene transition was attempted."
+  },
+  "recovered_contracts": {
+    "server_global": {
+      "global_va": "0x14088dc4",
+      "preferred_image_base": "0x14000000",
+      "rva": "0x88dc4",
+      "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "publication": "GetServerAPI at 0x1405cbf0 calls FUN_1405cd78 and assigns the returned manager to DAT_14088dc4; it also returns that pointer in param_2[4]. Other global references were truncated by the 256-reference query limit."
+    },
+    "registry_owner_layout": {
+      "manager_allocation_bytes": "0x6060",
+      "constructor": "FUN_1405cd78 at 0x1405cd78",
+      "table_pointer_object_offset": "0x2564",
+      "table_allocation_bytes": "0x400",
+      "occupancy_descriptor_object_offset": "0x2568",
+      "occupancy_descriptor_allocation_bytes": "0x10",
+      "occupancy_storage_bytes_initialized": "0x21",
+      "bound_object_offset": "0x256c",
+      "bound_entries": "0x100",
+      "observed_zeroing": "FUN_1405cd78 explicitly zeroes the 0x21-byte occupancy allocation; the 256-reference table allocation's initial content is not asserted here."
+    },
+    "scan_contract": {
+      "function": "FUN_14033f84",
+      "enumeration_vtable_slots": ["+0xf8", "+0xfc"],
+      "class_filter": "(object+0x14)&0x3e == 4",
+      "followup": "calls FUN_14022de4",
+      "caller_limit": "FUN_14015eb0 uses this for scheduled-path gating; it is not proof of cursor hit/hover delivery or that T11 passes."
+    },
+    "reference_query_limit": "GlobalDataRefs stopped at 256 references and reports TRUNCATED; no sole-writer claim.",
+    "native_t11": "not sampled"
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The static root/layout permits a distinct Server observer but supplies no live T11 state, actual Client target/hit projection, ordinary hover result, or same-session destination consumer evidence."
+  },
+  "verification": {
+    "query_runs": [
+      "runs/iteration995-server-registry-root/run-manifest.json",
+      "runs/iteration995-server-registry-owner/run-manifest.json",
+      "runs/iteration995-server-registry-init/run-manifest.json"
+    ],
+    "query_results": [
+      "runs/iteration995-server-registry-root/query-console.log",
+      "runs/iteration995-server-registry-owner/query-console.log",
+      "runs/iteration995-server-registry-init/query-console.log"
+    ],
+    "server_static_trace": "runs/iteration995-server-registry-owner/static-trace.md",
+    "prior_scheduled_scan_trace": "runs/iteration994-t11-server-trace/static-trace.md",
+    "read_only_runner_guards": "All three manifests report query success, positive control, unchanged disposable project content, verified cleanup, and no remaining processes for the copied project. Server hash/base are from evidence/pe-inventory.json."
+  },
+  "remaining_limits": [
+    "No live Server manager or T11 entry, exact runtime flags, record/descriptor, or eligibility result was sampled.",
+    "Server registry membership is not joined to an actual Client hit target, projected rectangle or mask.",
+    "No native T11 hover, WD_LoadArea handoff, destination identity, current-owner continuity, named-state continuity, inventory/Journal consumer, or implementation was established."
+  ],
+  "next_action": "Iteration996 (the eighth and final allowed C023 start before mandatory review): extend the existing screenshot/state-gated C023 runner with a distinct read-only Server.dll observer using the verified hash and RVA 0x88dc4 plus constructor-validated bounds; do not repeat the UI/camera route setup. Join the exact authored T11 Server tuple to a Client hit target only where static/runtime fields support it; require ordinary screenshot/source and identity gates before any hover. If the live object or direct target join is not present, pivot within C023 to the actual registration/source producer; request strategic review before Iteration997.",
+  "state_integrity": {
+    "recorded_at_iteration": 995,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
