@@ -41,6 +41,16 @@ class ItemDisplayName:
     text: str
     evidence_level: str
 
+@dataclass(frozen=True)
+class ItemInspectionDetail:
+    template_id: int
+    name: ItemDisplayName
+    source_record: str
+    record_key: int
+    raw_cp1251: bytes
+    description: str
+    evidence_level: str
+
 
 def parse_tag4_item_record(data):
     """Parse the recovered tag-4 prefix and both length-prefixed CP1251 paths.
@@ -186,6 +196,73 @@ def resolve_item_display_name(sdb_pak, item_kind, item_reference):
         raw_cp1251=raw_cp1251,
         text=text,
         evidence_level='STRONG_INFERENCE; native lookup unproven',
+    )
+
+
+_SUPPORTED_INSPECTION_DESCRIPTION_SHA256 = {
+    (0x19, 1019): (
+        '391d1b900c9b2d9997c934851cb37626'
+        'dff448a1fbeff1669c32723c605ed94a'),
+}
+
+
+def resolve_item_inspection_detail(sdb_pak, item_kind, item_reference):
+    """Resolve the one native-observed current-owner detail record.
+
+    This bounded PORT_ONLY join admits only owner tuple (0x19, 1019), requires
+    the unique exact integer key in descriptions.sdb and pins its raw CP1251
+    bytes. The decoded text matched one native hover screenshot; the native
+    selector/caller and any general item-detail contract remain unknown.
+    """
+    if (not isinstance(item_kind, int) or isinstance(item_kind, bool)
+            or not isinstance(item_reference, int)
+            or isinstance(item_reference, bool)
+            or not 0 <= item_kind <= 0xff
+            or not 0 <= item_reference <= 0xffffffff):
+        raise ItemTemplateError(
+            'inspection description requires integer owner kind/reference')
+    expected_sha256 = _SUPPORTED_INSPECTION_DESCRIPTION_SHA256.get(
+        (item_kind, item_reference))
+    if expected_sha256 is None:
+        raise ItemTemplateError(
+            'inspection description is unsupported for owner kind/reference')
+    name = resolve_item_display_name(sdb_pak, item_kind, item_reference)
+
+    from sdb_text import walk_sdb
+
+    member = r'sdb\items\descriptions.sdb'
+    entries = walk_sdb(sdb_pak.read(member))
+    matches = [text for key, text in entries if key == item_reference]
+    if len(matches) != 1:
+        raise ItemTemplateError(
+            '%s has %d records for key %d'
+            % (member, len(matches), item_reference))
+    try:
+        raw_cp1251 = matches[0].encode('cp1251')
+        description = bytes(value ^ 0xaa for value in raw_cp1251).decode(
+            'cp1251').rstrip('\r\n')
+    except UnicodeError as exc:
+        raise ItemTemplateError(
+            '%s record for key %d is not supported CP1251'
+            % (member, item_reference)) from exc
+    if hashlib.sha256(raw_cp1251).hexdigest() != expected_sha256:
+        raise ItemTemplateError(
+            '%s raw record for key %d differs from the observed item'
+            % (member, item_reference))
+    if not description or '\x00' in description:
+        raise ItemTemplateError(
+            '%s record for key %d has no usable detail text'
+            % (member, item_reference))
+    return ItemInspectionDetail(
+        template_id=item_reference,
+        name=name,
+        source_record=member,
+        record_key=item_reference,
+        raw_cp1251=raw_cp1251,
+        description=description,
+        evidence_level=(
+            'PROVEN_STATIC exact-key resource decode; text matches one '
+            'PROVEN_RUNTIME native hover; native selector remains unknown'),
     )
 
 

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C022",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "iteration_range": [
+    987,
+    988
+  ],
+  "started_iterations": [
+    987,
+    988
+  ],
+  "iteration_outcomes": {
+    "987": "research-only",
+    "988": "completed"
+  },
+  "research_only_iterations": [
+    987
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "budget_N": 4,
+  "counted_iterations": 2,
+  "status": "completed",
+  "acceptance_met": true,
+  "outcome": "Earned live-owner1019 read-only selection/detail is integrated into the actual calculated L1_3 inventory. Unique exact-key packaged description agrees with independently viewed native one-session hover content. Actual Tk selection,812 unsupported control,reopen,stale-owner,scene-invalidation and ablation/restore controls support the consumer. PORT_ONLY UI/join; native selector,rarity/weight,equipment/actions and general inventory parity remain unknown.",
+  "acceptance_assessment": {
+    "native_association": "987 same-session owner39 kind25/ref1019/1 beside812/1000; screenshot/native named/current-owner/context brackets; no-button hover",
+    "required_producer": "unique exact descriptions.sdb key1019; CP1251/XOR-AA; pinned raw hash; production resolver calculated from resources",
+    "actual_consumer": "988 retained actual Tk five-checkpoint route and rendered selected1019 screenshot; owner and immutable row bound",
+    "controls": "812 unsupported detail; stale-owner rejection; same-record hide/reopen; gameplay-signature invariants; resolver ablation/restore; existing destination invalidation; focused mismatched/corrupt resource rejection",
+    "independent_review": "selective production/test/smoke source reading, native and actual Tk screenshot viewing; no runtime/build/tests rerun"
+  },
+  "remaining_limits": [
+    "Single native row/session content association, not generic selector or native SDB-call proof",
+    "Native rarity/weight observed but producers unsupported; no equipment/use/drop/transfer semantics",
+    "Admission,UI layout/manual scene control and seed/reset remain PORT_ONLY; captured limited dialogue bindings retained",
+    "No natural player/world admission,L1_3 mover,general travel,combat or native save upgrade"
+  ],
+  "accounting_note": "All2 unique starts987–988 have matching canonical final body hashes. Obsolete plan0/4 and report-header1/4 prose preserved verbatim. Attempts are not separate iteration IDs. No accounting reset occurred before verified immutable archives.",
+  "failed_attempts": [
+    {
+      "iteration": 987,
+      "attempts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": "evidence/product-iteration-987.json:attempt_notes",
+      "status": "No completed full observation; input/file confirmation gates withheld or stalled; method repaired; attempt6 completed"
+    },
+    {
+      "iteration": 988,
+      "attempts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": "evidence/product-iteration-988.json:verification.attempts",
+      "status": "No completed consumer result; widget/closure scope,visibility and lifecycle ordering repaired; attempt6 completed"
+    }
+  ],
+  "cleanup_correction": "987 canonical report/STATE independent process-filter no-match claim is not supported by product987: malformed PowerShell enumeration. Harness code0/reset/baseline evidence is cleanup proof. Preserve original report and correct factual STATE explicitly.",
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C022/task-plan-r1.md",
+    "sha256": "7608c412212ec8d1de3fa4ecaaf7362bd349516e6e658c58b161a59b7227b47c"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C022/iteration-reports.md",
+    "sha256": "af2b9fb2a63ede25bf891ef421b7faaeae6ece3eda8894a58d6d7c240ac096ec"
+  },
+  "final_global_plan": {
+    "path": "reviews/archive/RE-C022/global-plan-final-r1.md",
+    "sha256": "b708d32c3c73d6f49a6f63d73f1c543ca5872a62148b29d0b66d307f26e7a4bb"
+  },
+  "canonical_iteration_body_sha256": {
+    "987": "5b776cbcffc495c9c912213133c9431e81a06676dd19102290c567f72292cf38",
+    "988": "4a3c5facfca5090976c3cffacef36ab1deae44bac702d659fadd2dea219e6d8a"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical": true,
+    "reports_byte_identical_before_reset": true,
+    "global_plan_byte_identical": true,
+    "all_start_and_report_ids_verified": true,
+    "canonical_body_sha256_matches": true,
+    "body_normalization": "UTF-8; CRLF normalized to LF; strip(), matching workflow finish"
+  },
+  "review_path": "reviews/review-RE-C022.md",
+  "review_sha256": "b452ab597ebf29a63b1d39a8f54ad46cd333ec2acbbbf94c2da002e83f169012",
+  "next_cycle": "RE-C023",
+  "next_cycle_type": "native-backed cross-scene session integration",
+  "next_cycle_N": 5,
+  "next_baseline_iteration": 988,
+  "next_review_baseline": 988,
+  "next_global_milestone": "G4",
+  "next_outcome_boundary": "Native-backed logical Hero/current-owner and settled Journal continuity across exact L1_3→L1_2 production scene switch; destination actual inventory1019 detail and Journal consumers plus observing rejection/ablation. Explicit PORT_ONLY route/presentation allowed; full trigger geometry,actor landing,movement or general travel not prerequisites. Native same-session state/identity comparison is required input, not assumed.",
+  "reviewed_artifact_sha256": [
+    {
+      "path": "evidence/product-iteration-987.json",
+      "sha256": "ef79e170094a663ba641be7519bbfc9d3a4211da1fa36cfd7c37ff39504f30f2"
+    },
+    {
+      "path": "evidence/product-iteration-988.json",
+      "sha256": "5aee1a6b7414ebaaa84261c075041e30c2a2ef0bbc9fc64118e35d79601883ff"
+    },
+    {
+      "path": "runs/iteration988-item-detail/detail-observation.json",
+      "sha256": "f46cc402d7e328a4272b23234ccb1f413252ca582aba61d92ccae69d60583607"
+    },
+    {
+      "path": "runs/iteration988-item-detail-attempt6/ui/smoke-result.json",
+      "sha256": "79e76888cb1e96f6243e76072e39a907d4dacdc9764de3263dc2eb5ef99ffa5f"
+    },
+    {
+      "path": "runs/iteration988-item-detail-attempt6/ui/inventory-1019-selected.png",
+      "sha256": "a03b8fb5076aad35ccf9fdbbbcfac8ca2fbe0e430ae8c50f760afff58e8b6035"
+    },
+    {
+      "path": "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+      "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc"
+    },
+    {
+      "path": "replay/item_catalog.py",
+      "sha256": "81656a799556284b344c0d2a4c01fb600f876e05abc85efcb9845d0adca13b5a"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "95bbad072a665e9b6cc089724a9cac69b74da6a4082e0ed3f041dceef0292432"
+    },
+    {
+      "path": "tests/test_ui_panel.py",
+      "sha256": "61cbd54aeb8fca989f0bb21f2f3350291e9fdcac5a33febcb61ab12e99acc53f"
+    },
+    {
+      "path": "replay/README.md",
+      "sha256": "a9df648e835b93981fcd784b416a6a69eb1537a18632311ca783efa9e17e52a3"
+    },
+    {
+      "path": "runs/iteration988-item-detail/ui_smoke.py",
+      "sha256": "54a07d6c41b2ae289ee0366d1768f7f27631aa08f02ddb6f31029f75fb4d6f61"
+    }
+  ],
+  "optimization": "Unmeasured; observed setup/harness friction, no matched time/CPU baseline and no optimization cycle justified",
+  "user_actions_review": "No assistance required; exact Russian no-help statement retained; no unresolved useful IDs",
+  "reporter_inputs": [
+    "reviews/archive/RE-C022/task-plan-r1.md",
+    "reviews/archive/RE-C022/iteration-reports.md",
+    "reviews/archive/RE-C022/closure.json",
+    "reviews/review-RE-C022.md",
+    "evidence/product-iteration-987.json",
+    "evidence/product-iteration-988.json"
+  ],
+  "ownership_note": "No STATE,RESULTS_RU,implementation,evidence,LOOP,policy,role mappings or workflow-status edit; no commit/staging or child dispatch"
+}

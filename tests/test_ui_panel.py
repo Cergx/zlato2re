@@ -424,5 +424,58 @@ class TestUiPanel(unittest.TestCase):
             .getbbox())
 
 
+    def test_item1019_description_is_exact_packaged_detail_with_fail_closed_controls(self):
+        import hashlib
+        import struct
+
+        from item_catalog import (
+            ItemTemplateError, resolve_item_inspection_detail,
+        )
+
+        sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+        detail = resolve_item_inspection_detail(sdb, 0x19, 1019)
+        expected = (
+            'Когда-то в древности, златогорские торговцы использовали '
+            'специальные магические браслеты, позволяющие им '
+            'беспрепятственно проходить через ворота, ведущие в Марвию. '
+            'Этот браслет сначала принадлежал купцу по имени Алдан, а '
+            'потом достался Великим Героям.')
+        self.assertEqual(detail.name.text, 'Браслет Алдана')
+        self.assertEqual(detail.source_record, r'sdb\items\descriptions.sdb')
+        self.assertEqual(detail.record_key, 1019)
+        self.assertEqual(detail.description, expected)
+        self.assertEqual(
+            hashlib.sha256(detail.raw_cp1251).hexdigest(),
+            '391d1b900c9b2d9997c934851cb37626'
+            'dff448a1fbeff1669c32723c605ed94a')
+        self.assertIn('matches one PROVEN_RUNTIME native hover',
+                      detail.evidence_level)
+        self.assertFalse(hasattr(detail, 'weight'))
+        self.assertFalse(hasattr(detail, 'rarity'))
+
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_inspection_detail(sdb, 0x12, 812)
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_inspection_detail(sdb, 0x19, 812)
+
+        class MutatedDescriptionSdb:
+            def read(self, member):
+                payload = sdb.read(member)
+                if member != r'sdb\items\descriptions.sdb':
+                    return payload
+                changed = bytearray(payload)
+                offset = 4 if changed[:4] == b'SDB ' else 0
+                while offset < len(changed):
+                    key, size = struct.unpack_from('<II', changed, offset)
+                    start = offset + 8
+                    if key == 1019:
+                        changed[start + size - 1] ^= 1
+                        return bytes(changed)
+                    offset = start + size
+                raise AssertionError('description key 1019 is absent')
+
+        with self.assertRaisesRegex(ItemTemplateError, 'raw record'):
+            resolve_item_inspection_detail(MutatedDescriptionSdb(), 0x19, 1019)
+
 if __name__ == '__main__':
     unittest.main()

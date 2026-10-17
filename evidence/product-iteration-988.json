@@ -1,0 +1,76 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 988,
+  "cycle_id": "RE-C022",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "Calculated earned-item read-only detail integrated into live inventory consumer",
+  "status": "C022_OUTCOME_EVIDENCE_COMPLETE; NATIVE_ASSOCIATION_PROVEN_RUNTIME_SINGLE_SESSION; DESCRIPTION_PROVEN_STATIC; CONSUMER_PORT_ONLY; REVIEW_PENDING",
+  "intended_outcome": "Use the native-observed owner record1019 and exact packaged detail producer to integrate read-only current-owner selection/detail into the calculated L1_3 inventory UI, retaining812 as a control and verifying stale/unsupported, reopen, invalidation and ablation behavior in the actual consumer.",
+  "actual_result": "The packaged descriptions.sdb contains one exact integer key1019 among1848 records. Raw CP1251 bytes hash to 391d1b900c9b2d9997c934851cb37626dff448a1fbeff1669c32723c605ed94a; XOR-AA decoding yields the description text shown for the live owner1019 row in the independent Iteration987 native hover screenshot. This is a one-session runtime content association, not proof of the native source selector or a general native lookup. A fail-closed ItemInspectionDetail resolver now checks the exact supported kind/reference, unique key, encoding, decoded text and raw-byte hash. The actual Tk current-owner panel exposes read-only bound-row selection; the earned item renders the matched text and visible unknown-field boundaries, while812 remains a no-description control. Row-set changes rebuild buttons; stale owner selection clears, hide/reopen preserves selected record identity, unsupported/corrupt detail fails closed, scene invalidation clears the owner view, and resolver ablation removes then restores live detail without changing gameplay state. No native item-use/equip semantics or captured-state injection were added.",
+  "new_executable_behavior": [
+    "replay.item_catalog.resolve_item_inspection_detail supports only the exact pair (kind25, reference1019) from unique exact-key descriptions.sdb record1019 with CP1251/XOR-AA decode and pinned raw resource hash; unsupported/mismatched/corrupt records fail closed.",
+    "replay.input_play adds read-only selection/detail to the existing calculated current-owner UI, retaining owner and immutable row identity and rebuilding bound buttons when the owner binding or row set changes.",
+    "The real L1_3 Tk consumer exposes raw identity/amount, the bounded detail, and explicit unsupported rarity/weight/equipment/action semantics; stale selection is rejected, hide/reopen preserves the same selected row, scene invalidation clears it, and no gameplay signature changes on inspection."
+  ],
+  "recovered_contracts": {
+    "native_observation": "Iteration987 observed owner39 kind25/reference1019/amount1 after ordinary farewell, alongside kind18/reference812/amount1000; equipment owner37 remained empty. No-button hover on visually identified1019 showed the description and also Unique/0.1kg; hover left owner/named/context unchanged. Evidence is bounded to one runtime session.",
+    "description_resource": {
+      "archive": "sdb.pak",
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "member": "sdb\\items\\descriptions.sdb",
+      "member_sha256": "3fbd092cf5b313d08dfcb21a06dfbac870c4474db875111ec10e1bc0ce32d8fd",
+      "exact_record_count": 1848,
+      "key1019_match_count": 1,
+      "raw_cp1251_sha256": "391d1b900c9b2d9997c934851cb37626dff448a1fbeff1669c32723c605ed94a",
+      "decode": "CP1251 after XOR 0xAA",
+      "decoded_text": "Когда-то в древности, златогорские торговцы использовали специальные магические браслеты, позволяющие им беспрепятственно проходить через ворота, ведущие в Марвию. Этот браслет сначала принадлежал купцу по имени Алдан, а потом достался Великим Героям.",
+      "classification": "PROVEN_STATIC exact-key bytes/decode"
+    },
+    "native_comparison": {
+      "screenshot": "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+      "screenshot_sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc",
+      "detail_observation": "runs/iteration988-item-detail/detail-observation.json",
+      "classification": "PROVEN_RUNTIME one-session visual content match; not native source selector or generic lookup proof"
+    },
+    "control812": "Native hover label Деньги is independently recorded in product987. This cycle does not recover or invent a packaged description for812; production UI explicitly reports that no packaged inspection description is supported."
+  },
+  "verification": {
+    "actual_consumer": "python -X utf8 runs/iteration988-item-detail/run_ui_smoke.py; actual Tk window/ImageGrab; clean_exit=true, five calculated dialogue/inventory events, native_game_launched=false. Detail checks recorded in the output JSON.",
+    "actual_detail_screenshot": {
+      "path": "runs/iteration988-item-detail-attempt6/ui/inventory-1019-selected.png",
+      "visual": "Live owner row1019 selected; exact supported description and unknown-field boundaries visibly rendered."
+    },
+    "smoke_controls": [
+      "1019 selected through the live current-owner row and matched native-observed detail; owner binding/row identity retained; gameplay signature unchanged.",
+      "812 control selection reports unsupported detail without fabricated tooltip semantics.",
+      "Hide/reopen preserves the same selected record object and leaves gameplay state unchanged.",
+      "A stale owner-bound button is rejected and selection clears without gameplay mutation.",
+      "Resolver ablation removes the detail; restoring the resolver restores actual consumer output.",
+      "Existing PORT_ONLY scene destination invalidation clears owner state and disables inventory."
+    ],
+    "focused_tests": "python -m unittest tests.test_ui_panel —17 tests OK, including exact description and fail-closed controls.",
+    "syntax": "python -m py_compile replay/input_play.py replay/item_catalog.py tests/test_ui_panel.py runs/iteration988-item-detail/run_ui_smoke.py runs/iteration988-item-detail/ui_smoke.py passed.",
+    "attempts": "Attempts1–5 did not provide a completed consumer result: initial widget-scope and test-view-visibility/harness-order issues were repaired by using the existing smoke lifecycle, opening the inventory before detail clicks, and checking the nested consumer closure. Attempt6 passed the complete bounded consumer smoke.",
+    "native_safety": "No native game/DXWnd launch, input, debugger, memory write or instrumentation occurred in Iteration988. The sole runtime process was the bounded local Tk viewer smoke and exited cleanly."
+  },
+  "remaining_blocker": "The native inventory selector, package-table lookup implementation, full description/rarity/weight producers, equipment category and item actions remain unknown. PORT_ONLY describes this integrated consumer. The exact owner-to-description display agreement is established only for this observed record/session; 1019 is not inferred to be a bow or arrows.",
+  "artifacts": [
+    "replay/item_catalog.py",
+    "replay/input_play.py",
+    "tests/test_ui_panel.py",
+    "replay/README.md",
+    "runs/iteration988-item-detail/detail-observation.json",
+    "runs/iteration988-item-detail/run_ui_smoke.py",
+    "runs/iteration988-item-detail/ui_smoke.py",
+    "runs/iteration988-item-detail-attempt6/ui/smoke-result.json",
+    "runs/iteration988-item-detail-attempt6/ui/inventory-1019-selected.png",
+    "runs/iteration988-item-detail-attempt6/ui/inventory-after-farewell-reopen.png",
+    "runs/iteration988-item-detail-attempt6/ui/inventory-after-port-only-scene-owner-panel.png",
+    "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png"
+  ],
+  "next": "C022's planned consumer outcome is achieved at Iteration988 (2/4 starts). Invoke the mandatory early slow review before a new iteration; retain the unresolved native selector and unsupported item fields as explicit blockers. Do not expand into equipment, intelligence, XP, or broader world initialization.",
+  "state_integrity": {
+    "recorded_at_iteration": 988
+  }
+}

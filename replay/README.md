@@ -435,6 +435,22 @@ No native name lookup/use, native inventory parity, equipment category, slot,
 or item action is established. Product record and actual screenshots are under
 `evidence/product-iteration-975.json` and `runs/iteration975-item-name-ui/ui/`.
 
+Iteration 988 adds read-only selection/detail for exact records in that live
+current-owner panel. A unique key1019 in `sdb\\items\\descriptions.sdb`, decoded
+as CP1251/XOR-`0xAA` and checked against its raw-byte hash, produces the text
+whose content independently matches the Iteration987 native hover screenshot.
+The native selector/source remains unknown; this is a single observed content
+association, not generic native lookup. The actual Tk consumer shows the
+packaged detail only after selecting its bound current-owner 1019 row; 812
+remains a no-description control. Owner/row changes rebuild bound buttons,
+stale owner/scene invalidation clears selection, hide/reopen preserves the same
+record selection, and unsupported/corrupted inputs fail closed. These controls
+remain `PORT_ONLY`; rarity, weight, equipment category, modifiers and item
+actions are unsupported. The production consumer screenshot and control smoke
+are under `runs/iteration988-item-detail-attempt6/ui/`; exact resource and
+native comparison are in `runs/iteration988-item-detail/detail-observation.json`
+and `evidence/product-iteration-988.json`.
+
 
 Iteration 866 ties the installed currency technical-name table to the
 native provider: the 1,848 `sdb\\items\\tech_names.sdb` records use an

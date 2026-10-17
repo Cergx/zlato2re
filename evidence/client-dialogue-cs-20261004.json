@@ -20686,5 +20686,14 @@
       "Attempt6 completed all gates and observations. The first Windows file-gate adapter used a label containing colon, which is invalid in a Windows filename; the exact path was temporarily handled as a run-local NTFS alternate stream. The reusable adapter now sanitizes colon to hyphen; dry-run syntax/route checks pass."
     ],
     "next": "Iteration988 under the same active C022 plan: trace only the exact packaged detail/name producer needed to calculate the native-observed 1019 tooltip output in the existing live-owner inventory consumer, then implement and verify the actual viewer rather than adding a research fixture or another label-only row. Preserve PORT_ONLY UI admission and unresolved equipment/intent semantics."
+  },
+  "PRODUCT_ITERATION988_ITEM_DETAIL": {
+    "classification": "PROVEN_STATIC packaged exact-key decode; PROVEN_RUNTIME single-session content association; PORT_ONLY integrated consumer",
+    "product_record": "evidence/product-iteration-988.json",
+    "detail_observation": "runs/iteration988-item-detail/detail-observation.json",
+    "native_tooltip_screenshot": "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+    "actual_consumer_smoke": "runs/iteration988-item-detail-attempt6/ui/smoke-result.json",
+    "actual_selected_screenshot": "runs/iteration988-item-detail-attempt6/ui/inventory-1019-selected.png",
+    "remaining_unknown": "The native inventory selector, package-table lookup implementation, full description/rarity/weight producers, equipment category and item actions remain unknown. PORT_ONLY describes this integrated consumer. The exact owner-to-description display agreement is established only for this observed record/session; 1019 is not inferred to be a bow or arrows."
   }
 }

@@ -1,146 +1,148 @@
-<!-- re-plan {"cycle_id":"RE-C022","revision":1,"status":"active","activation_status":"pending-transition","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C021.json","type":"native-backed inventory interaction integration","global_milestone":"G3","baseline_iteration":986,"review_baseline":986,"N":4,"latest_review":"reviews/review-RE-C021.md"} -->
+<!-- re-plan {"cycle_id":"RE-C023","revision":1,"status":"active","activation_status":"pending-transition","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C022.json","type":"native-backed cross-scene session integration","global_milestone":"G4","baseline_iteration":988,"review_baseline":988,"N":5,"latest_review":"reviews/review-RE-C022.md"} -->
 
-# RE-C022 — Inspect the earned item through the live inventory
+# RE-C023 — Keep the earned Hero session usable across L1_3→L1_2
 
 ## Coherent outcome, baseline and budget
 
-Make the existing calculated L1_3 inventory support **read-only selection and
-inspection of the earned current-owner record1019**, with initial812 as the
-control. Resolve the selected live record into supported packaged item detail,
-and independently compare the supported output with actual native inventory
-inspection. The user must be able to inspect the reward in the running viewer,
-not merely read another added label or load a captured inventory fixture.
+Turn the existing exact L1_3→L1_2 resource scene switch into a **bounded
+logical-session handoff**: the earned current-owner1019 and settled dated Journal
+remain usable in the actual destination viewer, independently grounded in one
+ordinary native same-session transition. Today the switch discards the owner,
+disables the quest session and displays an actorless destination resource.
+Another resource preview, metadata label or unrelated saved snapshot is not this
+outcome.
 
-**Revision1; G3; baseline/review baseline986; N=4 maximum unique starts;0/4.**
-Count failed, research-only and interrupted starts. N is not a quota; normally
-3–5 dependent iterations span necessary inputs through actual consumer acceptance.
-Activation remains pending until default verifies/activates the C021 receipt.
-The first eligible new start is987 on a later permitted external invocation.
+**Revision1; G4; baseline/review baseline988; N=5 maximum unique starts;0/5.**
+Failed, research-only and interrupted starts count. N is not a quota; normally
+3–5 dependent iterations span required producers through actual consumer checks.
+Activation is pending until default aligns factual high-water988 and verifies/
+activates `reviews/transitions/RE-C022.json`. First eligible start is989 on a
+later permitted external invocation; this review starts no RE iteration.
 
-C021 genuinely closed **completed984–986,3/4, all research-only/no new gameplay**:
-independent ordinary native52/3AAD→3583 owner/close and dated Journal observations
-match bounded existing calculated consumers. Exact final plan/full reports,
-including failures, are archived at `reviews/archive/RE-C021/`; review:
-`reviews/review-RE-C021.md`; ready receipt: `reviews/transitions/RE-C021.json`.
-The Journal row's creation cause, native item-name use and equipment semantics
-are still unknown. Do not spend C022 repeating farewell conformance as its outcome.
+C022 genuinely closed completed987–988,2/4:987 supplied independent native
+owned1019 tooltip association;988 integrated supported resource-calculated
+selection/detail into the real live-owner panel. Exact r1 plan/full reports,
+including unsuccessful attempts and stale planning prose, are archived in
+`reviews/archive/RE-C022/`; review: `reviews/review-RE-C022.md`.
+UI/join remain PORT_ONLY; native selector, rarity/weight producers, equipment/
+actions and general inventory parity remain unknown. Do not spend C023 repeating
+the farewell/tooltip acceptance as another outcome.
 
-## Known support and actual required inputs
+## Known support and required new inputs
 
-- `evidence/product-iteration-986.json` and successful
-  `runs/iteration986-kotar-journal-attempt2/item-observation.json` supply a concrete
-  ordinary route to a Hero-named current owner with observed812/1000 and1019/1.
-  Their numeric owner keys/pointers are same-session facts, not port constants.
-  The resource-calculated route already supplies the same two records in the
-  actual viewer; never seed them from a native snapshot.
-- `evidence/product-iteration-975.json` supplies the guarded exact-kind/reference
-  catalog join, packaged names/art and current-owner UI. The names “Деньги” and
-  “Браслет Алдана” remain STRONG_INFERENCE until independently associated with
-  native output. Existing lists already display raw records, names and art:
-  relabeling or rearranging those rows alone is not this outcome.
-- `evidence/product-iteration-864.json` names an existing screenshot-gated native
-  inventory/money-tooltip observation and passive selected-player/owner identity
-  procedure. Reuse it as navigation/identity reference, not captured save state
-  for a fresh live owner. Check the current screen before ordinary input.
-- `evidence/product-iteration-778.json` and the inventory section of
-  `replay/README.md` delimit the native dynamic-row/collection frontier. Static
-  inv_gui rectangles and inferred55px cells do not establish native live slots,
-  hit-testing or item ownership. Follow its bounded row/detail caller only if
-  necessary; no new all-use census or complete inventory subsystem is required.
-- Required new input is a defensible association between the actual owned1019
-  record and native-visible inspection output, plus the packaged detail producer
-  needed to calculate that output. A name similarity or bracelet dialogue line
-  alone is not a selected-item/tooltip contract. Do not assume description keys,
-  quantity semantics for every kind, equipment category or hidden modifiers.
-- Reuse native observer/foreground/reset/HKCU/cleanup conventions. The successful
-  986 observer's actual gates/snapshots outrank its PREPARED execution-manifest's
-  inherited stale coordinates/state wording. Use one confirmation per actual
-  prompt; do not queue blank responses, repeat failed hover blindly or weaken
-  content/identity gates. Local harness repairs are default's in-plan work.
+- `replay/travel.py` resolves the exact parsed `tg_exit_L1_2.scr`
+  `WD_LoadArea("L1_2", "L1_2_e_L1_3")` edge, destination `.lvl` and named
+  `points_entrance` record. `replay/input_play.py:run_port_only_scene_switch`
+  is the actual destructive consumer to replace for this supported route.
+  Its current no-actor/no-continuity behavior and limits are documented in
+  `replay/README.md` under explicit resource-level scene switches.
+- Existing calculated Hero owner, script state, settled quest registry/Journal
+  and exact1019 detail are real production state. Reuse products958/974/975/
+  987/988 and the C021 dated Journal comparison; never seed a new destination
+  owner or grants from native captures. C022's actual smoke proves their
+  pre-transition consumers, not cross-scene continuity.
+- **Required native input still to establish:** actual L1_3→L1_2 transition
+  identity, the same logical selected Hero before/after despite possible
+  handle/owner-key recreation, and item/named-state/visible Journal continuity.
+  Observe exact812/1000 and1019/1, supported named state and dated road output.
+  A same-session bounded observation can support the logical subset without
+  recovering the full engine transfer implementation.
+- Reuse the successful987 screenshot/file-token/foreground/unique-Hero and
+  current-owner procedure. Follow only the exact source trigger/invocation and
+  necessary identity/state producer to make an ordinary native transition
+  defensible. Native activation is not established by the packaged edge alone.
+  Opening read-only inventory/Journal is allowed; native item use/equip/drop,
+  transfer UI, state injection or arbitrary actor teleport is not this route.
+- Prior914–917 L3_1→L3_2 attempts established resource/index joins but not a live
+  trigger or landing. A visible doorway, TDSC ordinal or raw cell coordinate is
+  not screen/hit-test identity. Do not repeat that blind-click/static-dump
+  sequence. The current successful L1_3 owner/navigation anchor is distinct;
+  the logical-session target does not require resolving L3_1 geometry.
+- Native world/actor landing, occupancy adjustment, cell-to-pixel mapping,
+  natural movement/admission and general travel remain unknown. **They are not
+  prerequisites for an explicitly PORT_ONLY route control and destination
+  presentation that preserve only independently supported logical state.**
+  No player sprite/position may be invented; actorless presentation must remain
+  explicit if the landing producer is not established.
 
-## Dependent work — one usable inventory interaction
+## Dependent work — one cross-scene session outcome
 
-1. Establish the actual native inspection boundary for the earned item. Use the
-   retained bounded route only as necessary to obtain the current owner, then open
-   native inventory via validated ordinary input. Bracket no-input and inspection
-   with same-session selected-player/current-owner/item membership and screenshot
-   gates. Identify the1019 candidate defensibly; observe supported hover/read-only
-   selection and its visible detail, with812 as a known initial control. Preserve
-   raw identity/state and actual screenshots. If a gesture can use/equip/move/drop
-   an item rather than inspect it, resolve that boundary before sending it.
-2. Follow only the required record→template→detail/text/art producer and its
-   actual caller. Reuse the existing PAK/catalog/SDB resolver; verify exact
-   resource identity and keyed joins. Native-visible content can ground a bounded
-   association without recovery of the entire callback/slot system. Retain unknown
-   fields and label resource-only inferences; do not invent a description when the
-   native inspection supplies none. Establish useful inspection output beyond
-   the already-rendered row label, or report the unavailable input honestly.
-3. Integrate selection/detail into the existing current-owner inventory surface
-   and caller. Selection must refer to the current bound item record, not an art
-   sample/template browser/global last selection. Calculate only supported detail
-   from real records/resources. Keep raw identity/amount and unsupported-field
-   limits visible. A PORT_ONLY list affordance/layout is allowed; native slot
-   geometry, drag/drop, equipment or general callback parity are not prerequisites.
-   Preserve record identity across redraw/reopen without fabricating items or
-   rerunning initialization/grant. Revalidate or clear selection when owner,
-   session or scene invalidates; stale selection must not expose another item.
-4. Drive the actual viewer controls from fresh812 inventory through the existing
-   calculated farewell grant to selection of earned1019, close/reopen inventory
-   and scene/session invalidation. Compare independently observed native-supported
-   detail with actual rendered output and live records; preserve money, RNG,
-   item counts, journal and dialogue continuity. Exercise unsupported/mismatched
-   item/resource and stale-owner rejection atomically. Ablate selected-record
-   binding or detail output and show the observing check fails, restore and show
-   the real consumer passes. Update affected callers/tests and launch/coverage
-   docs together; qualify stale native-unobserved wording for the exact C021
-   branch when touching those surfaces, without dropping PORT_ONLY admission.
+1. Establish the bounded native handoff contract. Identify the exact source
+   route/trigger before ordinary input, bracket no-input and actual transition
+   with selected-Hero/current-owner/named/scene evidence, then independently
+   inspect native destination inventory and dated Journal. Distinguish rekeyed
+   handles from logical identity and changed values from unknown fields.
+   Preserve failed attempts and cleanup. Default may repair local gates,
+   queries and follow required producers within this outcome without review.
+2. Recover only missing input producers needed by the logical handoff and
+   intended consumers. Reuse the exact route/resource/entry loader, fresh-owner
+   binding, script/quest registry and packaged item resolver. Establish which
+   supported state survives and what scene-local context must retire; do not
+   infer persistence for all actors, unknown fields or unrelated map routes.
+   If native continuity differs, implement the observed bounded contract,
+   not unconditional copy-by-convenience.
+3. Integrate the supported transition through production caller/session and
+   destination consumers. Prepare/validate required resources before committing
+   a handoff; unsupported/mismatched input must not partially mutate the source.
+   Carry only supported logical Hero/owner/script/settled Journal state without
+   rerunning fresh initialization or farewell/grant. Retire source dialogue,
+   pending callbacks and source-scene inventory selection; stale source controls
+   must not act on the destination. Reopen the destination's real inventory and
+   Journal from its actual controls. Keep the manual route/layout and any
+   actorless destination PORT_ONLY, not native travel/landing parity.
+4. Drive the actual viewer from fresh812 through calculated farewell1019 and
+   settled Journal, invoke the supported scene control and inspect1019 detail
+   plus the dated road row in L1_2. Compare with the independent native contract.
+   Preserve money/RNG/counts/quest dates and no duplicate grant/initialization.
+   Exercise missing/mismatched route/resource/entry, active or unsettled source
+   dialogue, repeated/stale controls and foreign-session rejection atomically.
+   Ablate continuity at the actual handoff, show the observing destination
+   acceptance detects its loss, restore and show the real consumer passes.
+   Update affected callers/tests and launch/coverage documentation together.
 
-These are dependent checkpoints, not four one-query tasks or fixed endpoints.
-Default may choose a better bounded observation/recovery method, repair local
-queries/gates and follow necessary input producers within this target without
-another review. A fixture is intermediate, not intended-consumer acceptance.
+These are dependent checkpoints, not four one-query tasks, quotas or fixed
+iteration endpoints. A fixture is intermediate. A whole native travel subsystem
+is not required; a supported independently useful logical-session subset is.
 
-## Observable consumer acceptance and honest close
+## Observable acceptance and honest close
 
-Completed requires an actual live-owner selection/inspection interaction for
-earned1019 (812 initial control), independently grounded native inspection
-association and useful supported detail beyond the existing list label, packaged
-calculation through production callers, and observing real-viewer positive,
-stale/unsupported, reopen/invalidation and ablation controls. No snapshot supplies
-production owner state, no stock art sample stands for an owned item, and no test
-compares the resolver with itself as an independent oracle.
+Completed requires the defensible actual native same-session source→destination
+identity/continuity input, a production logical-session handoff for the exact
+supported edge, and **actual destination controls displaying retained1019 detail
+and settled dated Journal** after the calculated source grant. The observing
+rejection, stale-control, no-duplicate-state and ablation/restore checks must cover
+the consumer, not only serialization or object equality in a fixture.
 
-Describe exactly which native-visible fields/content agree and which are only
-calculated/resource-supported. Native name use, hidden item intent/description,
-equipment category/actions and general inventory parity do not follow from a
-matching tooltip. No general slot/layout parity or whole-inventory implementation
-is required. If native inspection/identity or a useful required detail producer
-cannot be established, retain its unknown and close partial/blocked truthfully:
-do not silently substitute another label, fixture, dialogue branch or unrelated
-inventory feature.
+No unrelated save/native snapshot supplies production destination state.
+No resource-name join alone proves native transition or state preservation.
+If native continuity/identity or another necessary producer remains unavailable,
+retain that unknown and close partial/blocked honestly; do not silently replace
+this outcome with an additional preview, arbitrary state carry or another
+inventory-tooltip improvement.
 
 ## Boundaries, review and handoff
 
-Read-only owned-item inspection is in scope; no native item use/equip/transfer/
-discard, P382 intelligence/equipment campaign, extra repeat-input experiment,
-travel/Ivlis completion, combat/trade, checkpoint redesign, C017 core admission or
-C020 terrain/movement resumption. Do not add grants/seeded state or infer1019 is
-bow/arrows. No general inspector framework, broad binary/resource survey, speculative
-optimization or native-parity relabeling. Optimization benefit is **unmeasured**.
-Use passive runtime evidence before contemplating instrumentation; any necessary
-probe still requires its existing narrower safety/cleanup protocol.
+Only the exact supported logical-session route is in scope. Other unsupported
+scene/save switches remain fail-closed or explicitly invalidating; do not relabel
+them. No full natural trigger/hit-test framework, landing/movement campaign,
+generic persistence/VM, destination quest campaign, combat/trade, checkpoint
+polish, Ivlis completion or unchanged P382/intelligence/equipment retry.
+C017 admission and C020 terrain campaigns remain paused. Do not resume either
+under a renamed cycle or assume the earned bracelet is usable travel equipment.
 
-Native work obeys STATE's current runtime mode, resolved roots, disposable-only
-writes, foreground/identity gates and verified owned cleanup. Stop immediately
-at genuine safety/authorization boundaries. No immutable/legacy write, model-role
-change, `/loop` or new user approval gate. Optional user help cannot block valid
-autonomous work; USER_ACTIONS remains “Сейчас помощь пользователя не требуется.”
+Use current STATE runtime mode, resolved project/input roots, disposable-only
+runtime writes, screenshot/identity/foreground gates and verified owned cleanup.
+Passive observation precedes considering any separately guarded instrumentation.
+No protected-input write, global security-policy change, model-role change,
+`/loop` or additional user approval gate. Stop at genuine safety/authorization
+boundaries. USER_ACTIONS remains “Сейчас помощь пользователя не требуется.”
 
-Review before exceeding N, or early only for achieved outcome, materially
+Review before exceeding N or early only for achieved outcome, materially
 invalidated route/scope, necessary protected-file change, repeated equivalent
-failures without a useful in-plan alternative, or immediate safety stops. After
-equivalent failures change the useful method, not merely timing/gate strength.
-Preserve all starts/reports/failures under the same outcome and cycle ID.
-Default owns factual STATE/sole NEXT and workflow pending/activation/reporting.
-Retain high-water986 and lesson history; one closed-C021 reporter follows verified
-successor activation, not this strategist's dispatch.
+failures without a useful in-plan alternative, or immediate safety stops.
+After equivalent failures change the useful method, not merely timing or gate
+strength. Preserve all starts/reports/failures for this outcome under C023.
+Timing/speedup benefit is unmeasured; no optimization cycle is selected.
+Default owns factual STATE/sole NEXT and pending/activation/reporting. Preserve
+high-water988, lesson history and prior closures/results. Exactly one closed-C022
+reporter follows verified successor activation; this strategist dispatches none.

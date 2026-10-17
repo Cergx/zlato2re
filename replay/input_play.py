@@ -522,6 +522,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
+        'inventory_inspection_binding': None,
+        'inventory_inspection_rows': None,
+        'inventory_inspection_selection': None,
+        'inventory_inspection_buttons': [],
         'current_person_owner': current_person_owner,
         'script_state': (resumed_session.script_state
                          if resumed_session is not None else {}),
@@ -653,12 +657,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_status_label = tkinter.Label(
         root, text='', wraplength=max(260, frame_width))
     inventory_status_label.pack_forget()
+    inventory_detail_frame = tkinter.Frame(root)
+    inventory_detail_heading = tkinter.Label(
+        inventory_detail_frame,
+        text='Calculated live-owner record inspection (PORT_ONLY)',
+        anchor='w')
+    inventory_detail_heading.pack(fill='x')
+    inventory_detail_buttons_frame = tkinter.Frame(inventory_detail_frame)
+    inventory_detail_buttons_frame.pack(fill='x')
+    inventory_detail_label = tkinter.Label(
+        inventory_detail_frame,
+        text='Select a bound current-owner record to inspect supported detail.',
+        justify='left', anchor='w', wraplength=max(260, frame_width))
+    inventory_detail_label.pack(fill='x')
+    inventory_detail_frame.pack_forget()
     inventory_notice = (
         'PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay '
-        'empty. The adjacent rows are the calculated bound owner records; '
-        'icons appear only when their exact item reference resolves safely. '
-        'The separate ART SAMPLES strip is not owned inventory. Equipment, '
-        'item names, selection, and native item-click semantics are UNKNOWN. '
+        'empty. The adjacent rows are calculated bound owner records; exact '
+        'resource names are STRONG_INFERENCE and item1019 packaged description '
+        'is PORT_ONLY with one native-tooltip content match. The separate ART '
+        'SAMPLES strip is not owned inventory. Item use/equip, rarity/weight '
+        'fields and general native item-click semantics remain unsupported. '
         'V/button toggles this display; saved-wallet previews remain separate.')
 
     def inventory_caption():
@@ -689,6 +708,123 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                  root_state.current_life))
         return current_text + wallet_text + inventory_notice
 
+
+    def clear_inventory_detail_buttons():
+        for button in state['inventory_inspection_buttons']:
+            try:
+                button.destroy()
+            except tkinter.TclError:
+                pass
+        state['inventory_inspection_buttons'] = []
+
+    def show_inventory_detail(text):
+        inventory_detail_label.configure(text=text)
+
+    def select_inventory_record(item, binding):
+        current_binding = state['current_person_owner']
+        visible = state['inventory_visible']
+        scene_current = not state['scene_changed']
+        owner_current = current_binding is binding
+        row_current = any(
+            row is item for row in binding.current_owner.items)
+        if not (visible and scene_current and owner_current and row_current):
+            state['inventory_inspection_selection'] = None
+            reasons = []
+            if not visible:
+                reasons.append('inventory hidden')
+            if not scene_current:
+                reasons.append('scene changed')
+            if not owner_current:
+                reasons.append('owner binding replaced')
+            if not row_current:
+                reasons.append('record replaced or removed')
+            show_inventory_detail(
+                'Selection cleared: ' + ', '.join(reasons) + '.')
+            return
+        state['inventory_inspection_selection'] = (binding, item)
+        raw = ('kind=0x%08X reference=%d amount=%d'
+               % (item.kind, item.item_reference, item.amount))
+        try:
+            from item_catalog import resolve_item_inspection_detail
+            detail = resolve_item_inspection_detail(
+                sdb_pak, item.kind, item.item_reference)
+        except (KeyError, OSError, ValueError):
+            try:
+                from item_catalog import resolve_item_display_name
+                name = resolve_item_display_name(
+                    sdb_pak, item.kind, item.item_reference).text
+            except (KeyError, OSError, ValueError):
+                name = None
+            message = (
+                'PORT_ONLY current-owner selection\n%s\n%s\n'
+                'No packaged inspection description is supported for this '
+                'record; item use/equip semantics remain unsupported.'
+                % ((name + '\n') if name else '', raw))
+        else:
+            message = (
+                'PORT_ONLY calculated packaged detail; description text '
+                'matches one native hover, but native selection is unknown.\n'
+                'Name: %s\n%s\n%s\n'
+                'Rarity, weight, equipment category and actions are unsupported.'
+                % (detail.name.text, raw, detail.description))
+        show_inventory_detail(message)
+
+    def refresh_inventory_detail_controls():
+        binding = state['current_person_owner']
+        valid = binding is not None and not state['scene_changed']
+        rows = tuple(binding.current_owner.items) if valid else ()
+        prior_rows = state['inventory_inspection_rows']
+        rows_changed = (
+            prior_rows is None or len(prior_rows) != len(rows)
+            or any(old is not new for old, new in zip(prior_rows, rows)))
+        if not valid:
+            state['inventory_inspection_selection'] = None
+            if state['inventory_inspection_binding'] is not None:
+                clear_inventory_detail_buttons()
+            state['inventory_inspection_binding'] = None
+            state['inventory_inspection_rows'] = None
+            show_inventory_detail(
+                'Current-owner binding unavailable; selection/detail cleared.')
+        elif (binding is not state['inventory_inspection_binding']
+                or rows_changed):
+            clear_inventory_detail_buttons()
+            state['inventory_inspection_binding'] = binding
+            state['inventory_inspection_rows'] = rows
+            state['inventory_inspection_selection'] = None
+            for item in rows:
+                try:
+                    from item_catalog import resolve_item_display_name
+                    item_name = resolve_item_display_name(
+                        sdb_pak, item.kind, item.item_reference).text
+                except (KeyError, OSError, ValueError):
+                    item_name = 'Name unavailable'
+                row_text = (
+                    '%s — kind=0x%08X reference=%d amount=%d'
+                    % (item_name, item.kind, item.item_reference, item.amount))
+                button = tkinter.Button(
+                    inventory_detail_buttons_frame, text=row_text, anchor='w',
+                    command=lambda row=item, owner=binding:
+                        select_inventory_record(row, owner))
+                button.pack(fill='x')
+                state['inventory_inspection_buttons'].append(button)
+            show_inventory_detail(
+                'Select an exact bound current-owner record. This PORT_ONLY '
+                'control inspects packaged text only; it does not use or equip.')
+        selection = state['inventory_inspection_selection']
+        if selection is not None:
+            selected_binding, selected_item = selection
+            if (selected_binding is not binding
+                    or not any(row is selected_item
+                               for row in binding.current_owner.items)):
+                state['inventory_inspection_selection'] = None
+                show_inventory_detail(
+                    'Selection cleared: the owner/session no longer contains '
+                    'the same record object.')
+        if state['inventory_visible']:
+            if not inventory_detail_frame.winfo_manager():
+                inventory_detail_frame.pack(before=label, fill='x')
+        else:
+            inventory_detail_frame.pack_forget()
     sef_inventory_records = [
         person for person in scene.persons if person.get('scr_inv')
     ]
@@ -1515,6 +1651,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         else:
             img = compose_world_view()
         img = _overlay_static_hud(img, static_hud_layer)
+        refresh_inventory_detail_controls()
         if state['inventory_visible']:
             panel = inventory_preview_image()
             max_width = max(1, img.width - 16)

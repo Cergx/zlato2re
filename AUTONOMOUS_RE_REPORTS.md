@@ -1,42 +1,38 @@
-<!-- re-reports {"cycle_id":"RE-C022","revision":1,"review_baseline":986,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C023","revision":1,"review_baseline":988,"N":5} -->
 
 # Active autonomous RE iteration reports
 
-RE-C022 revision1, G3, baseline/review baseline986, N=4 maximum unique starts;
-1/4 consumed (durable start for Iteration987 is recorded below). Count
-research-only, failed and interrupted starts. The C021 successor receipt was
-verified and C022 activated before this start. Workflow status is authoritative.
+RE-C023 revision1, G4, baseline/review baseline988, N=5 maximum unique starts;
+0/5. Successor activation is pending; `reviews/workflow-status.json` remains
+authoritative. No new RE may start until default aligns factual high-water988
+and verifies/activates the C022 ready receipt. First eligible start989 is on a
+later permitted external invocation.
 
-Target: actual read-only selection/inspection of the earned current-owner1019
-record in the existing calculated L1_3 inventory,812 initial control; independently
-grounded native inspection association and supported packaged detail producer,
-then observing actual-consumer continuity/rejection/ablation checks. A PORT_ONLY
-selection affordance is allowed; another list label or fixture is not acceptance.
-Full outcome/boundaries: `AUTONOMOUS_RE_TASK_PLAN.md`.
+Target: native-backed logical Hero/current-owner and settled dated Journal
+continuity across the exact L1_3→L1_2 production scene switch, with actual
+destination inventory1019 detail and Journal consumers. Native same-session
+identity/continuity is a required new input, not an assumed resource-edge effect.
+Manual route/layout and actorless destination presentation may remain PORT_ONLY;
+full trigger geometry, landing, movement or general travel are not prerequisites.
+Full acceptance/boundaries: `AUTONOMOUS_RE_TASK_PLAN.md`.
 
-C021 genuinely closed completed984–986,3/4, all research-only/no new gameplay.
-Exact final r1 task plan and full reports, including every canonical start/report,
-985's withheld Journal input,986's failed attempt1 and earlier984 retries, were
-archived and byte/hash verified before this reset:
-`reviews/archive/RE-C021/task-plan-r1.md`, `iteration-reports.md`, `closure.json`.
-Final global summary: `reviews/archive/RE-C021/global-plan-final-r1.md`.
-Native owner/close and dated Journal observations match bounded existing
-calculated consumers; Journal-row causality, item intent/equipment and general
-parity remain unknown. No failed/interrupted/unfinished C021 start is omitted.
+C022 genuinely closed completed987–988,2/4:987 research-only native owned1019
+tooltip association;988 new calculated live-owner selection/packaged detail and
+actual consumer controls. Native selector, rarity/weight producers, equipment/
+actions and general inventory parity remain unknown. Exact final r1 plan/full
+reports, every canonical start/final body and unsuccessful attempts are preserved
+verbatim and byte/hash verified before this reset:
+`reviews/archive/RE-C022/task-plan-r1.md`, `iteration-reports.md`, `closure.json`.
+Final global summary: `reviews/archive/RE-C022/global-plan-final-r1.md`.
+No failed/interrupted/unfinished iteration ID was omitted. Archived planning0/4
+and report-summary1/4 prose are historical; canonical accounting is2/4.
 
-Review: `reviews/review-RE-C021.md`.
-Verified pre-reset recovery: `reviews/transitions/RE-C021.pre-reset.json`.
-Ready genuine-close receipt: `reviews/transitions/RE-C021.json`.
-Default owns pending/activation/reporting and invokes exactly one closed-C021
-reporter from immutable archived inputs after activation. Earlier closures and
-acknowledged results are preserved. Optional user help is not required.
-
-Factual pre-cycle high-water was986. Durable C022 Iteration987 start is
-recorded below as the first counted start of this active cycle. Only default
-appends starts/reports; only strategist archives/resets.
-
-<!-- re-start {"iteration": 987, "iteration_id": "Iteration987", "cycle_id": "RE-C022", "started_utc": "2026-10-17T08:48:25.810946+00:00"} -->
-
-<!-- re-report {"iteration": 987, "iteration_id": "Iteration987", "cycle_id": "RE-C022", "outcome": "research-only", "body_sha256": "5b776cbcffc495c9c912213133c9431e81a06676dd19102290c567f72292cf38"} -->
-Iteration987 | RE-C022. Intended outcome: observe the earned live-owner1019 row and native item detail using812 as the inventory control. Result: native farewell advanced MainQuest0→1 and added kind25/ref1019/1 to current owner39 beside kind18/ref812/1000; GetWeapon stayed0 and equipment owner37 stayed empty. Native notification and hover showed “Браслет Алдана”, “Уникальный”, weight0.1kg and the Marvia-gates description; the812 control showed “Деньги”. Hover caused no owner, named-state or dialogue-context changes. This is a session-bounded native observation, not general item-code recovery. No executable port gameplay was added; integration remains blocked on the packaged detail producer and consumer connection. Disposable harness exited0; reset/baseline hash check passed and GoldenLand/DXWnd process filters found no matches. Evidence: `evidence/product-iteration-987.json` and `runs/iteration987-native-inventory-attempt6/`. Next: Iteration988 traces and integrates only the supported1019 detail into the actual calculated L1_3 inventory consumer, then verifies its rendered path. Time/usage: unavailable.
-<!-- /re-report -->
+Review: `reviews/review-RE-C022.md`.
+Verified pre-reset recovery: `reviews/transitions/RE-C022.pre-reset.json`.
+Ready genuine-close receipt: `reviews/transitions/RE-C022.json`.
+The987 independent process-filter claim is corrected explicitly in the review;
+its malformed enumeration is not cleanup proof. Harness reset/baseline evidence
+supports cleanup. Default owns factual STATE correction, pending/activation/
+reporting and exactly one closed-C022 reporter after verified activation.
+Earlier closures/acknowledged results remain intact. Optional user help is not
+required; only default appends new starts/reports.
