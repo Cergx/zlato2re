@@ -1,0 +1,95 @@
+{
+  "iteration": 981,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Does the FUN_00415E88 +0x64 mask-query branch directly consume a host actor/terrain state source, and can it support the L1_3 movement consumer?",
+  "result": {
+    "candidate_reader_branch": {
+      "classification": "PROVEN_STATIC_HELPER_SEMANTICS",
+      "call_sequence": [
+        {
+          "address": "0x00415F2D",
+          "callee": "FUN_00412E6C",
+          "value": "unsigned byte",
+          "cursor_step": 1
+        },
+        {
+          "address": "0x00415F38",
+          "callee": "FUN_00412EF8",
+          "value": "little-endian dword",
+          "cursor_step": 4
+        },
+        {
+          "address": "0x00415F43",
+          "callee": "FUN_00412EF8",
+          "value": "little-endian dword",
+          "cursor_step": 4
+        },
+        {
+          "address": "0x00415F4E",
+          "callee": "FUN_00412E90",
+          "value": "signed little-endian word",
+          "cursor_step": 2
+        },
+        {
+          "address": "0x00415F53",
+          "callee": "FUN_00412E90",
+          "value": "signed little-endian word",
+          "cursor_step": 2
+        },
+        {
+          "address": "0x00415F70",
+          "dispatch": "CALL [ESI+0x64]",
+          "object_pointer_source": "[0x0046D830]; the object's vptr is loaded separately before the indirect call"
+        }
+      ],
+      "bounds": "Each helper compares the incremented cursor [object+0x200C] to [object+0x2008] and returns 0xFFFFFFFF when insufficient data remains.",
+      "interpretation_limit": "The receiver is a bounded byte/record reader at this branch. Field meanings and callback semantics are unknown; this does not prove that the record is unrelated to all map data."
+    },
+    "producer_and_class_relation": {
+      "global_ref_scan": "The reused bounded GlobalDataRefs listing for 0x0046D830 has 65 references: one direct WRITE at 0x0042C91D in FUN_0042C870 and remaining listed references are reads.",
+      "write_limit": "This direct-reference result does not exclude computed/indirect writes or identify the runtime value.",
+      "vtable_relation": "No evidence ties the value loaded from 0x0046D830 to known vtable 0x00484A00. The separate known object-pointer field 0x00469D64 is not the same global and is not a link to 0x0046D830."
+    },
+    "l1_3_consumer_check": {
+      "resource_mapping": "Existing scene renderer loads BLK_MPSZ dimensions, parses BLK_MHDR exact geometry, and composes the L1_3 layer.jpg image and placements.",
+      "terrain_status": "Scene.solid is explicitly unimplemented; both all-absent and any-absent BLK_MHDR predicates failed to trace the room floor.",
+      "forbidden_shortcut": "The scene's layer.jpg-derived luminance/void mask is not a verified terrain policy and was not reused.",
+      "client_debug_assets": "Iteration976 establishes only loader xrefs for cell_noway_small and cell_noview_small handles at object offsets +0x955C/+0x9560; no L1_3 passability or movement join is established."
+    },
+    "integration_decision": {
+      "behavior_added": false,
+      "reason": "No verified passability source, coordinate semantics, class identity, or L1_3 terrain mapping supports a fail-closed mover admission. Existing generic L1_3 debug movement and RL_5 evidence cannot substitute.",
+      "preserved_boundary": "No PORT_ONLY movement profile/start, luminance/void terrain, guessed MHDR predicate, manual actor placement, captured state, or RL_5 terrain/occupancy transfer was added."
+    }
+  },
+  "code_changed": false,
+  "research_tooling_changed": false,
+  "native_runtime_launched": false,
+  "evidence_paths": [
+    "runs/iteration981-mask-caller-byte-reader.md",
+    "runs/iteration980-context-00415f70-v2/query-script.log",
+    "runs/iteration980-helper-00412e6c/query-script.log",
+    "runs/iteration980-helper-00412ef8/query-script.log",
+    "runs/iteration980-helper-00412e90/query-script.log",
+    "runs/iteration980-global-0046d830/query-script.log",
+    "runs/iteration980-level-object-refs-00469d64/query-script.log",
+    "runs/iteration980-mask-consumer-caller-00418131/query-script.log",
+    "evidence/product-iteration-980.json",
+    "evidence/product-iteration-976.json",
+    "replay/scene_render.py",
+    "AUTONOMOUS_RE_TASK_PLAN.md"
+  ],
+  "verification": {
+    "reuse_only_existing_read_only_ghidra_logs": true,
+    "new_native_or_ghidra_process_started": false,
+    "port_code_or_gameplay_modified": false,
+    "current_port_has_l1_3_walkability_consumer": false,
+    "future_work_remains_within_c020_plan": true
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 981,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
