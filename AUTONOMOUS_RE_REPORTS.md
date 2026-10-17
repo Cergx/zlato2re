@@ -36,3 +36,9 @@ supports cleanup. Default owns factual STATE correction, pending/activation/
 reporting and exactly one closed-C022 reporter after verified activation.
 Earlier closures/acknowledged results remain intact. Optional user help is not
 required; only default appends new starts/reports.
+
+<!-- re-start {"iteration": 989, "iteration_id": "Iteration989", "cycle_id": "RE-C023", "started_utc": "2026-10-17T11:46:38.351216+00:00"} -->
+
+<!-- re-report {"iteration": 989, "iteration_id": "Iteration989", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "7a7636beb52fe6723de8f27dc691cddb4c40c843e9a1cad2cff294ccf08b1841"} -->
+Iteration989 (C023). Intended outcome: identify native L1_3 T11 cursor hit geometry without blind coordinates. Result: research-only; the SHA-verified Client.dll static trace proves the mouse-to-scene transform, reverse scene-object dispatcher, constructor-selected trigger vptr, vtable +0x10 point test, strict rectangle, and descriptor mask gate. Runtime offsets/mask and same-session transition remain unobserved; no game input or code integration. Evidence: `runs/iteration989-t11-hit-geometry/static-trace.md`; `evidence/product-iteration-989.json`, with prior TDSC/owner traces referenced there. Verification: exact disposable Client.dll SHA-256 and Capstone 5.0.7 section-mapped decoding. Next: Iteration990 capture live context and identity-linked T11 descriptor/mask in admitted L1_3; derive and gate a candidate hover, then click only if identity is confirmed.
+<!-- /re-report -->

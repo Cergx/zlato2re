@@ -1,0 +1,43 @@
+{
+  "iteration": 989,
+  "cycle_id": "C023",
+  "status": "research-only",
+  "target": "Resolve the native L1_3 T11 exit input geometry without blind coordinates, as a dependency of the planned same-session L1_3-to-L1_2 observation.",
+  "native_runtime": {
+    "launched": false,
+    "input_steps": [],
+    "screenshots": [],
+    "state_or_owner_changes": [],
+    "cleanup": "No owned runtime or instrumentation was started this iteration."
+  },
+  "binary": {
+    "path": "runtime/disposable/base/game/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f9d55dab5c16",
+    "decoder": "tools/pe_map.py section-mapped VA-to-file offsets; Capstone 5.0.7, x86-32",
+    "verification": "The Ghidra-derived routine addresses were checked against this exact current disposable baseline; the current-file instructions and constructor-selected vtable entries are preserved in runs/iteration989-t11-hit-geometry/static-trace.md."
+  },
+  "recovered_contract": {
+    "mouse_to_scene": {
+      "caller": "Client FUN_120c86b8 calls FUN_1202eaf4 with native cursor coordinates, stores outputs in controller +0x588/+0x58c, then passes those values to FUN_1202e308.",
+      "formula": "scene_x = mouse_x - context[0x95bc] + context[0x9590]; scene_y = mouse_y - context[0x95c0] + context[0x9594]. Context argument is DAT_12111360 (0x12111360).",
+      "runtime_values": "Not sampled."
+    },
+    "scene_hit_dispatch": "FUN_1202e308 iterates the registered scene object list in reverse order and invokes each object's vtable +0x10 with scene x/y; first nonzero object is retained. The caller in FUN_120c86b8 stores its result at controller +0x418.",
+    "T11_object_method": "FUN_12039410 constructor sets object vptr 0x12125d08. Current baseline vtable slot address 0x12125d18 contains 0x12039244, so the point test is FUN_12039244. FUN_120391f0 is vtable +0x0c and is a separate rectangle-overlap helper, not this cursor point test.",
+    "point_and_mask_gate": "FUN_12039244 requires strict interior of TDSC origin (+0x184 -> +0x108/+0x10c) plus descriptor dimensions (+0x188 -> +0xb4/+0xb8): x0 < x < x0+w and y0 < y < y0+h. It subtracts the origin and calls FUN_12015ab0(desc, local_x, local_y). Nonzero mask result rejects; only zero proceeds to animation/state updates and returns hit. FUN_12015ab0 consults dimensions, row pointers +0xbc, mode +0xc4, comparison byte +0xc2 and (mode 1) pixel bytes +0x88; mode 2 consumes a compact row encoding. Exact visual meaning of the comparison byte is unknown."
+  },
+  "relationship_to_prior_evidence": {
+    "TDSC": "evidence/product-iteration-843.json records T11 tuple [5,11,-1,2933,21,'L1_3_T11_exit_to_L1_2'] and the packaged trigger_11.csx dimensions 72x97.",
+    "limit": "Runtime desc +0xb4/+0xb8 and pixel-mask data are not proven equal to the static trigger resource's dimensions/content; no current T11 object address was captured."
+  },
+  "result": "The full static current-binary mouse-to-scene-object point-test path is now resolved. This narrows but does not close the runtime input blocker: live camera/context offsets, T11 object identity and descriptor mask state must be read before selecting a valid screen point.",
+  "next_action": "Iteration990: reuse the already established native admission/screenshot identity route. In L1_3 capture read-only context offsets and identity-linked T11 object/descriptor dimensions and mask mode/data. Derive a candidate using the recovered transform and mask; hover only after a visually verified candidate exists, and click only if screenshot/owner gates identify that exact trigger. Record actual destination, named state and owner effects; do not assume landing or route completion.",
+  "evidence": [
+    "runs/iteration989-t11-hit-geometry/static-trace.md",
+    "evidence/product-iteration-843.json",
+    "evidence/product-iteration-859.json",
+    "evidence/native-l1-3-exit-trigger-contract-20260915.json"
+  ],
+  "code_changed": false,
+  "verification": "python .tmp/iteration989_client_trace.py confirmed Client.dll SHA-256 and Capstone 5.0.7, section-mapped addresses, the caller path, constructor vptr, vtable slot, point geometry and mask helper. No game or instrumentation ran."
+}
