@@ -1,0 +1,131 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1000,
+  "cycle_id": "RE-C024",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "title": "Narrowing the Type12 source-writer route",
+  "status": "RESEARCH_ONLY_SOURCE_WRITER_UNRESOLVED",
+  "intended_outcome": "Identify the source-side serializer or packet writer supplying Host Type12's second serialized string, and compare the concrete route with the known Server dialogue/audio output paths without assuming a bridge.",
+  "actual_result": "The Host string helper FUN_00412894 has 26 direct callers. The nearby candidate FUN_004110A4 concatenates strings from a counted record array and emits a Host buffer record tagged kind 2; its only direct raw caller reference is at 0x0041E162, with no containing Ghidra function. No evidence connects it to the Type12 reader or voice string. On the Server side, FUN_14043E8C (the known dialogue-output list count helper) has only FUN_14043220 as a direct caller, with two references, on the already known reply-preparation route; this does not identify a separate packet serializer. D_PlaySound context+0x1BC, its OGG key, Host Type12's second string and the Client WAV request remain unconnected. No production code or audio behavior changed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "Targeted static Ghidra queries only; no gameplay or audio observation."
+  },
+  "reused_static_evidence": [
+    {
+      "path": "evidence/product-iteration-782.json",
+      "meaning": "Host Type12 parser reads the second serialized string and Client consumer requests a dialogs WAV; source/Server writer unresolved."
+    },
+    {
+      "path": "evidence/product-iteration-999.json",
+      "meaning": "The inspected FUN_14043A74 callers are reply/open/admission paths, not serializers; same-stem WAV membership result is archive-only."
+    },
+    {
+      "path": "evidence/product-iteration-932.json",
+      "meaning": "D_Say/D_Answer build/reset the Server phrase/reply list; this does not establish a Type12 serializer."
+    },
+    {
+      "path": "evidence/product-iteration-781.json",
+      "meaning": "Server D_PlaySound stores an OGG stem in context+0x1BC; no output consumer/transport bridge established."
+    },
+    {
+      "path": "evidence/host-reassembly-buffer-20261003.json",
+      "meaning": "Existing Host reader/writer helper and buffer/framing evidence; used as context, not rediscovered."
+    }
+  ],
+  "new_static_evidence": [
+    {
+      "path": "runs/iteration1000-host-string-writer/run-manifest.json",
+      "meaning": "Read-only-copy Host query of FUN_00412894; positive control, content/hash and cleanup checks passed."
+    },
+    {
+      "path": "runs/iteration1000-host-string-writer/query-console.log",
+      "meaning": "Function has 26 direct callers; the candidate FUN_004110A4 at 0x004110A4 is one caller."
+    },
+    {
+      "path": "runs/iteration1000-host-type12-source/run-manifest.json",
+      "meaning": "Read-only-copy Host decompile of the candidate caller; positive control, content/hash and cleanup checks passed."
+    },
+    {
+      "path": "runs/iteration1000-host-type12-source/query-console.log",
+      "meaning": "FUN_004110A4 joins strings from a counted record array, then writes Host buffer+0x23B0 with kind 2 and a NUL-terminated string; not a Type12 serializer by evidence."
+    },
+    {
+      "path": "runs/iteration1000-host-type12-writer-caller/run-manifest.json",
+      "meaning": "Read-only-copy direct caller-reference query for FUN_004110A4; positive control and cleanup passed."
+    },
+    {
+      "path": "runs/iteration1000-host-type12-writer-caller/query-console.log",
+      "meaning": "Only direct raw call reference is 0x0041E162, whose containing function is UNKNOWN in the project."
+    },
+    {
+      "path": "runs/iteration1000-server-output-list-callers/run-manifest.json",
+      "meaning": "Read-only-copy Server query of FUN_14043E8C callers; positive control, content/hash and cleanup checks passed."
+    },
+    {
+      "path": "runs/iteration1000-server-output-list-callers/query-console.log",
+      "meaning": "Only caller is FUN_14043220 with references at 0x1404328A and 0x14043361; no separate list-count caller/serializer identified."
+    }
+  ],
+  "method_change": "Started from the known generic Host string-emitter call graph, then excluded the concrete kind-2 text-output candidate instead of treating proximity or helper reuse as Type12 evidence. Pivoted to direct callers of the existing Server dialogue-output list-count helper; that helper has only the known reply-preparation caller. No repeated +0x1BC scan, reply-caller decompiles, resource membership check, or original Host project query was performed.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "Neither the Host kind-2 string path nor the Server output-list count helper demonstrates a Type12 source writer, exact voice key, or transport link. Moving audio or assigning a key would invent behavior."
+  },
+  "verification": {
+    "headless_queries": [
+      {
+        "run": "iteration1000-host-string-writer",
+        "query": "Host FUN_00412894",
+        "status": "passed",
+        "positive_control": true,
+        "project_hashes_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "run": "iteration1000-host-type12-source",
+        "query": "Host FUN_004110A4",
+        "status": "passed",
+        "positive_control": true,
+        "project_hashes_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "run": "iteration1000-host-type12-writer-caller",
+        "query": "Host FUN_004110A4 direct references",
+        "status": "passed",
+        "positive_control": true,
+        "project_hashes_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "run": "iteration1000-server-output-list-callers",
+        "query": "Server FUN_14043E8C direct callers",
+        "status": "passed",
+        "positive_control": true,
+        "project_hashes_unchanged": true,
+        "cleanup_verified": true
+      }
+    ],
+    "tests": "No production code changed; no tests were added or run as a substitute for the missing source/transport contract.",
+    "runtime_cleanup": "No GoldenLand, DXWnd, native game, debugger or instrumentation was launched. All four owned read-only-copy Ghidra queries exited; their manifests report stable logs, no project locks/processes, unchanged project content, and cleanup_verified=true."
+  },
+  "remaining_limits": [
+    "The source-side Type12 serializer or packet writer remains unidentified.",
+    "No evidence connects Server context+0x1BC or its authored OGG stem to Host Type12's second serialized string or Client record+0x1B8.",
+    "The direct Server output-list count helper's only caller does not exclude other manual list consumers; this query was limited to that helper's call graph.",
+    "No exact alias/transform/casing/package mapping or audio timing is established; calculation-time playback remains unchanged and DARE remains PORT_ONLY."
+  ],
+  "next_action": "Iteration1001: reuse the existing Host reassembly evidence and trace the known buffer fill/record setup callsite 0x00414B85 upstream only far enough to identify its owning source/module and whether it can supply Type12 records; compare framing/field order with product782. If this is an external/network source rather than the loaded Server, record that boundary and stop. Do not repeat the 0x412894/0x4110A4 writer queries, the 0x14043E8C caller query, the +0x1BC census, D_Say/reset decompiles, or same-stem resource check; do not change audio until exact source/transport/key semantics are supported.",
+  "state_integrity": {
+    "recorded_at_iteration": 1000,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

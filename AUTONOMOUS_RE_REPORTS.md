@@ -2,8 +2,8 @@
 
 # Active autonomous RE iteration reports
 
-RE-C024 r1, G6, baseline/review baseline998, N=4; **1/4 starts consumed**
-(Iteration999 research-only).
+RE-C024 r1, G6, baseline/review baseline998, N=4; **2/4 starts consumed**
+(Iterations999 and 1000 research-only).
 Target: native-backed bounded dialogue-voice source/delivery and actual
 calculated Kotar viewer/audio consumer integration, not travel continuation.
 
@@ -21,4 +21,10 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 <!-- re-report {"iteration": 999, "iteration_id": "Iteration999", "cycle_id": "RE-C024", "outcome": "research-only", "body_sha256": "730f89351dea3140a53739c27571e7d9940e8aabf95182174e2b36c650cb0dc9"} -->
 Iteration999 — RE-C024 r1. Intended outcome: connect the authored Kotar D_PlaySound voice output to the Type12/Client playback consumer. Actual: no source/transport bridge was recovered. Targeted Server decompile shows the admission caller validates reply index/identity then calls FUN_14043A74; the other examined caller is dialogue-open. Neither is a serializer. The configured archive contains the exact OGG candidate but lacks the lower-case same-stem WAV candidate; this is archive membership only. New executable behavior: none. No production change; do not move calculation-time playback or infer OGG/WAV mapping. Verification: read-only-copy Ghidra runs passed cleanup; original Host project was restored to its exact pre-query manifest after an accidental direct query; no game/DXWnd launch or attach. Evidence: evidence/product-iteration-999.json and runs/iteration999-*. Next: Iteration1000 traces the Type12 string serializer/packet writer and checks its concrete Server path before implementation. Usage/time unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1000, "iteration_id": "Iteration1000", "cycle_id": "RE-C024", "started_utc": "2026-10-17T19:40:05.525187+00:00"} -->
+
+<!-- re-report {"iteration": 1000, "iteration_id": "Iteration1000", "cycle_id": "RE-C024", "outcome": "research-only", "body_sha256": "25bf5a3991ad128d542c65006abbca5400f92a4b3cf3a87aaf891b2fe6d038c3"} -->
+Iteration1000 — RE-C024 r1. Intended: identify the source-side writer for Host Type12's second string and compare it with Server output. Actual: Host FUN_00412894 has 26 callers; candidate FUN_004110A4 joins a counted text list and emits record kind 2, not Type12. Its only raw call ref is 0x0041E162 with no containing Ghidra function. Server FUN_14043E8C has only FUN_14043220 as a caller on the known reply-preparation route; this did not identify a packet serializer. New gameplay/audio behavior: none; no production edits. D_PlaySound+0x1BC, Type12, and Client WAV remain unconnected. Verification: four read-only-copy Ghidra queries passed positive-control, unchanged-project, and cleanup checks; evidence and complete logs are under `runs/iteration1000-host-string-writer/`, `runs/iteration1000-host-type12-source/`, `runs/iteration1000-host-type12-writer-caller/`, `runs/iteration1000-server-output-list-callers/`; curated result `evidence/product-iteration-1000.json`. Next: trace existing Host fill site 0x00414B85 upstream to its source/module and compare framing; stop if external/network. Usage/time unavailable.
 <!-- /re-report -->
