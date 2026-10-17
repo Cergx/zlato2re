@@ -76,6 +76,19 @@ references to the function entry. If no function contains the address, it prints
 bounded nearby instruction listing without modifying the program. Use for locating
 candidate boundaries; validate by forward-decode before assigning ownership.
 
+### `CoreFieldRefs.java <positiveControlAddr>`
+Scans executable Server instructions for direct base-register-plus-scalar
+displacements `+0x1a64` and `+0x1a48`, reports candidate owning functions and
+decompiles them. The supplied address must be inside a function containing at
+least one such field operand; this serves as a positive control. Use with the
+read-only project-copy runner, e.g. `--script-name CoreFieldRefs.java --address
+0x140311d8`. The scan counts instruction candidates, not object-class identity
+or semantic consumers; review each owner and its call path. Output is capped and
+reports truncation explicitly.
+
+The script was added after broad disassembly text output could not reliably
+cover the full module. It is a targeted query, not a general reference census.
+
 ### `FindCsLoader.java`
 Heuristic sweep for container readers. **KNOWN TOO LOOSE** — returns dozens of
 hits clustered in the CRT/thunk region at the image base. Kept as a record of the
@@ -83,9 +96,11 @@ negative; do not treat its output as a shortlist.
 
 ## Open work
 
-The `.cs` dialogue loader is **not yet located**. The correct next route is
-**route A: trace `%s.cs` path construction** (the corpus naming pattern
-`l<level>_<sub>.<npc>.<name>.age.cs` gives a greppable anchor), follow the returned
-buffer to its consumers, then read those bodies. String proximity is not a call
-chain — require a real function boundary and proven reachability before naming
-anything "the loader".
+The bounded open question is whether the parsed generic core-script object
+reaches an interpreter operation that dispatches named script APIs such as
+`RS_StartDialog`, and whether the loader's `%s` path source selects L1_3.
+Iteration968 links generic parse/context execution to a node evaluator and
+separately links the registered `RS_StartDialog` handler to its OpenDialog
+consumer; the bridge and L1_3 path selection are not established. Reuse
+`evidence/product-iteration-968.json` and the `runs/iteration968-*/` logs before
+querying again.

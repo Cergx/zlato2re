@@ -1,0 +1,71 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 968,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Trace direct consumers of the parsed generic level-core object",
+  "status": "RESEARCH_ONLY_GENERIC_CORE_RUNNER_AND_DIALOGUE_CONSUMER_COMPONENTS_TRACED; BRIDGE_AND_L1_3_SELECTION_UNPROVEN",
+  "intended_outcome": "Determine whether the parsed generic core-script context reaches an interpreter dispatch of the L1_3 source gates and RS_StartDialog/OpenDialog; integrate only a proven subset into the actual strict calculated dialogue consumer.",
+  "actual_result": {
+    "full_executable_direct_field_scan": {
+      "claim_level": "PROVEN_STATIC_FOR_DIRECT_OPERAND_CANDIDATES_ONLY",
+      "finding": "The final positive-control Ghidra query bounded each iterator to its executable Server block, traversed 142237 instruction addresses, and found 10 unique direct base-register-plus-scalar displacement candidates for +0x1a64/+0x1a48, emitted all 10 without truncation. FUN_1402542c reads +0x1a64 and passes the context at +0x1a48 to FUN_14038904; FUN_14030278 and FUN_140334d8 release/clear these fields; FUN_140311d8 initializes the generic core and context. A numeric +0x1a64 match in FUN_1405cd78 is not assigned the same object class. Computed/indirect references are outside this scan's predicate."
+    },
+    "generic_core_load_and_context_execution": {
+      "claim_level": "PROVEN_STATIC; LEVEL_SELECTION_UNKNOWN",
+      "finding": "FUN_140311d8 calls a host vtable method at DAT_14088e30+0x58 to obtain the %s path component, formats %s\\scripts\\core.scr, loads it, stores the result at +0x1a64, and parses it into context +0x1a48 with FUN_14038958. The callback's returned map/path value is not identified. FUN_1402542c, under its timer/record/pointer guards, calls FUN_14038904 with that context. FUN_14038904 forwards to FUN_1403d944, which installs the context and traverses nodes by calling FUN_1403a010. The node evaluator contains expression operations and indirect context-vtable calls; no proven edge from its operation/name to the RS_StartDialog handler was recovered."
+    },
+    "dialogue_api_consumer": {
+      "claim_level": "PROVEN_STATIC_COMPONENTS; SCRIPT_VM_BRIDGE_UNPROVEN",
+      "finding": "FUN_14042464 registers the string RS_StartDialog with identifier 0x3000004 and maps that identifier to FUN_14041ff0. The handler scans current records for the expected tag/name and on match calls FUN_140441d8. FUN_140441d8 enforces participant/occupancy/open-state guards, formats scripts\\dialogs\\%s.cs, loads and parses that dialogue script, sets participant/open fields, and starts dialogue setup. This proves the existing registered handler's consumer path, not that the parsed L1_3 core invokes it."
+    },
+    "l1_3_source_and_execution_boundary": {
+      "claim_level": "PROVEN_STATIC_SOURCE; NATIVE_SELECTION_AND_TRIGGER_EXECUTION_UNKNOWN",
+      "finding": "Product Iteration966 establishes the authored L1_3 core source's MainQuest/dialog1/existence gates and RS_StartDialog call. The Iteration968 consumer trace does not prove that the loader selects that L1_3 path, that its source is interpreted as executable statements, or that the call dispatches to the registered handler. The input producers for the gates and entry to the strict calculated consumer remain unproven."
+    },
+    "integration": "No production change is supported. Do not add core-trigger firing, actor admission, dialog dispatch or captured-state injection. Existing calculated presentation remains subject to the previously documented explicit-admission PORT_ONLY boundary."
+  },
+  "verification": {
+    "workflow_preflight": "python tools/re_workflow.py status before durable begin reported RE-C017 N=4, prior starts 966 and 967, no unreported/unfinished starts or pending review/reporting, decision execute, next 968.",
+    "durable_begin": "python tools/re_workflow.py begin --iteration 968 recorded the unique start before substantive analysis.",
+    "method_change": "Broad disassembly text windows did not cover the full module, so a narrow CoreFieldRefs.java query was added to the read-only project-copy runner. The first helper run's instruction iterator lacked a block-end guard; its instruction count was superseded. The helper was corrected to bound each scan to its executable block and deduplicate field candidates, then rerun. The first runner attempt rejected the new script name at its allowlist; after the allowlist edit the bounded final query succeeded.",
+    "queries": [
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-core-field-owner-bounded --project-name srv_p3 --script-name CoreFieldRefs.java --address 0x140311d8",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-core-context-helper --project-name srv_p3 --script-name DispatchDump.java --address 0x14038904",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-core-script-runner --project-name srv_p3 --script-name DispatchDump.java --address 0x1403d944",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-script-node-evaluator --project-name srv_p3 --script-name DispatchDump.java --address 0x1403a010",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-core-tick-driver-xrefs --project-name srv_p3 --script-name FuncAt.java --address 0x1402a2a4",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-core-tick-driver-owner --project-name srv_p3 --script-name FuncAt.java --address 0x1405cbe7",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-startdialog-handler-map --project-name srv_p3 --script-name DispatchDump.java --address 0x14042464",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-startdialog-handler --project-name srv_p3 --script-name DispatchDump.java --address 0x14041ff0",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration968-startdialog-action --project-name srv_p3 --script-name DispatchDump.java --address 0x140441d8"
+    ],
+    "query_results": "All listed successful runs returned 0, found query/positive-control markers, kept per-file project hashes unchanged and reported cleanup_verified=true. The bounded field scan positive control passed; 142237 instruction addresses were scanned within executable blocks, 10 unique direct field candidates were emitted, and truncated=false.",
+    "evidence_paths": [
+      "runs/iteration968-core-field-owner-bounded/query-console.log",
+      "runs/iteration968-core-field-owner-bounded/run-manifest.json",
+      "runs/iteration968-core-context-helper/query-console.log",
+      "runs/iteration968-core-script-runner/query-console.log",
+      "runs/iteration968-script-node-evaluator/query-console.log",
+      "runs/iteration968-core-tick-driver-xrefs/query-console.log",
+      "runs/iteration968-core-tick-driver-owner/query-console.log",
+      "runs/iteration968-startdialog-handler-map/query-console.log",
+      "runs/iteration968-startdialog-handler/query-console.log",
+      "runs/iteration968-startdialog-action/query-console.log"
+    ],
+    "reused_evidence": [
+      "evidence/product-iteration-966.json",
+      "evidence/product-iteration-967.json",
+      "evidence/product-iteration-862.json",
+      "evidence/product-iteration-861.json",
+      "evidence/product-iteration-613.json",
+      "evidence/client-dialogue-cs-20261004.json"
+    ],
+    "runtime": "No native game, DXWnd, native input, debugger, probe or live instrumentation was used. Read-only disposable Ghidra project copies were removed and cleanup was verified."
+  },
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "The interpreter operation that resolves named script calls to the registered API table is unproven, and the generic core loader's path callback result is unknown. Consequently exact L1_3 selection, evaluation of its guards, call-time gate-state producers and admission into the strict calculated dialogue consumer remain unsupported.",
+  "next": "Iteration969 within RE-C017 r2/G2: inspect only the node-evaluator operation(s) and registry path needed to determine whether a parsed named core-script call can reach FUN_14041ff0, and reuse the existing callback/path evidence to identify whether L1_3 is selected. Continue methods within the same outcome; integrate only after the exact guarded source call, required state producers and strict consumer are connected. No broad census, native gameplay, initializer rediscovery, graph/reset/vtable census, P382 work, captured-state injection or /loop. Iteration969 is the fourth and final iteration allowed by this N=4 cycle; complete the strategic review before any later RE iteration."
+}

@@ -25,7 +25,7 @@ parser.add_argument(
 )
 parser.add_argument(
     "--script-name",
-    choices=("DispatchDump.java", "FuncAt.java"),
+    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java"),
     default="DispatchDump.java",
 )
 parser.add_argument("--run-id", default="iteration862-tooling-recovery")
