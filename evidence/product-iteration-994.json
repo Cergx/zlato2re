@@ -1,0 +1,81 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 994,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 2,
+  "global_milestone": "G4",
+  "title": "Authored L1_3 T11 Server registration and OnHover dispatch path",
+  "status": "RESEARCH_ONLY_STATIC_T11_SERVER_TRIGGER_CHAIN_RECOVERED_RUNTIME_TARGET_UNKNOWN",
+  "intended_outcome": "Trace the authored T11 OnHover script through Server trigger registration, descriptor resolution, event dispatch, and the bounded eligibility path without assuming sampled Client type-0x20 objects contain it.",
+  "actual_result": "Targeted Server.dll Ghidra queries recovered the static chain: the text SEF trigger parser copies literary_name/script_name and sets active/visible/transition bits; the initializer resolves TDSC by literary name, stores expanded record/descriptor pointers, and passes the authored script to the event parser; OnHover maps to event code 1 and calls the event executor. The eligibility-like Server registry scan selects class code 4 and calls a predicate using object+0x150 and expanded-record bit 0x10. Its observed caller gates scheduled paths, not cursor delivery. The exact L1_3 T11 source row/script are established by existing product843 and packaged-resource evidence. No live T11 object, Client hit target, screen projection/mask, native transition, or destination state continuity was observed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "reason": "The live Server T11 registration/eligibility and Client target/projection join remain unobserved; no safe ordinary-input target is established."
+  },
+  "recovered_contracts": {
+    "text_trigger_fields": {
+      "parser": "Server.dll FUN_14023aa0",
+      "literary_name_object_offset": "0x48",
+      "script_name_object_offset": "0x174",
+      "inv_name_object_offset": "0x27c",
+      "cells_name_object_offset": "0x384",
+      "is_active_flag": "object+0x14 bit 0x100",
+      "is_visible_flag": "object+0x14 bit 0x200",
+      "is_transition_flag": "object+0x14 bit 0x400",
+      "next": "calls FUN_14023180"
+    },
+    "tdsc_and_script_registration": {
+      "initializer": "Server.dll FUN_14023180",
+      "lookup": "resource-interface vtable +0x0c using object+0x4c; -1 raises Can't find trigger",
+      "record": "resource-interface vtable +0x1c; stored at object+0x16c",
+      "descriptor": "resource-interface vtable +0x34 + record[+0x110]*200; stored at object+0x170",
+      "script_input": "object+0x178 to FUN_14022e28",
+      "authored_t11": "L1_3_T11_exit_to_L1_2, exact tuple [5,11,-1,2933,21], script tg_exit_L1_2.scr; prior exact packaged evidence establishes OnHover WD_LoadArea(L1_2,L1_2_e_L1_3)"
+    },
+    "event_dispatch": {
+      "parser": "Server.dll FUN_14022e28 constructs %s\\scripts\\%s and parses event names",
+      "event_codes": {
+        "OnLeave": 0,
+        "OnHover": 1,
+        "OnClick": 2,
+        "OnEnter": 3
+      },
+      "hover_call": "FUN_1402308c(this, scriptContext, 1)"
+    },
+    "server_eligibility_boundary": {
+      "scan": "FUN_14033f84 selects registry entries where (object+0x14)&0x3e == 4 then calls FUN_14022de4",
+      "predicate": "false when object+0x150 != 0; otherwise tests bit 0x10 in the dword at object+0x158+0x110",
+      "caller_limit": "FUN_14015eb0 uses the scan to gate scheduled paths; this is not proof of mouse hit/hover delivery or that authored T11 passes the predicate",
+      "live_t11_fields": "not sampled"
+    },
+    "cross_module_distinction": "Server class-code-4 trigger parsing/event state is distinct from Client.dll factory type masks and the sampled type-0x20 paired-door population; Client type-0x20 samples still map only to T13-T16 (product993)."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "Static authored registration/OnHover mapping is now bounded, but native eligibility/input delivery, Client hit target/projection, and same-session destination continuity are unverified. A port transition would still invent behavior."
+  },
+  "verification": {
+    "server_onhover_xref": "runs/iteration994-t11-hover-xref/query-script.log; exact file-offset-to-VA conversion verified from evidence/pe-inventory.json Server.dll .data1 mapping; two refs in FUN_14022e28.",
+    "server_trace": "runs/iteration994-t11-server-trace/static-trace.md; decompilation of FUN_14023aa0, FUN_14023180, FUN_14022e28, FUN_14033f84, FUN_14022de4 and caller FUN_14015eb0 preserved in runs/iteration994-t11-* logs.",
+    "client_factory_control": "Client.dll factory FUN_120c1ef8 and typed vtable initializer mapping checked with explicit program identity; type-0x20 paired initializer remains the door-object control from product993, not a T11 identity claim.",
+    "read_only_gdb_queries": "All eleven runs under runs/iteration994-t11-* used the verified Ghidra project-copy runner and report query markers, unchanged disposable-project hashes and owned-process cleanup.",
+    "port_verification": "No port behavior or source surface changed; no runtime smoke claimed.",
+    "cleanup": "No GoldenLand/DXWnd runtime or instrumentation was started. Ghidra MCP analysis was on Client.dll; disposable headless Server projects were hash-checked and cleaned by the existing runner."
+  },
+  "remaining_limits": [
+    "Live Server T11 object/key/script/flag/descriptor state and exact eligibility outcome are unknown.",
+    "The Server event-name chain is not joined to the actual Client cursor/hit target, projected rectangle or mask for T11.",
+    "No ordinary T11 hover, WD_LoadArea handoff, destination identity, current-owner continuity, named-state continuity, inventory consumer, or dated Journal consumer was observed.",
+    "No implementation is justified until the native same-session continuity input and real destination consumers are observed."
+  ],
+  "next_action": "Iteration995: use the existing screenshot/state-gated C023 source runner to inspect the live Server class-code-4 registry for the exact T11 literary_name/script_name and active/visible/transition flags; capture its expanded record/descriptor and the corresponding Client object/hit geometry without input. Reuse product843/993/994 and the verified Server read-only query tools. Only send ordinary hover after an exact target, projected hit/mask, and visual/source gates are established; then verify the exact L1_3-to-L1_2 handoff and destination identity/owner/named/Journal consumers. If no live T11 object is present, pivot within C023 to the source/registration producer or a useful in-plan route, not another type-0x20 sample.",
+  "state_integrity": {
+    "recorded_at_iteration": 994,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
