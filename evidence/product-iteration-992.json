@@ -1,0 +1,110 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 992,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 1,
+  "global_milestone": "G4",
+  "title": "Bounded live Client manager and T11 registry scan",
+  "status": "RESEARCH_ONLY_LIVE_RECEIVER_OBSERVED_T11_IDENTITY_UNRESOLVED",
+  "intended_outcome": "Use the statically established Client registry receiver on a screenshot/state-gated L1_3 session, identify the authored T11 exit object by occupied registry entry and validated record/vtable/descriptor, and permit no-button hover only after exact target and screenshot gates.",
+  "actual_result": "The corrected read-only scan observed ClientBase+0x110f28 as manager 0x41454e8 with vptr 0x121332a0. Its table/bitmap/count fields were readable and bounded. There were 23 occupied registry slots and two type-0x20 entries: registry keys 20 and 21, whose sampled record+0x110 values were 14 and 16. Neither was joined to the authored T11 tuple [5,11,-1,2933,21]; the relation between the raw TDSC tuple and this runtime record layout remains unverified. No T11 candidate, descriptor/mask hit point, hover hit, destination transition or continuity effect was established. The run stopped at the visible 31B4 reply gate before that reply was selected.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": true,
+    "run_paths": [
+      "runs/iteration992-t11-native-attempt7/",
+      "runs/iteration992-t11-native-attempt8/",
+      "runs/iteration992-t11-native-attempt9/",
+      "runs/20261017T135159.356720Z-input-fb76f344/"
+    ],
+    "runner_source": "runs/iteration992-t11-live-runtime/run_native_t11.py",
+    "provenance_limit": "The borrowed runner's item-observation metadata identifies its C021/Iteration984 route template. It was used only to reach the known L1_3 dialogue scene for this bounded receiver scan; it is not evidence of the C023 handoff or destination state. Preserve raw run metadata unchanged.",
+    "runtime_receiver": {
+      "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "module_base": "0x12000000",
+      "manager_global_rva": "0x110f28",
+      "manager_pointer": "0x41454e8",
+      "manager_vtable": "0x121332a0",
+      "manager_vtable_rva": "0x1332a0",
+      "table_pointer": "0x401d8f0",
+      "bitmap_struct": "0x3f33268",
+      "bitmap_pointer": "0x3f33280",
+      "registry_limit": 256,
+      "occupied_registry_slots": 23,
+      "type20_entry_count": 2
+    },
+    "type20_entries": [
+      {
+        "registry_index": 20,
+        "object_pointer": "0x10d30030",
+        "vtable": "0x12125d08",
+        "record_pointer": "0x3cafb14",
+        "descriptor_pointer": "0x481e614",
+        "record_asset_index_at_plus_0x110": 14,
+        "record_xy_at_plus_0x108_i32": [3242, 686]
+      },
+      {
+        "registry_index": 21,
+        "object_pointer": "0x10d30428",
+        "vtable": "0x12125d08",
+        "record_pointer": "0x3cafd3c",
+        "descriptor_pointer": "0x481e7a4",
+        "record_asset_index_at_plus_0x110": 16,
+        "record_xy_at_plus_0x108_i32": [3042, 928]
+      }
+    ],
+    "authored_t11_tdsc_tuple_i32": [5, 11, -1, 2933, 21],
+    "candidate_match_status": "No occupied type-0x20 entry had record+0x110 == 11 in this sample. This is not proof T11 is absent because its raw-tuple-to-runtime-record field mapping and exact source route are not established.",
+    "screenshot_gate": {
+      "screenshot": "runs/iteration992-t11-native-attempt9/iter992-stage2_reply_0x31B4-before.png",
+      "visible_stage": "Kotar dialogue reply 31B4, before selection; LastPhrase=0x31A7, LastAnswer=0x31AD",
+      "target_reply_input_count": 0,
+      "gate_answer": "ABORT",
+      "result": "The unrelated 31B4 reply was withheld; no T11 hover was attempted."
+    },
+    "state_or_owner_changes": "No before/after continuity bracket. No native destination or item/named-state change is claimed.",
+    "attempts": [
+      {
+        "run": "iteration992-t11-native-attempt7",
+        "result": "The helper compared the observed manager vptr 0x121332a0 against the mistaken module RVA +0x132a0 and returned mismatch. It captured one stage2 snapshot; no stage2 reply was selected."
+      },
+      {
+        "run": "iteration992-t11-native-attempt8",
+        "result": "A syntax dry-run reserved the fresh output directory; the subsequent runtime launch correctly refused to reuse it. No game process launched from this attempt."
+      },
+      {
+        "run": "iteration992-t11-native-attempt9",
+        "result": "Corrected the manager-vptr RVA to +0x1332a0, scanned only occupied entries within the 0x100 bound, then aborted at the screenshot gate because no T11 object/mask candidate was established."
+      }
+    ]
+  },
+  "recovered_contracts": {
+    "live_receiver": "Observed at ClientBase+0x110f28; the process-local manager pointer had the constructor-known vptr 0x121332a0 (RVA +0x1332a0).",
+    "bounded_registry": "The live manager table pointer, bitmap pointer and 0x100 limit were readable; occupied bits numbered 23. Exactly two sampled entries had type-0x20 vptr 0x12125d08, at keys 20 and 21.",
+    "t11_join": "OPEN. Runtime record+0x110 values 14/16 do not establish identity against raw TDSC tuple [5,11,-1,2933,21]. Do not treat key21 or trigger index11 as an object key without a recovered field mapping."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The bounded scene sample did not identify a unique T11 object or descriptor/mask point. A hover or transition would be an unsupported guess."
+  },
+  "verification": {
+    "static_basis": "evidence/product-iteration-991.json and runs/iteration991-t11-registration-owner/static-trace.md; raw authored tuple source is evidence/product-iteration-843.json.",
+    "runtime_capture": "runs/iteration992-t11-native-attempt9/item-observation.json and execution-manifest.json; screenshot hash recorded in the item-observation.",
+    "cleanup": "automation.goldenctl.process_rows() showed no GoldenLand.exe or dxwnd.exe after abort. python -m automation.disposable reset returned reset=true, baseline_hashes_match=true, external_writes=false; work_root=runtime/disposable/work.",
+    "validator": "python tools/validate_evidence.py passed after workflow report recording: 1329 evidence files, 0 failures.",
+    "code_changed": false
+  },
+  "remaining_limits": [
+    "The runner used for scene setup is C021-derived; no native C023 source-to-destination handoff was observed.",
+    "The authored TDSC fields have not been joined to Client type-0x20 runtime record fields; the two observed entries cannot be labeled T11.",
+    "No descriptor/mask candidate, pointer hit, destination scene, same-Hero identity bracket, item/named-state continuity or destination Journal check was captured.",
+    "No port code or gameplay behavior changed."
+  ],
+  "next_action": "For Iteration993, first establish the TDSC-to-Client-registration field mapping for L1_3_T11_exit_to_L1_2 from targeted parser/registration dataflow and verify a C023-specific source-scene runner/provenance before another runtime. Then capture only a unique occupied type-0x20 T11 candidate and its descriptor/mask; do not equate raw field 11 or registry key21 to the other without evidence. Mandatory slow review is due before any start after Iteration993 (C023 N=5).",
+  "state_integrity": {
+    "recorded_at_iteration": 992,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

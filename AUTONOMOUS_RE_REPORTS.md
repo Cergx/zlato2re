@@ -64,3 +64,13 @@ Iteration989 (C023). Intended outcome: identify native L1_3 T11 cursor hit geome
 <!-- re-report {"iteration": 991, "iteration_id": "Iteration991", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "3d4d446232b0b53c968b050986e88c453317e158014f7fcdffce1853c3eb5a1a"} -->
 Iteration991, RE-C023 r1. Research-only: resolved the native Client type-0x20 registry receiver statically. `FUN_120caac0` constructs the 0x718-byte manager, publishes `DAT_12110f28`, and `GetClientAPI` returns it in output slot6; constructor vptr/base and receiver-relative table/bitmap/count are documented in `runs/iteration991-t11-registration-owner/static-trace.md` and `evidence/product-iteration-991.json`. No gameplay behavior or port code added; no runtime or input was used. Live pointer, T11 registry identity/descriptor/mask and destination effects remain open. Next: use the proven manager accessor in a fresh gated L1_3 sample and scan occupied keys by authored tuple, not assumed index21. Verification was targeted Client.dll decompilation and xrefs. Time/usage unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 992, "iteration_id": "Iteration992", "cycle_id": "RE-C023", "started_utc": "2026-10-17T13:32:55.046301+00:00"} -->
+
+<!-- re-report {"iteration": 992, "iteration_id": "Iteration992", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "91366f994464209c9b4f3071b2701489778c20bea40d7d9d4222f0e81b960db8"} -->
+Iteration992 — RE-C023 r1. Intended outcome: observe the live Client registry and identify the authored L1_3 T11 object through its occupied entry, vptr and record/descriptor, without guessing an index or input point.
+
+Research-only. A first runner check had the wrong vptr RVA; the observed manager vptr is `0x121332a0`, i.e. Client RVA `0x1332a0`. After correcting that, the bounded scan read the manager at `ClientBase+0x110f28`, a `0x100` registry bound and 23 occupied slots. Two type-0x20 entries at keys20/21 had sampled `record+0x110` values14/16, not a defensible join to authored TDSC `[5,11,-1,2933,21]`. The runner provenance was C021/Iteration984; it was used only to reach a visible pre-reply scene and is not C023 handoff evidence. Screenshot gate at 31B4 was explicitly aborted before that reply; no T11 hover, destination, continuity effect or port behavior.
+
+Verified: `evidence/product-iteration-992.json`, `runs/iteration992-t11-native-attempt9/`; no GoldenLand/DXWnd process remained, disposable baseline hashes matched, external_writes=false. Next: recover the exact TDSC-to-registration field mapping and verify a C023-specific source runner before another runtime. Usage/time unavailable.
+<!-- /re-report -->
