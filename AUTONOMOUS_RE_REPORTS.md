@@ -3,11 +3,13 @@
 # Active autonomous RE iteration reports
 
 RE-C020 revision1, G2, baseline/review baseline975, N=4 maximum unique starts
-including failures/interruption;0/4 at planning. Target: scene-specific terrain-
-checked movement integrated into the actual calculated L1_3 session with owner,
-dialogue and journal continuity. Required input producers and actual consumer
-verification are mandatory; a terrain dump, route fixture or camera pan is partial.
-Explicit admitted terrain-only PORT_ONLY limits do not imply native parity.
+including failures/interruption; 2/4 recorded (Iterations976–977 research-only).
+Active cycle; no review/reporting transition pending. Target: scene-specific
+terrain-checked movement integrated into the actual calculated L1_3 session
+with owner, dialogue and journal continuity. Required input producers and actual
+consumer verification are mandatory; a terrain dump, route fixture or camera pan
+is partial. Explicit admitted terrain-only PORT_ONLY limits do not imply native
+parity.
 
 C019 revision1 genuinely closed completed975–975,1/4 for its resource-backed
 read-only two-name outcome. Its exact final plan and all active reports, including
@@ -25,13 +27,32 @@ STATE/sole NEXT before C020 work. This empty header does not activate the cycle
 or clear pending review. After activation one separate task-role reporter covers
 closed C019 using its immutable inputs; earlier closures/results remain unchanged.
 
-RE-C020 has one canonical start/report: Iteration976 closed research-only.
-Status helper counts one unique start of N=4; no review or reporting transition
-is pending. Only default appends canonical starts/reports; only strategist
-archives/resets this file. Next unused start is 977; no future start is recorded.
+RE-C020 has two canonical start/reports: Iterations976 and977, both closed
+research-only. `re_workflow.status` counts two unique starts of N=4; no review
+or reporting transition is pending. Only default appends canonical starts/reports;
+only strategist archives/resets this file. Next unused start is 978; no future
+start is recorded.
 
 <!-- re-start {"iteration": 976, "iteration_id": "Iteration976", "cycle_id": "RE-C020", "started_utc": "2026-10-17T04:25:28.734758+00:00"} -->
 
 <!-- re-report {"iteration": 976, "iteration_id": "Iteration976", "cycle_id": "RE-C020", "outcome": "research-only", "body_sha256": "5bf358c551d1f329415a49fed37958ae27ab69d7fff4710d3505f18332ae5b2f"} -->
 Iteration976 / C020. Intended: resolve the L1_3 movement terrain source/domain and coordinate contract needed for a terrain-checked mover in the actual Kotar consumer. Result: research-only; acceptance unmet; no new gameplay behavior or code. Client.dll static query: `cell_noway_small` and `cell_noview_small` xref only to the loader that stores resource handles at object+0x955c/+0x9560. The bounded direct-field instruction query (282,970 parsed instructions; constructor positive control) returned only constructor, cleanup and reset sites; map-dimension diagnostics belong to a debug/person-list function. L1_3's four MHDR value slots have 199–215 distinct values each; their correlation with layer.jpg brightness does not establish walkability. Exact blocker: native L1_3 terrain producer and movement-coordinate transform remain unknown. Do not reuse image luminance, MHDR absent/index predicates, RL_5 samples or debug asset names as collision semantics. Verification and hashes: `runs/iteration976_l13_3_debugcell-xref/terrain-source-probe.md`, `ghidra-responses.txt`; no runtime launched. Next: trace an actual movement/collision consumer to its terrain source and map-space transform, then connect only supported behavior to `replay.input_play`. Usage/time unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 977, "iteration_id": "Iteration977", "cycle_id": "RE-C020", "started_utc": "2026-10-17T04:39:40.653217+00:00"} -->
+
+<!-- re-report {"iteration": 977, "iteration_id": "Iteration977", "cycle_id": "RE-C020", "outcome": "research-only", "body_sha256": "710df69a7283ad2206ab44e56af9a5786d6cdd15afbd6bf8695abc51b4a85e16"} -->
+# Iteration977 — RE-C020 static terrain-source probe
+
+**Goal:** connect the native L1_3 movement gate to scene terrain and coordinate mapping before integrating the Kotar mover.
+
+**Result:** Server.dll `FUN_1401ff50` queues movement only after `FUN_14015b48` returns 0. The gate checks bounds against object fields +0x50/+0x54 and tests `DAT_14088dac` at target/footprint coordinates. `FUN_14012b18` allocates a width×height dword grid initialized to `-1`; two callers source dimensions through vtable +0x48 and load level `.sef` data. `FUN_140319a0` parses named SEF `cell_groups` into its owner object at +0x1ce4. No dataflow from those groups to the movement grid, populated-value meaning, terrain source, or click-to-grid transform was established. This does not prove the grid is terrain or actor occupancy.
+
+The exact L1_3 SEF member hashes to `abdbee6b08f369902bc77a612f8cb49d965a8dd0d101b9fc64fbedbe564e4aa9`; the existing parser returned 14 groups/26 coordinates without overflow or unknown tokens. LVL `BLK_CGRP` remains unjoined.
+
+**Executable gameplay added:** none. Only the bounded Ghidra direct-global-reference query was added; its read-only runner smoke passed. No game launch. All nine Ghidra manifests report successful verification and cleanup.
+
+**Evidence:** `evidence/product-iteration-977.json`; logs/manifests under `runs/iteration977-*`.
+
+**Next:** trace a concrete grid-cell writer and the L1_3 click-to-grid mapping; test whether SEF `cell_groups` or LVL `BLK_CGRP` reaches the gate before integrating terrain. Usage/time: unavailable.
 <!-- /re-report -->

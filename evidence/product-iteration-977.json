@@ -1,0 +1,66 @@
+{
+  "iteration": 977,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Does the native Server movement gate and L1_3 cell-group data identify the scene-specific terrain producer and coordinate mapping required by the Kotar mover?",
+  "result": {
+    "ghidra_program": {
+      "name": "Server.dll",
+      "image_base": "0x14000000",
+      "language": "x86:LE:32:default",
+      "source_project": "runtime/ghidra_proj (queried via disposable read-only project copies)",
+      "module_sha256": null,
+      "module_sha256_note": "The Ghidra runner manifest records project-file hashes and unchanged disposable-copy verification, not the analyzed PE module hash."
+    },
+    "movement_gate": {
+      "function": "FUN_14015b48",
+      "body": "0x14015b48..0x14015c32",
+      "caller": "FUN_1401ff50 at 0x1401ff50",
+      "observed_contract": "Checks coordinate bounds against object fields +0x50/+0x54, then indexes global DAT_14088dac using row*width+column for the supplied coordinate-pair list. Entries equal to -1 or the value at the caller-supplied object offset +0x20 pass this part of the gate; other values reject. FUN_1401ff50 queues the movement request only when the gate returns 0.",
+      "semantic_limit": "This is a native movement/grid gate, but the grid values' semantic source, actor identity and relation to terrain/walkability remain unproven."
+    },
+    "grid_initialization": {
+      "global": "DAT_14088dac",
+      "constructor": "FUN_14012b18",
+      "constructor_contract": "Allocates width*height dwords using dimensions supplied by callers and initializes every entry to 0xffffffff. The two caller functions FUN_140312c0/FUN_140325fc obtain dimensions through DAT_14088e30 vtable slot +0x48; both load a level-specific single/multiplayer .sef resource.",
+      "population_limit": "Direct global references include the allocation/initialization and reset sites, but the source and semantic meaning of subsequent grid-cell values were not recovered."
+    },
+    "sef_cell_groups": {
+      "member": "levels\\single\\l1_3\\l1_3.sef",
+      "member_bytes": 6964,
+      "sha256": "abdbee6b08f369902bc77a612f8cb49d965a8dd0d101b9fc64fbedbe564e4aa9",
+      "existing_parser": "replay/script_parser.py parse_cell_groups",
+      "records": 14,
+      "coordinate_pairs": 26,
+      "overflow": 0,
+      "unknown_tokens": 0,
+      "termination": "outer brace",
+      "native_handler": "FUN_140319a0 stores named cell_ coordinate-pair lists in the SEF owner object at +0x1ce4.",
+      "semantic_limit": "No direct dataflow from these SEF lists to DAT_14088dac or the movement gate was established. Their coordinates are not admitted as terrain/walkability. The LVL BLK_CGRP payload is a separate namespace; do not join by apparent name or byte resemblance."
+    },
+    "input_and_scope": {
+      "lvl_member": "levels\\lvl\\l1_3.lvl",
+      "lvl_sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+      "cgrp_bytes": 3106,
+      "source_scope": "Exact L1_3 members and targeted Server functions only; no full corpus claim."
+    }
+  },
+  "behavior_added": false,
+  "code_changed": true,
+  "code_change_note": "Added tools/ghidra/GlobalDataRefs.java and read-only-runner allowlist/marker/docs support to trace direct data references. Runner smoke passed; no game implementation changed.",
+  "runtime": "No game launch, native input, debugger, instrumentation or persistent runtime state change. Each Ghidra query used a disposable read-only Server.dll project copy.",
+  "verification": "Five targeted Server Ghidra runner invocations (movement gate, direct grid-global refs, grid constructor, constructor callers, and SEF cell-group handler) reported passed; their manifests report query verification, source/disposable project-content unchanged, cleanup verified and no matching processes/locks. Existing exact-closure Pak/Level readers and existing SEF cell-group parser were used for the pinned L1_3 members; no walkability rule or coordinate transform inferred.",
+  "evidence_paths": [
+    "runs/iteration977-terrain-source-probe.md",
+    "runs/iteration977-l13-movement-gate/query-console.log",
+    "runs/iteration977-l13-movement-gate-instructions/query-console.log",
+    "runs/iteration977-terrain-grid-xrefs/query-script.log",
+    "runs/iteration977-grid-constructor/query-console.log",
+    "runs/iteration977-grid-constructor-callers/query-console.log",
+    "runs/iteration977-grid-init-a/query-console.log",
+    "runs/iteration977-grid-init-b/query-console.log",
+    "runs/iteration977-sef-cell-groups/query-console.log"
+  ],
+  "next": "Iteration978: trace a concrete caller/populator of the Server grid and the actual L1_3 click-to-grid transform; test whether either SEF cell_groups or LVL BLK_CGRP reaches that movement consumer before integrating any terrain policy. Reuse the existing input_play consumer and the exact-closure decoders; do not treat the -1-initialized Server grid as terrain or occupancy until supported.",
+  "usage_time": "unavailable"
+}

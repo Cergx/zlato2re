@@ -25,7 +25,7 @@ parser.add_argument(
 )
 parser.add_argument(
     "--script-name",
-    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java", "ServerCallbackProviderRefs.java"),
+    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java", "ServerCallbackProviderRefs.java", "GlobalDataRefs.java"),
     default="DispatchDump.java",
 )
 parser.add_argument("--run-id", default="iteration862-tooling-recovery")
@@ -61,6 +61,8 @@ def positive_control_matches(
         marker = f"### VTABLE QUERY {address.removeprefix('0x')}"
     elif script_name == "ServerCallbackProviderRefs.java":
         marker = f"### CALLBACK DATA QUERY {address.removeprefix('0x')}"
+    elif script_name == "GlobalDataRefs.java":
+        marker = f"### GLOBAL DATA REFS {address.removeprefix('0x').lower()}"
     else:
         marker = f"### FUNCTION {address.removeprefix('0x')}"
     needle = marker.casefold()

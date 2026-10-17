@@ -106,6 +106,14 @@ The read-only copy runner accepts this script and checks the exact query marker.
 The script was added after broad disassembly text output could not reliably
 cover the full module. It is a targeted query, not a general reference census.
 
+### `GlobalDataRefs.java <address>`
+Prints up to256 Ghidra references to one supplied data address, with the source
+instruction and containing function. Use with
+`--script-name GlobalDataRefs.java --address 0x14088dac` through the read-only
+project-copy runner. It is a focused direct-reference query; absent results do
+not refute computed aliases or indirect accesses.
+
+
 ### `FindCsLoader.java`
 Heuristic sweep for container readers. **KNOWN TOO LOOSE** — returns dozens of
 hits clustered in the CRT/thunk region at the image base. Kept as a record of the
