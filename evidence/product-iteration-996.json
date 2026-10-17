@@ -1,0 +1,97 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 996,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 2,
+  "global_milestone": "G4",
+  "title": "C023 native source route and bounded Server registry observation",
+  "status": "RESEARCH_ONLY_SERVER_CLASS4_SCOPE_BOUNDED_T11_JOIN_UNRESOLVED",
+  "intended_outcome": "Use the existing screenshot/state-gated L1_3 route and the verified Server registry root to identify the authored T11 runtime object and a direct Client target/hit join; do not issue target input without that evidence.",
+  "actual_result": "The ordinary route re-observed replies 0x31B4, 0x3AAD, and 0x3583 and reached a settled closed-dialogue L1_3 frame. The terminal-selection bracket recorded LastPhrase 82->15151, LastAnswer 15021->13699, MainQuest 0->1, GetWeapon 0 unchanged, and Kotar_povtor 1 unchanged. Hero current owner39 contained only kind18/reference812/amount1000 before and additionally kind25/reference1019/amount1 after; equipment owner37 remained empty. No bow, arrows, or equipment grant was observed. The passive Server observer verified the manager/table layout and counted 23 occupied slots with zero objects matching class code4. Its implementation reads T11 name/script fields only after that class4 filter; zero class4 candidates means no names were examined, so the raw SERVER_T11_NOT_FOUND label is not a global Server-registry absence result. Two sampled Client type20 records referenced asset indices13-16, not11; this does not census other Client types. No T11 target or hit-point join was established. The final visual gate required ABORT, and no target hover or transition input was sent.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": true,
+    "input_sent": true,
+    "instrumentation": false,
+    "input_scope": "ordinary visible dialogue choices and validated inventory open/close controls; item inspection used no-button mouse hover only",
+    "target_hover_or_transition_input": false,
+    "result": "Final target-region visual gate explicitly aborted before any T11-target input. Harness reported reset=true, baseline_hashes_match=true, external_writes=false; read-only owned-process check returned no GoldenLand/DXWnd rows."
+  },
+  "recovered_contracts": {
+    "observed_dialogue_and_state": {
+      "route": ["0x31B4", "0x3AAD", "0x3583"],
+      "LastPhrase": {"before": 82, "after": 15151},
+      "LastAnswer": {"before": 15021, "after": 13699},
+      "L1_Svetlograd_s1_MainQuest": {"before": 0, "after": 1},
+      "L1_Svetlograd_n1_GetWeapon": {"before": 0, "after": 0},
+      "Kotar_povtor": {"before": 1, "after": 1},
+      "context": {"before": "generation5 active", "after": "generation6 inactive"}
+    },
+    "observed_owner_effect": {
+      "Hero_identity": "unique live Server type2 actor with inline name Hero; sampled key22",
+      "equipment_owner_key": 37,
+      "equipment_owner_items_before_and_after": [],
+      "current_owner_key": 39,
+      "before": [{"kind": 18, "reference": 812, "amount": 1000, "record_sha256": "42277791fc77a9bc23ebba93c861120e285c7416e3577ef33e0dc72b9d76a075"}],
+      "after_additional_item": {"kind": 25, "reference": 1019, "amount": 1, "record_sha256": "eef7ec8be309525ba061b8920428e2c59041fc519eaabcf6af3423ba47be1c14"},
+      "meaning_limit": "Temporal owner bracket after reply selection; does not establish an equipment assignment."
+    },
+    "visible_item_names": {
+      "reference_1019": {"tooltip": "Браслет Алдана", "screenshot": "runs/iteration996-t11-native-attempt9/iter996-inventory-item1019-after-hover.png"},
+      "reference_812": {"tooltip": "Деньги", "screenshot": "runs/iteration996-t11-native-attempt9/iter996-inventory-hover-812-control.png"}
+    },
+    "server_registry_observation": {
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "preferred_base": "0x14000000",
+      "manager_global_rva": "0x88dc4",
+      "manager_pointer": "0x40141f8",
+      "manager_vtable": "0x14092ea0",
+      "table_pointer": "0x401ae78",
+      "occupancy_descriptor": "0x3d6f0c8",
+      "bound": 256,
+      "occupied_registry_slots": 23,
+      "class_code4_entries": 0,
+      "scope_correction": "The adapter filters to class code4 before reading object+0x4c/+0x178. Since class_code4_entries=0, it inspected zero Server names/scripts. This cannot establish whether T11 exists in other registry object types. See runs/iteration996-t11-server-observer/observer-scope-correction.md."
+    },
+    "client_sample": {
+      "manager_global": "ClientBase+0x110f28",
+      "known_type20_objects_sampled": 2,
+      "record_asset_indices": [[14, 15], [13, 16]],
+      "authored_T11_asset_index": 11,
+      "scope": "Not a global Client object-type census; no direct T11-to-hit-target join."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "No supported ordinary T11 target/hit consumer or source-to-destination result was established. The run adapter is research tooling; its class4-only match scope is explicitly corrected rather than treated as an absence claim."
+  },
+  "verification": {
+    "runner": "python runs/iteration996-t11-server-observer/run_native_t11_c023.py --run-id=iteration996-t11-native-attempt9",
+    "raw_sample": "runs/iteration996-t11-native-attempt9/item-observation.json",
+    "harness_log": "runs/iteration996-t11-native-attempt9/harness-stdout.log",
+    "scope_correction": "runs/iteration996-t11-server-observer/observer-scope-correction.md",
+    "screenshots": [
+      "runs/iteration996-t11-native-attempt9/iter996-stage2_reply_0x31B4-no-input.png",
+      "runs/iteration996-t11-native-attempt9/iter996-early_reply_0x3AAD-no-input.png",
+      "runs/iteration996-t11-native-attempt9/iter996-terminal_reply_0x3583-after-settle.png",
+      "runs/iteration996-t11-native-attempt9/iter996-inventory-item1019-after-hover.png",
+      "runs/iteration996-t11-native-attempt9/iter996-t11-after-inventory-close.png"
+    ],
+    "passive_gate": "The exact T11 source candidate/target-region gate received explicit ABORT; no target input was sent.",
+    "cleanup": "Harness reported disposable reset, baseline hashes matched, external_writes=false; owned GoldenLand/DXWnd process check was empty."
+  },
+  "remaining_limits": [
+    "The Server T11 name/script lookup was class4-filtered; no all-type T11 absence/presence result exists.",
+    "FUN_14033f84 class-code4 scheduled scan is not proof the authored T11 object is class4 or that it receives cursor events.",
+    "The sampled two Client type20 records do not establish the full relevant Client registry population; no T11 Client target/hit projection or mask was joined.",
+    "No native T11 hover, WD_LoadArea source-to-destination transition, logical-Hero continuity, destination inventory/Journal consumer, or gameplay implementation was established.",
+    "The observed owner item1019 is not in equipment owner37; item intent/equipment semantics remain unresolved."
+  ],
+  "next_action": "C023 consumed its eighth and final planned start. Invoke the mandatory fresh re-strategist review before any Iteration997. The review must correct the class4-filtered Server absence claim, decide whether an in-plan safe registration/source-producer method remains useful within the unchanged cross-scene outcome/budget or whether C023 should close honestly, and return a coherent next plan/handoff. Do not run another native attempt in this invocation.",
+  "state_integrity": {
+    "recorded_at_iteration": 996,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

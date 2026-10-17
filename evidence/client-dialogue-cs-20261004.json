@@ -20695,5 +20695,15 @@
     "actual_consumer_smoke": "runs/iteration988-item-detail-attempt6/ui/smoke-result.json",
     "actual_selected_screenshot": "runs/iteration988-item-detail-attempt6/ui/inventory-1019-selected.png",
     "remaining_unknown": "The native inventory selector, package-table lookup implementation, full description/rarity/weight producers, equipment category and item actions remain unknown. PORT_ONLY describes this integrated consumer. The exact owner-to-description display agreement is established only for this observed record/session; 1019 is not inferred to be a bow or arrows."
+  },
+  "PRODUCT_ITERATION_996": {
+    "iteration": 996,
+    "cycle_id": "RE-C023",
+    "status": "RESEARCH_ONLY_SERVER_CLASS4_SCOPE_BOUNDED_T11_JOIN_UNRESOLVED",
+    "product": "evidence/product-iteration-996.json",
+    "run": "runs/iteration996-t11-native-attempt9/item-observation.json",
+    "scope_correction": "runs/iteration996-t11-server-observer/observer-scope-correction.md",
+    "finding": "Verified Server table had 23 occupied slots and zero class-code-4 entries; the observer read names/scripts only for class-code-4 objects, so it inspected zero names and cannot assert global T11 absence. Two sampled Client type20 records referenced assets13-16, not11; they do not census all Client types. Final target gate explicitly ABORT; no T11 target input or transition. Re-observed terminal reply route changed MainQuest0->1, LastPhrase82->15151, LastAnswer15021->13699; GetWeapon stayed0; current owner39 gained kind25/reference1019/1 while equipment owner37 stayed empty. No gameplay behavior implemented.",
+    "cleanup": "Harness reset=true, baseline hashes match, external_writes=false; owned GoldenLand/DXWnd process check empty."
   }
 }
