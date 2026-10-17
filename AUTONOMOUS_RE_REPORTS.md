@@ -1,25 +1,29 @@
-<!-- re-reports {"cycle_id":"RE-C018","revision":1,"review_baseline":973,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C019","revision":1,"review_baseline":974,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C018 revision1, G1, baseline/review baseline973, N=4 maximum unique starts
-including failures/interruption;0/4 at planning. Target: both context-specific
-calculated early-farewell0x3AAD choices from reached Kotar phrases0x31B3/0x52,
-their required input producers, supported complete continuations/effects and
-actual strict viewer/session consumers. Checkpoints are dependencies, not queries.
+RE-C019 revision1, G3, baseline/review baseline974, N=4 maximum unique starts
+including failures/interruption;0/4 at planning. Target: exact resource-backed
+localized display names for actual current-owner currency812 and earned quest
+item1019 through the live L1_3 inventory consumer, with required text producers,
+supported resolution and discriminating real-consumer output checks.
+This is independently useful read-only inspection, not equipment/item actions.
 
-C017 revision3 genuinely closed partial966–973,8/8;966 partial and967–973
-research-only. Strict core-call admission/producer-to-consumer acceptance was not
-met. Its final r3 plan and all eight starts/reports, including stale counted4/8
-preambles and the971 correction, are verbatim under `reviews/archive/RE-C017/`;
-`closure.json` records authoritative complete accounting. Earlier revision archives
-remain superseded revisions, not cycle closes. Review: `reviews/review-RE-C017.md`.
+C018 revision1 genuinely closed completed974–974,1/4 against its explicitly
+calculated PORT_ONLY two-route target. Its exact final plan and active reports,
+including the canonical974 start/completed report and stale planning-time
+preambles, were archived and byte-verified before this reset:
+`reviews/archive/RE-C018/task-plan-r1.md`, `iteration-reports.md`, `closure.json`.
+Review: `reviews/review-RE-C018.md`; pre-reset recovery:
+`reviews/transitions/RE-C018.pre-reset.json`. Native0x3AAD selection/results,
+bow/arrows, equipment and natural admission remain unknown.
 
 Successor plan: `AUTONOMOUS_RE_TASK_PLAN.md`; ready transition:
-`reviews/transitions/RE-C017.json`. Default must verify/activate and align factual
-STATE/sole NEXT before C018 work. This empty header does not activate the cycle.
-After activation one separate task-role reporter covers closed C017 from immutable
-archives. C016 reporting remains acknowledged; no reporting event for revisions.
+`reviews/transitions/RE-C018.json`. Default verifies/activates and aligns factual
+STATE/sole NEXT before C019 work. This empty header does not activate the cycle
+or clear pending review. After activation one separate task-role reporter covers
+closed C018 using its immutable sources. Earlier cycle reports/results and
+C017's partial closure remain unchanged; no reporting event for plan revisions.
 
-No C018 substantive iteration has started. Only default appends canonical starts/
-reports; only strategist archives/resets this file. High-water973 is preserved.
+No C019 substantive iteration has started. Only default appends canonical starts/
+reports; only strategist archives/resets this file. High-water974 is preserved.

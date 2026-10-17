@@ -527,6 +527,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                          if resumed_session is not None else {}),
         'current_quests': current_quests,
         'current_diary': current_diary, 'game_clock': current_clock,
+        'clock_after_id': None,
         'quest_window': None, 'quest_body': None,
         'dialogue_delivery': (resumed_session.delivery
                               if resumed_session is not None else None),
@@ -1615,6 +1616,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         else:
             page, anchor = _anchor_calculated_kotar_page(
                 calculated, dialogue_anchor_records)
+            page, anchor = _calculated_kotar_early_farewell_choice(
+                calculated, page, anchor)
             if (page.get('keys') == [0x3B2F, 0x3583]
                     and 0x3583 not in anchor.get('selectable_keys', ())):
                 page = _calculated_kotar_farewell_choice(
@@ -1681,6 +1684,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'enabled only because its full resource route calculates the '
                 'supported Kotar_povtor increment and close; that reply has not '
                 'been selected in native play. Audio remains PORT_ONLY.'))
+            deferred_command_label.pack(before=label)
+        elif (deferred_command_label is not None
+              and page.get('calculated_only_early_farewell_context') is not None):
+            deferred_command_label.configure(text=(
+                'Calculated PORT_ONLY 0x3AAD choice for phrase 0x%X, added '
+                'from the compiled dialogue resource. Native row visibility, '
+                'selection and result are not claimed; this calculation reaches '
+                'the common 0x3B2F farewell page. The later 0x3583 item/quest '
+                'effects remain separately resource-gated.'
+                % page['calculated_only_early_farewell_context']))
             deferred_command_label.pack(before=label)
         elif (deferred_command_label is not None
               and page.get('calculated_only_selectable_keys')):
@@ -2053,6 +2066,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def quit_viewer():
         state['done'] = True
+        after_id = state.get('clock_after_id')
+        if after_id is not None:
+            try:
+                root.after_cancel(after_id)
+            except tkinter.TclError:
+                pass
+            state['clock_after_id'] = None
         refresh()
     def run_port_only_scene_switch():
         nonlocal scene, player, viewport_size, sef_inventory_records
@@ -2351,12 +2371,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         static_hud_layer).save(os.path.join(output_dir, 'play_start.png'))
     def clock_tick():
         if state['done'] or state['game_clock'] is None:
+            state['clock_after_id'] = None
             return
-        state['game_clock'] = state['game_clock'].update(int(time.monotonic() * 1000))
-        root.after(50, clock_tick)
+        state['game_clock'] = state['game_clock'].update(
+            int(time.monotonic() * 1000))
+        state['clock_after_id'] = root.after(50, clock_tick)
 
     if current_clock is not None:
-        root.after(50, clock_tick)
+        state['clock_after_id'] = root.after(50, clock_tick)
+
     refresh()
     refresh_kotar_admission_button()
     root.mainloop()
@@ -3013,6 +3036,94 @@ def _anchor_calculated_kotar_page(page, anchors):
         'selectable_keys': list(anchor.get('selectable_keys', ())),
         'lines': display_lines,
     }, anchor)
+
+
+def _calculated_kotar_early_farewell_choice(calculated, anchored_page, anchor):
+    """Add the authored 0x3AAD reply only at its two verified port contexts.
+
+    The new button is calculated PORT_ONLY input. It neither upgrades captured
+    row visibility nor proves native reply selection.
+    """
+    contexts = {
+        0x31b3: {
+            'keys': [0x31b3, 0x31b4, 0x3aad],
+            'viewer_index': 2,
+            'source': 'captured Kotar stage-2 verified reply',
+            'display_keys': [0x31b3, 0x31b4],
+            'selectable_keys': [0x31b4],
+        },
+        0x52: {
+            'keys': [0x52, 0x31b7, 0x3aad],
+            'viewer_index': 3,
+            'source': 'captured Kotar phrase 0x52 with visible reply rows',
+            'display_keys': [0x52, 0x31b7, 0x3aad],
+            'selectable_keys': [0x31b7],
+        },
+    }
+    keys = list(calculated.get('keys', ()))
+    if not keys or keys[0] not in contexts:
+        return anchored_page, anchor
+    context = contexts[keys[0]]
+    if (keys != context['keys']
+            or calculated.get('source') != 'CSCRIPT_CALCULATED'
+            or anchor.get('viewer_index') != context['viewer_index']
+            or anchor.get('source') != context['source']
+            or anchor.get('display_keys') != context['display_keys']
+            or anchor.get('selectable_keys') != context['selectable_keys']
+            or anchored_page.get('keys') != context['keys']
+            or anchored_page.get('display_keys') != context['display_keys']
+            or anchored_page.get('selectable_keys') != context['selectable_keys']):
+        raise ValueError('early farewell input lacks its exact native-anchored context')
+    expected_state = {
+        'L1_Svetlograd_n1_GetWeapon': 0.0,
+        'Kotar_povtor': 1.0,
+        'L23_IvlisHome_HelpIvlis': 0.0,
+    }
+    if (anchored_page.get('script_state') != expected_state
+            or anchored_page.get('state_writes')
+            or anchored_page.get('item_commands')
+            or anchored_page.get('deferred_commands')
+            or anchored_page.get('close_requested') is not False):
+        raise ValueError('early farewell input has unexpected prior script effects')
+    from inventory import ScriptPersonOwnerBinding
+
+    owner = anchored_page.get('current_person_owner')
+    if (not isinstance(owner, ScriptPersonOwnerBinding)
+            or owner.person_name != 'Hero'
+            or owner.current_owner.count_reference(1019) != 0):
+        raise ValueError('early farewell input lacks the admitted fresh Hero owner')
+    if len(keys) != len(calculated.get('lines', ())):
+        raise ValueError('early farewell calculated lines do not match its keys')
+    calculated_lines = dict(zip(keys, calculated['lines']))
+    captured_name = anchor.get('captured_player_name')
+    def normalize_captured_placeholder(line):
+        if '%%HeroName' not in line:
+            return line
+        if not captured_name:
+            raise ValueError('native anchor lacks a captured-name placeholder')
+        return (line.replace('%%HeroName ...', captured_name + ' ...')
+                .replace('%%HeroName .', captured_name + '.')
+                .replace('%%HeroName', captured_name))
+    for key, line in zip(context['display_keys'], anchored_page['lines']):
+        if normalize_captured_placeholder(calculated_lines.get(key, '')) != line:
+            raise ValueError('early farewell visible anchor text changed')
+    display_keys = list(context['display_keys'])
+    if 0x3aad not in display_keys:
+        display_keys.append(0x3aad)
+    if not calculated_lines.get(0x3aad):
+        raise ValueError('early farewell reply text is not resource-calculated')
+    selectable = [*context['selectable_keys'], 0x3aad]
+    display_lines = dict(zip(context['display_keys'], anchored_page['lines']))
+    display_lines[0x3aad] = calculated_lines[0x3aad]
+    page = {
+        **anchored_page,
+        'display_keys': display_keys,
+        'lines': [display_lines[key] for key in display_keys],
+        'selectable_keys': selectable,
+        'calculated_only_selectable_keys': [0x3aad],
+        'calculated_only_early_farewell_context': keys[0],
+    }
+    return page, {**anchor, 'selectable_keys': selectable}
 
 
 def _calculated_kotar_farewell_choice(

@@ -13,8 +13,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from automation.host_paths import resolve_host_path
 from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
 from input_play import (
-    _anchor_calculated_kotar_page, _calculated_kotar_farewell_choice,
-    _calculated_kotar_page, _calculated_retained_kotar_repeat,
+    _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
+    _calculated_kotar_farewell_choice, _calculated_kotar_page,
     _kotar_dialogue_binding, _kotar_native_anchor_records,
     _kotar_script_nodes, _observed_kotar_pages, _initial_kotar_page,
     _kotar_initial_world_inputs)
@@ -278,6 +278,138 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(stage3_page['display_keys'], [0x52, 0x31B7, 0x3AAD])
         self.assertEqual(stage3_page['lines'], self.pages[3]['lines'])
         self.assertEqual(stage3_page['selectable_keys'], [0x31B7])
+
+    def test_early_farewell_is_calculated_only_at_both_resource_contexts(self):
+        anchors = _kotar_native_anchor_records(self.pages)
+        fresh_owner = bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                self.scripts, self.sdb, self.items, world_level=0, rng_seed=1))
+        initial = _initial_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes,
+            _kotar_initial_world_inputs(self.scripts),
+            current_person_owner=fresh_owner, items_pak=self.items)
+        stage1 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, initial,
+            selected_reply_key=0x3551,
+            current_person_owner=initial['current_person_owner'],
+            items_pak=self.items)
+        stage2 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage1,
+            selected_reply_key=0x31AD,
+            current_person_owner=stage1['current_person_owner'],
+            items_pak=self.items)
+        stage2_page, stage2_anchor = _anchor_calculated_kotar_page(
+            stage2, anchors)
+        choice_a, port_anchor_a = _calculated_kotar_early_farewell_choice(
+            stage2, stage2_page, stage2_anchor)
+        self.assertEqual(choice_a['display_keys'], [0x31B3, 0x31B4, 0x3AAD])
+        self.assertEqual(choice_a['selectable_keys'], [0x31B4, 0x3AAD])
+        self.assertEqual(choice_a['calculated_only_selectable_keys'], [0x3AAD])
+        self.assertEqual(choice_a['calculated_only_early_farewell_context'], 0x31B3)
+        self.assertEqual(choice_a['lines'][2], stage2['lines'][2])
+        self.assertEqual(port_anchor_a['selectable_keys'], [0x31B4, 0x3AAD])
+
+        stage3 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage2_page,
+            selected_reply_key=0x31B4,
+            current_person_owner=stage2_page['current_person_owner'],
+            items_pak=self.items)
+        stage3_page, stage3_anchor = _anchor_calculated_kotar_page(
+            stage3, anchors)
+        choice_b, port_anchor_b = _calculated_kotar_early_farewell_choice(
+            stage3, stage3_page, stage3_anchor)
+        self.assertEqual(choice_b['display_keys'], [0x52, 0x31B7, 0x3AAD])
+        self.assertEqual(choice_b['selectable_keys'], [0x31B7, 0x3AAD])
+        self.assertEqual(choice_b['calculated_only_selectable_keys'], [0x3AAD])
+        self.assertEqual(choice_b['calculated_only_early_farewell_context'], 0x52)
+        self.assertEqual(choice_b['lines'], stage3_page['lines'])
+        self.assertEqual(port_anchor_b['selectable_keys'], [0x31B7, 0x3AAD])
+
+        original_stage2_state = copy.deepcopy(stage2['script_state'])
+        original_stage2_owner = copy.deepcopy(
+            stage2['current_person_owner'].current_owner)
+        original_stage2_deferred = copy.deepcopy(
+            stage2.get('deferred_commands', ()))
+        changed_state_page = {
+            **stage2_page,
+            'script_state': {**stage2['script_state'], 'Kotar_povtor': 0.0},
+        }
+        with self.assertRaises(ValueError):
+            _calculated_kotar_early_farewell_choice(
+                stage2, changed_state_page, stage2_anchor)
+        with self.assertRaises(ValueError):
+            _calculated_kotar_page(
+                self.levels, self.sdb, 'l1_3', self.nodes, stage2_page,
+                selected_reply_key=0xDEAD,
+                current_person_owner=stage2['current_person_owner'],
+                items_pak=self.items)
+        with self.assertRaises(ValueError):
+            _calculated_kotar_early_farewell_choice(
+                stage2, stage2_page,
+                {**stage2_anchor, 'viewer_index': stage3_anchor['viewer_index']})
+        self.assertEqual(stage2['script_state'], original_stage2_state)
+        self.assertEqual(
+            stage2['current_person_owner'].current_owner, original_stage2_owner)
+        self.assertEqual(
+            stage2.get('deferred_commands', ()), original_stage2_deferred)
+        branch_a = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, choice_a,
+            selected_reply_key=0x3AAD,
+            current_person_owner=choice_a['current_person_owner'],
+            items_pak=self.items)
+        branch_b = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, choice_b,
+            selected_reply_key=0x3AAD,
+            current_person_owner=choice_b['current_person_owner'],
+            items_pak=self.items)
+        for branch in (branch_a, branch_b):
+            self.assertEqual(branch['keys'], [0x3B2F, 0x3583])
+            self.assertEqual(branch['source'], 'CSCRIPT_CALCULATED')
+            self.assertFalse(branch['state_writes'])
+            self.assertFalse(branch['item_commands'])
+            self.assertFalse(branch['deferred_commands'])
+            self.assertFalse(branch['close_requested'])
+            self.assertEqual(
+                branch['current_person_owner'].current_owner.count_reference(1019), 0)
+        for field in ('keys', 'lines', 'script_state', 'state_writes',
+                      'item_commands', 'deferred_commands', 'close_requested'):
+            self.assertEqual(branch_a[field], branch_b[field], field)
+
+        terminal_pages = []
+        for branch in (branch_a, branch_b):
+            farewell_page, farewell_anchor = _anchor_calculated_kotar_page(
+                branch, anchors)
+            self.assertNotIn(0x3583, farewell_anchor['selectable_keys'])
+            farewell_choice = _calculated_kotar_farewell_choice(
+                self.levels, self.sdb, 'l1_3', self.nodes, farewell_page,
+                items_pak=self.items)
+            terminal = _calculated_kotar_page(
+                self.levels, self.sdb, 'l1_3', self.nodes, farewell_choice,
+                selected_reply_key=0x3583,
+                current_person_owner=branch['current_person_owner'],
+                items_pak=self.items)
+            self.assertTrue(terminal['close_requested'])
+            self.assertEqual(terminal['keys'], [])
+            self.assertEqual(
+                terminal['script_state']['L1_Svetlograd_s1_MainQuest'], 1.0)
+            self.assertEqual(
+                terminal['script_state']['L1_Svetlograd_n1_GetWeapon'], 0.0)
+            self.assertEqual(
+                terminal['current_person_owner'].current_owner.count_reference(1019), 1)
+            self.assertEqual(terminal['current_person_owner'].current_owner.money, 1000)
+            self.assertEqual([
+                (command['command_id'], command['reference'],
+                 command.get('stage_reference'))
+                for command in terminal['deferred_commands']], [
+                    (0x07000004, 'road', None),
+                    (0x07000001, 'road', 'road_1')])
+            terminal_pages.append(terminal)
+        for field in ('keys', 'lines', 'script_state', 'state_writes',
+                      'item_commands', 'deferred_commands', 'close_requested'):
+            self.assertEqual(terminal_pages[0][field], terminal_pages[1][field], field)
+        self.assertEqual(
+            terminal_pages[0]['current_person_owner'].current_owner,
+            terminal_pages[1]['current_person_owner'].current_owner)
 
     def test_calculated_farewell_grants_item_and_retains_pending_quests(self):
         anchors = _kotar_native_anchor_records(self.pages)

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C018",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "iteration_range": [
+    974,
+    974
+  ],
+  "started_iterations": [
+    974
+  ],
+  "iteration_outcomes": {
+    "974": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "budget_N": 4,
+  "counted_iterations": 1,
+  "status": "completed",
+  "acceptance_met": true,
+  "outcome": "Both context-specific calculated 0x3AAD choices from fresh reached Kotar phrases 0x31B3 and 0x52 are playable through production Tk controls and strict consumers. Both calculate to 0x3B2F/0x3583 without branch-side writes; the separately gated terminal route grants 1019 once, sets MainQuest=1/GetWeapon=0, queues road/road_1, settles and closes, then admits the existing retained-repeat page. This completes the expressly calculated PORT_ONLY C018 outcome, not native selection/results or equipment parity.",
+  "acceptance_assessment": {
+    "both_fresh_actual_viewer_routes": "met; two production Tk callback routes and selected screenshots",
+    "resource_routes_required_inputs_and_complete_effects": "met within admitted calculated scope; packaged declarations, bound Hero owner, separate terminal gate",
+    "strict_delivery_owner_quest_journal_consumers": "met; actual settled callbacks/quest roots, production close enqueue and idle diary handoff inspected",
+    "discriminating_controls": "met at production evaluator/eligibility functions; altered state, unoffered reply, mismatched anchor and unchanged source state/owner/deferred data, followed by valid acceptance; not injected-negative Tk runs",
+    "retained_repeat_eligibility": "met for page 0x3203/0x321A after both routes; no new repeat-reply/further-repeat verification",
+    "existing_route_compatibility": "recorded focused existing normal-story terminal test and selective caller/anchor review; no full regression suite rerun by reviewer",
+    "affected_callers_tests_docs": "met; input_play.py, focused tests and replay/README.md"
+  },
+  "remaining_blocker": "Native 0x3AAD visibility at 0x31B3, native selection/results at both contexts, natural actor/core admission, player identity and equipment/bow/arrows semantics remain unknown. These were excluded from C018 acceptance. The compact UI JSON does not retain field-by-field diary/cache snapshots captured by its driver.",
+  "accounting_note": "One unique completed start consumes 1/4. Archived final plan and REPORTS preserve planning-time 0/4 and prior pending-activation prose verbatim; canonical974 markers and workflow status are authoritative. No unspent starts are renamed or erased.",
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C018/task-plan-r1.md",
+    "sha256": "2a9a6e9eaf1430e88b27f1f266d66f9e80c9d6b9d0a2a0af4f0d14c240ee9231"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C018/iteration-reports.md",
+    "sha256": "e5c5b4a5ef78630f7568cd8063260ca8455d11622875dc6fc9ce573e3f358c8c"
+  },
+  "final_global_plan": {
+    "path": "reviews/archive/RE-C018/global-plan-final-r1.md",
+    "sha256": "3b3da936b6249e0464f104b9f1985cb115b066f864db4166a8454cfefe71494e"
+  },
+  "canonical_iteration_body_sha256": {
+    "974": "560fd2acc98f004ec1bb58bd759225a955ca3654b2a77951b0514a4f969ca6d8"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical": true,
+    "reports_byte_identical_before_reset": true,
+    "global_plan_byte_identical": true,
+    "all_start_and_report_ids_verified": true,
+    "canonical_body_sha256_matches": true,
+    "body_normalization": "UTF-8; CRLF normalized to LF; strip(), matching workflow finish"
+  },
+  "review_path": "reviews/review-RE-C018.md",
+  "review_sha256": "2f891ecdf2ffb3e24c18cf74e04948c1b69211ad0b475166ec9e55b9023bb2a0",
+  "next_cycle": "RE-C019",
+  "next_cycle_type": "bounded read-only live-owned-item identity integration",
+  "next_cycle_N": 4,
+  "next_baseline_iteration": 974,
+  "next_review_baseline": 974,
+  "next_global_milestone": "G3",
+  "next_outcome_boundary": "Recover exact resource-backed localized display-name producers for current-owner currency812 and earned quest item1019 and integrate readable live item inspection into the actual inventory consumer. Read-only independently useful acceptance, not equipment/actions, technical-key guesses or an entire tooltip subsystem.",
+  "evidence_paths": [
+    "evidence/product-iteration-974.json",
+    "runs/iteration974-kotar-early-farewell/iteration-report.md",
+    "runs/iteration974-kotar-early-farewell.json",
+    "runs/iteration974-kotar-early-farewell-ui.py",
+    "runs/iteration974-kotar-early-farewell-ui/smoke-result.json",
+    "runs/iteration974-kotar-early-farewell-ui/context-a/phrase-31b3-port-choice.png",
+    "runs/iteration974-kotar-early-farewell-ui/context-b/phrase-0052-port-choice.png",
+    "runs/iteration974-kotar-early-farewell-ui/context-b/retained-repeat-page.png"
+  ],
+  "verification_limits": "Read-only strategic source/evidence review, selected artifact hashes and workflow accounting/transition validation only. No research/native/port runtime, tests/builds/formatters or implementation/evidence/STATE/results/status edits, staging/commit or child sessions. Performance benefit unmeasured.",
+  "results_reporting": "After default verifies and activates successor, dispatch exactly one fresh closed-C018 reporter using immutable final plan/reports/closure, review and selected product974/UI evidence; do not run reporter as part of this review."
+}

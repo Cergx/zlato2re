@@ -53,27 +53,39 @@ the recorded farewell click was assigned to `0x3AAD` by row position and
 branch novelty. That button is an explicit, calculable port input, not a
 proven native selection mapping.
 
-On the calculated `0x31B3` page, only screenshot-gated visible reply `0x31B4`
-is selectable; unobserved `0x3AAD` text remains hidden. The supported CScript
-graph calculates the `0x31B4` result as phrase `0x52` with replies `0x31B7` /
-`0x3AAD`, matching the independently captured native type-12 record. Both
-reply rows render as text, but only `0x31B7` is a selectable port choice.
-Native paired-record evidence proves selecting `0x31B7` reaches phrase
-`0x2A75` / reply `0x31C9`; CScript calculates that page and the viewer exposes
-only `0x31C9`. Selecting it calculates phrase `0x31CA` / reply `0x3583`,
-again matching the paired native record and visible reply row.
+On the calculated `0x31B3` page, the native screenshot anchors only visible
+reply `0x31B4`. The viewer retains that choice and adds the resource-backed
+`0x3AAD` row as a separate calculated **PORT_ONLY** button; neither its native
+row visibility nor native selection is claimed. Selecting the existing `0x31B4`
+port control calculates phrase `0x52` with replies `0x31B7` / `0x3AAD`, matching
+the independent native type-12 record. At phrase `0x52`, both rows are captured
+visible; `0x31B7` remains anchored, and `0x3AAD` is now separately enabled only
+as calculated PORT_ONLY input.
 
-The native capture then proves selection of visible row `0x3583` reaches a
-renderable world frame and paired Type12 record ID 7 with zero phrase/replies.
-The `0x3583` choice now evaluates the packaged terminal branch: local main-quest
-flag write, current-owner item grant, queued storyline/stage requests and a
-close request. The next port event turn consumes the supported registration
-projection; see the journal section below. Local hiding is PORT_ONLY; no
-native Type12 close record is generated.
-Stage-3 `0x3AAD` is displayed
-as plain text, never a button. The captured name “Вертас” remains a fixture
-substitution, not player-identity proof. Altered keys, unanchored outputs,
-and unverified edges are rejected. `D` replays the initial page; “Quit
+In two independent fresh calculated sessions, choosing `0x3AAD` from either
+context produced the same compiled-resource `0x3B2F` / `0x3583` farewell prompt.
+That branch transition itself wrote no named state, item or deferred command,
+and left the modeled fresh Hero owner unchanged. The existing `0x3583` choice
+then calculates `L1_Svetlograd_s1_MainQuest=1`, adds item reference `1019`
+(resource technical name `QST_1_0_51`) to the modeled current owner, queues
+`road` / `road_1`, and requests close; money remains 1000 and
+`L1_Svetlograd_n1_GetWeapon` remains 0. This is PORT_ONLY calculated behavior,
+not a native result, and does not establish a bow/arrows grant or complete an
+equipment route. In both UI runs, registration settles, then the existing
+explicit repeat gate admits calculated page `0x3203` / `0x321A` with
+`Kotar_povtor=1`, the same owner/item and no entry-side effects. This remains a
+PORT_ONLY retained-repeat admission, not native actor/dialogue admission. The
+Tk controls and settled outputs were exercised in both contexts; trace and
+screenshots are under `runs/iteration974-kotar-early-farewell.json` and
+`runs/iteration974-kotar-early-farewell-ui/`.
+
+The native capture proves selecting visible row `0x3583` reaches a renderable
+world frame and paired Type12 record ID 7 with zero phrase/replies. The
+calculated `0x3583` choice uses the existing packaged terminal branch and
+supported registration projection; local hiding is PORT_ONLY, with no native
+Type12 close record. The captured name “Вертас” remains a fixture substitution,
+not player-identity proof. Altered keys, unanchored outputs and mismatched
+early-farewell contexts are rejected. `D` replays the initial page; “Quit
 viewer” (or `Q`) exits.
 
 The Client dispatcher passes each type-12 reply identifier to the row

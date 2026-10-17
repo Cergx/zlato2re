@@ -1,0 +1,61 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 974,
+  "cycle_id": "RE-C018",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Two calculated Kotar early-farewell routes integrated through the actual port viewer",
+  "status": "C018_OUTCOME_EVIDENCE_COMPLETE; CALCULATED_PORT_ONLY; REVIEW_PENDING",
+  "intended_outcome": "Make both offered 0x3AAD early-farewell choices playable from the actually reached calculated Kotar phrases 0x31B3 and 0x52, carry calculated owner/state/deferred effects through real port consumers, and retain native-evidence boundaries.",
+  "actual_result": "The compiled L1_3 CScript graph independently calculates both context-specific 0x3AAD choices to phrase 0x3B2F/reply 0x3583, with no writes, owner changes, items or deferred requests on the branch transition. Both actual Tk viewer routes were driven from fresh calculated entry through 0x3AAD, the separately gated 0x3583 terminal choice, settled local quest registration/close, and the existing retained-repeat admission. The terminal consumer sets L1_Svetlograd_s1_MainQuest=1, leaves L1_Svetlograd_n1_GetWeapon=0, adds item reference 1019 (technical name QST_1_0_51) once to the modeled current owner, preserves 1000 money, and queues road/road_1. The repeat gate then displays 0x3203/0x321A without page-entry effects. This is calculated PORT_ONLY behavior; no native reply selection/result or bow/arrows grant is established.",
+  "new_executable_behavior": [
+    "The strict calculated Kotar viewer admits an additional, explicitly labelled PORT_ONLY 0x3AAD button only when the exact compiled-resource context, expected carried state, fresh Hero/current-owner contract and corresponding anchored page all match: phrase 0x31B3 or phrase 0x52. Existing captured rows/labels and anchor validation remain intact.",
+    "Both Tk routes reach the same calculated 0x3B2F/0x3583 page; the existing terminal branch, owner/item projection, deferred quest/journal consumers, close handling and retained-repeat guard are reused. The repeat page 0x3203/0x321A appears after settlement with repeat state 1 and no additional item/quest effects."
+  ],
+  "recovered_contracts": {
+    "claim_level": "Resource/CScript calculations and actual port UI behavior only. The 0x3AAD controls and state/effects remain PORT_ONLY; no native callback, click association, wire selection, writeback or equipment-route completion is claimed.",
+    "context_0x31B3": {
+      "route": ["0x40A2/0x3551", "0x31A7/0x31AD", "0x31B3/0x3AAD", "0x3B2F/0x3583"],
+      "native_anchor": "Captured screenshot supports visible row 0x31B4 at 0x31B3; the new 0x3AAD display/selection is not a native claim."
+    },
+    "context_0x52": {
+      "route": ["0x40A2/0x3551", "0x31A7/0x31AD", "0x31B3/0x31B4", "0x52/0x3AAD", "0x3B2F/0x3583"],
+      "native_anchor": "Captured phrase 0x52 shows rows 0x31B7 and 0x3AAD; native selection/result for 0x3AAD remains unobserved."
+    },
+    "resource_inputs": {
+      "level_l1_3_sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+      "dialogue_cscript_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "initial_variables_sha256": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726",
+      "dialogue_sdb_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+    },
+    "branch_transition": "Both resource routes preserve the accumulated script state and modeled current owner and produce the same phrase/reply keys 0x3B2F/0x3583; the 0x3AAD transition has no named-state writes, item commands, deferred commands or close request.",
+    "terminal_effects": "The existing resource-calculated 0x3583 continuation locally sets L1_Svetlograd_s1_MainQuest=1 while L1_Svetlograd_n1_GetWeapon stays 0; it grants reference 1019 (QST_1_0_51) once to the modeled current owner, leaves money 1000, queues RS_StorylineEnable road and RS_StorylineStageEnable road/road_1, and requests close. Do not infer a bow/arrows grant or whole equipment-route completion.",
+    "retained_repeat": "After settlement, the existing port guard accepts the new route's state/owner/empty-notification conditions and displays calculated page 0x3203/0x321A with Kotar_povtor=1, unchanged owner/item and no entry-side effects. This remains explicit PORT_ONLY admission."
+  },
+  "verification": {
+    "focused_tests": "python -m unittest tests.test_cscript_dialogue_subset.TestKotarCscriptSubset.test_early_farewell_is_calculated_only_at_both_resource_contexts tests.test_cscript_dialogue_subset.TestKotarCscriptSubset.test_calculated_farewell_grants_item_and_retains_pending_quests — 2 tests OK. Controls reject altered Kotar_povtor input, unoffered 0xDEAD and mismatched anchor context; source state, current owner and deferred commands remain unchanged, followed by positive acceptance on both routes.",
+    "actual_consumer": "python runs/iteration974-kotar-early-farewell-ui.py — both actual Tk viewer callback routes succeeded with clean exits; screenshots/events record the 0x31B3 and 0x52 port buttons, terminal effects/settlement and retained-repeat page. UI automation invoked production Tk button callbacks, not native game input. Wall time 18.37 s.",
+    "visual_checks": [
+      "runs/iteration974-kotar-early-farewell-ui/context-a/phrase-31b3-port-choice.png — screenshot SHA-256 c0076290dd5602ddc9a862ac0c399c77973d03ae77bbed7f71c3477b8bcb22bc",
+      "runs/iteration974-kotar-early-farewell-ui/context-b/phrase-0052-port-choice.png — screenshot SHA-256 4780e4f2796eeac540dad0173139aa3d89c001e2319e1022f873b66f30a7a10b",
+      "runs/iteration974-kotar-early-farewell-ui/context-b/retained-repeat-page.png — screenshot SHA-256 c27885ea8e25a447fa23944736f4056d10e33ac5b3b42d0f56601848d2aeba15"
+    ],
+    "native_activity": "No GoldenLand/DXWnd launch, native input, debugger, probe or native result capture. Native visibility anchors are previously captured evidence only; no new native claim.",
+    "usage_time": "Tk smoke wall time 18.37 s; aggregate iteration time and model/tool usage unavailable."
+  },
+  "remaining_blocker": "Native visibility, selection and runtime effects for the early 0x3AAD choices remain unknown. Item 1019 is recorded only by resource reference/technical name and is not claimed to be a bow or arrows. Core event/world initialization, item-choice semantics and general quest completion remain outside this bounded route.",
+  "artifacts": [
+    "replay/input_play.py",
+    "tests/test_cscript_dialogue_subset.py",
+    "replay/README.md",
+    "runs/iteration974-kotar-early-farewell.py",
+    "runs/iteration974-kotar-early-farewell.json",
+    "runs/iteration974-kotar-early-farewell-ui.py",
+    "runs/iteration974-kotar-early-farewell-ui/smoke-result.json",
+    "runs/iteration974-kotar-early-farewell-ui/context-a/phrase-31b3-port-choice.png",
+    "runs/iteration974-kotar-early-farewell-ui/context-b/phrase-0052-port-choice.png",
+    "runs/iteration974-kotar-early-farewell-ui/context-b/retained-repeat-page.png"
+  ],
+  "state_integrity": {"recorded_at_iteration": 974},
+  "next": "The C018 target has evidence for both routes, actual port consumers, state/owner/deferred settlement, negative controls and retained-repeat eligibility. Mandatory slow review/closure is required before Iteration975; preserve all native-selection/equipment claims as unresolved."
+}
