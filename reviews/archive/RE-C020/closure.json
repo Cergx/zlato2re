@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C020",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "iteration_range": [
+    976,
+    983
+  ],
+  "started_iterations": [
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983
+  ],
+  "iteration_outcomes": {
+    "976": "research-only",
+    "977": "research-only",
+    "978": "research-only",
+    "979": "research-only",
+    "980": "research-only",
+    "981": "research-only",
+    "982": "research-only",
+    "983": "research-only"
+  },
+  "research_only_iterations": [
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "budget_N": 8,
+  "counted_iterations": 8,
+  "status": "partial",
+  "acceptance_met": false,
+  "outcome": "Eight research-only starts recovered bounded grid/dimension, host-call/record-reader and Client display-table components; none established a scene-specific L1_3 terrain/domain and movement contract. No mover, implementation or new gameplay was added. The intended actual L1_3 movement/session consumer acceptance is unmet.",
+  "acceptance_assessment": {
+    "terrain_policy_and_domain": "unmet",
+    "exact_l1_3_resource_to_image_mapping": "unmet; equal display quotient is not a join",
+    "mover_admission_profile": "not implemented; explicit PORT_ONLY admission would remain permissible only in a supported terrain domain",
+    "actual_consumer_movement_continuity_and_ablation": "unmet; no integrated mover",
+    "required_input_recovery": "partial components only, not a terrain producer/consumer closure"
+  },
+  "remaining_blocker": "Dynamic Client API DAT_12110f3c+0x5c implementation and returned data/source, exact L1_3 terrain join, and any actual movement/passability consumer remain unknown. Prior host candidate service/record semantics also remain unresolved. No whole-program refutation is claimed.",
+  "accounting_note": "All eight starts976–983 remain archived verbatim with final research-only reports and matching canonical body hashes. Final r2 plan/report preambles retain stale planning-time4/8 wording. R1 closure is superseded revision only, not a prior cycle close. Do not extend or rename the movement campaign to erase its8 starts.",
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C020/task-plan-r2.md",
+    "sha256": "36f4b0cd829a8ff25c3e9ed053a448af1e20b81bd28decc7d2c94a22f02c36cf"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C020/iteration-reports.md",
+    "sha256": "c85736e103b1f4df602be689736fb64a5a110909798f31010f51f67094d2263c"
+  },
+  "final_global_plan": {
+    "path": "reviews/archive/RE-C020/global-plan-final-r2.md",
+    "sha256": "a1f4ad75247a6ce84dbb93da348264affe619b7e90dd0fd5d2d3f4de23fc8809"
+  },
+  "canonical_iteration_body_sha256": {
+    "976": "5bf358c551d1f329415a49fed37958ae27ab69d7fff4710d3505f18332ae5b2f",
+    "977": "710df69a7283ad2206ab44e56af9a5786d6cdd15afbd6bf8695abc51b4a85e16",
+    "978": "2a7339135b3a824d9f9d6db67a9dd2d8ba78c3b64c289f5a76b3e0e9d6364cf8",
+    "979": "c7ac760ae31f8a1e0e397551e67a1d89bff63d11ee64485c4ed8316fb126435b",
+    "980": "5dd8038795da1480be374804009e33c5c2ab5cdd367b5593003e1862cb3d5841",
+    "981": "ca41054ab65a696313e6805de9003675bf5ba208947deae5edd6f0f0e1ac36cd",
+    "982": "b154696835f2007da0ea0190bc32ad07c921e65e5d83c66424f0ee6cb6294768",
+    "983": "1713c0800dd705110b6e5f562af0887c0c1bc237da7e3557a43e988414de10ca"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical": true,
+    "reports_byte_identical_before_reset": true,
+    "global_plan_byte_identical": true,
+    "all_start_and_report_ids_verified": true,
+    "canonical_body_sha256_matches": true,
+    "body_normalization": "UTF-8; CRLF normalized to LF; strip(), matching workflow finish"
+  },
+  "review_path": "reviews/review-RE-C020.md",
+  "review_sha256": "59ba4f30505b8a08e0ea7a29f60fd5e9facc055dfef7288f1ed1d5462529293f",
+  "next_cycle": "RE-C021",
+  "next_cycle_type": "native-to-port behavioral integration+verification",
+  "next_cycle_N": 4,
+  "next_baseline_iteration": 983,
+  "next_review_baseline": 983,
+  "next_global_milestone": "G1",
+  "next_outcome_boundary": "Independently observe ordinary native Kotar0x52/0x3AAD early-farewell selection/result and terminal0x3583 owner/journal/close contract; reconcile only necessary supported differences and verify the actual calculated L1_3 consumers. This is not a renamed terrain dependency or another authored branch. Matching behavior may add conformance without gameplay/code.",
+  "evidence_paths": [
+    "evidence/product-iteration-983.json",
+    "runs/iteration983-cell-table-producer.md",
+    "evidence/product-iteration-982.json",
+    "runs/iteration982-client-mask-consumer.md",
+    "evidence/product-iteration-976.json",
+    "runs/iteration980-host-mask-consumer-summary.md",
+    "runs/iteration981-mask-caller-byte-reader.md"
+  ],
+  "verification_limits": "Read-only strategic source/evidence review, workflow status, exact archive/accounting/body hashes and successor metadata/hash checks only. No982/983 full raw MCP logs were captured; their durable bounded summaries were inspected, not independently re-decoded. No game/debugger/research/test/build/formatter/agent launch, STATE/code/evidence/results/status edit, staging or commit. Optimization unmeasured.",
+  "results_reporting": "After successful successor verification/activation default invokes one separate closed-C020 reporter with final plan/reports/closure, review and named evidence. No reporter for superseded r1 and none launched by strategist."
+}

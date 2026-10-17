@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "archives-verified-before-report-reset",
+  "transition_id": "RE-C020-to-RE-C021",
+  "closed_cycle": "RE-C020",
+  "next_cycle": "RE-C021",
+  "source_report_sha256": "c85736e103b1f4df602be689736fb64a5a110909798f31010f51f67094d2263c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C020/task-plan-r2.md",
+      "sha256": "36f4b0cd829a8ff25c3e9ed053a448af1e20b81bd28decc7d2c94a22f02c36cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C020/iteration-reports.md",
+      "sha256": "c85736e103b1f4df602be689736fb64a5a110909798f31010f51f67094d2263c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C020/closure.json",
+      "sha256": "dc908d309892eecb0b283086837ee98b9fbcf27a216c56c61ad4c7eefd7b5901"
+    }
+  ],
+  "supplemental_global_archive": {
+    "path": "reviews/archive/RE-C020/global-plan-final-r2.md",
+    "sha256": "a1f4ad75247a6ce84dbb93da348264affe619b7e90dd0fd5d2d3f4de23fc8809"
+  },
+  "unique_started_iterations": [
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983
+  ],
+  "final_outcomes": {
+    "976": "research-only",
+    "977": "research-only",
+    "978": "research-only",
+    "979": "research-only",
+    "980": "research-only",
+    "981": "research-only",
+    "982": "research-only",
+    "983": "research-only"
+  },
+  "old_budget_N": 8,
+  "counted_starts": 8,
+  "review_path": "reviews/review-RE-C020.md",
+  "review_sha256": "59ba4f30505b8a08e0ea7a29f60fd5e9facc055dfef7288f1ed1d5462529293f",
+  "next_plan_sha256": "e403890ed6a3960f784af729f3165a14351e8833d8b65ad954c40646f0d252de",
+  "global_plan_sha256": "7364a966e268790913a813de43b30c4778c57c72e503920f1be8f1f87d0bafab",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "user_actions_review": "Reassessed and exact Russian no-help statement retained; no useful unresolved IDs. Optional help is non-blocking.",
+  "verified_before_reset": {
+    "all_archives_byte_identical": true,
+    "canonical_start_report_and_body_hashes": true,
+    "partial_closure_review_hash": true,
+    "successor_plan_metadata": true,
+    "factual_highwater983_retained": true
+  },
+  "recovery_instruction": "Pending C020 review remains authoritative. Finish this same genuine partial-close transition from immutable archives and this record; no RE until default verifies and activates the ready receipt. Exactly one closed-C020 reporter follows activation; r1 supersession has no reporter."
+}

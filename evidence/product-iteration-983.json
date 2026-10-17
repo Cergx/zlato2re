@@ -1,0 +1,60 @@
+{
+  "iteration": 983,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "What produces Client cell records at this+0x8344, and does the exact source join L1_3 terrain and a movement/passability consumer?",
+  "result": {
+    "module_and_method": {
+      "program": "Client.dll",
+      "image_base": "0x12000000",
+      "method": "Read-only Ghidra MCP in the already-open program; bounded executable immediate-offset search and targeted decompilation",
+      "query": "Immediate 0x8344 search across executable instructions, with FUN_1202f17c renderer as positive control; decompiled FUN_1202e370, FUN_1202b608, FUN_1202a9d4, FUN_1202c8ac, and FUN_1202bc54",
+      "coverage": "282970 executable instructions; 12 exact matches; not truncated; renderer positive control produced the expected two reads",
+      "observation_class": "PROVEN_STATIC_WITHIN_INSPECTED_FUNCTIONS"
+    },
+    "producer": {
+      "sole_direct_write": "FUN_1202e370 at 0x1202e387 stores a returned pointer at this+0x8344",
+      "provider": "The returned pointer comes from a dynamically supplied function pointer at DAT_12110f3c+0x5c; adjacent API slot +0x44 supplies two bounds",
+      "setup_caller": "FUN_1202b608 is the direct caller; it handles a generic map-change/resource path and invokes the setup after preparing level assets",
+      "resource_paths": "FUN_1202a9d4 formats generic levels_pack\\%s bitmap paths for masks, masks_alt, animated, and static assets; these do not identify L1_3",
+      "unresolved": "The +0x5c implementation, returned table bytes, exact map/resource identity, and any L1_3 join remain unknown"
+    },
+    "consumer": {
+      "candidate_reader": "FUN_1202c8ac reads the table to process per-cell layer flags, selection/mask work, clipped image buffers, and display calls; final cell rendering uses FUN_1202f17c",
+      "mask_helper": "FUN_1202bc54 is labeled ApplyCellMask and performs UI-oriented adjacent record/flag processing",
+      "movement_consumer": "No actor movement/passability predicate or shared movement-side consumer was established in the inspected path",
+      "interpretation_limit": "These observations support generic map-widget/display processing only. Cell flags are not a proven walkability rule; no exact C020 L1_3 domain, mapping, or terrain policy was joined."
+    },
+    "integration_decision": {
+      "behavior_added": false,
+      "code_changed": false,
+      "reason": "Provider semantics/source, L1_3 resource join, terrain domain, and movement consumer are unsupported; C020 acceptance remains unmet",
+      "preserved_boundary": "No guessed terrain scaling, interpretation of display flags as passability, PORT_ONLY mover admission, image/luminance mask, RL_5 transfer, or synthetic movement profile"
+    }
+  },
+  "tooling_changed": false,
+  "native_runtime_launched": false,
+  "new_ghidra_process_started": false,
+  "evidence_paths": [
+    "runs/iteration983-cell-table-producer.md",
+    "runs/iteration982-client-mask-consumer.md",
+    "evidence/product-iteration-982.json",
+    "evidence/product-iteration-976.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md"
+  ],
+  "verification": {
+    "used_existing_read_only_ghidra_program": true,
+    "instruction_search_positive_control_present": true,
+    "all_exact_offset_matches_reviewed": true,
+    "candidate_cell_widget_reader_decompiled": true,
+    "movement_acceptance_met": false,
+    "integration_supported": false,
+    "cycle_starts_consumed": "8/8",
+    "mandatory_slow_review_required_before_next_iteration": true
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 983,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
