@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C023-r1-to-r2-after-993",
+  "cycle_id": "RE-C023",
+  "from_revision": 1,
+  "to_revision": 2,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 988,
+  "review_baseline": 988,
+  "old_N": 5,
+  "N": 8,
+  "accounting": {
+    "unique_started_iterations": [
+      989,
+      990,
+      991,
+      992,
+      993
+    ],
+    "counted_iterations": 5,
+    "remaining_starts_maximum": 3,
+    "iteration_outcomes": {
+      "989": "research-only",
+      "990": "partial",
+      "991": "research-only",
+      "992": "research-only",
+      "993": "research-only"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "failed_or_stopped_attempts": [
+      {
+        "iteration": 990,
+        "attempt": "attempt7",
+        "result": "observer module dictionary/list adapter error"
+      },
+      {
+        "iteration": 990,
+        "attempt": "attempt8",
+        "result": "wrong registrar receiver/null table; no T11 absence inference"
+      },
+      {
+        "iteration": 992,
+        "attempt": "initial runner check",
+        "result": "wrong manager vptr RVA; corrected before bounded observation"
+      },
+      {
+        "iteration": 992,
+        "attempt": "attempt9",
+        "result": "pre-reply screenshot gate explicitly aborted; C021-derived route only"
+      },
+      {
+        "iteration": 993,
+        "attempt": "attempt8",
+        "result": "manager-global observer defect; candidate-region gate ABORT; independent bracelet hover retained"
+      },
+      {
+        "iteration": 993,
+        "attempt": "attempt9",
+        "result": "812-tooltip confirmation deadline missed; input withheld before inventory close or target input"
+      }
+    ],
+    "next_eligible_iteration": 994,
+    "RE_iterations_started_by_review": 0
+  },
+  "requires_activation": false,
+  "workflow_status_changed": false,
+  "pending_review_resolution_owner": "default after direct revision receipt verification and factual STATE alignment",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "historical_activation_receipt": "reviews/transitions/RE-C022.json",
+  "review_path": "reviews/review-RE-C023-r1.md",
+  "review_sha256": "ed0bd24fa578dcf65600edd64e7b1f1d33777f121641214c0956ed3aa650b2ea",
+  "next_plan_sha256": "c20da5c9251ac0093e19089330a6eb0108efec82b23f86897a462cc2d56a938e",
+  "global_plan_sha256": "3c817f6e8e9109b16f31f6162a4e4839f1d84165d8ee1c5a5b90784538f068f8",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "reports_sha256": "7e25c4f7b4d766faebde097aace4d0b9c62c09221384bf8841d965456e4ee746",
+  "revision_closure_path": "reviews/archive/RE-C023/revision1-closure.json",
+  "revision_closure_sha256": "39609630f0de2efa31861476cc3acaf511eb810bfdef68c000534f952e573956",
+  "pre_revision_record": "reviews/transitions/RE-C023-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "99b093f37ffba0b7ea04cedb0c4de2de69e712fd64279f352dfb9813fb49d839",
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "c20da5c9251ac0093e19089330a6eb0108efec82b23f86897a462cc2d56a938e",
+      "bytes": 12333
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "3c817f6e8e9109b16f31f6162a4e4839f1d84165d8ee1c5a5b90784538f068f8",
+      "bytes": 15738
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "7e25c4f7b4d766faebde097aace4d0b9c62c09221384bf8841d965456e4ee746",
+      "bytes": 10115
+    },
+    {
+      "path": "reviews/review-RE-C023-r1.md",
+      "sha256": "ed0bd24fa578dcf65600edd64e7b1f1d33777f121641214c0956ed3aa650b2ea",
+      "bytes": 7573
+    },
+    {
+      "path": "reviews/archive/RE-C023/task-plan-r1.md",
+      "sha256": "146dc4211e01b0dcd61d90a42b56ff5df4135146b2e1ce7269953292df4ce475",
+      "bytes": 10059
+    },
+    {
+      "path": "reviews/archive/RE-C023/reports-before-r2.md",
+      "sha256": "e9fea4da067fbaa393e8164a498f5d6633812f0bfc8d879aebec0de1b6d83170",
+      "bytes": 10119
+    },
+    {
+      "path": "reviews/archive/RE-C023/global-plan-before-c023-r2.md",
+      "sha256": "aef4eca4ca124ad3fce98b6865553e62a5fdc8bcfc9c6fe5845ed1ff23c59a64",
+      "bytes": 15501
+    },
+    {
+      "path": "reviews/archive/RE-C023/revision1-closure.json",
+      "sha256": "39609630f0de2efa31861476cc3acaf511eb810bfdef68c000534f952e573956",
+      "bytes": 2625
+    },
+    {
+      "path": "reviews/transitions/RE-C023-r1-to-r2.pre-revision.json",
+      "sha256": "99b093f37ffba0b7ea04cedb0c4de2de69e712fd64279f352dfb9813fb49d839",
+      "bytes": 2597
+    }
+  ],
+  "unchanged_files_at_completion": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "50894d92eee2159a45a37f71f6a1a52ba5a2bce93810450e666641b317ed9894",
+      "bytes": 16239
+    },
+    {
+      "path": "AUTONOMOUS_RE_RESULTS_RU.md",
+      "sha256": "5afb8af033fc46e3c7ff3f193595e9958bc11ffe2b7fdab193f6cae292e16c11",
+      "bytes": 36402
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62",
+      "bytes": 26541
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+      "bytes": 75
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "ca4f16475d8a7a3a3e71afb31ca3d26769ddce00b9bd1e6513ffd9157a85e4ef",
+      "bytes": 424
+    },
+    {
+      "path": "reviews/transitions/RE-C022.json",
+      "sha256": "542af756ca19906ba55950094a77bbf603dc0bd82223997a75aadec630e66d69",
+      "bytes": 1248
+    }
+  ],
+  "verification": {
+    "archives_byte_identical_to_pre_edit_inputs": true,
+    "all_canonical_starts_and_report_bodies_preserved_verbatim": true,
+    "canonical_report_suffix_sha256": "eb7c776530d8cba2b3b9ec2a57543eb48f38854e952c5f1e3f7f0a8560a9d931",
+    "active_plan_and_report_metadata_agree": true,
+    "selective_owner_file_reads_completed": true,
+    "archive_and_owner_file_SHA256_verified": true,
+    "runtime_RE_tests_builds_formatters_executed": false,
+    "git_staging_or_commit": false
+  },
+  "default_alignment": "Verify this revision receipt and hashes/accounting directly, not closed-cycle verify-transition/activate. Set factual active STATE to C023 r2 G4 baseline/review988 totalN8/5 consumed, outcome unmet, preserving high-water993 and all989–993 facts, unknowns, lessons/history and reports. Align the single NEXT to discriminate the actual authored T11 OnHover registration/caller/constructor/dispatch and source-runner eligibility rather than assuming the paired type-0x20 population contains it; then obtain native same-session continuity, integrate supported production logical handoff and observe actual destination1019 detail/dated Journal plus rejection/stale/ablation acceptance. Resolve pending review only after verification/alignment. Preserve historical C022 activation and prior reported results. No STATE compaction, REPORTS reset, cycle rename or reporter. Iteration994 only on a permitted later invocation because993 already ran.",
+  "unresolved_blockers": [
+    "Technical inputs remain open: actual authored T11 runtime consumer/source-route eligibility, native source→L1_2 transition and same-logical-Hero/current-owner/named/dated-Journal continuity. No user-only prerequisite or authorization blocker demonstrated."
+  ],
+  "user_actions": "Сейчас помощь пользователя не требуется."
+}

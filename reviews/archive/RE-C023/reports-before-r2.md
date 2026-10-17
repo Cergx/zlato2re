@@ -1,0 +1,82 @@
+<!-- re-reports {"cycle_id":"RE-C023","revision":1,"review_baseline":988,"N":5} -->
+
+# Active autonomous RE iteration reports
+
+RE-C023 revision1, G4, baseline/review baseline988, N=5 maximum unique starts;
+0/5. Successor activation is pending; `reviews/workflow-status.json` remains
+authoritative. No new RE may start until default aligns factual high-water988
+and verifies/activates the C022 ready receipt. First eligible start989 is on a
+later permitted external invocation.
+
+Target: native-backed logical Hero/current-owner and settled dated Journal
+continuity across the exact L1_3→L1_2 production scene switch, with actual
+destination inventory1019 detail and Journal consumers. Native same-session
+identity/continuity is a required new input, not an assumed resource-edge effect.
+Manual route/layout and actorless destination presentation may remain PORT_ONLY;
+full trigger geometry, landing, movement or general travel are not prerequisites.
+Full acceptance/boundaries: `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+C022 genuinely closed completed987–988,2/4:987 research-only native owned1019
+tooltip association;988 new calculated live-owner selection/packaged detail and
+actual consumer controls. Native selector, rarity/weight producers, equipment/
+actions and general inventory parity remain unknown. Exact final r1 plan/full
+reports, every canonical start/final body and unsuccessful attempts are preserved
+verbatim and byte/hash verified before this reset:
+`reviews/archive/RE-C022/task-plan-r1.md`, `iteration-reports.md`, `closure.json`.
+Final global summary: `reviews/archive/RE-C022/global-plan-final-r1.md`.
+No failed/interrupted/unfinished iteration ID was omitted. Archived planning0/4
+and report-summary1/4 prose are historical; canonical accounting is2/4.
+
+Review: `reviews/review-RE-C022.md`.
+Verified pre-reset recovery: `reviews/transitions/RE-C022.pre-reset.json`.
+Ready genuine-close receipt: `reviews/transitions/RE-C022.json`.
+The987 independent process-filter claim is corrected explicitly in the review;
+its malformed enumeration is not cleanup proof. Harness reset/baseline evidence
+supports cleanup. Default owns factual STATE correction, pending/activation/
+reporting and exactly one closed-C022 reporter after verified activation.
+Earlier closures/acknowledged results remain intact. Optional user help is not
+required; only default appends new starts/reports.
+
+<!-- re-start {"iteration": 989, "iteration_id": "Iteration989", "cycle_id": "RE-C023", "started_utc": "2026-10-17T11:46:38.351216+00:00"} -->
+
+<!-- re-report {"iteration": 989, "iteration_id": "Iteration989", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "7a7636beb52fe6723de8f27dc691cddb4c40c843e9a1cad2cff294ccf08b1841"} -->
+Iteration989 (C023). Intended outcome: identify native L1_3 T11 cursor hit geometry without blind coordinates. Result: research-only; the SHA-verified Client.dll static trace proves the mouse-to-scene transform, reverse scene-object dispatcher, constructor-selected trigger vptr, vtable +0x10 point test, strict rectangle, and descriptor mask gate. Runtime offsets/mask and same-session transition remain unobserved; no game input or code integration. Evidence: `runs/iteration989-t11-hit-geometry/static-trace.md`; `evidence/product-iteration-989.json`, with prior TDSC/owner traces referenced there. Verification: exact disposable Client.dll SHA-256 and Capstone 5.0.7 section-mapped decoding. Next: Iteration990 capture live context and identity-linked T11 descriptor/mask in admitted L1_3; derive and gate a candidate hover, then click only if identity is confirmed.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 990, "iteration_id": "Iteration990", "cycle_id": "RE-C023", "started_utc": "2026-10-17T12:09:41.891708+00:00"} -->
+
+<!-- re-report {"iteration": 990, "iteration_id": "Iteration990", "cycle_id": "RE-C023", "outcome": "partial", "body_sha256": "db1c614c004e6dbf568859a9dccf2d6eda692a8d4bf8c66b6ce66613f10d9067"} -->
+# Iteration990 — RE-C023 r1
+
+**Intended outcome:** Capture same-session type-0x20 T11 identity/descriptor/mask at the admitted L1_3 route, derive a gated candidate, then observe hover/transition only if identity permits.
+
+**Actual result:** Partial native observation; no port behavior. Attempt7 failed because the new observer treated the pinned module dictionary as a list; corrected attempt8 reused the existing screenshot/state/identity gates and captured the dialogue farewell/inventory state. The final sample had inactive context generation6, LastPhrase15151/LastAnswer13699, MainQuest1, Kotar_povtor1, Hero/key22, current owner39 items812/1000 and1019/1, and empty equipment owner37. Inventory open left named/context/owner samples stable. T11 lookup then failed with `T11_READ_FAILED: out-of-bounds read 0x54+0x4`: the assumed `DAT_12111360+0x3d8` table pointer was null. This refutes the receiver assumption only; it does not show T11 absent. No T11 hover/click or destination transition; no feature was added.
+
+**Meaning:** Static `FUN_120c6130` stores keyed objects through `this+0x3d8`; its receiver is still unidentified. Do not reuse the mouse-transform global as registrar receiver.
+
+**Verification/cleanup:** Observer dry-run passed after adapter correction; attempt8 state comparisons and safety bounds are recorded; both native runs exited and no GoldenLand/DXWnd processes remained. Detailed evidence: `evidence/product-iteration-990.json`, `runs/iteration990-t11-native-attempt7/`, `runs/iteration990-t11-native-attempt8/item-observation.json`, `runs/iteration990-t11-live-runtime/registration-owner-trace.md`.
+
+**Next:** Resolve the real type-0x20 registry receiver/accessor before another live T11 sample. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 991, "iteration_id": "Iteration991", "cycle_id": "RE-C023", "started_utc": "2026-10-17T13:17:38.217911+00:00"} -->
+
+<!-- re-report {"iteration": 991, "iteration_id": "Iteration991", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "3d4d446232b0b53c968b050986e88c453317e158014f7fcdffce1853c3eb5a1a"} -->
+Iteration991, RE-C023 r1. Research-only: resolved the native Client type-0x20 registry receiver statically. `FUN_120caac0` constructs the 0x718-byte manager, publishes `DAT_12110f28`, and `GetClientAPI` returns it in output slot6; constructor vptr/base and receiver-relative table/bitmap/count are documented in `runs/iteration991-t11-registration-owner/static-trace.md` and `evidence/product-iteration-991.json`. No gameplay behavior or port code added; no runtime or input was used. Live pointer, T11 registry identity/descriptor/mask and destination effects remain open. Next: use the proven manager accessor in a fresh gated L1_3 sample and scan occupied keys by authored tuple, not assumed index21. Verification was targeted Client.dll decompilation and xrefs. Time/usage unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 992, "iteration_id": "Iteration992", "cycle_id": "RE-C023", "started_utc": "2026-10-17T13:32:55.046301+00:00"} -->
+
+<!-- re-report {"iteration": 992, "iteration_id": "Iteration992", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "91366f994464209c9b4f3071b2701489778c20bea40d7d9d4222f0e81b960db8"} -->
+Iteration992 — RE-C023 r1. Intended outcome: observe the live Client registry and identify the authored L1_3 T11 object through its occupied entry, vptr and record/descriptor, without guessing an index or input point.
+
+Research-only. A first runner check had the wrong vptr RVA; the observed manager vptr is `0x121332a0`, i.e. Client RVA `0x1332a0`. After correcting that, the bounded scan read the manager at `ClientBase+0x110f28`, a `0x100` registry bound and 23 occupied slots. Two type-0x20 entries at keys20/21 had sampled `record+0x110` values14/16, not a defensible join to authored TDSC `[5,11,-1,2933,21]`. The runner provenance was C021/Iteration984; it was used only to reach a visible pre-reply scene and is not C023 handoff evidence. Screenshot gate at 31B4 was explicitly aborted before that reply; no T11 hover, destination, continuity effect or port behavior.
+
+Verified: `evidence/product-iteration-992.json`, `runs/iteration992-t11-native-attempt9/`; no GoldenLand/DXWnd process remained, disposable baseline hashes matched, external_writes=false. Next: recover the exact TDSC-to-registration field mapping and verify a C023-specific source runner before another runtime. Usage/time unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 993, "iteration_id": "Iteration993", "cycle_id": "RE-C023", "started_utc": "2026-10-17T14:02:44.536966+00:00"} -->
+
+<!-- re-report {"iteration": 993, "iteration_id": "Iteration993", "cycle_id": "RE-C023", "outcome": "research-only", "body_sha256": "ade89344714b8d8ea3d683466a1c835685cc44d56bf969571c1bb7daad4cb23d"} -->
+Iteration993 — RE-C023 r1. Targeted Client decompilation of FUN_12038d94/FUN_120c20cc and corrected native observation established the mapping on the sampled registrations: expanded TDSC record refs at object+198/+19c, descriptor refs +1a4/+1a8, descriptor table indexed by record+110; copied descriptor dword0 is the independent registry key. Twenty stable samples map keys20/21 to L1_3 T13–T16 by resource index/coordinates; authored T11 [5,11,-1,2933,21] was not among those sampled type-0x20 refs. No T11 hover/transition or gameplay implementation. Native farewell observed MainQuest0→1, GetWeapon0; owner39 gained kind25/ref1019/1, equipment owner37 empty; read-only hover identified Браслет Алдана. Attempt8 had a manager-global observer bug; attempt9 timed out at the 812-tooltip visual gate before closing the inventory or any T11 input. Evidence: runs/iteration993-t11-mapping/static-trace.md, query_tdsc.py/tdsc-index-query.json, runs/iteration993-t11-native-attempt8 and -attempt9, evidence/product-iteration-993.json. Focused tests and harness cleanup results recorded there. Mandatory slow review now due at C023 N=5/5; no next iteration started.
+<!-- /re-report -->

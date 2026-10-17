@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C023",
+  "revision": 1,
+  "status": "superseded",
+  "cycle_closed": false,
+  "superseded_by_revision": 2,
+  "baseline_iteration": 988,
+  "review_baseline": 988,
+  "N_at_revision": 5,
+  "unique_started_iterations": [
+    989,
+    990,
+    991,
+    992,
+    993
+  ],
+  "counted_iterations": 5,
+  "actual_iteration_range": [
+    989,
+    993
+  ],
+  "iteration_outcomes": {
+    "989": "research-only",
+    "990": "partial",
+    "991": "research-only",
+    "992": "research-only",
+    "993": "research-only"
+  },
+  "failed_or_interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_or_stopped_attempts": [
+    {
+      "iteration": 990,
+      "attempt": "attempt7",
+      "result": "observer module dictionary/list adapter error"
+    },
+    {
+      "iteration": 990,
+      "attempt": "attempt8",
+      "result": "wrong registrar receiver/null table; no T11 absence inference"
+    },
+    {
+      "iteration": 992,
+      "attempt": "initial runner check",
+      "result": "wrong manager vptr RVA; corrected before bounded observation"
+    },
+    {
+      "iteration": 992,
+      "attempt": "attempt9",
+      "result": "pre-reply screenshot gate explicitly aborted; C021-derived route only"
+    },
+    {
+      "iteration": 993,
+      "attempt": "attempt8",
+      "result": "manager-global observer defect; candidate-region gate ABORT; independent bracelet hover retained"
+    },
+    {
+      "iteration": 993,
+      "attempt": "attempt9",
+      "result": "812-tooltip confirmation deadline missed; input withheld before inventory close or target input"
+    }
+  ],
+  "outcome": "Cross-scene consumer acceptance not achieved. Keep the same outcome and cycle; revise to a discriminating authored OnHover registration/dispatch route rather than assuming the sampled type-0x20 paired-record population contains T11. Total budget8 retains all five consumed starts.",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C023/task-plan-r1.md",
+      "sha256": "146dc4211e01b0dcd61d90a42b56ff5df4135146b2e1ce7269953292df4ce475",
+      "bytes": 10059
+    },
+    {
+      "path": "reviews/archive/RE-C023/reports-before-r2.md",
+      "sha256": "e9fea4da067fbaa393e8164a498f5d6633812f0bfc8d879aebec0de1b6d83170",
+      "bytes": 10119
+    },
+    {
+      "path": "reviews/archive/RE-C023/global-plan-before-c023-r2.md",
+      "sha256": "aef4eca4ca124ad3fce98b6865553e62a5fdc8bcfc9c6fe5845ed1ff23c59a64",
+      "bytes": 15501
+    }
+  ],
+  "historical_activation_receipt": "reviews/transitions/RE-C022.json",
+  "report_reset": false,
+  "reporter_required": false
+}
