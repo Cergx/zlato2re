@@ -1,0 +1,54 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 967,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Trace the L1_3 core trigger source to the native post-load dispatch boundary",
+  "status": "RESEARCH_ONLY_LEVEL_CORE_PARSE_PATH_RECOVERED; EXACT_L1_3_SELECTION_AND_TRIGGER_EXECUTION_UNPROVEN",
+  "intended_outcome": "Determine whether the authored L1_3 core.scr RS_StartDialog caller is selected and executed by the native level-load path, and whether it reaches the known dialogue open consumer; integrate only an evidenced admission path.",
+  "actual_result": {
+    "level_core_source": {
+      "source": "evidence/product-iteration-966.json",
+      "claim_level": "PROVEN_STATIC",
+      "finding": "The L1_3 source contains the nested L1_Svetlograd_s1_MainQuest==0 and dialog1==0 conditions, Kotar-present and Hero-present guards, then sets dialog1=1 and calls RS_StartDialog with the authored Kotar target/key. This is a source finding; it does not prove that this exact file is loaded or executed natively."
+    },
+    "native_load_path": {
+      "claim_level": "PROVEN_STATIC_WITH_PARAMETER_UNKNOWN",
+      "finding": "Existing Iteration862 evidence establishes that Server FUN_140311d8 formats a generic %s\\scripts\\core.scr path and passes the loaded buffer and exact size to FUN_14038958, storing the resulting object pointer at Server+0x1a64 and its context at +0x1a48. FUN_14033214 calls FUN_140311d8 in its map-transition path. The value supplied for %s is not proven to be L1_3 here; this does not establish which exact core.scr file was selected."
+    },
+    "post_load_callback": {
+      "claim_level": "PROVEN_STATIC_FOR_DIRECT_BODY; INDIRECT_CALLBACK_EFFECT_UNKNOWN",
+      "finding": "The read-only Ghidra decompile of Server FUN_14034d3c shows a loop over this+0x2768 entries, passing each entry+0x5e0 value to the host/global vtable slot at DAT_140891bc+0x98. That function body does not directly reference the parsed-core object at +0x1a64, the RS_StartDialog handler, or OpenDialog. The indirect host callback and later consumers are unresolved."
+    },
+    "dialogue_dispatch_boundary": {
+      "claim_level": "PROVEN_STATIC_COMPONENTS; BRIDGE_UNPROVEN",
+      "finding": "Existing evidence separately records RS_StartDialog as a registered Server script API and FUN_14043EAC/OpenDialog's dialogue-file path construction and reads. No recovered edge in the examined load/post-load path dispatches the L1_3 core statements to RS_StartDialog or reaches OpenDialog. This scoped non-observation is not a program-wide absence claim."
+    },
+    "integration": "No production change is supported: exact L1_3 resource selection, execution of the guarded source call, and its entry-state producer are not established. Existing calculated Kotar presentation remains explicitly admitted PORT_ONLY; no core-trigger or natural-admission semantics were added."
+  },
+  "verification": {
+    "workflow_preflight": "python tools/re_workflow.py status returned RE-C017 N=4, counted iteration [966], no unreported starts, unfinished starts, pending review or pending results reporting; decision execute, next 967.",
+    "durable_begin": "python tools/re_workflow.py begin --iteration 967 recorded unique start at 2026-10-17T01:30:27.659478+00:00 before substantive analysis.",
+    "static_query": "python tools/ghidra/run_readonly_project_copy.py --run-id iteration967-core-script-dispatch --project-name srv_p3 --script-name DispatchDump.java --address 0x14034d3c",
+    "query_result": "Headless return code 0; query marker/positive control found; output 10,389 bytes; read-only disposable project content hashes unchanged; no copy-matching processes or locks after cleanup; cleanup_verified=true.",
+    "query_evidence": [
+      "runs/iteration967-core-script-dispatch/query-console.log",
+      "runs/iteration967-core-script-dispatch/query-script.log",
+      "runs/iteration967-core-script-dispatch/run-manifest.json"
+    ],
+    "reused_evidence": [
+      "evidence/product-iteration-966.json",
+      "evidence/product-iteration-862.json",
+      "evidence/product-iteration-861.json",
+      "evidence/product-iteration-613.json",
+      "evidence/client-dialogue-cs-20261004.json"
+    ],
+    "runtime": "No native game, DXWnd, native input, debugger, probe, or live instrumentation was used."
+  },
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "The concrete consumer of the parsed level-core object stored at Server+0x1a64 is still unknown. The observed post-load host vtable callback at DAT_140891bc+0x98 may have indirect effects, but none are established. Exact L1_3 path selection, invocation of the source gates, RS_StartDialog dispatch, call-time state producers and delivery to the actual calculated consumer remain open.",
+  "next": "Iteration968: trace the actual consumer/call path of the parsed level-core object stored at Server+0x1a64 and its context +0x1a48, starting from exact reader-to-consumer evidence; determine whether any reachable runner evaluates L1_3 core statements and dispatches RS_StartDialog/OpenDialog. If the only known post-load callback remains unrelated, follow its exact indirect target only as needed. Reuse Iterations966/862/861 and this bounded query; do not repeat the initializer parse/decompile, native launch, graph/reset/vtable census, or infer native admission. Integrate only if the execution gates and required input producers reach the strict dialogue consumer."
+  ,"state_integrity": {"recorded_at_iteration": 967}
+}
