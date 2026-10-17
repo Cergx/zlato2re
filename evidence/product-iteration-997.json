@@ -1,0 +1,132 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 997,
+  "cycle_id": "RE-C023",
+  "cycle_revision": 3,
+  "global_milestone": "G4",
+  "title": "C023 static trigger text-class construction and enrollment route",
+  "status": "RESEARCH_ONLY_STATIC_TEXT_CLASS_ROUTE_RECOVERED_LIVE_T11_IDENTITY_UNOBSERVED",
+  "intended_outcome": "Trace the preserved FUN_14023180 TDSC initializer through the authored source class, constructor, type and enrollment route; establish a safe next path to the C023 native continuity outcome without assuming the T11 object or target was observed.",
+  "actual_result": "Static Server evidence identifies the type-0x10 text-trigger path, not a doors path. In FUN_140312c0, the exact tag `triggers:` at VA 0x1408ff0c/raw 0x83f0c branches to FUN_140315f4 with class code 0x10. The adjacent exact tag `doors:` at VA 0x1408ff04/raw 0x83f04 instead passes code 0x20. The type-0x10 factory allocates 0x494 bytes and calls FUN_14023e74, which stores vptr 0x1408f530. FUN_140315f4 invokes the new object's vtable slot +0x18; cell 0x1408f548 resolves to text parser FUN_14023aa0, which calls the TDSC initializer FUN_14023180. FUN_140315f4 stores the object pointer in the manager-owned array indexed by its returned index after a capacity check. Serialized parser FUN_140233d4 is the separate vtable cell +0x4. This establishes the static source-construction/registration route for class-0x10 text triggers, but does not prove the exact T11 row was admitted or live in the observed session, nor identify its Client target or input delivery.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "No GoldenLand/DXWnd runtime was launched; no native gameplay or input was exercised during Iteration997."
+  },
+  "recovered_contracts": {
+    "text_source_dispatch": {
+      "dispatcher": "Server.dll FUN_140312c0",
+      "tag_literal": "triggers:",
+      "tag_va": "0x1408ff0c",
+      "input_pe_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "mapped_raw_offset": "0x83f0c",
+      "tag_bytes_hex": "74726967676572733a",
+      "matched_class_code": "0x10",
+      "registration_method": "FUN_140315f4",
+      "adjacent_doors_tag": {
+        "tag_literal": "doors:",
+        "tag_va": "0x1408ff04",
+        "mapped_raw_offset": "0x83f04",
+        "tag_bytes_hex": "646f6f72733a",
+        "matched_class_code": "0x20"
+      }
+    },
+    "type16_factory_and_object": {
+      "factory": "FUN_1405c83c",
+      "allocation_size": "0x494",
+      "constructor": "FUN_14023e74",
+      "vtable_pointer": "0x1408f530",
+      "factory_type_field": "object+0x14 receives class code 0x10"
+    },
+    "text_parse_and_enrollment": {
+      "registration_method": "FUN_140315f4",
+      "text_parse_dispatch": "new object vtable slot +0x18",
+      "vtable_cell": "0x1408f548",
+      "text_parser": "FUN_14023aa0",
+      "initializer": "FUN_14023180",
+      "manager_index": "FUN_14003718",
+      "array_pointer_field": "manager+0x2564",
+      "capacity_field": "manager+0x256c",
+      "registration_effect": "stores the constructed object pointer at manager-owned array[index] after capacity check/growth"
+    },
+    "serialized_source_distinction": {
+      "vtable_cell": "0x1408f534 (base vtable +0x4)",
+      "parser": "FUN_140233d4",
+      "meaning_limit": "separate serialized parser path; not the `triggers:` text-dispatch call"
+    },
+    "authored_t11_reference": {
+      "source": "evidence/product-iteration-843.json",
+      "tdsc_tuple": [
+        5,
+        11,
+        -1,
+        2933,
+        21
+      ],
+      "tdsc_name": "L1_3_T11_exit_to_L1_2",
+      "script": "tg_exit_L1_2.scr",
+      "meaning_limit": "authored resource/TDSC facts only; the type-0x10 text-trigger route is a static parser candidate, not a live T11 instance or Client target identity"
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "No live authored T11 object, Client target/hit geometry, ordinary input delivery or native source-to-destination continuity was observed; a port handoff would still invent unsupported behavior."
+  },
+  "verification": {
+    "successful_read_only_ghidra_run_manifests": [
+      "runs/iteration997-c023-factory-callers/run-manifest.json",
+      "runs/iteration997-c023-factory-type-forwarder-a/run-manifest.json",
+      "runs/iteration997-c023-factory-type-forwarder-b/run-manifest.json",
+      "runs/iteration997-c023-serialized-parser-callers/run-manifest.json",
+      "runs/iteration997-c023-text-class-dispatch/run-manifest.json",
+      "runs/iteration997-c023-text-parser-callers/run-manifest.json",
+      "runs/iteration997-c023-trigger-registration-caller/run-manifest.json",
+      "runs/iteration997-c023-vtable-constructor-boundary-a/run-manifest.json",
+      "runs/iteration997-c023-vtable-constructor-boundary-b/run-manifest.json"
+    ],
+    "failed_tool_attempts": {
+      "method": "DispatchDump.java invoked at interior instructions rather than function entries",
+      "runs": [
+        {
+          "path": "runs/iteration997-c023-vtable-initializer-a/run-manifest.json",
+          "query_address": "0x14023e79",
+          "positive_control_found": false
+        },
+        {
+          "path": "runs/iteration997-c023-vtable-initializer-b/run-manifest.json",
+          "query_address": "0x14023f29",
+          "positive_control_found": false
+        }
+      ],
+      "interpretation": "Neither query is treated as a verified result or as evidence of native absence. Both disposable projects remained unchanged and both owned-process cleanup checks passed; method was changed to FuncAt on interior addresses and direct caller/vtable-cell queries, which produced the verified results above."
+    },
+    "primary_query_logs": [
+      "runs/iteration997-c023-text-class-dispatch/query-script.log",
+      "runs/iteration997-c023-trigger-registration-caller/query-console.log",
+      "runs/iteration997-c023-factory-type-forwarder-a/query-script.log",
+      "runs/iteration997-c023-vtable-constructor-boundary-a/query-console.log",
+      "runs/iteration997-c023-text-parser-callers/query-script.log",
+      "runs/iteration997-c023-serialized-parser-callers/query-script.log",
+      "evidence/native-server-full-disassembly-20260916.txt",
+      "evidence/product-iteration-994.json",
+      "evidence/product-iteration-843.json"
+    ],
+    "all_iteration997_manifest_cleanup": "11 manifests checked: nine passed their positive controls, read-only/hash and cleanup verification; the two failed DispatchDump queries had positive_control_found=false and still verified unchanged projects and cleanup. No owned Ghidra copy process remained.",
+    "native_runtime_cleanup": "No game process or instrumentation was launched."
+  },
+  "remaining_limits": [
+    "The exact authored T11 row has not been joined to a live type-0x10 object or sampled name/script/flags/descriptor.",
+    "No Client object or screen-space hit target has been directly joined to T11; no ordinary input delivery was verified.",
+    "No native T11 transition, logical Hero/current-owner continuity, destination item consumer or settled Journal consumer was observed.",
+    "No production implementation or port gameplay behavior changed."
+  ],
+  "next_action": "Use the remaining permitted Iteration998 within C023 to passively observe the actual type-0x10 text-trigger path and determine whether a live T11 object can be identified from its names/flags/descriptor with screenshot and unique-Hero/current-owner/state gates. Join any exact candidate to the actual Client hit target and ordinary delivery path; send no target input unless these direct gates are established. If they are, make one bounded ordinary source-to-L1_2 transition and verify logical identity, item812/1019, named state and dated Journal at real destination consumers. If the safe target path or a useful in-plan source route is not available, stop after this final permitted start and request early review rather than repeating the filtered class4 observation, type20 sample or failed DispatchDump method.",
+  "state_integrity": {
+    "recorded_at_iteration": 997,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
