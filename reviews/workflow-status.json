@@ -5,11 +5,6 @@
     "id": "RE-C022-to-RE-C023",
     "receipt": "reviews/transitions/RE-C022.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C023",
-    "reason": "RE-C023 r3 exhausted N=10 after research-only Iteration998; no game process existed and attach-only safe-native capture prevented live T11/Client/continuity observation. Decide whether this same outcome is partial/blocked or requires a justified route replacement; preserve all starts and reports, and do not authorize Iteration999 until review is complete.",
-    "agent_id": "C023N10Review998"
-  },
+  "review": null,
   "reporting": null
 }

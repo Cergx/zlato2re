@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "transition_id": "RE-C023-r3-to-r4-exhausted-after-998",
+  "cycle_id": "RE-C023",
+  "from_revision": 3,
+  "to_revision": 4,
+  "cycle_closed": false,
+  "next_cycle": null,
+  "status": "preserved-before-owner-edits",
+  "N": 10,
+  "counted_iterations": 10,
+  "unique_started_iterations": [
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C023/task-plan-r3.md",
+      "sha256": "55c95607a39625b1a5eaed29f8d06e01bb201ff2547a45146a05ae5ea9a6f45a",
+      "bytes": 13696
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C023/reports-before-r4.md",
+      "sha256": "09d05bbeea2d7ff9a7519841dc04dc9d389a24b41e778d06f559ba779d182418",
+      "bytes": 18340
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C023/global-plan-before-c023-r4.md",
+      "sha256": "7d672d7e6d50145896c226dcfce70ef61ab312b5b2ce55b4d4abf8cefd8f3239",
+      "bytes": 16413
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C023/user-actions-before-c023-r4.md",
+      "sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+      "bytes": 75
+    }
+  ],
+  "revision_closure": {
+    "path": "reviews/archive/RE-C023/revision3-closure.json",
+    "sha256": "7e6919cffef579f8e86a7a955d7b499fb51e83ff43240bcee2340ead77ab60f3",
+    "bytes": 4167
+  },
+  "pre_edit_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "55c95607a39625b1a5eaed29f8d06e01bb201ff2547a45146a05ae5ea9a6f45a",
+      "bytes": 13696
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "09d05bbeea2d7ff9a7519841dc04dc9d389a24b41e778d06f559ba779d182418",
+      "bytes": 18340
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "7d672d7e6d50145896c226dcfce70ef61ab312b5b2ce55b4d4abf8cefd8f3239",
+      "bytes": 16413
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+      "bytes": 75
+    },
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "00f3fc7622281cf8c1f6a1fd0a69fa9ddab1efeca22baca850d3a5eb8b752de6",
+      "bytes": 16915
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "79629f5aef9b256aec51f93750b74c36239e385a8ae9cf94e5e10dbe2db52ef0",
+      "bytes": 674
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62",
+      "bytes": 26541
+    }
+  ],
+  "recovery_rule": "Keep pending review/transition and all accounting. Restore from immutable r3 snapshots or finish the same r4 blocked disposition; never reset reports or begin Iteration999. No successor or closed-cycle activation is authorized."
+}

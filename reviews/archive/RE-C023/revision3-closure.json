@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C023",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "outcome_status": "blocked",
+  "cycle_closed": false,
+  "reason": "Administrative exhausted-budget disposition only; unchanged acceptance remains unmet, no supported genuinely different successor selected, no budget reset or continuation. Genuine cycle-close/activation remains pending.",
+  "baseline_iteration": 988,
+  "review_baseline": 988,
+  "old_N": 10,
+  "new_N": 10,
+  "actual_iteration_range": [
+    989,
+    998
+  ],
+  "unique_started_iterations": [
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998
+  ],
+  "counted_iterations": 10,
+  "iteration_outcomes": {
+    "989": "research-only",
+    "990": "partial",
+    "991": "research-only",
+    "992": "research-only",
+    "993": "research-only",
+    "994": "research-only",
+    "995": "research-only",
+    "996": "research-only",
+    "997": "research-only",
+    "998": "research-only"
+  },
+  "failed_or_interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_or_stopped_attempts": [
+    {
+      "iteration": 990,
+      "attempt": "attempt7",
+      "result": "observer module dictionary/list adapter error"
+    },
+    {
+      "iteration": 990,
+      "attempt": "attempt8",
+      "result": "wrong registrar receiver/null table; no T11 absence inference"
+    },
+    {
+      "iteration": 992,
+      "attempt": "initial runner check",
+      "result": "wrong manager vptr RVA; corrected before bounded observation"
+    },
+    {
+      "iteration": 992,
+      "attempt": "attempt9",
+      "result": "pre-reply screenshot gate explicitly aborted; C021-derived route only"
+    },
+    {
+      "iteration": 993,
+      "attempt": "attempt8",
+      "result": "manager-global observer defect; candidate-region gate ABORT; independent bracelet hover retained"
+    },
+    {
+      "iteration": 993,
+      "attempt": "attempt9",
+      "result": "812-tooltip confirmation deadline missed; input withheld before inventory close or target input"
+    },
+    {
+      "iteration": 996,
+      "attempt": "attempt9",
+      "result": "class4-filtered observer inspected zero Server names/scripts; candidate-region gate explicitly ABORTed; no target input or transition; raw run status FAILED, final iteration outcome research-only"
+    },
+    {
+      "iteration": 997,
+      "attempt": "two interior DispatchDump queries",
+      "result": "positive_control_found=false; retained as failed tool attempts, not native findings"
+    },
+    {
+      "iteration": 998,
+      "attempt": "attempt10 preserved prelaunch record",
+      "result": "PREPARED/PREPARED_BEFORE_LAUNCH; stale C021/984 metadata and empty samples; no runtime launch or observation"
+    },
+    {
+      "iteration": 998,
+      "attempt": "live attach prerequisite",
+      "result": "no matching GoldenLand/DXWnd process; applicable attach-only capture forbids agent launch; observer validation only"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C023/task-plan-r3.md",
+      "sha256": "55c95607a39625b1a5eaed29f8d06e01bb201ff2547a45146a05ae5ea9a6f45a",
+      "bytes": 13696
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C023/reports-before-r4.md",
+      "sha256": "09d05bbeea2d7ff9a7519841dc04dc9d389a24b41e778d06f559ba779d182418",
+      "bytes": 18340
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C023/global-plan-before-c023-r4.md",
+      "sha256": "7d672d7e6d50145896c226dcfce70ef61ab312b5b2ce55b4d4abf8cefd8f3239",
+      "bytes": 16413
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C023/user-actions-before-c023-r4.md",
+      "sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+      "bytes": 75
+    }
+  ],
+  "canonical_report_suffix_sha256": "f877da6fe098749eb330d5f70aa80cc545827962830bf2013f332143e16201cf",
+  "report_reset": false,
+  "reporter_required": false
+}
