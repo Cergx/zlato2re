@@ -1,0 +1,67 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 971,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Trace named-call parser from source identifier to registered API node",
+  "status": "RESEARCH_ONLY_STATIC_CALL_NODE_ID_MAPPING_PROVEN_TOP_LEVEL_L1_3_EXECUTION_UNKNOWN",
+  "intended_outcome": "Within the existing actor-reference-to-admitted-open outcome, trace the source API identifier and argument nodes to evaluator operation 0x30 and its numeric registry ID; integrate only if the real strict consumer path is supported.",
+  "actual_result": {
+    "expression_call_parser": {
+      "claim_level": "PROVEN_STATIC",
+      "finding": "Expression text enters FUN_1403d8a8 and FUN_1403bb78. The expression atom parser FUN_1403b2dc detects a parenthesized call and invokes FUN_140398fc. That parser reads the identifier using FUN_1403cd38, looks it up in DAT_14088de0 through FUN_14006040, collects argument substrings in a nine-dword local array, parses those through FUN_1403bb78 into the node's +0x18 argument slots, and builds operation 0x30 with the lookup result as the node's numeric value via FUN_1403f1ac. This bounded read did not establish a count clamp; no argument maximum is claimed. Its direct invocation is established in the expression parser; this does not by itself establish a top-level standalone statement dispatch."
+    },
+    "registration_and_evaluation_composition": {
+      "claim_level": "PROVEN_STATIC_COMPOSITION",
+      "finding": "Reuse Iteration968 registration: RS_StartDialog is inserted into name map DAT_14088de0 with ID 0x3000004 and that ID is inserted into callable table DAT_14088ddc with handler FUN_14041ff0. Reuse Iteration970 evaluation: operation 0x30 dispatches its numeric ID through FUN_14039888 and prepares argument nodes via FUN_14038fa8. Together, these static components account for the source identifier/arguments to numeric operation and the matching registered handler. No runtime execution of the L1_3 caller is thereby proven."
+    },
+    "l1_3_entry_boundary": {
+      "claim_level": "UNKNOWN",
+      "finding": "The exact L1_3 core source has RS_StartDialog(\"L1_3.P1_Kotar\", \"L1_1\\\\L1_3.P1_Kotar.D1.age\") after MainQuest/dialog1 and Hero/Kotar existence conditions (Iteration966). The available expression-parser edges do not establish that this standalone source statement is admitted into the statement tree, that generic core loading selects this L1_3 file, or that the loaded node reaches FUN_1403d944/FUN_1403a010 at call time. Call-time gate producers and the strict calculated consumer connection remain unresolved."
+    },
+    "integration": "No executable port behavior or production code change is supported. The port has no connected generic core-script operation-0x30 evaluator path, and call-time source admission/path/gate producers remain unknown. Do not inject captured values or treat the explicitly admitted initial greeting as this script call."
+  },
+  "verification": {
+    "workflow": "python tools/re_workflow.py begin --iteration 971 recorded the unique RE-C017 start before analysis. Preflight status was RE-C017 revision3, N=8, counted5/8, next971, with no review/reporting pending and decision execute.",
+    "queries": [
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-lexer-helper --project-name srv_p3 --script-name DispatchDump.java --address 0x14038d08",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-ast-node-builder --project-name srv_p3 --script-name DispatchDump.java --address 0x1403f1ac",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-ast-builder-callers --project-name srv_p3 --script-name FuncAt.java --address 0x1403f1ac",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-expression-call-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x1403bb78",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-call-parse-candidate --project-name srv_p3 --script-name DispatchDump.java --address 0x1403ef98",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-identifier-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x1403ed40",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-parser-finalizer --project-name srv_p3 --script-name DispatchDump.java --address 0x1403f730",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-expression-atom-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x1403b2dc",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-call-parser-callers --project-name srv_p3 --script-name FuncAt.java --address 0x140398fc",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-expression-parser-callers --project-name srv_p3 --script-name FuncAt.java --address 0x1403bb78",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-expression-entrypoint --project-name srv_p3 --script-name DispatchDump.java --address 0x1403d8a8",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration971-core-expression-entrypoint-callers --project-name srv_p3 --script-name FuncAt.java --address 0x1403d8a8"
+    ],
+    "query_results": "All 12 bounded query runs completed with Ghidra return code 0, positive-control/query markers, unchanged disposable project hashes and cleanup_verified=true. The query chain distinguished expression parsing from the still-unproved top-level standalone call route. Complete output remains in the linked query-console.log files; run manifests preserve full validation details.",
+    "evidence_paths": [
+      "runs/iteration971-core-lexer-helper/query-console.log",
+      "runs/iteration971-core-ast-node-builder/query-console.log",
+      "runs/iteration971-core-ast-builder-callers/query-console.log",
+      "runs/iteration971-core-expression-call-parser/query-console.log",
+      "runs/iteration971-core-call-parse-candidate/query-console.log",
+      "runs/iteration971-core-identifier-parser/query-console.log",
+      "runs/iteration971-core-parser-finalizer/query-console.log",
+      "runs/iteration971-core-expression-atom-parser/query-console.log",
+      "runs/iteration971-core-call-parser-callers/query-console.log",
+      "runs/iteration971-core-expression-parser-callers/query-console.log",
+      "runs/iteration971-core-expression-entrypoint/query-console.log",
+      "runs/iteration971-core-expression-entrypoint-callers/query-console.log"
+    ],
+    "reused_evidence": [
+      "evidence/product-iteration-970.json",
+      "evidence/product-iteration-968.json",
+      "evidence/product-iteration-966.json"
+    ],
+    "runtime": "No game/DXWnd, native input, debugger, probe or live instrumentation was used. All Ghidra work used the read-only disposable project-copy runner; every manifest confirms cleanup and unchanged source-project hashes."
+  },
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "The parser-to-op0x30-ID mapping and RS_StartDialog registered target are statically joined, but actual L1_3 core-file selection, standalone statement admission/execution, call-time MainQuest/dialog1/Hero/Kotar producers and delivery into the existing strict calculated consumer are not proven. No generic core-script VM is connected in the runnable port.",
+  "next": "Iteration972 should trace the specific L1_3 standalone RS_StartDialog statement from the generic core loader and statement-tree walker to operation 0x30 execution, reusing the established parser/registry/handler contract. Resolve only the call-time gate values this selected path consumes; integrate through the actual strict dialogue consumer only if supported. Do not repeat call-node/ID mapping, revisit slot +0x0c, broaden into VM recovery, or replay P382/runtime."
+}
