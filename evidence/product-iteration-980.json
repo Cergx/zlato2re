@@ -1,0 +1,87 @@
+{
+  "iteration": 980,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Which host-owned +0x64 mask consumers and argument/state producer can be grounded for the L1_3 terrain mover?",
+  "result": {
+    "bounded_host_mask_callsite_census": {
+      "classification": "PROVEN_STATIC_BOUNDED_DECODED_INSTRUCTIONS",
+      "scan": "MaskSlotCallers enumerated 75,024 host_action_full executable instructions; exact +0x6c positive-control instruction 0x0042640D was found; exactly two indirect CALL [reg+0x64] sites were found.",
+      "sites": [
+        {
+          "address": "0x0040EB10",
+          "function": "FUN_0040EAC8",
+          "vptr_pointer_source": "global field 0x0046D858",
+          "context": "slot +0x6c call at 0x0040EAF3 precedes +0x64; outer branch selected when object field +0x2134 equals 4"
+        },
+        {
+          "address": "0x00415F70",
+          "function": "FUN_00415E88",
+          "vptr_pointer_source": "global field 0x0046D830",
+          "context": "called at 0x00418131 from a host state routine; adjacent path dispatches +0x68"
+        }
+      ],
+      "limits": "Instruction-slot shape does not prove either runtime vtable equals 0x00484A00. The +0x2008/+0x200c helpers are state/record accessors; passed coordinates/mask, data producer and semantics are unresolved. Neither consumer is tied to L1_3 terrain or image coordinates."
+    },
+    "integration_decision": {
+      "behavior_added": false,
+      "reason": "No grounded relationship connects either callsite to the known +0x330 MHDR packed-mask object or L1_3 passability. The exact class, producer, coordinate source and mask-bit meaning remain unresolved; guessing would violate fail-closed terrain integration.",
+      "preserved_boundary": "No PORT_ONLY movement, inferred terrain policy, RL_5 identity/occupancy transfer, default anchor, or captured-state injection was added."
+    },
+    "tooling": {
+      "new_scan": "tools/ghidra/MaskSlotCallers.java, wired into the existing read-only project-copy runner; exact positive-control instruction used after the method-entry address failed because Ghidra's function body ends before that method code.",
+      "consumer_context": "FuncAt now emits nearby instruction listing for callsite addresses outside defined function bodies."
+    }
+  },
+  "code_changed": false,
+  "research_tooling_changed": true,
+  "native_runtime_launched": false,
+  "evidence_paths": [
+    "runs/iteration980-host-mask-consumer-summary.md",
+    "runs/iteration980-host-mask-slot-callers-v2/query-script.log",
+    "runs/iteration980-host-mask-slot-callers-v2/run-manifest.json",
+    "runs/iteration980-host-mask-slot-callers/query-script.log",
+    "runs/iteration980-host-mask-slot-callers/run-manifest.json",
+    "runs/iteration980-context-0040eb10-v2/query-script.log",
+    "runs/iteration980-context-00415f70-v2/query-script.log",
+    "runs/iteration980-mask-consumer-caller-00418131/query-script.log",
+    "runs/iteration980-mask-consumer-0040fc18-caller/query-script.log",
+    "runs/iteration980-consumer-argument-source-00415ed0/query-script.log",
+    "runs/iteration980-helper-00412e6c/query-script.log",
+    "runs/iteration980-helper-00412e90/query-script.log",
+    "runs/iteration980-helper-00412ef8/query-script.log",
+    "runs/iteration980-global-0046d830/query-script.log",
+    "runs/iteration980-global-0046d858/query-script.log",
+    "runs/iteration980-mask-vtable-refs/query-script.log",
+    "runs/iteration980-level-object-refs-00469d64/query-script.log",
+    "runs/iteration980-global-root-constructor-00408fd4/query-script.log",
+    "evidence/native-lvl-block-reader-401000.json",
+    "tools/ghidra/MaskSlotCallers.java",
+    "tools/ghidra/run_readonly_project_copy.py",
+    "tools/ghidra/FuncAt.java",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "runs/iteration980-host-mask-slot-callers-v3/query-script.log",
+    "runs/iteration980-host-mask-slot-callers-v3/run-manifest.json",
+    "runs/iteration980-host-mask-slot-callers-v3/query-script.log",
+    "runs/iteration980-host-mask-slot-callers-v3/run-manifest.json",
+    "runs/iteration980-host-mask-slot-callers-v4/query-script.log",
+    "runs/iteration980-host-mask-slot-callers-v4/run-manifest.json"
+  ],
+  "verification": {
+    "ghidra_read_only_runs_total": 29,
+    "ghidra_read_only_runs_passed": 28,
+    "initial_positive_control_mismatch_failed": true,
+    "all_cleanup_verified": true,
+    "all_disposable_project_contents_unchanged": true,
+    "corrected_scan_positive_control": "0x0042640D CALL [EAX+0x6C]",
+    "corrected_scan_complete": true,
+    "executable_instruction_count": 75024,
+    "slot_0x64_call_count": 2,
+    "native_process_or_instrumentation_started": false
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 980,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

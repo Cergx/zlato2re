@@ -58,5 +58,14 @@ public class FuncAt extends GhidraScript {
                     + " INSN=" + (ins == null ? "NO_INSTRUCTION" : ins));
         }
         println("ENTRY_REFERENCE_COUNT=" + refCount);
+        Address contextStart = toAddr(Math.max(0, target - 0x50));
+        Address contextEnd = toAddr(target + 0x50);
+        println("NEARBY LISTING " + contextStart + " .. " + contextEnd + ":");
+        InstructionIterator context = currentProgram.getListing().getInstructions(
+                new AddressSet(contextStart, contextEnd), true);
+        while (context.hasNext()) {
+            Instruction ins = context.next();
+            println("   " + ins.getAddress() + " " + ins);
+        }
     }
 }
