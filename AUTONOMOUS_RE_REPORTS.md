@@ -53,3 +53,13 @@ Iteration971 | RE-C017 r3/G2. Intended: trace source API identifier and argument
 <!-- /re-report -->
 
 Correction (Iteration971; original report retained): “up to nine” was too definite. The decompilation shows a nine-dword local argument array, but this bounded read did not establish a count clamp or safe maximum. See `evidence/product-iteration-971.json` for the corrected finding.
+
+<!-- re-start {"iteration": 972, "iteration_id": "Iteration972", "cycle_id": "RE-C017", "started_utc": "2026-10-17T02:50:40.003060+00:00"} -->
+
+<!-- re-report {"iteration": 972, "iteration_id": "Iteration972", "cycle_id": "RE-C017", "outcome": "research-only", "body_sha256": "f4f0887267f50d08985b08c29ea74543dec0233c1b103ffbea01f0fc93b13dab"} -->
+Iteration972 — RE-C017 r3/G2. Intended: trace L1_3 standalone `RS_StartDialog` from generic core loading and text statement parsing to op0x30; integrate only if a strict consumer route is supported.
+
+Result: research-only; no executable or production change. `FUN_140311d8` uses an unresolved indirect method at +0x58 from the pointer loaded at `DAT_14088e30`, formats `%s\\scripts\\core.scr`, and passes the resulting buffer/size to `FUN_14038958`; neither the selector’s value nor L1_3 path selection was established. `FUN_14038958` chooses `FUN_1403d9d8` text parsing or `FUN_1403e020` serialized parsing. The recovered text-dispatch decompilation and Iteration971 expression-caller census establish no direct bare-call-to-op0x30 route in this text parser; this does not refute alternate routes. The `FUN_14034d3c` record callback at `DAT_140891bc+0x98` remains unresolved.
+
+Both read-only Ghidra queries passed positive-control, source-hash and cleanup checks. Evidence: `evidence/product-iteration-972.json`; raw runs: `runs/iteration972-core-source-parser/` and `runs/iteration972-core-path-callback/`; reused Iterations966/967/970/971. No game runtime. Usage/time unavailable.
+<!-- /re-report -->

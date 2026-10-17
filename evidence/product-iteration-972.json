@@ -1,0 +1,53 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 972,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Trace L1_3 core source through generic loader and text parser",
+  "status": "RESEARCH_ONLY_STATIC_BARE_CALL_ROUTE_NOT_ESTABLISHED",
+  "intended_outcome": "Within the existing actor-reference-to-admitted-open outcome, trace the exact L1_3 standalone RS_StartDialog source statement from generic core loading and statement-tree admission to operation 0x30; integrate only if the real strict consumer route is supported.",
+  "actual_result": {
+    "generic_core_loader": {
+      "claim_level": "PROVEN_STATIC_WITH_PATH_SELECTOR_UNKNOWN",
+      "finding": "FUN_140311d8 loads the pointer at DAT_14088e30 and calls its indirect method at offset +0x58, formats %s\\\\scripts\\\\core.scr, obtains the buffer from FUN_140060b0, and passes pointer/size to FUN_14038958 for parsing into the per-level context. The returned path component and therefore selection of L1_3 are unresolved."
+    },
+    "text_vs_serialized_parse": {
+      "claim_level": "PROVEN_STATIC",
+      "finding": "FUN_14038958 creates parser/context objects and selects FUN_1403d9d8 when the input size is below four or differs from the first dword; otherwise it uses FUN_1403e020. This establishes the two parser branches, not which exact core.scr path is supplied at runtime."
+    },
+    "top_level_text_dispatch": {
+      "claim_level": "PROVEN_STATIC_WITH_FUNCTION_SCOPE_LIMIT",
+      "finding": "In FUN_1403d9d8, the recovered text-source dispatcher routes assignment syntax to FUN_1403d340, if conditions to FUN_1403cdcc, labels to FUN_14039614, declarations to FUN_1403d710, and goto to FUN_140393fc, with comments/whitespace handling. The recovered expression entrypoint FUN_1403d8a8 has direct callers FUN_1403d340 and FUN_1403cdcc (Iteration971). The decompiled text-dispatch body shows no direct bare-identifier function-call statement branch that creates an op0x30 node for the authored standalone RS_StartDialog line. This is scoped to the recovered text-parser route; it does not refute alternate callback/serialized execution paths."
+    },
+    "alternative_core_record_callback": {
+      "claim_level": "PROVEN_STATIC_CALLBACK_SITE; TARGET_UNKNOWN",
+      "finding": "Existing Iteration967 evidence shows FUN_14034d3c walks entries at this+0x26e8 and passes each entry+0x5e0 to an indirect method through DAT_140891bc+0x98. Its concrete target and relation to RS_StartDialog or core statement execution remain unknown; it is a distinct plausible route to inspect rather than evidence of dispatch."
+    },
+    "integration": "No executable port behavior or production code change is supported. Do not add a generic VM, infer native core execution, inject captured values, or route the admitted initial greeting through this source call. L1_3 core path selection, the +0x58 selector result, the +0x98 callback target, call-time gate producers and strict consumer connection remain unproven."
+  },
+  "verification": {
+    "workflow": "python tools/re_workflow.py begin --iteration 972 recorded the unique RE-C017 start before analysis. Preflight found C017 revision3, N=8, counted6/8, next972, no pending review/reporting, decision execute.",
+    "queries": [
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration972-core-source-parser --project-name srv_p3 --script-name DispatchDump.java --address 0x14038958",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration972-core-path-callback --project-name srv_p3 --script-name DispatchDump.java --address 0x140311d8"
+    ],
+    "query_results": "Both bounded read-only queries returned Ghidra exit code 0, positive-control/query markers, unchanged disposable project hashes, and cleanup_verified=true. Reused the full Iteration970 FUN_1403d9d8 decompilation and Iteration971 expression-parser direct-caller census; no duplicate parser/registry/handler analysis was run.",
+    "evidence_paths": [
+      "runs/iteration972-core-source-parser/query-console.log",
+      "runs/iteration972-core-source-parser/run-manifest.json",
+      "runs/iteration972-core-path-callback/query-console.log",
+      "runs/iteration972-core-path-callback/run-manifest.json",
+      "runs/iteration970-core-ast-parser/query-console.log",
+      "runs/iteration971-core-expression-entrypoint-callers/query-console.log",
+      "evidence/product-iteration-966.json",
+      "evidence/product-iteration-967.json",
+      "evidence/product-iteration-971.json"
+    ],
+    "runtime": "No game/DXWnd, native input, debugger, probe or live instrumentation was used. Ghidra ran only through the read-only disposable project-copy runner; both manifests confirm cleanup and unchanged source-project hashes."
+  },
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "The normal text-parse route exposes no direct top-level bare-call-to-op0x30 edge in FUN_1403d9d8; the path selector and distinct FUN_14034d3c host callback remain unresolved alternatives. No proof currently connects the authored L1_3 line, its call-time guards, and the strict calculated consumer.",
+  "next": "Iteration973 should trace the single concrete FUN_14034d3c callback site at DAT_140891bc+0x98 from its record+0x5e0 payload to a target/consumer, testing whether it offers a route for core trigger/API execution around the text parser's unproven bare-call grammar. Reuse products967/970/971/972; do not requery the parser or numeric op0x30 mapping. If this distinct route also fails to connect source calls or a useful in-plan alternative is exhausted, record the precise frontier and invoke the mandatory slow review before any ninth C017 start. No broad vtable census or runtime/P382 replay."
+}
