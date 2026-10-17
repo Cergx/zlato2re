@@ -1,0 +1,61 @@
+{
+  "iteration": 982,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Does the Client cell_noway_small/cell_noview_small handle reach the actual map-cell consumer and establish L1_3 passability or coordinates?",
+  "result": {
+    "module_and_method": {
+      "program": "Client.dll",
+      "image_base": "0x12000000",
+      "method": "Read-only Ghidra MCP decompilation and a bounded instruction-offset query in the already-open program",
+      "query": "Immediate offset 0x9528 searched across executable instructions as a positive control for the loader/draw path",
+      "coverage": "282970 executable instructions scanned; five matches; output not truncated",
+      "observation_class": "PROVEN_STATIC_WITHIN_INSPECTED_FUNCTIONS"
+    },
+    "ui_cell_map_path": {
+      "loader": "FUN_1202d1ec loads cell_noway_small to this+0x955c, cell_noview_small to this+0x9560, and cell_focus to this+0x9528",
+      "focus_consumer": "FUN_1202c868 reads this+0x9528 and draws the focus texture at a cell-descriptor location",
+      "input_mapping": "FUN_1202eaf4 subtracts widget origin and adds scroll offsets; FUN_1202eb44 clamps and computes UI-cell indices using 12-pixel by 9-pixel divisors",
+      "hit_test": "FUN_1202e308 iterates child records at this+0x95d0 and invokes their hit-test vtable slot +0x10",
+      "cell_renderer": "FUN_1202f17c renders a four-layer grid from records at this+0x8344 using 24x18 UI-pixel tile rectangles and resource IDs",
+      "interpretation_limit": "The inspected path is widget coordinate conversion, child hit-testing, and tile rendering. No movement collision/passability predicate or read of the noway/noview handles was established in these functions. Direct-reference absence does not exclude computed aliases elsewhere."
+    },
+    "l1_3_join": {
+      "visual_geometry": "L1_3 layer.jpg is 4176x3132 pixels over 174x174 cells, arithmetically 24x18 pixels per cell",
+      "join_status": "The equal 24x18 display quotient does not join the generic Client widget records to L1_3 BLK_MHDR/SEF terrain, a movement gate, or a supported actor start",
+      "terrain_policy": "No proven passable/blocked/unknown predicate or scene-specific movement source was found"
+    },
+    "integration_decision": {
+      "behavior_added": false,
+      "code_changed": false,
+      "reason": "The downstream Client path supports UI hit-testing/rendering only; no passability consumer, L1_3 resource join, terrain domain, or mover profile was established.",
+      "preserved_boundary": "No generic-cell movement, guessed 24x18 terrain scaling, manual/PORT_ONLY mover start, luminance mask, guessed MHDR predicate, actor placement, or RL_5 behavior was introduced."
+    }
+  },
+  "tooling_changed": false,
+  "native_runtime_launched": false,
+  "new_ghidra_process_started": false,
+  "evidence_paths": [
+    "runs/iteration982-client-mask-consumer.md",
+    "evidence/product-iteration-976.json",
+    "runs/iteration976_l13_3_debugcell-xref/terrain-source-probe.md",
+    "runs/iteration976_l13_3_debugcell-xref/ghidra-responses.txt",
+    "runs/iteration981-mask-caller-byte-reader.md",
+    "runs/iteration980-host-mask-consumer-summary.md",
+    "replay/scene_render.py",
+    "AUTONOMOUS_RE_TASK_PLAN.md"
+  ],
+  "verification": {
+    "reused_existing_open_ghidra_program": true,
+    "positive_control_for_instruction_search": "loader and focus-handle direct operand matches were present",
+    "new_game_or_debugger_runtime": false,
+    "port_code_or_gameplay_modified": false,
+    "movement_acceptance_met": false,
+    "next_route_remains_within_c020": true
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 982,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
