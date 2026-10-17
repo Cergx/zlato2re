@@ -1,0 +1,173 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "cycle_id": "RE-C021",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "iteration": 986,
+  "title": "Native 0x52/0x3AAD farewell and dated Journal conformance",
+  "status": "PROVEN_NATIVE_ROUTE_AND_JOURNAL; EXISTING_CALCULATED_CONSUMER_MATCH; NO_CODE_CHANGE",
+  "intended_outcome": "Revalidate the visible native phrase0x52 reply0x3AAD route, observe its authored response and terminal results, then open the existing Journal through the previously validated ordinary control input and compare its actual output with the calculated port consumer.",
+  "actual_result": "A fresh disposable native session passed screenshot/state gates for visible31B4, visible phrase52/3AAD, and terminal farewell3583. The 3AAD selection produced the Marvia-passage/Aldan-bracelet response with LastPhrase0x52/LastAnswer0x3AAD; MainQuest0, GetWeapon0, Kotar_povtor1 and sampled owner39 contents remained unchanged at that checkpoint. The visible farewell selection then changed LastPhrase to0x3B2F/LastAnswer0x3583, MainQuest0→1, kept GetWeapon0/Kotar_povtor1, and owner39 gained kind25/ref1019/amount1 while retaining kind18/ref812/1000; equipment owner37 remained empty. The item fields do not establish bow/arrows identity, or that equipment was transferred/equipped. After the dialogue closed, one direct ordinary click at the previously validated Journal point opened the actual native panel. It showed 11.05.1124 «Дорога в Марвию» and the visible description that Shurba-Khal lives in Marvia and the gates must be located to reach it. Existing calculated Tk Journal output shows the same date/title/description; no code correction was supported or made. The row's insertion causality is not established without a pre-branch/no-branch comparison.",
+  "observation_class": {
+    "native_runtime": "PROVEN_RUNTIME: native screenshots and read-only named/context/identity/owner samples in one session; all ordinary inputs preceded by manual screenshot confirmation and stable-state gates",
+    "phrase52_reply_3AAD": "PROVEN_RUNTIME: actual selected row and resulting dialogue; named/owner snapshots bracketed before, no-input and after",
+    "terminal_3583": "PROVEN_RUNTIME: actual visible farewell selection; settled named and owner snapshots recorded; owner item kind/reference/amount are raw observed fields, not inferred equipment semantics",
+    "journal": "PROVEN_RUNTIME: same-session visible Journal page after prior native close; displayed date/title/description observed; row existence or creation cause not inferred",
+    "calculated_port": "CALCULATED_PORT_ONLY: existing Tk route and Journal consumer already display matching date/title/description; no new gameplay implementation in this iteration"
+  },
+  "native_transitions": {
+    "run": "runs/iteration986-kotar-journal-attempt2/",
+    "attempt1": "runs/iteration986-kotar-journal-attempt1/ ended at the early-reply visual gate after a terminal input-buffer mistake; no 3AAD/3583/Journal input was sent. Harness cleanup/reset completed.",
+    "route_inputs": [
+      {
+        "label": "stage-two reply31B4",
+        "client_point": [
+          330,
+          660
+        ],
+        "gesture": "ordinary move-then-hold",
+        "manual_screenshot_gate": true,
+        "before": {
+          "LastPhrase": "0x31A7",
+          "LastAnswer": "0x31AD"
+        },
+        "after": {
+          "LastPhrase": "0x31B3",
+          "LastAnswer": "0x31B4"
+        }
+      },
+      {
+        "label": "phrase52 early reply3AAD",
+        "client_point": [
+          330,
+          670
+        ],
+        "gesture": "ordinary move-then-hold",
+        "manual_screenshot_gate": true,
+        "visible_text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "after": {
+          "LastPhrase": "0x52",
+          "LastAnswer": "0x3AAD",
+          "MainQuest": 0,
+          "GetWeapon": 0,
+          "Kotar_povtor": 1,
+          "owner39_items": [
+            [
+              18,
+              812,
+              1000
+            ]
+          ],
+          "owner37_items": []
+        }
+      },
+      {
+        "label": "visible goodbye3583",
+        "client_point": [
+          330,
+          650
+        ],
+        "gesture": "ordinary move-then-hold",
+        "manual_screenshot_gate": true,
+        "visible_dialogue": "Kotar refers to finding passage to Marvia, Shurba-Khal, the Aldan bracelet and his companions; the offered terminal row is Прощайте.",
+        "after_settle": {
+          "LastPhrase": "0x3B2F",
+          "LastAnswer": "0x3583",
+          "MainQuest": 1,
+          "GetWeapon": 0,
+          "Kotar_povtor": 1,
+          "owner39_items": [
+            [
+              18,
+              812,
+              1000
+            ],
+            [
+              25,
+              1019,
+              1
+            ]
+          ],
+          "owner37_items": []
+        }
+      },
+      {
+        "label": "native Journal open",
+        "client_point": [
+          902,
+          648
+        ],
+        "gesture": "ordinary move-then-hold",
+        "manual_screenshot_gate": true,
+        "no_hover_retry": true,
+        "visible_page": {
+          "date": "11.05.1124",
+          "title": "Дорога в Марвию",
+          "description": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут."
+        },
+        "opened_and_settled": true
+      }
+    ],
+    "named_differential": {
+      "after_3AAD": {
+        "MainQuest": 0,
+        "GetWeapon": 0,
+        "Kotar_povtor": 1
+      },
+      "after_3583": {
+        "MainQuest": 1,
+        "GetWeapon": 0,
+        "Kotar_povtor": 1
+      }
+    },
+    "identity_contract": "Unique live Client entity ID2 and Server type-2 actor key2/name L1_3.P1_Kotar; unique Hero name actor key22 with owner key39. Passive reads only; no memory write, debugger, probe or state injection."
+  },
+  "port_comparison": {
+    "classification": "CALCULATED_PORT_ONLY",
+    "result": "Existing actual Tk farewell route and Journal consumer produce the same 11.05.1124 «Дорога в Марвию» date/title/description. Native screenshot is an independent runtime observation, not an implementation input. The native sample does not prove the row was created by 3AAD/3583.",
+    "prior_calculated_route": "evidence/product-iteration-974.json; actual Tk route uses production callbacks and calculates both 0x3AAD branches through terminal, owner/journal registration and close.",
+    "actual_journal_surface": "runs/iteration931-close-delivery/gui/journal-after-close.png",
+    "native_vs_port_limit": "The calculated subsystem remains bounded and PORT_ONLY; it does not establish native item name/intent, bow/arrows acquisition, equipment transfer, or journal row causality."
+  },
+  "evidence_paths": [
+    "runs/iteration986-kotar-journal-attempt2/item-observation.json",
+    "runs/iteration986-kotar-journal-attempt2/execution-manifest.json",
+    "runs/iteration986-kotar-journal-attempt2/iter986-early_reply_0x3AAD-no-input.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-terminal_reply_0x3583-no-input.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-journal-hud-no-input.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-journal-after-open.png",
+    "runs/iteration986-kotar-journal-attempt2/iter986-journal-after-settle.png",
+    "runs/20261017T082003.732496Z-input-6ee25227/manifest.json",
+    "runs/iteration931-close-delivery/gui/journal-after-close.png",
+    "evidence/product-iteration-974.json",
+    "runs/iteration986-kotar-journal/run_native_journal_retry.py"
+  ],
+  "artifact_hashes": {
+    "iter986-early_reply_0x3AAD-no-input.png": "6dd467b08324253523cffa4db238584aa10af5a74536e4858510b29cf014dd7b",
+    "iter986-terminal_reply_0x3583-no-input.png": "ff3687661b1b37c2a2db38a387598f2b9f8a071aff6f6b88ed5cf0f2da8c08f1",
+    "iter986-journal-after-open.png": "e72ead6300cc5ea591ecc7514a85df7d53d0ad65fb80ceb149d73f6423d53279",
+    "iter986-journal-after-settle.png": "e72ead6300cc5ea591ecc7514a85df7d53d0ad65fb80ceb149d73f6423d53279",
+    "item-observation.json": "9c8941fee0d387bdea169f57a7b4851bc8dbadf3c227723951892a4a0e34934b",
+    "child-harness-manifest.json": "ef0ef587f899a3993ee9b9e7aaa7280dd46004e1ddc72532ab964143969ea50e",
+    "calculated-journal-after-close.png": "4095955a2c55e172146ec33da2dddde71a46083819832908cfad2bddb189eb4a"
+  },
+  "verification": {
+    "adapter_dry_run": "ITER986_ADAPTER_DRY_RUN=1 python runs/iteration986-kotar-journal/run_native_journal_retry.py — syntax-ok; static route has direct click and screenshot/state gate, no _hover.",
+    "native_run": "python runs/iteration986-kotar-journal/run_native_journal_retry.py; child manifest status COMPLETED, disposable_reset_after true, hkcu_restored true, restore/cleanup errors empty.",
+    "process_cleanup": "After service exit0, tasklist filtered for GoldenLand.exe and DXWnd.exe returned no tasks.",
+    "consumer_comparison": "Manually compared native panel screenshot with the existing calculated Tk Journal screenshot; date/title/description match exactly. Prior production consumer evidence is product-974 and Iteration931 Journal screenshot; no port code was changed.",
+    "time_and_usage": "unavailable",
+    "evidence_writer_roundtrip": "tools.evidence_write.put/read-back verified"
+  },
+  "attempt_notes": [
+    "Attempt1 failed closed before 3AAD because extra terminal input was queued while waiting for the first visual gate; the observed blank response withheld the click. Its child manifest reports disposable_reset_after true, hkcu_restored true, and no restore/cleanup errors. It is preserved and excluded from positive observations.",
+    "Attempt2 succeeded using one CONFIRM+carriage-return input at a time, with no additional input until the next actual prompt. It used the existing reset/foreground/harness and read-only native observer. No implementation change was warranted because the actual calculated consumer already matches the observed Journal output."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 986,
+    "native_memory": "Read-only; no writes or debugger/probe instrumentation.",
+    "protected_roots": "No protected/legacy input writes. Native runtime changes confined to runtime/disposable/work; run outputs under project runs/.",
+    "cleanup": "Attempt2 child manifest recorded successful cleanup/reset and HKCU restore with zero errors; post-exit process check found no GoldenLand/DXWnd processes."
+  },
+  "next": "C021 bounded outcome is achieved: invoke the existing slow strategist now for review/closure before another substantive RE iteration. Preserve unresolved item intent/equipment and Journal row causality; do not claim bow/arrows or whole-route completion."
+}
