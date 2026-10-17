@@ -1,0 +1,125 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1001,
+  "cycle_id": "RE-C024",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "title": "Trace Host Type12 input from its UDP receive buffer",
+  "status": "RESEARCH_ONLY_HOST_RECEIVE_LINKED_SERVER_PRODUCER_UNRESOLVED",
+  "intended_outcome": "Trace the exact Host Type12 second-string source and compare its real input path with the known Server D_PlaySound output without assuming an offset, name, or network-path bridge.",
+  "actual_result": "Static Ghidra evidence connects the Host Type12 parser to a buffer populated by Host FUN_00414324: an unrecognized caller context passes socket-table index 0 and the same object's +0x11C buffer to the receive helper, then dispatches that object through FUN_004100EC; its type-12 branch calls FUN_00411410, which reads from +0x11C. The receiver calls recvfrom on UDP sockets and copies a datagram/reassembled payload into that buffer, storing length at buffer+0x802 (= object+0x2124). The Host socket factory creates SOCK_DGRAM/IPPROTO_UDP sockets and binds them. Sender identity and the Server dialogue/audio writer remain unresolved: this does not show that Server D_PlaySound context+0x1BC is in the datagram or in Type12's second string. No production code or audio behavior changed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "Targeted static Ghidra and PE-bound queries only; no native gameplay, socket, or audio execution."
+  },
+  "reused_static_evidence": [
+    {
+      "path": "evidence/product-iteration-781.json",
+      "meaning": "Server D_PlaySound stores a stripped OGG stem in context+0x1BC; it has no proven output consumer."
+    },
+    {
+      "path": "evidence/product-iteration-782.json",
+      "meaning": "Host Type12 reads a second serialized string and Client requests dialogs WAV; these endpoints were not connected to Server."
+    },
+    {
+      "path": "evidence/product-iteration-1000.json",
+      "meaning": "The previously examined Host kind-2 text emitter and Server dialogue-output count route did not identify a Type12 serializer."
+    },
+    {
+      "path": "evidence/host-reassembly-buffer-20261003.json",
+      "meaning": "Prior bounded Host receive/reassembly analysis, reused without treating its unrelated output serializer 0x00414B85 as the Type12 source."
+    }
+  ],
+  "new_static_evidence": [
+    {
+      "path": "runs/iteration1001-host-type12-parser-context/run-manifest.json",
+      "meaning": "Read-only-copy query: Type12 parser FUN_00411410 has dispatcher FUN_004100EC as direct caller."
+    },
+    {
+      "path": "runs/iteration1001-host-type12-parser-context/query-script.log",
+      "meaning": "Records the Type12 parser's exact direct caller FUN_004100EC."
+    },
+    {
+      "path": "runs/iteration1001-host-type12-dispatch-supplier/run-manifest.json",
+      "meaning": "Read-only-copy query: FUN_004100EC reads from the Host object's +0x11C stream and has one raw caller reference at 0x0040F42F; containing caller is UNKNOWN in Ghidra."
+    },
+    {
+      "path": "runs/iteration1001-host-type12-dispatch-supplier/query-ghidra.log",
+      "meaning": "The dispatcher reads a type from object+0x11C and selects FUN_00411410 for Type12."
+    },
+    {
+      "path": "runs/iteration1001-host-dispatch-callsite/query-script.log",
+      "meaning": "At 0x0040F42D–0x0040F42F, ECX is set to EDI before calling FUN_004100EC; this proves the dispatcher receives that same object, not its originating sender."
+    },
+    {
+      "path": "runs/iteration1001-host-dispatch-callsite/bounds-check.txt",
+      "meaning": "The standard-prologue bounds query at 0x0040F42F is unvalidated and does not establish the caller's function boundary."
+    },
+    {
+      "path": "runs/iteration1001-host-dispatch-buffer-setup/query-script.log",
+      "meaning": "At the unrecognized caller context, EDI is the object base, EBX=EDI+0x11C, and FUN_00414324 is called with socket index 0 and EBX as output buffer; this is the same object passed to the dispatcher."
+    },
+    {
+      "path": "runs/iteration1001-host-type12-input-producer/run-manifest.json",
+      "meaning": "Read-only-copy decompile of FUN_00414324; project hashes, positive control, and owned-process cleanup verified."
+    },
+    {
+      "path": "runs/iteration1001-host-type12-input-producer/query-ghidra.log",
+      "meaning": "FUN_00414324 selects a UDP socket, calls recvfrom, copies datagram/reassembled bytes to its caller's buffer, and stores output length at buffer+0x802; no sender identity is decoded here."
+    },
+    {
+      "path": "runs/iteration1001-host-socket-table-refs/query-script.log",
+      "meaning": "Bounded xrefs to DAT_0047D908 identify socket-table reader, writers, and FUN_00413BE8 initialization."
+    },
+    {
+      "path": "runs/iteration1001-host-socket-create/query-ghidra.log",
+      "meaning": "FUN_00413BE8 initializes the Host socket table; its entry at DAT_0047D908 is populated by FUN_00413D04."
+    },
+    {
+      "path": "runs/iteration1001-host-socket-factory/run-manifest.json",
+      "meaning": "Read-only-copy query for FUN_00413D04; project hashes, positive control, and cleanup verified."
+    },
+    {
+      "path": "runs/iteration1001-host-socket-factory/query-ghidra.log",
+      "meaning": "FUN_00413D04 calls socket(2,2,0x11), enables nonblocking and broadcast options, and binds; this establishes UDP socket creation, not its peer or Server sender."
+    }
+  ],
+  "method_change": "Rejected the planned generic 0x00414B85 owner query because existing evidence classifies it as a separate output set_contents serializer. Started from the exact Host Type12 parser, followed its direct dispatcher and the dispatcher callsite to the same object's +0x11C receive buffer, then inspected the exact recvfrom helper and its socket-table initialization. The recovered Host-side UDP input path is a discriminator, but no Server-side sender was identified, so the D_PlaySound bridge remains UNKNOWN. A standard-frame function-bounds attempt at 0x0040F42F returned UNVALIDATED (picked 0x0040E950, multiple returns, target outside that span) and was not used to assert a caller boundary.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "A UDP receive buffer reaches Host Type12, but no value/alias path connects the loaded Server's D_PlaySound stem to the packet's second counted string, no exact resource key/format producer is known, and the actual audio consumer contract is unsupported. Changing production playback would invent the missing bridge."
+  },
+  "verification": {
+    "headless_queries": [
+      {"run": "iteration1001-host-type12-parser-context", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-type12-dispatch-supplier", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-dispatch-callsite", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-dispatch-loop-entry", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-dispatch-context-start", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-dispatch-buffer-setup", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-type12-input-producer", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-socket-table-refs", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-socket-create", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1001-host-socket-factory", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true}
+    ],
+    "tests": "No production code changed; tests were not run as a substitute for missing source/transport evidence.",
+    "runtime_cleanup": "No GoldenLand/DXWnd process, debugger, or instrumentation was started. All ten owned read-only-copy Ghidra runs returned cleanup_verified=true and unchanged project hashes; the immutable authoritative executable was read only."
+  },
+  "remaining_limits": [
+    "The Ghidra project has no containing function for callsite 0x0040F42F; the bounded prologue/ret helper did not validate a function boundary there.",
+    "The Host Type12 input is sourced from UDP recvfrom/reassembly, but the sender, peer, and whether a loaded Server.dll path produces this datagram remain UNKNOWN.",
+    "No value/alias evidence connects Server D_PlaySound context+0x1BC or its authored OGG stem to the Type12 packet's second string or Client record+0x1B8.",
+    "The exact resource key/format producer and actual Tk-to-audio acceptance/ablation are unsupported; calculation-time playback remains unchanged and DARE remains PORT_ONLY."
+  ],
+  "next_action": "Iteration1002 is the last planned C024 r1 start: use the recovered Host socket-table index-0 UDP receiver and same-object Type12 buffer as the anchor, then trace only the corresponding Server/send-side dialogue-output path selected by the exact socket/packet provenance. The result must prove or refute whether bytes derived from D_PlaySound reach Type12's second counted string, including copies/aliases; identify the exact resource key/format only if that edge is established. Do not run a generic sendto census or revisit 0x00414B85 absent direct selection. If this one discriminator leaves the sender or byte provenance UNKNOWN, close C024 partial/blocked within N=4; do not extend the budget or modify production audio. No new user action is required.",
+  "state_integrity": {
+    "recorded_at_iteration": 1001,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
