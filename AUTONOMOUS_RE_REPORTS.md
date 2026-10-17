@@ -3,9 +3,9 @@
 # Active autonomous RE iteration reports
 
 RE-C022 revision1, G3, baseline/review baseline986, N=4 maximum unique starts;
-0/4 consumed. Count research-only, failed and interrupted work. No new start is
-authorized until default verifies `reviews/transitions/RE-C021.json`, aligns
-factual STATE and activates the successor. Workflow status is authoritative.
+1/4 consumed (durable start for Iteration987 is recorded below). Count
+research-only, failed and interrupted starts. The C021 successor receipt was
+verified and C022 activated before this start. Workflow status is authoritative.
 
 Target: actual read-only selection/inspection of the earned current-owner1019
 record in the existing calculated L1_3 inventory,812 initial control; independently
@@ -31,6 +31,12 @@ Default owns pending/activation/reporting and invokes exactly one closed-C021
 reporter from immutable archived inputs after activation. Earlier closures and
 acknowledged results are preserved. Optional user help is not required.
 
-Factual high-water remains986.987 is only the first eligible future start after
-verified activation on a later permitted external invocation because986 already
-ran. Only default appends starts/reports; only strategist archives/resets.
+Factual pre-cycle high-water was986. Durable C022 Iteration987 start is
+recorded below as the first counted start of this active cycle. Only default
+appends starts/reports; only strategist archives/resets.
+
+<!-- re-start {"iteration": 987, "iteration_id": "Iteration987", "cycle_id": "RE-C022", "started_utc": "2026-10-17T08:48:25.810946+00:00"} -->
+
+<!-- re-report {"iteration": 987, "iteration_id": "Iteration987", "cycle_id": "RE-C022", "outcome": "research-only", "body_sha256": "5b776cbcffc495c9c912213133c9431e81a06676dd19102290c567f72292cf38"} -->
+Iteration987 | RE-C022. Intended outcome: observe the earned live-owner1019 row and native item detail using812 as the inventory control. Result: native farewell advanced MainQuest0→1 and added kind25/ref1019/1 to current owner39 beside kind18/ref812/1000; GetWeapon stayed0 and equipment owner37 stayed empty. Native notification and hover showed “Браслет Алдана”, “Уникальный”, weight0.1kg and the Marvia-gates description; the812 control showed “Деньги”. Hover caused no owner, named-state or dialogue-context changes. This is a session-bounded native observation, not general item-code recovery. No executable port gameplay was added; integration remains blocked on the packaged detail producer and consumer connection. Disposable harness exited0; reset/baseline hash check passed and GoldenLand/DXWnd process filters found no matches. Evidence: `evidence/product-iteration-987.json` and `runs/iteration987-native-inventory-attempt6/`. Next: Iteration988 traces and integrates only the supported1019 detail into the actual calculated L1_3 inventory consumer, then verifies its rendered path. Time/usage: unavailable.
+<!-- /re-report -->

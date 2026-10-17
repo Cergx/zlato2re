@@ -1,0 +1,57 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "cycle_id": "RE-C022",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 987,
+  "title": "Native read-only inspection of Kotar’s earned current-owner bracelet",
+  "status": "PROVEN_NATIVE_OWNER_AND_TOOLTIP_ASSOCIATION; RESEARCH_ONLY; NO_GAMEPLAY_CODE_CHANGE",
+  "intended_outcome": "Reuse the native screenshot/state-gated Kotar farewell route, observe the current-owner item change, open native inventory by its validated ordinary control, then inspect item812 as a control and the visually identified current-owner item1019 using mouse hover only.",
+  "actual_result": "Attempt6 completed the existing stage2/early/farewell route with fresh screenshot, state, identity and foreground gates. Before farewell the unique live Hero actor’s current owner39 contained stable kind18/reference812/amount1000; equipment owner37 was empty. After the ordinary visible farewell click, LastPhrase/LastAnswer changed 82/15021→15151/13699, MainQuest0→1, GetWeapon remained0 and Kotar_povtor remained1. The same owner39 gained registry index57, kind25/reference1019/amount1 beside812/1000; equipment owner37 remained empty. The closed-dialogue native HUD showed notification ‘Получен предмет: Браслет Алдана’. One ordinary click opened the native inventory. Hover without button events at the known812 row showed tooltip ‘Деньги’. Hover without button events over the visually second current-owner row at client228,729 showed native tooltip ‘Браслет Алдана’, ‘Уникальный’, weight0.1kg and the tooltip’s Marvia-gates description. Same-session owner membership, named variables and dialogue context remained unchanged across the hover. This establishes a bounded runtime association between the live owner1019 row and its visible inspection output. It does not establish equipment assignment, any bow/arrows effect, or general inventory semantics. No port/gameplay implementation was added; production viewer integration remains required.",
+  "observation_class": {
+    "native_runtime": "PROVEN_RUNTIME: screenshots and read-only named/context/unique-Hero/current-owner snapshots in one disposable process; normal clicks and no-button hovers were separately screenshot-gated.",
+    "current_owner1019_tooltip": "PROVEN_RUNTIME association for this observed live inventory row: stable owner39 slot1/current-item index57 record kind25/reference1019/amount1, visually second row, native hover tooltip names Aldan bracelet and shows Unique/0.1kg/description. Not native code proof of general UI-to-record lookup semantics.",
+    "812_control": "PROVEN_RUNTIME: native hover at retained money row produced tooltip ‘Деньги’; memory remained current-owner reference812/amount1000.",
+    "port": "No implementation change; current calculated viewer remains bounded PORT_ONLY, and native tooltip details still need supported packaged-resource calculation and real-consumer integration."
+  },
+  "native_transition": {
+    "run": "runs/iteration987-native-inventory-attempt6/",
+    "reply_route": "stage2 visible31B4 → early visible3AAD → terminal visible farewell3583; ordinary inputs preceded by current screenshot/state/identity/foreground confirmation gates.",
+    "farewell_named": {"LastPhrase_before": 82, "LastAnswer_before": 15021, "LastPhrase_after": 15151, "LastAnswer_after": 13699, "MainQuest_before": 0, "MainQuest_after": 1, "GetWeapon_before": 0, "GetWeapon_after": 0, "Kotar_povtor_before": 1, "Kotar_povtor_after": 1},
+    "hero_identity": "Unique live Server type-2 actor named Hero; actor+0x10 resolves owner39 through observed manager map. Read-only item registry uses numeric current-item indices guarded by the direct occupancy bitmap.",
+    "owner39_before_farewell": [{"owner_slot": 0, "registry_index": 56, "kind": 18, "reference": 812, "amount": 1000}],
+    "owner39_after_farewell_and_hover": [{"owner_slot": 0, "registry_index": 56, "kind": 18, "reference": 812, "amount": 1000}, {"owner_slot": 1, "registry_index": 57, "kind": 25, "reference": 1019, "amount": 1}],
+    "equipment_owner37_after": [],
+    "hover_after_invariants": {"owner_unchanged": true, "named_unchanged": true, "context_unchanged": true, "identity_gate": true, "foreground_gate": true},
+    "no_process_writes": true,
+    "input_scope": "One ordinary dialogue reply selection at each already validated route stage, one ordinary inventory-panel click, and two HOVER actions with no button events. No use/equip/move/drop input, debugger, memory write or state injection."
+  },
+  "evidence_paths": [
+    "runs/iteration987-native-inventory-attempt6/item-observation.json",
+    "runs/iteration987-native-inventory-attempt6/execution-manifest.json",
+    "runs/iteration987-native-inventory-attempt6/harness-stdout.log",
+    "runs/iteration987-native-inventory-attempt6/iter987-terminal_reply_0x3583-no-input.png",
+    "runs/iteration987-native-inventory-attempt6/iter987-terminal_reply_0x3583-after-1s.png",
+    "runs/iteration987-native-inventory-attempt6/iter987-inventory-after-open.png",
+    "runs/iteration987-native-inventory-attempt6/iter987-inventory-hover-812-control.png",
+    "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+    "runs/iteration987-native-inventory-attempt6/item1019-hover-choice.txt",
+    "runs/iteration987-native-inventory-attempt6/human-confirm-kotar-stage2-0x31B4.txt",
+    "runs/iteration987-native-inventory-attempt6/human-confirm-kotar-early-0x3AAD.txt",
+    "runs/iteration987-native-inventory-attempt6/human-confirm-kotar-terminal-0x3583.txt",
+    "runs/iteration987-native-inventory/run_native_inventory.py",
+    "runs/iteration987-native-inventory-attempt4/human-confirm-kotar-stage2-0x31B4.txt",
+    "runs/iteration987-native-inventory-attempt5/harness-stdout.log"
+  ],
+  "verification": {
+    "native_result": "Observer exited code0 with status COMPLETED and C022 inventory status READ_ONLY_NATIVE_INVENTORY_HOVERS_OBSERVED. Terminal named/state and stable current/equipment owner inventories were bracketed; visible native screenshots independently show the inventory, money tooltip and bracelet tooltip.",
+    "cleanup": "Harness log reports reset=true, baseline_hashes_match=true, work_root runtime/disposable/work, external_writes=false. Runtime service exited code0. A separate process-list query was attempted with invalid PowerShell interpolation and yielded no trustworthy list; harness reset evidence is the observed cleanup proof.",
+    "adapter_check": "After fixing colon-containing visual-gate labels to use Windows-safe filenames, syntax-only adapter validation passed with route_has_inventory_step, native_hover_is_no_button and requires_current_owner_812_1019 true."
+  },
+  "attempt_notes": [
+    "Attempts1–3 withheld the first visual confirmation because the PTY stdin confirmation path returned blank; no route selection was made in those attempts. The method was changed to explicit run-local screenshot-confirmation files; attempt4 confirmed the stage2 prompt then stopped at the next unconfirmed gate and cleaned up.",
+    "Attempt5 reached the early visual gate but no early-reply token was supplied before its gate timeout; no early reply input was sent and disposable cleanup/reset passed.",
+    "Attempt6 completed all gates and observations. The first Windows file-gate adapter used a label containing colon, which is invalid in a Windows filename; the exact path was temporarily handled as a run-local NTFS alternate stream. The reusable adapter now sanitizes colon to hyphen; dry-run syntax/route checks pass."
+  ],
+  "next": "Iteration988 under the same active C022 plan: trace only the exact packaged detail/name producer needed to calculate the native-observed 1019 tooltip output in the existing live-owner inventory consumer, then implement and verify the actual viewer rather than adding a research fixture or another label-only row. Preserve PORT_ONLY UI admission and unresolved equipment/intent semantics."
+}
