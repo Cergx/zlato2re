@@ -418,6 +418,23 @@ The complete result and actual screenshots are under
 `runs/iteration959-calculated-owner-inventory/ui/`; native Game/DXWnd was not
 launched.
 
+Iteration 975 adds a guarded, resource-derived localized-name join to the same
+live-owner inventory panel. For current-owner `(kind 0x12, reference 812)` and
+`(kind 0x19, reference 1019)`, the exact `sdb\\items\\lit_names.sdb` record key
+equals the template ID; its CP1251 bytes decode after XOR `0xAA` to `Деньги`
+and `Браслет Алдана`. The resolver checks the allowlisted kind/reference pair,
+unique exact key, raw bytes and decoded text. Unsupported or changed inputs keep
+their raw row and show an unavailable-name message. The actual Tk panel renders
+the names with installed Arial where available, alongside the existing raw
+identity/amount and independently resolved artwork. The initial owner shows
+812/1000; the calculated farewell adds 1019/1 once, and the reopened inventory
+reflects the same live owner. A stale-render ablation is detected, and the
+existing PORT_ONLY destination invalidation still removes the owner view.
+The exact-key/name association is `STRONG_INFERENCE`; its UI is `PORT_ONLY`.
+No native name lookup/use, native inventory parity, equipment category, slot,
+or item action is established. Product record and actual screenshots are under
+`evidence/product-iteration-975.json` and `runs/iteration975-item-name-ui/ui/`.
+
 
 Iteration 866 ties the installed currency technical-name table to the
 native provider: the 1,848 `sdb\\items\\tech_names.sdb` records use an

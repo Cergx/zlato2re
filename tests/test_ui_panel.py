@@ -339,5 +339,90 @@ class TestUiPanel(unittest.TestCase):
             ImageChops.difference(row_text, row_background).getbbox())
 
 
+    def test_live_owner_names_use_exact_keyed_resource_and_fail_closed(self):
+        import struct
+
+        from PIL import Image, ImageDraw, ImageChops, ImageFont
+        from inventory import (CurrentInventory, CurrentItem,
+                               bind_fresh_hero_current_owner)
+        from item_catalog import (
+            ItemTemplateError, resolve_item_display_name,
+        )
+        from ui_panel import render_current_owner_records
+
+        items = Pak(os.path.join(BASE, 'items.pak'))
+        sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+        names = (
+            resolve_item_display_name(sdb, 0x12, 812),
+            resolve_item_display_name(sdb, 0x19, 1019),
+        )
+        self.assertEqual(
+            [(name.template_id, name.record_key, name.source_record,
+              name.raw_cp1251, name.text, name.evidence_level)
+             for name in names],
+            [(812, 812, r'sdb\items\lit_names.sdb',
+              bytes.fromhex('6e4f47564942'), 'Деньги',
+              'STRONG_INFERENCE; native lookup unproven'),
+             (1019, 1019, r'sdb\items\lit_names.sdb',
+              bytes.fromhex('6b5a4a5b414f588a6a414e4a474a'),
+              'Браслет Алдана',
+              'STRONG_INFERENCE; native lookup unproven')])
+
+        owner = CurrentInventory((
+            CurrentItem(0x12, 812, 1000, 0, 1),
+            CurrentItem(0x19, 1019, 1, 0x28, 1),
+        ), 0, 0x12345678)
+        binding = bind_fresh_hero_current_owner(owner)
+        base = Image.new('RGB', (80, 60), (3, 4, 5))
+        rendered = render_current_owner_records(base, binding, items, sdb)
+        draw = ImageDraw.Draw
+        for index, (name, item) in enumerate(zip(names, owner.items)):
+            top = 34 + index * 54
+            name_crop = rendered.crop((128, top + 2, 408, top + 15))
+            expected_name = Image.new('RGB', (280, 13), (18, 18, 28))
+            draw(expected_name).text(
+                (0, 0), name.text, font=ImageFont.truetype('arial.ttf', 10),
+                fill=(235, 235, 245))
+            self.assertIsNone(
+                ImageChops.difference(name_crop, expected_name).getbbox())
+
+            detail = 'kind=0x%08X reference=%d amount=%d' % (
+                item.kind, item.item_reference, item.amount)
+            detail_crop = rendered.crop((128, top + 18, 408, top + 32))
+            expected_detail = Image.new('RGB', (280, 14), (18, 18, 28))
+            draw(expected_detail).text(
+                (0, 0), detail, fill=(210, 210, 220))
+            self.assertIsNone(
+                ImageChops.difference(
+                    detail_crop, expected_detail).getbbox())
+
+        invalidated = render_current_owner_records(base, None, items, sdb)
+        self.assertIsNotNone(
+            ImageChops.difference(rendered, invalidated).getbbox())
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_display_name(sdb, 0x19, 812)
+
+        class CorruptSdb:
+            def read(self, member):
+                self.asserted_member = member
+                bad_text = b'wrong'
+                return b'SDB ' + struct.pack('<II', 812, len(bad_text)) + bad_text
+
+        corrupt = CorruptSdb()
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_display_name(corrupt, 0x12, 812)
+        self.assertEqual(corrupt.asserted_member, r'sdb\items\lit_names.sdb')
+
+        wrong_kind_owner = CurrentInventory((
+            CurrentItem(0x19, 812, 1000, 0, 1),
+        ), 0, 0x12345678)
+        wrong_kind_view = render_current_owner_records(
+            base, bind_fresh_hero_current_owner(wrong_kind_owner), items, sdb)
+        self.assertIsNotNone(
+            ImageChops.difference(rendered.crop((128, 36, 408, 49)),
+                                  wrong_kind_view.crop((128, 36, 408, 49)))
+            .getbbox())
+
+
 if __name__ == '__main__':
     unittest.main()

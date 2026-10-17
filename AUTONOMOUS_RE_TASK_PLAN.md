@@ -1,137 +1,126 @@
-<!-- re-plan {"cycle_id":"RE-C019","revision":1,"status":"active","activation_status":"pending","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C018.json","type":"bounded read-only live-owned-item identity integration","global_milestone":"G3","baseline_iteration":974,"review_baseline":974,"N":4,"latest_review":"reviews/review-RE-C018.md"} -->
+<!-- re-plan {"cycle_id":"RE-C020","revision":1,"status":"active","activation_status":"pending","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C019.json","type":"investigation+bounded playable movement integration","global_milestone":"G2","baseline_iteration":975,"review_baseline":975,"N":4,"latest_review":"reviews/review-RE-C019.md"} -->
 
-# RE-C019 — Readable identity for actual live-owned Kotar-route items
+# RE-C020 — Terrain-checked movement in the actual calculated L1_3 session
 
 ## Coherent outcome, baseline and budget
 
-Make the current owner's **currency reference812** and **earned quest reference1019**
-readably identifiable in the actual calculated L1_3 inventory consumer, using the
-exact packaged localized **display-name** association. Recover the required name
-selector and text producer, implement the supported join, and feed it from live
-owner records before and after a real calculated Kotar grant. This read-only
-inspection is independently useful; it is not equipment, item use or a fixture.
-Numeric IDs, technical keys, icon filenames and dialogue wording are not substitutes
-for the recovered display-name contract. Do not presume the two item kinds use the
-same name path.
+Connect a bounded **scene-specific, terrain-checked mover** to the actual L1_3
+Kotar viewer, with current-owner inventory and dated journal continuity. Replace
+the generic debug-step path for that supported movement mode with calculated
+world-position commands/advance and observable arrival. This is an integrated
+movement/session outcome, not a terrain dump, RL_5 replay or a new dialogue edge.
 
-**Revision1; G3; baseline/review baseline974; N=4 maximum unique starts;0/4 at
-planning.** Failed, research-only and interrupted substantive starts all count.
-Normally dependent work spans3–5 iterations; N is a cap, not four queries or a
-quota. Review before a fifth start; no automatic extension.
+**Revision1; G2; baseline/review baseline975; N=4 maximum unique starts;0/4 at
+planning.** Count failed, research-only and interrupted starts. Normally3–5
+dependent iterations, not four queries or a quota; review before a fifth start.
 
-C018 genuinely closes **completed974–974,1/4**, against its expressly calculated
-PORT_ONLY target: both0x31B3/0x52 early-farewell choices, separate terminal grant/
-state/quest settlement and existing repeat-page eligibility. Its final r1 plan,
-reports and closure are immutable under `reviews/archive/RE-C018/`. Native
-selection/results, bow/arrows and equipment semantics remain unknown.
-Default must verify/activate `reviews/transitions/RE-C018.json` before C019 work;
-the new plan/header do not activate themselves or clear pending review.
+C019 genuinely closed **completed975–975,1/4** for its read-only two-name resource
+integration. Exact keys/decoding support STRONG_INFERENCE candidates; the live
+inventory presentation is PORT_ONLY and native lookup/use remains unknown.
+Immutable final inputs: `reviews/archive/RE-C019/`; review:
+`reviews/review-RE-C019.md`. Default must verify/activate
+`reviews/transitions/RE-C019.json` before C020 work. Header metadata is not activation.
 
-The live inventory panel currently exposes raw kind/reference/amount plus safely
-joined icon art. It explicitly does not supply names, native slot positions or
-item actions. This outcome improves that actual earned-item consumer; no new
-reward, inventory bootstrap, world identity or generic tooltip subsystem is needed.
+## Necessary reuse and exact input boundary
 
-## Necessary reuse and precise source frontier
+- `replay/input_play.py` currently creates `GroundMovement` only for RL_5.
+  L1_3 retains a generic `Player` and a default source-pixel anchor; these do
+  not establish native controlled-actor identity or terrain walkability.
+- Reuse supported numerical movement/command/advance behavior from
+  `replay/ground_movement.py` and its existing route/terrain dependencies, but
+  separate scene inputs from the RL_5-only scenario. Its party/entity mapping,
+  terrain patch, occupancy snapshot, timings/profile and route bounds have
+  specific provenance; none becomes L1_3 evidence merely by reuse.
+- Read the existing ground-route terrain producer and scene/lvl decoder before
+  extending them. Recover the exact L1_3 resource/terrain and coordinate mapping
+  needed for a bounded region. Pin input identities and independently check
+  known-passable, blocked and unknown/boundary controls. A layer.jpg void mask,
+  guessed 12x9 scaling, placement index or painted walkable rectangle is not a
+  substitute for the required terrain contract.
+- Retain explicit PORT_ONLY mover admission if native starting identity/position
+  is not established. The existing viewer anchor may be reused only if it maps
+  into the supported terrain domain; otherwise follow its required producer,
+  rather than inventing a convenient start or asking the user for coordinates.
+  No claim that the port sprite/current owner is a naturally controlled actor.
+- A bounded **terrain-only PORT_ONLY** movement policy is allowed and independently
+  useful: clearly expose that actor occupancy/collision and native movement parity
+  are unknown. Do not import RL_5 occupancy, fabricate an empty native snapshot,
+  or advertise collision-free routing. Unknown terrain must fail closed.
+  Use only supported clear direct rays unless additional route semantics and
+  their required inputs are established; do not require the full path planner.
+- Keep the current calculated owner, item-name/art joins, script state, quest/
+  diary consumers and explicit Kotar admission. Movement must not initialize a
+  second owner, refill inventory, duplicate the grant or auto-fire core/dialogue.
 
-- `replay/input_play.py`: bound current owner, `inventory_caption`,
-  `inventory_preview_image`, live refresh on grant and scene invalidation.
-- Reuse `replay.item_catalog`'s numeric-template identity and safe icon join;
-  its tag4 trailing fields are currently opaque, not established text selectors.
-  Inspect the existing `replay.ui_panel` current-owner renderer before changing
-  presentation. Extend existing consumers, not a parallel item/session model.
-- Products893/959 and the corresponding `replay/README.md` sections establish the
-  owned-reference→template→safe-art chain and its text/slot limitations. Products
- 958/974 establish the actual script-person/current-owner grant and fresh-to-earned
-  transition. Use812 and1019 as independent positive controls, not a corpus census.
-- The technical-name provider/table is an existing identity bridge, not a localized
-  display-name source by assertion. Recover the native/resource name selector and
-  its exact SDB/text association for each supported record kind. Trace only the
-  necessary reader/caller and producers; pin authoritative module/resource identity.
-  Reuse retained native/static outputs first, with targeted offline recovery only
-  where a concrete missing contract requires it.
-- Use accumulated current-owner records from the real calculated session. Do not
-  inject saved-wallet rows, native handles, captured names, hand-authored labels,
-  post-grant fixtures or guessed SDB ordinal/template-ID equality.
-- C017 admission and P382 characteristic/equipment campaigns remain paused. They
-  are not prerequisites to read-only item identity; do not reopen their censuses.
+## Dependent work/checkpoints — one consumer outcome
 
-## Dependent work/checkpoints — one integrated outcome
+1. Establish scene-specific terrain/coordinate/domain and admitted-mover input
+   contracts, using retained evidence and existing decoders first. Follow the
+   exact missing producer/caller where necessary. Identify supported timing/
+   profile reuse versus explicit port policy; do not relabel RL_5 measurements.
+2. Implement the bounded mover in existing movement/resource paths with explicit
+   scene input and unsupported cases. Commands update modeled world position,
+   not only the camera or sprite image. Reject blocked/unknown/out-of-domain
+   targets without corrupting the prior command/session; disable debug bypasses
+   for this mode. No generic movement framework or speculative detours.
+3. Integrate actual L1_3 Tk mouse command/advance and the shared viewport transform,
+   including nonzero pan/scale, independent camera and visible arrival/status.
+   Retain current session through a supported Kotar grant and inventory/journal
+   reopen. Active dialogue, scene switches and existing checkpoint restrictions
+   need explicit supported gating; never silently restore/reset movement or
+   advertise a newly complete world checkpoint.
+4. Drive the real viewer from admitted start to at least two distinct supported
+   targets and a return/retarget, including a nonzero viewport offset. Observe
+   world-position progression/arrival and correctly transformed output. Exercise
+   blocked and unknown targets, state continuity through the actual calculated
+   grant, named live inventory and registered journal, and scene invalidation.
+   A deliberate movement/transform or terrain-gate ablation must fail an observing
+   acceptance check; restore and demonstrate the correct consumer output.
+   Update affected tests/callers and launch/coverage docs together; correct the
+   stale blanket item-name UNKNOWN notice while those callers/docs are touched.
 
-1. Establish the complete bounded reference→template/name selector→localized text
-   contract for812 and1019, including any required kind/provider inputs. Follow the
-   exact missing producer/caller rather than stopping at a candidate field, string
-   hit or dump. Distinguish native-backed association from a proposed PORT_ONLY UI.
-2. Implement only proven resolution/decoding in the existing item/resource layer.
-   Retain provenance and raw record identity. Missing, corrupt, mismatched or
-   unsupported input must not acquire another item's label or disappear as a row.
-   Keep unresolved identity explicit; do not invent display names from technical
-   keys or silently accept opaque trailing fields.
-3. Integrate the resolver into the actual live-owner inventory view/caller. Render
-   the exact localized name beside the corresponding owned reference/kind/amount,
-   keeping safe art separate. Fresh owner shows812 only; a supported real Kotar
-   route adds1019 once and refreshes the view from that same live owner. Reopen
-   reflects current records; existing scene invalidation still removes live-owner
-   eligibility. No item mutation, placement or action is implied by inspection.
-4. Drive the intended Tk inventory consumer before/after the actual grant and on
-   reopen/invalidation. Compare rendered names/IDs/amounts with independently
-   supported resource expectations. Discriminate missing/mismatched text/template
-   and stale/wrong-owner presentation at that consumer; prove the observing gate
-   catches incorrect output, restore, then observe correct output. Preserve exact
-   owner/money/RNG, dialogue state and quest/diary effects across read-only opens.
-   Update affected callers/tests/launch and coverage docs together.
+These are dependent checkpoints, not mandatory iteration boundaries. Default may
+repair local queries/harnesses, follow required producers and change methods within
+scope without review. Equivalent failures require a materially different useful
+method, not another fixed-address dump. No review after every local obstacle.
 
-These checkpoints are dependencies, not required iteration boundaries. Default
-may combine work, repair local queries/harnesses, follow required producers and
-change methods within scope without strategic review. A failed query is not a
-materially invalidated route by itself. After equivalent failures pivot to a
-useful materially different method; a selector address/string alone is not a
-meaningful milestone when safe producer-to-consumer work remains.
+## Observable acceptance and honest close
 
-## Observable consumer acceptance and honest close
+Completed requires a runnable L1_3 supported movement mode with actual scene-
+specific terrain/domain inputs, visible calculated movement to distinct targets,
+camera-independent position, blocked/unknown rejection and actual owner/dialogue/
+journal consumer continuity. The observing gate must catch wrong movement/output,
+not just compare a route fixture with itself. Preserve names812/1019, amounts/RNG,
+quest/date state and existing supported farewell/repeat behavior. Existing RL_5
+behavior remains intact; its scenario-specific proof must not be weakened.
 
-Completed requires **both** current-owner item kinds to have mechanically supported
-localized display-name associations, correct actual live UI output before and
-after a real calculated grant, refresh/reopen/invalidation and discriminating
-controls on that same consumer. All original raw records remain visible; no
-mislabelled fallback, stale owner, duplicate grant or read-only state mutation.
-Existing initial/story/early-farewell, owner art and retained-repeat boundaries
-must not regress. A name table, parser, fixture panel or one item alone is partial,
-not the specified independently useful integrated inspection.
+Explicit PORT_ONLY admission and terrain-only policy are within this outcome;
+native controlled-actor identity, occupancy, natural interaction and parity are
+not prerequisites to that labelled subset. If the indispensable terrain/mapping
+or mover input cannot be established, preserve the exact missing producer and
+close partial/blocked honestly at review. A decoder/fixture or camera pan alone
+is not consumer acceptance. Do not replace the outcome with another item label.
 
-The name association must have its own evidence level; the new presentation/input
-layout remains PORT_ONLY unless independently established. A localized name is not
-proof of equipment category, bow/arrows, slot choice, item use, combat effects,
-natural actor identity, native tooltip/layout or whole-game inventory behavior.
-Do not require all of those subsystems for this bounded read-only result.
+## Boundaries, lifecycle and assistance
 
-If an indispensable name association remains unknown, preserve the failed
-hypotheses/controls and exact missing producer, and close partial/blocked honestly
-at review; do not silently narrow the outcome or rename per missing edge. Early
-review only for achieved outcome, materially invalidated route/scope, necessary
-protected-file change or repeated equivalent failures without useful in-plan
-alternatives. Immediate safety stops remain; review is mandatory before exceeding N.
+Targeted offline native/resource analysis and supported port implementation/Tk
+verification are allowed. If necessary, bounded native observation may address
+only the named L1_3 movement-input contract under current STATE mode and existing
+runtime/cleanup rules; it is not a blind repeat, broad census or permission to
+reopen C017 host/core, P382 characteristics/equipment or Ivlis/map campaigns.
+No full actor initialization, general pathfinding/occupancy simulation, item
+actions/combat/trade, new quest effects, travel or checkpoint architecture.
+Protected inputs stay immutable; outputs stay in configured project_root.
+No `/loop`, new user gate, role-mapping change or synthetic native defaults.
 
-## Boundaries, optimization, lifecycle and assistance
+Early review only at achieved outcome, materially invalidated route/scope,
+necessary protected-file change or repeated equivalent failures with no useful
+in-plan alternative; review before exceeding N and immediate safety stops remain.
+Optimization benefit is **unmeasured**; prior smoke durations are not comparable
+baselines. Reuse working paths; no cache/framework/telemetry campaign.
 
-No GoldenLand/DXWnd launch, native input/focus/capture, debugger/probe or native
-repeat harness. Targeted offline native/static/resource recovery, supported port
-implementation and actual port-surface verification are allowed subject to the
-current STATE mode. No broad PE/item/SDB/provider census, general VM, core/host
-admission campaign, P382/characteristics/XP, item/equipment actions, combat/trade,
-Ivlis/map/travel, world initialization or checkpoint-polish/architecture campaign.
-Protected inputs remain immutable; intentional outputs stay in configured
-project_root. No `/loop`, new user gate or model-role mapping changes.
-
-Optimization benefit is **unmeasured**; C018's18.37s Tk smoke is not a comparable
-performance baseline. Reuse existing resource/owner/rendering paths; no speculative
-cache/framework/telemetry. Observable outcome: correctly identified actually owned
-items in the existing consumer, not lookup/dump counts.
-
-Latest review: `reviews/review-RE-C018.md`; ready transition:
-`reviews/transitions/RE-C018.json`. Default owns STATE/sole NEXT, pending status
-and transition verification/activation. One separate task-role reporter covers
-closed C018 using its immutable sources, not this successor's prospective results.
-Preserve high-water974; first prospective start975 is allowed only after lifecycle
-completion and within the external-invocation rule. USER_ACTIONS:
+Default owns STATE/sole NEXT and pending/activation status. Verify/activate the
+ready C019 receipt, align high-water975, and run one separate closed-C019 reporter
+from immutable inputs. First prospective start976 belongs to a later external
+invocation because975 already ran. USER_ACTIONS:
 “Сейчас помощь пользователя не требуется.” No useful unresolved action IDs.

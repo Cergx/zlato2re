@@ -135,18 +135,20 @@ def render_inventory_preview(scripts_pak, items_pak, scale=2):
     return img
 
 
-def render_current_owner_records(base_preview, person_owner, items_pak):
-    """Append actual calculated current-owner records beside the PORT_ONLY art.
+def render_current_owner_records(base_preview, person_owner, items_pak,
+                                 sdb_pak=None):
+    """Append current-owner rows with separate exact art and guarded names.
 
-    This is a fresh projection of the bound owner on every call. It does not
-    infer slots, item names, equipment, actions, or native UI layout. A safe
-    template-icon failure leaves the raw record visible without substituted art.
+    The live binding is read on every call. Name resolution is a bounded
+    resource-derived PORT_ONLY join for kind/reference pairs 0x12/812 and
+    0x19/1019; it does not infer native UI, slots, equipment, or actions.
+    Missing name/art leaves the raw owner record visible.
     """
     import io
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFont
 
     from inventory import ScriptPersonOwnerBinding
-    from item_catalog import resolve_item_icon
+    from item_catalog import resolve_item_display_name, resolve_item_icon
 
     if not isinstance(base_preview, Image.Image):
         raise TypeError('base_preview must be a PIL image')
@@ -155,7 +157,7 @@ def render_current_owner_records(base_preview, person_owner, items_pak):
     records = binding.current_owner.items if binding is not None else ()
     side_width = 352
     header_height = 34
-    row_height = 42
+    row_height = 54
     content_rows = max(1, len(records)) if binding is not None else 1
     height = max(base_preview.height,
                  header_height + content_rows * row_height + 8)
@@ -164,10 +166,15 @@ def render_current_owner_records(base_preview, person_owner, items_pak):
     image.paste(base_preview.convert('RGB'), (0, 0))
     draw = ImageDraw.Draw(image)
     left = base_preview.width
+    try:
+        name_font = ImageFont.truetype('arial.ttf', 10)
+    except OSError:
+        name_font = None
     draw.rectangle(
         (left + 4, 4, image.width - 5, height - 5),
         fill=(18, 18, 28), outline=(210, 180, 90), width=2)
-    draw.text((left + 10, 10), 'CALCULATED HERO OWNER - PORT_ONLY',
+    draw.text((left + 10, 10),
+              'CALCULATED HERO OWNER / RESOURCE NAMES - PORT_ONLY',
               fill=(255, 240, 190))
     if binding is None:
         draw.text((left + 10, header_height + 6),
@@ -193,14 +200,28 @@ def render_current_owner_records(base_preview, person_owner, items_pak):
                 icon_error = type(exc).__name__
         else:
             icon_error = 'resource pack unavailable'
+
+        name_error = None
+        try:
+            if name_font is None:
+                raise ValueError('Cyrillic font unavailable')
+            if sdb_pak is None:
+                raise ValueError('resource pack unavailable')
+            display_name = resolve_item_display_name(
+                sdb_pak, item.kind, item.item_reference)
+            name_text = display_name.text
+        except (KeyError, OSError, ValueError) as exc:
+            name_error = type(exc).__name__
+            name_text = 'localized display name unavailable (%s)' % name_error
+        draw.text((left + 48, top + 2), name_text, font=name_font,
+                  fill=(235, 235, 245))
         draw.text(
-            (left + 48, top + 3),
-            'kind=0x%08X reference=%d' % (item.kind, item.item_reference),
-            fill=(235, 235, 245))
-        draw.text((left + 48, top + 20), 'amount=%d' % item.amount,
-                  fill=(210, 210, 220))
+            (left + 48, top + 18),
+            'kind=0x%08X reference=%d amount=%d'
+            % (item.kind, item.item_reference, item.amount),
+            fill=(210, 210, 220))
         if icon_error is not None:
-            draw.text((left + 176, top + 20),
+            draw.text((left + 48, top + 35),
                       'matching art unavailable (%s)' % icon_error,
                       fill=(255, 190, 150))
     return image

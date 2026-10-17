@@ -1,0 +1,80 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 975,
+  "cycle_id": "RE-C019",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "Exact localized resource-name candidates integrated into the live calculated inventory consumer",
+  "status": "C019_OUTCOME_EVIDENCE_COMPLETE; RESOURCE_JOIN_STRONG_INFERENCE; UI_PORT_ONLY; REVIEW_PENDING",
+  "intended_outcome": "Identify packaged localized-name records for current-owner references 812 and 1019, integrate the supported resource join into the actual calculated L1_3 inventory consumer, and observe fresh-to-earned output without assigning native or equipment semantics.",
+  "actual_result": "The exact owner tuple allowlist (kind 0x12/reference 812; kind 0x19/reference 1019) maps each reference to the same numeric items\\data\\<id>.itm template ID already used by the safe icon resolver. Each .itm embeds its requested ID. The exact key in sdb\\items\\lit_names.sdb equals that ID; raw CP1251 bytes XOR 0xAA yield the STRONG_INFERENCE candidates Деньги and Браслет Алдана. The guarded resolver checks pair, unique key, raw bytes and decoded text. The existing live-owner inventory panel now displays readable text with raw kind/reference/amount and separate safe artwork; installed Arial supplies Cyrillic glyphs, while missing fonts/resources or unsupported identities fail closed and retain raw rows. Actual Tk consumer smoke shows 812/1000 before dialogue and 812/1000 plus calculated 1019/1 after the existing PORT_ONLY farewell grant; reopened inventory shows the refreshed owner. The stale-render ablation is detected; the existing destination invalidation clears the owner panel. This does not prove native name-table lookup or native UI use.",
+  "new_executable_behavior": [
+    "replay.item_catalog.resolve_item_display_name resolves only the two exact supported kind/reference pairs from sdb\\items\\lit_names.sdb, checks the exact integer key and raw bytes, XOR-AA decodes CP1251, and rejects unsupported/mismatched/corrupt input.",
+    "replay.ui_panel.render_current_owner_records displays those names beside the same current-owner rows in the actual live L1_3 inventory consumer, with visible raw identity/amount and independently guarded artwork. Arial is used when resolvable; no-name/font/resource cases stay explicit and fail closed.",
+    "replay.input_play.inventory_preview_image supplies the configured SDB pack to the existing renderer; no alternate inventory/session model was added."
+  ],
+  "recovered_contracts": {
+    "resource_identity_level": "STRONG_INFERENCE: existing resource-supported item_reference-to-template IDs 812 and 1019 match the embedded .itm IDs and unique exact lit_names.sdb integer keys. This supports a bounded packaged-resource join, not proof that the native client selects this table by this key.",
+    "records": {
+      "812": {
+        "owner_kind": 18,
+        "owner_reference": 812,
+        "template_member": "items\\data\\812.itm",
+        "template_sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+        "technical_key": "MON_1_0_1",
+        "localized_member": "sdb\\items\\lit_names.sdb",
+        "localized_integer_key": 812,
+        "raw_cp1251_hex": "6e4f47564942",
+        "xor_aa_text_candidate": "Деньги"
+      },
+      "1019": {
+        "owner_kind": 25,
+        "owner_reference": 1019,
+        "template_member": "items\\data\\1019.itm",
+        "template_sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "technical_key": "QST_1_0_51",
+        "localized_member": "sdb\\items\\lit_names.sdb",
+        "localized_integer_key": 1019,
+        "raw_cp1251_hex": "6b5a4a5b414f588a6a414e4a474a",
+        "xor_aa_text_candidate": "Браслет Алдана"
+      }
+    },
+    "resource_archives": {
+      "items.pak_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "sdb.pak_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "lit_names_sdb_sha256": "878ce7a6d7f0fae723f768bfdb3f4a7b59f5c2e98a4df61e539d49c46dc9f9ed"
+    },
+    "native_status": "Native selector/consumer and native display behavior are unproven. Name rendering/layout remains PORT_ONLY. XOR-AA identity remains STRONG_INFERENCE. No item category/equipment/action semantics are inferred."
+  },
+  "verification": {
+    "resource_recovery": "runs/iteration975-item-name-contract.py reads only the configured immutable items.pak and sdb.pak through the existing Pak/SDB parsers; bounded output and exact resource keys are in runs/iteration975-item-name-contract.json.",
+    "tests": "python -m unittest tests.test_ui_panel tests.test_inventory — 28 tests OK; focused exact-name/fail-closed panel test also OK. python -m py_compile replay/item_catalog.py replay/ui_panel.py replay/input_play.py tests/test_ui_panel.py passed.",
+    "actual_consumer": "python runs/iteration975-item-name-ui.py reused the proven production Tk callback smoke; clean_exit=true, errors=[], native_game_launched=false. After correcting Pillow's default font tofu to installed Arial, actual screenshot shows readable Cyrillic labels. Wall time 14.46 s.",
+    "visual_evidence": [
+      {"path": "runs/iteration975-item-name-ui/ui/inventory-before-dialogue-owner-panel.png", "sha256": "d683fad456340036a0deb3e09231ac02381ef5f8f1965e736f59867206ea8987"},
+      {"path": "runs/iteration975-item-name-ui/ui/inventory-after-farewell-reopen-owner-panel.png", "sha256": "aab92218c9d8d691ce1ab9f233352a3c7955b5bddd162586482c2dc8aba2b19a"},
+      {"path": "runs/iteration975-item-name-ui/ui/inventory-stale-ablation-owner-panel.png", "sha256": "d683fad456340036a0deb3e09231ac02381ef5f8f1965e736f59867206ea8987"},
+      {"path": "runs/iteration975-item-name-ui/ui/inventory-after-port-only-scene-owner-panel.png", "sha256": "8ba7fc65b90bdab0b687a38f9c3622245d55d1c12bb297d470afed98193916bd"}
+    ],
+    "controls": "Smoke observed initial owner 812/1000, then 812/1000 plus 1019/1 and money 1000 after calculated grant; stale-render ablation differed from restored current view; destination scene invalidation cleared owner binding and disabled inventory. Raw owner record includes unchanged fill RNG state 3357800067.",
+    "native_activity": "No GoldenLand/DXWnd launch, native input, capture, or debugger. Targeted read-only Ghidra defined-string query for lit_names.sdb was zero while positive control items\\res\\%s fired; Server.dll GUI project remained unavailable. Those results do not establish absence of dynamic use."
+  },
+  "remaining_blocker": "The actual native selector/caller for lit_names.sdb and native display behavior remain unknown. Resource-derived names and readable UI are strongly supported resource inference and PORT_ONLY presentation only. Item 1019 is not identified as equipment, bow, arrows or an action; no native inventory parity is claimed.",
+  "artifacts": [
+    "replay/item_catalog.py",
+    "replay/ui_panel.py",
+    "replay/input_play.py",
+    "tests/test_ui_panel.py",
+    "replay/README.md",
+    "runs/iteration975-item-name-contract.py",
+    "runs/iteration975-item-name-contract.json",
+    "runs/iteration975-item-name-ui.py",
+    "runs/iteration975-item-name-ui/ui/smoke-result.json",
+    "runs/iteration975-item-name-ui/ui/inventory-before-dialogue-owner-panel.png",
+    "runs/iteration975-item-name-ui/ui/inventory-after-farewell-reopen-owner-panel.png",
+    "runs/iteration975-item-name-ui/ui/inventory-stale-ablation-owner-panel.png",
+    "runs/iteration975-item-name-ui/ui/inventory-after-port-only-scene-owner-panel.png"
+  ],
+  "next": "The C019 planned port outcome now has exact packaged resource joins, integrated live-owner UI and before/after/reopen/invalidation controls. Request the mandatory early slow review for achieved outcome; the native display selector/use stays explicitly unresolved.",
+  "state_integrity": {"recorded_at_iteration": 975}
+}

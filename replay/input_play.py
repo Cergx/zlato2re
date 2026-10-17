@@ -712,7 +712,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         return render_current_owner_records(
             state['inventory_panel'], state['current_person_owner'],
-            state['inventory_items_pak'])
+            state['inventory_items_pak'], sdb_pak=sdb_pak)
 
     def close_trade_preview():
         window = state['trade_window']

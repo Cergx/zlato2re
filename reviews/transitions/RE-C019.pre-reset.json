@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "archives-verified-before-report-reset",
+  "transition_id": "RE-C019-to-RE-C020",
+  "closed_cycle": "RE-C019",
+  "next_cycle": "RE-C020",
+  "source_report_sha256": "519c8ac2ae09da1f3063fd296a8dc613a8fe40a11aed2e506f33cfbae6d9aab2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C019/task-plan-r1.md",
+      "sha256": "902df4209b47eb370124fc91af034cb5e49af533076fc7dfafa9bc7a7dfa7ad4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C019/iteration-reports.md",
+      "sha256": "519c8ac2ae09da1f3063fd296a8dc613a8fe40a11aed2e506f33cfbae6d9aab2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C019/closure.json",
+      "sha256": "edf69c5c5fe1689b8422806b5c0db91037b7a7779c2bf3a48ff4d4b6cfe6ed11"
+    }
+  ],
+  "supplemental_global_archive": {
+    "path": "reviews/archive/RE-C019/global-plan-final-r1.md",
+    "sha256": "6e9a4bdf56526050c9b16a10a17db3fc0adea40311cc86224b7147720f9cfdf4"
+  },
+  "unique_started_iterations": [
+    975
+  ],
+  "final_outcomes": {
+    "975": "completed"
+  },
+  "old_budget_N": 4,
+  "counted_starts": 1,
+  "review_path": "reviews/review-RE-C019.md",
+  "review_sha256": "14a4c05c7e3178286f56c2d04250991655511d9c0bd3b52bbc809b10eadd30dc",
+  "next_plan_sha256": "20cb92ab8de0389ddd039bf1fbab04e28c025f65871c622031c14492bc8f1510",
+  "global_plan_sha256": "d308149f2f9822c0d9aa9eb2e7fd13c3b562137f9a654f88ff38f4cdff7dd517",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "user_actions_review": "Reassessed; no help required, no useful unresolved IDs; exact Russian no-help statement intentionally retained.",
+  "verified_before_reset": {
+    "all_archives_byte_identical": true,
+    "canonical_start_report_and_body_hash": true,
+    "completed_closure_review_hash": true,
+    "successor_plan_metadata": true,
+    "factual_highwater975_retained": true
+  },
+  "recovery_instruction": "Pending review remains authoritative. Use immutable C019 final plan/reports/closure and this recovery record to finish this same genuine transition; do not begin RE or clear pending review until default verifies and activates ready receipt. One closed-C019 reporter follows activation."
+}

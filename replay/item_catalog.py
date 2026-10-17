@@ -1,11 +1,11 @@
-"""Data-driven item-template icon lookup for supported ``items.pak`` records.
+"""Bounded resource identity for the currently supported Hero-owned item slice.
 
-The native Server resolver maps item key ``QST_1_0_51`` to template ID 1019.
-The matching ``items\\data\\1019.itm`` record carries the resource path for
-its inventory icon. This module resolves that real record-to-art join; it
-neither grants ownership nor models slot placement, stacking, or native UI
-sizing. Only the recovered tag-4 record shape is accepted; trailing item
-fields remain opaque.
+Tag-4 records provide a safe exact-template icon join. For owner identities
+(kind 0x12, reference 812) and (kind 0x19, reference 1019), lit_names.sdb also
+contains exact keyed CP1251 records whose XOR-AA candidates are localized names.
+That name association is resource-derived and its UI presentation is PORT_ONLY;
+native name lookup/use remains unproven. Other owner identities fail closed.
+Trailing item fields remain opaque.
 """
 from dataclasses import dataclass
 import hashlib
@@ -30,6 +30,16 @@ class ItemIcon:
     @property
     def image_sha256(self):
         return hashlib.sha256(self.image_bytes).hexdigest()
+
+
+@dataclass(frozen=True)
+class ItemDisplayName:
+    template_id: int
+    source_record: str
+    record_key: int
+    raw_cp1251: bytes
+    text: str
+    evidence_level: str
 
 
 def parse_tag4_item_record(data):
@@ -116,6 +126,69 @@ def resolve_item_icon(items_pak, template_id):
     )
 
 
+_SUPPORTED_LOCALIZED_NAMES = {
+    (0x12, 812): (bytes.fromhex('6e4f47564942'), 'Деньги'),
+    (0x19, 1019): (
+        bytes.fromhex('6b5a4a5b414f588a6a414e4a474a'),
+        'Браслет Алдана'),
+}
+
+
+def resolve_item_display_name(sdb_pak, item_kind, item_reference):
+    """Return a guarded, resource-derived name for two supported tuples.
+
+    The exact ``lit_names.sdb`` key is the same numeric template ID already
+    associated with each current-owner reference. Text is XOR-AA decoded from
+    CP1251 bytes. This is a PORT_ONLY resource join, not proof of native UI use.
+    """
+    if (not isinstance(item_kind, int) or isinstance(item_kind, bool)
+            or item_kind < 0 or item_kind > 0xffffffff):
+        raise ValueError('item_kind must be an unsigned 32-bit integer')
+    if (not isinstance(item_reference, int)
+            or isinstance(item_reference, bool)
+            or item_reference < 0 or item_reference > 0xffffffff):
+        raise ValueError('item_reference must be an unsigned 32-bit integer')
+    expected = _SUPPORTED_LOCALIZED_NAMES.get(
+        (item_kind, item_reference))
+    if expected is None:
+        raise ItemTemplateError(
+            'localized name is unsupported for owner kind/reference')
+    if sdb_pak is None:
+        raise ItemTemplateError('localized item-name resource pack unavailable')
+
+    from sdb_text import is_cyrillic, walk_sdb
+
+    member = r'sdb\items\lit_names.sdb'
+    entries = walk_sdb(sdb_pak.read(member))
+    matches = [text for key, text in entries if key == item_reference]
+    if len(matches) != 1:
+        raise ItemTemplateError(
+            '%s has %d records for key %d'
+            % (member, len(matches), item_reference))
+    try:
+        raw_cp1251 = matches[0].encode('cp1251')
+    except UnicodeEncodeError as exc:
+        raise ItemTemplateError('localized record is not CP1251') from exc
+    expected_bytes, expected_text = expected
+    if raw_cp1251 != expected_bytes:
+        raise ItemTemplateError(
+            '%s raw text for key %d does not match the supported record'
+            % (member, item_reference))
+    text = bytes(byte ^ 0xAA for byte in raw_cp1251).decode('cp1251')
+    if text != expected_text or is_cyrillic(text) < len(text.replace(' ', '')):
+        raise ItemTemplateError(
+            '%s XOR-AA text for key %d failed the supported-text check'
+            % (member, item_reference))
+    return ItemDisplayName(
+        template_id=item_reference,
+        source_record=member,
+        record_key=item_reference,
+        raw_cp1251=raw_cp1251,
+        text=text,
+        evidence_level='STRONG_INFERENCE; native lookup unproven',
+    )
+
+
 def _self_check():
     import io
     import os
@@ -164,8 +237,8 @@ def _self_check():
         raise AssertionError('boolean template ID accepted')
     except ValueError:
         pass
-    print('item_catalog self-check passed: native key/template/icon join for '
-          'ID 1019; resolver does not model ownership or native slot layout')
+    print('item_catalog self-check passed: resource technical-name/template/icon '
+          'join for ID 1019; resolver does not model ownership or native slot layout')
 
 
 if __name__ == '__main__':

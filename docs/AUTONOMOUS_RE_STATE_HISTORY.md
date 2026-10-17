@@ -810,3 +810,64 @@ Consequences, binding on future iterations:
 - **Do NOT use the todo surface to decide what remains open**, and do not treat an item shown as `[X]` there as evidence that a question was answered.
 - **AUTONOMOUS_RE_STATE.md is the planning authority**; evidence files, code and tests determine completion.
 - The nine OPEN/UNKNOWN items below remain open REGARDLESS of what the todo UI shows.
+
+## Iteration975 — RE-C019 localized live-owner item names
+
+`runs/iteration975-item-name-contract.py` reuses `Pak`, `walk_sdb` and the
+existing numeric template resolver with configured immutable `items.pak` and
+`sdb.pak`. The relevant exact SHA-256/member identities and raw entries are in
+`runs/iteration975-item-name-contract.json` and the product record. `items`
+template IDs 812 and1019 each match an exact integer key in
+`sdb\items\lit_names.sdb`; XOR-AA decoding of the stored CP1251 bytes yields
+“Деньги” and “Браслет Алдана”. Separate allowlisted owner tuples are
+`(0x12,812)` and `(0x19,1019)`. The resource association is STRONG_INFERENCE;
+no native item-name consumer was proven. Ghidra Client defined-string queries
+for `lit_names.sdb`/`lit_names` were zero with positive control
+`items\res\%s`; the Server project could not be opened because the PluginTool
+GUI was unavailable. The zero is scoped to defined strings; it does not refute
+dynamic resource use. We changed method to the exact packaged resource join and
+integrated the independently supported PORT_ONLY consumer rather than repeating
+the unavailable GUI route.
+
+`replay.item_catalog.resolve_item_display_name` verifies the supported pair,
+unique SDB key, raw bytes, XOR-AA decoded expected text and CP1251 characters.
+Unsupported kind/ref, missing pack, changed raw bytes and unresolved font keep
+the current-owner raw row visible with explicit unavailability; opaque `.itm`
+tails remain unused. `replay.ui_panel.render_current_owner_records` accepts the
+same fresh owner binding and now shows names beside existing raw fields and
+safe artwork. `replay/input_play.inventory_preview_image` passes the existing
+SDB pack to this actual caller.
+
+Reusable actual-consumer procedure:
+
+```text
+python runs/iteration975-item-name-ui.py
+```
+
+It imports the proven `runs/iteration959-calculated-owner-inventory/ui_smoke.py`
+sequence into an isolated `runs/iteration975-item-name-ui/ui/` output tree,
+using the existing configured packs. It exercises production Tk callbacks
+before dialogue, after the calculated terminal grant, reopen, stale-render
+ablation/restoration and existing PORT_ONLY scene invalidation. The result is
+`smoke-result.json`; screenshots are in the same `ui/` directory. After the
+first screenshot showed Pillow default-font tofu for Cyrillic, changed the
+actual panel to installed `arial.ttf` and reran: names are visibly readable on
+the real port surface. Unit expected-pixel rendering also uses Arial to catch
+tofu regressions. If Arial is unavailable, the panel reports the name
+unavailable and preserves IDs; no absolute host font path is embedded.
+
+Observed calculated records: initial owner has `(kind18,ref812,amount1000)`;
+after the existing calculated farewell owner contains that row and
+`(kind25,ref1019,amount1)`. Money remains1000 and fill RNG remains3357800067;
+reopen displays current records. Stale-render ablation is detected. Existing
+PORT_ONLY scene invalidation clears owner binding and disables inventory. This
+is a calculated Tk observation, not native gameplay or native inventory
+parity. Relevant screen hashes are pinned in
+`evidence/product-iteration-975.json`.
+
+Verification: `python -m py_compile replay/item_catalog.py replay/ui_panel.py
+replay/input_play.py tests/test_ui_panel.py`; focused name/fail-closed test OK;
+`python -m unittest tests.test_ui_panel tests.test_inventory` — 28 tests OK;
+`python -m replay.item_catalog` self-check passes. The Tk smoke exited cleanly
+with no errors and did not launch Game/DXWnd. Aggregate usage time is
+unavailable; measured Tk run after the font fix was14.46s.

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C019",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "iteration_range": [
+    975,
+    975
+  ],
+  "started_iterations": [
+    975
+  ],
+  "iteration_outcomes": {
+    "975": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "budget_N": 4,
+  "counted_iterations": 1,
+  "status": "completed",
+  "acceptance_met": true,
+  "outcome": "Both actual live-owned kind/reference pairs 0x12/812 and 0x19/1019 have exact-key packaged localized-name candidates integrated through the production L1_3 inventory renderer/caller. Actual Tk fresh/grant/reopen output, read-only continuity, stale ablation and scene invalidation complete the bounded C019 acceptance. Resource association remains STRONG_INFERENCE and UI PORT_ONLY; native lookup/use is unproven.",
+  "acceptance_assessment": {
+    "both_resource_associations": "met as STRONG_INFERENCE, not native selector proof; exact embedded template IDs, unique lit_names.sdb keys and pinned raw XOR-AA/CP1251 records",
+    "actual_live_consumer": "met; initial812/1000, actual calculated grant adds1019/1, readable Cyrillic on reopened production panel",
+    "read_only_state_continuity": "met within recorded actual Tk signature checks; money1000, fill RNG3357800067, same modeled owner/session chain and settled quest/diary state",
+    "discriminating_controls": "complementary: actual Tk stale-owner-render ablation/restoration and destination invalidation; production renderer exact-name/detail output test with corrupt-text/wrong-kind rejection; not a wrong-name Tk injection",
+    "affected_callers_tests_docs": "resolver, renderer and configured SDB caller integrated; focused tests and new README coverage present; older blanket item-name UNKNOWN wording remains a minor correction for next affected caller/docs work",
+    "existing_route_compatibility": "retained actual initial/farewell/repeat sequence and state guards; recorded focused UI/inventory tests, no new full-project run by review"
+  },
+  "remaining_blocker": "No blocker to the bounded resource/UI outcome. Native name selector/caller/use and display parity, natural actor identity, item category/actions/equipment, occupancy/travel/world/save parity remain unknown or unsupported. These are not promoted by the port images.",
+  "accounting_note": "One unique completed start975 consumes1/4. Exact original final plan/reports retain planning-time0/4 and prior pending-activation prose. N is a cap, not a quota.",
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C019/task-plan-r1.md",
+    "sha256": "902df4209b47eb370124fc91af034cb5e49af533076fc7dfafa9bc7a7dfa7ad4"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C019/iteration-reports.md",
+    "sha256": "519c8ac2ae09da1f3063fd296a8dc613a8fe40a11aed2e506f33cfbae6d9aab2"
+  },
+  "final_global_plan": {
+    "path": "reviews/archive/RE-C019/global-plan-final-r1.md",
+    "sha256": "6e9a4bdf56526050c9b16a10a17db3fc0adea40311cc86224b7147720f9cfdf4"
+  },
+  "canonical_iteration_body_sha256": {
+    "975": "48b9fe178bcab970b1db5d448f696a7eebe86e6343693483bcc2b6b0193f676d"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical": true,
+    "reports_byte_identical_before_reset": true,
+    "global_plan_byte_identical": true,
+    "all_start_and_report_ids_verified": true,
+    "canonical_body_sha256_matches": true,
+    "body_normalization": "UTF-8; CRLF normalized to LF; strip(), matching workflow finish"
+  },
+  "review_path": "reviews/review-RE-C019.md",
+  "review_sha256": "14a4c05c7e3178286f56c2d04250991655511d9c0bd3b52bbc809b10eadd30dc",
+  "next_cycle": "RE-C020",
+  "next_cycle_type": "investigation+bounded playable movement integration",
+  "next_cycle_N": 4,
+  "next_baseline_iteration": 975,
+  "next_review_baseline": 975,
+  "next_global_milestone": "G2",
+  "next_outcome_boundary": "Scene-specific terrain-checked movement integrated into the actual calculated L1_3 session with owner/dialogue/journal continuity. Explicit admitted terrain-only PORT_ONLY subset allowed; no imported RL_5 identity/occupancy or unknown-terrain-as-free fallback. Required input recovery and actual consumer acceptance remain mandatory.",
+  "evidence_paths": [
+    "evidence/product-iteration-975.json",
+    "runs/iteration975-item-name-contract.json",
+    "runs/iteration975-item-name-ui.py",
+    "runs/iteration959-calculated-owner-inventory/ui_smoke.py",
+    "runs/iteration975-item-name-ui/ui/smoke-result.json",
+    "runs/iteration975-item-name-ui/ui/inventory-before-dialogue-owner-panel.png",
+    "runs/iteration975-item-name-ui/ui/inventory-after-farewell-reopen-owner-panel.png",
+    "runs/iteration975-item-name-ui/ui/inventory-stale-ablation-owner-panel.png",
+    "runs/iteration975-item-name-ui/ui/inventory-after-port-only-scene-owner-panel.png"
+  ],
+  "verification_limits": "Read-only strategic source/evidence review, exact archive/accounting/body and selected screenshot hashes, successor metadata/hash checks only. Retained iteration tests/smoke not rerun. No game/debugger/research/test/build/formatter/agent launch, STATE/code/evidence/results/status changes, stage or commit. Optimization unmeasured.",
+  "results_reporting": "After successor verification/activation default dispatches one separate closed-C019 reporter using immutable final plan/reports/closure, review and selected product975/resource/Tk evidence. No reporter launched by strategist."
+}
