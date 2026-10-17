@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 969,
+  "cycle_id": "RE-C017",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Trace generic script node dispatch toward registered dialogue API",
+  "status": "RESEARCH_ONLY_VM_CONTEXT_VIRTUAL_DISPATCH_FOUND; API_HANDLER_BRIDGE_UNPROVEN",
+  "intended_outcome": "Determine whether the parsed generic core context dispatches a named script call to registered RS_StartDialog and whether further path selection inspection is necessary; integrate only a proven bounded path.",
+  "actual_result": {
+    "statement_execution": {
+      "claim_level": "PROVEN_STATIC",
+      "finding": "FUN_14038904 is a thin wrapper that calls FUN_1403d944 with the parsed context and shared script environment. FUN_1403d944 stores the supplied environment at interpreter+0x410, initializes execution through FUN_1403facc, then repeatedly evaluates the statement node at context+0xb4 with FUN_1403a010 and follows the node's +8 or +0xc link according to the evaluator result/interrupt state."
+    },
+    "node_operation_boundary": {
+      "claim_level": "PROVEN_STATIC_FOR_OBSERVED_OPERATION; SEMANTICS_UNKNOWN",
+      "finding": "Within FUN_1403a010, node operation 0x17 invokes environment object's vtable slot +0x0c with the node's +0x48 payload. Other high operation cases 0x32 use environment vtable slots +0x14, +0x1c and +0x20 under operation-specific branches. The shared object DAT_1407f9a0 is constructed by FUN_14002510, which installs PTR_LAB_1408c410 and initializes an eight-unit member. The target and semantics of vtable slot +0x0c, including whether it resolves a named callable or variable, were not recovered."
+    },
+    "registered_dialogue_api": {
+      "claim_level": "PROVEN_STATIC_COMPONENTS; VM_BRIDGE_UNKNOWN",
+      "finding": "Prior Iteration968 evidence establishes that FUN_14042464 registers RS_StartDialog as identifier 0x3000004 for FUN_14041ff0, which can call the guarded FUN_140441d8 dialogue loader. Iteration969 traces the generic script interpreter through its node evaluator but does not establish that the environment virtual method resolves this identifier or reaches that registration/handler. No trigger firing, L1_3 path selection, or dialogue admission is proven."
+    },
+    "integration": "No production change is supported: the context-vtable name resolution/dispatch implementation remains the missing edge. The %s path callback was not queried because its value alone cannot establish interpreter dispatch or trigger execution. No captured-state injection or native runtime was used."
+  },
+  "verification": {
+    "workflow": "python tools/re_workflow.py status before substantive analysis reported RE-C017 N=4, three prior starts/reports, no pending review/reporting, decision execute, next 969. python tools/re_workflow.py begin --iteration 969 recorded the unique start before investigation.",
+    "queries": [
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration969-core-env-init --project-name srv_p3 --script-name FuncAt.java --address 0x1402ff5f",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration969-core-env-init-body --project-name srv_p3 --script-name DispatchDump.java --address 0x1402fdc0",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration969-script-context-constructor --project-name srv_p3 --script-name DispatchDump.java --address 0x14002510",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration969-script-context-evaluator-entry --project-name srv_p3 --script-name DispatchDump.java --address 0x14038904",
+      "python tools/ghidra/run_readonly_project_copy.py --run-id iteration969-script-context-statement-evaluator --project-name srv_p3 --script-name DispatchDump.java --address 0x1403d944"
+    ],
+    "query_results": "All five Ghidra runs returned 0 with positive-control/query markers, content_unchanged=true and cleanup_verified=true. Relevant verified query-console.log paths are listed below. A separate MCP memory-read attempt could not target Server.dll because the connected instance only exposed Client.dll; the successful Server.dll disposable-copy runner was used instead.",
+    "evidence_paths": [
+      "runs/iteration969-core-env-init/query-console.log",
+      "runs/iteration969-core-env-init/run-manifest.json",
+      "runs/iteration969-core-env-init-body/query-console.log",
+      "runs/iteration969-core-env-init-body/run-manifest.json",
+      "runs/iteration969-script-context-constructor/query-console.log",
+      "runs/iteration969-script-context-constructor/run-manifest.json",
+      "runs/iteration969-script-context-evaluator-entry/query-console.log",
+      "runs/iteration969-script-context-evaluator-entry/run-manifest.json",
+      "runs/iteration969-script-context-statement-evaluator/query-console.log",
+      "runs/iteration969-script-context-statement-evaluator/run-manifest.json"
+    ],
+    "reused_evidence": [
+      "evidence/product-iteration-968.json",
+      "evidence/product-iteration-966.json",
+      "evidence/product-iteration-967.json"
+    ],
+    "runtime": "No native game, DXWnd, native input, debugger, probe or live instrumentation was used. Disposable read-only Server.dll Ghidra project copies were removed after each query."
+  },
+  "new_executable_behavior": [],
+  "production_changes": false,
+  "remaining_blocker": "Map the implementation/semantics behind the shared script context vtable slot +0x0c (and the relevant call-node operation) to the RS_StartDialog registration path. Until that is proven, the L1_3 core call, gate-state producers, selected level/path and strict calculated dialogue consumer are not connected.",
+  "next": "RE-C017 N=4 is at its fourth/final iteration; complete the mandatory strategic review before any later substantive RE iteration. Reviewer should assess whether to continue by resolving the script context slot +0x0c name/call dispatch, and avoid querying the %s path callback unless it becomes necessary to the reviewed outcome. No native gameplay, broad scans, graph/reset/vtable census, P382 replay, captured-state injection, or /loop."
+}

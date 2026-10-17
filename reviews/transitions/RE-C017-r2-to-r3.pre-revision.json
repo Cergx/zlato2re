@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C017",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "baseline_iteration": 965,
+  "review_baseline": 965,
+  "old_N": 4,
+  "new_total_N": 8,
+  "unique_started_iterations": [
+    966,
+    967,
+    968,
+    969
+  ],
+  "counted_iterations": 4,
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C017/task-plan-r2.md",
+      "sha256": "5fdc411bf8b98164ba6297ba9b8456a034b2b13a4dc74de38ec5783183deaa16"
+    },
+    {
+      "path": "reviews/archive/RE-C017/reports-before-r3.md",
+      "sha256": "4d3739beeac154104a069e56374cf83681958731027c38063547d8ea898a3c09"
+    },
+    {
+      "path": "reviews/archive/RE-C017/global-plan-before-c017-r3.md",
+      "sha256": "426ed1ba0c9a8b3362d0b3477690ad34c54c5006acf148a51d3bf913e7ccc91e"
+    },
+    {
+      "path": "reviews/archive/RE-C017/revision2-closure.json",
+      "sha256": "09a616b82c15bbc82ea54fe3c3c875801bc6afced12a45dcbc1cf2c4f498d495"
+    }
+  ],
+  "pending_review_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "historical_activation_receipt": "reviews/transitions/RE-C016.json",
+  "review_path": "reviews/review-RE-C017-r2.md",
+  "ready_receipt_path": "reviews/transitions/RE-C017-r3-review.json"
+}

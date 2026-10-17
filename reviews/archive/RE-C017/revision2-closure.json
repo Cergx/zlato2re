@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C017",
+  "revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "superseded_by_revision": 3,
+  "baseline_iteration": 965,
+  "review_baseline": 965,
+  "N_at_revision": 4,
+  "unique_started_iterations": [
+    966,
+    967,
+    968,
+    969
+  ],
+  "counted_iterations": 4,
+  "actual_iteration_range": {
+    "first": 966,
+    "last": 969
+  },
+  "iteration_outcomes": {
+    "966": "partial",
+    "967": "research-only",
+    "968": "research-only",
+    "969": "research-only"
+  },
+  "failed_or_interrupted_iterations": [],
+  "outcome": "Partial source-to-consumer binding at966; research-only967\u2013969. Full same-outcome acceptance remains open; no cycle close or report reset. Total N explicitly extended to8 at mandatory review.",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C017/task-plan-r2.md",
+      "sha256": "5fdc411bf8b98164ba6297ba9b8456a034b2b13a4dc74de38ec5783183deaa16"
+    },
+    {
+      "path": "reviews/archive/RE-C017/reports-before-r3.md",
+      "sha256": "4d3739beeac154104a069e56374cf83681958731027c38063547d8ea898a3c09"
+    },
+    {
+      "path": "reviews/archive/RE-C017/global-plan-before-c017-r3.md",
+      "sha256": "426ed1ba0c9a8b3362d0b3477690ad34c54c5006acf148a51d3bf913e7ccc91e"
+    }
+  ],
+  "historical_activation_receipt": "reviews/transitions/RE-C016.json",
+  "reporter_required": false
+}

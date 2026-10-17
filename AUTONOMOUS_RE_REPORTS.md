@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C017","revision":2,"review_baseline":965,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C017","revision":3,"review_baseline":965,"N":8} -->
 
 # Active autonomous RE iteration reports
 
-RE-C017 revision2, G2, baseline/review baseline965, N=4 maximum unique starts including failures/interruption: one actor-reference→admitted-open→required-input producers→actual existing dialogue consumer outcome. Reuse943 and931/933/934; integrate only supported inputs, with consumer verification as acceptance. Checkpoints are dependent work, not four one-query tasks.
+RE-C017 revision3, G2, baseline/review baseline965, total N=8 maximum unique starts including failures/interruption: the same actor-reference→admitted-open→required-input producers→actual existing dialogue consumer outcome. Mandatory r2 review explicitly extends N4→8; all starts966–969 and their reports below remain verbatim. Counted4/8, at most four more starts970–973 after default verifies the revision and resolves pending review; checkpoints are dependent work, not one-query tasks.
 
 C016 revision1 closed partial at Iteration965, 1/1; its canonical iteration outcome remains research-only. No gameplay or native behavior was added. Exact final plan/reports/closure are preserved under `reviews/archive/RE-C016/`; detailed acceptance/corrections: `reviews/review-RE-C016.md`. C015 remains completed and C014 partial.
 
-C017 remains active and open, counted0/4; next eligible Iteration966. No iteration started by this workflow correction and no report was deleted/reset. Revision1/report-header snapshots and superseded-before-iteration closure (0 starts) are under `reviews/archive/RE-C017/`; correction note/receipt: `reviews/strategy-correction-RE-C017-r2.md`, `reviews/transitions/RE-C017-r2-correction.json`. Historical C016→C017 activation receipt is retained unchanged; C016 reporting is already acknowledged. No re-activation, new cycle or reporter for this revision.
+C017 remains open; no report reset or cycle close. Replaced r2 plan/pre-r3 reports/global are byte-exact under `reviews/archive/RE-C017/`; `revision2-closure.json` records superseded revision, cycle_closed:false, starts966–969 and partial full-outcome progress. Latest review/receipt: `reviews/review-RE-C017-r2.md`, `reviews/transitions/RE-C017-r3-review.json`. Revision1 remains superseded-before-iteration with0 starts. Historical C016→C017 activation remains unchanged and C016 reporting acknowledged. No closed-cycle activation or reporter for this revision. No RE iteration is started by this review.
 
 Only default appends canonical starts/outcomes; only slow archives/resets reports.
 
@@ -32,4 +32,10 @@ Intended: trace consumers of the parsed generic core-script object and determine
 Result: the corrected block-bounded scan of 142237 executable-block instruction addresses found ten unique +0x1a64/+0x1a48 operand candidates. FUN_1402542c sends the parsed context through FUN_14038904 → FUN_1403d944 → FUN_1403a010 under its guards. Separately, RS_StartDialog registers to FUN_14041ff0, which calls FUN_140441d8's guarded `scripts\\dialogs\\%s.cs` load/open path. The VM-to-handler bridge, generic `%s` map/path value, exact L1_3 selection, gate producers and admitted consumer edge remain unproven. No gameplay or production behavior added; existing presentation remains explicitly PORT_ONLY.
 
 Verification/evidence: product record `evidence/product-iteration-968.json`; final read-only query output `runs/iteration968-core-field-owner-bounded/` plus linked logs; query hashes unchanged and cleanup verified. No native runtime used. Next: trace only the named-call registry path and map/path provider in Iter969; review is due before any Iter970. Usage/time unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 969, "iteration_id": "Iteration969", "cycle_id": "RE-C017", "started_utc": "2026-10-17T02:04:27.694419+00:00"} -->
+
+<!-- re-report {"iteration": 969, "iteration_id": "Iteration969", "cycle_id": "RE-C017", "outcome": "research-only", "body_sha256": "767119b1ce6b5182aed59be9d8da43200ca80bb2549e6a53d2e5499d7e781500"} -->
+Iteration969 — RE-C017 r2/G2. Outcome: trace generic core-script node execution toward registered `RS_StartDialog`; integrate only if supported. Result: research-only. `FUN_14038904` forwards the context/environment to `FUN_1403d944`, which walks statement nodes and invokes `FUN_1403a010`. Evaluator operation `0x17` calls the shared context's virtual slot `+0x0c` with the node payload; the object's constructor installs `PTR_LAB_1408c410`, but the slot implementation and whether it resolves named callables remain unknown. Prior evidence proves the separate `RS_StartDialog` registration/guarded dialogue consumer, not a VM-to-handler bridge. No port behavior or production change. All five targeted read-only Ghidra runs passed their query/positive-control and cleanup checks; no native runtime. Evidence: `evidence/product-iteration-969.json` and `runs/iteration969-*/query-console.log`. Blocker: identify the context virtual-slot semantics and bridge to the registered handler. Next: mandatory C017 strategic review before future RE; state that N=4 is exhausted. Usage/time unavailable.
 <!-- /re-report -->

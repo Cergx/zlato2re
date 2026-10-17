@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C017-r2-to-r3-mandatory-review",
+  "cycle_id": "RE-C017",
+  "from_revision": 2,
+  "to_revision": 3,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 965,
+  "review_baseline": 965,
+  "previous_N": 4,
+  "N": 8,
+  "accounting": {
+    "unique_started_iterations": [
+      966,
+      967,
+      968,
+      969
+    ],
+    "counted_iterations": 4,
+    "iteration_outcomes": {
+      "966": "partial",
+      "967": "research-only",
+      "968": "research-only",
+      "969": "research-only"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "next_eligible_iteration": 970,
+    "remaining_unique_starts": 4,
+    "RE_iterations_started_by_review": 0
+  },
+  "requires_activation": false,
+  "workflow_status_changed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "historical_activation_receipt": "reviews/transitions/RE-C016.json",
+  "revision_closure_path": "reviews/archive/RE-C017/revision2-closure.json",
+  "revision_closure_sha256": "09a616b82c15bbc82ea54fe3c3c875801bc6afced12a45dcbc1cf2c4f498d495",
+  "pre_revision_record": "reviews/transitions/RE-C017-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "532bf908b5c4ac685693051cfae5bbc37c8f76bb05f93f2af4f1622f7a819aaa",
+  "review_path": "reviews/review-RE-C017-r2.md",
+  "review_sha256": "e20536a271f4224f420b250620a21f4761a6172a90f7c1948753df9d29d07c1b",
+  "next_plan_sha256": "0c9fcabcfef1f10cc81c50c3d7b7794ef7e1219032b8f4d7c8ac4fe7a902c287",
+  "global_plan_sha256": "1da170f539995e292721b59247438820fb5d84159d4a51dfc97f86003852e251",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "reports_sha256": "46bc322a2445bd2cdb662eba16d20cdb9ac8e3a58dbeac1f6f55c144fb845e64",
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "0c9fcabcfef1f10cc81c50c3d7b7794ef7e1219032b8f4d7c8ac4fe7a902c287"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "1da170f539995e292721b59247438820fb5d84159d4a51dfc97f86003852e251"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "46bc322a2445bd2cdb662eba16d20cdb9ac8e3a58dbeac1f6f55c144fb845e64"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb"
+    },
+    {
+      "path": "reviews/review-RE-C017-r2.md",
+      "sha256": "e20536a271f4224f420b250620a21f4761a6172a90f7c1948753df9d29d07c1b"
+    },
+    {
+      "path": "reviews/archive/RE-C017/task-plan-r2.md",
+      "sha256": "5fdc411bf8b98164ba6297ba9b8456a034b2b13a4dc74de38ec5783183deaa16"
+    },
+    {
+      "path": "reviews/archive/RE-C017/reports-before-r3.md",
+      "sha256": "4d3739beeac154104a069e56374cf83681958731027c38063547d8ea898a3c09"
+    },
+    {
+      "path": "reviews/archive/RE-C017/global-plan-before-c017-r3.md",
+      "sha256": "426ed1ba0c9a8b3362d0b3477690ad34c54c5006acf148a51d3bf913e7ccc91e"
+    },
+    {
+      "path": "reviews/archive/RE-C017/revision2-closure.json",
+      "sha256": "09a616b82c15bbc82ea54fe3c3c875801bc6afced12a45dcbc1cf2c4f498d495"
+    },
+    {
+      "path": "reviews/transitions/RE-C017-r2-to-r3.pre-revision.json",
+      "sha256": "532bf908b5c4ac685693051cfae5bbc37c8f76bb05f93f2af4f1622f7a819aaa"
+    }
+  ],
+  "unchanged_files_at_completion": [
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "82cdd8c78a479d44c7aa6437f27b9acfa18883a966e90d6d522144a23587de58"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+      "sha256": "e6d189ecd8e68e471bca87f28da83da4a94a83bba7438d24257afeefd0785f3e"
+    },
+    {
+      "path": "reviews/transitions/RE-C016.json",
+      "sha256": "88a233e6d485f35a8d9f2c128c2e260789e3f2a21f854c7e3904c4cc3312d6b9"
+    },
+    {
+      "path": "reviews/transitions/RE-C017-r2-correction.json",
+      "sha256": "8a9849feda6ddda6383e778a67c1fcf52b1c86a88b42decba341d7377075b3ee"
+    }
+  ],
+  "verification": {
+    "archives_exact": true,
+    "all_start_and_report_bytes_preserved": true,
+    "unique_started_iterations": [
+      966,
+      967,
+      968,
+      969
+    ],
+    "canonical_report_outcomes_preserved": true,
+    "headers_consistent": true,
+    "selective_read_completed": true,
+    "method": "Selective owner-file reads and SHA-256/byte/JSON accounting checks only. No build, test, runtime or new RE query."
+  },
+  "default_alignment": "Verify this in-cycle revision receipt and file hashes/accounting; resolve pending review under default ownership. Do not activate/verify-transition or spawn reporter. Keep STATE high-water969, baseline965; align C017 r3/G2 totalN8 counted4/8 and sole NEXT to concrete context semantics/actual call bridge, required L1_3 producers and supported real-consumer integration per review. No970 in invocation that completed969. STATE/evidence citations are default-owned.",
+  "unresolved_blockers": [
+    "Actual VM/API bridge semantics, necessary L1_3 selection and gate-state producers remain unproved RE dependencies; no operational blocker to bounded continuation."
+  ]
+}
