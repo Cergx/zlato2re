@@ -1,41 +1,46 @@
-<!-- re-reports {"cycle_id":"RE-C023","revision":2,"review_baseline":988,"N":8} -->
+<!-- re-reports {"cycle_id":"RE-C023","revision":3,"review_baseline":988,"N":10} -->
 
 # Active autonomous RE iteration reports
 
-RE-C023 revision2, G4, baseline/review baseline988, total N=8; **5/8 consumed**.
-All starts989–993 and canonical final reports below remain verbatim. This is an
-in-cycle budget/method revision, not a new cycle or report reset. Default must
-verify `reviews/transitions/RE-C023-r2-review.json`, align STATE and resolve
-pending review before new RE; historical C022 activation remains intact.
+RE-C023 revision3, G4, baseline/review baseline988, total N=10; **8/10 consumed**.
+All starts989–996 and canonical final reports below remain verbatim. This is
+the final in-cycle budget/method revision, not a new cycle or report reset.
+Default verifies `reviews/transitions/RE-C023-r3-review.json`, aligns STATE and
+resolves pending review before new RE. Historical C022 activation stays intact.
 
-Target: native-backed logical Hero/current-owner and settled dated Journal
-continuity across the exact L1_3→L1_2 production scene switch, with actual
-destination inventory1019 detail and Journal consumers. Native same-session
-identity/continuity is a required new input, not an assumed resource-edge effect.
-Manual route/layout and actorless destination presentation may remain PORT_ONLY;
-full trigger geometry, landing, movement or general travel are not prerequisites.
-Full acceptance/boundaries: `AUTONOMOUS_RE_TASK_PLAN.md`.
+Target unchanged: independently native-backed logical Hero/current-owner and
+settled dated Journal continuity across the exact L1_3→L1_2 production switch,
+with actual destination1019 detail and Journal controls. Manual route/layout
+and actorless presentation may remain PORT_ONLY; full travel/landing/movement
+is not required. Native same-session identity/continuity remains a necessary
+input, not an assumed resource-edge effect or fixture acceptance.
 
-C023 r1 reached5/5 without the native transition or actual destination consumer.
-989 research-only;990 partial;991–993 research-only. No unfinished/finally failed
-or interrupted iteration is omitted; failed/stopped attempts remain within the
-reports/evidence. Revised total N8 retains those five starts and allows at most3
-more. R2 discriminates the actual authored T11 registration/OnHover dispatch
-instead of assuming the sampled paired type-0x20 population contains the exit.
-Acceptance is unchanged; no new port/gameplay behavior is claimed.
+C023 r2 reached8/8 without a transition or new destination consumer.990 partial;
+989 and991–996 research-only. No unfinished/finally failed/interrupted iteration
+is omitted; all failed/stopped attempts remain within the reports/evidence.
+996's raw run FAILED and ABORT are preserved, not reclassified as gameplay.
+The class4-filtered observer inspected zero Server names/scripts; it does not
+prove global T11 absence. Client type20 samples still only reference T13–T16.
 
-Before replacing r1 metadata, its exact final plan, full reports and global plan
-were byte-compared/SHA-256 archived:
-`reviews/archive/RE-C023/task-plan-r1.md`, `reports-before-r2.md`,
-`global-plan-before-c023-r2.md`. `revision1-closure.json` supersedes the revision
-only, cycle_closed=false. Recovery:
-`reviews/transitions/RE-C023-r1-to-r2.pre-revision.json`.
-Review: `reviews/review-RE-C023-r1.md`; ready revision receipt:
-`reviews/transitions/RE-C023-r2-review.json`.
-No closed-cycle activation or results reporter is due for this revision.
-Prior C022 completed987–988,2/4, archives/results and its historical activation
-receipt remain intact. Default alone appends new starts/reports and owns STATE/
-pending resolution. USER_ACTIONS was reassessed; no user help is required.
+Explicit reviewed rationale for totalN10: the intended identity test did not
+run, and994 preserved concrete text/serialized initializer callers from which
+to establish actual source construction/type/enrollment before any live field
+reads or ordinary target input. At most2 further unique starts cover a connected
+native contract and production consumer integration, not two more queries.
+If no useful safe contract route remains, review early rather than repeat an
+equivalent snapshot. N10 is the hard maximum, not a quota or rename allowance.
+Acceptance/boundaries: `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+Before replacing metadata, exact r2 plan/full reports/global were byte-compared/
+SHA-256 archived: `reviews/archive/RE-C023/task-plan-r2.md`,
+`reports-before-r3.md`, `global-plan-before-c023-r3.md`.
+`revision2-closure.json` supersedes r2 only, cycle_closed=false. Recovery:
+`reviews/transitions/RE-C023-r2-to-r3.pre-revision.json`.
+Review: `reviews/review-RE-C023-r2.md`; ready revision receipt:
+`reviews/transitions/RE-C023-r3-review.json`. No cycle closure, closed-cycle
+activation, report reset or reporter. Preserve r1 archives and prior results.
+Default alone appends starts/reports and owns factual STATE/pending resolution.
+USER_ACTIONS was reassessed; no user help or unresolved assistance ID is required.
 
 <!-- re-start {"iteration": 989, "iteration_id": "Iteration989", "cycle_id": "RE-C023", "started_utc": "2026-10-17T11:46:38.351216+00:00"} -->
 

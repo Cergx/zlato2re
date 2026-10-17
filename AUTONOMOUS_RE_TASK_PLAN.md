@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C023","revision":2,"status":"active","activation_authority":"reviews/workflow-status.json","revision_status":"pending-default-verification","revision_receipt":"reviews/transitions/RE-C023-r2-review.json","historical_activation_receipt":"reviews/transitions/RE-C022.json","type":"native-backed cross-scene session integration","global_milestone":"G4","baseline_iteration":988,"review_baseline":988,"N":8,"latest_review":"reviews/review-RE-C023-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C023","revision":3,"status":"active","activation_authority":"reviews/workflow-status.json","revision_status":"pending-default-verification","revision_receipt":"reviews/transitions/RE-C023-r3-review.json","historical_activation_receipt":"reviews/transitions/RE-C022.json","type":"native-backed cross-scene session integration","global_milestone":"G4","baseline_iteration":988,"review_baseline":988,"N":10,"latest_review":"reviews/review-RE-C023-r2.md"} -->
 
 # RE-C023 — Keep the earned Hero session usable across L1_3→L1_2
 
@@ -12,24 +12,35 @@ disables the quest session and displays an actorless destination resource.
 Another resource preview, metadata label or unrelated saved snapshot is not this
 outcome.
 
-**Revision2; G4; baseline/review baseline988; total N=8;5/8 consumed.**
-This explicitly reviewed increase from5 allows at most3 further unique starts,
-not a new cycle/budget. All989–993 remain counted:989 research-only,990 partial,
-991–993 research-only. There are no unfinished or finally failed/interrupted
-iterations; every unsuccessful/stopped attempt remains in its original report.
-N is not a quota or an automatic extension to10. No Iter994 starts until default
-verifies the revision receipt, aligns STATE and resolves the pending review.
-This review starts no RE;993 already ran, so994 needs a later permitted invocation.
+**Revision3; G4; baseline/review baseline988; total N=10;8/10 consumed.**
+This final reviewed increase from8 permits at most2 further unique starts,
+not a new cycle or reset. All989–996 remain counted:990 partial, the other seven
+research-only. None is unfinished or finally classified failed/interrupted;
+failed/stopped attempts remain within their original reports. N10 is the hard
+maximum, not a quota. No997 until default verifies this revision receipt,
+aligns STATE and resolves pending review;996 already ran, so997 requires a later
+permitted invocation. This review starts no RE.
 
-**C023 acceptance remains unmet.**993 recovered the sampled paired-record map
-and matched T13–T16, not T11 or cross-scene continuity. The type-0x20 population
-is not established as the authored OnHover exit's actual consumer. R2 changes
-that discriminating source/registration/dispatch method, not the outcome.
-Exact r1 plan/reports/global and all starts/failures are archived under
-`reviews/archive/RE-C023/`; `revision1-closure.json` supersedes r1 only,
-`cycle_closed:false`. No report reset, closed-cycle activation or reporter.
-Review: `reviews/review-RE-C023-r1.md`; ready revision receipt:
-`reviews/transitions/RE-C023-r2-review.json`. Historical C022 activation stays intact.
+**Acceptance remains unmet.**996 enumerated23 occupied Server slots but found
+zero class4 entries; its class4-only name/script filter inspected zero names.
+It establishes neither global T11 absence nor presence. The two sampled Client
+type20 objects still reference T13–T16, not a global Client population. No T11
+input, native transition, continuity or destination consumer was obtained.
+R3's concrete rationale is the unexecuted identity test plus994's preserved
+text/serialized initializer callers: follow their actual construction/type/
+enrollment producer, then native continuity and actual port consumer, rather
+than correcting a filter and repeating the same unsupported population premise.
+One connected native-contract milestone and its production integration can use
+the remaining starts; a pointer/query fragment cannot substitute for either.
+
+Exact r2 plan/full reports/global are archived under `reviews/archive/RE-C023/`
+as `task-plan-r2.md`, `reports-before-r3.md`, `global-plan-before-c023-r3.md`.
+`revision2-closure.json` supersedes only r2, cycle_closed=false. Recovery:
+`reviews/transitions/RE-C023-r2-to-r3.pre-revision.json`.
+Review: `reviews/review-RE-C023-r2.md`; ready revision receipt:
+`reviews/transitions/RE-C023-r3-review.json`. Preserve r1 archives, every active
+start/report and historical C022 activation. No report reset, cycle close,
+closed-cycle activation or reporter.
 
 C022 completed987–988,2/4, with native owned1019 association then actual calculated
 live-owner detail. UI/join remain PORT_ONLY; native selector, rarity/weight
@@ -60,12 +71,17 @@ Do not repeat farewell/tooltip acceptance as another outcome.
   manager/accessor and993's paired initializer field map are reusable controls.
   The two sampled type-0x20 objects instead reference T13–T16. Their20 stable
   samples are not a global trigger census or a T11 absence result.
-- **Changed method:** follow the authored T11 OnHover/WD_LoadArea source through
-  its actual registration/constructor/dispatch and eligibility. Discriminate
-  whether type-0x20 paired records are relevant; do not require that classification
-  or key21 by assumption. Identify a supported C023 source runner and live target
-  before deriving a hover candidate. C021-derived navigation only reaches the
-  observed L1_3 scene; it is not a native transition contract.
+- **Final changed method:** use994's recorded `FUN_14023180` initializer and its
+  text `FUN_14023aa0` versus serialized `FUN_140233d4` callers to follow actual
+  construction/type/layout and enrollment of the authored source. Establish
+  which producer the admitted source uses; neither recorded caller is runtime
+  proof. Verify relevant layout before any live literary/script-field read and
+  use995's root only if proven enrollment leads there. Do not remove class4 and
+  read trigger offsets from arbitrary classes. `FUN_14033f84` selects a scheduled
+  path, not proven T11 membership or cursor delivery. No blanket name census.
+  Require explicit inspected population and a relevant positive control for
+  scoped negatives. Establish the actual target and ordinary input delivery,
+  not a type20/key21 premise, before deriving any hover candidate.
 - Reuse the corrected manager dereference/field map only where their object type
   applies, plus successful987 screenshot/file-token/foreground/unique-Hero and
   current-owner procedure. Prepare token handling before finite gates.993's
@@ -85,18 +101,18 @@ Do not repeat farewell/tooltip acceptance as another outcome.
 
 ## Dependent work — one cross-scene session outcome
 
-1. Discriminate the actual authored exit consumer, then establish the bounded
-   native handoff contract. Follow exact T11 source/resource/host expansion into
-   its registering caller/constructor or dispatch; distinguish the sampled
-   paired-record population from the single authored OnHover route. Validate
-   eligibility/source-runner identity, actual target and descriptor/hit gate
-   before any target input. If the population premise fails, pivot within this
-   work to a useful source/dispatch alternative, not an unchanged registry run.
-   Bracket no-input and ordinary source→destination transition with selected-Hero,
-   owner/named/scene evidence, then independently inspect native destination
-   inventory and dated Journal. Distinguish rekeyed handles from logical identity.
-   Preserve failed attempts and cleanup. Local gates/queries and required input
-   producers may be repaired within this outcome without per-obstacle review.
+1. Close the connected native-contract milestone, not another query fragment.
+   Starting with the recorded initializer/callers above, prove the actual
+   registration/source producer, exact relevant type/layout and enrollment.
+   Discriminate the source route before another live attempt; do not repeat the
+   known resources, manager reset/vtable or broad registry scans. Follow a
+   materially useful alternative within this route when justified, without
+   per-obstacle review. Obtain exact authored live identity and a supported
+   ordinary-input target/delivery join before input; retain screenshot/source,
+   foreground, unique-Hero and current-owner gates. Bracket one ordinary
+   source→L1_2 transition with logical Hero,812/1019,named state and visible
+   dated Journal; distinguish rekeying from logical identity. Preserve failed
+   attempts and cleanup. A source match alone does not authorize target input.
 2. Recover only missing input producers needed by the logical handoff and
    intended consumers. Reuse the exact route/resource/entry loader, fresh-owner
    binding, script/quest registry and packaged item resolver. Establish which
@@ -160,18 +176,22 @@ No protected-input write, global security-policy change, model-role change,
 `/loop` or additional user approval gate. Stop at genuine safety/authorization
 boundaries. USER_ACTIONS remains “Сейчас помощь пользователя не требуется.”
 
-Review before exceeding total N8 or early only for achieved outcome, materially
+Review before exceeding total N10, or early only for achieved outcome, materially
 invalidated route/scope, necessary protected-file change, repeated equivalent
 failures without a useful in-plan alternative, or immediate safety stops.
-Do not consume three starts on variants of the same missing-type-0x20 assumption.
-Preserve all989–993 starts/reports/failures and any later starts under C023.
-If native continuity/identity remains unavailable, close partial/blocked honestly
-at review rather than invent carry or relabel a fixture. No automatic N10.
+The two remaining starts must cover connected native-contract and production
+consumer work, not two more missing-edge queries. If the first remaining milestone
+leaves no supported route to the necessary native continuity input, request early
+review for that invalidated route rather than spend the final start on an
+equivalent snapshot. N is not a quota. If continuity/identity remains unavailable,
+close partial/blocked honestly; no further extension or renamed same outcome.
+Default may repair queries/harnesses and follow useful dependencies within these
+boundaries without per-obstacle review. Preserve every989–996 start/report/failure.
 
-Five starts produced zero actual continuity transitions and zero new destination
-consumers; observer defects and finite token timeout are the observed bottleneck.
-Timing/speedup benefit is unmeasured; no optimization cycle/framework is selected.
-Default owns STATE/sole NEXT and pending status. Preserve high-water993, lesson
-history, prior closures/results and the C022 activation receipt. Verify the r2
-revision receipt directly, align factual NEXT and clear pending review afterward;
-do not run closed-cycle verify-transition/activate or dispatch a reporter.
+Eight starts produced zero actual continuity transitions and zero new destination
+consumers. Repeated observer premise/adapter mistakes and finite token handling
+are observed reliability/setup bottlenecks; speedup/CPU benefit is unmeasured.
+No optimization cycle/framework is selected. Default owns STATE/sole NEXT and
+pending status. Preserve high-water996, lessons/history, prior closures/results
+and historical C022 activation. Verify the r3 receipt directly and align STATE
+before resolving review; no closed-cycle verify-transition/activate or reporter.

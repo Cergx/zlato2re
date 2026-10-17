@@ -5,11 +5,6 @@
     "id": "RE-C022-to-RE-C023",
     "receipt": "reviews/transitions/RE-C022.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C023",
-    "reason": "RE-C023 has reached its planned maximum N=8 after Iteration996; all 989-996 starts are reported. The cross-scene outcome is unmet, and Iteration996's Server T11 absence label was overbroad because names were read only after a class-code-4 filter that yielded zero entries. Decide whether a supported source/registration route remains within the outcome and review budget or close partial/blocked honestly; do not assume global T11 absence.",
-    "agent_id": "ReviewC023At996"
-  },
+  "review": null,
   "reporting": null
 }

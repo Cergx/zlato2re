@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "status": "archives-verified-before-replacement",
+  "cycle_id": "RE-C023",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "unique_started_iterations": [
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996
+  ],
+  "counted_iterations": 8,
+  "old_N": 8,
+  "new_N": 10,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C023/task-plan-r2.md",
+      "sha256": "c20da5c9251ac0093e19089330a6eb0108efec82b23f86897a462cc2d56a938e",
+      "bytes": 12333
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C023/reports-before-r3.md",
+      "sha256": "e183bfafd10d2e177518927612037f45c0a9f908850f8ce8a8098d479e210cf0",
+      "bytes": 14774
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C023/global-plan-before-c023-r3.md",
+      "sha256": "3c817f6e8e9109b16f31f6162a4e4839f1d84165d8ee1c5a5b90784538f068f8",
+      "bytes": 15738
+    }
+  ],
+  "revision_closure_path": "reviews/archive/RE-C023/revision2-closure.json",
+  "revision_closure_sha256": "61f1bd096b15cdace57a236a4a7b769ed31a5097d5a5f29af8ddedc0b49f8d0f",
+  "pending_review_agent_id": "ReviewC023At996",
+  "workflow_status_sha256": "785b4cd2ed1d6eb2596126d0758cdedfbbffef19cca9e6bfddb86dc7790ba1d8",
+  "canonical_report_suffix_sha256": "4d4132bd207f3235b9d36f0e271e81971e2966c71891d988229eb63322645fcf",
+  "report_reset_permitted": false,
+  "ready_receipt_path": "reviews/transitions/RE-C023-r3-review.json",
+  "recovery_instruction": "Pending review blocks RE. Restore exact r2 inputs from the byte-verified archives or finish this same r3 revision; preserve all989-996 starts/reports. Never activate as a closed-cycle transition."
+}
