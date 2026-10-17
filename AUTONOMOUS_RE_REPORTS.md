@@ -1,15 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C020","revision":1,"review_baseline":975,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C020","revision":2,"review_baseline":975,"N":8} -->
 
 # Active autonomous RE iteration reports
 
-RE-C020 revision1, G2, baseline/review baseline975, N=4 maximum unique starts
-including failures/interruption; 2/4 recorded (Iterations976–977 research-only).
-Active cycle; no review/reporting transition pending. Target: scene-specific
-terrain-checked movement integrated into the actual calculated L1_3 session
-with owner, dialogue and journal continuity. Required input producers and actual
-consumer verification are mandatory; a terrain dump, route fixture or camera pan
-is partial. Explicit admitted terrain-only PORT_ONLY limits do not imply native
-parity.
+RE-C020 revision2, G2, baseline/review baseline975, total N=8 maximum unique starts
+including failures/interruption; 4/8 consumed (976–979 all research-only).
+Mandatory r1 review at4/4: `reviews/review-RE-C020-r1.md`; same outcome remains
+open, no cycle close/report reset/reporter. Pending review remains authoritative
+until default verifies the ready revision receipt and resolves it.
+Target remains terrain-checked movement integrated into the actual calculated
+L1_3 owner/dialogue/journal session. R2 follows the distinct host terrain/mask
+producer and supported port viewport/admission path, not another Server-grid
+census. Actual inputs and consumer verification are mandatory; fixtures/camera
+pan are partial. Explicit admitted terrain-only PORT_ONLY does not imply native
+click, terrain/occupancy parity or naturally controlled-actor identity.
 
 C019 revision1 genuinely closed completed975–975,1/4 for its resource-backed
 read-only two-name outcome. Its exact final plan and all active reports, including
@@ -21,17 +24,20 @@ Review: `reviews/review-RE-C019.md`; verified pre-reset recovery:
 `reviews/transitions/RE-C019.pre-reset.json`. Name association remains
 STRONG_INFERENCE and UI PORT_ONLY; native name lookup/use and item actions unknown.
 
-Successor plan: `AUTONOMOUS_RE_TASK_PLAN.md`; ready transition:
-`reviews/transitions/RE-C019.json`. Default verifies/activates and aligns factual
-STATE/sole NEXT before C020 work. This empty header does not activate the cycle
-or clear pending review. After activation one separate task-role reporter covers
-closed C019 using its immutable inputs; earlier closures/results remain unchanged.
+Historical C019→C020 activation: `reviews/transitions/RE-C019.json`; C019 result
+is already acknowledged. Do not activate that receipt again for this revision.
+R1 plan, this file's full pre-revision bytes and replaced global summary were
+archived/byte-verified before metadata edits under `reviews/archive/RE-C020/`;
+`revision1-closure.json` records superseded revision, not a closed cycle.
+Recovery: `reviews/transitions/RE-C020-r1-to-r2.pre-revision.json`.
+Ready revision receipt: `reviews/transitions/RE-C020-r2-review.json`.
 
-RE-C020 has two canonical start/reports: Iterations976 and977, both closed
-research-only. `re_workflow.status` counts two unique starts of N=4; no review
-or reporting transition is pending. Only default appends canonical starts/reports;
-only strategist archives/resets this file. Next unused start is 978; no future
-start is recorded.
+All four canonical starts and final reports below are retained verbatim.
+Unique starts976–979 count4; all four outcomes are research-only; no unfinished,
+failed or interrupted starts. No future start is recorded. First eligible new
+start980 requires verified review resolution and a later permitted invocation.
+Only default appends canonical accounting; only strategist archives/changes this
+metadata. No closed-cycle activation, reporter or accounting reset for r2.
 
 <!-- re-start {"iteration": 976, "iteration_id": "Iteration976", "cycle_id": "RE-C020", "started_utc": "2026-10-17T04:25:28.734758+00:00"} -->
 
@@ -61,4 +67,10 @@ The exact L1_3 SEF member hashes to `abdbee6b08f369902bc77a612f8cb49d965a8dd0d10
 
 <!-- re-report {"iteration": 978, "iteration_id": "Iteration978", "cycle_id": "RE-C020", "outcome": "research-only", "body_sha256": "2a7339135b3a824d9f9d6db67a9dd2d8ba78c3b64c289f5a76b3e0e9d6364cf8"} -->
 **Iteration978 — RE-C020 rev1 (G2).** Intended outcome: trace a concrete writer/caller for the movement grid and test whether it establishes terrain or L1_3 input mapping. **Result:** research-only. Read-only Server.dll decompiles recovered `FUN_14012cdc` cell assignment and `FUN_14020c64`/`FUN_14020cc4` footprint writers. Movement path `FUN_1401ff50` invokes the gate and refreshes the grid on rejection; other movement helpers update positions and footprints. Writer stores object `+4`; no evidence equates it with gate exception `+0x20` or proves terrain/occupancy meaning. L1_3 24x18 image pixels/MHDR cell versus generic 12x9 movement step is arithmetic only, not a native click transform. The port still instantiates `GroundMovement` only for RL_5; no executable behavior added. **Verification/evidence:** 14 read-only Ghidra runs passed, query verifier/control positive, disposable content unchanged and cleanup verified; no native game started. Detail: `evidence/product-iteration-978.json`, `runs/iteration978-grid-population.md`, `runs/iteration978-*/`. **Next:** determine grid dimensions/source and L1_3 coordinate ingress, without assuming terrain semantics. Usage/time unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 979, "iteration_id": "Iteration979", "cycle_id": "RE-C020", "started_utc": "2026-10-17T05:14:51.019954+00:00"} -->
+
+<!-- re-report {"iteration": 979, "iteration_id": "Iteration979", "cycle_id": "RE-C020", "outcome": "research-only", "body_sha256": "c7ac760ae31f8a1e0e397551e67a1d89bff63d11ee64485c4ed8316fb126435b"} -->
+**Iteration979 — RE-C020 rev1 (G2).** Intended: determine the movement-grid dimensions/provider and whether its population supports L1_3 terrain movement. **Result:** research-only; no gameplay/code added. Static evidence: Server `GetServerAPI` copies host API `+0xA4` to `DAT_14088e30`; the host vtable `+0x48` callback returns object `+0x328/+0x32c`, previously established as doubled `BLK_MHDR` dimensions. `DAT_14088dac` is allocated from this pair and initialized empty; a bounded 53-reference census found only the constructor store/reset as pointer writes. The direct cell setter has exactly two callers, both actor-footprint refresh helpers supplying object `+4`. This does not prove cell semantics or link `+4` to the movement gate's `+0x20` exception. No L1_3 click/viewport mapping or Mhdr passability policy is supported, so Tk integration would invent inputs. Five disposable Ghidra queries passed positive-control/content/cleanup checks; no native process or instrumentation. Evidence: `evidence/product-iteration-979.json`, `runs/iteration979-grid-provider-contract.md`, five `runs/iteration979-*` directories. Next: reviewer to choose the smallest route that establishes L1_3 target/domain and admitted mover input. Usage/time: unavailable.
 <!-- /re-report -->

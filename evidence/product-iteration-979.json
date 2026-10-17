@@ -1,0 +1,61 @@
+{
+  "iteration": 979,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Where does DAT_14088dac obtain dimensions, and do its writer/gate contracts support an L1_3 terrain-only Tk mover?",
+  "result": {
+    "dimension_provider": {
+      "classification": "PROVEN_STATIC",
+      "host_api_field": "GetServerAPI copies its argument's +0xA4 field to DAT_14088e30; existing evidence maps that field to GoldenLand object 0x00469D64 and vtable 0x00484A00",
+      "vtable_0x48": "0x00484A48 targets 0x00427E74, which copies shared-object +0x328/+0x32c to a two-dword output pair",
+      "pair_meaning": "Existing loader evidence identifies object +0x320/+0x324 as BLK_MHDR width/height and +0x328/+0x32c as doubled dimensions; +0x330 is the distinct native MHDR tile-column table",
+      "server_grid_consumer": "Existing evidence shows FUN_140312c0/FUN_140325fc pass the +0x48 output pair to FUN_14012b18 when allocating DAT_14088dac"
+    },
+    "cell_population": {
+      "classification": "PROVEN_STATIC_BOUNDED_DIRECT_CALLS",
+      "global_refs": "Targeted census counted 53 direct references to DAT_14088dac: FUN_14012b18 stores its allocation, FUN_14012c48 clears it, and the remaining references are reads",
+      "setter_callers": ["FUN_14020c64", "FUN_14020cc4"],
+      "setter_value": "FUN_14012cdc stores caller-supplied values; its only two direct callers replay/refresh actor footprint coordinate lists and supply owner object +4",
+      "limit": "This direct-call evidence does not establish terrain semantics, its relation to movement-gate caller +0x20, or rule out alias/computed writes outside this path"
+    },
+    "integration_decision": {
+      "behavior_added": false,
+      "reason": "The dynamic server footprint grid is not a supported L1_3 terrain source. Although native MHDR is a separate table with bounded mask accessors, its movement-passability meaning, exact L1_3 viewport/click-to-coordinate mapping, and admitted mover start/input are not established. C020's actual-consumer acceptance is not met.",
+      "preserved_boundary": "No RL_5 grid, occupancy, 12x9 mapping, default anchor, or captured-state injection was used"
+    }
+  },
+  "code_changed": false,
+  "native_runtime_launched": false,
+  "evidence_paths": [
+    "runs/iteration979-grid-provider-contract.md",
+    "runs/iteration979-grid-provider-xrefs/query-console.log",
+    "runs/iteration979-grid-provider-xrefs/run-manifest.json",
+    "runs/iteration979-host-service-vtable/query-console.log",
+    "runs/iteration979-host-service-vtable/run-manifest.json",
+    "runs/iteration979-host-service-vtable-48/query-console.log",
+    "runs/iteration979-host-service-vtable-48/run-manifest.json",
+    "runs/iteration979-grid-global-xrefs/query-console.log",
+    "runs/iteration979-grid-global-xrefs/run-manifest.json",
+    "runs/iteration979-grid-setter-callers/query-console.log",
+    "runs/iteration979-grid-setter-callers/run-manifest.json",
+    "evidence/native-lvl-block-reader-401000.json",
+    "evidence/native-lvl-binary-blocks.json",
+    "evidence/product-iteration-977.json",
+    "runs/iteration978-grid-population.md",
+    "evidence/product-iteration-978.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md"
+  ],
+  "verification": {
+    "read_only_ghidra_runs": 5,
+    "query_verifier_positive": true,
+    "positive_control": true,
+    "disposable_project_content_unchanged": true,
+    "cleanup_verified": true,
+    "all_runs_passed": true
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 979,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

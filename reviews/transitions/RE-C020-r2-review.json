@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C020-r1-to-r2-after-979",
+  "cycle_id": "RE-C020",
+  "from_revision": 1,
+  "to_revision": 2,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 975,
+  "review_baseline": 975,
+  "old_N": 4,
+  "N": 8,
+  "accounting": {
+    "unique_started_iterations": [
+      976,
+      977,
+      978,
+      979
+    ],
+    "counted_iterations": 4,
+    "remaining_starts_maximum": 4,
+    "iteration_outcomes": {
+      "976": "research-only",
+      "977": "research-only",
+      "978": "research-only",
+      "979": "research-only"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "next_eligible_iteration": 980,
+    "RE_iterations_started_by_review": 0
+  },
+  "requires_activation": false,
+  "workflow_status_changed": false,
+  "pending_review_resolution_owner": "default after revision receipt verification and STATE alignment",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "historical_activation_receipt": "reviews/transitions/RE-C019.json",
+  "review_path": "reviews/review-RE-C020-r1.md",
+  "review_sha256": "1ad14cbebc45cbbab7dc5f2bf2b47f508a12acae3b3aa873edd3c09110184c38",
+  "next_plan_sha256": "36f4b0cd829a8ff25c3e9ed053a448af1e20b81bd28decc7d2c94a22f02c36cf",
+  "global_plan_sha256": "a1f4ad75247a6ce84dbb93da348264affe619b7e90dd0fd5d2d3f4de23fc8809",
+  "user_actions_sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb",
+  "reports_sha256": "a9af69d65ee6a0b13855952b9b71d50aafcf277212cb1ddb8785d4d555592716",
+  "revision_closure_path": "reviews/archive/RE-C020/revision1-closure.json",
+  "revision_closure_sha256": "d50407e669f039042b634658e8be4bd9cc0999b10f978a83391e521ddafe8a6d",
+  "pre_revision_record": "reviews/transitions/RE-C020-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "639b5a76ef28f34948868b4f94c487e85dfe84e88ba44419471e7c13b270de64",
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "36f4b0cd829a8ff25c3e9ed053a448af1e20b81bd28decc7d2c94a22f02c36cf",
+      "bytes": 10977
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "a1f4ad75247a6ce84dbb93da348264affe619b7e90dd0fd5d2d3f4de23fc8809",
+      "bytes": 11406
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "a9af69d65ee6a0b13855952b9b71d50aafcf277212cb1ddb8785d4d555592716",
+      "bytes": 9500
+    },
+    {
+      "path": "reviews/review-RE-C020-r1.md",
+      "sha256": "1ad14cbebc45cbbab7dc5f2bf2b47f508a12acae3b3aa873edd3c09110184c38",
+      "bytes": 8706
+    },
+    {
+      "path": "reviews/archive/RE-C020/task-plan-r1.md",
+      "sha256": "20cb92ab8de0389ddd039bf1fbab04e28c025f65871c622031c14492bc8f1510",
+      "bytes": 8654
+    },
+    {
+      "path": "reviews/archive/RE-C020/reports-before-r2.md",
+      "sha256": "6b591a1ae972824b44f8438559bb77b8032ddfa0e801cf148bfc087344a091be",
+      "bytes": 8929
+    },
+    {
+      "path": "reviews/archive/RE-C020/global-plan-before-c020-r2.md",
+      "sha256": "d308149f2f9822c0d9aa9eb2e7fd13c3b562137f9a654f88ff38f4cdff7dd517",
+      "bytes": 10521
+    },
+    {
+      "path": "reviews/archive/RE-C020/revision1-closure.json",
+      "sha256": "d50407e669f039042b634658e8be4bd9cc0999b10f978a83391e521ddafe8a6d",
+      "bytes": 1470
+    },
+    {
+      "path": "reviews/transitions/RE-C020-r1-to-r2.pre-revision.json",
+      "sha256": "639b5a76ef28f34948868b4f94c487e85dfe84e88ba44419471e7c13b270de64",
+      "bytes": 1526
+    }
+  ],
+  "unchanged_files_at_completion": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "e22eda989c4f842d76e46d41759cfb3fd9a87019e397951eebb1c3fe89ab958a"
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "2efc626d186b5d785b10d5eea6ef57861a2f937d1a1eef1ac4f34944582a7dfb"
+    },
+    {
+      "path": "AUTONOMOUS_RE_RESULTS_RU.md",
+      "sha256": "6f1c83b3f180e1a7df6c3f64e585e8f70c21273c008a19706039bd3686b8ac74"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "82cdd8c78a479d44c7aa6437f27b9acfa18883a966e90d6d522144a23587de58"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+      "sha256": "e6d189ecd8e68e471bca87f28da83da4a94a83bba7438d24257afeefd0785f3e"
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "552e68ed25c4f20a8d7d8d819e02ffc1115855e6bdf95b91d4195908deb02cee"
+    },
+    {
+      "path": "reviews/transitions/RE-C019.json",
+      "sha256": "1adadd25b066bc4d525f2bd7b4e7bbfa287d01988ec30218555d81400b42685e"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "8c35dc718902d247be82b25594165369b64eda689f02a3cc92dc997ae10b652b"
+    },
+    {
+      "path": "evidence/product-iteration-979.json",
+      "sha256": "1379ecf0ac5b0f21c52d58bf910cc2abf098da3e1d817deeb769b84a0c4e34d7"
+    }
+  ],
+  "verification": {
+    "method": "Selective shared-working-tree reads, JSON/header checks, SHA-256 byte comparisons; canonical report bodies match re_workflow normalization; five retained979 manifest statuses inspected, no reruns",
+    "verbatim_archives_verified": true,
+    "canonical_report_suffix_byte_identical": true,
+    "all_four_starts_and_outcomes_preserved": true,
+    "review_inputs_status": "review_pending; recorded reviewer C020Review979",
+    "implementation_tests_builds_formatters_run": false,
+    "native_game_debugger_research_started": false,
+    "other_agents_started": false,
+    "git_staging_or_commit": false
+  },
+  "default_alignment": "Verify revision receipt and hashes directly, not closed-cycle verify-transition/activate. Set factual active STATE to C020 r2 G2 baseline/review975 totalN8/4 consumed; retain high-water979,979 facts/unknowns, lesson index and sole NEXT. Align NEXT to distinct host terrain/mask producer -> supported L1_3 terrain/image domain and explicit PORT_ONLY admission/viewport contract -> actual mover/session implementation and observing consumer acceptance. Native click frontend parity and full occupancy are not prerequisites to labelled terrain-only input. Resolve pending review only after verification/alignment, preserve last_transition C019 and acknowledged reporting. No STATE compaction, REPORTS reset or reporter. Iteration980 only on a permitted later invocation because979 already ran.",
+  "unresolved_blockers": [
+    "Technical prerequisites still open: supported L1_3 terrain predicate/state producer and terrain-to-image mapping; admitted mover and independently observed port projection must be supplied before integration. No user/authorization blocker."
+  ],
+  "user_actions": "Сейчас помощь пользователя не требуется."
+}

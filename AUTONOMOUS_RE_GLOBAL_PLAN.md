@@ -1,10 +1,12 @@
 # Autonomous RE global plan
 
-Baseline/review baseline: Iteration975. Planned successor: **RE-C020 revision1,
-G2, N=4**,0/4 at planning, pending default's transition verification/activation.
-**RE-C019 closed completed975–975,1/4** against its read-only resource-name/live-UI
-target: STRONG_INFERENCE association, PORT_ONLY presentation, native use unknown.
-C018 completed974,1/4; C017 partial966–973,8/8. Exact replaced inputs are archived.
+Baseline/review baseline: Iteration975. **RE-C020 revision2, G2, total N=8,
+4/8 consumed976–979 research-only**, pending default's revision verification/
+review resolution. Mandatory r1 review at4/4 did not find consumer acceptance;
+same outcome remains open via the distinct host terrain/mask and port input path.
+No cycle close/reset/reporter. RE-C019 remains completed975–975,1/4:
+STRONG_INFERENCE names, PORT_ONLY presentation, native use unknown. C018 completed
+974,1/4; C017 partial966–973,8/8. Exact replaced inputs are archived.
 This is not a second Current NEXT.
 Factual authority is `AUTONOMOUS_RE_STATE.md`; accounting/ownership follow
 `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` and `reviews/workflow-status.json`.
@@ -32,7 +34,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, source-bound Hero/owner grant, dated road registration and one retained repeat/close. C018 completed974,1/4: both0x31B3/0x52 early-farewell0x3AAD choices reach the separately gated terminal pipeline in actual Tk consumers and retain repeat-page eligibility. New inputs/effects are PORT_ONLY; native selection/results and selected-repeat effects remain unknown. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open.966 adds checked Kotar SEF/core-source reference at actual admitted consumer. C017 partial8/8 recovered components but not exact L1_3/core/gate admission. RL_5 has a measured bounded mover; L1_3 still uses generic debug movement. C020 selects scene-specific terrain-checked movement integrated with the existing calculated session, retaining explicit admission and honest terrain-only PORT_ONLY limits. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open.966 adds checked Kotar SEF/core-source reference at actual admitted consumer. C017 partial8/8 did not establish exact L1_3/core/gate admission. RL_5 has a measured bounded mover; L1_3 still uses debug movement. C020 r1 consumed976–979 research-only without integration; r2 retains the scene-specific terrain-only PORT_ONLY session outcome, N8 total/4 consumed, via the distinct host terrain/mask producer and supported port viewport/admission path. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/safe art959, calculated grant958/974 and C019 completed975,1/4: exact-key localized candidates for owned812/1019 rendered in actual live UI with reopen/invalidation controls. Resource association STRONG_INFERENCE; UI PORT_ONLY, native lookup unknown. Actions/slots/characteristics/equipment/transfer remain open. C012/C013 did not supply P382 selector/context/initialized query; campaign remains paused. |
 | G4 | Travel/quests connect playable areas through ending | Dated registration/completion and numeric-location setter/readback subsets exist. C016 partial965: no eligible Ivlis invocation/call-time state or completion-bearing execution. Map eligibility/travel/lifecycle and node267/0x04000005 remain open. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
@@ -72,17 +74,24 @@ controls are retained. Name association is STRONG_INFERENCE and presentation
 PORT_ONLY. Native selector/use, item category/actions/equipment remain unknown.
 This is useful integrated inspection, not a native inventory slice or G3 close.
 
-**C020 connects movement to that same L1_3 session.** Recover the scene-specific
-terrain/coordinate/domain and admitted-mover inputs, reuse the supported movement
-calculation without importing RL_5 identity/occupancy/route samples, and integrate
-commands/advance through the actual viewer with owner/dialogue/journal continuity.
-A bounded clearly labelled terrain-only PORT_ONLY subset is independently useful;
-natural player admission, dynamic occupancy and a full planner are not mandatory.
-Do not call unknown terrain free, use a void mask as native walkability, or replace
-world movement with camera/sprite nudging. Distinct arrivals, transformed input,
-blocked/unknown rejection and discriminating actual-consumer controls are required.
-If an indispensable input stays unknown, close partial honestly; fixture/decoder
-work is intermediate. Exact dependencies, runtime bounds and acceptance: TASK_PLAN.
+**C020 still must connect movement to that same L1_3 session.** Mandatory r1
+review at4/4 found useful components, not executable movement: the expanded-MHDR
+dimension provider and Server footprint-grid setter path do not establish terrain.
+R2 explicitly extends the same cycle to totalN8,4 consumed, at most4 additional
+starts; do not rename/reset the budget. Stop repeating the Server pointer/setter
+census. Follow the distinct retained host MHDR/mask consumer through actual mask/
+state producers to scene terrain/image mapping, then reuse supported numerical
+movement and integrate commands/advance through the actual viewer with continuity.
+No RL_5 identity/occupancy/route samples transfer. A clearly labelled terrain-only
+PORT_ONLY subset remains independently useful; full actor admission, occupancy,
+planner and native click-frontend parity are not prerequisites. The port viewport/
+world transform still needs independent observation and a supported terrain/image
+mapping; transparent port admission must be within that domain, not a guessed
+native start. Unknown terrain fails closed. Neither dimensions, tile presence,
+void/brightness nor mask-index validity proves walkability. Distinct arrivals,
+transformed input, rejection controls and shared owner/dialogue/journal consumers
+remain mandatory. If indispensable inputs remain unknown, close honestly rather
+than equate fixture/decoder work with acceptance. Exact limits: TASK_PLAN/review.
 
 Cycles normally span3–5 dependent iterations (max10), not one unresolved edge.
 N counts every unique start including failures/interruption. Local query/harness
@@ -101,15 +110,15 @@ natural-world subsystem, but their actual consumers must be exercised.
 
 968–970 runner/iterator/allowlist/boundary repairs,969's unsuitable MCP target and
 970/971's fragmented queries demonstrate setup costs, not measured speedup.
-Reuse retained outputs/working runner; no speculative framework/cache/telemetry
-or weakened gates. Performance benefit remains **unmeasured**: timings from
-different query/smoke workloads are not comparable;974's18.37s Tk smoke is only
-a workload duration. C018's useful proxy is two discriminated playable alternatives
-with state continuity; C019's is identified actual owner rows; C020's is supported
-world movement integrated with session continuity, not dump counts. No separate
-optimization cycle is selected. C019's14.46s smoke is a different workload, not a
-speedup over C018. Font tofu was repaired; inherited textual smoke adaptations
-are a fragility to avoid expanding, not a measured case for a framework rewrite.
+C020's977/978/979 retained9/14/5 query runs demonstrate fragmented source-to-consumer
+closure, not equal-cost failures or a timing baseline. Reuse retained outputs and
+the working runner; no speculative framework/cache/telemetry or weaker gates.
+Performance benefit remains **unmeasured**.979's five query durations8.556–8.907s
+are workload durations only; C018's18.37s and C019's14.46s Tk smokes are different
+workloads. C020's useful proxy is actual supported world movement with session
+continuity, not query/dump counts. No separate optimization cycle is selected.
+Font tofu was repaired; fragile text smokes are not a measured framework-rewrite
+case. Follow a materially different useful route after equivalent failures.
 
 ## Provenance and retained history
 
@@ -119,14 +128,16 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest genuine-cycle review: `reviews/review-RE-C019.md`; immutable final r1 plan,
-Iteration975 start/report and completed closure: `reviews/archive/RE-C019/`.
-`global-plan-final-r1.md` there preserves the replaced global summary verbatim.
-C018's completed974 and C017's partial966–973 archives/results remain unchanged;
-C017 revision closures did not close the cycle or reset its accounting.
-Ready C019→C020 transition is `reviews/transitions/RE-C019.json`, written last.
-Default verifies/activates it and aligns factual STATE/sole NEXT without lowering
-high-water975; then one reporter covers closed C019 from immutable inputs.
-Iteration975 already ran: first prospective C020 start976 is a later invocation.
-Current user actions: `AUTONOMOUS_RE_USER_ACTIONS.md` — no help required; no useful
+Latest review: `reviews/review-RE-C020-r1.md` (mandatory4/4; same-outcome revision,
+not a genuine-cycle close). Exact r1 task plan, pre-r2 REPORTS and global summary:
+`reviews/archive/RE-C020/`; `revision1-closure.json` preserves starts976–979,
+outcomes/hashes and `cycle_closed:false`. Pre-edit recovery:
+`reviews/transitions/RE-C020-r1-to-r2.pre-revision.json`; ready revision receipt:
+`reviews/transitions/RE-C020-r2-review.json`, written last after file/accounting
+verification. Default aligns STATE/sole NEXT to r2/N8,4/8,high-water979 and resolves
+pending review. No closed-cycle activate/verify-transition, REPORTS reset or
+reporter for this revision. C019's completed archive, acknowledged result and
+historical `reviews/transitions/RE-C019.json` remain unchanged; C018/C017 history
+also remains intact. First eligible new start980 is a later permitted invocation.
+Current user actions: `AUTONOMOUS_RE_USER_ACTIONS.md` — no help required or useful
 unresolved IDs. LOOP/workflow policy and role mappings are intentionally unchanged.

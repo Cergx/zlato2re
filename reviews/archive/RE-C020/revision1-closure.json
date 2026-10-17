@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C020",
+  "revision": 1,
+  "status": "superseded",
+  "cycle_closed": false,
+  "superseded_by_revision": 2,
+  "baseline_iteration": 975,
+  "review_baseline": 975,
+  "N_at_revision": 4,
+  "unique_started_iterations": [
+    976,
+    977,
+    978,
+    979
+  ],
+  "counted_iterations": 4,
+  "actual_iteration_range": [
+    976,
+    979
+  ],
+  "iteration_outcomes": {
+    "976": "research-only",
+    "977": "research-only",
+    "978": "research-only",
+    "979": "research-only"
+  },
+  "failed_or_interrupted_iterations": [],
+  "outcome": "Consumer-connected L1_3 movement not achieved; four research-only starts retained. Same outcome continues via the distinct host terrain/mask and explicit port viewport/admission route; no cycle close.",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C020/task-plan-r1.md",
+      "sha256": "20cb92ab8de0389ddd039bf1fbab04e28c025f65871c622031c14492bc8f1510",
+      "bytes": 8654
+    },
+    {
+      "path": "reviews/archive/RE-C020/reports-before-r2.md",
+      "sha256": "6b591a1ae972824b44f8438559bb77b8032ddfa0e801cf148bfc087344a091be",
+      "bytes": 8929
+    },
+    {
+      "path": "reviews/archive/RE-C020/global-plan-before-c020-r2.md",
+      "sha256": "d308149f2f9822c0d9aa9eb2e7fd13c3b562137f9a654f88ff38f4cdff7dd517",
+      "bytes": 10521
+    }
+  ],
+  "historical_activation_receipt": "reviews/transitions/RE-C019.json",
+  "reporter_required": false
+}

@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C020","revision":1,"status":"active","activation_status":"pending","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C019.json","type":"investigation+bounded playable movement integration","global_milestone":"G2","baseline_iteration":975,"review_baseline":975,"N":4,"latest_review":"reviews/review-RE-C019.md"} -->
+<!-- re-plan {"cycle_id":"RE-C020","revision":2,"status":"active","activation_status":"revision-review-pending","activation_authority":"reviews/workflow-status.json","activation_receipt":"reviews/transitions/RE-C019.json","revision_receipt":"reviews/transitions/RE-C020-r2-review.json","type":"investigation+bounded playable movement integration","global_milestone":"G2","baseline_iteration":975,"review_baseline":975,"N":8,"latest_review":"reviews/review-RE-C020-r1.md"} -->
 
 # RE-C020 — Terrain-checked movement in the actual calculated L1_3 session
 
@@ -10,16 +10,24 @@ the generic debug-step path for that supported movement mode with calculated
 world-position commands/advance and observable arrival. This is an integrated
 movement/session outcome, not a terrain dump, RL_5 replay or a new dialogue edge.
 
-**Revision1; G2; baseline/review baseline975; N=4 maximum unique starts;0/4 at
-planning.** Count failed, research-only and interrupted starts. Normally3–5
-dependent iterations, not four queries or a quota; review before a fifth start.
+**Revision2; G2; baseline/review baseline975; total N=8 maximum unique starts;
+4/8 consumed (976–979, all research-only), at most4 further starts.** The mandatory
+r1 review occurred at4/4. It explicitly extends the same outcome, not a new cycle
+or a fresh8-start allowance. Count failures/interruption; review before total9.
+Normally3–5 dependent iterations; the remaining allowance is not a query quota.
 
-C019 genuinely closed **completed975–975,1/4** for its read-only two-name resource
-integration. Exact keys/decoding support STRONG_INFERENCE candidates; the live
-inventory presentation is PORT_ONLY and native lookup/use remains unknown.
-Immutable final inputs: `reviews/archive/RE-C019/`; review:
-`reviews/review-RE-C019.md`. Default must verify/activate
-`reviews/transitions/RE-C019.json` before C020 work. Header metadata is not activation.
+Consumer acceptance is still unmet: no L1_3 movement was integrated.979 established
+expanded MHDR dimensions feeding the Server footprint grid, not terrain semantics.
+Stop repeating that grid's pointer/setter census. The distinct host-owned MHDR/
+mask-consumer route and the actual port viewport/admission contract remain useful
+in-plan alternatives; see `reviews/review-RE-C020-r1.md`.
+
+R1 inputs are preserved verbatim under `reviews/archive/RE-C020/`, with
+`revision1-closure.json` recording superseded revision, all starts and no cycle
+close. Pre-edit recovery: `reviews/transitions/RE-C020-r1-to-r2.pre-revision.json`.
+The revision receipt is not a closed-cycle activation and requires no reporter.
+C019 remains latest genuine closure, completed975–975,1/4, acknowledged; its
+historical activation `reviews/transitions/RE-C019.json` remains unchanged.
 
 ## Necessary reuse and exact input boundary
 
@@ -31,17 +39,26 @@ Immutable final inputs: `reviews/archive/RE-C019/`; review:
   separate scene inputs from the RL_5-only scenario. Its party/entity mapping,
   terrain patch, occupancy snapshot, timings/profile and route bounds have
   specific provenance; none becomes L1_3 evidence merely by reuse.
-- Read the existing ground-route terrain producer and scene/lvl decoder before
-  extending them. Recover the exact L1_3 resource/terrain and coordinate mapping
-  needed for a bounded region. Pin input identities and independently check
-  known-passable, blocked and unknown/boundary controls. A layer.jpg void mask,
-  guessed 12x9 scaling, placement index or painted walkable rectangle is not a
-  substitute for the required terrain contract.
-- Retain explicit PORT_ONLY mover admission if native starting identity/position
-  is not established. The existing viewer anchor may be reused only if it maps
-  into the supported terrain domain; otherwise follow its required producer,
-  rather than inventing a convenient start or asking the user for coordinates.
-  No claim that the port sprite/current owner is a naturally controlled actor.
+- Reuse the existing ground-route producer, scene/lvl decoder and retained
+  `evidence/native-lvl-block-reader-401000.json` loader/accessor evidence first.
+  The host table at +0x330 and vtable mask query/set/clear +0x64/+0x68/+0x6C are
+  distinct from `DAT_14088dac`. Trace an actual movement-related mask consumer,
+  its arguments and serialized/state producer to establish scene passability;
+  an accessor's bit operation alone is not a terrain policy. Existing CGRP
+  dispatch is a producer clue, not an automatic passability join.
+  Pin exact L1_3 inputs, terrain domain and resource-to-image coordinates, with
+  independently supported passable, blocked and unknown/boundary controls.
+  A void/luminance mask, tile/MDSC presence, guessed12x9 scaling or painted
+  rectangle cannot supply the terrain contract.
+- Explicit PORT_ONLY mover admission/profile is permitted. Reuse the viewer
+  anchor only if its mapping into the proven terrain domain is established;
+  otherwise supply a declared port admission from that validated domain with
+  reproducible selection/provenance, never a claimed native start or user chore.
+  Do not infer native Hero/current-owner identity from the visual sprite.
+  Recover the required terrain-to-scene mapping, but a supported independently
+  checked port screen/world transform may remain PORT_ONLY: native mouse/camera
+  frontend parity is UNKNOWN, not a prerequisite to this bounded subset.
+  Do not confuse that allowance with permission to guess terrain scaling.
 - A bounded **terrain-only PORT_ONLY** movement policy is allowed and independently
   useful: clearly expose that actor occupancy/collision and native movement parity
   are unknown. Do not import RL_5 occupancy, fabricate an empty native snapshot,
@@ -54,10 +71,15 @@ Immutable final inputs: `reviews/archive/RE-C019/`; review:
 
 ## Dependent work/checkpoints — one consumer outcome
 
-1. Establish scene-specific terrain/coordinate/domain and admitted-mover input
-   contracts, using retained evidence and existing decoders first. Follow the
-   exact missing producer/caller where necessary. Identify supported timing/
-   profile reuse versus explicit port policy; do not relabel RL_5 measurements.
+1. Close the necessary input chain, not another grid census: host terrain/mask
+   consumer and caller arguments → actual state/resource producer → L1_3 terrain/
+   image domain → explicit admitted start and supported numerical/profile policy.
+   Use retained evidence first; trace movement-side callers or a bounded native
+   observation if static interpretation cannot distinguish semantics. Establish
+   port projection/viewport conversion independently; leave native click parity
+   unknown where necessary. No requirement to resolve actor+4/gate+0x20 or full
+   occupancy/planner for the terrain-only subset. Do not interpret an unresolved
+   prerequisite as permission for synthetic defaults.
 2. Implement the bounded mover in existing movement/resource paths with explicit
    scene input and unsupported cases. Commands update modeled world position,
    not only the camera or sprite image. Reject blocked/unknown/out-of-domain
@@ -81,8 +103,11 @@ Immutable final inputs: `reviews/archive/RE-C019/`; review:
 
 These are dependent checkpoints, not mandatory iteration boundaries. Default may
 repair local queries/harnesses, follow required producers and change methods within
-scope without review. Equivalent failures require a materially different useful
-method, not another fixed-address dump. No review after every local obstacle.
+scope without review. After two equivalent failures pivot to a materially different
+useful method; do not end at another fixed-address dump. Review early only under
+the protocol conditions, including repeated failures with no useful alternative.
+The four remaining starts must cover inputs through actual consumer verification,
+not four new research edges; stop honestly if indispensable inputs remain unknown.
 
 ## Observable acceptance and honest close
 
@@ -96,10 +121,12 @@ behavior remains intact; its scenario-specific proof must not be weakened.
 
 Explicit PORT_ONLY admission and terrain-only policy are within this outcome;
 native controlled-actor identity, occupancy, natural interaction and parity are
-not prerequisites to that labelled subset. If the indispensable terrain/mapping
-or mover input cannot be established, preserve the exact missing producer and
+not prerequisites to that labelled subset. Native click-frontend parity likewise
+is not required when the port projection is explicitly labelled and independently
+checked against the supported terrain/image mapping. If indispensable terrain/
+mapping or mover input cannot be established, preserve the missing producer and
 close partial/blocked honestly at review. A decoder/fixture or camera pan alone
-is not consumer acceptance. Do not replace the outcome with another item label.
+is not acceptance. Do not replace the outcome with another item label.
 
 ## Boundaries, lifecycle and assistance
 
@@ -119,8 +146,10 @@ in-plan alternative; review before exceeding N and immediate safety stops remain
 Optimization benefit is **unmeasured**; prior smoke durations are not comparable
 baselines. Reuse working paths; no cache/framework/telemetry campaign.
 
-Default owns STATE/sole NEXT and pending/activation status. Verify/activate the
-ready C019 receipt, align high-water975, and run one separate closed-C019 reporter
-from immutable inputs. First prospective start976 belongs to a later external
-invocation because975 already ran. USER_ACTIONS:
+Default owns STATE/sole NEXT and pending status. Verify the ready **revision**
+receipt `reviews/transitions/RE-C020-r2-review.json`, align STATE to r2/N8,4/8,
+preserve high-water979 and resolve pending review only after verified completion.
+No `activate`/`verify-transition`, REPORTS reset, new cycle or reporter for this
+revision. C019 activation/result remain historical. First eligible new start980
+is a later permitted invocation because979 already ran. USER_ACTIONS remains
 “Сейчас помощь пользователя не требуется.” No useful unresolved action IDs.
