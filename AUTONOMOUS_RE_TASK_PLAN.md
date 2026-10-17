@@ -1,148 +1,142 @@
-<!-- re-plan {"cycle_id":"RE-C024","revision":1,"status":"active","type":"native-backed dialogue-voice integration","global_milestone":"G6","baseline_iteration":998,"review_baseline":998,"N":4,"latest_review":"reviews/review-RE-C023.md"} -->
+<!-- re-plan {"cycle_id":"RE-C025","revision":1,"status":"active","type":"PORT_ONLY movement/view integration","global_milestone":"G6","baseline_iteration":1002,"review_baseline":1002,"N":3,"latest_review":"reviews/review-RE-C024-final-after-1002.md"} -->
 
-# RE-C024 — Deliver calculated Kotar voice through a supported dialogue contract
+# RE-C025 — Keep the calculated RL_5 mover in view and commands world-correct
 
 ## Coherent outcome, baseline and budget
 
-Replace the existing supported Kotar calculation-time audio side effect with a
-**native-backed bounded voice producer/delivery path feeding actual viewer
-playback**. The calculated dialogue must supply its supported voice output from
-the authored command/state through the recovered source/transport/resource
-contract; the intended presentation/audio consumer, not a fixture or a captured
-voice key, must perform the supported action.
+Deliver an explicitly opt-in **PORT_ONLY follow-controlled-entity camera**
+through the existing playable RL_5 viewer. Calculated movement must feed the
+actual viewport, and subsequent ground clicks must use that updated view to
+command the intended supported world cell. A camera helper or image fixture
+without the real movement/input consumer is not completion.
 
-**G6; baseline/review baseline998; N=4 unique substantive starts**, including
-failed/interrupted/research-only work. Initially0 starts. N is a maximum, not a
-quota or four one-query tasks. Activation is pending default verification of
-`reviews/transitions/RE-C023.json`; no substantive work before activation.
+**G6; baseline/review baseline1002; N=3 unique substantive starts**, including
+failed/interrupted/research-only work; initially0. N is a maximum, not a quota.
+Activation awaits default's independent verification/activation of
+`reviews/transitions/RE-C024.json`; no substantive start before activation.
+The three dependent checkpoints below are not three one-query assignments.
 
-This is not C023 continuation: no T11, travel, destination continuity or native
-launch/attach setup outcome. RE-C023 r4 is genuinely closed **blocked10/10,
-989–998**, acceptance unmet, no gameplay added. Its complete final plan/reports
-and failure accounting are preserved under `reviews/archive/RE-C023/`.
-Review: `reviews/review-RE-C023.md`.
+RE-C024 r1 genuinely closed **blocked999–1002,4/4 research-only** with voice
+acceptance unmet and no production/audio/gameplay change. Its native voice
+outcome is not continued, renamed or budget-extended here. Final review:
+`reviews/review-RE-C024-final-after-1002.md`; exact plan/reports/closure:
+`reviews/archive/RE-C024/`. The earlier review remains unchanged.
 
 ## Actual baseline and required reuse
 
-- `replay/input_play.py:_kotar_page_from_state` currently starts playback from
-  `audio_commands` before its caller delivers the calculated presentation.
-  `_initial_kotar_page`, `_calculated_kotar_page` and retained-repeat caller
-  paths share that calculation route. Read all affected callers; do not leave
-  an obsolete pre-delivery side-effect path or compatibility alias.
-- `replay/dialogue_delivery.py` supplies admitted normal/close three-word
-  prefixes; `interaction.DialoguePresentation` supplies the existing cache
-  consumer. Products931/932 establish reply preparation, generation, ordered
-  phrase/replies, D_Say reset and close. Reuse these, not captured IDs/payloads.
-- Product781 records D_PlaySound's setter and short stem field; product782
-  records the host type12 second-string reader and changed-record Client voice
-  consumer. These are **distinct endpoints, not a proved association**.
-  Server context+0x1BC is not Client record+0x1B8. Follow actual source/callers
-  and transport writes; never join them by offset resemblance or name alone.
-- Product932 supplies a later concrete D_Say auxiliary-reset/prepare anchor
-  beyond the old setter-only scan. Product931 supplies close clearing. Reuse
-  retained queries/byte oracles and existing analysed projects for the bounded
-  chain; no broad module census or repeat of781's direct-offset zero search.
-- Product805 and `replay/dare_audio.py` supply real x86 DARE stream/decode
-  behavior and backend ownership cleanup. `replay/sound_map.py` supplies exact
-  archive resolution. The current OGG short-reference join remains PORT_ONLY.
-  Product782's WAV key format does not establish OGG fallback, resource aliasing
-  or a missing WAV's meaning. Recover the actual required key/format producer
-  and any loader transformation before implementing it.
-- Existing calculated source entry, script variables, admitted Hero/current
-  owner, item/quest/Journal, presentation and captured row/name bindings stay
-  intact. Reuse products934/935/974/986/988 and actual-viewer smoke conventions
-  selectively, not another native farewell/tooltip conformance campaign.
+- `replay/ground_movement.py:GroundMovement.controlled` resolves the selected
+  registered entity. Its calculated position, route and clock are existing
+  production inputs; captured native samples/arrivals are comparison data,
+  never follower/position/command inputs.
+- Reuse `camera`, `screen_to_world`, `pan_camera`, `command_screen` and `advance`
+  coherently; keep one authoritative view origin rather than a competing
+  renderer/input camera. A camera-only action must not mutate entity float,
+  route, destination, heading, occupancy or processed tick clock.
+- `replay/input_play.py:compose_movement_view` crops the composed world using
+  that camera. `movement_tick`, `on_ground_click` and `pan_viewport` are the
+  actual tick/input/render callers. Read their refresh/status and all affected
+  callers before changing them, including scale1/2 and manual controls.
+- The existing RL_5 frame is1024×768 with world viewport1024×720; the current
+  ground-input exclusion begins at y630 to protect the HUD. Reuse the actual
+  unobscured ground band, scenario scene dimensions and frame/scale transform,
+  not the central-80% crop of other modes. Maintain screen-space HUD/controls.
+- `tests/test_ground_movement.py` and the retained RL_5 scenario/route
+  comparisons independently observe calculated positions, ticks and target
+  transforms. Reuse those expectations, without requiring their independent
+  manual-camera assertions to become native-follow assertions.
+- `replay/README.md` documents bounded terrain/fixed native occupancy and
+  southwest/axis indirect-route support. Preserve those exact limits, rejected
+  targets and the separately labelled frozen synthetic occupancy control.
+  Do not turn this into a new movement, save/admission or L1_3 terrain campaign.
 
 ## Dependent work and intended-consumer acceptance
 
-1. **Close the connected bounded voice contract.** Start at the recorded
-   D_PlaySound setter, normal reply/auxiliary reset, host second-string reader
-   and Client changed-record consumer. Recover the actual source/caller and
-   required transport/string producer for the existing admitted Kotar pages.
-   Pin the relevant reset/write/read order, empty/absent output semantics,
-   generation gate and only necessary playback/resource handling. Discriminate
-   whether these endpoints really belong to the same path; an offset/name
-   coincidence is not a bridge. Use targeted static and actual-byte execution
-   with declared ABI boundaries when sufficient, not a live-process dependency
-   by default. Fixtures are intermediate, not consumer acceptance.
-2. **Supply actual required inputs.** Derive supported voice state from the
-   packaged command/ordered dialogue calculation, through the recovered
-   producer to the exact loader/resource key and format. Preserve reset/stale
-   state across consecutive pages and close as the recovered contract requires.
-   Cross-check against independent retained native evidence or native-byte
-   execution, with positive/rejection controls; never install captured output
-   as production state. Do not force one cue per page, WAV→OGG substitution,
-   last-write semantics, silence or interruption policy without support.
-3. **Integrate through production delivery and playback.** Migrate every
-   affected supported initial/normal/retained/close caller coherently. Keep
-   calculation separate from the actual supported delivery-side audio action;
-   remove obsolete calculation-time dispatch for this cutover. Reuse backend,
-   exact resolver, presentation and cleanup rather than a parallel framework.
-   Add only backend format/lifecycle support the recovered concrete consumer
-   requires. Preserve explicit viewer admission/layout/scheduling limits and
-   existing dialogue/owner/quest semantics. Unsupported outputs/resources must
-   remain explicit, not silently use the old guessed mapping as a fallback.
-4. **Exercise the actual intended consumer.** Drive fresh actual Tk calculated
-   entry and consecutive supported choices through normal output and farewell
-   close. Observe supported cues delivered to the real DARE backend with the
-   exact resource identity and successful decode/playback progress or an
-   independently captured audio output, alongside unchanged dialogue,
-   owner812/1019 and settled dated Journal. Use actual-viewer callbacks and
-   observing backend/output records, not a substituted mock. Exercise the
-   recovered unchanged-generation, empty/reset and stale/unsupported cases at
-   their actual consumer; do not claim unevidenced playback lifecycle rules.
-   Ablate the new producer/delivery connection, show consumer acceptance fails,
-   restore and show it passes. Verify owned worker/temporary cleanup and no
-   replayed reward/state effects. Update affected tests/callers and launch/
-   coverage documentation together.
+1. **Close the existing position→view→command contract.** Read the selected
+   entity, scene/viewport dimensions, composition, tick/refresh, scaled event
+   conversion and HUD exclusion together. Establish an observing baseline for
+   an existing supported RL_5 movement and manual-pan/second-click sequence.
+   Use existing admitted inputs and independent expected movement states.
+   Implement the bounded policy in this same work when the interfaces suffice;
+   do not spend an iteration merely naming the camera methods or building a
+   fixture. No new native launch/Ghidra prerequisite is selected.
+2. **Integrate one supported PORT_ONLY follow action end to end.** Add a
+   visibly labelled opt-in viewer control, off by default so existing manual
+   behavior remains. On enable/re-enable, center the current controlled entity
+   in the unobscured ground band and clamp the camera to scene/viewport bounds;
+   on calculated position changes, apply that same policy. At clamped edges,
+   obey bounds rather than promise an impossible exact center. Manual
+   H/J/K/L/buttons disable follow before panning; re-enable reacquires the
+   same selected entity. This explicit port policy has no native smoothing,
+   lag, dead-zone or camera-parity claim. Reuse the existing world compositor,
+   current camera input transform, refresh/status and lifecycle; migrate all
+   affected callers/tests and launch/coverage documentation together. Avoid
+   another camera framework or per-tick world-state mutation.
+3. **Exercise actual intended consumers and observing controls.** In fresh
+   actual Tk RL_5 sessions at scale1 and2, enable follow, send an existing
+   supported ground command through its real callback, observe calculated
+   position and rendered camera change, then issue a second supported click
+   after that camera change. Verify the exact intended destination and
+   calculated arrival, not merely a changed screenshot or helper return.
+   Observe the actor in the unobscured ground region, expected clamping, fixed
+   HUD, manual disable/pan, and re-enable/reacquire without changing world
+   state. Keep unsupported/blocked terrain, HUD and modal-input rejection;
+   do not bypass a guard to make the scenario pass. Compare the same world
+   command/tick sequence with follow off/on: float position, route, heading,
+   occupancy and clock must agree. Reuse independent native movement
+   expectations without claiming native camera fidelity. Ablate the follow
+   producer→render connection and separately stale the post-pan click origin
+   in controlled observing checks; acceptance must fail, then pass on restore.
+   Keep all ablations out of production and close owned Tk callbacks/windows.
 
-**Completed means** an independently grounded connected bounded voice contract,
-its actual required-input/resource producers, production cutover, and actual
-viewer/audio consumer evidence plus observing ablation/restore. A setter dump,
-transport fixture, static WAV format, backend cursor smoke alone, repeated805
-PORT_ONLY playback, compile/dry-run or a new label is not completion. File cursor
-advancement proves backend stream/decode progress, not physical-device audibility.
-Report native-byte, native-runtime, calculated and PORT_ONLY scopes separately.
+**Completed means** a usable labelled action through calculated movement,
+actual scene composition and subsequent world-correct commands, with actual
+Tk evidence at both supported scales, independent movement regressions and
+observing ablation/restore. No helper-only test, prerecorded moving sprite,
+camera coordinates logged without rendered output, or screenshot without
+command/arrival observation meets acceptance.
 
-## Scope, review and stops
+Required documentation must distinguish native-supported bounded movement,
+captured scenario/occupancy admission, proxy actor art, and the new PORT_ONLY
+camera policy. It is a presentation/input improvement, not new world areas,
+natural actor admission, native camera following or whole-game progression.
+No physical performance or speedup claim is selected or implied.
 
-Recover only what these admitted existing dialogue pages and their voice
-consumer need. Full Type12/actor wire parity, unrestricted VM, complete audio
-mixing/spatialization/priority, natural admission and all sound commands are not
-prerequisites. Do not infer them from this bounded contract.
+## Review, stops and boundaries
 
-C023 travel/continuity is closed blocked and cannot be reopened/renamed.
-C017 admission, C020 terrain, P382 characteristic/equipment, Ivlis invocation,
-checkpoint polish and unchanged native-repeat/focus campaigns stay paused.
-No inventory detail repeat, general audio framework, cache/telemetry project,
-blind native retry or speculative speed optimization.
+Default may repair local tests/harnesses, follow needed existing callers and
+change implementation methods within this target without per-iteration review.
+Review on achieved outcome/N, materially invalidated route/scope, necessary
+protected-file change, or repeated equivalent failures with no useful in-plan
+alternative; immediate safety stops remain. Do not manufacture three starts.
 
-Default may repair local query/oracle/harness issues, follow needed producers
-and change methods within this target without per-iteration review. Review at
-achieved outcome/N, materially invalidated route/scope, a necessary protected-
-file change, or repeated equivalent failures without useful in-plan alternative;
-immediate safety stops remain. Do not wait for all four starts if achieved.
-If the endpoint association/resource producer is refuted or remains unavailable,
-retain the exact unknown and close partial/blocked honestly; do not downgrade
-acceptance to a fixture or the existing805 action.
+Do not resume C024 source/Type12/voice/resource tracing or alter calculated
+audio timing. C023 travel, C017 admission, C020 terrain, P382 equipment, Ivlis
+invocation, checkpoint polish and repeated farewell/tooltip conformance remain
+paused. No full native camera subsystem, unrestricted terrain, dynamic NPCs,
+new save format, cache/telemetry/optimization framework or user approval gate.
+Optional dormant `UA-C023-ATTACH` cannot block this executable port route.
 
-No live game is required merely to begin this static/port route. Any later
-native experiment must use its separately applicable safety/ownership procedure;
-an attach-only read-only skill permits neither agent launch nor input/debugger
-writes. No process/PID or optional user response is a budget/permission override.
-Resolved project roots, immutable inputs, disposable runtime boundaries and
-verified owned cleanup remain. No policy/model-role changes, `/loop`, extra
-user approval gate or protected-input writes.
+Resolve project roots through existing host configuration; immutable inputs
+remain read-only and intentional outputs stay under project_root. Follow
+applicable Tk ownership/smoke rules when the implementation owner verifies.
+Any separately justified native experiment requires its own applicable safety
+procedure and does not revive exhausted budgets. No protected-input writes,
+policy/model-map changes, `/loop` or invented native state.
 
-## Review recommendations and handoff
+## Strategic handoff
 
-There is no measured performance baseline or speedup claim. C023's ten starts
-with zero continuity observations and988's failed UI setups justify using the
-existing structured query and actual-viewer lifecycle, not an optimization
-cycle. Usage/time unavailable. Optional unresolved `UA-C023-ATTACH` is advisory
-and unrelated to this route's executable static/port start.
+The integration change is deliberate: the selected position producer and real
+render/input consumers already exist, so the bounded implementation does not
+wait on another unidentified native serializer/service. PORT_ONLY policy is
+honest and independently useful, not a claim that C024 succeeded.
 
-Default independently verifies/activates `reviews/transitions/RE-C023.json`,
-aligns factual STATE/high-water998 and its sole NEXT without compaction, then
-dispatches the C023 reporter with the final-r4 plan, full report archive, review
-and blocked closure before new RE. Parent verifies actual OMP routing metadata.
+C024 consumed4 starts with0 voice contracts/production changes; C023 consumed10
+with0 continuity observations. These are observable fragmentation proxies,
+not CPU measurements or proof either native feature is impossible. Usage/time
+unavailable; no measured speedup. Reuse existing actual-viewer lifecycle rather
+than select another query/harness-only cycle.
+
+Default verifies/activates the ready C024 transition, aligns STATE high-water1002
+and its sole NEXT without compaction, and dispatches exactly one C024 reporter
+from the final-r1 archive, complete reports, final review and blocked closure.
+No new RE before verified activation; parent checks actual OMP routing metadata.

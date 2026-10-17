@@ -1,0 +1,45 @@
+# RE-C024 final close review after Iteration1002
+
+## Verdict: blocked, acceptance unmet
+
+Close **RE-C024 r1, G6, N=4, starts999–1002, 4/4 research-only**. No unfinished start, production change, new audio consumer or gameplay was delivered. The source/transport/resource prerequisites for the promised native-backed voice cutover are still missing. **Blocked**, rather than partial, describes the consumer outcome: useful static receive-side provenance is retained, but none of the promised implementation/consumer acceptance was achieved. It is not a global refutation of native voice.
+
+The early review `reviews/review-RE-C024.md` and its review-only receipt remain verbatim and historical. This distinct final review closes the cycle; it does not retrospectively turn that earlier review into a close or erase any start. No N increase or adjacent trace is selected. There is no newly demonstrated voice-byte bridge, changed discriminating method and precise expected remaining bridge result that would justify extending this exhausted outcome.
+
+## Independent evidence assessment
+
+Read product1001, product1002 and all five Iter1002 query-script logs, the exact-literal control and the relevant manifest verification fields. These are retained static artifacts, not new Ghidra execution or live-game samples.
+
+- Product1001 connects the Type12 dispatcher/parser to the same object buffer filled by the UDP receive/reassembly helper. The sender, actual packet and Server output remain unidentified. Its failed frame/RET bound is explicitly unvalidated, not a caller identity.
+- `runs/iteration1002-host-socket-init-callers/query-script.log` and `iteration1002-host-index0-bind-callsite/query-script.log` distinguish the index0 table entry `DAT_0047D908`, fallback28000, from the separate scalar `DAT_0047D90C`, fallback28001. Configuration can override both; no runtime endpoint values were sampled.
+- `runs/iteration1002-server-port28001-callsite-context/query-script.log:27–40` shows descriptor/value/argument initialization through an unidentified indirect call in `FUN_14003884`, whose caller is `GetServerAPI`. The literal28001 is not evidence of a send operation or Type12. Its numeric match is to the other Host fallback, not Type12's index0 default.
+- `port-literal-control.md` limits the one-hit result to exact operand text in the retained full Server disassembly, with named positive controls. It excludes neither computed/configured values nor indirect transport. `iteration1002-server-port28001-handle-refs/query-script.log` lists one direct write; this does not exclude indirect reads.
+- Product1002/manifests record **four** accepted positive-controlled queries and one failed DispatchDump exact-function-marker check, corrected with FuncAt. The final report says three accepted queries; preserve that report verbatim and record this narrow accounting correction here. All five manifests record unchanged disposable project contents/owned cleanup; no native game/debugger/input was used. No tests were a substitute for the missing bridge.
+
+The prior review's products781/782 endpoint distinction still applies: Server D_PlaySound stem state, Host second counted string and Client WAV consumer are not joined by an actual value/object/copy chain. Product805's OGG DARE progress is PORT_ONLY, not that bridge or physical audibility. No key alias, WAV→OGG fallback, absent/reset semantics or audio lifecycle can be inferred. Production timing stays unchanged; do not relocate the side effect as a cosmetic completion.
+
+## Actual runnable behavior and limits
+
+STATE and the reviewed `replay/README.md`/`replay/input_play.py` retain calculated admitted Kotar choices, source-backed Hero owner effects, item1019/812, dated Journal, one retained repeat, and read-only earned-item detail. Admission/limited row-name bindings and PORT_ONLY layout/checkpoint/audio remain explicit. C023's actorless scene switch still has no supported continuity. C017 admission, C020 L1_3 terrain, P382 equipment, Ivlis invocation, checkpoint polish and native farewell/tooltip repetition stay paused.
+
+A separately executable movement subset already exists: `replay/ground_movement.py:GroundMovement` resolves the selected controlled entity, calculates position/route/ticks from bounded RL_5 inputs, and owns an independent camera. `command_screen` uses that current camera; `advance` calculates entity movement, not captured position replay. `replay/input_play.py:compose_movement_view`, `on_ground_click`, `pan_viewport` and `movement_tick` are actual renderer/input/tick consumers. The documented viewport is1024×720 in a1024×768 frame; input excludes HUD from y630. Scale1/2 and manual camera controls exist. **Automatic following is absent**, not a measured defect in native camera behavior. Native-supported terrain/occupancy scope, captured scenario admission and proxy sprite are not natural-world initialization or unrestricted movement.
+
+## Successor: RE-C025 r1, PORT_ONLY movement/view integration
+
+Select **G6, N=3**, baseline/review baseline1002: an explicitly opt-in **PORT_ONLY follow-controlled-entity camera in the existing RL_5 playable viewer**, with correct continued ground commands after view movement. This is a genuinely different presentation/input outcome, not more voice research, travel continuity, L1_3 terrain or checkpoint work.
+
+Known producer → required inputs → intended consumer already exist: calculated selected-entity position plus scenario scene/viewport dimensions → bounded camera policy → actual compositor and screen-to-world click dispatch. No missing native service/resource producer blocks implementation. Add a simple labelled center-and-clamp policy over the unobscured ground band; enabling it recenters, movement keeps the actor in view, manual pan disables it, and enabling it again reacquires the same entity. Preserve manual/default behavior. This is a declared port usability policy, **not recovered native camera tracking** or a new movement-domain claim.
+
+The three dependent checkpoints cover the existing position/view/input contracts, coherent production follow integration with all affected callers/tests/docs, and actual Tk scale1/2 movement→follow→second-click→arrival plus manual override/reacquire and observing ablation/restore. They are not three queries or a quota. No separate fixture/framework cycle is accepted. Full actor admission, dynamic NPC simulation, all terrain or native camera recovery are unnecessary for this bounded PORT_ONLY action.
+
+This changes the failed integration strategy: do not select an unimplemented consumer whose essential producer is only a similar-name endpoint, then spend the budget adding adjacent prerequisite fragments. Here the producer and real consumer are inspectable production interfaces; constrain the new policy honestly, implement through them, and require visible output plus post-camera click correctness. It delivers a usable action without pretending to close the missing native voice contract. It does not solve the whole-game progression gap.
+
+## Bottlenecks, assistance and handoff
+
+Observed proxy: C024 consumed4 starts with0 connected voice contracts/production changes, after C023's10 starts with0 continuity observations. Repeated endpoint narrowing did not converge on either intended consumer. The corrected instruction-address query marker and product1001's unvalidated function bound are local method failures, not new outcomes. Provider-backed repository search failed during this review; targeted literal/source reads supplied the successor assessment without a new search framework. CPU/speedup baseline is unmeasured; aggregate usage/time unavailable. No optimization cycle or speedup claim.
+
+User help is not required. Carry dormant optional `UA-C023-ATTACH` forward without asking for a launch/PID; it neither revives C023/C024 nor blocks the independently executable C025 port route. Standing authorization and existing safety/protected-input rules remain unchanged. No LOOP or workflow-policy correction is warranted. No runtime, research execution, builds/tests, agents, code/evidence/STATE/RESULTS_RU or model-map edits in this review.
+
+Archive final r1 plan and full active reports byte-for-byte under `reviews/archive/RE-C024/`, including the stale prose3/4 summary; canonical markers establish4/4 and the closure records it. Preserve pre-successor global/user actions, early review hash and all failed-attempt accounting. Verify genuine-cycle archives and successor files before resetting REPORTS. Write ready `reviews/transitions/RE-C024.json` last.
+
+Default independently verifies/activates that receipt, aligns factual STATE/high-water1002 without compaction, and dispatches one closed-C024 task-role reporter using the final plan, complete reports, this final review, closure and products1001/1002. It must say acceptance unmet and no gameplay/audio behavior added; C025 is direction, not an achieved result. Parent verifies actual OMP metadata; this role label is not routing evidence. Preserve unrelated work.

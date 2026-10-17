@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1002,
+  "cycle_id": "RE-C024",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "title": "Match Host Type12 socket provenance to a Server endpoint candidate",
+  "status": "RESEARCH_ONLY_SERVER_ENDPOINT_NOT_TYPE12_VOICE_BRIDGE",
+  "intended_outcome": "Use Host Type12's exact UDP socket and same-object buffer as the discriminator for a corresponding Server dialogue output path; prove or refute D_PlaySound-derived bytes in the second counted string, and identify the resource key/format only if linked.",
+  "actual_result": "Host FUN_00413BE8 calls socket factory FUN_00413D04 for two separate endpoints. The socket-table index-0 receiver used by FUN_00414324 is DAT_0047D908 and has a fallback port literal 0x6D60 (28000); a separate global DAT_0047D90C has fallback 0x6D61 (28001). Both may be configured through globals; runtime values were not observed. Exact search of the retained full Server disassembly found one 0x6D61 text operand, at 0x14004221 in FUN_14003884 (direct caller GetServerAPI); no 0x6D60 operand was present in that text search. The verified call passes descriptor pointer 0x1408CE10, 0x6D61 and argument 2 through an indirect vtable+0x10 call and stores its return at 0x1407FB2C. GlobalDataRefs finds only the direct write to that handle. This initialization candidate numerically matches Host's other fallback socket, not the Type12 index-0 fallback; it does not establish the indirect target's meaning, a UDP send, a Type12 packet, or any value/copy/alias path from D_PlaySound context+0x1BC to the second string. Exact resource key/format remains unproven.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "Targeted static Ghidra queries and a positive-controlled exact-text search only; no game/network/audio runtime observation."
+  },
+  "reused_static_evidence": [
+    {"path": "evidence/product-iteration-1001.json", "meaning": "Host Type12 reads from the same object buffer filled by a UDP recvfrom/reassembly path; the sender remains unknown."},
+    {"path": "evidence/product-iteration-781.json", "meaning": "Server D_PlaySound stores a stripped OGG stem at context+0x1BC; the output consumer is not established."},
+    {"path": "evidence/product-iteration-782.json", "meaning": "Host Type12 reads a second string and Client later formats a dialogs WAV path; those endpoints are unconnected to Server."},
+    {"path": "reviews/review-RE-C024.md", "meaning": "C024's required value/object-to-byte provenance and no-extension boundary."}
+  ],
+  "new_static_evidence": [
+    {"path": "runs/iteration1002-host-socket-init-callers/run-manifest.json", "meaning": "Read-only-copy caller query for Host socket-table initialization."},
+    {"path": "runs/iteration1002-host-socket-init-callers/query-script.log", "meaning": "FUN_00413BE8 is called by FUN_00413B88; listing shows the separate port 28001 initialization and socket-table path."},
+    {"path": "runs/iteration1002-host-index0-bind-callsite/run-manifest.json", "meaning": "Read-only-copy query at the Host socket-table index-0 factory callsite."},
+    {"path": "runs/iteration1002-host-index0-bind-callsite/query-script.log", "meaning": "Index-0 DAT_0047D908 factory callsite selects fallback 0x6D60 unless its configuration field is nonzero; separate DAT_0047D90C uses fallback 0x6D61."},
+    {"path": "runs/iteration1002-server-port28001-callsite-context/run-manifest.json", "meaning": "Verified Server instruction-context query with positive control, unchanged project hashes and cleanup."},
+    {"path": "runs/iteration1002-server-port28001-callsite-context/query-script.log", "meaning": "0x14004221 is in FUN_14003884, called by GetServerAPI; exact vtable call arguments and output handle store are recorded."},
+    {"path": "runs/iteration1002-server-port28001-callsite-context/port-literal-control.md", "meaning": "Exact Server port-literal search result, positive controls and text-scope limitations."},
+    {"path": "runs/iteration1002-server-port28001-handle-refs/run-manifest.json", "meaning": "Verified direct-reference query for Server global 0x1407FB2C."},
+    {"path": "runs/iteration1002-server-port28001-handle-refs/query-script.log", "meaning": "One direct reference is the initialization write at 0x1400422E; no direct read xref is listed, which does not exclude indirect use."},
+    {"path": "runs/iteration1002-server-port28001-candidate/run-manifest.json", "meaning": "Initial DispatchDump instruction-address query exited cleanly but its exact-function positive-control verifier rejected the containing-function marker; retained as a corrected-method failure, not accepted evidence."},
+    {"path": "runs/iteration1002-server-port28001-candidate/query-script.log", "meaning": "Initial script printed containing function 0x14003884 while the verifier expected a function at 0x14004221; the following FuncAt query established the instruction's containing function with a valid control."}
+  ],
+  "method_change": "Reuse Iteration1001's exact Host UDP Type12 receiver/object provenance. Instead of a generic Server sendto census, recover the index-0 default endpoint at its actual Host initialization callsite, then search the complete retained Server disassembly only for those exact default port literals with known Server function controls. The only hit was 0x6D61, tied to an initialization vtable call whose known return handle has one direct write reference; it is not the Type12 index-0 default and contains no voice bytes. The first DispatchDump attempt used an instruction address where its runner verifier requires a function entry; a corrected FuncAt query successfully confirmed the containing function and caller.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "No recovered Server send/serialization edge or address/object/copy/alias chain places D_PlaySound-derived bytes in Host Type12's second string; no exact resource key/format producer or supported audio consumer contract was found. Moving or replacing calculation-time playback would invent missing behavior."
+  },
+  "verification": {
+    "headless_queries": [
+      {"run": "iteration1002-host-socket-init-callers", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1002-host-index0-bind-callsite", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1002-server-port28001-callsite-context", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1002-server-port28001-handle-refs", "status": "passed", "positive_control": true, "project_hashes_unchanged": true, "cleanup_verified": true},
+      {"run": "iteration1002-server-port28001-candidate", "status": "query-marker-verification-failed; corrected with FuncAt", "positive_control": false, "project_hashes_unchanged": true, "cleanup_verified": true}
+    ],
+    "exact_literal_search": {"scope": "literal text in evidence/native-server-full-disassembly-20260916.txt", "pattern": "0x6d60|0x6d61", "observed_hit": "0x6d61 at 0x14004221", "positive_controls": ["0x1404345c", "0x14043e8c", "0x1403fcec"], "artifact": "runs/iteration1002-server-port28001-callsite-context/port-literal-control.md"},
+    "tests": "No production code changed; tests were not run as a substitute for missing source/transport evidence.",
+    "runtime_cleanup": "No GoldenLand/DXWnd process, debugger, or instrumentation was started. Every Ghidra query ran on a disposable read-only project copy; all copies were unchanged and all owned processes/locks were absent after cleanup."
+  },
+  "remaining_limits": [
+    "Host endpoint configuration overrides and actual runtime socket addresses/ports were not observed; only fallback initialization branches are proven.",
+    "The Server 0x6D61 candidate is a GetServerAPI-time indirect vtable call with an unidentified target, not a proven socket send; its return handle has no direct read xref, but indirect uses remain possible.",
+    "No producer, address/object/copy/alias chain, or packet payload connects Server D_PlaySound context+0x1BC to Host Type12's second counted string or Client record+0x1B8.",
+    "No exact audio resource key/format transformation or native playback lifecycle is established; calculated playback timing and the PORT_ONLY short-reference resolver remain unchanged."
+  ],
+  "next_action": "Iteration1002 is the fourth and final planned RE-C024 r1 start. The exact endpoint discriminator did not recover a source-to-Type12 byte path or resource contract. Do not extend N. Request mandatory slow review, close C024 partial/blocked with acceptance unmet, archive the full plan/reports, and select a new independently useful consumer-backed outcome before any subsequent RE iteration. The review may choose the closure label and next target; no further research in this bridge branch is pre-authorized.",
+  "state_integrity": {
+    "recorded_at_iteration": 1002,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

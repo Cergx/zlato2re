@@ -1,21 +1,21 @@
 # Autonomous RE global plan
 
-Baseline/review baseline: **Iteration998. RE-C024 r1, G6, N=4**, native-backed
-bounded dialogue-voice producer/delivery integration;0 starts, pending verified
-successor activation. This is a distinct actual dialogue/audio consumer outcome,
-not an exhausted travel continuation. Recorded781/782 sound endpoints plus
-931/932 normal/close/reset machinery ground the route; their missing association
-and exact resource producer must be recovered, not assumed.
+Baseline/review baseline: **Iteration1002. RE-C025 r1, G6, N=3**, explicitly
+PORT_ONLY RL_5 movement-coupled viewport tracking and world-correct subsequent
+commands;0 starts, pending verified successor activation. The calculated selected
+entity, scene dimensions and actual render/input consumers already exist.
+Native camera policy is not claimed. This is not more voice/terrain/travel RE.
 
-**RE-C023 closed blocked989–998,10/10**, final administrative r4 preserved
-verbatim with all reports/failures. Acceptance unmet; no native continuity or
-new destination consumer/gameplay. No further T11/attach/travel attempt is
-authorized. Normal closure/transition: `reviews/review-RE-C023.md`,
-`reviews/archive/RE-C023/closure.json`, `reviews/transitions/RE-C023.json`.
-Default independently verifies/activates, then dispatches the C023 reporter.
-C022 completed987–988,2/4; C021 completed984–986,3/4 research-only; C020 partial
-976–983,8/8; C019 completed975; C018 completed974; C017 partial966–973,8/8.
-Factual authority and sole NEXT remain STATE; preserve high-water998 and history.
+**RE-C024 closed blocked999–1002,4/4 research-only**, acceptance unmet, no
+production/audio/gameplay change. Host Type12's fallback28000 receiver is not
+joined to the Server initialization literal28001 or D_PlaySound bytes. Preserve
+the exact final-r1 plan/reports, all starts/failures and distinct final review:
+`reviews/review-RE-C024-final-after-1002.md`, `reviews/archive/RE-C024/closure.json`,
+`reviews/transitions/RE-C024.json`. Early `reviews/review-RE-C024.md` is unchanged.
+Default independently verifies/activates, then dispatches one C024 reporter.
+C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
+C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1002.
 
 ## Objective and completion criteria
 
@@ -44,7 +44,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975. C022 completed987–988,2/4: native same-session owned1019 tooltip/content association; exact packaged description and actual live-owner selection/detail consumer with812 control, reopen/stale/invalidation and ablation. UI/join PORT_ONLY; native selector/name-source use, rarity/weight producers, actions/equipment/transfer remain open. G3 is not complete; C012/C013/P382 campaign stays paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
-| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 selects bounded native-backed voice delivery through existing calculated Kotar controls and actual DARE playback.805 already supplies PORT_ONLY OGG playback;781/782 endpoints and931/932 delivery/reset supply a concrete connected investigation. Native source/transport/resource association is still required; no native audio/lifecycle/parity claim yet. |
+| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 closed blocked999–1002,4/4 research-only: source/Type12/resource bridge unknown, no audio cutover.805's OGG DARE action remains PORT_ONLY. C025 selects explicitly opt-in PORT_ONLY tracking of the existing calculated RL_5 entity through the actual compositor and continued screen-to-world commands. Native following is not claimed; no added behavior before implementation/consumer verification. |
 
 Current bounded play is explicitly admitted. Captured limited row/name bindings
 and independent comparisons remain; placement/HUD/inferred slots, manual scene/
@@ -139,24 +139,36 @@ zero-name observation and sampled993 T13–T16 refs remain bounded.
 A supplied process/PID removes only one prerequisite, not exhausted accounting
 or input restrictions. Paused C017/C020/P382/Ivlis/checkpoint routes stay paused.
 
-**C024 is a genuinely different G6 outcome, normally four dependent starts.**
-Current `_kotar_page_from_state` plays audio during calculation before callers
-deliver presentation; delivery models only its three-word header.805's actual
-DARE stream/cursor success remains PORT_ONLY, not audible/native routing proof.
-781 records the Server command/stem setter;782 records the host second-string
-reader and changed-record Client voice path;932 adds D_Say auxiliary reset and
-normal preparation;931 adds close clearing. Trace their exact producer/caller
-connection and resource handling, then migrate affected supported callers to a
-bounded calculated voice output and actual delivery-side consumer. Do not equate
-context+0x1BC with record+0x1B8 or infer WAV/OGG fallback from similar stems.
+**C024 closed blocked999–1002,4/4; no voice consumer acceptance.**999's
+reply/open callers and1000's kind2 text writer did not supply serialization.
+1001 joined Host Type12 to a same-object UDP receive buffer, not a sender.
+1002 distinguished table index0 fallback28000 from the other Host fallback28001;
+the sole exact Server28001 text hit is an unidentified GetServerAPI-time indirect
+initialization call. Config overrides/computed values/indirect uses remain open.
+No D_PlaySound value/copy chain, exact resource key/format or lifecycle was
+established. Four1002 queries passed and one marker check failed/corrected; its
+report's “three” is corrected in the final review, not silently rewritten.
+Useful provenance is not partial implementation. Do not extend/rename/reopen
+without genuinely new bridge evidence, a discriminating changed method and a
+precise expected result; no such extension is selected. Existing calculation-time
+playback and PORT_ONLY OGG resolver stay unchanged.
 
-The plan spans connected source/transport recovery, actual required string/
-resource producers, production integration and real Tk/DARE acceptance with
-observing ablation/restore and retained owner/dated Journal. Static/native-byte
-evidence can ground the bounded route without a live game prerequisite; fixtures
-and old805 playback alone do not meet consumer acceptance. Full actor/wire/
-mixing/spatial semantics are unnecessary. If required association is refuted or
-unavailable, preserve that unknown and close honestly rather than fake output.
+**C025 replaces the outcome with PORT_ONLY movement/view integration, N3.**
+GroundMovement already calculates selected-entity positions and exposes a camera
+used by real composition and click conversion. Integrate a simple opt-in
+center-and-clamp policy over the unobscured ground band; default/manual behavior
+remains, manual pan disables follow, enable/re-enable reacquires the same entity.
+This is an explicit port policy, not native camera recovery. Required inputs
+exist in production, unlike the missing C024 serializer. No natural admission,
+new terrain, dynamic actors or whole camera subsystem is a prerequisite.
+
+Acceptance is actual Tk scale1/2 movement→rendered tracking→second supported
+click→correct world destination/arrival, with manual override/reacquire, clamping,
+HUD/modal guards, unchanged movement state/ticks and observing ablation/restore.
+Keep native-supported movement, captured RL_5 admission/fixed occupancy, synthetic
+controls, proxy art and PORT_ONLY camera labels separate. Source/caller/input
+integration, implementation and actual intended-consumer verification belong to
+one outcome, not a succession of fixtures/query-only cycles.
 
 Cycles normally span3–5 dependent iterations (max10), not one unresolved edge.
 N counts every unique start including failures/interruption. Local query/harness
@@ -173,19 +185,18 @@ Existing retained downstream contracts are not missing merely because an upstrea
 association is open. Explicit supported PORT_ONLY subsets need not wait for every
 natural-world subsystem, but their actual consumers must be exercised.
 
-Ten C023 starts without a continuity transition or new destination consumer
-demonstrate fragmented prerequisite closure. Receiver/vptr/field/global/adapter
-defects,996's class4 premise,993's finite token timeout and998's absent process
-are recorded reliability/setup bottlenecks, not proof native travel impossible.
-988's five incomplete UI harness attempts before success also favor existing
-actual-viewer lifecycle reuse. Measured CPU/speedup baseline is absent; usage/
-time unavailable. No optimization/framework/cache/telemetry cycle is selected.
-Method reuse is not a measured performance benefit. Preserve987's process-filter
-correction; it does not explain998's separately recorded empty process inventory.
+Ten C023 starts without continuity and four C024 starts without a connected
+voice consumer demonstrate fragmented prerequisite closure, not impossible
+native features. C023's setup defects and1001's unvalidated bound/1002's corrected
+query marker remain local failures.988's incomplete UI attempts favor reusing
+existing actual-viewer lifecycle. C025 selects a producer and consumer already
+present, not another unidentified service endpoint. No CPU/speedup baseline;
+usage/time unavailable, no optimization/framework/cache/telemetry cycle.
 
-Optional unresolved `UA-C023-ATTACH` remains useful only for a possible later
-read-only capture prerequisite. C024's static/port route does not depend on it.
-It cannot revive C023, authorize input, or introduce a user approval gate.
+Optional unresolved `UA-C023-ATTACH` remains dormant advisory information for a
+possible later read-only capture, not a request to launch now. C025 requires no
+native launch/PID/user response. This cannot revive either exhausted cycle,
+authorize input under a read-only procedure or add an approval gate.
 
 ## Provenance and retained history
 
@@ -195,25 +206,25 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest fresh successor-selection review: `reviews/review-RE-C023.md`.
-The prior N10 technical review remains `reviews/review-RE-C023-r3.md`; its r4
-revision receipt and revision3 closure remain historical, cycle_closed=false
-at that time. The genuinely closed blocked outcome is now recorded separately
-in `reviews/archive/RE-C023/closure.json`; nothing rewrites those prior records.
+Latest final review: `reviews/review-RE-C024-final-after-1002.md`; early
+`reviews/review-RE-C024.md` and its review-only receipt remain unchanged.
+Final C024 r1 task plan and full reports are archived verbatim at
+`reviews/archive/RE-C024/{task-plan-r1.md,iteration-reports.md}`. Canonical markers
+retain999–1002,4/4 research-only despite the archived prose's stale3/4 summary.
+`closure.json` records the blocked consumer outcome, hashes and narrow query-count
+correction. Pre-successor global/user actions are `global-plan-before-c025.md`
+and `user-actions-before-c025.md` in that archive. Archives are byte-compared
+before any active report reset. The ready receipt is written last at
+`reviews/transitions/RE-C024.json`; default verifies/activates it independently.
 
-Exact final r4 plan/full active reports are `task-plan-r4.md` and
-`iteration-reports.md` in that archive. Pre-successor global/user actions are
-`global-plan-before-c024.md` and `user-actions-before-c024.md`. They were
-byte-compared before owner replacement/reset. Prior revision archives remain.
-The ready closed-cycle receipt is written last at
-`reviews/transitions/RE-C023.json`, after archive/hash/accounting verification
-and empty C024 reports initialization. This receipt, not the historical revision
-receipt, is the input for default's independent verify-transition/activate.
+C023's final-r4 blocked close, earlier revision archives/receipts and its
+acknowledged result remain historical. No same-outcome revision is being closed
+or renamed here. Nothing deletes the recorded failed/stopped attempts.
 
-Default preserves STATE high-water998, every989–998 start/report/failure and
-lessons/history; align active summary/single NEXT to C024 r1 G6 N4 after verified
-activation. No STATE compaction. Dispatch one C023 task-role reporter from the
-final-r4 plan, full reports, review and blocked closure before new RE. It must
-say no C023 gameplay was added. Parent verifies actual OMP model routing; labels
-are not runtime metadata. LOOP/workflow policy, role mappings, implementation,
-evidence, results and unrelated work remain unchanged by strategic selection.
+Default preserves STATE high-water1002, every999–1002 start/report and all
+history/lessons; align active summary/single NEXT to C025 r1 G6 N3 after verified
+transition, without STATE compaction. Dispatch one C024 task-role reporter from
+its final-r1 plan/full reports/final review/blocked closure; explicitly no gameplay
+or audio behavior was added. Parent verifies actual OMP routing metadata.
+LOOP/workflow policy, role mappings, implementation, evidence, results and
+unrelated work remain unchanged by this strategic close.

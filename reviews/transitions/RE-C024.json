@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C024-to-RE-C025",
+  "closed_cycle": "RE-C024",
+  "next_cycle": "RE-C025",
+  "review_path": "reviews/review-RE-C024-final-after-1002.md",
+  "review_sha256": "5a2daac89e4793b602baa0cd8664c15892677505f0860bccce3733dd5b81274f",
+  "next_plan_sha256": "59f41c1773821aaca71c370059b0ed7249aa067ab518b4da40b6129a3d769808",
+  "global_plan_sha256": "684f9cf7a52cc54f35eb732a036327ef4c8cc1349bbc9f7ec29c5b7e17e83e24",
+  "user_actions_sha256": "aef138b3023d2968743c90d7970319b528b700120117fb8b9327f17ffb42dd83",
+  "reports_sha256": "6e84ab3309a7a076ea9e9ca51e149356b55be4d4c9c133185d3db7d760621b09",
+  "closure_path": "reviews/archive/RE-C024/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C024/task-plan-r1.md",
+      "sha256": "401bd288ffc185278424a79a24a6d84c34b626b66b815c37e6f80dca7ddda443"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C024/iteration-reports.md",
+      "sha256": "ba46c2191c0093dd00e749f568fc74083b2c36c1e900df133f5181a331ba41ca"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C024/closure.json",
+      "sha256": "f83791ff7c02556593d2b005bb2ec6c862cb94d6831ec806ca05bab37469f0e6"
+    }
+  ],
+  "supplementary_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C024/global-plan-before-c025.md",
+      "sha256": "228253de817c8747377c2c87ce743ec9923eba3cd49360d2bdb9e0c01d4cd1ef"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C024/user-actions-before-c025.md",
+      "sha256": "ae498da87300ddf796d88fd29958bb7ffd04dd07f9a2ed3e6e37dd443fffdb4e"
+    }
+  ],
+  "closed_outcome_status": "blocked",
+  "acceptance_met": false,
+  "closed_cycle_accounting": {
+    "count": 4,
+    "iteration_range": [
+      999,
+      1002
+    ],
+    "outcomes": {
+      "999": "research-only",
+      "1000": "research-only",
+      "1001": "research-only",
+      "1002": "research-only"
+    },
+    "unfinished_iterations": [],
+    "canonical_report_suffix_sha256": "b0946163ff0c372cad702373b33f7583a273d1d9dd4b70de28a3ac0fd258123e"
+  },
+  "next_plan": {
+    "cycle_id": "RE-C025",
+    "revision": 1,
+    "status": "active",
+    "type": "PORT_ONLY movement/view integration",
+    "global_milestone": "G6",
+    "baseline_iteration": 1002,
+    "review_baseline": 1002,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C024-final-after-1002.md"
+  },
+  "verification": {
+    "verbatim_archives_byte_compared": true,
+    "archive_hashes_verified_before_report_reset": true,
+    "canonical_starts_and_final_reports_verified": true,
+    "successor_metadata_and_acceptance_selectively_read": true,
+    "early_review_verbatim_preserved": true,
+    "early_review_sha256": "3e0a881b89ab4ba1c3388d5c5d52137ddc9b0f499fabaab25a41bc603bde2826",
+    "reports_reset_only_after_genuine_cycle_archive_verification": true,
+    "no_tests_builds_runtime_or_research_executed": true,
+    "workflow_status_left_pending_for_default": true
+  },
+  "reporter_inputs": [
+    "reviews/archive/RE-C024/task-plan-r1.md",
+    "reviews/archive/RE-C024/iteration-reports.md",
+    "reviews/review-RE-C024-final-after-1002.md",
+    "reviews/archive/RE-C024/closure.json",
+    "evidence/product-iteration-1001.json",
+    "evidence/product-iteration-1002.json"
+  ],
+  "reporter_direction_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "reporter_requirement": "After successor activation, dispatch one task-role closed-C024 reporter. State blocked4/4 research-only, acceptance unmet, no gameplay/audio behavior added. Do not describe C025 planned camera behavior as delivered.",
+  "default_alignment": "Independently verify-transition this receipt, align factual STATE high-water1002 without compaction, then activate. Latest closed cycle C024 blocked999–1002; active successor C025 r1 G6 N3 starts0. Keep all failures/history/lessons and native/calculated/captured/admitted/PORT_ONLY distinctions. No status, STATE or results ownership transfer.",
+  "recommended_state_next": "Current NEXT — RE-C025 r1, G6, N=3 (0/3 starts), PORT_ONLY movement/view integration: implement an opt-in follow-controlled-entity camera in the existing RL_5 viewer from its calculated selected-entity position and scene/viewport dimensions through the actual compositor and current-camera ground-click transform; preserve default/manual behavior, bounded terrain/occupancy, movement state/ticks and HUD/modal guards. Verify actual Tk movement→tracking→second supported click→correct destination/arrival at scales1/2, manual override/reacquire, and observing ablation/restore. RE-C024 closed blocked999–1002,4/4 research-only, acceptance unmet; no audio production change or more bridge tracing. Begin only after verified C024 transition activation and closed-cycle reporting handoff; no user action required.",
+  "user_actions": {
+    "help_required": false,
+    "carry_forward_optional_ids": [
+      "UA-C023-ATTACH"
+    ],
+    "request_launch_or_pid_now": false
+  },
+  "unresolved_blockers": [
+    "Actual sender/Server value-copy-alias path into Type12 second counted string UNKNOWN.",
+    "Exact resource key/format transformation and native playback lifecycle UNKNOWN.",
+    "No new bridge evidence/discriminating method/precise expected remaining result supporting an N extension."
+  ],
+  "successor_prerequisite": "Default verified activation; no missing native producer, user input or process is a prerequisite for the bounded C025 port implementation.",
+  "reviewer_metadata": {
+    "assigned_existing_role": "slow",
+    "routing_verified_by_reviewer": false,
+    "parent_must_verify_actual_omp_metadata": true,
+    "role_mapping_changed": false
+  }
+}
