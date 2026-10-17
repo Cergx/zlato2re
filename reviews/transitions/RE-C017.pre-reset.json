@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "closed_cycle": "RE-C017",
+  "next_cycle": "RE-C018",
+  "cycle_closed": true,
+  "closure_path": "reviews/archive/RE-C017/closure.json",
+  "closure_sha256": "24ce0e43fbb3b62601764480baba5e7aa4d2ce0cf883cb2b47ae4356ac71adf4",
+  "review_path": "reviews/review-RE-C017.md",
+  "review_sha256": "69778868e7c69aab23868607c013580410ba962f2cad8506b8a984f83bb1fc35",
+  "archives": {
+    "reviews/archive/RE-C017/task-plan-r3.md": "0c9fcabcfef1f10cc81c50c3d7b7794ef7e1219032b8f4d7c8ac4fe7a902c287",
+    "reviews/archive/RE-C017/iteration-reports.md": "f59b870bd4d60cf830d8f6d19d9d0167d74a0ea394caace6a7efe57f44d62036",
+    "reviews/archive/RE-C017/global-plan-final-r3.md": "1da170f539995e292721b59247438820fb5d84159d4a51dfc97f86003852e251"
+  },
+  "started_iterations": [
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973
+  ],
+  "counted_iterations": 8,
+  "budget_N": 8,
+  "active_reports_original_sha256": "f59b870bd4d60cf830d8f6d19d9d0167d74a0ea394caace6a7efe57f44d62036",
+  "reset_authorized_after": "Final successor plan/review/closure content and hashes checked; receipt ready must be written last. Pending lifecycle remains default-owned."
+}

@@ -1,15 +1,10 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C017",
+  "active_cycle": "RE-C018",
   "last_transition": {
-    "id": "RE-C016-to-RE-C017",
-    "receipt": "reviews/transitions/RE-C016.json"
+    "id": "RE-C017-to-RE-C018",
+    "receipt": "reviews/transitions/RE-C017.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C017",
-    "reason": "RE-C017 reached its N=8 maximum after Iteration973; review the partial outcome and define an evidence-supported successor before any further substantive RE.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null
 }

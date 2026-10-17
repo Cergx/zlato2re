@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C017",
+  "final_revision": 3,
+  "cycle_closed": true,
+  "iteration_range": [
+    966,
+    973
+  ],
+  "started_iterations": [
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973
+  ],
+  "iteration_outcomes": {
+    "966": "partial",
+    "967": "research-only",
+    "968": "research-only",
+    "969": "research-only",
+    "970": "research-only",
+    "971": "research-only",
+    "972": "research-only",
+    "973": "research-only"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "budget_N": 8,
+  "counted_iterations": 8,
+  "status": "partial",
+  "acceptance_met": false,
+  "outcome": "Iteration966 integrates exact static actor/dialogue-source association at the explicitly admitted strict consumer; Iterations967-973 recover static parser/registry/provider components only. No executable core-call admission or call-time required-producer-to-strict-consumer chain was established.",
+  "acceptance_assessment": {
+    "source_reference_binding": "partial: source association integrated and recorded actual Tk initial consumer exercised",
+    "executable_caller_target_admission": "unmet",
+    "call_time_required_input_producers": "unmet",
+    "new_chain_actual_strict_consumer_discrimination": "unmet; existing initial greeting is not this acceptance"
+  },
+  "new_executable_gameplay_behavior": "Bounded fail-closed source binding in966 only; no new native behavior or natural admission;967-973 no production gameplay changes.",
+  "remaining_blocker": "Exact L1_3 selection, standalone core statement execution, call-time MainQuest/dialog1 and actor-existence producers, and caller-associated strict entry remain unresolved. GetServerAPI supplies the +0x98 interface field; final target and record+0x5e0 semantics are not decoded.",
+  "accounting_note": "The final r3 plan and REPORTS retain stale counted4/8 prose verbatim. Canonical966-973 starts/reports, factual STATE and lifecycle pending review establish8/8. Do not rewrite archives or treat prior revision closures as cycle closes.",
+  "final_task_plan": {
+    "kind": "task_plan",
+    "path": "reviews/archive/RE-C017/task-plan-r3.md",
+    "sha256": "0c9fcabcfef1f10cc81c50c3d7b7794ef7e1219032b8f4d7c8ac4fe7a902c287"
+  },
+  "final_reports": {
+    "kind": "reports",
+    "path": "reviews/archive/RE-C017/iteration-reports.md",
+    "sha256": "f59b870bd4d60cf830d8f6d19d9d0167d74a0ea394caace6a7efe57f44d62036"
+  },
+  "final_global_plan": {
+    "path": "reviews/archive/RE-C017/global-plan-final-r3.md",
+    "sha256": "1da170f539995e292721b59247438820fb5d84159d4a51dfc97f86003852e251"
+  },
+  "canonical_iteration_body_sha256": {
+    "966": "c73a3b3bbab97efc5f71fba5c310d4d45e53a650e198f2b2515fb1cc2143d297",
+    "967": "0e86e15471699b77e2eb440db5e151fccf725650c6cf8940399ef1bfa4822fda",
+    "968": "05c60fb3371ad87abbc774ef16c96a0e4dd9be5fd6332a4c2d7ff379c4a58a0c",
+    "969": "767119b1ce6b5182aed59be9d8da43200ca80bb2549e6a53d2e5499d7e781500",
+    "970": "4c36d00ca07cc93a912b5909670dc11a27c20046b660ea36d18b04b2f03f3a7c",
+    "971": "5b92c4620c6eb33dcd6af490551280b6f781a3f8bdb29d9c1858a4f2593a806d",
+    "972": "f4f0887267f50d08985b08c29ea74543dec0233c1b103ffbea01f0fc93b13dab",
+    "973": "829996f0f096ea4c435b72ea102a548b543e1c091206528ec46f37cac9899805"
+  },
+  "archive_verification": {
+    "task_plan_byte_identical": true,
+    "reports_byte_identical_before_reset": true,
+    "global_plan_byte_identical": true,
+    "all_eight_start_and_report_ids_verified": true,
+    "canonical_body_sha256_matches": true,
+    "body_normalization": "UTF-8; CRLF normalized to LF; strip(), matching workflow finish",
+    "iteration971_correction_preserved": true
+  },
+  "review_path": "reviews/review-RE-C017.md",
+  "review_sha256": "69778868e7c69aab23868607c013580410ba962f2cad8506b8a984f83bb1fc35",
+  "next_cycle": "RE-C018",
+  "next_cycle_type": "bounded calculated dialogue branch integration",
+  "next_cycle_N": 4,
+  "next_baseline_iteration": 973,
+  "next_review_baseline": 973,
+  "next_global_milestone": "G1",
+  "next_outcome_boundary": "Enable the two context-specific currently unavailable early-farewell0x3AAD choices from reached calculated phrases0x31B3 and0x52 through supported resource-defined continuations and actual strict/effect consumers; explicit calculated PORT_ONLY inputs, not core admission. Both routes require producer provenance and actual runnable consumer acceptance.",
+  "evidence_paths": [
+    "evidence/product-iteration-943.json",
+    "evidence/product-iteration-946.json",
+    "evidence/product-iteration-966.json",
+    "evidence/product-iteration-967.json",
+    "evidence/product-iteration-968.json",
+    "evidence/product-iteration-969.json",
+    "evidence/product-iteration-970.json",
+    "evidence/product-iteration-971.json",
+    "evidence/product-iteration-972.json",
+    "evidence/product-iteration-973.json",
+    "evidence/product-iteration-935.json",
+    "evidence/product-iteration-952.json",
+    "evidence/product-iteration-958.json",
+    "runs/iteration973-core-callback-provider-refs/",
+    "runs/iteration973-core-callback-getter/"
+  ],
+  "verification_limits": "Retained raw evidence and selective source review only. No research query/runtime/tests/builds or implementation/evidence/STATE/results edits, staging/commit or child sessions. Optimization unmeasured.",
+  "results_reporting": "After default verifies and activates successor, dispatch one fresh closed-C017 reporter with archived final plan/reports/closure, review and selected evidence. Preserve pending editorial failures; no extra reporter for revisions."
+}

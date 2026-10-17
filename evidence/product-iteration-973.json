@@ -10,11 +10,11 @@
   "actual_result": {
     "callback_site": {
       "claim_level": "PROVEN_STATIC",
-      "finding": "Reused Iteration967 decompilation: FUN_14034d3c loops param_1+0x2768 entries and calls an indirect function using each entry+0x5e0 argument, loading the callback through DAT_140891bc+0x98. Its body contains no direct parsed-core-object or RS_StartDialog reference."
+      "finding": "Reused Iteration967 decompilation: FUN_14034d3c loops param_1+0x2768 entries and dispatches using each entry+0x5e0 argument through the caller-supplied DAT_140891bc+0x98 field with further object/vptr indirection. The +0x98 field is not a decoded flat function-pointer target. Its body contains no direct parsed-core-object or RS_StartDialog reference."
     },
     "provider_binding": {
       "claim_level": "PROVEN_STATIC_SERVER_SIDE; CALLBACK_SEMANTICS_UNKNOWN",
-      "finding": "FUN_1405cbf0 is exported as GetServerAPI. It stores its first argument param_1 into DAT_140891bc, then uses that same pointer to read interface data at offsets including +0x8c, +0x94, +0xa4, +0x04, +0x1c, +0x10, +0x24, +0x34, +0x40, +0x4c, +0x70, +0x74, and +0x84. Thus the FUN_14034d3c call dereferences an indirect callback at +0x98 relative to the caller-supplied base. The concrete provider target and the meaning of the entry+0x5e0 value are not recoverable from this Server.dll boundary alone."
+      "finding": "FUN_1405cbf0 is exported as GetServerAPI. It stores its first argument param_1 into DAT_140891bc, then uses that same pointer to read interface data at offsets including +0x8c, +0x94, +0xa4, +0x04, +0x1c, +0x10, +0x24, +0x34, +0x40, +0x4c, +0x70, +0x74, and +0x84. The FUN_14034d3c dispatch is rooted at +0x98 relative to the caller-supplied base and proceeds through further object/vptr indirection; this Server.dll evidence does not decode the final target. The concrete provider target and the meaning of the entry+0x5e0 value remain unknown."
     },
     "xref_boundary": {
       "claim_level": "PROVEN_STATIC_QUERY_SCOPE",
