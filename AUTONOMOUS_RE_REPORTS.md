@@ -56,3 +56,9 @@ The exact L1_3 SEF member hashes to `abdbee6b08f369902bc77a612f8cb49d965a8dd0d10
 
 **Next:** trace a concrete grid-cell writer and the L1_3 click-to-grid mapping; test whether SEF `cell_groups` or LVL `BLK_CGRP` reaches the gate before integrating terrain. Usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 978, "iteration_id": "Iteration978", "cycle_id": "RE-C020", "started_utc": "2026-10-17T05:02:49.923712+00:00"} -->
+
+<!-- re-report {"iteration": 978, "iteration_id": "Iteration978", "cycle_id": "RE-C020", "outcome": "research-only", "body_sha256": "2a7339135b3a824d9f9d6db67a9dd2d8ba78c3b64c289f5a76b3e0e9d6364cf8"} -->
+**Iteration978 — RE-C020 rev1 (G2).** Intended outcome: trace a concrete writer/caller for the movement grid and test whether it establishes terrain or L1_3 input mapping. **Result:** research-only. Read-only Server.dll decompiles recovered `FUN_14012cdc` cell assignment and `FUN_14020c64`/`FUN_14020cc4` footprint writers. Movement path `FUN_1401ff50` invokes the gate and refreshes the grid on rejection; other movement helpers update positions and footprints. Writer stores object `+4`; no evidence equates it with gate exception `+0x20` or proves terrain/occupancy meaning. L1_3 24x18 image pixels/MHDR cell versus generic 12x9 movement step is arithmetic only, not a native click transform. The port still instantiates `GroundMovement` only for RL_5; no executable behavior added. **Verification/evidence:** 14 read-only Ghidra runs passed, query verifier/control positive, disposable content unchanged and cleanup verified; no native game started. Detail: `evidence/product-iteration-978.json`, `runs/iteration978-grid-population.md`, `runs/iteration978-*/`. **Next:** determine grid dimensions/source and L1_3 coordinate ingress, without assuming terrain semantics. Usage/time unavailable.
+<!-- /re-report -->

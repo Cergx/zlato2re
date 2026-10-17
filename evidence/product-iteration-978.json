@@ -1,0 +1,83 @@
+{
+  "iteration": 978,
+  "cycle": "RE-C020",
+  "outcome": "research-only",
+  "question": "Which concrete writer populates DAT_14088dac, and does its dataflow establish terrain or the L1_3 native click-to-grid path?",
+  "result": {
+    "cell_setter": {
+      "function": "FUN_14012cdc",
+      "static_expression": "*(undefined4 *)(param_1*4 + DAT_14088dac + param_2 * *(int *)(this+0x50) * 4) = param_3",
+      "interpretation": "parameterized grid-cell assignment; source code does not name terrain/occupancy semantics"
+    },
+    "footprint_writers": {
+      "FUN_14020c64": "replays stored coordinate pairs at object+0x504/count+0x54c and writes object+4",
+      "FUN_14020cc4": "transforms source pairs at object+0x174/count+0x178 by +0x604/+0x608, bounds-checks using DAT_14088da8+0x50/+0x54, stores accepted pairs at +0x504 and writes object+4"
+    },
+    "movement_path": {
+      "FUN_1401ff50": "calls FUN_14015b48 gate; on rejection refreshes via FUN_14020c64",
+      "FUN_14021754": "calls both grid refresh helpers",
+      "FUN_14020260": "updates world/grid position then refreshes",
+      "FUN_140222d0": "maps supplied grid coordinates to world pixel x*12+6,y*9+4 and refreshes"
+    },
+    "unresolved": [
+      "value written from object+4 is not related by evidence to gate exception caller+0x20",
+      "no proof cells are terrain vs occupancy or other tags",
+      "no demonstrated L1_3 native click/camera/viewport-to-grid mapping",
+      "SEF cell_groups and LVL BLK_CGRP have no proven path into this writer/gate"
+    ],
+    "port_consumer": {
+      "screen_click_handler": "replay/input_play.py routes screen click to GroundMovement.command_screen when movement exists",
+      "scope": "GroundMovement instantiated for RL_5 only; no L1_3 movement behavior",
+      "L1_3_geometry": "BLK_MHDR 174x174 and layer.jpg 4176x3132 = 24x18 pixels per MHDR cell, a numeric 2x relation to generic 12x9 step only; no transform inferred"
+    },
+    "iteration_result": "research-only; no implementation changed"
+  },
+  "behavior_added": false,
+  "code_changed": false,
+  "native_runtime_launched": false,
+  "evidence_paths": [
+    "runs/iteration978-grid-population.md",
+    "runs/iteration978-grid-add-helper/query-console.log",
+    "runs/iteration978-grid-writer-site-a/query-console.log",
+    "runs/iteration978-grid-writer-site-b/query-console.log",
+    "runs/iteration978-grid-writer-fill-callers/query-script.log",
+    "runs/iteration978-grid-writer-transform-callers/query-script.log",
+    "runs/iteration978-movement-command-grid-order/query-console.log",
+    "runs/iteration978-grid-refresh-owner/query-console.log",
+    "runs/iteration978-grid-transform-caller-a/query-console.log",
+    "runs/iteration978-grid-transform-caller-b/query-console.log",
+    "runs/iteration978-movement-command-ingress/query-console.log",
+    "runs/iteration978-single-grid-producer/run-manifest.json",
+    "runs/iteration978-multi-grid-producer/run-manifest.json",
+    "runs/iteration978-grid-add-helper/run-manifest.json",
+    "runs/iteration978-grid-writer-callers/run-manifest.json",
+    "runs/iteration978-grid-writer-site-a/run-manifest.json",
+    "runs/iteration978-grid-writer-site-b/run-manifest.json",
+    "runs/iteration978-grid-writer-fill-callers/run-manifest.json",
+    "runs/iteration978-grid-writer-transform-callers/run-manifest.json",
+    "runs/iteration978-movement-command-grid-order/run-manifest.json",
+    "runs/iteration978-grid-refresh-owner/run-manifest.json",
+    "runs/iteration978-movement-command-callers/run-manifest.json",
+    "runs/iteration978-movement-command-ingress/run-manifest.json",
+    "runs/iteration978-grid-transform-caller-a/run-manifest.json",
+    "runs/iteration978-grid-transform-caller-b/run-manifest.json",
+    "evidence/product-iteration-976.json",
+    "evidence/product-iteration-977.json",
+    "replay/input_play.py",
+    "replay/ground_movement.py",
+    "replay/scene_render.py"
+  ],
+  "verification": {
+    "read_only_ghidra_runs": 14,
+    "query_verifier_positive": true,
+    "positive_control": true,
+    "disposable_project_content_unchanged": true,
+    "cleanup_verified": true,
+    "all_runs_passed": true
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 978,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
