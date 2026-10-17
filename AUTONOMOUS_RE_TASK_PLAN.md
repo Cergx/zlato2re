@@ -1,200 +1,148 @@
-<!-- re-plan {"cycle_id":"RE-C023","revision":4,"status":"blocked","activation_authority":"reviews/workflow-status.json","revision_status":"pending-default-verification","revision_receipt":"reviews/transitions/RE-C023-r4-review.json","historical_activation_receipt":"reviews/transitions/RE-C022.json","type":"native-backed cross-scene session integration","global_milestone":"G4","baseline_iteration":988,"review_baseline":988,"N":10,"latest_review":"reviews/review-RE-C023-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C024","revision":1,"status":"active","type":"native-backed dialogue-voice integration","global_milestone":"G6","baseline_iteration":998,"review_baseline":998,"N":4,"latest_review":"reviews/review-RE-C023.md"} -->
 
-# RE-C023 — Keep the earned Hero session usable across L1_3→L1_2
+# RE-C024 — Deliver calculated Kotar voice through a supported dialogue contract
 
 ## Coherent outcome, baseline and budget
 
-Turn the existing exact L1_3→L1_2 resource scene switch into a **bounded
-logical-session handoff**: the earned current-owner1019 and settled dated Journal
-remain usable in the actual destination viewer, independently grounded in one
-ordinary native same-session transition. Today the switch discards the owner,
-disables the quest session and displays an actorless destination resource.
-Another resource preview, metadata label or unrelated saved snapshot is not this
-outcome.
+Replace the existing supported Kotar calculation-time audio side effect with a
+**native-backed bounded voice producer/delivery path feeding actual viewer
+playback**. The calculated dialogue must supply its supported voice output from
+the authored command/state through the recovered source/transport/resource
+contract; the intended presentation/audio consumer, not a fixture or a captured
+voice key, must perform the supported action.
 
-**Administrative revision4; G4; baseline/review baseline988; N=10;10/10 consumed.**
-This is the blocked exhaustion disposition of r3, not a new executable plan,
-cycle or budget extension. All989–998 remain counted:990 partial; the other
-nine research-only. None is unfinished or finally classified failed/interrupted;
-failed/stopped attempts remain in their original reports. **No999 or further
-C023 attempt is authorized, including after a process/PID becomes available.**
+**G6; baseline/review baseline998; N=4 unique substantive starts**, including
+failed/interrupted/research-only work. Initially0 starts. N is a maximum, not a
+quota or four one-query tasks. Activation is pending default verification of
+`reviews/transitions/RE-C023.json`; no substantive work before activation.
 
-**Acceptance remains unmet; successor transition pending.**997 recovered only
-the static class-0x10 text-trigger construction/parser/enrollment route.998
-validated an adapter in compile/dry-run only; no matching GoldenLand/DXWnd
-process existed and its attach-only procedure prohibited agent launch. No live
-T11/Client/delivery join, target input, transition, continuity or actual destination
-consumer was observed. No C023 production/gameplay behavior was added.
-996's class4-filtered zero-name result and sampled Client T13–T16 references
-remain scoped observations, not global T11 absence or presence.
+This is not C023 continuation: no T11, travel, destination continuity or native
+launch/attach setup outcome. RE-C023 r4 is genuinely closed **blocked10/10,
+989–998**, acceptance unmet, no gameplay added. Its complete final plan/reports
+and failure accounting are preserved under `reviews/archive/RE-C023/`.
+Review: `reviews/review-RE-C023.md`.
 
-No genuinely different, supported successor outcome is selected by this review.
-The unchanged native-contract→production-consumer target cannot be renamed
-to escape N10. The dependent work below remains the **unmet acceptance record,
-not executable authorization**. A whole natural-travel subsystem is unnecessary;
-an independently supported logical continuity contract remains necessary.
-Do not substitute a fixture, preview or arbitrary PORT_ONLY state carry.
+## Actual baseline and required reuse
 
-Exact r3 plan/full reports/global/prior USER_ACTIONS are archived under
-`reviews/archive/RE-C023/` as `task-plan-r3.md`, `reports-before-r4.md`,
-`global-plan-before-c023-r4.md`, `user-actions-before-c023-r4.md`.
-`revision3-closure.json` supersedes r3 only, cycle_closed=false. Recovery:
-`reviews/transitions/RE-C023-r3-to-r4.pre-revision.json`.
-Review: `reviews/review-RE-C023-r3.md`; revision receipt:
-`reviews/transitions/RE-C023-r4-review.json`. Preserve r1/r2 history, every active
-start/report and historical C022 activation. No report reset, genuine cycle
-closure, closed-cycle activation or reporter; no next-cycle N is allocated.
+- `replay/input_play.py:_kotar_page_from_state` currently starts playback from
+  `audio_commands` before its caller delivers the calculated presentation.
+  `_initial_kotar_page`, `_calculated_kotar_page` and retained-repeat caller
+  paths share that calculation route. Read all affected callers; do not leave
+  an obsolete pre-delivery side-effect path or compatibility alias.
+- `replay/dialogue_delivery.py` supplies admitted normal/close three-word
+  prefixes; `interaction.DialoguePresentation` supplies the existing cache
+  consumer. Products931/932 establish reply preparation, generation, ordered
+  phrase/replies, D_Say reset and close. Reuse these, not captured IDs/payloads.
+- Product781 records D_PlaySound's setter and short stem field; product782
+  records the host type12 second-string reader and changed-record Client voice
+  consumer. These are **distinct endpoints, not a proved association**.
+  Server context+0x1BC is not Client record+0x1B8. Follow actual source/callers
+  and transport writes; never join them by offset resemblance or name alone.
+- Product932 supplies a later concrete D_Say auxiliary-reset/prepare anchor
+  beyond the old setter-only scan. Product931 supplies close clearing. Reuse
+  retained queries/byte oracles and existing analysed projects for the bounded
+  chain; no broad module census or repeat of781's direct-offset zero search.
+- Product805 and `replay/dare_audio.py` supply real x86 DARE stream/decode
+  behavior and backend ownership cleanup. `replay/sound_map.py` supplies exact
+  archive resolution. The current OGG short-reference join remains PORT_ONLY.
+  Product782's WAV key format does not establish OGG fallback, resource aliasing
+  or a missing WAV's meaning. Recover the actual required key/format producer
+  and any loader transformation before implementing it.
+- Existing calculated source entry, script variables, admitted Hero/current
+  owner, item/quest/Journal, presentation and captured row/name bindings stay
+  intact. Reuse products934/935/974/986/988 and actual-viewer smoke conventions
+  selectively, not another native farewell/tooltip conformance campaign.
 
-C022 completed987–988,2/4, with native owned1019 association then actual calculated
-live-owner detail. UI/join remain PORT_ONLY; native selector, rarity/weight
-producers, equipment/actions and general inventory parity remain unknown.
-Do not repeat farewell/tooltip acceptance as another outcome.
+## Dependent work and intended-consumer acceptance
 
-## Known support and required new inputs
+1. **Close the connected bounded voice contract.** Start at the recorded
+   D_PlaySound setter, normal reply/auxiliary reset, host second-string reader
+   and Client changed-record consumer. Recover the actual source/caller and
+   required transport/string producer for the existing admitted Kotar pages.
+   Pin the relevant reset/write/read order, empty/absent output semantics,
+   generation gate and only necessary playback/resource handling. Discriminate
+   whether these endpoints really belong to the same path; an offset/name
+   coincidence is not a bridge. Use targeted static and actual-byte execution
+   with declared ABI boundaries when sufficient, not a live-process dependency
+   by default. Fixtures are intermediate, not consumer acceptance.
+2. **Supply actual required inputs.** Derive supported voice state from the
+   packaged command/ordered dialogue calculation, through the recovered
+   producer to the exact loader/resource key and format. Preserve reset/stale
+   state across consecutive pages and close as the recovered contract requires.
+   Cross-check against independent retained native evidence or native-byte
+   execution, with positive/rejection controls; never install captured output
+   as production state. Do not force one cue per page, WAV→OGG substitution,
+   last-write semantics, silence or interruption policy without support.
+3. **Integrate through production delivery and playback.** Migrate every
+   affected supported initial/normal/retained/close caller coherently. Keep
+   calculation separate from the actual supported delivery-side audio action;
+   remove obsolete calculation-time dispatch for this cutover. Reuse backend,
+   exact resolver, presentation and cleanup rather than a parallel framework.
+   Add only backend format/lifecycle support the recovered concrete consumer
+   requires. Preserve explicit viewer admission/layout/scheduling limits and
+   existing dialogue/owner/quest semantics. Unsupported outputs/resources must
+   remain explicit, not silently use the old guessed mapping as a fallback.
+4. **Exercise the actual intended consumer.** Drive fresh actual Tk calculated
+   entry and consecutive supported choices through normal output and farewell
+   close. Observe supported cues delivered to the real DARE backend with the
+   exact resource identity and successful decode/playback progress or an
+   independently captured audio output, alongside unchanged dialogue,
+   owner812/1019 and settled dated Journal. Use actual-viewer callbacks and
+   observing backend/output records, not a substituted mock. Exercise the
+   recovered unchanged-generation, empty/reset and stale/unsupported cases at
+   their actual consumer; do not claim unevidenced playback lifecycle rules.
+   Ablate the new producer/delivery connection, show consumer acceptance fails,
+   restore and show it passes. Verify owned worker/temporary cleanup and no
+   replayed reward/state effects. Update affected tests/callers and launch/
+   coverage documentation together.
 
-- `replay/travel.py` resolves the exact parsed `tg_exit_L1_2.scr`
-  `WD_LoadArea("L1_2", "L1_2_e_L1_3")` edge, destination `.lvl` and named
-  `points_entrance` record. `replay/input_play.py:run_port_only_scene_switch`
-  is the actual destructive consumer to replace for this supported route.
-  Its current no-actor/no-continuity behavior and limits are documented in
-  `replay/README.md` under explicit resource-level scene switches.
-- Existing calculated Hero owner, script state, settled quest registry/Journal
-  and exact1019 detail are real production state. Reuse products958/974/975/
-  987/988 and the C021 dated Journal comparison; never seed a new destination
-  owner or grants from native captures. C022's actual smoke proves their
-  pre-transition consumers, not cross-scene continuity.
-- **Required native input still unestablished after998:** actual L1_3→L1_2
-  transition identity, same logical selected Hero before/after despite possible
-  handle/owner-key recreation, and item/named-state/visible Journal continuity.
-  Observe exact812/1000 and1019/1, supported named state and dated road output.
-  One ordinary same-session transition can support the logical subset without
-  recovering the full engine transfer implementation.
-- Product843 and `runs/iteration993-t11-mapping/tdsc-index-query.json` pin authored
-  T11 `[5,11,-1,2933,21]`; do not substitute older field labels. Product991's
-  manager/accessor and993's paired initializer field map are reusable controls.
-  The two sampled type-0x20 objects instead reference T13–T16. Their20 stable
-  samples are not a global trigger census or a T11 absence result.
-- **Retained static progress, not an authorized next attempt:**997 identifies the
-  class-0x10 text-trigger construction/parser/enrollment route from994's recorded
-  initializer/callers. This is not proof the admitted source used it or that
-  T11 is live.998's class/layout/identity adapter guards are compile/dry-run
-  checked only.995's manager root is not itself an authored identity or delivery
-  join. Do not read trigger offsets from arbitrary classes, repeat class4-only
-  filtering, sampled type20 census, broad name scans or failed DispatchDump.
-  Exact live target/delivery and continuity remain unknown; a relevant positive
-  control and explicit population are required for any eventual scoped negative.
-- Reuse the corrected manager dereference/field map only where their object type
-  applies, plus successful987 screenshot/file-token/foreground/unique-Hero and
-  current-owner procedure. Prepare token handling before finite gates.993's
-  inventory close was not exercised; a syntax check is not runtime support.
-  These retained input boundaries do not authorize another exhausted-cycle run.
-  The applicable safe-native procedure allows only read-only attach to a verified
-  already-running disposable process; it does not authorize the adapter's input
-  branch. No item use/equip/drop, transfer, injection or arbitrary teleport.
-- Prior914–917 L3_1 doorway/TDSC joins did not establish a live trigger/landing.
-  No blind clicks, guessed projection, extra identical type-0x20 snapshots or
-  timing-only retries. The former allowance for useful in-plan alternatives is
-  exhausted with N10; no isolated address dump is acceptance or continuation.
-- Native world/actor landing, occupancy adjustment, cell-to-pixel mapping,
-  natural movement/admission and general travel remain unknown. **They are not
-  prerequisites for an explicitly PORT_ONLY route control and destination
-  presentation that preserve only independently supported logical state.**
-  No player sprite/position may be invented; actorless presentation must remain
-  explicit if the landing producer is not established.
+**Completed means** an independently grounded connected bounded voice contract,
+its actual required-input/resource producers, production cutover, and actual
+viewer/audio consumer evidence plus observing ablation/restore. A setter dump,
+transport fixture, static WAV format, backend cursor smoke alone, repeated805
+PORT_ONLY playback, compile/dry-run or a new label is not completion. File cursor
+advancement proves backend stream/decode progress, not physical-device audibility.
+Report native-byte, native-runtime, calculated and PORT_ONLY scopes separately.
 
-## Unmet dependent acceptance record — not an executable work allowance
+## Scope, review and stops
 
-1. Close the connected native-contract milestone, not another query fragment.
-   Starting with the recorded initializer/callers above, prove the actual
-   registration/source producer, exact relevant type/layout and enrollment.
-   Discriminate the source route before another live attempt; do not repeat the
-   known resources, manager reset/vtable or broad registry scans. Follow a
-   materially useful alternative within this route when justified, without
-   per-obstacle review. Obtain exact authored live identity and a supported
-   ordinary-input target/delivery join before input; retain screenshot/source,
-   foreground, unique-Hero and current-owner gates. Bracket one ordinary
-   source→L1_2 transition with logical Hero,812/1019,named state and visible
-   dated Journal; distinguish rekeying from logical identity. Preserve failed
-   attempts and cleanup. A source match alone does not authorize target input.
-2. Recover only missing input producers needed by the logical handoff and
-   intended consumers. Reuse the exact route/resource/entry loader, fresh-owner
-   binding, script/quest registry and packaged item resolver. Establish which
-   supported state survives and what scene-local context must retire; do not
-   infer persistence for all actors, unknown fields or unrelated map routes.
-   If native continuity differs, implement the observed bounded contract,
-   not unconditional copy-by-convenience.
-3. Integrate the supported transition through production caller/session and
-   destination consumers. Prepare/validate required resources before committing
-   a handoff; unsupported/mismatched input must not partially mutate the source.
-   Carry only supported logical Hero/owner/script/settled Journal state without
-   rerunning fresh initialization or farewell/grant. Retire source dialogue,
-   pending callbacks and source-scene inventory selection; stale source controls
-   must not act on the destination. Reopen the destination's real inventory and
-   Journal from its actual controls. Keep the manual route/layout and any
-   actorless destination PORT_ONLY, not native travel/landing parity.
-4. Drive the actual viewer from fresh812 through calculated farewell1019 and
-   settled Journal, invoke the supported scene control and inspect1019 detail
-   plus the dated road row in L1_2. Compare with the independent native contract.
-   Preserve money/RNG/counts/quest dates and no duplicate grant/initialization.
-   Exercise missing/mismatched route/resource/entry, active or unsettled source
-   dialogue, repeated/stale controls and foreign-session rejection atomically.
-   Ablate continuity at the actual handoff, show the observing destination
-   acceptance detects its loss, restore and show the real consumer passes.
-   Update affected callers/tests and launch/coverage documentation together.
+Recover only what these admitted existing dialogue pages and their voice
+consumer need. Full Type12/actor wire parity, unrestricted VM, complete audio
+mixing/spatialization/priority, natural admission and all sound commands are not
+prerequisites. Do not infer them from this bounded contract.
 
-These are dependent checkpoints, not four one-query tasks, quotas or fixed
-iteration endpoints. A fixture is intermediate. A whole native travel subsystem
-is not required; a supported independently useful logical-session subset is.
+C023 travel/continuity is closed blocked and cannot be reopened/renamed.
+C017 admission, C020 terrain, P382 characteristic/equipment, Ivlis invocation,
+checkpoint polish and unchanged native-repeat/focus campaigns stay paused.
+No inventory detail repeat, general audio framework, cache/telemetry project,
+blind native retry or speculative speed optimization.
 
-## Observable acceptance and honest close
+Default may repair local query/oracle/harness issues, follow needed producers
+and change methods within this target without per-iteration review. Review at
+achieved outcome/N, materially invalidated route/scope, a necessary protected-
+file change, or repeated equivalent failures without useful in-plan alternative;
+immediate safety stops remain. Do not wait for all four starts if achieved.
+If the endpoint association/resource producer is refuted or remains unavailable,
+retain the exact unknown and close partial/blocked honestly; do not downgrade
+acceptance to a fixture or the existing805 action.
 
-Completed requires the defensible actual native same-session source→destination
-identity/continuity input, a production logical-session handoff for the exact
-supported edge, and **actual destination controls displaying retained1019 detail
-and settled dated Journal** after the calculated source grant. The observing
-rejection, stale-control, no-duplicate-state and ablation/restore checks must cover
-the consumer, not only serialization or object equality in a fixture.
+No live game is required merely to begin this static/port route. Any later
+native experiment must use its separately applicable safety/ownership procedure;
+an attach-only read-only skill permits neither agent launch nor input/debugger
+writes. No process/PID or optional user response is a budget/permission override.
+Resolved project roots, immutable inputs, disposable runtime boundaries and
+verified owned cleanup remain. No policy/model-role changes, `/loop`, extra
+user approval gate or protected-input writes.
 
-No unrelated save/native snapshot supplies production destination state.
-No resource-name join alone proves native transition or state preservation.
-If native continuity/identity or another necessary producer remains unavailable,
-retain that unknown and close partial/blocked honestly; do not silently replace
-this outcome with an additional preview, arbitrary state carry or another
-inventory-tooltip improvement.
+## Review recommendations and handoff
 
-## Boundaries, review and handoff
+There is no measured performance baseline or speedup claim. C023's ten starts
+with zero continuity observations and988's failed UI setups justify using the
+existing structured query and actual-viewer lifecycle, not an optimization
+cycle. Usage/time unavailable. Optional unresolved `UA-C023-ATTACH` is advisory
+and unrelated to this route's executable static/port start.
 
-Only the exact supported logical-session route is in scope. Other unsupported
-scene/save switches remain fail-closed or explicitly invalidating; do not relabel
-them. No full natural trigger/hit-test framework, landing/movement campaign,
-generic persistence/VM, destination quest campaign, combat/trade, checkpoint
-polish, Ivlis completion or unchanged P382/intelligence/equipment retry.
-C017 admission and C020 terrain campaigns remain paused. Do not resume either
-under a renamed cycle or assume the earned bracelet is usable travel equipment.
-
-Runtime/safety boundaries remain unchanged: resolved project/input roots,
-disposable-only runtime writes, screenshot/identity/foreground gates and verified
-owned cleanup. No protected-input write, security-policy or model-role change,
-`/loop` or additional user approval gate. This exhausted plan authorizes no
-runtime execution. Optional `UA-C023-ATTACH` in USER_ACTIONS can remove only the
-missing-process prerequisite for a possible future read-only capture; it grants
-no input permission, budget or successor acceptance.
-
-Mandatory N10 review is complete: `reviews/review-RE-C023-r3.md`. **Stop the
-campaign as blocked; no extension, same-outcome rename or unbudgeted follow-on.**
-No useful independently supported different outcome is selected from the reviewed
-evidence; genuine cycle-close/successor transition stays pending. Do not repeatedly
-dispatch unchanged review or run another setup-only observer to fill this gap.
-
-Ten starts produced zero actual continuity transitions and zero new destination
-consumers. Observer premise/adapter mistakes, finite token handling and998's
-absent attach prerequisite are observed reliability/setup bottlenecks; CPU/speedup
-benefit and usage/time are unmeasured/unavailable. No optimization cycle/framework.
-
-Default verifies the r4 revision receipt/accounting directly, aligns factual STATE
-and its sole NEXT to the blocked exhausted disposition, and retains an honest
-pending successor decision under its status ownership. No closed-cycle
-verify-transition/activate or reporter. Preserve high-water998, all989–998
-starts/reports/failures, lessons/history, prior closures/results and C022 activation.
-No STATE compaction is needed. A future genuinely different supported outcome
-requires normal owner planning/transition; a supplied PID alone cannot reopen N.
+Default independently verifies/activates `reviews/transitions/RE-C023.json`,
+aligns factual STATE/high-water998 and its sole NEXT without compaction, then
+dispatches the C023 reporter with the final-r4 plan, full report archive, review
+and blocked closure before new RE. Parent verifies actual OMP routing metadata.

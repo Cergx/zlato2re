@@ -1,0 +1,96 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 999,
+  "cycle_id": "RE-C024",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "title": "C024 bounded Kotar voice source-to-Type12 link investigation",
+  "status": "RESEARCH_ONLY_SOURCE_TRANSPORT_LINK_UNRESOLVED",
+  "intended_outcome": "Within C024, narrow the authored Kotar D_PlaySound output through the Server reply/open/admission route toward the Type12 string producer and verify the exact lower-case same-stem resource candidate without assuming the endpoints are connected.",
+  "actual_result": "The Type12 parser/consumer and D_PlaySound setter remain separate endpoints. A targeted decompile of the second known caller of Server FUN_14043A74, 0x1402C6A4, shows an admission check over the reply index/bit and stored reply identity, then a call to FUN_14043A74 or a false return/reset. It contains no packet/string serialization. The other known caller 0x140441D8 is the dialogue-open path that loads the script and invokes the same reply route; its inspected flow likewise contains no Type12 serializer. The configured sounds.pak contains the exact D_PlaySound OGG candidate but not the lower-case same-stem WAV candidate implied by the Client Type12 path. No supported producer/transport/resource bridge was recovered, so production audio dispatch was not changed.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "Static Ghidra queries and exact package membership only; no native gameplay observation or audio output was attempted."
+  },
+  "reused_static_evidence": [
+    {
+      "path": "evidence/product-iteration-781.json",
+      "meaning": "Server D_PlaySound setter/reset and authored Kotar\\tak_vot.ogg stem; direct +0x1BC census already complete, not repeated here"
+    },
+    {
+      "path": "evidence/product-iteration-782.json",
+      "meaning": "Host Type12 parser reads the second serialized string and Client changed-record consumer requests a dialogs WAV; no source/Server link"
+    },
+    {
+      "path": "evidence/product-iteration-805.json",
+      "meaning": "PORT_ONLY x86 DARE stream/decode/backend cleanup; not proof of native producer, key, or audible output"
+    },
+    {
+      "path": "evidence/product-iteration-932.json",
+      "meaning": "D_Say handler/reset and Server reply preparation endpoints; not a Type12 serializer"
+    }
+  ],
+  "new_static_evidence": [
+    {
+      "path": "runs/iteration999-server-reply-admission-caller/run-manifest.json",
+      "meaning": "Verified read-only-copy Ghidra query for the second known FUN_14043A74 caller; status passed and cleanup verified"
+    },
+    {
+      "path": "runs/iteration999-server-reply-admission-caller/query-console.log",
+      "meaning": "Decompile: 0x1402C6A4 validates reply index/bit and stored reply identity; successful branch calls FUN_14043A74; no serializer in the function body"
+    },
+    {
+      "path": "runs/iteration999-server-reply-callers/query-script.log",
+      "meaning": "Verified function query records two direct callers of FUN_14043A74: 0x1402C6A4 and 0x140441D8"
+    },
+    {
+      "path": "runs/iteration999-server-reply-caller-140441d8/run-manifest.json",
+      "meaning": "Verified read-only-copy decompile of the other caller: dialogue/script open and reply route, no Type12 writer shown in this flow"
+    },
+    {
+      "path": "runs/iteration999-server-context-referrers/run-manifest.json",
+      "meaning": "Scoped read-only-copy query has positive control and 36 direct references to Server context global 0x14088DE8; this is not a +0x1BC dataflow result"
+    },
+    {
+      "path": "runs/iteration999-type12-dispatch/dispatch.log",
+      "meaning": "Exploratory Host parser query at ParseServerMessage; Type12 case enters FUN_00411410; the direct source-project query was followed by the exact restoration recorded in project-restore.json, so use as a bounded query log, not a changed project state"
+    },
+    {
+      "path": "runs/iteration999-type12-dispatch/resource-candidate.json",
+      "meaning": "Exact configured sounds.pak membership/hash check for the OGG and WAV candidate; not resolver or playback verification"
+    },
+    {
+      "path": "runs/iteration999-type12-dispatch/project-restore.json",
+      "meaning": "Auditable exact-source-project restoration and cleanup record"
+    }
+  ],
+  "method_change": "The OpenRouter-backed find search failed all 28 judgment requests with 402 insufficient credits and returned a misleading no-hits summary; that result was rejected as a negative search and reported to xd://report_issue. Work continued with targeted local evidence reads and the existing verified read-only-copy Ghidra runner. The one direct Host project query logged a save; the original project was restored to its exact pre-query file/hash manifest. Do not repeat either method.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The Server D_PlaySound setter/context field, incoming Host Type12 string reader, and Client WAV consumer are still unconnected by producer or transport evidence. The exact candidate WAV is absent from the configured archive, but aliases/transforms/other sources are unknown. Moving playback out of calculation or supplying a key would invent semantics."
+  },
+  "verification": {
+    "server_caller_query": "Passed through run_readonly_project_copy.py; run-manifest confirms project unchanged and cleanup verified.",
+    "resource_check": "Configured sounds.pak exact key membership; OGG present at 506882 bytes with SHA-256 48359ec9bbc3f7bdabc0b01fc7e08dcb79410202f44bf4c22fb5fc0e520367b2, magic OggS; lower-case same-stem WAV absent.",
+    "host_project_cleanup": "Original Host Ghidra project file set and hashes restored to the exact pre-query manifest; no lock remained.",
+    "game_process_cleanup": "No game/DXWnd process started or attached. The read-only-copy runners reported cleanup verified.",
+    "tests": "No production code changed; no test or fixture was added or run as a substitute for the missing native consumer contract."
+  },
+  "remaining_limits": [
+    "No evidence connects D_PlaySound context+0x1BC or its authored OGG to Host Type12's serialized second string or Client record+0x1B8.",
+    "No Type12 source-side writer/transport function has been identified; the two inspected FUN_14043A74 callers are reply/open/admission endpoints, not a packet serializer.",
+    "The same-stem WAV absence does not refute a different key, transform, alias, casing rule, package, or independent source.",
+    "The existing calculation-time playback remains; DARE remains PORT_ONLY and no actual Tk-to-audio consumer evidence or physical audibility is claimed."
+  ],
+  "next_action": "Iteration1000: trace the existing Host Type12 reader backward only far enough to name the producer/packet writer that supplies its second serialized string, then test that exact route against existing Server output code/evidence. Use the read-only-copy Ghidra harness and positive controls; do not repeat the direct Server +0x1BC census, the reply-caller decompiles, the exact same-stem resource check, or the original-project Host query. Do not modify production playback until a source/transport and exact key contract is supported.",
+  "state_integrity": {
+    "recorded_at_iteration": 999,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

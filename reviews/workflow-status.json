@@ -1,15 +1,10 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C023",
+  "active_cycle": "RE-C024",
   "last_transition": {
-    "id": "RE-C022-to-RE-C023",
-    "receipt": "reviews/transitions/RE-C022.json"
+    "id": "RE-C023-to-RE-C024",
+    "receipt": "reviews/transitions/RE-C023.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C023",
-    "reason": "No executable plan remains after the completed C023 blocked disposition. Under the user's continued-work instruction, select a genuinely different evidence-backed successor outcome from the global remaining work or leave the project blocked; do not resume/rename C023 or authorize work without an executable plan.",
-    "agent_id": "GlobalSuccessorSelect999"
-  },
+  "review": null,
   "reporting": null
 }
