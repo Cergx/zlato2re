@@ -8,11 +8,13 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import time
 import uuid
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.host_paths import ROOT, assert_writable_target
@@ -20,6 +22,10 @@ from automation.goldenctl import process_rows
 from tools.re_workflow import status
 
 MODEL = 'opencode/deepseek-v4.1-flash-free'
+FREE_MODEL_ID = MODEL.split('/', 1)[1]  # 'deepseek-v4.1-flash-free'
+# V1 stays pinned by its provider whitelist; both V1 and V2 allow the free
+# opencode provider plus the OpenAI connection added in opencode.json.
+ALLOWED_ENABLED_PROVIDERS = (['opencode'], ['opencode', 'openai'])
 CONTROL = ROOT / 'runs' / 'opencode-control'
 CHECK_FILES = ['AUTONOMOUS_RE_STATE.md', 'AUTONOMOUS_RE_REPORTS.md',
                'AUTONOMOUS_RE_TASK_PLAN.md', 'AUTONOMOUS_RE_GLOBAL_PLAN.md',
@@ -65,7 +71,10 @@ def work_prompt():
     return ('This is one new authorized external invocation in this repository. Read AGENTS.md, '
             'docs/OPENCODE_AUTONOMOUS.md and the existing cycle protocol. Continue from authoritative '
             'STATE and the active plan, not a numeric ID in this prompt. Resolve pending review/reporting '
-            'via the verified OMP specialist bridge; keep all accounting/recovery rules. Complete at most '
+            'by dispatching the native re-strategist / re-results-reporter subagents (the configured '
+            'subagent allowlist) and verify their real routing from session usage before accepting a '
+            'result; tools/omp_specialist_bridge.py is only the documented fallback. Keep all '
+            'accounting/recovery rules. Complete at most '
             'one meaningful RE milestone, durable begin before substantive work, meaningful verification, '
             'owned runtime cleanup, exactly one report, factual STATE/single NEXT and scoped commit. '
             'Do not start another milestone or /loop. Current-invocation todos only. Standing authorization '
@@ -73,17 +82,133 @@ def work_prompt():
             'if present, stop safely without new work.')
 
 
+def model_ref(value):
+    # Root/agent model may be a string or the V2 expanded object form.
+    if isinstance(value, dict):
+        return f"{value.get('providerID')}/{value.get('model')}"
+    return value
+
+
+def opencode_major(exe):
+    out = subprocess.run([exe, '--version'], cwd=ROOT, capture_output=True,
+                         text=True, encoding='utf-8', timeout=60, check=True).stdout.strip()
+    match = re.search(r'(\d+)\.', out)
+    if not match:
+        raise RuntimeError('Cannot determine OpenCode major version from: ' + out)
+    return int(match.group(1))
+
+
 def verify_config(exe):
+    major = opencode_major(exe)
     resolved = subprocess.run([exe, 'debug', 'config'], cwd=ROOT, capture_output=True,
-                              text=True, encoding='utf-8', timeout=60, check=True)
-    config = json.loads(resolved.stdout)
-    agent = config.get('agent', {}).get('re-executor', {})
-    if (config.get('model') != MODEL or config.get('small_model') != MODEL
-            or agent.get('model') != MODEL
-            or config.get('enabled_providers') != ['opencode']
-            or config.get('provider', {}).get('opencode', {}).get('whitelist')
-            != ['deepseek-v4.1-flash-free']):
-        raise RuntimeError('Effective config no longer pins primary/background requests to the exact free model')
+                              text=True, encoding='utf-8-sig', timeout=60, check=True)
+    data = json.loads(resolved.stdout)
+    if isinstance(data, dict):
+        # V1 resolves one merged configuration object.
+        config = data
+    else:
+        # V2 lists the configuration sources in precedence order and shows the
+        # validated config for each under `info`; later documents override earlier.
+        config = {}
+        for source in data:
+            info = source.get('info') if isinstance(source, dict) else None
+            if isinstance(info, dict):
+                config.update({k: v for k, v in info.items() if k != '$schema'})
+    agents = config.get('agent') or config.get('agents') or {}
+    agent = agents.get('re-executor', {})
+    if (model_ref(config.get('model')) != MODEL
+            or model_ref(agent.get('model')) != MODEL
+            or config.get('default_agent') != 're-executor'):
+        raise RuntimeError('Effective config no longer pins the primary agent to the exact free model')
+    if major < 2:
+        # V1-only guards. V2 drops provider `whitelist` and renames enabled_providers
+        # to a provider policy; the actual route is still checked via session export.
+        if (config.get('small_model') != MODEL
+                or config.get('enabled_providers') not in ALLOWED_ENABLED_PROVIDERS
+                or config.get('provider', {}).get('opencode', {}).get('whitelist') != [FREE_MODEL_ID]):
+            raise RuntimeError('Effective V1 config no longer pins primary/background requests to the exact free model')
+    else:
+        title = agents.get('title') or {}
+        if title.get('model') and model_ref(title['model']) != MODEL:
+            raise RuntimeError('V2 title/background agent no longer pinned to the exact free model')
+        allows = {str(s.get('resource')) for s in (config.get('policies') or [])
+                  if s.get('action') == 'provider.use' and s.get('effect') == 'allow'}
+        if allows and not {'opencode'} <= allows:
+            raise RuntimeError('V2 provider policy no longer allows the free opencode provider: ' + str(sorted(allows)))
+
+
+def api_get(exe, path):
+    proc = subprocess.run([exe, 'api', 'get', path], cwd=ROOT, capture_output=True,
+                          text=True, encoding='utf-8-sig', timeout=120)
+    if proc.returncode:
+        raise RuntimeError('Cannot read OpenCode API ' + path + ': ' + proc.stderr.strip())
+    payload = json.loads(proc.stdout)
+    return payload.get('data') if isinstance(payload, dict) and 'data' in payload else payload
+
+
+def usage_routing(exe, session):
+    """Every assistant usage record the local server reports for a session, plus
+    that session's own agent/model record. This is observed usage, not the argv we
+    asked for: the V2 `session export` transcript no longer carries provider data."""
+    record = api_get(exe, f'/api/session/{session}') or {}
+    models = set()
+    cursor = None
+    for _ in range(200):
+        path = f'/api/session/{session}/message'
+        if cursor:
+            path += '?cursor=' + quote(cursor)
+        proc = subprocess.run([exe, 'api', 'get', path], cwd=ROOT, capture_output=True,
+                              text=True, encoding='utf-8-sig', timeout=120)
+        if proc.returncode:
+            raise RuntimeError('Cannot read OpenCode session messages: ' + proc.stderr.strip())
+        page = json.loads(proc.stdout)
+        items = page.get('data') if isinstance(page, dict) else page
+        for item in items or []:
+            model = item.get('model') if isinstance(item, dict) else None
+            if item.get('type') == 'assistant' and isinstance(model, dict):
+                models.add((model.get('providerID'), model.get('id')))
+        cursor = (page.get('cursor') or {}).get('next') if isinstance(page, dict) else None
+        if not cursor:
+            break
+    else:
+        raise RuntimeError('Session message pagination did not terminate')
+    session_model = record.get('model') or {}
+    return {'agent': record.get('agent'), 'models': models,
+            'session_model': (session_model.get('providerID'), session_model.get('id'))}
+
+
+def route_receipt(routing):
+    return {'agent': routing['agent'], 'models': sorted(list(m) for m in routing['models']),
+            'session_model': list(routing['session_model'])}
+
+
+def verify_routing(exe, major, session, out):
+    """Independently verify the actual primary route. V1 exported a transcript that
+    carried provider identity per message; V2 export is normalized, so the routing
+    evidence comes from the session's own recorded usage."""
+    if major < 2:
+        export = subprocess.run([exe, 'export', session], cwd=ROOT, capture_output=True,
+                                text=True, encoding='utf-8', timeout=60)
+        if export.returncode:
+            raise RuntimeError('Cannot independently verify actual session routing')
+        transcript = json.loads(export.stdout)
+        save(out / 'session.json', transcript)
+        return {(m['info'].get('providerID'), m['info'].get('modelID'))
+                for m in transcript['messages'] if m['info']['role'] == 'assistant'}
+    export = subprocess.run([exe, 'session', 'export', session], cwd=ROOT, capture_output=True,
+                            text=True, encoding='utf-8', timeout=120)
+    if export.returncode:
+        raise RuntimeError('Cannot export the session transcript')
+    save(out / 'session.json', json.loads(export.stdout))
+    routing = usage_routing(exe, session)
+    save(out / 'routing.json', route_receipt(routing))
+    if not routing['models']:
+        raise RuntimeError('No actual assistant usage record found for the session')
+    if routing['session_model'] not in routing['models']:
+        raise RuntimeError('Session model record disagrees with its usage records: ' + str(routing))
+    if routing['agent'] != 're-executor':
+        raise RuntimeError('Session was not actually run by re-executor: ' + str(routing['agent']))
+    return routing['models']
 
 
 def invoke(check, timeout):
@@ -99,11 +224,17 @@ def invoke(check, timeout):
     exe = shutil.which('opencode')
     if not exe:
         raise RuntimeError('OpenCode not installed on PATH')
+    major = opencode_major(exe)
     verify_config(exe)
     # Explicit model/agent on every fresh session; never --continue or --attach latest.
     argv = [exe, 'run', '--model', MODEL, '--agent', 're-executor', '--format', 'json',
-            '--title', 'RE migration check' if check else 'Autonomous RE external invocation',
-            diagnostic_prompt() if check else work_prompt()]
+            '--title', 'RE migration check' if check else 'Autonomous RE external invocation']
+    if major >= 2:
+        # V2 no longer prompts for external directories by default; the staged V2
+        # config restores an explicit external_directory rule and this flag keeps
+        # the unattended run non-interactive. Configured deny policies still apply.
+        argv.append('--auto')
+    argv.append(diagnostic_prompt() if check else work_prompt())
     env = dict(os.environ)
     child = None
     try:
@@ -128,12 +259,7 @@ def invoke(check, timeout):
     if child.returncode != 0 or errors or len(sessions) != 1:
         raise RuntimeError('Provider/session failure; no automatic retry; see ' + str(out))
     session = sessions.pop()
-    export = subprocess.run([exe, 'export', session], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', timeout=60)
-    if export.returncode:
-        raise RuntimeError('Cannot independently verify actual session routing')
-    transcript = json.loads(export.stdout)
-    save(out / 'session.json', transcript)
-    models = {(m['info'].get('providerID'), m['info'].get('modelID')) for m in transcript['messages'] if m['info']['role'] == 'assistant'}
+    models = verify_routing(exe, major, session, out)
     if models != {tuple(MODEL.split('/', 1))}:
         raise RuntimeError('Unexpected actual primary model: ' + str(models))
     after = status(ROOT)
