@@ -13,8 +13,8 @@
     "launched": true,
     "attached": true,
     "input_sent": true,
-    "instrumentation": false,
-    "result": "Ordinary native input and read-only same-session observation only. Stage arrival and accepted detour route-start were observed; detour settled arrival was not. No production port behavior is claimed."
+    "instrumentation": true,
+    "result": "Native runtime launched, attached and received ordinary click input. The reused runner records a bounded debugger/INT3 cleanup policy and exact restoration checks; route samples are read-only, and no movement-specific INT3 hit is claimed. Cleanup verified no remaining patched sites, restored the disposable baseline and left no owned orphan. The staging arrival and detour route acceptance/in-flight state were observed, not settled arrival. No production port behavior is claimed."
   },
   "reused_evidence": [
     {
