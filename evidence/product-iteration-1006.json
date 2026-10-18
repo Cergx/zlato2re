@@ -1,0 +1,125 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1006,
+  "cycle_id": "RE-C026",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Native settled non-southwest indirect RL_5 detour (73,81) -> (76,77) with the native route buffer equal to the same-frame calculated expectation",
+  "status": "COMPLETED_NATIVE_SETTLED_NON_SOUTHWEST_DETOUR_CAPTURED",
+  "intended_outcome": "Complete step 2 of RE-C026 r1 (retain an independent native command-to-arrival observation). Run the already-staged runs/iteration1005-nonsouthwest-arrival/observe.py under standing authorization: review the before-command screenshot gate, let the exact-frame natural-start selector re-pick the target live, and require both agreement between the native route buffer and the same-frame NativeRouteWorld expectation and a settled native arrival in the requested target cell. No viewport/production integration in this iteration.",
+  "actual_result": "One bounded disposable slot1 RL_5 run captured a settled non-southwest indirect native detour. The before-command gate was reviewed visually (gameplay scene, never blank/menu: party portraits, minimap, terrain, three actors, HUD) and then released; the live selector, working from the exact command-time occupancy/footprint frame sha256 6b6a7f7859fa22a0a43e764138e3f8d2e3bb6b607f3b645636a7dbd2224da5a4 read from the process at the natural start cell (73,81), considered 20 candidate targets, rejected the direct ray and chose target (76,77) with the calculated route [[74,78],[75,77],[76,77],[76,77]] (client cell centre (742,403), Manhattan distance 7, 9-cell footprint). One bounded ground command was sent with the proven move-then-hold procedure; the cursor-world gate converged (cursor_world_gate true) and the native server accepted it (destination [0,0] -> [76,77]). The native route buffer read back from the process equals the same-frame calculated expectation element-wise, [[74,78],[75,77],[76,77],[76,77]] (route initialized 1, remaining_index 2, current_cell [74,78]); native_route_match is true for this frame. The read-only sampler (2102 samples, 0 errors) observed contiguous intermediate cells (73,81) -> (73,80) -> (74,79) -> (74,78) -> (74,77) -> (75,77) -> (76,77) over 0.65 s with action 4, a distinct velocity vector per route leg, and path_remaining 2 -> 2 -> 2 -> 1 -> 1 -> 0, then a settled end state in the requested cell: current_cell and destination [76,77], action 0, velocity [0,0], path_remaining 0, position (915,697) (from (882,733)). Controlled actor identity held throughout: entity_id 1, vtable 0x1408e4a8, selected_entity_id 1, camera fields [176,294,44,73] unchanged pre/post/arrival and viewport [0,0,1024,720]. The run finished as COMPLETED_SLOT1MOVE with cleanup_ok true. No production code, Tk viewer or static-analysis change was made; the real RL_5 viewer has still not consumed a detour.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": true,
+    "attached": false,
+    "input_sent": true,
+    "instrumentation": false,
+    "result": "Owned and disposable: runtime/disposable/work dxwnd + game launched by the reused movement759/slot1move runner chain, slot1 loaded, one bounded ground command sent after a reviewed screenshot gate, arrival allowed to settle, then the run terminated its own game/DXWnd. Acquisition was ReadProcessMemory only (cleanup.debugger: no_int3_design true, patched_sites_remaining [], watch_was_armed false); no debugger, breakpoint, injected call, patch or process write. The sampler thread is read-only over process memory."
+  },
+  "reused_evidence": [
+    {
+      "path": "runs/iteration1005-nonsouthwest-arrival/observe.py",
+      "meaning": "The staged one-shot observer executed here (transform-only validation had already passed at Iteration1005). It reuses the proven movement759 runner chain unchanged except for the natural-start exact-frame selector and the settled-arrival assertion."
+    },
+    {
+      "path": "runs/movement759-terrain-detour-distinct/observe.py",
+      "meaning": "The runner chain (menu -> slot1 load -> gated ground command -> settle -> arrival capture) that owns launch, screenshot gates, memory acquisition and cleanup."
+    },
+    {
+      "path": "runs/iteration671-slot1move/slot1move.py",
+      "meaning": "Base runner main(): immutable-input fingerprints, disposable reset, DxWnd launch, window/focus/identity gates, load flow, ground gesture callback and the finally-block cleanup that produced the verified cleanup record."
+    },
+    {
+      "path": "replay/ground_routes.py",
+      "meaning": "Existing bounded NativeRouteWorld terrain/occupancy planner reused unchanged as the same-frame comparison oracle for the native route buffer."
+    },
+    {
+      "path": "evidence/product-iteration-1005.json",
+      "meaning": "Prior iteration: selector design, offline replay selection and the correction of the Iteration1004 tuple-vs-list comparison error."
+    },
+    {
+      "path": "evidence/product-iteration-1004.json",
+      "meaning": "Prior research-only native route agreement without settled arrival; the fixed staging cell (73,71) it used stays abandoned."
+    },
+    {
+      "path": "evidence/scenarios/slot1-rl5-movement.json",
+      "meaning": "Declared supported target-cell set and scenario admission used by the reused runner chain."
+    }
+  ],
+  "new_runtime_evidence": [
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/commands.json",
+      "meaning": "The single command event: target [76,77], client [742,403], cursor_world_gate true, pre/post destination [0,0] -> [76,77], native route cells [[74,78],[75,77],[76,77],[76,77]], route initialized 1 / remaining_index 2 / current_cell [74,78], native_route_match true, expectation label PORT_CALCULATED_EXPECTATION_NOT_NATIVE_OBSERVATION on frame 6b6a7f78..., controlled identity (entity 1, vtable 0x1408e4a8)."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/arrivals.json",
+      "meaning": "Settled arrival: arrival_cell [76,77] equal to the target, position (915,697), movement action 0, velocity [0,0], path_remaining 0, destination [76,77], selected_entity_id 1."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/adaptive-selections.json",
+      "meaning": "Live selector record: exact command-time frame sha256, natural start (73,81), chosen non-southwest indirect target (76,77), calculated route, 20 candidates, 9-cell footprint, the raw LE-i32 occupancy grid the decision used, and the explicit PORT_CALCULATED_EXPECTATION_NOT_NATIVE_OBSERVATION label."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/samples.json",
+      "meaning": "Read-only sampler rows (2102 samples, 0 errors, ~11 ms interval) covering baseline, the commanded traversal and the settled state; source of the intermediate-cell and velocity evidence."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/screenshots/before-command.png",
+      "meaning": "The reviewed gate frame (sha256 2a651615ae2d913b32773057a8a1280c7557bb32f3e65507528ed002bc840416, 1100791 bytes)."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/screenshots/detour-arrival.png",
+      "meaning": "Post-settlement frame (sha256 4aa425a417dd04078ce5e1fce7940036e46d6afef28482a7c400f3782249cabf, 1045589 bytes); the same loaded slot1 scene with the HUD line for the current actor, used together with the before-command frame as the visual gate."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/allow-ground-input",
+      "meaning": "The gate release record written only after the before-command frame was visually reviewed."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/runtime-observation.json",
+      "meaning": "Run manifest and cleanup record: status COMPLETED_SLOT1MOVE, cleanup_ok true, no_int3_design true, reset_after passed with baseline_hashes_match true and external_writes false, owned_orphans_absent true, HKCU restored, game/DXWnd terminated, preserved runtime artifacts (dxwnd.gui.log, dxwnd.ini)."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/runner-console.log",
+      "meaning": "Full runner console output including the immutable-input fingerprints of the three configured input roots."
+    }
+  ],
+  "offline_evidence": [
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/analyze_trajectory.py",
+      "meaning": "Reproducible read-only analysis of the retained run outputs; writes trajectory-analysis.json. Adds falsifiable checks: the selector's frame hash must occur in the sampler rows, the native route must equal the same-frame expectation, the distinct-cell steps must be adjacent with non-increasing path_remaining once commanded, no consecutive moving sample may jump more than one cell (teleport test), and the settled end state must equal the requested target."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/trajectory-analysis.json",
+      "meaning": "The derived verification record: acceptance {selector_frame_is_from_this_run, native_route_equals_same_frame_expectation, traversal_is_cell_by_cell, settled_at_requested_target, cleanup_verified} all true, plus the per-step traversal table, the 0.556-cell maximum consecutive-sample step, per-leg velocity vectors, position bbox x 882..915 / y 697..733 and the cleanup block."
+    }
+  ],
+  "method_change": "The previously staged selector was finally executed against the live game, so the target is no longer a prediction from a retained 2026-10-04 frame: the live run re-selected from its own command-time frame (6b6a7f78..., a different frame hash from both the Iteration1005 offline replay frame 89acbd09... and the first baseline sample frame d786b61f... of this run) and the native route buffer agreed with the freshly calculated expectation on that same frame. Additionally, the screenshot gate was used as a real human gate (the before-command frame was reviewed before writing allow-ground-input), and the arrival verification was strengthened from 'the endpoint cell is right' to a traversal test: contiguous intermediate cells with monotone path_remaining and a bounded consecutive-sample displacement, so a teleport or a silently different path cannot pass. Observed per-leg velocity vectors changed with the traversed leg geometry ([2.0865,-4.6947] then [4.856,-2.8326] then [5.7582,-0.8226]); exact per-leg turn/tick arithmetic is not claimed here.",
+  "implementation": {
+    "production_code_changed": false,
+    "calculated_port_behavior_added": false,
+    "native_behavior_recovered": true,
+    "files": [],
+    "details": "No production, GroundMovement, Tk viewer, test or documentation change. The observation harness stays under runs/ (git-ignored), reusing the existing runner chain and the existing NativeRouteWorld planner as the comparison oracle."
+  },
+  "verification": {
+    "runner": "observe.py --validate-only passed again on the current tree (transform-only, no process), then the same script ran the live bounded capture with --run-dir=runs/iteration1006-nonsouthwest-arrival.",
+    "actual_consumer": "NOT exercised. The real Tk RL_5 viewer was not launched, no route family was integrated into GroundMovement, and no post-route command continuity was measured; that is plan step 3/4 and remains open.",
+    "native_comparison": "Native route buffer [[74,78],[75,77],[76,77],[76,77]] equals the same-frame NativeRouteWorld expectation element-wise (native_route_match true), and the settled current_cell/destination equal the requested target (76,77) with action 0, velocity [0,0] and path_remaining 0. Traversal analysis: 6 contiguous intermediate cells, non-increasing path_remaining, maximum consecutive-sample step 0.556 cells.",
+    "runtime_cleanup": "cleanup_ok true: owned game and DXWnd terminated, disposable reset passed with baseline_hashes_match true and external_writes false, no owned orphan process, HKCU restored, input integrity true for authoritative_zlato2, authoritative_dxwnd and legacy_zlato2, no debugger state to restore (no_int3_design, patched_sites_remaining []). Only the two expected run-local artifacts were preserved (dxwnd.gui.log, dxwnd.ini)."
+  },
+  "remaining_limits": [
+    "The cycle outcome is not met: the detour is native-observed but not usable through the actual viewer, because no route/segment family was integrated into GroundMovement and the real Tk RL_5 consumer was not exercised in this iteration.",
+    "Native support covers one target family on one scene/frame: slot1 RL_5, natural start (73,81), target (76,77), one command-time occupancy/footprint snapshot. No other quadrant/target, no second frame, and no dynamic-NPC variation was compared.",
+    "Camera fields were unchanged before and after the command (no camera-follow exercise), and no post-route world command/arrival continuity was measured.",
+    "The before-command and arrival frames differ in tint and in apparent actor screen positions; they were used only as a human gate (loaded gameplay scene, never blank/menu). No pixel-level or camera-projection claim is made, and memory-level fields remain the authoritative evidence.",
+    "The observation harness lives under the git-ignored runs/ tree and depends on the retained movement759/iteration671 runner chain; no reusable production capture tool was promoted by this iteration.",
+    "Exact per-leg velocity/turn arithmetic is not established here; the recorded per-leg velocity vectors are only reported as observed."
+  ],
+  "next_action": "Next authorized invocation: continue RE-C026 r1 with a durable start (3/4 consumed) at plan step 3 - integrate only the established bounded route/segment subset through the existing GroundMovement interfaces and the real RL_5 viewer, admitting the captured/admitted world-input scenario with an explicit label, keeping unknown directions/occupancy cases fail-closed, and then exercise the actual viewer consumer with independent expectations and an ablation. Do not re-stage the abandoned fixed staging cell (73,71) and do not hardcode the captured waypoint list; if the route is materially invalidated or no useful in-plan alternative remains, request early review instead.",
+  "state_integrity": {
+    "recorded_at_iteration": 1006,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

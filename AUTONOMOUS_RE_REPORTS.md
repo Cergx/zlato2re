@@ -40,3 +40,70 @@ RE-C026 r1 / Iteration1004 — research-only, partial result. Intended: obtain a
 <!-- re-report {"iteration": 1005, "iteration_id": "Iteration1005", "cycle_id": "RE-C026", "outcome": "interrupted", "body_sha256": "945da68768c03558570e0a2152d9bf722e2f03507561125528edb6244ab8b02c"} -->
 RE-C026 r1 / Iteration1005 — interrupted, no runtime launched. An explicit operator stop was present in runs/opencode-control/STOP (requested 2026-10-18T01:06:38Z) when this invocation read it, so the native experiment was not started. Durable work completed before the stop: a bounded one-shot observer (runs/iteration1005-nonsouthwest-arrival/observe.py) that drops the twice-rejected fixed staging cell and instead picks a non-southwest indirect target from the exact command-time terrain/occupancy frame at the natural slot1 start (73,81), requiring a blocked direct ray, an available bounded occupied route, and a multi-bend (>=4 route cells) preference; its transform-only validation passed without launching a process. The selector was then replayed offline over the retained Iteration1004 capture (1324 samples, 69 error-free frames): it produced candidates on 1010 rows and chose (73,81) -> (75,76) with NativeRouteWorld route [[73,77],[74,76],[75,76],[75,76]] on frame 89acbd09.... The same replay corrects the Iteration1004 record: that run's native_route_match=false was only the tuple-vs-list comparator — its recorded native route [[63,73],[62,72],[62,72]] is exactly equal to the same-frame expectation, so native route agreement for that frame is confirmed. No settled arrival was captured, no native route was observed, no production or Tk behavior changed, and no process or instrumentation cleanup was needed (process enumeration found none). Evidence: evidence/product-iteration-1005.json. Next: after an explicit operator resume, run the already-staged observer against a fresh exact-frame target, capture settled native arrival, then integrate only the supported bounded subset through GroundMovement and the real RL_5 viewer.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1006, "iteration_id": "Iteration1006", "cycle_id": "RE-C026", "started_utc": "2026-10-18T13:10:23.697214+00:00"} -->
+
+<!-- re-report {"iteration": 1006, "iteration_id": "Iteration1006", "cycle_id": "RE-C026", "outcome": "partial", "body_sha256": "3cfff6efb6cbb9524feb16741f28fa355feb3c6fcb16f2fe11416a13bdda4686"} -->
+RE-C026 r1 / Iteration1006 -- partial, one native milestone achieved (plan step 2).
+Intended: run the Iteration1005 staged exact-frame natural-start observer, review the
+before-command screenshot gate, let the live selector re-pick the target from the exact
+command-time occupancy/terrain frame, and require both native route-buffer agreement with
+the same-frame NativeRouteWorld expectation and a settled native arrival in the requested
+target cell. No viewer/production integration.
+
+Actual: one bounded disposable slot1 RL_5 run, read-only sampling only, no debugger,
+breakpoint, patch or injected call. The gate frame (screenshots/before-command.png,
+sha256 2a651615ae2d913b32773057a8a1280c7557bb32f3e65507528ed002bc840416) was reviewed as a
+loaded gameplay scene (party portraits, minimap, terrain, three actors, HUD) and only then
+released through runs/iteration1006-nonsouthwest-arrival/allow-ground-input. The live
+selector then chose from its own command-time frame
+(6b6a7f7859fa22a0a43e764138e3f8d2e3bb6b607f3b645636a7dbd2224da5a4, natural start 73,81,
+20 candidates, direct ray blocked): target (76,77), calculated route
+[[74,78],[75,77],[76,77],[76,77]], client cell centre (742,403).
+
+Native result: the single bounded ground command was accepted (destination 0,0 -> 76,77,
+cursor-world gate converged) and the native route buffer read back from the process equals
+that same-frame expectation element-wise -- [[74,78],[75,77],[76,77],[76,77]],
+initialized 1, remaining_index 2, current_cell [74,78], native_route_match true. The
+read-only sampler (2102 samples, 0 errors) recorded contiguous intermediate cells
+(73,81)->(73,80)->(74,79)->(74,78)->(74,77)->(75,77)->(76,77) over 0.65 s with
+path_remaining 2->2->2->1->1->0 and a distinct velocity vector per route leg, then a
+settled end state in the requested cell: current_cell and destination (76,77), action 0,
+velocity (0,0), path_remaining 0, position (915,697) from (882,733). Controlled actor
+identity held throughout (entity_id 1, vtable 0x1408e4a8, selected_entity_id 1, camera
+fields 176,294,44,73 unchanged pre/post/arrival, viewport 0,0,1024,720).
+
+Verification: observe.py --validate-only passed again before the run; the run finished as
+COMPLETED_SLOT1MOVE with cleanup_ok true (disposable reset passed, baseline hashes matched,
+external_writes false, no owned orphan process, HKCU restored, input integrity true for
+authoritative_zlato2/authoritative_dxwnd/legacy_zlato2, no debugger state to restore). The
+reproducible analysis runs/iteration1006-nonsouthwest-arrival/analyze_trajectory.py derives
+trajectory-analysis.json and passes all five falsifiable checks, including that the
+selector frame hash really occurs in this run's sampler rows, that the distinct-cell steps
+are adjacent with non-increasing path_remaining once commanded, and that no consecutive
+moving sample jumps more than one cell (0.556 cells maximum, so no teleport). Only the two
+expected run-local artifacts were preserved (dxwnd.gui.log, dxwnd.ini).
+
+Limits (why this is partial, not the cycle outcome): the real Tk RL_5 viewer was not
+launched and no route/segment family was integrated into GroundMovement, so the plan's
+"usable through the actual viewer" completion is not met and no post-route command
+continuity was measured. Native support here covers one target family on one scene/frame
+(slot1 RL_5, 73,81 -> 76,77) with camera fields unchanged; exact per-leg velocity/turn
+arithmetic is not claimed. The before-command and arrival frames differ in tint and in
+apparent actor screen positions and were used only as a human gate -- no pixel-level or
+camera-projection claim is made; memory-level fields remain authoritative. The observation
+harness stays under the git-ignored runs/ tree and depends on the retained
+movement759/iteration671 runner chain.
+
+Accounting: RE-C026 r1, N=4, 3/4 starts consumed (Iteration1006 started durably before
+work). Exactly one report. No pending review: the result was achieved in-plan and one start
+remains for the integration milestone; the abandoned fixed staging cell (73,71) stays
+abandoned.
+
+Next single step (STATE Current NEXT): integrate only the established route/segment subset
+through the existing GroundMovement/NativeRouteWorld interfaces and admit the captured
+scenario with an explicit label, then exercise the actual viewer at scales 1 and 2 with
+post-route command continuity and the deliberate ablation, unknown/blocked directions
+fail-closed; no hardcoded waypoint list, no target exception, no new actor/world model.
+See evidence/product-iteration-1006.json and runs/iteration1006-nonsouthwest-arrival/.
+<!-- /re-report -->
