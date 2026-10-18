@@ -238,3 +238,24 @@ observed bottleneck, bounded change, measured baseline or honest observable prox
 acceptance/regressions, benefit and limits. No speculative optimization, weaker gates
 or repeated infrastructure polishing. Workflow operations do not consume RE N, but
 must not become the main workload. Optional user assistance never stops other work.
+
+## OpenCode transport without a new lifecycle
+
+`docs/OPENCODE_AUTONOMOUS.md` defines the project-local OpenCode entry point.
+OpenCode's free DeepSeek primary uses its native tools/current-invocation todos;
+the same bounded OMP Sol/Luna specialists are dispatched via
+`tools/omp_specialist_bridge.py`, not OpenCode role aliases. The bridge must verify
+actual provider/model metadata and definition identity, not a model's self-label.
+Returned receipts/results live in the shared checkout; use their identities for
+the existing pending-review/reporting protocol. Archive/reset/activation and
+one-reporter-per-closed-cycle rules above are unchanged. Diagnostic bridge checks
+write scratch artifacts only and do not request review, change plans, acknowledge
+reporting or append fabricated cycle results.
+
+The accounting helper is harness-neutral and does not verify model routing.
+That verification belongs to the dispatch adapter and parent; no existing
+accounting condition is weakened. The runner serializes its own primary invocations,
+uses fresh file-backed context, stops on provider/ownership/accounting failure and
+retains interruption markers. It cannot prevent a manually launched unrelated
+executor: never run autonomous OMP and OpenCode concurrently. Existing OMP commands
+remain the fallback after explicit stop, ownership/cleanup and accounting checks.

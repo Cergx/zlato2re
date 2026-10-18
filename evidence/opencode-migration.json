@@ -1,0 +1,103 @@
+{
+  "schema": "zlato2re.harness-migration.v1",
+  "kind": "workflow_migration_not_RE_iteration",
+  "status": "READY",
+  "environment": "native Windows x64; existing Python 3.13.14/toolchain retained",
+  "installation": {
+    "package": "opencode-ai",
+    "version": "1.19.3",
+    "source": "https://registry.npmjs.org/opencode-ai/-/opencode-ai-1.19.3.tgz",
+    "integrity": "sha512-wDRcUlMDibaLzecIGvVGUA9naghXVqzCWcUE7N3qagpGiLSUlU4VbixI+bpsErwJp+AAuSO2lhSr/XxJl7XbrQ==",
+    "official_windows_method": "https://opencode.ai/docs/",
+    "provenance_record": "runs/opencode-migration/npm-source.json",
+    "omp_fallback_version": "18.11.3",
+    "rtk_version": "0.50.0; explicit command available, no OMP hook transferred"
+  },
+  "primary": {
+    "agent": "re-executor",
+    "provider": "opencode",
+    "model": "deepseek-v4.1-flash-free",
+    "paid_model_not_selected": "deepseek-v4.1-flash",
+    "authentication": "Zero OpenCode stored credentials at setup; real Free requests succeeded without login or billing setup",
+    "availability_limit": "Temporary Free offering, not permanent unlimited access; no fallback/purchase/auto-reload configured",
+    "first_real_request": "runs/opencode-migration/primary-minimal.jsonl",
+    "first_request_export": "runs/opencode-migration/primary-minimal-export.json",
+    "observed_request_result": "MIGRATION_FREE_OK; assistant metadata opencode/deepseek-v4.1-flash-free; reported cost 0",
+    "resolved_pin_check": "runs/opencode-migration/resolved-config-final.json",
+    "paid_override_negative_control": "runs/opencode-migration/paid-override-rejection.txt"
+  },
+  "specialist_transport": {
+    "choice": "bounded OMP print-session bridge; no competing native OpenCode Sol/Luna agent implementation",
+    "reason": "OpenCode has no installed subscription credentials; OMP aliases/authentication are not automatically portable. Reuse supported existing OMP authentication without copying tokens. Installed OMP has no direct named-agent CLI, so adapter loads exact existing specialist body/tool policy with role alias, unique fresh session and actual provider/model/thinking metadata verification.",
+    "strategist": {
+      "definition": ".omp/agents/re-strategist.md",
+      "role": "@slow",
+      "actual_provider_model": "openai-codex/gpt-6.1-sol",
+      "thinking": "high",
+      "routing_verified": true,
+      "receipt": "runs/opencode-migration/20261018T004912Z-821cc7d8.json",
+      "shared_checkout_proof": "runs/opencode-migration/strategist-primary-proof.md",
+      "primary_dispatch_log": "runs/opencode-migration/primary-strategist-corrected.jsonl"
+    },
+    "reporter": {
+      "definition": ".omp/agents/re-results-reporter.md",
+      "role": "@task",
+      "actual_provider_model": "openai-codex/gpt-6-luna",
+      "thinking": "medium",
+      "routing_verified": true,
+      "receipt": "runs/opencode-migration/20261018T004753Z-06ac6623.json",
+      "primary_dispatch_log": "runs/opencode-migration/primary-real-specialist-final.jsonl",
+      "output_scope": "Russian migration diagnostic in bridge result only; no RESULTS_RU or cycle result created"
+    },
+    "recovered_tool_error_check": "runs/opencode-migration/20261018T005142Z-d73abbcd.json",
+    "recovered_tool_error_result": "Intentional absent-file read failed, actual STATE was read afterward, final RECOVERY_CONTROL_OK; status completed, exact Luna routing verified, tool error retained",
+    "ownership": "Existing workflow ownership retained as policy, not filesystem/shell-write enforcement; parent still verifies semantic owner edits/archives/receipts"
+  },
+  "tools_and_runner_checks": {
+    "one_shot": "runs/opencode-invocations/20261018T005124-7588f32a/result.json",
+    "actual_tools": "Free primary read authoritative files and ran python tools/re_workflow.py status",
+    "mcp_image_skill": "runs/opencode-migration/primary-mcp-image.jsonl",
+    "mcp_image_export": "runs/opencode-migration/primary-mcp-image-export.json",
+    "mcp_result": "Existing Ghidra backend was reused; native OpenCode ghidra-mcp_list_open_programs returned Client.dll metadata; no new backend launched or owned",
+    "image_result": "Existing screenshot read via image-capable read tool after loading image-comparator skill; visible three character sprites described. No actor/cell identity or image-score semantic claim",
+    "repeat_stop": "runs/opencode-migration/repeat-stop-console.txt",
+    "repeat_result": "Real repeat --check --max-invocations 2 ran exactly one diagnostic; explicit stop while active prevented the next invocation; stopped one-shot launched no session; resume cleared marker without launching",
+    "duplicate_lock": "runs/opencode-migration/duplicate-executor-check.txt",
+    "interruption": "runs/opencode-migration/interrupted-check-with-child.txt",
+    "recovery": "runs/opencode-migration/interruption-child-reconcile.txt",
+    "interruption_result": "Bounded timeout stopped only owned OpenCode child tree; retained ownership/lock/logs and unchanged accounting; explicit child-aware reconciliation succeeded",
+    "model_verification": "Primary session exports for MCP/image and specialist-dispatch checks contain only opencode/deepseek-v4.1-flash-free assistant messages, reported cost 0",
+    "lifecycle": "Instruction-driven semantic dispatch plus runner serialization/preflight/stop/error checks; no daemon/hook/scheduler installed"
+  },
+  "accounting_preserved": {
+    "state_highwater": 1004,
+    "cycle_id": "RE-C026",
+    "revision": 1,
+    "N": 4,
+    "consumed_starts": [1004],
+    "next_iteration": 1005,
+    "pending_review": null,
+    "pending_reporting": null,
+    "unfinished": [],
+    "all_eight_authoritative_file_hashes_unchanged": true,
+    "baseline": "runs/opencode-migration/baseline.json",
+    "unrelated_changes": "runs/opencode-migration/working-tree-before.txt",
+    "no_RE_begin_finish_review_closure_or_cycle_result": true
+  },
+  "failed_checks_retained": [
+    "First Ghidra transport using Windows os.execve failed tools discovery; inherited stdio subprocess.call fixed it. See mcp-debug.log and opencode-mcp-status-second.txt.",
+    "Initial Sol diagnostic used optional OMP semantic find; its external judge returned HTTP402. Preserved receipt 20261018T004245Z-1ed9e058.json. Per-process overlay now disables only optional find and model fallback, without changing user mappings.",
+    "First find-disabled retry still requested find in --tools and failed before a model call: receipt 20261018T004730Z-07c2aa6a.json. Runtime allowlist now omits find while checking the unchanged source definition policy.",
+    "OpenCode diagnostic briefly used wrong Sol comparison spelling; corrected against actual metadata, retaining the complete primary-strategist-corrected.jsonl trace. Actual model is gpt-6.1-sol, not gpt-6-sol."
+  ],
+  "cleanup_and_limits": [
+    "No RE iteration or indefinite repetition launched; no executor/specialist lock or owned game/DXWnd process remains.",
+    "OMP configuration/authentication/mappings and all active lifecycle authority bytes are unchanged; AGENTS and protocol gained scoped harness-dispatch instructions only.",
+    "Adapter lock serializes adapter invocations, not arbitrary manually launched OMP/OpenCode processes; do not run another autonomous primary concurrently.",
+    "Fresh compact file-backed sessions are used; OMP memory/eval/internal URLs/RTK hooks are not falsely presented as migrated APIs.",
+    "Native screenshot gating still requires evidence/identity discipline; successful image ingestion does not establish semantic correctness for arbitrary frames.",
+    "Native OpenCode subscription login for Sol/Luna was not configured or asserted; the verified bridge depends on existing OMP installation/login and local specialist definitions.",
+    "Normal npm installation/cache and OpenCode session/database/log files exist in user-local application directories; controllable migration logs remain under project runs. No credentials copied or committed."
+  ],
+  "handoff": "docs/OPENCODE_AUTONOMOUS.md"
+}

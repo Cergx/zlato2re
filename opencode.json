@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
+  "default_agent": "re-executor",
+  "autoupdate": false,
+  "share": "disabled",
+  "enabled_providers": ["opencode"],
+  "provider": {
+    "opencode": {"whitelist": ["deepseek-v4.1-flash-free"]}
+  },
+  "instructions": ["docs/OPENCODE_AUTONOMOUS.md"],
+  "mcp": {
+    "ghidra-mcp": {
+      "type": "local",
+      "command": ["python", "tools/opencode_ghidra_mcp.py"],
+      "enabled": true,
+      "timeout": 30000
+    }
+  },
+  "skills": {"paths": [".omp/skills"]},
+  "agent": {
+    "re-executor": {
+      "description": "Execute one autonomous RE invocation from durable STATE, with bounded OMP Sol/Luna specialist dispatch.",
+      "mode": "primary",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "prompt": "Read AGENTS.md and docs/OPENCODE_AUTONOMOUS.md. Follow the existing cycle protocol. Use tools/omp_specialist_bridge.py for real re-strategist/re-results-reporter dispatch; never delegate their ownership to a DeepSeek subagent. One meaningful RE milestone per external invocation. Migration-check prompts must not start RE or mutate accounting. Never substitute a paid model or another free model.",
+      "permission": {"*": "allow", "task": "deny"}
+    }
+  },
+  "permission": {"*": "allow", "task": "deny"}
+}
