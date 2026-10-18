@@ -1,0 +1,87 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1004,
+  "cycle_id": "RE-C026",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Compare a native non-southwest indirect route against the existing planner",
+  "status": "RESEARCH_ONLY_NATIVE_ROUTE_MATCHED_ARRIVAL_UNOBSERVED",
+  "intended_outcome": "Establish one native-backed non-southwest RL_5 indirect route from exact terrain and occupancy inputs, then integrate it through the existing calculated movement and viewer consumers if supported.",
+  "actual_result": "A run with a wrapper error later in its capture sequence nevertheless shows an accepted ordinary native move reaching staging cell (73,71) before the NameError stopped further observation. In another run, from command-time frame fbefd95ad5353ec7f749b95208a9862c0ab6f579eadb2cb87c2bf3486c464e1e, the selected native actor was at (73,71); an adaptive target selector chose the non-southwest target (62,72) because its direct terrain ray was blocked while the bounded occupancy route was available. Native command data contains route cells [[63,73],[62,72],[62,72]], matching the same-frame NativeRouteWorld expectation element-for-element after coordinate representation normalization. Post-command sampling shows the actor in flight toward (62,72), with first route leg (63,73). The native_route_match flag was false because its comparator compared tuple pairs with JSON list pairs; the recorded route values themselves agree. The corrected-comparator run later failed before the detour because the fixed staging destination was not accepted. No settled arrival at (62,72), post-route command, or production port behavior was verified.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": false,
+    "result": "Ordinary native input and read-only same-session observation only. Stage arrival and accepted detour route-start were observed; detour settled arrival was not. No production port behavior is claimed."
+  },
+  "reused_evidence": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "meaning": "Active C026 r1 outcome and acceptance criteria; no cycle closure or budget extension."
+    },
+    {
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "meaning": "Existing bounded movement context reused as static background, not substituted for the new native command-time occupancy."
+    },
+    {
+      "path": "replay/ground_routes.py",
+      "meaning": "Existing NativeRouteWorld occupancy, terrain visibility and ordered route planner used to form the independent same-frame expectation."
+    }
+  ],
+  "new_runtime_evidence": [
+    {
+      "path": "runs/iteration1004-staged-terrain-detour-second/runtime-observation.json",
+      "meaning": "Native staging command is accepted and ends at (73,71) in samples.json; screenshots/staging-arrival.png visually confirms the same cell. The wrapper subsequently failed on NameError before observing the detour."
+    },
+    {
+      "path": "runs/iteration1004-staged-terrain-detour-third/adaptive-selections.json",
+      "meaning": "Exact frame association fbefd95ad5353ec7f749b95208a9862c0ab6f579eadb2cb87c2bf3486c464e1e, controlled actor identity, start (73,71), selected target (62,72), and same-frame calculated route expectation."
+    },
+    {
+      "path": "runs/iteration1004-staged-terrain-detour-third/commands.json",
+      "meaning": "Native detour command accepted with route cells [[63,73],[62,72],[62,72]]; post-up state records in-flight movement and first route leg."
+    },
+    {
+      "path": "runs/iteration1004-native-detour-complete/samples.json",
+      "meaning": "A materially equivalent staging rejection explained by entity 2 occupying the staging footprint at command time."
+    },
+    {
+      "path": "runs/iteration1004-native-route-arrival-final/runtime-observation.json",
+      "meaning": "After comparator normalization, the fixed stage target was still rejected before detour input; cleanup result is preserved. No further fixed-cell retry was made."
+    },
+    {
+      "path": "runs/iteration1004-rl5-adaptive-detour/observe.py",
+      "meaning": "Reusable bounded exact-frame selector and existing runtime-runner wrapper used for this observation."
+    },
+    {
+      "path": "runs/iteration1004-staged-terrain-detour/observe.py",
+      "meaning": "Small launcher recording the invocation pattern for the reusable helper; no general automation framework was added."
+    }
+  ],
+  "method_change": "Replaced stale fixed-target selection with a command-time occupancy/terrain selector and compared the planner output to the actual native route from the identical frame. The accepted route disproves the assumption that this directional slice is wholly unreachable. After two fixed (73,71) staging-command rejections involving transient entity occupancy, stopped retrying that exact setup. The native route-arrival portion remains incomplete.",
+  "implementation": {
+    "production_code_changed": false,
+    "calculated_port_behavior_added": false,
+    "native_behavior_recovered": false,
+    "files": [],
+    "details": "No production change. An exact route-start observation is not treated as route arrival or viewer integration."
+  },
+  "verification": {
+    "runner": "The owned observer's syntax and validate-only checks passed. Recorded route coordinate values agree after normalizing tuple/list representation; the fixed-normalization native rerun stopped at staging before reaching that comparison. The successful earlier command data directly retains native route and same-frame expectation.",
+    "actual_consumer": "Not exercised in the runnable Tk viewer during this iteration.",
+    "runtime_cleanup": "The failed and completed owned runs retained cleanup status and disposable-baseline reset evidence in their run manifests. No owned runtime or instrumentation was left running."
+  },
+  "remaining_limits": [
+    "The non-southwest detour's native settled arrival at (62,72) remains unobserved; command acceptance and in-flight route are not arrival.",
+    "Two equivalent attempts to use fixed staging cell (73,71) were rejected due to transient occupancy. Do not repeat that fixed staging setup; choose a new exact-frame safe staging cell or change method.",
+    "No route family has been promoted into GroundMovement and the actual Tk viewer has not consumed this detour. Captured position injection, route fixture playback and waypoint hardcoding remain out of scope."
+  ],
+  "next_action": "Continue within C026 r1 by selecting a fresh staging cell from current exact-frame occupancy/footprint data rather than retrying (73,71), then recompute a selector-chosen non-southwest indirect target and capture native settled arrival. If supported, integrate the established bounded route/segment subset immediately through GroundMovement and the actual RL_5 viewer within this same cycle; retain unknown cases fail-closed. If the new selector yields no safe discriminating attempt, pivot within plan and request early review only if no useful alternative remains.",
+  "state_integrity": {
+    "recorded_at_iteration": 1004,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

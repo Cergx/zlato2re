@@ -28,3 +28,9 @@ high-water1003 and sole NEXT, then dispatch one closed-C025 task-role reporter.
 No completed Russian result is claimed here. Default owns pending/reporting status.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1004, "iteration_id": "Iteration1004", "cycle_id": "RE-C026", "started_utc": "2026-10-17T22:38:29.067555+00:00"} -->
+
+<!-- re-report {"iteration": 1004, "iteration_id": "Iteration1004", "cycle_id": "RE-C026", "outcome": "research-only", "body_sha256": "e012593c9af21ea554c106d816a8331f9040944f8d6df67da05df9dc62c60930"} -->
+RE-C026 r1 / Iteration1004 — research-only, partial result. Intended: obtain a native-backed non-southwest RL_5 detour and integrate it through the real mover. Ordinary native movement reached staging (73,71). From exact command-time frame fbefd95..., the selector chose target (62,72); NativeRouteWorld predicted [[63,73],[62,72],[62,72]], matching the accepted native route element-for-element after tuple/list normalization. Native post-command samples show movement in flight, not settled arrival. A later fixed-normalization run failed before the detour because the staging target was not accepted; entity 2 occupied the same staging footprint in another equivalent run. Stopped retrying the fixed cell. No production behavior or actual Tk consumer change. Evidence: evidence/product-iteration-1004.json and the linked runs/iteration1004-* paths. Next: choose a new exact-frame safe stage, capture settled arrival, then integrate supported behavior inside C026. Usage/time unavailable.
+<!-- /re-report -->
