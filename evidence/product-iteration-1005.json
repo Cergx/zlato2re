@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1005,
+  "cycle_id": "RE-C026",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Exact-frame natural-start non-southwest indirect selector (stopped before native launch)",
+  "status": "INTERRUPTED_BEFORE_RUNTIME_CAPTURE_OFFLINE_SELECTOR_VERIFIED",
+  "intended_outcome": "Begin Iteration1005 under RE-C026 r1 by abandoning the twice-rejected fixed staging cell, selecting a fresh non-southwest indirect RL_5 target from exact command-time terrain/occupancy/footprint data at the natural slot1 start, capturing a settled native arrival, and then integrating the supported bounded route subset through GroundMovement and the real Tk viewer.",
+  "actual_result": "No native runtime was launched. An explicit operator stop request was present in runs/opencode-control/STOP (requested_utc 2026-10-18T01:06:38.093122+00:00), so the harness directive to stop safely without starting new RE work was applied and the native experiment was not started. Durable offline work completed before the stop: (1) runs/iteration1005-nonsouthwest-arrival/observe.py, a one-shot observer that reuses the proven movement759 runner chain unchanged except for a natural-start selector and a settled-arrival assertion; the selector is only allowed to pick a target whose direct terrain ray is blocked, whose bounded occupied route exists, and which is non-southwest (destination x > start x or y > start y); it prefers a genuinely multi-bend route (>= 4 route cells) and then the shortest walk. Its transform-only validation passed without launching any process. (2) runs/iteration1005-nonsouthwest-arrival/offline_select.py replayed the selector over the retained Iteration1004 capture rows (1324 samples, 69 exact occupancy frames, error-free). It selected a candidate on 1010 rows and 29 distinct targets, and chose (73,81) -> (75,76) on frame 89acbd09b8f2188f78cfc710c184324fe4d2388727a31aab1b97f315ec9e0876 with NativeRouteWorld route [[73,77],[74,76],[75,76],[75,76]] and client cell centre (730,394). No native route or arrival was observed in this iteration.",
+  "new_executable_behavior": [],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "Not launched by this iteration. No owned game, DXWnd, debugger or instrumentation process existed at stop time (process enumeration returned none), so no runtime cleanup or disposable-baseline reset was required."
+  },
+  "reused_evidence": [
+    {
+      "path": "evidence/product-iteration-1004.json",
+      "meaning": "Prior research-only result and the retained exact command-time frame, staging start and accepted native route this selector was built to extend."
+    },
+    {
+      "path": "runs/iteration1004-staged-terrain-detour-third/world-frames.json",
+      "meaning": "Retained raw 26x26 LE-i32 occupancy frames and registered actor footprints used for the offline selector replay; read-only, no new capture."
+    },
+    {
+      "path": "runs/iteration1004-staged-terrain-detour-third/commands.json",
+      "meaning": "Recorded native accepted route for the (73,71) -> (62,72) command; shows the failed comparison was representation-only."
+    },
+    {
+      "path": "replay/ground_routes.py",
+      "meaning": "Existing bounded NativeRouteWorld occupancy, terrain visibility and ordered route planner reused unchanged for the same-frame expectation."
+    }
+  ],
+  "new_runtime_evidence": [],
+  "offline_evidence": [
+    {
+      "path": "runs/iteration1005-nonsouthwest-arrival/observe.py",
+      "meaning": "Bounded one-shot observer: exact-frame natural-start selector, unchanged runner chain, native route vs same-frame expectation comparison with element-wise list normalization, explicit settled-arrival cell assertion. Transform-only validation passed; never launched."
+    },
+    {
+      "path": "runs/iteration1005-nonsouthwest-arrival/offline_select.py",
+      "meaning": "Replay proof that the selector produces a non-southwest indirect candidate on real captured frames without any game process."
+    }
+  ],
+  "method_change": "Removed the fixed staging cell entirely. The selector now works from the natural slot1 start (73,81) on the exact command-time frame, requiring a blocked direct terrain ray plus an available bounded occupied route, and prefers a multi-bend (>= 4 route cells) non-southwest indirect target. A second, independent finding from the replay: the Iteration1004 'third' run's native_route_match=false was solely the tuple-vs-list comparator; its recorded native route [[63,73],[62,72],[62,72]] is exactly equal to the same-frame NativeRouteWorld expectation [[63,73],[62,72],[62,72]], so the element-wise normalized comparison is the correct one and native route agreement for that frame is confirmed.",
+  "implementation": {
+    "production_code_changed": false,
+    "calculated_port_behavior_added": false,
+    "native_behavior_recovered": false,
+    "files": [],
+    "details": "No production, GroundMovement or Tk viewer change. A validated observation harness is staged under runs/ (ignored by git) but was not executed against the game because of the operator stop."
+  },
+  "verification": {
+    "runner": "observe.py --validate-only passed (transform-only; no game process launched) and offline_select.py replayed the selector over all 1324 retained Iteration1004 samples without error.",
+    "actual_consumer": "Not exercised in this iteration; the real RL_5 Tk viewer was not run and no route was integrated.",
+    "runtime_cleanup": "Nothing to clean: process enumeration at stop time found no owned GoldenLand.exe, dxwnd.exe, debugger or instrumentation process, and no runtime artifacts were produced by this iteration."
+  },
+  "remaining_limits": [
+    "No native runtime evidence was produced in this iteration; the settled non-southwest arrival remains unobserved and the selector's live behaviour is unverified against the game.",
+    "The chosen offline target (73,81) -> (75,76) is a prediction from a retained 2026-10-04 frame; live NPC occupancy may differ, so the live run must still re-select and re-verify.",
+    "No route family has been promoted into GroundMovement and the actual Tk viewer has still not consumed a native detour.",
+    "The invocation stopped because runs/opencode-control/STOP was present; resume requires an explicit operator `resume`, which this iteration did not (and must not) perform."
+  ],
+  "next_action": "When execution is explicitly resumed, run the already-staged runs/iteration1005-nonsouthwest-arrival/observe.py (reviewed before-command screenshot gate first), confirm the live exact-frame selector's target, require the native route buffer to equal the same-frame normalized expectation and the settled arrival cell to equal the requested target, then integrate the supported bounded subset through GroundMovement and the real RL_5 viewer with unknown cases fail-closed.",
+  "state_integrity": {
+    "recorded_at_iteration": 1005,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
