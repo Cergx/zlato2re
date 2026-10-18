@@ -134,6 +134,91 @@ tools/re_loop_selftest.mjs` (pure helpers and source invariants; also registered
 definition, so it must not run beside the headless runner, OMP or another executor;
 one invocation consumes one RE iteration exactly like any other external invocation.
 
+## Local retry-delay plugin (main executor, transient 5xx)
+
+`.opencode/plugins/retry-backoff.js` (auto-loaded project plugin, plain
+`{ id, setup }` default export) re-times retries of the main executor only:
+
+- scope: `model.providerID === "opencode" && model.id === "deepseek-v4.1-flash-free"`
+  (the primary executor's model) with `error.status` in 500/502/503/504 and a
+  `provider.*` error type. Other models, the Sol/Luna specialists, other providers
+  and every non-transient failure are untouched;
+- delays: retry 1 → 15 s, retry 2 → 30 s, retry 3 → 60 s, retry 4 and later → 120 s,
+  applied as `max(OpenCode's own proposal, that delay)`, so a longer delay OpenCode
+  already proposed — including a provider `Retry-After` it honoured — is never
+  shortened;
+- it never changes OpenCode's retry decision: `decision.retry` is only read and the
+  replacement is `{ ...event.decision, delay }`, so a failure OpenCode will not retry
+  is never made retryable, the attempt count is OpenCode's own, and the built-in
+  attempt cap is unchanged;
+- it calls no session API at all — no `prompt`, no `synthetic`, no `interrupt`, no new
+  execution, no `continue`, no tool or file access — so it cannot re-send a request,
+  start a turn or cancel anything. Every decision (agent, model, status, attempt,
+  proposed and applied delay) is appended to `runs/retry-backoff/log.jsonl`. The
+  policy is idempotent, so a plugin hot-reload that leaves an extra registration
+  behind changes nothing (the second pass sees its own delay as "not shorter").
+  `opencode plugin list` on the running server shows the plugin as loaded:
+  `zlato2re.retry-backoff  local  .opencode/plugins/retry-backoff.js`.
+
+Supported API, and why the delay is the only lever: `ctx.session.hook("retry",
+handler, { providerID: "opencode" })`, the V2 promise-plugin "Retry policy" hook that
+is embedded in 2.0.32 (`@opencode/plugin/promise/session`). OpenCode calls it from the
+retry-decision driver in `SessionRunner.runStep` (`retry: (cause, error, retryable) =>
+te.decide({ cause, error, agent, model, hook: fe.retry, retry })`, byte 145,927,627)
+before it computes the wait, and the handler receives `{ sessionID, agent, model,
+error, attempt, decision }`. That driver is reached only from the agent-loop path
+(the other `.retry(` call sites in the bundle are redis/audio/git/export code), so the
+hook belongs to the main executor rather than a title/compaction/generate request.
+A 5xx is classified as `ProviderInternal → "provider.internal"` (byte 145,141,959).
+There is no configuration knob for any of this — the embedded config schema has no
+retry/attempt/backoff field, the schedule is a literal, and the V2 docs state "The
+built-in maximum attempt count remains a hard limit"; an *unbounded* retry would need
+an OpenCode change, not a parameter.
+
+Checks to re-run after any edit:
+
+```powershell
+node tools/retry_backoff_selftest.mjs      # 22 checks: pure policy, no provider call
+python tests/test_retry_backoff_plugin.py  # registered in tests/run_all.py (floor 2)
+```
+
+Controlled end-to-end diagnostic (no provider traffic): a local fake endpoint answers
+every request with the configured transient 5xx, and the env-gated `model.request`
+redirect plugin (`ZLATO2RE_RETRY_DIAG_BASE_URL`) is copied into `.opencode/plugins/`
+for the run and removed afterwards. The harness drives the documented API
+(`POST /api/session`, `POST /api/session/{id}/prompt`,
+`POST /api/session/{id}/interrupt`) against its own `opencode serve` instance:
+
+```powershell
+python tools/retry_backoff_diag.py --report runs/retry-backoff/diag-report.json
+```
+
+On 2026-10-18 that run observed, for session `ses_eb0ee86a9ffe6W72NQ7h9Ck3e0`
+(`outcome: interrupted`, no request reached the real provider): the hook fired with
+`error.type=provider.internal`, `status=503`, `attempt=2`, where OpenCode proposed
+1696 ms and the plugin applied 15000 ms; then `attempt=3`, 3969 ms → 30000 ms. The two
+attempts hit the fake endpoint 15.36 s apart, i.e. the applied delay really spaced the
+retries, and after `POST /api/session/{id}/interrupt` during the second wait
+(`interrupted: true`) no further attempt arrived in the following 40 s while the
+cancelled wait still had ≈25 s to run. Two entries of the schedule were verified
+end-to-end; the whole 15/30/60/120 series and the never-shorten rule are pinned by the
+self-test.
+
+A second run whose fake endpoint answered with `Retry-After: 45` (session
+`ses_eb0e613edffeZXJBcJvKk4PEPj`) shows the plugin changing nothing where OpenCode was
+already slower: `attempt=2` proposed 45000 ms against its 15000 ms → `applied=false`
+("OpenCode proposed 45000ms, not shortened"), the attempts stayed 45.36 s apart, and
+the same interrupt again left no later attempt (50 s window).
+
+**Esc**: the installed TUI keybind table binds `session.interrupt` to `"escape"`
+("Interrupt current session", bundle byte 137,935,455) and the client action posts
+`/api/session/:sessionID/interrupt` (byte 138,623,882) — the exact endpoint the
+diagnostic called during a live retry wait. Pressing Esc in the operator's visible
+session was deliberately not automated (it would interrupt the operator's own
+session), so the keypress itself is static evidence while the cancellation and the
+absence of further attempts are measured. Neither the RE loop nor accounting is
+involved: this plugin is independent of `/re-loop-*`.
+
 ## Installed baseline and operator commands
 
 Verified on native Windows: OpenCode **2.0.32** from the npm package `@opencode/cli`
