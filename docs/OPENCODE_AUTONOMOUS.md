@@ -90,14 +90,14 @@ With STOP intentionally removed by the operator, enter this ONE native command
 in a fresh project TUI session:
 
 ```text
-/ralph-loop "Автономно продолжай RE и реализацию игры с актуального Current NEXT в AUTONOMOUS_RE_STATE.md по активному плану и docs/OPENCODE_AUTONOMOUS.md. Последовательно выполняй итерации и переходы циклов без ручного re-step. Каждая итерация имеет отдельные durable begin/finish, N, проверку потребителя, cleanup, commit и отчёт; перечитывай status и STATE перед каждым begin. Дожидайся обязательных реальных Sol review/transition и Luna reporting до соответствующего продолжения. При STOP, явной отмене или блокере, требующем пользователя, вызови native cancel-ralph, сохрани pending и остановись без повторов. FULL_GAME_COMPLETE допустим только при выполнении всех критериев GLOBAL_PLAN, не после промежуточной вехи." --max-iterations=1000 --completion-promise=FULL_GAME_COMPLETE --strategy=continue
+/ralph-loop "Автономно продолжай RE и реализацию игры с актуального Current NEXT в AUTONOMOUS_RE_STATE.md по активному плану и docs/OPENCODE_AUTONOMOUS.md. Последовательно выполняй итерации и переходы циклов без ручного re-step и без промежуточных запросов разрешения. Каждая итерация имеет отдельные durable begin/finish, проверку реального потребителя, cleanup, commit и ровно один отчёт; перед каждым begin перечитывай re_workflow.py status и STATE/NEXT. N — обязательная контрольная точка review, а не предел работы над проектом: на ней дождись завершённого проверенного Sol/re-strategist review, примени его исполнимое решение — продление того же цикла с конечным бюджетом до следующего review (python tools/re_workflow.py revise --receipt <путь>), пересмотр подхода в том же цикле либо честное закрытие цикла с выбором следующей полезной задачи (verify-transition + activate) — и продолжай без нового запроса пользователя. Исчерпание N, неполная приёмка и смена подхода не являются блокерами и не завершают задание; при достижении жёсткого максимума10 использованных стартов цикла допустимо только честное закрытие и перевыбор задачи. Один review на конкретное состояние, без повторного review того же состояния. Дожидайся реального Luna reporting после настоящего закрытия цикла до соответствующего продолжения. Сохраняй accounting: не сбрасывай N и старты, не переименовывай задачу ради бюджета, не создавай неучтённых запусков и не ослабляй приёмку. Вызови native cancel-ralph, сохрани pending и остановись без повторов только при: явной остановке пользователя, включая мягкую паузу; наличии runs/opencode-control/STOP (сам его не удаляй); действительно необходимом действии пользователя; невосстановимой ошибке инфраструктуры/провайдера после ограниченной диагностики; либо подтверждённом выполнении всей цели проекта. FULL_GAME_COMPLETE допустим только при выполнении всех критериев GLOBAL_PLAN, не после промежуточной вехи." --max-iterations=1000 --completion-promise=FULL_GAME_COMPLETE --strategy=continue
 ```
 
 This is the actual4.14.1 parser's syntax, not a new project command.
 `--max-iterations` caps native continuation turns, **not** RE starts or N.
 Keep the TUI alive; do not resume an unrelated latest session. Only one primary
-may own the checkout. The live setup baseline is RE-C027 r2,1/3 starts, NEXT1010;
-always re-read live STATE/status instead of treating that snapshot as a launcher.
+may own the checkout. Always re-read live STATE/`re_workflow.py status`; older
+setup baselines (e.g. RE-C027 r2/NEXT1010) are historical, not a launcher.
 
 ### Per-iteration and transition gates
 
@@ -110,12 +110,23 @@ iteration's todos; future iterations live in STATE/plan, never blocked reminders
 
 Ordinary boundaries keep the authorized working native driver active: no
 unconditional stop-continuation, new user command or full-project completion claim.
-Re-read live files/status. At N or an early-review trigger, dispatch one real
-Sol/re-strategist and WAIT for completed verified review/transition. After genuine
+Re-read live files/status. At N (the interval budget that ends in a mandatory review)
+or an early-review trigger, dispatch one real Sol/re-strategist and WAIT for the
+completed, verified review. The review must end in an executable decision —
+`extend_budget` or `revise_approach` for the same cycle, or an honest close with a
+successor task — and default then applies it (`python tools/re_workflow.py revise
+--receipt <path>`, or `verify-transition` + `activate` for a close) and continues
+without a new user command. `review_due` and `cycle_hard_max_reached` are decision
+points, not stops: exhausting N, an incomplete acceptance verdict or a needed change
+of approach never ends the authorized run by itself, and at the10-start ceiling only
+honest closure and re-selection are allowed. Never re-dispatch a review for a state
+whose review already completed. After genuine
 cycle closure/archive and successor activation, dispatch real Luna once and WAIT
 for required completed reporting before corresponding continuation. Failures stay
-pending and stop automation, not an endless retry. Never reset N/starts, manufacture
-closure or alter model roles. Setup/reviews/reporting are not RE iterations.
+pending and stop automation, not an endless retry. Never reset N/starts/accounting,
+drop a consumed start, rename the same task to gain budget, weaken acceptance,
+manufacture closure or alter model roles. Setup/reviews/reporting are not RE
+iterations.
 
 ### Native stop and limits
 
@@ -141,8 +152,12 @@ These diagnostic controls do not make that driver's continuation functional.
 
 STOP is a protocol checkpoint, not an OS filesystem watcher. The harmless4.14.1
 primary read the real STOP and invoked official `cancel-ralph` at native iteration1.
-On STOP, explicit cancellation, user-required blockers or unrecoverable
-workflow/provider failure, stop/pause the selected driver and preserve pending
+The authorized run stops only on: an explicit operator stop (including a soft pause),
+an operator STOP marker, a genuinely user-only action, an unrecoverable
+workflow/provider failure after bounded diagnosis, or verified completion of the whole
+project goal. An ordinary milestone, N exhaustion, an incomplete acceptance verdict or
+a change of approach are not stop conditions. On a stop, pause/cancel the selected
+driver and preserve pending
 state without spin or false completion. A failed provider cannot be assumed able
 to execute agent-side cancellation; native operator cancellation/quit remains
 necessary. Neither Goal nor Ralph enforces RE accounting, ownership, specialist

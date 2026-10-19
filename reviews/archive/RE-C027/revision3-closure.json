@@ -1,0 +1,12 @@
+{
+  "cycle_id": "RE-C027",
+  "final_revision": 3,
+  "superseded_by_revision": 4,
+  "cycle_closed": false,
+  "starts": [
+    1009,
+    1010,
+    1011
+  ],
+  "outcome": "Superseded revision only: normal consumer pixels, retained-clock proof and occupancy values materially delivered; display-linked frozen/restored temporal ablation remains open."
+}

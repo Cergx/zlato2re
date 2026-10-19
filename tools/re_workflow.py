@@ -1,4 +1,15 @@
-"""Project-specific accounting/transition checks; never launches agents or RE."""
+"""Project-specific accounting/transition checks; never launches agents or RE.
+
+Budget semantics: plan `N` is the number of unique substantive starts permitted
+between two reviews of the same cycle (the review interval), and
+`review_baseline` is the factual high-water already covered by a completed
+review. `status` returns `review_due` when the interval is spent, NOT when work
+must stop: at that point a completed `re-strategist` decision either extends the
+same cycle with a new finite interval (a plan revision + ready revision receipt
+applied by `revise`) or closes the cycle and activates a successor. The cycle
+itself keeps a hard maximum of `HARD_CYCLE_MAX` unique starts, after which the
+cycle must be closed honestly rather than extended again.
+"""
 import argparse
 import datetime
 import hashlib
@@ -11,6 +22,8 @@ PLAN = 'AUTONOMOUS_RE_TASK_PLAN.md'
 REPORTS = 'AUTONOMOUS_RE_REPORTS.md'
 STATE = 'AUTONOMOUS_RE_STATE.md'
 RESULTS = 'AUTONOMOUS_RE_RESULTS_RU.md'
+HARD_CYCLE_MAX = 10
+REVISION_DECISIONS = ('extend_budget', 'revise_approach')
 
 
 class WorkflowError(ValueError):
@@ -72,7 +85,7 @@ def plan(root):
     for k in ('revision', 'baseline_iteration', 'review_baseline', 'N'):
         if type(p[k]) is not int:
             raise WorkflowError('plan ' + k + ' must be integer')
-    if p['status'] != 'active' or not 1 <= p['N'] <= 10 or p['revision'] < 1:
+    if p['status'] != 'active' or not 1 <= p['N'] <= HARD_CYCLE_MAX or p['revision'] < 1:
         raise WorkflowError('plan inactive or revision/N outside bounds')
     if p['review_baseline'] < p['baseline_iteration']:
         raise WorkflowError('review baseline predates cycle baseline')
@@ -113,20 +126,27 @@ def status(root):
     high = int(m[1]); base = p['review_baseline']
     started = {r['iteration'] for r in starts}; finished = {r['iteration'] for r in reports}
     known = started | finished
-    if any(n <= base for n in known):
-        raise WorkflowError('report precedes review baseline')
+    settled = {n for n in known if n <= base}
+    if not settled <= finished:
+        raise WorkflowError('reviewed interval has unfinished starts')
     missing = sorted(set(range(base + 1, high + 1)) - known)
     unfinished = sorted(started - finished)
-    result = {'cycle_id': p['cycle_id'], 'N': p['N'], 'counted_iterations': len(known),
-              'iteration_ids': sorted(known), 'unreported_highwater': missing,
-              'unfinished': unfinished, 'reporting': w.get('reporting')}
+    interval = sorted(n for n in known if n > base)
+    result = {'cycle_id': p['cycle_id'], 'revision': p['revision'], 'N': p['N'],
+              'review_baseline': base, 'cycle_hard_max': HARD_CYCLE_MAX,
+              'counted_iterations': len(known), 'iteration_ids': sorted(known),
+              'starts_since_review': len(interval), 'remaining_in_cycle': HARD_CYCLE_MAX - len(known),
+              'unreported_highwater': missing, 'unfinished': unfinished,
+              'reporting': w.get('reporting')}
     if missing:
         result['decision'] = 'reconcile_accounting'
     elif unfinished:
         result['decision'] = 'recover_interrupted_iteration'
     elif known and max(known) > high:
         result['decision'] = 'update_factual_state'
-    elif len(known) >= p['N']:
+    elif len(known) >= HARD_CYCLE_MAX:
+        result['decision'] = 'cycle_hard_max_reached'
+    elif len(interval) >= p['N']:
         result['decision'] = 'review_due'
     else:
         result['decision'] = 'execute_reporting_pending' if w.get('reporting') else 'execute'
@@ -230,6 +250,101 @@ def verify_transition(root, receipt_path):
     return r
 
 
+def verify_revision(root, receipt_path):
+    """Verify an in-cycle plan revision that keeps the cycle open and re-arms work.
+
+    This is the legal continuation path after a completed review whose decision is
+    to extend the interval budget or revise the approach inside the same cycle. It
+    never resets accounting, never closes the cycle and never creates reporting.
+    """
+    r = json.loads(text(root, receipt_path))
+    if r.get('schema') != 1 or r.get('status') != 'ready':
+        raise WorkflowError('revision not ready; preserve reports and resume review')
+    if r.get('kind') != 'in_cycle_plan_revision':
+        raise WorkflowError('revision receipt kind must be in_cycle_plan_revision')
+    if r.get('closed_cycle') is not None or r.get('cycle_remains_open') is not True:
+        raise WorkflowError('in-cycle revision must keep the cycle open; use verify-transition for a closure')
+    if r.get('decision') not in REVISION_DECISIONS:
+        raise WorkflowError('revision decision must be one of ' + ', '.join(REVISION_DECISIONS))
+    p = plan(root)
+    if p['cycle_id'] != r['next_cycle'] or r.get('cycle_id', r['next_cycle']) != r['next_cycle']:
+        raise WorkflowError('revision receipt cycle does not match the active plan')
+    if r.get('review_budget') != p['N']:
+        raise WorkflowError('revision receipt budget disagrees with the plan N')
+    high = re.search(r'^Iteration: (\d+)\s*$', text(root, STATE), re.M)
+    if not high:
+        raise WorkflowError('factual STATE iteration missing')
+    if p['review_baseline'] != int(high[1]) or r.get('review_baseline') != p['review_baseline']:
+        raise WorkflowError('revision review baseline must equal the factual STATE high-water')
+    if p['latest_review'] != r['review_path']:
+        raise WorkflowError('plan latest_review disagrees with the revision review')
+    for name, field in ((PLAN, 'next_plan_sha256'), ('AUTONOMOUS_RE_GLOBAL_PLAN.md', 'global_plan_sha256'),
+                        ('AUTONOMOUS_RE_USER_ACTIONS.md', 'user_actions_sha256'),
+                        (REPORTS, 'reports_sha256'), (r['review_path'], 'review_sha256')):
+        if digest(root, name) != r[field]:
+            raise WorkflowError('revision hash mismatch: ' + name)
+    if r.get('disposition_path') and digest(root, r['disposition_path']) != r.get('disposition_sha256'):
+        raise WorkflowError('revision disposition hash mismatch')
+    archives = r.get('archives') or []
+    kinds = {}
+    for a in archives:
+        if digest(root, a['path']) != a['sha256']:
+            raise WorkflowError('revision archive missing/changed: ' + a['path'])
+        kinds[a['kind']] = a['path']
+    if 'task_plan' not in kinds or 'reports' not in kinds:
+        raise WorkflowError('a revision must archive the superseded plan and the pre-revision reports')
+    old = metadata(text(root, kinds['task_plan']), 're-plan')
+    if old['cycle_id'] != p['cycle_id'] or old['revision'] + 1 != p['revision']:
+        raise WorkflowError('archived plan must be the immediately superseded same-cycle revision')
+    if kinds.get('closure') and json.loads(text(root, kinds['closure'])).get('cycle_closed') is not False:
+        raise WorkflowError('revision closure must declare cycle_closed:false')
+    header, starts, reports = accounting(text(root, REPORTS), p['cycle_id'])
+    if header['review_baseline'] != p['review_baseline']:
+        raise WorkflowError('report/plan review baseline mismatch')
+    if {x['iteration'] for x in starts} != {x['iteration'] for x in reports}:
+        raise WorkflowError('unfinished accounting must be recovered before a revision')
+    ids = sorted(x['iteration'] for x in reports)
+    if r.get('preserved_iterations') != ids:
+        raise WorkflowError('revision must preserve every prior start/report')
+    if len(ids) >= HARD_CYCLE_MAX:
+        raise WorkflowError('cycle hard maximum reached: close the cycle and choose a new task')
+    if any(n > p['review_baseline'] for n in ids):
+        raise WorkflowError('review baseline must cover every counted start')
+    _, old_starts, old_reports = accounting(text(root, kinds['reports']), p['cycle_id'])
+    if sorted(x['iteration'] for x in old_reports) != ids or sorted(x['iteration'] for x in old_starts) != ids:
+        raise WorkflowError('archived reports must preserve the same iteration accounting')
+    return r
+
+
+def revise(root, receipt_path):
+    w = read_status(root)
+    if (w.get('last_transition') or {}).get('receipt') == receipt_path:
+        return {'decision': 'already_revised', 'active_cycle': w['active_cycle']}
+    r = verify_revision(root, receipt_path)
+    if w.get('reporting'):
+        raise WorkflowError('acknowledge prior pending results before another strategic revision')
+    p = plan(root)
+    pending = w.get('review')
+    if pending and pending.get('cycle_id') != w['active_cycle']:
+        raise WorkflowError('wrong pending review for revision')
+    w['review'] = None
+    w['last_transition'] = {'id': r['transition_id'], 'receipt': receipt_path,
+                            'kind': 'in_cycle_plan_revision', 'cycle_remains_open': True}
+    w['last_review'] = {'cycle_id': w['active_cycle'], 'revision': p['revision'] - 1,
+                        'review_path': r['review_path'], 'receipt': receipt_path,
+                        'disposition': r.get('disposition_path'), 'status': 'resolved',
+                        'resolved_by': 'default', 'agent_id': (pending or {}).get('agent_id'),
+                        'decision': r['decision'],
+                        'authorized': {'revision': p['revision'], 'review_budget': p['N'],
+                                       'review_baseline': p['review_baseline'],
+                                       'cycle_hard_max': HARD_CYCLE_MAX,
+                                       'starts_preserved': r['preserved_iterations']}}
+    write_status(root, w)
+    return {'decision': 'revision_activated', 'cycle_id': p['cycle_id'], 'revision': p['revision'],
+            'review_budget': p['N'], 'review_baseline': p['review_baseline'],
+            'next_iteration': status(root)['next_iteration']}
+
+
 def activate(root, receipt_path):
     w = read_status(root)
     if (w.get('last_transition') or {}).get('receipt') == receipt_path:
@@ -277,7 +392,7 @@ def main():
     f = commands.add_parser('finish'); f.add_argument('--iteration', type=int, required=True)
     f.add_argument('--outcome', required=True); f.add_argument('--body', required=True)
     q = commands.add_parser('request-review'); q.add_argument('--reason', required=True)
-    for command in ('verify-transition', 'activate'):
+    for command in ('verify-transition', 'verify-revision', 'activate', 'revise'):
         a = commands.add_parser(command); a.add_argument('--receipt', required=True)
     a = commands.add_parser('reported'); a.add_argument('--cycle', required=True)
     args = parser.parse_args()
@@ -291,7 +406,14 @@ def main():
         elif args.command == 'verify-transition':
             r = verify_transition(root, args.receipt)
             result = {'decision': 'transition_verified', 'transition_id': r['transition_id'], 'next_cycle': r['next_cycle']}
+        elif args.command == 'verify-revision':
+            r = verify_revision(root, args.receipt)
+            result = {'decision': 'revision_verified', 'transition_id': r['transition_id'],
+                      'cycle_id': r['next_cycle'], 'review_budget': r['review_budget'],
+                      'review_baseline': r['review_baseline'],
+                      'preserved_iterations': r['preserved_iterations']}
         elif args.command == 'activate': result = activate(root, args.receipt)
+        elif args.command == 'revise': result = revise(root, args.receipt)
         else: result = reported(root, args.cycle)
     except (WorkflowError, KeyError, OSError, json.JSONDecodeError) as exc:
         print(json.dumps({'decision': 'blocked', 'error': str(exc)}))

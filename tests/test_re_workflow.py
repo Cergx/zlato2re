@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -37,8 +38,8 @@ class TestCycleWorkflow(unittest.TestCase):
     def header(self, cycle, baseline):
         return '<!-- re-reports ' + json.dumps({'cycle_id': cycle, 'review_baseline': baseline}) + ' -->\n'
 
-    def set_plan(self, cycle, baseline, n, review='reviews/review-C1.md'):
-        self.put(w.PLAN, '<!-- re-plan ' + json.dumps({'cycle_id': cycle, 'revision': 1,
+    def set_plan(self, cycle, baseline, n, review='reviews/review-C1.md', revision=1):
+        self.put(w.PLAN, '<!-- re-plan ' + json.dumps({'cycle_id': cycle, 'revision': revision,
                  'status': 'active', 'type': 'investigation', 'global_milestone': 'G1',
                  'baseline_iteration': baseline, 'review_baseline': baseline, 'N': n,
                  'latest_review': review}) + ' -->\nFixture target/acceptance.\n')
@@ -161,6 +162,114 @@ class TestCycleWorkflow(unittest.TestCase):
         before = {p: self.get(p) for p in owned}
         self.complete(947, 'failed'); w.request_review(self.root, 'precise blocker invalidates route')
         self.assertEqual({p: self.get(p) for p in owned}, before)
+
+
+    def revision(self, high, new_n=2, decision='extend_budget', cycle='C1'):
+        """Archive the superseded plan/pre-revision reports and write a ready in-cycle receipt."""
+        old_plan, old_reports = self.get(w.PLAN), self.get(w.REPORTS)
+        self.put('reviews/archive/C1/task-plan-r1.md', old_plan)
+        self.put('reviews/archive/C1/iteration-reports-pre-r2.md', old_reports)
+        self.put('reviews/review-C1.md', 'Fixture review of the first interval.\n')
+        self.set_plan(cycle, high, new_n, review='reviews/review-C1.md', revision=2)
+        preserved = sorted(json.loads(m)['iteration']
+                           for m in re.findall(r'<!-- re-report (\{[^\n]*\}) -->', old_reports))
+        self.put(w.REPORTS, self.header(cycle, high) + old_reports.split(' -->\n', 1)[1])
+        archives = [{'kind': kind, 'path': path, 'sha256': w.digest(self.root, path)} for kind, path in (
+            ('task_plan', 'reviews/archive/C1/task-plan-r1.md'),
+            ('reports', 'reviews/archive/C1/iteration-reports-pre-r2.md'))]
+        r = {'schema': 1, 'status': 'ready', 'kind': 'in_cycle_plan_revision',
+             'transition_id': 'C1-r1-to-r2', 'cycle_id': cycle, 'closed_cycle': None,
+             'cycle_remains_open': True, 'next_cycle': cycle, 'decision': decision,
+             'review_budget': new_n, 'review_baseline': high, 'preserved_iterations': preserved,
+             'review_path': 'reviews/review-C1.md',
+             'review_sha256': w.digest(self.root, 'reviews/review-C1.md'),
+             'next_plan_sha256': w.digest(self.root, w.PLAN),
+             'global_plan_sha256': w.digest(self.root, 'AUTONOMOUS_RE_GLOBAL_PLAN.md'),
+             'user_actions_sha256': w.digest(self.root, 'AUTONOMOUS_RE_USER_ACTIONS.md'),
+             'reports_sha256': w.digest(self.root, w.REPORTS), 'archives': archives}
+        self.put('revision.json', json.dumps(r))
+        return r
+
+    def test_review_interval_budget_reopens_work_after_a_strategist_decision(self):
+        for n in range(947, 952):
+            self.complete(n)
+        spent = w.status(self.root)
+        self.assertEqual(spent['decision'], 'review_due')
+        self.assertEqual(spent['starts_since_review'], 5)
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 952)
+        self.revision(951, new_n=2)
+        result = w.revise(self.root, 'revision.json')
+        self.assertEqual(result['decision'], 'revision_activated')
+        self.assertEqual(result['review_budget'], 2)
+        self.assertEqual(result['next_iteration'], 952)
+        reopened = w.status(self.root)
+        self.assertEqual(reopened['decision'], 'execute')
+        self.assertEqual(reopened['next_iteration'], 952)
+        self.assertEqual(reopened['counted_iterations'], 5)
+        self.assertEqual(reopened['starts_since_review'], 0)
+        self.assertEqual(reopened['cycle_hard_max'], 10)
+        self.assertEqual(reopened['remaining_in_cycle'], 5)
+        state = w.read_status(self.root)
+        self.assertIsNone(state['review'])
+        self.assertEqual(state['last_review']['decision'], 'extend_budget')
+        self.assertEqual(state['last_review']['authorized']['starts_preserved'], [947, 948, 949, 950, 951])
+        self.assertEqual(state['last_transition']['kind'], 'in_cycle_plan_revision')
+        self.assertEqual(w.revise(self.root, 'revision.json')['decision'], 'already_revised')
+        self.complete(952)
+        self.assertEqual(w.status(self.root)['decision'], 'execute')
+        self.complete(953)
+        after = w.status(self.root)
+        self.assertEqual(after['decision'], 'review_due')
+        self.assertEqual(after['counted_iterations'], 7)
+        self.assertEqual(after['remaining_in_cycle'], 3)
+
+    def test_pending_review_blocks_work_and_unready_revision_is_held(self):
+        for n in range(947, 952):
+            self.complete(n)
+        w.request_review(self.root, 'interval spent; decide the continuation')
+        self.assertEqual(w.status(self.root)['decision'], 'review_pending')
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 952)
+        r = self.revision(951, new_n=2)
+        r['status'] = 'preparing'; self.put('revision.json', json.dumps(r))
+        with self.assertRaises(w.WorkflowError): w.revise(self.root, 'revision.json')
+        self.assertIsNotNone(w.read_status(self.root)['review'])
+        self.put('revision.json', json.dumps(dict(r, status='ready')))
+        self.assertEqual(w.revise(self.root, 'revision.json')['decision'], 'revision_activated')
+        self.assertIsNone(w.read_status(self.root)['review'])
+        self.assertEqual(w.status(self.root)['decision'], 'execute')
+
+    def test_cycle_hard_max_requires_an_honest_close_not_another_extension(self):
+        self.set_plan('C1', 946, 10)
+        for n in range(947, 957):
+            self.complete(n)
+        reached = w.status(self.root)
+        self.assertEqual(reached['decision'], 'cycle_hard_max_reached')
+        self.assertEqual(reached['remaining_in_cycle'], 0)
+        self.assertEqual(reached['counted_iterations'], 10)
+        with self.assertRaises(w.WorkflowError): w.begin(self.root, 957)
+        self.revision(956, new_n=2)
+        with self.assertRaises(w.WorkflowError): w.revise(self.root, 'revision.json')
+
+    def test_revision_cannot_drop_starts_or_reset_accounting(self):
+        for n in range(947, 952):
+            self.complete(n)
+        w.request_review(self.root, 'interval spent')
+        r = self.revision(951, new_n=2)
+        source = self.get(w.REPORTS)
+        self.put(w.REPORTS, self.header('C1', 951))
+        with self.assertRaises(w.WorkflowError): w.revise(self.root, 'revision.json')
+        self.put(w.REPORTS, source)
+        self.put('revision.json', json.dumps(dict(r, preserved_iterations=[947, 948])))
+        with self.assertRaises(w.WorkflowError): w.revise(self.root, 'revision.json')
+        self.put('revision.json', json.dumps(dict(r, review_baseline=949)))
+        with self.assertRaises(w.WorkflowError): w.revise(self.root, 'revision.json')
+        self.assertEqual(w.status(self.root)['decision'], 'review_pending')
+        self.assertIsNotNone(w.read_status(self.root)['review'])
+        self.assertEqual(self.get(w.REPORTS), source)
+        self.put('revision.json', json.dumps(r))
+        self.assertEqual(w.revise(self.root, 'revision.json')['decision'], 'revision_activated')
+        self.assertEqual(w.status(self.root)['counted_iterations'], 5)
+        self.assertEqual(w.status(self.root)['decision'], 'execute')
 
 
 if __name__ == '__main__':

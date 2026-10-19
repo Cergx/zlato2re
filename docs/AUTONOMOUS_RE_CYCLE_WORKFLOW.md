@@ -35,12 +35,16 @@ routing must remain pending, never silently fall back to default.
    inputs and resume that transition in a **fresh** task session only after verifying
    no prior reviewer remains active. Update the pending agent ID. Never infer
    completion from files appearing or from an old agent name after restart.
-4. Review is mandatory before exceeding N (hard maximum10 unique starts, including
-   failed/interrupted work), or early only on achieved outcome, materially
-   invalidated route/scope, necessary protected-file change, or repeated equivalent
-   failures with no useful in-plan alternative. Keep immediate safety stops.
-   Use `request-review --reason <specific-reason>` and dispatch slow; do not begin
-   another RE iteration while it is pending. N is a maximum, not a quota.
+4. Review is a mandatory checkpoint at the end of every N-start interval, or early
+   only on achieved outcome, materially invalidated route/scope, necessary
+   protected-file change, or repeated equivalent failures with no useful in-plan
+   alternative. Keep immediate safety stops. Plan `N` is the budget for the current
+   interval, not a limit on the cycle or the project: `review_due` means "decide",
+   never "stop". Use `request-review --reason <specific-reason>` and dispatch slow;
+   do not begin another RE iteration while it is pending. N is a maximum, not a
+   quota. Exhausting N, an incomplete acceptance verdict or a needed change of
+   approach are not user-required blockers and never end the authorized run by
+   themselves (see "Review decisions at an interval boundary").
 5. Wait for required results reporting and verify its completion before corresponding
    next-cycle RE continuation. A failure remains durably pending and pauses the run
    without retry spin. Do not rerun strategic review to repair a Russian summary.
@@ -78,10 +82,47 @@ must be accounted accurately before another starts, not reused for indefinite wo
 Commit only coherent owned changes. The helper never changes protected plans,
 resets REPORTS or executes a task/model/game. It cannot infer semantic early-review
 conditions: default must request them. Run status after closing; at N or achieved
-outcome dispatch slow and wait. Under the same authorized verified native driver, after all
+outcome dispatch slow and wait for its decision (see "Review decisions at an interval
+boundary"). Under the same authorized verified native driver, after all
 required review/transition/reporting gates settle successfully, re-read live
 STATE/NEXT and begin the next iteration without another user command. Do not stop
 the whole run or mark the project complete merely because one milestone finished.
+
+## Review decisions at an interval boundary
+
+`status` returns `review_due` when the current interval budget `N` is spent. That is a
+checkpoint, not a stop: the completed review must end in one of three executable
+decisions recorded by `re-strategist`, and default then applies it mechanically.
+Standing authorization already covers all three; none of them needs a new user prompt.
+
+1. **Extend the same cycle** (`decision:"extend_budget"`): keep the cycle ID, every
+   consumed start, report and count; archive the superseded plan revision and the
+   pre-revision reports verbatim; write the next plan revision with a new finite
+   interval budget `N` (1–10) and `review_baseline` equal to the factual STATE
+   high-water; write the ready revision receipt last. Default verifies with
+   `python tools/re_workflow.py verify-revision --receipt <path>` and applies it with
+   `python tools/re_workflow.py revise --receipt <path>`, which clears the pending
+   review and re-arms `execute` without resetting accounting or creating reporting.
+2. **Revise the approach in the same cycle** (`decision:"revise_approach"`): identical
+   mechanism and identical accounting preservation; only the method/target of the
+   remaining in-plan work changes.
+3. **Close the cycle honestly** with `completed|partial|blocked|superseded` and choose a
+   new useful project task: use the closed-cycle protocol above (archives, closure,
+   successor plan, reset REPORTS last, ready transition receipt), then default runs
+   `verify-transition` and `activate` and dispatches the reporter for the closed cycle.
+
+The cycle keeps a hard maximum of `HARD_CYCLE_MAX` (10) unique starts. At that ceiling
+`status` returns `cycle_hard_max_reached` and `revise` refuses another extension
+(`counted_iterations < 10` is required), so the review must close the cycle honestly
+and select the next direction instead of extending forever. Never rename the same task,
+drop a consumed start, weaken acceptance or reset accounting to gain budget, and never
+re-dispatch a review for a state whose review already completed.
+
+Stop conditions are exactly: an explicit operator stop (including a soft pause), an
+operator STOP marker, a genuinely user-only action, an unrecoverable
+infrastructure/provider failure after bounded diagnosis, or verified completion of the
+whole project goal. An ordinary milestone, N exhaustion, an incomplete acceptance
+verdict or a change of approach do not stop the run and do not complete the project.
 
 ## Fresh, compact OMP task dispatch
 
@@ -186,6 +227,21 @@ Only a genuinely replaced/closed outcome uses the cycle-close protocol above.
    pending reporting or restart acknowledged reporting. On interruption preserve
    accounting/recovery inputs and finish the same revision; no fabricated close.
 
+Revision receipt fields: `schema:1`, `status:"ready"`,
+`kind:"in_cycle_plan_revision"`, `closed_cycle:null`, `cycle_remains_open:true`,
+`cycle_id`/`next_cycle` naming the same cycle, `decision:"extend_budget"|"revise_approach"`,
+`review_budget` (equal to the new plan `N`), `review_baseline` (equal to the factual
+STATE high-water), `preserved_iterations` (every archived report ID), `review_path`
+plus `review_sha256`, optional `disposition_path`/`disposition_sha256`,
+`next_plan_sha256`, `global_plan_sha256`, `user_actions_sha256`, `reports_sha256`, and
+`archives:[{kind:"task_plan"|"reports"|"closure",path,sha256}]` covering the superseded
+plan revision, the pre-revision reports and, when used, a revision closure declaring
+`cycle_closed:false`. Default applies it with
+`python tools/re_workflow.py revise --receipt <path>`; `reviews/workflow-status.json`
+keeps the prior activation history and records the authorized interval, budget,
+baseline and preserved starts. A pending review stays pending until that verified
+revision, and `begin` remains refused while it is pending.
+
 The authorized C017 revision1→2 correction has zero starts and no pending review/
 reporting. It leaves workflow-status unchanged; its historical C016 activation
 remains intact. No RE begin/finish, reporter or new cycle occurs for that correction.
@@ -230,9 +286,13 @@ TASK_PLAN has one JSON comment `<!-- re-plan {"cycle_id":"RE-C001","revision":1,
 "baseline_iteration":946,"review_baseline":946,"N":5,"latest_review":"reviews/..."} -->`
 (on one line). REPORTS begins `<!-- re-reports {"cycle_id":"RE-C001",
 "revision":1,"review_baseline":946,"N":5} -->` on one line. The helper emits
-start/report markers; cycle/baseline remain authoritative for accounting.
+start/report markers; cycle/baseline remain authoritative for accounting. `N` is the
+budget for the current review interval and `review_baseline` is the factual high-water
+already covered by a completed review, so `status` compares starts above
+`review_baseline` with `N` and counts the whole cycle against `HARD_CYCLE_MAX` (10).
 `reviews/workflow-status.json` stores active cycle, pending review agent/reason,
-last transition and pending results reporting. No token/time estimates are fabricated.
+last transition, the resolved `last_review` decision and its authorized interval, and
+pending results reporting. No token/time estimates are fabricated.
 
 ## Optimization restraint
 
@@ -269,7 +329,10 @@ are disabled. Failed4.19.4 Goal stays archived, not active. See
 Under a verified authorized official continuous driver, intermediate boundaries
 finish only the current iteration todos and do not terminate the whole run.
 Before every new begin, satisfy live status/NEXT, N/early-review and required
-reporter gates and await verified specialist results. Goal/Ralph itself does not
+reporter gates and await verified specialist results. `review_due` and
+`cycle_hard_max_reached` are strategist decision points that continue the run
+(extend, revise or close-and-reselect), not stops and not user-required blockers.
+Goal/Ralph itself does not
 implement those obligations. STOP, explicit native cancellation, user-required
 blockers or unrecoverable workflow/provider failures must stop/pause the run and
 preserve pending state without retry spin. Use the actual version's verified native

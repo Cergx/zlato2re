@@ -2,8 +2,8 @@
   "schema": 1,
   "active_cycle": "RE-C027",
   "last_transition": {
-    "id": "RE-C027-r2-to-r3-after-1010",
-    "receipt": "reviews/transitions/RE-C027-r3-review.json",
+    "id": "RE-C027-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C027-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
@@ -13,17 +13,22 @@
     "cycle_id": "RE-C027",
     "revision": 3,
     "review_path": "reviews/review-RE-C027-r3.md",
-    "receipt": "reviews/transitions/RE-C027-r3-disposition.json",
+    "receipt": "reviews/transitions/RE-C027-r3-to-r4.json",
+    "disposition": "reviews/transitions/RE-C027-r3-disposition.json",
     "status": "resolved",
     "resolved_by": "default",
-    "resolution": "Direct hash/accounting/routing verification passed: routing_verified true, observed openai-codex/gpt-6.1-sol high, 14/14 disposition file hashes and the review hash match; disposition acceptance_met false, cycle_remains_open true, no activation/reporter. Pending review cleared; RE-C027 r3 remains open at exhausted N=3 with the missing display-linked freeze/restore proof as the sole blocker.",
-    "agent_id": "8817b338",
-    "routing_verified": true,
-    "observed_model": "openai-codex/gpt-6.1-sol",
-    "decision": "acceptance_incomplete_budget_exhausted",
-    "workflow_decision": "review_due",
-    "continuation": "blocked_no_dispatch",
-    "next_iteration_authorized": false,
-    "continuation_note": "re_workflow status computes review_due because N=3 is exhausted (1009-1011) with no open review; begin() refuses that decision. Do NOT dispatch another reviewer (a duplicate Sol is forbidden), do not start iteration 1012, do not extend/reset N, do not re-run the ablation, and do not close/archive the cycle or dispatch a reporter. RE-C027 r3 remains open pending an explicit operator/strategist decision."
+    "agent_id": null,
+    "decision": "extend_budget",
+    "authorized": {
+      "revision": 4,
+      "review_budget": 2,
+      "review_baseline": 1011,
+      "cycle_hard_max": 10,
+      "starts_preserved": [
+        1009,
+        1010,
+        1011
+      ]
+    }
   }
 }
