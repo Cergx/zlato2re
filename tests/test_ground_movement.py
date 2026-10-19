@@ -255,7 +255,7 @@ class TestGroundMovement(unittest.TestCase):
                     sample['occupancy_snapshot_id'])
                 self.assertTrue(native_world.native_occupancy_enabled)
                 self.assertFalse(native_world.frozen_occupancy_enabled)
-                route = native_world.plan_southwest(
+                route = native_world.plan_bounded(
                     tuple(sample['start_cell']), tuple(sample['target_cell']))
                 self.assertEqual([list(cell) for cell in route],
                                  sample['native_route_buffer'])
@@ -291,7 +291,79 @@ class TestGroundMovement(unittest.TestCase):
 
         native_world = NativeRouteWorld.load_native_occupancy()
         with self.assertRaises(UnsupportedRoute):
-            native_world.plan_southwest((73, 81), (74, 82))
+            native_world.plan_bounded((73, 81), (74, 82))
+
+    def test_native_northeast_indirect_detour_is_supported_and_south_stays_rejected(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
+            evidence = json.load(stream)
+        sample = next(item for item in evidence['route_observations']
+                      if item['label'] == 'iteration1006-northeast-indirect-detour')
+        # One admitted captured frame, selected by explicit snapshot id.
+        world = NativeRouteWorld.load_native_occupancy(sample['occupancy_snapshot_id'])
+        start, target = tuple(sample['start_cell']), tuple(sample['target_cell'])
+        self.assertTrue(target[0] > start[0] and target[1] < start[1])
+        self.assertIsNone(world.direct_route(start, target))
+        self.assertEqual([list(cell) for cell in world.plan_bounded(start, target)],
+                         sample['native_route_buffer'])
+
+        movement = GroundMovement(use_native_occupancy=True,
+                                  native_snapshot_id=sample['occupancy_snapshot_id'])
+        self.assertEqual(movement.route_world.control_cell, start)
+        wx, wy = target[0] * 12 + 6, target[1] * 9 + 4
+        self.assertTrue(movement.command_screen(
+            wx - movement.camera[0], wy - movement.camera[1], 0))
+        self.assertEqual([list(cell) for cell in movement.route],
+                         sample['native_route_buffer'])
+        now = 0
+        for _ in range(3000):
+            now += movement.tick_ms + 1
+            movement.advance(now)
+            if not movement.moving:
+                break
+        self.assertFalse(movement.moving)
+        self.assertIsNone(movement.route_error)
+        self.assertEqual(list(movement.controlled.world_position),
+                         sample['native_arrival']['position'])
+        self.assertEqual(list(movement.controlled.float_world),
+                         sample['native_arrival']['float_world'])
+        self.assertEqual(movement.heading, sample['native_arrival']['heading'])
+
+        # The southward family remains unrecovered and fails closed.
+        for south in ((74, 82), (76, 84)):
+            with self.assertRaises(UnsupportedRoute):
+                world.plan_bounded(start, south)
+        # A still-unknown occupied destination is rejected without moving.
+        occupied = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id=sample['occupancy_snapshot_id'])
+        occ_target = (77, 80)
+        self.assertFalse(occupied.command_screen(
+            occ_target[0] * 12 + 6 - occupied.camera[0],
+            occ_target[1] * 9 + 4 - occupied.camera[1], 0))
+        self.assertIsNone(occupied.destination)
+        self.assertFalse(occupied.moving)
+
+    def test_admitted_native_snapshot_default_is_the_retained_viewer_frame(self):
+        default = GroundMovement(use_native_occupancy=True)
+        self.assertIsNone(default.native_snapshot_id)
+        self.assertEqual(default.route_world.control_cell, (73, 81))
+        self.assertEqual(len(default.route_world.occupancy), 27)
+
+        admitted = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id='iteration1006-northeast-detour-command')
+        self.assertEqual(admitted.route_world.control_cell, (73, 81))
+        self.assertEqual(len(admitted.route_world.occupancy), 18)
+        self.assertTrue(admitted.set_route_control(True))
+        self.assertTrue(admitted.route_world.frozen_occupancy_enabled)
+        self.assertTrue(admitted.set_route_control(False))
+        self.assertTrue(admitted.route_world.native_occupancy_enabled)
+        self.assertEqual(len(admitted.route_world.occupancy), 18)
+
+        with self.assertRaises(ValueError):
+            GroundMovement(use_native_occupancy=True,
+                           native_snapshot_id='not-a-captured-snapshot')
 
     def test_captured_native_occupancy_rejects_occupied_target_and_keeps_synthetic_control_separate(self):
         movement = GroundMovement(use_native_occupancy=True)

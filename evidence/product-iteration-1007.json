@@ -1,0 +1,124 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1007,
+  "cycle_id": "RE-C026",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Integrated the admitted north/east indirect RL_5 detour through the real GroundMovement consumer, verified by the actual Tk RL_5 viewer at scales 1 and 2 with a deliberate ablation and post-route command continuity",
+  "status": "COMPLETED_NON_SOUTHWEST_DETOUR_USABLE_THROUGH_ACTUAL_VIEWER",
+  "intended_outcome": "Complete plan steps 3 and 4 of RE-C026 r1: integrate only the established bounded route/segment subset through the existing GroundMovement/NativeRouteWorld interfaces and their callers, admit the Iteration1006 captured command-time world-input scenario with an explicit label, keep unknown/blocked directions fail-closed, and then exercise the actual Tk RL_5 viewer at scales 1 and 2 including post-route command continuity and a deliberate acceptance ablation. No hardcoded waypoint list, no target exception, no route-output lookup, no new actor/save/world model.",
+  "actual_result": "The admitted Iteration1006 north/east detour is now usable through the real movement consumer and the real Tk viewer. `NativeRouteWorld.plan_southwest` was generalized to `plan_bounded`: an indirect native route is accepted only while its compressed cells stay inside a directionally corroborated slice relative to the start cell (west/north slice x<=start.x AND y<=start.y, or east/north slice x>=start.x AND y<=start.y); a southward destination (y>start.y) or a route leaving both slices is rejected with the same fail-closed UnsupportedRoute. The occupancy-snapshot loader now admits any raw captured command-time frame by explicit id, validated structurally (controlled entity present, ids within the registered ternary domain {1,2,3}, actors[controlled] equal to the declared start) instead of requiring a fixed {1,2,3} actor set. Evidence adds derivation runs/iteration1007-northeast-detour/derive_snapshot.py; the admitted snapshot `iteration1006-northeast-detour-command` (frame 6b6a7f78..., 18 occupancy cells, controlled entity 1 at (73,81), entity 2 at (77,80)) and the route observation `iteration1006-northeast-indirect-detour` were spliced into evidence/scenarios/slot1-rl5-terrain-detours.json; the default viewer snapshot stays movement759-distinct-detour-command. The actual Tk viewer (`replay.input_play --play rl_5 --native-snapshot <id>`) was driven at scales 1 and 2 through the real Label <Button-1> ground bind: (a) a deliberate ablation forced plan_bounded to the pre-integration rejection and the click was NOT accepted (destination stayed None, route_error 'indirect native routing is recovered only southwest/axis'); (b) after restoring the production planner the same click was accepted with route [[74,78],[75,77],[76,77],[76,77]], walked and settled exactly at the native cell (76,77), float (915.74755859375,697.521728515625) and heading 6; (c) a post-route second command to a clear neighbour was accepted and settled, proving continuity after arrival. Unknown/blocked destinations stay rejected. The full project suite ran 362 tests; the only failure is a pre-existing, unrelated NameError in tests/test_cscript_dialogue_subset.py. tools/validate_evidence.py reports 1344 files, 0 failures.",
+  "new_executable_behavior": [
+    "NativeRouteWorld.plan_bounded accepts bounded indirect native routes in the corroborated west/north and east/north slices and rejects southward / out-of-slice routes.",
+    "Replay/ground_movement.GroundMovement(command) and NativeRouteWorld.load_native_occupancy admit a raw captured command-time frame by explicit snapshot id, with structural validation of the controlled actor and the registered id domain.",
+    "replay.input_play --play rl_5 --native-snapshot <id> loads a labelled admitted capture for the actual viewer; --native-snapshot requires --play rl_5."
+  ],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "No GoldenLand/DXWnd process was launched or attached. The verification drives the actual Tk RL_5 viewer (replay.input_play), which is the bounded calculated port; its ground input is the real Tk Label event bind. All world input is the admitted Iteration1006 raw occupancy/terrain frame."
+  },
+  "reused_evidence": [
+    {
+      "path": "evidence/product-iteration-1006.json",
+      "meaning": "The native settled non-southwest detour: command-time frame 6b6a7f78..., start (73,81) -> target (76,77), native route buffer [[74,78],[75,77],[76,77],[76,77]], arrival cell (76,77), float (915.74755859375,697.521728515625), heading 6; the input scenario admitted here."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/commands.json",
+      "meaning": "Native accepted command and route buffer used to derive the admitted snapshot and the independent comparison values."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/arrivals.json",
+      "meaning": "Native settled arrival cell/float/heading used as the independent arrival comparison."
+    },
+    {
+      "path": "runs/iteration1006-nonsouthwest-arrival/adaptive-selections.json",
+      "meaning": "The raw LE-i32 occupancy grid the selector used; source of the admitted occupancy frame."
+    },
+    {
+      "path": "replay/ground_routes.py",
+      "meaning": "Existing NativeRouteWorld terrain/occupancy planner; extended (plan_bounded, generalized snapshot admission), not replaced."
+    },
+    {
+      "path": "replay/ground_movement.py",
+      "meaning": "Existing GroundMovement consumer; extended to select an admitted snapshot id and to route through plan_bounded."
+    }
+  ],
+  "new_runtime_evidence": [
+    {
+      "path": "runs/iteration1007-northeast-detour/viewer-scale1/viewer-result.json",
+      "meaning": "Scale-1 actual-Tk run: ablation-rejected (destination None, error '...southwest/axis'), route-accepted (route [[74,78],[75,77],[76,77],[76,77]]), ne-arrival (cell (76,77), float (915.74755859375,697.521728515625), heading 6), post-route-second-click/arrival to a clear neighbour; clean_exit true."
+    },
+    {
+      "path": "runs/iteration1007-northeast-detour/viewer-scale2/viewer-result.json",
+      "meaning": "Scale-2 actual-Tk run with the same accepted route/arrival and post-route continuity; clean_exit true."
+    },
+    {
+      "path": "runs/iteration1007-northeast-detour/viewer-scale1/04-arrival.png",
+      "meaning": "Scale-1 settled-arrival frame (1024x1057): rendered scene with ~89k distinct colours and full 0..255 extrema, not blank/menu; initial->route-accepted changed 2.77% of sampled pixels (route overlay)."
+    },
+    {
+      "path": "runs/iteration1007-northeast-detour/viewer-scale2/04-arrival.png",
+      "meaning": "Scale-2 settled-arrival frame (606x1027) rendered at reduced scale via the same world transform."
+    },
+    {
+      "path": "runs/iteration1007-northeast-detour/viewer_verify.py",
+      "meaning": "Reproducible actual-Tk harness: patches tkinter.Tk.mainloop, captures buttons/labels, drives the real Label <Button-1> ground bind, forces then restores the pre-integration rejection (ablation), and asserts route/arrival/post-route-continuity."
+    },
+    {
+      "path": "runs/iteration1007-northeast-detour/derive_snapshot.py",
+      "meaning": "Derives the admitted snapshot + route observation from the Iteration1006 run outputs (footprint check, terrain-only direct-ray check) and writes derived-snapshot.json."
+    },
+    {
+      "path": "runs/iteration1007-northeast-detour/feasibility_probe.py",
+      "meaning": "Pre-integration probe: confirmed world.plan((73,81),(76,77)) reproduces the native route and that command_screen rejected it before the change."
+    }
+  ],
+  "offline_evidence": [
+    {
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "meaning": "Added the admitted snapshot iteration1006-northeast-detour-command (18 occupancy cells) and the route observation iteration1006-northeast-indirect-detour; viewer_occupancy_snapshot_id stays movement759-distinct-detour-command; limits/derived_from updated."
+    },
+    {
+      "path": "tests/test_ground_movement.py",
+      "meaning": "plan_southwest refs renamed to plan_bounded; added NE accepted-route + south-rejected + occupied-target-rejected test and an admitted-snapshot default/CLI test; 20/20 movement tests pass."
+    }
+  ],
+  "method_change": "The earlier work kept the port's indirect-route family frozen to its single southwest capture. This iteration replaces that single-slice exclusion with two directionally corroborated slices (west/north and east/north) derived from the same recovered ordered-queue planner, and makes the capture-admission generic (any structurally valid raw frame by id) while keeping southward and out-of-slice cases fail-closed. Verification moves from a native-only observation to actually driving the production Tk consumer at two display scales with an ablation, so the detour is now usable through the real movement/render/input consumer rather than predicted to be.",
+  "implementation": {
+    "production_code_changed": true,
+    "calculated_port_behavior_added": true,
+    "native_behavior_recovered": false,
+    "files": [
+      "replay/ground_routes.py",
+      "replay/ground_movement.py",
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_ground_movement.py",
+      "evidence/scenarios/slot1-rl5-terrain-detours.json"
+    ],
+    "details": "plan_southwest -> plan_bounded (two corroborated slices, south rejected); load_native_occupancy accepts a snapshot id with structural validation; GroundMovement/input_play thread native_snapshot_id through with an explicit 'ADMITTED CAPTURE' label and a --native-snapshot CLI flag gated to --play rl_5. No hardcoded waypoint list, no target exception, no route-output lookup, no new actor/save/world model."
+  },
+  "verification": {
+    "runner": "tests/run_all.py: 362 tests, the only failure is the pre-existing unrelated NameError '_calculated_retained_kotar_repeat' in tests/test_cscript_dialogue_subset.py (file unmodified; the committed file references the name without defining it). tools/validate_evidence.py: 1344 files, 0 failures.",
+    "actual_consumer": "Exercised. The real Tk RL_5 viewer ran at scale 1 and scale 2 with --native-snapshot iteration1006-northeast-detour-command. Through the actual Label <Button-1> ground bind the north/east detour was accepted, walked and settled at the native cell/float/heading; a post-route second command was accepted and settled, proving command continuity after arrival.",
+    "native_comparison": "The integrated route equals the native buffer [[74,78],[75,77],[76,77],[76,77]]; the settled controlled float (915.74755859375,697.521728515625), cell (76,77) and heading 6 equal the Iteration1006 native arrival; the direct ray to the target is absent (indirect detour reproduced).",
+    "ablation": "Forcing plan_bounded to the pre-integration rejection made the same click fail closed (destination None, error '...southwest/axis'); restoring the production planner made it pass. Southward and out-of-slice destinations stay rejected in the integrated model and the terrain-only NE path stays unsupported.",
+    "runtime_cleanup": "No native process existed to clean up. The verification harness only opened and closed its own Tk viewer and captured its own windows; owned Tk viewer windows were destroyed on Quit and the harness restored every patched tkinter entry point."
+  },
+  "remaining_limits": [
+    "Native support still covers one target family on one scene/frame: slot1 RL_5, start (73,81), target (76,77), the single admitted command-time occupancy snapshot. No other quadrant/target or second frame was compared in the viewer.",
+    "The two slices are corroborated only by the two raw captures used (movement759 SW and Iteration1006 NE); this is directionally bounded recovery of the same planner, not general pathfinding, dynamic NPC simulation, collision recovery, formation or following.",
+    "The admitted capture is a frozen snapshot; the viewer does not simulate or refresh NPC movement, so occupancy is static during a session.",
+    "One scale-1 capture frame (03-route-accepted.png) is 1025px wide from window-chrome rounding; the scale-2 frames are 606x1027. These are human-readable artifacts only; the authoritative evidence is the harness state JSON.",
+    "Pre-existing unrelated suite failure tests/test_cscript_dialogue_subset.py (NameError '_calculated_retained_kotar_repeat') remains; it is not caused by and not fixed in this iteration."
+  ],
+  "next_action": "Cycle outcome for RE-C026 r1 (a native-backed non-southwest RL_5 indirect detour usable through the real movement/render/input consumer) is achieved. Mark review pending and dispatch one fresh re-strategist (Sol) to review the achieved outcome; do not begin a new substantive start, do not exceed N, and do not reset accounting. Only if Sol genuinely closes/archives the cycle and activates a successor, invoke the re-results-reporter (Luna) once on that archived cycle.",
+  "state_integrity": {
+    "recorded_at_iteration": 1007,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

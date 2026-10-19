@@ -377,7 +377,8 @@ def load_saved_scene_for_port(slot, levels_pak, start_pixels,
 def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
          levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None,
-         checkpoint_path=None, resume_checkpoint_path=None):
+         checkpoint_path=None, resume_checkpoint_path=None,
+         native_snapshot_id=None):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -398,7 +399,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     movement = None
     if scene.name.casefold() == 'rl_5':
         from ground_movement import GroundMovement
-        movement = GroundMovement(use_native_occupancy=True)
+        movement = GroundMovement(use_native_occupancy=True,
+                                  native_snapshot_id=native_snapshot_id)
     if port_only_mode:
         from interaction import REACH
         steps = (REACH + 24) // Player.STEP
@@ -563,7 +565,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('captured dialogue-clear fixture disagrees with evidence')
 
     root = tkinter.Tk()
-    suffix = (' [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]' if movement is not None else
+    suffix = (' [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT'
+              + (' / ADMITTED CAPTURE %s' % native_snapshot_id
+                 if native_snapshot_id else '') + ']' if movement is not None else
               ' [PORT_ONLY]' if port_only_mode else
               ' [CSCRIPT SLICE / CAPTURED CHECKPOINTS]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
@@ -3653,6 +3657,10 @@ def main(argv=None):
     parser.add_argument(
         '--resume-checkpoint',
         help='resume a validated PORT_ONLY calculated l1_3 Kotar checkpoint')
+    parser.add_argument(
+        '--native-snapshot',
+        help='admit a labelled captured RL_5 command-time occupancy snapshot '
+             '(default: the retained movement759 distinct snapshot)')
     parser.add_argument('level', nargs='?')
     args = parser.parse_args(argv)
 
@@ -3670,6 +3678,9 @@ def main(argv=None):
             parser.error('--checkpoint-path requires --play l1_3')
     if args.smoke and level.lower() != 'l1_3':
         parser.error('--smoke is pinned to the recovered l1_3 checkpoint')
+    if args.native_snapshot is not None:
+        if not args.play or level.lower() != 'rl_5':
+            parser.error('--native-snapshot requires --play rl_5')
 
     data = pak_data_dir()
     levels = Pak(os.path.join(data, 'levels.pak'))
@@ -3697,7 +3708,8 @@ def main(argv=None):
                  levels_pak=levels, scripts_pak=scripts,
                  persons_pak=persons, sdb_pak=sdb,
                  checkpoint_path=args.checkpoint_path,
-                 resume_checkpoint_path=args.resume_checkpoint)
+                 resume_checkpoint_path=args.resume_checkpoint,
+                 native_snapshot_id=args.native_snapshot)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

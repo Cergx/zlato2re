@@ -107,3 +107,62 @@ post-route command continuity and the deliberate ablation, unknown/blocked direc
 fail-closed; no hardcoded waypoint list, no target exception, no new actor/world model.
 See evidence/product-iteration-1006.json and runs/iteration1006-nonsouthwest-arrival/.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1007, "iteration_id": "Iteration1007", "cycle_id": "RE-C026", "started_utc": "2026-10-19T07:22:21.317293+00:00"} -->
+
+<!-- re-report {"iteration": 1007, "iteration_id": "Iteration1007", "cycle_id": "RE-C026", "outcome": "completed", "body_sha256": "32d68fed0fedcf643fddad3649316a415e3427475ee7307ee89a4bece0b9019a"} -->
+RE-C026 r1 / Iteration1007 -- complete: the north/east indirect RL_5 detour is now usable
+through the real movement consumer and the actual Tk viewer (plan steps 3 and 4).
+
+Intended: integrate only the established bounded route/segment subset through the existing
+GroundMovement/NativeRouteWorld interfaces and their callers, admit the Iteration1006
+captured command-time world-input scenario with an explicit label, keep unknown/blocked
+directions fail-closed, then exercise the actual Tk RL_5 viewer at scales 1 and 2 with
+post-route command continuity and a deliberate acceptance ablation. No hardcoded waypoint
+list, no target exception, no route-output lookup, no new actor/save/world model.
+
+Actual: the port's single-slice exclusion was replaced by two directionally corroborated
+slices. NativeRouteWorld.plan_southwest became plan_bounded: an indirect native route is
+accepted only while its compressed cells stay inside the west/north slice (x<=start.x and
+y<=start.y) or the east/north slice (x>=start.x and y<=start.y); a southward destination
+(y>start.y) or a route leaving both slices is rejected with the same fail-closed
+UnsupportedRoute. The occupancy loader now admits any structurally valid raw captured
+frame by explicit id (controlled entity present, ids inside the registered ternary domain
+{1,2,3}, actors[controlled] equal to the declared start) instead of a fixed actor set.
+The admitted snapshot iteration1006-northeast-detour-command (frame 6b6a7f78..., 18 cells,
+entity1 (73,81), entity2 (77,80)) and the route observation
+iteration1006-northeast-indirect-detour were derived by runs/iteration1007-northeast-detour/
+derive_snapshot.py and spliced into evidence/scenarios/slot1-rl5-terrain-detours.json; the
+default viewer snapshot stays movement759-distinct-detour-command. GroundMovement and the
+viewer thread an explicit admitted-snapshot id with an 'ADMITTED CAPTURE' label and a
+--native-snapshot flag gated to --play rl_5.
+
+Verification (actual Tk RL_5 viewer, no GoldenLand/DXWnd process): with --native-snapshot
+iteration1006-northeast-detour-command the harness drives the real Label <Button-1> ground
+bind at scale 1 and scale 2. (a) Ablation: plan_bounded was forced to the pre-integration
+rejection and the click was NOT accepted (destination None, route_error 'indirect native
+routing is recovered only southwest/axis'). (b) After restore the same click was accepted
+with route [[74,78],[75,77],[76,77],[76,77]], walked, and settled exactly at the native cell
+(76,77), float (915.74755859375,697.521728515625) and heading 6. (c) A post-route second
+command to a clear neighbour was accepted and settled, proving continuity after arrival.
+Southward/blocked destinations stay rejected and the terrain-only NE path stays unsupported.
+Frames are rendered scenes (~89k distinct colours, full 0..255 extrema); initial->
+route-accepted changed 2.77% of sampled pixels (route overlay). Results:
+runs/iteration1007-northeast-detour/viewer-scale{1,2}/viewer-result.json, both clean_exit.
+
+Tests: tests/run_all.py ran 362 tests; the only failure is a pre-existing, unrelated
+NameError '_calculated_retained_kotar_repeat' in tests/test_cscript_dialogue_subset.py (that
+file is unmodified; the committed file references the name without defining it).
+tools/validate_evidence.py: 1344 files, 0 failures.
+
+Accounting: RE-C026 r1, N=4, 4/4 starts consumed (Iteration1007 started durably before
+work). This is the Nth/final counted start, and the cycle outcome (a native-backed
+non-southwest RL_5 indirect detour usable through the real movement/render/input consumer)
+is achieved -- so a review is due now. Exactly one report. No new substantive start is
+begun; accounting is not reset.
+
+Next single step (STATE Current NEXT): mark review pending and dispatch one fresh
+re-strategist (Sol) to review the achieved outcome; only if Sol genuinely closes/archives
+RE-C026 and activates a successor, invoke re-results-reporter (Luna) once on that archived
+cycle. See evidence/product-iteration-1007.json and runs/iteration1007-northeast-detour/.
+<!-- /re-report -->

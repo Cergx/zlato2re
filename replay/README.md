@@ -213,18 +213,26 @@ Client selected-entity ID independently joins that same reference.
 destination. It does not use the debug `Player.step()` path or move an image
 in screen space.
 
-Terrain comes from the verified 26×26 tile patch `[54,64,80,90]`. The
+Terrain comes from the verified 26×26 tile patch `[54,64,80,90]`. By default the
 `movement759-distinct-detour-command` occupancy snapshot supplies the native
-actor IDs and their clipped 3×3 footprints. Normal play checks both terrain
-and that fixed occupancy map. Direct clear rays remain supported in all four
-diagonal quadrants. If an otherwise direct ray is blocked, the mapped native
-ordered-queue route search and waypoint compression are used only when the
-resulting route stays southwest or on an axis. The fixed route buffer and
-duplicate terminal destination follow the observed native layout.
+actor IDs and their clipped 3×3 footprints; an explicit `--native-snapshot
+<id>` admits another raw captured command-time frame from the same evidence
+file (e.g. `iteration1006-northeast-detour-command`), labelled as an admitted
+capture. Normal play checks both terrain and that fixed occupancy map. Direct
+clear rays remain supported in all four diagonal quadrants. If an otherwise
+direct ray is blocked, the mapped native ordered-queue route search and
+waypoint compression are used only while the compressed route stays inside a
+directionally corroborated slice relative to the start cell: the west/north
+slice (`x <= start`, `y <= start`) and the east/north slice (`x >= start`,
+`y <= start`). The fixed route buffer and duplicate terminal destination follow
+the observed native layout.
 
 The snapshot-backed indirect command `(73,81)->(55,70)` calculates
 `[(61,76),(55,70),(55,70)]`, matching its independent raw native route and
-arrival capture. The viewer calculates the queue, route, intermediate
+arrival capture. The admitted `iteration1006-northeast-detour-command` frame
+makes `(73,81)->(76,77)` an east/north indirect detour that calculates
+`[(74,78),(75,77),(76,77),(76,77)]` and arrives at the native cell, float and
+heading. The viewer calculates the queue, route, intermediate
 targets, timing and floating-point position updates from terrain, occupancy
 and the requested destination; route and position samples are validation
 data only. Camera origin remains separate from entity position for
@@ -232,8 +240,8 @@ screen-to-world commands. The viewer highlights the terrain patch and shows
 the route to the controlled entity's actual world cell.
 
 This is a bounded, static-world route contract, not general pathfinding.
-Indirect routes whose destination moves north/east or whose compressed legs
-leave the southwest/axis slice are rejected. The old
+Southward indirect destinations and routes whose compressed legs leave both
+corroborated slices are rejected. The old
 `(73,81)->(58,68)` iteration758 route remains an inference under reconstructed
 occupancy: its raw occupancy frame was not retained. A later raw native
 capture for the same target has different actor positions and matches the

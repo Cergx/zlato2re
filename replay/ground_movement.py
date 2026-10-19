@@ -1,8 +1,8 @@
 """Executable slot1/RL_5 movement with bounded native terrain/occupancy routes.
 
 Normal gameplay uses a captured native occupancy snapshot and supports direct
-routes plus the recovered southwest/axis indirect-route slice. Frozen synthetic
-occupancy remains a separate optional control.
+routes plus the recovered north/west and north/east indirect-route slices.
+Frozen synthetic occupancy remains a separate optional control.
 """
 from dataclasses import dataclass
 import json
@@ -51,9 +51,13 @@ class Entity:
 class GroundMovement:
     """One registered entity with a separate, optionally tracked view origin."""
 
-    def __init__(self, use_native_occupancy=False):
+    def __init__(self, use_native_occupancy=False, native_snapshot_id=None):
         self.scenario = load_scenario()
         self.use_native_occupancy = use_native_occupancy
+        # None keeps the default admitted viewer occupancy; an explicit id
+        # admits another raw captured command-time frame (e.g. the Iteration1006
+        # north/east detour) with an explicit label.
+        self.native_snapshot_id = native_snapshot_id
         entity_id = self.scenario['controlled_entity_id']
         self.party = {self.scenario['party_slot']: entity_id}
         self.entities = {entity_id: Entity(entity_id, tuple(self.scenario['initial_world']))}
@@ -61,8 +65,8 @@ class GroundMovement:
         self.camera = tuple(self.scenario['camera_origin'])
         self.camera_follow_enabled = False
         self.route_world = (
-            NativeRouteWorld.load_native_occupancy() if use_native_occupancy
-            else NativeRouteWorld.load())
+            NativeRouteWorld.load_native_occupancy(native_snapshot_id)
+            if use_native_occupancy else NativeRouteWorld.load())
         self.supported_cells = self.route_world.target_cells
         timing = self.scenario['command_timing']
         self.walk_tick_ms = self.scenario['tick_ms']
@@ -181,7 +185,7 @@ class GroundMovement:
             elif self.route_world.native_occupancy_enabled:
                 route = self.route_world.direct_route(self.current_cell, target)
                 if route is None:
-                    route = self.route_world.plan_southwest(
+                    route = self.route_world.plan_bounded(
                         self.current_cell, target)
                     if route is None:
                         self.route_error = (
@@ -222,7 +226,8 @@ class GroundMovement:
             return False
         self.route_world = (
             NativeRouteWorld.load_frozen_occupancy() if enabled else
-            NativeRouteWorld.load_native_occupancy() if self.use_native_occupancy else
+            NativeRouteWorld.load_native_occupancy(self.native_snapshot_id)
+            if self.use_native_occupancy else
             NativeRouteWorld.load())
         self.route_error = None
         return True
@@ -278,7 +283,7 @@ class GroundMovement:
         route = (
             self.route_world.plan(self.current_cell, self.destination, conservative=True)
             if self.route_world.frozen_occupancy_enabled else
-            self.route_world.plan_southwest(self.current_cell, self.destination))
+            self.route_world.plan_bounded(self.current_cell, self.destination))
         if route is None:
             raise UnsupportedRoute('native route search has no supported result')
         self.route = tuple(route)
@@ -360,8 +365,9 @@ class GroundMovement:
         mode = (
             'Frozen synthetic occupancy control; southwest routes only. '
             if self.route_world.frozen_occupancy_enabled else
-            'Fixed captured native occupancy snapshot; NPCs do not move; '
-            'indirect routes are limited to the recovered southwest/axis slice. '
+            'Captured native occupancy snapshot (%s); NPCs do not move; indirect '
+            'routes are limited to the recovered north/west and north/east slices. '
+            % (self.native_snapshot_id or 'movement759-distinct-detour-command')
             if self.route_world.native_occupancy_enabled else
             'Captured terrain patch; only clear direct rays are enabled. ')
         camera_mode = (
@@ -374,4 +380,5 @@ class GroundMovement:
                     'turning' if self.turning else ('moving' if self.moving else 'idle'),
                     self.camera, camera_mode, mode,
                     self.route_error or
-                    'Non-southwest indirect routes, dynamic NPC simulation and formation remain unsupported.'))
+                    'Southward indirect routes, dynamic NPC simulation and formation '
+                    'remain unsupported.'))

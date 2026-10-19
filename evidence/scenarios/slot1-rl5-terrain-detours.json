@@ -67,6 +67,23 @@
         [75,75,2],[76,75,2],[77,75,2],[75,76,2],[76,76,2],[77,76,2],[75,77,2],[76,77,2],[77,77,2],
         [79,77,3],[79,78,3],[79,79,3]
       ]
+    },
+    {
+      "id": "iteration1006-northeast-detour-command",
+      "source_run": "runs/iteration1006-nonsouthwest-arrival",
+      "source_world_frame": "6b6a7f7859fa22a0a43e764138e3f8d2e3bb6b607f3b645636a7dbd2224da5a4",
+      "source_phase": "exact command-time frame of the single north/east ground command",
+      "capture_kind": "raw native 26x26 navigation occupancy array, with the two registered actor footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {"entity_id": 1, "cell": [73,81]},
+        {"entity_id": 2, "cell": [77,80]}
+      ],
+      "occupancy_cells": [
+        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
+        [76,79,2],[77,79,2],[78,79,2],[76,80,2],[77,80,2],[78,80,2],[76,81,2],[77,81,2],[78,81,2]
+      ]
     }
   ],
   "viewer_occupancy_snapshot_id": "movement759-distinct-detour-command",
@@ -163,13 +180,47 @@
         "camera_fields": [176,278,44,69]
       },
       "route_comparison": "The port planner given this run's raw occupancy frame calculates the native route. The earlier iteration758 native buffer was captured with different actor positions; its raw occupancy grid was not persisted, so reconstructing its obstacle map remains STRONG_INFERENCE rather than exact-input parity."
+    },
+    {
+      "label": "iteration1006-northeast-indirect-detour",
+      "source_run": "runs/iteration1006-nonsouthwest-arrival",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [73,81],
+      "target_cell": [76,77],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "iteration1006-northeast-detour-command",
+      "native_route_buffer": [[74,78],[75,77],[76,77],[76,77]],
+      "native_post_command": {
+        "position": [892,709],
+        "previous_float": [892.4327392578125,709.5267944335938],
+        "current_cell": [74,78],
+        "destination": [76,77],
+        "route_remaining_index": 2,
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 97531
+      },
+      "native_arrival": {
+        "position": [915,697],
+        "float_world": [915.74755859375,697.521728515625],
+        "current_cell": [76,77],
+        "destination": [76,77],
+        "action": 0,
+        "route_buffer": [[74,78],[75,77],[76,77],[76,77]],
+        "heading": 6,
+        "camera_fields": [176,294,44,73]
+      },
+      "route_cause": "The terrain-only direct ray is clear; the captured ID2 occupancy at (77,80) makes the native planner choose a north/east indirect route."
     }
   ],
   "limits": [
-    "The runnable viewer uses the immutable complete native occupancy snapshot movement759-distinct-detour-command; it does not simulate or refresh NPC movement.",
+    "The runnable viewer uses the immutable complete native occupancy snapshot movement759-distinct-detour-command by default; it may admit another raw captured command-time frame by explicit snapshot id (Iteration1006's north/east frame is admitted as iteration1006-northeast-detour-command). It never simulates or refreshes NPC movement.",
     "Only the captured 26x26 terrain patch and its one-cell endpoint safety border are supported. A partial actor footprint at the patch edge is recorded for evidence, but route checks that require cells outside the patch fail closed.",
     "Iteration758's route buffer is a valid native observation, but that run's occupancy grid was not persisted; its 3x3 occupancy reconstruction remains STRONG_INFERENCE, not exact-input parity.",
-    "The two iteration759 raw occupancy captures have independent native route buffers and arrivals that the recovered calculation reproduces. No general NPC AI, formation behavior, collision recovery, or unrestricted pathfinding is claimed."
+    "The two iteration759 raw occupancy captures and the Iteration1006 north/east capture have independent native route buffers and arrivals that the recovered calculation reproduces. No general NPC AI, formation behavior, collision recovery, or unrestricted pathfinding is claimed.",
+    "Iteration1006 advertises only its two registered footprints (entity 2 is present and entity 3 is absent from that frame); the admitted snapshot requires the controlled actor plus the ternary registered-ID domain, not a fixed actor set."
   ],
   "derived_from": [
     "evidence/scenarios/slot1-rl5-terrain-routing.json",
@@ -186,6 +237,11 @@
     "runs/movement759-original-raw-route/world-frames.json",
     "runs/movement759-original-raw-route/arrivals.json",
     "runs/movement759-original-raw-route/samples.json",
-    "runs/movement759-original-raw-route/runtime-observation.json"
+    "runs/movement759-original-raw-route/runtime-observation.json",
+    "runs/iteration1006-nonsouthwest-arrival/commands.json",
+    "runs/iteration1006-nonsouthwest-arrival/arrivals.json",
+    "runs/iteration1006-nonsouthwest-arrival/adaptive-selections.json",
+    "runs/iteration1006-nonsouthwest-arrival/runtime-observation.json",
+    "runs/iteration1007-northeast-detour/derive_snapshot.py"
   ]
 }

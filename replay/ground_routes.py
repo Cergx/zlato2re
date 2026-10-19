@@ -148,11 +148,16 @@ class NativeRouteWorld:
             if left <= center[0] + dx < right and top <= center[1] + dy < bottom
         }
         native_start = tuple(terrain_data['direct_route_samples'][0]['start_cell'])
+        controlled_entity_id = evidence['controlled_entity_id']
+        # The snapshot declares the actors that were registered in its raw
+        # command-time frame. Entity 2/3 may be absent or edge-clipped in a
+        # given frame; only the controlled actor and the ternary registered-ID
+        # domain are invariant.
         if (evidence['schema'] != 'zlato2.rl5-terrain-detours.v1'
                 or evidence['status'] != 'PROVEN_RUNTIME'
                 or not evidence['cleanup_verified']
                 or not evidence['protected_input_signatures_unchanged']
-                or evidence['controlled_entity_id'] != 1
+                or controlled_entity_id != 1
                 or evidence['native_dimensions'] != terrain_data['native_dimensions']
                 or evidence['terrain_patch']['bounds'] != terrain['bounds']
                 or evidence['terrain_patch']['tile_word_sha256']
@@ -165,11 +170,12 @@ class NativeRouteWorld:
                 or len(snapshot['source_world_frame']) != 64
                 or any(c not in '0123456789abcdef'
                        for c in snapshot['source_world_frame'])
-                or set(actors) != {1, 2, 3}
+                or not actors or set(actors) - {1, 2, 3}
+                or controlled_entity_id not in actors
                 or any(not (0 <= x < terrain_data['native_dimensions'][0]
                             and 0 <= y < terrain_data['native_dimensions'][1])
                        for x, y in actors.values())
-                or actors[1] != native_start
+                or actors[controlled_entity_id] != native_start
                 or len(cells) != len(expected_cells) or len(set(cells)) != len(cells)
                 or set(cells) != expected_cells
                 or set(map(tuple, terrain['blocked_cells'])) & {
@@ -327,12 +333,26 @@ class NativeRouteWorld:
         # 20444 treats that count as the last index. Preserve the duplicate.
         return route + [destination]
 
-    def plan_southwest(self, start, destination):
-        """Use the observed native planner only while compressed legs stay SW/axis."""
-        if destination[0] > start[0] or destination[1] > start[1]:
-            raise UnsupportedRoute('indirect native routing is recovered only southwest/axis')
+    def plan_bounded(self, start, destination):
+        """Use the observed native planner while compressed legs stay in a
+        directionally corroborated slice.
+
+        14010D38's ordered search and 14D70 compression are direction-agnostic,
+        but only two indirect families carry independent raw native
+        route/arrival evidence: the west/north slice (x <= start, y <= start)
+        and the east/north slice (x >= start, y <= start). Southward
+        destinations and routes that leave both slices are unrecovered and
+        rejected.
+        """
+        if destination[1] > start[1]:
+            raise UnsupportedRoute(
+                'indirect native routing is recovered only north of the start cell')
         route = self.plan(start, destination)
-        if route is not None and any(
-                x > start[0] or y > start[1] for x, y in route):
-            raise UnsupportedRoute('native route leaves the recovered southwest/axis slice')
+        if route is None:
+            return None
+        west = all(x <= start[0] and y <= start[1] for x, y in route)
+        east = all(x >= start[0] and y <= start[1] for x, y in route)
+        if not (west or east):
+            raise UnsupportedRoute(
+                'native route leaves the recovered north/west and north/east slices')
         return route
