@@ -12,13 +12,18 @@
   "last_review": {
     "cycle_id": "RE-C027",
     "revision": 3,
-    "review_path": "reviews/review-RE-C027-r2.md",
-    "receipt": "reviews/transitions/RE-C027-r3-review.json",
+    "review_path": "reviews/review-RE-C027-r3.md",
+    "receipt": "reviews/transitions/RE-C027-r3-disposition.json",
     "status": "resolved",
     "resolved_by": "default",
-    "resolution": "Direct hash/accounting verification of the ready revision receipt passed (11/11 files match; 2 unique starts 1009/1010 completed; no unfinished/unreported; no close, activation or reporter). Pending review cleared; RE-C027 r3 remains open with one counted start.",
-    "agent_id": "ae113490",
+    "resolution": "Direct hash/accounting/routing verification passed: routing_verified true, observed openai-codex/gpt-6.1-sol high, 14/14 disposition file hashes and the review hash match; disposition acceptance_met false, cycle_remains_open true, no activation/reporter. Pending review cleared; RE-C027 r3 remains open at exhausted N=3 with the missing display-linked freeze/restore proof as the sole blocker.",
+    "agent_id": "8817b338",
     "routing_verified": true,
-    "observed_model": "openai-codex/gpt-6.1-sol"
+    "observed_model": "openai-codex/gpt-6.1-sol",
+    "decision": "acceptance_incomplete_budget_exhausted",
+    "workflow_decision": "review_due",
+    "continuation": "blocked_no_dispatch",
+    "next_iteration_authorized": false,
+    "continuation_note": "re_workflow status computes review_due because N=3 is exhausted (1009-1011) with no open review; begin() refuses that decision. Do NOT dispatch another reviewer (a duplicate Sol is forbidden), do not start iteration 1012, do not extend/reset N, do not re-run the ablation, and do not close/archive the cycle or dispatch a reporter. RE-C027 r3 remains open pending an explicit operator/strategist decision."
   }
 }

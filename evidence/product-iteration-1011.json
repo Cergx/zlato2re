@@ -1,4 +1,38 @@
 {
+  "post_review_corrections": {
+    "recorded_by": "default after verified RE-C027 r3 acceptance review",
+    "review": "reviews/review-RE-C027-r3.md",
+    "receipt": "reviews/transitions/RE-C027-r3-disposition.json",
+    "agent_id": "8817b338",
+    "cycle_achievement_accepted": false,
+    "note": "Original claims above are retained verbatim. These corrections supersede only what the fresh Sol review established; the canonical Iteration1011 report is not rewritten.",
+    "corrections": [
+      {
+        "claim": "status/actual_result present the three r3 items as delivered/complete.",
+        "correction": "Acceptance is INCOMPLETE. The r3 plan also requires the deliberately frozen/restored temporal ablation to be pixel-checked; frozen_done/restored_done never call verify_display_pixels and still rely on producer hashes/fed_hash only. Walk/idle pixel agreement does not substitute for the disconnected/restored display acceptance."
+      },
+      {
+        "claim": "verification.ablation says the ablation was 'Not repeated in 1011'.",
+        "correction": "The live freeze/restore ablation WAS repeated in both 1011 sessions (frozen 16/20 and 20/20 total samples; restored 20/20 with 3/4 distinct moving frames) but remained producer-only. The \"not repeated\" claim is inaccurate."
+      },
+      {
+        "claim": "controller state byte-identical at 1320 (active) and 1321 (inactive) ticks.",
+        "correction": "Both sides have 1320 advances and 1321 snapshots (initial plus 1320); the equality is Python tuple equality, not byte serialization."
+      },
+      {
+        "claim": "validator 1348 evidence files, 0 failures (canonical report).",
+        "correction": "1348 was the pre-1011-evidence count. The final validator run after evidence/product-iteration-1011.json was added reported 1349 evidence files and 0 failures. The canonical report body is preserved verbatim."
+      },
+      {
+        "claim": "moved-camera click at scale 2 resolved world (942,616) from screen (766,313).",
+        "correction": "The intended (766,313) is event-scaled to (766,312)/world (942,615), the same target cell (78,68); do not call (942,616) the exact sampled coordinate."
+      },
+      {
+        "claim": "The three remaining r3 review items are DELIVERED.",
+        "correction": "Items 1-3 are materially implemented and verified, but the review did not accept complete r3 delivery because the display-linked freeze/restore proof is missing. RE-C027 remains open at exhausted N=3; no closure, successor, activation or reporter."
+      }
+    ]
+  },
   "schema": "zlato2re.product-iteration.v1",
   "iteration": 1011,
   "cycle_id": "RE-C027",

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "acceptance_review_disposition",
+  "status": "ready",
+  "transition_id": "RE-C027-r3-after-1011-blocked",
+  "cycle_id": "RE-C027",
+  "revision": 3,
+  "disposition": "acceptance_incomplete_budget_exhausted",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 1008,
+  "review_baseline": 1008,
+  "N": 3,
+  "accounting": {
+    "unique_started_iterations": [1009, 1010, 1011],
+    "counted_iterations": 3,
+    "iteration_outcomes": {"1009": "completed", "1010": "completed", "1011": "completed"},
+    "unfinished_iterations": [],
+    "unreported_highwater": [],
+    "remaining_starts_maximum": 0,
+    "canonical_body_hashes_verified": true
+  },
+  "review_path": "reviews/review-RE-C027-r3.md",
+  "review_sha256": "fd289739088347a61fbf8a250a03cbdd5b576215dc853eb37a6750f687105aa9",
+  "plan_revised": false,
+  "requires_activation": false,
+  "workflow_status_changed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "acceptance_met": false,
+  "blocked_on": [
+    "Scheduled-display-linked frozen/restored temporal acceptance required by active r3 plan147-150: verifier is called for walk/idle only, not frozen_done/restored_done.",
+    "N3 exhausted; no further substantive start, automatic extension, uncounted verification or renamed continuation authorized."
+  ],
+  "supported": [
+    "Exact production-compositor crop checks for walk22/28 and idle130/130 at scales1/2, no forced refresh in measured windows.",
+    "Ordinary retained clock: held-position/facing-change/row8, with scale1 one turning sample after73.76ms blocking click; scale2 three after29.46ms.",
+    "Occupancy cell/occupant values included; both sides1320 advances and1321 snapshots tuple-equal,18 non-empty records."
+  ],
+  "corrections": [
+    "1011 live freeze/restore was repeated but remains producer-only; product verification.ablation says not repeated.",
+    "1320 advances and1321 snapshots on BOTH differential sides; tuple equality, not byte serialization.",
+    "Validator assignment1349/0 conflicts with product/canonical report1348/0; final log not supplied, not independently rerun.",
+    "Scale2 intended766,313 scales to actual766,312/world942,615, same target cell78,68."
+  ],
+  "files": [
+    {"path": "AUTONOMOUS_RE_STATE.md", "sha256": "9eb4154692505b5fd0c7f68700ae2e1f00c007276834fc579bff9b34152fe844"},
+    {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "9cdddd4b715d82b6813d2c16b6786e5b06084b03ecc9bbd9d954a2c821394e81"},
+    {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "f15a62870f9002250c7a6d23f24e189c2ca3dea8309c25c830fa756455d4da75"},
+    {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "eea33748c9b3b72f1430e99efebd9bfe46c7f2e920daff92d417b534af8c39bb"},
+    {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "de9ffa84e4e96b2f38b7b0314c52e36f4583710e8fb55ae3a5a305905521f0b4"},
+    {"path": "AUTONOMOUS_RE_LOOP.md", "sha256": "8d56869de64e0bd97cafaf23fcef0369a94a48859eb73ad934920ae5e7fe1061"},
+    {"path": "reviews/workflow-status.json", "sha256": "2fc6c8b72769a3fb2d9986281bdecddf1ecc1763954c03b17144ac77e829c0dc"},
+    {"path": "evidence/product-iteration-1011.json", "sha256": "e4e2e36ade6430328b7d7fcd12aca820845d6b629feb2536c1d9e30d5c97e645"},
+    {"path": "tests/test_entity_presentation.py", "sha256": "0ddf621f6efaa2318df9d6ba0577f612cec71de46f41cb2ad0ef344a9ec18808"},
+    {"path": "runs/iteration1011-r3-verification/viewer_verify.py", "sha256": "241e664c8fdae2343a72e9e724d62304c48dc5b826b3e0f52fbc6127a177fcf0"},
+    {"path": "runs/iteration1011-r3-verification/differential.py", "sha256": "179f13c0f4686e0b1a7274ddce4650ee1f66c935331ccb5dc6d66c2e05e76270"},
+    {"path": "runs/iteration1011-r3-verification/differential.json", "sha256": "17d54efb88991dd30966301789fd053e157682ccc75c15311ba838bbba556c9e"},
+    {"path": "runs/iteration1011-r3-verification/viewer-scale1/viewer-result.json", "sha256": "a0770d999b1d6dcc34bfa1f189626f2db464c3b306c5b5fbaf766f179f331742"},
+    {"path": "runs/iteration1011-r3-verification/viewer-scale2/viewer-result.json", "sha256": "50ed742972c2e1470c6d9a0ad4ffa2a03f6eb19d3e2508554b1475a4154b1135"}
+  ],
+  "verification": {
+    "method": "Read-only workflow status, accounting/report-body/screenshot hashes, retained JSON/source analysis, visual inspection of two retained screenshots and assigned commit scope. No runtime/tests/build/agents/staging/commit.",
+    "viewer_records": {
+      "scale1": {"events": 23, "errors": 0, "clean_exit": true},
+      "scale2": {"events": 23, "errors": 0, "clean_exit": true}
+    },
+    "screenshots_hash_verified": 16,
+    "scheduled_pixel_verifier_calls": ["walk_done:605", "idle_window.done:649"],
+    "frozen_and_restored_pixel_verifier_calls": false,
+    "canonical_start_and_report_ids": [1009, 1010, 1011],
+    "source_owner_files_unchanged": true
+  },
+  "default_alignment": "Preserve STATE1011, history/all135 lesson IDs through136 and all canonical reports. Qualify item1/full-acceptance delivery, tick/equality and ablation claims. Sole NEXT: C027 r3 acceptance blocked at exhausted N3 by missing display-linked freeze/restore proof; no further substantive start authorized. Record completed specialist review under default status ownership while keeping continuation blocked; no reviewer spin, cycle close/activation/reporting, budget reset/extension or new user gate.",
+  "new_user_prerequisites": []
+}
