@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C026","revision":1,"status":"active","type":"native-backed bounded movement integration","global_milestone":"G2","baseline_iteration":1003,"review_baseline":1003,"N":4,"latest_review":"reviews/review-RE-C025.md"} -->
+<!-- re-plan {"cycle_id":"RE-C026","revision":2,"status":"active","type":"native-backed bounded movement integration","global_milestone":"G2","baseline_iteration":1003,"review_baseline":1003,"N":5,"latest_review":"reviews/review-RE-C026-r1.md"} -->
 
 # RE-C026 — Execute one native-backed non-southwest RL_5 indirect detour
 
@@ -11,11 +11,13 @@ the mover traverses it to the expected arrival, and the actual viewer remains
 commandable afterward. A route fixture, static branch description or removed
 direction guard without the real movement/render/input consumer is not completion.
 
-**G2; baseline/review baseline1003; N=4 unique substantive starts**, initially0,
-including failed/interrupted/research-only work. N is a maximum, not a quota.
-Activation awaits default's independent verification/activation of
-`reviews/transitions/RE-C025.json`; no new RE work in the C025 transition invocation.
-No prior C025 start is transferred or erased.
+**G2; baseline/review baseline1003; total N=5 unique substantive starts,
+4 consumed (1004/1005/1006/1007), one remaining**, including failed/interrupted/
+research-only work. R1 N4 is exhausted; review authorizes exactly one further
+start for its unmet actual-consumer acceptance, not a new research campaign.
+R2 keeps the same outcome/cycle/baseline and every canonical start/report.
+No REPORTS reset, closed-cycle activation, successor or reporter. Default verifies
+the ready revision receipt and aligns STATE before resolving pending review.
 
 RE-C025 r1 genuinely completed early in **Iteration1003,1/3**, adding opt-in
 PORT_ONLY follow through the real viewer. Final plan/full reports/closure:
@@ -26,14 +28,14 @@ natural world admission and wider terrain were not established.
 
 - `replay/ground_routes.py:NativeRouteWorld` consumes existing bounded terrain,
   fixed native occupancy/footprints, selected ignored entity and ordered route
-  search/compression. `direct_route`, `visible`, `plan` and `plan_southwest` are
-  the existing contracts. Current indirect rejection includes north/east targets
-  and routes/compressed visibility outside the southwest/axis slice. A direct
-  north/east move is not the selected missing behavior.
+  search/compression. `direct_route`, `visible`, `plan` and `plan_bounded` are
+  the current contracts.1007 replaced `plan_southwest` with bounded north/west
+  and north/east compressed-route admission; southward/out-of-slice indirect
+  routes remain rejected. The selected new indirect detour is integrated.
 - `replay/ground_movement.py:GroundMovement.command_screen` selects the route;
   segment selection/advance calculate turns, velocity, tick phase, occupancy and
-  arrivals. Read both route and segment consumers: lifting only the planning
-  guard cannot establish a traversable newly supported leg.
+  arrivals.1007 proved route/arrival through this consumer; do not reimplement it
+  or reopen directional semantics merely to finish the camera acceptance.
 - Reuse `evidence/scenarios/slot1-rl5-movement.json`,
   `slot1-rl5-terrain-routing.json`, `slot1-rl5-terrain-detours.json` and
   `slot1-rl5-route-comparison.json`, their linked raw runs and existing native
@@ -48,6 +50,46 @@ natural world admission and wider terrain were not established.
   follow/manual camera must consume the supported mover coherently.
   `tests/test_ground_movement.py`, existing routing controls and README supply
   independent expectations, fail-closed limits and intended launch surface.
+
+## R1 review correction and remaining acceptance
+
+Review: `reviews/review-RE-C026-r1.md`.1004 was research-only,1005 interrupted
+by operator STOP,1006 partial/native settled observation,1007 completed/delivered
+integration. Four final reports remain verbatim; no unfinished iteration.
+R1 final plan, pre-revision reports/global/user actions and revision closure are
+under `reviews/archive/RE-C026/`; this is revision supersession, not cycle closure.
+
+The detour `(73,81)->(76,77)` now calculates the independent native route and
+settled float/heading through the actual Tk viewer at scales1/2, with reject/
+restore ablation and a later neighbour arrival. However **both1007 sessions
+kept follow disabled and camera (176,294) throughout**. They do not satisfy the
+existing step4 requirement for a subsequent world-correct command after camera
+movement. The iteration's completed milestone is retained; full cycle acceptance
+remains unverified. Older C025 follow checks do not verify this new combination.
+
+Use the one remaining start to finish that original acceptance:
+
+- Correct stale SW-only normal-mode explanation/overlay/docstring in
+  `replay/input_play.py`, keeping the separate SW-only synthetic control accurate.
+- Fresh actual Tk sessions at scales1/2 with
+  `--native-snapshot iteration1006-northeast-detour-command`: enable follow via
+  its real control, issue the indirect command via the real ground bind, observe
+  calculated route/arrival and follow flag/current-camera/frame evolution.
+- After observable nonzero camera movement, issue a supported subsequent command
+  from the displayed/current camera and compare against an independently expected
+  world target/arrival. Reuse a clear supported direct extension if the short NE
+  detour is clamped; do not invent world state or widen routing.
+- Observe an ablation of the relevant follow/current-camera connection and
+  fail-before/pass-after restore. Retain1007's route ablation/manual baseline and
+  native oracle rather than recapturing them. Preserve default/manual behavior,
+  blocked/occupied/out-of-domain and HUD/modal input exclusions.
+- Close owned Tk/instrumentation and update affected launch/coverage documentation,
+  factual evidence/STATE/report. No native rerun, broad scan or full-suite
+  repetition is required to prove this acceptance gap.
+
+Do not manufacture another fixture-only milestone, new quadrant or camera-parity
+claim. Review at completed acceptance or total N5; no automatic further extension.
+
 
 ## Dependent work and observable acceptance
 
@@ -127,13 +169,15 @@ Optional dormant `UA-C023-ATTACH` does not block this autonomous route.
 
 ## Strategic handoff
 
-The real limitation is now a named rejected movement path with working required-
-input formats, planner and intended consumer, not an unidentified voice/travel
-service. Missing native directional semantics and matched new input observations
-remain work to establish; no successor result is claimed by this plan.
+The missing native inputs and bounded route integration were established in
+1006/1007. Remaining work is the named actual-consumer acceptance above, not
+another source/producer campaign. Original dependent steps remain the outcome
+contract; reuse completed steps1–3 and finish step4.
 
-Default independently verifies/activates the ready C025 transition, preserves
-STATE high-water1003/history/lessons without compaction and aligns its sole NEXT.
-Dispatch exactly one closed-C025 task-role reporter from its final-r1 archives,
-review and completed closure. End this invocation without Iteration1004.
-Parent verifies actual OMP routing metadata; standing authorization is unchanged.
+Default verifies `reviews/transitions/RE-C026-r2-review.json` and immutable
+revision archives/hashes directly; do not use closed-cycle `activate` or reset
+REPORTS. Preserve STATE high-water1007/history/lessons, record the fixed-camera
+qualification, align active C026 r2 totalN5/4 consumed and its sole NEXT, then
+resolve pending review under default ownership. No reporter: RE-C026 stays open.
+End this invocation without Iteration1008. Parent verifies actual OMP routing;
+standing authorization, protected-input and operator STOP boundaries are unchanged.

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C026-r1-to-r2-after-1007",
+  "cycle_id": "RE-C026",
+  "from_revision": 1,
+  "to_revision": 2,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 1003,
+  "review_baseline": 1003,
+  "old_N": 4,
+  "N": 5,
+  "accounting": {
+    "unique_started_iterations": [
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "counted_iterations": 4,
+    "iteration_range": [
+      1004,
+      1007
+    ],
+    "iteration_outcomes": {
+      "1004": "research-only",
+      "1005": "interrupted",
+      "1006": "partial",
+      "1007": "completed"
+    },
+    "failed_or_interrupted_iterations": [
+      1005
+    ],
+    "unfinished_iterations": [],
+    "failed_or_stopped_attempts": [
+      {
+        "iteration": 1004,
+        "description": "Fixed staging cell (73,71) rejected/occupied; tuple/list route comparator corrected by1005; first native detour was in flight, not settled."
+      },
+      {
+        "iteration": 1005,
+        "description": "Explicit operator STOP prevented runtime; interrupted start remains counted."
+      }
+    ],
+    "remaining_starts_maximum": 1
+  },
+  "requires_activation": false,
+  "workflow_status_changed": false,
+  "pending_review_resolution_owner": "default after direct revision receipt verification and factual STATE alignment",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "historical_activation_receipt": "reviews/transitions/RE-C025.json",
+  "review_path": "reviews/review-RE-C026-r1.md",
+  "review_sha256": "e3184208bf0a6904202bf6ed196bb473c66f3240d8dbb0c77446fcbc2eb8d497",
+  "next_plan_sha256": "c7f8badeb73c480839fd65e982949c925e52f9c0f0a1368e61a00da6a0b9d3e8",
+  "global_plan_sha256": "a543fbcb8b1f928cbc71dd9d2fd39d2c916b344e91ca93d47d72fe92b9b580f8",
+  "user_actions_sha256": "cf13fac0b0700973850739437e760df53e605d35748e60f3ccea94923d359728",
+  "reports_sha256": "435d30fabbb6a4a08f08aa9d130e66816902a55e7f83ac6dbeed74e139eb1e88",
+  "revision_closure_path": "reviews/archive/RE-C026/revision1-closure.json",
+  "revision_closure_sha256": "7943c0a889066311b916410555086f01c8cfef79f61ea584d6ceb419df355064",
+  "pre_revision_record": "reviews/transitions/RE-C026-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "3d10d3c8a0b4df511df0f5f701912769d3c7bff7a2c56db13a69601806f1b51e",
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "c7f8badeb73c480839fd65e982949c925e52f9c0f0a1368e61a00da6a0b9d3e8",
+      "bytes": 12032
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "a543fbcb8b1f928cbc71dd9d2fd39d2c916b344e91ca93d47d72fe92b9b580f8",
+      "bytes": 19144
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "435d30fabbb6a4a08f08aa9d130e66816902a55e7f83ac6dbeed74e139eb1e88",
+      "bytes": 14940
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "cf13fac0b0700973850739437e760df53e605d35748e60f3ccea94923d359728",
+      "bytes": 1324
+    },
+    {
+      "path": "reviews/review-RE-C026-r1.md",
+      "sha256": "e3184208bf0a6904202bf6ed196bb473c66f3240d8dbb0c77446fcbc2eb8d497",
+      "bytes": 8414
+    },
+    {
+      "path": "reviews/archive/RE-C026/task-plan-r1.md",
+      "sha256": "007f8b2d060206446e7f7f3fb52fc2e5e99015e10364153f3c273f55c56dbefe",
+      "bytes": 9179
+    },
+    {
+      "path": "reviews/archive/RE-C026/reports-before-r2.md",
+      "sha256": "7f68cc076a9cfd65609da070bf5d48fb6418372bbdd9329f87100c0e568b9b1f",
+      "bytes": 14940
+    },
+    {
+      "path": "reviews/archive/RE-C026/global-plan-before-c026-r2.md",
+      "sha256": "f97f70a3c35d7788ce0e4b8f157f2ad942f732b901a4566b77a104f742271aae",
+      "bytes": 18766
+    },
+    {
+      "path": "reviews/archive/RE-C026/user-actions-before-c026-r2.md",
+      "sha256": "40a0309fb1ad7be85233c8993b1d586b91b721f474e72b61550a81cef1b71cc9",
+      "bytes": 1214
+    },
+    {
+      "path": "reviews/archive/RE-C026/revision1-closure.json",
+      "sha256": "7943c0a889066311b916410555086f01c8cfef79f61ea584d6ceb419df355064",
+      "bytes": 2299
+    },
+    {
+      "path": "reviews/transitions/RE-C026-r1-to-r2.pre-revision.json",
+      "sha256": "3d10d3c8a0b4df511df0f5f701912769d3c7bff7a2c56db13a69601806f1b51e",
+      "bytes": 2217
+    }
+  ],
+  "unchanged_files_at_completion": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "72a79a4bd7ce847b66c29b4d253e6c5c0d0c590552bebb5e8ae9259632fa3afc",
+      "bytes": 14310
+    },
+    {
+      "path": "AUTONOMOUS_RE_RESULTS_RU.md",
+      "sha256": "0ffddb56c33b8e7e67ce93824ba358333e82e485e0cc826144725026dc3c75be",
+      "bytes": 41460
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62",
+      "bytes": 26541
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "c1918e7884c232e7a1c31e35c0ea76b6f1e4d99b16b57ad2feac67fc11b5fa22",
+      "bytes": 628
+    },
+    {
+      "path": "reviews/transitions/RE-C025.json",
+      "sha256": "57fd64fb97fa5b8693eb6e5628aabea26a26fce1df87e5d1d8376940953cb902",
+      "bytes": 3731
+    }
+  ],
+  "verification": {
+    "archives_byte_identical_to_pre_edit_inputs": true,
+    "all_canonical_starts_and_report_bodies_preserved_verbatim": true,
+    "only_reports_metadata_line_changed": true,
+    "active_plan_and_report_metadata_agree": true,
+    "selective_owner_file_reads_completed": true,
+    "archive_and_owner_file_SHA256_verified": true,
+    "actual_workflow_plan_and_accounting_functions_executed": true,
+    "runtime_RE_tests_builds_formatters_executed": false,
+    "git_staging_or_commit": false
+  },
+  "default_alignment": "Verify hashes/accounting directly; do not use closed-cycle verify-transition/activate. Preserve STATE high-water1007/history/lessons, record delivered detour plus fixed-camera acceptance qualification, align active RE-C026 r2 G2 baseline/review1003 totalN5/4 consumed and sole NEXT to fresh actual scale1/2 admitted NE detour with follow enabled, observable camera movement, subsequent world-correct command/arrival and observing ablation/restore; correct stale normal-mode SW labels. Then resolve pending review under default ownership. Preserve C025 activation receipt and all reports; no reporter/reset/successor and no new RE in this review invocation.",
+  "unresolved_blockers": [
+    "Original r1 step4 follow/post-camera-movement command acceptance is not observed: both successful1007 sessions keep camera (176,294), follow disabled. No new native-input or user-authorization blocker demonstrated."
+  ],
+  "user_actions": "Сейчас помощь пользователя не требуется."
+}
