@@ -25,6 +25,7 @@ the decoder convention, not every cell.
 import io
 import os
 import sys
+import hashlib
 import unittest
 
 _TEST_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -353,6 +354,52 @@ class TestPresentation(unittest.TestCase):
         self.assertTrue(changed, 'a live producer must advance visibly')
         self.assertEqual(self.presentation.frame().tobytes(), frozen,
                          'a frozen producer repeats one frame')
+
+    def test_active_vs_inactive_producer_under_identical_ticks(self):
+        """Identical command + identical tick schedule, producer active vs not.
+
+        The mover is deterministic given one admitted command and one absolute
+        clock, so driving the real producer between advances must not change a
+        single controller field. Only the presentation output may differ: the
+        active side feeds many distinct frames while the never-updated side
+        keeps one. Mirrors the differential run and the viewer ablation.
+        """
+        schedule = list(range(1, 1501)) + [1500 + 71 * k for k in range(1, 61)]
+
+        def drive(active):
+            world = GroundMovement(use_native_occupancy=True,
+                                   native_snapshot_id='iteration1006-northeast-detour-command')
+            pres = EntityPresentation().load(self.pak)
+            pres.update(world.moving, world.turning, world.heading, 0)
+            # NE_CELL (76,77) screen point at the admitted camera origin.
+            self.assertTrue(world.command_screen(742, 403, 0))
+            states = [_mover_state(world)]
+            frames = [hashlib.sha256(pres.frame().tobytes()).hexdigest()]
+            turn_positions, turn_rows = set(), set()
+            for now in schedule:
+                world.advance(now)
+                if active:
+                    pres.update(world.moving, world.turning, world.heading,
+                                world.tick_clock if world.tick_clock is not None else 0)
+                    frames.append(hashlib.sha256(pres.frame().tobytes()).hexdigest())
+                    if world.turning:
+                        turn_positions.add(world.controlled.world_position)
+                        turn_rows.add(pres.state()['row'])
+                states.append(_mover_state(world))
+            return states, frames, turn_positions, turn_rows
+
+        active_states, active_frames, turn_positions, turn_rows = drive(True)
+        inactive_states, inactive_frames, _, _ = drive(False)
+
+        self.assertEqual(active_states, inactive_states,
+                         'the producer must be observation-only on every tick')
+        self.assertGreaterEqual(len(set(active_frames)), 2,
+                                'a driven producer must feed many frames')
+        self.assertEqual(len(set(inactive_frames)), 1,
+                         'a never-updated producer keeps one frame')
+        self.assertEqual(len(turn_positions), 1,
+                         'turn-in-place must hold the world position')
+        self.assertIn(8, turn_rows, 'the turn must reach the target facing row')
 
     # -- fail-explicit policy ---------------------------------------------
     def test_missing_or_invalid_resources_fail_explicitly(self):
