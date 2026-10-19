@@ -15,10 +15,10 @@ No RE iteration is part of migration diagnostics.
 - Primary: `opencode/deepseek-v4.1-flash-free`. Free availability is temporary.
   All enabled OmO workers/categories use this exact model. Hephaestus is disabled:
   it otherwise selected a GPT model despite the non-GPT override.
-- No API keys, paid fallback, auto-update, retry plugin or goal/start-work/Atlas.
-  Official todo auto-continuation is enabled only for unfinished current-invocation
-  work, not automatic RE iteration starts. OmO auxiliary MCP services are disabled; retain the
-  existing guarded Ghidra MCP transport instead.
+- Native Goal is disabled after the reproduced4.19.4 continuation defect.
+  Todo-continuation-enforcer/Atlas/start-work remain disabled; no competing driver.
+  No paid fallback, API keys, auto-update, old retry plugin or custom RE loop.
+  Ordinary todo planning and the existing guarded Ghidra MCP remain available.
 - V2's original auth and history were not deleted. An initial diagnostic server
   received incorrectly shell-expanded XDG assignments and briefly opened the default
   profile before any API request. It was stopped immediately. The main DB/SHM times
@@ -48,56 +48,90 @@ must show the project-local directories first. Do not use
 plugin remains preserved in the old user configuration, outside this isolated
 profile; it has not been claimed compatible or copied into V1.
 
-## One explicitly requested RE invocation
+## Autonomous execution: installed4.19.4 BLOCKED
 
-Migration ends with `runs/opencode-control/STOP` present and no running executor.
-Launching the TUI alone is not authorization to remove that marker. When the
-operator actually wants to resume, the operator may remove it in the repository:
+Installed OmO4.19.4 has native `/goal <objective>`, `/goal pause`, `/goal resume`,
+`/goal clear` and `/stop-continuation`, but registration is not proof of operation.
+The first real automatic continuation failed with `InvalidObjectiveError`.
+Its minimum generated continuation is2016 characters against its2000-character
+objective limit: the internal prompt is handled as a new objective in this tested
+OpenCode1.19.3/OmO4.19.4 path. Shortening the user's objective is not a fix.
+Goal is disabled again. Do not patch the package, create another adapter/loop, or
+present an installed4.19.4 command as a verified autonomous launch.
+
+The official4.14.1 package is a separately installed, compatible **candidate**:
+its native Ralph passed two automatic continuations, a STOP checkpoint and native
+cancel-before-abort, with193.07 seconds without late resumption. It is not activated
+in `opencode.json`. Selecting that official version, or a verified upstream fix,
+is a real remaining prerequisite; no silent downgrade has occurred.
+
+The retired one-shot command is archived outside autoload at
+`archive/opencode-one-shot-control/re-step.md`. No new manual command per ordinary
+RE milestone is required by the revised protocol. Setup leaves
+`runs/opencode-control/STOP` present and every owned executor stopped. Only the
+operator may remove it when ready, after a working official driver is selected:
 
 ```powershell
 Remove-Item .\runs\opencode-control\STOP
 ```
 
-Then issue native `/re-step` in the TUI. This declarative project command does not
-implement a loop or an adapter. It requires authoritative STATE/task plan/reports,
-`python tools/re_workflow.py status`, due/pending specialist dispatch, durable begin,
-one supported milestone, real verification, cleanup, one report, scoped commit and
-single Current NEXT. The official `todo-continuation-enforcer` resumes an idle
-session with unfinished current todos after a 2-second countdown; this is not an
-external invocation and must never create a new RE start. After the milestone and
-required review/reporting, complete current todos and call native `skill` with
-`name: "stop-continuation"` before the final report. It cancels countdowns and marks
-the session stopped. Use a fresh session for the next explicitly requested iteration.
-There is no repeated custom runner or unattended goal loop. OmO does not read the
-RE budget or dispatch specialists itself: `/re-step` plus authoritative instructions
-require those operations. This is policy, not technical shell/filesystem enforcement.
+### Proposed official4.14.1 launch, NOT active in current4.19.4
 
-To stop auto-continuation, issue native `/stop-continuation` in that same session.
-To interrupt an already-running tool/model request, also use native cancellation
-(Esc in the TUI; the diagnostic checks exercise the equivalent session-abort API).
-Recreating STOP prevents a next RE invocation by policy but does not kill a current
-request. Quit OpenCode and verify owned children are gone before starting OMP.
-Never leave future work in current todos. See the migration report's continuation
-addendum for the actual timer-aware tests and their limits.
+After explicit selection/configuration of the tested official candidate, enter
+this ONE native command in a fresh project TUI session:
 
-For the carried baseline (status must still say next1007, C0263/4), the later
-operator launch is: use the isolated PowerShell block above, explicitly remove STOP
-only when ready to authorize RE, start the TUI, create a fresh session with `/new`,
-then issue `/re-step 1007`. The optional argument must match status.next_iteration;
-it cannot force an old/new ID. `/new` is the standard
-[TUI new-session command](https://opencode.ai/docs/tui/#new).
-Keep the TUI alive for native idle/timer continuation. The real auto-continuation
-checks used a persistent official `serve` process; do not assume a standalone
-one-shot `run` command preserves idle timers after its client exits.
+```text
+/ralph-loop "Автономно продолжай RE и реализацию игры с актуального Current NEXT в AUTONOMOUS_RE_STATE.md по активному плану и docs/OPENCODE_AUTONOMOUS.md. Последовательно выполняй итерации и переходы циклов без ручного re-step. Каждая итерация имеет отдельные durable begin/finish, N, проверку потребителя, cleanup, commit и отчёт; перечитывай status и STATE перед каждым begin. Дожидайся обязательных реальных Sol review/transition и Luna reporting до соответствующего продолжения. При STOP, явной отмене или блокере, требующем пользователя, вызови native cancel-ralph, сохрани pending и остановись без повторов. FULL_GAME_COMPLETE допустим только при выполнении всех критериев GLOBAL_PLAN, не после промежуточной вехи." --max-iterations=1000 --completion-promise=FULL_GAME_COMPLETE --strategy=continue
+```
 
-Iteration1007's durable begin consumes the fourth C026 start, including a failed or
-interrupted attempt. Finish/reconcile that iteration and its single report, then
-require real Sol review before another substantive start. Do not automatically
-close C026, extend N, reset accounting or begin1008. If Sol genuinely archives a
-closed cycle and activates its successor, invoke real Luna once on that archived
-cycle. Keep a failed review/reporting marker durable. The next RE milestone still
-requires a new explicit external invocation; new-plan work is never a current todo.
-This paragraph describes the carried migration baseline, not a competing Current NEXT.
+This is the actual4.14.1 parser's syntax, not a new project command.
+`--max-iterations` caps native continuation turns, **not** RE starts or N.
+Keep the TUI alive; do not resume an unrelated latest session. Only one primary
+may own the checkout. The live setup baseline is RE-C027 r2,1/3 starts, NEXT1010;
+always re-read live STATE/status instead of treating that snapshot as a launcher.
+
+### Per-iteration and transition gates
+
+Before EVERY substantive start, check STOP, pending/unfinished work, current
+STATE/NEXT, active task plan and `python tools/re_workflow.py status`. Record a
+separate durable begin, including failed/research/interrupted starts. Finish the
+one meaningful milestone with actual consumer verification, evidence, owned
+runtime cleanup, coherent commit and exactly one report/finish. Complete that
+iteration's todos; future iterations live in STATE/plan, never blocked reminders.
+
+Ordinary boundaries keep the authorized working native driver active: no
+unconditional stop-continuation, new user command or full-project completion claim.
+Re-read live files/status. At N or an early-review trigger, dispatch one real
+Sol/re-strategist and WAIT for completed verified review/transition. After genuine
+cycle closure/archive and successor activation, dispatch real Luna once and WAIT
+for required completed reporting before corresponding continuation. Failures stay
+pending and stop automation, not an endless retry. Never reset N/starts, manufacture
+closure or alter model roles. Setup/reviews/reporting are not RE iterations.
+
+### Native stop and limits
+
+For the tested official4.14.1 candidate, use `/cancel-ralph` in the same session;
+if a request/tool is already running, also interrupt that request and verify
+idle/cleanup. The diagnostic used native cancel followed by the native abort API.
+Actual keyboard Esc timing was not separately tested. Source also handles user
+abort, but do not substitute a source assertion for the tested cancel sequence.
+
+For the failed4.19.4 Goal, native `/goal pause` was verified to set status `paused`;
+`/stop-continuation` clears Goal. Raw abort/Esc alone is not a Goal stop.
+Do not use `skill(name="goal", arguments="pause")`: it sets a new objective.
+These diagnostic controls do not make that driver's continuation functional.
+
+STOP is a protocol checkpoint, not an OS filesystem watcher. The harmless4.14.1
+primary read the real STOP and invoked official `cancel-ralph` at native iteration1.
+On STOP, explicit cancellation, user-required blockers or unrecoverable
+workflow/provider failure, stop/pause the selected driver and preserve pending
+state without spin or false completion. A failed provider cannot be assumed able
+to execute agent-side cancellation; native operator cancellation/quit remains
+necessary. Neither Goal nor Ralph enforces RE accounting, ownership, specialist
+receipts or protected-input rules. Those are explicit primary-agent duties.
+No new plugin, watcher, daemon, scheduler, wrapper or filesystem ACL was added.
+
+See `docs/OPENCODE_GOAL_VERIFICATION.md` for versions, receipts and raw evidence.
 
 ## Specialists and authentication
 
@@ -145,5 +179,5 @@ iteration or unresolved specialist lock. Restore global V2 only if desired:
 Restore backed-up project configs as one coherent unit, never the V2 database/auth.
 Do not start two primaries. Close the dedicated PowerShell terminal to discard its
 XDG overrides before using the original V2 profile. OMP configuration and role
-mappings were not changed. RE-C026 r1 remains 3/4 starts, next iteration1007;
-migration neither begins1007 nor closes/revises the cycle.
+mappings were not changed. Always obtain cycle/budget/NEXT from current STATE and
+`re_workflow.py status`; historical migration baselines are not execution authority.

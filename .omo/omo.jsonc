@@ -9,8 +9,7 @@
     "disabled_agents": ["hephaestus"],
     "goal": {
       "enabled": false,
-      "auto_start": false,
-      "default_max_iterations": 1
+      "auto_start": false
     },
     "disabled_commands": [
       "goal",
@@ -18,6 +17,7 @@
     ],
     "disabled_hooks": [
       "goal",
+      "todo-continuation-enforcer",
       "start-work",
       "auto-update-checker",
       "model-fallback",
@@ -46,7 +46,7 @@
         ]
       },
       "sisyphus": {
-        "prompt_append": "Read AGENTS.md and docs/OPENCODE_AUTONOMOUS.md. RE lifecycle and ownership remain authoritative; never start RE while runs/opencode-control/STOP exists. Official todo-continuation-enforcer may resume unfinished CURRENT-invocation work only. One meaningful RE milestone per explicit external invocation; no goal/loop, next-iteration todo or automatic new iteration. Before a new substantive start check accounting and required Sol/Luna review/reporting using real verified OMP bridge receipts, never DeepSeek substitutes or paid fallback. At the milestone boundary finish current todos, invoke native skill stop-continuation, return the report and STOP. Explicit harmless harness diagnostics are not RE and do not change accounting or close cycles.",
+        "prompt_append": "Read AGENTS.md and docs/OPENCODE_AUTONOMOUS.md. Native Goal in installed OmO4.19.4 is disabled after a reproduced upstream continuation failure (minimum continuation2016 exceeds objective limit2000); do not claim an active autonomous runner or work around it with a custom loop. The operator authorizes sequential RE iterations/cycle transitions under one assignment once a verified official long-running driver is selected; preserve separate begin/finish, N, real verification/cleanup/commit/report and live STATE/NEXT. Ordinary iteration boundaries must not unconditionally terminate that authorized run. Wait for required real Sol review/transition and Luna reporting through the existing verified OMP bridge before corresponding continuation. STOP, explicit cancellation, user-required blockers or unrecoverable workflow/provider errors must pause/stop automation without retry spin; never clear operator STOP. Keep model roles and protected-input/runtime rules; no paid API/fallback or second primary. Explicit harmless setup diagnostics are not RE and must not alter accounting.",
         "models": [
           "opencode/deepseek-v4.1-flash-free"
         ]

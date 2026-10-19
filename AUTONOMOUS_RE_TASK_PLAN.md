@@ -164,10 +164,29 @@ just to observe a local animation is required.
 
 Resolve host paths through `automation.host_paths`; protected inputs stay
 immutable and all intentional outputs stay inside project_root. Game/runtime
-writes only under disposable/work. Operator STOP, UAC confirmation and one
-milestone per external invocation remain. No model-map/policy changes, `/loop`,
-fabricated native state or new user approval gate. Dormant optional
-`UA-C023-ATTACH` does not block this independent route.
+writes only under disposable/work. Operator STOP and explicit UAC confirmation
+remain. Under one operator-authorized verified official native long-running driver,
+finish/report/verify/clean up/commit each separately begun iteration, then re-read
+live status/NEXT and continue without a new user command at ordinary milestones.
+Keep only current-iteration todos. At N/early-review boundaries wait for real Sol
+review and verified revision/transition; after genuine archived closure/activation
+wait for real Luna reporting and acknowledgement before the corresponding next
+continuation. Preserve all counts/pending state; an ordinary milestone does not
+complete the overall objective. STOP, explicit native stop, a genuine user-required
+blocker or unrecoverable workflow/provider failure halts continuation without retry
+spin; optional help does not. The native driver supplies continuation, not RE
+scheduling or STOP enforcement; raw abort/Esc alone is not a verified native stop.
+No model-map changes, OMP `/loop`, fabricated native state or new user approval gate.
+Dormant optional `UA-C023-ATTACH` does not block this independent route.
+
+**Current harness blocker (2026-10-19):** installed official OmO4.19.4 Goal cannot
+complete its first automatic continuation: the generated internal prompt is
+reinterpreted as a new objective and exceeds2000 characters even for objective
+`x` (2016). Goal is disabled, its diagnostic state is paused, STOP remains, and
+no real RE began. Official4.14.1 `/ralph-loop` is a separately tested candidate
+only; explicit version selection and completed native continuation/cancellation
+verification precede activation. No silent downgrade or local patch/adapter.
+This blocks harness activation, not the RE-C027 outcome or remaining acceptance.
 
 ## Revision recovery and factual handoff
 
@@ -186,4 +205,10 @@ coherent turn/temporal/follow/current-camera verification above. Resolve pending
 review only after revision verification under default ownership. Correct stale
 C0264/5 prose without rewriting its archived records. No STATE, workflow-status
 or RESULTS_RU edit by strategist; parent verifies actual routing. No new RE in
-this review invocation; fresh invocation/STOP/ownership boundaries remain.
+that review invocation. The operator-authorized control-policy correction permits
+subsequent sequential iterations under one verified official native long-running
+driver once explicitly selected and activated; STOP/ownership boundaries remain.
+The present4.19.4 blocker does not revoke that authorization. These control-wording
+corrections change no outcome, revision, N, starts, reports or pending markers and
+create no transition or reporter. The r2 receipt remains historical evidence of
+the reviewed acceptance revision, not a hash of these later control-wording edits.

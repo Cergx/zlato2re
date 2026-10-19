@@ -119,13 +119,15 @@ Each autonomous iteration:
 
 1. read `AUTONOMOUS_RE_LOOP.md`;
 2. read `AUTONOMOUS_RE_STATE.md`;
-3. inspect the actual repo and evidence, not memory of it;
-4. choose the highest-value next action;
-5. perform it;
-6. verify with a real runnable check, not a checklist marker;
-7. preserve evidence and code with provenance;
-8. update `AUTONOMOUS_RE_STATE.md`;
-9. yield.
+3. read/apply `docs/AUTONOMOUS_WORKFLOW.md` and `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`;
+4. inspect the actual repo and evidence, not memory of it;
+5. reconcile unfinished accounting, check live status/budget/pending work, and record a separate durable `begin` before substantive RE; keep only this iteration in execution todos;
+6. choose and perform the highest-value next action;
+7. verify with a real runnable check, preserve evidence/code with provenance, and close owned runtime/instrumentation with verified cleanup;
+8. update factual STATE and its single `Current NEXT`;
+9. record a separate durable `finish` and compact report for every started iteration, including failed, research-only and interrupted work;
+10. commit coherent owned changes and run workflow status;
+11. re-read live status/NEXT and apply the continuation/review/stop gates in section12; an iteration milestone alone does not end an authorized verified official native long-running driver.
 
 If verification cannot be performed for the changed surface, say so explicitly and mark the claim unverified rather than letting a checklist entry stand in for proof.
 
@@ -157,11 +159,14 @@ owns global outcomes and TASK_PLAN owns the active bounded cycle. OMP todo is th
 iteration execution plan. Follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` and the
 persistent cycle section of AGENTS.md; existing runtime/safety boundaries remain.
 
-On each **later external invocation**, read STATE, TASK_PLAN, REPORTS and workflow
-status and run `python tools/re_workflow.py status` before substantive work.
-Reconcile every started iteration, including failures/interruption; record begin
-before RE and finish afterward. N counts all unique starts, including failed and
-interrupted work; it is a hard maximum (<=10), not a task checklist. Cycles normally
+Before **each iteration**, including continuation under the same authorized driver,
+read STATE, TASK_PLAN, REPORTS and workflow status and run
+`python tools/re_workflow.py status` before substantive work. Reconcile every
+started iteration, including failures/interruption; record separate begin/finish,
+report, verification, cleanup and coherent commit for each. N counts all unique
+starts, including failed and interrupted work; it is a hard maximum (<=10), not a
+task checklist. Keep only current-iteration work in execution todos; future work
+belongs in STATE/plan. Cycles normally
 span 3–5 dependent iterations through source/caller analysis, required producers,
 supported implementation and actual intended-consumer verification. A standalone
 fixture is intermediate unless independently useful, not a substitute consumer.
@@ -189,18 +194,45 @@ waits for its completed RESULTS_RU block before acknowledging it. No reporter fo
 an in-cycle revision. Reviews can be short, with no imposed word minimum.
 Bootstrap instead reports BOOTSTRAP-946 status, excluded from closed-cycle results,
 with no invented archives.
-Keep failed editorial reporting pending and retry before the next transition;
-it need not block valid independent RE within the new budget. Never rerun strategy
-merely to repair a report. Verify actual routing metadata; do not alter user role
+Keep failed editorial reporting durably pending. Under an active verified driver, wait for
+the real reporter's verified result/acknowledgement before the corresponding next
+continuation; if reporting cannot complete, pause continuation without retry spin.
+Retry the reporter, not strategy. Verify actual routing metadata; do not alter user role
 mappings or silently fall back. Neither specialist recursively launches agents.
 
-After normal review and reporting, read the finalized handoff/plan and update the
-execution todo. Once pending review/accounting is resolved, default may continue
-the one permitted substantive milestone in the current external invocation if none
-has started. If a substantive milestone already ran, end the invocation instead.
-Routine in-cycle work needs no consultation; standing authorization survives return.
-Review/reporting consume no RE iterations and do not themselves force a new
-external invocation. Only THIS bootstrap setup must end without Iteration947.
-Never start `/loop` yourself.
+After normal review and reporting, read the finalized handoff/plan and live
+status/NEXT, then create only the current iteration's execution todo. Under one
+operator-authorized verified official native long-running driver, continue
+sequential iterations and verified cycle transitions without a new user command
+at ordinary milestones. At N or an early review condition, wait for the real Sol
+review and verified revision/transition; after a genuine archived close and
+successor activation, wait for the real Luna report and acknowledgement before
+the corresponding next continuation. Do not reset counts, invent closure,
+duplicate specialists or mark the overall objective complete merely because one
+iteration/cycle finished. Reviews/reporting consume no RE iterations.
+Historical bootstrap946 alone ended without Iteration947.
+
+Use only an explicitly selected and verified official native long-running driver,
+with competing continuation hooks disabled. It supplies continuation, not RE
+accounting, review/reporting, ownership or STOP enforcement; those gates remain
+instruction-driven. On an operator stop, detected `runs/opencode-control/STOP`,
+a genuine user-required blocker or unrecoverable workflow/provider failure, use
+the selected driver's native pause/cancel/stop and verify inactive state. Preserve
+pending/accounting state, perform safe owned cleanup, and do not spin. Only
+explicit operator action may clear STOP or authorize resumption after it. Raw
+request abort/Esc alone is not evidence that native continuation has stopped.
+Ordinary milestones do not stop the driver or complete the overall objective.
+Mode, protected-input, runtime ownership and explicit UAC-confirmation boundaries
+remain unchanged. Never start OMP `/loop` or another primary yourself.
+
+**Current harness blocker (2026-10-19):** installed official OmO4.19.4 Goal failed
+its first automatic continuation: its internal prompt is reinterpreted as a new
+objective and exceeds the2000-character limit even for objective `x` (2016).
+Goal is disabled in the active profile, its diagnostic state is paused, and STOP
+remains present; no real RE began. Official4.14.1 `/ralph-loop` is only a separately
+tested candidate, not the active project driver or an authorized downgrade.
+Explicit version selection and completed native continuation/cancellation
+verification are prerequisites to activation; no local patch/adapter is allowed.
+See `runs/omo-autonomous-setup-20261019/strategist-followup-decision.md`.
 No new user approval gate is introduced beyond standing authorization and safety
 rules. Optional user assistance must not block independent autonomous work.

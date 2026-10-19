@@ -4,3 +4,5 @@ migration-backup-*/
 
 # Official per-session continuation markers are runtime state, not configuration.
 run-continuation/
+goal/
+ulw-loop/

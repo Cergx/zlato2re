@@ -1,5 +1,10 @@
 # OpenCode / OmO migration verification — 2026-10-19
 
+> Current autonomous-readiness correction: installed4.19.4 Goal failed its first
+> real continuation and is disabled. Official4.14.1 Ralph passed isolated tests
+> but is not activated. This installation history is not an autonomous-readiness
+> verdict; see `OPENCODE_GOAL_VERIFICATION.md` and `OPENCODE_AUTONOMOUS.md`.
+
 ## Result and provenance
 
 Installed and exercised the official Windows npm CLI `opencode-ai@1.19.3` in

@@ -1,11 +1,12 @@
 # Persistent autonomous RE cycle workflow
 
-This is instruction-driven dispatch at each external loop entry, not a scheduler,
-background daemon, hook, filesystem ACL or automatic model switch. Existing safety,
-native-evidence, real-surface verification and one-RE-milestone-per-invocation rules
-remain. Workflow setup/reviews/results reporting are not RE iterations. STATE is
-factual authority and contains the **only** `Current NEXT`; plans describe outcomes,
-not a second iteration-level NEXT. OMP `todo` remains the per-iteration execution plan.
+Lifecycle dispatch is instruction-driven at each RE iteration boundary, not an RE
+scheduler, filesystem ACL or automatic model switch. A verified official native
+long-running driver may continue successive iterations/cycles under one assignment.
+Each durable iteration remains one meaningful milestone with separate begin/finish,
+verification, cleanup, commit and report. Setup/reviews/reporting are not RE starts.
+STATE is factual authority and contains the only Current NEXT; plans define outcomes.
+OMP/native todo contains current-iteration execution work, never future reminders.
 
 ## Ownership after bootstrap
 
@@ -40,9 +41,9 @@ routing must remain pending, never silently fall back to default.
    failures with no useful in-plan alternative. Keep immediate safety stops.
    Use `request-review --reason <specific-reason>` and dispatch slow; do not begin
    another RE iteration while it is pending. N is a maximum, not a quota.
-5. An editorial results-reporting failure remains durably pending but need not
-   block valid work within the next cycle budget. Retry before the next cycle
-   transition. Do not rerun strategic review to repair a Russian summary.
+5. Wait for required results reporting and verify its completion before corresponding
+   next-cycle RE continuation. A failure remains durably pending and pauses the run
+   without retry spin. Do not rerun strategic review to repair a Russian summary.
 6. Otherwise maintain the OMP execution plan and run
    `python tools/re_workflow.py begin --iteration <number>` **before** substantive
    RE. It appends one durable start marker, not an outcome claim. Routine choices
@@ -77,7 +78,10 @@ must be accounted accurately before another starts, not reused for indefinite wo
 Commit only coherent owned changes. The helper never changes protected plans,
 resets REPORTS or executes a task/model/game. It cannot infer semantic early-review
 conditions: default must request them. Run status after closing; at N or achieved
-outcome dispatch slow. Preserve the existing external invocation stop boundary.
+outcome dispatch slow and wait. Under the same authorized verified native driver, after all
+required review/transition/reporting gates settle successfully, re-read live
+STATE/NEXT and begin the next iteration without another user command. Do not stop
+the whole run or mark the project complete merely because one milestone finished.
 
 ## Fresh, compact OMP task dispatch
 
@@ -256,14 +260,21 @@ review, change plans, acknowledge reporting or append fabricated cycle results.
 The old project-specific loop/retry plugins, commands and headless RE runner are
 retired under `archive/opencode-v2-custom/`; do not load or execute them. The pinned
 official OmO plugin supplies tools and native agent integration, not an RE scheduler.
-Goal/start-work/Atlas are disabled. Official todo-continuation may resume only
-unfinished work within an explicitly requested invocation. Each native `/re-step`
-must read durable STATE and perform entry/accounting, review/reporting, begin,
-verification, cleanup and report above, then complete current todos and invoke
-native `skill(name="stop-continuation")` before its final result. This cancels
-countdowns/marks the session stopped; it is not a new lifecycle or budget checker.
-No next iteration belongs in a current-invocation todo. A STOP marker prevents RE
-until an explicit operator clears it; an agent must not clear it.
+The installed4.19.4 Goal is disabled after a real failed automatic continuation
+and source-backed proof that its minimum generated continuation exceeds its own
+objective limit. Do not claim it is ready, patch upstream code, or create a custom
+loop. Official4.14.1 Ralph is only an isolated tested candidate until explicitly
+selected/configured; see `docs/OPENCODE_GOAL_VERIFICATION.md`.
+
+Under a verified authorized official continuous driver, intermediate boundaries
+finish only the current iteration todos and do not terminate the whole run.
+Before every new begin, satisfy live status/NEXT, N/early-review and required
+reporter gates and await verified specialist results. Goal/Ralph itself does not
+implement those obligations. STOP, explicit native cancellation, user-required
+blockers or unrecoverable workflow/provider failures must stop/pause the run and
+preserve pending state without retry spin. Use the actual version's verified native
+cancel/pause; raw abort/Esc is not universally a loop stop. Only the operator clears
+STOP; it is a checkpoint policy, not a watcher. Future work stays in STATE/plan.
 
 The accounting helper is harness-neutral and does not verify model routing. The
 parent verifies actual child-usage receipts, not declared aliases. The existing
