@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C027","revision":1,"status":"active","type":"resource-backed locomotion presentation integration","global_milestone":"G6","baseline_iteration":1008,"review_baseline":1008,"N":3,"latest_review":"reviews/review-RE-C026.md"} -->
+<!-- re-plan {"cycle_id":"RE-C027","revision":2,"status":"active","type":"resource-backed locomotion presentation integration","global_milestone":"G6","baseline_iteration":1008,"review_baseline":1008,"N":3,"latest_review":"reviews/review-RE-C027-r1.md"} -->
 
 # RE-C027 — Make the RL_5 controlled entity visibly turn, walk and idle
 
@@ -12,13 +12,15 @@ must update presentation while movement and follow/current-camera input remain
 unchanged. Resource decoding, contact sheets or a standalone animation window
 are intermediate, not completion.
 
-**G6; baseline/review baseline1008; N=3 unique substantive starts, 0 consumed.**
-Count failed, interrupted and research-only starts. Dependent work below is an
-outcome path, not three one-query milestones or a quota; implement reachable
-support within the same start. No substantive start in the review/transition
-invocation. Default verifies/activates the transition, dispatches one closed-C026
-reporter and waits. Editorial failure stays durably pending without blocking
-valid successor work within budget, as the workflow protocol allows.
+**G6; baseline/review baseline1008; N=3 unique substantive starts, 1 consumed
+(Iteration1009); two remain.** Count failed, interrupted and research-only starts.
+Iteration1009 delivered the production integration and five composed phases at
+scales1/2; its achievement claim is qualified by `reviews/review-RE-C027-r1.md`.
+The original consumer acceptance remains open: follow was never enabled, scale1's
+two restored frames are walk plus idle, and turn/stationary temporal repaint
+proof is incomplete. Same outcome, same cycle/baseline/N; no budget reset,
+successor, closed-cycle reporter or native recapture. Checkpoints are dependent
+work, not three queries or a quota. No substantive start in this review invocation.
 
 RE-C026 r2 genuinely completed in1004–1008 at **5/5 starts**. Native command-time
 inputs, NE indirect route and settled arrival feed the actual mover/viewer;
@@ -29,10 +31,10 @@ is world-correct at scales1/2. Final review/archives/receipt:
 
 ## Existing producers, consumers and labels
 
-- `replay/input_play.py:_player_sprite` loads the static
-  `engineres\hero_generator\main.bmp`; `compose_movement_view` draws that sprite
-  at the controlled entity. `movement_tick` currently refreshes for movement/
-  camera changes, not a dedicated stationary animation change.
+- Iteration1009 replaced the RL_5 `_player_sprite` cutout with
+  `EntityPresentation`, loaded once from the admitted idle/walk resources and
+  observed by `movement_tick`/`compose_movement_view`. Presentation frame changes
+  now request repaint; other modes intentionally retain the static bitmap.
 - `replay/ground_movement.py:GroundMovement` already produces selected entity,
   heading, turning/moving/arrival state and processed movement clock. Preserve
   native-supported command, turn-before-walk, float accumulation, route and
@@ -103,6 +105,39 @@ connection, test-only renderer, or newly recorded native capture alone is not
 completion. PORT_ONLY presentation is the selected deliverable, not a claim of
 recovered native appearance, row ordering, pacing or animation parity.
 
+### Revision2 acceptance correction after1009
+
+Preserve the delivered `replay/entity_presentation.py` integration and admitted
+`l0.p1035_siger` idle/walk resource policy. Do not repeat asset recovery or add
+a new movement quadrant. Complete the original acceptance coherently:
+
+- In the actual scheduled Tk viewer at both scales, retain turn-in-place
+  heading/presentation with unchanged world position, at least two distinct
+  walking frames during one translating phase/row, and distinct stationary
+  idle frames at identical position. Sample normal automatic repaint before
+  forced refresh; otherwise a broken repaint trigger can pass composition checks.
+- Enable the real follow control; use C026's supported detour/north extension
+  to move camera, then command/arrive world-correctly from that moved view with
+  presentation active. Keep default/manual/HUD/modal/target guards separate.
+- Freeze only presentation and require the same temporal acceptance to fail
+  while world motion remains live; restore and pass. Filter walking-frame counts
+  to moving tb_go samples, not an idle transition. Pixel-check each claimed
+  displayed sample rather than labelling an end-of-window check "each frame".
+- Compare active/inactive movement at identical command/tick inputs, including
+  float, route/index, heading, clock, occupancy and camera. Preserve retained
+  native route/arrival oracles; do not infer native appearance or animation timing.
+- Independent reconstruction currently validates composition using the producer's
+  own frame; keep decoder identity/policy checks separate. Document feet anchor
+  as existing port convention, not recovered native alignment. Preserve the
+  1009 evidence/report and explicitly correct overclaims rather than rewriting them.
+
+No new runtime defect is established by these missing observations. Repair code
+only if this acceptance exposes a real in-scope defect. The observed southward
+return assertion remains a carried movement hazard, not permission to suppress
+exceptions, extend routing or declare a frozen world successful. Its proposed
+occupancy-replan cause is unverified; preserve its traceback and source limitations.
+
+
 ## Review, stops and scope boundaries
 
 Review at achieved outcome or N3, materially invalidated route/scope, necessary
@@ -134,15 +169,21 @@ milestone per external invocation remain. No model-map/policy changes, `/loop`,
 fabricated native state or new user approval gate. Dormant optional
 `UA-C023-ATTACH` does not block this independent route.
 
-## Transition and factual handoff
+## Revision recovery and factual handoff
 
-Default independently verifies `reviews/transitions/RE-C026.json`, preserves
-STATE high-water1008/history/lessons, marks C026 completed/archived5/5, corrects
-its stale4/5 summary and aligns its sole NEXT to the bounded C027 visual-input/
-phase/facing integration above. Activate only after verification, then dispatch
-one fresh closed-C026 results reporter with the archived r2 plan, complete
-reports, closure, final review and selected1006/1007/1008 evidence. Do not rewrite
-owner files or treat R1 supersession as a separate closed cycle.
+Review: `reviews/review-RE-C027-r1.md`. Verbatim r1 plan/pre-r2 reports/global/user
+actions and revision-only closure are under `reviews/archive/RE-C027/`.
+Recovery: `reviews/transitions/RE-C027-r1-to-r2.pre-revision.json`.
+Ready in-cycle receipt: `reviews/transitions/RE-C027-r2-review.json`.
+Verify hashes/accounting directly; **do not use closed-cycle verify-transition
+or activate**, reset reports, rename the cycle or dispatch a reporter. Historical
+C026 close/activation/reporting remain unchanged.
 
-Parent owns workflow pending/ack status and verifies actual specialist routing.
-No Iteration1009 or native/runtime research is started in the review invocation.
+Default preserves factual STATE high-water1009/history/lessons, qualifies the
+achievement claim as delivered integration with consumer acceptance open, and
+aligns active C027 r2 N3/1 consumed/two remaining and its sole NEXT to the
+coherent turn/temporal/follow/current-camera verification above. Resolve pending
+review only after revision verification under default ownership. Correct stale
+C0264/5 prose without rewriting its archived records. No STATE, workflow-status
+or RESULTS_RU edit by strategist; parent verifies actual routing. No new RE in
+this review invocation; fresh invocation/STOP/ownership boundaries remain.

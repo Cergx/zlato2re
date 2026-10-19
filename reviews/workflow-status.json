@@ -2,14 +2,11 @@
   "schema": 1,
   "active_cycle": "RE-C027",
   "last_transition": {
-    "id": "RE-C026-to-RE-C027",
-    "receipt": "reviews/transitions/RE-C026.json"
+    "id": "RE-C027-r1-to-r2-after-1009",
+    "receipt": "reviews/transitions/RE-C027-r2-review.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C027",
-    "reason": "RE-C027 r1 outcome achieved at start 1/3 (Iteration1009): resource-backed locomotion presentation verified through the real Tk viewer at scales 1 and 2 with an observing frozen-producer ablation",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null
 }

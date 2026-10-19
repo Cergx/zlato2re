@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C027",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "N": 3,
+  "accounting": {
+    "unique_started_iterations": [
+      1009
+    ],
+    "counted_iterations": 1,
+    "iteration_range": [
+      1009,
+      1009
+    ],
+    "iteration_outcomes": {
+      "1009": "completed"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "remaining_starts_maximum": 2,
+    "qualification": "Iteration report outcome retained verbatim; cycle completion claim not accepted by review. Failed harness attempts remain within counted start1009."
+  },
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C027/task-plan-r1.md",
+      "sha256": "63f69e94442de90e19660ec2b504da63783d801eff5823e198679038f590e562",
+      "bytes": 9813
+    },
+    {
+      "path": "reviews/archive/RE-C027/reports-before-r2.md",
+      "sha256": "1d0593b4076dde276422fc186838a6f57a4c8dad17a57ae650df1a7f5252f77c",
+      "bytes": 7390
+    },
+    {
+      "path": "reviews/archive/RE-C027/global-plan-before-c027-r2.md",
+      "sha256": "d96696405b2096d3fdd95fd2c500777fb8b77775a18e070eebba1e4560f999e0",
+      "bytes": 20426
+    },
+    {
+      "path": "reviews/archive/RE-C027/user-actions-before-c027-r2.md",
+      "sha256": "07e10a16f6373b88ba7393655b91d95a9c0f10a81ca3c4c622bb5c089cccc54e",
+      "bytes": 1139
+    }
+  ],
+  "revision_closure_path": "reviews/archive/RE-C027/revision1-closure.json",
+  "revision_closure_sha256": "07b6f7b904f68e3a05c9d17b01e0f41d143794e3d6ab43147ebe2b3eada8a6df",
+  "unchanged_inputs": {
+    "AUTONOMOUS_RE_STATE.md": "08b67e531eeed3c89efa8050191676e99b772f321c05f693b3335d17f5be67c8",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "aae5e8b1d9d938287f218df4b4609555aa44fb7df579ecab5bd47d87212fa3d7",
+    "AUTONOMOUS_RE_LOOP.md": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62",
+    "reviews/workflow-status.json": "66f4528a6b950094055cd3ce44b0818272f3799331a0bf8e26c791f76d549be7",
+    "evidence/product-iteration-1009.json": "50ba652981554c18c536bf271e5fdd4946d573ac48d65e763a7c76f4321981e7",
+    "replay/entity_presentation.py": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
+    "replay/input_play.py": "fb4246364063b870f651a82c44d7702135ca18e499408ef1d79767bbde1090af",
+    "tests/test_entity_presentation.py": "be3f346e918ab92b8cf41224dcd5972de61744cdcb2074fead2788af06bcb874"
+  },
+  "run_artifact_hashes": {
+    "runs/iteration1009-presentation/viewer-scale1/viewer-result.json": "26365d49155211b52813d713fd38bd506536030b83f3cf3ca144052907fef286",
+    "runs/iteration1009-presentation/viewer-scale1/01-idle-resource-backed.png": "cfa7c761a3d4e2ff2bb2bbef0466f1ed4924df47bb7c91e11cf29c7fd8193df8",
+    "runs/iteration1009-presentation/viewer-scale1/02-walk-command.png": "2d2ef135c56d816cee854d9a7b8a82671a38e0ab7f4455d2c4ac3c43d82bb0c7",
+    "runs/iteration1009-presentation/viewer-scale1/03-arrival-idle.png": "792e5463fef7d995373fffc175d93f4f76a8d07c36b4239a692221063dd4143b",
+    "runs/iteration1009-presentation/viewer-scale1/04-changed-direction.png": "d51fa9fa25b54af15991b9419e9dab62739a2854f713a94178a4467ae29d6b9a",
+    "runs/iteration1009-presentation/viewer-scale1/05-north-arrival.png": "ffaf90a182e66fa4f36bcad5339471106eb410e14760846105fecf163446551d",
+    "runs/iteration1009-presentation/viewer-scale1/06-ablation-frozen.png": "5814076586f805b2fa35c23f38617ca4283587dc46ce092b7320e39e6b249b71",
+    "runs/iteration1009-presentation/viewer-scale1/07-restored-producer.png": "b50387c403311765c482b41684e6f42df558083f167998056ecc42e0a361f01f",
+    "runs/iteration1009-presentation/viewer-scale1/08-final.png": "b50387c403311765c482b41684e6f42df558083f167998056ecc42e0a361f01f",
+    "runs/iteration1009-presentation/viewer-scale2/viewer-result.json": "049fba67c48c27e429b356dc7a0f6055275bd74fdca0648032a5f72c75bc9c17",
+    "runs/iteration1009-presentation/viewer-scale2/01-idle-resource-backed.png": "5ff8f8542678402f87c209fa2224338f163d4a33c05f92d4af88b5735f09b13e",
+    "runs/iteration1009-presentation/viewer-scale2/02-walk-command.png": "1e53e382d568f2f707c5a06d333cff56d4545e84656fb922980f0dc621430e25",
+    "runs/iteration1009-presentation/viewer-scale2/03-arrival-idle.png": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d",
+    "runs/iteration1009-presentation/viewer-scale2/04-changed-direction.png": "3e39da2ba3332e6c9780172f08a257c58b1ef93cf410c2b9e6dafc6730a98f47",
+    "runs/iteration1009-presentation/viewer-scale2/05-north-arrival.png": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde",
+    "runs/iteration1009-presentation/viewer-scale2/06-ablation-frozen.png": "05e56e8bf91901ea80e9ac30724b28bdea48db2cc0dd1f8e0ff9b28c11041b5d",
+    "runs/iteration1009-presentation/viewer-scale2/07-restored-producer.png": "a40438d54bc1bbb035745f53ec2ac851d655b3d4cb4e469ed90f0fa171de811c",
+    "runs/iteration1009-presentation/viewer-scale2/08-final.png": "a40438d54bc1bbb035745f53ec2ac851d655b3d4cb4e469ed90f0fa171de811c"
+  },
+  "report_suffix_sha256": "2cdd093c3919e2ec2b012665f7efc171cd995f1db84fd0d94d1900b590291df5"
+}

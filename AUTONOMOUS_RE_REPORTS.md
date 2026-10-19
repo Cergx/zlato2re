@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C027","revision":1,"review_baseline":1008,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C027","revision":2,"review_baseline":1008,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -30,6 +30,20 @@ results reporter. No reporter completion or C027 start is claimed here.
 Pending/ack status belongs to default. No new RE in the transition invocation.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
+
+## Review qualification after Iteration1009
+
+`reviews/review-RE-C027-r1.md` keeps RE-C027 open at revision2, same N3 and
+baseline/review1008, **1/3 starts consumed (1009), two remain**. The canonical
+iteration report below is preserved verbatim; its claim of cycle achievement
+is not accepted. Production resource-backed integration and five composition
+checks per scale are supported. Neither run enables follow or changes camera;
+scale1 restored samples contain one walking frame then idle; turn-in-place,
+stationary multi-frame display, automatic repaint and matched-input active/
+inactive movement acceptance remain incomplete. Original header prose above
+describes the pre1009 activation, not current accounting or implementation.
+No cycle close, report reset, successor, reporter or new RE start here.
+
 
 <!-- re-start {"iteration": 1009, "iteration_id": "Iteration1009", "cycle_id": "RE-C027", "started_utc": "2026-10-19T10:39:56.559269+00:00"} -->
 

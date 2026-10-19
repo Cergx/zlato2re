@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C027-r1-to-r2-after-1009",
+  "cycle_id": "RE-C027",
+  "from_revision": 1,
+  "to_revision": 2,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 1008,
+  "review_baseline": 1008,
+  "old_N": 3,
+  "N": 3,
+  "accounting": {
+    "unique_started_iterations": [
+      1009
+    ],
+    "counted_iterations": 1,
+    "iteration_range": [
+      1009,
+      1009
+    ],
+    "iteration_outcomes": {
+      "1009": "completed"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "remaining_starts_maximum": 2,
+    "qualification": "Iteration report outcome retained verbatim; cycle completion claim not accepted by review. Failed harness attempts remain within counted start1009."
+  },
+  "requires_activation": false,
+  "workflow_status_changed": false,
+  "pending_review_resolution_owner": "default after direct revision hash/accounting verification and factual STATE alignment",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "historical_activation_receipt": "reviews/transitions/RE-C026.json",
+  "review_path": "reviews/review-RE-C027-r1.md",
+  "review_sha256": "dd87850dc163ec4aedcbc49bcccfdd67c8124dd45f345c7d837827e23befa51f",
+  "next_plan_sha256": "d8ea05af54a2da78dd0d4df51bd499d69e1b0953d328e39a3f584e4805fa4a26",
+  "global_plan_sha256": "56816c31521de3ea375c86722dd76fdde87a57490318467f4d033deb7625af1e",
+  "user_actions_sha256": "c4980cd179dfb0460db201680d62a358fc1ba271cc04dddc5c0889bf4530d0de",
+  "reports_sha256": "dde7867820c468f2f7756de1d8be7b9d49b3b1eb569e1532b77d9965f0b78a19",
+  "revision_closure_path": "reviews/archive/RE-C027/revision1-closure.json",
+  "revision_closure_sha256": "07b6f7b904f68e3a05c9d17b01e0f41d143794e3d6ab43147ebe2b3eada8a6df",
+  "pre_revision_record": "reviews/transitions/RE-C027-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "c8c0c6acfa1d32d37568e8a1036665275a6f7065cb07fbd4bfbe27da7d413200",
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "d8ea05af54a2da78dd0d4df51bd499d69e1b0953d328e39a3f584e4805fa4a26",
+      "bytes": 12621
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "56816c31521de3ea375c86722dd76fdde87a57490318467f4d033deb7625af1e",
+      "bytes": 20774
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "dde7867820c468f2f7756de1d8be7b9d49b3b1eb569e1532b77d9965f0b78a19",
+      "bytes": 8214
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "c4980cd179dfb0460db201680d62a358fc1ba271cc04dddc5c0889bf4530d0de",
+      "bytes": 1307
+    },
+    {
+      "path": "reviews/review-RE-C027-r1.md",
+      "sha256": "dd87850dc163ec4aedcbc49bcccfdd67c8124dd45f345c7d837827e23befa51f",
+      "bytes": 10810
+    },
+    {
+      "path": "reviews/archive/RE-C027/task-plan-r1.md",
+      "sha256": "63f69e94442de90e19660ec2b504da63783d801eff5823e198679038f590e562",
+      "bytes": 9813
+    },
+    {
+      "path": "reviews/archive/RE-C027/reports-before-r2.md",
+      "sha256": "1d0593b4076dde276422fc186838a6f57a4c8dad17a57ae650df1a7f5252f77c",
+      "bytes": 7390
+    },
+    {
+      "path": "reviews/archive/RE-C027/global-plan-before-c027-r2.md",
+      "sha256": "d96696405b2096d3fdd95fd2c500777fb8b77775a18e070eebba1e4560f999e0",
+      "bytes": 20426
+    },
+    {
+      "path": "reviews/archive/RE-C027/user-actions-before-c027-r2.md",
+      "sha256": "07e10a16f6373b88ba7393655b91d95a9c0f10a81ca3c4c622bb5c089cccc54e",
+      "bytes": 1139
+    },
+    {
+      "path": "reviews/archive/RE-C027/revision1-closure.json",
+      "sha256": "07b6f7b904f68e3a05c9d17b01e0f41d143794e3d6ab43147ebe2b3eada8a6df",
+      "bytes": 1941
+    },
+    {
+      "path": "reviews/transitions/RE-C027-r1-to-r2.pre-revision.json",
+      "sha256": "c8c0c6acfa1d32d37568e8a1036665275a6f7065cb07fbd4bfbe27da7d413200",
+      "bytes": 5132
+    }
+  ],
+  "unchanged_files_at_completion": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "08b67e531eeed3c89efa8050191676e99b772f321c05f693b3335d17f5be67c8"
+    },
+    {
+      "path": "AUTONOMOUS_RE_RESULTS_RU.md",
+      "sha256": "aae5e8b1d9d938287f218df4b4609555aa44fb7df579ecab5bd47d87212fa3d7"
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62"
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "66f4528a6b950094055cd3ce44b0818272f3799331a0bf8e26c791f76d549be7"
+    },
+    {
+      "path": "evidence/product-iteration-1009.json",
+      "sha256": "50ba652981554c18c536bf271e5fdd4946d573ac48d65e763a7c76f4321981e7"
+    },
+    {
+      "path": "replay/entity_presentation.py",
+      "sha256": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "fb4246364063b870f651a82c44d7702135ca18e499408ef1d79767bbde1090af"
+    },
+    {
+      "path": "tests/test_entity_presentation.py",
+      "sha256": "be3f346e918ab92b8cf41224dcd5972de61744cdcb2074fead2788af06bcb874"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/viewer-result.json",
+      "sha256": "26365d49155211b52813d713fd38bd506536030b83f3cf3ca144052907fef286"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/01-idle-resource-backed.png",
+      "sha256": "cfa7c761a3d4e2ff2bb2bbef0466f1ed4924df47bb7c91e11cf29c7fd8193df8"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/02-walk-command.png",
+      "sha256": "2d2ef135c56d816cee854d9a7b8a82671a38e0ab7f4455d2c4ac3c43d82bb0c7"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/03-arrival-idle.png",
+      "sha256": "792e5463fef7d995373fffc175d93f4f76a8d07c36b4239a692221063dd4143b"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/04-changed-direction.png",
+      "sha256": "d51fa9fa25b54af15991b9419e9dab62739a2854f713a94178a4467ae29d6b9a"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/05-north-arrival.png",
+      "sha256": "ffaf90a182e66fa4f36bcad5339471106eb410e14760846105fecf163446551d"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/06-ablation-frozen.png",
+      "sha256": "5814076586f805b2fa35c23f38617ca4283587dc46ce092b7320e39e6b249b71"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/07-restored-producer.png",
+      "sha256": "b50387c403311765c482b41684e6f42df558083f167998056ecc42e0a361f01f"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale1/08-final.png",
+      "sha256": "b50387c403311765c482b41684e6f42df558083f167998056ecc42e0a361f01f"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/viewer-result.json",
+      "sha256": "049fba67c48c27e429b356dc7a0f6055275bd74fdca0648032a5f72c75bc9c17"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/01-idle-resource-backed.png",
+      "sha256": "5ff8f8542678402f87c209fa2224338f163d4a33c05f92d4af88b5735f09b13e"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/02-walk-command.png",
+      "sha256": "1e53e382d568f2f707c5a06d333cff56d4545e84656fb922980f0dc621430e25"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/03-arrival-idle.png",
+      "sha256": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/04-changed-direction.png",
+      "sha256": "3e39da2ba3332e6c9780172f08a257c58b1ef93cf410c2b9e6dafc6730a98f47"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/05-north-arrival.png",
+      "sha256": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/06-ablation-frozen.png",
+      "sha256": "05e56e8bf91901ea80e9ac30724b28bdea48db2cc0dd1f8e0ff9b28c11041b5d"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/07-restored-producer.png",
+      "sha256": "a40438d54bc1bbb035745f53ec2ac851d655b3d4cb4e469ed90f0fa171de811c"
+    },
+    {
+      "path": "runs/iteration1009-presentation/viewer-scale2/08-final.png",
+      "sha256": "a40438d54bc1bbb035745f53ec2ac851d655b3d4cb4e469ed90f0fa171de811c"
+    }
+  ],
+  "verification": {
+    "archives_byte_identical_to_pre_edit_inputs": true,
+    "canonical_start_report_suffix_preserved_verbatim": true,
+    "canonical_report_body_hash_matches": true,
+    "active_plan_and_report_metadata_agree": true,
+    "actual_workflow_plan_and_accounting_functions_executed": true,
+    "screenshots_hashed_and_matching": 16,
+    "selective_owner_reads_completed": true,
+    "runtime_RE_tests_builds_formatters_executed": false,
+    "git_staging_or_commit": false,
+    "verification_query_correction": "Read normalized UTF-8 text for canonical body hash after an LF-only regex on raw CRLF bytes failed; raw canonical suffix preservation separately passed.",
+    "verify_transition": "not applicable: in-cycle revision preserves nonempty reports; no closed-cycle receipt created"
+  },
+  "default_alignment": "Preserve STATE high-water1009/history/lessons. Qualify1009 cycle-achieved claim as delivered resource-backed integration with original consumer acceptance open. Align active RE-C027 r2 G6 baseline/review1008 N3/1 consumed/two remaining and sole NEXT to scheduled scale1/2 turn/within-walk multiple frames/stationary idle/follow-driven camera/current-camera command plus observing freeze/restore and identical-input movement differential. Resolve pending review only after direct revision verification, not activate. No reporter or successor. Carry southward-return assertion as unverified-root-cause movement hazard. No new RE in this review invocation.",
+  "unresolved_blockers": [
+    "Original consumer acceptance incomplete: both runs follow-off/fixed-camera; scale1 restored multiple-frame claim counts walk plus idle; no sampled turn or deliberate stationary temporal proof at both scales; forced refresh bypasses automatic repaint acceptance; no identical-input active/inactive movement comparison."
+  ],
+  "user_actions": "Сейчас помощь пользователя не требуется."
+}

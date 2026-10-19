@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C027",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "baseline_iteration": 1008,
+  "review_baseline": 1008,
+  "old_N": 3,
+  "new_total_N": 3,
+  "outcome": "Resource-backed production integration delivered; original turn/multiple-frame/follow-current-camera acceptance remains incomplete. Same outcome, same budget and starts.",
+  "accounting": {
+    "unique_started_iterations": [
+      1009
+    ],
+    "counted_iterations": 1,
+    "iteration_range": [
+      1009,
+      1009
+    ],
+    "iteration_outcomes": {
+      "1009": "completed"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "remaining_starts_maximum": 2,
+    "qualification": "Iteration report outcome retained verbatim; cycle completion claim not accepted by review. Failed harness attempts remain within counted start1009."
+  },
+  "acceptance_met": false,
+  "canonical_report_suffix_sha256": "2cdd093c3919e2ec2b012665f7efc171cd995f1db84fd0d94d1900b590291df5",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C027/task-plan-r1.md",
+      "sha256": "63f69e94442de90e19660ec2b504da63783d801eff5823e198679038f590e562",
+      "bytes": 9813
+    },
+    {
+      "path": "reviews/archive/RE-C027/reports-before-r2.md",
+      "sha256": "1d0593b4076dde276422fc186838a6f57a4c8dad17a57ae650df1a7f5252f77c",
+      "bytes": 7390
+    },
+    {
+      "path": "reviews/archive/RE-C027/global-plan-before-c027-r2.md",
+      "sha256": "d96696405b2096d3fdd95fd2c500777fb8b77775a18e070eebba1e4560f999e0",
+      "bytes": 20426
+    },
+    {
+      "path": "reviews/archive/RE-C027/user-actions-before-c027-r2.md",
+      "sha256": "07e10a16f6373b88ba7393655b91d95a9c0f10a81ca3c4c622bb5c089cccc54e",
+      "bytes": 1139
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C027-r1.md"
+}
