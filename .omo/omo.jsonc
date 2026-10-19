@@ -1,0 +1,166 @@
+// OMO configuration
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/v4.19.4/assets/omo.schema.json",
+  "[opencode]": {
+    "auto_update": false,
+    "telemetry": false,
+    "model_fallback": false,
+    "runtime_fallback": false,
+    "disabled_agents": ["hephaestus"],
+    "goal": {
+      "enabled": false,
+      "auto_start": false,
+      "default_max_iterations": 1
+    },
+    "disabled_commands": [
+      "goal",
+      "start-work"
+    ],
+    "disabled_hooks": [
+      "goal",
+      "start-work",
+      "todo-continuation-enforcer",
+      "auto-update-checker",
+      "model-fallback",
+      "runtime-fallback",
+      "codegraph-bootstrap",
+      "ast-grep-sg-provision",
+      "no-hephaestus-non-gpt"
+    ],
+    "disabled_mcps": [
+      "codegraph",
+      "context7",
+      "grep_app",
+      "lsp",
+      "websearch"
+    ],
+    "agents": {
+      "build": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "plan": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "sisyphus": {
+        "prompt_append": "Read AGENTS.md and docs/OPENCODE_AUTONOMOUS.md. RE lifecycle and file ownership remain authoritative. Never start RE while runs/opencode-control/STOP exists. One meaningful RE milestone per explicit external invocation; no goal/loop or cross-iteration todo continuation. Required reviews/reporting use only real Sol/Luna specialists with verified actual routing. No paid API or model fallback. Migration diagnostics do not start iterations or close cycles.",
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "hephaestus": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "sisyphus-junior": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "OpenCode-Builder": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "prometheus": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "metis": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "momus": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "oracle": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "librarian": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "explore": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "multimodal-looker": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "atlas": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      }
+    },
+    "categories": {
+      "visual-engineering": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "ultrabrain": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "deep": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "artistry": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "quick": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "unspecified-low": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "unspecified-high": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      },
+      "writing": {
+        "models": [
+          "opencode/deepseek-v4.1-flash-free"
+        ]
+      }
+    },
+    "background_task": {
+      "defaultConcurrency": 1
+    },
+    "start_work": {
+      "auto_commit": false
+    },
+    "tmux": {
+      "enabled": false
+    }
+  },
+  "_migrations": [
+    "2026-07-opencode-config-unification",
+    "2026-08-reasoning-unification"
+  ]
+}

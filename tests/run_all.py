@@ -76,10 +76,6 @@ FLOORS = {
     'test_kotar_session_checkpoint.py': 9,
     'test_kotar_reply_focus_preflight.py': 7,
     'test_scenario_oracle.py': 6, 'test_server_dialogue.py': 4,
-    # The loop plugin's guard self-test runs at 25 checks; 2 tests here.
-    'test_re_loop_plugin.py': 2,
-    # The retry-delay plugin's guard self-test runs at 22 checks; 2 tests here.
-    'test_retry_backoff_plugin.py': 2,
 }
 
 

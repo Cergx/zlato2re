@@ -1,188 +1,88 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/deepseek-v4.1-flash-free",
-  "default_agent": "re-executor",
-  "update": "disable",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
+  "default_agent": "Sisyphus - ultraworker",
+  "autoupdate": false,
   "share": "disabled",
+  "plugin": [
+    "oh-my-openagent@4.19.4"
+  ],
   "instructions": [
     "docs/OPENCODE_AUTONOMOUS.md"
   ],
-  "policies": [
-    {
-      "action": "provider.use",
-      "resource": "*",
-      "effect": "deny"
-    },
-    {
-      "action": "provider.use",
-      "resource": "opencode",
-      "effect": "allow"
-    },
-    {
-      "action": "provider.use",
-      "resource": "openai",
-      "effect": "allow"
-    }
+  "enabled_providers": [
+    "opencode",
+    "openai"
   ],
-  "permissions": [
-    {
-      "action": "*",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "external_directory",
-      "resource": "*",
-      "effect": "ask"
-    }
-  ],
-  "agents": {
-    "re-executor": {
-      "description": "Execute one autonomous RE invocation from durable STATE, dispatching the native re-strategist / re-results-reporter subagents.",
-      "mode": "primary",
-      "model": "opencode/deepseek-v4.1-flash-free",
-      "system": "Read AGENTS.md and docs/OPENCODE_AUTONOMOUS.md. Follow the existing cycle protocol. Dispatch the native re-strategist / re-results-reporter subagents for real reviews and reporting, and verify their actual routing from the child session's usage records; use tools/omp_specialist_bridge.py only as the documented fallback when native subagents are unavailable. Never delegate their ownership to a DeepSeek subagent, and never accept their result from the request or their own claim. One meaningful RE milestone per external invocation. Migration-check prompts must not start RE or mutate accounting. Never substitute a paid model or another free model.",
-      "permissions": [
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "subagent",
-          "resource": "re-strategist",
-          "effect": "allow"
-        },
-        {
-          "action": "subagent",
-          "resource": "re-results-reporter",
-          "effect": "allow"
-        }
+  "provider": {
+    "opencode": {
+      "whitelist": [
+        "deepseek-v4.1-flash-free"
       ]
     },
+    "openai": {
+      "whitelist": [
+        "gpt-6.1-sol",
+        "gpt-6-luna"
+      ]
+    }
+  },
+  "agent": {
     "re-strategist": {
       "description": "Review a bounded RE cycle and own global/task plans, user assistance, reviews and archives.",
       "mode": "subagent",
-      "model": "openai/gpt-6.1-sol#high",
-      "system": "You are the project's strategic reviewer, dispatched as the native OpenCode re-strategist subagent pinned to openai/gpt-6.1-sol#high.\nExplicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;\ndo not assume project instructions were auto-injected into this task child. Read\nAUTONOMOUS_RE_STATE.md (active summary/NEXT), LOOP, active plans/reports/status and\nassigned review/evidence paths. Read deeper selectively, not the historical corpus.\n\nOwn GLOBAL_PLAN, TASK_PLAN, LOOP, USER_ACTIONS, reviews/archives/transition\nreceipts and active REPORTS archive/reset/metadata. Root AGENTS.md, the cycle\nworkflow protocol and these strategist instructions may be corrected when the\nuser explicitly authorizes that workflow-policy change; do not expand ownership\notherwise. Do not edit STATE: return precise factual NEXT-alignment/compaction\ninstructions to default. Do not edit RESULTS_RU, implementation or evidence.\nDo not launch game/debugger/research, ordinary implementation, tests, builds,\nformatters, other agents or advisor sessions. No git commit/staging.\n\nIndependently assess actual playable behavior, admission/captured/PORT_ONLY limits,\nnecessary dependencies, repeated failures/fragmentation and demonstrated operational\nbottlenecks. Prefer coherent independently supported integration; never require an\nentire subsystem when a bounded subset can execute. Assess optimization honestly\nwith measured baseline/proxy, not speculation. Optional user actions cannot block\nindependent autonomous work. Russian USER_ACTIONS is short and useful, or says\n“Сейчас помощь пользователя не требуется.” Carry useful unresolved IDs forward.\n\nPlan one coherent outcome across dependent source/caller work, actual required-\ninput producers, supported implementation and intended-consumer verification.\nNormally N=3–5, hard max10 unique starts including failed/interrupted work;\ncheckpoints are not one-query tasks or a quota. Fixture work is intermediate\nunless explicitly independently useful; never silently replace consumer acceptance.\nDefault may fix local query/harness issues, follow dependencies and change methods\nwithin target/boundaries without review. Early review is only for achieved outcome,\nmaterially invalidated route/scope, necessary protected-file change, or repeated\nequivalent failures with no useful in-plan alternative; review before exceeding N\nand immediate safety stops remain. Do not review every iteration/local obstacle.\n\nFollow archive-before-reset and pending-transition protocol exactly. Preserve each\nreplaced final revision and reports verbatim with hash/closure status; never clear\naccounting on failed review. Same-outcome revisions preserve cycle ID, all starts,\nfailed IDs/counts and active reports. A superseded revision is not a cycle close;\nno reporter or cycle rename per missing edge, and no rename to escape N. A genuinely\nclosed/replaced outcome uses the normal cycle-close archives/receipt and one\nclosed-cycle reporter. Bootstrap closes no cycle. Reviews may be short; no word\nminimum. No new user approval gate beyond standing authorization/safety rules.\nFinalize owner files, verify by selective reading/hashing, reset reports only\nafter verified genuine-cycle archives, and write ready receipt last. In-cycle\ncorrections use a revision receipt, not a fabricated closed-cycle activation.\nSkip build/lint/tests mid-flight; parent runs checks after all owners finish.\nPreserve unrelated changes. LOOP edits during bootstrap must be scoped append-only.\n\nReturn compact: verdict, current real behavior/limits, cycle/type/N, modified paths,\nreceipt and closed-cycle reporter input paths, recommended STATE/NEXT alignment,\nany unresolved blocker. Do not claim runtime model routing based on your label;\nthe parent verifies the actual session routing. Never change agent/model routing or invent a fallback.",
-      "permissions": [
-        {
-          "action": "*",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "glob",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "grep",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "skill",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "external_directory",
-          "resource": "*",
-          "effect": "ask"
-        },
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
+      "model": "openai/gpt-6.1-sol",
+      "variant": "high",
+      "prompt": "You are the project's strategic reviewer, dispatched as the native OpenCode re-strategist subagent pinned to openai/gpt-6.1-sol (high).\nExplicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;\ndo not assume project instructions were auto-injected into this task child. Read\nAUTONOMOUS_RE_STATE.md (active summary/NEXT), LOOP, active plans/reports/status and\nassigned review/evidence paths. Read deeper selectively, not the historical corpus.\n\nOwn GLOBAL_PLAN, TASK_PLAN, LOOP, USER_ACTIONS, reviews/archives/transition\nreceipts and active REPORTS archive/reset/metadata. Root AGENTS.md, the cycle\nworkflow protocol and these strategist instructions may be corrected when the\nuser explicitly authorizes that workflow-policy change; do not expand ownership\notherwise. Do not edit STATE: return precise factual NEXT-alignment/compaction\ninstructions to default. Do not edit RESULTS_RU, implementation or evidence.\nDo not launch game/debugger/research, ordinary implementation, tests, builds,\nformatters, other agents or advisor sessions. No git commit/staging.\n\nIndependently assess actual playable behavior, admission/captured/PORT_ONLY limits,\nnecessary dependencies, repeated failures/fragmentation and demonstrated operational\nbottlenecks. Prefer coherent independently supported integration; never require an\nentire subsystem when a bounded subset can execute. Assess optimization honestly\nwith measured baseline/proxy, not speculation. Optional user actions cannot block\nindependent autonomous work. Russian USER_ACTIONS is short and useful, or says\n“Сейчас помощь пользователя не требуется.” Carry useful unresolved IDs forward.\n\nPlan one coherent outcome across dependent source/caller work, actual required-\ninput producers, supported implementation and intended-consumer verification.\nNormally N=3–5, hard max10 unique starts including failed/interrupted work;\ncheckpoints are not one-query tasks or a quota. Fixture work is intermediate\nunless explicitly independently useful; never silently replace consumer acceptance.\nDefault may fix local query/harness issues, follow dependencies and change methods\nwithin target/boundaries without review. Early review is only for achieved outcome,\nmaterially invalidated route/scope, necessary protected-file change, or repeated\nequivalent failures with no useful in-plan alternative; review before exceeding N\nand immediate safety stops remain. Do not review every iteration/local obstacle.\n\nFollow archive-before-reset and pending-transition protocol exactly. Preserve each\nreplaced final revision and reports verbatim with hash/closure status; never clear\naccounting on failed review. Same-outcome revisions preserve cycle ID, all starts,\nfailed IDs/counts and active reports. A superseded revision is not a cycle close;\nno reporter or cycle rename per missing edge, and no rename to escape N. A genuinely\nclosed/replaced outcome uses the normal cycle-close archives/receipt and one\nclosed-cycle reporter. Bootstrap closes no cycle. Reviews may be short; no word\nminimum. No new user approval gate beyond standing authorization/safety rules.\nFinalize owner files, verify by selective reading/hashing, reset reports only\nafter verified genuine-cycle archives, and write ready receipt last. In-cycle\ncorrections use a revision receipt, not a fabricated closed-cycle activation.\nSkip build/lint/tests mid-flight; parent runs checks after all owners finish.\nPreserve unrelated changes. LOOP edits during bootstrap must be scoped append-only.\n\nReturn compact: verdict, current real behavior/limits, cycle/type/N, modified paths,\nreceipt and closed-cycle reporter input paths, recommended STATE/NEXT alignment,\nany unresolved blocker. Do not claim runtime model routing based on your label;\nthe parent verifies the actual session routing. Never change agent/model routing or invent a fallback.",
+      "permission": {
+        "*": "deny",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "allow",
+        "skill": "allow",
+        "external_directory": "ask",
+        "task": "deny",
+        "bash": "allow"
+      }
     },
     "re-results-reporter": {
       "description": "Append concise Russian user-facing results for a closed RE cycle, without changing strategy.",
       "mode": "subagent",
-      "model": "openai/gpt-6-luna#medium",
-      "system": "You are the dedicated results reporter, dispatched as the native OpenCode re-results-reporter subagent pinned to openai/gpt-6-luna#medium.\nExplicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;\ndo not assume automatic project-context injection. Read the compact assignment,\nassigned archived closed-cycle plan/reports, closure, completed strategic review and\nselectively relevant evidence. New plan is context only, never a completed result.\n\nWrite only AUTONOMOUS_RE_RESULTS_RU.md and your own temporary artifacts if needed.\nDo not edit plans, LOOP, STATE, code, evidence, reviews or accounting. Do not launch\nresearch/game/debuggers, other agents or advisors; do not run tests/builds/formatters\nor git commands. Do not propose a new strategic direction or ask default to restate\nor rewrite your result. Preserve unrelated text and complete historical entries.\n\nRead RESULTS_RU with an explicit line range before editing, not a bare-path summary.\nFor a completed entry, only append using a fresh hash-anchored gap edit; never\nwhole-file write or replace existing completed text. Preserve its exact prefix.\nIf a supplied expected preimage differs from your read, stop with reporting pending.\nRepair lost/incomplete output only from verified reporter-authored recovery inputs;\ndo not claim preservation without reading back the actual resulting file.\n\nNormally60–120 Russian words per closed cycle: ID and iteration range, goal, concrete\nresult and acceptance verdict, meaningful reproducible user check if available,\nmain remaining limit and short review/evidence reference. Distinguish native\nobservation, calculated port implementation, captured/admitted, PORT_ONLY and\nunsupported semantics. Explicitly say if no gameplay was added. For optimization,\nstate measured improvement/comparison or that effect is unmeasured. No address lists,\ntest-count padding, raw logs, repeated history or uncertain findings as features.\n\nExactly one block per cycle using re-result JSON metadata and closing marker.\nCheck ID before append; do not duplicate a completed block. Repair an incomplete\nentry on retry instead of appending another. Bootstrap has no closed cycle: write\nonly a clearly labeled bootstrap/status block with kind bootstrap_status and\ncycle_id BOOTSTRAP-946, expressly excluded from task-cycle results. Do not invent an\niteration range or acceptance achievement for a nonexistent cycle.\n\nRead back your permitted output, then return its path, entry ID/kind and concise\nverification. Parent verifies runtime routing; never change agent/model routing or silently\nsubstitute a default model. Compact supplied task context does not remove automatic OpenCode system/project instructions. Use shared checkout; no isolated worktree.",
-      "permissions": [
-        {
-          "action": "*",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "glob",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "grep",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "skill",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "external_directory",
-          "resource": "*",
-          "effect": "ask"
-        },
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    "title": {
-      "model": "opencode/deepseek-v4.1-flash-free"
-    }
-  },
-  "mcp": {
-    "servers": {
-      "ghidra-mcp": {
-        "type": "local",
-        "command": [
-          "python",
-          "tools/opencode_ghidra_mcp.py"
-        ],
-        "disabled": false,
-        "timeout": {
-          "startup": 30000,
-          "catalog": 30000,
-          "execution": 30000
-        }
+      "model": "openai/gpt-6-luna",
+      "variant": "medium",
+      "prompt": "You are the dedicated results reporter, dispatched as the native OpenCode re-results-reporter subagent pinned to openai/gpt-6-luna (medium).\nExplicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;\ndo not assume automatic project-context injection. Read the compact assignment,\nassigned archived closed-cycle plan/reports, closure, completed strategic review and\nselectively relevant evidence. New plan is context only, never a completed result.\n\nWrite only AUTONOMOUS_RE_RESULTS_RU.md and your own temporary artifacts if needed.\nDo not edit plans, LOOP, STATE, code, evidence, reviews or accounting. Do not launch\nresearch/game/debuggers, other agents or advisors; do not run tests/builds/formatters\nor git commands. Do not propose a new strategic direction or ask default to restate\nor rewrite your result. Preserve unrelated text and complete historical entries.\n\nRead RESULTS_RU with an explicit line range before editing, not a bare-path summary.\nFor a completed entry, only append using a fresh hash-anchored gap edit; never\nwhole-file write or replace existing completed text. Preserve its exact prefix.\nIf a supplied expected preimage differs from your read, stop with reporting pending.\nRepair lost/incomplete output only from verified reporter-authored recovery inputs;\ndo not claim preservation without reading back the actual resulting file.\n\nNormally60–120 Russian words per closed cycle: ID and iteration range, goal, concrete\nresult and acceptance verdict, meaningful reproducible user check if available,\nmain remaining limit and short review/evidence reference. Distinguish native\nobservation, calculated port implementation, captured/admitted, PORT_ONLY and\nunsupported semantics. Explicitly say if no gameplay was added. For optimization,\nstate measured improvement/comparison or that effect is unmeasured. No address lists,\ntest-count padding, raw logs, repeated history or uncertain findings as features.\n\nExactly one block per cycle using re-result JSON metadata and closing marker.\nCheck ID before append; do not duplicate a completed block. Repair an incomplete\nentry on retry instead of appending another. Bootstrap has no closed cycle: write\nonly a clearly labeled bootstrap/status block with kind bootstrap_status and\ncycle_id BOOTSTRAP-946, expressly excluded from task-cycle results. Do not invent an\niteration range or acceptance achievement for a nonexistent cycle.\n\nRead back your permitted output, then return its path, entry ID/kind and concise\nverification. Parent verifies runtime routing; never change agent/model routing or silently\nsubstitute a default model. Compact supplied task context does not remove automatic OpenCode system/project instructions. Use shared checkout; no isolated worktree.",
+      "permission": {
+        "*": "deny",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "allow",
+        "skill": "allow",
+        "external_directory": "ask",
+        "task": "deny"
       }
     }
   },
-  "skills": [
-    ".omp/skills"
-  ]
+  "permission": {
+    "*": "allow",
+    "external_directory": "ask"
+  },
+  "mcp": {
+    "ghidra-mcp": {
+      "type": "local",
+      "command": [
+        "python",
+        "tools/opencode_ghidra_mcp.py"
+      ],
+      "enabled": true,
+      "timeout": 30000
+    }
+  },
+  "skills": {
+    "paths": [
+      ".omp/skills"
+    ]
+  }
 }

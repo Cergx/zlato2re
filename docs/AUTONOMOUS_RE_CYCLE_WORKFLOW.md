@@ -253,16 +253,19 @@ their identities for the existing pending-review/reporting protocol.
 Archive/reset/activation and one-reporter-per-closed-cycle rules above are
 unchanged. Diagnostic checks write scratch artifacts only and do not request
 review, change plans, acknowledge reporting or append fabricated cycle results.
-The optional visible TUI loop (`/re-loop-start`, `/re-loop-diag`, `/re-loop-stop`,
-`/re-loop-status`; state under `runs/opencode-loop/`) sends one bounded invocation at
-a time in the armed visible session and is subject to these same accounting,
-ownership and one-milestone rules; it halts instead of retrying and must not run
-beside the headless runner, OMP or another executor.
+The old project-specific loop/retry plugins, commands and headless RE runner are
+retired under `archive/opencode-v2-custom/`; do not load or execute them. The pinned
+official OmO plugin supplies tools and native agent integration, not an RE scheduler.
+Goal/start-work and todo auto-continuation are disabled. Each operator-requested
+native `/re-step` invocation must read durable STATE and perform the entry/accounting,
+review/reporting, begin, verification, cleanup and report procedure above, then stop.
+No next iteration belongs in a current-invocation todo. A STOP marker prevents RE
+until an explicit operator clears it; an agent must not clear it.
 
-The accounting helper is harness-neutral and does not verify model routing.
-That verification belongs to the dispatch adapter and parent; no existing
-accounting condition is weakened. The runner serializes its own primary invocations,
-uses fresh file-backed context, stops on provider/ownership/accounting failure and
-retains interruption markers. It cannot prevent a manually launched unrelated
-executor: never run autonomous OMP and OpenCode concurrently. Existing OMP commands
-remain the fallback after explicit stop, ownership/cleanup and accounting checks.
+The accounting helper is harness-neutral and does not verify model routing. The
+parent verifies actual child-usage receipts, not declared aliases. The existing
+OMP specialist bridge remains the bounded fallback if isolated native subscription
+authentication is unavailable; it does not start another autonomous primary.
+There is no automatic RE trigger, hook-level ownership enforcement or replacement
+orchestration framework. Never run OMP and OpenCode primaries concurrently. Return
+to OMP only after explicit stop, process cleanup and accounting/ownership checks.
