@@ -259,6 +259,18 @@ contract; disable it before ordinary movement.
 
 Native camera-follow behavior, dynamic NPC simulation, formation and native animation remain unsupported. The RL_5 viewer has a separately labelled opt-in **PORT_ONLY** follow policy: it tracks the calculated selected entity in the unobscured ground band and clamps the camera to the scene bounds. This camera-only policy does not move or otherwise mutate world state. Terrain and occupancy marks are visual aids; movement changes the entity's world position rather than nudging its sprite.
 
+Iteration1008 exercised that connection end to end in the actual viewer at
+scales 1 and 2: follow enabled through its real button, the admitted
+north/east detour `(73,81)->(76,77)` arriving at the native cell/float/heading,
+then a supported direct extension north `(76,77)->(76,68)` that moves the
+follow camera off its scene clamp (`y` `342 -> 303`). A subsequent command
+issued from that moved camera resolves to the intended world cell `(78,68)` and
+arrives at world `(942,616)`. Freezing the follow/current-camera connection at
+the pre-extension origin makes the identical screen point resolve to `(78,72)`
+instead; restoring it makes the same click correct. Camera `x` stays at `176`
+because the captured scene is only `176` px wider than the viewport. Manual
+pan still disables follow, and HUD-band clicks remain excluded.
+
 `evidence/scenarios/slot1-rl5-terrain-routing.json`,
 `slot1-rl5-terrain-detours.json` and `slot1-rl5-route-comparison.json`
 provide independent terrain, native occupancy, route and arrival

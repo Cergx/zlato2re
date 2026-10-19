@@ -601,6 +601,71 @@ class TestGroundMovement(unittest.TestCase):
         self.assertNotEqual(world.controlled.float_world, arrived)
         self.assertEqual(world.camera, (176, 326))
 
+    def test_follow_camera_moves_and_supports_a_post_movement_world_correct_command(self):
+        """The Iteration1008 acceptance: follow moves the camera, then commands
+        from the moved camera still resolve to the intended world cell."""
+        def settle(movement, limit=8000):
+            now = 0
+            while movement.moving and now < limit:
+                now += 16
+                movement.advance(now)
+                movement.update_camera_follow(630)
+            self.assertFalse(movement.moving)
+            return now
+
+        def click_cell(movement, cell):
+            wx, wy = cell[0] * 12 + 6, cell[1] * 9 + 4
+            return movement.command_screen(
+                wx - movement.camera[0], wy - movement.camera[1], 0)
+
+        movement = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id='iteration1006-northeast-detour-command')
+        self.assertFalse(movement.camera_follow_enabled)
+        self.assertEqual(movement.camera, (176, 294))
+
+        self.assertTrue(movement.set_camera_follow(True, 630))
+        self.assertEqual(movement.camera, (176, 342))
+
+        # The admitted north/east detour ends north of the scene clamp, so the
+        # camera cannot move yet: that was the Iteration1007 limit.
+        self.assertTrue(click_cell(movement, (76, 77)))
+        self.assertEqual([list(cell) for cell in movement.route],
+                         [[74, 78], [75, 77], [76, 77], [76, 77]])
+        settle(movement)
+        self.assertEqual(movement.current_cell, (76, 77))
+        self.assertEqual(movement.camera, (176, 342))
+
+        # A supported direct extension north drives the follow camera.
+        self.assertTrue(click_cell(movement, (76, 68)))
+        settle(movement)
+        self.assertEqual(movement.current_cell, (76, 68))
+        self.assertEqual(list(movement.controlled.float_world),
+                         [918.70947265625, 617.557861328125])
+        self.assertEqual(movement.camera, (176, 303))
+        self.assertTrue(movement.camera_follow_enabled)
+
+        # Same displayed screen point: the moved camera resolves the intended
+        # world cell, while the stale pre-movement camera resolves another one.
+        px = 78 * 12 + 6 - movement.camera[0]
+        py = 68 * 9 + 4 - movement.camera[1]
+        self.assertEqual(((px + movement.camera[0]) // 12,
+                          (py + movement.camera[1]) // 9), (78, 68))
+        self.assertEqual(((px + 176) // 12, (py + 342) // 9), (78, 72))
+
+        self.assertTrue(movement.command_screen(px, py, 0))
+        self.assertEqual(movement.destination, (78, 68))
+        settle(movement)
+        self.assertEqual(movement.current_cell, (78, 68))
+        self.assertEqual(list(movement.controlled.world_position), [942, 616])
+        self.assertEqual(movement.route_error, None)
+
+        # Manual pan still disables the follow policy without moving the entity.
+        pose = movement.controlled.float_world
+        movement.pan_camera(0, 16)
+        self.assertFalse(movement.camera_follow_enabled)
+        self.assertEqual(movement.controlled.float_world, pose)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,116 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1008,
+  "cycle_id": "RE-C026",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Completed the RE-C026 r2 follow/current-camera acceptance: the admitted north/east detour plus a supported north extension moves the real follow camera, and a subsequent command from that moved camera resolves to the intended world cell and arrives",
+  "status": "COMPLETED_FOLLOW_CURRENT_CAMERA_ACCEPTANCE",
+  "intended_outcome": "Close the one acceptance gap the Iteration1007 review identified: exercise the completed follow policy in fresh actual Tk RL_5 sessions at scales 1 and 2, observe nonzero camera movement, then issue a supported world-correct command from the moved camera and require the intended arrival, with an observing ablation of the follow/current-camera connection that fails before restore and passes after; also correct the stale normal-mode southwest-only labels while keeping the separate frozen synthetic control accurate. Reuse the 1006/1007 route, arrival and native oracle; no native rerun, no new route family, no hardcoded waypoint list.",
+  "actual_result": "The r2 acceptance is now satisfied in the real consumer at both scales. Enabling follow through the viewer's real button moved the camera (176,294) -> (176,342) and the admitted north/east detour (73,81)->(76,77) still calculated [[74,78],[75,77],[76,77],[76,77]] and settled exactly at the native cell (76,77), float (915.74755859375,697.521728515625) and heading 6. The detour ends north of the scene clamp, so camera y stayed pinned at 342 there - the exact Iteration1007 limit. A supported direct extension north (76,77)->(76,68) then drove the follow camera to (176,303), a nonzero delta of (0,-39) in world y. From that moved camera, the identical displayed screen point that a stale pre-extension camera would have resolved as world cell (78,72) resolved to the intended (78,68); the command was accepted and arrived at world (942,616), float (942.016845703125,616.586669921875). The deliberate ablation froze the follow/current-camera connection at the pre-extension origin and the same screen click resolved to (78,72) with the acceptance failing; restoring the real connection made the same click correct and pass. Manual pan still disabled follow and HUD-band clicks stayed excluded. Stale normal-mode southwest-only wording was corrected in replay/input_play.py (module docstring, RL_5 banner, ground overlay) while the separate frozen synthetic control keeps its accurate SW-only labels.",
+  "new_executable_behavior": [
+    "The actual RL_5 viewer's follow policy is now verified to move the camera and to keep screen-to-world command resolution correct after that movement, at display scales 1 and 2.",
+    "Normal-mode viewer text states the recovered north/west and north/east indirect slices instead of claiming a southwest/axis-only limit; the frozen synthetic occupancy control remains separately and accurately labelled southwest-only."
+  ],
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": false,
+    "result": "No GoldenLand/DXWnd process was launched or attached. Verification drives the actual Tk RL_5 viewer (replay.input_play), whose ground input is the real Tk Label <Button-1> bind and whose follow control is the real button. All world input remains the admitted Iteration1006 raw occupancy/terrain frame; native support is the retained Iteration1006 observation."
+  },
+  "reused_evidence": [
+    {
+      "path": "evidence/product-iteration-1007.json",
+      "meaning": "The integrated bounded north/east detour, admitted snapshot id, and the fixed-camera qualification this iteration had to close."
+    },
+    {
+      "path": "evidence/product-iteration-1006.json",
+      "meaning": "Independent native oracle: start (73,81), target (76,77), native route [[74,78],[75,77],[76,77],[76,77]], arrival cell/float/heading. Not recaptured."
+    },
+    {
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "meaning": "Admitted snapshot iteration1006-northeast-detour-command (18 occupancy cells) and route observation; unchanged this iteration."
+    },
+    {
+      "path": "replay/ground_movement.py",
+      "meaning": "Existing GroundMovement consumer with update_camera_follow/set_camera_follow; exercised, not modified."
+    },
+    {
+      "path": "reviews/review-RE-C026-r1.md",
+      "meaning": "The review that defined this exact remaining acceptance (follow plus a subsequent world-correct command after camera movement)."
+    }
+  ],
+  "new_runtime_evidence": [
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer-scale1/viewer-result.json",
+      "meaning": "Scale-1 actual-Tk run: follow enabled via the real button (camera 176,342), NE detour accepted/arrived at native cell/float/heading, extension (76,68) moved camera to (176,303) delta (0,-39), ablation resolved the same screen point to (78,72) instead of (78,68), restore arrived at (78,68)/world (942,616), manual pan disabled follow, HUD click excluded; clean_exit true, zero errors."
+    },
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer-scale2/viewer-result.json",
+      "meaning": "Scale-2 run with identical world numbers (same camera delta, same ablated (78,72) vs intended (78,68), same (942,616) arrival); clean_exit true, zero errors."
+    },
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer-scale1/05-camera-moved.png",
+      "meaning": "Scale-1 frame after the camera actually moved (1024x1057, ~89.1k distinct colours); initial->moved changes ~68% of pixels because the world view shifted, not a blank/menu substitution."
+    },
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer-scale1/06-ablation-wrong-target.png",
+      "meaning": "Scale-1 ablation frame: the same displayed screen point resolved through the frozen pre-extension camera to the wrong world cell (78,72)."
+    },
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer-scale1/07-restored-command.png",
+      "meaning": "Scale-1 restored frame: the identical click now resolves to (78,68); post-move arrival frame differs from it by only 2.36% of pixels (actor and route overlay)."
+    },
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer-scale2/08-post-move-arrival.png",
+      "meaning": "Scale-2 post-move arrival surface (606/610x1027) rendered through the same world transform."
+    },
+    {
+      "path": "runs/iteration1008-follow-acceptance/viewer_verify.py",
+      "meaning": "Reproducible actual-Tk harness: patches tkinter.Tk.mainloop, captures buttons/labels, invokes the real follow/pan buttons, drives the real Label <Button-1> ground bind, and asserts camera movement, world-correct post-movement command, fail-before/pass-after ablation, manual-pan disable and HUD exclusion."
+    }
+  ],
+  "offline_evidence": [
+    {
+      "path": "tests/test_ground_movement.py",
+      "meaning": "Added test_follow_camera_moves_and_supports_a_post_movement_world_correct_command: follow moves the camera only after the actor passes the scene clamp, the same screen point maps to (78,68) with the moved camera and (78,72) with the stale one, and the command arrives at world (942,616); 21/21 movement tests pass."
+    },
+    {
+      "path": "replay/README.md",
+      "meaning": "Documents the Iteration1008 follow/current-camera acceptance with the observed camera delta, the clamp reason for the fixed camera x, and the ablation result."
+    }
+  ],
+  "method_change": "Iteration1007 proved the route/arrival but could not move the camera, because the admitted detour ends north of the scene clamp (scene 1200x1062, viewport 1024x720, so camera x is permanently 176 and camera y only moves once the actor is north of y~657). This iteration changes the verification method rather than the routing semantics: it composes the already-supported direct extension north with the detour so the follow policy actually has room to move, and it ablates the follow/current-camera connection itself (not the route planner) so the acceptance is observed to fail before restore and pass after. No routing, occupancy, timing or native semantics were widened.",
+  "implementation": {
+    "production_code_changed": true,
+    "calculated_port_behavior_added": false,
+    "native_behavior_recovered": false,
+    "files": [
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_ground_movement.py"
+    ],
+    "details": "Only stale normal-mode documentation/labels were corrected (module docstring, RL_5 banner, ground overlay); the frozen synthetic control's SW-only labels were left accurate and untouched. No routing, occupancy-admission, camera-policy or timing code changed. No hardcoded waypoint list, target exception, route-output lookup or new actor/save/world model."
+  },
+  "verification": {
+    "runner": "python -m unittest tests.test_ground_movement: 21 tests, OK. tools/validate_evidence.py: 0 failures.",
+    "actual_consumer": "Exercised at scales 1 and 2. The real Tk RL_5 viewer enabled follow through its real button, commanded the admitted north/east detour through the actual Label <Button-1> ground bind, arrived at the native cell/float/heading, extended north to force nonzero camera movement, then issued a subsequent command from the moved camera and arrived at the intended world cell.",
+    "native_comparison": "The detour route equals the native buffer [[74,78],[75,77],[76,77],[76,77]] and the settled float (915.74755859375,697.521728515625), cell (76,77) and heading 6 equal the retained Iteration1006 native arrival. The post-movement command's expected world cell is derived from the displayed camera origin, not from a captured route.",
+    "ablation": "Freezing update_camera_follow at the pre-extension origin (176,342) made the identical displayed screen point resolve to world cell (78,72) instead of the intended (78,68), failing the acceptance; restoring the real connection made the same click resolve to (78,68) and arrive at world (942,616). Manual pan still disabled follow; HUD-band clicks remained excluded.",
+    "runtime_cleanup": "No native process existed to clean up. Each harness run quits the viewer through its real Quit button; both runs report clean_exit true with zero errors and no lingering Tk window."
+  },
+  "remaining_limits": [
+    "Camera x cannot move in this captured scene: 1200-1024 = 176 is the clamp, so only vertical follow movement is observable. This is a scene-extent limit, not a follow-policy limit.",
+    "The nonzero camera movement is produced by the supported direct extension north, not by the detour alone; the detour's own endpoint lies north of the clamp. The composed acceptance is the verified unit.",
+    "Native camera-follow semantics remain unsupported: the follow policy is a separately labelled PORT_ONLY tracking policy, and native per-frame camera parity is not claimed.",
+    "The admitted capture is a frozen snapshot; NPCs do not move, and native support remains one target family on one scene/frame.",
+    "Pre-existing unrelated suite failure tests/test_cscript_dialogue_subset.py (NameError '_calculated_retained_kotar_repeat') remains; it is not caused by and not fixed in this iteration."
+  ],
+  "next_action": "The RE-C026 r2 acceptance is achieved at both scales: follow moves the camera and a subsequent command from the moved camera is world-correct with an observing fail-before/pass-after ablation. Mark review pending and dispatch one fresh re-strategist (Sol) to review the achieved outcome; do not begin another substantive start, do not exceed N, and do not reset accounting. Only if Sol genuinely closes/archives RE-C026 and activates a successor, invoke the re-results-reporter (Luna) once on that archived cycle.",
+  "state_integrity": {
+    "recorded_at_iteration": 1008,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
