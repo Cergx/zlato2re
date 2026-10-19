@@ -1,10 +1,17 @@
 # Autonomous RE global plan
 
-Baseline/review baseline: **Iteration1003. RE-C026 r2, G2, total N=5**,
-4 starts consumed (1004–1007), one remaining.1007 delivered the native-backed
-north/east indirect RL_5 detour through the actual mover/viewer; full acceptance
-still needs follow/current-camera post-route command verification. Same outcome,
-cycle and accounting; no successor, reset or reporter for revision supersession.
+Baseline/review baseline: **Iteration1008. RE-C027 r1, G6, N=3,0 consumed**.
+Target: resource-backed locomotion presentation driven by the actual RL_5
+controlled mover's phase/facing, through the real viewer at scales1/2.
+Visual-resource admission and unproven direction/clock policies stay PORT_ONLY;
+no new route family, natural actor identity or native-animation parity is claimed.
+
+**RE-C026 completed1004–1008, final r2,5/5 starts**: matched native inputs,
+NE indirect route and settled arrival feed actual calculated movement, and the
+composed supported north extension moves PORT_ONLY follow before a world-correct
+subsequent command at scales1/2. Final review/archives/receipt:
+`reviews/review-RE-C026.md`, `reviews/archive/RE-C026/`,
+`reviews/transitions/RE-C026.json`. All failed/interrupted accounting is retained.
 
 **RE-C025 completed early in1003,1/3**, adding a usable default-off PORT_ONLY
 follow camera through calculated position, actual viewport and world-correct
@@ -16,7 +23,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1007.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1008.
 
 ## Objective and completion criteria
 
@@ -41,11 +48,11 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open.966 adds checked Kotar SEF/core-source reference at actual admitted consumer. C017 partial8/8 did not establish exact L1_3/core/gate admission. C020 partial976–983,8/8 did not supply L1_3 terrain/domain/movement semantics and remains paused. C0261006/1007 supplies one native-backed NE indirect RL_5 detour through calculated movement and actual Tk scales1/2; r2 finishes follow/current-camera consumer acceptance, not new terrain or natural admission. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open.966 adds checked Kotar SEF/core-source reference at actual admitted consumer. C017 partial8/8 did not establish exact L1_3/core/gate admission. C020 partial976–983,8/8 did not supply L1_3 terrain/domain/movement semantics and remains paused. C026 completed1004–1008, final r2,5/5: native-backed NE indirect RL_5 detour through calculated movement and actual Tk scales1/2, plus motion-driven PORT_ONLY follow and a world-correct next command. One frozen scene/frame, not natural admission or wider terrain. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975. C022 completed987–988,2/4: native same-session owned1019 tooltip/content association; exact packaged description and actual live-owner selection/detail consumer with812 control, reopen/stale/invalidation and ablation. UI/join PORT_ONLY; native selector/name-source use, rarity/weight producers, actions/equipment/transfer remain open. G3 is not complete; C012/C013/P382 campaign stays paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
-| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 closed blocked999–1002,4/4 research-only, no audio cutover;805's OGG DARE remains PORT_ONLY. C025 completed1003,1/3: default-off PORT_ONLY selected-entity tracking through actual compositor and continued screen-to-world commands at scales1/2, manual override/reacquire and observing ablations. Native following/animation and expanded gameplay remain unsupported. |
+| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 closed blocked999–1002,4/4 research-only, no audio cutover;805's OGG DARE remains PORT_ONLY. C025 completed1003,1/3: default-off PORT_ONLY selected-entity tracking through actual compositor/current-camera input at scales1/2. C0261008 proves that tracking after the admitted NE detour plus north extension. C027 targets connecting packaged idle/walk/facing presentation to the actual RL_5 mover; its visual admission and unrecovered policies remain PORT_ONLY. Native appearance/animation and whole-game fidelity remain unsupported. |
 
 Current bounded play is explicitly admitted. Captured limited row/name bindings
 and independent comparisons remain; placement/HUD/inferred slots, manual scene/
@@ -169,23 +176,32 @@ Keep originals and failed attempts, explicit correction in review/closure, no
 native-camera upgrade. Captured admission/fixed occupancy, proxy art, synthetic
 controls and PORT_ONLY presentation remain separate.
 
-**C026 stays open, r2, totalN5/4 consumed.**1006 retained the exact matched
-native world-input/route/settled-arrival observation;1007 admitted that capture
-and integrated bounded north/west and north/east indirect routes through actual
-calculated movement/render/input. Route and float/cell/heading arrival match
-the independent oracle; actual scale1/2 reject/restore and next-command checks
-are meaningful. Captured admission, fixed occupancy and PORT_ONLY follow remain.
+**C026 completed, final r2,1004–1008,totalN5/5 consumed.**1006 retained the
+matched native command-time world-input/route/settled-arrival oracle;1007 admitted
+that frame and integrated bounded north/west and north/east indirect routes
+through calculated movement/render/input. Its fixed-camera consumer omission
+was correctly kept open in the same cycle, not silently accepted or renamed.
 
-Review found a concrete acceptance omission, not a native-input blocker:
-both1007 viewer runs kept follow disabled and camera (176,294) throughout.
-They do not establish r1's required next world-correct command after camera
-movement. The normal-mode SW-only explanation/overlay also remains stale.
-One further counted start finishes the existing consumer acceptance: correct
-affected labels, fresh actual scale1/2 admitted NE detour with real follow control,
-observable camera movement and subsequent current-camera command/arrival,
-observing ablation/restore and preserved manual/rejection/input exclusions.
-No recapture, binary scan, new quadrant, broader planner or camera parity.
-Review at completed acceptance or totalN5; no rename/automatic extension.
+1008 finishes that acceptance at scales1/2: real follow control, NE arrival
+matching the retained cell/float/heading, supported north extension moving camera
+y342->303, and the subsequent world-correct target78,68/arrival942,616. Freezing
+the follow/current-camera connection makes the identical click target78,72;
+restoring the method and previously observed camera makes it correct again.
+Manual disable and HUD exclusion are observed. Camera x is clamped; the short
+detour alone does not move follow. Captured admission, fixed occupancy and proxy
+art/HUD remain; no native camera/animation or per-leg velocity parity upgrade.
+All five starts, the interrupted1005 and stale historical prose stay archived.
+
+**C027 r1,G6,N3 selects one independently useful visual integration.** The
+controlled RL_5 mover still draws the static hero-generator cutout. Existing
+PAD/CSX/person-frame interfaces can supply a bounded resource-backed visual
+exemplar; they do not establish entity1 identity, facing order or walk pacing.
+Resolve the exact required idle/walk geometry and anchors, explicitly label
+unproven mapping/phase/clock choices PORT_ONLY, then connect real mover state
+to compositor/tick and observe turn/walk/arrival-idle/changed-facing behavior
+and continued follow/current-camera commands at scales1/2 with an ablation.
+No full animation graph, native identity campaign or route extension is needed.
+The static proxy is replaced for RL_5 only; intended other-mode uses remain.
 
 Cycles normally span3–5 dependent iterations (max10), not one unresolved edge.
 N counts every unique start including failures/interruption. Local query/harness
@@ -204,18 +220,19 @@ natural-world subsystem, but their actual consumers must be exercised.
 
 Ten C023 starts without continuity and four C024 starts without a connected
 voice consumer demonstrate fragmented prerequisite closure, not impossible
-native features. C025 connected existing producers/consumers in1 start, despite
-local layout/capture repairs. These are observable integration proxies, not CPU
-measurements. Usage/time and physical performance benefit remain unavailable/
-unmeasured; no optimization/framework/cache/telemetry cycle is selected.
-C026's source/native-to-consumer connection is now delivered. The remaining
-gap is actual follow/current-camera acceptance, directly identifiable in the
-retained successful harness. Reuse its native oracle and route/manual controls.
+native features. C025 connected existing producers/consumers in1 start; C026
+connected matched native inputs to actual movement and closed a concrete
+acceptance omission without native recapture. These are integration proxies,
+not CPU measurements. Usage/time and physical performance benefit remain
+unavailable/unmeasured. No optimization/framework/cache/telemetry cycle is selected.
+C027 must end in the normal viewer's actual moving/idle controlled entity,
+not a standalone contact sheet or another unconsumed decoder. Reuse C026's
+world inputs/route oracle and preserve movement state exactly.
 
 Optional unresolved `UA-C023-ATTACH` remains dormant advisory information, not
-a request for a launch/PID or a blocker. C026 may use ordinary authorized
-disposable capture procedures independently. A supplied PID neither revives
-exhausted accounting nor authorizes input under an attach-only/read-only recipe.
+a launch/PID request or blocker. C027's explicit PORT_ONLY visual policy does
+not require native launch. A supplied PID neither revives exhausted campaigns
+nor authorizes input under an attach-only/read-only recipe.
 
 ## Provenance and retained history
 
@@ -225,26 +242,25 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review: `reviews/review-RE-C026-r1.md`. Verbatim r1 task plan, pre-edit
-REPORTS/global/user actions are preserved at `reviews/archive/RE-C026/`.
-`revision1-closure.json` explicitly supersedes only the revision
-(`cycle_closed:false`); every1004–1007 canonical start/body remains in active
-REPORTS. Its stale0/4 prose and1007 full-cycle achievement assertion are qualified
-by the review, not silently rewritten. Recovery:
-`reviews/transitions/RE-C026-r1-to-r2.pre-revision.json`; ready revision receipt:
-`reviews/transitions/RE-C026-r2-review.json`, finalized last after archive/hash
-and accounting checks. The historical C025 activation/archives remain immutable.
+Latest review: `reviews/review-RE-C026.md`. Verbatim final r2 task plan,
+complete1004–1008 REPORTS and pre-successor global/user actions are preserved
+at `reviews/archive/RE-C026/`; `closure.json` records completed5/5 and limitations.
+R1 plan/pre-revision reports/global/user actions and `revision1-closure.json`
+remain immutable: that earlier revision alone was superseded, not a cycle closed.
+The final archive retains stale0/4 and pre1008 4/5 prose; canonical markers and
+the closure establish all five starts without rewriting report bodies.
+Pre-transition recovery: `reviews/transitions/RE-C026.pre-transition.json`.
+Ready closed-cycle receipt: `reviews/transitions/RE-C026.json`, written last
+after archive/successor/hash validation and safe report reset.
 
-C024 final-r1 blocked closure/review and its earlier review remain unchanged.
-C023 final-r4 blocked close, prior revision archives/receipts and acknowledged
-results remain historical. No same-outcome revision is being closed or renamed;
-no failed/stopped start or local attempt is discarded.
+C025/C024/C023 closures, prior revision receipts and acknowledged results remain
+historical. No failed/stopped start or local attempt is discarded.
 
-Default preserves STATE high-water1007/history/lessons without compaction,
-records delivered detour plus fixed-camera acceptance qualification, aligns its
-sole NEXT to C026 r2 totalN5/4 consumed and the bounded actual follow/current-camera
-check, then resolves pending review only after direct revision-receipt verification.
-Do not call closed-cycle activate/verify-transition, create pending reporting,
-reset REPORTS or dispatch a reporter. End this invocation without Iteration1008.
-LOOP/workflow policy, role mappings, implementation, evidence, results and
-unrelated work remain unchanged by this in-cycle revision.
+Default preserves STATE high-water1008/history/lessons, corrects stale active
+4/5 prose and records C026 completed/archived5/5. Align its sole NEXT to C027's
+bounded resource-backed phase/facing presentation integration, independently
+verify then activate the C026 transition, and dispatch exactly one closed-C026
+results reporter from immutable archives/final review and selected1006–1008
+evidence. Parent owns pending/ack state and actual routing verification.
+No Iteration1009 in this review invocation. LOOP/workflow policy, role mappings,
+implementation, evidence, results and unrelated work remain unchanged.

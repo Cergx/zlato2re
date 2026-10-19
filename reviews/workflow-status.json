@@ -1,15 +1,16 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C026",
+  "active_cycle": "RE-C027",
   "last_transition": {
-    "id": "RE-C025-to-RE-C026",
-    "receipt": "reviews/transitions/RE-C025.json"
+    "id": "RE-C026-to-RE-C027",
+    "receipt": "reviews/transitions/RE-C026.json"
   },
-  "review": {
+  "review": null,
+  "reporting": {
     "status": "pending",
     "cycle_id": "RE-C026",
-    "reason": "RE-C026 r2 acceptance achieved in Iteration1008: actual Tk RL_5 viewer at scales 1 and 2 with follow enabled moved the camera (176,342)->(176,303) via a supported north extension after the admitted north/east detour arrived at the native cell/float/heading, and a subsequent command from the moved camera resolved world-correctly (arrival (942,616)) with a fail-before/pass-after ablation of the follow/current-camera connection; N=5/5 starts consumed, no RE-C026 start remains.",
-    "agent_id": null
-  },
-  "reporting": null
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C026.json"
+  }
 }

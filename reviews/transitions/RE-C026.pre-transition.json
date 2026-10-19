@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C026-to-RE-C027",
+  "closed_cycle": "RE-C026",
+  "next_cycle": "RE-C027",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C026/task-plan-r2.md",
+      "sha256": "c7f8badeb73c480839fd65e982949c925e52f9c0f0a1368e61a00da6a0b9d3e8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C026/iteration-reports.md",
+      "sha256": "af391d6249458754e5009f7ae2537f889ef051882dc308d62c57998b9dcce730"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C026/global-plan-before-c027.md",
+      "sha256": "a543fbcb8b1f928cbc71dd9d2fd39d2c916b344e91ca93d47d72fe92b9b580f8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C026/user-actions-before-c027.md",
+      "sha256": "cf13fac0b0700973850739437e760df53e605d35748e60f3ccea94923d359728"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C026/closure.json",
+  "source_accounting": {
+    "starts": [
+      1004,
+      1005,
+      1006,
+      1007,
+      1008
+    ],
+    "outcomes": {
+      "1004": "research-only",
+      "1005": "interrupted",
+      "1006": "partial",
+      "1007": "completed",
+      "1008": "completed"
+    }
+  },
+  "unchanged_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "55047bea94c3d5023ea7d3e40b62fde62f7c81279afd5e90b9e6a441523c2450",
+    "reviews/workflow-status.json": "30327834e88e6a019ad85e7b17d2414d80d1f22d7dedc3790f8b4423447ca612",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0ffddb56c33b8e7e67ce93824ba358333e82e485e0cc826144725026dc3c75be",
+    "AUTONOMOUS_RE_LOOP.md": "d8887716a306104699ca1f857450401351d835226e75d80324733bd94780cd62",
+    "AGENTS.md": "94a07607dbec521aed5899fe14dae6a405e910dee38ddb97869ed3c5f995b363",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "aea4d7df1aeb806a4bc4b8afb8645fb02e0847a8ccf534a8a32bd3ea9960bdea",
+    "replay/input_play.py": "36773dc2c374fbe4a29cff311ce7abd826b7585015eb3897041851b9f4e499df",
+    "replay/ground_movement.py": "722af87b7b088401b1d2ea0d298d2ec2be9c456fd0ec40cfbb10b3d5241cf379",
+    "replay/ground_routes.py": "b9c9505984154691c2267b54a242a1d338a7a659d363d50b6cfab6a15349086b",
+    "tests/test_ground_movement.py": "dc59abf8a42701cf242306fc86051ef3fa360010135ff238bae1d10ac975035e",
+    "replay/README.md": "5a9db0c25e69049ece3ac327df09006445d110937dbc9e70c263f34028c4dc2a",
+    "evidence/product-iteration-1008.json": "0a9133b3bddb7a33abee021a982951c76a105e34f4b30d23b2258d5e35300bb2"
+  },
+  "instructions": "Pending review blocks new RE. Immutable final plan/full reports were byte-verified before replacement; restore or resume from those archives if interrupted. Finalize ready receipt only after successor files and new empty report header validate. Default owns STATE alignment, activation and one closed-cycle reporter."
+}

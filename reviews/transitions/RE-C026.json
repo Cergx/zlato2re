@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C026-to-RE-C027",
+  "closed_cycle": "RE-C026",
+  "next_cycle": "RE-C027",
+  "review_path": "reviews/review-RE-C026.md",
+  "review_sha256": "04174f4478d62047c9cdd8e91967ca2465135be4f5b0fb0df63ca795146fd564",
+  "next_plan_sha256": "63f69e94442de90e19660ec2b504da63783d801eff5823e198679038f590e562",
+  "global_plan_sha256": "d96696405b2096d3fdd95fd2c500777fb8b77775a18e070eebba1e4560f999e0",
+  "user_actions_sha256": "07e10a16f6373b88ba7393655b91d95a9c0f10a81ca3c4c622bb5c089cccc54e",
+  "reports_sha256": "5febb58711339b8df3f6a743af9c7cc2b34be95e41e73398564d1054ba40fe53",
+  "closure_path": "reviews/archive/RE-C026/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C026/task-plan-r2.md",
+      "sha256": "c7f8badeb73c480839fd65e982949c925e52f9c0f0a1368e61a00da6a0b9d3e8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C026/iteration-reports.md",
+      "sha256": "af391d6249458754e5009f7ae2537f889ef051882dc308d62c57998b9dcce730"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C026/closure.json",
+      "sha256": "1d84b5aa8d8c58b6f4ba4b7a5be31497fb695db8e3a27657ea1a3588603eab01"
+    }
+  ],
+  "pre_transition_record": "reviews/transitions/RE-C026.pre-transition.json",
+  "pre_transition_sha256": "ac8688b54f98d9abfa160f646c136e67af3581df72dcb6b51ad409df61691d2b",
+  "additional_immutable_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C026/global-plan-before-c027.md",
+      "sha256": "a543fbcb8b1f928cbc71dd9d2fd39d2c916b344e91ca93d47d72fe92b9b580f8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C026/user-actions-before-c027.md",
+      "sha256": "cf13fac0b0700973850739437e760df53e605d35748e60f3ccea94923d359728"
+    }
+  ],
+  "verification": {
+    "archive_before_reset": true,
+    "source_archives_byte_identical": true,
+    "canonical_report_body_hashes_verified": 5,
+    "source_start_ids": [
+      1004,
+      1005,
+      1006,
+      1007,
+      1008
+    ],
+    "source_outcomes": {
+      "1004": "research-only",
+      "1005": "interrupted",
+      "1006": "partial",
+      "1007": "completed",
+      "1008": "completed"
+    },
+    "unfinished_iterations": [],
+    "next_cycle_starts": 0,
+    "retained_screenshot_hashes_verified": 20,
+    "visual_surfaces_inspected": [
+      "runs/iteration1008-follow-acceptance/viewer-scale1/05-camera-moved.png",
+      "runs/iteration1008-follow-acceptance/viewer-scale2/08-post-move-arrival.png"
+    ],
+    "reviewer_tests_or_runtime_runs": false,
+    "non_owner_surface_hashes_unchanged": true
+  },
+  "closed_cycle_reporter_inputs": [
+    "reviews/archive/RE-C026/task-plan-r2.md",
+    "reviews/archive/RE-C026/iteration-reports.md",
+    "reviews/archive/RE-C026/closure.json",
+    "reviews/review-RE-C026.md",
+    "evidence/product-iteration-1006.json",
+    "evidence/product-iteration-1007.json",
+    "evidence/product-iteration-1008.json",
+    "runs/iteration1008-follow-acceptance/viewer-scale1/viewer-result.json",
+    "runs/iteration1008-follow-acceptance/viewer-scale2/viewer-result.json"
+  ],
+  "default_alignment": "Independently verify-transition; preserve STATE high-water1008/history/lessons, correct stale4/5 prose, mark C026 completed/archived finalr2 5/5 and align its sole NEXT to C027 resource-backed actual-mover phase/facing presentation integration. Activate after verification, then dispatch exactly one closed-C026 results reporter and wait. Preserve pending editorial failure per protocol. Do not rewrite owner files or begin1009 in this review invocation.",
+  "unresolved_blockers": [],
+  "user_actions": "Сейчас помощь пользователя не требуется."
+}

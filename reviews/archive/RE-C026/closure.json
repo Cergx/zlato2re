@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C026",
+  "final_revision": 2,
+  "status": "completed",
+  "cycle_closed": true,
+  "outcome": "One independently native-backed NE indirect RL_5 detour integrated through the calculated mover and real Tk viewer, followed by motion-driven PORT_ONLY camera follow and a world-correct subsequent command/arrival at scales1/2. Completed in five retained starts, not natural admission or native camera parity.",
+  "acceptance_met": true,
+  "closure_reason": "achieved outcome at total N5; r2 completes r1 consumer acceptance without native recapture",
+  "baseline_iteration": 1003,
+  "review_baseline": 1003,
+  "N": 5,
+  "iteration_range": [
+    1004,
+    1008
+  ],
+  "unique_started_iterations": [
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "counted_iterations": 5,
+  "unused_starts": 0,
+  "iteration_outcomes": {
+    "1004": "research-only",
+    "1005": "interrupted",
+    "1006": "partial",
+    "1007": "completed",
+    "1008": "completed"
+  },
+  "failed_or_interrupted_iterations": [
+    1005
+  ],
+  "unfinished_iterations": [],
+  "failed_or_stopped_attempts": [
+    {
+      "iteration": 1004,
+      "description": "Fixed staging cell (73,71) rejected/occupied; tuple/list route comparator corrected by1005; first native detour was in flight, not settled."
+    },
+    {
+      "iteration": 1005,
+      "description": "Explicit operator STOP prevented runtime; interrupted start remains counted."
+    }
+  ],
+  "acceptance_evidence": [
+    "evidence/product-iteration-1006.json",
+    "evidence/product-iteration-1007.json",
+    "evidence/product-iteration-1008.json",
+    "runs/iteration1008-follow-acceptance/viewer-scale1/viewer-result.json",
+    "runs/iteration1008-follow-acceptance/viewer-scale2/viewer-result.json"
+  ],
+  "acceptance_qualifications": [
+    "The short detour alone is clamped. The composed supported north extension produces camera y342->303. Camera x remains176 due scene extent.",
+    "Ablation freezes camera/follow at the pre-extension origin. Restoration explicitly restores the previously observed camera as well as the method before the same click. The normal extension independently observes production follow.",
+    "No native process in1007/1008. Independent native route/cell/float/heading oracle is1006; no per-leg velocity/turn or native camera parity claim.",
+    "Captured/admitted scene/frame, fixed NPC occupancy and proxy art/HUD; no natural admission, whole-world routing or new gameplay subsystem.",
+    "HUD click and manual disable exercised in1008; every modal/blocked guard not freshly exercised. Existing unchanged guards and1007 controls reused.",
+    "Parent-reported suite has one pre-existing unrelated NameError; reviewer ran no tests or runtime experiments."
+  ],
+  "accounting_notes": [
+    "Verbatim archived reports retain stale0/4 prose and1007 early achievement assertion, qualified by r1 review and final review; canonical starts/final reports establish5/5.",
+    "Verbatim final r2 plan retains pre1008 four-consumed narrative and older budgets4 line; metadata/canonical starts establish totalN5.",
+    "Revision1 supersession did not close the cycle. Its archives/revision closure/receipt remain historical; no reporter for that revision."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C026/task-plan-r2.md",
+      "sha256": "c7f8badeb73c480839fd65e982949c925e52f9c0f0a1368e61a00da6a0b9d3e8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C026/iteration-reports.md",
+      "sha256": "af391d6249458754e5009f7ae2537f889ef051882dc308d62c57998b9dcce730"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C026/global-plan-before-c027.md",
+      "sha256": "a543fbcb8b1f928cbc71dd9d2fd39d2c916b344e91ca93d47d72fe92b9b580f8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C026/user-actions-before-c027.md",
+      "sha256": "cf13fac0b0700973850739437e760df53e605d35748e60f3ccea94923d359728"
+    }
+  ],
+  "review_path": "reviews/review-RE-C026.md",
+  "review_sha256": "04174f4478d62047c9cdd8e91967ca2465135be4f5b0fb0df63ca795146fd564",
+  "successor_cycle": "RE-C027",
+  "successor_outcome": "Resource-backed idle/walk/facing presentation driven by the actual RL_5 calculated mover through the real viewer; explicit PORT_ONLY visual admission/policies where unproven.",
+  "reporter_required_after_successor_activation": true
+}
