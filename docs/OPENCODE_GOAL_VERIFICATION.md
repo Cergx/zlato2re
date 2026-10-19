@@ -1,5 +1,9 @@
 # Official OmO autonomy verification — 2026-10-19
 
+> Historical pre-activation verification. The operator subsequently selected4.14.1;
+> it is now active and checked in the working profile. Preserve the findings below
+> as history; current readiness is in `OPENCODE_OMO_ACTIVATION.md`.
+
 ## Verdict
 
 **Installed OpenCode1.19.3 + OmO4.19.4: BLOCKED, not ready for sustained RE.**

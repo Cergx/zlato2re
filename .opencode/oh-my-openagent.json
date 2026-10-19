@@ -1,0 +1,138 @@
+{
+  "auto_update": false,
+  "telemetry": false,
+  "model_fallback": false,
+  "runtime_fallback": false,
+  "disabled_agents": [
+    "hephaestus"
+  ],
+  "disabled_commands": [
+    "start-work",
+    "ulw-loop"
+  ],
+  "disabled_hooks": [
+    "todo-continuation-enforcer",
+    "start-work",
+    "auto-update-checker",
+    "model-fallback",
+    "runtime-fallback",
+    "codegraph-bootstrap",
+    "ast-grep-sg-provision",
+    "no-hephaestus-non-gpt",
+    "atlas"
+  ],
+  "disabled_mcps": [
+    "codegraph",
+    "context7",
+    "grep_app",
+    "lsp",
+    "websearch"
+  ],
+  "agents": {
+    "build": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "plan": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "sisyphus": {
+      "prompt_append": "Read AGENTS.md and docs/OPENCODE_AUTONOMOUS.md. The operator selected official OmO4.14.1 native Ralph for sequential autonomous RE. Preserve one meaningful milestone and separate durable begin/finish, live STATE/Current NEXT, N, verification, cleanup, commit and report for each iteration. Ordinary milestones do not stop the whole authorized run. Before corresponding continuation await required real Sol review/transition and Luna reporting via the existing verified OMP bridge; never bypass accounting, reset N, manufacture closure or substitute models. If runs/opencode-control/STOP exists, explicit cancellation occurs, a user-only blocker or unrecoverable workflow/provider error occurs, invoke native cancel-ralph and stop without retry spin; only the operator clears STOP. Do not run RE during activation/diagnostics. Do not use ulw-loop, Atlas, start-work, todo continuation or a custom loop as another driver.",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "hephaestus": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "sisyphus-junior": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "OpenCode-Builder": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "prometheus": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "metis": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "momus": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "oracle": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "librarian": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "explore": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "multimodal-looker": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "atlas": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    }
+  },
+  "categories": {
+    "visual-engineering": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "ultrabrain": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "deep": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "artistry": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "quick": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "unspecified-low": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "unspecified-high": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    },
+    "writing": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": []
+    }
+  },
+  "background_task": {
+    "defaultConcurrency": 1
+  },
+  "start_work": {
+    "auto_commit": false
+  },
+  "tmux": {
+    "enabled": false
+  },
+  "ralph_loop": {
+    "enabled": true,
+    "default_max_iterations": 1000,
+    "default_strategy": "continue"
+  }
+}

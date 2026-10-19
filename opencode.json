@@ -6,7 +6,7 @@
   "autoupdate": false,
   "share": "disabled",
   "plugin": [
-    "oh-my-openagent@4.19.4"
+    "oh-my-openagent@4.14.1"
   ],
   "instructions": [
     "docs/OPENCODE_AUTONOMOUS.md"

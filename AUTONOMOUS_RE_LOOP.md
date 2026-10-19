@@ -225,14 +225,21 @@ Ordinary milestones do not stop the driver or complete the overall objective.
 Mode, protected-input, runtime ownership and explicit UAC-confirmation boundaries
 remain unchanged. Never start OMP `/loop` or another primary yourself.
 
-**Current harness blocker (2026-10-19):** installed official OmO4.19.4 Goal failed
-its first automatic continuation: its internal prompt is reinterpreted as a new
-objective and exceeds the2000-character limit even for objective `x` (2016).
-Goal is disabled in the active profile, its diagnostic state is paused, and STOP
-remains present; no real RE began. Official4.14.1 `/ralph-loop` is only a separately
-tested candidate, not the active project driver or an authorized downgrade.
-Explicit version selection and completed native continuation/cancellation
-verification are prerequisites to activation; no local patch/adapter is allowed.
-See `runs/omo-autonomous-setup-20261019/strategist-followup-decision.md`.
+**Current harness selection (2026-10-19):** the operator selected official
+OmO4.14.1 native `/ralph-loop`; it is now pinned and activated in the existing
+isolated project profile, not a candidate awaiting version approval. Effective
+configuration and command registration were checked; a working-profile diagnostic
+read STOP and invoked native `/cancel-ralph`, with cancellation logged and loop
+state removed. The prior isolated proof observed two automatic continuations and
+193.07 seconds idle after native cancellation; see
+`docs/OPENCODE_GOAL_VERIFICATION.md` and
+`runs/omo-4.14.1-activation-20261019/strategist-activation-decision.md`.
+STOP remains present: activation is not RE resumption, and no real RE began.
+RE-C027 r2 stays at1/3 starts (1009), N3; NEXT1010 and all lifecycle, real Sol/Luna,
+one-primary and protected-input gates above remain unchanged. The failed4.19.4
+Goal path is historical, not the current activation blocker; see
+`runs/omo-autonomous-setup-20261019/strategist-followup-decision.md`.
+No local patch, adapter, model-map change or further version approval is required
+or introduced by this control-note update.
 No new user approval gate is introduced beyond standing authorization and safety
 rules. Optional user assistance must not block independent autonomous work.

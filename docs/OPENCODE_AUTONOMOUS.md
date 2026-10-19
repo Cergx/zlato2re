@@ -8,15 +8,16 @@ No RE iteration is part of migration diagnostics.
 
 - Project-local Windows CLI: official npm `opencode-ai@1.19.3` (registry.npmjs.org),
   installed with `npm install --prefix .vendor/opencode-1.19.3 --save-exact opencode-ai@1.19.3`.
-- Official OpenCode plugin: `oh-my-openagent@4.19.4`; **not** the incompatible-purpose
-  v5 standalone Pi offering. The actual CLI loaded the plugin and Free DeepSeek replied.
-- Project config: `opencode.json`; OmO migrated its own configuration into
-  `.omo/omo.jsonc` with an `[opencode]` section. Keep that canonical file.
+- Official OpenCode plugin: `oh-my-openagent@4.14.1`, explicitly selected by the
+  operator after its native Ralph verification. Both CLI and plugin are pinned.
+- Project config: `opencode.json`; canonical4.14.1 OmO config:
+  `.opencode/oh-my-openagent.json`. The4.19.4 `.omo/omo.jsonc` is archived outside
+  autoload at `archive/opencode-omo4.19.4/omo.jsonc` for rollback.
 - Primary: `opencode/deepseek-v4.1-flash-free`. Free availability is temporary.
   All enabled OmO workers/categories use this exact model. Hephaestus is disabled:
   it otherwise selected a GPT model despite the non-GPT override.
-- Native Goal is disabled after the reproduced4.19.4 continuation defect.
-  Todo-continuation-enforcer/Atlas/start-work remain disabled; no competing driver.
+- Native Ralph is the sole continuation driver. Todo-continuation-enforcer,
+  Atlas, start-work and ulw-loop are disabled; no competing driver or custom loop.
   No paid fallback, API keys, auto-update, old retry plugin or custom RE loop.
   Ordinary todo planning and the existing guarded Ghidra MCP remain available.
 - V2's original auth and history were not deleted. An initial diagnostic server
@@ -32,13 +33,23 @@ No RE iteration is part of migration diagnostics.
 From the repository root, use this PowerShell block in a dedicated terminal:
 
 ```powershell
+$ErrorActionPreference = 'Stop'
+if (Get-Process -Name opencode -ErrorAction SilentlyContinue) { throw 'OpenCode is already running; reconcile ownership first.' }
 $profileRoot = Join-Path (Get-Location) 'local\opencode-omo-v1'
 $env:XDG_DATA_HOME = Join-Path $profileRoot 'data'
 $env:XDG_CONFIG_HOME = Join-Path $profileRoot 'config'
 $env:XDG_CACHE_HOME = Join-Path $profileRoot 'cache'
 $env:XDG_STATE_HOME = Join-Path $profileRoot 'state'
+$env:OPENCODE_CONFIG = Join-Path (Get-Location) 'opencode.json'
+Remove-Item Env:OPENCODE_DISABLE_PROJECT_CONFIG -ErrorAction SilentlyContinue
 $env:OMO_SEND_ANONYMOUS_TELEMETRY = '0'
 $env:OMO_DISABLE_POSTHOG = '1'
+$env:TMP = Join-Path $profileRoot 'tmp'
+$env:TEMP = $env:TMP
+$env:TMPDIR = $env:TMP
+New-Item -ItemType Directory -Force $env:TMP | Out-Null
+# Only when intentionally resuming RE, uncomment BEFORE opening the TUI:
+# Remove-Item .\runs\opencode-control\STOP
 & .\.vendor\opencode-1.19.3\node_modules\opencode-ai\bin\opencode.exe
 ```
 
@@ -48,37 +59,35 @@ must show the project-local directories first. Do not use
 plugin remains preserved in the old user configuration, outside this isolated
 profile; it has not been claimed compatible or copied into V1.
 
-## Autonomous execution: installed4.19.4 BLOCKED
+## Active official autonomous Ralph
 
-Installed OmO4.19.4 has native `/goal <objective>`, `/goal pause`, `/goal resume`,
-`/goal clear` and `/stop-continuation`, but registration is not proof of operation.
-The first real automatic continuation failed with `InvalidObjectiveError`.
-Its minimum generated continuation is2016 characters against its2000-character
-objective limit: the internal prompt is handled as a new objective in this tested
-OpenCode1.19.3/OmO4.19.4 path. Shortening the user's objective is not a fix.
-Goal is disabled again. Do not patch the package, create another adapter/loop, or
-present an installed4.19.4 command as a verified autonomous launch.
+The operator selected official OmO4.14.1; it is now active in the existing isolated
+OpenCode1.19.3 profile. Actual config loading registers `/ralph-loop`,
+`/cancel-ralph` and `/stop-continuation`; Goal/start-work/ulw-loop/re-step are absent.
+A real harmless working-profile Ralph request read the preserved STOP and invoked
+native cancellation. MCP handshake confirms ghidra-mcp connected. Prior isolated
+two-continuation and193.07-second cancel proof remains valid, labelled as isolated
+rather than a new working-profile multi-iteration test.
 
-The official4.14.1 package is a separately installed, compatible **candidate**:
-its native Ralph passed two automatic continuations, a STOP checkpoint and native
-cancel-before-abort, with193.07 seconds without late resumption. It is not activated
-in `opencode.json`. Selecting that official version, or a verified upstream fix,
-is a real remaining prerequisite; no silent downgrade has occurred.
+The failed4.19.4 Goal and its2016/2000 limit failure remain historical evidence,
+not the active driver or a pending version-choice prerequisite. No package patch,
+new adapter/loop, model-role change, credential transfer or DB downgrade occurred.
+See `docs/OPENCODE_OMO_ACTIVATION.md` for evidence and rollback.
 
 The retired one-shot command is archived outside autoload at
 `archive/opencode-one-shot-control/re-step.md`. No new manual command per ordinary
 RE milestone is required by the revised protocol. Setup leaves
 `runs/opencode-control/STOP` present and every owned executor stopped. Only the
-operator may remove it when ready, after a working official driver is selected:
+operator may remove it when actually intending RE; version selection is complete:
 
 ```powershell
 Remove-Item .\runs\opencode-control\STOP
 ```
 
-### Proposed official4.14.1 launch, NOT active in current4.19.4
+### One native autonomous launch
 
-After explicit selection/configuration of the tested official candidate, enter
-this ONE native command in a fresh project TUI session:
+With STOP intentionally removed by the operator, enter this ONE native command
+in a fresh project TUI session:
 
 ```text
 /ralph-loop "Автономно продолжай RE и реализацию игры с актуального Current NEXT в AUTONOMOUS_RE_STATE.md по активному плану и docs/OPENCODE_AUTONOMOUS.md. Последовательно выполняй итерации и переходы циклов без ручного re-step. Каждая итерация имеет отдельные durable begin/finish, N, проверку потребителя, cleanup, commit и отчёт; перечитывай status и STATE перед каждым begin. Дожидайся обязательных реальных Sol review/transition и Luna reporting до соответствующего продолжения. При STOP, явной отмене или блокере, требующем пользователя, вызови native cancel-ralph, сохрани pending и остановись без повторов. FULL_GAME_COMPLETE допустим только при выполнении всех критериев GLOBAL_PLAN, не после промежуточной вехи." --max-iterations=1000 --completion-promise=FULL_GAME_COMPLETE --strategy=continue
@@ -110,13 +119,22 @@ closure or alter model roles. Setup/reviews/reporting are not RE iterations.
 
 ### Native stop and limits
 
-For the tested official4.14.1 candidate, use `/cancel-ralph` in the same session;
+For active official4.14.1, use `/cancel-ralph` in the same session;
 if a request/tool is already running, also interrupt that request and verify
 idle/cleanup. The diagnostic used native cancel followed by the native abort API.
 Actual keyboard Esc timing was not separately tested. Source also handles user
 abort, but do not substitute a source assertion for the tested cancel sequence.
 
-For the failed4.19.4 Goal, native `/goal pause` was verified to set status `paused`;
+Operator sequence: preserve/create STOP from another project-root PowerShell;
+if a request is busy, Esc interrupts it; then submit `/cancel-ralph`, wait for its
+acknowledgement, and submit `/exit`. Confirm the command-picker selection if it
+only autocompleted on the first Enter. The actual opening block and native
+`/exit` were exercised in the working TUI and returned exit0. An emergency
+interrupted RE start stays unfinished for recovery; never fabricate its finish.
+STOP creation, without overwriting an existing marker:
+`if (-not (Test-Path .\runs\opencode-control\STOP)) { New-Item .\runs\opencode-control\STOP -ItemType File | Out-Null }`.
+
+Historically, failed4.19.4 Goal's native `/goal pause` set status `paused`;
 `/stop-continuation` clears Goal. Raw abort/Esc alone is not a Goal stop.
 Do not use `skill(name="goal", arguments="pause")`: it sets a new objective.
 These diagnostic controls do not make that driver's continuation functional.
@@ -131,7 +149,8 @@ necessary. Neither Goal nor Ralph enforces RE accounting, ownership, specialist
 receipts or protected-input rules. Those are explicit primary-agent duties.
 No new plugin, watcher, daemon, scheduler, wrapper or filesystem ACL was added.
 
-See `docs/OPENCODE_GOAL_VERIFICATION.md` for versions, receipts and raw evidence.
+See `docs/OPENCODE_OMO_ACTIVATION.md` for current readiness and rollback;
+`docs/OPENCODE_GOAL_VERIFICATION.md` preserves the earlier diagnostic proofs.
 
 ## Specialists and authentication
 
@@ -181,3 +200,20 @@ Do not start two primaries. Close the dedicated PowerShell terminal to discard i
 XDG overrides before using the original V2 profile. OMP configuration and role
 mappings were not changed. Always obtain cycle/budget/NEXT from current STATE and
 `re_workflow.py status`; historical migration baselines are not execution authority.
+
+### Roll back this activation to4.19.4
+
+First cancel/interrupt/quit OpenCode and preserve STOP. From the repository root:
+
+```powershell
+$b = '.\runs\omo-4.14.1-activation-20261019\backup'
+Copy-Item "$b\opencode.json" .\opencode.json -Force
+Copy-Item "$b\.omo\omo.jsonc" .\.omo\omo.jsonc -Force
+Remove-Item .\.opencode\oh-my-openagent.json
+```
+
+This restores the prior4.19.4 pin and disabled-Goal config, not working autonomy.
+Do not restore/downgrade any database, authentication, STATE, plans or accounting.
+Have factual/owned readiness notes reconciled before further execution. Both
+official package caches remain available; full pre-change controls are in that
+backup directory. No additional version approval is needed for the selected4.14.1.

@@ -1,9 +1,9 @@
 # OpenCode / OmO migration verification — 2026-10-19
 
-> Current autonomous-readiness correction: installed4.19.4 Goal failed its first
-> real continuation and is disabled. Official4.14.1 Ralph passed isolated tests
-> but is not activated. This installation history is not an autonomous-readiness
-> verdict; see `OPENCODE_GOAL_VERIFICATION.md` and `OPENCODE_AUTONOMOUS.md`.
+> Current status: operator-selected official4.14.1 native Ralph is activated in
+> the isolated OpenCode1.19.3 profile. Failed4.19.4 Goal remains historical evidence.
+> This installation history is not current execution authority; see
+> `OPENCODE_OMO_ACTIVATION.md` and `OPENCODE_AUTONOMOUS.md`.
 
 ## Result and provenance
 

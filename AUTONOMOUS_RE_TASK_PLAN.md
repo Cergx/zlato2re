@@ -179,14 +179,20 @@ scheduling or STOP enforcement; raw abort/Esc alone is not a verified native sto
 No model-map changes, OMP `/loop`, fabricated native state or new user approval gate.
 Dormant optional `UA-C023-ATTACH` does not block this independent route.
 
-**Current harness blocker (2026-10-19):** installed official OmO4.19.4 Goal cannot
-complete its first automatic continuation: the generated internal prompt is
-reinterpreted as a new objective and exceeds2000 characters even for objective
-`x` (2016). Goal is disabled, its diagnostic state is paused, STOP remains, and
-no real RE began. Official4.14.1 `/ralph-loop` is a separately tested candidate
-only; explicit version selection and completed native continuation/cancellation
-verification precede activation. No silent downgrade or local patch/adapter.
-This blocks harness activation, not the RE-C027 outcome or remaining acceptance.
+**Current harness selection (2026-10-19):** the operator selected official
+OmO4.14.1 native `/ralph-loop`, now pinned and activated in the existing isolated
+project profile. Effective configuration/native command registration and a real
+working-profile STOP-to-`/cancel-ralph` diagnostic were checked: cancellation was
+logged and loop state removed. The retained isolated proof observed two automatic
+continuations and193.07 seconds idle after native cancellation; see
+`docs/OPENCODE_GOAL_VERIFICATION.md` and
+`runs/omo-4.14.1-activation-20261019/strategist-activation-decision.md`.
+No further version selection is pending. STOP remains and only the operator may
+clear it; activation does not resume RE. RE-C027 r2 remains N3, starts[1009]1/3,
+NEXT1010 unchanged, with the acceptance and real Sol/Luna/lifecycle gates above.
+The4.19.4 Goal continuation failure is retained history, not the current blocker:
+`runs/omo-autonomous-setup-20261019/strategist-followup-decision.md`.
+No local patch/adapter, accounting mutation, new revision, transition or reporter.
 
 ## Revision recovery and factual handoff
 
@@ -208,7 +214,8 @@ or RESULTS_RU edit by strategist; parent verifies actual routing. No new RE in
 that review invocation. The operator-authorized control-policy correction permits
 subsequent sequential iterations under one verified official native long-running
 driver once explicitly selected and activated; STOP/ownership boundaries remain.
-The present4.19.4 blocker does not revoke that authorization. These control-wording
+The historical4.19.4 failure does not revoke that authorization;4.14.1 is now selected.
+These control-wording
 corrections change no outcome, revision, N, starts, reports or pending markers and
 create no transition or reporter. The r2 receipt remains historical evidence of
 the reviewed acceptance revision, not a hash of these later control-wording edits.

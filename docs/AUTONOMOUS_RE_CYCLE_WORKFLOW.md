@@ -260,11 +260,11 @@ review, change plans, acknowledge reporting or append fabricated cycle results.
 The old project-specific loop/retry plugins, commands and headless RE runner are
 retired under `archive/opencode-v2-custom/`; do not load or execute them. The pinned
 official OmO plugin supplies tools and native agent integration, not an RE scheduler.
-The installed4.19.4 Goal is disabled after a real failed automatic continuation
-and source-backed proof that its minimum generated continuation exceeds its own
-objective limit. Do not claim it is ready, patch upstream code, or create a custom
-loop. Official4.14.1 Ralph is only an isolated tested candidate until explicitly
-selected/configured; see `docs/OPENCODE_GOAL_VERIFICATION.md`.
+The operator selected official4.14.1 native Ralph, now active in the isolated
+OpenCode1.19.3 profile. Canonical config is `.opencode/oh-my-openagent.json`;
+native ralph-loop/cancel-ralph are registered and competing continuation paths
+are disabled. Failed4.19.4 Goal stays archived, not active. See
+`docs/OPENCODE_OMO_ACTIVATION.md`; no package patch or new loop/adapter is allowed.
 
 Under a verified authorized official continuous driver, intermediate boundaries
 finish only the current iteration todos and do not terminate the whole run.
