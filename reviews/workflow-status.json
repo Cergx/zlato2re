@@ -2,11 +2,23 @@
   "schema": 1,
   "active_cycle": "RE-C027",
   "last_transition": {
-    "id": "RE-C027-r1-to-r2-after-1009",
-    "receipt": "reviews/transitions/RE-C027-r2-review.json",
+    "id": "RE-C027-r2-to-r3-after-1010",
+    "receipt": "reviews/transitions/RE-C027-r3-review.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
   "review": null,
-  "reporting": null
+  "reporting": null,
+  "last_review": {
+    "cycle_id": "RE-C027",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C027-r2.md",
+    "receipt": "reviews/transitions/RE-C027-r3-review.json",
+    "status": "resolved",
+    "resolved_by": "default",
+    "resolution": "Direct hash/accounting verification of the ready revision receipt passed (11/11 files match; 2 unique starts 1009/1010 completed; no unfinished/unreported; no close, activation or reporter). Pending review cleared; RE-C027 r3 remains open with one counted start.",
+    "agent_id": "ae113490",
+    "routing_verified": true,
+    "observed_model": "openai-codex/gpt-6.1-sol"
+  }
 }

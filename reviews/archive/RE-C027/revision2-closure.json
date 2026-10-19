@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C027",
+  "from_revision": 2,
+  "to_revision": 3,
+  "status": "superseded",
+  "cycle_closed": false,
+  "baseline_iteration": 1008,
+  "review_baseline": 1008,
+  "old_N": 3,
+  "new_total_N": 3,
+  "outcome": "Keep delivered presentation and improved follow/idle/turn/walk observations; scheduled temporal-pixel correspondence, normal retained-clock consumer proof and full occupancy-value comparison remain open. Same outcome/baseline/budget.",
+  "accounting": {
+    "unique_started_iterations": [
+      1009,
+      1010
+    ],
+    "counted_iterations": 2,
+    "iteration_range": [
+      1009,
+      1010
+    ],
+    "iteration_outcomes": {
+      "1009": "completed",
+      "1010": "completed"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "unreported_highwater": [],
+    "remaining_starts_maximum": 1,
+    "qualification": "Canonical completed iteration reports retained; cycle achievement assertions not accepted. All local harness attempts remain within their original unique starts."
+  },
+  "acceptance_met": false,
+  "canonical_report_suffix_sha256": "cad7e355ce73df274c5b793c93b0e46a8e657ced317d79c756793bb2254ef9e3",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C027/task-plan-r2.md",
+      "sha256": "d7cab55390889b5349ed3b36f1f4c5f6418c7029ef64bc6ac9798e9b60154f3a",
+      "bytes": 15067
+    },
+    {
+      "path": "reviews/archive/RE-C027/reports-before-r3.md",
+      "sha256": "0940ec42b46a451d804925e0b2c2f43140a52adb6bd1a2b009b09fef99dfa600",
+      "bytes": 15566
+    },
+    {
+      "path": "reviews/archive/RE-C027/global-plan-before-c027-r3.md",
+      "sha256": "56816c31521de3ea375c86722dd76fdde87a57490318467f4d033deb7625af1e",
+      "bytes": 20774
+    },
+    {
+      "path": "reviews/archive/RE-C027/user-actions-before-c027-r3.md",
+      "sha256": "cc9972f0ce25f82e4fcc11842b64f1f4e04ccd7417169615ff8d73740c10c1e9",
+      "bytes": 2493
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C027-r2.md",
+  "review_sha256": "50c4bab5690d4fa8ebe65b421a6e4be958ca263755419022e858333a3b90d74b"
+}

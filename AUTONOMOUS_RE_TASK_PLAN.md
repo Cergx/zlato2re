@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C027","revision":2,"status":"active","type":"resource-backed locomotion presentation integration","global_milestone":"G6","baseline_iteration":1008,"review_baseline":1008,"N":3,"latest_review":"reviews/review-RE-C027-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C027","revision":3,"status":"active","type":"resource-backed locomotion presentation integration","global_milestone":"G6","baseline_iteration":1008,"review_baseline":1008,"N":3,"latest_review":"reviews/review-RE-C027-r2.md"} -->
 
 # RE-C027 — Make the RL_5 controlled entity visibly turn, walk and idle
 
@@ -12,15 +12,15 @@ must update presentation while movement and follow/current-camera input remain
 unchanged. Resource decoding, contact sheets or a standalone animation window
 are intermediate, not completion.
 
-**G6; baseline/review baseline1008; N=3 unique substantive starts, 1 consumed
-(Iteration1009); two remain.** Count failed, interrupted and research-only starts.
-Iteration1009 delivered the production integration and five composed phases at
-scales1/2; its achievement claim is qualified by `reviews/review-RE-C027-r1.md`.
-The original consumer acceptance remains open: follow was never enabled, scale1's
-two restored frames are walk plus idle, and turn/stationary temporal repaint
-proof is incomplete. Same outcome, same cycle/baseline/N; no budget reset,
-successor, closed-cycle reporter or native recapture. Checkpoints are dependent
-work, not three queries or a quota. No substantive start in this review invocation.
+**G6; baseline/review baseline1008; N=3 unique substantive starts, 2 consumed
+(Iterations1009 and1010); one remains.** Count failed/interrupted/research-only
+starts. Both counted starts have canonical completed reports; no unfinished or
+unreported high-water through STATE1010. Review/setup adds no RE start.
+1009 delivered the integration;1010 materially improved turn/walk/idle and
+follow/current-camera observations. `reviews/review-RE-C027-r2.md` keeps the same
+outcome open: scheduled temporal pixels were not checked against selected frames,
+the mover clock was privately reset before clicks, and the differential compares
+occupancy keys without values. Same cycle/baseline/N; no close/reset or reporter.
 
 RE-C026 r2 genuinely completed in1004–1008 at **5/5 starts**. Native command-time
 inputs, NE indirect route and settled arrival feed the actual mover/viewer;
@@ -137,6 +137,40 @@ return assertion remains a carried movement hazard, not permission to suppress
 exceptions, extend routing or declare a frozen world successful. Its proposed
 occupancy-replan cause is unverified; preserve its traceback and source limitations.
 
+### Revision3 acceptance qualification after1010
+
+The original outcome/criteria above are unchanged, not reduced. Preserve the
+1009 integration, both completed reports,1010's real follow/current-camera and
+stationary automatic-repaint evidence, and the retained native arrival oracles.
+Do not repeat resource recovery, add a quadrant or invent an animation graph.
+
+- Capture scheduled display/state pairs BEFORE forced refresh. Pixel-check every
+  sample used to claim turn-in-place, >=2 moving `tb_go` frames in one row,
+  distinct same-position idle frames and frozen/restored temporal behavior at
+  scales1/2. Producer-frame hashes and changing moving-crop hashes alone are
+  insufficient. Capture cheaply and compare retained immutable samples after
+  the window if reconstruction would stall Tk. Keep forced-refresh composition
+  and decoder/policy checks separate; no native appearance upgrade.
+- Complete normal consumer acceptance without writing private mover clock
+  state.1010 sets `_last_tick=None` before each click; that is controlled-clock
+  evidence, not the ordinary retained-clock path. Its headless differential
+  compares active/inactive producers, not clock-reset versus normal trajectories.
+  Use nonblocking input/sampling. Fix production only if a real in-scope defect
+  is exposed, preserving its existing command/tick contracts.
+- Retain the identical-command/tick headless comparison, but include detached
+  deterministic occupancy cell/value records, not `tuple(occupancy)` dictionary
+  keys alone. Preserve float, route/index/error, heading, clock and camera
+  comparison. Align the existing regression's claimed coverage with what it
+  actually snapshots; no second live-viewer differential or new test framework.
+- Preserve already supported follow/arrival/idle findings and inherited
+  unchanged guards; correct1010 overclaims explicitly, never rewrite canonical
+  reports. Product1010's three-start/N-boundary wording double-counts1010;
+  actual accounting is2/3, one remains. No new substantive work in this review.
+
+These form one coherent final acceptance continuation. Review at achieved
+outcome or the third unique start. Do not extend N or rename the cycle to escape
+missing acceptance. The southward assertion remains a separate carried hazard.
+
 
 ## Review, stops and scope boundaries
 
@@ -187,35 +221,32 @@ logged and loop state removed. The retained isolated proof observed two automati
 continuations and193.07 seconds idle after native cancellation; see
 `docs/OPENCODE_GOAL_VERIFICATION.md` and
 `runs/omo-4.14.1-activation-20261019/strategist-activation-decision.md`.
-No further version selection is pending. STOP remains and only the operator may
-clear it; activation does not resume RE. RE-C027 r2 remains N3, starts[1009]1/3,
-NEXT1010 unchanged, with the acceptance and real Sol/Luna/lifecycle gates above.
-The4.19.4 Goal continuation failure is retained history, not the current blocker:
+No further version selection is pending. The activation retained STOP and did
+not resume RE; check live STOP/primary ownership before any substantive start,
+and only the operator may clear STOP. Current RE-C027 r3 accounting is2/3,
+next possible iteration1011 after verified review resolution and live gates.
+The4.19.4 failure remains historical:
 `runs/omo-autonomous-setup-20261019/strategist-followup-decision.md`.
-No local patch/adapter, accounting mutation, new revision, transition or reporter.
+That harness activation created no adapter, RE start, revision or reporter.
 
 ## Revision recovery and factual handoff
 
-Review: `reviews/review-RE-C027-r1.md`. Verbatim r1 plan/pre-r2 reports/global/user
-actions and revision-only closure are under `reviews/archive/RE-C027/`.
-Recovery: `reviews/transitions/RE-C027-r1-to-r2.pre-revision.json`.
-Ready in-cycle receipt: `reviews/transitions/RE-C027-r2-review.json`.
-Verify hashes/accounting directly; **do not use closed-cycle verify-transition
-or activate**, reset reports, rename the cycle or dispatch a reporter. Historical
-C026 close/activation/reporting remain unchanged.
+Review: `reviews/review-RE-C027-r2.md`. Verbatim final r2 plan and pre-r3 reports,
+global plan and user actions are archived under `reviews/archive/RE-C027/`;
+`revision2-closure.json` supersedes only that revision, `cycle_closed:false`.
+Recovery: `reviews/transitions/RE-C027-r2-to-r3.pre-revision.json`.
+Ready in-cycle receipt: `reviews/transitions/RE-C027-r3-review.json`.
+R1 archives/receipt and historical C026 close/activation/reporting stay intact.
+Verify revision hashes/accounting directly; **do not use closed-cycle
+verify-transition or activate**, reset reports, rename the cycle or dispatch
+a reporter. Canonical1009/1010 start/report blocks remain verbatim.
 
-Default preserves factual STATE high-water1009/history/lessons, qualifies the
-achievement claim as delivered integration with consumer acceptance open, and
-aligns active C027 r2 N3/1 consumed/two remaining and its sole NEXT to the
-coherent turn/temporal/follow/current-camera verification above. Resolve pending
-review only after revision verification under default ownership. Correct stale
-C0264/5 prose without rewriting its archived records. No STATE, workflow-status
-or RESULTS_RU edit by strategist; parent verifies actual routing. No new RE in
-that review invocation. The operator-authorized control-policy correction permits
-subsequent sequential iterations under one verified official native long-running
-driver once explicitly selected and activated; STOP/ownership boundaries remain.
-The historical4.19.4 failure does not revoke that authorization;4.14.1 is now selected.
-These control-wording
-corrections change no outcome, revision, N, starts, reports or pending markers and
-create no transition or reporter. The r2 receipt remains historical evidence of
-the reviewed acceptance revision, not a hash of these later control-wording edits.
+Default preserves STATE high-water1010/history/all134 lesson identifiers
+through Method lesson135, qualifies1010's cycle-achievement assertion, marks
+active C027 r3 N3/2 consumed/one remaining and aligns its sole NEXT to the
+remaining scheduled temporal-pixel, ordinary-clock and full occupancy
+differential acceptance above. Resolve pending review only after direct revision
+verification under default ownership. No STATE/status/RESULTS_RU edit by
+strategist. Parent verifies actual model routing; no RE start in this review.
+Standing official-driver authorization and live STOP/primary ownership apply;
+this plan does not clear STOP, launch a primary or create another approval gate.

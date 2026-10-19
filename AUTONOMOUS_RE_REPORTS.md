@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C027","revision":2,"review_baseline":1008,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C027","revision":3,"review_baseline":1008,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -44,6 +44,21 @@ inactive movement acceptance remain incomplete. Original header prose above
 describes the pre1009 activation, not current accounting or implementation.
 No cycle close, report reset, successor, reporter or new RE start here.
 
+
+## Review qualification after Iteration1010
+
+`reviews/review-RE-C027-r2.md` keeps the same outcome open at revision3,
+baseline/review1008,N3, **2/3 unique starts (1009,1010), one remains**.
+Both canonical completed reports below remain verbatim; cycle completion is not
+accepted.1010 closes real follow/current-camera and stationary automatic-repaint
+observations, and corrects moving-frame filtering. It does not pixel-check
+scheduled temporal samples against selected frames; all three exact composition
+checks force refresh. Each click privately resets the mover clock, qualifying
+ordinary-clock consumer proof. The headless differential compares occupancy keys,
+not occupant values. Complete these remaining acceptance items coherently without
+new assets/routes or a budget reset. Product1010's three-start/N-boundary wording
+double-counts1010; this is early review at2/3. No unfinished/unreported start
+through STATE1010. No cycle close, reset, successor, reporter or new RE start.
 
 <!-- re-start {"iteration": 1009, "iteration_id": "Iteration1009", "cycle_id": "RE-C027", "started_utc": "2026-10-19T10:39:56.559269+00:00"} -->
 

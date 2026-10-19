@@ -1,4 +1,29 @@
 {
+  "post_review_corrections": {
+    "recorded_by": "default after verified RE-C027 r3 review",
+    "review": "reviews/review-RE-C027-r2.md",
+    "receipt": "reviews/transitions/RE-C027-r3-review.json",
+    "cycle_achievement_accepted": false,
+    "note": "Original claims above are retained verbatim. These explicit corrections supersede only the overclaims the fresh Sol review identified; the canonical iteration report is not rewritten.",
+    "corrections": [
+      {
+        "claim": "next_action: achieved at the N boundary (3 counted starts: 1009, 1010 and this iteration's single start)",
+        "correction": "Accounting is 2 unique counted starts (1009, 1010), both completed; this was an early-achievement review trigger, not an exhausted N. N=3 with one start remaining. The same start was double-counted."
+      },
+      {
+        "claim": "method_change: had to be corrected twice",
+        "correction": "Four harness corrections were enumerated: fixed-duration idle sampler; pre-click _last_tick=None clock alignment; 12x9 world-to-cell stride; restated turn-in-place assertion."
+      },
+      {
+        "claim": "verification.runner: 1347 evidence files",
+        "correction": "The validator reported 1348 evidence files with 0 failures after the STATE splice; 1347 was the pre-splice count."
+      },
+      {
+        "claim": "The cycle's own completion criteria are demonstrated.",
+        "correction": "Not accepted by the fresh Sol review. RE-C027 remains open at revision 3 with one counted start remaining: temporal samples need pixel checks tying selected frames to the scheduled display without a forced refresh; the consumer path must be proven on the ordinary retained clock without the private movement._last_tick=None write before clicks; and the differential must snapshot deterministic occupancy cell/value records, not tuple(occupancy) keys, with regression coverage matching what it snapshots."
+      }
+    ]
+  },
   "schema": "zlato2re.product-iteration.v1",
   "iteration": 1010,
   "cycle_id": "RE-C027",
