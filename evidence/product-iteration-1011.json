@@ -1,0 +1,90 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1011,
+  "cycle_id": "RE-C027",
+  "cycle_revision": 3,
+  "global_milestone": "G6",
+  "title": "Closed the three remaining RE-C027 r3 acceptance items: scheduled-display pixel links without a forced refresh, the ordinary retained-clock consumer path without any private mover-clock write, and occupancy cell->value records in the identical-command/identical-tick differential, at scales 1 and 2",
+  "status": "DELIVERED_R3_ACCEPTANCE_PENDING_REVIEW",
+  "intended_outcome": "Implement the three items the fresh Sol review left open for RE-C027 r3 without discarding the delivered 1009/1010 integration: (1) capture scheduled display/state pairs BEFORE any forced refresh and pixel-check every sample used to claim turn-in-place, >=2 moving tb_go frames in one row and distinct same-position idle frames at scales 1/2; (2) prove the ordinary retained-clock consumer path WITHOUT the private movement._last_tick=None write before clicks; (3) keep the identical-command/identical-tick comparison but snapshot deterministic occupancy cell->occupant records including VALUES, and align the regression with what it snapshots.",
+  "actual_result": {
+    "item_1_scheduled_display_pixel_link": "display_probe() captured, on the Tk loop before any forced refresh, the scheduled display crop, the then-selected presentation sprite and the complete production state. After the window each sample was rebuilt from those retained bytes through the SAME production compositor (compose_movement_view with a stand-in presentation, so the retained sprite is drawn FIRST and the supported-cell/route/destination overlays are drawn on top exactly as the viewer does) and compared pixel-exactly. Scale 1: walk 22/22 samples, idle 130/130 samples, 0 mismatches. Scale 2: walk 28/28 samples, idle 130/130 samples, 0 mismatches. forced_refresh_calls_in_window was 0 for both walk and idle windows at both scales, and captured_before_forced_refresh/checked_after_window are recorded true.",
+    "item_2_ordinary_retained_clock": "The private movement._last_tick = None write was removed from the harness. Clicks now run on the ordinary retained clock. Scale 1: the short 3-tick NE turn coalesced into ONE turning sample because the production click handler blocks the Tk thread in refresh() (observed block 73.76 ms; coalesced_by_blocking_refresh true); idle heading 1 -> target heading 25, world position held at (882,733), target facing row 8 reached in the walk window. Scale 2: three turning samples (block 29.46 ms), idle heading 1 -> headings 10/12, world position held at (882,733), rows 0/6/7/8. Both scales assert facing changed from idle, position held and target row reached, instead of manufacturing a clock reset.",
+    "item_3_occupancy_values": "differential.py now snapshots sorted (cell, occupant) records from the NativeRouteWorld occupancy dict, not tuple(occupancy) keys. The identical-command/identical-tick differential passed: controller state byte-identical at 1320 (active) and 1321 (inactive) ticks, 18 non-empty occupancy cell->occupant records equal on both sides, active side fed 23 distinct frames vs 1 on the never-updated side, RESULT PASS. tests/test_entity_presentation.py gained _occupancy_records(world) and appends it to _mover_state; 11/11 tests pass.",
+    "production": "No replay/ production module was changed. The only tracked implementation edit is tests/test_entity_presentation.py; the harness and differential live under gitignored runs/iteration1011-r3-verification/."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "note": "Verification/regression only: the r3 acceptance exercises the already-delivered resource-backed locomotion producer and the existing GroundMovement/compositor contracts. No routing, occupancy, camera, tick, click-resolution or presentation production behavior changed."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd, debugger, driver or external runtime process was launched, attached, probed or patched; no disposable-runtime or external state was written."
+  },
+  "reused_evidence": {
+    "snapshot": "evidence/scenarios/slot1-rl5-terrain-detours.json -> iteration1006-northeast-detour-command (native route [[74,78],[75,77],[76,77],[76,77]])",
+    "producer": "replay/entity_presentation.py and its 1009/1010 integration",
+    "harness": "runs/iteration1010-presentation-acceptance/viewer_verify.py and differential.py copied into the 1011 run directory; the 1010 evidence remains immutable",
+    "native_oracles": "NE float (915.74755859375,697.521728515625) heading 6; north float (918.70947265625,617.557861328125); east float (942.016845703125,616.586669921875) heading 6; all unchanged"
+  },
+  "new_runtime_evidence": {
+    "scale_1": "runs/iteration1011-r3-verification/viewer-scale1/viewer-result.json (clean_exit true, 0 errors, 23 events)",
+    "scale_2": "runs/iteration1011-r3-verification/viewer-scale2/viewer-result.json (clean_exit true, 0 errors, 23 events)",
+    "screenshots": "runs/iteration1011-r3-verification/viewer-scale{1,2}/*.png",
+    "key_events": {
+      "walk_pixel_link": "scale 1 samples_pixel_checked 22, exact_reconstruction_mismatches 0, forced_refresh_calls_in_window 0; scale 2 28/0/0",
+      "idle_pixel_link": "130/0 at both scales, distinct_scheduled_display_frames 12, forced_refresh_calls_in_window 0, automatic_repaint_observed true",
+      "turn": "scale 1 turn_samples 1 (coalesced, block 73.76 ms) heading 1->25, held (882,733), row 8; scale 2 turn_samples 3 (block 29.46 ms) heading 1->10/12, held (882,733)",
+      "walking_frames_one_row": "scale 1 row 7 cols [4,5], 2 distinct fed frames; scale 2 row 6 cols [6,7], 2 distinct fed frames",
+      "moved_camera_click": "both scales: camera (176,303), click screen (766,313) resolved (942,616) = cell (78,68); stale (176,342) would resolve (78,72)"
+    }
+  },
+  "offline_evidence": {
+    "differential": "runs/iteration1011-r3-verification/differential.py -> PASS; controller_state_identical true, ticks 1320/1321, end_occupancy_records 18 equal cell->occupant records, occupancy_values_compared true",
+    "regression": "tests/test_entity_presentation.py -> 11/11 OK, including _occupancy_records",
+    "validator": "tools/validate_evidence.py -> 1348 evidence files, 0 failures"
+  },
+  "method_change": [
+    {
+      "correction": "The r3 turn claim had to be re-baselined for the ordinary clock. The production ground-click handler performs a blocking refresh() on the Tk thread, so a short 3-tick NE turn is coalesced into the first advance() after the click: scale 1 observed ONE turning sample (73.76 ms block), scale 2 three. Because the private _last_tick=None write was removed, the honest claim is a turning frame at the target heading, the world position held, the facing changed from the captured idle heading, and the target row reached; it is not '>=2 turning samples'.",
+      "is_production_defect": false
+    },
+    {
+      "correction": "The first post-window reconstruction pasted the retained sprite over an actor-free composition and reported green-marker pixel mismatches. compose_movement_view draws the selected sprite FIRST and then the supported-cell/route/destination overlays; the reconstruction now passes the retained frame through a stand-in presentation so the production draw order is replayed. Diagnostics confirmed the diff was confined to green marker pixels before the fix.",
+      "is_production_defect": false
+    }
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "calculated_port_behavior_added": false,
+    "native_behavior_recovered": false,
+    "files": [
+      "tests/test_entity_presentation.py (tracked; _occupancy_records added, docstring qualified)",
+      "runs/iteration1011-r3-verification/viewer_verify.py (gitignored harness; display_probe, verify_display_pixels, no private clock write)",
+      "runs/iteration1011-r3-verification/differential.py (gitignored; occupancy cell->value records)"
+    ],
+    "details": "The viewer harness drove two fresh real-Tk RL_5 sessions through the real Label <Button-1> binding and the real follow button; no forced refresh occurred inside measured windows. Every sample used for the turn/walk/idle claims is pixel-linked to the scheduled display from retained state."
+  },
+  "verification": {
+    "runner": "python tests/test_entity_presentation.py: 11 tests, OK. python tests/run_all.py: 374 tests with only the pre-existing, unrelated tests/test_cscript_dialogue_subset.py failure (2 NameError errors, present before this iteration and untouched). python tools/validate_evidence.py: 1348 evidence files, 0 failures.",
+    "actual_consumer": "Two fresh real-Tk RL_5 sessions (scale 1 and scale 2) with the retained iteration1006 snapshot: clean_exit true, 0 errors, 23 events each, all phases present in order; 22/28 walk samples and 130/130 idle samples pixel-exact against the production compositor; follow moved the camera and the next click resolved the intended world cell from the moved camera.",
+    "native_comparison": "No new native capture was made or needed. The reused native oracles are unchanged by the presentation work: NE route [[74,78],[75,77],[76,77],[76,77]], NE float (915.74755859375,697.521728515625) heading 6, north float (918.70947265625,617.557861328125) and east float (942.016845703125,616.586669921875) heading 6.",
+    "ablation": "Not repeated in 1011; the 1010 producer-freeze/viewer-restore ablation and the active-vs-inactive differential remain valid, and the 1011 differential re-confirms observation-only behavior with occupancy VALUES included.",
+    "runtime_cleanup": "Every Tk root was destroyed through the viewer's own state['done'] path and both runs report clean_exit true; no game process, debugger, driver or external runtime existed to clean up. Scratch scripts, result JSON and screenshots stay under runs/iteration1011-r3-verification/."
+  },
+  "remaining_limits": [
+    "Scale 1's short NE turn is coalesced by the production blocking click refresh into one turning sample; that is the ordinary operator path and a measurement limit, not a production defect. The assertion is facing change + held position + target row, not sample count.",
+    "The pixel link is an exact reconstruction from retained production state and the retained selected sprite through the production compositor; it is not independent frame selection and does not prove native animation parity.",
+    "The occupancy differential is unit/headless over two independent movers, not a second live-viewer trajectory.",
+    "All 1009/1010 limits stand: PORT_ONLY heading->row mapping and pacing, an ADMITTED exemplar association (not native actor identity), a feet-anchor choice, RL_5-only support under the retained 1006 input, and the open southward indirect replan AssertionError in replay/ground_movement.py (out of scope)."
+  ],
+  "next_action": "Finish Iteration1011, commit only the owned tracked files, then request ONE fresh real re-strategist (Sol, @slow) review through the verified OMP bridge with a compact assignment file and WAIT for a completed receipt with routing_verified true and verified child usage/output before any further RE. N=3 is exhausted; do not reset accounting, dispatch a reporter (no genuine archived close), manufacture closure, create a successor cycle for a remaining edge, or substitute models.",
+  "state_integrity": {
+    "recorded_at_iteration": 1011,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

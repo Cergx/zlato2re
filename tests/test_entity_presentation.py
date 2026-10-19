@@ -106,11 +106,28 @@ def _pad_key(res_name):
     return 'persons' + back + res_name + back + res_name + '.pad'
 
 
+def _occupancy_records(world):
+    """Deterministic cell -> occupant records, VALUES included.
+
+    `tuple(occupancy)` keeps only the dictionary keys, so a changed occupant of
+    an existing cell would compare equal (r3 review item 3).
+    """
+    route_world = getattr(world, 'route_world', None)
+    occupancy = getattr(route_world, 'occupancy', None)
+    if occupancy is None:
+        return None
+    if isinstance(occupancy, dict):
+        return tuple(sorted((tuple(cell), occupant)
+                            for cell, occupant in occupancy.items()))
+    return tuple(sorted(tuple(item) for item in occupancy))
+
+
 def _mover_state(world):
     """Everything the presentation must never touch."""
     return (world.controlled.world_position, world.controlled.float_world,
             world.camera, world.moving, world.turning, world.heading,
-            world.destination, world.route_index, world.tick_clock)
+            world.destination, world.route_index, world.tick_clock,
+            _occupancy_records(world))
 
 
 class _StubPlayer:
@@ -360,9 +377,11 @@ class TestPresentation(unittest.TestCase):
 
         The mover is deterministic given one admitted command and one absolute
         clock, so driving the real producer between advances must not change a
-        single controller field. Only the presentation output may differ: the
-        active side feeds many distinct frames while the never-updated side
-        keeps one. Mirrors the differential run and the viewer ablation.
+        single controller field, including the occupancy cell -> occupant
+        VALUES (the earlier tuple-of-keys snapshot missed a changed occupant).
+        Only the presentation output may differ: the active side feeds many
+        distinct frames while the never-updated side keeps one. Mirrors the
+        differential run and the viewer ablation.
         """
         schedule = list(range(1, 1501)) + [1500 + 71 * k for k in range(1, 61)]
 
