@@ -76,6 +76,7 @@ FLOORS = {
     'test_kotar_session_checkpoint.py': 9,
     'test_kotar_reply_focus_preflight.py': 7,
     'test_scenario_oracle.py': 6, 'test_server_dialogue.py': 4,
+    'test_entity_presentation.py': 10,
 }
 
 

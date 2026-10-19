@@ -37,6 +37,7 @@ _REPLAY = os.path.dirname(os.path.abspath(__file__))
 if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
+from entity_presentation import EntityPresentation
 from host_data import pak_data_dir
 from scene_render import (DEBUG_MARK, Player, _composite_persons,
                           load_player_bmp, render_with_player)
@@ -167,9 +168,18 @@ def compose(scene, player, sprite, scale=1, debug=False,
     return out
 
 
-def compose_movement_view(scene, movement, sprite, scale=1):
-    """Compose the observed terrain patch and independent controlled entity."""
+def compose_movement_view(scene, movement, sprite, scale=1, presentation=None):
+    """Compose the observed terrain patch and independent controlled entity.
+
+    `presentation`, when supplied, is the RL_5 resource-backed locomotion
+    producer: the controlled entity is drawn from the frame its own calculated
+    phase/facing selects, and the obsolete static cutout is not used. The
+    producer only OBSERVES movement state - world position, route, occupancy,
+    processed clock and camera are untouched by every visual choice.
+    """
     from PIL import Image, ImageDraw
+    if presentation is not None:
+        sprite = presentation.frame()
     world = compose(scene, movement.controlled, sprite, scale=1)
     draw = ImageDraw.Draw(world)
     for column, row in movement.supported_cells:
@@ -503,11 +513,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             audio_backend = DareAudioBackend(sounds_pak)
         except (AudioPlaybackError, OSError) as exc:
             audio_backend_error = str(exc)
-    sprite = _player_sprite(engine_resources)
+    # RE-C027: the RL_5 controlled entity is drawn from the admitted
+    # resource-backed locomotion presentation instead of the static
+    # character-generator bitmap. That bitmap stays the visual proxy for the
+    # other viewer modes only. Absent/invalid admitted inputs raise HERE, at
+    # viewer start, rather than silently substituting unrelated art or a
+    # success placeholder.
+    entity_presentation = None
+    sprite = None
     if movement is not None:
-        # The existing bitmap is a character-generator UI preview, not the
-        # native world actor. Keep this explicitly limited visual proxy small.
-        sprite = sprite.resize((max(1, sprite.width * 72 // sprite.height), 72), Image.NEAREST)
+        if persons_pak is None:
+            from scene_render import _appearance_paks
+            persons_pak = _appearance_paks()[1]
+        entity_presentation = EntityPresentation().load(persons_pak)
+        # Establish the initial admitted idle frame before the first paint. The
+        # mover has no processed clock yet, so the phase starts at that clock's
+        # documented base (0); it is not an invented world tick.
+        entity_presentation.update(movement.moving, movement.turning,
+                                   movement.heading, 0)
+    else:
+        sprite = _player_sprite(engine_resources)
     player = movement.controlled if movement is not None else Player(scene, start[0], start[1])
     frame_width = (movement.scenario['frame_size'][0] if movement is not None else scene.width) // scale
     frame_height = (movement.scenario['frame_size'][1] if movement is not None else scene.height) // scale
@@ -611,8 +636,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'PORT_ONLY follow is opt-in, centers the actor in the unobscured '
                   'ground band, and clamps to the map. H/J/K/L and pan buttons disable '
                   'follow. Native camera-follow semantics remain unsupported. Frozen '
-                  'synthetic occupancy is separate. NPCs do not move; formation, actor '
-                  'art and HUD remain previews.'),
+                  'synthetic occupancy is separate. NPCs do not move; formation '
+                  'and HUD remain previews. The controlled entity is drawn from one '
+                  'admitted persons.pak exemplar selected by its own calculated '
+                  'phase/facing; the exemplar-to-entity association, its sheet-row '
+                  'mapping and its per-frame pacing are PORT_ONLY, not native actor '
+                  'identity or native animation parity.'),
             wraplength=max(260, frame_width)).pack()
     dialogue_notice_label = None
     if port_only_mode:
@@ -661,6 +690,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     _viewport_status(viewport_size, viewport['offset'])),
         wraplength=max(260, frame_width))
     viewport_status_label.pack()
+    # RE-C027: the presentation's own state is shown here so the admitted
+    # exemplar, the selected direction row/frame and their PORT_ONLY provenance
+    # are visible in the running window, not only inside the rendered image.
+    presentation_status_label = None
+    if entity_presentation is not None:
+        presentation_status_label = tkinter.Label(
+            root, text=entity_presentation.describe(),
+            wraplength=max(260, frame_width))
+        presentation_status_label.pack()
     viewport_controls = tkinter.Frame(root)
     # The render label is already packed; insert the toolbar above it so it
     # stays visible with the RL_5 viewport on screen.
@@ -1589,7 +1627,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def compose_world_view():
         if movement is not None:
-            return compose_movement_view(scene, movement, sprite, scale)
+            return compose_movement_view(scene, movement, sprite, scale,
+                                         presentation=entity_presentation)
         return compose(scene, player, sprite, scale,
                        viewport_offset=viewport['offset'])
 
@@ -1694,11 +1733,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: admitted entry / calculated dialogue / Q: quit'
                 if dialogue_pages else
                 'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
+            if entity_presentation is not None:
+                overlay = overlay + '\n' + entity_presentation.describe()
             position = (
                 '  (%d,%d)' % (player.x, player.y)
                 if player is not None else '')
             ImageDraw.Draw(img).text(
                 (8, overlay_y), overlay + position, fill=(255, 255, 0))
+        if presentation_status_label is not None:
+            presentation_status_label.configure(
+                text=entity_presentation.describe())
         holder['img'] = ImageTk.PhotoImage(img)
         holder['frame'] = img
         label.configure(image=holder['img'])
@@ -2423,9 +2467,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         import time
         if state['done']:
             return
-        changed = movement.advance(int(time.monotonic() * 1000))
+        now_ms = int(time.monotonic() * 1000)
+        changed = movement.advance(now_ms)
         camera_changed = movement.update_camera_follow(follow_ground_band)
-        if changed or camera_changed:
+        # RE-C027: the presentation observes the mover's OWN processed clock, so
+        # a stationary idle keeps advancing its selected frames without
+        # inventing a world tick; its frame change drives the repaint.
+        presentation_changed = False
+        if entity_presentation is not None:
+            clock_ms = movement.tick_clock
+            # The mover's own clock is None until its first command; while it is
+            # absent the presentation holds its first admitted frame, then
+            # restarts its phase from that clock's base. No tick is invented.
+            presentation_changed = entity_presentation.update(
+                movement.moving, movement.turning, movement.heading,
+                0 if clock_ms is None else clock_ms)
+        if changed or camera_changed or presentation_changed:
             refresh()
         if not state['done']:
             root.after(16, movement_tick)
