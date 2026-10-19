@@ -1,3 +1,6 @@
 # Backups created by the official configuration migrator are local diagnostics.
 *.bak.*
 migration-backup-*/
+
+# Official per-session continuation markers are runtime state, not configuration.
+run-continuation/

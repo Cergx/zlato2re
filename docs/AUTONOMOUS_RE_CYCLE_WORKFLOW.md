@@ -256,9 +256,12 @@ review, change plans, acknowledge reporting or append fabricated cycle results.
 The old project-specific loop/retry plugins, commands and headless RE runner are
 retired under `archive/opencode-v2-custom/`; do not load or execute them. The pinned
 official OmO plugin supplies tools and native agent integration, not an RE scheduler.
-Goal/start-work and todo auto-continuation are disabled. Each operator-requested
-native `/re-step` invocation must read durable STATE and perform the entry/accounting,
-review/reporting, begin, verification, cleanup and report procedure above, then stop.
+Goal/start-work/Atlas are disabled. Official todo-continuation may resume only
+unfinished work within an explicitly requested invocation. Each native `/re-step`
+must read durable STATE and perform entry/accounting, review/reporting, begin,
+verification, cleanup and report above, then complete current todos and invoke
+native `skill(name="stop-continuation")` before its final result. This cancels
+countdowns/marks the session stopped; it is not a new lifecycle or budget checker.
 No next iteration belongs in a current-invocation todo. A STOP marker prevents RE
 until an explicit operator clears it; an agent must not clear it.
 
