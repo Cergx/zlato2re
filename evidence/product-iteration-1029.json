@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1029,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "The 'Уникальный' predicate is narrowed but NOT proven: the .itm first dword is a per-item flag (not a class one), and the client holds NO item part text at all - the host composes those lines",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C031 r1's first start: recover the actual predicate that selects item1019's native `Уникальный` label and integrate it through the same read-only consumer with scale1/2 mutation/restoration acceptance.",
+  "actual_result": {
+    "the_d0_class_census": {
+      "classification": "PROVEN_STATIC (a census over all 1848 .itm members, grouped by the icon path's class)",
+      "the_result": "The stat tail's FIRST dword is a per-ITEM 0/1 flag, not a class-level one: 353 of the 1848 members carry 1 and 1495 carry 0, and the split is MIXED inside the classes - T_AMULET 2 zeros / 94 ones, T_SWORD 21/87, T_BRACELET 10/90, T_QUEST_ITEM 32/109, T_AXE 18/56, T_BOOK 36/42, T_RING 13/40, T_POTIONS 44/0, T_MACE 0/102, T_RECIPE 0/329, T_MATERIAL 0/15, T_MONEY 0/1, T_ARROWS/T_BOLTS/T_AMMO 0, and the 251 icon-less records 0. The 1019 (a T_QUEST_ITEM) carries 1; the money, the sword and the arrows carry 0.",
+      "what_it_establishes": "d0 is NOT a class flag, so it is not a class-derived 'unique' property; it is a per-item flag whose meaning stays UNRESOLVED. The Iteration1027 claim that d0 is 'the uniqueness flag' therefore stays WITHDRAWN - the census neither confirms nor refutes it, because a per-item uniqueness flag would legitimately be mixed inside a class.",
+      "the_price_field": "326 of the 353 d0=1 members carry a nonzero second dword (the price, 168/190/210/240/270 in the sampled head) and 27 carry zero, so the second dword and d0 are independent fields."
+    },
+    "the_client_holds_no_item_part_text": {
+      "classification": "PROVEN_STATIC",
+      "what": "A byte scan of the authoritative Client.dll (1331200 bytes) for the CP1251 item part texts returns ZERO hits for every one of them: `Уникальный` (0), `Проклятый` (0), `Не опознано` (0), `Материал: ` (0) and `Вес: ` (0). Together with the earlier findings - no `кг` in a format-string context, no `sdb\\items` path, no `itemdesc` substring, and only six `.sdb` literals in the whole module - the client NEVER composes the item's part lines: the host reads the parts table and hands the client finished lines.",
+      "consequence": "The predicate that selects the `Уникальный` line is HOST-side. It is not in the client's binary, and the authoritative Server.dll is packed (no readable strings), so the predicate's producer is not statically recoverable in this cycle."
+    },
+    "the_port_question": {
+      "classification": "PROVEN (the boundary)",
+      "what": "For the port, the only packaged candidate is the .itm's first dword (1 for the 1019). The port may render a packaged `Уникальный` line only if that field is the predicate - which is UNPROVEN, so the port must not guess it. The honest states are: either a bounded native discrimination establishes the predicate (a second native item detail whose packaged d0 is 0, showing no `Уникальный` line, plus one with d0 = 1 showing it), or the line stays host-composed and out of the port's reach."
+    },
+    "observation_class": "PROVEN_STATIC"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Deliberate: the predicate is unproven, so no port change is justified this iteration; the port keeps its bounded 1019 detail with the packaged weight line and no rarity line."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No native session: this iteration is a packaged census plus a module byte audit. The discriminating native observation is specified below and is the next candidate work."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1025.json (display contract), -1026.json (the panel producer), -1027.json (the module string audits), -1028.json (the recovered weight input and the port integration)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r1 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: a packaged census and a module byte audit."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed; the suites stay as recorded in Iteration1028 (389 tests with only the two pre-existing unrelated failures)."
+    },
+    "actual_consumer": "Not exercised: no source-derived predicate to display.",
+    "unit_suite": "unchanged from Iteration1028.",
+    "cleanup": "No native process was launched; no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The predicate that selects the native `Уникальный` line is HOST-side and is not statically recoverable: the client holds no item part text at all and the server is packed.",
+    "The .itm's first dword remains an unproven candidate: it is a per-item 0/1 flag (1 for the 1019, 0 for the money, the sword and the arrows) whose meaning is unresolved.",
+    "A bounded native discrimination could settle it: one native item detail whose packaged d0 is 0 and shows no `Уникальный` line, against the 1019's d0 = 1 with the line.",
+    "RE-C031's integration and scale1/2 acceptance therefore remain pending the predicate.",
+    "RE-C029's and RE-C030's carried limits stand: the RL_5 controlled actor shows the chain-resolved PORT_ONLY Siger stand-in, and the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1029,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1029 bumps the STATE header counter to 1029 and replaces the single Current NEXT."
+  },
+  "next_action": "Continue RE-C031 r1 (2 of 3 starts remain after this one). The next step is the bounded native discrimination of the predicate: in a gated session, hover a second native item whose PACKAGED first dword is 0 and record whether its detail shows the `Уникальный` line; if it does not, the packaged d0 is the predicate and the line can be integrated into the same read-only consumer with the scale1/2 mutation/restoration acceptance; if it does, the line is host-composed and the port must leave it out. The 1019's own d0 = 1 with the line is the positive control. No port change before the predicate is proven."
+}
