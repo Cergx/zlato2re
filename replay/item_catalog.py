@@ -84,8 +84,9 @@ def parse_tag4_item_record(data):
     Header dwords at offsets 8, 12 and 16 are returned without assigning
     semantics. After the paths the record carries a stat tail whose FOURTH
     dword is the item's weight in the native 0.1 kg unit; every other tail
-    byte is returned without assigning semantics. Length fields count raw
-    path bytes, not decoded characters.
+    byte is returned without assigning semantics. A record too short to carry
+    that dword reports `weight_units` as None and the weight resolver fails
+    closed on it. Length fields count raw path bytes, not decoded characters.
     """
     data = bytes(data)
     if len(data) < 24:
@@ -113,9 +114,9 @@ def parse_tag4_item_record(data):
     puppet_path = read_path('puppet path')
     icon_path = read_path('inventory icon path')
     tail = data[offset:]
-    if len(tail) < 16:
-        raise ItemTemplateError('tag-4 record has no stat tail')
-    weight_units, = struct.unpack_from('<I', tail, 12)
+    weight_units = None
+    if len(tail) >= 16:
+        weight_units, = struct.unpack_from('<I', tail, 12)
     return {
         'tag': tag,
         'template_id': template_id,
@@ -150,6 +151,8 @@ def resolve_item_weight(items_pak, template_id):
         raise ItemTemplateError('%s embeds template ID %d, requested %d'
                                 % (source, parsed['template_id'], template_id))
     units = parsed['weight_units']
+    if units is None:
+        raise ItemTemplateError('%s has no stat tail to carry a weight' % source)
     return ItemWeight(
         template_id=template_id,
         source_record=source,

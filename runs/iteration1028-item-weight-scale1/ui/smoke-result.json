@@ -7,7 +7,7 @@
     {
       "name": "calculated-initial-open",
       "person_name": "Hero",
-      "owner_binding_id": 2157307104288,
+      "owner_binding_id": 2607490075680,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -28,7 +28,7 @@
       "owner_panel_sha256": "d683fad456340036a0deb3e09231ac02381ef5f8f1965e736f59867206ea8987",
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/calculated-initial-open.png",
-      "sha256": "1bbbc393d9259b990a2def5d4263e62a1a4c867b32fcca04c5fc595563f59f07",
+      "sha256": "f51af746292cbe10aa434a6a46c6a5b9645162ee0a3ec863ee8a7c48bafb911a",
       "dimensions": [
         1924,
         1057
@@ -80,7 +80,7 @@
     {
       "name": "farewell-calculated-closed",
       "person_name": "Hero",
-      "owner_binding_id": 2157308616592,
+      "owner_binding_id": 2607491538832,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -108,7 +108,7 @@
       "owner_panel_sha256": "aab92218c9d8d691ce1ab9f233352a3c7955b5bddd162586482c2dc8aba2b19a",
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/farewell-calculated-closed.png",
-      "sha256": "f443d2fe0d29c20d2974253330c0201836fe7a86ef1779c3cd5cf38435aec647",
+      "sha256": "0d9398a75d3f6617a2cbfd3d1716287c07649ce0a86133775f9f1605f54840ef",
       "dimensions": [
         1924,
         1057
@@ -196,7 +196,7 @@
     {
       "name": "farewell-retained-before-repeat",
       "person_name": "Hero",
-      "owner_binding_id": 2157308616592,
+      "owner_binding_id": 2607491538832,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -224,7 +224,7 @@
       "owner_panel_sha256": null,
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/farewell-retained-before-repeat.png",
-      "sha256": "60ce7e90e44cda6dd37d54c7596f65a481ef37c5cd27463e99c431fd6094827a",
+      "sha256": "2d4fdd487db73bd79a5bdc14b14526450d262442c1951ed838e8ae3bb5eb09d5",
       "dimensions": [
         1924,
         1057
@@ -312,7 +312,7 @@
     {
       "name": "retained-repeat-open",
       "person_name": "Hero",
-      "owner_binding_id": 2157308616592,
+      "owner_binding_id": 2607491538832,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -340,7 +340,7 @@
       "owner_panel_sha256": null,
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/retained-repeat-open.png",
-      "sha256": "8cc095900091cfbae4c88b041fa58a05ca3b2583522780244f5089edeb674f2f",
+      "sha256": "18e89beee9bcb4e9bc4b84ac70ce504ef185509aa3a2b3012f9cf11fab291152",
       "dimensions": [
         1924,
         1057
@@ -436,7 +436,7 @@
     {
       "name": "retained-repeat-closed",
       "person_name": "Hero",
-      "owner_binding_id": 2157308616592,
+      "owner_binding_id": 2607491538832,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -464,7 +464,7 @@
       "owner_panel_sha256": null,
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/retained-repeat-closed.png",
-      "sha256": "d14be577d0a5dda55007b39b334d44e4c0b0cf52de06efec1fb87cb36af656fb",
+      "sha256": "fd1c09b803dfa9bb63001da38d464cecd0a3b878c214d8cd062623b189eb29a7",
       "dimensions": [
         1924,
         1057
