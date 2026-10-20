@@ -1,0 +1,72 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1032,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "title": "The reversible source intervention for the predicate is BUILT and VERIFIED: the disposable items.pak can be repacked with the 1019's d0 flipped to 0 while every other member stays byte-identical, and the disposable tree is left pristine",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C031 r2's first start: obtain one bounded owned non-money d0=0 native item with a positively rendered detail and establish the ACTUAL selecting predicate by host dataflow or an isolated, effective, reversible source intervention/restoration.",
+  "actual_result": {
+    "the_intervention_machinery": {
+      "classification": "PROVEN (mechanically verified in the disposable runtime tree)",
+      "the_route": "The predicate's producer is HOST-side (Iteration1029), so the discriminating test is an isolated, effective, reversible change of the PACKAGED SOURCE the host reads: the 1019's `.itm` stat tail's first dword (the d0 candidate) flipped 1 -> 0 in the disposable `items.pak`. If the native tooltip's `Уникальный` line DISAPPEARS under that intervention and RETURNS when the pristine pak is restored, the predicate is proven causally - not merely associated.",
+      "why_a_repack_was_needed": "The pak's members are zlib-compressed (`codec 1`), and the stored members (`codec 0`) carry their payload directly after the codec word, so an in-place byte patch of a member is impossible. The repack copies every member's COMPRESSED stream verbatim and recompresses only the patched member, rewriting the index's offsets - no member is re-encoded, so nothing else can drift.",
+      "the_verified_results": {
+        "the_disposable_pak_is_clean": "all 3786 disposable members decompress to bytes IDENTICAL to the authoritative `Data/items.pak`'s members (0 differences)",
+        "the_repack_is_faithful": "every member of the repacked pak decompresses to the original bytes EXCEPT the patched one, whose d0 = 0 while its d3 (the weight) = 1 is untouched; the repack is 4044707 bytes against the original 4044708",
+        "the_pristine_pak_is_untouched": "the disposable pak's digest is still 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "the_swap_procedure": "copy the pristine pak aside, copy the repack over `runtime/disposable/work/game/Data/items.pak`, launch the gated native session, then restore the pristine bytes and verify the digest - the disposable tree is the only writable game runtime"
+      }
+    },
+    "the_disclosure_of_a_corruption_and_its_restoration": {
+      "classification": "PROVEN (and fully restored)",
+      "what": "This iteration's FIRST attempt patched a member's raw bytes in place inside the disposable pak (`items\\data\\1019.itm`'s compressed stream) and then aborted on its read-back, so the disposable `items.pak` was left CORRUPTED for that member. The defect was detected immediately, the pristine copy that the attempt had taken was restored, and the digest chain is now proven end to end: the disposable pak is back to 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0, the 1019 member reads again as 131 bytes with sha256 5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43, and all 3786 members match the authoritative pak byte for byte. No authoritative file was written; the authoritative pak was only READ for that comparison."
+    },
+    "why_the_native_run_is_the_next_step": {
+      "classification": "PROVEN (the remaining dependency, not a preference)",
+      "what": "The intervention's effect can only be observed in a live native session, and that session needs the existing gated machinery (the Iteration987 slot1 route with its per-run confirmation files). This iteration built and verified the intervention and the swap/restore procedure; the session itself is the next start's work, with the 1019's tooltip as the positive control (the line is present under the pristine pak) and the patched pak as the intervention."
+    },
+    "observation_class": "PROVEN_STATIC + PROVEN_RUNTIME (the disposable tree's own bytes)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No port change and no production-code change: the predicate is still unproven, so the port keeps no rarity line. This iteration produced the verified intervention machinery, not a claim."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No native session in this iteration: the intervention and the swap/restore procedure were built and verified against the disposable tree's own bytes."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1029.json (the producer is host-side), -1030.json (the fail-closed guard and the control trap), -1031.json (the tail domain map and the gender exclusion)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r2 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "The verified repack is a scratch artefact under .tmp/ (not a durable record); the durable facts are the digest chain and the member-level equivalence recorded here."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed; the suites stay as recorded in Iteration1030 (389 tests with only the two pre-existing unrelated failures)."
+    },
+    "actual_consumer": "Not exercised: the native session is the next start's work.",
+    "unit_suite": "unchanged from Iteration1030.",
+    "cleanup": "The disposable tree is PRISTINE (digest verified) and no scratch artefact was left inside it; the repack lives under .tmp/."
+  },
+  "remaining_limits": [
+    "The predicate itself is still UNKNOWN: the intervention is built and verified, but its EFFECT has not been observed, so no causal claim is made yet.",
+    "The native session needs the existing gated machinery (the Iteration987 route with its per-run confirmation files) and a careful swap/restore of the disposable pak around it.",
+    "A second d0=0 item without the label would supply ASSOCIATION only, never causal predicate proof - the intervention is what supplies causality.",
+    "The port keeps no rarity line, and its delivered feature remains the bounded 1019 weight line with the fail-closed source guard.",
+    "RE-C029's and RE-C030's carried limits stand: the RL_5 controlled actor shows the chain-resolved PORT_ONLY Siger stand-in, and the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1032,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1032 bumps the STATE header counter to 1032 and replaces the single Current NEXT. The unrelated pre-existing working-tree modifications (AUTONOMOUS_RE_LOOP.md, automation/disposable.py, automation/goldenctl.py, automation/host_paths.py, automation/lifecycle.py) were not touched or staged."
+  },
+  "next_action": "RE-C031 r2 (N3 NEW starts, review baseline 1031, 0/3 consumed, first unused 1033). The next start executes the intervention in a live gated native session: copy the pristine disposable items.pak aside, swap in the verified repack (the 1019's d0 = 0, its d3 = 1), run the Iteration987 slot1 route with its per-run confirmation files, hover the 1019 and record whether the native `Уникальный` line is PRESENT or ABSENT, then restore the pristine pak and verify its digest 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0. The 1019's line under the pristine pak is the positive control. If the line disappears under the intervention and returns under the restore, the predicate is proven causally and the rarity line can then be integrated into the same read-only consumer with the scale1/2 mutation/restoration acceptance; if it does not, the predicate stays UNKNOWN and the port keeps no rarity line. Do not leave the disposable pak modified under any outcome."
+}
