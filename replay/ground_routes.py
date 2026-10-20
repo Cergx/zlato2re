@@ -268,6 +268,12 @@ class NativeRouteWorld:
         return cost + int(max(dx, dy) + _float32(min(dx, dy) * 0.375)) * 12
 
     def plan(self, start, destination, conservative=False):
+        if start == destination:
+            # A route from a cell to itself has no waypoint to walk: the
+            # actor already stands there. The native route buffer duplicates
+            # its terminal destination, so this request cannot be answered
+            # with a walkable route and must not be answered with one.
+            return None
         if not self.clear(destination):
             return None
         if conservative and (destination[0] > start[0] or destination[1] > start[1]):

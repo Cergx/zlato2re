@@ -249,6 +249,22 @@ calculated route for that captured state; it does not retroactively prove the
 old frame. Unknown terrain, blocked terrain, unsupported occupancy bounds and
 unknown route cases are rejected.
 
+A route has three boundaries that are enforced separately. A route **from a
+cell to itself** has no walkable waypoint, because the actor already stands
+there: the planner answers it with no route rather than with a one-cell route
+whose waypoint is the actor's own cell. When the actor has **reached its
+destination cell**, the route is complete: the occupied cell that lies beyond
+the destination is not entered and no occupancy replan is requested, matching
+the retained native arrival samples, where the actor parks with
+`next_cell == current_cell == destination`. A waypoint whose cell centre
+equals the actor's own integer position has **no displacement** to walk, so it
+fails closed through the module's existing `UnsupportedRoute` contract instead
+of aborting the consumer with an internal assertion. Iteration1013 recovered
+this from the retained failure
+`runs/iteration1009-presentation/observed-mover-assertion.txt`, where the south
+return `(76,68)->(76,77)` reached world `(918,697)` and then froze the viewer
+with `moving=True`.
+
 The button **Enable frozen synthetic occupancy control (SW routes only)**
 loads the separate `evidence/scenarios/slot1-rl5-route-world.json` fixture,
 including an explicit synthetic ID3 control. It is distinct from normal play
@@ -270,6 +286,22 @@ the pre-extension origin makes the identical screen point resolve to `(78,72)`
 instead; restoring it makes the same click correct. Camera `x` stays at `176`
 because the captured scene is only `176` px wider than the viewport. Manual
 pan still disables follow, and HUD-band clicks remain excluded.
+
+Iteration1013 exercised the repaired movement contract in the actual viewer at
+scales 1 and 2, with the admitted `iteration1006-northeast-detour-command`
+world input and real clicks through the real ground bind. The already-supported
+north/east detour `(73,81)->(76,77)` still arrived at the retained native
+cell/float/heading, and the supported direct extension `(76,77)->(76,68)` still
+arrived at the retained native float `(918.70947265625,617.557861328125)`. The
+retained failing return `(76,68)->(76,77)` then completed instead of freezing:
+the viewer's own movement tick kept rescheduling, no unhandled traceback
+escaped into the consumer, the mover settled with `moving=False` and an honest
+status, and a subsequent valid command still moved, animated and settled. A
+rejected target clicked while the mover was active left the active
+destination, published float and processed clock intact, and HUD-band clicks
+still issued no command. The return's arrival float is **PORT_ONLY calculated**
+recovery: the retained native capture covers the north/east detour and the
+north extension, not a southward return.
 
 `evidence/scenarios/slot1-rl5-terrain-routing.json`,
 `slot1-rl5-terrain-detours.json` and `slot1-rl5-route-comparison.json`

@@ -667,5 +667,110 @@ class TestGroundMovement(unittest.TestCase):
         self.assertEqual(movement.controlled.float_world, pose)
 
 
+    def test_return_to_the_reached_destination_cell_stays_live_and_replans_nothing(self):
+        """The retained C028 failure, exercised through the real producer chain.
+
+        runs/iteration1009-presentation/observed-mover-assertion.txt records the
+        south return (76,68)->(76,77) reaching world (918,697) = cell (76,77)
+        and then raising a bare AssertionError out of the Tk movement tick,
+        which left the world frozen with moving=True. The actor had already
+        reached its destination cell, so the blocked prospective cell (76,78)
+        lies beyond the destination: replanning there asks the planner for a
+        route from the destination cell to itself, which has no walkable
+        waypoint.
+
+        This regression drives the same admitted snapshot and the same three
+        commands, and requires:
+          * the NE detour and north extension keep their native-backed results;
+          * the return command completes with an honest arrival, no exception
+            escaping into the consumer and no frozen moving=True world;
+          * a subsequent valid command still moves and settles.
+        """
+        movement = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id='iteration1006-northeast-detour-command')
+        now = 0
+
+        def click(cell):
+            nonlocal now
+            wx, wy = cell[0] * 12 + 6, cell[1] * 9 + 4
+            accepted = movement.command_screen(
+                wx - movement.camera[0], wy - movement.camera[1], now)
+            self.assertTrue(accepted, (cell, movement.route_error))
+            while movement.moving and now < 20000:
+                now += 16
+                movement.advance(now)
+                movement.update_camera_follow(630)
+            self.assertFalse(movement.moving, (cell, movement.route_error))
+
+        # (1) The already-supported north/east detour keeps its native oracle.
+        click([76, 77])
+        self.assertEqual(list(movement.controlled.float_world),
+                         [915.74755859375, 697.521728515625])
+        self.assertEqual(movement.heading, 6)
+        self.assertIsNone(movement.route_error)
+
+        # (2) The already-supported north extension keeps its native oracle.
+        click([76, 68])
+        self.assertEqual(list(movement.controlled.float_world),
+                         [918.70947265625, 617.557861328125])
+        self.assertIsNone(movement.route_error)
+
+        # (3) The retained failing return: the actor reaches its destination
+        # cell, whose prospective neighbour is occupied by another actor.
+        # Nothing may escape into the consumer and the world must not freeze.
+        click([76, 77])
+        self.assertEqual(movement.current_cell, (76, 77))
+        self.assertEqual(movement.next_cell, (76, 77))
+        self.assertEqual(movement.destination, (76, 77))
+        self.assertFalse(movement.moving)
+        self.assertIsNone(movement.route_error)
+        self.assertEqual(list(movement.controlled.world_position), [918, 697])
+
+        # (4) A subsequent valid command is still usable, not merely free of
+        # an exception: the actor moves again and settles.
+        moved_from = movement.controlled.float_world
+        click([76, 68])
+        self.assertNotEqual(movement.controlled.float_world, moved_from)
+        self.assertEqual(movement.current_cell, (76, 68))
+        self.assertIsNone(movement.route_error)
+
+    def test_a_route_from_a_cell_to_itself_has_no_walkable_waypoint(self):
+        """The producer must not answer a self-route with a one-cell route."""
+        world = NativeRouteWorld.load_native_occupancy(
+            'iteration1006-northeast-detour-command')
+        self.assertIsNone(world.plan((76, 77), (76, 77)))
+        self.assertIsNone(world.plan_bounded((76, 77), (76, 77)))
+
+    def test_a_zero_displacement_waypoint_fails_closed_as_an_unsupported_route(self):
+        """A degenerate waypoint must fail closed, never abort the consumer."""
+        movement = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id='iteration1006-northeast-detour-command')
+        # The waypoint's cell centre is the entity's own integer position, so
+        # the segment would have no displacement to walk.
+        movement.route = (tuple(movement.current_cell),)
+        movement.route_index = 0
+        with self.assertRaises(UnsupportedRoute):
+            movement._select_segment()
+        self.assertIsNone(movement.route_error)
+
+    def test_a_rejected_command_keeps_the_active_destination_float_and_clock(self):
+        """A rejected retarget during active movement changes nothing."""
+        movement = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id='iteration1006-northeast-detour-command')
+        self.assertTrue(movement.command_screen(706, 439, 0))  # (73,81)
+        movement.advance(300)
+        before = (movement.destination, movement.controlled.float_world,
+                  movement.velocity, movement.tick_clock, movement.heading,
+                  movement.moving)
+        self.assertFalse(movement.command_screen(0, 0, 430))
+        self.assertEqual((movement.destination, movement.controlled.float_world,
+                          movement.velocity, movement.tick_clock, movement.heading,
+                          movement.moving), before)
+        self.assertIsNotNone(movement.route_error)
+
+
 if __name__ == '__main__':
     unittest.main()

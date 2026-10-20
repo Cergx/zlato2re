@@ -1,0 +1,185 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1013,
+  "cycle_id": "RE-C028",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Bounded live-consumer recovery for the retained RL_5 return/replan failure",
+  "status": "DELIVERED_ACCEPTANCE_PENDING_REVIEW",
+  "intended_outcome": "Recover the exact failing contract behind the retained frozen RL_5 viewer (runs/iteration1009-presentation/observed-mover-assertion.txt), repair the producer/consumer boundary without weakening a route-domain guard, special-casing the observed target or catching arbitrary exceptions in Tk, and verify the actual intended consumer at scales 1 and 2: the already-supported NE detour and north extension keep their native-backed results, the retained failing return command stays live with an honest status instead of freezing, a subsequent valid command still moves/animates/settles, and a rejection during active movement preserves the active destination, published float and processed clock.",
+  "actual_result": {
+    "recovered_root_cause": {
+      "mechanism": "The actor walks south from (76,68) toward the destination cell (76,77). On the tick whose published float crosses into (76,77), _publish_step recomputes the prospective next_cell (76,78), whose 3x3 footprint is occupied by actor 2. _check_route_cell therefore asks the planner for an occupancy replan. At that moment current_cell == destination == (76,77), so the request is a route from the destination cell to ITSELF. The recovered native planner answered that self-route with the degenerate one-cell route [(76,77)]; _select_segment then computed a segment whose displacement is (0,0) and a bare `assert dx or dy` fired. advance() only catches UnsupportedRoute, so the AssertionError escaped into the Tk movement tick, which stopped rescheduling: the world froze with moving=True and every later click was ignored.",
+      "pre_repair_trace_observed": {
+        "current_cell": [76, 77],
+        "next_cell": [76, 78],
+        "destination": [76, 77],
+        "obstacle_next_cell": 2,
+        "route_after_replan": [[76, 77]],
+        "route_index": 1,
+        "route_retry": 1,
+        "float_world": [918.70947265625, 697.557861328125],
+        "integer_world": [918, 697],
+        "stop_world": [918, 697],
+        "select_segment_target": [76, 77],
+        "select_segment_delta": [0, 0],
+        "raised": "AssertionError",
+        "frozen_state": "moving=True, world frozen, later clicks ignored"
+      },
+      "native_corroboration": "The retained native route-comparison window (evidence/scenarios/slot1-rl5-route-comparison.json, segment route-forward) parks the native actor at current_cell [69,78] with next_cell [69,78] == destination [69,78] and performs no recovery: the native actor never enters the cell beyond its destination and never replans from its destination cell to itself. The recovered repair therefore reproduces the native arrival shape rather than inventing one.",
+      "hypothesis_status": "The iteration1009 note recorded the occupancy-replan/zero-length-waypoint cause as an UNVERIFIED candidate follow-up. Iteration1013 reproduced it exactly and is now verified: the cause is a producer boundary error (a self-route answered with a one-cell route) plus a consumer boundary error (a bare assertion instead of the module's UnsupportedRoute contract), not merely a harness choice."
+    },
+    "repair": {
+      "producer_boundary": "replay/ground_routes.py NativeRouteWorld.plan now returns None when start == destination. A route from a cell to itself has no walkable waypoint because the actor already stands there; the native route buffer duplicates its terminal destination, so that request cannot be answered with a walkable route and must not be answered with one.",
+      "movement_boundary": "replay/ground_movement.py _check_route_cell returns early when current_cell == destination: the route is complete, the occupied prospective cell lies beyond the destination and must not be entered, and replanning there would ask the planner for a self-route. This matches the mover's own completion condition in advance() (current_cell != destination) and the retained native arrival samples.",
+      "consumer_boundary": "replay/ground_movement.py _select_segment raises UnsupportedRoute for a zero-displacement waypoint instead of a bare assertion, so a degenerate producer result reaches the module's existing explicit bounded stop/error contract (route_error set, moving=False, velocity reset) rather than aborting the consumer. command_screen now catches that same contract around the initial segment selection and restores the previous destination/route/index/retry/error/heading, so a rejected command leaves the active destination, published float and processed clock untouched.",
+      "not_done": "No broad AssertionError/Exception catch in Tk. No special-casing of the observed target (76,77)/(76,78). No route-domain guard was weakened: the occupied-cell replan path, the conservative replan slice, the southward-indirect rejection, the HUD band exclusion and the unsupported-terrain rejections are unchanged. No snap, route, occupancy clearance or arrival was invented: published floats and the processed clock are unchanged.",
+      "new_routeing_capability": "none. Southward indirect routing remains rejected; the supported direct-ray domain is unchanged."
+    },
+    "scale_1": {
+      "clean_exit": true,
+      "errors": [],
+      "events": 19,
+      "ne_detour_native_oracle": {
+        "criterion": "retained Iteration1006 native arrival",
+        "world": [915, 697],
+        "float": [915.74755859375, 697.521728515625],
+        "heading": 6,
+        "route_error": null
+      },
+      "north_extension_native_oracle": {
+        "criterion": "retained native north-extension arrival float",
+        "float": [918.70947265625, 617.557861328125],
+        "route_error": null
+      },
+      "retained_failing_return": {
+        "criterion": "the retained failing return must not freeze the viewer or escape a traceback",
+        "world": [918, 697],
+        "float": [918.70947265625, 697.557861328125],
+        "current_cell": [76, 77],
+        "next_cell": [76, 77],
+        "destination": [76, 77],
+        "moving": false,
+        "route_error": null,
+        "tick_calls_before": 65,
+        "tick_calls_after": 99,
+        "tick_kept_rescheduling": true,
+        "arrival_float_basis": "PORT_ONLY calculated; the retained native capture covers the NE detour and the north extension, not a southward return"
+      },
+      "subsequent_valid_command": {
+        "criterion": "a subsequent valid command still moves, animates and settles",
+        "float": [918.70947265625, 617.557861328125],
+        "current_cell": [76, 68],
+        "moving": false,
+        "route_error": null,
+        "walking_rows_with_multiple_frames": {"0": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+      },
+      "rejection_during_active_movement": {
+        "criterion": "a rejected target leaves the active destination, float and clock intact",
+        "before": [[78, 68], [918.70947265625, 617.557861328125], [5.826833248138428, -0.24279043078422546], 993167344, 22, true],
+        "after": [[78, 68], [918.70947265625, 617.557861328125], [5.826833248138428, -0.24279043078422546], 993167344, 22, true],
+        "hud_click": {"destination_after": [78, 68], "error_after": null, "moving_after": true},
+        "unsupported_click": {"destination_after": [78, 68], "error_after": "Target lies outside the captured terrain patch", "moving_after": true}
+      }
+    },
+    "scale_2": {
+      "clean_exit": true,
+      "errors": [],
+      "events": 19,
+      "ne_detour_native_oracle": {
+        "criterion": "retained Iteration1006 native arrival",
+        "world": [915, 697],
+        "float": [915.74755859375, 697.521728515625],
+        "heading": 6,
+        "route_error": null
+      },
+      "north_extension_native_oracle": {
+        "criterion": "retained native north-extension arrival float",
+        "float": [918.70947265625, 617.557861328125],
+        "route_error": null
+      },
+      "retained_failing_return": {
+        "criterion": "the retained failing return must not freeze the viewer or escape a traceback",
+        "world": [918, 697],
+        "float": [918.70947265625, 697.557861328125],
+        "current_cell": [76, 77],
+        "next_cell": [76, 77],
+        "destination": [76, 77],
+        "moving": false,
+        "route_error": null,
+        "tick_calls_before": 80,
+        "tick_calls_after": 119,
+        "tick_kept_rescheduling": true,
+        "arrival_float_basis": "PORT_ONLY calculated; the retained native capture covers the NE detour and the north extension, not a southward return"
+      },
+      "subsequent_valid_command": {
+        "criterion": "a subsequent valid command still moves, animates and settles",
+        "float": [918.70947265625, 617.557861328125],
+        "current_cell": [76, 68],
+        "moving": false,
+        "route_error": null,
+        "walking_rows_with_multiple_frames": {"0": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+      },
+      "rejection_during_active_movement": {
+        "criterion": "a rejected target leaves the active destination, float and clock intact",
+        "before": [[78, 68], [918.70947265625, 617.557861328125], [5.826833248138428, -0.24279043078422546], 993176583, 22, true],
+        "after": [[78, 68], [918.70947265625, 617.557861328125], [5.826833248138428, -0.24279043078422546], 993176583, 22, true],
+        "hud_click": {"destination_after": [78, 68], "error_after": null, "moving_after": true},
+        "unsupported_click": {"destination_after": [78, 68], "error_after": "Target lies outside the captured terrain patch", "moving_after": true}
+      }
+    },
+    "observation_class": "PORT_ONLY calculated viewer behavior exercised through the real Tk RL_5 consumer and its actual input/display callbacks; not a GoldenLand native-game observation. The NE detour and north extension arrivals remain the retained native-corroborated oracles; the southward return's arrival float is calculated."
+  },
+  "new_executable_behavior": {
+    "present": true,
+    "items": [
+      "NativeRouteWorld.plan returns None for a route from a cell to itself instead of a degenerate one-cell route whose waypoint is the actor's own cell.",
+      "GroundMovement._check_route_cell completes the route at the destination cell: it requests no occupancy replan and does not enter the occupied cell beyond the destination.",
+      "GroundMovement._select_segment raises the module's UnsupportedRoute contract for a zero-displacement waypoint instead of a bare assertion, so the bounded stop/error path (route_error, moving=False, velocity reset) is reached instead of aborting the consumer.",
+      "GroundMovement.command_screen rejects a command whose initial segment has no displacement and restores the previous destination/route/index/retry/error/heading, so the active movement's destination, published float and processed clock survive."
+    ]
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. Only the project's Tk port viewer was exercised."
+  },
+  "reused_evidence": {
+    "retained_failure": "runs/iteration1009-presentation/observed-mover-assertion.txt (ground truth: the failing sequence, the exact traceback, the frozen world and the original UNVERIFIED cause hypothesis)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 1, G2",
+    "review": "reviews/review-RE-C027.md and reviews/transitions/RE-C027.json",
+    "consumer": "replay/input_play.py --play rl_5 and the existing RL_5 production Tk bindings/compositor",
+    "snapshot": "iteration1006-northeast-detour-command, admitted by the existing C026 route oracle",
+    "native_route_comparison": "evidence/scenarios/slot1-rl5-route-comparison.json (route-forward window: the native actor parks at the destination cell with next_cell == current_cell == destination and performs no recovery)",
+    "native_oracles": "NE float (915.74755859375,697.521728515625) heading 6; north float (918.70947265625,617.557861328125); both unchanged"
+  },
+  "new_runtime_evidence": {
+    "scale_1": "runs/iteration1013-return-recovery/viewer-scale1/viewer-result.json; screenshots 01-idle-start.png .. 07-final.png",
+    "scale_2": "runs/iteration1013-return-recovery/viewer-scale2/viewer-result.json; screenshots 01-idle-start.png .. 07-final.png",
+    "harness": "runs/iteration1013-return-recovery/viewer_verify.py",
+    "unit_regression": "tests/test_ground_movement.py: test_return_to_the_reached_destination_cell_stays_live_and_replans_nothing, test_a_route_from_a_cell_to_itself_has_no_walkable_waypoint, test_a_zero_displacement_waypoint_fails_closed_as_an_unsupported_route, test_a_rejected_command_keeps_the_active_destination_float_and_clock"
+  },
+  "verification": {
+    "observing_regression": "The focused regression drives the REAL producer chain (the admitted iteration1006 snapshot, the real GroundMovement planner and segment selector) through the retained three-command sequence. Against the pre-repair modules it fails with the retained AssertionError at replay/ground_movement.py _select_segment (`assert dx or dy`), i.e. it reproduces the old defect rather than a fixture-only failure. A deliberate narrow reintroduction of only the route-complete guard in _check_route_cell also fails it, so the regression observes the recovered boundary specifically. After restoration all four new tests pass.",
+    "actual_consumer": "Fresh real Tk RL_5 sessions at scales 1 and 2 with the retained admitted1006 world input, driven by real Label <Button-1> clicks through the viewer's own ground bind. 19 ordered events, clean_exit true, 0 errors at both scales. The already-supported NE detour and north extension keep their native-backed results; the retained failing return completes with an honest status, the movement tick keeps rescheduling and no unhandled traceback escapes into the consumer; a subsequent valid command still moves, animates and settles; a rejection during an active movement leaves the active destination, published float and processed clock byte-identical; a HUD-band click issues no command.",
+    "unit_suite": "python -m unittest tests.test_ground_movement: 25 tests, OK. python tests/run_all.py: 382 tests; the only failures are the two PRE-EXISTING unrelated ones (tests/test_cscript_dialogue_subset.py NameError '_calculated_retained_kotar_repeat' in an unmodified file, and tests/test_kotar_reply_focus_preflight.py pinning automation/lifecycle.py, which is dirty in the working tree from unrelated work).",
+    "artifact_integrity": "Scale 1 and 2 screenshot SHA-256 values are recorded in each viewer-result.json event and recomputed from the files on disk.",
+    "cleanup": "The verifier exited cleanly through its own owned Tk shutdown; the only stderr noise is the pre-existing Tk focus_force() teardown traceback also present in the retained C027 run log. No GoldenLand/DXWnd/native process was started. Owned Tk windows were destroyed on Quit and the harness restored every patched tkinter entry point."
+  },
+  "remaining_limits": [
+    "The southward return's arrival float is PORT_ONLY calculated recovery: the retained native capture covers the north/east detour and the north extension, not a southward return. The native-corroborated facts used are the route shape (the native clear-return window shows a southward direct ray with the duplicated terminal destination) and the arrival shape (the native actor parks at the destination cell with next_cell == current_cell == destination).",
+    "Native camera-follow behavior, dynamic NPC simulation, formation and native animation remain unsupported; the follow policy stays an explicitly labelled PORT_ONLY option.",
+    "The occupied-cell replan path remains limited to the recovered one-replan slice; a second occupied-cell recovery is still rejected with the explicit bounded stop contract.",
+    "This repair covers the RL_5 controlled entity under the retained Iteration1006 input; it does not generalize to other actors, other modes or general pathfinding."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1013,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1013 bumped the STATE header counter from 1012 to 1013 and added the Iteration1013 last-recorded entry, the C028 baseline start count and the sole Current NEXT. No lesson was added, removed or renumbered; the lesson identifiers and the compact index are unchanged."
+  },
+  "next_action": "The C028 outcome (bounded live-consumer recovery) is achieved and demonstrated at scales 1 and 2 with an observing regression that fails on the old defect. Iteration1013 is finished exactly once. Request one fresh actual re-strategist (@slow) review now because the planned outcome is achieved; wait for verified Sol routing and its durable decision before any subsequent RE. Do not infer cycle closure or run the results reporter unless Sol completes a genuine close/transition. Preserve the accounting."
+}

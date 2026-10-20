@@ -205,6 +205,8 @@ class GroundMovement:
         # segment to input time or restarting the timer.
         if self._last_tick is None:
             self._last_tick = now_ms
+        previous = (self.destination, self.route, self.route_index,
+                    self.route_retry, self.route_error, self.heading)
         if not self.moving:
             self.heading = 10 + 2 * self.heading
         self.destination = target
@@ -212,7 +214,16 @@ class GroundMovement:
         self.route_index = 0
         self.route_retry = 0
         self.route_error = None
-        self._turn_target = self._select_segment()
+        try:
+            self._turn_target = self._select_segment()
+        except UnsupportedRoute as exc:
+            # A waypoint with no displacement cannot be walked. The command is
+            # rejected as a whole, so the active destination, float and clock
+            # survive exactly as for any other rejected command.
+            (self.destination, self.route, self.route_index, self.route_retry,
+             self.route_error, self.heading) = previous
+            self.route_error = str(exc)
+            return False
         delta = self._turn_target - self.heading
         self.turning = delta != 0
         self._turn_sign = 1 if (delta > 0) == (abs(delta) < 8) else -1
@@ -233,13 +244,20 @@ class GroundMovement:
         return True
 
     def _select_segment(self):
-        self.intermediate_target = self.route[self.route_index]
-        self.route_index += 1
-        target = self.intermediate_target
+        target = self.route[self.route_index]
         entity = self.controlled
         target_world = target[0] * 12 + 6, target[1] * 9 + 4
         dx, dy = target_world[0] - entity.x, target_world[1] - entity.y
-        assert dx or dy  # A different cell cannot have the same integer center.
+        if not (dx or dy):
+            # The waypoint's cell centre is the entity's own integer position,
+            # so the segment has no displacement to walk. That is a degenerate
+            # producer result, not a route to execute: it fails closed through
+            # the module's explicit bounded error contract instead of
+            # aborting the consumer with an internal assertion.
+            raise UnsupportedRoute(
+                'route waypoint has no displacement from the current cell')
+        self.intermediate_target = target
+        self.route_index += 1
         # 14020444: normalized direction and the entity profile's weighted
         # horizontal/vertical per-tick step, stored through native float slots.
         # Preserve the native instruction order and observed binary32
@@ -275,6 +293,16 @@ class GroundMovement:
         if (not (self.route_world.frozen_occupancy_enabled
                  or self.route_world.native_occupancy_enabled)
                 or self.route_world.obstacle(self.next_cell) == -1):
+            return
+        if self.current_cell == self.destination:
+            # The actor already occupies its destination cell, so the route is
+            # complete. The occupied prospective cell lies beyond the
+            # destination and must not be entered, and replanning here would
+            # ask the planner for a route from the destination cell to itself,
+            # which has no walkable waypoint. The arrival reset in advance()
+            # ends the walk.
+            self.next_cell = self.current_cell
+            self._cell_pending = False
             return
         if self.route_retry:
             # 209D4's second-collision float reset is outside this observed
