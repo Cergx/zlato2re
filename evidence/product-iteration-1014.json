@@ -358,7 +358,7 @@
   },
   "new_executable_behavior": {
     "present": false,
-    "note": "No production code changed in Iteration1014. This iteration is the CONSUMER ACCEPTANCE of the behavior delivered by Iteration1013, composed with the real follow/manual/current-camera input, the modal exclusion, the displayed temporal proof and attributable callback capture. The only added code is verification: a real-Tk acceptance harness, a red/green execution log and this product record, all under runs/iteration1014-acceptance-composition/.",
+    "note": "No production code changed in Iteration1014. This iteration is the CONSUMER ACCEPTANCE of the behavior delivered by Iteration1013, composed with the real follow/manual/current-camera input, the modal exclusion, the displayed temporal proof and attributable callback capture. The only added code is verification: a real-Tk acceptance harness, a red/green execution log and this product record, all under runs/iteration1014-acceptance-composition/. The raw result JSONs still carry the inherited `\"production_code_changed\": true` field, which the Iteration1013 harness template set unconditionally; that flag is a TEMPLATE ARTEFACT in those files, not a claim about this iteration. The honest statement is the one above: Iteration1014 changed no production file. The raw artifacts were deliberately left unedited so the recorded run stays the run that happened, and the reviewer-facing truth lives in this product record.",
     "production_code_changed": false
   },
   "native_runtime": {
@@ -381,7 +381,123 @@
     "scale_1": "runs/iteration1014-acceptance-composition/viewer-scale1/viewer-result.json; screenshots 01-idle-start.png, 02-ne-arrival.png, 03-north-arrival.png, 04-return-arrival.png, 05-follow-camera.png, 06-post-follow-arrival.png, 07-idle-distinct-frames.png, 08-rejection.png, 09-manual-pan.png, 10-modal.png, 11-final.png",
     "scale_2": "runs/iteration1014-acceptance-composition/viewer-scale2/viewer-result.json; screenshots 01-idle-start.png, 02-ne-arrival.png, 03-north-arrival.png, 04-return-arrival.png, 05-follow-camera.png, 06-post-follow-arrival.png, 07-idle-distinct-frames.png, 08-rejection.png, 09-manual-pan.png, 10-modal.png, 11-final.png",
     "harness": "runs/iteration1014-acceptance-composition/viewer_verify.py",
-    "red_green_log": "runs/iteration1014-acceptance-composition/red-green-log.json (produced by red_green_log.py)"
+    "red_green_log": "runs/iteration1014-acceptance-composition/red-green-log.json (produced by red_green_log.py)",
+    "screenshots": {
+      "scale_1": [
+        {
+          "name": "01-idle-start",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/01-idle-start.png",
+          "sha256": "7ee5a906d202701b71c17bfbbff9fc3df3b6d17dd00fcbc38ca387953f5e6abf"
+        },
+        {
+          "name": "02-ne-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/02-ne-arrival.png",
+          "sha256": "ac33dad8abcf326976e269fa2f8e1e2279452433b7cec54dd215afe498220ab7"
+        },
+        {
+          "name": "03-north-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/03-north-arrival.png",
+          "sha256": "e2f85160306c4afc4a0f20e942caec7dc9909455d9bc2eebd9586f1a97ce05f5"
+        },
+        {
+          "name": "04-return-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/04-return-arrival.png",
+          "sha256": "79d034b981e705f46f24453c69d2071e001597ba4a7728c3742d6b23f69188dd"
+        },
+        {
+          "name": "05-follow-camera",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/05-follow-camera.png",
+          "sha256": "d2fdcc6c15be5460f63853c995f762fee468153180546d97ec5d9c7f78642f99"
+        },
+        {
+          "name": "06-post-follow-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/06-post-follow-arrival.png",
+          "sha256": "184c9889e410922bd3a51019ebaddcb66f71f27191d0336e6d6913e3b3053490"
+        },
+        {
+          "name": "07-idle-distinct-frames",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/07-idle-distinct-frames.png",
+          "sha256": "dd055716a38248dd8b85ba10a9c554d97d99ac872db787f6b81fb6109d534adb"
+        },
+        {
+          "name": "08-rejection",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/08-rejection.png",
+          "sha256": "e5f175df2203516107388f2a6a1358c4fe928934434d830631796d1c58d17938"
+        },
+        {
+          "name": "09-manual-pan",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/09-manual-pan.png",
+          "sha256": "8b8423c36c6366b8d3aaf7043091ff3bfa55fa7b503b979f42fd5bb655a6c605"
+        },
+        {
+          "name": "10-modal",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/10-modal.png",
+          "sha256": "c59045f28a56aa85b590f7d2197bb1a753529a47b271ceeac2d4bc768890f75d"
+        },
+        {
+          "name": "11-final",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale1/11-final.png",
+          "sha256": "a4dc2e3332fc43d201cd9ef65be5cdfa757984bb7b48a3deeaa15b45acee4e0c"
+        }
+      ],
+      "scale_2": [
+        {
+          "name": "01-idle-start",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/01-idle-start.png",
+          "sha256": "1a8168b62fae1a991c863cf2388fa9069aa16b9bf76ab8b60167be8ba0688e16"
+        },
+        {
+          "name": "02-ne-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/02-ne-arrival.png",
+          "sha256": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d"
+        },
+        {
+          "name": "03-north-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/03-north-arrival.png",
+          "sha256": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde"
+        },
+        {
+          "name": "04-return-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/04-return-arrival.png",
+          "sha256": "7d6602dc48d20807c77ce7c55445c230d66b896c1855da194cb38950b5f10722"
+        },
+        {
+          "name": "05-follow-camera",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/05-follow-camera.png",
+          "sha256": "2ee33931dbbaf1653bd91183ba28ef392e1a70acb0826779e7e443c838939d60"
+        },
+        {
+          "name": "06-post-follow-arrival",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/06-post-follow-arrival.png",
+          "sha256": "a738c9460619cd42fdff4c07209c6fa2213d86d18e7df09fdcdef3d7071f5af0"
+        },
+        {
+          "name": "07-idle-distinct-frames",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/07-idle-distinct-frames.png",
+          "sha256": "a738c9460619cd42fdff4c07209c6fa2213d86d18e7df09fdcdef3d7071f5af0"
+        },
+        {
+          "name": "08-rejection",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/08-rejection.png",
+          "sha256": "bba4848178a5f1d93a6de2ccd223a05bd2017b278430251fb7de311499ef2414"
+        },
+        {
+          "name": "09-manual-pan",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/09-manual-pan.png",
+          "sha256": "b7f2b9d56b65b3e1f5e0d84db53364e0a7a2f2af20d5ac157176a6a183fac342"
+        },
+        {
+          "name": "10-modal",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/10-modal.png",
+          "sha256": "d239528fc79482d32c0c0b73b541153c5024bfd37f3018299600f62ba431b050"
+        },
+        {
+          "name": "11-final",
+          "screenshot": "runs/iteration1014-acceptance-composition/viewer-scale2/11-final.png",
+          "sha256": "7893802d22456bef61f66fa70c28a3d9c116edfb3d8fd0965322e2151d045512"
+        }
+      ]
+    }
   },
   "verification": {
     "observing_regression_executed": {
@@ -397,45 +513,53 @@
       {
         "case": "GREEN-repaired-production",
         "exit_code": 0,
+        "tests_run": 25,
+        "observing_test_included": true,
         "module_sha256": {
           "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
           "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c"
         },
         "expected": "pass",
-        "observation": "the observing regression passes"
+        "observation": "the whole 25-test movement module passes"
       },
       {
         "case": "RED-1-pre-repair-modules",
         "exit_code": 1,
+        "tests_run": 25,
+        "observing_test_included": true,
         "module_sha256": {
           "replay/ground_movement.py": "722af87b7b088401b1d2ea0d298d2ec2be9c456fd0ec40cfbb10b3d5241cf379",
           "replay/ground_routes.py": "b9c9505984154691c2267b54a242a1d338a7a659d363d50b6cfab6a15349086b"
         },
         "expected": "fail with the retained AssertionError",
-        "observation": "the retained AssertionError in _select_segment"
+        "observation": "the retained AssertionError in _select_segment (assert dx or dy)"
       },
       {
         "case": "RED-2-route-complete-guard-removed",
         "exit_code": 1,
+        "tests_run": 25,
+        "observing_test_included": true,
         "module_sha256": {
           "replay/ground_movement.py": "6cf7bd9909df82e3a3dededb915ac0d8e814d39df860b2072664bf383722a46f",
           "replay/ground_routes.py": "b35eb18ad7ef37ee1595a3ceec146d33f16e5d01720cca12443b29eb36ca8402"
         },
         "expected": "fail: the supported arrival is lost",
-        "observation": "the next_cell (76,78) != (76,77) failure: without the route-complete guard the actor would enter the occupied cell beyond its destination"
+        "observation": "the next_cell (76,78) != (76,77) failure: without the route-complete guard the actor would step into the occupied cell beyond its destination"
       },
       {
         "case": "GREEN-restored-production",
         "exit_code": 0,
+        "tests_run": 25,
+        "observing_test_included": true,
         "module_sha256": {
           "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
           "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c"
         },
         "expected": "pass",
-        "observation": "the observing regression passes"
+        "observation": "the whole 25-test movement module passes"
       }
     ],
-    "red_green_procedure": "Every RED case ran against a SCRATCH COPY of the production modules loaded into sys.modules under the production names, so the working tree was never modified: the module SHA-256 is identical before and after the whole log (working_tree_unchanged true). The pre-repair case uses the modules from git a171011^; the narrow case removes ONLY the _check_route_cell route-complete guard from the current modules.",
+    "red_green_procedure": "Every phase runs the WHOLE tests.test_ground_movement module (25 tests), and the observing regression is included in every phase, exactly as the review asked. Every RED case ran against a SCRATCH COPY of the production modules loaded into sys.modules under the production names, so the working tree was never modified: the module SHA-256 is identical before and after the whole log (working_tree_unchanged true). The pre-repair case uses the modules from git a171011^; the narrow case removes ONLY the _check_route_cell route-complete guard from the current modules, and its failure is the guard's own consequence (the mover would step into the occupied cell (76,78) beyond the destination), which is distinct from RED-1's crash class.",
     "actual_consumer": "Fresh real Tk RL_5 sessions at scales 1 and 2 with the retained admitted1006 world input, driven by real Label <Button-1> clicks and real viewer buttons. 28 ordered events, clean_exit true, 0 errors at both scales. The NE detour and north extension keep their retained native oracles; the retained failing return stays live with an honest status and the movement tick keeps rescheduling; the REAL follow button moves the camera to (176,342) and the screen point of the retained Iteration1008 target resolves to cell (78,68) with that camera and to cell (78,63) with the stale one; the command issued from the moved camera reaches the intended cell; the scheduled display is pixel-exactly the composition of the recorded production state for every sampled frame; the stationary idle window shows 12 distinct scheduled-display frames with zero forced refreshes; manual pan disables follow without moving the entity; a modal excludes ground input; and a rejection during an ACTIVE movement leaves all 20 compared mover state fields identical.",
     "unit_suite": "python -m unittest tests.test_ground_movement: 25 tests, OK (green in the red/green log).",
     "cleanup": "The verifier exited cleanly through its own owned Tk shutdown. No GoldenLand/DXWnd/native process was started. Owned Tk windows were destroyed on Quit and the harness restored every patched tkinter entry point. The red/green scratch directories were removed after the run."
