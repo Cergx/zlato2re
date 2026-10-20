@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1040,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "The first initialized southward native route still diverges on its sampled occupancy frame",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Follow the Iteration1039 route discrepancy through the smallest exact-frame/search dependency with a retained native positive control, without repeating an equivalent movement input.",
+  "actual_result": {
+    "diagnostic": {
+      "script": "runs/iteration1040-route-divergence/diagnose.py",
+      "output": "runs/iteration1040-route-divergence/analysis.json",
+      "method": "Digest-check raw occupancy bytes against each world-frame ID; replay the existing NativeRouteWorld.plan on the selection frame and first sampled initialized-route frame; compare with the native route buffer; repeat the same procedure on the retained Iteration1006 positive-control capture."
+    },
+    "southward_capture": {
+      "run": "runs/iteration1039-southward-indirect/",
+      "samples": 3613,
+      "start": [73,81],
+      "target": [65,82],
+      "selection_time": 1027333.0978403,
+      "pre_down_time": 1027333.2323598,
+      "first_initialized_route_sample_time": 1027333.3143328,
+      "selection_to_pre_down_ms": 134.5195,
+      "selection_to_first_route_sample_ms": 216.4925,
+      "first_sample": {
+        "controlled_entity_cell": [73,81],
+        "other_party_entity_cell": [65,78],
+        "action": 4,
+        "navigation_collision_mode": 0,
+        "world_frame": "69721941978a5dc8afc42c5c423db99f6d225b0ce9c7ce31b0d2eb9441c872",
+        "native_route": [[70,83],[66,83],[65,82],[65,82]]
+      },
+      "selection_frame": "50b904fabaf89dfb380e74f9cf67e5fe5b9f6c2ee6831b0cf558bf13956a4b74",
+      "changed_raw_occupancy_cells": 10,
+      "port_plan_on_selection_frame": [[69,83],[66,83],[65,82],[65,82]],
+      "port_plan_on_first_initialized_sample_frame": [[69,83],[66,83],[65,82],[65,82]],
+      "native_route_matches_same_sample_frame_plan": false
+    },
+    "positive_control": {
+      "run": "runs/iteration1006-nonsouthwest-arrival/",
+      "start": [73,81],
+      "target": [76,77],
+      "first_initialized_route_sample": "entity 1 remains at [73,81], navigation_collision_mode 0; selection-frame ID equals sample-frame ID 6b6a7f7859fa22a0a43e764138e3f8d2e3bb6b607f3b645636a7dbd2224da5a4",
+      "native_route": [[74,78],[75,77],[76,77],[76,77]],
+      "port_plan_on_same_frame": [[74,78],[75,77],[76,77],[76,77]],
+      "matches": true
+    },
+    "source_observation": "The retained sender reads a positioning frame, moves the cursor in six 20 ms steps, captures pre_down, then holds mouse-down for 350 ms before reading post_up. In Iteration1039, the native route was first observed initialized 81.97 ms after pre_down. Entity 1 had not yet changed cells, while the other party entity had moved and the raw occupancy frame changed."
+  },
+  "classification": "SOUTHWARD_FIRST_WAYPOINT_DIVERGENCE_REPRODUCED; PLANNER INVOCATION TIME AND CAUSE UNRESOLVED",
+  "interpretation": "The port route remains different when NativeRouteWorld.plan is replayed on the digest-verified occupancy frame of the first sampled initialized native route, while controlled entity 1 is still at the selected start. The retained north/east Iteration1006 control matches under the same replay method. The 10-cell occupancy change and 134.52 ms selection-to-pre-down gap expose a stale-frame risk; they do not explain away the mismatch because same-sample-frame replay still returns the prior port route. This does not establish the exact instant at which the native planner consumed its inputs, nor identify whether search ordering, compression, collision state or another dependency causes the directional difference. No equivalent repeat, native runtime, or production change.",
+  "next_action": "Do not remove the route-match guard or add a target whitelist. Trace the southward search/parent/compression dependency against the captured request and the Iteration1006 positive control. Before any next native input, adapt the local selector to validate its chosen target from the final pre-down frame and abort without input if the candidate/frame no longer matches. Then perform only a newly gated, evidence-supported attempt and continue toward supported integration and real Tk acceptance at scales 1/2.",
+  "verification": {
+    "runtime": "No game process launched or input sent in Iteration1040. Offline diagnostic compiled and executed; it asserts both occupancy frame hashes, current-route divergence and retained positive-control equality.",
+    "evidence_boundary": "The native route is the first sampled initialized route buffer, not a timestamped planner-call record. The port route is calculated from the exact raw occupancy frame associated with that sample. The cause remains unresolved; no settled arrival or consumer acceptance is claimed."
+  }
+}

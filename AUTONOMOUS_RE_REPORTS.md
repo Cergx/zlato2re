@@ -34,3 +34,13 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 The runner reported cleanup true; process enumeration found no GoldenLand/DXWnd process; disposable reset restored baseline hashes with no external writes. Protected-input fingerprints matched before/after. No production change. Product evidence: `evidence/product-iteration-1039.json`. Next: investigate the first-waypoint divergence from the captured request/frame before any equivalent repeat; preserve this failure and continue C032 toward integration and real Tk scales 1/2. Usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1040, "iteration_id": "Iteration1040", "cycle_id": "RE-C032", "started_utc": "2026-10-20T14:18:00.699957+00:00"} -->
+
+<!-- re-report {"iteration": 1040, "iteration_id": "Iteration1040", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "6a892b3b7c6131867f3a3831aed5ad846efbf4cf04a362964e861b97095c72ad"} -->
+# Iteration1040 — RE-C032 r1 (G2, 2/4) — route divergence isolated
+
+**Outcome: partial.** An offline replay (`runs/iteration1040-route-divergence/diagnose.py`) hash-validated the captured occupancy frames and compared `NativeRouteWorld.plan` with the first sampled initialized native route. For Iteration1039, entity1 remained at `[73,81]`; the sample frame predicted `[[69,83],[66,83],[65,82],[65,82]]`, while the native buffer held `[[70,83],[66,83],[65,82],[65,82]]`. The same replay method matched the retained Iteration1006 north/east native control exactly. Iteration1039's selector frame preceded pre-down by 134.52 ms; 10 raw occupancy cells changed before the first route sample, including party movement. This exposes stale-frame risk but does not explain the first waypoint: same-sample-frame replay still diverges. The planner's exact input-consumption instant and directional search/compression cause remain unresolved.
+
+No game runtime or input in Iteration1040; no production change. Evidence: `evidence/product-iteration-1040.json`; replay output: `runs/iteration1040-route-divergence/analysis.json`. Next: trace the bounded southward search/compression dependency against the positive control; validate the selected target from the final pre-down frame and abort before input if stale. No guard removal or target whitelist. Usage/time: unavailable.
+<!-- /re-report -->
