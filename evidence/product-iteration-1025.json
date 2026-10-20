@@ -1,0 +1,153 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1025,
+  "cycle_id": "RE-C030",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "The weight DISPLAY contract is recovered exactly (format string, unit, precision) and the native numeric weight field is located in the server-delivered current-owner item record",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C030 r1's first start: recover item1019's actual weight input/unit/format and integrate it into the existing read-only current-owner inspection consumer with scale1/2 acceptance.",
+  "actual_result": {
+    "the_display_contract": {
+      "classification": "PROVEN_STATIC (exact packaged bytes) + PROVEN_RUNTIME (independent native screenshot)",
+      "the_format_string": {
+        "member": "sdb\\items\\itemdescparts.sdb",
+        "member_bytes": 1251,
+        "member_sha256": "12c672bdc08639c0e395a95c3e8384b6694dadeab36167698f6abfc09701829e",
+        "record_key": 41,
+        "text": "Вес: %g кг",
+        "encoding": "plain CP1251 (this member is NOT XOR-AA encoded, unlike descriptions.sdb/lit_names.sdb)",
+        "note": "The weight label and unit are DATA, not client code: the exact-closure SDB walk of this 1251-byte member yields 53 records; key 41 is the weight template `Вес: %g кг`, key 0 is `Уникальный`, and keys 12-40 are the other item stat templates (`Рубящее повреждение: %d - %d`, `Прочность: %d%%`, `Материал: %s`, ...). The native item detail line is composed of these parts."
+      },
+      "the_unit_and_precision": {
+        "unit": "kilogram (`кг`)",
+        "precision": "`%g` - six significant digits with trailing zeros stripped, so 0.1 renders exactly `0.1` and an integer-valued float would render without a fractional part",
+        "source": "the packaged format string; no unit or label literal exists in the client binary"
+      },
+      "the_native_display": {
+        "screenshot": "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+        "observed_text": [
+          "Браслет Алдана",
+          "Уникальный",
+          "Вес: 0.1 кг"
+        ],
+        "note": "Read directly from the retained native screenshot of the hovered 1019 row: the second line is itemdescparts key 0 (`Уникальный`) and the third is key 41 rendered with the numeric weight, `Вес: 0.1 кг`. This is the independent native oracle for the VALUE 0.1."
+      }
+    },
+    "the_native_numeric_field": {
+      "classification": "PROVEN_RUNTIME for the field's presence and value; the weight SEMANTICS are STRONG_INFERENCE, not yet proven",
+      "the_record": {
+        "source": "the retained Iteration987 native capture, the server-delivered current-owner item records read from the live client",
+        "layout": {
+          "kind_u32_at_0x08": "18 for the money record, 25 for the 1019 record",
+          "flags_u32_at_0x0C": "0xC0000000 for the money record, 0x28 for the 1019 record",
+          "max_stack_u32_at_0x34": "100000000 for the money record, 1 for the 1019 record",
+          "item_reference_u32_at_0xA8": "812 for the money record, 1019 for the 1019 record",
+          "owner_slot_u32_at_0xAC": "39 in BOTH records (the live Hero's current owner)",
+          "amount_u32_at_0xB0": "1000 for the money record, 1 for the 1019 record",
+          "candidate_weight_u32_at_0xB4": "100 in BOTH records"
+        },
+        "money_record_raw_0xc0_sha256": "a39d092a575f7e1b3adc3e294a658eba7730c826f0a5b034f442c2a4d40da9a1",
+        "money_record_raw_0xc0": "4822091458180e1112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000688a3d0400000000000000000000000000000000000000000039561000000000000000000000000000000000000000000000000000000000000000006e73020000000000000000000b0000001f000000380000002c03000027000000e8030000640000000000000000000000",
+        "item1019_record_raw_0xc0_sha256": "6ea24291cd3b11f2050d9feec15679150b9b9288cab1d4ddb40ec2ad2f1eaa12",
+        "item1019_record_raw_0xc0": "48220914f05405111900000028000000000000000100000000000000000000000f000000000000000000000000000000ffffffff01000000010000000100000001000000010000000100000001000000010000000849051100000000405805110100000000000000000000003049051100000000d853051100000000000000009e030000d2000000cb030000f1000000b8050000a9000000d2050000f3000000ec05000039000000fb0300002700000001000000640000000000000000000000"
+      },
+      "the_value_join": {
+        "bracelet": "the 1019 record's u32 at +0xB4 is 100; the independent native tooltip for that same row reads `Вес: 0.1 кг`; 100 rendered as kg with the observed precision is 0.1, so the field is read as 100 units where 1000 units = 1 kg (grams) - i.e. weight_kg = u32_at_0xB4 / 1000.0",
+        "money": "the money record's u32 at +0xB4 is also 100 (1000 coins), which is why the field alone does not identify itself: a second, independent item or the client producer code is required",
+        "discriminator": "the hero character panel in the SAME native screenshot shows `0.1/20.1` - a carried 0.1 against a 20.1 maximum - which matches the BRACELET alone at 0.1 kg and implies the money's 100 is not counted in the carry sum. This is consistent with the +0xB4 reading but does not by itself exclude a price field, so the producer code is still required."
+      },
+      "the_itm_template": {
+        "member": "items\\data\\1019.itm",
+        "bytes": 131,
+        "header_dwords": {
+          "tag": 4,
+          "template_id": 1019,
+          "kind": 25,
+          "flags": 40,
+          "limit": 1
+        },
+        "tail_bytes": 76,
+        "tail_u32": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          4294967295,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "what_it_proves": "The .itm tail is a TEMPLATE that mirrors the record's fixed head, not the item's stat VALUES: the tail's dwords align with the record's +0x14..+0x54 (the 15 at the tail's index 6 is the record's +0x20), and the .itm carries NO weight value - its tail holds only 1, 15, -1 and flag bits, with no float and no plausible weight literal. The stat VALUES (and therefore the weight) are delivered by the SERVER in the record, consistent with the retained prior art `the .itm stat block itself has no Client string refs (Server owns stats)`.",
+        "the_tail_length_distribution": "the 1848 .itm members carry variable tails of 76..276 bytes with 1741 distinct bodies, so the tail is a real per-item structure - a second item's tail and its record would give the discriminating comparison this iteration does not have."
+      },
+      "why_the_client_cannot_own_the_unit": {
+        "classification": "PROVEN_STATIC",
+        "what": "A byte scan of the authoritative Client.dll (1331200 bytes) for the CP1251 pair `кг` (ea e3) returns ONE hit at file offset 0x0fb1b2, whose context is not a format string. So the weight label and unit are packaged DATA read from `sdb\\items\\itemdescparts.sdb`, and the client formats a numeric value into the packaged template."
+      },
+      "the_two_sdb_encodings": {
+        "classification": "PROVEN_STATIC",
+        "what": "`sdb\\items\\descriptions.sdb` and `sdb\\items\\lit_names.sdb` are XOR-AA encoded (the port's existing decode), while `sdb\\items\\itemdescparts.sdb` is PLAIN CP1251. The port's existing reader decodes with XOR-AA, so a new part reader must not reuse that decode blindly - a reader that applies XOR-AA to this member yields `yGB@JAVGQC` instead of `Вес: %g кг`."
+      }
+    },
+    "what_is_not_done": {
+      "the_producer_code": "The client code that reads the record's +0xB4 field, divides it into kilograms and formats it through itemdescparts key 41 is NOT yet recovered, so the field's weight SEMANTICS remain a STRONG_INFERENCE rather than a proven producer fact.",
+      "the_port_integration": "The port was NOT changed in this iteration: the value is not yet source-derived through a proven producer, and the plan forbids hardcoding the retained 0.1 kg display. The port's inspection view still declares weight unsupported.",
+      "the_scale_acceptance": "No scale1/2 consumer acceptance and no wrong-source mutation ablation were run, because there is no source-derived value to accept yet.",
+      "the_source_for_the_port": "The port builds its current-owner records from packaged resources, and the weight for the quest bracelet is NOT in the .itm template - so the port's source for the weight is itself an open question (the server's stat table vs the .itm's stat block) and must be resolved before any integration can be honest."
+    },
+    "observation_class": "PROVEN_STATIC + PROVEN_RUNTIME (retained Iteration987 native capture and screenshot)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Deliberate: the numeric source is not yet a proven producer, and the plan explicitly forbids hardcoding the retained 0.1 kg literal or labelling an adjacent field by coincidence."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No new native session: this iteration used the retained Iteration987 capture and the retained native screenshot as the independent oracle, and the packaged SDB/ITM content."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-987.json and -988.json (the native hover observation and the integrated description), and their retained run artifacts under runs/iteration987-native-inventory-attempt6/",
+    "prior_art": "evidence/client-dialogue-cs-20261004.json: `the .itm stat block itself has no Client string refs (Server owns stats)`",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C030 r1 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration is a source recovery over retained native evidence and packaged content."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The unchanged suites still pass (tests/test_item_catalog.py, tests/test_ui_panel.py)."
+    },
+    "actual_consumer": "Not exercised: there is no source-derived weight to display yet.",
+    "unit_suite": "python -m unittest tests.test_item_catalog: OK (unchanged).",
+    "cleanup": "No native process was launched; no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The client PRODUCER for the weight is not recovered: the u32 at +0xB4 is a STRONG_INFERENCE for the weight in grams, supported by the independent native tooltip and the record layout, but not yet by the code that reads it.",
+    "The two observed items share the value 100, so the field is not self-identifying; a third item with a different value, or the producer code, is required.",
+    "The port cannot yet source the weight from packaged content: the .itm template carries no stat values, so the server's stat table is the open source question.",
+    "The native hero panel's `0.1/20.1` is read as carried/maximum weight; the carry sum excluding the money is consistent with the +0xB4 reading but is not itself proof.",
+    "RE-C029's carried limits stand unchanged: the RL_5 controlled actor still shows the chain-resolved PORT_ONLY Siger stand-in, and the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1025,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1025 bumps the STATE header counter to 1025 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "Continue RE-C030 r1 (2 of 4 starts remain after this one). The next step is the PRODUCER: recover the client code that reads the current-owner item record's numeric field and renders it through itemdescparts key 41 (`Вес: %g кг`), which will confirm the field, the unit scale and the division, and settle whether the port can source the value from packaged content at all. If the producer is recovered, carry it into the existing read-only current-owner detail producer and renderer (no hardcoded literal, honest unsupported behaviour for the money control 812) and accept the real consumer at scales 1/2 with a wrong-source mutation that must fail and a restoration that must pass."
+}
