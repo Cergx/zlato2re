@@ -503,7 +503,10 @@ class TestUiPanel(unittest.TestCase):
         self.assertEqual(money.raw_units, 0)
         self.assertEqual(money.kilograms, 0.0)
 
-        # A wrong weight source must make the observing value check fail.
+        # A wrong weight source must make the observing value check fail: the
+        # supported member is pinned by its exact bytes, so a corrupted stat
+        # tail leaves the weight UNSUPPORTED instead of rendering a different
+        # number.
         record = items.read(r'items\data\1019.itm')
         parsed = parse_tag4_item_record(record)
         weight_offset = parsed['tail_offset'] + 12
@@ -521,12 +524,12 @@ class TestUiPanel(unittest.TestCase):
                 struct.pack_into('<I', changed, weight_offset, 21)
                 return bytes(changed)
 
-        mutated = resolve_item_weight(MutatedItemsPak(items), 1019)
-        self.assertEqual(mutated.raw_units, 21)
-        self.assertEqual(mutated.kilograms, 2.1)
-        mutated_line = resolve_item_weight_line(sdb, mutated)
-        self.assertEqual(mutated_line, 'Вес: 2.1 кг')
-        self.assertNotEqual(mutated_line, 'Вес: 0.1 кг')
+        with self.assertRaisesRegex(ItemTemplateError, 'raw record'):
+            resolve_item_weight(MutatedItemsPak(items), 1019)
+
+        # A missing pak is unsupported, not an uncaught error.
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_weight(None, 1019)
 
         # Restored production input passes the same observing check again.
         self.assertEqual(

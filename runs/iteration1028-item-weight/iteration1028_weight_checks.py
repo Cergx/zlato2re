@@ -91,7 +91,9 @@ def run(ctx, live_button, signature):
         detail_button(1019).invoke()
         mutated_text = str(detail_label.cget('text'))
         assert weight_text not in mutated_text, mutated_text
-        assert 'Вес: 2.1 кг' in mutated_text, mutated_text
+        # A corrupted weight source leaves the weight UNSUPPORTED: the
+        # supported member is pinned by its exact bytes.
+        assert 'Вес' not in mutated_text, mutated_text
         assert signature() == before, 'mutated inspection changed gameplay state'
     finally:
         item_catalog.resolve_item_weight = real_resolver
@@ -102,7 +104,7 @@ def run(ctx, live_button, signature):
     CHECKS.append({
         'case': 'wrong weight source rejected, restored production input accepted',
         'mutation_removed_native_weight_line': True,
-        'mutated_weight_line': 'Вес: 2.1 кг',
+        'corrupt_source_yields_unsupported_weight': True,
         'restored_consumer_recovered_weight_line': True,
         'gameplay_signature_unchanged': True,
         'scale': CONFIG['scale']})

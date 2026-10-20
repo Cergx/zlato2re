@@ -735,8 +735,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'empty. The adjacent rows are calculated bound owner records; exact '
         'resource names are STRONG_INFERENCE and item1019 packaged description '
         'is PORT_ONLY with one native-tooltip content match. The separate ART '
-        'SAMPLES strip is not owned inventory. Item use/equip, rarity/weight '
-        'fields and general native item-click semantics remain unsupported. '
+        'SAMPLES strip is not owned inventory and renders no item properties; '
+        'the current-owner detail view is the one that carries the packaged '
+        'weight line (Iteration 1028). Item use/equip, rarity and general '
+        'native item-click semantics remain unsupported. '
         'V/button toggles this display; saved-wallet previews remain separate.')
 
     def inventory_caption():

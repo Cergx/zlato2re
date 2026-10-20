@@ -25,6 +25,15 @@ WEIGHT_TEMPLATE_MEMBER = r'sdb\items\itemdescparts.sdb'
 WEIGHT_TEMPLATE_KEY = 41
 WEIGHT_TEMPLATE_TEXT = 'Вес: %g кг'
 
+# The supported slice's packaged weight sources, pinned by the exact member
+# bytes - the same fail-closed convention the packaged description uses. A
+# corrupted member must leave the weight UNSUPPORTED, never render a
+# different number.
+_SUPPORTED_WEIGHT_SOURCE_SHA256 = {
+    1019: ('5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43'),
+    812: ('d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091'),
+}
+
 
 class ItemTemplateError(ValueError):
     """The requested item template is malformed or outside the recovered slice."""
@@ -143,10 +152,18 @@ def resolve_item_weight(items_pak, template_id):
     if (not isinstance(template_id, int) or isinstance(template_id, bool)
             or template_id < 0 or template_id > 0xffffffff):
         raise ValueError('template_id must be an unsigned 32-bit integer')
+    if items_pak is None:
+        raise ItemTemplateError('packaged item resource pack unavailable')
     source = 'items\\data\\%d.itm' % template_id
     if source not in items_pak.by_name:
         raise KeyError(source)
-    parsed = parse_tag4_item_record(items_pak.read(source))
+    member = items_pak.read(source)
+    expected_sha256 = _SUPPORTED_WEIGHT_SOURCE_SHA256.get(template_id)
+    if expected_sha256 is not None:
+        if hashlib.sha256(member).hexdigest() != expected_sha256:
+            raise ItemTemplateError(
+                '%s raw record differs from the supported weight source' % source)
+    parsed = parse_tag4_item_record(member)
     if parsed['template_id'] != template_id:
         raise ItemTemplateError('%s embeds template ID %d, requested %d'
                                 % (source, parsed['template_id'], template_id))

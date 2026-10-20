@@ -7,7 +7,7 @@
     {
       "name": "calculated-initial-open",
       "person_name": "Hero",
-      "owner_binding_id": 2607490075680,
+      "owner_binding_id": 2084208856096,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -28,7 +28,7 @@
       "owner_panel_sha256": "d683fad456340036a0deb3e09231ac02381ef5f8f1965e736f59867206ea8987",
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/calculated-initial-open.png",
-      "sha256": "f51af746292cbe10aa434a6a46c6a5b9645162ee0a3ec863ee8a7c48bafb911a",
+      "sha256": "2c93696102965e97349d5c7704e6101f1b146ddd931b70bc0586645b7d8c2ece",
       "dimensions": [
         1924,
         1057
@@ -80,7 +80,7 @@
     {
       "name": "farewell-calculated-closed",
       "person_name": "Hero",
-      "owner_binding_id": 2607491538832,
+      "owner_binding_id": 2084211089296,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -108,7 +108,7 @@
       "owner_panel_sha256": "aab92218c9d8d691ce1ab9f233352a3c7955b5bddd162586482c2dc8aba2b19a",
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/farewell-calculated-closed.png",
-      "sha256": "0d9398a75d3f6617a2cbfd3d1716287c07649ce0a86133775f9f1605f54840ef",
+      "sha256": "64c2eae582a440032a899ab25d5ece716712add4882b9c47e4e17937b60bae24",
       "dimensions": [
         1924,
         1057
@@ -196,7 +196,7 @@
     {
       "name": "farewell-retained-before-repeat",
       "person_name": "Hero",
-      "owner_binding_id": 2607491538832,
+      "owner_binding_id": 2084211089296,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -224,7 +224,7 @@
       "owner_panel_sha256": null,
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/farewell-retained-before-repeat.png",
-      "sha256": "2d4fdd487db73bd79a5bdc14b14526450d262442c1951ed838e8ae3bb5eb09d5",
+      "sha256": "b7282ae4defc7fe1612a03b6e5a917b29775d2aa9eb16aea4ffc8b371ac23ea6",
       "dimensions": [
         1924,
         1057
@@ -312,7 +312,7 @@
     {
       "name": "retained-repeat-open",
       "person_name": "Hero",
-      "owner_binding_id": 2607491538832,
+      "owner_binding_id": 2084211089296,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -340,7 +340,7 @@
       "owner_panel_sha256": null,
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/retained-repeat-open.png",
-      "sha256": "18e89beee9bcb4e9bc4b84ac70ce504ef185509aa3a2b3012f9cf11fab291152",
+      "sha256": "813885642f03e6f41ec75c3d08eecd7cb6ce191f90ada9006e0637d406294d83",
       "dimensions": [
         1924,
         1057
@@ -436,7 +436,7 @@
     {
       "name": "retained-repeat-closed",
       "person_name": "Hero",
-      "owner_binding_id": 2607491538832,
+      "owner_binding_id": 2084211089296,
       "owner_binding": {
         "person_name": "Hero",
         "current_owner": {
@@ -464,7 +464,7 @@
       "owner_panel_sha256": null,
       "saved_wallet_loaded": false,
       "screenshot": "runs/iteration1028-item-weight-scale1/ui/retained-repeat-closed.png",
-      "sha256": "fd1c09b803dfa9bb63001da38d464cecd0a3b878c214d8cd062623b189eb29a7",
+      "sha256": "63a4ce3e9d53d643895547782a169b1e97646e508c4b21fc5f27a0b508aa723a",
       "dimensions": [
         1924,
         1057
@@ -595,7 +595,7 @@
     {
       "case": "wrong weight source rejected, restored production input accepted",
       "mutation_removed_native_weight_line": true,
-      "mutated_weight_line": "Вес: 2.1 кг",
+      "corrupt_source_yields_unsupported_weight": true,
       "restored_consumer_recovered_weight_line": true,
       "gameplay_signature_unchanged": true,
       "scale": 1

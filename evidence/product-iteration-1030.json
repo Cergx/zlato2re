@@ -1,0 +1,94 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1030,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "The packaged weight source is now FAIL-CLOSED like the packaged description, and the next discriminator's control trap is pinned: the money's tooltip never rendered a detail panel",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C031 r1: recover the predicate that selects item1019's native `Уникальный` label and integrate it through the same read-only consumer with scale1/2 mutation/restoration acceptance.",
+  "actual_result": {
+    "the_fail_closed_hardening": {
+      "classification": "PROVEN (the port's own contract, now satisfied for the weight source too)",
+      "what": "The packaged weight source is pinned the way the packaged description already is: the resolver verifies the exact `items\\data\\<id>.itm` member bytes of the SUPPORTED slice (1019 and the 812 control) against pinned sha256 constants and raises ItemTemplateError on a mismatch, so a corrupted stat tail leaves the weight UNSUPPORTED instead of rendering a different number. `resolve_item_weight` also raises ItemTemplateError for a missing pak instead of letting an AttributeError escape the Tk callback.",
+      "the_plan_clause_it_satisfies": "`Missing/ambiguous/corrupt/unsupported input must retain honest unsupported behavior` - the weight now behaves like the description, which already pinned its raw record's digest and raised `raw record` on a mutation.",
+      "the_supersession": "This CHANGES the mutation semantics recorded for RE-C030/Iteration1028, where a corrupted stat tail rendered `Вес: 2.1 кг`: the corrupted source now yields NO weight line, i.e. the honest unsupported path. The C030 acceptance artifacts under reviews/archive/RE-C030/ describe the PRE-guard behaviour and are left verbatim; the two scale runs re-executed here supersede them for the current code.",
+      "the_pinned_digests": {
+        "items\\data\\1019.itm": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43 (131 bytes)",
+        "items\\data\\812.itm": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091 (118 bytes)"
+      }
+    },
+    "the_consumer_acceptance_rerun": {
+      "classification": "PROVEN_RUNTIME (the real production-Tk current-owner consumer, both scales)",
+      "scale_1": {
+        "result": "runs/iteration1028-item-weight-scale1/ui/smoke-result.json",
+        "clean_exit": true,
+        "errors": 0
+      },
+      "scale_2": {
+        "result": "runs/iteration1028-item-weight-scale2/ui/smoke-result.json",
+        "clean_exit": true,
+        "errors": 0
+      },
+      "the_checks": "the selected 1019 row shows the packaged `Вес: 0.1 кг`; the 812 money row shows NO weight line; a corrupted weight SOURCE now yields NO weight line at all (the honest unsupported behaviour) and the restored production input recovers `Вес: 0.1 кг`; the gameplay signature is unchanged throughout.",
+      "the_focused_suite": "tests/test_ui_panel.py + tests/test_inventory.py + tests/test_kotar_session_checkpoint.py: 39 tests, OK."
+    },
+    "the_next_discriminator_control_trap": {
+      "classification": "PROVEN (a vacuity in the obvious control, pinned before it is used)",
+      "what": "The obvious d0=0 control - the 812 money - is VACUOUS: its retained native tooltip showed ONLY the name `Деньги`, with no description line and no weight line, i.e. its detail panel never rendered. `no Уникальный line there` therefore proves nothing about the predicate. A valid control must be an OWNED, non-money item whose detail panel demonstrably RENDERED - the observation must record that positive rendering (the description line present) alongside the rarity line's absence. The retained Iteration987 session's equipment owner was empty, so such an item may need a bounded grant route first; the packaged corpus gives d0 for any item id, so a d0=0 candidate can be chosen freely and then checked against the live inventory.",
+      "the_honest_fallback": "If no renderable d0=0 item can be owned within a bounded route, d0 stays UNKNOWN and the port keeps NO rarity line; the money's silent tooltip must not be promoted into a predicate proof."
+    },
+    "the_parts_table_structure": {
+      "classification": "PROVEN_STATIC",
+      "what": "The packaged parts table `sdb\\items\\itemdescparts.sdb` (53 records, plain CP1251) opens with the GENDERED rarity forms - keys 0-3 `Уникальный/Уникальная/Уникальное/Уникальные` and keys 4-7 `Проклятый/Проклятая/Проклятое/Проклятые` - so a displayed rarity line resolves a (rarity, gender) PAIR, not a single flag: the gender must come from the item itself, while the rarity selects the family. The 1019's native line is the masculine `Уникальный` (key 0).",
+      "consequence": "The predicate is therefore not one bit: it resolves at least a rarity code and a gender, and the .itm's first dword (a per-item 0/1 flag, 1 for 353 of 1848 members and mixed inside every class) remains an UNPROVEN candidate for only the rarity side."
+    },
+    "observation_class": "PROVEN_STATIC + PROVEN_RUNTIME"
+  },
+  "new_executable_behavior": {
+    "present": true,
+    "production_code_changed": true,
+    "changed_paths": [
+      "replay/item_catalog.py",
+      "replay/input_play.py",
+      "tests/test_ui_panel.py",
+      "runs/iteration1028-item-weight/iteration1028_weight_checks.py"
+    ],
+    "what_it_does": "A corrupted packaged weight source now leaves the weight UNSUPPORTED (the honest unsupported behaviour) instead of rendering a different number, and a missing pak is an unsupported value rather than an uncaught error."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No native session: this iteration hardened the shipped feature's fail-closed contract and re-ran the port's own consumer acceptance."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1028.json (the recovered weight input, the integration and the first acceptance), -1029.json (the predicate narrowing)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r1 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "The two scale acceptance runs were re-executed with the guarded resolver; their result JSONs and weight-checks JSONs are updated in place under runs/iteration1028-item-weight-scale{1,2}/ui/."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "The focused observing test now pins the fail-closed source guard: a corrupted stat tail must RAISE `raw record` and a missing pak must raise, while the restored production input resolves the exact native line."
+    },
+    "actual_consumer": "Both scales: clean_exit True, 0 errors, the native weight line shown, the money control without a line, the corrupt source without a line, the restore with it, and the gameplay signature unchanged.",
+    "unit_suite": "39 focused tests OK across the three affected files; the full suite is in flight.",
+    "cleanup": "No native process was launched; no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The `Уникальный` predicate is still unrecovered: it resolves a (rarity, gender) pair, the rarity side's packaged candidate (the .itm's first dword) is unproven, and the client holds no item part text, so the producer is host-side.",
+    "The next discriminator's control must be an owned non-money item whose detail panel demonstrably rendered; the 812 money is a vacuous control because its detail panel never rendered.",
+    "The weight support stays bounded to the supported slice (the pinned 1019 and 812 members); other templates are resolved without the digest guard, exactly as the port's description resolver is.",
+    "The zero-weight suppression rule remains a PORT_ONLY presentation choice.",
+    "RE-C029's and RE-C030's carried limits stand: the RL_5 controlled actor shows the chain-resolved PORT_ONLY Siger stand-in, and the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1030,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1030 bumps the STATE header counter to 1030 and replaces the single Current NEXT. The unrelated pre-existing working-tree modifications (AUTONOMOUS_RE_LOOP.md, automation/disposable.py, automation/goldenctl.py, automation/host_paths.py, automation/lifecycle.py) were not touched or staged."
+  },
+  "next_action": "Continue RE-C031 r1 (1 of 3 starts remains after this one). The next start must be the bounded native discriminator for the predicate, and it must use a NON-VACUOUS control: choose a d0=0 candidate from the packaged corpus, obtain it in the live inventory through a bounded route if needed, and record that its detail panel demonstrably RENDERED (the description line present) while the `Уникальный` line is absent - with the 1019 (d0 = 1, the line present) as the positive control. If no renderable d0=0 item can be owned, the honest outcome is that d0 stays UNKNOWN and the port keeps no rarity line, and the cycle should close on that."
+}

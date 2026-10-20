@@ -10,7 +10,7 @@
     {
       "case": "wrong weight source rejected, restored production input accepted",
       "mutation_removed_native_weight_line": true,
-      "mutated_weight_line": "Вес: 2.1 кг",
+      "corrupt_source_yields_unsupported_weight": true,
       "restored_consumer_recovered_weight_line": true,
       "gameplay_signature_unchanged": true,
       "scale": 2
