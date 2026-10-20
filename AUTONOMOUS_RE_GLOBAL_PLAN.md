@@ -1,9 +1,9 @@
 # Autonomous RE global plan
 
-Active successor: **RE-C028 r1, G2; baseline/review baseline1012; N=3,
-0/3 starts** pending verified C027 transition and required closed-cycle reporting.
-Target: keep the existing RL_5 consumer live across the retained return/replan
-failure and a subsequent valid command, without adding a routing quadrant.
+Active cycle: **RE-C028 r1, G2; baseline/review baseline1012; N=3,
+1/3 starts consumed, two remaining**. Early achievement review rejected closure:
+the repair is delivered, but the retained scale1 record fails and composed
+follow/display recovery acceptance is incomplete. Same outcome/budget continues.
 **RE-C027 completed1009–1012, final r4,4 unique starts**: admitted resource-backed
 locomotion now has normal scale1/2 Tk consumer proof and display-linked frozen/
 restored temporal acceptance. Final interval1/2; early closure on achieved outcome.
@@ -26,7 +26,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1012.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1013.
 
 ## Objective and completion criteria
 
@@ -213,16 +213,21 @@ change or native behavior was added in1012. Final review:
 `reviews/archive/RE-C027/`; transition:`reviews/transitions/RE-C027.json`.
 R1-r3 revision receipts/dispositions are history, not separate cycle closures.
 
-**C028 r1,G2,baseline/review1012,N3,0/3 starts: bounded movement robustness.**
-The observed76,68→76,77 return was accepted, then a segment assertion killed Tk
-ticks. Its suggested occupancy/zero-length-waypoint cause remains unverified.
-Trace the existing route/mover/caller state boundary, repair its supported
-contract, and prove actual scale1/2 consumer liveness plus a subsequent valid
-command with presentation/follow intact. Reuse1006 inputs/native oracles and
-1009 traceback; no second planner, broad assertion catch, special target,
-invented route/snap, new southward indirect support or native recapture.
-Fixture-only or headless-only recovery is intermediate, not acceptance.
-Preserve unsupported rejection/retarget and native-backed float/clock semantics.
+**C028 r1,G2,baseline/review1012,N3,1/3 starts: acceptance remains open.**
+1013 delivered coordinated self-route/destination/UnsupportedRoute boundaries
+in a171011 and a real-chain regression. Independent review inspected scale1
+with9 events/one error/clean_exit false and a frozen moving=True return.
+Main confirms an old-code ablation overwrote acceptance and is restoring it.
+Inspected scale2 has19 events/zero recorded errors/clean_exit true, return
+ticks81→120 and usable later commands. Both inspected cameras remain176,294.
+Changing selected frames is not displayed animation proof; the traceback counter is never fed.
+Preserve failed attempts and original1013 accounting; complete attributable
+scale1/2 recovery with real follow/modal/current-camera and scheduled-display
+observation within the two remaining starts. No native recapture, new planner,
+new route family or weakened domain. PORT_ONLY south-return float stays distinct
+from retained native-backed NE/north oracles. Review:
+`reviews/review-RE-C028.md`; same-plan disposition:
+`reviews/transitions/RE-C028-r1-review.json`. No revision/reset/reporter.
 
 Cycles normally span3–5 dependent iterations, not one unresolved edge. N budgets
 each review interval; all unique cycle starts, including failures/interruption,
@@ -248,11 +253,11 @@ connected matched native inputs to actual movement and closed a concrete
 acceptance omission without native recapture. These are integration proxies,
 not CPU measurements. Usage/time and physical performance benefit remain
 unavailable/unmeasured. No optimization/framework/cache/telemetry cycle is selected.
-C027's repeated producer-only ablation claims demonstrate an observation-quality
-bottleneck, not a measured CPU problem. Reuse its now-proven scheduled capture/
-deferred reconstruction pattern rather than another framework. C028's baseline
-is the retained callback death; benefit must be actual recoverable movement.
-Preserve C026 inputs/oracles and the ordinary retained-clock contract.
+C027's repeated producer-only ablation claims and C028's mismatched mutable
+run artifacts demonstrate observation/provenance bottlenecks, not measured CPU
+cost. Reuse existing scheduled capture/deferred reconstruction; retain source/
+attempt identity and failures. C028's benefit must be actual recoverable
+movement. Preserve C026 inputs/oracles and ordinary retained-clock semantics.
 
 Optional unresolved `UA-C023-ATTACH` remains dormant advisory information, not
 a launch/PID request or blocker. Neither C027 presentation nor selected C028
@@ -267,27 +272,28 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest final review: `reviews/review-RE-C027.md`. Final r4 plan and complete
-reports1009–1012 are preserved verbatim with hashes in `reviews/archive/RE-C027/`,
-alongside `closure.json`, pre-C028 global plan and user actions. Earlier revision
-archives/dispositions/receipts stay immutable, including r3's rejected acceptance
-and the later authorized r4 extension; no failed/local attempt is discarded.
-The genuine closure is completed, not a superseded revision.
+Latest review: `reviews/review-RE-C028.md`, rejecting the early achievement
+assertion while retaining delivered bounded repairs and the original budget.
+Reviewed input hashes, prior status and ten referenced screenshot checks:
+`reviews/archive/RE-C028/review-r1-inputs.json`. This is a review input snapshot,
+not a cycle closure or superseded plan revision. C028 r1 plan/REPORTS remain
+unchanged, including their historical activation prose and one canonical1013
+start/report. Live accounting, this review and STATE supersede stale0/3 prose.
 
-Default verifies/activates `reviews/transitions/RE-C027.json`, then dispatches one
-closed-C027 results reporter using immutable archives/review/closure and selected
-products/results. Wait for verified reporting/ack before C028 RE. Active REPORTS
-resets only after genuine-cycle archive verification.1012 is already finished once.
+C027 final r4 plan/reports1009–1012, closure and earlier revisions remain
+immutable under `reviews/archive/RE-C027/`. Its genuine closure/activation and
+required reporting are already acknowledged; do not repeat them.
 
-Default preserves STATE high-water1012/history/all135 lesson IDs through136,
-marks C027 completed/archived with four starts1009–1012, and aligns active
-summary/sole NEXT to C028 r1,baseline/review1012,N3,0/3. First settle transition/
-reporting, then reproduce/diagnose and fix the bounded return/replan contract
-through existing producers and actual consumer. Do not start another review
-for this completed state or rerun C027 acceptance as a new outcome.
+Default preserves STATE high-water1013/history/all135 lesson IDs through136,
+qualifies the unsupported two-scale achievement claim, and aligns sole NEXT
+to C028 r1,1/3 consumed/two remaining: complete attributable original-sequence
+scale1/2 recovery and composed follow/display acceptance. Local harness/artifact
+fixes remain in scope; no repeated review before outcome/N or a genuine early
+condition. Never refinish1013 or reset its accounting.
 
-Parent verifies actual specialist routing. No RE start, native run, STATE/status/
-implementation/evidence/results edit or reporter in this strategist invocation.
-LOOP remains unchanged; live STOP/primary ownership, protected inputs and
-standing official-driver authorization remain. This transition launches no
-primary and grants no permission to clear STOP or change model-role mappings.
+Parent verifies actual specialist routing. This review starts no RE/native
+process, tests/build, results reporter or primary, and changes no model-role
+mapping. STATE/implementation/evidence/results/LOOP and plan/REPORTS are unchanged
+by the strategist. Pending review resolution is recorded without a fabricated
+activation/revision. Live STOP/one-primary/protected-input/standing-authorization
+gates remain; only the operator may clear STOP.
