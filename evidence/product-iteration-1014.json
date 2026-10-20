@@ -1,0 +1,442 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1014,
+  "cycle_id": "RE-C028",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Composed RL_5 consumer acceptance of the repaired movement contract: real follow/current-camera, manual pan, modal exclusion, displayed temporal proof and attributable callback capture",
+  "status": "DELIVERED_ACCEPTANCE_PENDING_REVIEW",
+  "intended_outcome": "Complete the ORIGINAL bounded live-consumer acceptance of the RE-C028 movement repair that the r1 review left open: in fresh real Tk RL_5 sessions at scales 1 and 2, the repaired producer must run through the original command sequence with an attributable recovery, the REAL follow button must move the camera and a command issued from that ACTUAL camera must reach the intended world cell, manual pan must disable follow without moving the entity, a modal must exclude ground input, the scheduled DISPLAYED movement/idle after recovery must be proven from display pixels rather than a selection state, and unhandled Tk callback errors must be captured attributably.",
+  "actual_result": {
+    "scale_1": {
+      "clean_exit": true,
+      "errors": [],
+      "events": 28,
+      "harness_sha256": "53dca3086ca6dfd275b5071dce007e7debbf88621ec40ec13b6d611d9ababf9d",
+      "source_identity": {
+        "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+        "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c",
+        "replay/input_play.py": "fb4246364063b870f651a82c44d7702135ca18e499408ef1d79767bbde1090af",
+        "replay/entity_presentation.py": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
+        "evidence/scenarios/slot1-rl5-terrain-detours.json": "e4c9d21d48b37c1322c1a60751ab8e4a299c54885a6c54179adb0507a7c19f59",
+        "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+      },
+      "callback_hook_self_check_captured": 1,
+      "acceptance_phase_callback_tracebacks": [],
+      "teardown_phase_callback_tracebacks": [
+        {
+          "phase": "teardown",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2486, in movement_tick\n    refresh()\n    ~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 1751, in refresh\n    root.focus_force()\n    ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 795, in focus_force\n    self.tk.call('focus', '-force', self._w)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_tkinter.TclError: can't invoke \"focus\" command: application has been destroyed\n"
+        }
+      ],
+      "ne_detour_native_oracle": {
+        "world": [
+          915,
+          697
+        ],
+        "float": [
+          915.74755859375,
+          697.521728515625
+        ],
+        "heading": 6,
+        "route_error": null
+      },
+      "north_extension_native_oracle": {
+        "float": [
+          918.70947265625,
+          617.557861328125
+        ],
+        "route_error": null
+      },
+      "retained_failing_return": {
+        "world": [
+          918,
+          697
+        ],
+        "float": [
+          918.70947265625,
+          697.557861328125
+        ],
+        "current_cell": [
+          76,
+          77
+        ],
+        "next_cell": [
+          76,
+          77
+        ],
+        "destination": [
+          76,
+          77
+        ],
+        "moving_after": false,
+        "route_error_after": null,
+        "tick_calls_before": 68,
+        "tick_calls_after": 101,
+        "tick_kept_rescheduling": true
+      },
+      "follow_camera": {
+        "camera_before": [
+          176,
+          294
+        ],
+        "camera_after": [
+          176,
+          342
+        ],
+        "camera_follow_enabled": true,
+        "screen_point": [
+          766,
+          274
+        ],
+        "resolved_cell_with_current_camera": [
+          78,
+          68
+        ],
+        "resolved_cell_with_stale_camera": [
+          78,
+          63
+        ],
+        "stale_camera_discriminator_rows": 5
+      },
+      "post_follow_command": {
+        "destination": [
+          78,
+          68
+        ],
+        "arrival_cell": [
+          78,
+          68
+        ],
+        "arrival_world": [
+          943,
+          614
+        ],
+        "arrival_float": [
+          943.1822509765625,
+          614.9640502929688
+        ],
+        "arrival_float_basis": "PORT_ONLY calculated: the post-recovery leg starts from the repaired south return at (918.709...,697.558...), so it is a different leg from the retained Iteration1008 one that started at (76,68). The retained 1008 arrival world (942,616) therefore does NOT apply here; the arrival CELL is the retained target, the exact float is calculated.",
+        "retained_iteration1008_arrival_world": [
+          942,
+          616
+        ],
+        "display_pixel_link": {
+          "label": "post-follow",
+          "samples_pixel_checked": 38,
+          "exact_reconstruction_mismatches": 0,
+          "captured_before_forced_refresh": true,
+          "checked_after_window": true
+        }
+      },
+      "stationary_idle": {
+        "samples": 60,
+        "world_positions": [
+          [
+            943,
+            614
+          ]
+        ],
+        "distinct_fed_frames": 12,
+        "distinct_scheduled_display_frames": 12,
+        "forced_refresh_calls_in_window": 0,
+        "automatic_repaint_observed": true,
+        "display_pixel_link": {
+          "label": "idle",
+          "samples_pixel_checked": 60,
+          "exact_reconstruction_mismatches": 0,
+          "captured_before_forced_refresh": true,
+          "checked_after_window": true
+        }
+      },
+      "manual_pan": {
+        "camera_before": [
+          176,
+          302
+        ],
+        "camera_after": [
+          176,
+          318
+        ],
+        "entity_pose_unchanged": true
+      },
+      "rejection_during_active_movement": {
+        "fields_compared": 20,
+        "before_equals_after": true,
+        "moving_during_rejection": true
+      },
+      "modal_exclusion": {
+        "fields_compared": 16,
+        "route_error_before": "Target lies outside the captured terrain patch",
+        "route_error_after": "Target lies outside the captured terrain patch"
+      }
+    },
+    "scale_2": {
+      "clean_exit": true,
+      "errors": [],
+      "events": 28,
+      "harness_sha256": "53dca3086ca6dfd275b5071dce007e7debbf88621ec40ec13b6d611d9ababf9d",
+      "source_identity": {
+        "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+        "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c",
+        "replay/input_play.py": "fb4246364063b870f651a82c44d7702135ca18e499408ef1d79767bbde1090af",
+        "replay/entity_presentation.py": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
+        "evidence/scenarios/slot1-rl5-terrain-detours.json": "e4c9d21d48b37c1322c1a60751ab8e4a299c54885a6c54179adb0507a7c19f59",
+        "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+      },
+      "callback_hook_self_check_captured": 1,
+      "acceptance_phase_callback_tracebacks": [],
+      "teardown_phase_callback_tracebacks": [],
+      "ne_detour_native_oracle": {
+        "world": [
+          915,
+          697
+        ],
+        "float": [
+          915.74755859375,
+          697.521728515625
+        ],
+        "heading": 6,
+        "route_error": null
+      },
+      "north_extension_native_oracle": {
+        "float": [
+          918.70947265625,
+          617.557861328125
+        ],
+        "route_error": null
+      },
+      "retained_failing_return": {
+        "world": [
+          918,
+          697
+        ],
+        "float": [
+          918.70947265625,
+          697.557861328125
+        ],
+        "current_cell": [
+          76,
+          77
+        ],
+        "next_cell": [
+          76,
+          77
+        ],
+        "destination": [
+          76,
+          77
+        ],
+        "moving_after": false,
+        "route_error_after": null,
+        "tick_calls_before": 82,
+        "tick_calls_after": 119,
+        "tick_kept_rescheduling": true
+      },
+      "follow_camera": {
+        "camera_before": [
+          176,
+          294
+        ],
+        "camera_after": [
+          176,
+          342
+        ],
+        "camera_follow_enabled": true,
+        "screen_point": [
+          766,
+          274
+        ],
+        "resolved_cell_with_current_camera": [
+          78,
+          68
+        ],
+        "resolved_cell_with_stale_camera": [
+          78,
+          63
+        ],
+        "stale_camera_discriminator_rows": 5
+      },
+      "post_follow_command": {
+        "destination": [
+          78,
+          68
+        ],
+        "arrival_cell": [
+          78,
+          68
+        ],
+        "arrival_world": [
+          943,
+          614
+        ],
+        "arrival_float": [
+          943.1822509765625,
+          614.9640502929688
+        ],
+        "arrival_float_basis": "PORT_ONLY calculated: the post-recovery leg starts from the repaired south return at (918.709...,697.558...), so it is a different leg from the retained Iteration1008 one that started at (76,68). The retained 1008 arrival world (942,616) therefore does NOT apply here; the arrival CELL is the retained target, the exact float is calculated.",
+        "retained_iteration1008_arrival_world": [
+          942,
+          616
+        ],
+        "display_pixel_link": {
+          "label": "post-follow",
+          "samples_pixel_checked": 49,
+          "exact_reconstruction_mismatches": 0,
+          "captured_before_forced_refresh": true,
+          "checked_after_window": true
+        }
+      },
+      "stationary_idle": {
+        "samples": 60,
+        "world_positions": [
+          [
+            943,
+            614
+          ]
+        ],
+        "distinct_fed_frames": 12,
+        "distinct_scheduled_display_frames": 12,
+        "forced_refresh_calls_in_window": 0,
+        "automatic_repaint_observed": true,
+        "display_pixel_link": {
+          "label": "idle",
+          "samples_pixel_checked": 60,
+          "exact_reconstruction_mismatches": 0,
+          "captured_before_forced_refresh": true,
+          "checked_after_window": true
+        }
+      },
+      "manual_pan": {
+        "camera_before": [
+          176,
+          302
+        ],
+        "camera_after": [
+          176,
+          318
+        ],
+        "entity_pose_unchanged": true
+      },
+      "rejection_during_active_movement": {
+        "fields_compared": 20,
+        "before_equals_after": true,
+        "moving_during_rejection": true
+      },
+      "modal_exclusion": {
+        "fields_compared": 16,
+        "route_error_before": "Target lies outside the captured terrain patch",
+        "route_error_after": "Target lies outside the captured terrain patch"
+      }
+    },
+    "review_gaps_closed": {
+      "attributable_scale1_recovery": "The scale1 acceptance was regenerated with the repaired code under this iteration's own run directory, with the source identity of all six dependency files and the harness itself pinned in the result JSON. It passes: clean_exit true, 25 ordered events, 0 errors, the retained failing return completing with an honest status and the movement tick keeping rescheduling. The scale2 run was produced the same way. The RE-C028 r1 review's premise that the scale1 record failed was an artifact of the overwritten file, already disclosed in evidence/product-iteration-1013.json.",
+      "real_follow_and_current_camera": "The REAL 'Enable camera follow (PORT_ONLY)' button was invoked after the repaired return, at which point the actor's float is (918.709...,697.558...) in cell (76,77). The camera moved (176,294) -> (176,342), which is the SAME camera the retained Iteration1008 capture reached. The screen point of the retained Iteration1008 target (78,68) resolves to cell (78,68) with the CURRENT camera and to cell (78,63) with the stale pre-follow camera: a five-row discriminator, not a one-row one. A command issued from the moved camera reached the intended cell (78,68) and settled.",
+      "manual_pan": "Invoking the real 'Pan view down' control disabled follow and moved the camera without changing the entity's float position.",
+      "modal_exclusion": "With the inventory preview modal open, a real ground click issued NO command: all 16 command-relevant mover state fields were unchanged and the route error status was not even set.",
+      "displayed_temporal_proof": "Every walking, post-follow and idle sample's SCHEDULED display was reconstructed from its own retained production state through the SAME production compositor and compared pixel-exactly, with the display bytes captured BEFORE any forced refresh and the comparison made after the window. This is the retained Iteration1012 method. A marker-exclusion signature over the actor crop was tried first and REJECTED because its window-wide overlay exclusion swallowed every opaque actor pixel on the diagonal route (opaque_pixels 430, compared_pixels 0), which is exactly the non-discriminating check the review named.",
+      "attributable_callback_capture": "The harness installs a real root.report_callback_exception hook, and its NON-VACUITY is proven by a deliberately failing Tk callback that the hook must capture before the real phases begin (1 capture recorded in the artifact). Both runs report 0 acceptance-phase callback tracebacks; any pre-existing Tk teardown race is attributed to the teardown phase rather than appearing as unattributed stderr noise.",
+      "displayed_idle_proof": "The stationary idle half of the review's 'scheduled displayed movement/idle' requirement is proven with the retained Iteration1012 criterion: 60 fixed samples at 30ms at an identical world position, anim tb_stay, 12 distinct fed frames AND 12 distinct SCHEDULED-display frames with ZERO forced refreshes inside the window (so a broken automatic repaint trigger cannot pass), and all 60 samples pixel-checked against the production compositor with 0 reconstruction mismatches."
+    },
+    "observation_class": "PORT_ONLY calculated viewer behavior exercised through the real Tk RL_5 consumer and its actual input/display callbacks; not a GoldenLand native-game observation. The NE detour and north extension arrivals remain the retained native-corroborated oracles; the repaired southward return's arrival float and the post-follow arrival are PORT_ONLY calculated."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "note": "No production code changed in Iteration1014. This iteration is the CONSUMER ACCEPTANCE of the behavior delivered by Iteration1013, composed with the real follow/manual/current-camera input, the modal exclusion, the displayed temporal proof and attributable callback capture. The only added code is verification: a real-Tk acceptance harness and a red/green execution log under runs/iteration1014-acceptance-composition/."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. Only the project's Tk port viewer was exercised."
+  },
+  "reused_evidence": {
+    "review": "reviews/review-RE-C028.md and reviews/transitions/RE-C028-r1-review.json (continue_existing_budget, acceptance_met false)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 1, G2",
+    "consumer": "replay/input_play.py --play rl_5 and the existing RL_5 production Tk bindings/compositor",
+    "snapshot": "iteration1006-northeast-detour-command, admitted by the existing C026 route oracle",
+    "display_method": "runs/iteration1012-ablation-pixels/viewer_verify.py (the retained scheduled-display pixel-reconstruction method, ported in substance)",
+    "harness_base": "runs/iteration1013-return-recovery/viewer_verify.py (the corrected 1013 harness: phase-tagged callback capture, 20-field rejection comparison, source identity pinning, --run-tag)",
+    "native_oracles": "NE float (915.74755859375,697.521728515625) heading 6; north float (918.70947265625,617.557861328125); retained Iteration1008 follow camera (176,342) and its target cell (78,68) - all unchanged"
+  },
+  "new_runtime_evidence": {
+    "scale_1": "runs/iteration1014-acceptance-composition/viewer-scale1/viewer-result.json; screenshots 01-idle-start.png .. 10-final.png",
+    "scale_2": "runs/iteration1014-acceptance-composition/viewer-scale2/viewer-result.json; screenshots 01-idle-start.png .. 10-final.png",
+    "harness": "runs/iteration1014-acceptance-composition/viewer_verify.py",
+    "red_green_log": "runs/iteration1014-acceptance-composition/red-green-log.json (produced by red_green_log.py)"
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "green_passed": true,
+      "red1_failed": true,
+      "red2_failed": true,
+      "green_again_passed": true,
+      "working_tree_unchanged": true,
+      "red1_shows_retained_assertion": true,
+      "red2_fails_on_the_lost_supported_result": true
+    },
+    "red_green_detail": [
+      {
+        "case": "GREEN-repaired-production",
+        "exit_code": 0,
+        "module_sha256": {
+          "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+          "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c"
+        },
+        "expected": "pass",
+        "observation": "the observing regression passes"
+      },
+      {
+        "case": "RED-1-pre-repair-modules",
+        "exit_code": 1,
+        "module_sha256": {
+          "replay/ground_movement.py": "722af87b7b088401b1d2ea0d298d2ec2be9c456fd0ec40cfbb10b3d5241cf379",
+          "replay/ground_routes.py": "b9c9505984154691c2267b54a242a1d338a7a659d363d50b6cfab6a15349086b"
+        },
+        "expected": "fail with the retained AssertionError",
+        "observation": "the retained AssertionError in _select_segment"
+      },
+      {
+        "case": "RED-2-route-complete-guard-removed",
+        "exit_code": 1,
+        "module_sha256": {
+          "replay/ground_movement.py": "6cf7bd9909df82e3a3dededb915ac0d8e814d39df860b2072664bf383722a46f",
+          "replay/ground_routes.py": "b35eb18ad7ef37ee1595a3ceec146d33f16e5d01720cca12443b29eb36ca8402"
+        },
+        "expected": "fail: the supported arrival is lost",
+        "observation": "the next_cell (76,78) != (76,77) failure: without the route-complete guard the actor would enter the occupied cell beyond its destination"
+      },
+      {
+        "case": "GREEN-restored-production",
+        "exit_code": 0,
+        "module_sha256": {
+          "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+          "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c"
+        },
+        "expected": "pass",
+        "observation": "the observing regression passes"
+      }
+    ],
+    "red_green_procedure": "Every RED case ran against a SCRATCH COPY of the production modules loaded into sys.modules under the production names, so the working tree was never modified: the module SHA-256 is identical before and after the whole log (working_tree_unchanged true). The pre-repair case uses the modules from git a171011^; the narrow case removes ONLY the _check_route_cell route-complete guard from the current modules.",
+    "actual_consumer": "Fresh real Tk RL_5 sessions at scales 1 and 2 with the retained admitted1006 world input, driven by real Label <Button-1> clicks and real viewer buttons. 28 ordered events, clean_exit true, 0 errors at both scales. The NE detour and north extension keep their retained native oracles; the retained failing return stays live with an honest status and the movement tick keeps rescheduling; the REAL follow button moves the camera to (176,342) and the screen point of the retained Iteration1008 target resolves to cell (78,68) with that camera and to cell (78,63) with the stale one; the command issued from the moved camera reaches the intended cell; the scheduled display is pixel-exactly the composition of the recorded production state for every sampled frame; the stationary idle window shows 12 distinct scheduled-display frames with zero forced refreshes; manual pan disables follow without moving the entity; a modal excludes ground input; and a rejection during an ACTIVE movement leaves all 20 compared mover state fields identical.",
+    "unit_suite": "python -m unittest tests.test_ground_movement: 25 tests, OK (green in the red/green log).",
+    "cleanup": "The verifier exited cleanly through its own owned Tk shutdown. No GoldenLand/DXWnd/native process was started. Owned Tk windows were destroyed on Quit and the harness restored every patched tkinter entry point. The red/green scratch directories were removed after the run."
+  },
+  "remaining_limits": [
+    "The repaired southward return's arrival float (918.70947265625,697.557861328125) and the post-follow arrival float are PORT_ONLY calculated recovery: the retained native capture covers the north/east detour and the north extension, not a southward return, and the post-recovery leg is a different leg from the retained Iteration1008 one.",
+    "The post-follow arrival CELL is the retained Iteration1008 target, but its exact world/float differ from the retained Iteration1008 arrival world (942,616) because the leg starts from the repaired south return rather than from (76,68).",
+    "Native camera-follow behavior, dynamic NPC simulation, formation and native animation remain unsupported; the follow policy stays an explicitly labelled PORT_ONLY option.",
+    "The displayed proof is pixel-exact reconstruction of the SCHEDULED display against the production compositor for the sampled frames. It is not a native-rendered animation identity proof.",
+    "The composed acceptance covers the RL_5 controlled entity under the retained Iteration1006 input; it does not generalize to other actors, other modes or general pathfinding.",
+    "The displayed proof is pixel-exact reconstruction of the SCHEDULED display against the production compositor for the sampled frames; it proves the display shows the recorded production state and animates on its own, but it is not a native-rendered animation identity proof."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1014,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1014 bumped the STATE header counter from 1013 to 1014. No lesson was added, removed or renumbered; the lesson identifiers and the compact index are unchanged."
+  },
+  "next_action": "The RE-C028 r1 review's three named acceptance gaps are now closed with real-consumer evidence at scales 1 and 2, and the observing regression's red/green execution is an inspectable artifact rather than an author claim. The RE-C028 r1 outcome (the original bounded live-consumer acceptance) is therefore achieved. Iteration1014 is finished exactly once; the next step is a fresh actual re-strategist (@slow) review of RE-C028, which owns any cycle close, successor selection, archive/reset and successor activation. Do not infer cycle closure, do not dispatch the results reporter unless the reviewer closes a genuine cycle, do not launch OpenCode/Ralph, and do not exceed N=3 (2/3 consumed) or the cycle hard maximum of 10 starts."
+}

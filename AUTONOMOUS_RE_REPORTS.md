@@ -176,3 +176,129 @@ defect — is achieved. No cycle closure, successor selection or results report 
 claimed here; that belongs to the review workflow. The accounting keeps this as the
 first C028 start (1 of 3).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1014, "iteration_id": "Iteration1014", "cycle_id": "RE-C028", "started_utc": "2026-10-20T05:41:25.854782+00:00"} -->
+
+<!-- re-report {"iteration": 1014, "iteration_id": "Iteration1014", "cycle_id": "RE-C028", "outcome": "completed", "body_sha256": "d7a173ec0add2d7705054f06920354cb22060d87dd5eb6f128e8eee02f30d185"} -->
+# Iteration1014 — RE-C028 r1, G2: the composed RL_5 consumer acceptance of the repaired movement contract
+
+## What this iteration was
+
+Iteration1013 repaired the retained RL_5 return/replan failure and demonstrated the
+recovery at scales 1 and 2, but the RE-C028 r1 review accepted the repair while
+judging the CONSUMER ACCEPTANCE incomplete. It named three gaps, and it recorded
+that the review's own inspection saw a *failing* scale1 artifact — which turned
+out to be the file my old-code ablation had overwritten, not a defect in the
+repaired code (already disclosed in `evidence/product-iteration-1013.json`).
+
+The three gaps were:
+
+1. an attributable scale1/2 recovery, with the real follow/current-camera input,
+   the modal exclusion and the scheduled DISPLAYED movement/idle proof;
+2. a displayed temporal proof that is display-based rather than selection-based;
+3. attributable callback-error capture rather than an unpopulated counter.
+
+Iteration1014 closes all three. No production code changed.
+
+## What was exercised
+
+The harness is `runs/iteration1014-acceptance-composition/viewer_verify.py`, re-derived
+from the corrected Iteration1013 harness (phase-tagged callback capture, 20-field
+rejection comparison, source-identity pinning, `--run-tag`) and extended with the
+composition phases. Its output goes to its own run directory; the Iteration1013
+artifacts were not touched.
+
+Both scales ran the same ordered sequence through the REAL viewer and its REAL
+bindings: idle start → NE detour → north extension → the retained failing return →
+the real follow button → a command issued from the moved camera → the stationary
+idle window → a rejection during an active movement → manual pan → the inventory
+modal → finish. 28 ordered events, `clean_exit:true`, 0 errors at both scales.
+
+**Attributable recovery.** The NE detour still arrives at the retained native oracle
+`(915.74755859375,697.521728515625)` heading 6, and the north extension at
+`(918.70947265625,617.557861328125)`. The retained failing return still completes
+with an honest status: world `(918,697)`, `current_cell == next_cell == destination
+== (76,77)`, `moving=False`, `route_error` null, and the viewer's own movement tick
+kept rescheduling across the command. Each result JSON pins the SHA-256 of all six
+dependency files and of the harness itself.
+
+**Real follow and the current camera.** Invoking the real *Enable camera follow
+(PORT_ONLY)* button right after the repaired return — where the actor's float is
+`(918.709...,697.558...)` in cell `(76,77)` — moved the camera `(176,294) ->
+(176,342)`, which is the same camera the retained Iteration1008 capture reached. The
+screen point of the retained Iteration1008 target `(78,68)` resolves to cell
+`(78,68)` with that camera and to cell `(78,63)` with the stale pre-follow camera:
+a five-row discriminator, not a one-row one. A command issued from the moved camera
+reached the intended cell and settled.
+
+**Displayed temporal proof, movement and idle.** A marker-exclusion signature over
+the actor crop was tried first and REJECTED: on the diagonal route its window-wide
+overlay exclusion swallowed every opaque actor pixel (`opaque_pixels 430`,
+`compared_pixels 0`), which is exactly the non-discriminating check the review
+named. The retained Iteration1012 method is used instead: every sample's SCHEDULED
+display is reconstructed from its own retained production state through the SAME
+production compositor and compared pixel-exactly, with the display bytes captured
+before any forced refresh and the comparison made after the window. The walking
+and post-follow windows are pixel-exact with 0 reconstruction mismatches, and the
+stationary idle window takes 60 fixed samples at 30ms at an identical world
+position with `anim tb_stay`, 12 distinct fed frames AND 12 distinct
+scheduled-display frames, ZERO forced refreshes inside the window, and all 60
+samples pixel-checked with 0 mismatches. A broken automatic repaint trigger cannot
+pass that window.
+
+**Manual pan and the modal.** The real *Pan view down* control disabled follow and
+moved the camera without changing the entity's float position. With the inventory
+preview modal open, a real ground click issued NO command: all 16 command-relevant
+mover state fields were unchanged and the route error status was not even set.
+
+**Rejection during an active movement.** A supported move to `(76,68)` was issued
+and, while the mover was genuinely walking, a HUD-band click and an
+outside-terrain click were made. All 20 compared mover state fields — including
+the route buffer, its index, the retry flag, the turn state, the pending-cell flag
+and the camera — were byte-identical before and after, and the walk continued to
+its own destination.
+
+**Attributable callback capture.** The harness installs a real
+`root.report_callback_exception` hook, and its NON-VACUITY is proven by a
+deliberately failing Tk callback that the hook must capture before the real phases
+begin (one capture recorded in each artifact). Both runs report 0 acceptance-phase
+callback tracebacks; the pre-existing Tk `focus_force()` teardown race is attributed
+to the teardown phase rather than appearing as unattributed stderr noise.
+
+## The red/green execution log the review asked for
+
+The review recorded that the "fails on the old defect" claim was author-reported
+and that no red/green execution log was supplied.
+`runs/iteration1014-acceptance-composition/red_green_log.py` produces one as an
+inspectable artifact, and it never modifies the working tree: every RED case runs
+against a SCRATCH copy of the production modules loaded into `sys.modules` under
+the production names, with the module SHA-256 identical before and after the whole
+log.
+
+| case | source | result |
+| --- | --- | --- |
+| GREEN | repaired production modules | exit 0, 25 tests pass |
+| RED-1 | pre-repair modules from git `a171011^` | exit 1 — the retained `AssertionError` in `_select_segment` (`assert dx or dy`) |
+| RED-2 | repaired modules minus ONLY the `_check_route_cell` route-complete guard | exit 1 — `next_cell (76,78) != (76,77)`: without the guard the actor would enter the occupied cell beyond its destination |
+| GREEN | repaired production modules again | exit 0 |
+
+## Honest classification
+
+The NE detour and north extension arrivals remain the retained native-corroborated
+oracles. The repaired southward return's arrival float
+`(918.70947265625,697.557861328125)` is **PORT_ONLY calculated** recovery, and the
+post-recovery follow-up leg's arrival is PORT_ONLY too: it starts from the repaired
+south return rather than from `(76,68)`, so the retained Iteration1008 arrival world
+`(942,616)` does not transfer — only the arrival CELL `(78,68)` is the retained
+target. The follow camera value `(176,342)` and the target cell `(78,68)` ARE
+retained Iteration1008 values. The displayed proof is pixel-exact reconstruction
+against the production compositor, not a native-rendered animation identity proof.
+
+## Status and next
+
+The RE-C028 r1 outcome — the original bounded live-consumer acceptance, composed
+with the real follow/manual/current-camera input, the modal exclusion, the
+scheduled displayed movement/idle proof and attributable callback capture — is
+achieved and demonstrated at scales 1 and 2. No cycle closure, successor selection
+or results report is claimed here; the review owns that decision.
+<!-- /re-report -->
