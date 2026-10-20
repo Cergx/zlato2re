@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C031",
+    "reason": "RE-C031 r3 reached its mandatory N=4 interval review and cycle hard cap10/10 after Iteration1038 remained partial: bounded host registration paths still do not reach the actual item-detail consumer or rarity selector.",
+    "agent_id": "RE-C031Review"
+  },
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C031",
