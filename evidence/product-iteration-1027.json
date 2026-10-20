@@ -1,0 +1,88 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1027,
+  "cycle_id": "RE-C030",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "The item's numeric weight is HOST-OWNED and not sourceable from the packaged or saved data - the packaged display contract is the only weight carrier, and the client holds no items-SDB path at all",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C030 r1's third start: find the stat that carries 0.1 kg - the server's .itm stat parser or the record's stat list - and settle who fills the %g in itemdescparts key 41; then integrate and accept the consumer at scales 1/2, or honestly record UNSOURCED.",
+  "actual_result": {
+    "the_packaged_census": {
+      "classification": "PROVEN_STATIC (a bounded, exhaustive census over every pak member that can hold text)",
+      "what": "Every member of every pak with a text-capable extension (.sdb, .scr, .inv, .prs, .cs, .age, .dat, .txt, .itm, .pad) was scanned for the CP1251 weight template markers: the byte pair `кг` (ea e3), the conversion `%g`, and the word `Вес`. EXACTLY ONE packaged member carries a weight TEMPLATE - `sdb\\items\\itemdescparts.sdb` (1251 bytes: `Вес`=1, `кг`=1, `%g`=1, key 41 = `Вес: %g кг`). Every other hit is prose: `sdb\\dialogs\\dialogsphrases.sdb` (Вес=14), `sdb\\hints.sdb`, `sdb\\diary\\*`, `sdb\\persons\\randomlitnames.sdb`, `sdb\\user_interface.sdb` (Вес=1) and `levels\\single\\l33_2\\l33_2.sdb`. There is NO packaged member that carries a per-item weight VALUE.",
+      "the_ui_label": {
+        "member": "sdb\\user_interface.sdb",
+        "member_bytes": 8641,
+        "member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2",
+        "record_key": 29,
+        "text": "Вес",
+        "note": "the hero panel's row LABEL is packaged data too - exactly the `Вес` label read from the native screenshot's `Вес 0.1/20.1` row - and the client does not read this SDB either"
+      }
+    },
+    "who_reads_the_sdfs": {
+      "classification": "PROVEN_STATIC",
+      "the_client_sdb_paths": "A byte scan of the authoritative Client.dll (1331200 bytes) for '.sdb' yields EXACTLY six literals: `sdb\\hero.sdb` (0x10df78), `sdb\\multiplayercampaign\\technical.sdb` (0x111230), `sdb\\multiplayercampaign\\literary.sdb` (0x111258), `sdb\\multiplayercampaign\\descriptions.sdb` (0x111280), `sdb\\perks\\perks_desc.sdb` (0x11607c), `sdb\\perks\\perks_lit.sdb` (0x116098). There is NO items SDB path and NO `itemdesc` substring in the module at all, and the earlier scan found no `кг` literal in a format-string context.",
+      "the_server_is_packed": "The authoritative Server.dll (589824 bytes) exposes no readable strings of any kind - no `itemdescparts`, no `sdb\\items`, no `items\\data`, no `descriptions.sdb`, no `lit_names`; its only `%g` occurrence is inside a compressed/encrypted blob. The server's static route to the item statistics is therefore closed, exactly as the earlier client-exe packing finding predicted for the host side.",
+      "the_conclusion": "The client is a thin renderer: it holds the SDB paths it reads itself (hero, multiplayer-campaign, perks) but NOT the item tables. The item's description, its parts templates (`Вес: %g кг`), the panel's row label (`Вес`) and the numeric values that fill them are delivered by the HOST. So the answer to the plan's open question - who fills the %g - is: NOT the client and NOT a packaged member; it is the host's per-item stat data."
+    },
+    "the_stat_candidates_checked_and_excluded": {
+      "classification": "PROVEN (each excluded by a measured differential, not by absence of a search)",
+      "the_itm_tail_first_dword": "`items\\data\\<id>.itm`'s tail's first dword is 1 for the 1019 and 0 for the money (812), the sword (568), the arrow (1661) and the 1695 - and the 1019's is the only non-zero one among them, which LOOKS like the 0.1 kg weight (1 unit). It is REFUTED as the weight: a sword with weight 0 is implausible, and the money's zero agrees with the tooltip's missing weight line but only accidentally. The field is better explained by the tooltip's rarity line - the 1019's tooltip shows `Уникальный` (itemdescparts key 0) and the money's shows no such line - so it is a uniqueness/rarity flag, not the weight. NOT used as a weight source.",
+      "the_itm_tail_shape": "The 1019's tail is 76 bytes = three extra dwords + the record's +0x14..+0x54 mirror (verified dword by dword against the live record), and the money's tail is the same 76 bytes with the first dword 0. Neither tail contains a float or a plausible weight literal; the variable part (76..276 bytes over the 1848 members) belongs to the SERVER's parser, which is packed.",
+      "the_record_stat_list": "The live 1019 record's +0x80 block holds five (id,value) pairs - (926,210),(971,241),(1464,169),(1490,243),(1516,57) - while the money's is empty. That is the right SHAPE for a per-item stat list, but no value in it is 1 (the recovered 0.1 kg unit) or 100 (grams), and the ids are in the item-id range, so this list is not identified as the stat table either.",
+      "the_saved_record": "The saved records of all ten authoritative slots carry the same constant 100 at +0xB4, which Iteration1026 refuted as the weight; the save therefore offers no weight input either."
+    },
+    "the_port_verdict": {
+      "classification": "PROVEN (bounded negative for the port)",
+      "what": "There is NO packaged or saved source for item1019's weight. The port therefore CANNOT display a source-derived weight: the packaged part-41 template supplies the label and the unit, but the numeric input is host-owned. The port's honest behaviour for the item weight remains UNSUPPORTED, and the plan's instruction `Missing/ambiguous/corrupt/unsupported input must retain honest unsupported behavior` applies. Hardcoding the retained 0.1 kg stays refused.",
+      "what_the_port_can_already_do": "The port can already render the packaged description bytes (Iteration988) and could render the packaged part-41 TEMPLATE TEXT; what it cannot obtain is the value. The recovered panel producer (Iteration1026) is likewise not portable: the carried weight is the actor's own vtable +0x3C total and the maximum is 20*Str + 20*Agi + base - the port has no equivalent hero-panel row to carry it into, so integrating it would be a NEW feature rather than the requested item-weight property."
+    },
+    "the_remaining_one_native_observation": {
+      "classification": "PROVEN (the observation is specified; not executed in this iteration)",
+      "what": "The plan allows one bounded native observation for a genuinely necessary missing value. The missing DISCRIMINATING RESULT is now precise: does the CLIENT's own memory contain the FORMATTED line `Вес: 0.1 кг` (CP1251) during the 1019 hover? If yes, the host delivered the finished text and the client never held the template - the host-delivery conclusion becomes PROVEN_RUNTIME and the item's numeric source is provably outside every packaged and saved artefact. If no, the client formatted it itself and the template must reach it by a non-literal path, which would reopen the client's route. The existing read-only census machinery (the Iteration1022 memory census) and the existing gated slot1/hover route (the Iteration987 runner) cover this without new probe infrastructure.",
+      "why_not_this_iteration": "This iteration is a static census and a module-string audit; the observation needs a live gated session, and the plan forbids a start spent solely on probe preparation - so the observation is the next start's work, with the machinery already in place."
+    },
+    "observation_class": "PROVEN_STATIC (exhaustive packaged census + module string audits)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Deliberate: there is no source-derived weight value to integrate, and the plan's rule is that missing input keeps honest unsupported behaviour. The port still declares weight unsupported."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No native session: this iteration is a packaged census and a module-string audit."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1025.json (display contract), -1026.json (the panel producer, the 0.1 kg unit, the +0xB4 refutation), -987.json/-988.json (the native hover)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C030 r1 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration is a packaged census plus module byte audits of the authoritative Client.dll and Server.dll."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies; the unchanged suites still pass."
+    },
+    "actual_consumer": "Not exercised: there is no sourced weight value to display.",
+    "unit_suite": "python -m unittest tests.test_item_catalog: OK (unchanged).",
+    "cleanup": "No native process was launched; no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The item's numeric weight input is HOST-OWNED and is not present in any packaged member or saved record; recovering it needs the packed host module, or the host's stat table.",
+    "The one bounded native observation that would settle the host-delivery conclusion (the formatted `Вес: 0.1 кг` string in the client's memory during the hover) is specified but not yet executed.",
+    "The 1019's stat list (926,210),(971,241),(1464,169),(1490,243),(1516,57) and the .itm's variable stat block remain unidentified; the server's .itm parser is packed.",
+    "The port's item weight therefore stays UNSUPPORTED, which is the honest state but not the plan's requested integration; no scale1/2 acceptance or wrong-source mutation was run.",
+    "RE-C029's carried limits stand unchanged: the RL_5 controlled actor still shows the chain-resolved PORT_ONLY Siger stand-in; the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1027,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1027 bumps the STATE header counter to 1027 and replaces the single Current NEXT."
+  },
+  "next_action": "RE-C030 r1's FOURTH and last start (1028; the r4/r1 review falls due immediately after it). The next start is the ONE bounded native observation the plan allows, and the machinery already exists: in the gated slot1 session with the 1019 hovered (the Iteration987 route), run the read-only client memory census (the Iteration1022 machinery) for the CP1251 bytes of the FORMATTED line `Вес: 0.1 кг` and separately for the parts TEMPLATE `Вес: %g кг`. A hit on the formatted line and none on the template makes the host-delivery conclusion PROVEN_RUNTIME and proves the item's numeric source lies outside every packaged and saved artefact; the opposite result reopens the client route. Do NOT begin this observation as a probe-preparation-only start, do NOT hardcode 0.1, and do not integrate a panel row the port does not have. After 1028 the r1 review is due: the honest closing outcome is the recovered display contract + the recovered panel producer and 0.1 kg unit + the PROVEN host-ownership of the item's numeric weight, with the port's item weight left explicitly UNSUPPORTED unless the observation changes that."
+}
