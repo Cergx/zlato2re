@@ -1,135 +1,116 @@
-<!-- re-plan {"cycle_id":"RE-C030","revision":1,"status":"active","type":"native item-weight producer and read-only consumer integration","global_milestone":"G3","baseline_iteration":1024,"review_baseline":1024,"N":4,"latest_review":"reviews/review-RE-C029-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C031","revision":1,"status":"active","type":"native unique-item classification and read-only consumer integration","global_milestone":"G3","baseline_iteration":1028,"review_baseline":1028,"N":3,"latest_review":"reviews/review-RE-C030-r1.md"} -->
 
-# RE-C030 — Native-backed weight in the earned-item inspection consumer
+# RE-C031 — Source-backed unique-item classification in earned-item inspection
 
 ## Outcome and accounting
 
-Recover the numeric input, unit and formatting producer for the native-observed
-item1019 weight and integrate that source-derived value into the existing
-current-owner read-only detail view. Accept the real consumer at scales1/2.
-Do not hardcode the retained0.1kg display or require an entire equipment system.
+Recover the actual classification input/producer that selects the native-observed
+`Уникальный` label for earned1019, then integrate the source-derived result into
+the existing current-owner read-only detail consumer. Accept real scales1/2 with
+an informative812 control and a meaningful wrong-source mutation/restoration.
+The packaged label alone is not the classification predicate.
 
-**NEW cycle, r1, G3; baseline/review1024; N=4,0/4 starts.**
-First unused iteration1025. Four starts normally cover the dependent outcome;
-review earlier only under the protocol conditions below. Hard maximum10 unique
-starts includes failed/interrupted/research-only work, not just completed reports.
+**NEW cycle, r1, G3; baseline/review1028; N=3,0/3 starts.**
+First unused iteration1029. N is a finite interval maximum, not a quota; every
+failed/interrupted/research-only substantive start counts toward hard maximum10.
+One coherent producer/caller/implementation/consumer outcome, not one cycle per query.
 
-**RE-C029 is CLOSED PARTIAL**, final r4,1015–1024,10/10 total starts;
-r4 exhausted3/3. Its intended native visual identity/integration was not achieved.
-Its final plan/reports/closure are immutable under `reviews/archive/RE-C029/`.
-1015/1020 ledger completed values are read as PARTIAL;1024 partial is accurate.
-No appearance continuation, budget extension or same-task rename is authorized.
+**RE-C030 COMPLETED**, final r1,1025–1028:4/4 interval starts,4/10 cycle starts;
+four reports, no unfinished iteration. Its final plan and all starts/reports
+are immutable under `reviews/archive/RE-C030/`. The weight outcome is closed,
+not awaiting another native capture or the unused six starts.
+RE-C029 remains CLOSED PARTIAL10/10; appearance/body/startup work stays parked.
 
-Selected plan is not permission to start: default must verify/activate
-`reviews/transitions/RE-C029.json`, dispatch ONE fresh closed-C029
-`re-results-reporter` via existing @task, verify and acknowledge it, then re-read
-live STATE/status and execution gates. Pending review/reporting blocks new RE.
-No new user approval, model-map change or additional primary is needed.
+This plan is not permission to start. Default must verify
+`reviews/transitions/RE-C030.json`, align STATE/sole NEXT, activate RE-C031 and
+closed-C030 reporting pending, then dispatch ONE fresh re-results-reporter via
+existing @task, verify/acknowledge it, and re-read live execution gates.
+No next-cycle RE while review/transition/reporting is pending. No new user gate.
 
-## Established baseline and necessary reuse
+## Established baseline and required reuse
 
-- `evidence/product-iteration-987.json` and product988 retain the independent
-  native item1019 hover: the same Hero current-owner record kind25/ref1019/1,
-  beside currency kind18/ref812/1000, visibly shows0.1kg. This is an observed
-  display result, not recovered numeric-field semantics or native lookup code.
-- Product988 integrated exact packaged description bytes into the real L1_3
-  current-owner selection/detail consumer. Description/name joins, immutable
-  row/owner binding, stale selection rejection, hide/reopen and destination
-  invalidation already exist. Do not redo C022's completed description outcome.
-- Reuse `replay/item_catalog.py`, `replay/inventory.py`, existing item/template,
-  archive/SDB/host-path helpers, `replay/input_play.py`, `tests/test_ui_panel.py`
-  and the existing988 native/detail/UI artifacts and consumer smoke lifecycle.
-  Discover and read actual callers before changing them; no parallel registry,
-  decoder or generic inspector framework.
-- Catalog/description source controls are not proof of weight. The actual
-  weight-field/unit/instance-to-template producer remains to be recovered.
-  No rarity flag, price, equipment action, grant or native selector parity is
-  supplied by the0.1kg screenshot alone.
-- Current movement/presentation stays unchanged: RL_5 uses an explicit
-  chain-resolved fail-closed PORT_ONLY Siger stand-in, NOT the controlled actor's
-  native runtime appearance resource. C029's hero audio/shader resource family
-  is recovered but visual body/party-spawn producer and startup remain unknown.
+- Products987/988 retain the same native owner39 kind25/ref1019/1 beside
+  kind18/ref812/1000.1019 hover includes `Уникальный`; packaged
+  `sdb\items\itemdescparts.sdb` key0 supplies that exact label (plain CP1251).
+  This is content agreement, NOT the producer that selects the label.
+- Products1025–1028 and review-C030 recover fourth-tail-dword weight, native
+  0.1kg unit and part41 format. Production1019 read-only inspection and real
+  scale1/2 wrong-source/restore acceptance are complete; preserve those controls.
+- **The first tail dword is UNRESOLVED.**1027's rarity inference is withdrawn.
+  Neither its1019=1/812=0 differential, a text marker, a name, a template-ID
+  exception nor the screenshot alone proves uniqueness/rarity semantics.
+- Reuse `replay/item_catalog.py`, existing current-owner immutable row binding,
+  `replay/input_play.py`, keyed SDB/archive/host-path helpers, focused observing
+  tests and committed1028 consumer harness. Read actual callers before edits;
+  no parallel registry/decoder or general inspector framework.
+- General inventory/admission/equipment/native selector parity remains open.
+  RL_5 still displays the explicit PORT_ONLY Siger stand-in, not the controlled
+  actor's native body. No appearance continuation is selected.
 
 ## Dependent work and intended-consumer acceptance
 
-1. **Recover the required weight input and display semantics.** Start at the
-   existing supported1019 instance/template/detail join and retained native
-   hover, following only necessary source/caller/native field producers. Resolve
-   the numeric field, unit conversion and displayed precision with mechanically
-   pinned source bytes/dataflow and an informative independent control. Separate
-   instance, template, quantity and displayed-unit effects; do not label an
-   adjacent field as weight from coincidence. Existing evidence and exact
-   package members should be reused, not another broad item census.
-   If a native observation is genuinely necessary, state the one missing value/
-   discriminating result and use existing bounded gated machinery; no start
-   solely for probe preparation. Retained evidence is preferred over recapture.
-2. **Integrate only the supported read-only property through existing callers.**
-   Carry exact owner/row/template/source provenance into the existing detail
-   producer and renderer. Compute the value from recovered inputs, not screenshot
-   literals, names or fallbacks. Missing/ambiguous/corrupt/unsupported input must
-   retain honest unsupported behavior. Keep812 as an explicit informative
-   control, not invented weight semantics. Update all affected callers, focused
-   observing tests/floors and launch docs; preserve existing description/name.
-   No inventory/named/quest/equipment or movement state mutation on inspection.
-3. **Accept the actual current-owner consumer at scales1/2.** Through ordinary
-   controls, reach the earned1019 row, select it and show the source-derived
-   weight matching the retained independent native display. A valid wrong-row/
-   weight-source mutation must make the observing identity/value check fail,
-   and restored production inputs pass; malformed-input rejection alone is
-   insufficient. Verify hide/reopen, stale-owner/row rejection, destination
-   invalidation,812 unsupported/control behavior and invariant gameplay state.
-   Pin exact source/attempt/member/screenshot identities and distinguish
-   acceptance callbacks from teardown errors. Preserve attempts in distinct paths.
+1. **Recover the required classification predicate and label producer.**
+   Follow the supported1019 item/template join and retained native control to
+   the actual source field/producer deciding key0 (or its proven equivalent).
+   Pin bytes/dataflow, instance/template distinctions and a discriminating
+   positive/negative control. Resolve required producers; do not require all
+   item stats, a whole rarity hierarchy or an equipment subsystem.
+   Prefer retained evidence and existing targeted methods. If native observation
+   becomes necessary, name the single missing discriminator and reuse bounded
+   gated machinery; no preparation-only start or broad census.
+2. **Integrate the supported predicate through existing read-only callers.**
+   Render the packaged label only from supported source-backed classification;
+   retain owner/row/source identity and fail closed on unknown/corrupt/mismatched
+   inputs. No hardcoded1019-is-unique branch, withdrawn-field fallback or inferred
+   category/action. Update affected callers, focused observing regressions/floors
+   and launch/limits docs. Keep description/weight and all gameplay state intact.
+   Combine source recovery and implementation in one start when feasible.
+3. **Accept the real production current-owner consumer at scales1/2.**
+   Reach earned1019 through ordinary controls, select it and show classification
+   matching the retained native label.812 is an explicit informative control,
+   not a fabricated native detail. A valid wrong classification SOURCE must
+   fail the observing label/identity predicate; restored production inputs pass.
+   Cover hide/reopen, stale owner/row rejection, scene invalidation and invariant
+   inventory/named/quest/equipment/movement state. Preserve weight/description.
+   Pin source/member/harness/attempt identity and attributable visible output;
+   retain distinct failed/successful paths and distinguish callback/teardown errors.
 
-These are dependent checkpoints, not three query-only iterations or a quota.
-Combine source recovery, implementation and observing regression whenever the
-contract supports it. A fixture, field dump or matching hardcoded tooltip is
-intermediate, not intended-consumer acceptance. A bounded supported1019 property
-does not require general inventory/admission, native slot layout or equipment.
-
-**Completed means:** source-backed weight input/unit/format recovered, connected
-through existing current-owner producer/caller to actual scale1/2 read-only
-inspection, independent native-content agreement, meaningful mutation/restore
-and lifecycle/state-invariance acceptance. If the producer cannot be recovered,
-report that honestly without substituting rarity, audio, appearance or fixtures.
+**Completed means:** actual classification input/producer recovered, connected
+to the supported current-owner consumer, accepted with independent native-content
+agreement and meaningful mutation/restoration at scales1/2. A label fixture,
+source dump or text-only template discovery is intermediate, not acceptance.
+If the predicate remains unrecovered, report it honestly; do not substitute
+another property or rename this outcome to gain budget.
 
 ## Boundaries, review and safety
 
-No appearance/body/startup campaign, wear/material decoder, new route family,
-dynamic NPC/formation, combat/trade/equipment action, general item schema/VM,
-travel/voice transport, save/checkpoint polish, speculative renderer/occlusion,
-cache/telemetry/optimization or driver/model change. C017/C020/P382/Ivlis stay
-paused; C023/C024/C029 stay closed. Rarity and broader native inventory parity
-remain unsupported unless a necessary dependency, not a second selected outcome.
+No general rarity/stat schema, item use/grant/equipment/combat/trade, new route
+family, appearance/body/startup, travel/voice transport, broad VM, checkpoint
+polish, renderer speculation, framework/cache/telemetry/optimization or driver/
+model change. C017/C020/P382/Ivlis remain paused; C023/C024/C029/C030 stay closed.
+The pre-existing lifecycle-SHA/test-name failures are not selected implementation
+scope; fix a necessary local harness issue without sweeping unrelated work.
 
-Default may fix local queries/harnesses, follow necessary dependencies and
-change methods within this outcome. Review at4 starts, achieved outcome,
-materially invalidated route/scope, necessary protected-file change, or repeated
-equivalent failures with no useful in-plan alternative. Never review each local
-obstacle. At hard maximum10 close honestly; never rename/reset to regain budget.
-Immediate safety stops remain. Incomplete acceptance is not a user-only blocker.
+Review at3 starts, achieved outcome, materially invalidated route/scope,
+necessary protected-file change or repeated equivalent failures with no useful
+in-plan alternative. Default may follow dependencies/change methods/fix local
+queries within this outcome; do not review every obstacle. At10 unique starts
+close honestly. Incomplete acceptance/N exhaustion is not a user-only blocker.
+Immediate safety stops remain; optional UA-C023-ATTACH is not a PID request/gate.
 
-Observed C029 failures and reused outputs are operational/provenance problems,
-not measured rendering cost. Performance benefit is unmeasured; no optimization
-cycle or standalone observation polishing is selected. Use focused checks and
-the existing consumer harness rather than repeating whole closed campaigns.
+Resolve roots through `automation.host_paths`; protect authoritative/legacy
+inputs. Controlled output stays under project_root; runtime writes only under
+disposable/work. Before native work recheck mode/STOP/one-primary/owned processes
+and all relevant screenshot/input/instrumentation/cleanup gates. Only operator
+clears STOP. No privilege bypass or global-policy change.
 
-Resolve roots via `automation.host_paths`; protect authoritative/legacy inputs.
-All controlled output stays inside project_root, runtime writes only under
-disposable/work. Read live mode/STOP/one-primary/owned-process state before native
-work; apply relevant skills, module/identity validation, screenshot/input gates,
-reversible instrumentation/restoration/readback, detach and owned shutdown.
-No privileged bypass, guessed pointers/calls or global policy changes; ordinary
-UAC needs operator confirmation. Unmonitored reset census is not Procmon proof.
-Only operator clears STOP. Optional UA-C023-ATTACH is not a PID request or gate.
+## Closure and activation provenance
 
-## Close, activation and reporting provenance
-
-Latest review: `reviews/review-RE-C029-r4.md`, CLOSED PARTIAL.
-Closed cycle inputs: `reviews/archive/RE-C029/reporter-inputs.json`.
-Final r4 plan/reports were archived and byte/hash checked before this cutover.
-Earlier r1–r3 revision archives/receipts remain historical, not cycle closes.
-Ready receipt: `reviews/transitions/RE-C029.json`; default alone verifies,
-aligns factual STATE/sole NEXT, activates and acknowledges required reporting.
-This new task is item-property producer/consumer integration, not continuation
-of the exhausted native-appearance outcome. Ready files alone do not activate it.
+Latest review: `reviews/review-RE-C030-r1.md`, MET / close COMPLETED.
+Final r1 plan/reports were archived verbatim and byte/hash checked before cutover;
+closure and reporter inputs: `reviews/archive/RE-C030/`.
+Ready receipt: `reviews/transitions/RE-C030.json`; default alone verifies,
+aligns factual STATE/sole NEXT, activates and settles required reporting.
+The Russian closed-C030 result must retain corrections and bounded PORT_ONLY
+limits, not promote old no-packaged-source/rarity claims or generic parity.
+Performance benefit is unmeasured; no optimization campaign is selected.

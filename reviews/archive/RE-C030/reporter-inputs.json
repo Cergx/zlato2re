@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C030",
+  "iteration_range": [
+    1025,
+    1028
+  ],
+  "status": "completed",
+  "dispatch_owner": "default",
+  "reporter": "re-results-reporter",
+  "role": "@task",
+  "dispatch_order": "verify-transition; align STATE; activate RE-C031 and pending closed-C030 reporting; one fresh reporter; verify unique complete Russian block and actual routing; reported --cycle RE-C030; only then next-cycle RE",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "primary_inputs": [
+    "reviews/archive/RE-C030/task-plan-r1.md",
+    "reviews/archive/RE-C030/iteration-reports.md",
+    "reviews/archive/RE-C030/closure.json",
+    "reviews/review-RE-C030-r1.md",
+    "reviews/archive/RE-C030/review-r1-inputs.json"
+  ],
+  "evidence_inputs": [
+    "evidence/product-iteration-1025.json",
+    "evidence/product-iteration-1026.json",
+    "evidence/product-iteration-1027.json",
+    "evidence/product-iteration-1028.json"
+  ],
+  "acceptance_inputs": [
+    "runs/iteration1028-item-weight-scale1/ui/smoke-result.json",
+    "runs/iteration1028-item-weight-scale1/ui/weight-checks.json",
+    "runs/iteration1028-item-weight-scale2/ui/smoke-result.json",
+    "runs/iteration1028-item-weight-scale2/ui/weight-checks.json"
+  ],
+  "harness_inputs": [
+    "runs/iteration1028-item-weight/ui_smoke.py",
+    "runs/iteration1028-item-weight/iteration1028_weight_checks.py"
+  ],
+  "direction_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "result_requirements_ru": [
+    "RE-C030,1025–1028,ограниченная цель выполнена;4/4 старта интервала,4/10 цикла.",
+    "Вес1019 берётся из четвёртого dword хвоста .itm:1 единица=0,1кг;812=0. Шаблон Вес: %g кг закреплён в SDB.",
+    "Клиентский производитель строки панели восстановлен, но сама панель не перенесена. Существующий read-only потребитель показывает Вес: 0.1 кг без подстановки значения.",
+    "Реальный Tk на масштабах1/2:чистый выход,нет ошибок;искажённый источник даёт2.1кг и проваливает нативную проверку,восстановление возвращает0.1кг;игровое состояние неизменно.",
+    "Подавление нулевого веса PORT_ONLY;поддержка ограничена1019;остальные поля/редкость не восстановлены. Нет нового использования/экипировки или общей системы инвентаря.",
+    "Старые отрицания1025–1027 отозваны;не утверждать полную зелёную suite или нативную внешность героя. Ссылка на review-RE-C030-r1.md."
+  ],
+  "writer_boundary": "Only RESULTS_RU and own temporary artifacts; do not edit plans/state/evidence/code. One unique cycle_result block; repair incomplete existing block rather than append duplicate."
+}

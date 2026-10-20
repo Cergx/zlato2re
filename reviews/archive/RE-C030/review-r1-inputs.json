@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C030",
+  "review_revision": 1,
+  "agent_id": "ReStrategistC030R1Review",
+  "state_high_water": 1028,
+  "workflow_decision_observed": "review_pending",
+  "input_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "15317957357c0bc43906f202536dc8eeb47d89f47cc3140443d65f6acba20039",
+    "AUTONOMOUS_RE_REPORTS.md": "a748f7f75bbd9b397e74a8e01c18b1de9d2e5d5c92ecbd96c1a421d57ed50f82",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "304090ec3f47388b46ac125e0f1a56ac95c56f8bd8476bbce131c286bf77945e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2a57bd990589b6c462c9db159eeda5ce34ffc3dbaa70b938d6aeaff86a850338",
+    "AUTONOMOUS_RE_STATE.md": "8010568680e49ad94daf8e3a4f4a63c5b5586c2880e9c369bfa247f8dd7281da",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "32a75ad898ffff371e0361ebab6ca5844cf79b87cbc5468af702aeb1f7fa9f62",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "1f64b4766d9e2d4e9a26538f9f8e8f8aed011247920764ad379341136383a82b",
+    "AGENTS.md": "726b24929a7498a32f9a3cc66b39faa772f6e31a54d0758171eb1797c4f41336",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "19a5569c1b860ea0394ac17a21926ae8974b60c3aa7ed08a4653467f2ee540c9",
+    "replay/item_catalog.py": "ca3b66dbde20f1a87a1e426f35b7a70c56958d4f3d269819d28b524f8c18b259",
+    "replay/input_play.py": "f22a65da88f37e1541d16eee8170ec90971cbed45b6cbdb4d161fd91375ce42d",
+    "tests/test_ui_panel.py": "3bbf3c5cf6b5aa51b624d00d351ed2cff633b57a78661a256badbea005631c3d",
+    "tests/run_all.py": "f2d6b9c9517f6284fafa88b7ba1f50159034e488401fca649a5505133ce7fa7a",
+    "evidence/product-iteration-1025.json": "277d6e6f9c321ccddb489acacb748de7843016617b2233f8fa19f55bf4deb38f",
+    "evidence/product-iteration-1026.json": "efe3fab1370d1d4c05854f586631fbb1de386672370a148ce095b739af884050",
+    "evidence/product-iteration-1027.json": "d79e0ee7a99e888329a89204ef69a7b69132ec0963c1abdd492054ed89772bc9",
+    "evidence/product-iteration-1028.json": "4acc8c2e06cdaef9727bf51c6cf53e646ed379935c356ff466e005e8b3a38daf",
+    "runs/iteration1028-item-weight-scale1/ui/smoke-result.json": "d5aa668367ca08ca4984de5d7f198d443863e006939c5a2bb5dd14097899914a",
+    "runs/iteration1028-item-weight-scale1/ui/weight-checks.json": "9df53c7982ac646141c222844f66e84ac1d89f4ccb737f6f5a7dc9a1a58d614e",
+    "runs/iteration1028-item-weight-scale2/ui/smoke-result.json": "fc22c1e8f79177b8cac55b1ab03e0ad08e7f296a1ce4e98d82a045e8b64909b3",
+    "runs/iteration1028-item-weight-scale2/ui/weight-checks.json": "90e491732936c7ca4d356f02f6fbf8169aa56fa8a867024d18e9747375d5dcf2",
+    "runs/iteration1028-item-weight/ui_smoke.py": "0ab76a9d66c65358ea15a91b66ad30b42e05c6d4c69e97d4242cf578d15731a5",
+    "runs/iteration1028-item-weight/iteration1028_weight_checks.py": "ff5f372b7a6418e647f6585fe87a1a46b9b7aa69a2bc710a43bf63978d20d949",
+    "evidence/product-iteration-988.json": "5aee1a6b7414ebaaa84261c075041e30c2a2ef0bbc9fc64118e35d79601883ff",
+    "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc"
+  },
+  "production_commits": [
+    "b392a33",
+    "5f41db254ae385e1e74faf38279bc70ffdb80cd4"
+  ],
+  "preserved_starts": [
+    {
+      "iteration": 1025,
+      "iteration_id": "Iteration1025",
+      "cycle_id": "RE-C030",
+      "started_utc": "2026-10-20T09:18:19.418786+00:00"
+    },
+    {
+      "iteration": 1026,
+      "iteration_id": "Iteration1026",
+      "cycle_id": "RE-C030",
+      "started_utc": "2026-10-20T09:29:21.139060+00:00"
+    },
+    {
+      "iteration": 1027,
+      "iteration_id": "Iteration1027",
+      "cycle_id": "RE-C030",
+      "started_utc": "2026-10-20T09:35:03.850105+00:00"
+    },
+    {
+      "iteration": 1028,
+      "iteration_id": "Iteration1028",
+      "cycle_id": "RE-C030",
+      "started_utc": "2026-10-20T14:38:37+05:00"
+    }
+  ],
+  "preserved_reports": [
+    {
+      "iteration": 1025,
+      "iteration_id": "Iteration1025",
+      "cycle_id": "RE-C030",
+      "outcome": "partial",
+      "body_sha256": "9bfd7b78c4d2e89f91c091912e3b0de0488eb6cd86222d3a8420e807dbd0c2a4"
+    },
+    {
+      "iteration": 1026,
+      "iteration_id": "Iteration1026",
+      "cycle_id": "RE-C030",
+      "outcome": "partial",
+      "body_sha256": "f3b600de541f9f1a568841e991962b24d14525f2f28dbf5182c72cc984c17821"
+    },
+    {
+      "iteration": 1027,
+      "iteration_id": "Iteration1027",
+      "cycle_id": "RE-C030",
+      "outcome": "partial",
+      "body_sha256": "d2247cc83ac820dcb3b602d1fe1f16f4f202c0b4e1dab93faf784eba419058d1"
+    },
+    {
+      "iteration": 1028,
+      "iteration_id": "Iteration1028",
+      "cycle_id": "RE-C030",
+      "outcome": "completed",
+      "body_sha256": "476c283bb4c5b86713acaa88f2c89c935a923f18dab4a4cdba96deed2e3fc585"
+    }
+  ],
+  "verification_scope": "Selective static reads and artifact hashing only; no new runtime or tests. Archived plans/reports byte-equal to pre-transition inputs."
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C030-to-RE-C031",
+  "agent_id": "ReStrategistC030R1Review",
+  "closed_cycle": "RE-C030",
+  "next_cycle": "RE-C031",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C030-r1.md",
+  "review_sha256": "41534c7cc3376ea0c8885c47344e635859a61e24960f2181f58e79127c061ff1",
+  "next_plan_sha256": "d289a42bca16f28eda4bfdac4e6f3a65e7fb3c0dccd568952b372e4b6b1bbfe7",
+  "global_plan_sha256": "620a5921d24ebbb153f97c41d730f6f7c24e18828c1c6b47bcaff9632ec59454",
+  "user_actions_sha256": "33269f104ee9fffe42d45886cfe605bafc491aa7b09493e36c3475174a06f33e",
+  "reports_sha256": "ca2fb1f24ea16dba5f48cfcf5b7b5cf07a523cc584c45d03dd8eee4bc5e17292",
+  "closure_path": "reviews/archive/RE-C030/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C030/task-plan-r1.md",
+      "sha256": "15317957357c0bc43906f202536dc8eeb47d89f47cc3140443d65f6acba20039"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C030/iteration-reports.md",
+      "sha256": "a748f7f75bbd9b397e74a8e01c18b1de9d2e5d5c92ecbd96c1a421d57ed50f82"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C030/closure.json",
+      "sha256": "b43420eaa698c5bea8641a48a6068f8bf1d1bcc4e396a3b4ea773a030531b05d"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C030/global-plan-before-c031.md",
+      "sha256": "304090ec3f47388b46ac125e0f1a56ac95c56f8bd8476bbce131c286bf77945e"
+    },
+    {
+      "path": "reviews/archive/RE-C030/user-actions-before-c031.md",
+      "sha256": "2a57bd990589b6c462c9db159eeda5ce34ffc3dbaa70b938d6aeaff86a850338"
+    },
+    {
+      "path": "reviews/archive/RE-C030/review-r1-inputs.json",
+      "sha256": "d77b52411daa1a5f878d78e42becd42e79ed88d94fcf9b7a9f6a37097b68e8f1"
+    },
+    {
+      "path": "reviews/archive/RE-C030/reporter-inputs.json",
+      "sha256": "e474b0304798408f585b7521d57b60ba8901ac4a3bcc05e5b4e2c990c844c657"
+    },
+    {
+      "path": "reviews/archive/RE-C030/transition-verification.json",
+      "sha256": "99bd51bb8da8bbe31bef1a822c1cda78d77e567199943e2ae3fe882e0386cff7"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "revision": 1,
+    "baseline_iteration": 1024,
+    "review_baseline": 1024,
+    "N": 4,
+    "preserved_iterations": [
+      1025,
+      1026,
+      1027,
+      1028
+    ],
+    "counted_starts": 4,
+    "cycle_hard_max": 10,
+    "interval_starts": 4,
+    "unfinished": [],
+    "recorded_outcomes": {
+      "1025": "partial",
+      "1026": "partial",
+      "1027": "partial",
+      "1028": "completed"
+    },
+    "outcome_reconciliations": {
+      "1025": "partial milestone; +0xB4/grams and no-stat-values claims withdrawn; display contract stands; packaged input added by1028 correction",
+      "1026": "partial milestone; no-packaged-source/no-stat-values verdict withdrawn; panel producer stands, not integrated",
+      "1027": "partial milestone; text-marker numeric-value absence false negative and first-dword rarity claim withdrawn; obsolete memory-census next action not authorized",
+      "1028": "completed bounded outcome; reconstructed single start accepted with timestamp disclosure; report helper-written; final short-tail parser returns None and weight resolver fails closed, superseding report wording; own regression fixed, acceptance rerun; two unrelated pre-existing suite failures remain"
+    }
+  },
+  "successor": {
+    "revision": 1,
+    "type": "native unique-item classification and read-only consumer integration",
+    "global_milestone": "G3",
+    "baseline_iteration": 1028,
+    "review_baseline": 1028,
+    "N": 3,
+    "counted_starts": 0,
+    "first_unused_iteration": 1029,
+    "outcome": "Source-backed unique-item classification/packaged label integrated through existing read-only current-owner1019 inspector; scale1/2 actual consumer mutation/restoration; no withdrawn first-dword assumption."
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C030/reporter-inputs.json",
+  "closed_cycle_reporter_inputs": [
+    "reviews/archive/RE-C030/task-plan-r1.md",
+    "reviews/archive/RE-C030/iteration-reports.md",
+    "reviews/archive/RE-C030/closure.json",
+    "reviews/review-RE-C030-r1.md",
+    "reviews/archive/RE-C030/review-r1-inputs.json",
+    "evidence/product-iteration-1025.json",
+    "evidence/product-iteration-1026.json",
+    "evidence/product-iteration-1027.json",
+    "evidence/product-iteration-1028.json",
+    "runs/iteration1028-item-weight-scale1/ui/smoke-result.json",
+    "runs/iteration1028-item-weight-scale1/ui/weight-checks.json",
+    "runs/iteration1028-item-weight-scale2/ui/smoke-result.json",
+    "runs/iteration1028-item-weight-scale2/ui/weight-checks.json"
+  ],
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C030-r1.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "**RE-C030 COMPLETED**, final r1, G3, iterations1025–1028: interval4/4 (N4, baseline/review1024), cycle4/10 starts, four reports, no unfinished iteration. Packaged fourth-tail-dword weight input (1019=1,812=0), native0.1kg unit and part41 `Вес: %g кг` now feed the existing read-only1019 detail consumer. Actual production Tk scales1/2 have clean exits, zero errors and meaningful wrong-source2.1kg/native-line-fails then restored0.1kg-passes acceptance with unchanged gameplay state.1026's panel producer is recovered, not integrated. Zero suppression is PORT_ONLY; support bounded; other tail fields unresolved. 1025's +0xB4/grams and no-stat-values readings,1026's no-packaged-source verdict, 1027's packaged-value absence and first-dword rarity claims are WITHDRAWN by1028. Final parser accepts short tails as weight_units=None; weight resolver fails closed.1028's own mandatory-tail regression was repaired before acceptance reruns; two unrelated pre-existing suite failures remain.1028's reconstructed start/helper-finished report reconcile accounting without erasing any start. Archives:reviews/archive/RE-C030/; review:reviews/review-RE-C030-r1.md. RE-C029 remains CLOSED PARTIAL and its native-body/startup limits stand. Selected RE-C031 r1/G3/N3, baseline/review1028,0/3 starts, pending transition activation and verified closed-C030 reporting; first unused iteration1029.",
+  "current_next_exact": "**Current NEXT —** Verify `reviews/transitions/RE-C030.json` with `python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C030.json`, align STATE to this completed review, then activate with `python tools/re_workflow.py activate --receipt reviews/transitions/RE-C030.json`. Confirm RE-C031 active and closed-RE-C030 reporting pending; dispatch ONE fresh re-results-reporter via existing @task using `reviews/archive/RE-C030/reporter-inputs.json`; verify its unique complete Russian result and actual routing, acknowledge with `python tools/re_workflow.py reported --cycle RE-C030`. Then re-read live STATE/plan/status, STOP/mode/one-primary/owned-process gates; begin unused Iteration1029 exactly once for RE-C031's source-backed unique-item classification-to-current-owner inspection outcome (N3), not another weight or appearance campaign. No next-cycle RE while transition/reporting is pending.",
+  "pending_review_resolution": "Decision complete; default keeps pending gate until verified transition/activation. Activation must show RE-C031 active with closed-RE-C030 reporting pending, then one fresh verified @task reporter before C031 RE. No reviewer-owned status mutation.",
+  "verification_path": "reviews/archive/RE-C030/transition-verification.json",
+  "verification": "Final plan and all starts/reports archived byte-identically before replacement; final successor/owner files selectively read and hashed;14 protected file hashes unchanged. Ready receipt written last. Parent runs helper verify-transition/activate and verifies reporter routing. No tests/build/native runtime/research/agents/staging/commit."
+}
