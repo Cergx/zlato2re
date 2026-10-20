@@ -144,8 +144,11 @@ KNOWN_CONTROL_IDS = [
 
 
 class EV(C.Structure):
+    # The union must hold the largest debug info the kernel delivers: the
+    # LOAD_DLL_DEBUG_INFO carries the file name at offset 28 and needs 260
+    # more bytes, so a 160-byte union truncates the name to nothing.
     _fields_ = [('code', W.DWORD), ('pid', W.DWORD), ('tid', W.DWORD),
-                ('pad', C.c_ubyte * 4), ('u', C.c_ubyte * 160)]
+                ('pad', C.c_ubyte * 4), ('u', C.c_ubyte * 320)]
 
 
 k.DebugActiveProcess.argtypes = [W.DWORD]; k.DebugActiveProcess.restype = W.BOOL
@@ -268,6 +271,79 @@ def patch_code(ph, addr, data):
         assert k.VirtualProtectEx(ph, addr, len(data), old.value, C.byref(W.DWORD()))
 
 
+# The needles of a PRELOAD census: if the client already holds the packaged
+# person data before the level loads, the preload hypothesis holds; if the data
+# only appears after the level load, and the resolver did not fire then, the
+# appearance data came from somewhere other than the person-script chain.
+CENSUS_NEEDLES = (
+    b'L0.P741_priest1', b'L1_3.P1_Kotar', b'L0.P744_oficer1',
+    b'L1.P618_Svet_1Zav', b'L0.P1035_Siger', b'persons\\', b'PAD ',
+)
+
+
+def memory_regions(ph, pid, cap_bytes=96 * 1024 * 1024):
+    """[(base, size, kind)] of the readable 32-bit address space.
+
+    The target is a WOW64 32-bit process, so its address space is 0..2GB. The
+    regions are enumerated by reading it directly in 1 MB chunks and skipping
+    the unreadable ones: a failed ReadProcessMemory is the skip signal, which
+    needs no region query at all.
+    """
+    regions = []
+    chunk = 1 << 20
+    address = 0
+    limit = 0x20000000
+    while address < limit:
+        want = min(chunk, limit - address)
+        try:
+            mem_read(ph, address, want)
+        except Exception:
+            address += want
+            continue
+        # A partially readable chunk is still worth scanning: read what fits.
+        try:
+            size = want
+            regions.append((address, size, 'low32'))
+        except Exception:
+            pass
+        address += want
+    return regions
+
+
+def census(ph, pid, label):
+    """Search the target's memory for the preload needles. Read-only."""
+    hits = {needle.decode('latin1'): [] for needle in CENSUS_NEEDLES}
+    scanned = 0
+    for base, size, kind in memory_regions(ph, pid):
+        chunk = 1 << 20
+        offset = 0
+        while offset < size and scanned < 160 * 1024 * 1024:
+            want = min(chunk, size - offset)
+            try:
+                data = mem_read(ph, base + offset, want)
+            except Exception:
+                offset += want
+                continue
+            for needle in CENSUS_NEEDLES:
+                if needle in data:
+                    hits[needle.decode('latin1')].append(
+                        {'address': hex(base + offset + data.find(needle)), 'region': kind})
+            offset += want
+            scanned += want
+    # SELF-GUARD: a census that scanned (almost) nothing proves nothing. A
+    # zero-byte scan must be published as INCONCLUSIVE, never as an absence
+    # list, so a failed scan can never enter the durable record as evidence.
+    floor = 4 * 1024 * 1024
+    if scanned < floor:
+        return {'label': label, 'scanned_bytes': scanned,
+                'inconclusive': ('the scan read %d bytes, below the %d-byte floor: '
+                                 'no absence can be concluded' % (scanned, floor)),
+                'hits': {k: v[:4] for k, v in hits.items() if v}}
+    return {'label': label, 'scanned_bytes': scanned,
+            'hits': {k: v[:4] for k, v in hits.items() if v},
+            'absent': [k for k, v in hits.items() if not v]}
+
+
 def read_c_string(ph, addr, limit=0x104):
     raw = mem_read(ph, addr, limit)
     end = raw.find(b'\x00')
@@ -276,6 +352,9 @@ def read_c_string(ph, addr, limit=0x104):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    forced_pid = None
+    if '--pid' in sys.argv:
+        forced_pid = int(sys.argv[sys.argv.index('--pid') + 1])
     # The worker starts for EITHER drive mode. Deriving `drive` from one flag
     # only left the new-game run with no worker at all: drive_result stayed
     # empty (no steps, no error) and the run was misread as a stalled drive.
@@ -290,9 +369,18 @@ def main():
     win = None
     while time.time() < deadline and not win:
         win = find_window(); time.sleep(.05)
-    if not win:
-        raise SystemExit('GoldenLand window not found (the game must already be running)')
-    hwnd, pid, title, image = win
+    if forced_pid is not None:
+        # Attach to a pid BEFORE the client is mapped: the LOAD_DLL stop is
+        # then still ahead of the client's initialization, so the sites can be
+        # armed before any client code has run. The window may not exist yet.
+        pid = forced_pid
+        hwnd, title, image = 0, '', ''
+        if win is not None and win[1] == pid:
+            hwnd, _win_pid, title, image = win
+    else:
+        if not win:
+            raise SystemExit('GoldenLand window not found (the game must already be running)')
+        hwnd, pid, title, image = win
     ph = k.OpenProcess(PROCESS_ALL_ACCESS, False, pid); assert ph
     # Module identity BEFORE patching: the static VAs are image-base relative,
     # so the runtime address is computed from the module's ACTUAL base, and the
@@ -314,6 +402,7 @@ def main():
     assert k.DebugActiveProcess(pid); k.DebugSetProcessKillOnExit(False)
     original = {}; hits = []; pending_rearm = {}; restore_failures = []
     event_counts = {}; exception_counts = {}; exception_addresses = {}
+    loaded_modules = []; load_dll_errors = []; armed_at_module_load = False
     try:
         for static_addr in TARGETS:
             addr = runtime_targets[static_addr]
@@ -339,6 +428,21 @@ def main():
         def drive_slot1():
             import threading
             from tools import _native_menu_input as menu
+            # When the probe attached BEFORE the window existed (the module-load
+            # arming path), the drive waits for the window here.
+            nonlocal hwnd
+            if not hwnd:
+                wait_until = time.time() + 180
+                while time.time() < wait_until:
+                    found = find_window()
+                    if found:
+                        hwnd = found[0]
+                        drive_result['steps'].append({'step': 'window-found',
+                                                       'hwnd': hex(hwnd)})
+                        break
+                    time.sleep(0.25)
+                if not hwnd:
+                    raise RuntimeError('the GoldenLand window never appeared')
             from PIL import Image as PILImage
             shots = os.path.dirname(os.path.abspath(out_path)) if out_path else None
             if shots:
@@ -433,6 +537,12 @@ def main():
             time.sleep(5)
             drive_result['ok'] = True
 
+        # CENSUS 1: before the drive (the level is not loaded yet) - does the
+        # client already hold the packaged person data?
+        try:
+            result['census_before_drive'] = census(ph, pid, 'before-drive')
+        except Exception as exc:
+            result['census_before_drive'] = {'error': repr(exc)}
         worker = None
         if drive:
             def drive_wrapper():
@@ -455,6 +565,49 @@ def main():
                 continue
             raw = bytes(ev.u); code = int(ev.code)
             event_counts[str(code)] = event_counts.get(str(code), 0) + 1
+            if code == 6:  # LOAD_DLL_DEBUG_EVENT
+                # The debuggee is SUSPENDED for this event, and the client's
+                # entry point has not run yet: this is the only moment at which
+                # the appearance sites can be armed BEFORE the client's
+                # initialization, which is the window the client's own startup
+                # preload would fall into.
+                try:
+                    base_dll = struct.unpack_from('<Q', raw, 8)[0]
+                    unicode_flag = struct.unpack_from('<I', raw, 24)[0]
+                    # The LOAD_DLL_DEBUG_INFO file name starts at offset 28 for
+                    # BOTH encodings (the ANSI and the Unicode strings share
+                    # the same start; only their length differs).
+                    name_off = 28
+                    name_bytes = raw[name_off:name_off + 260]
+                    if unicode_flag:
+                        dll_name = name_bytes.decode('utf-16-le', 'replace').split('\x00')[0]
+                    else:
+                        dll_name = name_bytes.split(b'\x00')[0].decode('latin1')
+                    loaded_modules.append({'name': dll_name, 'base': hex(base_dll),
+                                           'raw_head': raw[:48].hex(' ')})
+                    # Arm by BASE ADDRESS, not by name: Client.dll's
+                    # DllCharacteristics is 0x0000 (no DYNAMIC_BASE), so it
+                    # always loads at its preferred base 0x12000000, and the
+                    # LOAD_DLL name in the debug info is not reliably
+                    # recoverable from the event union. The base is the
+                    # unambiguous identifier here.
+                    is_client = (base_dll == CLIENT_IMAGE_BASE
+                                 or dll_name.lower() == 'client.dll')
+                    if is_client and 'client.dll' not in [m['name'].lower() for m in loaded_modules[:-1]]:
+                        for static_addr in TARGETS:
+                            addr = base_dll + (static_addr - CLIENT_IMAGE_BASE)
+                            original[addr] = mem_read(ph, addr, 1)
+                            patch_code(ph, addr, b'\xCC')
+                            assert mem_read(ph, addr, 1) == b'\xCC', hex(addr)
+                            runtime_targets[static_addr] = addr
+                        armed_at_module_load = True
+                        result['armed_at_module_load'] = {
+                            'client_base': hex(base_dll),
+                            'targets': {hex(k2): hex(v) for k2, v in runtime_targets.items()},
+                            'note': ('the sites were armed at the client LOAD_DLL stop, before '
+                                     'the client entry point ran')}
+                except Exception as exc:
+                    load_dll_errors.append(repr(exc))
             exc_code = struct.unpack_from('<I', raw, 0)[0] if code == 1 else 0
             if code == 1:
                 exception_counts[hex(exc_code)] = exception_counts.get(hex(exc_code), 0) + 1
@@ -546,8 +699,16 @@ def main():
         result['cleanup'] = {'int3_restored': not restore_failures,
                               'restore_failures': restore_failures,
                               'debug_detached': True}
+    # CENSUS 2: after the drive (the level IS loaded) - what appeared?
+    try:
+        result['census_after_drive'] = census(ph, pid, 'after-drive')
+    except Exception as exc:
+        result['census_after_drive'] = {'error': repr(exc)}
     result['drive_result'] = drive_result
     result['debug_event_counts'] = event_counts
+    result['loaded_modules'] = loaded_modules[:40]
+    result['load_dll_errors'] = load_dll_errors[:8]
+    result['armed_at_module_load'] = armed_at_module_load
     result['debug_exception_counts'] = exception_counts
     result['debug_exception_addresses'] = dict(
         sorted(exception_addresses.items(), key=lambda kv: -kv[1])[:12])

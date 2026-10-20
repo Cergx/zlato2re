@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1022,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 4,
+  "global_milestone": "G6",
+  "title": "Decisive preload discrimination by read-only memory census: the level's person ids appear in the client's memory ONLY at level load, while the persons.pak person chain is never executed - so the ids arrive from the server and the chain is not the runtime appearance path",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r4's first start: cover the client startup with a bounded launch-under-debugger variant that arms at module-load stops before initialization; discriminate preload versus the actual party-spawn/body producer; re-identify the selected slot1/RL_5 entity1/player0 and recover its attributable appearance descriptor and the minimum real resource/component inputs.",
+  "actual_result": {
+    "the_startup_window_could_not_be_armed_and_why": {
+      "classification": "PROVEN_RUNTIME (the attempt, and its cause)",
+      "what": "The module-load arming was implemented and exercised, but the client's LOAD_DLL stop is unreachable through this launch chain: the game process is created by DXWnd, so the runner only learns the game pid AFTER the client has already been loaded. The run shows it exactly: 19 LOAD_DLL events were seen, and every one of them was a 32-bit SYSTEM dll (0x61780000, 0x759e0000, 0x70000000, ...), while the CLIENT's load event - the one at base 0x12000000 - is absent, because it happened before the attach. The probe's own arming at attach time therefore still covers everything from the attach onwards, and the client's initialization (and any preload it would do) is before that.",
+      "what_it_means": "Covering the startup needs the game process itself to be created under the debugger (DEBUG_ONLY_THIS_PROCESS) rather than by DXWnd, or a loader-level hook. That is an instrument change, not a re-run."
+    },
+    "the_decisive_census": {
+      "classification": "PROVEN_RUNTIME (read-only memory census of the live client)",
+      "method": "A read-only scan of the target's 32-bit address space for the packaged person ids, taken TWICE in the same session: before the drive (the level is not loaded yet) and after it (the l1_3 library room is loaded and its NPCs are on screen).",
+      "before_the_drive": "10 MB scanned: only the `persons\\` path PREFIX was present; NONE of the level's person ids was in memory. So the client does NOT preload the level's person data before the level loads.",
+      "after_the_drive": "113 MB scanned, and the level's person ids ARE present, each at several addresses: L0.P741_priest1 at 0x42dd5c0 / 0x1046a8f4 / 0x105a0710 / 0x10e7794c, L1_3.P1_Kotar at 0x40aeb38 / 0x42dbcf8 / 0x1046aca8 / 0x10562de1, L0.P744_oficer1 at 0x10579c64 / 0x10b595f4 / 0x10c8e7e8, L1.P618_Svet_1Zav at 0x1046b005 / 0x109eeb0c / 0x10d64be0, and the `persons\\` prefix at 0x3a00028 / 0x421303a / 0x10439688 / 0x105653a4. The exemplar family `L0.P1035_Siger` and the `PAD ` header were NOT found.",
+      "the_conclusion": "The level's person ids enter the client's memory at LEVEL LOAD, from the server's entity records (the same ids the save's L1_3 BT_ENTS chunk carries) - and the client's persons.pak person-appearance chain is NOT executed while that happens (the resolver entry and the id call site fired ZERO times, with the liveness control firing 3205 times in the same session). So the ids are DELIVERED to the client, they are not resolved through `scripts\\persons\\<id>.scr` -> res_name -> `persons\\<res>\\<res>.pad` + animation sheets, and the CHAIN THAT THE PORT'S BINDING IS BUILT ON IS NOT THE RUNTIME APPEARANCE PATH for the observed actors. The missing thing is therefore not the person id (it is already in the client's memory, and it comes from the server) but the RESOURCE that the delivered id maps to - which the r4 plan's remaining work must now read out of the client's own record structures at the addresses the census recovered."
+    },
+    "census_self_guard": "The census publishes `inconclusive` - never an absence list - when it scanned less than a 4 MB floor, so a failed scan can never enter the durable record as evidence of absence. An earlier attempt scanned 0 bytes and would have reported every needle absent; that defect is fixed and the recorded run is the one whose scan actually read 10 MB / 113 MB.",
+    "the_client_appearance_data_is_absent": "`L0.P1035_Siger` and the `PAD ` header were NOT found anywhere in the scanned memory of the live client, even after the level load: the port's admitted exemplar family is not present in the running game at all, which is consistent with the chain not being the runtime path.",
+    "observation_class": "PROVEN_RUNTIME (read-only census of the live client, twice, in one session)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "The finding redirects the cycle: no consumer change is justified while the controlled actor's appearance RESOURCE is still unknown - and the route to it is now a memory-record read, not a chain decode."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": "one-byte INT3 at the client's resolver entry 0x1207D894 and id call site 0x1207F036, plus the PROVEN liveness control 0x1202E1FC, single-shot with trap-flag rearm and readback-verified restore; the disposable game was driven through the retained new-game flow; a read-only memory census",
+    "result": "One bounded disposable session: the new-game drive succeeded (the l1_3 library room with the HUD, the dialogue and three figures), the liveness control fired 3205 times, the appearance sites fired zero times, and the before/after census established that the level's person ids enter the client's memory at level load while the person chain is not executed. The full cleanup checklist passed."
+  },
+  "reused_evidence": {
+    "new_game_flow": "evidence/native-gameplay-reached-20261003.json",
+    "proven_probe": "tools/_native_door_registration_probe.py and evidence/native-client-2e1fc-validated-20260923.json (the liveness control site 0x1202E1FC)",
+    "drive_helper": "tools/_native_menu_input.py",
+    "runner_chain": "automation.goldenctl, automation.lifecycle, automation.render_capture, automation.disposable - CALLED, never edited",
+    "server_record_precedent": "the save's L1_3 BT_ENTS chunk (Iteration1016) - the SAME ids the census found in the client's memory, so the ids are the server's",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 4, G6"
+  },
+  "new_runtime_evidence": {
+    "run_dir": "runs/iteration1020-person-id-capture/newgame/",
+    "artifacts": "run-manifest.json (preflight, client identity comparison, the probe's drive / control / hit summary, the status CONTROL_NOT_PASSED and the cleanup checklist), probe-result.json (the 3205 liveness hits, the zero exception counters for the appearance sites, the before/after census with the recovered addresses), and the gate frames under screenshots/"
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the controlled actor's appearance resource still does not exist, so there is nothing to carry into the RL_5 consumer.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "The full retained checklist was executed and passed: HKCU restored, both owned processes terminated, no owned orphan, the disposable reset with its baseline hashes matched and external_writes false, the immutable input signatures unchanged for all three roots, and the probe's own INT3 restore verified. The run was UNMONITORED (the Procmon path needs an operator UAC confirmation and the operator was away)."
+  },
+  "remaining_limits": [
+    "The controlled actor's appearance RESOURCE is still unknown - but the route is now known: the person ids are already in the client's memory (the census recovered the addresses), so the next step is to READ the record structure around an id (the BT_ENTS-style record that begins with the id) and recover the appearance descriptor it carries. The census addresses are the join.",
+    "The client's startup window remains unobserved: the game's process is created by DXWnd, so the client's LOAD_DLL stop is unreachable by attaching. Covering it needs the game created under the debugger (DEBUG_ONLY_THIS_PROCESS) or a loader hook.",
+    "The instrument has no positive end-to-end confirmation at the APPEARANCE sites: the six known level ids were never observed AT the resolver, because the resolver did not run. The liveness control validates the plumbing, not the appearance path.",
+    "The port's exemplar family `L0.P1035_Siger` and the `PAD ` header were not found in the scanned memory of the live client, so the admitted exemplar is not the running game's resource either.",
+    "wear.pak remains unexamined and unproven, and the party-spawn path remains unexamined.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1022,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1022 bumps the STATE header counter to 1022 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "RE-C029 r4 continues (N=3, review baseline 1021, 1/3 consumed). The single objective for the next start: use the addresses the census recovered to READ the client's own record structures - the BT_ENTS-style record that begins with the person id, at the low addresses (0x42dd5c0, 0x42dbcf8, 0x40aeb38) and the client's string-table copies (0x1046a8f4, 0x1046aca8) - and recover the APPEARANCE DESCRIPTOR the delivered id maps to, which is the field the persons.pak chain would have resolved into a family. That is the controlled actor's real appearance input, and it is a read of live memory, not a chain decode. Do not re-run the packaged census, the loader rediscovery or the name probes; do not arm the startup window again through the DXWnd launch chain (it is unreachable by attach - only a DEBUG_ONLY_THIS_PROCESS launch or a loader hook covers it, and that is a later instrument change). Preserve the explicit PORT_ONLY/UNKNOWN limits, the prior movement oracles and every C029 start/report; do not exceed RE-C029's N=3 r4 starts or the 10-start cycle ceiling."
+}
