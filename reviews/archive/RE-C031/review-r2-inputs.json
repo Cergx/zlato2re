@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C031",
+  "reviewed_revision": 2,
+  "state_highwater": 1034,
+  "unique_started_iterations": [
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034
+  ],
+  "reviewed_interval_iterations": [
+    1032,
+    1033,
+    1034
+  ],
+  "recorded_outcomes": "all six partial and final",
+  "unfinished_iterations": [],
+  "failed_or_interrupted_iterations": [],
+  "failed_attempts_preserved": "1032 initial compressed-member corruption restored; 1033 modified-base rejection and silent no-op injection; all remain within their consumed starts/reports.",
+  "inspection": "Selective retained product/report/source reads; inspected baseline and intervened tooltip images and launch marker; no native rerun or implementation/test execution.",
+  "preimages": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "6d0592d7cd40c2a5b0ab3a9fd1bd0702a6cd37d547e92e6d1d770382cde5bf8d",
+      "bytes": 108718
+    },
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "fff0cabcf11feaa297202b26db76056e30a2a1e79fbba6cc9f020652a1b1239a",
+      "bytes": 8473
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "48e6820b4bafbb42bc739479eb41578b60a468b75b3c9184621be7c542dd512e",
+      "bytes": 25289
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "26bbbb37c13ce921217351bd80514c0ceefaa521c530fcc3c03d5ac78cb1eb57",
+      "bytes": 30136
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "8f1395b6c63138d0cc609c98988c2d2b31c9ef3b3cff8a31997ce8617c0e7464",
+      "bytes": 1613
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+      "bytes": 30618
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "53b4ccd7e42376ac18414fb8c7c313ea70a81efd3dd4d03d2dc295e39f6f21f4",
+      "bytes": 1183
+    },
+    {
+      "path": "reviews/transitions/RE-C031.json",
+      "sha256": "f307ad06bbe5de8c5f4383d90792ac515882b1d4da45cb90ea0f7e3b92a51b20",
+      "bytes": 7534
+    },
+    {
+      "path": "evidence/product-iteration-1029.json",
+      "sha256": "01332fea3b211e6e0b47211f13d81e0b27e08b50e582dba1f8da6ab94e8ac6be",
+      "bytes": 6760
+    },
+    {
+      "path": "evidence/product-iteration-1030.json",
+      "sha256": "2476144280dd0cffb775222df2cbdeb660b16f7b1d73e2399f639b8c0443a7bf",
+      "bytes": 9889
+    },
+    {
+      "path": "evidence/product-iteration-1031.json",
+      "sha256": "4e3df862581f3468e128bb9e4f6f9aa9fbf34f97a17c19506322430e4d058fc1",
+      "bytes": 8613
+    },
+    {
+      "path": "evidence/product-iteration-1032.json",
+      "sha256": "03d06da56a57bbcc70d0a75281b194a3c435e8e2d765aca5114543961a16528b",
+      "bytes": 11876
+    },
+    {
+      "path": "evidence/product-iteration-1033.json",
+      "sha256": "4fba804cf5dfb77ea5cab7e4ad810d9b8fe6863987db8a98bc33b8569be54ffb",
+      "bytes": 8632
+    },
+    {
+      "path": "evidence/product-iteration-1034.json",
+      "sha256": "6a636559de1f4eba0ca43895fbce88dc6ced3a0eb218ad4a3e60307f75db74f6",
+      "bytes": 9300
+    },
+    {
+      "path": "runs/iteration1033-d0-intervention-attempt2/INTERVENTION-SWAPPED.txt",
+      "sha256": "fd63d4bec465221666f5d42258adec48db69dc20e38d4c5f8fd9d9161af91b0a",
+      "bytes": 353
+    },
+    {
+      "path": "runs/iteration1033-d0-intervention-attempt2/item-observation.json",
+      "sha256": "718e00408072ee330cca269a48c76c630a4fde7447cc93027b40cc225db1b221",
+      "bytes": 711761
+    },
+    {
+      "path": "runs/iteration1033-d0-intervention-attempt2/iter987-inventory-item1019-after-hover.png",
+      "sha256": "f0c98734eaeb0b5478c6b212dc32865bb3e4ecc179042a6bf634f1abee40adf2",
+      "bytes": 923314
+    },
+    {
+      "path": "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+      "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc",
+      "bytes": 923283
+    },
+    {
+      "path": "replay/item_catalog.py",
+      "sha256": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+      "bytes": 17838
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "dd5c89782ac2c17ed2cef5ad38cf9fc3835fcfa9d6fa84eb3b9cebdb14949e28",
+      "bytes": 182205
+    }
+  ],
+  "archives_verified_byte_identical": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r2.md",
+      "sha256": "fff0cabcf11feaa297202b26db76056e30a2a1e79fbba6cc9f020652a1b1239a",
+      "bytes": 8473
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/reports-before-r3.md",
+      "sha256": "48e6820b4bafbb42bc739479eb41578b60a468b75b3c9184621be7c542dd512e",
+      "bytes": 25289
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-r3.md",
+      "sha256": "26bbbb37c13ce921217351bd80514c0ceefaa521c530fcc3c03d5ac78cb1eb57",
+      "bytes": 30136
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-r3.md",
+      "sha256": "8f1395b6c63138d0cc609c98988c2d2b31c9ef3b3cff8a31997ce8617c0e7464",
+      "bytes": 1613
+    }
+  ],
+  "canonical_report_suffix_sha256": "19dcf054c77d21f0dce7ff4a50e96f6c72af7bb3623fd2d8e6bc84a3c2ccacbc"
+}

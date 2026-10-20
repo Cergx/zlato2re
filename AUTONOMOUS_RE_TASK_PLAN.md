@@ -1,123 +1,149 @@
-<!-- re-plan {"cycle_id":"RE-C031","revision":2,"status":"active","type":"native unique-item predicate recovery through bounded grant discriminator and read-only consumer integration","global_milestone":"G3","baseline_iteration":1028,"review_baseline":1031,"N":3,"latest_review":"reviews/review-RE-C031-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C031","revision":3,"status":"active","type":"visible source-read control and causal host item-classification recovery through read-only consumer integration","global_milestone":"G3","baseline_iteration":1028,"review_baseline":1034,"N":4,"latest_review":"reviews/review-RE-C031-r2.md"} -->
 
-# RE-C031 r2 — Informative native discriminator to source-backed item classification
+# RE-C031 r3 — Visible read-control to causal classification and the same consumer
 
 ## Outcome and accounting
 
-Recover the ACTUAL classification input/producer selecting earned1019's native
-`Уникальный`, then connect it to the existing read-only current-owner detail and
-accept scales1/2 with meaningful source mutation/restoration. The objective is
-unchanged; a bounded grant/acquisition route is its missing-input dependency,
-not a separate successor outcome. A source dump/tooltip fixture is intermediate.
+Recover the ACTUAL input/producer selecting earned1019's native `Уникальный`,
+integrate the proven supported subset into existing current-owner read-only
+inspection, and accept real scales1/2 with wrong-source/restoration. The outcome
+is unchanged. A visible native source-read control is its immediate dependency,
+not a successor feature; a repack, census or tooltip fixture is intermediate.
 
-**Same OPEN cycle, r2, G3; original baseline1028; review baseline1031; N=3 NEW
-starts,0/3.** R1 exhausted3/3 (1029,1030,1031), all partial and final; cycle
-consumed3/10 unique starts, no failed/interrupted/unfinished IDs. First unused1032.
-At most six cumulative starts before the next mandatory interval review. N is
-a finite maximum, not a quota; every failed/interrupted/research-only start counts.
-No cycle rename, report reset, new reporter or erasure of consumed starts.
+**Same OPEN cycle, r3, G3; original baseline1028; review baseline1034;
+N=4 NEW starts,0/4.** All six unique starts1029–1034 remain consumed (**6/10**):
+r1 exhausted3/3 (1029–1031), r2 exhausted3/3 (1032–1034); all six partial/final,
+no failed/interrupted/unfinished iteration IDs. Failed attempts within1032/1033
+remain recorded. First unused**1035**. Four starts are the remaining hard-cap
+allowance, not a quota. At10 total, close honestly; no extension or cycle rename.
+Review earlier on an allowed condition. Never reset REPORTS or dispatch a
+closed-cycle reporter for this revision.
 
-This plan is not permission to begin: default must verify the **revision** receipt
-`reviews/transitions/RE-C031.json`, apply its exact STATE/sole NEXT alignment,
-then `revise` and re-read live gates. Do NOT activate it as a closed-cycle receipt.
-C030 remains COMPLETED1025–1028,4/4 interval,4/10 cycle; C029 CLOSED PARTIAL10/10.
-Their archives and historical reporting remain unchanged.
+Apply `verify-revision` then `revise` using
+`reviews/transitions/RE-C031-r2-to-r3.json` (this review is assigned to apply it).
+Default aligns factual STATE/sole NEXT before RE and re-reads live execution
+gates. Do NOT use closure-only verify-transition/activate for this receipt.
+Historical `reviews/transitions/RE-C031.json` remains the r1→r2 receipt.
 
 ## Established baseline and required reuse
 
-- Retained native owner39 kind25/ref1019/1 shows `Уникальный` (part0, masculine);
-  adjacent kind18/ref812/1000 shows only `Деньги`. Money's detail did not render:
-  it is VACUOUS as a negative predicate or native zero-weight-policy control.
-- Host-side predicate producer is unrecovered; retained static client/packed-server
-  route is exhausted. No more broad client string searches. The parts table has
-  gendered families, not a standalone semantics-bearing unique label.
-- All1848 tail domains are mapped: d0 binary1495/353, d1 zero, d2 price, d3 weight;
-  other semantics stay opaque (d5 damage HYPOTHESIS). d0/d6 are not direct gender
-  carriers; d0 remains an UNKNOWN classification candidate, not refuted rarity.
-- Fresh hero_items.inv grants only money; farewell yields1019. A non-money d0=0
-  detail therefore requires an actual bounded acquisition/grant input first.
-- 1019 weight/description remain delivered. Supported1019/812 weight members are
-  digest-pinned; corrupt source is unsupported, missing pack handled. Both existing
-  real-Tk scales pass no-line-on-corruption/restored0.1kg with invariant gameplay.
-  This supersedes1028's corrupt2.1kg semantics, not C030 archives. Zero suppression
-  is PORT_ONLY; per-item weight-line host producer remains unrecovered.
-- Reuse item_catalog/input_play, current-owner immutable row/source binding,
-  archive/SDB/host helpers, retained987/988 observations, products1029–1031 and
-  committed1028 consumer harness. Read actual callers; no parallel registry,
-  general inspector, decoder, runtime driver or observation framework.
-- Captured/admitted/calculated play and PORT_ONLY selection remain explicit;
-  RL_5 uses the chain-resolved PORT_ONLY Siger stand-in, not native hero appearance.
+- 1034 is a bounded NEGATIVE: at-launch d0 1→0, full ordinary six-gate route
+  COMPLETED,1019 tooltip pixel-identical to pristine (max delta0), `Уникальный`
+  and `Вес: 0.1 кг` persist. Actual carrier stays UNKNOWN; no production change
+  in r2. The icon difference cannot exclude animation phase; visible member-read
+  proof is still required before promoting the intervention chain.
+- Reuse1032's lossless repacker: no-patch rebuild byte-identical4044708 B,
+  pristine SHA256 `37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0`;
+  d0 repack4044707 B, `10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c`.
+  Copy unchanged compressed streams; recompress only the isolated patched member.
+  Never patch compressed member bytes in place or alter disposable/base.
+- Working launch hook: `runs/iteration1033-d0-intervention/{observer_1033.py,launch2.py}`;
+  successful observation/marker in `runs/iteration1033-d0-intervention-attempt2/`.
+  Iteration885 imports `tools._native_menu_input as menu`; text substitution of
+  that module's source is ineffective. Reuse the proxy of the imported module's
+  subprocess/Popen, after reset and before launch. BASE template is
+  `runs/iteration984-kotar-early-farewell/run_native_route6.py`. Inspect actual
+  current source/callers; use fresh attempt paths, not overwrite retained runs.
+- Retained pristine1019 tooltip:
+  `runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png`.
+  Same owner/1019/1 is reached by ordinary Kotar farewell, baseline hover228:729.
+  Money812's native tooltip is name-only and vacuous as a rarity/weight negative.
+- Host-side producer remains unrecovered. Families0–3 unique,4–7 cursed,8–11
+  two-handed,44–47 forged are gendered; supported masculine form may suffice.
+  Existing1848-item domains: d1 zero, d2 price, d3 weight, d4..d7 opaque; d5
+  damage is HYPOTHESIS. d0 is not a recovered rarity selector; do not recensus
+  broad client strings or infer gender from a localized name/template ID.
+- Existing1019 description/weight consumer and1030 digest-pinned1019/812 guards
+  remain delivered; corrupt/missing source yields NO weight, pristine restoration
+  gives0.1kg. Do not weaken these guards or admit native experimental digests into
+  port support. Zero suppression PORT_ONLY; per-item host weight-line producer
+  unrecovered, distinct from hero carried-weight panel recovery.
+- Reuse item_catalog/input_play, immutable row/current-owner binding, existing
+  archive/SDB/host helpers and1028/1030 real-consumer harness. No second registry,
+  general observer/decoder/runtime framework. Play remains captured/admitted/
+  calculated; selection/presentation PORT_ONLY. RL_5 Siger is NOT native hero body.
 
 ## Dependent work and intended-consumer acceptance
 
-These are connected milestones, not a quota of one-query starts. Combine source
-recovery, implementation and observing regression when sufficient inputs exist.
+These are connected milestones within at most four starts, not one start per
+field/query. Combine recovery, implementation and acceptance whenever supported.
 
-1. **Obtain the informative native input and execute its discriminator.**
-   Choose one packaged non-money d0=0 item with a renderable description and
-   resolve a finite safe route into the relevant native owner. Prefer ordinary
-   supported acquisition; a controlled disposable grant may supply experimental
-   input but is NOT newly supported natural grant gameplay. Verify actual owner,
-   item identity/amount, effective source and positive detail rendering. Compare
-   with1019's positive native label;812 is only a UI/weight unsupported control.
-   Reuse bounded gated capture/input/cleanup tooling; do not end at route preparation.
-2. **Recover the actual predicate, not merely a two-item correlation.**
-   Demonstrated description plus absent rarity on d0=0 is informative but cannot
-   alone prove d0 causes the line. Follow host input/read/branch-to-line dataflow
-   OR perform an isolated reversible effective native source intervention with
-   rendering/identity controls and restoration. Pin instance/template distinction
-   and family/form selection. A contradiction refutes the candidate; unsupported
-   absence does not prove it. A proven supported masculine subset can suffice:
-   no entire rarity/gender system, no gender inferred from a name or template ID.
-3. **Integrate and accept the same real read-only consumer.**
-   Only proven source-backed classification may select the packaged line. Preserve
-   identity, description/weight, fail-closed unknown/corrupt/mismatch handling and
-   all gameplay. No1019-is-unique exception or withdrawn-field fallback. Update
-   affected source/callers, focused observing tests and limits docs together.
-   Reach earned1019 through normal port controls at scales1/2. Meaningful wrong
-   classification SOURCE must fail the label/identity predicate and restoration
-   pass. Cover hide/reopen, stale owner/row, scene invalidation, and invariant
-   inventory/named/quest/equipment/movement state. Pin source/member/harness/
-   attempt and attributable visible output; distinct paths for each new attempt.
-   An experimentally granted native control is not automatic port template support.
+1. **Unused1035: visible source-read positive control, not just a launch marker.**
+   Build the isolated1019 **d3 1→10** repack, d0/all other member bytes unchanged.
+   Verify actual member/pak hashes, every unrelated member unchanged, effective
+   swap after reset, at-launch marker BEFORE confirming any screenshot gate.
+   Execute the retained ordinary gated route to owned1019 and require visible
+   **`Вес: 1 кг`**, stable identity/name/description and attributable output.
+   Restore pristine source and require **`Вес: 0.1 кг`**; verify owned cleanup on
+   every exit. A paired d0=0/d3=10 arm may directly link the visible read-control
+   to1034's bounded negative if attribution requires it. Marker alone or changed
+   icon is insufficient. Missing1kg is an inconclusive chain, not rarity evidence:
+   correct/pivot locally without equivalent silent retries. Keep base immutable.
+2. **Discriminate the actual carrier/host composition, then implement if proven.**
+   Use the existing domains to rank isolated d4..d7 known-valid value changes,
+   OR follow targeted host read/branch-to-line dataflow anchored to the actual
+   observed1019 composition. d1's zero-only domain does not establish a selector;
+   any exploratory nonzero d1 input is experimental, not an ordinary supported
+   template. No blind field sweep/whole-host unpacking or one iteration per dword.
+   Effective source identity, positively rendered detail, meaningful label change
+   and pristine return must distinguish selector/family/form and template/instance.
+   A second item association alone is not causality. If the bounded discriminator
+   needs another owned renderable non-money item, resolve only that acquisition/
+   grant dependency, labelling experimental grants as such, not new natural play.
+   A proven supported masculine subset can execute; no whole rarity/gender system.
+3. **Integrate and accept the SAME real read-only consumer.**
+   Only proven source-backed classification may select the packaged line. Update
+   source/resolver/callers, focused observing tests and limits docs together.
+   No1019-is-unique exception, guessed tail bit or withdrawn-field fallback.
+   Preserve identity/description/weight, exact supported-source fail-closed guards,
+   unknown/corrupt/mismatch handling and gameplay. Reach earned1019 through normal
+   port controls at scales1/2. Meaningful wrong classification SOURCE must fail the
+   label/identity predicate; restoration pass. Exercise hide/reopen, stale owner/
+   row, scene invalidation and invariant inventory/named/quest/equipment/movement.
+   Pin source/member/harness/attempt and actual attributable output. Experimental
+   native input is not automatic port template support or admitted gameplay.
 
-**Completed means:** the actual selecting predicate recovered and integrated,
-independent native content agreement and non-vacuous discrimination, real consumer
-scales1/2 wrong-source/restoration accepted. Neither weight hardening nor another
-census substitutes for this. If route/predicate remains unsupported, keep NO
-rarity line and review PARTIAL honestly, not a weakened completion criterion.
+**Completed means:** actual selecting input/producer proven and integrated,
+independent native agreement and non-vacuous discrimination, real scales1/2
+wrong-source/restoration acceptance. Visible weight control alone does NOT meet
+this outcome. If carrier remains unsupported, keep NO rarity line and close
+PARTIAL honestly at the review; do not weaken consumer acceptance or rename it.
 
 ## Boundaries, review and safety
 
-Only the bounded acquisition/grant dependency needed for the discriminator is
-newly permitted. No general grant/equipment/combat/trade/stat schema, new movement
-route family, appearance/body/startup, broad host unpacking, travel/voice/broad VM,
-checkpoint polish, speculative renderer/cache/telemetry/optimization or driver/
-model change. C017/C020/P382/Ivlis stay paused; C023/C024/C029/C030 stay closed.
-The two pre-existing unrelated suite failures are not selected scope; the calculated
-repeat producer exists. Necessary local harness/query corrections remain default's.
+Permit only the required visible control, bounded causal carrier/host-composition
+path and any strictly necessary owned non-money discriminator input. No general
+grant/equipment/combat/trade/stat schema, appearance/startup/body campaign, new
+movement route family, general host unpacking, travel/voice/broad VM, checkpoint
+polish, speculative optimization/cache/telemetry, driver or model-map change.
+C017/C020/P382/Ivlis remain paused; C023/C024/C029/C030 remain closed. Existing
+movement/oracles and two pre-existing unrelated suite failures are outside scope.
 
-Review at3 new starts, achieved outcome, materially invalidated route/scope,
-necessary protected-file change or repeated equivalent failures with no useful
-in-plan alternative. Local obstacle/missing input alone is not early review.
-If no safe finite acquisition/causal route remains, record the blocker and request
-review; don't fabricate fixtures or consume equivalent retries. At10 cycle starts
-close honestly. N exhaustion/incomplete acceptance is not a user-only stop.
+Review at4 new starts, achieved outcome, materially invalidated route/scope,
+necessary protected-file change or repeated equivalent failures without a useful
+in-plan alternative. Default may repair local queries/harnesses, follow required
+dependencies and change bounded methods without review for each obstacle.
+At10 cycle starts close; N exhaustion/partial acceptance is not a user-only stop.
+If no finite safe causal route remains, preserve evidence and review honestly.
 
-Resolve roots with automation.host_paths; protect authoritative/legacy/base.
-Controlled runtime changes only in disposable/work; retain/restore experiment
-inputs and instrumentation with verified cleanup. Before any native experiment
-recheck live mode/STOP, one-primary and owned processes plus screenshot/input/
-instrumentation gates. Only operator clears STOP; no privilege/global-policy bypass.
-No user assistance needed; optional UA-C023-ATTACH is dormant, not a PID request.
+Resolve roots with automation.host_paths; authoritative/legacy/base are read-only.
+Only disposable/work is writable runtime. Recheck live mode/STOP, one-primary,
+owned processes and screenshot/input/instrumentation gates before native work.
+Use distinct attempt dirs and retain effective source/launch/read/restore proof;
+restore owned pak/hooks/processes and verify cleanup on every exit. No security/
+privilege bypass. Only operator clears STOP. No user assistance is required;
+optional UA-C023-ATTACH stays dormant, not a PID/launch request.
 
 ## Review and revision provenance
 
-Latest review: `reviews/review-RE-C031-r1.md`, PARTIAL / revise_approach.
-R1 final plan and all1029–1031 starts/reports are archived verbatim under
-`reviews/archive/RE-C031/`; `revision1-closure.json` says cycle_closed:false.
-Recovery: `reviews/transitions/RE-C031-r1-to-r2.pre-revision.json`.
-Ready receipt: `reviews/transitions/RE-C031.json`, in_cycle_plan_revision.
-Default verifies/aligns STATE/revises; REPORTS retains every canonical entry.
-No closed-cycle reporter inputs exist for this revision. Benefit/time unmeasured;
-no optimization campaign. Stable LOOP policy stays unchanged.
+Latest review: `reviews/review-RE-C031-r2.md`, PARTIAL / revise_approach.
+Final r2 and pre-edit REPORTS/global/user preimages archived verbatim under
+`reviews/archive/RE-C031/`; `revision2-closure.json` says cycle_closed:false.
+Input hashes: `review-r2-inputs.json`. Recovery:
+`reviews/transitions/RE-C031-r2-to-r3.pre-revision.json`.
+Ready revision receipt: `reviews/transitions/RE-C031-r2-to-r3.json`.
+R1 archives and its original receipt remain immutable history.
+No cycle closure, reports reset or reporter. Six canonical starts/reports survive
+verbatim; only active metadata/summary changes. STATE high-water stays1034 until
+default begins/finishes actual RE. Benefit/time unmeasured; no optimization work.
+LOOP is intentionally unchanged: its stable policy already covers this revision.

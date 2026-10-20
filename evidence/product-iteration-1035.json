@@ -1,0 +1,90 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1035,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 3,
+  "global_milestone": "G3",
+  "title": "Visible positive control proves the native game consumed the isolated .itm d3 weight edit; rarity remains unchanged",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Run the reversible 1019 d3-only 1-to-10 intervention through the ordinary gated native route; visibly prove source consumption by rendering Вес: 1 кг, keep the rarity row and identity stable, then restore pristine packaged source.",
+  "actual_result": {
+    "repack": {
+      "classification": "PROVEN_STATIC",
+      "original_pak_bytes": 4044708,
+      "pristine_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "patched_pak_sha256": "d4ab418ddbab96c5847da86b512d712472af05eda90fe6ca792e97c775fff61e",
+      "member": "items\\data\\1019.itm",
+      "member_bytes": 131,
+      "original_member_sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+      "mutation": "Only the fourth tail dword (d3) changes 1 to 10; d0 remains 1 and every other member is byte-identical. A no-patch rebuild reproduces the pristine pak byte-for-byte."
+    },
+    "launch_and_native_observation": {
+      "classification": "PROVEN_RUNTIME",
+      "marker": "runs/iteration1035-d3-control-attempt2/INTERVENTION-SWAPPED.txt",
+      "detail": "At launch the marker records pristine SHA256 37bf69c8... and the expected patched SHA256 d4ab418d...; it records d3 weight 1->10 and d0=1 untouched. The native item-observation.json status is COMPLETED. The established ordinary route passed its six screenshot gates and read-only hovered the visually identified 1019 at client point 228:729.",
+      "observation": "runs/iteration1035-d3-control-attempt2/item-observation.json",
+      "screenshot": "runs/iteration1035-d3-control-attempt2/iter987-inventory-item1019-after-hover.png",
+      "screenshot_sha256": "adb69c23f3b6e098c71571372ea3c7d0b7ed25f1b17b94d7f4dc0ab7360302ba",
+      "read_only_identity": "Stable live current-owner container has owner key 39; its slot 1 resolves through the occupied current-item registry to item reference 1019, amount 1. The hero server actor and named Hero identity are unchanged in the before/after brackets."
+    },
+    "visible_positive_control": {
+      "classification": "PROVEN_RUNTIME",
+      "detail": "The native inventory panel shows Вес: 1/20.1 and the tooltip reads Вес: 1 кг. In the side-by-side capture band the same tooltip retains the exact visible label Уникальный while its weight value changes from the pristine Вес: 0.1 кг to Вес: 1 кг. The 1019 icon crop is pixel-identical to the retained pristine capture. This directly proves that the launched game consumed the patched member and that d3 is the per-item weight input; it does not identify the rarity selector.",
+      "comparison": "runs/iteration1035-d3-control-attempt2/compare-rarity-weight-band.png",
+      "pristine_baseline_screenshot": "runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png",
+      "d3_screenshot": "runs/iteration1035-d3-control-attempt2/iter987-inventory-item1019-after-hover.png",
+      "pristine_weight": "Вес: 0.1 кг",
+      "intervened_weight": "Вес: 1 кг",
+      "rarity": "Уникальный remains visually unchanged; do not interpret the fixed guessed box's 28-pixel cross-capture diff as a rarity change, because it overlaps the adjacent changed weight-row glyph band."
+    },
+    "cleanup": {
+      "classification": "PROVEN_RUNTIME",
+      "detail": "The launcher's finally path restored the work pak. A subsequent digest check found both disposable work and base items.pak at pristine SHA256 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0. PowerShell process enumeration returned no GoldenLand.exe or dxwnd process. The authoritative pak was only read."
+    },
+    "failed_attempt": {
+      "classification": "TOOLING_ONLY",
+      "detail": "Attempt1 timed out because its confirmation helper addressed a stale gate filename. Its visible panel supplied a preliminary d3 display observation, but it is not used as the completed predicate result. Attempt2 corrected this with atomic gate-file write/readback and completed all gates."
+    }
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No port change. d3 is confirmed as the weight field; d0 remains eliminated as the rarity selector. The native rarity carrier/host-side producer remains unknown, so the port continues to render no rarity line."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": "Existing screenshot-gated ordinary Kotar route and read-only native inventory observer; no process memory writes.",
+    "result": "Attempt2 COMPLETED with all six visual gates and an attributable read-only 1019 hover. Visible Вес: 1 кг confirms consumption of the intervention."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1032.json (lossless repack), evidence/product-iteration-1033.json (working launch hook), evidence/product-iteration-1034.json (d0 negative), retained pristine tooltip runs/iteration987-native-inventory-attempt6/",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r3 G3"
+  },
+  "new_runtime_evidence": {
+    "repack_script": "runs/iteration1035-d3-control/repack_d3.py",
+    "observer": "runs/iteration1035-d3-control/observer_1035.py",
+    "launcher": "runs/iteration1035-d3-control/launch3.py",
+    "atomic_gate_helper": "runs/iteration1035-d3-control/confirm.py",
+    "attempt1": "runs/iteration1035-d3-control-attempt1/ (stale-gate tooling timeout; not a rarity result)",
+    "attempt2": "runs/iteration1035-d3-control-attempt2/"
+  },
+  "verification": {
+    "actual_consumer": "The game's own native inventory and item tooltip visibly rendered the d3-modified weight.",
+    "pixel_review": "Side-by-side crop x=180..300,y=515..575 shows Уникальный and its position unchanged; the weight line changes from Вес: 0.1 кг to Вес: 1 кг. The 1019 inventory-slot icon crop is exactly identical to pristine. A guessed line box used during exploration included adjacent weight glyph pixels and is not used to claim rarity change.",
+    "cleanup": "Work and base items.pak were verified pristine by SHA256; no GoldenLand.exe or dxwnd process appeared in PowerShell process enumeration.",
+    "authority": "Configured authoritative pak was read-only throughout."
+  },
+  "remaining_limits": [
+    "The d3 positive control proves source consumption and the weight field, but does not discriminate the native rarity predicate.",
+    "The rarity carrier/host composition producer remains unidentified; the port must continue to omit the Уникальный line.",
+    "Attempt1's stale confirmation filename was a tooling failure, not negative evidence; the corrected attempt2 completed successfully."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1035,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Factual STATE header/high-water and sole Current NEXT updated for Iteration1035. No lesson index was added or changed."
+  },
+  "next_action": "Continue RE-C031 r3 at Iteration1036 with targeted d4-d7 / host composition discrimination grounded in the successful visible read-control and native 1019 consumer. Use only isolated, known-valid inputs or targeted host read/branch-to-line analysis; do not infer rarity from correlation. No rarity implementation until the selecting input/producer is proven."
+}

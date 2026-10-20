@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C031-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C031",
+  "next_cycle": "RE-C031",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 1034,
+  "preserved_iterations": [
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034
+  ],
+  "review_path": "reviews/review-RE-C031-r2.md",
+  "review_sha256": "19f8f814521c753977f42bb2002e4594f08723f90041390ffa9cf52ea4bbfd80",
+  "next_plan_sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d",
+  "global_plan_sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f",
+  "user_actions_sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729",
+  "reports_sha256": "9c2660411fdea5ebfcf436ee49e587f533f369df4fe761cc3fd810ddbb699971",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C031/task-plan-r2.md",
+      "sha256": "fff0cabcf11feaa297202b26db76056e30a2a1e79fbba6cc9f020652a1b1239a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C031/reports-before-r3.md",
+      "sha256": "48e6820b4bafbb42bc739479eb41578b60a468b75b3c9184621be7c542dd512e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C031/revision2-closure.json",
+      "sha256": "9aa5ffb3a2ea4591ffb81e4727d2395a87c7b2884e2aaf875d5049664ffe823a"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C031/revision2-closure.json",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "cycle_started_iterations": 6,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "maximum_cycle_starts_before_next_interval_review": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "canonical_report_suffix_sha256": "19dcf054c77d21f0dce7ff4a50e96f6c72af7bb3623fd2d8e6bc84a3c2ccacbc",
+  "recovery_path": "reviews/transitions/RE-C031-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "5555ea295f0a48e0a8c5f9c04a793d4a86882f991eb27b99e16fd545777e79c9",
+  "input_inspection_path": "reviews/archive/RE-C031/review-r2-inputs.json",
+  "input_inspection_sha256": "961c38ffaaabeadb9338436c1d38e1dc4dbe2a73cbcf03b8c898170f639a0442",
+  "prior_revision_receipt": "reviews/transitions/RE-C031.json",
+  "prior_revision_receipt_sha256": "f307ad06bbe5de8c5f4383d90792ac515882b1d4da45cb90ea0f7e3b92a51b20",
+  "state_summary_exact": "- **RE-C031 OPEN, r3, G3.** R2 reviewed PARTIAL with a bounded NEGATIVE: the at-launch1019 d0 1->0 intervention completed the ordinary six-gate native route and left its tooltip pixel-identical, including Уникальный and Вес: 0.1 кг. Actual rarity carrier/host producer remains UNKNOWN; port renders NO rarity line; r2 added no production behavior. Visible member-read proof remains required because the icon difference cannot exclude animation phase. All six unique starts1029-1034 consumed (6/10), all partial/final; r1 and r2 each exhausted3/3, no unfinished iteration IDs, failed1032/1033 attempts preserved. R3 retains original baseline1028, review baseline1034, N4 NEW starts,0/4, first unused1035, at most10 cumulative. Next: visible d3 1->10 control (Вес: 1 кг) and pristine0.1kg restoration, then bounded causal carrier/host composition recovery, supported integration and the same real read-only consumer scales1/2 wrong-source/restoration acceptance. Existing1019/812 weight guard stays fail-closed; zero suppression and selection/presentation PORT_ONLY; no grant/equipment/admission/native-body upgrade. Review: reviews/review-RE-C031-r2.md; revision receipt: reviews/transitions/RE-C031-r2-to-r3.json. No cycle closure, report reset or reporter; prior closed cycles stay closed.",
+  "current_next_exact": "- **Current NEXT —** RE-C031 r2 review is complete; the assigned verify-revision/revise applies RE-C031 r3 using reviews/transitions/RE-C031-r2-to-r3.json. After factual STATE alignment, re-read live status/plan/mode/STOP/one-primary/owned-process and screenshot/input/instrumentation gates; if execute remains permitted, begin unused1035 (r3 N4 new,0/4; cycle6/10, original baseline1028, review1034). Reuse the proven repacker and imported-module subprocess/Popen proxy after reset/before launch; keep disposable/base immutable. Execute a distinct d3-only1019 1->10 native control and require visible Вес: 1 кг with stable identity/description and pristine restoration Вес: 0.1 кг. Marker/icon changes alone do not prove member consumption. Then follow the bounded causal carrier/host-composition route through supported implementation and the SAME real scales1/2 wrong-source/restoration consumer acceptance; no guessed rarity line or weakened weight guard. Preserve all six starts/reports and failed attempts; at10 close honestly. Do not re-review r2, reset REPORTS, activate a closed-cycle receipt or dispatch a reporter for this in-cycle revision. Keep PORT_ONLY/UNKNOWN boundaries, paused campaigns and existing movement/oracles unchanged; no other primary.",
+  "state_compaction_instructions": [
+    "Keep Iteration: 1034 and every method lesson/history/high-water. No new RE has started in this review.",
+    "Replace the active stale RE-C031 r2 summary (cycle3/10, first unused1032) with state_summary_exact; the active truth is r3 review1034,N4 new,0/4, six consumed starts1029-1034.",
+    "Replace the sole markdown Current NEXT with current_next_exact; once the live CLI result is checked, describe verify-revision/revise as already applied, not pending. Do not dispatch another review for the completed r2 interval or a reporter unless a future genuine cycle close occurs.",
+    "Retain1034 negative and its visible-read-control limitation together. Do not turn at-launch file state/icon difference into an already completed visible consumption control or general rarity producer recovery.",
+    "Keep r1 unknown-d0 statements historical and explicitly superseded by1034 bounded negative where needed; preserve canonical reports/evidence verbatim and all failed1032/1033 attempts. Do not erase failed accounting or infer a general stat schema.",
+    "Retain1030 fail-closed weight supersession and independent per-item versus hero-panel producer limits. Keep C029 body/startup/PORT_ONLY Siger limits and all other closed/paused campaigns unchanged; stale historical successor-selection text is not current execution authority."
+  ],
+  "application_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C031-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C031-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_handoff": "Check completed reviewer handoff/live CLI status, apply factual STATE/NEXT alignment only, then follow normal begin gates for1035. No reporter is required or dispatchable for this in-cycle revision.",
+  "validation_scope": "verify-revision is REQUIRED for this in-cycle receipt; verify-transition is closure-only and requires empty successor reports, incompatible with preserved six starts. Do not fabricate closure/reset to make the wrong verifier pass.",
+  "evidence_validator": {
+    "command": "python tools/validate_evidence.py",
+    "evidence_files": 1372,
+    "failures": 0,
+    "exit_code": 0
+  },
+  "reviewer_verification": "Selective reads/screenshots and SHA-256/byte-identity accounting checks; canonical report suffix unchanged, archives byte-identical, STATE/LOOP/evidence/implementation/prior receipt unchanged. Requested evidence validator passed. Workflow application follows ready receipt; no game/debugger/research/build/test/agent/staging/commit. Parent verifies actual routing metadata.",
+  "unresolved_blocker": "No user-only blocker. Visible source-read control and actual rarity carrier/producer are unresolved technical dependencies, explicitly assigned within the same cycle final finite interval."
+}

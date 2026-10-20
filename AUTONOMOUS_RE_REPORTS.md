@@ -1,38 +1,38 @@
-<!-- re-reports {"cycle_id":"RE-C031","revision":2,"review_baseline":1031,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C031","revision":3,"review_baseline":1034,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C031 remains OPEN, r2, G3; original baseline1028, review baseline1031;
-N=3 NEW starts, **0/3**. Reviewed r1 exhausted **3/3** (1029–1031), all
-partial and final; cycle **3/10** unique starts, no failed/interrupted/unfinished.
-First unused1032. Canonical entries below remain VERBATIM, including historical
-overclaims explicitly qualified by `reviews/review-RE-C031-r1.md`.
+RE-C031 remains OPEN, r3, G3; original baseline1028, review baseline1034;
+N=4 NEW starts, **0/4**. Reviewed r1 and r2 each exhausted **3/3**.
+All six unique starts **1029–1034** remain consumed (**6/10**), all partial/final,
+none failed/interrupted/unfinished as iteration outcomes. Failed attempts within
+1032/1033 remain in their canonical reports. First unused**1035**; at most four
+more starts before the hard cap10. No cycle rename, report reset or reporter.
 
-Same objective: recover the ACTUAL predicate selecting native `Уникальный`,
+Same outcome: recover the ACTUAL selecting input/producer of native `Уникальный`,
 integrate through earned1019 current-owner read-only inspection and accept real
-scales1/2 wrong-source/restoration. Revised approach permits the required bounded
-non-money acquisition/grant input and informative native discriminator; a
-two-item association alone is NOT causal predicate proof. Money is vacuous as a
-native classification negative; d0 remains UNKNOWN, not a recovered rarity flag.
+scales1/2 wrong-source/restoration. R2 delivered a bounded NEGATIVE, not that
+outcome:1034's at-launch d0 1→0 left the native tooltip pixel-identical, including
+rarity/0.1kg. Carrier remains UNKNOWN; icon change does not exclude animation.
+Next is the VISIBLE source-read positive control (d3 1→10, require `Вес: 1 кг`
+and pristine0.1kg restoration), then bounded causal carrier/host composition,
+supported implementation and the SAME real consumer. Control/fixtures alone are
+intermediate, not a weakened completion. No production code changed in r2.
 
-Delivered1030: digest-pinned1019/812 packaged weight source fails closed on
-corruption/missing pack. Both existing scale1/2 reruns have clean exits/no errors,
-corrupt source NO weight line and restored `Вес: 0.1 кг`, gameplay invariant.
-This supersedes1028's old corrupt2.1kg semantics; C030 archives are unchanged.
-Zero suppression stays PORT_ONLY; per-item weight-line producer is unrecovered
-(not the distinct hero carried-weight panel producer). No rarity line or new
-grant/equip/combat/admission behavior was delivered. Tail domains are mapped,
-not a general stat schema; d2=price supersedes1029's “second dword” wording.
+Delivered1030 weight guard stays fail-closed for digest-pinned1019/812:
+corruption/missing pack NO weight line, pristine0.1kg, existing scales1/2 accepted.
+This supersedes1028's old corrupt2.1kg behavior, not C030 archives. Zero suppression
+PORT_ONLY; per-item weight-line producer unrecovered. No rarity/grant/equip/combat/
+admission behavior was added. Money remains a vacuous native negative.
 
-Review: `reviews/review-RE-C031-r1.md`, PARTIAL / revise_approach.
-Verbatim final r1 and pre-revision reports: `reviews/archive/RE-C031/`;
-revision1-closure.json says cycle_closed:false. No report reset, cycle close,
-successor-cycle activation or closed-cycle reporter. C029/C030 remain closed,
-their archives/reporting immutable; RL_5 Siger/native-body/startup limits stand.
-Ready **revision** receipt: `reviews/transitions/RE-C031.json`. Default verifies
-with verify-revision, aligns STATE/sole NEXT, then revise and live status before
-1032. Pending/ack status is default-owned; ready files alone do not authorize RE.
-No activation/reporting completion is claimed here. Stable LOOP stays unchanged.
+Review: `reviews/review-RE-C031-r2.md`, PARTIAL / revise_approach.
+Final r2/pre-edit reports archived VERBATIM at `reviews/archive/RE-C031/`;
+`revision2-closure.json` says cycle_closed:false. Prior r1 receipt/archives intact.
+Ready revision receipt: `reviews/transitions/RE-C031-r2-to-r3.json`.
+Use verify-revision/revise (assigned application), NOT verify-transition/activate.
+Default aligns factual STATE/sole NEXT before RE. No closed-cycle reporter.
+Stable LOOP and C029/C030 closures/limits stay unchanged. All canonical entries
+below remain VERBATIM, including historical claims qualified by the r1/r2 reviews.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
 
@@ -399,4 +399,18 @@ authoritative `Data/items.pak` only ever **read**.
 `evidence/product-iteration-1034.json`; `runs/iteration1033-d0-intervention-attempt2/` (the marker, the six gate
 screenshots, the comparison images, the run's observation); `runs/iteration1033-d0-intervention/{observer_1033.py,
 launch2.py}`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1035, "iteration_id": "Iteration1035", "cycle_id": "RE-C031", "started_utc": "2026-10-20T11:54:28.791335+00:00"} -->
+
+<!-- re-report {"iteration": 1035, "iteration_id": "Iteration1035", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "9431c69ac385b74600395af1877798f12b0df61de76ef36e08dfa489557e861a"} -->
+# Iteration1035 — RE-C031 r3 (G3, 1/4) — visible d3 read-control succeeds; rarity remains unknown
+
+**Outcome: partial.** The reversible 1019 d3-only intervention visibly changed the native item weight from `Вес: 0.1 кг` to `Вес: 1 кг`, proving the game consumed the patched member and confirming d3 as weight. No production code changed; the rarity carrier/host producer remains unidentified, and the port still omits the rarity line.
+
+The no-patch rebuild reproduced the original 4,044,708-byte pak exactly (SHA256 `37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0`). The isolated repack changes only `items\data\1019.itm` tail d3 from 1 to 10, leaves d0=1, and has SHA256 `d4ab418ddbab96c5847da86b512d712472af05eda90fe6ca792e97c775fff61e`. The at-launch marker records this expected patched digest. Attempt2 completed all six screenshot gates; the read-only hover at client point 228:729 shows the native tooltip `Браслет Алдана / Уникальный / Вес: 1 кг`. The current-owner snapshot independently records item reference 1019, amount 1, in owner key 39. The same tooltip band's side-by-side visual capture preserves `Уникальный` and changes only the weight text; the 1019 icon crop is pixel-identical to pristine. A guessed fixed rarity box used during exploration overlapped adjacent changed weight glyphs, so its 28-pixel difference is not treated as a rarity change.
+
+Attempt1 timed out on a stale gate filename and is recorded only as a tooling failure. Attempt2 used exact atomic confirmation and completed. Both disposable trees were restored to pristine SHA256 `37bf69c8…`; PowerShell process enumeration returned no game/DXWnd process. Authoritative pak remained read-only.
+
+No executable port behavior was added. Next: targeted d4–d7 or host read/branch-to-line discrimination using this proven read-control; do not implement rarity until its selector/producer is proven. Evidence: `evidence/product-iteration-1035.json`. Usage/time: unavailable.
 <!-- /re-report -->

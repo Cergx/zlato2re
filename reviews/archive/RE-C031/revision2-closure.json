@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C031",
+  "from_revision": 2,
+  "to_revision": 3,
+  "status": "superseded",
+  "cycle_closed": false,
+  "baseline_iteration": 1028,
+  "old_review_baseline": 1031,
+  "review_baseline": 1034,
+  "old_N": 3,
+  "new_N": 4,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "PARTIAL: bounded native d0 negative landed; visible member-read control and actual rarity carrier/producer remain missing. No production behavior added in r2; preserve fail-closed weight and no rarity line. Continue SAME predicate-to-consumer outcome with visible d3 control, bounded causal carrier/host composition recovery and real scales1/2 acceptance.",
+  "accounting": {
+    "unique_started_iterations": [
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034
+    ],
+    "counted_iterations": 6,
+    "iteration_range": [
+      1029,
+      1034
+    ],
+    "reviewed_interval_iterations": [
+      1032,
+      1033,
+      1034
+    ],
+    "recorded_iteration_outcomes": {
+      "1029": "partial",
+      "1030": "partial",
+      "1031": "partial",
+      "1032": "partial",
+      "1033": "partial",
+      "1034": "partial"
+    },
+    "reviewed_iteration_outcomes": {
+      "1029": "partial",
+      "1030": "partial",
+      "1031": "partial",
+      "1032": "partial",
+      "1033": "partial",
+      "1034": "partial"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "unreported_highwater": [],
+    "failed_attempts": "1032 initial raw-byte compressed-member corruption and 1033 modified-base rejection/silent no-op injection remain in verbatim reports; not separate erased/reused starts.",
+    "old_interval_starts_consumed": 3,
+    "old_interval_budget": 3,
+    "new_interval_starts_consumed": 0,
+    "new_interval_budget": 4,
+    "cycle_hard_max": 10,
+    "maximum_cycle_starts_before_next_interval_review": 10
+  },
+  "canonical_report_suffix_sha256": "19dcf054c77d21f0dce7ff4a50e96f6c72af7bb3623fd2d8e6bc84a3c2ccacbc",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r2.md",
+      "sha256": "fff0cabcf11feaa297202b26db76056e30a2a1e79fbba6cc9f020652a1b1239a",
+      "bytes": 8473
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/reports-before-r3.md",
+      "sha256": "48e6820b4bafbb42bc739479eb41578b60a468b75b3c9184621be7c542dd512e",
+      "bytes": 25289
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-r3.md",
+      "sha256": "26bbbb37c13ce921217351bd80514c0ceefaa521c530fcc3c03d5ac78cb1eb57",
+      "bytes": 30136
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-r3.md",
+      "sha256": "8f1395b6c63138d0cc609c98988c2d2b31c9ef3b3cff8a31997ce8617c0e7464",
+      "bytes": 1613
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "review_path": "reviews/review-RE-C031-r2.md",
+  "review_sha256": "19f8f814521c753977f42bb2002e4594f08723f90041390ffa9cf52ea4bbfd80",
+  "input_inspection_path": "reviews/archive/RE-C031/review-r2-inputs.json",
+  "input_inspection_sha256": "961c38ffaaabeadb9338436c1d38e1dc4dbe2a73cbcf03b8c898170f639a0442",
+  "recovery_path": "reviews/transitions/RE-C031-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "5555ea295f0a48e0a8c5f9c04a793d4a86882f991eb27b99e16fd545777e79c9"
+}
