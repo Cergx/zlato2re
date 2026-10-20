@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C029-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C029",
+  "next_cycle": "RE-C029",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1018,
+  "preserved_iterations": [
+    1015,
+    1016,
+    1017,
+    1018
+  ],
+  "review_path": "reviews/review-RE-C029-r2.md",
+  "review_sha256": "d3a47d5c5baede49038084243ac8f8d69a8bdd250100f8d1a8ed7948738eb92b",
+  "next_plan_sha256": "94361e3552928e86e7803c445fe6b0307952ddbd5328bf80c7847991dc277efc",
+  "global_plan_sha256": "870a64ec306713c9915771ba56ee167ed6c13ea0eb5aba25af70bb38a6a51ae6",
+  "user_actions_sha256": "18b535f6f02ac7cbf2a763e70f8640782d45ff92ee16cffbfc66dcaa243c0723",
+  "reports_sha256": "6aa56a54fd7c9dd5546c92f2241ddbdfee3801579966fe0f1f9d3c98a35bfaad",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C029/task-plan-r2.md",
+      "sha256": "e53a92e4b1ee284144278685d730f30517c13634e7b5daae71ddf48891200a8b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C029/reports-before-r3.md",
+      "sha256": "530e04139821bfc7873b1999f0e1686d528f7858e3dc9289e31236893e933383"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C029/revision2-closure.json",
+      "sha256": "e0c52e1e18b1de26d13e97e5f4ae1c3f2664ce007ca4d3d76f0afb8d5d6b19fb"
+    }
+  ],
+  "acceptance_met": false,
+  "reviewed_iteration_outcome": "research-only",
+  "reviewed_interval": [
+    1016,
+    1017,
+    1018
+  ],
+  "cycle_outcome_to_date": "partial",
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "selected_continuation": "option_a_bounded_native_observation_then_integration_and_consumer_acceptance",
+  "resource_key": 2249347597,
+  "resource_key_hex": "0x8612520D",
+  "canonical_report_suffix_sha256": "0256d6c03b3025acb9664915d7e7f2c135289446a6a630f7b620232bc42de664",
+  "recovery_path": "reviews/transitions/RE-C029-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "50c6ec850e4139fbad982242fb2d6bc5be8660ebe7856d5534935e128f377c22",
+  "input_inspection_path": "reviews/archive/RE-C029/review-r2-inputs.json",
+  "input_inspection_sha256": "0d4745b7777ee20ef95ee832f2fcd387585be6e92793f2a881a3f77122d514f1",
+  "verification_scope": "Selective reading, byte-identical archive/suffix comparison and hashes. Protected surfaces unchanged. Parent must run verify-revision and apply revise; no tests/build/native research run by strategist."
+}

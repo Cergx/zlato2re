@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "pre-revision-recovery",
+  "kind": "in_cycle_revision_recovery",
+  "transition_id": "RE-C029-r2-to-r3",
+  "cycle_id": "RE-C029",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "review_pending": true,
+  "workflow_status_sha256": "25218e87b549b66759fa53ea3ff1fef6faea0c42ab92802e00455c936494d18c",
+  "preserved_iterations": [
+    1015,
+    1016,
+    1017,
+    1018
+  ],
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "new_review_baseline": 1018,
+  "new_interval_budget": 3,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C029/task-plan-r2.md",
+      "sha256": "e53a92e4b1ee284144278685d730f30517c13634e7b5daae71ddf48891200a8b",
+      "bytes": 8840
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C029/reports-before-r3.md",
+      "sha256": "530e04139821bfc7873b1999f0e1686d528f7858e3dc9289e31236893e933383",
+      "bytes": 29957
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C029/global-plan-before-r3.md",
+      "sha256": "05b51cd5a911358b8e1ebf4b49e7c3544d1a6d47aadc023159b597c1ceace2c0",
+      "bytes": 25444
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C029/user-actions-before-r3.md",
+      "sha256": "9a1f278a4d18644d6bf2e5d6599b86f04c4d1818abd6eb81b56e287e58d32193",
+      "bytes": 1139
+    }
+  ],
+  "canonical_report_suffix_sha256": "0256d6c03b3025acb9664915d7e7f2c135289446a6a630f7b620232bc42de664",
+  "input_inspection_path": "reviews/archive/RE-C029/review-r2-inputs.json",
+  "input_inspection_sha256": "0d4745b7777ee20ef95ee832f2fcd387585be6e92793f2a881a3f77122d514f1",
+  "instruction": "Archives verified before replacement. Preserve active canonical reports. Resume this same revision on interruption; no cycle close, report reset, activate or reporter."
+}

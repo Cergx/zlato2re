@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_input_inspection",
+  "cycle_id": "RE-C029",
+  "reviewed_revision": 2,
+  "reviewed_interval": [
+    1016,
+    1017,
+    1018
+  ],
+  "all_cycle_starts": [
+    1015,
+    1016,
+    1017,
+    1018
+  ],
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "review_scope": "Retained evidence/code/report/artifact inspection only; established binary facts accepted, no new binary research, native launch or tests. Run directories 1016-1018 contain iteration-report.md only; no raw disassembly/census logs or scanner positive-control artifacts are retained there.",
+  "report_bodies": [
+    {"iteration":1015,"recorded_outcome":"completed","reviewed_outcome":"partial","marker_body_sha256":"d6ccf0ff5def6974ee77f96b7583bd317c2c7771bdd33ffe42b4a9e53c256ee5","normalized_body_matches_marker":true,"artifact_matches_embedded_lf_body":true},
+    {"iteration":1016,"recorded_outcome":"research-only","marker_body_sha256":"63e0d0194ab281aaf92292fd378c37b221bb6910c2817494eb9ca55c3ffefba2","normalized_body_matches_marker":true,"artifact_matches_embedded_lf_body":true},
+    {"iteration":1017,"recorded_outcome":"research-only","marker_body_sha256":"e807df58492af2d89b32f8e8c40d8fde1378bec25986739f32dbeaeac969110a","normalized_body_matches_marker":true,"artifact_matches_embedded_lf_body":true},
+    {"iteration":1018,"recorded_outcome":"research-only","marker_body_sha256":"6e9255f82fb36986c574440af7d28e7368eb57d12c7c5ad4df9fa5b4209c5c21","normalized_body_matches_marker":true,"artifact_matches_embedded_lf_body":true}
+  ],
+  "report_hash_normalization": "The workflow hashes UTF-8 text after universal-newline conversion and strip(); verbatim source bytes are preserved separately in the archived REPORTS and suffix hash.",
+  "canonical_report_suffix_sha256": "0256d6c03b3025acb9664915d7e7f2c135289446a6a630f7b620232bc42de664",
+  "protected_input_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "75614190e90b77164a98ca1f8abb73085eab7e09aab27cf27b8de68df0662beb",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0bf3db5cc15b84e8b352ad8421a420232389061e6e67d742d0bf98922ac209b4",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "25218e87b549b66759fa53ea3ff1fef6faea0c42ab92802e00455c936494d18c",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/input_play.py": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872",
+    "replay/README.md": "9ef7d166f130e90b95047a4f30742090ceffb108d091d4e0da4f2a027b34f2e9",
+    "tests/test_entity_presentation.py": "603ab469357192a0047bb40bc7db2e57174a78e9e7f8cdf7d2faf556daf13389",
+    "evidence/product-iteration-1015.json": "22a4a0c8c431fe4ca289c78b917fd5e2e53c9a2615a85959f036d0522858d95f",
+    "evidence/product-iteration-1016.json": "d720a1722321b585866f8482941b8496ecdff2d132652ca1d29ba7341f558ef9",
+    "evidence/product-iteration-1017.json": "5f79b1e91e31a6b88758522e420dde705b82a9b1840e5060a392f3f8da003c9a",
+    "evidence/product-iteration-1018.json": "3f74c236d4178e57532f6e104fd1f7d26b5ed24c121a3a67a0fc0c3e09487a54"
+  },
+  "retained_run_artifacts": [
+    {
+      "path": "runs/iteration1015-appearance-binding/ablation-wrong-binding/ablation-result.json",
+      "sha256": "2de1e40aad30c83bd7c021442d024c55b01093b31a83535bffc48f73ecdf4a45",
+      "bytes": 1376
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/iteration-report.md",
+      "sha256": "2b11aded11442ea6a2e7fe931d117f4e0f985b94f7913adbd42706a8a8562761",
+      "bytes": 9571
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/red-green-log.json",
+      "sha256": "9ae019282d08a5c2445d66dc111421bbdc2e924c49ba11eb73c77681e609c0bb",
+      "bytes": 2654
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/red_green_log.py",
+      "sha256": "7647a6bb8bda67dbac5c7879854bcfd4c5e1f57ac5f36f3d5155cd43a7049ba9",
+      "bytes": 8767
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/02-idle.png",
+      "sha256": "43b1460486a3246d04b84c056a1e6990dc9f756ee979c1dddbf9a6a338e242a5",
+      "bytes": 1879343
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/03-walk.png",
+      "sha256": "ea6e6675392d1cbd2f9ffb5329668436af8945fc29427fc9aff2392b6ece0dfd",
+      "bytes": 1879267
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/04-final.png",
+      "sha256": "ea6e6675392d1cbd2f9ffb5329668436af8945fc29427fc9aff2392b6ece0dfd",
+      "bytes": 1879267
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/render/play_last.png",
+      "sha256": "d8785f9d643d0f010ad47f449ab76bad82f3d3be88260fe3251983932a360d04",
+      "bytes": 1806184
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/render/play_start.png",
+      "sha256": "14d5b1f81265c5962fd9e286fec02380f737ffb1ad9e1ae267f80892a5291f11",
+      "bytes": 1801969
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/viewer-result.json",
+      "sha256": "ecbb4c7cf70e06de248603f5acb90c54099bc1f6dfb0af418b3556c6535c9b23",
+      "bytes": 13323
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/02-idle.png",
+      "sha256": "119874ea39252e71726dc7730421cc4f05c8b1626fe8b8b8b85bc8c87d7b42a3",
+      "bytes": 549249
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/03-walk.png",
+      "sha256": "f0d1ff5a2fedcd91f6fa35a1a6406269feeb660a8e964ccf7bc351b0370ab607",
+      "bytes": 549303
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/04-final.png",
+      "sha256": "f0d1ff5a2fedcd91f6fa35a1a6406269feeb660a8e964ccf7bc351b0370ab607",
+      "bytes": 549303
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/render/play_last.png",
+      "sha256": "aac0cf63f1a5a9c5a26ee77090118fd8fba48a02d5dc8194fcb85a4a72345a9f",
+      "bytes": 477096
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/render/play_start.png",
+      "sha256": "37186ccf47fff9855d7d57efdce9f7b82a3a72ec8cdfceb2c3cee216892e2689",
+      "bytes": 474937
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/viewer-result.json",
+      "sha256": "3f43bb95b6b6a80f15cfc6d7b547af7996f3397fdb5cc274ba3d16564923013b",
+      "bytes": 13319
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer_verify.py",
+      "sha256": "b570906ac0bc06b1d2df5c7d64a605e9e3bf7aac4dff5a7a1b2ce1c203449cd1",
+      "bytes": 31523
+    },
+    {
+      "path": "runs/iteration1016-appearance-caller/iteration-report.md",
+      "sha256": "82d1ed0ff6288dc0d77d245387979e1b57d4ba8dff88d71bee5c9c6a412f798a",
+      "bytes": 5396
+    },
+    {
+      "path": "runs/iteration1017-candidate-population/iteration-report.md",
+      "sha256": "85e1f7a41b247f855deab8742443d779f428bd45ec020285e94f8b3679a7e037",
+      "bytes": 5359
+    },
+    {
+      "path": "runs/iteration1018-service-provenance/iteration-report.md",
+      "sha256": "d30ebb833d3cefd3be2a024e00715dc068387453c16fe130cb2538b810550a78",
+      "bytes": 4867
+    }
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C029/task-plan-r2.md",
+      "sha256": "e53a92e4b1ee284144278685d730f30517c13634e7b5daae71ddf48891200a8b",
+      "bytes": 8840
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C029/reports-before-r3.md",
+      "sha256": "530e04139821bfc7873b1999f0e1686d528f7858e3dc9289e31236893e933383",
+      "bytes": 29957
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C029/global-plan-before-r3.md",
+      "sha256": "05b51cd5a911358b8e1ebf4b49e7c3544d1a6d47aadc023159b597c1ceace2c0",
+      "bytes": 25444
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C029/user-actions-before-r3.md",
+      "sha256": "9a1f278a4d18644d6bf2e5d6599b86f04c4d1818abd6eb81b56e287e58d32193",
+      "bytes": 1139
+    }
+  ]
+}

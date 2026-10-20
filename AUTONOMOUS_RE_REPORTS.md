@@ -1,20 +1,29 @@
-<!-- re-reports {"cycle_id":"RE-C029","revision":2,"review_baseline":1015,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C029","revision":3,"review_baseline":1018,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C029 r2, G6, original baseline1014, review baseline1015, N3 new starts;
-**0/3 new-interval starts; 1/10 total cycle starts**, Iteration1015 retained once
-(r1 interval1/4). Review: `reviews/review-RE-C029-r1.md`; decision
-`revise_approach`, cycle remains open. Exact controlled-native-actor appearance
-identity is NOT met; continue via party appearance/base-body/component producers.
-The packaged-person chain and real fail-closed PORT_ONLY exemplar consumer are
-delivered, not native controlled-actor identity.
+RE-C029 r3, G6, original baseline1014, review baseline1018, N3 new starts;
+**0/3 new-interval starts; 4/10 total cycle starts**,1015–1018 retained once.
+R2's interval is exhausted3/3 (1016,1017,1018), all research-only; no new
+production/consumer behavior. Review: `reviews/review-RE-C029-r2.md`;
+decision `revise_approach`, option(a): bounded native observation of the
+person-id result for controlled-actor key0x8612520D, then same-outcome
+native-identity integration and actual scale1/2 idle/walk acceptance.
+Current runnable appearance stays the chain-resolved fail-closed PORT_ONLY
+Siger stand-in, not native controlled-actor identity. Host-service provenance
+and client population/selection are recovered; bounded negatives prove no
+absence of native appearance. Good/evil resource-role claim is withdrawn;
+1016's population-site absence is superseded by1017.
 
-**Outcome correction:** Iteration1015 ledger `completed` is a recording artefact
-to be read as PARTIAL. The canonical start/report/body/hash below is unchanged.
-Both scales have zero acceptance-phase callback errors but one retained teardown
-TclError each; `clean_exit:true` does not mean exception-free shutdown.
-This is a metadata-only in-cycle revision: no report reset, cycle close or reporter.
+**Outcome correction retained:**1015 ledger `completed` is a recording artefact
+read as PARTIAL. Its canonical start/report/body/hash remains unchanged, as do
+all1016–1018 bodies, including historical miscounts/overclaims qualified by review.
+Both1015 scales retain a teardown TclError, not exception-free shutdown.
+R2 plan/reports were archived verbatim under `reviews/archive/RE-C029/`
+before this metadata revision; `revision2-closure.json` says cycle_closed:false.
+Ready revision receipt: `reviews/transitions/RE-C029-r2-to-r3.json`.
+Default verifies/applies `verify-revision`/`revise`; no report reset, cycle close,
+successor, closed-cycle activation or results reporter. Pending status gates RE.
 
 RE-C028 genuinely completed1013–1014, final r1, **two unique starts and two
 completed reports**, final interval2/3. Its final plan and CURRENT active reports,

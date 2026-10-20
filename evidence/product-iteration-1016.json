@@ -107,6 +107,12 @@
       "field": "actual_result.recovered_path.role_words",
       "was": "claimed the client distinguishes a good (player/party) person from an evil one at the resource-resolution step",
       "now": "the strings are DEBUG LISTING PREFIXES (`persons good: \\t%d\\n`) in the global-map/crime subsystem, not a resource-resolution role flag; the claim is withdrawn"
+    },
+    {
+      "iteration": 1017,
+      "field": "actual_result.known_remaining_unknowns[0] (population site)",
+      "was": "stated that the population site of the candidate list at +0x440 is NOT located",
+      "now": "SUPERSEDED: it IS located - the function at 0x1207F5CB (with the sibling at ~0x1207FE0x) builds that list. The Iteration1016 statement is kept in place as the accurate record of what was known at that point; the correction is recorded here and in evidence/product-iteration-1017.json."
     }
   ]
 }

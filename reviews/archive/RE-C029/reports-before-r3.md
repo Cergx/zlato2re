@@ -1,0 +1,482 @@
+<!-- re-reports {"cycle_id":"RE-C029","revision":2,"review_baseline":1015,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C029 r2, G6, original baseline1014, review baseline1015, N3 new starts;
+**0/3 new-interval starts; 1/10 total cycle starts**, Iteration1015 retained once
+(r1 interval1/4). Review: `reviews/review-RE-C029-r1.md`; decision
+`revise_approach`, cycle remains open. Exact controlled-native-actor appearance
+identity is NOT met; continue via party appearance/base-body/component producers.
+The packaged-person chain and real fail-closed PORT_ONLY exemplar consumer are
+delivered, not native controlled-actor identity.
+
+**Outcome correction:** Iteration1015 ledger `completed` is a recording artefact
+to be read as PARTIAL. The canonical start/report/body/hash below is unchanged.
+Both scales have zero acceptance-phase callback errors but one retained teardown
+TclError each; `clean_exit:true` does not mean exception-free shutdown.
+This is a metadata-only in-cycle revision: no report reset, cycle close or reporter.
+
+RE-C028 genuinely completed1013–1014, final r1, **two unique starts and two
+completed reports**, final interval2/3. Its final plan and CURRENT active reports,
+including both canonical starts/report bodies and all original historical prose,
+were archived verbatim and byte/hash checked before this reset:
+`reviews/archive/RE-C028/task-plan-r1.md`, `iteration-reports.md`, `closure.json`.
+Before-global/user snapshots and r1/r2 inspection records remain preserved.
+Earlier r1 review/disposition is immutable; it is not a separate cycle closure.
+
+Delivered: coordinated movement producer/caller repair and composed scale1/2
+real-consumer acceptance. The retained return settles without killing movement
+callbacks; subsequent movement, real follow/current-camera, manual pan, modal/HUD
+exclusion, active rejection and scheduled display/idle remain usable.
+Native NE/north oracles are preserved; south-return/follow-up floats, camera
+policy and exemplar presentation remain PORT_ONLY. Fixed captured occupancy
+and admitted world identity do not become natural admission or native animation.
+Iteration1014 changed no production code. Its scale1 teardown TclError remains
+explicitly captured, not silently counted as clean acceptance.
+
+Review: `reviews/review-RE-C028-r2.md`; ready receipt:
+`reviews/transitions/RE-C028.json`. Default must verify/activate, align STATE's
+high-water1014 and sole NEXT, then dispatch exactly one closed-C028 results
+reporter and await verified acknowledgement before C029 substantive work.
+No activation, reporting completion, RE start, native launch or STOP change is
+claimed by this reset. Pending/ack status remains the live workflow authority.
+
+Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1015, "iteration_id": "Iteration1015", "cycle_id": "RE-C029", "started_utc": "2026-10-20T06:20:58.600617+00:00"} -->
+
+<!-- re-report {"iteration": 1015, "iteration_id": "Iteration1015", "cycle_id": "RE-C029", "outcome": "completed", "body_sha256": "d6ccf0ff5def6974ee77f96b7583bd317c2c7771bdd33ffe42b4a9e53c256ee5"} -->
+# Iteration1015 — RE-C029 r1 — explicit native-chain appearance binding
+
+**Cycle**: RE-C029 revision 1 (G6, N=4, review baseline 1014) — 1 of 4 interval starts consumed.
+**Outcome**: DELIVERED_PENDING_REVIEW. Production code changed; the RL_5 consumer was exercised at
+scales 1 and 2, a wrong binding was ablated, and the old code was executed to show the observing
+probes fail on it.
+
+## What the iteration set out to do
+
+Replace the RL_5 controlled entity's arbitrary `l0.p1035_siger` resource-name association with an
+exact, native-backed selected-entity → appearance-resource binding, consumed by the actual RL_5
+viewer, with wrong-binding discrimination, scale1/2 evidence, and every unsupported
+animation/anchor/equipment detail left explicitly `PORT_ONLY`/`UNKNOWN`.
+
+## What was recovered
+
+**1. The native appearance producer (PROVEN_STATIC, independently re-derived).**
+The CLIENT resolves every actor's appearance through one chain:
+
+```
+person id -> scripts\persons\<person_id>.scr  ->  the script's `res_name:` key
+          -> persons\<res_name>\<res_name>.pad  +  persons\<res_name>\animation\<state>.csx
+```
+
+Iteration1015 decoded the client's path templates, the `res_name:` key and the two-hop call chain
+again in `Client.dll` (the project's disposable runtime copy) and matched the retained prior art
+entry for entry (`STATIC__CLIENT_ANIM_LOADER_AT_0x1207D894__USES_RETRY_LOADER`,
+`STATIC__LOADER_TAIL_BINDS_ANIMS_BY_INDEX__0x1207DB14`,
+`STATIC__CLIENT_PERSON_LOADER__FIXED_ANIMS_PLUS_HITS0_3`). Nothing new is claimed for those
+addresses; the prior art is the source and the re-derivation is the cross-check.
+
+**Correction carried into this iteration (not a new claim).** The client binds only `tb_stay`
+(index 4) and `tb_fun` (index 8) plus `hits0..hits3` at LOAD time. The server's 16-way state table
+(`0x1408F280`) selects `tb_stay` vs `tb_go` BY STATE at runtime, so `tb_go` is the walk state and
+`tb_fun` is a third behaviour state whose role stays UNKNOWN. The port's `tb_go` choice for movers
+therefore stands unchanged, and `tb_fun` was **not** relabelled as walking.
+
+**2. The person-id → family join (PROVEN_STATIC, packaged `scripts.pak`).**
+All 782 packaged `scripts\persons\*.scr` members were scanned for the `res_name:` key. Exactly
+TWO person ids resolve to the family `L0.P1035_Siger`:
+`scripts\persons\l0.p142_siger.scr` and `scripts\persons\l0.p898_victor.scr`. The family is a real
+shipped resource reached through the native chain — not a free-floating name. No packaged person
+script names the party (`hero*` does not exist), so the controlled actor has **no** person id and
+**no** native appearance resource through this chain.
+
+**3. The level's own entity → person-id list (PROVEN_STATIC, packaged save).**
+The save's per-level `L1_3` record carries a `BT_ENTS` chunk whose entity records name the level's
+persons natively: `L0.P741_priest1`, `L1_2.P382_Weaponary_Leader`, `L1_3.P1_Kotar`,
+`L0.P744_oficer1`, `L1.P618_Svet_1Zav`, `L1_2.P134_Svetlograd_Guardian`, plus the `L1_3_T*`
+trigger and door records. The controlled party member is not among them.
+
+**4. The `.pad` candidate anchor fields (values PROVEN_STATIC, semantics UNVERIFIED).**
+Each `.pad` action record carries two u32 values at `+24`/`+28` that scale with the frame size
+(`tb_stay` `(31,74)` on a 59x86 frame, `tb_go` `(41,78)` on 67x93, `rt_go` `(29,75)` on 57x90) and,
+for the movement actions, floats at `+32`/`+36` (6.0, 5.0). The client code consuming them was not
+decoded, so the port's feet anchor stays `PORT_ONLY` and the candidate is recorded, not used.
+
+## What was integrated
+
+`replay/entity_presentation.py` no longer associates a family with the controlled entity:
+
+* `AppearanceBinding` — a frozen record of `(person_id, res_name, idle_state, walk_state,
+  classification, note)`.
+* `resolve_appearance_binding()` — walks the native chain and verifies **every** step, returning
+  the exact package members with their byte sizes and SHA-256 digests.
+* `EntityPresentation` now **requires** a binding and refuses a bare resource name; `load()`
+  resolves the chain **before** any sheet is decoded, so a rejected binding never reaches the
+  display.
+* The global constant `EXEMPLAR_RES_NAME` is gone. The controlled actor's binding is published as
+  `CONTROLLED_ACTOR_BINDING`, a clearly distinct **PORT_ONLY** admission.
+* `replay/input_play.py` builds that binding explicitly and passes both archives.
+
+Fail-closed cases (all covered by observing tests): absent archives, absent person script, missing
+`res_name:` key, **chain mismatch**, absent `.pad`, absent animation sheet, a state with no `.pad`
+action record, and sheet geometry disagreeing with its `.pad` record.
+
+## The honest limit — the plan's criterion is NOT met on resource identity
+
+The plan asked for an exact **native-backed controlled-actor** appearance resource. On the recovered
+facts that does not exist: the native party body is engine-built, no packaged person script names
+the party, and the level's entity list holds only level persons. The controlled actor therefore has
+no native appearance resource, and the family remains an **explicit PORT_ONLY admission** — now
+chain-resolved, provenance-carrying and fail-closed instead of a bare constant. This is recorded as
+a remaining limit, not claimed as achieved. The next review must either accept this reading or
+re-plan the cycle onto the party-spawn / `wear.pak` base-body route.
+
+## Verification
+
+**Observing regressions** — `tests/test_entity_presentation.py`, 11 → 17 tests, all OK. Six are new:
+the producer refuses a bare resource name; the binding resolves through the native chain (exact
+member paths and digests); a mismatched binding is rejected; an absent person id is rejected; a
+state without a `.pad` record is rejected; the producer publishes its binding provenance.
+
+**Red/green execution log** (`runs/iteration1015-appearance-binding/red-green-log.json`): the
+pre-change module is extracted from git HEAD into a scratch directory and loaded under its own
+module name, and the SAME probes run against both versions.
+
+| phase | bare name refused | mismatch refused | chain resolves | all hold |
+|---|---|---|---|---|
+| GREEN (current) | yes | yes | yes | yes |
+| RED (pre-change, git HEAD) | **no** | **no** | **no** | **no** |
+| GREEN-again | yes | yes | yes | yes |
+
+**Real Tk consumer** (`runs/iteration1015-appearance-binding/viewer_verify.py`), fresh sessions at
+both scales with the admitted `iteration1006-northeast-detour-command` world input and a real
+ground click through the real `Label <Button-1>` bind on the supported north-extension cell
+`(76,68)`:
+
+| check | scale 1 | scale 2 |
+|---|---|---|
+| clean exit / errors | true / 0 | true / 0 |
+| binding agrees with independent archive reads | yes | yes |
+| idle window | 20 samples, `tb_stay`, 12 distinct frames | 20 samples, `tb_stay`, 12 distinct frames |
+| idle display reconstruction mismatches | 0 / 20 | 0 / 20 |
+| idle bound-member mismatches | 0 / 20 | 0 / 20 |
+| walk window | 12 samples (11 moving), `tb_go`+`tb_stay`, 6 distinct cells | 21 samples (20 moving), `tb_go`+`tb_stay`, 7 distinct cells |
+| walk display reconstruction mismatches | 0 / 12 | 0 / 21 |
+| walk bound-member mismatches | 0 / 12 | 0 / 21 |
+
+**Independence of the identity evidence**: the harness re-reads the person script with its own
+regex, re-reads the `.pad` and both animation members from the archives, and decodes the **bound**
+member itself to crop the cell the producer selected. Every fed frame is compared pixel-by-pixel
+with that independent crop. The producer's own `describe()`/`frame()` output is never the identity
+evidence.
+
+**Wrong-binding ablation** (`--run-tag ablation-wrong-binding`, its own directory so it cannot
+overwrite the acceptance artifact): a binding whose chain resolves to another family is refused at
+viewer start —
+
+```
+binding mismatch: person 'l0.p142_siger' resolves to res_name 'L0.P1035_Siger'
+but the binding declares 'l0.p1045_bandits_male03'
+```
+
+— `viewer_started:false`, nothing drawn.
+
+**Suite**: `python -m unittest tests.test_entity_presentation` → 17 tests, OK. The full discovery
+run reports 4 errors, all pre-existing and unrelated
+(`test_cscript_dialogue_subset`, `test_kotar_reply_focus_preflight` — the latter fails on the
+unrelated dirty `automation/lifecycle.py` pin).
+
+## Bound package members
+
+| role | member | bytes | sha256 |
+|---|---|---|---|
+| script | `scripts\persons\l0.p142_siger.scr` | — | `26833196f979ea7ba576604a524c6ac09c6583dde5467ef4b83c24666c2e2b33` |
+| pad | `persons\l0.p1035_siger\l0.p1035_siger.pad` | 18072 | `157ac17169fd0761a47c9fe977550f97e62b03022af9b32ce2cd140f8d2151d1` |
+| idle | `persons\l0.p1035_siger\animation\tb_stay.csx` | 126787 | `583a18491dc9ea25a4818135278ff0d9d624ac7dc88ef18d1fa23879de7eeb1a` |
+| walk | `persons\l0.p1035_siger\animation\tb_go.csx` | 223947 | `7937d70a2b57ebfa065b74e0a005cacebd93e7911ab7b75c87d6803c66f5e41f` |
+
+## No native runtime
+
+No GoldenLand/DXWnd process, debugger or instrumentation was launched. The native side of this
+iteration is static binary decoding plus packaged archive/save content; the consumer side is the
+project's own Tk RL_5 viewer.
+
+## Artifacts
+
+* `evidence/product-iteration-1015.json`
+* `runs/iteration1015-appearance-binding/viewer_verify.py` (harness) and its two scale runs
+* `runs/iteration1015-appearance-binding/red_green_log.py` + `red-green-log.json`
+* `runs/iteration1015-appearance-binding/ablation-wrong-binding/`
+* `replay/README.md` — the Iteration1015 paragraph
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1016, "iteration_id": "Iteration1016", "cycle_id": "RE-C029", "started_utc": "2026-10-20T06:55:57.024917+00:00"} -->
+
+<!-- re-report {"iteration": 1016, "iteration_id": "Iteration1016", "cycle_id": "RE-C029", "outcome": "research-only", "body_sha256": "63e0d0194ab281aaf92292fd378c37b221bb6910c2817494eb9ca55c3ffefba2"} -->
+# Iteration1016 — RE-C029 r2 — the client's person-appearance instantiation path
+
+**Cycle**: RE-C029 revision 2 (G6, N=3 new starts, review baseline 1015) — 2 of 3 r2 starts consumed.
+**Outcome**: research-only milestone. No production code changed, no native runtime launched.
+**Why**: the r1 review re-planned the cycle onto the party-spawn/appearance caller. This iteration follows
+that caller and recovers how the client actually selects an actor's appearance.
+
+## What was recovered (PROVEN_STATIC)
+
+All addresses are in the project's disposable runtime copy of `Client.dll`, image base `0x12000000`. The
+section map was **verified from the PE section table** (`.text` VA `0x12001000` rptr `0x1000`; `.data1`
+VA `0x12122000` rptr `0x107000`) rather than assumed, and that map reproduces the retained prior art's
+loader string VAs exactly (`scripts\persons\%s.scr` at `0x12129968`, `res_name:` at `0x12129980`,
+`persons\%s\%s.pad` at `0x1212998C`, `tb_stay` at `0x121299A0`).
+
+The recovered path, in execution order:
+
+1. **Type dispatch.** A person object is instantiated by TYPE. The dispatcher at `0x1207ECF7` compares
+   the type value and calls `0x1207F114` (type 0), `0x1207F260` (type 1), `0x1207ED40` (type 2),
+   `0x1207EE0C` (type 4) or `0x1207EFE8` (the default path).
+2. **Candidate selection by index.** Every one of those paths selects an APPEARANCE CANDIDATE by INDEX
+   from the person object's own candidate list at `+0x440`, through the list walker `0x120822E4`
+   (`mov eax,[ecx+4]` head; `mov eax,[eax+0x28]` next; returns the N-th node or `-1`). The index argument
+   is caller-supplied: the default path at `0x1207ED37` pushes `0` (the FIRST candidate); the other call
+   site `0x12080DAE` pushes a computed value.
+3. **Index → person-id string.** The chosen candidate index is stored in the person object at `+0x43C`
+   (`0x1207F2DF`–`0x1207F2EA`) and is CONVERTED TO THE PERSON-ID STRING by a service call:
+   `mov ecx,[0x12110BCC]; mov edx,[ecx]; push 0x104; push buf; push esi; call [edx+0x28]`
+   (`0x1207F01B`–`0x1207F02D`).
+4. **String → appearance.** That string is the input to the appearance resolver `0x1207D894` (called at
+   `0x1207F036`): it becomes `scripts\persons\<id>.scr` → `res_name:` →
+   `persons\<res_name>\<res_name>.pad` + `persons\<res_name>\animation\<state>.csx`.
+5. **Result application.** The resolver's output sets the person object's frame geometry/anchor fields
+   (`+0x44`/`+0x48` halved into `+0x1C0`/`+0x1C4`, `0x1207F03B`–`0x1207F06C`), the chosen candidate at
+   `+0x38` (`0x1207F072`), and the animation/state list at `+0x70C` through `0x1207DF0C`. That list is
+   initialised with the constants `0x1CC`, `0x1D1`, `0x22D` and `0x6E` via the list helpers
+   `0x12082B78` / `0x12083124` / `0x12082B40`.
+
+## Why this changes the r2 route
+
+The controlled party actor's appearance is **not** chosen by a packed resource name. It is chosen by an
+INDEX into that actor's own candidate list, and the index is turned into a person id by a service string
+table. So any native-backed party appearance must be recovered as the **candidate list content plus the
+index selection** — not as a `res_name`, and not through the packaged NPC script join that the r1 review
+found inapplicable.
+
+## What stays UNKNOWN (stated plainly)
+
+* The **population site of the `+0x440` candidate list is not located.** All five `.text` accesses to
+  that field (`0x1207ED5D`, `0x1207EE5A`, `0x1207F005`, `0x1207F132`, `0x1207F27E`) are READS that call
+  the walker `0x120822E4`, and a byte-level scan for a direct 32-bit write of the form
+  `mov dword ptr [reg+0x440], ...` in `.text` returns **zero** sites — the list is therefore filled by a
+  constructor/helper path that is not yet decoded. Until then the party actor's candidate CONTENT and the
+  selected index stay UNKNOWN.
+* The **index → person-id service table** (the object at `0x12110BCC`, vtable slot `+0x28`) is not
+  decoded, so the mapping from a candidate index to a concrete person id is not enumerable yet.
+* **`cl_skinname`** (console variable; default value `Hero` at VA `0x121225D8`, name at `0x121225CC`) has
+  exactly ONE push xref in the client — its registration at `0x120023D1` — and no read site was found. It
+  is therefore **not** a proven party-identity source; the literal `Hero` in the client is that variable's
+  default, not a person id.
+* The **party body is still not located as a shipped resource**: no packaged person script names the
+  party, and the party is not an entry of the `L1_3` `BT_ENTS` entity list. The exact party
+  body/component inputs remain UNKNOWN, exactly as the r1 review required.
+* **`wear.pak` was not examined** in this iteration and remains an unproven lead.
+
+## What is NOT claimed
+
+No native party appearance resource. No native actor view comparison. No production or consumer
+behaviour change. The finding is the INPUT the next iteration needs.
+
+## Verification
+
+No production code changed, so no new observing regression applies: `tests/test_entity_presentation.py`
+(17 tests) is unchanged and still passes. The evidence validator reports 1354 files, 0 failures. The
+disposable runtime was read only; no native process was launched and no scratch directory was left behind.
+
+## Artifacts
+
+* `evidence/product-iteration-1016.json`
+* `AUTONOMOUS_RE_STATE.md` — the Iteration1016 bullet and the single Current NEXT
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1017, "iteration_id": "Iteration1017", "cycle_id": "RE-C029", "started_utc": "2026-10-20T07:02:46.148248+00:00"} -->
+
+<!-- re-report {"iteration": 1017, "iteration_id": "Iteration1017", "cycle_id": "RE-C029", "outcome": "research-only", "body_sha256": "e807df58492af2d89b32f8e8c40d8fde1378bec25986739f32dbeaeac969110a"} -->
+# Iteration1017 — RE-C029 r2 — the candidate-list population site, and the identity link that is service-side
+
+**Cycle**: RE-C029 revision 2 (G6, N=3 new starts, review baseline 1015) — 2 of 3 r2 new-interval starts consumed.
+**Outcome**: research-only milestone. No production code changed, no native runtime launched.
+**Why**: Iteration1016 recovered the client's person-appearance instantiation path but left the candidate list's
+population site unlocated. This iteration locates it — and finds that the controlled actor's appearance identity is
+**service-side**, which is why no packaged name could ever supply it.
+
+## Recovered (PROVEN_STATIC)
+
+**The population site is located — 0x1207F5CB** (plus the sibling at ~0x1207FE0x). The function:
+
+* takes the person object (`mov ecx,[esp+0x3680]` → `ebp`),
+* takes the candidate list itself (`lea esi,[ebp+0x440]`), initialises it (`call 0x12082B78`, then
+  `push 0; call 0x12083124`),
+* builds it **only when the actor has no cached candidate index** (`mov eax,[ebp+0x43c]; cmp eax,-1;
+  jne 0x1207F997` — the `-1` case falls through into the build),
+* and sets the actor's animation/state constants (`+0x4E0=0x4B`, `+0x4E4=0x6E`, `+0x44C=0x118`,
+  `+0x448=0x22D`).
+
+This **supersedes** Iteration1016's statement that the population site was not located.
+
+**The candidate content is built from the actor's own RESOURCE KEY:**
+
+```
+mov esi, [ebp + 0x3f4]        ; the actor's key table
+mov esi, [esi + ebx*4]        ; one key
+mov ecx, [0x12110bbc]         ; the service
+call [edi + 0x28]             ; key -> RECORD
+lea  edx, [esp + 0x152c]      ; the record lands here
+push [edx + 0x14] / +0x18 / +0x1c      (also +0x34/+0x38/+0x3c)
+push '%02u.%02u.%04u'         ; 0x12129A74
+call 0x120e692a               ; -> the generated id
+push edx; mov ecx, [person]; call 0x12082664   ; insert into the candidate list
+```
+
+Two field groups are read (+0x14/+0x18/+0x1C at site 0x1207FC0F, +0x34/+0x38/+0x3C at 0x1207FD54),
+with the sibling pair 0x120800CD / 0x12080214 repeating both. A second, **named** id idiom exists in the
+same subsystem: `sprintf(buf, "%s %s", a, b)` at seven sites (0x1207E8DD … 0x1207ECCB), fed from an
+indexed table whose entries are `-1` when absent.
+
+**The decisive negative.** No packaged member in **any** pak has the generated numeric shape:
+persons.pak (5212 members), levels.pak (10111), wear.pak (6830), engineres.pak (1041), items.pak (3786)
+and scripts.pak (4485) were each scanned for a `\d+\.\d+\.\d+` component — **zero hits** each — and the
+782 packaged `scripts\persons\*.scr` likewise. A generated candidate is therefore **not a file name**:
+it is a **runtime spawn identifier** that the service translates into the person-id string the resolver
+turns into `scripts\persons\<id>.scr`.
+
+So the controlled actor's appearance identity lives in the **service's key → person-id translation**, not
+in any packaged name. That is why the packaged-person-script route (782 scripts, no party entry) could
+never supply it, and why every name probe came up empty.
+
+## Correction to Iteration1016
+
+The reading that the client distinguishes a good (party) person from an evil one **at the
+resource-resolution step**, taken from the strings `persons good: ` / `persons evil: `, is
+**withdrawn**. The retained client string inventory (`evidence/pe-inventory.json`) shows the full
+format `persons good: \t%d\n` immediately beside the global-map/crime subsystem strings
+(`no_way_zone`, `region`, `crime_zone`, `sub_loc`, `[CRIME_LEVEL]`, `scripts\globalmap\soundmap\gmsound.dsc`),
+and the xref site is a role-indexed table formatting names for **console output**. They are debug
+listing prefixes, not a resource-resolution role flag — consistent with the retained prior art's scoped
+negative "no role flag in any of 782 scripts". The correction is recorded in
+`evidence/product-iteration-1016.json` under `corrections`, and in STATE.
+
+## What stays UNKNOWN
+
+* The **service's key → person-id translation table** (the objects at 0x12110BBC and 0x12110BCC, vtable
+  slot `+0x28`) is not decoded. The controlled actor's generated id, its person id and its exact package
+  members therefore remain UNKNOWN.
+* Whether the party actor is created through the **generated** path or the **named** `%s %s` path is not
+  yet determined. The retained capture's controlled-actor **resource key 0x8612520D** (2249347597) — with
+  a high bit set, unlike the plain NPC keys 69 and 126 — is the input whose translation is missing.
+* No native actor view comparison is claimed; the controlled actor's appearance is still not a recovered
+  resource.
+* `wear.pak` remains unexamined and unproven; the direction→row bucket, the per-frame pacing reading and
+  the feet anchor remain `PORT_ONLY`.
+
+## Verification
+
+No production code changed, so no new observing regression applies: `tests/test_entity_presentation.py`
+(17 tests) is unchanged and still passes. The evidence validator reports 1355 files, 0 failures. The
+disposable runtime was read only; no native process was launched and no scratch directory was left behind.
+
+## Artifacts
+
+* `evidence/product-iteration-1017.json`
+* `evidence/product-iteration-1016.json` — the two corrections (role words withdrawn; population site
+  superseded)
+* `AUTONOMOUS_RE_STATE.md` — the Iteration1017 bullet and the single Current NEXT
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1018, "iteration_id": "Iteration1018", "cycle_id": "RE-C029", "started_utc": "2026-10-20T07:08:13.333606+00:00"} -->
+
+<!-- re-report {"iteration": 1018, "iteration_id": "Iteration1018", "cycle_id": "RE-C029", "outcome": "research-only", "body_sha256": "6e9255f82fb36986c574440af7d28e7368eb57d12c7c5ad4df9fa5b4209c5c21"} -->
+# Iteration1018 — RE-C029 r2 — the key→person-id translation is host-provided
+
+**Cycle**: RE-C029 revision 2 (G6, N=3 new starts, review baseline 1015) — **3 of 3 r2 new-interval starts consumed**;
+the r2 review falls due at the end of this interval.
+**Outcome**: research-only milestone. No production code changed, no native runtime launched.
+**Why**: Iteration1017 located the candidate-list population site and showed the generated ids *are* the appearance
+candidates. The one remaining link was the service that turns a resource key into the person id. This iteration
+follows that link to its source.
+
+## Recovered (PROVEN_STATIC)
+
+**The appearance and record services are HOST-PROVIDED engine interfaces, not client-side tables.**
+
+The client's service-registration function is at **0x120CA88C**. It:
+
+* takes the **engine interface aggregate** as an argument and stores it in the global `0x121112F0`
+  (`mov edi,[esp+0xc]; mov dword ptr [0x121112f0], edi` — 0x120CA890 / 0x120CA898);
+* builds **its own** client-side vtable in the third argument (`mov dword ptr [ebx], eax` …
+  `mov dword ptr [ebx+0x54], 0x12098FEC`; the entries are client addresses `0x120C9CC0`,
+  `0x120CA0D0`, `0x120CA210`, `0x120CA75C`, `0x120CBD3C`, `0x120CBD54`, `0x120CA724`, `0x120CBD18`,
+  `0x120CBCF4`, `0x120CBCC8`, `0x120CBF8C`, `0x120CC188`, `0x120CBCBC`, `0x120C9C14`, `0x12098FEC`);
+* then **copies the engine's interfaces out of the aggregate**:
+
+| engine slot | client global | role |
+|---|---|---|
+| `[edx+4]` | `0x12110F38` | the pak/retry-loader service |
+| `[edx+0x8c]` | `0x12110F4C` | the list service the candidate insert uses |
+| `[edx+0x34]` | `0x12110BCC` | the **id→string** service the appearance path uses |
+| `[edx+0x44]` | `0x12110BBC` | the **key→record** service the population path uses |
+
+with `mov edx, dword ptr [0x121112f0]` at 0x120CA8DF preceding the copies.
+
+**Consequence.** The vtable behind the appearance services — and therefore the **key→person-id translation
+table** — lives in the **host module**, not in the unpacked `Client.dll`. The retained prior art already records
+that the exe is packed (`STATIC__EXE_PACKED__STATIC_XREF_FROM_FILE_INVALID`), so a static xref into it is
+unavailable as well.
+
+## What this closes
+
+The static route from the controlled actor to its appearance **resource** is exhausted in the client. The
+client-side chain is now fully mapped end to end:
+
+```
+actor's key table (+0x3F4)
+  -> key->record service 0x12110BBC (host)
+  -> record's three numeric fields (+0x14/+0x18/+0x1C, +0x34/+0x38/+0x3C)
+  -> generated id  '%02u.%02u.%04u'
+  -> candidate list  +0x440   (population site 0x1207F5CB, insert 0x12082664)
+  -> selected candidate (index cached at +0x43C)
+  -> id->string service 0x12110BCC (host)
+  -> resolver 0x1207D894  ->  scripts\persons\<id>.scr -> res_name -> pad + animation sheets
+```
+
+and the **one remaining value** is the person id string the host service returns for the controlled actor's
+**resource key 2249347597 (0x8612520D)** — retained in `runs/iteration1006-nonsouthwest-arrival/samples.json`.
+From it the chain yields the family and the exact package members
+(`persons\<res>\<res>.pad`, `persons\<res>\animation\*.csx`).
+
+**Its two sources:** (a) a bounded **native observation** of exactly that one call — the r2 plan's own escape
+clause, "a bounded attributable native observation for exactly one precise missing value"; and (b) the host's
+own data table, reachable only through the packed module or the running game.
+
+## The carried negative (unchanged, and bounded)
+
+No packaged member in any pak has the generated numeric shape — persons.pak (5212 members), levels.pak (10111),
+wear.pak (6830), engineres.pak (1041), items.pak (3786), scripts.pak (4485) — and the 782 packaged
+`scripts\persons\*.scr` likewise; and no plausible key-byte decomposition of `0x8612520D`
+(`134.18.21005`, `134.18.0082`, `06.18.21005`, `06.18.0082`, `18.82.3462`) matches a packaged member. This is a
+**bounded negative**, not a proof of absence: the real generated id comes from the service *record*'s fields,
+which are not derivable from the key offline.
+
+## Not claimed
+
+No native party appearance resource. No native actor view comparison. No production or consumer behaviour
+change. The controlled actor's association with any specific packaged family remains **UNPROVEN**.
+
+## Verification
+
+No production code changed, so no new observing regression applies: `tests/test_entity_presentation.py`
+(17 tests) is unchanged and still passes. The evidence validator reports 1356 files, 0 failures. The disposable
+runtime was read only; no native process was launched and no scratch directory was left behind.
+
+## Artifacts
+
+* `evidence/product-iteration-1018.json`
+* `AUTONOMOUS_RE_STATE.md` — the Iteration1018 bullet and the single Current NEXT (the r2 review falls due)
+<!-- /re-report -->
