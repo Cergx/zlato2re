@@ -1,0 +1,75 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1017,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 2,
+  "global_milestone": "G6",
+  "title": "The candidate-list population site is located: each appearance candidate is built from the actor's own RESOURCE KEY through a service record, and the party's identity lives in that service translation, not in a packaged person script",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r2: decode the generated-id producer functions to identify WHICH object owns the candidate list and WHICH record supplies the numeric fields, decode the good/evil role split, and determine whether the party actor is created through the generated-id path.",
+  "actual_result": {
+    "population_site_located": {
+      "classification": "PROVEN_STATIC",
+      "function": "0x1207F5CB (plus the sibling at ~0x1207FE0x)",
+      "what": "The function at 0x1207F5CB is the CANDIDATE-LIST POPULATION SITE. It takes the person object (`mov ecx,[esp+0x3680]` -> ebp), takes the candidate list itself (`lea esi,[ebp+0x440]`), initialises it (`call 0x12082B78` then `push 0; call 0x12083124`), and then builds it ONLY when the actor has no cached candidate index yet (`mov eax,[ebp+0x43c]; cmp eax,-1; jne 0x1207F997` - the -1 case falls through into the build). It also sets the actor's animation/state constants ([ebp+0x4e0]=0x4B, [ebp+0x4e4]=0x6E, [ebp+0x44c]=0x118, [ebp+0x448]=0x22D).",
+      "supersedes": "The Iteration1016 statement that the population site was NOT located is superseded; it is now located."
+    },
+    "the_candidate_content": {
+      "classification": "PROVEN_STATIC",
+      "what": "Each candidate is built from the actor's own RESOURCE KEY: the actor holds a table of keys at +0x3F4 (`mov esi,[ebp+0x3f4]; mov esi,[esi+ebx*4]`), each key is handed to a service (`mov ecx,[0x12110bbc]; ... call [edi+0x28]`) which returns a RECORD, and the record's three numeric fields are formatted into a GENERATED id and inserted into the candidate list. Two field groups are read: +0x14/+0x18/+0x1C (site 0x1207FC0F) and +0x34/+0x38/+0x3C (site 0x1207FD54), both formatted with the client's own '%02u.%02u.%04u' (0x12129A74) through 0x120E692A and inserted with the list insert 0x12082664. The sibling pair (0x120800CD / 0x12080214) repeats both field groups. The list insert has 19 callers and the list walker 0x120822E4 has 6 (five in this subsystem plus 0x12090DC6), and the per-type init paths select the N-th entry and cache it at +0x43C.",
+      "the_two_id_idioms": "A second id-composition idiom exists in the same subsystem: `sprintf(buf, \"%s %s\", a, b)` at seven sites (0x1207E8DD, 0x1207EABE, 0x1207EB25, 0x1207EB98, 0x1207EBFF, 0x1207EC64, 0x1207ECCB) fed from an indexed table whose entries are -1 when absent ([esi+0x20], [esi+0x28]). That is the NAMED candidate path; the '%02u.%02u.%04u' path is the GENERATED one."
+    },
+    "the_decisive_negative": {
+      "classification": "PROVEN_STATIC (packaged content census)",
+      "what": "NO packaged member in ANY pak has the generated numeric shape: persons.pak (5212 members), levels.pak (10111), wear.pak (6830), engineres.pak (1041), items.pak (3786) and scripts.pak (4485) were each scanned for a component matching `\\d+\\.\\d+\\.\\d+` and every scan returned ZERO hits, and the 782 packaged `scripts\\persons\\*.scr` members were scanned for the same shape with zero hits.",
+      "why_it_matters": "A generated candidate therefore is NOT a file name. It is a RUNTIME SPAWN IDENTIFIER that the service translates into the person-id string the resolver turns into `scripts\\persons\\<id>.scr`. The controlled actor's appearance identity therefore lives in the SERVICE'S KEY->PERSON-ID TRANSLATION, not in any packaged name - which is why the packaged-person-script route (782 scripts, no party entry) could never supply it, and why no name probe could find it."
+    },
+    "correction_to_iteration1016": {
+      "withdrawn": "The Iteration1016 claim that the client distinguishes a good (party) person from an evil one at the resource-resolution step, read from the strings `persons good: ` / `persons evil: `, is WITHDRAWN. The retained client string inventory shows the full format `persons good: \\t%d\\n` beside the global-map/crime subsystem strings (`no_way_zone`, `crime_zone`, `[CRIME_LEVEL]`, `gmsound.dsc`), and the xref site is a role-indexed table formatting names for CONSOLE OUTPUT. They are debug listing prefixes, not a resource-resolution role flag - consistent with the retained prior art's scoped negative 'no role flag in any of 782 scripts'.",
+      "also_superseded": "The Iteration1016 statement that the population site was NOT located is superseded: it is located (0x1207F5CB)."
+    },
+    "observation_class": "PROVEN_STATIC binary recovery plus a packaged-content census. No native runtime was launched."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Research-only milestone. The producer is now identified end to end up to ONE link - the service's key->person-id translation - and that link is the target the next start must attack; no consumer change is justified before it is recovered."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. The findings are static disassembly of the project's disposable runtime copy of Client.dll plus packaged archive censuses."
+  },
+  "reused_evidence": {
+    "prior_art": "evidence/client-dialogue-cs-20261004.json (the client loader and person census entries) and evidence/pe-inventory.json (the retained client string inventory, which settles the 'persons good:' reading).",
+    "previous_iterations": "evidence/product-iteration-1015.json and evidence/product-iteration-1016.json (the chain recovery and the instantiation path this iteration completes).",
+    "retained_capture": "runs/iteration1006-nonsouthwest-arrival/samples.json - the controlled actor's RESOURCE KEY 2249347597 (0x8612520D) and the NPC keys, which is the key the population path resolves.",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 2, G6"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration produced static disassembly findings and a packaged-content census only."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the milestone is a static recovery of the producer; the consumer must not change before the identity link is recovered.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "No native process was launched; the disposable runtime was read only. No scratch directory was left behind."
+  },
+  "remaining_limits": [
+    "The SERVICE's key->person-id translation is NOT decoded, so the controlled actor's generated id - and therefore its person id and its exact package members - remain UNKNOWN. The service object at 0x12110BBC (record fetch) and 0x12110BCC (id->string) are the same vtable family, slot +0x28, and the table they are backed by is the next target.",
+    "Whether the party actor is created through the GENERATED path or the NAMED '%s %s' path is NOT yet determined: the key table at +0x3F4 holds the actor's keys, and the retained capture's controlled-actor key (0x8612520D, with a high bit set, unlike the plain NPC keys 69 and 126) is the input whose translation is missing.",
+    "No native actor view comparison is claimed, and the controlled actor's appearance is still not a recovered resource.",
+    "wear.pak remains unexamined and unproven.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1017,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1017 bumps the STATE header counter to 1017 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "Continue RE-C029 r2 with the next counted start (Iteration1018): decode the SERVICE that the candidate path uses (0x12110BBC / 0x12110BCC, vtable slot +0x28) to recover its key->person-id translation table, then resolve the controlled actor's retained resource key 0x8612520D through it to obtain the generated id, the person id and the exact package members, and carry that join into the RL_5 consumer with native-identity discrimination and scale1/2 acceptance. Do not re-run the packaged person census, the loader rediscovery or the name-based party-sprite probes."
+}

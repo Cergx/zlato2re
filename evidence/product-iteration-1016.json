@@ -26,16 +26,18 @@
         "classification": "PROVEN_STATIC",
         "what": "The candidate list is populated by a LIST INSERT fed by a GENERATED id: four sibling functions format three numeric record fields with the client's own '%02u.%02u.%04u' format (0x12129A74) and insert the result through the list insert 0x12082664, whose nodes carry +0x28 as the next pointer - the same node layout the walker 0x120822E4 traverses. Sites: 0x1207FC0F (fields +0x14/+0x18/+0x1C), 0x1207FD54 (fields +0x34/+0x38/+0x3C), 0x120800CD (+0x14/+0x18/+0x1C) and 0x12080214 (+0x34/+0x38/+0x3C), each followed by `push buf; mov ecx, [person]; call 0x12082664`. The record supplying those three fields is NOT yet identified.",
         "field_reads": "+0x14/+0x18/+0x1C and +0x34/+0x38/+0x3C of an unidentified record structure, formatted as %02u.%02u.%04u",
-        "decisive_negative": "NONE of the 782 packaged `scripts\\persons\\*.scr` members has the generated numeric shape: a scan for a stem matching `\\d+\\.\\d+\\.\\d+` and for the literal `%02u.%02u.%04u` shape returns ZERO members. So a GENERATED id cannot be resolved through the `scripts\\persons\\<id>.scr` hop. Either the generated ids belong to a different list than the person-script candidates, or the party is created through this generated-id path WITHOUT a packaged person script - which is consistent with the engine-built party body and is the sharpest lead the r2 plan now has."
+        "decisive_negative": "NONE of the 782 packaged `scripts\\persons\\*.scr` members has the generated numeric shape: a scan for a stem matching `\\d+\\.\\d+\\.\\d+` and for the literal `%02u.%02u.%04u` shape returns ZERO members. So a GENERATED id cannot be resolved through the `scripts\\persons\\<id>.scr` hop. Either the generated ids belong to a different list than the person-script candidates, or the party is created through this generated-id path WITHOUT a packaged person script - which is consistent with the engine-built party body and is the sharpest lead the r2 plan now has.",
+        "note": "CORRECTED IN ITERATION1017: the population site IS located (0x1207F5CB). The Iteration1016 statement that it was not located is superseded - see evidence/product-iteration-1017.json."
       },
       "role_words": {
-        "classification": "PROVEN_STATIC (string presence and xref sites)",
-        "what": "The client also carries the role words `persons good: ` (0x121319A4, pushed at 0x120B740D) and `persons evil: ` (0x1213197C, pushed at 0x120B7336): the client distinguishes a good (player/party) person from an evil one at the resource-resolution step. The two sites are in a region (0x120B73xx) separate from the person loader, and the record field that carries the role is NOT yet decoded.",
-        "why_it_matters": "This is the first client-side evidence that the good/party person is distinguished at appearance resolution, which is exactly the party-vs-NPC discriminator the r1 review's route needs."
+        "classification": "PROVEN_STATIC (string content + xref sites) - CORRECTED IN ITERATION1017",
+        "what": "The client carries the strings `persons good: ` (0x121319A4, pushed at 0x120B740D) and `persons evil: ` (0x1213197C, pushed at 0x120B7336).",
+        "correction": "ITERATION1017 CORRECTED THIS: these are DEBUG LISTING PREFIXES, not an appearance-resolution role flag. The retained client string inventory (evidence/pe-inventory.json) shows the full format `persons good: \\t%d\\n` immediately followed by the GLOBAL MAP / CRIME subsystem strings (`no_way_zone`, `region`, `crime_zone`, `sub_loc`, `[CRIME_LEVEL]`, `scripts\\globalmap\\soundmap\\gmsound.dsc`), and the xref site is a role-INDEXED TABLE that formats a name for console output. So there is NO client-side good/party vs evil role distinction at the resource-resolution step - the earlier Iteration1016 reading of these strings as a resource-resolution discriminator is WITHDRAWN. This is consistent with the retained prior art's scoped negative (`no role flag in any of 782 scripts`).",
+        "why_it_matters": "It removes a false lead: the party-vs-NPC discriminator is NOT a client string flag. The discriminator must be the RECORD CONTENT (the resource key and the record the service returns for it), not a literal."
       }
     },
     "known_remaining_unknowns": [
-      "The population site of the candidate list at +0x440 is NOT located: the whole .text contains only five accesses to that field (0x1207ED5D, 0x1207EE5A, 0x1207F005, 0x1207F132, 0x1207F27E) and all five are READS that call the walker 0x120822E4; a byte-level scan for a direct 32-bit write of the form `mov dword ptr [reg+0x440], ...` in .text returns ZERO sites, so the list is filled by a constructor/helper path that has not been decoded. Until that path is decoded, the party actor's candidate CONTENT and the selected index stay UNKNOWN.",
+      "The population site of the candidate list at +0x440 WAS NOT located IN THIS ITERATION - but it IS located in Iteration1017 (the function at 0x1207F5CB). See evidence/product-iteration-1017.json; this entry is kept verbatim as the Iteration1016 statement of what was known at that point.",
       "The service at 0x12110BCC (vtable slot +0x28) is the index->person-id string table. Its contents are not decoded, so the mapping from a candidate index to a concrete person id is not yet enumerable.",
       "`cl_skinname` (console variable, default value `Hero` at VA 0x121225D8, name at 0x121225CC) has exactly ONE push xref in the client - its registration at 0x120023D1 - and no direct read site was found, so it is NOT a proven party-identity source. The literal `Hero` in the client is the console variable's default, not a person id.",
       "The party body is still not located as a shipped resource: no packaged person script names the party, and the party is not an entry of the L1_3 BT_ENTS entity list. The exact party body/component inputs remain UNKNOWN, as the r1 review required.",
@@ -98,5 +100,13 @@
     "The party body is still not located as a shipped resource: no packaged person script names the party, and the party is not an entry of the L1_3 BT_ENTS entity list. The exact party body/component inputs remain UNKNOWN, as the r1 review required.",
     "wear.pak was NOT examined in this iteration; it remains an unproven lead.",
     "The '%s %s' format (0x12129A6C) is pushed at seven sites inside the person subsystem (0x1207E8DD, 0x1207EABE, 0x1207EB25, 0x1207EB98, 0x1207EBFF, 0x1207EC64, 0x1207ECCB) - in the type-dispatch region 0x1207ED37 chooses. It is the other id-composition idiom of that subsystem and is not yet decoded."
+  ],
+  "corrections": [
+    {
+      "iteration": 1017,
+      "field": "actual_result.recovered_path.role_words",
+      "was": "claimed the client distinguishes a good (player/party) person from an evil one at the resource-resolution step",
+      "now": "the strings are DEBUG LISTING PREFIXES (`persons good: \\t%d\\n`) in the global-map/crime subsystem, not a resource-resolution role flag; the claim is withdrawn"
+    }
   ]
 }
