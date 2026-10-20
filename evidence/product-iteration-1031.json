@@ -1,0 +1,79 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1031,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "The packaged tail's field domains are mapped and the rarity/gender carriers are EXCLUDED: neither d0 nor d6 carries the grammatical gender, so the `Уникальный` predicate stays UNKNOWN and the port keeps no rarity line",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C031 r1's third and last start: recover the predicate that selects item1019's native `Уникальный` label and integrate it through the same read-only consumer with scale1/2 mutation/restoration acceptance.",
+  "actual_result": {
+    "the_tail_field_domains": {
+      "classification": "PROVEN_STATIC (the value domain of every leading tail dword over all 1848 .itm members)",
+      "the_table": {
+        "d0": "2 values {0,1} - 1495 zeros, 353 ones; a per-item flag, mixed inside every class",
+        "d1": "1 value {0} - always zero",
+        "d2": "483 values; the PRICE (0, 250, 350, 500, 1500, 10000, ...)",
+        "d3": "74 values - the WEIGHT in the native 0.1 kg unit (recovered in Iteration1028)",
+        "d4": "16 values {0, 32, 36, 40, 42, 44, 46, 50, ...}",
+        "d5": "5 values {0, 10, 15, 17, 20} - plausibly a damage magnitude (the sword 15, the arrows 20/15, the bracelet and the money 0)",
+        "d6": "15 values {1..15 without 14}",
+        "d7": "13 values {0, 5, 6, 7, 8, 9, 10, 70, ...}"
+      },
+      "the_parts_table_structure": "the packaged parts table opens with GENDERED families - keys 0-3 `Уникальный/Уникальная/Уникальное/Уникальные`, 4-7 the cursed forms, 8-11 the two-handed forms and 44-47 the forged forms - so a displayed trait line resolves a (family, gender) PAIR, and the 1019's native line is the masculine `Уникальный` (key 0)."
+    },
+    "the_gender_carrier_is_excluded": {
+      "classification": "PROVEN (a cross-tabulation over the whole corpus, not a sample)",
+      "what": "Every item's localized name was decoded from `sdb\\items\\lit_names.sdb` (XOR-AA) and its head noun classified by grammatical gender, then cross-tabulated against the tail's leading dwords. d0's one-rate is the SAME in every gender (feminine 61/273, masculine 247/1128, neuter 44/191), so d0 is NOT a gender carrier; d6's distribution is likewise gender-independent (masculine 1:158, 4:151, 5:138, 3:111, 15:108 against feminine 15:51, 1:48, 4:35, 7:34 and neuter 1:50, 15:37, 4:11, 5:11). Neither d0 nor d6 can be the gender side of the pair.",
+      "the_1019_and_812": "the 1019 (`Браслет Алдана`, a masculine noun) carries d0 = 1, d3 = 1, d5 = 0, d6 = 15, d7 = 0; the 812 money (`Деньги`) carries d0 = 0, d3 = 0, d5 = 0, d6 = 1, d7 = 0 - and the money's tooltip never rendered a detail panel, so it remains a vacuous control."
+    },
+    "why_the_native_discriminator_is_not_obtainable_now": {
+      "classification": "PROVEN (the retained corpus and route cannot supply a non-vacuous control)",
+      "what": "The retained native captures contain exactly TWO item details: the 1019 (d0 = 1, the line present - the positive control) and the 812 money (d0 = 0, but its tooltip showed only the name `Деньги`, with no description and no weight line, i.e. its detail panel NEVER RENDERED - a vacuous control). The fresh hero's inventory resource `scripts\\inventory\\hero_items.inv` grants exactly ONE item, `MON_1_0_1` (the money), and the 1019 arrives through the Kotar farewell route - so the hero can OWN no other d0 = 0 item on the retained route. A valid discriminator therefore needs a bounded grant route to obtain a non-money d0 = 0 item, and then a native session whose detail panel demonstrably renders (the description line present) alongside the rarity line's absence."
+    },
+    "the_honest_end_state": {
+      "classification": "PROVEN (the cycle's outcome on the predicate)",
+      "what": "The `Уникальный` predicate stays UNKNOWN: the client holds no item part text (Iteration1029) so the producer is host-side, the packaged tail's domains are now mapped, and neither d0 nor d6 carries the gender the displayed line needs. The port therefore keeps NO rarity line, and the port's delivered feature remains the bounded 1019 weight line with the fail-closed source guard."
+    },
+    "observation_class": "PROVEN_STATIC"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No port change: the predicate is unproven, so no rarity line is rendered. The port's delivered feature is unchanged from Iteration1030."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No native session: the retained corpus cannot supply a non-vacuous control, and a valid discriminator needs a bounded grant route first - a new cycle's work."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1028.json (the weight input), -1029.json (the predicate narrowing), -1030.json (the fail-closed guard and the control trap), evidence/product-iteration-987.json / -988.json (the two native item details)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r1 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: a packaged census and a cross-tabulation."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed; the suites stay as recorded in Iteration1030 (389 tests with only the two pre-existing unrelated failures)."
+    },
+    "actual_consumer": "Not exercised: no source-derived predicate to display.",
+    "unit_suite": "unchanged from Iteration1030.",
+    "cleanup": "No native process was launched; no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The `Уникальный` predicate is UNRECOVERED: its producer is host-side, and the packaged (family, gender) carriers are not identified - the tail's leading dwords are now mapped, and d0/d6 are excluded as the gender side.",
+    "A valid native discriminator needs a bounded grant route for a non-money d0 = 0 item whose detail panel demonstrably renders; the retained route cannot supply one (the fresh hero owns only the money, whose tooltip is vacuous).",
+    "The port keeps no rarity line, and its delivered feature remains the bounded 1019 weight line with the fail-closed source guard.",
+    "RE-C029's and RE-C030's carried limits stand: the RL_5 controlled actor shows the chain-resolved PORT_ONLY Siger stand-in, and the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1031,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1031 bumps the STATE header counter to 1031 and replaces the single Current NEXT. The unrelated pre-existing working-tree modifications (AUTONOMOUS_RE_LOOP.md, automation/disposable.py, automation/goldenctl.py, automation/host_paths.py, automation/lifecycle.py) were not touched or staged."
+  },
+  "next_action": "RE-C031 r1's interval is EXHAUSTED (3 of 3 starts: 1029, 1030, 1031), so the r1 review falls due immediately and the cycle must be adjudicated by it. The cycle's honest outcome on the predicate is UNKNOWN: the producer is host-side, the packaged (family, gender) carriers are not identified, and the one native discriminator that would settle it needs a bounded grant route for a renderable d0 = 0 item. The review must decide whether to close C031 on that honest end state or to continue with a new revision whose scope is the bounded grant route and the native discriminator. Do NOT begin another iteration under r1 without the review's decision."
+}
