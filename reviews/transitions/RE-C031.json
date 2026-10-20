@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C031-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C031",
+  "next_cycle": "RE-C031",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1031,
+  "preserved_iterations": [
+    1029,
+    1030,
+    1031
+  ],
+  "review_path": "reviews/review-RE-C031-r1.md",
+  "review_sha256": "e608ff27d60a18901957f7e3f16bb9935c92ebbf1354c0f313bbc9b5365ed606",
+  "next_plan_sha256": "fff0cabcf11feaa297202b26db76056e30a2a1e79fbba6cc9f020652a1b1239a",
+  "global_plan_sha256": "26bbbb37c13ce921217351bd80514c0ceefaa521c530fcc3c03d5ac78cb1eb57",
+  "user_actions_sha256": "8f1395b6c63138d0cc609c98988c2d2b31c9ef3b3cff8a31997ce8617c0e7464",
+  "reports_sha256": "888755935dd230d0a2f1453129e9f540aa1e1eb58ccfd2b6bedd513f1416af4e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C031/task-plan-r1.md",
+      "sha256": "d289a42bca16f28eda4bfdac4e6f3a65e7fb3c0dccd568952b372e4b6b1bbfe7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C031/reports-before-r2.md",
+      "sha256": "31ec64db5e7879da6e8cc3409b923efe7c328b7c796d0a0f6d8c2d6eb78b8e4e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C031/revision1-closure.json",
+      "sha256": "3a907a369da92cb890f3ee52e8b56c7a42ca3fcd3a1b6b355b91b888a230ead4"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C031/revision1-closure.json",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "cycle_started_iterations": 3,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "canonical_report_suffix_sha256": "3cd11a0ae4929ff10e57f5a13cc84d070aad3e8f5f4063c8c92dd7a9348acff8",
+  "recovery_path": "reviews/transitions/RE-C031-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "4922de193c11bce0500317a176fd9c9afa772ff32567f2923e8793b9573c6005",
+  "input_inspection_path": "reviews/archive/RE-C031/review-r1-inputs.json",
+  "input_inspection_sha256": "1169902bed146953ced15a972d3405624c43395fb10e299fa86e80a34a19d3ab",
+  "state_summary_exact": "- **RE-C031 OPEN, r2, G3.** R1 reviewed PARTIAL: iterations1029–1031 exhausted3/3 interval starts; cycle3/10 unique starts, all three reports partial/final, no failed/interrupted/unfinished IDs. Actual `Уникальный` predicate remains UNKNOWN and no rarity line is rendered. Delivered: packaged-tail domain map and digest-pinned1019/812 weight-source hardening; corrupt source now shows no weight, restoration shows `Вес: 0.1 кг`, both existing real-Tk scales1/2 clean with invariant gameplay. Money is a vacuous native classification negative; zero suppression PORT_ONLY; per-item weight-line producer unrecovered. Same-cycle r2: original baseline1028, review1031, N3 NEW starts,0/3, first unused1032; bounded acquisition/grant input plus causal native discrimination through unchanged predicate-to-consumer acceptance. Review: reviews/review-RE-C031-r1.md; revision receipt: reviews/transitions/RE-C031.json. No cycle closure, report reset or reporter; C029/C030 stay closed.",
+  "current_next_exact": "- **Current NEXT —** Verify the in-cycle revision with `python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C031.json`, apply receipt STATE alignment, then `python tools/re_workflow.py revise --receipt reviews/transitions/RE-C031.json` and re-read live status/plan/mode/STOP/ownership gates. Only then begin unused1032 under RE-C031 r2 (N3 new,0/3; cycle3/10). Obtain one bounded owned non-money d0=0 native item with positively rendered detail, establish the ACTUAL selecting predicate by host dataflow or isolated effective reversible source intervention/restoration, then integrate and accept the same read-only consumer at scales1/2. Two-item association alone is not predicate proof. Keep no rarity line while unsupported. Do not activate/report this revision, rename the outcome, reopen C029/C030 or launch another primary.**",
+  "c030_summary_exact": "- **RE-C030 COMPLETED**, final r1, G3,1025–1028: interval4/4,cycle4/10; archives/review at reviews/archive/RE-C030/ and reviews/review-RE-C030-r1.md remain historical and unchanged. Packaged fourth-tail-dword weight/native0.1kg unit/part41 feed supported1019 read-only detail. Its historical corrupt21→2.1kg acceptance is SUPERSEDED for current code by1030: digest-pinned1019/812 corrupt source is unsupported (no weight line), restoration0.1kg; both existing scales1/2 clean, gameplay invariant. Zero suppression remains PORT_ONLY; per-item weight-line producer unrecovered, distinct from1026 hero carried-weight panel producer. Preserve1025–1027 withdrawals,1028 start reconstruction and repaired short-tail regression, two pre-existing unrelated suite failures, and C029 native-body/startup limits. Current C031 selection/accounting is in its own reviewed summary, not the obsolete0/3 r1 activation instruction.",
+  "state_compaction_instructions": [
+    "Keep Iteration: 1031, all method lessons/high-water and unrelated factual history. Replace stale active-C031 planning clauses with state_summary_exact; do not preserve a second active NEXT.",
+    "Replace the sole Current NEXT with current_next_exact. After applying revise, mechanically advance the completed verify/revise gate wording to execution; do not request another r1 review.",
+    "Replace the stale C030/selected-C031 summary currently at STATE line57 with c030_summary_exact, and add state_summary_exact as the active-cycle summary. Historical C030 Iteration1028 mutation observations remain historical, explicitly superseded by1030, not silently deleted.",
+    "In the1031 latest headline replace “the rarity/gender carriers are EXCLUDED” with “d0/d6 are excluded as direct gender carriers; d0 remains an UNKNOWN classification candidate”. Do not turn gender exclusion into rarity refutation.",
+    "Qualify any1029 prose saying the d0=0/no-line pair “settles” the ACTUAL predicate: it supplies association only, pending host read/branch dataflow or isolated effective native intervention/restoration. Correct any active second-dword price wording to d2=price (d1={0}); retain historical reports verbatim.",
+    "Keep carried-weight panel recovery distinct from the unrecovered per-item weight-line producer. No new native run or new classification/scale acceptance occurred in this interval; existing scale reruns verify only the weight hardening. Do not claim general inventory/admission, native zero suppression, natural grant/equipment or controlled-actor appearance parity."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C031.json",
+    "Apply receipt STATE alignment without editing owner plans/reports.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C031.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "Actual classification predicate and effective informative native input remain missing; bounded r2 route is authorized by this decision only after default verifies/applies revision. No user-only blocker identified.",
+  "reviewer_verification": "Selective reads and SHA-256/byte-identity checks only; no tests/builds/runtime or state/status activation performed. Parent must verify actual OMP routing metadata."
+}

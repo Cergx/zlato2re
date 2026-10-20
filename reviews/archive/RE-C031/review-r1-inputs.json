@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C031",
+  "revision": 1,
+  "review_baseline": 1028,
+  "factual_highwater": 1031,
+  "interval_started_iterations": [
+    1029,
+    1030,
+    1031
+  ],
+  "cycle_started_iterations": [
+    1029,
+    1030,
+    1031
+  ],
+  "inspection": "Existing evidence, production hardening diff 04b3584, README correction diff 547f672, existing real-Tk consumer harness and both rerun results; no runtime, binary research or tests executed by reviewer. Legacy Iteration959/RE-C011 smoke metadata identifies harness ancestry, not this review cycle.",
+  "inputs": [
+    {
+      "path": "evidence/product-iteration-1029.json",
+      "sha256": "01332fea3b211e6e0b47211f13d81e0b27e08b50e582dba1f8da6ab94e8ac6be",
+      "bytes": 6760
+    },
+    {
+      "path": "evidence/product-iteration-1030.json",
+      "sha256": "2476144280dd0cffb775222df2cbdeb660b16f7b1d73e2399f639b8c0443a7bf",
+      "bytes": 9889
+    },
+    {
+      "path": "evidence/product-iteration-1031.json",
+      "sha256": "3be4ac7e3c86b180f79bb9f599b3adbf3e9e7d87508c54a59a36a1667056e9af",
+      "bytes": 7877
+    },
+    {
+      "path": "runs/iteration1028-item-weight/iteration1028_weight_checks.py",
+      "sha256": "3c709dc524ff8aa7a0b6c4c7ef45f20515505494fd02b10d4ec20b63d3cc3d9c",
+      "bytes": 5228
+    },
+    {
+      "path": "runs/iteration1028-item-weight/ui_smoke.py",
+      "sha256": "0ab76a9d66c65358ea15a91b66ad30b42e05c6d4c69e97d4242cf578d15731a5",
+      "bytes": 3809
+    },
+    {
+      "path": "runs/iteration1028-item-weight-scale1/ui/smoke-result.json",
+      "sha256": "a89aae3ef01d664e8a03fd08159f1d186e3de646a8ca9869f3befe66e1722ee5",
+      "bytes": 16698
+    },
+    {
+      "path": "runs/iteration1028-item-weight-scale1/ui/weight-checks.json",
+      "sha256": "762a15240d0c22477efb4915706094fd07cc0d28e10c1c92b45cd6b5874db514",
+      "bytes": 612
+    },
+    {
+      "path": "runs/iteration1028-item-weight-scale2/ui/smoke-result.json",
+      "sha256": "f04af88ab8f657ac2a445fde86fa129961256c5b4bf644e19e1bc04cda431d2e",
+      "bytes": 16698
+    },
+    {
+      "path": "runs/iteration1028-item-weight-scale2/ui/weight-checks.json",
+      "sha256": "2a0ae9dd6fdd2c34ef7449270d6032c416b060e51d8275aafc56ded023977210",
+      "bytes": 612
+    },
+    {
+      "path": "replay/item_catalog.py",
+      "sha256": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+      "bytes": 17838
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "dd5c89782ac2c17ed2cef5ad38cf9fc3835fcfa9d6fa84eb3b9cebdb14949e28",
+      "bytes": 182205
+    },
+    {
+      "path": "tests/test_ui_panel.py",
+      "sha256": "437452e179f6f90296dd8670a0d083d87c3f78bf9538e340e11cac590eb1c05d",
+      "bytes": 24529
+    },
+    {
+      "path": "replay/README.md",
+      "sha256": "49492981f1188af05a8fa43064d997715e2a8e5aa8b4bd85d151fb488119f476",
+      "bytes": 75484
+    }
+  ],
+  "archive_preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r1.md",
+      "sha256": "d289a42bca16f28eda4bfdac4e6f3a65e7fb3c0dccd568952b372e4b6b1bbfe7",
+      "bytes": 7594
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/reports-before-r2.md",
+      "sha256": "31ec64db5e7879da6e8cc3409b923efe7c328b7c796d0a0f6d8c2d6eb78b8e4e",
+      "bytes": 13237
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-r2.md",
+      "sha256": "620a5921d24ebbb153f97c41d730f6f7c24e18828c1c6b47bcaff9632ec59454",
+      "bytes": 28915
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-r2.md",
+      "sha256": "33269f104ee9fffe42d45886cfe605bafc491aa7b09493e36c3475174a06f33e",
+      "bytes": 1405
+    }
+  ],
+  "canonical_report_suffix_sha256": "3cd11a0ae4929ff10e57f5a13cc84d070aad3e8f5f4063c8c92dd7a9348acff8"
+}

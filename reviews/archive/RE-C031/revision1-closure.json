@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C031",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "baseline_iteration": 1028,
+  "old_review_baseline": 1028,
+  "review_baseline": 1031,
+  "old_N": 3,
+  "new_N": 3,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "PARTIAL: actual unique-item predicate unrecovered, no rarity line integrated; delivered supported weight-source fail-closed hardening and packaged-tail domain map. Continue the SAME outcome through bounded acquisition/grant input, informative causal native discrimination and actual consumer acceptance.",
+  "accounting": {
+    "unique_started_iterations": [
+      1029,
+      1030,
+      1031
+    ],
+    "counted_iterations": 3,
+    "iteration_range": [
+      1029,
+      1031
+    ],
+    "recorded_iteration_outcomes": {
+      "1029": "partial",
+      "1030": "partial",
+      "1031": "partial"
+    },
+    "reviewed_iteration_outcomes": {
+      "1029": "partial",
+      "1030": "partial",
+      "1031": "partial"
+    },
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "unreported_highwater": [],
+    "old_interval_starts_consumed": 3,
+    "old_interval_budget": 3,
+    "new_interval_starts_consumed": 0,
+    "new_interval_budget": 3,
+    "cycle_hard_max": 10,
+    "maximum_cycle_starts_before_next_interval_review": 6
+  },
+  "canonical_report_suffix_sha256": "3cd11a0ae4929ff10e57f5a13cc84d070aad3e8f5f4063c8c92dd7a9348acff8",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r1.md",
+      "sha256": "d289a42bca16f28eda4bfdac4e6f3a65e7fb3c0dccd568952b372e4b6b1bbfe7",
+      "bytes": 7594
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/reports-before-r2.md",
+      "sha256": "31ec64db5e7879da6e8cc3409b923efe7c328b7c796d0a0f6d8c2d6eb78b8e4e",
+      "bytes": 13237
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-r2.md",
+      "sha256": "620a5921d24ebbb153f97c41d730f6f7c24e18828c1c6b47bcaff9632ec59454",
+      "bytes": 28915
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-r2.md",
+      "sha256": "33269f104ee9fffe42d45886cfe605bafc491aa7b09493e36c3475174a06f33e",
+      "bytes": 1405
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "review_path": "reviews/review-RE-C031-r1.md",
+  "review_sha256": "e608ff27d60a18901957f7e3f16bb9935c92ebbf1354c0f313bbc9b5365ed606",
+  "input_inspection_path": "reviews/archive/RE-C031/review-r1-inputs.json",
+  "input_inspection_sha256": "1169902bed146953ced15a972d3405624c43395fb10e299fa86e80a34a19d3ab",
+  "recovery_path": "reviews/transitions/RE-C031-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "4922de193c11bce0500317a176fd9c9afa772ff32567f2923e8793b9573c6005"
+}

@@ -1,0 +1,219 @@
+<!-- re-reports {"cycle_id":"RE-C031","revision":1,"review_baseline":1028,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C031 r1, G3; baseline/review1028; N=3, **0/3 starts**.
+New outcome: source-backed unique-item classification/label in the existing
+earned1019 read-only current-owner consumer, accepted at scales1/2 with812 and
+meaningful wrong-source/restoration controls. Key0 alone is not the predicate;
+the old first-tail-dword rarity claim remains withdrawn.
+
+RE-C030 is **COMPLETED**, final r1,1025–1028: **4/4 interval starts,4/10 cycle
+starts**, four final reports, no unfinished iteration. Every original start,
+report body and hash, including historical false claims and1028's reconstructed
+start timestamp, is preserved **verbatim** at
+`reviews/archive/RE-C030/iteration-reports.md`. Final r1 plan:
+`reviews/archive/RE-C030/task-plan-r1.md`; closure:
+`reviews/archive/RE-C030/closure.json`; adjudication:
+`reviews/review-RE-C030-r1.md`. Archives were byte/hash verified before this reset.
+
+Fourth-tail-dword weight/native0.1kg unit/part41 format now feed supported1019
+inspection; real scales1/2 wrong-source2.1kg/native-value-fails and restored0.1kg
+passes with invariant gameplay. Zero suppression PORT_ONLY; other fields opaque;
+client panel producer recovered, not integrated.1025–1027 negative/rarity claims
+are withdrawn as specified in the review. Final parser returns None for short
+tails; the weight resolver fails closed. Own regression fixed before acceptance
+reruns; two unrelated pre-existing suite failures remain, not a green full suite.
+
+Ready transition: `reviews/transitions/RE-C030.json`. Default must verify,
+align factual STATE/sole NEXT at1028, activate RE-C031 and closed-C030 reporting
+pending, then dispatch ONE fresh re-results-reporter via @task, verify its
+unique result/actual routing and acknowledge before unused1029. Inputs:
+`reviews/archive/RE-C030/reporter-inputs.json`.
+No activation/reporting completion or RE start is claimed by this header;
+workflow pending/ack remains default-owned. RE-C029 stays CLOSED PARTIAL and
+its immutable archives/appearance limits stand. No old reporting is restarted.
+
+Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1029, "iteration_id": "Iteration1029", "cycle_id": "RE-C031", "started_utc": "2026-10-20T10:09:12.474090+00:00"} -->
+
+<!-- re-report {"iteration": 1029, "iteration_id": "Iteration1029", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "77f08aed9b04dc825249a9c42ddbb353c6f771eb8cd414ba8b41b76175091700"} -->
+# Iteration1029 — RE-C031 r1 (G3, 1/3) — the `Уникальный` predicate, narrowed not proven
+
+**Outcome**: the predicate is narrowed but **not proven**, and the client turns out to hold **no item part text at
+all**. No production code changed; no native runtime launched.
+
+## The d0 class census (all 1848 `.itm` members)
+
+The stat tail's **first** dword is a per-**item** 0/1 flag, not a class-level one: 353 members carry 1, 1495 carry
+0, and the split is **mixed inside the classes**:
+
+| class | d0 = 0 / d0 = 1 |
+|---|---|
+| T_AMULET | 2 / 94 |
+| T_SWORD | 21 / 87 |
+| T_BRACELET | 10 / 90 |
+| T_QUEST_ITEM | 32 / 109 |
+| T_AXE | 18 / 56 |
+| T_BOOK | 36 / 42 |
+| T_RING | 13 / 40 |
+| T_POTIONS | 0 / 44 |
+| T_MACE / T_RECIPE / T_MATERIAL | 0 / 102, 329, 15 |
+| T_MONEY / T_ARROWS / T_BOLTS / T_AMMO | 0 |
+| (icon-less) | 0 / 251 |
+
+The 1019 (a `T_QUEST_ITEM`) carries 1; the money, the sword and the arrows carry 0. The second dword (the price)
+and d0 are independent fields (326 of the 353 `d0 = 1` members carry a nonzero price, 27 do not).
+
+⇒ The Iteration1027 claim that d0 is "the uniqueness flag" **stays withdrawn**: the census neither confirms nor
+refutes it, because a per-item uniqueness flag would legitimately be mixed inside a class.
+
+## The client holds no item part text
+
+A byte scan of the authoritative `Client.dll` (1 331 200 bytes) returns **zero** hits for every item part text:
+`Уникальный` 0, `Проклятый` 0, `Не опознано` 0, `Материал: ` 0, `Вес: ` 0. With no `кг` in a format-string
+context, no `sdb\items` path, no `itemdesc` substring and only six `.sdb` literals in the whole module, the client
+**never composes the item's part lines** — the host reads the parts table and hands over finished lines.
+
+⇒ **The predicate that selects the `Уникальный` line is host-side.** It is not in the client binary, and the
+authoritative `Server.dll` is packed (no readable strings), so the predicate's producer is **not statically
+recoverable in this cycle**.
+
+## The port's honest state
+
+The only packaged candidate is d0 (1 for the 1019). Rendering a packaged `Уникальный` line on that basis would be a
+guess, so the port keeps its bounded 1019 detail — with the packaged weight line — and **no** rarity line. No port
+change is justified before the predicate is proven.
+
+## The discrimination (specified, not executed)
+
+One native item detail whose **packaged d0 is 0** and which shows **no** `Уникальный` line, against the 1019's
+`d0 = 1` with the line, settles it: d0 is the predicate ⇒ the line can be integrated into the same read-only
+consumer with the scale1/2 mutation/restoration acceptance; or the line is host-composed ⇒ the port leaves it out.
+
+## Artifacts
+
+`evidence/product-iteration-1029.json`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1030, "iteration_id": "Iteration1030", "cycle_id": "RE-C031", "started_utc": "2026-10-20T10:13:31.566394+00:00"} -->
+
+<!-- re-report {"iteration": 1030, "iteration_id": "Iteration1030", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "b2f0d7c9dfd84511fa7ea3f2a16fe6b39c9e7d2d43be21fa7589cf26bdbdb254"} -->
+# Iteration1030 — RE-C031 r1 (G3, 2/3) — the weight source fail-closed, and the next control's trap
+
+**Outcome**: the shipped weight source now behaves like the shipped description on corrupt input, and the next
+discriminator's obvious control is proven **vacuous**. Production code changed: `replay/item_catalog.py`,
+`replay/input_play.py`, `tests/test_ui_panel.py` and the run-local acceptance helper.
+
+## The hardening
+
+`resolve_item_weight` verifies the exact `items\data\<id>.itm` member bytes of the supported slice against pinned
+digests and raises `ItemTemplateError` on a mismatch; a missing pak raises instead of letting an `AttributeError`
+escape the Tk callback.
+
+| member | bytes | sha256 |
+|---|---|---|
+| `items\data\1019.itm` | 131 | `5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43` |
+| `items\data\812.itm` | 118 | `d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091` |
+
+⇒ the plan's clause *Missing/ambiguous/corrupt/unsupported input must retain honest unsupported behavior* now holds
+for the weight exactly as it already did for the description (which pinned its raw record's digest and raised
+`raw record` on a mutation).
+
+**Supersession**: this changes Iteration1028's mutation semantics — a corrupted stat tail used to render
+`Вес: 2.1 кг` and now yields **no weight line** (the honest unsupported path). The C030 archives keep the
+pre-guard behaviour verbatim; the scale runs re-executed here supersede them for the current code.
+
+| scale | clean_exit | errors | checks |
+|---|---|---|---|
+| 1 | True | 0 | native line shown; money without a line; corrupt source without a line; restore with it; gameplay state unchanged |
+| 2 | True | 0 | same |
+
+Focused suites: 39 tests OK (test_ui_panel, test_inventory, test_kotar_session_checkpoint).
+
+## The next discriminator's control trap (PROVEN)
+
+The obvious `d0 = 0` control — the 812 money — is **vacuous**: its retained native tooltip showed only the name
+`Деньги` (no description line, no weight line), so its detail panel **never rendered**. "No `Уникальный` line
+there" therefore proves nothing about the predicate.
+
+A valid control must be an **owned, non-money item whose detail panel demonstrably rendered** — the observation has
+to record that positive rendering (the description line present) alongside the rarity line's absence. The retained
+Iteration987 session's equipment owner was empty, so such an item may need a bounded grant route first; the
+packaged corpus gives `d0` for any item id, so the candidate can be chosen freely and then checked against the live
+inventory. **Honest fallback**: if no renderable `d0 = 0` item can be owned within a bounded route, `d0` stays
+UNKNOWN and the port keeps no rarity line — the money's silent tooltip must not be promoted into a predicate proof.
+
+## The parts table's structure (PROVEN_STATIC)
+
+The table opens with the **gendered** rarity forms — keys 0-3 `Уникальный/Уникальная/Уникальное/Уникальные` and
+keys 4-7 the cursed forms — so a displayed rarity line resolves a **(rarity, gender) pair**, not a single flag: the
+gender must come from the item itself while the rarity selects the family. The 1019's native line is the masculine
+`Уникальный` (key 0), and the `.itm`'s first dword (a per-item 0/1 flag, 1 for 353 of 1848 members, mixed inside
+every class) remains an **unproven** candidate for the rarity side only.
+
+## Artifacts
+
+`evidence/product-iteration-1030.json`; the re-executed scale results under
+`runs/iteration1028-item-weight-scale{1,2}/ui/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1031, "iteration_id": "Iteration1031", "cycle_id": "RE-C031", "started_utc": "2026-10-20T10:22:48.168526+00:00"} -->
+
+<!-- re-report {"iteration": 1031, "iteration_id": "Iteration1031", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "881e181e91f9db4aba210236f60425d55dc3541985e8e285e9ab8eef420ec4b7"} -->
+# Iteration1031 — RE-C031 r1 (G3, 3/3) — the tail's domains mapped, the gender carrier excluded
+
+**Outcome**: the packaged tail's field domains are mapped, neither d0 nor d6 carries the grammatical gender, and
+the `Уникальный` predicate stays **UNKNOWN**. No production code changed; no native runtime launched.
+
+## The domain map (all 1848 `.itm` members)
+
+| dword | domain | reading |
+|---|---|---|
+| d0 | {0, 1} — 1495/353 | a per-item flag, mixed inside every class |
+| d1 | {0} | always zero |
+| d2 | 483 values | the **price** (0, 250, 350, 500, 1500, 10000, …) |
+| d3 | 74 values | the **weight** in the native 0.1 kg unit (recovered in Iteration1028) |
+| d4 | 16 values {0, 32, 36, 40, 42, 44, 46, 50, …} | — |
+| d5 | 5 values {0, 10, 15, 17, 20} | plausibly a damage magnitude (sword 15, arrows 20/15, bracelet/money 0) |
+| d6 | 15 values {1..15 without 14} | — |
+| d7 | 13 values {0, 5, 6, 7, 8, 9, 10, 70, …} | — |
+
+The parts table opens with **gendered** families — keys 0-3 `Уникальный/Уникальная/Уникальное/Уникальные`,
+4-7 the cursed forms, 8-11 the two-handed forms, 44-47 the forged forms — so a displayed trait line resolves a
+**(family, gender) pair**; the 1019's native line is the masculine `Уникальный` (key 0).
+
+## The gender carrier is excluded (PROVEN, whole corpus)
+
+Every item's localized name was decoded from `sdb\items\lit_names.sdb` (XOR-AA), its head noun classified by
+grammatical gender, and cross-tabulated against the tail:
+
+- **d0**: the one-rate is the same in every gender (feminine 61/273, masculine 247/1128, neuter 44/191) ⇒ d0 is
+  **not** the gender;
+- **d6**: gender-independent (masculine 1:158, 4:151, 5:138, 3:111, 15:108 against feminine 15:51, 1:48, 4:35,
+  7:34, neuter 1:50, 15:37, 4:11, 5:11) ⇒ d6 is **not** the gender either.
+
+The 1019 carries d0 = 1, d3 = 1, d5 = 0, d6 = 15, d7 = 0; the 812 money d0 = 0, d3 = 0, d5 = 0, d6 = 1, d7 = 0.
+
+## Why the native discriminator is not obtainable now (PROVEN)
+
+The retained native captures hold exactly **two** item details: the 1019 (d0 = 1, the line present — the positive
+control) and the 812 money (d0 = 0, but its tooltip showed only the name `Деньги`, with no description and no weight
+line — its detail panel **never rendered**, so it is a **vacuous** control). The fresh hero's inventory resource
+`scripts\inventory\hero_items.inv` grants exactly **one** item, `MON_1_0_1` (the money), and the 1019 arrives
+through the Kotar farewell route — the hero can own no other `d0 = 0` item on the retained route.
+
+A valid discriminator therefore needs a **bounded grant route** for a non-money `d0 = 0` item, and then a native
+session whose detail panel demonstrably renders (the description line present) alongside the rarity line's absence.
+
+## The honest end state
+
+The `Уникальный` predicate stays **UNKNOWN** (the client holds no item part text, so the producer is host-side),
+the port keeps **no** rarity line, and its delivered feature remains the bounded 1019 weight line with the
+fail-closed source guard. The r1 interval is exhausted (3/3), so the review falls due.
+
+## Artifacts
+
+`evidence/product-iteration-1031.json`.
+<!-- /re-report -->

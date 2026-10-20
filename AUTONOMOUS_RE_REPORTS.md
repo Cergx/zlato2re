@@ -1,38 +1,38 @@
-<!-- re-reports {"cycle_id":"RE-C031","revision":1,"review_baseline":1028,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C031","revision":2,"review_baseline":1031,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C031 r1, G3; baseline/review1028; N=3, **0/3 starts**.
-New outcome: source-backed unique-item classification/label in the existing
-earned1019 read-only current-owner consumer, accepted at scales1/2 with812 and
-meaningful wrong-source/restoration controls. Key0 alone is not the predicate;
-the old first-tail-dword rarity claim remains withdrawn.
+RE-C031 remains OPEN, r2, G3; original baseline1028, review baseline1031;
+N=3 NEW starts, **0/3**. Reviewed r1 exhausted **3/3** (1029–1031), all
+partial and final; cycle **3/10** unique starts, no failed/interrupted/unfinished.
+First unused1032. Canonical entries below remain VERBATIM, including historical
+overclaims explicitly qualified by `reviews/review-RE-C031-r1.md`.
 
-RE-C030 is **COMPLETED**, final r1,1025–1028: **4/4 interval starts,4/10 cycle
-starts**, four final reports, no unfinished iteration. Every original start,
-report body and hash, including historical false claims and1028's reconstructed
-start timestamp, is preserved **verbatim** at
-`reviews/archive/RE-C030/iteration-reports.md`. Final r1 plan:
-`reviews/archive/RE-C030/task-plan-r1.md`; closure:
-`reviews/archive/RE-C030/closure.json`; adjudication:
-`reviews/review-RE-C030-r1.md`. Archives were byte/hash verified before this reset.
+Same objective: recover the ACTUAL predicate selecting native `Уникальный`,
+integrate through earned1019 current-owner read-only inspection and accept real
+scales1/2 wrong-source/restoration. Revised approach permits the required bounded
+non-money acquisition/grant input and informative native discriminator; a
+two-item association alone is NOT causal predicate proof. Money is vacuous as a
+native classification negative; d0 remains UNKNOWN, not a recovered rarity flag.
 
-Fourth-tail-dword weight/native0.1kg unit/part41 format now feed supported1019
-inspection; real scales1/2 wrong-source2.1kg/native-value-fails and restored0.1kg
-passes with invariant gameplay. Zero suppression PORT_ONLY; other fields opaque;
-client panel producer recovered, not integrated.1025–1027 negative/rarity claims
-are withdrawn as specified in the review. Final parser returns None for short
-tails; the weight resolver fails closed. Own regression fixed before acceptance
-reruns; two unrelated pre-existing suite failures remain, not a green full suite.
+Delivered1030: digest-pinned1019/812 packaged weight source fails closed on
+corruption/missing pack. Both existing scale1/2 reruns have clean exits/no errors,
+corrupt source NO weight line and restored `Вес: 0.1 кг`, gameplay invariant.
+This supersedes1028's old corrupt2.1kg semantics; C030 archives are unchanged.
+Zero suppression stays PORT_ONLY; per-item weight-line producer is unrecovered
+(not the distinct hero carried-weight panel producer). No rarity line or new
+grant/equip/combat/admission behavior was delivered. Tail domains are mapped,
+not a general stat schema; d2=price supersedes1029's “second dword” wording.
 
-Ready transition: `reviews/transitions/RE-C030.json`. Default must verify,
-align factual STATE/sole NEXT at1028, activate RE-C031 and closed-C030 reporting
-pending, then dispatch ONE fresh re-results-reporter via @task, verify its
-unique result/actual routing and acknowledge before unused1029. Inputs:
-`reviews/archive/RE-C030/reporter-inputs.json`.
-No activation/reporting completion or RE start is claimed by this header;
-workflow pending/ack remains default-owned. RE-C029 stays CLOSED PARTIAL and
-its immutable archives/appearance limits stand. No old reporting is restarted.
+Review: `reviews/review-RE-C031-r1.md`, PARTIAL / revise_approach.
+Verbatim final r1 and pre-revision reports: `reviews/archive/RE-C031/`;
+revision1-closure.json says cycle_closed:false. No report reset, cycle close,
+successor-cycle activation or closed-cycle reporter. C029/C030 remain closed,
+their archives/reporting immutable; RL_5 Siger/native-body/startup limits stand.
+Ready **revision** receipt: `reviews/transitions/RE-C031.json`. Default verifies
+with verify-revision, aligns STATE/sole NEXT, then revise and live status before
+1032. Pending/ack status is default-owned; ready files alone do not authorize RE.
+No activation/reporting completion is claimed here. Stable LOOP stays unchanged.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
 
