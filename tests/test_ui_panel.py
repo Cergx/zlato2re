@@ -477,5 +477,66 @@ class TestUiPanel(unittest.TestCase):
         with self.assertRaisesRegex(ItemTemplateError, 'raw record'):
             resolve_item_inspection_detail(MutatedDescriptionSdb(), 0x19, 1019)
 
+    def test_item1019_weight_is_the_packaged_stat_tail_value(self):
+        import struct
+
+        from item_catalog import (
+            ItemTemplateError, parse_tag4_item_record, resolve_item_weight,
+            resolve_item_weight_line,
+        )
+
+        items = Pak(os.path.join(BASE, 'items.pak'))
+        sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+
+        weight = resolve_item_weight(items, 1019)
+        self.assertEqual(weight.source_record, r'items\data\1019.itm')
+        self.assertEqual(weight.raw_units, 1)
+        self.assertEqual(weight.unit, '0.1 kg')
+        self.assertEqual(weight.kilograms, 0.1)
+        self.assertEqual(resolve_item_weight_line(sdb, weight), 'Вес: 0.1 кг')
+        self.assertIn("native 0.1 kg unit", weight.evidence_level)
+
+        # The money is the informative control: its packaged weight is zero
+        # units, so it has no weight line and never borrows the bracelet's.
+        money = resolve_item_weight(items, 812)
+        self.assertEqual(money.source_record, r'items\data\812.itm')
+        self.assertEqual(money.raw_units, 0)
+        self.assertEqual(money.kilograms, 0.0)
+
+        # A wrong weight source must make the observing value check fail.
+        record = items.read(r'items\data\1019.itm')
+        parsed = parse_tag4_item_record(record)
+        weight_offset = parsed['tail_offset'] + 12
+
+        class MutatedItemsPak:
+            def __init__(self, pak):
+                self._pak = pak
+                self.by_name = pak.by_name
+
+            def read(self, member):
+                payload = self._pak.read(member)
+                if member != r'items\data\1019.itm':
+                    return payload
+                changed = bytearray(payload)
+                struct.pack_into('<I', changed, weight_offset, 21)
+                return bytes(changed)
+
+        mutated = resolve_item_weight(MutatedItemsPak(items), 1019)
+        self.assertEqual(mutated.raw_units, 21)
+        self.assertEqual(mutated.kilograms, 2.1)
+        mutated_line = resolve_item_weight_line(sdb, mutated)
+        self.assertEqual(mutated_line, 'Вес: 2.1 кг')
+        self.assertNotEqual(mutated_line, 'Вес: 0.1 кг')
+
+        # Restored production input passes the same observing check again.
+        self.assertEqual(
+            resolve_item_weight_line(sdb, resolve_item_weight(items, 1019)),
+            'Вес: 0.1 кг')
+
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_weight_line(None, weight)
+        with self.assertRaises(ItemTemplateError):
+            resolve_item_weight_line(sdb, 'not a weight')
+
 if __name__ == '__main__':
     unittest.main()

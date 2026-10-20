@@ -1,0 +1,605 @@
+{
+  "iteration": "Iteration959",
+  "cycle_id": "RE-C011",
+  "backend": "Pillow ImageGrab of actual Tk viewer desktop window",
+  "native_game_launched": false,
+  "events": [
+    {
+      "name": "calculated-initial-open",
+      "person_name": "Hero",
+      "owner_binding_id": 2157307104288,
+      "owner_binding": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "owner_panel": "runs/iteration1028-item-weight-scale1/ui/calculated-initial-open-owner-panel.png",
+      "owner_panel_sha256": "d683fad456340036a0deb3e09231ac02381ef5f8f1965e736f59867206ea8987",
+      "saved_wallet_loaded": false,
+      "screenshot": "runs/iteration1028-item-weight-scale1/ui/calculated-initial-open.png",
+      "sha256": "1bbbc393d9259b990a2def5d4263e62a1a4c867b32fcca04c5fc595563f59f07",
+      "dimensions": [
+        1924,
+        1057
+      ],
+      "dialogue_admission": "initial",
+      "dialogue_index": 0,
+      "keys": [
+        16546,
+        13649
+      ],
+      "lines": [
+        "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+        "Я слушаю."
+      ],
+      "selectable_keys": [
+        13649
+      ],
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 0.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      },
+      "item_ref1019_count": 0,
+      "money": 1000,
+      "inventory_state": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      },
+      "quest_roots": [],
+      "quest_pending_records": [],
+      "quest_pending": 0,
+      "diary_storylines": [],
+      "dialogue_generation": 1,
+      "diary_roots": [],
+      "presentation_cached_id": 1,
+      "presentation_mirror_id": 1,
+      "presentation_closed": false,
+      "dialogue_error": null
+    },
+    {
+      "name": "farewell-calculated-closed",
+      "person_name": "Hero",
+      "owner_binding_id": 2157308616592,
+      "owner_binding": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            },
+            {
+              "kind": 25,
+              "item_reference": 1019,
+              "amount": 1,
+              "raw_flags": 40,
+              "stack_limit": 1
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "owner_panel": "runs/iteration1028-item-weight-scale1/ui/farewell-calculated-closed-owner-panel.png",
+      "owner_panel_sha256": "aab92218c9d8d691ce1ab9f233352a3c7955b5bddd162586482c2dc8aba2b19a",
+      "saved_wallet_loaded": false,
+      "screenshot": "runs/iteration1028-item-weight-scale1/ui/farewell-calculated-closed.png",
+      "sha256": "f443d2fe0d29c20d2974253330c0201836fe7a86ef1779c3cd5cf38435aec647",
+      "dimensions": [
+        1924,
+        1057
+      ],
+      "dialogue_admission": "closed_initial",
+      "dialogue_index": null,
+      "keys": [],
+      "lines": [],
+      "selectable_keys": [],
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0,
+        "L1_Svetlograd_s1_MainQuest": 1.0
+      },
+      "item_ref1019_count": 1,
+      "money": 1000,
+      "inventory_state": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 25,
+            "item_reference": 1019,
+            "amount": 1,
+            "raw_flags": 40,
+            "stack_limit": 1
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      },
+      "quest_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "quest_pending_records": [],
+      "quest_pending": 0,
+      "diary_storylines": [
+        482
+      ],
+      "dialogue_generation": 4,
+      "diary_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "presentation_cached_id": 4,
+      "presentation_mirror_id": 4,
+      "presentation_closed": true,
+      "dialogue_error": null
+    },
+    {
+      "name": "farewell-retained-before-repeat",
+      "person_name": "Hero",
+      "owner_binding_id": 2157308616592,
+      "owner_binding": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            },
+            {
+              "kind": 25,
+              "item_reference": 1019,
+              "amount": 1,
+              "raw_flags": 40,
+              "stack_limit": 1
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "owner_panel": null,
+      "owner_panel_sha256": null,
+      "saved_wallet_loaded": false,
+      "screenshot": "runs/iteration1028-item-weight-scale1/ui/farewell-retained-before-repeat.png",
+      "sha256": "60ce7e90e44cda6dd37d54c7596f65a481ef37c5cd27463e99c431fd6094827a",
+      "dimensions": [
+        1924,
+        1057
+      ],
+      "dialogue_admission": "closed_initial",
+      "dialogue_index": null,
+      "keys": [],
+      "lines": [],
+      "selectable_keys": [],
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0,
+        "L1_Svetlograd_s1_MainQuest": 1.0
+      },
+      "item_ref1019_count": 1,
+      "money": 1000,
+      "inventory_state": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 25,
+            "item_reference": 1019,
+            "amount": 1,
+            "raw_flags": 40,
+            "stack_limit": 1
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      },
+      "quest_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "quest_pending_records": [],
+      "quest_pending": 0,
+      "diary_storylines": [
+        482
+      ],
+      "dialogue_generation": 4,
+      "diary_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "presentation_cached_id": 4,
+      "presentation_mirror_id": 4,
+      "presentation_closed": true,
+      "dialogue_error": null
+    },
+    {
+      "name": "retained-repeat-open",
+      "person_name": "Hero",
+      "owner_binding_id": 2157308616592,
+      "owner_binding": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            },
+            {
+              "kind": 25,
+              "item_reference": 1019,
+              "amount": 1,
+              "raw_flags": 40,
+              "stack_limit": 1
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "owner_panel": null,
+      "owner_panel_sha256": null,
+      "saved_wallet_loaded": false,
+      "screenshot": "runs/iteration1028-item-weight-scale1/ui/retained-repeat-open.png",
+      "sha256": "8cc095900091cfbae4c88b041fa58a05ca3b2583522780244f5089edeb674f2f",
+      "dimensions": [
+        1924,
+        1057
+      ],
+      "dialogue_admission": "retained_repeat",
+      "dialogue_index": "retained_repeat",
+      "keys": [
+        12803,
+        12826
+      ],
+      "lines": [
+        "Не задерживайся здесь. ",
+        "Да, учитель..."
+      ],
+      "selectable_keys": [
+        12826
+      ],
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0,
+        "L1_Svetlograd_s1_MainQuest": 1.0
+      },
+      "item_ref1019_count": 1,
+      "money": 1000,
+      "inventory_state": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 25,
+            "item_reference": 1019,
+            "amount": 1,
+            "raw_flags": 40,
+            "stack_limit": 1
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      },
+      "quest_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "quest_pending_records": [],
+      "quest_pending": 0,
+      "diary_storylines": [
+        482
+      ],
+      "dialogue_generation": 1,
+      "diary_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "presentation_cached_id": 1,
+      "presentation_mirror_id": 1,
+      "presentation_closed": false,
+      "dialogue_error": null
+    },
+    {
+      "name": "retained-repeat-closed",
+      "person_name": "Hero",
+      "owner_binding_id": 2157308616592,
+      "owner_binding": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            },
+            {
+              "kind": 25,
+              "item_reference": 1019,
+              "amount": 1,
+              "raw_flags": 40,
+              "stack_limit": 1
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "owner_panel": null,
+      "owner_panel_sha256": null,
+      "saved_wallet_loaded": false,
+      "screenshot": "runs/iteration1028-item-weight-scale1/ui/retained-repeat-closed.png",
+      "sha256": "d14be577d0a5dda55007b39b334d44e4c0b0cf52de06efec1fb87cb36af656fb",
+      "dimensions": [
+        1924,
+        1057
+      ],
+      "dialogue_admission": "closed_repeat",
+      "dialogue_index": null,
+      "keys": [],
+      "lines": [],
+      "selectable_keys": [],
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 2.0,
+        "L23_IvlisHome_HelpIvlis": 0.0,
+        "L1_Svetlograd_s1_MainQuest": 1.0
+      },
+      "item_ref1019_count": 1,
+      "money": 1000,
+      "inventory_state": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 25,
+            "item_reference": 1019,
+            "amount": 1,
+            "raw_flags": 40,
+            "stack_limit": 1
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      },
+      "quest_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "quest_pending_records": [],
+      "quest_pending": 0,
+      "diary_storylines": [
+        482
+      ],
+      "dialogue_generation": 2,
+      "diary_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "presentation_cached_id": 2,
+      "presentation_mirror_id": 2,
+      "presentation_closed": true,
+      "dialogue_error": null
+    }
+  ],
+  "errors": [],
+  "clean_exit": true,
+  "guard_checks": [
+    {
+      "scenario": "stale current-owner render ablation",
+      "stale_output_detected": true,
+      "current_owner_ref1019": 1,
+      "restored_output_changed": true,
+      "stale_screen": "runs/iteration1028-item-weight-scale1/ui/inventory-stale-ablation.png"
+    },
+    {
+      "scenario": "closed-initial prior-scene guard",
+      "test_only_scene_flag_flip": true,
+      "unchanged": true
+    },
+    {
+      "scenario": "active repeat duplicate-open guard",
+      "test_only_scene_flag_flip": false,
+      "unchanged": true
+    },
+    {
+      "scenario": "closed-repeat further-open guard",
+      "test_only_scene_flag_flip": false,
+      "unchanged": true
+    },
+    {
+      "scenario": "PORT_ONLY destination owner invalidation",
+      "available": true,
+      "scene_changed": true,
+      "owner_invalidated": true,
+      "inventory_disabled": true,
+      "empty_current_owner_panel": "runs/iteration1028-item-weight-scale1/ui/inventory-after-port-only-scene-owner-panel.png"
+    }
+  ],
+  "iteration1028_weight_checks": [
+    {
+      "case": "1019 detail shows the packaged stat-tail weight line",
+      "weight_line": "Вес: 0.1 кг",
+      "money_control_has_no_weight_line": true,
+      "gameplay_signature_unchanged": true,
+      "scale": 1
+    },
+    {
+      "case": "wrong weight source rejected, restored production input accepted",
+      "mutation_removed_native_weight_line": true,
+      "mutated_weight_line": "Вес: 2.1 кг",
+      "restored_consumer_recovered_weight_line": true,
+      "gameplay_signature_unchanged": true,
+      "scale": 1
+    }
+  ],
+  "iteration1028_scale": 1
+}

@@ -5,11 +5,25 @@ Tag-4 records provide a safe exact-template icon join. For owner identities
 contains exact keyed CP1251 records whose XOR-AA candidates are localized names.
 That name association is resource-derived and its UI presentation is PORT_ONLY;
 native name lookup/use remains unproven. Other owner identities fail closed.
-Trailing item fields remain opaque.
+
+The tag-4 tail is NOT opaque: its fourth dword is the item's weight in the
+native 0.1 kg unit (the native hero panel's own producer recovers that unit -
+the panel row `Вес 0.1/20.1` is `20*Strength + 20*Agility + base` scaled, and
+the carried value is the actor's own virtual +0x3C total). The weight line
+itself is packaged data: `sdb\\items\\itemdescparts.sdb` key 41 is
+`Вес: %g кг`, and that member is PLAIN CP1251 (unlike its XOR-AA siblings).
+The remaining tail fields stay opaque.
 """
 from dataclasses import dataclass
 import hashlib
 import struct
+
+
+WEIGHT_UNITS_PER_KILOGRAM = 10
+WEIGHT_UNIT = '0.1 kg'
+WEIGHT_TEMPLATE_MEMBER = r'sdb\items\itemdescparts.sdb'
+WEIGHT_TEMPLATE_KEY = 41
+WEIGHT_TEMPLATE_TEXT = 'Вес: %g кг'
 
 
 class ItemTemplateError(ValueError):
@@ -52,11 +66,25 @@ class ItemInspectionDetail:
     evidence_level: str
 
 
+@dataclass(frozen=True)
+class ItemWeight:
+    """The item's packaged weight, in the native 0.1 kg unit."""
+
+    template_id: int
+    source_record: str
+    raw_units: int
+    unit: str
+    kilograms: float
+    evidence_level: str
+
+
 def parse_tag4_item_record(data):
     """Parse the recovered tag-4 prefix and both length-prefixed CP1251 paths.
 
-    Header dwords at offsets 8, 12 and 16 and all remaining bytes after the
-    paths are returned without assigning semantics. Length fields count raw
+    Header dwords at offsets 8, 12 and 16 are returned without assigning
+    semantics. After the paths the record carries a stat tail whose FOURTH
+    dword is the item's weight in the native 0.1 kg unit; every other tail
+    byte is returned without assigning semantics. Length fields count raw
     path bytes, not decoded characters.
     """
     data = bytes(data)
@@ -84,15 +112,84 @@ def parse_tag4_item_record(data):
 
     puppet_path = read_path('puppet path')
     icon_path = read_path('inventory icon path')
+    tail = data[offset:]
+    if len(tail) < 16:
+        raise ItemTemplateError('tag-4 record has no stat tail')
+    weight_units, = struct.unpack_from('<I', tail, 12)
     return {
         'tag': tag,
         'template_id': template_id,
         'unresolved_header': (h0, h1, h2),
         'puppet_path': puppet_path,
         'icon_path': icon_path,
-        'opaque_tail': data[offset:],
+        'weight_units': weight_units,
+        'opaque_tail': tail,
         'tail_offset': offset,
     }
+
+
+def resolve_item_weight(items_pak, template_id):
+    """Return the item's packaged weight in the native 0.1 kg unit.
+
+    The weight is the tag-4 stat tail's fourth dword. The unit is the
+    game's own: the native hero panel's producer computes the maximum carry
+    as ``20*Strength + 20*Agility + base`` and renders the carried total
+    with ``%g/%g``, and the retained native panel reads ``Вес 0.1/20.1`` for
+    a hero with Strength 5 and Agility 5 - so one unit is 0.1 kg and the
+    carried 0.1 kg is exactly the one-unit bracelet plus the zero-unit
+    money. A zero-unit item is weightless and contributes nothing.
+    """
+    if (not isinstance(template_id, int) or isinstance(template_id, bool)
+            or template_id < 0 or template_id > 0xffffffff):
+        raise ValueError('template_id must be an unsigned 32-bit integer')
+    source = 'items\\data\\%d.itm' % template_id
+    if source not in items_pak.by_name:
+        raise KeyError(source)
+    parsed = parse_tag4_item_record(items_pak.read(source))
+    if parsed['template_id'] != template_id:
+        raise ItemTemplateError('%s embeds template ID %d, requested %d'
+                                % (source, parsed['template_id'], template_id))
+    units = parsed['weight_units']
+    return ItemWeight(
+        template_id=template_id,
+        source_record=source,
+        raw_units=units,
+        unit=WEIGHT_UNIT,
+        kilograms=units / float(WEIGHT_UNITS_PER_KILOGRAM),
+        evidence_level=(
+            'PROVEN_STATIC packaged stat tail in the native 0.1 kg unit; the '
+            'unit and the rendering are the native panel producer\'s own'),
+    )
+
+
+def resolve_item_weight_line(sdb_pak, weight):
+    """Return the packaged weight line for a resolved weight.
+
+    The template is packaged data - `sdb\\items\\itemdescparts.sdb` key 41,
+    `Вес: %g кг` - and that member is PLAIN CP1251, unlike the XOR-AA
+    encoded item description and name members. The value is formatted with
+    the template's own `%g`, so the precision is the game's.
+    """
+    if not isinstance(weight, ItemWeight):
+        raise ItemTemplateError('weight must be a resolved ItemWeight')
+    if sdb_pak is None:
+        raise ItemTemplateError('packaged item-part resource pack unavailable')
+    from sdb_text import walk_sdb
+
+    entries = walk_sdb(sdb_pak.read(WEIGHT_TEMPLATE_MEMBER))
+    matches = [text for key, text in entries if key == WEIGHT_TEMPLATE_KEY]
+    if len(matches) != 1:
+        raise ItemTemplateError(
+            '%s has %d records for key %d'
+            % (WEIGHT_TEMPLATE_MEMBER, len(matches), WEIGHT_TEMPLATE_KEY))
+    template = matches[0]
+    if template != WEIGHT_TEMPLATE_TEXT:
+        raise ItemTemplateError(
+            '%s key %d is not the supported weight template'
+            % (WEIGHT_TEMPLATE_MEMBER, WEIGHT_TEMPLATE_KEY))
+    if '%g' not in template:
+        raise ItemTemplateError('weight template has no %g conversion')
+    return template % weight.kilograms
 
 
 def _resource_member(icon_path):

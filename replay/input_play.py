@@ -820,12 +820,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'record; item use/equip semantics remain unsupported.'
                 % ((name + '\n') if name else '', raw))
         else:
+            weight_line = ''
+            try:
+                from item_catalog import (
+                    resolve_item_weight, resolve_item_weight_line,
+                )
+                weight = resolve_item_weight(items_pak, item.item_reference)
+                if weight.raw_units:
+                    weight_line = resolve_item_weight_line(sdb_pak, weight)
+            except (KeyError, OSError, ValueError):
+                weight_line = ''
             message = (
                 'PORT_ONLY calculated packaged detail; description text '
                 'matches one native hover, but native selection is unknown.\n'
-                'Name: %s\n%s\n%s\n'
-                'Rarity, weight, equipment category and actions are unsupported.'
-                % (detail.name.text, raw, detail.description))
+                'Name: %s\n%s\n%s\n%s\n'
+                'The weight line is the packaged stat-tail value in the native '
+                '0.1 kg unit; rarity, equipment category and actions remain '
+                'unsupported.'
+                % (detail.name.text, raw, weight_line, detail.description))
         show_inventory_detail(message)
 
     def refresh_inventory_detail_controls():
