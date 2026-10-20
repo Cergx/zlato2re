@@ -1,0 +1,409 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1024,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 4,
+  "global_milestone": "G6",
+  "title": "The controlled actor's appearance RESOURCE SET is recovered: `scripts\\persons_res\\hero.prs` and the `hero` family of packaged body/audio descriptors, sounds, kit and inventory - and the port's persons.pak Siger stand-in is a DIFFERENT family in a DIFFERENT namespace",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r4's LAST start and the cycle's tenth and final unique start: follow the 'hero' family to the resources that carry the controlled actor's appearance and to the party-spawn/body producer that builds it; if the appearance resource is recovered, carry the join into the existing presentation/input caller with native-content / valid-wrong-actor discrimination and actual scheduled idle/walk acceptance at scales 1/2.",
+  "actual_result": {
+    "the_controlled_actors_resource_set": {
+      "classification": "PROVEN_STATIC (packaged content, exact members and digests)",
+      "what": "The controlled actor (the party/hero) is described by a `hero` RESOURCE FAMILY that spans several namespaces - a namespace the retained prior art never covered:",
+      "members": {
+        "descriptor": {
+          "member": "scripts\\persons_res\\hero.prs",
+          "size": 440,
+          "sha256": "52c46af2e23f3cad163c5738dd6a9fdc6b14e9b15154ef8e1b892f9c710c4bd2"
+        },
+        "body_audio_descriptors": [
+          {
+            "member": "scripts\\shaders\\persons\\hero\\die.ssh",
+            "size": 134,
+            "sha256": "128e09683ffba540006f47448306b3fe962fcfb8878ebe0b97e5e4b9a7fc4cc5"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\grass.ssh",
+            "size": 435,
+            "sha256": "7dd075b2ceaffc7964def8f9b3e2bef7bb068339a5113645ebdc941caf046788"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\ground.ssh",
+            "size": 331,
+            "sha256": "3e4b550369057d6c88d672866c68b57cdec77147da52147d47f89493df52b187"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\sand.ssh",
+            "size": 317,
+            "sha256": "4c1134513e11a26f79db205e42b08ca0e686a07e897398af4772ca99724ec319"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\snow.ssh",
+            "size": 315,
+            "sha256": "23ad4adaf28d42b45e181be7b3d84209f6dd7ec74949a60d19f68c46cf71bcee"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\stone.ssh",
+            "size": 325,
+            "sha256": "51b2935490e574807367d4c0cf7afd30a406ade9c49cc89388f3a08968a20911"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\water.ssh",
+            "size": 381,
+            "sha256": "ac016b7f3705651085044cc357771457371551b16dc9d1d57a379ecc825ea553"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\steps\\wood.ssh",
+            "size": 425,
+            "sha256": "aaf2fbad7130c9258c781c55e2c393629d014b18b49657187088b6ad079c1513"
+          },
+          {
+            "member": "scripts\\shaders\\persons\\hero\\suffer.ssh",
+            "size": 251,
+            "sha256": "0ad2402320d438303142ab6f18e623a33972453221b776a5d5afdffa6ea39356"
+          }
+        ],
+        "sounds": [
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\hand\\1.wav",
+            "size": 66524,
+            "sha256": "39d032f44c374593dd4161a34852f3ef78c93be7bb9f2eef17a691ed3ee7efb5"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\hand\\2.wav",
+            "size": 49372,
+            "sha256": "ce4faa1a97783dc68427e4aa4ffb684df2fb8fde950ef4fc53fd42ea83b28fc3"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\crushing\\1.wav",
+            "size": 56476,
+            "sha256": "ed1f11fcb8d3a606e45cab4ad04fd7566510cfb413da3da973055b3777626e38"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\crushing\\2.wav",
+            "size": 55964,
+            "sha256": "65c1a8866190dac6b1a2b2ed8bc3b7af1bb6e81c5b2c482c94d6746844937829"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\distance\\1.wav",
+            "size": 56476,
+            "sha256": "ed1f11fcb8d3a606e45cab4ad04fd7566510cfb413da3da973055b3777626e38"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\distance\\2.wav",
+            "size": 55964,
+            "sha256": "65c1a8866190dac6b1a2b2ed8bc3b7af1bb6e81c5b2c482c94d6746844937829"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\hacking\\1.wav",
+            "size": 56476,
+            "sha256": "ed1f11fcb8d3a606e45cab4ad04fd7566510cfb413da3da973055b3777626e38"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\hacking\\2.wav",
+            "size": 55964,
+            "sha256": "4ed107ea3b17751f180522ac6da075edaf67ff4c68c264d161f644b1ce723ebb"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\pricking\\1.wav",
+            "size": 74012,
+            "sha256": "38c32dceb4dbc2e276dfb90483bc6ee1cc8fdb1fdd0c5b31074ea52dd8da08fc"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\pricking\\2.wav",
+            "size": 80480,
+            "sha256": "786e1b0f0b79299d3c25e6cc9529e19dd9df36677f98c5fc2e13c647a2e5544d"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_axe\\wpn_axe.wav",
+            "size": 43636,
+            "sha256": "b61e55f77b57d802c4244099c7b26b3011d45fa3e5837d08d0730c285c437f5f"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_bow\\1.wav",
+            "size": 94424,
+            "sha256": "2838dc679a0bf6b04fcf15f33f6377bd6c5374caadd8eca4cfc6fba1e2a8211f"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\crushing\\1.wav",
+            "size": 48096,
+            "sha256": "391895fd963b484e841495163161859cb0e5860f756f37ed21ccf413c4f68d60"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\crushing\\2.wav",
+            "size": 47584,
+            "sha256": "e77e0874b104a84aed6715a89d0299cb7803d308fb698be5318307fdd58d1f86"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\distance\\1.wav",
+            "size": 48096,
+            "sha256": "391895fd963b484e841495163161859cb0e5860f756f37ed21ccf413c4f68d60"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\distance\\2.wav",
+            "size": 47584,
+            "sha256": "e77e0874b104a84aed6715a89d0299cb7803d308fb698be5318307fdd58d1f86"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\hacking\\1.wav",
+            "size": 48096,
+            "sha256": "391895fd963b484e841495163161859cb0e5860f756f37ed21ccf413c4f68d60"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\hacking\\2.wav",
+            "size": 47584,
+            "sha256": "e77e0874b104a84aed6715a89d0299cb7803d308fb698be5318307fdd58d1f86"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\pricking\\1.wav",
+            "size": 57252,
+            "sha256": "3a1e0cbbc3d9cafb34a7a1acd1162293e9d0e3d533ccc5517cfe8d31578d07f4"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crosier\\pricking\\2.wav",
+            "size": 72100,
+            "sha256": "effbd0cb5d1791d3e77ca4c78be05d53a61c86ec5ecd63130b3a05f57f20a107"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_crossbow\\1.wav",
+            "size": 94424,
+            "sha256": "2838dc679a0bf6b04fcf15f33f6377bd6c5374caadd8eca4cfc6fba1e2a8211f"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_handguns\\1.wav",
+            "size": 48356,
+            "sha256": "bfcd8b4bf61ce35cfc84b944915b937eb97180bdde181b793ce17eb52e7a4d7a"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\crushing\\1.wav",
+            "size": 31336,
+            "sha256": "a6d73424e0d154c0513b089fedcd16b28a78a92482745a0429425d5ad046d46c"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\crushing\\2.wav",
+            "size": 30824,
+            "sha256": "ebc6cb1313ea45330dabaef26a01c6deefc408904d5831c38448dfbc0e96cec7"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\distance\\1.wav",
+            "size": 31336,
+            "sha256": "a6d73424e0d154c0513b089fedcd16b28a78a92482745a0429425d5ad046d46c"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\distance\\2.wav",
+            "size": 30824,
+            "sha256": "ebc6cb1313ea45330dabaef26a01c6deefc408904d5831c38448dfbc0e96cec7"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\hacking\\1.wav",
+            "size": 31336,
+            "sha256": "a6d73424e0d154c0513b089fedcd16b28a78a92482745a0429425d5ad046d46c"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\hacking\\2.wav",
+            "size": 30824,
+            "sha256": "ebc6cb1313ea45330dabaef26a01c6deefc408904d5831c38448dfbc0e96cec7"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\pricking\\1.wav",
+            "size": 48872,
+            "sha256": "1868d08773de5a910a5b4b2c231f72fbfbe8a967921c319f4a6a7b8e4dac7ba7"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_mase\\pricking\\2.wav",
+            "size": 63720,
+            "sha256": "561045ee1ac218c741cc6c80326cafa11c2d65c2ee55658c9723a0a510440178"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\crushing\\1.wav",
+            "size": 48096,
+            "sha256": "391895fd963b484e841495163161859cb0e5860f756f37ed21ccf413c4f68d60"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\crushing\\2.wav",
+            "size": 47584,
+            "sha256": "e77e0874b104a84aed6715a89d0299cb7803d308fb698be5318307fdd58d1f86"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\distance\\1.wav",
+            "size": 48096,
+            "sha256": "391895fd963b484e841495163161859cb0e5860f756f37ed21ccf413c4f68d60"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\distance\\2.wav",
+            "size": 47584,
+            "sha256": "e77e0874b104a84aed6715a89d0299cb7803d308fb698be5318307fdd58d1f86"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\hacking\\1.wav",
+            "size": 48096,
+            "sha256": "391895fd963b484e841495163161859cb0e5860f756f37ed21ccf413c4f68d60"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\hacking\\2.wav",
+            "size": 47584,
+            "sha256": "e77e0874b104a84aed6715a89d0299cb7803d308fb698be5318307fdd58d1f86"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\pricking\\1.wav",
+            "size": 65632,
+            "sha256": "8b48d592047ade3a8cf2b582bef7b4cab41a32fddac3dd3e55bab6b43012dca2"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_spear\\pricking\\2.wav",
+            "size": 80480,
+            "sha256": "786e1b0f0b79299d3c25e6cc9529e19dd9df36677f98c5fc2e13c647a2e5544d"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\crushing\\1.wav",
+            "size": 39716,
+            "sha256": "586e7dcad964298dcc4c6b717ebd55cd4e12b24eb1025a4043905af88f545e0e"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\crushing\\2.wav",
+            "size": 39204,
+            "sha256": "d2aaca0340222722452eca6397662e75a2b3a5476e18e96bcac58502268d97d2"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\distance\\1.wav",
+            "size": 39716,
+            "sha256": "586e7dcad964298dcc4c6b717ebd55cd4e12b24eb1025a4043905af88f545e0e"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\distance\\2.wav",
+            "size": 39204,
+            "sha256": "d2aaca0340222722452eca6397662e75a2b3a5476e18e96bcac58502268d97d2"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\hacking\\1.wav",
+            "size": 39716,
+            "sha256": "586e7dcad964298dcc4c6b717ebd55cd4e12b24eb1025a4043905af88f545e0e"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\hacking\\2.wav",
+            "size": 47584,
+            "sha256": "9d647cc554462e7844f663a6caa0cb681f22973e1b9b41008dd5c8d75d9ef9f3"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\pricking\\1.wav",
+            "size": 57252,
+            "sha256": "3a1e0cbbc3d9cafb34a7a1acd1162293e9d0e3d533ccc5517cfe8d31578d07f4"
+          },
+          {
+            "member": "sounds\\persons\\hero\\attack_sounds\\t_sword\\pricking\\2.wav",
+            "size": 72100,
+            "sha256": "effbd0cb5d1791d3e77ca4c78be05d53a61c86ec5ecd63130b3a05f57f20a107"
+          },
+          {
+            "member": "sounds\\persons\\hero\\die.wav",
+            "size": 148764,
+            "sha256": "aa12954382c45d22e9bd01f6a501e3a16bb7fec90de370d1329913fb41b79781"
+          },
+          {
+            "member": "sounds\\persons\\hero\\suffer1.wav",
+            "size": 15160,
+            "sha256": "c90d41f75cf07686207721c67351d6929352ab908df15cf890d46814a6f09eb0"
+          },
+          {
+            "member": "sounds\\persons\\hero\\suffer2.wav",
+            "size": 15096,
+            "sha256": "5f8dadf8f1782a3d42b7e18fed6614cc5c86ac4bef5fc888c6256a2c702c7a03"
+          },
+          {
+            "member": "sounds\\persons\\hero\\suffer5.wav",
+            "size": 16140,
+            "sha256": "4d86aaa3f5acbc11d152159cfe731d9a4243c77d2fcce556f3d3ec5cdeb475a7"
+          },
+          {
+            "member": "sounds\\persons\\hero\\suffer6.wav",
+            "size": 14764,
+            "sha256": "898bfb978339f95c2ef1a98b9107781186cb941fdce50aacc40f0b94437e361c"
+          }
+        ],
+        "other_hero_resources": [
+          {
+            "member": "scripts\\hero.scr",
+            "size": 2355,
+            "sha256": "a60c8930abf9efbd9363d9883595f4efadcbca8e749d6cf71890391af317e0c5"
+          },
+          {
+            "member": "scripts\\herowear.scr",
+            "size": 17253,
+            "sha256": "faea000949e132dfcb6f24c6d6245400ae16ff60148c9a9ca023d5d591f6db83"
+          },
+          {
+            "member": "scripts\\inventory\\hero_items.inv",
+            "size": 103,
+            "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e"
+          },
+          {
+            "member": "scripts\\persons_res\\hero.prs",
+            "size": 440,
+            "sha256": "52c46af2e23f3cad163c5738dd6a9fdc6b14e9b15154ef8e1b892f9c710c4bd2"
+          },
+          {
+            "member": "sdb\\hero.sdb",
+            "size": 744,
+            "sha256": "89ed329ce81a3bb494066c90522c43b3533d83b4db7873c2fb63381b7129dbed"
+          }
+        ]
+      },
+      "the_descriptor_content": "`scripts\\persons_res\\hero.prs` (440 bytes) declares the hero's per-surface body/audio shaders and its death/suffer sounds: `die: \"persons\\hero\\die.ssh\"`, `suffer: \"persons\\hero\\suffer.ssh\"` and a `moved` block with `step: 3` and `step: 9` plus `grass/ground/sand/snow/stone/water/wood: \"persons\\hero\\steps\\<surface>.ssh\"`. The .prs paths are relative to `scripts\\shaders\\`, so the packaged members are `scripts\\shaders\\persons\\hero\\...`.",
+      "what_an_ssh_is": "A SHADER/AUDIO descriptor, not a sprite: `scripts\\shaders\\persons\\hero\\steps\\ground.ssh` (331 bytes) declares min_dist 3, max_dist 200, vol 1.0, eax_factor 0.8, loop 0, 3d 1 and the four footstep wave paths `sounds\\persons\\footsteps\\common\\ground\\ground_1..4`; `die.ssh` (134 bytes) declares the wave `sounds\\persons\\hero\\die`."
+    },
+    "the_namespace_discovery": {
+      "classification": "PROVEN_STATIC",
+      "what": "`scripts\\persons_res\\` holds 277 members - `hero.prs` plus 276 per-person `.prs` files - and `scripts\\shaders\\persons\\<family>\\` holds the matching `.ssh` bodies (9 for `hero`, 26 for the priest's `l0.p1161_high_priest_cult_heroes1`). The parallel case is exact: the PRIEST's descriptor `scripts\\persons_res\\l0.p1161_high_priest_cult_heroes.prs` names `persons\\L0.P1161_High_Priest_Cult_Heroes\\steps\\stone.ssh` and the CLIENT'S OWN MEMORY (the Iteration1023 dumps) held that exact string - so the client reads these per-person .prs-derived resources at runtime. This is the positive, native-backed join the r4 review asked for."
+    },
+    "the_valid_wrong_identity_discrimination": {
+      "classification": "PROVEN_STATIC",
+      "what": "The port's RL_5 controlled-actor stand-in is the `persons.pak` family `l0.p1035_siger` (reached through `scripts\\persons\\l0.p142_siger.scr` -> res_name `L0.P1035_Siger`), while the controlled actor's own resource family is `hero` (`scripts\\persons_res\\hero.prs` + `scripts\\shaders\\persons\\hero\\*` + `sounds\\persons\\hero\\*`). They are different families in different namespaces, and the persons.pak chain is not executed for the observed actors (Iterations 1021/1022). The port's binding is therefore NOT the controlled actor's native appearance resource - which is the plan's valid-wrong-identity discrimination, and the honest ground for re-labelling the binding."
+    },
+    "what_is_still_not_recovered": {
+      "classification": "PROVEN (the boundary)",
+      "what": "The VISUAL sprite of the controlled actor is not in this resource set: the .ssh are audio/shader descriptors, and the per-person VISUAL family remains the persons.pak `persons\\<family>\\` (the `.pad` + `animation\\*.csx`) - which for the level persons is a different family, and for the hero is the engine-built composite (the .prs's `material_armor`/`material_weapon` plus the wear kit `scripts\\herowear.scr` and the inventory `scripts\\inventory\\hero_items.inv`). So the sprite-level resource and the party-spawn body producer are NOT yet recovered: what is recovered is the controlled actor's exact RESOURCE SET and the namespace the game actually uses."
+    },
+    "observation_class": "PROVEN_STATIC (packaged content, exact members and digests)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "The controlled actor's resource set is recovered exactly, but the port's presentation still draws the chain-resolved PORT_ONLY Siger stand-in: re-pointing the port at the `hero` family needs the .ssh/material/kit body decode, which is a separate piece of work and is the cycle's next target rather than something to smuggle into this start."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No native runtime in this iteration: the milestone is a packaged-content recovery, and the native session that produced the prior iteration's dumps is the retained evidence."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1022.json and -1023.json (the census that located the client's string pool and the SEF text, and the dumps that exposed the per-person shader path in the client's memory)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 4, G6"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration is a packaged-content recovery over the retained package census."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the controlled actor's VISUAL body resource is not recovered, so there is nothing to carry into the RL_5 consumer yet.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "No native process was launched in this iteration, so there was nothing to clean up and no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The controlled actor's VISUAL body resource and the party-spawn body producer are not recovered: the `hero` family carries the audio/shader descriptors, the sounds, the wear kit and the inventory, while the sprite-level body is the engine-built composite. The .ssh/material/kit decode is the next piece of work.",
+    "The port's RL_5 controlled actor still displays the chain-resolved PORT_ONLY Siger stand-in, which is now KNOWN to be a different family in a different namespace than the controlled actor's own - so the binding must be re-labelled as NOT the game's runtime appearance resource.",
+    "The client's startup window remains unobserved: with DXWnd as the launcher the client's LOAD_DLL stop is unreachable by attaching, so a startup-window preload stays formally unexcluded.",
+    "The instrument still has no positive end-to-end confirmation at the APPEARANCE sites.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1024,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1024 bumps the STATE header counter to 1024 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "RE-C029's tenth and FINAL unique start is consumed (9 of 10 before this iteration, 10 of 10 after it), and the r4 interval is exhausted 3 of 3, so the r4 REVIEW FALLS DUE NOW and the cycle MUST be closed by it - no further start is possible and the strategist cannot extend past the ceiling. The review must close the cycle honestly (full/partial/blocked) with this evidence: the client-side chain is fully mapped and its key->person-id translation is host-provided; the ids are the server's and arrive at level load; the persons.pak chain is not executed for the observed actors and the packaged person data is not in the client's memory; the delivered SEF record carries no appearance field; and the controlled actor's own resource set is RECOVERED exactly - `scripts\\persons_res\\hero.prs` plus the `hero` family of `scripts\\shaders\\persons\\hero\\*.ssh` (9), `sounds\\persons\\hero\\*` (51), `scripts\\herowear.scr`, `scripts\\inventory\\hero_items.inv` and `sdb\\hero.sdb` - which is a DIFFERENT family in a DIFFERENT namespace from the port's persons.pak Siger stand-in, so the valid-wrong-identity discrimination is established. A closed cycle requires ONE fresh `re-results-reporter` dispatch (Luna/@task) with a verified receipt before any successor cycle is planned. Before the close, the default should also re-label the port's binding as NOT the game's runtime appearance resource, since the review's own adjudication established that."
+}
