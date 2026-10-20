@@ -1,0 +1,39 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1039,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "The live southward target's native route differs from the exact-frame port expectation",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Select a southward indirect RL_5 target from the exact native command-time frame, confirm the calculated route equals the native route, and observe settled arrival in one bounded disposable run.",
+  "actual_result": {
+    "offline_selection": {
+      "run": "runs/iteration1039-southward-indirect/offline-selection.json",
+      "population": "1324 retained exact-frame rows; the southward selector (target y > start y) selected 466 rows and 10 distinct targets",
+      "example": "start [73,81] to target [70,82]; retained calculated route [71,82],[70,82],[70,82], with direct ray blocked; offline replay only, not a new native observation"
+    },
+    "native_command": {
+      "run": "runs/iteration1039-southward-indirect/commands.json",
+      "source_world_frame": "50b904fabaf89dfb380e74f9cf67e5fe5b9f6c2ee6831b0cf558bf13956a4b74",
+      "start_cell": [73,81],
+      "selected_target": [65,82],
+      "exact_frame_calculated_route": [[69,83],[66,83],[65,82],[65,82]],
+      "native_route_cells_after_one_input": [[70,83],[66,83],[65,82],[65,82]],
+      "native_route_match": false,
+      "mouse_down_count": 1,
+      "mouse_up_count": 1,
+      "first_post_up_sample": "entity ID1 at [71,82], action 5; route still active with two waypoints remaining"
+    },
+    "failure_boundary": "The runner raised on the first-waypoint mismatch after the bounded click. It then reported cleanup_ok=true. No settled arrival or subsequent-command continuity was captured. Do not treat the runner's NOT_RUN/PREREQUISITE_FAILED label as proof that no input occurred: commands.json records one down/up and a live post-up movement sample.",
+    "runtime_safety": "The loaded scene, populated-slot, foreground-focus, and disposable Server.dll identity gates passed before the input. After runner exit, process_rows returned no GoldenLand.exe or DXWnd.exe; python -m automation.disposable reset returned reset=true, baseline_hashes_match=true, external_writes=false. Pre/post authoritative_zlato2, authoritative_dxwnd, and legacy_zlato2 fingerprints match.",
+    "offline_harness": "runs/iteration1039-southward-indirect/observe_south.py validates and runs the retained exact-frame observer with only its southward target predicate and run labels changed; it adds STOP, owner-idle, and no-preexisting-game-process gates. No production code changed."
+  },
+  "classification": "NATIVE_ROUTE_MISMATCH_AFTER_ONE_BOUNDED_INPUT",
+  "interpretation": "This run demonstrates a live southward target selection and one movement input, but refutes exact agreement between the port-calculated route and the sampled native route for the selected command-time frame. The observed native waypoint sequence is evidence only for this command/run; why the first waypoint differs is unresolved. No general route algorithm conclusion, settled arrival, integration, or consumer acceptance is claimed.",
+  "next_action": "Investigate the first-waypoint divergence using the captured exact frame, occupancy and route request before any equivalent repeat. Change the local comparator/selector method only when independently supported; then continue C032's producer, integration and real Tk scale-1/2 consumer acceptance. Preserve the failed start and route mismatch.",
+  "verification": {
+    "runtime": "Bounded disposable game launch and one gated ground input occurred; exact-frame native/port route comparison failed. Runner cleanup was true; process enumeration was empty and disposable reset matched baseline.",
+    "evidence_boundary": "Native command-time state, route cells, mouse counts and post-up sample are from commands.json. The 466-row/10-target census is retained-capture offline replay only. No settled arrival or subsequent command is claimed."
+  }
+}

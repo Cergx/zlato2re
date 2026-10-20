@@ -24,3 +24,13 @@ ONE fresh reporter AFTER activation, verifies/acknowledges before new-cycle RE.
 No start while transition/review/reporting or live safety gates remain pending.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1039, "iteration_id": "Iteration1039", "cycle_id": "RE-C032", "started_utc": "2026-10-20T14:01:10.971220+00:00"} -->
+
+<!-- re-report {"iteration": 1039, "iteration_id": "Iteration1039", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "77fce9eccce13179557c335d33f39177d5145e9ab1e84f316c3ff84f998f2f21"} -->
+# Iteration1039 — RE-C032 r1 (G2, 1/4) — live route mismatch
+
+**Outcome: partial.** Offline replay applied the southward predicate (`target.y > start.y`) to 1324 retained exact-frame rows: 466 selections, 10 distinct targets. This is not a new native result. In one disposable native run, all scene/slot/focus/module identity gates passed. The exact command-time frame selected start `[73,81]` → target `[65,82]`; the port expected `[[69,83],[66,83],[65,82],[65,82]]`, while the sampled native route was `[[70,83],[66,83],[65,82],[65,82]]`. The first waypoint diverged. One bounded mouse down/up occurred before the runner rejected the mismatch; the first post-up sample showed entity 1 at `[71,82]`, action 5, route active. No settled arrival or subsequent-command continuity was captured.
+
+The runner reported cleanup true; process enumeration found no GoldenLand/DXWnd process; disposable reset restored baseline hashes with no external writes. Protected-input fingerprints matched before/after. No production change. Product evidence: `evidence/product-iteration-1039.json`. Next: investigate the first-waypoint divergence from the captured request/frame before any equivalent repeat; preserve this failure and continue C032 toward integration and real Tk scales 1/2. Usage/time: unavailable.
+<!-- /re-report -->
