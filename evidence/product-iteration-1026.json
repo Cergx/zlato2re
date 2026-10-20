@@ -1,0 +1,93 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1026,
+  "cycle_id": "RE-C030",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "The client's weight producer is recovered: the hero panel's `Вес` row, the carried/maximum semantics, and the 0.1 kg internal unit - and the +0xB4 weight hypothesis is refuted",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C030 r1's second start: recover the producer that reads the item record's numeric field and renders it through itemdescparts key 41, confirm the field, the unit scale and the division, and settle whether the port can source the value from packaged content at all.",
+  "actual_result": {
+    "the_panel_weight_producer": {
+      "classification": "PROVEN_STATIC (Ghidra decompilation of the authoritative Client.dll, image base 0x12000000)",
+      "the_format_string": {
+        "address": "0x12128c04",
+        "value": "%g/%g",
+        "note": "the only %g/%g literal in the module; the row is drawn by FUN_120661cc at panel coordinates (0x1f1, 0x255)"
+      },
+      "the_row_producer": {
+        "address": "0x1201e92c",
+        "name": "FUN_1201e92c",
+        "call_site": "FUN_120661cc (the hero character panel renderer)",
+        "signature": "int FUN_1201e92c(void *this, int actor, int *carried_out, int *max_out)",
+        "the_carried_weight": "`iVar1 = (**(code **)(*(int *)this + 0x3c))(param_1);` - a virtual call on the ACTOR at vtable slot +0x3C returns the carried weight; it is then passed through FUN_12004794.",
+        "the_maximum_weight": "`FUN_12020620` (Strength) * 0x14 (20) + `FUN_120205b8` (Agility) * 0x14 (20) + `FUN_1201fb10` (base), then `FUN_1201b1c4(value, 0x1e)` - a modifier lookup over the actor's 0x14-byte property rows - then a clamp to [1, 9999] and FUN_12004794.",
+        "the_rounding_helper": "FUN_12004794(float) = ROUND(0.5 + x) with a negative-side adjustment constant: a round-half-up float-to-int conversion. Its constants are read from 0x12123528/0x1212352c/0x12123530.",
+        "the_modifier_helper": "FUN_1201b1c4(float value, int type) walks the actor's 0x14-byte property rows, selects the rows whose type equals `type` (0x1e here), applies the row's flag bits (0x40, 0x80, 0x100) and returns the scaled value - this is the actor-modifier layer over the raw attribute sum."
+      },
+      "why_it_matters": "This is the FIRST proven client-side producer for a weight number in this project, and it replaces the field guess: the carried weight is not read out of an item record at all - it is the actor's own virtual +0x3C method, i.e. the engine's running carried-weight total."
+    },
+    "the_internal_unit": {
+      "classification": "PROVEN_RUNTIME + PROVEN_STATIC (arithmetic over two independently observed values)",
+      "the_arithmetic": "The native panel shows Strength=5 and Agility=5, and `Вес 0.1/20.1`. The producer gives max = 20*5 + 20*5 + base = 200 + base, scaled by FUN_1201b1c4 and displayed with `%g` as 20.1. Therefore the scaled numerator is 201, base = 1, and ONE unit renders as 0.1 kg - the internal weight unit is 0.1 kg (100 g). The carried value 0.1 kg is consequently ONE unit: exactly the bracelet alone, with the money contributing ZERO.",
+      "the_two_independent_oracles": "(1) the panel row `Вес 0.1/20.1` read directly from the retained screenshots `iter987-inventory-hover-812-control.png` and `iter987-inventory-item1019-after-hover.png`; (2) the producer's own formula with the same screenshots' Strength=5, Agility=5."
+    },
+    "the_refutation_of_plus_0xb4": {
+      "classification": "PROVEN (the hypothesis is refuted, not merely unproven)",
+      "what": "Iteration1025's candidate field - the u32 at +0xB4, which is 100 for BOTH the 1019 record and the money record in the live Iteration987 capture AND in the saved records of all ten slots - cannot be the item's weight. In the recovered 0.1 kg unit the money has weight 0 (its tooltip shows no weight line and the carry is exactly one unit), yet its +0xB4 is 100; and 100 in the 0.1 kg unit would be 10 kg, not the 0.1 kg the native tooltip shows for the bracelet.",
+      "the_save_census": "The port's own `replay/save_reader.py:load_hero_wallet` framing (0xc0 bytes per item, kind +0x08, reference +0xA8, signed amount +0xB0) was read for all ten authoritative slots: the 1019 record is present in slots 0, 4, 5, 7, 8, 9 and the 812 money in all ten, and the u32 at +0xB4 is 100 in every one of them, while the money's amount varies over 1000/3993/64846/19964/10591/10995 and the 1019's per-save stat block at +0x80 varies (e.g. slot9 (416,177),(417,202),(418,195),(419,196),(420,73) against slot8 (813,228),(925,218),(926,210),(971,241)). +0xB4 is therefore a template-level constant, not an instance stat and not the weight."
+    },
+    "where_the_items_weight_must_come_from": {
+      "classification": "PROVEN (the boundary) - the item's own weight field is NOT yet recovered",
+      "the_candidates": "The live 1019 record's +0x80 block holds five (id,value) pairs - (926,210),(971,241),(1464,169),(1490,243),(1516,57) - while the money's +0x80 block is empty apart from a single non-aligned dword (160622 at +0x90). A per-item stat list that exists for the bracelet and not for the money is exactly the shape a weight-bearing stat list should have, but no value in it is 1 (the 0.1 kg unit) or 100 (grams), so the weight is NOT identified in that list either.",
+      "the_tooltip_producer_is_still_open": "The client contains NO 'кг' string and NO 'itemdescparts' path (the byte scan of Client.dll finds exactly one 'кг' pair, at file offset 0x0fb1b2, whose context is not a format string, and no 'sdb\\items' or 'itemdescparts' literal at all), so the item tooltip's `Вес: %g кг` line is NOT built by a client-side 'кг' literal; the packaged part-41 template is the only known carrier of that text. The code that fills the part's %g value is therefore still unlocated - the client-side tooltips may receive the already-formatted line from the host, or load the parts table through a path that is not a literal in the module.",
+      "the_itm_stat_block": "The .itm tail remains a variable per-item structure (76..276 bytes over 1848 members, 1741 distinct bodies) whose field semantics live in the SERVER's .itm parser, consistent with the retained prior art `the .itm stat block itself has no Client string refs (Server owns stats)`."
+    },
+    "the_port_source_answer": {
+      "classification": "PROVEN (bounded negative for the port)",
+      "what": "The port CANNOT source item1019's weight from the packaged content it already reads: the .itm template carries no stat values, and the saved item record's +0xB4 is now refuted as the weight. The remaining source candidates are the server's per-item stat table and the record's own stat list, neither of which is identified yet. So the honest end state for the port's item weight is currently UNSOURCED - and hardcoding the retained 0.1 kg literal remains refused.",
+      "what_the_port_can_already_do": "The port CAN reproduce the panel's MAXIMUM carry formula and the %g/%g rendering shape, and it can carry the packaged part-41 template text; only the item's numeric weight input is missing."
+    },
+    "observation_class": "PROVEN_STATIC (client disassembly) + PROVEN_RUNTIME (retained native screenshots and the save corpus)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "The port was still not changed: the item's numeric weight input is not sourced, and the plan forbids hardcoding the retained 0.1 kg display. The refutation of the +0xB4 hypothesis is a correction to the previous record, not a behaviour change."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No new native session: the producer came from the Ghidra analysis of the authoritative Client.dll, and the value oracles from the retained Iteration987 screenshots and the authoritative save corpus."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-987.json / -988.json and the retained screenshots under runs/iteration987-native-inventory-attempt6/; evidence/product-iteration-1025.json (now corrected by this iteration); evidence/client-dialogue-cs-20261004.json (Server owns stats)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C030 r1 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration is a static producer recovery plus a read-only census of the authoritative save corpus."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies; the unchanged suites still pass."
+    },
+    "actual_consumer": "Not exercised: there is no sourced weight value to display yet.",
+    "unit_suite": "python -m unittest tests.test_item_catalog: OK (unchanged).",
+    "cleanup": "No native process was launched; no scratch directory remains."
+  },
+  "remaining_limits": [
+    "The ITEM's own weight stat is not identified: the record's stat list (926,210),(971,241),(1464,169),(1490,243),(1516,57) contains no 1 (the 0.1 kg unit) and no 100 (grams), and the .itm's variable stat block remains undecoded.",
+    "The client-side producer of the item tooltip's `Вес: %g кг` line is still unlocated: the client holds no 'кг' and no 'itemdescparts' path, so the part-41 template's numeric value may be filled by the host rather than by the client.",
+    "The port therefore has no sourced item-weight input; the honest end state is UNSOURCED, not a hardcoded 0.1.",
+    "The money's weight is zero in the carry sum; the exact rule that excludes currency from the carry is not recovered (the carried value is the actor's vtable +0x3C total, so the exclusion lives in the engine).",
+    "RE-C029's carried limits stand unchanged: the RL_5 controlled actor still shows the chain-resolved PORT_ONLY Siger stand-in; the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1026,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1026 bumps the STATE header counter to 1026, corrects the Iteration1025 record in place with an explicit correction section, and replaces the single Current NEXT."
+  },
+  "next_action": "Continue RE-C030 r1 (2 of 4 starts remain after this one). The next step is the ITEM's weight stat: identify the stat that carries 0.1 kg - read the server's .itm stat parser (the field-type table) or the record's stat list, and locate the producer that fills part 41's %g (the client has no 'кг' and no parts path, so the host may deliver the formatted line - that must be settled, not assumed). With a sourced input: carry it into the existing read-only current-owner detail producer and renderer, keep 812 as the explicit zero-weight control, and accept the real consumer at scales 1/2 with a wrong-source mutation that must FAIL and a restoration that must PASS. If the input remains unsourced, record the port's honest end state as UNSOURCED and close the cycle's outcome on the recovered display contract plus the panel producer."
+}
