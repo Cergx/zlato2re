@@ -1,0 +1,83 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1019,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 3,
+  "global_milestone": "G6",
+  "title": "The bounded native observation of the controlled actor's person id is prepared and statically validated: an INT3 probe at the client's resolver call site, with the six independently known level person ids as the positive control",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r3: the bounded native observation of the one missing person-id value for controlled-actor resource key 2249347597 (0x8612520D), plus the attributable native actor view, the same native-identity integration and actual scale1/2 scheduled idle/walk consumer acceptance.",
+  "actual_result": {
+    "probe_built_and_validated": {
+      "classification": "PROVEN_STATIC (address, argument layout, ASLR, control) - NOT YET EXECUTED",
+      "artifact": "tools/_native_client_person_id_probe.py",
+      "site": {
+        "va": "0x1207F036 (RVA 0x7F036, file offset 0x7F036 in the disposable client)",
+        "bytes": "e8 59 e8 ff ff = `call 0x1207D894` - the client's appearance resolver",
+        "why_it_is_the_right_site": "it is the ONLY caller of the resolver (the resolver has exactly one call site), and the id string it consumes is the host service's output"
+      },
+      "argument_layout_at_the_hit": "0x1207F021 `lea eax,[esp]` (buffer) / 0x1207F024 `push 0x104` / 0x1207F02B `push eax` / 0x1207F02C `push esi` / 0x1207F02D `call [edx+0x28]` (the HOST service fills the buffer) / 0x1207F030 `lea edx,[esp]` / 0x1207F033 `push edx` / 0x1207F034 `mov ecx,edi` / 0x1207F036 `call 0x1207D894`. So on an INT3 hit the id is ALREADY in the buffer and the buffer pointer is the top of the stack: one dword read at [ESP] plus one 0x104-byte read yields the person id. The hit also yields `edi` = the person object, whose cached candidate index is at +0x43C and whose key-table pointer is at +0x3F4 - the attribution inputs.",
+      "aslr_check": "Client.dll's DllCharacteristics is 0x0000: DYNAMIC_BASE is CLEAR, so the client loads at its preferred base 0x12000000 and a fixed-VA patch is valid - the same convention the retained tools/_native_weather_breakpoint_probe.py already uses against this client. The site is inside .text, so the patch is a legal code patch.",
+      "positive_control": "The probe is NOT self-validating, so the control is the six person ids independently known from the save's L1_3 `BT_ENTS` chunk: L0.P741_priest1, L1_2.P382_Weaponary_Leader, L1_3.P1_Kotar, L0.P744_oficer1, L1.P618_Svet_1Zav, L1_2.P134_Svetlograd_Guardian. A run that reports NONE of them did not exercise the site, whatever else it produced; only after the control passes can an id outside that set be read as a CANDIDATE party id.",
+      "harness_reuse": "The INT3 attach/arm/rearm/restore machinery is the retained, proven pattern of tools/_native_weather_breakpoint_probe.py (DebugActiveProcess, single-shot INT3 with trap-flag rearm, readback-verified restore, DebugActiveProcessStop). The launch/drive/cleanup chain is the retained runs/iteration671-slot1move/slot1move.py runner (pre-launch input snapshot, host check, disposable reset, DXWnd launch, owned-process identity verification, client module base/size/SHA verification, cleanup with disposable reset and input-integrity hashes).",
+      "gates_that_still_apply": "The native run still needs the project's gate discipline: the pre-command screenshot gate reviewed and released through a per-run confirmation file under the ignored runs/ tree, move-then-hold input, and a verified cleanup (INT3 byte restored with a readback assert, no owned orphan process, disposable tree reset, authoritative input integrity unchanged).",
+      "execution_status": "NOT EXECUTED in this iteration: no native process was launched. The probe is built, compiles, and its site, argument layout, ASLR status and control are validated statically; the bounded gated run is the next start."
+    },
+    "preflight_performed": {
+      "host_check": "python tools/check_host.py -> 'host check: OK'",
+      "process_inventory": "python -m automation.goldenctl inspect -> no owned runtime process alive (status no_match)",
+      "disposable_tree": "runtime/disposable/work/game/GoldenLand.exe and runtime/disposable/work/dxwnd/dxwnd.exe present",
+      "stop_marker": "absent",
+      "mode": "USER_AWAY_RUNTIME_ALLOWED (standing authorization)"
+    },
+    "not_claimed": [
+      "The controlled actor's person id is NOT yet observed: the probe has not been run.",
+      "No native party appearance resource is claimed.",
+      "No native actor view comparison is claimed.",
+      "No production or consumer behaviour changed in this iteration."
+    ],
+    "observation_class": "PROVEN_STATIC validation of a prepared native probe. No native runtime was launched in this iteration."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Research-only milestone: the observation is prepared and validated but not yet executed, and no consumer change is justified before the value exists."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "a probe tool is BUILT and statically validated, but it was not run: no process was launched, nothing was attached and no code was patched",
+    "result": "No GoldenLand/DXWnd process was launched in this iteration. The preflight (host check, process inventory, disposable tree, STOP marker) was performed and is clean."
+  },
+  "reused_evidence": {
+    "prior_art": "evidence/client-dialogue-cs-20261004.json and the Iteration1016-1018 records (the client appearance chain, the located population site and the host-provided service boundary this probe targets).",
+    "control_ids": "the six L1_3 BT_ENTS person ids recovered in Iteration1016 (packaged save content) - the probe's positive control.",
+    "harnesses": "tools/_native_weather_breakpoint_probe.py (the proven INT3 attach/arm/rearm/restore pattern), runs/iteration671-slot1move/slot1move.py (the launch, drive, sampling and cleanup chain), runs/iteration1006-nonsouthwest-arrival/ (the retained slot1 RL_5 native run and its gate files).",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 3, G6"
+  },
+  "new_runtime_evidence": {
+    "note": "No new native runtime artifact: the probe was not executed. The validated probe tool is the deliverable."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes. The probe tool was compile-checked (python -m py_compile) and its constants asserted by import."
+    },
+    "actual_consumer": "Not exercised: the milestone is the prepared observation; the consumer must not change before the value is recovered.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "No native process was launched, so there was nothing to clean up; the read-only preflight left no state behind. No scratch directory remains."
+  },
+  "remaining_limits": [
+    "The probe has NOT been executed: the controlled actor's person id, and therefore its exact package members, remain UNKNOWN.",
+    "No attributable native actor view has been obtained in this cycle.",
+    "The native actor view / consumer acceptance of the r3 plan remain unmet.",
+    "wear.pak remains unexamined and unproven.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1019,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1019 bumps the STATE header counter to 1019 and replaces the single Current NEXT. Only this iteration's own files are staged; tools/ carries pre-existing unrelated work, so the new probe tool is staged by exact path."
+  },
+  "next_action": "Run the prepared bounded native observation: launch the disposable slot1 RL_5 game through the retained runner chain, arm the INT3 probe at the client's resolver call site 0x1207F036, let the level load, capture the id strings with the six known level person ids as the positive control, and - only if the control passes - read the id outside that set as the controlled actor's person id. Then resolve the exact package members through the native chain, carry the join into the RL_5 consumer, and accept it at scales 1/2. Observation gates (screenshot gate + per-run confirmation file), move-then-hold input and verified cleanup (INT3 restore with a readback assert, no owned orphan process, disposable reset, authoritative input integrity) apply. Record the result as PROVEN_RUNTIME or, if the control does not pass, as a bounded negative stating that the site was not exercised."
+}
