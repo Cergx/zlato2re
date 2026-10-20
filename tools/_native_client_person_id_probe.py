@@ -57,7 +57,15 @@ PROCESS_ALL_ACCESS = 0x1F0FFF
 DEBUG_EVENT_CODE = 1
 EXC_BREAK = 0x80000003
 EXC_SINGLE = 0x80000004
-TARGETS = [0x1207F036]
+# The id-consuming call site (the target) and the resolver's ENTRY, which fires
+# for EVERY person appearance load. The entry is the MUST-FIRE control: hits at
+# the entry with no id hit at the call site mean the id read failed, while NO
+# hits at all mean the drive never reached the appearance load - a drive
+# failure, not a finding.
+CLIENT_IMAGE_BASE = 0x12000000
+TARGETS = [0x1207F036, 0x1207D894]
+ID_SITE = 0x1207F036
+RESOLVER_SITE = 0x1207D894
 KNOWN_CONTROL_IDS = [
     'l0.p741_priest1', 'l1_2.p382_weaponary_leader', 'l1_3.p1_kotar',
     'l0.p744_oficer1', 'l1.p618_svet_1zav', 'l1_2.p134_svetlograd_guardian',
@@ -93,6 +101,44 @@ u.GetForegroundWindow.restype = W.HWND
 u.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]; u.ClientToScreen.restype = W.BOOL
 u.SetCursorPos.argtypes = [C.c_int, C.c_int]; u.SetCursorPos.restype = W.BOOL
 u.mouse_event.argtypes = [W.DWORD, W.DWORD, W.DWORD, W.DWORD, C.c_void_p]
+TH32CS_SNAPMODULE = 0x00000008
+TH32CS_SNAPMODULE32 = 0x00000010
+
+
+class MODULEENTRY32W(C.Structure):
+    _fields_ = [('dwSize', W.DWORD), ('th32ModuleID', W.DWORD),
+                ('th32ProcessID', W.DWORD), ('GlblcntUsage', W.DWORD),
+                ('ProccntUsage', W.DWORD), ('modBaseAddr', C.c_void_p),
+                ('modBaseSize', W.DWORD), ('hModule', C.c_void_p),
+                ('szModule', W.WCHAR * 256), ('szExePath', W.WCHAR * 260)]
+
+
+k.CreateToolhelp32Snapshot.argtypes = [W.DWORD, W.DWORD]
+k.CreateToolhelp32Snapshot.restype = W.HANDLE
+k.Module32FirstW.argtypes = [W.HANDLE, C.POINTER(MODULEENTRY32W)]
+k.Module32FirstW.restype = W.BOOL
+k.Module32NextW.argtypes = [W.HANDLE, C.POINTER(MODULEENTRY32W)]
+k.Module32NextW.restype = W.BOOL
+k.CloseHandle.argtypes = [W.HANDLE]
+
+
+def module_base_size(pid, name):
+    """(base, size) of a module in the target process, or (None, None)."""
+    snap = k.CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid)
+    if snap == -1 or snap == 0xFFFFFFFF:
+        return None, None
+    try:
+        entry = MODULEENTRY32W(); entry.dwSize = C.sizeof(MODULEENTRY32W)
+        if not k.Module32FirstW(snap, C.byref(entry)):
+            return None, None
+        while True:
+            if entry.szModule.lower() == name.lower():
+                return int(entry.modBaseAddr or 0), int(entry.modBaseSize)
+            if not k.Module32NextW(snap, C.byref(entry)):
+                break
+    finally:
+        k.CloseHandle(snap)
+    return None, None
 WM_LBUTTONDOWN = 0x0201; WM_LBUTTONUP = 0x0202; MK_LBUTTON = 0x0001
 
 
@@ -172,16 +218,28 @@ def main():
         raise SystemExit('GoldenLand window not found (the game must already be running)')
     hwnd, pid, title, image = win
     ph = k.OpenProcess(PROCESS_ALL_ACCESS, False, pid); assert ph
+    # Module identity BEFORE patching: the static VAs are image-base relative,
+    # so the runtime address is computed from the module's ACTUAL base, and the
+    # base/size are recorded. A wrong base is a method failure, not evidence.
+    base, size = module_base_size(pid, 'Client.dll')
+    if base is None:
+        raise SystemExit('Client.dll is not loaded in the target process')
+    runtime_targets = {t: base + (t - CLIENT_IMAGE_BASE) for t in TARGETS}
     result = {
         'probe': 'client person-id resolution', 'site': [hex(t) for t in TARGETS],
         'pid': pid, 'hwnd': hex(hwnd), 'window_title': title, 'image': image,
+        'client_module': {'base': hex(base), 'size': size,
+                          'expected_base': hex(CLIENT_IMAGE_BASE),
+                          'base_matches': base == CLIENT_IMAGE_BASE,
+                          'runtime_targets': {hex(k2): hex(v) for k2, v in runtime_targets.items()}},
         'known_control_ids': KNOWN_CONTROL_IDS, 'hits': [], 'errors': [],
         'drive': drive, 'cleanup': {},
     }
     assert k.DebugActiveProcess(pid); k.DebugSetProcessKillOnExit(False)
     original = {}; hits = []; pending_rearm = {}; restore_failures = []
     try:
-        for addr in TARGETS:
+        for static_addr in TARGETS:
+            addr = runtime_targets[static_addr]
             original[addr] = mem_read(ph, addr, 1)
             patch_code(ph, addr, b'\xCC')
             assert mem_read(ph, addr, 1) == b'\xCC', hex(addr)
@@ -205,13 +263,31 @@ def main():
                 struct.pack_into('<I', ctx, 192, struct.unpack_from('<I', ctx, 192)[0] & ~0x100)
                 assert k.Wow64SetThreadContext(th, ctx); k.CloseHandle(th)
                 k.ContinueDebugEvent(ev.pid, ev.tid, 0x00010002); continue
-            if code == DEBUG_EVENT_CODE and exc_code == EXC_BREAK and exc_addr in TARGETS:
+            if code == DEBUG_EVENT_CODE and exc_code == EXC_BREAK and exc_addr in original:
                 th = k.OpenThread(0x1FFFFF, False, ev.tid)
                 ctx = C.create_string_buffer(716)
                 struct.pack_into('<I', ctx, 0, 0x1003F); k.Wow64GetThreadContext(th, ctx)
                 esp, edi = struct.unpack_from('<I', ctx, 196)[0], struct.unpack_from('<I', ctx, 156)[0]
-                hit = {'site': hex(exc_addr), 'tid': ev.tid, 'esp': hex(esp),
+                hit = {'site': hex(exc_addr),
+                       'site_role': ('id-call' if exc_addr == runtime_targets[ID_SITE]
+                                     else 'resolver-entry-control'),
+                       'tid': ev.tid, 'esp': hex(esp),
                        'person': hex(edi), 'time': time.time()}
+                if exc_addr != runtime_targets[ID_SITE]:
+                    # The resolver entry: the id argument is at [ESP+4] (the
+                    # caller's pushed pointer), not at [ESP].
+                    try:
+                        arg = struct.unpack('<I', mem_read(ph, esp + 4, 4))[0]
+                        hit['id_argument'] = read_c_string(ph, arg)
+                    except Exception as exc:
+                        hit['read_error'] = repr(exc)
+                    hits.append(hit)
+                    patch_code(ph, exc_addr, original[exc_addr])
+                    struct.pack_into('<I', ctx, 184, exc_addr)
+                    struct.pack_into('<I', ctx, 192, struct.unpack_from('<I', ctx, 192)[0] | 0x100)
+                    pending_rearm[ev.tid] = exc_addr
+                    assert k.Wow64SetThreadContext(th, ctx); k.CloseHandle(th)
+                    k.ContinueDebugEvent(ev.pid, ev.tid, 0x00010002); continue
                 try:
                     buf_ptr = struct.unpack('<I', mem_read(ph, esp, 4))[0]
                     hit['id_buffer'] = hex(buf_ptr)
@@ -250,6 +326,16 @@ def main():
     ids = [h.get('person_id') for h in hits if h.get('person_id')]
     lowered = [i.lower() for i in ids]
     result['observed_ids'] = ids
+    resolver_hits = [h for h in hits if h.get('site_role') == 'resolver-entry-control']
+    id_hits = [h for h in hits if h.get('site_role') == 'id-call']
+    result['resolver_entry_hits'] = len(resolver_hits)
+    result['id_call_hits'] = len(id_hits)
+    result['site_reached'] = bool(resolver_hits)
+    result['read_zero_interpretation'] = (
+        'no hits at all: the DRIVE did not reach the appearance load (a drive '
+        'failure, not a finding)' if not hits else
+        ('resolver-entry fired but no id hit: the id read failed' if resolver_hits and not id_hits
+         else 'both sites fired'))
     result['control_ids_seen'] = [c for c in KNOWN_CONTROL_IDS if c in lowered]
     result['control_passed'] = bool(result['control_ids_seen'])
     result['unknown_ids'] = sorted({i for i in ids if i.lower() not in KNOWN_CONTROL_IDS})
