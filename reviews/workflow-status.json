@@ -8,25 +8,22 @@
   "review": null,
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C027",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C027-r3.md",
-    "receipt": "reviews/transitions/RE-C027-r3-to-r4.json",
-    "disposition": "reviews/transitions/RE-C027-r3-disposition.json",
+    "cycle_id": "RE-C028",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C028.md",
+    "receipt": "reviews/transitions/RE-C028-r1-review.json",
+    "disposition": "reviews/transitions/RE-C028-r1-review.json",
     "status": "resolved",
-    "resolved_by": "default",
-    "agent_id": null,
-    "decision": "extend_budget",
+    "resolved_by": "ReStrategistC028Review",
+    "agent_id": "ReStrategistC028Review",
+    "decision": "continue_existing_budget",
     "authorized": {
-      "revision": 4,
-      "review_budget": 2,
-      "review_baseline": 1011,
+      "revision": 1,
+      "review_budget": 3,
+      "review_baseline": 1012,
       "cycle_hard_max": 10,
-      "starts_preserved": [
-        1009,
-        1010,
-        1011
-      ]
+      "starts_preserved": [1013],
+      "remaining_interval_starts": 2
     }
   }
 }

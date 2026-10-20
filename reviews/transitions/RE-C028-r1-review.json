@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "same_plan_review_disposition",
+  "status": "ready",
+  "transition_id": "RE-C028-r1-after-1013-review",
+  "cycle_id": "RE-C028",
+  "revision": 1,
+  "agent_id": "ReStrategistC028Review",
+  "decision": "continue_existing_budget",
+  "acceptance_met": false,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "plan_revised": false,
+  "requires_activation": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": [],
+  "baseline_iteration": 1012,
+  "review_baseline": 1012,
+  "N": 3,
+  "preserved_iterations": [
+    1013
+  ],
+  "remaining_interval_starts": 2,
+  "cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C028.md",
+  "review_sha256": "6a5dfbd330f4fd760b45abc56a2de68369385686af91580d88eab29566a1c282",
+  "input_snapshot_path": "reviews/archive/RE-C028/review-r1-inputs.json",
+  "input_snapshot_sha256": "48009ef5a2cb72be15a1f2d2ce68f3660ecf33f8bdf2107b88ad369d1f3d887f",
+  "plan_sha256": "7f5d9c2d199875194fdaf15bd8c9d21464ffb03c7e9714bb9d9b2005a97b05e7",
+  "reports_sha256": "9815a9193c8bd3ada78a42ab7448dc67d2c8e8f7e363b1de20c77c0e2e91157b",
+  "global_plan_sha256": "461062fbe1f71bbc4ff0e5760b1220ab5bd23f467d2ecedeb9b43e221f0ed7f5",
+  "user_actions_sha256": "5525f2ea7622e949dc07871ffb6a80350e85087e3058d31757cc380b9c68820e",
+  "acceptance_gaps": [
+    "Preserve attributable repaired-code scale1 original-sequence acceptance; initial reviewed path was overwritten by an old-code ablation (confirmed by Main).",
+    "Actual scale1/2 composed real follow/manual/current-camera and modal exclusion preservation after repair.",
+    "Displayed temporal movement/idle after recovery, and attributable callback-error capture rather than an unpopulated counter."
+  ],
+  "author_correction": "Main confirms old-code overwrite and stale pre-rejection-fix tick figures; restoration/evidence correction in progress, not a new cycle closure.",
+  "status_resolution": "Clear pending review; record resolved last_review with this agent id and continue_existing_budget; preserve active_cycle, last_transition, reporting, baseline/N and every start/report. CLI has no same-plan acknowledgement; do not pass this disposition to activate/revise.",
+  "default_alignment": "Preserve STATE high-water1013 and all lessons/history; exactly one NEXT for C028 r1,1/3 consumed/two remaining, completing the concrete acceptance above. No successor/reporter/repeated review for this state."
+}

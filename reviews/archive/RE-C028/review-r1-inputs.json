@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C028",
+  "revision": 1,
+  "agent_id": "ReStrategistC028Review",
+  "cycle_closed": false,
+  "accounting": {
+    "started": [
+      1013
+    ],
+    "reported": [
+      1013
+    ],
+    "report_body_sha256": "5441a326ffb14c6d72208dd692f16bae59d6723b1cb8975cd18b1b6b1488cd0e",
+    "canonical_body_matches": true,
+    "baseline": 1012,
+    "review_baseline": 1012,
+    "N": 3,
+    "remaining_interval_starts": 2
+  },
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "7f5d9c2d199875194fdaf15bd8c9d21464ffb03c7e9714bb9d9b2005a97b05e7"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "9815a9193c8bd3ada78a42ab7448dc67d2c8e8f7e363b1de20c77c0e2e91157b"
+    },
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "a8e18002e7154ae2cca4b1ceb9c8ce54609e52e6ee5b4ce7d5ce37ace51be686"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "60a85b019621e887648005b5e1de1a0c1a14701f8596f45d401d4d94c698bc72"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "6d9a58410db44f18a941d51cfbcaa1fdda08099064a68c257b0b5375c648f7ed"
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d"
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "667d9d4a58d513c2ba2e901d8c2aa2e8737da3f67dfef955adf7d885c6c6dbfe"
+    },
+    {
+      "path": "evidence/product-iteration-1013.json",
+      "sha256": "1f74ad45a1e93efb2356fbdfe0718aca78815028487704a403c5c7e50e373d1d"
+    },
+    {
+      "path": "runs/iteration1013-return-recovery/iteration-report.md",
+      "sha256": "3582147f28a54eaf0d80b11cd308e42f012a54851b25ff79d29fe9e64a4b3e19"
+    },
+    {
+      "path": "runs/iteration1013-return-recovery/viewer_verify.py",
+      "sha256": "f54142f47e9335f7f1df773e7c793dd37bbed0e3b622d926a9dd1a22257e12bb"
+    },
+    {
+      "path": "runs/iteration1009-presentation/observed-mover-assertion.txt",
+      "sha256": "d3810117c08d696bfd6718d121191f4d0e7d68e3cfb25f6bf63028e0fc5731ac"
+    },
+    {
+      "path": "replay/ground_movement.py",
+      "sha256": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0"
+    },
+    {
+      "path": "replay/ground_routes.py",
+      "sha256": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c"
+    },
+    {
+      "path": "tests/test_ground_movement.py",
+      "sha256": "887c38a7d8f2f0bb6f0083de8c653b13c15e093e71238f36c9eb8430de201b7e"
+    }
+  ],
+  "consumer_outputs": {
+    "1": {
+      "path": "runs/iteration1013-return-recovery/viewer-scale1/viewer-result.json",
+      "sha256": "4f3e3b71a4f4a4ac1ce655e9fe41be163f21b4fcf54950bd31cdf16103f9cf8c",
+      "events": 9,
+      "errors": 1,
+      "clean_exit": false,
+      "cameras": [
+        [
+          176,
+          294
+        ]
+      ],
+      "screenshot_hashes": [
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale1/01-idle-start.png",
+          "expected": "df8a3e33caa8bebd861de478ee29b94cdeef069055e431b97ef8a485373bf917",
+          "actual": "df8a3e33caa8bebd861de478ee29b94cdeef069055e431b97ef8a485373bf917"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale1/02-ne-arrival.png",
+          "expected": "ac33dad8abcf326976e269fa2f8e1e2279452433b7cec54dd215afe498220ab7",
+          "actual": "ac33dad8abcf326976e269fa2f8e1e2279452433b7cec54dd215afe498220ab7"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale1/03-north-arrival.png",
+          "expected": "e2f85160306c4afc4a0f20e942caec7dc9909455d9bc2eebd9586f1a97ce05f5",
+          "actual": "e2f85160306c4afc4a0f20e942caec7dc9909455d9bc2eebd9586f1a97ce05f5"
+        }
+      ]
+    },
+    "2": {
+      "path": "runs/iteration1013-return-recovery/viewer-scale2/viewer-result.json",
+      "sha256": "c80adde7eae84e938a5dfe8e4023085c6a71969bebbc20c264268a5a6b8be767",
+      "events": 19,
+      "errors": 0,
+      "clean_exit": true,
+      "cameras": [
+        [
+          176,
+          294
+        ]
+      ],
+      "screenshot_hashes": [
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/01-idle-start.png",
+          "expected": "b106d62dda9172dde028063fa7e66324857497891d7f739dfbc403782e44b53f",
+          "actual": "b106d62dda9172dde028063fa7e66324857497891d7f739dfbc403782e44b53f"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/02-ne-arrival.png",
+          "expected": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d",
+          "actual": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/03-north-arrival.png",
+          "expected": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde",
+          "actual": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/04-return-arrival.png",
+          "expected": "7d6602dc48d20807c77ce7c55445c230d66b896c1855da194cb38950b5f10722",
+          "actual": "7d6602dc48d20807c77ce7c55445c230d66b896c1855da194cb38950b5f10722"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/05-subsequent-arrival.png",
+          "expected": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde",
+          "actual": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/06-rejection.png",
+          "expected": "b758019291cd694c988fd9af96f963170b6aa2e8a5fa7378de5df1d188e766a7",
+          "actual": "b758019291cd694c988fd9af96f963170b6aa2e8a5fa7378de5df1d188e766a7"
+        },
+        {
+          "path": "runs/iteration1013-return-recovery/viewer-scale2/07-final.png",
+          "expected": "b593c7ee6c77fb798ceb0d69848e0fbc604c63686ac24daf014f47a4fddde018",
+          "actual": "b593c7ee6c77fb798ceb0d69848e0fbc604c63686ac24daf014f47a4fddde018"
+        }
+      ]
+    }
+  },
+  "prior_workflow_status": {
+    "schema": 1,
+    "active_cycle": "RE-C028",
+    "last_transition": {
+      "id": "RE-C027-to-RE-C028",
+      "receipt": "reviews/transitions/RE-C027.json"
+    },
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C028",
+      "reason": "C028 r1 planned outcome achieved at 1/3 starts: the retained RL_5 return/replan failure was reproduced and its cause recovered, three producer/consumer boundaries were repaired, and the real consumer was verified at scales 1 and 2 (retained failing return stays live with an honest status, a subsequent valid command still moves/animates/settles, a rejection during active movement preserves the active state). The observing regression fails on the old defect and passes after restoration. A fresh strategist decision is required on whether RE-C028 closes and which successor follows.",
+      "agent_id": null
+    },
+    "reporting": null,
+    "last_review": {
+      "cycle_id": "RE-C027",
+      "revision": 3,
+      "review_path": "reviews/review-RE-C027-r3.md",
+      "receipt": "reviews/transitions/RE-C027-r3-to-r4.json",
+      "disposition": "reviews/transitions/RE-C027-r3-disposition.json",
+      "status": "resolved",
+      "resolved_by": "default",
+      "agent_id": null,
+      "decision": "extend_budget",
+      "authorized": {
+        "revision": 4,
+        "review_budget": 2,
+        "review_baseline": 1011,
+        "cycle_hard_max": 10,
+        "starts_preserved": [
+          1009,
+          1010,
+          1011
+        ]
+      }
+    }
+  }
+}
