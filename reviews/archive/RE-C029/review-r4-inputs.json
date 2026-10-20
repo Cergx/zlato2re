@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C029",
+  "review_revision": 4,
+  "reviewer": "ReStrategistC029R4CloseReview",
+  "review_path": "reviews/review-RE-C029-r4.md",
+  "scope": "Review only; no new RE, runtime, tests, builds or agent dispatch",
+  "inputs": [
+    {
+      "path": "evidence/product-iteration-1015.json",
+      "sha256": "22a4a0c8c431fe4ca289c78b917fd5e2e53c9a2615a85959f036d0522858d95f"
+    },
+    {
+      "path": "evidence/product-iteration-1016.json",
+      "sha256": "4aef3e244bd79aeac6670e61058ea2cfac2ec04f6e6b7e2c3edc04becd70648d"
+    },
+    {
+      "path": "evidence/product-iteration-1017.json",
+      "sha256": "2be3570158f2de103be2317d851492e4c3949ab89df7ee5688cd61a72c70f969"
+    },
+    {
+      "path": "evidence/product-iteration-1018.json",
+      "sha256": "3f74c236d4178e57532f6e104fd1f7d26b5ed24c121a3a67a0fc0c3e09487a54"
+    },
+    {
+      "path": "evidence/product-iteration-1019.json",
+      "sha256": "7cec7eaa0a9afeede4e8c73c34ac60d2411a0be4ad474bb5b3fd6c82ba9cb529"
+    },
+    {
+      "path": "evidence/product-iteration-1020.json",
+      "sha256": "45b8bae3bf974f00ad7515394da8f084c0d7dd134d1b80898422894ccacb7009"
+    },
+    {
+      "path": "evidence/product-iteration-1021.json",
+      "sha256": "3eb3104c73efa7bc7565e5effbdd7eddab5fe89ba94f8877b3bad20703c5223a"
+    },
+    {
+      "path": "evidence/product-iteration-1022.json",
+      "sha256": "a45551775e4c544620b647412c8a29e524bb346cb29dfd6f29fe8533746838eb"
+    },
+    {
+      "path": "evidence/product-iteration-1023.json",
+      "sha256": "2054c96aeae701690885e6274c470572239d0e320f4e07074513d8d4780994e2"
+    },
+    {
+      "path": "evidence/product-iteration-1024.json",
+      "sha256": "14eb65f1913fb159c52247f225fa6a1034210f67af5ee32644588c58eefea5ca"
+    },
+    {
+      "path": "evidence/client-dialogue-cs-20261004.json",
+      "sha256": "cb07fa34ab90153b0bc79648536b50bec815690d897c3d507b919dd48b797a8e"
+    },
+    {
+      "path": "evidence/native-client-2e1fc-validated-20260923.json",
+      "sha256": "777210d874e47428b3713d95d05c20a42a22fbc479a704cbab20ed62f5d90e7c"
+    },
+    {
+      "path": "evidence/native-gameplay-reached-20261003.json",
+      "sha256": "8eb847cb2e857292eafaad638fa0537fac25cb0057ee27e021907de806ad675f"
+    },
+    {
+      "path": "replay/README.md",
+      "sha256": "9ef7d166f130e90b95047a4f30742090ceffb108d091d4e0da4f2a027b34f2e9"
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/run-manifest.json",
+      "sha256": "99dcc24306b471de8124822e90e63e25ebe0118f3de5e2221c6a65cb6a610ec7"
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/probe-result.json",
+      "sha256": "411e02086e12b27f2e1bcbe5c2c07709b42df39069c6ef41f3302dcc882142cf"
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/run-manifest.json",
+      "sha256": "12071bda2fc53ef620f7f4df52b1267d7d6cdcbb27f02b80dc528767583b87c6"
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/probe-result.json",
+      "sha256": "668e21a38dcfdf672e6fd29050d18ded94af2a9b498b5ad59903dc0997f85d7e"
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gameplay-30s.png",
+      "sha256": "cf471684601bb3bec70e82ed645621bd0b23c234c9f805446358f0536f4ffc9c"
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/post-load-30s.png",
+      "sha256": "68d6bd11f781dc69761a7e3e31ddcb300aa425d7cc9c770c41b0b02409204b72"
+    },
+    {
+      "path": "runs/iteration1024-hero-resource-set/iteration-report.md",
+      "sha256": "da52147df2ec58def5ee2ef914474f267dbc40a1c11a0826fde5c8df90c57238"
+    }
+  ],
+  "original_plan_reports": [
+    {
+      "path": "reviews/archive/RE-C029/task-plan-r4.md",
+      "sha256": "66e074ac0f27efae53441e00013f8f8ebe27aff805bb6bb6ddda14bb6ed6cc30",
+      "source_sha256": "66e074ac0f27efae53441e00013f8f8ebe27aff805bb6bb6ddda14bb6ed6cc30"
+    },
+    {
+      "path": "reviews/archive/RE-C029/iteration-reports.md",
+      "sha256": "1debc0a0db13131cd4fc3cb769048b26f99174fcbada83176dc12e9ca917d3a9",
+      "source_sha256": "1debc0a0db13131cd4fc3cb769048b26f99174fcbada83176dc12e9ca917d3a9"
+    },
+    {
+      "path": "reviews/archive/RE-C029/global-plan-before-c030.md",
+      "sha256": "c400b178d8de8a245db58d82b0386610f3c572dc2e0a8efd6ebb54724f0ea2b5",
+      "source_sha256": "c400b178d8de8a245db58d82b0386610f3c572dc2e0a8efd6ebb54724f0ea2b5"
+    },
+    {
+      "path": "reviews/archive/RE-C029/user-actions-before-c030.md",
+      "sha256": "bb641ea5d147efba80e8aa9215626ca0ca7e29e1b326afa78c259eafc4d20777",
+      "source_sha256": "bb641ea5d147efba80e8aa9215626ca0ca7e29e1b326afa78c259eafc4d20777"
+    }
+  ],
+  "preserved_start_ids": [
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024
+  ],
+  "preserved_reports": [
+    {
+      "iteration": 1015,
+      "iteration_id": "Iteration1015",
+      "cycle_id": "RE-C029",
+      "outcome": "completed",
+      "body_sha256": "d6ccf0ff5def6974ee77f96b7583bd317c2c7771bdd33ffe42b4a9e53c256ee5"
+    },
+    {
+      "iteration": 1016,
+      "iteration_id": "Iteration1016",
+      "cycle_id": "RE-C029",
+      "outcome": "research-only",
+      "body_sha256": "63e0d0194ab281aaf92292fd378c37b221bb6910c2817494eb9ca55c3ffefba2"
+    },
+    {
+      "iteration": 1017,
+      "iteration_id": "Iteration1017",
+      "cycle_id": "RE-C029",
+      "outcome": "research-only",
+      "body_sha256": "e807df58492af2d89b32f8e8c40d8fde1378bec25986739f32dbeaeac969110a"
+    },
+    {
+      "iteration": 1018,
+      "iteration_id": "Iteration1018",
+      "cycle_id": "RE-C029",
+      "outcome": "research-only",
+      "body_sha256": "6e9255f82fb36986c574440af7d28e7368eb57d12c7c5ad4df9fa5b4209c5c21"
+    },
+    {
+      "iteration": 1019,
+      "iteration_id": "Iteration1019",
+      "cycle_id": "RE-C029",
+      "outcome": "research-only",
+      "body_sha256": "51a3b867c034f12b80c2af5bb39e798dbb5102030951411a81b946140035e7b5"
+    },
+    {
+      "iteration": 1020,
+      "iteration_id": "Iteration1020",
+      "cycle_id": "RE-C029",
+      "outcome": "completed",
+      "body_sha256": "5992ff1755f39523bd8448b42713b69b17121b99192918f4fd52be9643779861"
+    },
+    {
+      "iteration": 1021,
+      "iteration_id": "Iteration1021",
+      "cycle_id": "RE-C029",
+      "outcome": "partial",
+      "body_sha256": "9725fe8bdd08ab517d80fca3ab43bacbbb2953e9fbca1a50f602e4a8fcceaebb"
+    },
+    {
+      "iteration": 1022,
+      "iteration_id": "Iteration1022",
+      "cycle_id": "RE-C029",
+      "outcome": "partial",
+      "body_sha256": "ffdad5da69c34d28f7f64a5af067dc2ed456afc84c52e31484fb31d05f0ad6f7"
+    },
+    {
+      "iteration": 1023,
+      "iteration_id": "Iteration1023",
+      "cycle_id": "RE-C029",
+      "outcome": "partial",
+      "body_sha256": "e91504c91fb1566354232a6a05e904b397312434ee1f802f482e6df726cd5aa0"
+    },
+    {
+      "iteration": 1024,
+      "iteration_id": "Iteration1024",
+      "cycle_id": "RE-C029",
+      "outcome": "partial",
+      "body_sha256": "2b7bcfd10d74f0c8c20927ef704f9acee0943bbaa54fadfa4dbec8098c1c2ed0"
+    }
+  ],
+  "interval_start_ids": [
+    1022,
+    1023,
+    1024
+  ],
+  "unfinished_iterations": [],
+  "observed_artifact_drift": {
+    "newgame_manifest_iteration": 1021,
+    "raw_liveness_hits_now": 3168,
+    "note": "Current shared output is not an immutable copy of each historical attempt; raw census contains Siger literal before and after, PAD absent twice. Historical3277/3205 validations are accepted established findings, not recreated from this overwritten file."
+  }
+}

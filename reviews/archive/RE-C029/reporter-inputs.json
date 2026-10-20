@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C029",
+  "status": "ready_for_dispatch_after_verified_activation",
+  "reporter": "re-results-reporter",
+  "role": "@task",
+  "routing_verification_owner": "default; actual OMP metadata, not reviewer label",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "closed_cycle_inputs": [
+    "reviews/archive/RE-C029/task-plan-r4.md",
+    "reviews/archive/RE-C029/iteration-reports.md",
+    "reviews/archive/RE-C029/closure.json",
+    "reviews/review-RE-C029-r4.md",
+    "reviews/archive/RE-C029/review-r4-inputs.json"
+  ],
+  "selective_evidence": [
+    "evidence/product-iteration-1015.json",
+    "evidence/product-iteration-1020.json",
+    "evidence/product-iteration-1021.json",
+    "evidence/product-iteration-1022.json",
+    "evidence/product-iteration-1023.json",
+    "evidence/product-iteration-1024.json"
+  ],
+  "direction_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "instructions": "After default verify-transition/activate, dispatch exactly one fresh reporter for genuinely CLOSED PARTIAL C0291015-1024; all10/10 starts,r4 3/3. Write only RESULTS_RU and own temporary artifacts, one unique cycle block, normally60-120 Russian words. State explicit checked PORT_ONLY Siger admission, mapped chain/validated bounded nonexecution/SEF and hero resource-family recovery, NOT visual-body/native-RL_5 integration.1016-1024 added no gameplay. Different family is factual mismatch, not observing visual-consumer acceptance.1015/1020 completed ledger values mean PARTIAL;1024 partial is accurate. Note main startup/visual-body limits and review path. Performance unmeasured. Preserve existing RESULTS prefix/unique blocks; no implementation/evidence/plans/STATE edits, no agents/runtime. Default verifies result then reported --cycle RE-C029 before C030 RE. Failed reporting remains pending; no retry spin or repeated strategic review."
+}

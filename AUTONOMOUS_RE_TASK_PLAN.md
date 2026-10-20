@@ -1,169 +1,135 @@
-<!-- re-plan {"cycle_id":"RE-C029","revision":4,"status":"active","type":"bounded native body-producer recovery and consumer integration","global_milestone":"G6","baseline_iteration":1014,"review_baseline":1021,"N":3,"latest_review":"reviews/review-RE-C029-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C030","revision":1,"status":"active","type":"native item-weight producer and read-only consumer integration","global_milestone":"G3","baseline_iteration":1024,"review_baseline":1024,"N":4,"latest_review":"reviews/review-RE-C029-r4.md"} -->
 
-# RE-C029 — Bind the controlled party actor to its native appearance inputs
+# RE-C030 — Native-backed weight in the earned-item inspection consumer
 
-## Same outcome, actual producer route
+## Outcome and accounting
 
-Recover one exact **selected-native-actor -> appearance inputs** association and
-integrate it into the actual RL_5 idle/walk viewer. Inputs may be one resource
-family or the minimum supported body assembly. A chain-consistent packaged NPC
-stand-in, a native scene frame or a validated negative is not that association.
+Recover the numeric input, unit and formatting producer for the native-observed
+item1019 weight and integrate that source-derived value into the existing
+current-owner read-only detail view. Accept the real consumer at scales1/2.
+Do not hardcode the retained0.1kg display or require an entire equipment system.
 
-**G6; r4; original baseline1014; review baseline1021; N=3 new starts,0/3.**
-R3 exhausted3/3 (1019 research-only;1020 PARTIAL;1021 PARTIAL). Preserve
-**7/10 cycle starts1015–1021**, all reports and failed/interrupted accounting.
-1015 and1020 ledger `completed` values are recording artefacts read as PARTIAL;
-their canonical markers/body/hash remain unchanged. Next unused start1022.
-Only three cycle starts remain, normally1022–1024. This interval reaches the
-hard maximum10 if fully used; no further extension or same-task rename.
+**NEW cycle, r1, G3; baseline/review1024; N=4,0/4 starts.**
+First unused iteration1025. Four starts normally cover the dependent outcome;
+review earlier only under the protocol conditions below. Hard maximum10 unique
+starts includes failed/interrupted/research-only work, not just completed reports.
 
-Latest review: `reviews/review-RE-C029-r3.md`, **PARTIAL, acceptance NOT met**.
-Decision `revise_approach`, option(a): attack the actual party-spawn/body producer
-and required inputs, including one bounded startup-window discrimination.
-Same cycle/outcome, not a cycle close, successor, report reset or reporter.
+**RE-C029 is CLOSED PARTIAL**, final r4,1015–1024,10/10 total starts;
+r4 exhausted3/3. Its intended native visual identity/integration was not achieved.
+Its final plan/reports/closure are immutable under `reviews/archive/RE-C029/`.
+1015/1020 ledger completed values are read as PARTIAL;1024 partial is accurate.
+No appearance continuation, budget extension or same-task rename is authorized.
 
-## Established starting point and required reuse
+Selected plan is not permission to start: default must verify/activate
+`reviews/transitions/RE-C029.json`, dispatch ONE fresh closed-C029
+`re-results-reporter` via existing @task, verify and acknowledge it, then re-read
+live STATE/status and execution gates. Pending review/reporting blocks new RE.
+No new user approval, model-map change or additional primary is needed.
 
-- RL_5 still displays the explicit chain-resolved fail-closed PORT_ONLY Siger
-  stand-in: `l0.p142_siger` -> `L0.P1035_Siger` -> PAD / `tb_stay` / `tb_go`.
-  This is a supported port admission, **not the game's proven runtime binding**.
-  1016–1021 added no production/consumer behavior.
-- Products1015–1021, the r3 review and retained slot1/newgame artifacts under
-  `runs/iteration1020-person-id-capture/` are the source record. 1021's raw
-  capture has3277 liveness hits at0x1202E1FC,3277 WOW64 breakpoint exceptions
-  0x4000001F and3276 rearm exceptions0x4000001E, with restored INT3 bytes.
-  Prior proven same-client control: `evidence/native-client-2e1fc-validated-20260923.json`.
-- With that validated plumbing, resolver0x1207D894 and call site0x1207F036
-  fired zero times during the armed new-game/library load with NPCs visible.
-  The recovered person-script chain was **not the observed load-time route**.
-  Startup preload/reuse remains unresolved: attach/window discovery and the
-  initial unhandled event-drain window precede main-loop sampling. Do not
-  promote this to universal chain non-use, no person id or no native appearance.
-- 1020's zero did not exercise exception recognition and is superseded as an
-  exclusion proof, not retroactively validated by1021. Product1021 retains stale
-  failed-drive/input prose beside the final decisive capture. Final manifest
-  `CONTROL_NOT_PASSED` means no known person-id control, while drive_ok=true
-  and liveness works. Raw “both sites fired” is a summarizer defect; numeric
-  counters/raw hits prevail. Default records explicit factual corrections.
-- Static chain/population/host-service provenance remain recovered:
-  list+0x440/population0x1207F5CB, cached selection+0x43C, service0x12110BCC,
-  script/res_name/PAD/sheets. Registration0x120CA88C copies interfaces from
-  aggregate0x121112F0. This is not a universal actor runtime path. The packed
-  exe defeats raw-file static xrefs, not bounded live producer recovery.
-- The selected slot1/RL_5 entity1/player-slot0 and retained resource key
-  2249347597/0x8612520D are anchored by
-  `evidence/scenarios/slot1-rl5-movement.json` and
-  `runs/iteration1006-nonsouthwest-arrival/samples.json`.
-  Re-identify the live actor/key; old addresses and new-game figures are not
-  stable identity. The native person id/body descriptor remain UNKNOWN.
-- Party-spawn/body producer and `wear.pak` appearance inputs remain unexamined
-  leads. A previous name-shape scan is not wear-content/consumer recovery.
-  Do not repeat loader/client walks, archive censuses or key-byte guesses.
-- Reuse `replay/entity_presentation.py`, `replay/input_play.py`, host-path/
-  archive/person/PAD/CSX helpers and existing launch/probe/capture machinery.
-  Retain1006/1008 movement/current-camera oracles and scheduled-display methods
-  from1012/1014. No second decoder, registry, renderer or observation framework.
-- 1015's harness is reusable, not native identity evidence. Chain-inconsistent
-  NPC refusal is insufficient; its walk stills are post-window/arrival and both
-  scales retain teardown TclErrors. Preserve originals and pin every new
-  attempt/source hash; never overwrite attempts as1020/1021 did.
+## Established baseline and necessary reuse
 
-## Dependent work and actual consumer acceptance
+- `evidence/product-iteration-987.json` and product988 retain the independent
+  native item1019 hover: the same Hero current-owner record kind25/ref1019/1,
+  beside currency kind18/ref812/1000, visibly shows0.1kg. This is an observed
+  display result, not recovered numeric-field semantics or native lookup code.
+- Product988 integrated exact packaged description bytes into the real L1_3
+  current-owner selection/detail consumer. Description/name joins, immutable
+  row/owner binding, stale selection rejection, hide/reopen and destination
+  invalidation already exist. Do not redo C022's completed description outcome.
+- Reuse `replay/item_catalog.py`, `replay/inventory.py`, existing item/template,
+  archive/SDB/host-path helpers, `replay/input_play.py`, `tests/test_ui_panel.py`
+  and the existing988 native/detail/UI artifacts and consumer smoke lifecycle.
+  Discover and read actual callers before changing them; no parallel registry,
+  decoder or generic inspector framework.
+- Catalog/description source controls are not proof of weight. The actual
+  weight-field/unit/instance-to-template producer remains to be recovered.
+  No rarity flag, price, equipment action, grant or native selector parity is
+  supplied by the0.1kg screenshot alone.
+- Current movement/presentation stays unchanged: RL_5 uses an explicit
+  chain-resolved fail-closed PORT_ONLY Siger stand-in, NOT the controlled actor's
+  native runtime appearance resource. C029's hero audio/shader resource family
+  is recovered but visual body/party-spawn producer and startup remain unknown.
 
-1. **Recover the selected actor's actual appearance producer and required inputs.**
-   Cover startup with one bounded launch-controlled debugger variant: follow the
-   actual owned DXWnd/game process tree and stop on client module load before
-   client initialization; validate the module, arm before resuming, and process
-   targeted exceptions from the first event rather than blindly draining them.
-   Do not replace this with a faster late attach or bypass DXWnd/ownership gates.
-   Reuse the proven2E1FC liveness control; distinguish plumbing, drive and id
-   controls in the local summaries. Record first/last armed window and cleanup.
-   Discriminate startup preload from the actual actor spawn/body route, then
-   follow the selected slot1 actor's producer/consumer edge to its descriptor,
-   resource family or minimum required body components. An observed startup
-   person id is usable only with exact selected-actor linkage. If that chain
-   remains unused, pivot within this work to the party-spawn/body producer and
-   required wear inputs; do not repeat the same zero or hunt generic host tables.
-   Obtain a same-session, independently attributable native controlled-actor
-   view/content anchor; a library overview or unassociated wear sheet is not it.
-2. **Resolve and integrate only the necessary real inputs through existing callers.**
-   Follow recovered descriptor/component values to exact package members using
-   existing helpers. Carry immutable scene/entity/session/key/body provenance
-   through the presentation producer and input caller. Separate native-backed
-   binding from explicit stand-in admission; reject missing/wrong identity or
-   required components instead of substituting an NPC or guessed body.
-   Scope assembly to this one supported actor's actual required layers; no full
-   equipment system or all-animation graph is required. Update all affected
-   callers, observing tests/floors and launch docs, including universal-chain/
-   no-native-resource overclaims. Historical evidence/reports/runs stay intact;
-   factual corrections are explicit. Do not change movement semantics.
-3. **Accept the real RL_5 consumer at scales1/2 and discriminate native identity.**
-   Real controls and the ordinary scheduled movement clock must show nonempty
-   stationary idle and genuinely moving walk windows from the recovered inputs.
-   Compare supported appearance content against the independently attributed
-   native actor/member/descriptor, not the producer's own output as its oracle.
-   An otherwise valid wrong actor/descriptor must fail the observing identity/
-   consumer check, then restored input must pass; an inconsistent NPC pair alone
-   cannot satisfy this. Preserve display-linked samples/screenshots, exact
-   source/member/attempt hashes, callback positive control, acceptance errors
-   separately from teardown and verified owned shutdown. Reuse focused movement/
-   current-camera regressions; no full C027/C028 reacceptance campaign.
+## Dependent work and intended-consumer acceptance
 
-These are dependent checkpoints, not one-query iterations or a quota. Combine
-producer recovery, supported implementation and observing regression when the
-contract permits. Local query/harness fixes and dependency/method changes belong
-to default; no review per obstacle and no start solely to prepare another probe.
-Fixtures/contact sheets remain intermediate, not substitute consumer acceptance.
+1. **Recover the required weight input and display semantics.** Start at the
+   existing supported1019 instance/template/detail join and retained native
+   hover, following only necessary source/caller/native field producers. Resolve
+   the numeric field, unit conversion and displayed precision with mechanically
+   pinned source bytes/dataflow and an informative independent control. Separate
+   instance, template, quantity and displayed-unit effects; do not label an
+   adjacent field as weight from coincidence. Existing evidence and exact
+   package members should be reused, not another broad item census.
+   If a native observation is genuinely necessary, state the one missing value/
+   discriminating result and use existing bounded gated machinery; no start
+   solely for probe preparation. Retained evidence is preferred over recapture.
+2. **Integrate only the supported read-only property through existing callers.**
+   Carry exact owner/row/template/source provenance into the existing detail
+   producer and renderer. Compute the value from recovered inputs, not screenshot
+   literals, names or fallbacks. Missing/ambiguous/corrupt/unsupported input must
+   retain honest unsupported behavior. Keep812 as an explicit informative
+   control, not invented weight semantics. Update all affected callers, focused
+   observing tests/floors and launch docs; preserve existing description/name.
+   No inventory/named/quest/equipment or movement state mutation on inspection.
+3. **Accept the actual current-owner consumer at scales1/2.** Through ordinary
+   controls, reach the earned1019 row, select it and show the source-derived
+   weight matching the retained independent native display. A valid wrong-row/
+   weight-source mutation must make the observing identity/value check fail,
+   and restored production inputs pass; malformed-input rejection alone is
+   insufficient. Verify hide/reopen, stale-owner/row rejection, destination
+   invalidation,812 unsupported/control behavior and invariant gameplay state.
+   Pin exact source/attempt/member/screenshot identities and distinguish
+   acceptance callbacks from teardown errors. Preserve attempts in distinct paths.
 
-**Completed means:** independently associated native controlled-party appearance,
-its actual necessary inputs, existing-caller integration and real scale1/2
-idle/walk acceptance, including native-content and valid-wrong-identity
-discrimination. Do not silently replace this outcome with relabelling a stand-in,
-a validated zero, an unattributed person id or a wear decoder.
+These are dependent checkpoints, not three query-only iterations or a quota.
+Combine source recovery, implementation and observing regression whenever the
+contract supports it. A fixture, field dump or matching hardcoded tooltip is
+intermediate, not intended-consumer acceptance. A bounded supported1019 property
+does not require general inventory/admission, native slot layout or equipment.
 
-Captured/admitted placement/occupancy may remain. Direction row, pacing, anchor,
-mirror, equipment/general parity stay PORT_ONLY/UNKNOWN unless independently
-recovered and required. No whole-world subsystem is a prerequisite for this subset.
+**Completed means:** source-backed weight input/unit/format recovered, connected
+through existing current-owner producer/caller to actual scale1/2 read-only
+inspection, independent native-content agreement, meaningful mutation/restore
+and lifecycle/state-invariance acceptance. If the producer cannot be recovered,
+report that honestly without substituting rarity, audio, appearance or fixtures.
 
-## Boundaries, budget and safety
+## Boundaries, review and safety
 
-No new quadrant, dynamic NPC/formation, combat/equipment action, general VM,
-travel/voice transport, save/checkpoint polish, speculative occlusion or natural
-world-admission campaign. Paused C017/C020/P382/Ivlis and closed C023/C024 remain
-paused/closed. C027/C028 are not reopened. No unpacking project, new framework,
-cache, telemetry, optimization or model/driver change.
+No appearance/body/startup campaign, wear/material decoder, new route family,
+dynamic NPC/formation, combat/trade/equipment action, general item schema/VM,
+travel/voice transport, save/checkpoint polish, speculative renderer/occlusion,
+cache/telemetry/optimization or driver/model change. C017/C020/P382/Ivlis stay
+paused; C023/C024/C029 stay closed. Rarity and broader native inventory parity
+remain unsupported unless a necessary dependency, not a second selected outcome.
 
-Eight reported1020 harness failures,1021 worker/gate defects and overwritten
-attempts are observed operational bottlenecks, not measured CPU cost. Fix only
-local issues necessary for this producer/consumer outcome. Performance benefit
-is unmeasured; if required body composition materially adds rendering work,
-retain a fixed-scene cost baseline/comparison before adopting it.
+Default may fix local queries/harnesses, follow necessary dependencies and
+change methods within this outcome. Review at4 starts, achieved outcome,
+materially invalidated route/scope, necessary protected-file change, or repeated
+equivalent failures with no useful in-plan alternative. Never review each local
+obstacle. At hard maximum10 close honestly; never rename/reset to regain budget.
+Immediate safety stops remain. Incomplete acceptance is not a user-only blocker.
 
-Review early only on achieved outcome, materially invalidated route/scope,
-necessary protected-file change or repeated equivalent failures with no useful
-in-plan alternative. Otherwise review after3 new starts, always before exceeding
-10 total. At10 the cycle must close honestly; no automatic extension/rename.
-Immediate safety stops remain. An incomplete result is not a user-only blocker.
+Observed C029 failures and reused outputs are operational/provenance problems,
+not measured rendering cost. Performance benefit is unmeasured; no optimization
+cycle or standalone observation polishing is selected. Use focused checks and
+the existing consumer harness rather than repeating whole closed campaigns.
 
-Resolve roots through `automation.host_paths`. Authoritative/legacy inputs stay
-immutable; runtime writes only disposable/work, outputs inside project_root/runs.
-Recheck live mode/STOP/one-primary/owned-process state before a native session;
-apply relevant debugger/capture skills, exact module validation, screenshot/input
-gates, break-time attribution, reversible restoration/readback, detach and owned
-shutdown. No guessed calls/pointers, privilege bypass, global security changes
-or protected writes. Ordinary UAC needs operator confirmation; do not invent
-an unattended elevation path. Reset external-writes census is not Procmon proof.
-Only operator clears STOP. UA-C023-ATTACH stays dormant/advisory; UA-OMO-VERSION
-stays fulfilled. No new user approval or PID request.
+Resolve roots via `automation.host_paths`; protect authoritative/legacy inputs.
+All controlled output stays inside project_root, runtime writes only under
+disposable/work. Read live mode/STOP/one-primary/owned-process state before native
+work; apply relevant skills, module/identity validation, screenshot/input gates,
+reversible instrumentation/restoration/readback, detach and owned shutdown.
+No privileged bypass, guessed pointers/calls or global policy changes; ordinary
+UAC needs operator confirmation. Unmonitored reset census is not Procmon proof.
+Only operator clears STOP. Optional UA-C023-ATTACH is not a PID request or gate.
 
-## Revision application and preservation
+## Close, activation and reporting provenance
 
-Verbatim r3 snapshots: `reviews/archive/RE-C029/task-plan-r3.md`,
-`reports-before-r4.md`, `global-plan-before-r4.md`, `user-actions-before-r4.md`.
-`revision3-closure.json` declares `cycle_closed:false` and preserves all7 starts.
-Recovery: `reviews/transitions/RE-C029-r3-to-r4.pre-revision.json`.
-Ready receipt: `reviews/transitions/RE-C029-r3-to-r4.json`.
-Default verifies `verify-revision`, aligns factual STATE/sole NEXT at1021 and
-applies `revise`. No activate, report reset or results reporter; old activation/
-reporting history remains. Pending review gates all starts until successful
-application; ready files alone do not authorize Iteration1022.
+Latest review: `reviews/review-RE-C029-r4.md`, CLOSED PARTIAL.
+Closed cycle inputs: `reviews/archive/RE-C029/reporter-inputs.json`.
+Final r4 plan/reports were archived and byte/hash checked before this cutover.
+Earlier r1–r3 revision archives/receipts remain historical, not cycle closes.
+Ready receipt: `reviews/transitions/RE-C029.json`; default alone verifies,
+aligns factual STATE/sole NEXT, activates and acknowledges required reporting.
+This new task is item-property producer/consumer integration, not continuation
+of the exhausted native-appearance outcome. Ready files alone do not activate it.

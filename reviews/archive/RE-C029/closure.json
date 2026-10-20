@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C029",
+  "final_revision": 4,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1015,
+    1024
+  ],
+  "iterations": [
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024
+  ],
+  "counted_starts": 10,
+  "completed_reports": 10,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "failed_attempts_note": "No canonical failed/interrupted iteration report; local failed attempts remain counted within their reported iterations and are not erased. Some shared attempts were overwritten as disclosed in review.",
+  "baseline_iteration": 1014,
+  "review_baseline": 1021,
+  "N": 3,
+  "interval_iterations": [
+    1022,
+    1023,
+    1024
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "outcome": "PARTIAL:1015 delivered explicit chain-resolved fail-closed PORT_ONLY Siger binding;1016-1024 added no port behavior. Client chain/population/host boundary mapped; validated observed-actor load-time nonexecution and delivered SEF without appearance field; exact hero resource family recovered, but visual sprite/body producer and selected-RL_5 visual join/integration/consumer acceptance unmet. Startup unobserved. Appearance recovery parked at10/10, not renamed.",
+  "review_path": "reviews/review-RE-C029-r4.md",
+  "review_sha256": "a423badfe34ed9083c901fd9d76887abdd99d4b738cbe2afa1fbc103b0098f39",
+  "agent_id": "ReStrategistC029R4CloseReview",
+  "input_snapshot_path": "reviews/archive/RE-C029/review-r4-inputs.json",
+  "input_snapshot_sha256": "bfa6b3698e5ef1affe5687afc43a5a980ac7366840c839451f5a961a84ae718f",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C029/task-plan-r4.md",
+      "sha256": "66e074ac0f27efae53441e00013f8f8ebe27aff805bb6bb6ddda14bb6ed6cc30",
+      "source_sha256": "66e074ac0f27efae53441e00013f8f8ebe27aff805bb6bb6ddda14bb6ed6cc30"
+    },
+    {
+      "path": "reviews/archive/RE-C029/iteration-reports.md",
+      "sha256": "1debc0a0db13131cd4fc3cb769048b26f99174fcbada83176dc12e9ca917d3a9",
+      "source_sha256": "1debc0a0db13131cd4fc3cb769048b26f99174fcbada83176dc12e9ca917d3a9"
+    },
+    {
+      "path": "reviews/archive/RE-C029/global-plan-before-c030.md",
+      "sha256": "c400b178d8de8a245db58d82b0386610f3c572dc2e0a8efd6ebb54724f0ea2b5",
+      "source_sha256": "c400b178d8de8a245db58d82b0386610f3c572dc2e0a8efd6ebb54724f0ea2b5"
+    },
+    {
+      "path": "reviews/archive/RE-C029/user-actions-before-c030.md",
+      "sha256": "bb641ea5d147efba80e8aa9215626ca0ca7e29e1b326afa78c259eafc4d20777",
+      "source_sha256": "bb641ea5d147efba80e8aa9215626ca0ca7e29e1b326afa78c259eafc4d20777"
+    }
+  ],
+  "recorded_outcomes": {
+    "1015": "completed",
+    "1016": "research-only",
+    "1017": "research-only",
+    "1018": "research-only",
+    "1019": "research-only",
+    "1020": "completed",
+    "1021": "partial",
+    "1022": "partial",
+    "1023": "partial",
+    "1024": "partial"
+  },
+  "outcome_reconciliations": {
+    "1015": "recorded completed; read PARTIAL because native visual identity objective unmet",
+    "1020": "recorded completed; read PARTIAL because association not obtained and unexercised exception-path exclusion superseded by1021",
+    "1024": "recorded partial; correct, resource family does not supply visual-body integration/consumer acceptance"
+  },
+  "historical_revision_closures": [
+    "reviews/archive/RE-C029/revision1-closure.json",
+    "reviews/archive/RE-C029/revision2-closure.json",
+    "reviews/archive/RE-C029/revision3-closure.json"
+  ],
+  "historical_revision_closures_are_cycle_closes": false,
+  "limits": [
+    "Explicit Siger stand-in is NOT the controlled actor native runtime appearance resource.",
+    "Hero .prs/.ssh resource family carries audio/shader descriptors, not recovered sprite assembly.",
+    "Observed delivered SEF has no appearance field; no universal transport or all-actors absence claim.",
+    "Startup remains unobserved; no appearance-site positive control.",
+    "Current shared newgame artifacts drift from exact historical attempts and contain a Siger literal; do not equate literal presence with visual loading.",
+    "Unmonitored cleanup/reset is not Procmon proof.",
+    "Captured/admitted world and PORT_ONLY presentation/movement limits retained."
+  ],
+  "successor": "RE-C030",
+  "successor_type": "native item-weight producer and read-only consumer integration",
+  "successor_N": 4,
+  "reporter_required_after_activation": true,
+  "reporter_inputs_path": "reviews/archive/RE-C029/reporter-inputs.json"
+}
