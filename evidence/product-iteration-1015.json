@@ -30,7 +30,7 @@
     "person_id_to_family_join": {
       "classification": "PROVEN_STATIC (packaged scripts.pak content)",
       "what": "Scanning all 782 packaged 'scripts\\persons\\*.scr' members for the 'res_name:' key: exactly TWO person ids resolve to the family 'L0.P1035_Siger' - 'scripts\\persons\\l0.p142_siger.scr' and 'scripts\\persons\\l0.p898_victor.scr'. The family is a real shipped resource reached through the native chain, not a free-floating name.",
-      "negative": "No packaged person script names the party ('hero*'): the controlled actor has NO person id and therefore NO native appearance resource through this chain."
+      "negative": "No packaged person script names the party ('hero*'): the controlled actor has NO person id, so the packaged-person-script route supplies no controlled-party-actor association. This is NOT a proof that the controlled actor has no native appearance at all: the exact party body/component inputs remain UNKNOWN."
     },
     "level_entity_person_ids": {
       "classification": "PROVEN_STATIC (packaged save content)",
@@ -57,7 +57,7 @@
         "state without a .pad action record -> 'missing .pad action record'",
         "sheet geometry disagreeing with its .pad record -> 'geometry disagrees'"
       ],
-      "controlled_actor_association": "PORT_ONLY. The native party body is engine-built; no packaged person script names the party and the L1_3 entity list holds only level persons, so the controlled actor has NO native appearance resource. The plan's demand for an exact NATIVE-BACKED controlled-actor resource is therefore NOT met and is not claimed: what is recovered and integrated is the native PRODUCER, chain-resolved on the controlled actor's own binding, with the association itself kept an explicit PORT_ONLY admission."
+      "controlled_actor_association": "PORT_ONLY. The native party body is engine-built; no packaged person script names the party and the L1_3 entity list holds only level persons, so the PACKAGED-PERSON-SCRIPT ROUTE supplies no controlled-party-actor association. That is NOT a proof that the controlled actor has no native appearance at all: the exact party body/component inputs remain UNKNOWN. The plan's demand for an exact NATIVE-BACKED controlled-actor resource is therefore NOT met and is not claimed: what is recovered and integrated is the native PRODUCER, chain-resolved on the controlled actor's own binding, with the association itself kept an explicit PORT_ONLY admission."
     },
     "consumer_acceptance": {
       "scale_1": {
@@ -292,16 +292,25 @@
     "cleanup": "The verifier exited cleanly through its own owned Tk shutdown. No GoldenLand/DXWnd/native process was launched. The red/green scratch directory was removed."
   },
   "remaining_limits": [
-    "The controlled actor's ASSOCIATION with the bound family stays PORT_ONLY: the native party body is engine-built and no packaged person script names the party, so no exact native-backed controlled-actor appearance RESOURCE exists. The plan's success criterion 'one exact controlled-native-actor appearance association' is NOT met on the resource-identity reading and is not claimed; what is delivered is the native producer, a chain-resolved binding and a fail-closed consumer.",
+    "The controlled actor's ASSOCIATION with the bound family stays PORT_ONLY: the packaged-person-script route supplies no controlled-party-actor association (no packaged person script names the party and the level entity list holds only level persons). This is NOT a proof that the controlled actor has no native appearance at all - the exact party body/component inputs remain UNKNOWN, and the r1 review (reviews/review-RE-C029-r1.md) judged the interval PARTIAL and re-planned the cycle onto the party-spawn/body-descriptor route. The plan's success criterion 'one exact controlled-native-actor appearance association' is NOT met on the resource-identity reading and is not claimed; what is delivered is the native producer, a chain-resolved binding and a fail-closed consumer.",
     "No native actor VIEW of the controlled actor was compared. The retained native frame of l1_3 shows the level's inhabitants, and the controlled actor is outside the captured camera window, so a pixel comparison of the controlled actor against a native view was not established.",
     "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY. The .pad candidate anchor fields at +24/+28 are recorded but unconsumed.",
     "The party base body (the wear.pak paperdoll base) remains unlocated; the retained prior art's eight scoped negatives were not re-run, and this iteration did not attempt the party-spawn path.",
-    "Equipment layers on the controlled actor are not modelled at all."
+    "Equipment layers on the controlled actor are not modelled at all.",
+    "Each consumer run separately retains ONE teardown-phase _tkinter.TclError (\"can't invoke \\\"focus\\\" command: application has been destroyed\") - the pre-existing Tk focus_force() shutdown race, after the acceptance phases. Both runs report 0 ACCEPTANCE-phase callback errors; clean_exit:true covers the acceptance phases only."
   ],
   "state_integrity": {
     "recorded_at_iteration": 1015,
     "unrelated_working_tree_changes_preserved": true,
     "note": "Iteration1015 bumps the STATE header counter to 1015 and replaces the single Current NEXT. Only the iteration's own files are staged; the pre-existing unrelated dirty work in the tree is left untouched."
   },
-  "next_action": "Request the RE-C029 interval review (N=4, 1 of 4 starts consumed) with the reviewable question: the plan's native-backed controlled-actor resource identity is not achievable on the recovered facts, so the review must either accept the chain-resolved explicit PORT_ONLY admission plus the recovered native producer, or re-plan the cycle onto the party-spawn / wear.pak base-body route."
+  "next_action": "Request the RE-C029 interval review (N=4, 1 of 4 starts consumed) with the reviewable question: the plan's native-backed controlled-actor resource identity is not achievable on the recovered facts, so the review must either accept the chain-resolved explicit PORT_ONLY admission plus the recovered native producer, or re-plan the cycle onto the party-spawn / wear.pak base-body route.",
+  "review_disposition": {
+    "review": "reviews/review-RE-C029-r1.md",
+    "verdict": "PARTIAL - RE-C029 acceptance NOT met",
+    "decision": "in-cycle revision to RE-C029 r2 (G6, N=3 new starts, review baseline 1015)",
+    "receipt": "reviews/transitions/RE-C029-r1-to-r2.json",
+    "retained": "Iteration1015 start/report/body are preserved verbatim; the ledger outcome 'completed' is a recording artefact to be read as PARTIAL",
+    "next": "Recover the selected slot1/RL_5 party actor's appearance/body producer and necessary base-body/resource or minimum component inputs from the party-spawn/appearance caller; wear.pak is an unproven lead."
+  }
 }

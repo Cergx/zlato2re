@@ -42,11 +42,14 @@ What is explicitly PORT_ONLY (asserted nowhere as native)
 * The controlled actor's ASSOCIATION with this family. The native party body
   is engine-built (the client resolves every person through the chain above,
   and no person script names the party; the L1_3 level entity list recovered
-  from the save's `BT_ENTS` chunk holds only level persons). So the RL_5
-  controlled actor has NO native appearance resource: the family is an
-  explicit admitted stand-in, NOT native actor identity. It is published as
-  `CONTROLLED_ACTOR_BINDING`, a distinct PORT_ONLY admission, and it is
-  resolved through the native chain like any other binding.
+  from the save's `BT_ENTS` chunk holds only level persons). So the
+  PACKAGED-PERSON-SCRIPT ROUTE supplies no controlled-party-actor
+  association. This is NOT a proof that the controlled actor has no native
+  appearance at all: the exact party body/component inputs remain UNKNOWN.
+  The family here is an explicit admitted stand-in, NOT native actor
+  identity. It is published as `CONTROLLED_ACTOR_BINDING`, a distinct
+  PORT_ONLY admission, and it is resolved through the native chain like any
+  other binding.
 * `direction_row`: mapping the native heading onto one of the sheet's rows. The
   sheet's own row order is NOT established. Only the row COUNT is source-backed
   (5 idle rows, 9 movement rows). A monotone bucket is used so a direction
@@ -132,7 +135,10 @@ CONTROLLED_ACTOR_BINDING = AppearanceBinding(
     classification='PORT_ONLY',
     note=('admitted stand-in for the RL_5 controlled actor; the family is '
           'chain-resolved from scripts\\persons\\l0.p142_siger.scr '
-          '(res_name: L0.P1035_Siger), also reached from l0.p898_victor'))
+          '(res_name: L0.P1035_Siger), also reached from l0.p898_victor. The '
+          'packaged-person-script route supplies no controlled-party-actor '
+          'association; the exact party body/component inputs remain '
+          'UNKNOWN.'))
 
 
 def resolve_appearance_binding(binding, scripts_pak, persons_pak):

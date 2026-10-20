@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C029",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "baseline_iteration": 1014,
+  "old_review_baseline": 1014,
+  "review_baseline": 1015,
+  "old_N": 4,
+  "new_N": 3,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "PARTIAL integration; exact controlled-party-actor appearance identity remains unmet. Continue same outcome through party appearance/base-body producers.",
+  "accounting": {
+    "unique_started_iterations": [
+      1015
+    ],
+    "counted_iterations": 1,
+    "iteration_range": [
+      1015,
+      1015
+    ],
+    "recorded_iteration_outcomes": {
+      "1015": "completed"
+    },
+    "reviewed_iteration_outcomes": {
+      "1015": "partial"
+    },
+    "outcome_correction": "Ledger completed is a recording artefact to be read as PARTIAL; canonical report retained verbatim.",
+    "failed_or_interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "unreported_highwater": [],
+    "old_interval_starts_consumed": 1,
+    "new_interval_starts_consumed": 0,
+    "new_interval_budget": 3,
+    "cycle_hard_max": 10
+  },
+  "canonical_report_suffix_sha256": "9e49cd354a518f7ff103eadb60d41c9ef3a4d6eb56f925df3342189db9bf585d",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C029/task-plan-r1.md",
+      "sha256": "0275d26e1ccd0b091d13531b73cb154d6e410ee606a4deefa4729d055b6983d6",
+      "bytes": 8772
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C029/reports-before-r2.md",
+      "sha256": "8c1e1c8d7e935c01bf4f8ca0f84f5f3ab580d8f5cc964c5784af36ddb4ff5861",
+      "bytes": 12409
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C029/global-plan-before-r2.md",
+      "sha256": "b2f26b3189e169afcce0a4e0da449153935b208858d6b4eb206ddb628c87ac0a",
+      "bytes": 24596
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C029/user-actions-before-r2.md",
+      "sha256": "84e1e958da9b9c08cd6fbb434a24c1b302b0989cc497f32cb21f82668fe495c8",
+      "bytes": 1127
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C029-r1.md",
+  "review_sha256": "5054ab141432191d3ad05e296298db8c04620ee9089d6052d0736d6abff0dd62"
+}

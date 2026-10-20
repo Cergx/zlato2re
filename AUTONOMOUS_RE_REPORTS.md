@@ -1,12 +1,20 @@
-<!-- re-reports {"cycle_id":"RE-C029","revision":1,"review_baseline":1014,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C029","revision":2,"review_baseline":1015,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C029 r1, G6, baseline/review baseline1014, N4; **0/4 starts consumed**.
-Target: recover the exact selected-native-actor appearance/resource binding for
-the bounded RL_5 controlled entity and integrate it into the actual idle/walk
-viewer consumer, replacing the arbitrary admitted exemplar association.
-No C029 producer recovery, native appearance join or implementation is claimed.
+RE-C029 r2, G6, original baseline1014, review baseline1015, N3 new starts;
+**0/3 new-interval starts; 1/10 total cycle starts**, Iteration1015 retained once
+(r1 interval1/4). Review: `reviews/review-RE-C029-r1.md`; decision
+`revise_approach`, cycle remains open. Exact controlled-native-actor appearance
+identity is NOT met; continue via party appearance/base-body/component producers.
+The packaged-person chain and real fail-closed PORT_ONLY exemplar consumer are
+delivered, not native controlled-actor identity.
+
+**Outcome correction:** Iteration1015 ledger `completed` is a recording artefact
+to be read as PARTIAL. The canonical start/report/body/hash below is unchanged.
+Both scales have zero acceptance-phase callback errors but one retained teardown
+TclError each; `clean_exit:true` does not mean exception-free shutdown.
+This is a metadata-only in-cycle revision: no report reset, cycle close or reporter.
 
 RE-C028 genuinely completed1013–1014, final r1, **two unique starts and two
 completed reports**, final interval2/3. Its final plan and CURRENT active reports,

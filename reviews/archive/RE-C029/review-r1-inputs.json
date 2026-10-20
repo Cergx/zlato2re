@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C029",
+  "revision_reviewed": 1,
+  "iteration": 1015,
+  "review_path": "reviews/review-RE-C029-r1.md",
+  "preimages": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "6a6406cf1bdf2fb2b02c4e92214d376342aa625a1843cb66a57da678a725a6aa"
+    },
+    {
+      "path": "AUTONOMOUS_RE_RESULTS_RU.md",
+      "sha256": "0bf3db5cc15b84e8b352ad8421a420232389061e6e67d742d0bf98922ac209b4"
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d"
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "99298b07d2d6a6ff29fce1a6c184b7470255b3fc57eaf60a0bbffc3fbe1033c3"
+    },
+    {
+      "path": "evidence/product-iteration-1015.json",
+      "sha256": "6717b187d9f9d3a2a4a6eb4f7a49777ab858dd48b08971cbc8a227e39af269fd"
+    },
+    {
+      "path": "evidence/client-dialogue-cs-20261004.json",
+      "sha256": "cb07fa34ab90153b0bc79648536b50bec815690d897c3d507b919dd48b797a8e"
+    },
+    {
+      "path": "replay/entity_presentation.py",
+      "sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872"
+    },
+    {
+      "path": "replay/README.md",
+      "sha256": "86240c092483f94fd8ea211e0c7ae012cd8554e18ddc49fc8d054a7d44ceb5b0"
+    },
+    {
+      "path": "tests/test_entity_presentation.py",
+      "sha256": "603ab469357192a0047bb40bc7db2e57174a78e9e7f8cdf7d2faf556daf13389"
+    },
+    {
+      "path": "tests/run_all.py",
+      "sha256": "ec6c99cd4b5474722c90aea478c49860effc578599845c8583be22597c46edea"
+    }
+  ],
+  "archives_verified_byte_identical": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C029/task-plan-r1.md",
+      "sha256": "0275d26e1ccd0b091d13531b73cb154d6e410ee606a4deefa4729d055b6983d6",
+      "bytes": 8772
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C029/reports-before-r2.md",
+      "sha256": "8c1e1c8d7e935c01bf4f8ca0f84f5f3ab580d8f5cc964c5784af36ddb4ff5861",
+      "bytes": 12409
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C029/global-plan-before-r2.md",
+      "sha256": "b2f26b3189e169afcce0a4e0da449153935b208858d6b4eb206ddb628c87ac0a",
+      "bytes": 24596
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C029/user-actions-before-r2.md",
+      "sha256": "84e1e958da9b9c08cd6fbb434a24c1b302b0989cc497f32cb21f82668fe495c8",
+      "bytes": 1127
+    }
+  ],
+  "canonical_report_suffix_sha256": "9e49cd354a518f7ff103eadb60d41c9ef3a4d6eb56f925df3342189db9bf585d",
+  "report_body_sha256_stripped_utf8": "d6ccf0ff5def6974ee77f96b7583bd317c2c7771bdd33ffe42b4a9e53c256ee5",
+  "consumer_hash_checks": [
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale1/viewer-result.json",
+      "sha256": "ecbb4c7cf70e06de248603f5acb90c54099bc1f6dfb0af418b3556c6535c9b23",
+      "source_and_harness_hashes_match": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1015-appearance-binding/viewer-scale1/02-idle.png",
+          "sha256": "43b1460486a3246d04b84c056a1e6990dc9f756ee979c1dddbf9a6a338e242a5"
+        },
+        {
+          "path": "runs/iteration1015-appearance-binding/viewer-scale1/03-walk.png",
+          "sha256": "ea6e6675392d1cbd2f9ffb5329668436af8945fc29427fc9aff2392b6ece0dfd"
+        },
+        {
+          "path": "runs/iteration1015-appearance-binding/viewer-scale1/04-final.png",
+          "sha256": "ea6e6675392d1cbd2f9ffb5329668436af8945fc29427fc9aff2392b6ece0dfd"
+        }
+      ],
+      "acceptance_callback_errors": 0,
+      "teardown_callback_errors": 1
+    },
+    {
+      "path": "runs/iteration1015-appearance-binding/viewer-scale2/viewer-result.json",
+      "sha256": "3f43bb95b6b6a80f15cfc6d7b547af7996f3397fdb5cc274ba3d16564923013b",
+      "source_and_harness_hashes_match": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1015-appearance-binding/viewer-scale2/02-idle.png",
+          "sha256": "119874ea39252e71726dc7730421cc4f05c8b1626fe8b8b8b85bc8c87d7b42a3"
+        },
+        {
+          "path": "runs/iteration1015-appearance-binding/viewer-scale2/03-walk.png",
+          "sha256": "f0d1ff5a2fedcd91f6fa35a1a6406269feeb660a8e964ccf7bc351b0370ab607"
+        },
+        {
+          "path": "runs/iteration1015-appearance-binding/viewer-scale2/04-final.png",
+          "sha256": "f0d1ff5a2fedcd91f6fa35a1a6406269feeb660a8e964ccf7bc351b0370ab607"
+        }
+      ],
+      "acceptance_callback_errors": 0,
+      "teardown_callback_errors": 1
+    }
+  ],
+  "reviewer_executed_tests_or_native_research": false
+}

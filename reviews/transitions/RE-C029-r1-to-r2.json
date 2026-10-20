@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C029-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C029",
+  "next_cycle": "RE-C029",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1015,
+  "preserved_iterations": [
+    1015
+  ],
+  "review_path": "reviews/review-RE-C029-r1.md",
+  "review_sha256": "5054ab141432191d3ad05e296298db8c04620ee9089d6052d0736d6abff0dd62",
+  "next_plan_sha256": "e53a92e4b1ee284144278685d730f30517c13634e7b5daae71ddf48891200a8b",
+  "global_plan_sha256": "05b51cd5a911358b8e1ebf4b49e7c3544d1a6d47aadc023159b597c1ceace2c0",
+  "user_actions_sha256": "9a1f278a4d18644d6bf2e5d6599b86f04c4d1818abd6eb81b56e287e58d32193",
+  "reports_sha256": "27782b2187cf5e8bc00786de69b55bf6cae6788cd2e178771d5a56103131af23",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C029/task-plan-r1.md",
+      "sha256": "0275d26e1ccd0b091d13531b73cb154d6e410ee606a4deefa4729d055b6983d6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C029/reports-before-r2.md",
+      "sha256": "8c1e1c8d7e935c01bf4f8ca0f84f5f3ab580d8f5cc964c5784af36ddb4ff5861"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C029/revision1-closure.json",
+      "sha256": "d302eb339109a86126eefb443c8d22ed3c170fa3b6e5f25bebe70c4b9fc0b5a0"
+    }
+  ],
+  "acceptance_met": false,
+  "reviewed_iteration_outcome": "partial",
+  "outcome_correction": "Iteration1015 ledger completed is a recording artefact to be read as PARTIAL; canonical start/report/body unchanged.",
+  "cycle_started_iterations": 1,
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "recovery_path": "reviews/transitions/RE-C029-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "0bd7015bd80dd363964703049b99ba8e3b7fc8026e574b5c0d7ac0bf241d2534",
+  "input_inspection_path": "reviews/archive/RE-C029/review-r1-inputs.json",
+  "input_inspection_sha256": "6a5bb98fb43834cd5cb891692949ef9902278a67a6866dd460d51f46a9f5542c"
+}
