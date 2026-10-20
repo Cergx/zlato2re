@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1044,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Captured selector drift resolves to occupancy-driven route-rank change",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Discriminate Iteration1043 final-pre-down target change using exact captured selector inputs and a retained independent positive control, without another native click.",
+  "actual_result": {
+    "selector_replay": {
+      "source": "runs/iteration1043-southward-native/selector-replay-inputs.json",
+      "analysis": "runs/iteration1044-selector-drift-analysis/analysis.json",
+      "position_frame": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+      "final_down_frame": "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e",
+      "unchanged_selector_inputs": ["entity_id=1/vtable=0x1408e4a8", "start=[73,81]", "3x3 footprint", "camera=[176,294]", "viewport=[0,0]", "terrain domain"],
+      "occupancy_delta": [[79,75,2,-1],[79,78,-1,2],[75,81,3,-1],[78,81,-1,3],[75,82,3,-1],[78,82,-1,3],[75,83,3,-1],[78,83,-1,3]],
+      "candidate_counts": {"positioning": 19, "final_down": 12, "removed": 7, "added": 0},
+      "rank_discriminator": "Target [76,85] remained eligible but its calculated route shortened from4 cells to3 as captured occupancy changed. The selector's key prioritizes routes with at least4 cells before shorter distance, so [77,85] (route length4, Manhattan8) outranked [76,85] (route length3, Manhattan7). The final selected target therefore changed from [76,85] to [77,85]."
+    },
+    "positive_control": "The original Iteration1005 selector replayed Iteration1006's own captured command-time row/frame and reproduced its recorded target [76,77] and calculated route [[74,78],[75,77],[76,77],[76,77]] exactly.",
+    "boundary": "Offline reconstruction explains target drift under the actual selector implementation. It does not explain why the native occupancy changed during cursor positioning, prove atomic planner inputs, or provide native route/traversal/arrival evidence. No game process or native input; no production code change."
+  },
+  "classification": "SELECTOR_DRIFT_MECHANISM_REPRODUCED_OFFLINE; OCCUPANCY_CHANGE_ORIGIN_AND_NATIVE_MOVEMENT_UNRESOLVED",
+  "next_action": "Recover a bounded way to keep cursor target and exact command-time selector frame aligned; no equivalent blind click. Then obtain the independently corroborated native southward route contract and actual Tk acceptance only when supported.",
+  "evidence": {
+    "analysis": "runs/iteration1044-selector-drift-analysis/analysis.json",
+    "report": "runs/iteration1044-selector-drift-analysis/iteration-report.md",
+    "adapter_controls": "runs/iteration1044-selector-drift-validation/runner-console.log",
+    "positive_control": "runs/iteration1044-selector-positive-control/runner-console.log"
+  }
+}

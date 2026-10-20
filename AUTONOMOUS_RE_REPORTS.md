@@ -65,3 +65,13 @@ Intended: add final-pre-down selector validation before any equivalent native mo
 
 Cleanup passed: owned processes terminated, disposable reset returned to baseline hashes, no external writes were recorded, HKCU restoration and protected-root fingerprints passed. No production movement change. Offline validation and captured-row replay: `runs/iteration1043-southward-contract/observe_south.py --validate-only` and `runs/iteration1043-southward-native/target-change-analysis.json`; product evidence `evidence/product-iteration-1043.json`. Next: diagnose this pre-down selector divergence from captured inputs without another blind click, then continue the bounded native contract and intended-consumer acceptance. Usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1044, "iteration_id": "Iteration1044", "cycle_id": "RE-C032", "started_utc": "2026-10-20T15:17:12.256732+00:00"} -->
+
+<!-- re-report {"iteration": 1044, "iteration_id": "Iteration1044", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "bf741a83c9cd9899879770c8fdc9db7d0a0dcc4412ad9a12bef610e445d07970"} -->
+# Iteration1044 — RE-C032 r2 (G2, 2/3) — selector target drift explained by ranking inputs
+
+**Outcome: partial.** Replayed the actual southward selector against the captured positioning and final-down rows, traced every accepted candidate, and compared its complete ranking. The actor identity/start, footprint, camera and viewport inputs were unchanged. Eight occupancy cells tagged entity2/3 differed; the selector candidate set fell from19 to12 (seven removed, none added). Target `[76,85]` remained eligible, but its calculated route changed from four cells to three. The selector ranks four-cell routes before shorter-distance candidates, so `[76,85]` moved behind `[77,85]` (four cells, Manhattan8 vs7) and the selected target changed. This explains the captured selector drift under the port algorithm; it does not explain why native occupancy changed during cursor positioning or establish native planner atomicity.
+
+The retained Iteration1006 original-selector replay independently reproduced its recorded `[76,77]` target and route exactly. No game process or native input was used. No production behavior changed; there is still no native route/movement result for Iteration1043. Evidence: `runs/iteration1044-selector-drift-analysis/analysis.json`; source controls and positive control outputs under `runs/iteration1044-selector-drift-validation/` and `runs/iteration1044-selector-positive-control/`. Next: identify a bounded, command-time-consistent way to keep cursor target and selector frame aligned, then continue toward the native route contract. Usage/time: unavailable.
+<!-- /re-report -->

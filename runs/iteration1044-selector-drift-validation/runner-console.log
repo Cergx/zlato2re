@@ -1,0 +1,592 @@
+pre-down candidate/frame controls passed
+transform-only validation passed; no game process launched
+actual southward positioning/final-down selector controls passed
+retained frame candidate: [73, 81] -> [65, 82] route [(69, 83), (66, 83), (65, 82), (65, 82)] frame 50b904fabaf89dfb380e74f9cf67e5fe5b9f6c2ee6831b0cf558bf13956a4b74
+invalid final-down actor rejected before input; no game process launched
+pre-down candidate/frame controls passed
+transform-only validation passed; no game process launched
+{
+  "classification": "OFFLINE_EXACT_SELECTOR_DIFFERENTIAL_ON_CAPTURED_ROWS",
+  "frames": {
+    "positioning": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+    "final_down": "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e",
+    "occupancy_cells_changed": [
+      {
+        "index": 311,
+        "cell": [
+          79,
+          75
+        ],
+        "old": 2,
+        "new": -1
+      },
+      {
+        "index": 389,
+        "cell": [
+          79,
+          78
+        ],
+        "old": -1,
+        "new": 2
+      },
+      {
+        "index": 463,
+        "cell": [
+          75,
+          81
+        ],
+        "old": 3,
+        "new": -1
+      },
+      {
+        "index": 466,
+        "cell": [
+          78,
+          81
+        ],
+        "old": -1,
+        "new": 3
+      },
+      {
+        "index": 489,
+        "cell": [
+          75,
+          82
+        ],
+        "old": 3,
+        "new": -1
+      },
+      {
+        "index": 492,
+        "cell": [
+          78,
+          82
+        ],
+        "old": -1,
+        "new": 3
+      },
+      {
+        "index": 515,
+        "cell": [
+          75,
+          83
+        ],
+        "old": 3,
+        "new": -1
+      },
+      {
+        "index": 518,
+        "cell": [
+          78,
+          83
+        ],
+        "old": -1,
+        "new": 3
+      }
+    ]
+  },
+  "selector_relevant_fields_unchanged": [
+    "selected_entity_id=1",
+    "server entity_id/vtable=1/0x1408e4a8",
+    "start_cell=[73,81]",
+    "3x3 footprint",
+    "camera_fields_9590[:2]=[176,294]",
+    "viewport_95bc[:2]=[0,0]",
+    "terrain domain/world data"
+  ],
+  "candidate_set_delta": {
+    "removed_targets": [
+      [
+        74,
+        85
+      ],
+      [
+        74,
+        86
+      ],
+      [
+        74,
+        87
+      ],
+      [
+        75,
+        86
+      ],
+      [
+        75,
+        87
+      ],
+      [
+        75,
+        88
+      ],
+      [
+        76,
+        88
+      ]
+    ],
+    "added_targets": [],
+    "common_targets_with_changed_routes": [
+      {
+        "target": [
+          75,
+          85
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            75,
+            85
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            75,
+            85
+          ]
+        ]
+      },
+      {
+        "target": [
+          76,
+          85
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            76,
+            85
+          ],
+          [
+            76,
+            85
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            76,
+            85
+          ],
+          [
+            76,
+            85
+          ]
+        ]
+      },
+      {
+        "target": [
+          76,
+          86
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            76,
+            86
+          ],
+          [
+            76,
+            86
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            76,
+            86
+          ],
+          [
+            76,
+            86
+          ]
+        ]
+      },
+      {
+        "target": [
+          76,
+          87
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            76,
+            87
+          ],
+          [
+            76,
+            87
+          ]
+        ],
+        "after": [
+          [
+            75,
+            86
+          ],
+          [
+            76,
+            87
+          ],
+          [
+            76,
+            87
+          ]
+        ]
+      },
+      {
+        "target": [
+          77,
+          85
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            77,
+            85
+          ],
+          [
+            77,
+            85
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            76,
+            85
+          ],
+          [
+            77,
+            85
+          ],
+          [
+            77,
+            85
+          ]
+        ]
+      },
+      {
+        "target": [
+          77,
+          86
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            77,
+            86
+          ],
+          [
+            77,
+            86
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            77,
+            86
+          ],
+          [
+            77,
+            86
+          ]
+        ]
+      },
+      {
+        "target": [
+          77,
+          87
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            77,
+            87
+          ],
+          [
+            77,
+            87
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            77,
+            87
+          ],
+          [
+            77,
+            87
+          ]
+        ]
+      },
+      {
+        "target": [
+          77,
+          88
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            77,
+            88
+          ],
+          [
+            77,
+            88
+          ]
+        ],
+        "after": [
+          [
+            75,
+            86
+          ],
+          [
+            77,
+            88
+          ],
+          [
+            77,
+            88
+          ]
+        ]
+      },
+      {
+        "target": [
+          78,
+          85
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            78,
+            85
+          ],
+          [
+            78,
+            85
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            76,
+            85
+          ],
+          [
+            78,
+            85
+          ],
+          [
+            78,
+            85
+          ]
+        ]
+      },
+      {
+        "target": [
+          78,
+          86
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            78,
+            86
+          ],
+          [
+            78,
+            86
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            78,
+            86
+          ],
+          [
+            78,
+            86
+          ]
+        ]
+      },
+      {
+        "target": [
+          78,
+          87
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            78,
+            87
+          ],
+          [
+            78,
+            87
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            78,
+            87
+          ],
+          [
+            78,
+            87
+          ]
+        ]
+      },
+      {
+        "target": [
+          78,
+          88
+        ],
+        "before": [
+          [
+            73,
+            84
+          ],
+          [
+            78,
+            88
+          ],
+          [
+            78,
+            88
+          ]
+        ],
+        "after": [
+          [
+            74,
+            84
+          ],
+          [
+            78,
+            88
+          ],
+          [
+            78,
+            88
+          ]
+        ]
+      }
+    ]
+  },
+  "retained_1006_positive_control": {
+    "frame": "6b6a7f7859fa22a0a43e764138e3f8d2e3bb6b607f3b645636a7dbd2224da5a4",
+    "target": [
+      76,
+      77
+    ],
+    "route": [
+      [
+        74,
+        78
+      ],
+      [
+        75,
+        77
+      ],
+      [
+        76,
+        77
+      ],
+      [
+        76,
+        77
+      ]
+    ],
+    "actual_original_selector_replay_matches_recorded_selection_and_route": true
+  },
+  "limits": "The exact selector reproduces target drift under captured occupancy frames. This does not establish why the native occupancy changed during cursor positioning, nor planner-call atomicity or route execution."
+}
+position candidates=19 target=[76, 85]; final candidates=12 target=[77, 85]; changed occupancy cells=8
