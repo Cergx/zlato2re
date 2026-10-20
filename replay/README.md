@@ -488,11 +488,26 @@ packaged detail only after selecting its bound current-owner 1019 row; 812
 remains a no-description control. Owner/row changes rebuild bound buttons,
 stale owner/scene invalidation clears selection, hide/reopen preserves the same
 record selection, and unsupported/corrupted inputs fail closed. These controls
-remain `PORT_ONLY`; rarity, weight, equipment category, modifiers and item
+remain `PORT_ONLY`; rarity, equipment category, modifiers and item
 actions are unsupported. The production consumer screenshot and control smoke
 are under `runs/iteration988-item-detail-attempt6/ui/`; exact resource and
 native comparison are in `runs/iteration988-item-detail/detail-observation.json`
 and `evidence/product-iteration-988.json`.
+
+Iteration 1028 adds the item's weight to that same read-only detail view. The
+weight is the fourth dword of the `.itm` stat tail, in the game's own 0.1 kg
+unit (the tail's fourth dword equals the item record's `+0x14`), and the line
+itself is packaged data: `sdb\items\itemdescparts.sdb` key 41, `Вес: %g кг`,
+formatted with the template's own `%g` - so the 1019 renders the byte-exact
+native line `Вес: 0.1 кг`. The value is computed, never a literal, and a
+weightless item (the 812 money, zero units) shows no weight line; that
+suppression is a `PORT_ONLY` choice, since the native money tooltip shows no
+weight line but its detail panel did not render in the retained capture. Only
+the bounded supported slice renders the line, and no inventory, equipment or
+admission behaviour was added. The observing test is
+`tests/test_ui_panel.py::test_item1019_weight_is_the_packaged_stat_tail_value`;
+the real consumer is accepted at scales 1 and 2 under
+`runs/iteration1028-item-weight-scale1/` and `runs/iteration1028-item-weight-scale2/`.
 
 
 Iteration 866 ties the installed currency technical-name table to the
