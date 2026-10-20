@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1037,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 3,
+  "global_milestone": "G3",
+  "title": "The host executable loads itemdescparts into its shared SDB registry; no rarity selector recovered",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Target the host's item-parts read/branch-to-line path from the proven 1019 tooltip composition without another stale native route.",
+  "actual_result": {
+    "binary_and_queries": {
+      "module": "GoldenLand.exe",
+      "image_base": "0x00400000",
+      "ghidra_project": "host_action_full",
+      "runs": [
+        "runs/iteration1037-item-parts-host-chain/",
+        "runs/iteration1037-item-parts-loader/",
+        "runs/iteration1037-item-parts-globalrefs/",
+        "runs/iteration1037-item-parts-consumer/",
+        "runs/iteration1037-item-parts-readsite/",
+        "runs/iteration1037-item-parts-table-users/",
+        "runs/iteration1037-item-parts-publish-site/",
+        "runs/iteration1037-item-parts-object-refs/",
+        "runs/iteration1037-item-parts-registry-base-refs/",
+        "runs/iteration1037-item-parts-registry-caller/"
+      ],
+      "verification": "Every read-only-project-copy query returned status=passed, its supplied address positive control was found, project file hashes remained unchanged, and owned Ghidra processes/locks were cleaned."
+    },
+    "parts_table_registration": {
+      "classification": "PROVEN_STATIC_BOUNDED",
+      "prior_path_anchor": "The retained GoldenLand.exe host query at 0x0042ca7c calls FUN_00408a00 with sdb\\items\\itemdescparts.sdb (string at 0x00485d24), alongside the tech-name, literary-name and description SDBs.",
+      "loader": "FUN_00408a00 at 0x00408a00, Ghidra body 0x00408a00..0x00408bb9, size 442 bytes; 26 direct callers. Its DispatchDump result had an empty DECOMPILED C section, so no loader semantics are inferred from that output.",
+      "table_handle": "Direct global refs show 0x0046c310 written by FUN_0042ca7c, read by FUN_0042c350 at 0x0042c5e6 and copied to 0x0046c270, and read/cleared by FUN_0042d7dc. FUN_0042c350 zero-initializes the array at 0x0046c200 and writes the 0x0046c310 pointer to array offset +0x70 (0x0046c270). Its only direct caller is FUN_0042c624; that routine is called from FUN_0042dce8.",
+      "scope_limit": "These direct global references establish SDB registration/initialization only. They do not prove which dynamic consumer reads array offset +0x70, what key it queries, or how an item's .itm fields select parts-table key 0. No negative claim about indirect/aliased consumers is made."
+    },
+    "target_predicate": {
+      "classification": "UNRESOLVED",
+      "result": "No branch or dataflow connects the actual live 1019 item composition to itemdescparts key 0 or a rarity selector. The native d5 experiment from Iteration1036 remains inconclusive; this static registration path neither repairs it nor establishes a d5 result.",
+      "port_contract": "No production code changed; continue to omit `Уникальный` until the selecting source/producer is proven."
+    },
+    "tooling_limit": "DispatchDump.java returned an empty DECOMPILED C section for both FUN_00408a00 and FUN_0042c350 while still reporting functions/xrefs. The first occurrence was reported through xd://report_issue. Instruction-level boundaries and xrefs were separately verified through FuncAt/GlobalDataRefs.",
+    "production_code_changed": false,
+    "native_runtime_launched": false
+  },
+  "next_action": "At Iteration1038, make one bounded, positive-controlled trace from FUN_0042dce8's SDB-registry initialization into a known actual item-detail consumer, or repair the Kotar stage2 gate only if its screenshot and LastPhrase/LastAnswer can be made congruent before releasing input. Avoid another generic SDB-loader walk or unbounded pointer/displacement census. Keep rarity unsupported without a proven selector; review is due after Iteration1038.",
+  "verification": {
+    "queries": "Read-only host_action_full project copies passed query marker/positive-control, per-file hash and process cleanup checks.",
+    "evidence_boundary": "The exact known itemdescparts table registration is distinguished from the still-unresolved consumer/selector; absence of direct refs is not promoted to an exhaustive negative."
+  }
+}

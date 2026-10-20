@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1036,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 3,
+  "global_milestone": "G3",
+  "title": "Bounded d5 intervention prepared; stale native dialogue gate blocks valid consumer comparison",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Test an isolated known-valid same-class 1019 d5 value change through its native read-only tooltip, with pristine source restoration.",
+  "actual_result": {
+    "repack": {
+      "classification": "PROVEN_STATIC",
+      "source_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "no_patch_rebuild": "byte-identical",
+      "member": "items\\data\\1019.itm",
+      "member_change": "Only tail d5 changes 0 to 15; d0=1 and d3=1 remain unchanged.",
+      "known_same_class_value": "items\\data\\1078.itm carries d5=15 in the same T_QUEST_ITEM class.",
+      "changed_members": ["items\\data\\1019.itm"],
+      "repack_bytes": 4044707,
+      "repack_sha256": "4efe05e57d65fe2335fa73b373576652c6de980ba86b7e0ca88d23aa487f5d08",
+      "script": "runs/iteration1036-d5-probe/repack_d5.py"
+    },
+    "native_attempt1": {
+      "classification": "INCONCLUSIVE",
+      "marker": "runs/iteration1036-d5-control-attempt1/INTERVENTION-SWAPPED.txt",
+      "observation": "The effective d5 repack was installed at launch. A stale dialogue gate was manually confirmed; the ordinary click did not advance to its expected next state. The observer stopped at kotar-early-0x3AAD with state=False/stable=True; no item tooltip or rarity comparison was reached.",
+      "run": "runs/iteration1036-d5-control-attempt1/"
+    },
+    "native_attempt2": {
+      "classification": "SAFE_ABORT",
+      "marker": "runs/iteration1036-d5-control-attempt2/INTERVENTION-SWAPPED.txt",
+      "gate": {
+        "label": "kotar-stage2-0x31B4",
+        "sampled_LastPhrase": 12711,
+        "sampled_LastAnswer": 12717,
+        "screenshot": "runs/iteration1036-d5-control-attempt2/iter987-stage2_reply_0x31B4-no-input.png",
+        "visible_state": "Narrative page with only reply 1 visible; the named expected 0x31B4 reply screen was absent.",
+        "action": "Atomic ABORT gate file; no click released."
+      },
+      "run": "runs/iteration1036-d5-control-attempt2/"
+    }
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No rarity line or other port behavior changed. The native effect of d5=15 is unknown; neither attempt reached the 1019 consumer."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": "Existing screenshot-gated observer; attempt1 released one ordinary dialogue click after an incorrect visual confirmation. Attempt2 was stopped before input when its exact screenshot/state disagreed with the named gate.",
+    "result": "No valid d5 consumer result. The inherited stage2 gate labels a screen whose sampled LastPhrase/LastAnswer and visible choices do not match the expected stage. This route/gate must be corrected or bypassed before another native consumer experiment."
+  },
+  "cleanup": {
+    "work_items_pak_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "base_items_pak_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "processes": "No opencode, GoldenLand or dxwnd processes remained after cleanup.",
+    "authoritative_input": "Read only.",
+    "stop_marker": "Absent; not modified."
+  },
+  "remaining_limits": [
+    "d5's item-classification effect is unobserved; the failed/aborted route is not a negative result.",
+    "The stage2 route gate is stale/mis-correlated and must not be trusted until its visible text and sampled dialogue state agree.",
+    "The native rarity carrier/host producer remains unknown; the port must continue to omit the rarity line."
+  ],
+  "next_action": "Pivot within RE-C031 to targeted host read/branch-to-line dataflow anchored to the actual1019 composition. Do not repeat the same gated route until the stale stage2 gate's source/logic is corrected. Continue toward the same-consumer outcome; no rarity implementation until the selecting input/producer is proven.",
+  "verification": {
+    "repack": "Exact no-patch equivalence and only-member delta asserted by repack_d5.py.",
+    "failure_diagnosis": "The exact attempt2 screenshot and manifest gate state were inspected; stage2 was not confirmed and the run was atomically aborted.",
+    "cleanup": "Both disposable pak digests are pristine; process enumeration returned no matching processes."
+  }
+}

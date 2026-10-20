@@ -3,21 +3,20 @@
 # Active autonomous RE iteration reports
 
 RE-C031 remains OPEN, r3, G3; original baseline1028, review baseline1034;
-N=4 NEW starts, **0/4**. Reviewed r1 and r2 each exhausted **3/3**.
-All six unique starts **1029–1034** remain consumed (**6/10**), all partial/final,
-none failed/interrupted/unfinished as iteration outcomes. Failed attempts within
-1032/1033 remain in their canonical reports. First unused**1035**; at most four
-more starts before the hard cap10. No cycle rename, report reset or reporter.
+N=4 NEW starts, **3/4** consumed. Reviewed r1 and r2 each exhausted **3/3**.
+All nine unique starts **1029–1037** remain consumed (**9/10**). First unused
+**1038**; one more start remains before the hard cap10. No cycle rename, report
+reset or reporter.
 
 Same outcome: recover the ACTUAL selecting input/producer of native `Уникальный`,
 integrate through earned1019 current-owner read-only inspection and accept real
-scales1/2 wrong-source/restoration. R2 delivered a bounded NEGATIVE, not that
-outcome:1034's at-launch d0 1→0 left the native tooltip pixel-identical, including
-rarity/0.1kg. Carrier remains UNKNOWN; icon change does not exclude animation.
-Next is the VISIBLE source-read positive control (d3 1→10, require `Вес: 1 кг`
-and pristine0.1kg restoration), then bounded causal carrier/host composition,
-supported implementation and the SAME real consumer. Control/fixtures alone are
-intermediate, not a weakened completion. No production code changed in r2.
+scales1/2 wrong-source/restoration. Iteration1035 proved d3=weight by visible
+source consumption. Iteration1036's d5=15 experiment is inconclusive: its inherited
+Kotar 0x31B4 gate was mis-correlated, and the safe retry stopped before input.
+Iteration1037 connected GoldenLand.exe's itemdescparts SDB load to a registry slot,
+but not to the actual detail consumer or rarity selector. Next1038 may follow one
+bounded, positive-controlled registry-to-detail-consumer path or repair the gate's
+visible/state mismatch. Source controls and registration alone remain intermediate.
 
 Delivered1030 weight guard stays fail-closed for digest-pinned1019/812:
 corruption/missing pack NO weight line, pristine0.1kg, existing scales1/2 accepted.
@@ -413,4 +412,28 @@ The no-patch rebuild reproduced the original 4,044,708-byte pak exactly (SHA256 
 Attempt1 timed out on a stale gate filename and is recorded only as a tooling failure. Attempt2 used exact atomic confirmation and completed. Both disposable trees were restored to pristine SHA256 `37bf69c8…`; PowerShell process enumeration returned no game/DXWnd process. Authoritative pak remained read-only.
 
 No executable port behavior was added. Next: targeted d4–d7 or host read/branch-to-line discrimination using this proven read-control; do not implement rarity until its selector/producer is proven. Evidence: `evidence/product-iteration-1035.json`. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1036, "iteration_id": "Iteration1036", "cycle_id": "RE-C031", "started_utc": "2026-10-20T13:10:59.271996+00:00"} -->
+
+<!-- re-report {"iteration": 1036, "iteration_id": "Iteration1036", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "14a6df142cd442bf06f6a4aa5b4883a07ebbdc7ecbb619b6247f9624aa32fbd2"} -->
+# Iteration1036 — RE-C031 r3 (G3, 2/4) — d5 discriminator blocked by stale route gate
+
+**Outcome: partial.** A lossless, isolated 1019 d5=0→15 repack was verified; 1078 proves 15 is an existing value in the same packaged T_QUEST_ITEM class. No rarity effect was observed and no production code changed.
+
+Attempt1 installed the repack at launch but an incorrect stage2 screenshot confirmation released one ordinary click; the observer stopped at its next gate with `state=False`. Attempt2 inspected the exact screenshot and sampled dialogue values: its named stage2 gate expected 0x31B4, but `LastPhrase=0x31A7`, `LastAnswer=0x31AD`, and the visible screen lacked the expected reply choices. The gate was atomically aborted before input. This identifies a stale/mis-correlated inherited route gate, not a d5 negative.
+
+Both disposable `items.pak` files were restored to pristine SHA256 `37bf69c8…`; no game/DXWnd/OpenCode process remained, and the STOP marker was absent. The port still omits `Уникальный`. Next: targeted host read/branch-to-line analysis anchored to 1019; do not repeat this gated route before correcting its state/screenshot correlation. Evidence: `evidence/product-iteration-1036.json`. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1037, "iteration_id": "Iteration1037", "cycle_id": "RE-C031", "started_utc": "2026-10-20T13:30:03.192245+00:00"} -->
+
+<!-- re-report {"iteration": 1037, "iteration_id": "Iteration1037", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "01a3003c7d222894608c7cb7a90f0ab0107afce2e9557f00be548e58d0ec49eb"} -->
+# Iteration1037 — RE-C031 r3 (G3, 3/4) — host item-parts registration recovered; selector remains open
+
+**Outcome: partial.** Targeted read-only Ghidra queries in the existing `host_action_full` project confirmed that `GoldenLand.exe` loads `sdb\items\itemdescparts.sdb` through `FUN_00408a00`; `FUN_0042c350` copies its handle from `0x0046c310` to registry slot `0x0046c270` (`0x0046c200 + 0x70`). Its direct callers place this in initialization. This is registration, not the item-detail consumer: no branch links live 1019's composition to key 0 or a rarity selector. Direct-reference limits do not exclude indirect consumers.
+
+All read-only project-copy queries passed positive-control, content-hash and cleanup checks. `DispatchDump.java` returned blank C for two functions; instruction/ref outputs supplied the bounded registration evidence, and the first blank-decompile behavior was reported. No runtime or production code changed. The d5 result remains unknown; the port still omits `Уникальный`.
+
+Next: Iteration1038, one bounded path from the registry initializer into an actual detail consumer, or repair the Kotar gate only if visible text and sampled dialogue state can be congruent before input. Avoid repeat generic loader queries. Mandatory review follows Iteration1038. Evidence: `evidence/product-iteration-1037.json`. Usage/time: unavailable.
 <!-- /re-report -->
