@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1033,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "title": "The intervention's game-side fidelity is PROVEN (the game loads the repacked pak and the route runs), but the harness's own baseline check rejects the base-tree route and the in-flow injection did not fire - so NO observation was made and the predicate stays UNKNOWN",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C031 r2's second start: execute the reversible d0 intervention in a live gated native session and read whether the native `Уникальный` line vanishes while `Вес: 0.1 кг` stays.",
+  "actual_result": {
+    "what_was_proven": {
+      "classification": "PROVEN_RUNTIME",
+      "the_game_loads_the_repacked_pak": "In the BASE-tree attempt the harness's own reset() installed the verified repack into the disposable work tree and the game started and ran the ordinary Kotar route with it: the work tree's pak digest read while the game was running was the REPACK's (10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c), and the game's own HUD, dialogue and the Kotar route all worked.",
+      "the_repack_is_accepted_by_the_game": "the game started, rendered and executed the route against the repacked pak, so the repack's FORMAT FIDELITY against the game's own reader is established - the tooling negative that was possible (the game refusing the repack) did NOT occur.",
+      "the_base_tree_route_is_rejected_by_the_harness": "the same attempt then failed with `RuntimeError: reset baseline verification failed` - the harness verifies the disposable work tree against runtime/disposable/baseline.json, so a modified baseline is refused by the harness itself. The base-tree route is therefore not available; the swap must happen inside the flow, after the reset."
+    },
+    "what_failed": {
+      "classification": "PROVEN (a tooling failure, explicitly NOT a predicate result)",
+      "the_in_flow_injection_did_not_fire": "the injection was written into a run-local COPY of the established observer (runs/iteration1033-d0-intervention/observer_1033.py, so the 987 artifact stayed untouched), patching the harness TEMPLATE's launcher line so the swap would run after reset() and immediately before the game starts. The mechanical chain check passed (the observer text compiles, the patched template compiles, the swap call precedes the launcher line and the launcher line stays intact), but at RUNTIME no marker file was written and the work tree's pak stayed pristine (37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0) while the game ran - so the swap never executed.",
+      "the_attempt_was_void_and_nothing_was_claimed": "no confirmation gate was ever written: the run was stopped with the work tree pristine, so NO tooltip was read under an un-intervened pak and NO false negative about d0 was recorded. The retained 987 baseline remains the only observation of the `Уникальный` line.",
+      "the_digest_chain": "pristine 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0 -> (base-tree attempt) repack in the base tree, repack in the work tree at launch 10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c -> both trees restored byte-exactly to 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0, and the authoritative Data/items.pak was only ever READ."
+    },
+    "the_remaining_plumbing": {
+      "classification": "PROVEN (the exact remaining step)",
+      "what": "the swap must be installed in the flow between the harness's reset() and the launcher's Popen, and it must write a marker file with the digests, so an attempt that did not intervene is self-evidently void. The next start must verify the marker EXISTS before confirming any gate - that single check is what the mechanical chain check could not substitute for."
+    },
+    "observation_class": "PROVEN_RUNTIME (the mechanism) + PROVEN (the tooling failure)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No port change: the predicate is still unproven, so the port keeps no rarity line. The iteration produced run-local tooling and a proven mechanism, not a claim."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": false,
+    "instrumentation": "the established Iteration987 gated route (the game was launched and the route ran)",
+    "result": "The game ran the ordinary route with the REPACKED pak in the work tree (proving the repack's game-side fidelity), and the harness then rejected the modified baseline; the in-flow attempt reached its first gate with a PRISTINE pak, was stopped, and NO gate was confirmed and no tooltip was read."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1029.json (the producer is host-side), -1030.json (the fail-closed guard), -1031.json (the tail domain map), -1032.json (the repack, the no-patch control and the verbatim recipe)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r2 G3"
+  },
+  "new_runtime_evidence": {
+    "note": "Run-local tooling under runs/iteration1033-d0-intervention/ (the observer copy, the launcher and the earlier wrappers); the attempts' own logs and manifests under runs/iteration1033-d0-intervention-attempt1/ and runs/iteration987-native-inventory-attempt10/."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed; the suites stay as recorded in Iteration1030 (389 tests with only the two pre-existing unrelated failures)."
+    },
+    "actual_consumer": "Not exercised: the intervention's effect was never observed, so no consumer acceptance is claimed.",
+    "unit_suite": "unchanged from Iteration1030.",
+    "cleanup": "Both disposable trees are PRISTINE (digest 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0 verified), the game and DXWnd processes are stopped, no stray backup remains in either Data directory, and the authoritative pak was only read."
+  },
+  "remaining_limits": [
+    "The `Уникальный` predicate is still UNKNOWN: the intervention's EFFECT has not been observed, so d0 is still an unproven candidate and the port keeps no rarity line.",
+    "The remaining step is one plumbing fix plus the ordinary gated observation: install the swap in the flow between reset() and the Popen, require the marker file to exist before confirming any gate, then read the 1019's tooltip against the retained baseline (the `Уникальный` row must vanish while `Вес: 0.1 кг` and the description stay).",
+    "The harness's own baseline verification makes any baseline modification unusable, so the intervention must be confined to the work tree inside the flow.",
+    "RE-C029's and RE-C030's carried limits stand: the RL_5 controlled actor shows the chain-resolved PORT_ONLY Siger stand-in; the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1033,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1033 bumps the STATE header counter to 1033 and replaces the single Current NEXT. The unrelated pre-existing working-tree modifications (AUTONOMOUS_RE_LOOP.md, automation/disposable.py, automation/goldenctl.py, automation/host_paths.py, automation/lifecycle.py) were not touched or staged."
+  },
+  "next_action": "RE-C031 r2 has ONE start left (1034, first unused). It must be the gated observation, with the plumbing fixed first: install the swap in the flow between the harness reset() and the launcher Popen, write a marker file with the digests, and REQUIRE that marker to exist before writing any confirmation - a run without the marker is void and must not produce a tooltip reading. Then drive the ordinary Iteration987 gate chain (Kotar stage2/early/terminal, the inventory open, the 812 hover) and at the 1019 hover read the tooltip against the retained baseline runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png: the `Уникальный` row must vanish while `Вес: 0.1 кг` (d3 untouched) and the description stay - which proves d0 causally; an unchanged tooltip refutes d0 as the selector; a broader change is recorded as an unexplained effect. The 812 money hover stays the vacuous control and is never a rarity negative. The disposable trees must be verified pristine at the end of the start, and the authoritative pak is never written."
+}
