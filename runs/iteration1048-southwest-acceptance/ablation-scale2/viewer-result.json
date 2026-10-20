@@ -1,0 +1,215 @@
+{
+  "iteration": "Iteration1048",
+  "cycle_id": "RE-C032",
+  "scale": 2,
+  "snapshot_id": "iteration1046-southwest-detour-command",
+  "input": "Tk Label.event_generate through the actual RL_5 ground bind",
+  "native_game_launched": false,
+  "production_code_changed": false,
+  "retained_failure": "runs/iteration1009-presentation/observed-mover-assertion.txt",
+  "source_identity": {
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044",
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/input_play.py": "8441f6991d6113da90c58f5d8436f76462365f2b51a3916c0e2435dc7fb8a37c",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "b22b618b6040e0847f9004659e4e94a63b74edaaf8cf56543cef5f7858f59ea4",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "98d86062b7d52dfb1e33c159f7e23afe6e4036688e0e60c93253f0f57c7e0d24",
+  "events": [
+    {
+      "name": "idle-start",
+      "scale": 2,
+      "fresh": true,
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 7,
+        "cell": 7,
+        "heading": 1
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 1036927210,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 11
+      }
+    },
+    {
+      "name": "01-idle-start",
+      "scale": 2,
+      "screenshot": "runs/iteration1048-southwest-acceptance/ablation-scale2/01-idle-start.png",
+      "sha256": "47bb3b8eb346958cee495811fe5a81885730642615bd3ac678e9cfbeb3cfa87e",
+      "dimensions": [
+        531,
+        946
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 1036927210,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 11
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 7,
+        "cell": 7,
+        "heading": 1
+      }
+    },
+    {
+      "name": "southwest-direction-ablation-rejects-same-click",
+      "scale": 2,
+      "fresh": true,
+      "target": [
+        59,
+        83
+      ],
+      "route_error": "native route leaves the recovered north/west and north/east slices",
+      "movement_unchanged": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 1036927707,
+        "error": "native route leaves the recovered north/west and north/east slices",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 25
+      }
+    },
+    {
+      "name": "01-ablation-rejected",
+      "scale": 2,
+      "screenshot": "runs/iteration1048-southwest-acceptance/ablation-scale2/01-ablation-rejected.png",
+      "sha256": "3cdbacfb4a93b9bd1cb49666a2ae9a4f4ef9a841b00589e0c6586ece41764c21",
+      "dimensions": [
+        531,
+        961
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 1036927707,
+        "error": "native route leaves the recovered north/west and north/east slices",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 25
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 1,
+        "cell": 1,
+        "heading": 1
+      }
+    }
+  ],
+  "errors": [],
+  "clean_exit": true,
+  "captured_callback_tracebacks": [],
+  "callback_error_capture": "root.report_callback_exception",
+  "callback_hook_self_check": {
+    "deliberate_error": "RuntimeError: deliberate callback failure for hook self-check",
+    "captured": [
+      "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1014-acceptance-composition\\viewer_verify.py\", line 207, in _deliberate_failure\n    assert any('deliberate callback failure' in text\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: deliberate callback failure for hook self-check\n"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1048,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Actual Tk scale1/2 southwest-route acceptance, camera follow, rejection invariance, and direction ablation",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "outcome": "completed",
+  "intended_outcome": "Complete active-plan Tk consumer acceptance for the admitted southwest indirect route at scales1/2, including actual follow/manual camera transition, a valid click resolved from changed camera, rejected-input invariance, and direction-only ablation/restoration.",
+  "actual_result": {
+    "production_changes": [],
+    "fixture": {
+      "snapshot_id": "iteration1046-southwest-detour-command",
+      "source_world_frame_sha256": "8b1e29bfc3fb2f66697af7fa7a830b7e6a3cd597d16e49bd2081c8fcb6cdd8f2",
+      "start_cell": [73, 81],
+      "target_cell": [59, 83],
+      "native_derived_route": [[60, 81], [59, 82], [59, 83], [59, 83]],
+      "settled_world": [714, 750],
+      "settled_float": [714.5847778320312, 750.19677734375],
+      "heading": 4,
+      "idle": true
+    },
+    "consumer_acceptance": {
+      "input": "Tk Label.event_generate <Button-1> through actual RL_5 ground binding",
+      "scales": [1, 2],
+      "camera_follow": {
+        "before": [176, 294],
+        "after": [176, 342],
+        "follow_enabled": true,
+        "same_screen_point": [526, 409],
+        "current_camera_cell": [58, 83],
+        "stale_camera_cell": [58, 78]
+      },
+      "post_follow_click": {
+        "target_cell": [58, 83],
+        "settled_world": [702, 751],
+        "calculated_float": [702.9699096679688, 751.1646728515625],
+        "heading": 2,
+        "idle": true,
+        "scheduled_display_pixel_checks_per_scale": 10,
+        "pixel_reconstruction_mismatches": 0,
+        "basis": "PORT_ONLY calculated direct follow-up; native-derived oracle covers only [73,81] to [59,83]"
+      },
+      "rejected_input": {
+        "active_movement_target": [59, 83],
+        "unsupported_target": [40, 40],
+        "complete_mover_fields_compared": ["_cell_pending", "_turn_sign", "_turn_target", "camera", "camera_follow_enabled", "current_cell", "destination", "float_world", "heading", "intermediate_target", "moving", "next_cell", "route", "route_index", "route_retry", "tick_clock", "tick_ms", "turning", "velocity", "world_position"],
+        "unchanged_after_unsupported_click": true,
+        "hud_band_click_unchanged": true
+      },
+      "manual_pan": {
+        "camera_before": [176, 342],
+        "camera_after": [176, 326],
+        "follow_disabled": true,
+        "entity_pose_unchanged": true
+      },
+      "clean_exit_scales": [1, 2],
+      "callback_errors_scales": {"1": 0, "2": 0},
+      "scheduled_animation_and_idle_display_verified": true
+    },
+    "direction_ablation_restoration": {
+      "ablation": "In-memory planner gate limited indirect routes to the existing north/west and north/east slices; no production files were edited.",
+      "same_click_target": [59, 83],
+      "scales": [1, 2],
+      "rejected_error": "native route leaves the recovered north/west and north/east slices",
+      "movement_unchanged_at_start": true,
+      "restoration": "Original production planner restored by using an unmodified process; subsequent actual Tk scale1 and scale2 runs both accepted and settled.",
+      "ablation_callback_errors": 0,
+      "restored_callback_errors": 0
+    }
+  },
+  "verification": {
+    "scale1_result": "runs/iteration1048-southwest-acceptance/restored-scale1/viewer-result.json",
+    "scale2_result": "runs/iteration1048-southwest-acceptance/restored-scale2/viewer-result.json",
+    "ablation_scale1_result": "runs/iteration1048-southwest-acceptance/ablation-scale1/viewer-result.json",
+    "ablation_scale2_result": "runs/iteration1048-southwest-acceptance/ablation-scale2/viewer-result.json",
+    "run_local_harness": "runs/iteration1048-southwest-acceptance/viewer_verify.py",
+    "test_suite": "No production code or permanent tests changed; actual GUI scenario executed at both display scales and under both ablation controls."
+  },
+  "boundary": "PORT_ONLY consumer acceptance using the retained native-derived route; no native game runtime was launched. The native one-correction selector branch remains unverified. The whole RE project remains incomplete.",
+  "classification": "SOUTHWEST_TK_SCALE1_SCALE2_ACCEPTANCE_WITH_FOLLOW_REJECTION_AND_DIRECTION_ABLATION_RESTORATION",
+  "next_action": "The 10th unique RE-C032 start completes the N3 interval and reaches the 10-start hard cap. Dispatch and complete mandatory strategist review; apply its executable decision and continue under the standing authorization without resetting cycle accounting.",
+  "evidence": {
+    "report": "runs/iteration1048-southwest-acceptance/iteration-report.md",
+    "scenario": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+    "production_sources": ["replay/ground_movement.py", "replay/ground_routes.py", "replay/input_play.py", "replay/entity_presentation.py"],
+    "screenshots": [
+      "runs/iteration1048-southwest-acceptance/restored-scale1/02-ne-arrival.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale1/05-follow-camera.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale1/06-post-follow-arrival.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale1/08-rejection.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale1/09-manual-pan.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale2/02-ne-arrival.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale2/05-follow-camera.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale2/06-post-follow-arrival.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale2/08-rejection.png",
+      "runs/iteration1048-southwest-acceptance/restored-scale2/09-manual-pan.png",
+      "runs/iteration1048-southwest-acceptance/ablation-scale1/01-ablation-rejected.png",
+      "runs/iteration1048-southwest-acceptance/ablation-scale2/01-ablation-rejected.png"
+    ],
+    "native_reference_product": "evidence/product-iteration-1046.json"
+  }
+}

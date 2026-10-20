@@ -1,0 +1,2397 @@
+{
+  "iteration": "Iteration1048",
+  "cycle_id": "RE-C032",
+  "scale": 1,
+  "snapshot_id": "iteration1046-southwest-detour-command",
+  "input": "Tk Label.event_generate through the actual RL_5 ground bind",
+  "native_game_launched": false,
+  "production_code_changed": false,
+  "retained_failure": "runs/iteration1009-presentation/observed-mover-assertion.txt",
+  "source_identity": {
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044",
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/input_play.py": "8441f6991d6113da90c58f5d8436f76462365f2b51a3916c0e2435dc7fb8a37c",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "b22b618b6040e0847f9004659e4e94a63b74edaaf8cf56543cef5f7858f59ea4",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "98d86062b7d52dfb1e33c159f7e23afe6e4036688e0e60c93253f0f57c7e0d24",
+  "events": [
+    {
+      "name": "idle-start",
+      "scale": 1,
+      "fresh": true,
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 6,
+        "cell": 6,
+        "heading": 1
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 1036881211,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 9
+      }
+    },
+    {
+      "name": "01-idle-start",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/01-idle-start.png",
+      "sha256": "a37b49e89a5c10ac8095cc6593f595f7e0b577ad19bd54b18eb13ff969ca2b9b",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 1036881211,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 9
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 6,
+        "cell": 6,
+        "heading": 1
+      }
+    },
+    {
+      "name": "walk-window-trace",
+      "scale": 1,
+      "samples": 56,
+      "trace": [
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 22
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 23
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 23
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 1,
+          "cell": 25,
+          "heading": 14,
+          "world": [
+            876,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 24
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 1,
+          "cell": 25,
+          "heading": 14,
+          "world": [
+            876,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 24
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            864,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 25
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            864,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 25
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            858,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 26
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            858,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 26
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            852,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 27
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            852,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 27
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 4,
+          "cell": 28,
+          "heading": 14,
+          "world": [
+            847,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 28
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 4,
+          "cell": 28,
+          "heading": 14,
+          "world": [
+            847,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 28
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 4,
+          "cell": 28,
+          "heading": 14,
+          "world": [
+            841,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 29
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 4,
+          "cell": 28,
+          "heading": 14,
+          "world": [
+            841,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 29
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 6,
+          "cell": 30,
+          "heading": 14,
+          "world": [
+            829,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 30
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 6,
+          "cell": 30,
+          "heading": 14,
+          "world": [
+            829,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 30
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 6,
+          "cell": 30,
+          "heading": 14,
+          "world": [
+            823,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 31
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 6,
+          "cell": 30,
+          "heading": 14,
+          "world": [
+            823,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 31
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 7,
+          "cell": 31,
+          "heading": 14,
+          "world": [
+            817,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 32
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 7,
+          "cell": 31,
+          "heading": 14,
+          "world": [
+            817,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 32
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 7,
+          "cell": 31,
+          "heading": 14,
+          "world": [
+            812,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 33
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 7,
+          "cell": 31,
+          "heading": 14,
+          "world": [
+            812,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 33
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 8,
+          "cell": 32,
+          "heading": 14,
+          "world": [
+            806,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 34
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 8,
+          "cell": 32,
+          "heading": 14,
+          "world": [
+            806,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 34
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 9,
+          "cell": 33,
+          "heading": 14,
+          "world": [
+            794,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 35
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 9,
+          "cell": 33,
+          "heading": 14,
+          "world": [
+            794,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 35
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 10,
+          "cell": 34,
+          "heading": 14,
+          "world": [
+            788,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 36
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 10,
+          "cell": 34,
+          "heading": 14,
+          "world": [
+            788,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 36
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 11,
+          "cell": 35,
+          "heading": 14,
+          "world": [
+            782,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 37
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 11,
+          "cell": 35,
+          "heading": 14,
+          "world": [
+            782,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 37
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 11,
+          "cell": 35,
+          "heading": 14,
+          "world": [
+            777,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 38
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 11,
+          "cell": 35,
+          "heading": 14,
+          "world": [
+            777,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 38
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            771,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 39
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            771,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 39
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 1,
+          "cell": 25,
+          "heading": 14,
+          "world": [
+            759,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 40
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 1,
+          "cell": 25,
+          "heading": 14,
+          "world": [
+            759,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 40
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            753,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 41
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            753,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 41
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            747,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 42
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            747,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 42
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            742,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 43
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            742,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 43
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            736,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 44
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            736,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 44
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 5,
+          "cell": 29,
+          "heading": 14,
+          "world": [
+            724,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 45
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 5,
+          "cell": 29,
+          "heading": 14,
+          "world": [
+            724,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 45
+        },
+        {
+          "anim": "tb_go",
+          "row": 3,
+          "col": 5,
+          "cell": 41,
+          "heading": 16,
+          "world": [
+            720,
+            736
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 46
+        },
+        {
+          "anim": "tb_go",
+          "row": 3,
+          "col": 5,
+          "cell": 41,
+          "heading": 16,
+          "world": [
+            720,
+            736
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 46
+        },
+        {
+          "anim": "tb_go",
+          "row": 3,
+          "col": 6,
+          "cell": 42,
+          "heading": 16,
+          "world": [
+            716,
+            740
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 47
+        },
+        {
+          "anim": "tb_go",
+          "row": 3,
+          "col": 6,
+          "cell": 42,
+          "heading": 16,
+          "world": [
+            716,
+            740
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 47
+        },
+        {
+          "anim": "tb_go",
+          "row": 4,
+          "col": 7,
+          "cell": 55,
+          "heading": 18,
+          "world": [
+            715,
+            745
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 48
+        },
+        {
+          "anim": "tb_go",
+          "row": 4,
+          "col": 7,
+          "cell": 55,
+          "heading": 18,
+          "world": [
+            715,
+            745
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 48
+        },
+        {
+          "anim": "tb_go",
+          "row": 4,
+          "col": 7,
+          "cell": 55,
+          "heading": 18,
+          "world": [
+            714,
+            750
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 49
+        },
+        {
+          "anim": "tb_go",
+          "row": 4,
+          "col": 7,
+          "cell": 55,
+          "heading": 18,
+          "world": [
+            714,
+            750
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 49
+        },
+        {
+          "anim": "tb_stay",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 4,
+          "world": [
+            714,
+            750
+          ],
+          "moving": false,
+          "turning": false,
+          "ticks": 50
+        }
+      ]
+    },
+    {
+      "name": "ne-detour-native-oracle",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "Iteration1046 native-derived southwest arrival",
+      "turn_samples": 1,
+      "walking_samples": 54,
+      "rows_with_multiple_frames": {
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "3": [
+          5,
+          6
+        ]
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          714,
+          750
+        ],
+        "float": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 4,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 3,
+        "tick_clock": 1036883648,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 50
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 2,
+        "col": 0,
+        "cell": 24,
+        "heading": 4
+      }
+    },
+    {
+      "name": "02-ne-arrival",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/02-ne-arrival.png",
+      "sha256": "d1213636004f4f8208736599c80cef5cab3be0aaadd1797e6791d6459044dbd2",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          714,
+          750
+        ],
+        "float": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 4,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 3,
+        "tick_clock": 1036883648,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 50
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 2,
+        "col": 0,
+        "cell": 24,
+        "heading": 4
+      }
+    },
+    {
+      "name": "follow-camera-enabled",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "the real follow button moves the camera and the moved camera maps screen input to the intended cell",
+      "camera_before": [
+        176,
+        294
+      ],
+      "camera_after": [
+        176,
+        342
+      ],
+      "camera_follow_enabled": true,
+      "screen_point": [
+        526,
+        409
+      ],
+      "resolved_cell_with_current_camera": [
+        58,
+        83
+      ],
+      "resolved_cell_with_stale_camera": [
+        58,
+        78
+      ],
+      "stale_camera_discriminator_rows": 5,
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          714,
+          750
+        ],
+        "float": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 4,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 3,
+        "tick_clock": 1036884926,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 53
+      }
+    },
+    {
+      "name": "05-follow-camera",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/05-follow-camera.png",
+      "sha256": "8d20acf9c9b8ba3f0f359c13a2e9b0a681f4b55341ae261968510064e1e5d237",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          714,
+          750
+        ],
+        "float": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 4,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 3,
+        "tick_clock": 1036884926,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 53
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 2,
+        "col": 2,
+        "cell": 26,
+        "heading": 4
+      }
+    },
+    {
+      "name": "post-follow-window-trace",
+      "scale": 1,
+      "samples": 8,
+      "trace": [
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 15,
+          "world": [
+            714,
+            750
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 69
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            714,
+            750
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 70
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 0,
+          "cell": 24,
+          "heading": 14,
+          "world": [
+            714,
+            750
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 70
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 1,
+          "cell": 25,
+          "heading": 14,
+          "world": [
+            708,
+            750
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 71
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 1,
+          "cell": 25,
+          "heading": 14,
+          "world": [
+            708,
+            750
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 71
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            702,
+            751
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 72
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            702,
+            751
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 72
+        },
+        {
+          "anim": "tb_stay",
+          "row": 1,
+          "col": 0,
+          "cell": 12,
+          "heading": 2,
+          "world": [
+            702,
+            751
+          ],
+          "moving": false,
+          "turning": false,
+          "ticks": 73
+        }
+      ],
+      "click_diagnostics": [
+        {
+          "heading_before": 4,
+          "clock_before": 1036885707,
+          "clock_after": 1036885809,
+          "heading_after": 15,
+          "turning_after": true,
+          "moving_after": true,
+          "destination_after": [
+            58,
+            83
+          ],
+          "error_after": null,
+          "expect_in_band": false
+        }
+      ]
+    },
+    {
+      "name": "post-follow-command",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "a command issued from the moved camera reaches the intended cell and animates on the scheduled display",
+      "destination": [
+        58,
+        83
+      ],
+      "arrival_float": [
+        702.9699096679688,
+        751.1646728515625
+      ],
+      "arrival_world": [
+        702,
+        751
+      ],
+      "arrival_float_basis": "PORT_ONLY calculated direct follow-up from [59,83] to [58,83]; the Iteration1046 native oracle covers only the initial [73,81] to [59,83] detour.",
+      "arrival_cell": [
+        58,
+        83
+      ],
+      "display_pixel_link": {
+        "label": "post-follow",
+        "samples_pixel_checked": 8,
+        "exact_reconstruction_mismatches": 0,
+        "captured_before_forced_refresh": true,
+        "checked_after_window": true
+      },
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          702,
+          751
+        ],
+        "float": [
+          702.9699096679688,
+          751.1646728515625
+        ],
+        "current_cell": [
+          58,
+          83
+        ],
+        "next_cell": [
+          58,
+          83
+        ],
+        "destination": [
+          58,
+          83
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            58,
+            83
+          ],
+          [
+            58,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036886036,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 73
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 0,
+        "cell": 12,
+        "heading": 2
+      }
+    },
+    {
+      "name": "06-post-follow-arrival",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/06-post-follow-arrival.png",
+      "sha256": "29a8d6a76b43db8e91456de517220d30e2a4f4e4d6a3e436ebcf804e9d1206f1",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          702,
+          751
+        ],
+        "float": [
+          702.9699096679688,
+          751.1646728515625
+        ],
+        "current_cell": [
+          58,
+          83
+        ],
+        "next_cell": [
+          58,
+          83
+        ],
+        "destination": [
+          58,
+          83
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            58,
+            83
+          ],
+          [
+            58,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036886036,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 73
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 0,
+        "cell": 12,
+        "heading": 2
+      }
+    },
+    {
+      "name": "idle-window-trace",
+      "scale": 1,
+      "samples": 60,
+      "anims": [
+        "tb_stay"
+      ],
+      "world_positions": [
+        [
+          702,
+          751
+        ]
+      ],
+      "fed_frames": 12,
+      "display_crops": 12
+    },
+    {
+      "name": "idle-distinct-frames-auto-repaint",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "distinct stationary idle frames shown by the scheduled display with no forced refresh",
+      "samples": 60,
+      "world_positions": [
+        [
+          702,
+          751
+        ]
+      ],
+      "distinct_fed_frames": 12,
+      "distinct_scheduled_display_frames": 12,
+      "display_pixel_link": {
+        "label": "idle",
+        "samples_pixel_checked": 60,
+        "exact_reconstruction_mismatches": 0,
+        "captured_before_forced_refresh": true,
+        "checked_after_window": true
+      },
+      "forced_refresh_calls_in_window": 0,
+      "automatic_repaint_observed": true
+    },
+    {
+      "name": "07-idle-distinct-frames",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/07-idle-distinct-frames.png",
+      "sha256": "29a8d6a76b43db8e91456de517220d30e2a4f4e4d6a3e436ebcf804e9d1206f1",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          702,
+          751
+        ],
+        "float": [
+          702.9699096679688,
+          751.1646728515625
+        ],
+        "current_cell": [
+          58,
+          83
+        ],
+        "next_cell": [
+          58,
+          83
+        ],
+        "destination": [
+          58,
+          83
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            58,
+            83
+          ],
+          [
+            58,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036889302,
+        "error": null,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 149
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 0,
+        "cell": 12,
+        "heading": 2
+      }
+    },
+    {
+      "name": "rejection-window-trace",
+      "scale": 1,
+      "samples": 4,
+      "trace": [
+        {
+          "anim": "tb_go",
+          "row": 6,
+          "col": 3,
+          "cell": 75,
+          "heading": 22,
+          "world": [
+            708,
+            751
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 170
+        },
+        {
+          "anim": "tb_go",
+          "row": 6,
+          "col": 3,
+          "cell": 75,
+          "heading": 22,
+          "world": [
+            714,
+            751
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 171
+        },
+        {
+          "anim": "tb_go",
+          "row": 6,
+          "col": 3,
+          "cell": 75,
+          "heading": 22,
+          "world": [
+            714,
+            751
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 171
+        },
+        {
+          "anim": "tb_stay",
+          "row": 3,
+          "col": 0,
+          "cell": 36,
+          "heading": 6,
+          "world": [
+            714,
+            751
+          ],
+          "moving": false,
+          "turning": false,
+          "ticks": 172
+        }
+      ],
+      "click_diagnostics": [
+        {
+          "heading_before": 2,
+          "clock_before": 1036891077,
+          "clock_after": 1036891179,
+          "heading_after": 11,
+          "turning_after": true,
+          "moving_after": true,
+          "destination_after": [
+            59,
+            83
+          ],
+          "error_after": null,
+          "expect_in_band": false
+        }
+      ]
+    },
+    {
+      "name": "rejection-during-active-movement",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "a rejected target leaves EVERY mover state field intact",
+      "fields_compared": [
+        "_cell_pending",
+        "_turn_sign",
+        "_turn_target",
+        "camera",
+        "camera_follow_enabled",
+        "current_cell",
+        "destination",
+        "float_world",
+        "heading",
+        "intermediate_target",
+        "moving",
+        "next_cell",
+        "route",
+        "route_index",
+        "route_retry",
+        "tick_clock",
+        "tick_ms",
+        "turning",
+        "velocity",
+        "world_position"
+      ],
+      "before": {
+        "destination": [
+          59,
+          83
+        ],
+        "float_world": [
+          708.80322265625,
+          751.1646728515625
+        ],
+        "velocity": [
+          5.833333492279053,
+          0.0
+        ],
+        "tick_clock": 1036891436,
+        "heading": 22,
+        "moving": true,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "route_retry": 0,
+        "intermediate_target": [
+          59,
+          83
+        ],
+        "_turn_target": 22,
+        "_turn_sign": -1,
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "_cell_pending": false,
+        "tick_ms": 53,
+        "camera": [
+          176,
+          342
+        ],
+        "camera_follow_enabled": true,
+        "world_position": [
+          708,
+          751
+        ]
+      },
+      "after": {
+        "destination": [
+          59,
+          83
+        ],
+        "float_world": [
+          708.80322265625,
+          751.1646728515625
+        ],
+        "velocity": [
+          5.833333492279053,
+          0.0
+        ],
+        "tick_clock": 1036891436,
+        "heading": 22,
+        "moving": true,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "route_retry": 0,
+        "intermediate_target": [
+          59,
+          83
+        ],
+        "_turn_target": 22,
+        "_turn_sign": -1,
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "_cell_pending": false,
+        "tick_ms": 53,
+        "camera": [
+          176,
+          342
+        ],
+        "camera_follow_enabled": true,
+        "world_position": [
+          708,
+          751
+        ]
+      },
+      "hud_click": {
+        "heading_before": 22,
+        "clock_before": 1036891436,
+        "clock_after": 1036891436,
+        "heading_after": 22,
+        "turning_after": false,
+        "moving_after": true,
+        "destination_after": [
+          59,
+          83
+        ],
+        "error_after": null,
+        "expect_in_band": true
+      },
+      "hud_state": {
+        "destination": [
+          59,
+          83
+        ],
+        "float_world": [
+          708.80322265625,
+          751.1646728515625
+        ],
+        "velocity": [
+          5.833333492279053,
+          0.0
+        ],
+        "tick_clock": 1036891436,
+        "heading": 22,
+        "moving": true,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "route_retry": 0,
+        "intermediate_target": [
+          59,
+          83
+        ],
+        "_turn_target": 22,
+        "_turn_sign": -1,
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "_cell_pending": false,
+        "tick_ms": 53,
+        "camera": [
+          176,
+          342
+        ],
+        "camera_follow_enabled": true,
+        "world_position": [
+          708,
+          751
+        ]
+      },
+      "unsupported_click": {
+        "heading_before": 22,
+        "clock_before": 1036891436,
+        "clock_after": 1036891436,
+        "heading_after": 22,
+        "turning_after": false,
+        "moving_after": true,
+        "destination_after": [
+          59,
+          83
+        ],
+        "error_after": "Target lies outside the captured terrain patch",
+        "expect_in_band": false
+      },
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036891542,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 172
+      }
+    },
+    {
+      "name": "08-rejection",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/08-rejection.png",
+      "sha256": "e6368603e6f2d12513176eea5099620632a027952c1fc783f5aa0b467b8318f7",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036891542,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 172
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 0,
+        "cell": 36,
+        "heading": 6
+      }
+    },
+    {
+      "name": "manual-pan-disables-follow",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "manual pan disables follow and moves no entity",
+      "camera_before": [
+        176,
+        342
+      ],
+      "camera_after": [
+        176,
+        326
+      ],
+      "entity_pose_unchanged": true,
+      "movement": {
+        "camera": [
+          176,
+          326
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036891755,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 174
+      }
+    },
+    {
+      "name": "09-manual-pan",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/09-manual-pan.png",
+      "sha256": "7b1d4b11ea0c126ba43ceec2a5330c2508b6ba3a2f95d8f4ca4a282897439859",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          326
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036891755,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 174
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 2,
+        "cell": 38,
+        "heading": 6
+      }
+    },
+    {
+      "name": "modal-excludes-ground-input",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "a ground click while a modal is open issues no command and changes no command-relevant mover state",
+      "fields_compared": [
+        "_cell_pending",
+        "_turn_sign",
+        "_turn_target",
+        "current_cell",
+        "destination",
+        "float_world",
+        "heading",
+        "intermediate_target",
+        "moving",
+        "next_cell",
+        "route",
+        "route_index",
+        "route_retry",
+        "turning",
+        "velocity",
+        "world_position"
+      ],
+      "route_error_before": "Target lies outside the captured terrain patch",
+      "route_error_after": "Target lies outside the captured terrain patch",
+      "click": {
+        "heading_before": 6,
+        "clock_before": 1036892039,
+        "clock_after": 1036892039,
+        "heading_after": 6,
+        "turning_after": false,
+        "moving_after": false,
+        "destination_after": [
+          59,
+          83
+        ],
+        "error_after": "Target lies outside the captured terrain patch",
+        "expect_in_band": false
+      },
+      "movement": {
+        "camera": [
+          176,
+          326
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036892039,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 176
+      }
+    },
+    {
+      "name": "10-modal",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/10-modal.png",
+      "sha256": "b7e07ba16a61262570cb99507f278cdf613761fbeb1e3e730e47ac17337b8a6c",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          326
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036892039,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 176
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 5,
+        "cell": 41,
+        "heading": 6
+      }
+    },
+    {
+      "name": "final",
+      "scale": 1,
+      "movement": {
+        "camera": [
+          176,
+          326
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036892465,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 178
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 10,
+        "cell": 46,
+        "heading": 6
+      },
+      "tick_calls": 178,
+      "captured_callback_tracebacks": [
+        {
+          "phase": "teardown",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2509, in movement_tick\n    refresh()\n    ~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 1774, in refresh\n    root.focus_force()\n    ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 795, in focus_force\n    self.tk.call('focus', '-force', self._w)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_tkinter.TclError: can't invoke \"focus\" command: application has been destroyed\n"
+        }
+      ],
+      "callback_error_capture": "root.report_callback_exception"
+    },
+    {
+      "name": "11-final",
+      "scale": 1,
+      "screenshot": "runs/iteration1048-southwest-acceptance/restored-scale1/11-final.png",
+      "sha256": "de741600c18757eaefef333c1163afe62587d2e566b15fb0ceb4355705dd694b",
+      "dimensions": [
+        1025,
+        1061
+      ],
+      "movement": {
+        "camera": [
+          176,
+          326
+        ],
+        "world": [
+          714,
+          751
+        ],
+        "float": [
+          714.6365356445312,
+          751.1646728515625
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "next_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 1036892465,
+        "error": "Target lies outside the captured terrain patch",
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "tick_calls": 178
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 10,
+        "cell": 46,
+        "heading": 6
+      }
+    }
+  ],
+  "errors": [],
+  "clean_exit": true,
+  "captured_callback_tracebacks": [
+    {
+      "phase": "teardown",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2509, in movement_tick\n    refresh()\n    ~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 1774, in refresh\n    root.focus_force()\n    ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 795, in focus_force\n    self.tk.call('focus', '-force', self._w)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_tkinter.TclError: can't invoke \"focus\" command: application has been destroyed\n"
+    }
+  ],
+  "callback_error_capture": "root.report_callback_exception",
+  "callback_hook_self_check": {
+    "deliberate_error": "RuntimeError: deliberate callback failure for hook self-check",
+    "captured": [
+      "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1014-acceptance-composition\\viewer_verify.py\", line 194, in _deliberate_failure\n    raise RuntimeError('deliberate callback failure for hook self-check')\nRuntimeError: deliberate callback failure for hook self-check\n"
+    ]
+  }
+}

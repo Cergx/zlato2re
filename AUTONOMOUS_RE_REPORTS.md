@@ -111,3 +111,15 @@ Scale2, follow/manual camera transition, subsequent changed-camera command, and 
 
 The full runner covered390 tests and reported only two unrelated failing files: `test_cscript_dialogue_subset.py` has two `NameError` failures for `_calculated_retained_kotar_repeat`; `test_kotar_reply_focus_preflight.py` has two pinned-source mismatches for untouched `automation/lifecycle.py`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1048, "iteration_id": "Iteration1048", "cycle_id": "RE-C032", "started_utc": "2026-10-20T16:39:22.845750+00:00"} -->
+
+<!-- re-report {"iteration": 1048, "iteration_id": "Iteration1048", "cycle_id": "RE-C032", "outcome": "completed", "body_sha256": "a166c8d82bd712e9f3f4676b7be72d20724bdf05617e6ce34a8a489346b60fe0"} -->
+# Iteration1048 — RE-C032 r3 (G2, 3/3) — south/west consumer acceptance
+
+**Outcome: completed.** The exact Iteration1046 native-derived snapshot was exercised through the real RL_5 Tk `<Button-1>` binding at scales1 and2. Both runs followed `[73,81]→[59,83]`, matched route `[[60,81],[59,82],[59,83],[59,83]]`, and settled at world `[714,750]`, float `[714.5847778320312,750.19677734375]`, heading4. No production code changed.
+
+At both scales the actual follow control changed camera `[176,294]→[176,342]`; the same screen point resolved to `[58,83]` under the changed camera and `[58,78]` under the stale camera. The subsequent real click settled at `[58,83]` (world `[702,751]`, calculated float `[702.9699096679688,751.1646728515625]`). Active-movement unsupported/HUD clicks preserved the complete sampled mover state; manual pan disabled follow without moving the actor. Scheduled-display pixel reconstruction had zero mismatches. Direction-only in-memory ablation rejected the same `[59,83]` click without movement at both scales; restored scale1/2 runs passed. All four final sessions exited cleanly with zero callback errors; screenshot and source hashes are pinned in `viewer-result.json`.
+
+No native game ran; these are PORT_ONLY consumer results tied to the retained native-derived route. The native one-correction branch remains unverified. This completes the active plan's scale/follow/rejection/ablation acceptance, not the broader RE project. The 10th cycle start now requires mandatory strategist review and application of its decision. Usage/time unavailable.
+<!-- /re-report -->
