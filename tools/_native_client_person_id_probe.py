@@ -344,6 +344,37 @@ def census(ph, pid, label):
             'absent': [k for k, v in hits.items() if not v]}
 
 
+def dump_around(ph, address, before=96, after=224):
+    """A read-only dump of the bytes around an address, with its strings.
+
+    The census located the level's person ids inside the CLIENT's memory; the
+    record that begins with such an id is where the appearance descriptor the
+    server delivered must live.
+    """
+    try:
+        raw = mem_read(ph, address - before, before + after)
+    except Exception as exc:
+        return {'address': hex(address), 'error': repr(exc)}
+    strings = []
+    current = bytearray()
+    start = 0
+    for index, byte in enumerate(raw):
+        if 32 <= byte < 127:
+            if not current:
+                start = index
+            current.append(byte)
+        else:
+            if len(current) >= 4:
+                strings.append({'at': hex(address - before + start),
+                                'text': current.decode('latin1')})
+            current = bytearray()
+    if len(current) >= 4:
+        strings.append({'at': hex(address - before + start),
+                        'text': current.decode('latin1')})
+    return {'address': hex(address), 'strings': strings,
+            'head_hex': raw[:48].hex(' ')}
+
+
 def read_c_string(ph, addr, limit=0x104):
     raw = mem_read(ph, addr, limit)
     end = raw.find(b'\x00')
@@ -704,6 +735,22 @@ def main():
         result['census_after_drive'] = census(ph, pid, 'after-drive')
     except Exception as exc:
         result['census_after_drive'] = {'error': repr(exc)}
+    # RECORD READ: dump the client memory around the census hits, so the
+    # delivered id's own record (and the appearance descriptor in it) can be
+    # read. Read-only.
+    try:
+        after_census = result.get('census_after_drive') or {}
+        targets = []
+        for needle, entries in (after_census.get('hits') or {}).items():
+            for entry in entries:
+                try:
+                    targets.append((needle, int(entry['address'], 16)))
+                except Exception:
+                    pass
+        result['record_dumps'] = [{'needle': needle, **dump_around(ph, address)}
+                                   for needle, address in targets[:12]]
+    except Exception as exc:
+        result['record_dumps'] = {'error': repr(exc)}
     result['drive_result'] = drive_result
     result['debug_event_counts'] = event_counts
     result['loaded_modules'] = loaded_modules[:40]

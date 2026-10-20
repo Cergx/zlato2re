@@ -1,62 +1,67 @@
-# Iteration1022 — RE-C029 r4 — the preload question, discriminated
+# Iteration1023 — RE-C029 r4 — the delivered record carries no appearance descriptor
 
-**Cycle**: RE-C029 revision 4 (G6, N=3 new starts, review baseline 1021) — 1 of 3 r4 new-interval starts consumed.
-**Outcome**: a decisive redirect. No production code changed.
+**Cycle**: RE-C029 revision 4 (G6, N=3 new starts, review baseline 1021) — 2 of 3 r4 new-interval starts consumed.
+**Outcome**: the r4 question is answered. No production code changed.
 
-## The startup window could not be armed — and the cause is recorded
+## What the census addresses turned out to be
 
-The module-load arming was implemented and exercised, but the **client's LOAD_DLL stop is unreachable through
-this launch chain**: the game process is created by DXWnd, so the runner only learns the game pid *after* the
-client has already been loaded. The run shows it exactly — 19 LOAD_DLL events were seen and every one was a
-32-bit **system** dll (`0x61780000`, `0x759e0000`, `0x70000000`, …), while the **client's** load event, the one
-at base `0x12000000`, is absent because it happened before the attach.
+The client's **string pool holding the level's SEF text**, not binary records. The dumps show the SEF keys
+as adjacent strings — for `L1_3.P1_Kotar`: `name: `, `"L1_3.P1_Kotar"`, `position `, `284 68 `,
+`literary_name `, `scr_inv `, `"inv002_rich_spearman"` and the dialogue path
+`"l1_1\l1_2.p382_weaponary_leader.d382.age"`. The other neighbourhoods are the same pool: a trigger
+(`L1_3_T16_to_open_sklad`), a literary name (`elya`), a sound directory (`sounds\persons\hero\`) and a
+shader path (`L0.P1161_High_Priest_Cult_Heroes\steps\stone.ssh`).
 
-Covering the startup needs the game created under the debugger (`DEBUG_ONLY_THIS_PROCESS`) or a loader hook —
-an instrument change, not a re-run.
+**`.ssh` is a shader, not a sprite**: `scripts.pak` holds 2502 `.ssh` members (e.g.
+`scripts\shaders\attack\01.ssh`), 1456 of them under a `steps\` subdirectory, and **no other pak holds
+one** — so that neighbour is not an appearance descriptor.
 
-## The decisive census
+## The delivered record carries no appearance
 
-A read-only scan of the target's 32-bit address space for the packaged person ids, taken **twice in the same
-session**: before the drive (the level is not loaded) and after it (the l1_3 library room is loaded, its NPCs
-on screen).
+The l1_3 SEF source (`levels\single\l1_3\l1_3.sef`, 6964 bytes) defines each entity with **name** (the
+person id), position, literary_name, direction, route_type, route, radius, delay_min, delay_max, tribe,
+scr_dialog and scr_inv. The complete key census is: literary_name, cell_00…cell_05, cursor_name,
+script_name, is_active, position, direction, cells_name, inv_name, is_visible, route_type, radius,
+delay_min, delay_max, tribe, scr_dialog, scr_inv, route, literary_name_open, literary_name_close,
+is_transition, is_opened.
 
-| | scanned | `persons\` prefix | level person ids |
-|---|---|---|---|
-| **before the drive** | 10 MB | present at `0x3a00028` | **absent** |
-| **after the drive** | 113 MB | `0x3a00028`, `0x421303a`, `0x10439688`, `0x105653a4` | `L0.P741_priest1` at `0x42dd5c0` / `0x1046a8f4` / `0x105a0710` / `0x10e7794c`; `L1_3.P1_Kotar` at `0x40aeb38` / `0x42dbcf8` / `0x1046aca8` / `0x10562de1`; `L0.P744_oficer1` at `0x10579c64` / `0x10b595f4` / `0x10c8e7e8`; `L1.P618_Svet_1Zav` at `0x1046b005` / `0x109eeb0c` / `0x10d64be0` |
+**There is no sprite, model, mesh, animation or appearance field anywhere in it.** And the `PAD `
+descriptor header was found in **neither** census — before the level load or after it — so the
+`persons.pak` data is not in the client at all. Together with 1021/1022 (the chain's resolver never
+executes), the `persons.pak` person chain is not the runtime appearance path for the observed actors.
 
-The liveness control (`0x1202E1FC`) fired **3205 times** in the same session while the two appearance sites
-fired **zero times**.
+## A positive party lead
 
-**Conclusion.** The client does **not** preload the level's person data. The ids enter the client's memory at
-**level load**, and they are the **server's** — the same ids the save's `L1_3` `BT_ENTS` chunk carries. The
-`scripts\persons\<id>.scr` → `res_name` → `persons\<res>\<res>.pad` + animation sheets chain is **not executed**
-while that happens.
+The controlled actor **does** have a packaged resource namespace: `sounds\persons\hero\` exists in
+`sounds.pak` with **51 members** (the hero's attack sounds: hand, t_axe crushing/distance/hacking/
+pricking, …), and the string `sounds\persons\hero\` sits in the client's memory right beside the entity
+strings — so the `hero` family is a real packaged namespace, not a placeholder. The level persons have
+their own sound families in the same namespace.
 
-So the missing thing is **not** the person id — it is already in the client's memory, and the census
-addresses are the join — but the **resource** the delivered id maps to, which is the field the chain would have
-resolved into a family. The exemplar family `L0.P1035_Siger` and the `PAD ` header were **not found** anywhere in
-the scanned memory, so the port's admitted exemplar is not the running game's resource either.
+## The r4 answer
 
-**A census self-guard was added**: a scan below a 4 MB floor now publishes `inconclusive` instead of an absence
-list, so a failed scan can never enter the record as evidence of absence. (An earlier attempt scanned 0 bytes and
-would have reported every needle absent — that defect is fixed, and the recorded run is the one whose scan
-actually read 10 MB / 113 MB.)
+The delivered entity record carries **no** appearance descriptor, and the `persons.pak` chain is **not
+executed**, so the controlled actor's appearance is **built at runtime** rather than resolved from a
+delivered id. The `hero` namespace is the concrete lead for what the party actually is, and the
+appearance side of that namespace — plus the party-spawn/body producer that builds it — is the next
+target.
 
 ## Not claimed
 
-No person id was captured at the resolver; no native party appearance resource; no attributable native actor
-view comparison; and the instrument still has **no positive end-to-end confirmation at the appearance sites** —
-the liveness control validates the plumbing, not the appearance path.
+No appearance resource recovered; no native party appearance resource; no attributable native actor view
+comparison; and the instrument still has **no positive end-to-end confirmation at the appearance sites**
+(the liveness control validates the plumbing, not the appearance path). The client's startup window
+remains unobserved — the game process is created by DXWnd, so the client's LOAD_DLL stop is unreachable
+by attaching.
 
 ## Cleanup — the full retained checklist, all passed
 
-HKCU restored · both owned processes terminated · no owned orphan · the disposable reset with its baseline hashes
-matched and `external_writes` false · the immutable input signatures unchanged for all three roots · the probe's
-own INT3 restore verified. The run was **unmonitored** (the Procmon path needs an operator UAC confirmation and
-the operator was away), so the external-effects figure is the reset tool's own census.
+HKCU restored · both owned processes terminated · no owned orphan · the disposable reset with its baseline
+hashes matched and `external_writes` false · the immutable input signatures unchanged for all three roots ·
+the probe's own INT3 restore verified. The run was **unmonitored**.
 
 ## Artifacts
 
-`runs/iteration1020-person-id-capture/newgame/` — `run-manifest.json`, `probe-result.json`, the runner console
-log and the gate frames. `evidence/product-iteration-1022.json`.
+`runs/iteration1020-person-id-capture/newgame/` — `run-manifest.json`, `probe-result.json` (census hits
+with their addresses, the record dumps with their strings, the liveness hits, the drive steps, the cleanup
+checklist) and the gate frames. `evidence/product-iteration-1023.json`.

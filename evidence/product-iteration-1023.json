@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1023,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 4,
+  "global_milestone": "G6",
+  "title": "The delivered entity record carries NO appearance descriptor: the client's memory holds the level's SEF text, the SEF has no sprite/model field, and the packaged person data is never loaded - while the party DOES have a packaged 'hero' resource namespace",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r4: use the addresses the census recovered to read the client's own record structures - the record that begins with the person id - and recover the APPEARANCE DESCRIPTOR the delivered id maps to, which is the controlled actor's real appearance input.",
+  "actual_result": {
+    "what_the_census_addresses_turned_out_to_be": {
+      "classification": "PROVEN_RUNTIME (read-only memory dump) + PROVEN_STATIC (package census)",
+      "what": "The census addresses are the CLIENT'S STRING POOL holding the level's SEF TEXT, not binary records. The dumps show the SEF keys as adjacent strings: `name: `, `position `, `literary_name `, `scr_inv ` and the entity's own values - for L1_3.P1_Kotar the neighbours are `name: `, `\"L1_3.P1_Kotar\"`, `position `, `284 68 `, `literary_name `, `scr_inv `, `\"inv002_rich_spearman\"` and the dialogue path `\"l1_1\\l1_2.p382_weaponary_leader.d382.age\"`. The other neighbourhoods are the same pool: a trigger name (`L1_3_T16_to_open_sklad`), a literary name (`elya`), a sound directory (`sounds\\persons\\hero\\`) and a shader path (`L0.P1161_High_Priest_Cult_Heroes\\steps\\stone.ssh`).",
+      "the_ssh_correction": "`.ssh` is a SHADER, not a sprite: scripts.pak holds 2502 `.ssh` members (e.g. `scripts\\shaders\\attack\\01.ssh`) and 1456 of them under a `steps\\` subdirectory, so `...\\steps\\stone.ssh` is a shader step and NOT an appearance descriptor. persons.pak, levels.pak, wear.pak, engineres.pak, items.pak, sounds.pak, magic.pak, music.pak and sdb.pak hold NO `.ssh` member at all."
+    },
+    "the_delivered_record_carries_no_appearance": {
+      "classification": "PROVEN_STATIC (packaged level source)",
+      "what": "The l1_3 SEF source (`levels\\single\\l1_3\\l1_3.sef`, 6964 bytes) defines each entity with: name (the person id), position, literary_name, direction, route_type, route, radius, delay_min, delay_max, tribe, scr_dialog and scr_inv - and nothing else. The complete key census of the file is literary_name, cell_00..cell_05, cursor_name, script_name, is_active, position, direction, cells_name, inv_name, is_visible, route_type, radius, delay_min, delay_max, tribe, scr_dialog, scr_inv, route, literary_name_open, literary_name_close, is_transition, is_opened. THERE IS NO sprite, model, mesh, animation or appearance field anywhere in it. So the record the server delivers for the level's persons carries NO appearance descriptor at all.",
+      "and_the_packaged_person_data_is_never_loaded": "Neither census found the `PAD ` descriptor header in the client's memory, and neither found the exemplar family `L0.P1035_Siger`: the persons.pak data is not loaded into the running client at all, before the level load or after it. Together with the 1021/1022 finding that the chain's resolver never executes, the persons.pak person chain is not the runtime appearance path for the observed actors."
+    },
+    "the_positive_party_lead": {
+      "classification": "PROVEN_STATIC (packaged content) + PROVEN_RUNTIME (memory neighbourhood)",
+      "what": "The controlled actor DOES have a packaged resource namespace: `sounds\\persons\\hero\\` exists in sounds.pak with 51 members (the hero's attack sounds: hand, t_axe crushing/distance/hacking/pricking, ...), and the string `sounds\\persons\\hero\\` sits in the client's memory right beside the party/level entity strings - so the 'hero' family is a real packaged resource namespace, not a placeholder. The level persons have their own sound families in the same namespace.",
+      "what_it_suggests": "The party is a packaged family in the sounds namespace. If the hero family has packaged sounds, the same namespace may carry its other resources - which is the lead the next start must follow, in the namespace where the hero family actually exists, rather than in persons.pak where no 'hero' family and no `.ssh` member exist."
+    },
+    "the_r4_answer": "The delivered entity record carries NO appearance descriptor, and the persons.pak person chain is NOT executed, so the controlled actor's appearance is BUILT AT RUNTIME rather than resolved from a delivered id. The 'hero' packaged namespace (sounds\\persons\\hero\\) is the concrete lead for what the party actually is; the appearance side of that namespace is the next target.",
+    "observation_class": "PROVEN_RUNTIME (memory dumps) + PROVEN_STATIC (package and level-source censuses)"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "The controlled actor's appearance resource is still not recovered, so no consumer change is justified yet."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": "the same INT3 probe (two appearance sites plus the proven liveness control), the retained new-game drive, the read-only before/after memory census, and the read-only record dumps around the census hits",
+    "result": "One bounded disposable session: the new-game drive succeeded, the liveness control fired, the appearance sites stayed silent, the census located the level's person ids in the client's string pool, and the dumps around them exposed the SEF text and the party sound namespace. The full cleanup checklist passed."
+  },
+  "reused_evidence": {
+    "new_game_flow": "evidence/native-gameplay-reached-20261003.json",
+    "level_source": "levels\\single\\l1_3\\l1_3.sef (levels.pak)",
+    "proven_probe": "evidence/native-client-2e1fc-validated-20260923.json (the liveness site 0x1202E1FC)",
+    "runner_chain": "automation.goldenctl, automation.lifecycle, automation.render_capture, automation.disposable - CALLED, never edited",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 4, G6"
+  },
+  "new_runtime_evidence": {
+    "run_dir": "runs/iteration1020-person-id-capture/newgame/",
+    "artifacts": "run-manifest.json, probe-result.json (the census hits with their addresses, the record dumps with the strings, the liveness hits, the drive steps and the cleanup checklist), and the gate frames under screenshots/"
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the controlled actor's appearance resource still does not exist, so there is nothing to carry into the RL_5 consumer.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "The full retained checklist was executed and passed: HKCU restored, both owned processes terminated, no owned orphan, the disposable reset with its baseline hashes matched and external_writes false, the immutable input signatures unchanged for all three roots, and the probe's own INT3 restore verified. The run was UNMONITORED."
+  },
+  "remaining_limits": [
+    "The controlled actor's appearance RESOURCE is still not recovered. The route is now narrow: the party is a packaged 'hero' family in the sounds namespace (51 members), and the appearance side of that namespace - and the party-spawn/body producer that builds it - are the targets. The delivered entity record carries no appearance descriptor, and the persons.pak chain is not executed.",
+    "The client's startup window remains unobserved: the game process is created by DXWnd, so the client's LOAD_DLL stop is unreachable by attaching; only a DEBUG_ONLY_THIS_PROCESS launch or a loader hook covers it.",
+    "The instrument still has no positive end-to-end confirmation at the APPEARANCE sites.",
+    "wear.pak remains unexamined and unproven, and the party-spawn path remains unexamined.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1023,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1023 bumps the STATE header counter to 1023 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "RE-C029 r4 continues (N=3, review baseline 1021, 2/3 consumed, 9/10 total cycle starts). The next counted start is Iteration1024 via `python tools/re_workflow.py begin --iteration 1024` exactly once, and it is the LAST r4 start before the r4 review falls due, so it must COMPLETE the interval's work rather than open a new thread. Its single objective: follow the 'hero' family - the packaged namespace that the party's own record points at (`sounds\\persons\\hero\\`, 51 members) - to the resources that carry the controlled actor's APPEARANCE, in the namespace where that family actually exists, and to the party-spawn/body producer that builds it (wear.pak remains an unproven lead). If the appearance resource is recovered, carry the join into the existing presentation/input caller and accept native-content / valid-wrong-actor discrimination plus scheduled idle/walk at scales 1/2; if it is not, record the bounded negative and close the cycle honestly with the controlled-actor appearance recorded as RUNTIME-BUILT and not delivered by any record. Do not re-run the packaged census, the loader rediscovery, the name probes or the startup arming through the DXWnd chain; preserve the explicit PORT_ONLY/UNKNOWN limits, the prior movement oracles and every C029 start/report; do not exceed RE-C029's N=3 r4 starts or the 10-start cycle ceiling."
+}
