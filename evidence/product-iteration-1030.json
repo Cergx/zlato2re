@@ -75,7 +75,7 @@
       "note": "The focused observing test now pins the fail-closed source guard: a corrupted stat tail must RAISE `raw record` and a missing pak must raise, while the restored production input resolves the exact native line."
     },
     "actual_consumer": "Both scales: clean_exit True, 0 errors, the native weight line shown, the money control without a line, the corrupt source without a line, the restore with it, and the gameplay signature unchanged.",
-    "unit_suite": "39 focused tests OK across the three affected files; the full suite is in flight.",
+    "unit_suite": "Full suite: 389 tests, only the TWO pre-existing unrelated failures remain - tests/test_kotar_reply_focus_preflight.py (the pinned SHA-256 of automation/lifecycle.py, pre-existing working-tree work this iteration did not touch) and tests/test_cscript_dialogue_subset.py (a test-side NameError: the producer `_calculated_retained_kotar_repeat` EXISTS in replay/input_play.py:3439 and the failing call at tests/test_cscript_dialogue_subset.py:551 resolves the name in a scope where it is not bound). tests/test_ui_panel.py 18 tests OK at the raised floor.",
     "cleanup": "No native process was launched; no scratch directory remains."
   },
   "remaining_limits": [
