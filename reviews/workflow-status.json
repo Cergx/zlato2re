@@ -11,7 +11,7 @@
     "status": "pending",
     "cycle_id": "RE-C032",
     "reason": "RE-C032 r2 N3 interval complete at Iteration1045; evaluate the three partial starts, the occupancy-driven selector drift, and the safe sender-order constraint, then issue an executable same-cycle revise/extend/close decision without resetting accounting.",
-    "agent_id": null
+    "agent_id": "RE-C032Review1045"
   },
   "reporting": null,
   "last_review": {
