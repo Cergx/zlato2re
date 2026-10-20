@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C031",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1029,
+    1038
+  ],
+  "iterations": [
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038
+  ],
+  "counted_starts": 10,
+  "completed_reports": 10,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1029": "partial",
+    "1030": "partial",
+    "1031": "partial",
+    "1032": "partial",
+    "1033": "partial",
+    "1034": "partial",
+    "1035": "partial",
+    "1036": "partial",
+    "1037": "partial",
+    "1038": "partial"
+  },
+  "failed_attempts_note": "Preserve all failed/aborted attempts within partial reports, including1032 in-place corruption/restoration,1033 base mutation/refusal/no-op launch hook,1035 stale confirmation timeout,1036 incorrect confirmation/click and safe abort. Final partial reports do not erase attempts.",
+  "baseline_iteration": 1028,
+  "review_baseline": 1034,
+  "N": 4,
+  "interval_iterations": [
+    1035,
+    1036,
+    1037,
+    1038
+  ],
+  "interval_starts_consumed": 4,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "review_intervals": [
+    {
+      "revision": 1,
+      "review_baseline": 1028,
+      "N": 3,
+      "iterations": [
+        1029,
+        1030,
+        1031
+      ]
+    },
+    {
+      "revision": 2,
+      "review_baseline": 1031,
+      "N": 3,
+      "iterations": [
+        1032,
+        1033,
+        1034
+      ]
+    },
+    {
+      "revision": 3,
+      "review_baseline": 1034,
+      "N": 4,
+      "iterations": [
+        1035,
+        1036,
+        1037,
+        1038
+      ]
+    }
+  ],
+  "outcome": "PARTIAL:1030 delivered digest-pinned weight fail-closed support accepted at scales1/2;1035 visibly proves d3 weight/source consumption;1036 d5 inconclusive;1037/1038 registration/startup only. Actual native rarity selector, host item-detail consumer and1019-to-parts-key flow UNKNOWN; no classification integration or intended classification wrong-source/restoration consumer acceptance.",
+  "review_path": "reviews/review-RE-C031-r3.md",
+  "review_sha256": "ab9e3aafdee6aeecbd641ec430bb91184111bbf3dacb3b953f6075521a42dd87",
+  "agent_id": "RE-C031Review",
+  "input_snapshot_path": "reviews/archive/RE-C031/review-r3-inputs.json",
+  "input_snapshot_sha256": "433bc11b6d757129a9a81659b9ccc237c5c8c229e1d1ea5e962a5e31158995c5",
+  "preserved_files": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r3.md",
+      "sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d",
+      "source_sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/iteration-reports.md",
+      "sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157",
+      "source_sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-c032.md",
+      "sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f",
+      "source_sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-c032.md",
+      "sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729",
+      "source_sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729"
+    }
+  ],
+  "earlier_revision_history": [
+    {
+      "path": "reviews/archive/RE-C031/task-plan-r1.md",
+      "sha256": "d289a42bca16f28eda4bfdac4e6f3a65e7fb3c0dccd568952b372e4b6b1bbfe7"
+    },
+    {
+      "path": "reviews/archive/RE-C031/task-plan-r2.md",
+      "sha256": "fff0cabcf11feaa297202b26db76056e30a2a1e79fbba6cc9f020652a1b1239a"
+    },
+    {
+      "path": "reviews/archive/RE-C031/reports-before-r2.md",
+      "sha256": "31ec64db5e7879da6e8cc3409b923efe7c328b7c796d0a0f6d8c2d6eb78b8e4e"
+    },
+    {
+      "path": "reviews/archive/RE-C031/reports-before-r3.md",
+      "sha256": "48e6820b4bafbb42bc739479eb41578b60a468b75b3c9184621be7c542dd512e"
+    },
+    {
+      "path": "reviews/archive/RE-C031/revision1-closure.json",
+      "sha256": "3a907a369da92cb890f3ee52e8b56c7a42ca3fcd3a1b6b355b91b888a230ead4"
+    },
+    {
+      "path": "reviews/archive/RE-C031/revision2-closure.json",
+      "sha256": "9aa5ffb3a2ea4591ffb81e4727d2395a87c7b2884e2aaf875d5049664ffe823a"
+    },
+    {
+      "path": "reviews/transitions/RE-C031.json",
+      "sha256": "f307ad06bbe5de8c5f4383d90792ac515882b1d4da45cb90ea0f7e3b92a51b20"
+    },
+    {
+      "path": "reviews/transitions/RE-C031-r2-to-r3.json",
+      "sha256": "3c9635dd9daeb266c202af9a8e6df5d66efe41f5bd6403fa4c09da41a4e3064e"
+    }
+  ],
+  "limits": [
+    "No rarity line or equipment/use/combat/trade/general inventory added.",
+    "1035 shows changed native1kg and restores pristine bytes; retained earlier0.1kg baseline is not a fresh post-restoration native hover.",
+    "1034 bounded d0 negative retains its original attribution/animation caveat; separate1035 d3 control is not a paired d0=0/d3=10 arm.",
+    "1036 d5 not observed at item-detail consumer; stale gate abort cannot refute the field.",
+    "1037/1038 startup SDB registration does not identify an actual item-detail consumer, key read or absence of indirect consumers.",
+    "Product1037 registry-base run path corrected by review; original evidence and reports unchanged.",
+    "Zero suppression and selection/presentation remain PORT_ONLY; per-item host weight-line producer unrecovered.",
+    "Admission/capture limits persist; RL_5 Siger is not native controlled-actor body.",
+    "At10 starts, same-cycle revision/extension proposals in1038 evidence/report metadata are superseded; no r4 or renamed rarity continuation."
+  ],
+  "successor": "RE-C032",
+  "successor_type": "native-backed bounded southward indirect RL_5 movement through actual input/display consumer",
+  "successor_N": 4,
+  "reporter_required_after_activation": true,
+  "reporter_inputs_path": "reviews/archive/RE-C031/reporter-inputs.json"
+}

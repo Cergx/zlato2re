@@ -1,29 +1,22 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C031",
+  "active_cycle": "RE-C032",
   "last_transition": {
-    "id": "RE-C031-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C031-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C031-to-RE-C032",
+    "receipt": "reviews/transitions/RE-C031-to-RE-C032.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C031",
-    "reason": "RE-C031 r3 reached its mandatory N=4 interval review and cycle hard cap10/10 after Iteration1038 remained partial: bounded host registration paths still do not reach the actual item-detail consumer or rarity selector.",
-    "agent_id": "RE-C031Review"
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C031",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C031-r2.md",
-    "receipt": "reviews/transitions/RE-C031-r2-to-r3.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C031-r3.md",
+    "receipt": "reviews/transitions/RE-C031-to-RE-C032.json",
     "disposition": null,
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": null,
-    "decision": "revise_approach",
+    "agent_id": "RE-C031Review",
+    "decision": "close_partial",
     "authorized": {
       "revision": 3,
       "review_budget": 4,
@@ -35,7 +28,11 @@
         1031,
         1032,
         1033,
-        1034
+        1034,
+        1035,
+        1036,
+        1037,
+        1038
       ]
     }
   }

@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C031",
+  "final_revision": 3,
+  "review_agent": "RE-C031Review",
+  "factual_high_water": 1038,
+  "counted_starts": [
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038
+  ],
+  "recorded_outcomes": {
+    "1029": "partial",
+    "1030": "partial",
+    "1031": "partial",
+    "1032": "partial",
+    "1033": "partial",
+    "1034": "partial",
+    "1035": "partial",
+    "1036": "partial",
+    "1037": "partial",
+    "1038": "partial"
+  },
+  "unfinished_iterations": [],
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r3.md",
+      "sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d",
+      "source_sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/iteration-reports.md",
+      "sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157",
+      "source_sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-c032.md",
+      "sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f",
+      "source_sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-c032.md",
+      "sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729",
+      "source_sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729"
+    }
+  ],
+  "protected_input_sha256": {
+    "AGENTS.md": "726b24929a7498a32f9a3cc66b39faa772f6e31a54d0758171eb1797c4f41336",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "19a5569c1b860ea0394ac17a21926ae8974b60c3aa7ed08a4653467f2ee540c9",
+    "AUTONOMOUS_RE_STATE.md": "383a34ba5601590213648504636e5025685bb8b2e563fd77c1700c652c08048a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0ab2caa23911ad42fd55dd69bf2674948a2827f8186af740b9c05049c7d12af0",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "6704b971ddbf8713de317ef6e62ae07ae235cab6e4625b55f98a30f3581a0b92",
+    "evidence/product-iteration-1029.json": "01332fea3b211e6e0b47211f13d81e0b27e08b50e582dba1f8da6ab94e8ac6be",
+    "evidence/product-iteration-1030.json": "2476144280dd0cffb775222df2cbdeb660b16f7b1d73e2399f639b8c0443a7bf",
+    "evidence/product-iteration-1031.json": "4e3df862581f3468e128bb9e4f6f9aa9fbf34f97a17c19506322430e4d058fc1",
+    "evidence/product-iteration-1032.json": "03d06da56a57bbcc70d0a75281b194a3c435e8e2d765aca5114543961a16528b",
+    "evidence/product-iteration-1033.json": "4fba804cf5dfb77ea5cab7e4ad810d9b8fe6863987db8a98bc33b8569be54ffb",
+    "evidence/product-iteration-1034.json": "6a636559de1f4eba0ca43895fbce88dc6ced3a0eb218ad4a3e60307f75db74f6",
+    "evidence/product-iteration-1035.json": "ec0b8a43171ac606dee0c488baecdb0477184c68e70d335608d8a9fc428dc196",
+    "evidence/product-iteration-1036.json": "875914767ca63b32ccd02627e90a58a7bded820d438649c52e1469abacf14ea7",
+    "evidence/product-iteration-1037.json": "017276520047a3101daa3b807aa868fcc695a6f6182d92d3503fe8780b4bbd53",
+    "evidence/product-iteration-1038.json": "8fc153dd1cfae7f2e94f17f721aca565985e499fa9dc4b111d56d564e28fc288"
+  },
+  "query_manifest_checks": [
+    {
+      "manifest": "runs/iteration1037-item-parts-host-chain/run-manifest.json",
+      "manifest_sha256": "f6cbcda19b8dcc0103af0f2b6393743919bf0322e79b18a2eb192a0b26bb50de",
+      "query_output": "runs/iteration1037-item-parts-host-chain/query-script.log",
+      "query_output_sha256": "76485f9ba8516b89f2076bce00863da92b672c3ad876fa4297e31e913e7891c1",
+      "status": "passed",
+      "query_address": "0x00408a00",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-loader/run-manifest.json",
+      "manifest_sha256": "91d3f0e19625be910617e45c079b0e998c33dd3b2c7802ad6e31acc41c239879",
+      "query_output": "runs/iteration1037-item-parts-loader/query-script.log",
+      "query_output_sha256": "c33309064cb06b5b7603394f401c7efe027183001732d7347d659d58228c8dd5",
+      "status": "passed",
+      "query_address": "0x00408a00",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-globalrefs/run-manifest.json",
+      "manifest_sha256": "54b5dc4b79448b0154792758b7e798737ad6d45ae7655e79c7f30a4fb91beaea",
+      "query_output": "runs/iteration1037-item-parts-globalrefs/query-script.log",
+      "query_output_sha256": "e9d945c7e291e3ff07722d78751055b58b6b099886754d6d759d9feae1929d3d",
+      "status": "passed",
+      "query_address": "0x0046c310",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-consumer/run-manifest.json",
+      "manifest_sha256": "a0806a2ac86bb86af25878264e0b0678306c456bfa765a30a0ff56d88ab600d9",
+      "query_output": "runs/iteration1037-item-parts-consumer/query-script.log",
+      "query_output_sha256": "48f2f6073584f24942d76598824de087f4c67fb5325dea7516cde343db2c8598",
+      "status": "passed",
+      "query_address": "0x0042c350",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-readsite/run-manifest.json",
+      "manifest_sha256": "ba86897ef785d4b5ddbb0d0c98d66bd19215968d0bca6c7895a5934bb63c8434",
+      "query_output": "runs/iteration1037-item-parts-readsite/query-script.log",
+      "query_output_sha256": "91c9c1804856e798e8d0913a7f32b6152988836e39bd594ad4e37f3e84d4922f",
+      "status": "passed",
+      "query_address": "0x0042c5e6",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-table-users/run-manifest.json",
+      "manifest_sha256": "0f1a6ded1a7344e38b8b42dfc30b94376115d6e1300683b1dd61a34b65022ce4",
+      "query_output": "runs/iteration1037-item-parts-table-users/query-script.log",
+      "query_output_sha256": "60659f4c541e62927782d7a951a82f0a8e33ec72fb620ec736d4db671bb7c376",
+      "status": "passed",
+      "query_address": "0x0046c270",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-publish-site/run-manifest.json",
+      "manifest_sha256": "5613a151440fe6b002c12e64a8dbfa8b9a92d616f8c0a9fe04818ff7ca6175b8",
+      "query_output": "runs/iteration1037-item-parts-publish-site/query-script.log",
+      "query_output_sha256": "6a2bde575b05dbb25ffd5524071313ea7c94d1de8cb9cdd7a8b74c4d81807d0d",
+      "status": "passed",
+      "query_address": "0x0042c3aa",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-object-refs/run-manifest.json",
+      "manifest_sha256": "cdb68f8408c5f0951909b7e0f69e1fb1e665546885e9dd3162c77077fca005b0",
+      "query_output": "runs/iteration1037-item-parts-object-refs/query-script.log",
+      "query_output_sha256": "a12386f682feb6bcd5d149b2b33ead9ec7c1e1fc9161fb1b09e4ad3e97634493",
+      "status": "passed",
+      "query_address": "0x0046c2a8",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-sdb-registry-base-refs/run-manifest.json",
+      "manifest_sha256": "ca0277a6c1c7a06606c78ff3aa701c7b23641f588ab58a97955816463600a67d",
+      "query_output": "runs/iteration1037-item-sdb-registry-base-refs/query-script.log",
+      "query_output_sha256": "cdb4aa717df89be5b40fb261974e9704608bb60218516ebf1c871968778c3ef6",
+      "status": "passed",
+      "query_address": "0x0046c200",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-registry-caller/run-manifest.json",
+      "manifest_sha256": "ca1b1804d4065fc9e4b2ea68860c3b7baca1b66c0011eeafdce1d3f5c1263803",
+      "query_output": "runs/iteration1037-item-parts-registry-caller/query-script.log",
+      "query_output_sha256": "209ccfe147e336823a6cc0178fac0b2060fe76948ca64b1667841ea91d59f71b",
+      "status": "passed",
+      "query_address": "0x0042c624",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1038-registry-orchestration/run-manifest.json",
+      "manifest_sha256": "b39451b7986a92ec3f9fd28fa8a05606977f29e20f7b1d6fe3716aaf901676c9",
+      "query_output": "runs/iteration1038-registry-orchestration/query-script.log",
+      "query_output_sha256": "b294ce8e26162e9a4f9c94923bf26e73e6590f46e1199e513c4df975daac98fc",
+      "status": "passed",
+      "query_address": "0x0042dce8",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1038-registry-dispatch/run-manifest.json",
+      "manifest_sha256": "5b43e84a273263a1f6acc40627474202e04009d2e1d0343585cdd70bbf72d62c",
+      "query_output": "runs/iteration1038-registry-dispatch/query-script.log",
+      "query_output_sha256": "335fdb22c488c6ffcbf19e7e42b2e0b73114df8ab959f8e8e565ed4af79e4401",
+      "status": "passed",
+      "query_address": "0x0042c624",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    },
+    {
+      "manifest": "runs/iteration1037-item-parts-constructor-entry/run-manifest.json",
+      "manifest_sha256": "9c506da8c17a6748688100e22dc22f0582583ac9d077c0c9d35b844b41711c39",
+      "query_output": "runs/iteration1037-item-parts-constructor-entry/query-script.log",
+      "query_output_sha256": "e4e33564973e45a34b415d8d8652308f8687fc1c170c41bedaf3e0eb2f97c34b",
+      "status": "passed",
+      "query_address": "0x0042c350",
+      "positive_control_found": true,
+      "cleanup_verified": true,
+      "disposable_project_content_unchanged": true
+    }
+  ],
+  "path_correction": "product1037 names runs/iteration1037-item-parts-registry-base-refs/, which is absent; actual retained query is runs/iteration1037-item-sdb-registry-base-refs/. Also inspected the retained constructor-entry query omitted from that product list. Evidence is not rewritten.",
+  "review_scope": "Administrative inspection of existing artifacts only; no new RE, runtime, tests, builds or agents."
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C031",
+  "next_cycle": "RE-C032",
+  "agent_id": "RE-C031Review",
+  "verification_kind": "requested administrative artifact inspection/hashing; not build/test/runtime RE",
+  "pre_reset_verification": {
+    "archives_byte_identical": true,
+    "all_ten_starts_and_partial_reports_preserved": true,
+    "earlier_revision_hashes_unchanged": true,
+    "successor_plan_metadata_valid": true,
+    "review_and_closure_hash_match": true,
+    "protected_files_unchanged": 16,
+    "active_reports_still_original_before_reset": true
+  },
+  "post_reset_empty_next_cycle_reports": true,
+  "new_report_metadata": {
+    "cycle_id": "RE-C032",
+    "revision": 1,
+    "review_baseline": 1038,
+    "N": 4
+  },
+  "factual_state_high_water_unchanged": 1038,
+  "protected_input_sha256_unchanged": {
+    "AGENTS.md": "726b24929a7498a32f9a3cc66b39faa772f6e31a54d0758171eb1797c4f41336",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "19a5569c1b860ea0394ac17a21926ae8974b60c3aa7ed08a4653467f2ee540c9",
+    "AUTONOMOUS_RE_STATE.md": "383a34ba5601590213648504636e5025685bb8b2e563fd77c1700c652c08048a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0ab2caa23911ad42fd55dd69bf2674948a2827f8186af740b9c05049c7d12af0",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "6704b971ddbf8713de317ef6e62ae07ae235cab6e4625b55f98a30f3581a0b92",
+    "evidence/product-iteration-1029.json": "01332fea3b211e6e0b47211f13d81e0b27e08b50e582dba1f8da6ab94e8ac6be",
+    "evidence/product-iteration-1030.json": "2476144280dd0cffb775222df2cbdeb660b16f7b1d73e2399f639b8c0443a7bf",
+    "evidence/product-iteration-1031.json": "4e3df862581f3468e128bb9e4f6f9aa9fbf34f97a17c19506322430e4d058fc1",
+    "evidence/product-iteration-1032.json": "03d06da56a57bbcc70d0a75281b194a3c435e8e2d765aca5114543961a16528b",
+    "evidence/product-iteration-1033.json": "4fba804cf5dfb77ea5cab7e4ad810d9b8fe6863987db8a98bc33b8569be54ffb",
+    "evidence/product-iteration-1034.json": "6a636559de1f4eba0ca43895fbce88dc6ced3a0eb218ad4a3e60307f75db74f6",
+    "evidence/product-iteration-1035.json": "ec0b8a43171ac606dee0c488baecdb0477184c68e70d335608d8a9fc428dc196",
+    "evidence/product-iteration-1036.json": "875914767ca63b32ccd02627e90a58a7bded820d438649c52e1469abacf14ea7",
+    "evidence/product-iteration-1037.json": "017276520047a3101daa3b807aa868fcc695a6f6182d92d3503fe8780b4bbd53",
+    "evidence/product-iteration-1038.json": "8fc153dd1cfae7f2e94f17f721aca565985e499fa9dc4b111d56d564e28fc288"
+  },
+  "final_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "a2f39085c840bd7ea92472befa278f60b35d46f27d6e241073509190b3a1d9a5",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "d6e24c5294664eecc2a01d9d3a8f0bef4959711b6cb1af4ba6f10a4d5c3e75e8",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "26dd4613fea548cbd032d94c373715700086778609047bc38654d9beebb50bf7",
+    "AUTONOMOUS_RE_REPORTS.md": "a1f9180b79d7a2df73eeb0e03f1dbbf88b91e578372486fb38568c0846764af7",
+    "reviews/review-RE-C031-r3.md": "ab9e3aafdee6aeecbd641ec430bb91184111bbf3dacb3b953f6075521a42dd87"
+  },
+  "final_closure_sha256": "effd625a973d88bbe70bbc30da95196ac0fc60ca94fb1b4b4fb03b158bf95d3e",
+  "verbatim_archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C031/task-plan-r3.md",
+      "sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d",
+      "source_sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C031/iteration-reports.md",
+      "sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157",
+      "source_sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C031/global-plan-before-c032.md",
+      "sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f",
+      "source_sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C031/user-actions-before-c032.md",
+      "sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729",
+      "source_sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729"
+    }
+  ],
+  "verified_existing_query_manifests": 13,
+  "existing_query_verification_scope": "Run manifests/positive-control/content-hash/cleanup flags checked for13 existing1037/1038 runs; selected instruction/ref/blank-C logs inspected, no new disassembly or research. Product1037 path correction recorded in review/input snapshot.",
+  "routing": "No runtime model route inferred; default must verify completed OMP metadata.",
+  "pending_gate": "workflow-status remains byte-identical with RE-C031 review pending; default owns activation/reporting status.",
+  "not_performed": [
+    "RE start",
+    "native launch/input/debugger",
+    "Ghidra/research query",
+    "production/evidence/STATE edit",
+    "tests/builds/formatters",
+    "agent/reporter dispatch",
+    "git staging/commit"
+  ],
+  "parent_required_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C031-to-RE-C032.json",
+    "align factual STATE/sole NEXT, preserve high-water1038 and run parent normal STATE/evidence validator before commit",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C031-to-RE-C032.json",
+    "python tools/re_workflow.py status",
+    "dispatch ONE fresh existing task-role reporter after activation, verify metadata and unique complete Russian C031 cycle_result",
+    "python tools/re_workflow.py reported --cycle RE-C031",
+    "re-read live STATE/plan/status and safety gates before begin1039"
+  ]
+}

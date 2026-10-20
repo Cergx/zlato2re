@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C031-to-RE-C032",
+  "agent_id": "RE-C031Review",
+  "closed_cycle": "RE-C031",
+  "next_cycle": "RE-C032",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C031-r3.md",
+  "review_sha256": "ab9e3aafdee6aeecbd641ec430bb91184111bbf3dacb3b953f6075521a42dd87",
+  "next_plan_sha256": "a2f39085c840bd7ea92472befa278f60b35d46f27d6e241073509190b3a1d9a5",
+  "global_plan_sha256": "d6e24c5294664eecc2a01d9d3a8f0bef4959711b6cb1af4ba6f10a4d5c3e75e8",
+  "user_actions_sha256": "26dd4613fea548cbd032d94c373715700086778609047bc38654d9beebb50bf7",
+  "reports_sha256": "a1f9180b79d7a2df73eeb0e03f1dbbf88b91e578372486fb38568c0846764af7",
+  "closure_path": "reviews/archive/RE-C031/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C031/task-plan-r3.md",
+      "sha256": "e5597536d6184c4c9b3f527c350420e4c7afffa3aa46be63e7b44f9645dad88d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C031/iteration-reports.md",
+      "sha256": "d8d7ec0010ed8aa92f41e4f6495661b15fdbd7d89309d19c91706a9caa94e157"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C031/closure.json",
+      "sha256": "effd625a973d88bbe70bbc30da95196ac0fc60ca94fb1b4b4fb03b158bf95d3e"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C031/global-plan-before-c032.md",
+      "sha256": "2225b5b5e9b4ef21a3a8a54bf2e86c7d6bdd990eb29b50794a39b496bc45442f"
+    },
+    {
+      "path": "reviews/archive/RE-C031/user-actions-before-c032.md",
+      "sha256": "5e6e7e8f0ef8670ec492416ab34da1215b082ae243316e0288d6e35c03805729"
+    },
+    {
+      "path": "reviews/archive/RE-C031/review-r3-inputs.json",
+      "sha256": "433bc11b6d757129a9a81659b9ccc237c5c8c229e1d1ea5e962a5e31158995c5"
+    },
+    {
+      "path": "reviews/archive/RE-C031/reporter-inputs.json",
+      "sha256": "8e3ed8b8f25fc4cea52783de176091a28fb4167b7eb9fdb4beb963a61ba9366d"
+    },
+    {
+      "path": "reviews/archive/RE-C031/transition-verification.json",
+      "sha256": "52c5aba46aacf066e283c9de24a6b2db3c455114f4a810ca52308ef188090753"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "final_revision": 3,
+    "baseline_iteration": 1028,
+    "review_baseline": 1034,
+    "N": 4,
+    "interval_iterations": [
+      1035,
+      1036,
+      1037,
+      1038
+    ],
+    "interval_starts_consumed": 4,
+    "iteration_range": [
+      1029,
+      1038
+    ],
+    "iterations": [
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038
+    ],
+    "counted_starts": 10,
+    "final_partial_reports": 10,
+    "unfinished_iterations": [],
+    "failed_iteration_ids": [],
+    "interrupted_iteration_ids": [],
+    "failed_attempts_preserved": true,
+    "cycle_hard_max": 10,
+    "hard_max_reached": true
+  },
+  "successor": {
+    "cycle_id": "RE-C032",
+    "revision": 1,
+    "global_milestone": "G2",
+    "type": "native-backed bounded southward indirect RL_5 movement through the actual input/display consumer",
+    "baseline_iteration": 1038,
+    "review_baseline": 1038,
+    "N": 4,
+    "starts_consumed": 0,
+    "first_unused_iteration": 1039,
+    "activation_status": "selected pending default activation and closed-C031 reporting",
+    "distinct_outcome": "One new native-backed bounded southward INDIRECT movement subset through actual scales1/2 consumer; not direct-return recovery, rarity continuation or appearance campaign."
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C031/reporter-inputs.json",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C031-r3.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C031 CLOSED PARTIAL,finalr3,G3,1029–1038,10/10 starts,ten partial final reports,no unfinished IDs;r1/r2 each3/3,r3 baseline1034,N4 exhausted4/4.1030 weight guard delivered;1035 visible d3/source consumption;1036 d5 inconclusive;1037/1038 startup registration only. Actual selector,host item-detail consumer,1019-to-parts-key flow and classification acceptance UNKNOWN/unmet. Port keeps NO rarity line.1035 byte restoration is not a fresh post-restoration native hover. Preserve all failed attempts,lessons/history,high-water1038 and retained captured/admitted/PORT_ONLY limits. C032r1/G2,N4,baseline/review1038,0/4,firstunused1039 selected pending activation then closed-C031 reporting.",
+  "current_next_exact": "Verify completed specialist metadata and reviews/transitions/RE-C031-to-RE-C032.json with verify-transition; align factual STATE/sole NEXT retaining1038 and all lessons/history; activate that receipt; status must show C032 active and C031 reporting pending. Dispatch ONE fresh existing task-role re-results-reporter using reviews/archive/RE-C031/reporter-inputs.json,verify actual routing/completion and one complete Russian C031 cycle_result,then reported --cycle RE-C031. Re-read live STATE/plan/status and STOP/mode/one-primary/owned-process gates. Only then begin unused1039 once for matched native southward-indirect input/settled-arrival recovery through C032 real-consumer acceptance. No revise/extension of C031 and no new RE while transition/reporting pending.",
+  "pending_review_resolution": "Strategist decision complete; default keeps pending review gate until verified genuine-cycle activation. No reviewer-owned status change, duplicate review or premature reporter.",
+  "verification_path": "reviews/archive/RE-C031/transition-verification.json",
+  "verification": "Verbatim final plan/reports archived and hashes/accounting verified BEFORE reset; successor/review/closure selectively read and hashed; empty next-cycle REPORTS verified after reset;16 protected inputs and8 earlier revision artifacts unchanged. Ready receipt written last. Parent mechanically verifies/activates and owns STATE/reporting gates."
+}
