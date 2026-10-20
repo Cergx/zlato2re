@@ -1,0 +1,163 @@
+# Iteration1015 — RE-C029 r1 — explicit native-chain appearance binding
+
+**Cycle**: RE-C029 revision 1 (G6, N=4, review baseline 1014) — 1 of 4 interval starts consumed.
+**Outcome**: DELIVERED_PENDING_REVIEW. Production code changed; the RL_5 consumer was exercised at
+scales 1 and 2, a wrong binding was ablated, and the old code was executed to show the observing
+probes fail on it.
+
+## What the iteration set out to do
+
+Replace the RL_5 controlled entity's arbitrary `l0.p1035_siger` resource-name association with an
+exact, native-backed selected-entity → appearance-resource binding, consumed by the actual RL_5
+viewer, with wrong-binding discrimination, scale1/2 evidence, and every unsupported
+animation/anchor/equipment detail left explicitly `PORT_ONLY`/`UNKNOWN`.
+
+## What was recovered
+
+**1. The native appearance producer (PROVEN_STATIC, independently re-derived).**
+The CLIENT resolves every actor's appearance through one chain:
+
+```
+person id -> scripts\persons\<person_id>.scr  ->  the script's `res_name:` key
+          -> persons\<res_name>\<res_name>.pad  +  persons\<res_name>\animation\<state>.csx
+```
+
+Iteration1015 decoded the client's path templates, the `res_name:` key and the two-hop call chain
+again in `Client.dll` (the project's disposable runtime copy) and matched the retained prior art
+entry for entry (`STATIC__CLIENT_ANIM_LOADER_AT_0x1207D894__USES_RETRY_LOADER`,
+`STATIC__LOADER_TAIL_BINDS_ANIMS_BY_INDEX__0x1207DB14`,
+`STATIC__CLIENT_PERSON_LOADER__FIXED_ANIMS_PLUS_HITS0_3`). Nothing new is claimed for those
+addresses; the prior art is the source and the re-derivation is the cross-check.
+
+**Correction carried into this iteration (not a new claim).** The client binds only `tb_stay`
+(index 4) and `tb_fun` (index 8) plus `hits0..hits3` at LOAD time. The server's 16-way state table
+(`0x1408F280`) selects `tb_stay` vs `tb_go` BY STATE at runtime, so `tb_go` is the walk state and
+`tb_fun` is a third behaviour state whose role stays UNKNOWN. The port's `tb_go` choice for movers
+therefore stands unchanged, and `tb_fun` was **not** relabelled as walking.
+
+**2. The person-id → family join (PROVEN_STATIC, packaged `scripts.pak`).**
+All 782 packaged `scripts\persons\*.scr` members were scanned for the `res_name:` key. Exactly
+TWO person ids resolve to the family `L0.P1035_Siger`:
+`scripts\persons\l0.p142_siger.scr` and `scripts\persons\l0.p898_victor.scr`. The family is a real
+shipped resource reached through the native chain — not a free-floating name. No packaged person
+script names the party (`hero*` does not exist), so the controlled actor has **no** person id and
+**no** native appearance resource through this chain.
+
+**3. The level's own entity → person-id list (PROVEN_STATIC, packaged save).**
+The save's per-level `L1_3` record carries a `BT_ENTS` chunk whose entity records name the level's
+persons natively: `L0.P741_priest1`, `L1_2.P382_Weaponary_Leader`, `L1_3.P1_Kotar`,
+`L0.P744_oficer1`, `L1.P618_Svet_1Zav`, `L1_2.P134_Svetlograd_Guardian`, plus the `L1_3_T*`
+trigger and door records. The controlled party member is not among them.
+
+**4. The `.pad` candidate anchor fields (values PROVEN_STATIC, semantics UNVERIFIED).**
+Each `.pad` action record carries two u32 values at `+24`/`+28` that scale with the frame size
+(`tb_stay` `(31,74)` on a 59x86 frame, `tb_go` `(41,78)` on 67x93, `rt_go` `(29,75)` on 57x90) and,
+for the movement actions, floats at `+32`/`+36` (6.0, 5.0). The client code consuming them was not
+decoded, so the port's feet anchor stays `PORT_ONLY` and the candidate is recorded, not used.
+
+## What was integrated
+
+`replay/entity_presentation.py` no longer associates a family with the controlled entity:
+
+* `AppearanceBinding` — a frozen record of `(person_id, res_name, idle_state, walk_state,
+  classification, note)`.
+* `resolve_appearance_binding()` — walks the native chain and verifies **every** step, returning
+  the exact package members with their byte sizes and SHA-256 digests.
+* `EntityPresentation` now **requires** a binding and refuses a bare resource name; `load()`
+  resolves the chain **before** any sheet is decoded, so a rejected binding never reaches the
+  display.
+* The global constant `EXEMPLAR_RES_NAME` is gone. The controlled actor's binding is published as
+  `CONTROLLED_ACTOR_BINDING`, a clearly distinct **PORT_ONLY** admission.
+* `replay/input_play.py` builds that binding explicitly and passes both archives.
+
+Fail-closed cases (all covered by observing tests): absent archives, absent person script, missing
+`res_name:` key, **chain mismatch**, absent `.pad`, absent animation sheet, a state with no `.pad`
+action record, and sheet geometry disagreeing with its `.pad` record.
+
+## The honest limit — the plan's criterion is NOT met on resource identity
+
+The plan asked for an exact **native-backed controlled-actor** appearance resource. On the recovered
+facts that does not exist: the native party body is engine-built, no packaged person script names
+the party, and the level's entity list holds only level persons. The controlled actor therefore has
+no native appearance resource, and the family remains an **explicit PORT_ONLY admission** — now
+chain-resolved, provenance-carrying and fail-closed instead of a bare constant. This is recorded as
+a remaining limit, not claimed as achieved. The next review must either accept this reading or
+re-plan the cycle onto the party-spawn / `wear.pak` base-body route.
+
+## Verification
+
+**Observing regressions** — `tests/test_entity_presentation.py`, 11 → 17 tests, all OK. Six are new:
+the producer refuses a bare resource name; the binding resolves through the native chain (exact
+member paths and digests); a mismatched binding is rejected; an absent person id is rejected; a
+state without a `.pad` record is rejected; the producer publishes its binding provenance.
+
+**Red/green execution log** (`runs/iteration1015-appearance-binding/red-green-log.json`): the
+pre-change module is extracted from git HEAD into a scratch directory and loaded under its own
+module name, and the SAME probes run against both versions.
+
+| phase | bare name refused | mismatch refused | chain resolves | all hold |
+|---|---|---|---|---|
+| GREEN (current) | yes | yes | yes | yes |
+| RED (pre-change, git HEAD) | **no** | **no** | **no** | **no** |
+| GREEN-again | yes | yes | yes | yes |
+
+**Real Tk consumer** (`runs/iteration1015-appearance-binding/viewer_verify.py`), fresh sessions at
+both scales with the admitted `iteration1006-northeast-detour-command` world input and a real
+ground click through the real `Label <Button-1>` bind on the supported north-extension cell
+`(76,68)`:
+
+| check | scale 1 | scale 2 |
+|---|---|---|
+| clean exit / errors | true / 0 | true / 0 |
+| binding agrees with independent archive reads | yes | yes |
+| idle window | 20 samples, `tb_stay`, 12 distinct frames | 20 samples, `tb_stay`, 12 distinct frames |
+| idle display reconstruction mismatches | 0 / 20 | 0 / 20 |
+| idle bound-member mismatches | 0 / 20 | 0 / 20 |
+| walk window | 12 samples (11 moving), `tb_go`+`tb_stay`, 6 distinct cells | 21 samples (20 moving), `tb_go`+`tb_stay`, 7 distinct cells |
+| walk display reconstruction mismatches | 0 / 12 | 0 / 21 |
+| walk bound-member mismatches | 0 / 12 | 0 / 21 |
+
+**Independence of the identity evidence**: the harness re-reads the person script with its own
+regex, re-reads the `.pad` and both animation members from the archives, and decodes the **bound**
+member itself to crop the cell the producer selected. Every fed frame is compared pixel-by-pixel
+with that independent crop. The producer's own `describe()`/`frame()` output is never the identity
+evidence.
+
+**Wrong-binding ablation** (`--run-tag ablation-wrong-binding`, its own directory so it cannot
+overwrite the acceptance artifact): a binding whose chain resolves to another family is refused at
+viewer start —
+
+```
+binding mismatch: person 'l0.p142_siger' resolves to res_name 'L0.P1035_Siger'
+but the binding declares 'l0.p1045_bandits_male03'
+```
+
+— `viewer_started:false`, nothing drawn.
+
+**Suite**: `python -m unittest tests.test_entity_presentation` → 17 tests, OK. The full discovery
+run reports 4 errors, all pre-existing and unrelated
+(`test_cscript_dialogue_subset`, `test_kotar_reply_focus_preflight` — the latter fails on the
+unrelated dirty `automation/lifecycle.py` pin).
+
+## Bound package members
+
+| role | member | bytes | sha256 |
+|---|---|---|---|
+| script | `scripts\persons\l0.p142_siger.scr` | — | `26833196f979ea7ba576604a524c6ac09c6583dde5467ef4b83c24666c2e2b33` |
+| pad | `persons\l0.p1035_siger\l0.p1035_siger.pad` | 18072 | `157ac17169fd0761a47c9fe977550f97e62b03022af9b32ce2cd140f8d2151d1` |
+| idle | `persons\l0.p1035_siger\animation\tb_stay.csx` | 126787 | `583a18491dc9ea25a4818135278ff0d9d624ac7dc88ef18d1fa23879de7eeb1a` |
+| walk | `persons\l0.p1035_siger\animation\tb_go.csx` | 223947 | `7937d70a2b57ebfa065b74e0a005cacebd93e7911ab7b75c87d6803c66f5e41f` |
+
+## No native runtime
+
+No GoldenLand/DXWnd process, debugger or instrumentation was launched. The native side of this
+iteration is static binary decoding plus packaged archive/save content; the consumer side is the
+project's own Tk RL_5 viewer.
+
+## Artifacts
+
+* `evidence/product-iteration-1015.json`
+* `runs/iteration1015-appearance-binding/viewer_verify.py` (harness) and its two scale runs
+* `runs/iteration1015-appearance-binding/red_green_log.py` + `red-green-log.json`
+* `runs/iteration1015-appearance-binding/ablation-wrong-binding/`
+* `replay/README.md` — the Iteration1015 paragraph

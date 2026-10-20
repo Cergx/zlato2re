@@ -1,0 +1,397 @@
+{
+  "iteration": "Iteration1015",
+  "cycle_id": "RE-C029",
+  "scale": 2,
+  "snapshot_id": "iteration1006-northeast-detour-command",
+  "input": "Tk Label.event_generate through the actual RL_5 ground bind",
+  "native_game_launched": false,
+  "production_code_changed": true,
+  "binding": {
+    "person_id": "l0.p142_siger",
+    "res_name": "l0.p1035_siger",
+    "classification": "PORT_ONLY"
+  },
+  "source_identity": {
+    "replay/entity_presentation.py": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+    "replay/input_play.py": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872",
+    "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+    "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/csx.py": "b5e2eab17135d6222ce0a59c798ac9cdf3cfb92bdaba44d088c3fe4ca07fb984",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "e4c9d21d48b37c1322c1a60751ab8e4a299c54885a6c54179adb0507a7c19f59"
+  },
+  "harness_sha256": "b570906ac0bc06b1d2df5c7d64a605e9e3bf7aac4dff5a7a1b2ce1c203449cd1",
+  "events": [
+    {
+      "name": "binding-resolved-through-the-native-chain",
+      "scale": 2,
+      "independent": {
+        "person_script": "scripts\\persons\\l0.p142_siger.scr",
+        "person_script_sha256": "26833196f979ea7ba576604a524c6ac09c6583dde5467ef4b83c24666c2e2b33",
+        "res_name": "L0.P1035_Siger",
+        "family": "l0.p1035_siger",
+        "members": {
+          "pad": {
+            "member": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+            "size": 18072,
+            "sha256": "157ac17169fd0761a47c9fe977550f97e62b03022af9b32ce2cd140f8d2151d1"
+          },
+          "idle": {
+            "member": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+            "size": 126787,
+            "sha256": "583a18491dc9ea25a4818135278ff0d9d624ac7dc88ef18d1fa23879de7eeb1a"
+          },
+          "walk": {
+            "member": "persons\\l0.p1035_siger\\animation\\tb_go.csx",
+            "size": 223947,
+            "sha256": "7937d70a2b57ebfa065b74e0a005cacebd93e7911ab7b75c87d6803c66f5e41f"
+          }
+        }
+      },
+      "published": {
+        "person_id": "l0.p142_siger",
+        "declared_res_name": "l0.p1035_siger",
+        "res_name": "L0.P1035_Siger",
+        "family": "l0.p1035_siger",
+        "person_script": "scripts\\persons\\l0.p142_siger.scr",
+        "chain": [
+          "scripts\\persons\\l0.p142_siger.scr",
+          "res_name: -> L0.P1035_Siger",
+          "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+          "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+          "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+        ],
+        "idle_state": "tb_stay",
+        "walk_state": "tb_go",
+        "classification": "PORT_ONLY",
+        "resolved": true,
+        "note": "admitted stand-in for the RL_5 controlled actor; the family is chain-resolved from scripts\\persons\\l0.p142_siger.scr (res_name: L0.P1035_Siger), also reached from l0.p898_victor"
+      },
+      "published_members": {
+        "pad": {
+          "member": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+          "size": 18072,
+          "sha256": "157ac17169fd0761a47c9fe977550f97e62b03022af9b32ce2cd140f8d2151d1"
+        },
+        "idle": {
+          "member": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+          "size": 126787,
+          "sha256": "583a18491dc9ea25a4818135278ff0d9d624ac7dc88ef18d1fa23879de7eeb1a"
+        },
+        "walk": {
+          "member": "persons\\l0.p1035_siger\\animation\\tb_go.csx",
+          "size": 223947,
+          "sha256": "7937d70a2b57ebfa065b74e0a005cacebd93e7911ab7b75c87d6803c66f5e41f"
+        }
+      },
+      "agrees_with_independent_reads": true
+    },
+    {
+      "name": "idle-window",
+      "scale": 2,
+      "samples": 20,
+      "anims": [
+        "tb_stay"
+      ],
+      "distinct_frames": 12,
+      "display": {
+        "label": "idle",
+        "samples_pixel_checked": 20,
+        "exact_reconstruction_mismatches": 0
+      },
+      "bound_feeding": {
+        "label": "idle",
+        "samples_checked": 20,
+        "bound_member_mismatches": 0,
+        "members": {
+          "pad": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+          "idle": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+          "walk": "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+        }
+      }
+    },
+    {
+      "name": "02-idle",
+      "scale": 2,
+      "screenshot": "runs/iteration1015-appearance-binding/viewer-scale2/02-idle.png",
+      "sha256": "119874ea39252e71726dc7730421cc4f05c8b1626fe8b8b8b85bc8c87d7b42a3",
+      "dimensions": [
+        606,
+        1057
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "tick_clock": 1000465208,
+        "tick_calls": 49
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 2,
+        "cell": 2,
+        "heading": 1
+      }
+    },
+    {
+      "name": "walk-command",
+      "scale": 2,
+      "click": {
+        "cell": [
+          76,
+          68
+        ],
+        "screen": [
+          742,
+          322
+        ],
+        "destination_after": [
+          76,
+          68
+        ],
+        "moving_after": true
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          76,
+          68
+        ],
+        "heading": 12,
+        "moving": true,
+        "turning": true,
+        "route": [
+          [
+            76,
+            68
+          ],
+          [
+            76,
+            68
+          ]
+        ],
+        "tick_clock": 1000465208,
+        "tick_calls": 49
+      }
+    },
+    {
+      "name": "walk-window",
+      "scale": 2,
+      "samples": 21,
+      "anims": [
+        "tb_go",
+        "tb_stay"
+      ],
+      "moving_samples": 20,
+      "distinct_cells": 7,
+      "display": {
+        "label": "walk",
+        "samples_pixel_checked": 21,
+        "exact_reconstruction_mismatches": 0
+      },
+      "bound_feeding": {
+        "label": "walk",
+        "samples_checked": 21,
+        "bound_member_mismatches": 0,
+        "members": {
+          "pad": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+          "idle": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+          "walk": "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+        }
+      }
+    },
+    {
+      "name": "03-walk",
+      "scale": 2,
+      "screenshot": "runs/iteration1015-appearance-binding/viewer-scale2/03-walk.png",
+      "sha256": "f0d1ff5a2fedcd91f6fa35a1a6406269feeb660a8e964ccf7bc351b0370ab607",
+      "dimensions": [
+        606,
+        1057
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          917,
+          616
+        ],
+        "current_cell": [
+          76,
+          68
+        ],
+        "destination": [
+          76,
+          68
+        ],
+        "heading": 7,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            76,
+            68
+          ],
+          [
+            76,
+            68
+          ]
+        ],
+        "tick_clock": 1000466669,
+        "tick_calls": 60
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 4,
+        "col": 0,
+        "cell": 48,
+        "heading": 7
+      }
+    },
+    {
+      "name": "final",
+      "scale": 2,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          917,
+          616
+        ],
+        "current_cell": [
+          76,
+          68
+        ],
+        "destination": [
+          76,
+          68
+        ],
+        "heading": 7,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            76,
+            68
+          ],
+          [
+            76,
+            68
+          ]
+        ],
+        "tick_clock": 1000466669,
+        "tick_calls": 60
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 4,
+        "col": 0,
+        "cell": 48,
+        "heading": 7
+      },
+      "tick_calls": 60,
+      "captured_callback_tracebacks": [
+        {
+          "phase": "teardown",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2495, in movement_tick\n    refresh()\n    ~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 1760, in refresh\n    root.focus_force()\n    ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 795, in focus_force\n    self.tk.call('focus', '-force', self._w)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_tkinter.TclError: can't invoke \"focus\" command: application has been destroyed\n"
+        }
+      ]
+    },
+    {
+      "name": "04-final",
+      "scale": 2,
+      "screenshot": "runs/iteration1015-appearance-binding/viewer-scale2/04-final.png",
+      "sha256": "f0d1ff5a2fedcd91f6fa35a1a6406269feeb660a8e964ccf7bc351b0370ab607",
+      "dimensions": [
+        606,
+        1057
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          917,
+          616
+        ],
+        "current_cell": [
+          76,
+          68
+        ],
+        "destination": [
+          76,
+          68
+        ],
+        "heading": 7,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            76,
+            68
+          ],
+          [
+            76,
+            68
+          ]
+        ],
+        "tick_clock": 1000466669,
+        "tick_calls": 60
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 4,
+        "col": 0,
+        "cell": 48,
+        "heading": 7
+      }
+    }
+  ],
+  "errors": [],
+  "clean_exit": true,
+  "captured_callback_tracebacks": [
+    {
+      "phase": "teardown",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2495, in movement_tick\n    refresh()\n    ~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 1760, in refresh\n    root.focus_force()\n    ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 795, in focus_force\n    self.tk.call('focus', '-force', self._w)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_tkinter.TclError: can't invoke \"focus\" command: application has been destroyed\n"
+    }
+  ],
+  "callback_error_capture": "root.report_callback_exception",
+  "callback_hook_self_check": {
+    "deliberate_error": "RuntimeError: deliberate callback failure",
+    "captured": [
+      "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1015-appearance-binding\\viewer_verify.py\", line 289, in _deliberate_failure\n    raise RuntimeError('deliberate callback failure for hook self-check')\nRuntimeError: deliberate callback failure for hook self-check\n"
+    ]
+  }
+}

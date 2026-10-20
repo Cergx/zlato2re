@@ -34,14 +34,16 @@ sys.path.insert(0, os.path.join(_ROOT, 'replay'))
 
 import scene_render as sr                                        # noqa: E402
 from entity_presentation import (ANIM_IDLE, ANIM_WALK,            # noqa: E402
-                                 EXEMPLAR_RES_NAME, IDLE_DIRECTIONS,
+                                 AppearanceBinding,
+                                 CONTROLLED_ACTOR_BINDING, IDLE_DIRECTIONS,
                                  WALK_DIRECTIONS, EntityPresentation,
                                  PresentationResourceError, direction_index,
-                                 direction_row, sheet_key)
+                                 direction_row, resolve_appearance_binding,
+                                 sheet_key)
 from ground_movement import GroundMovement                        # noqa: E402
 from input_play import compose_movement_view                      # noqa: E402
 
-RES = EXEMPLAR_RES_NAME
+RES = CONTROLLED_ACTOR_BINDING.res_name
 OTHER_RES = 'l0.p1045_bandits_male03'
 
 
@@ -58,6 +60,26 @@ class _EmptyPak:
 
     def read(self, key):
         raise KeyError(key)
+
+
+class _NoScriptPak:
+    """A scripts archive without the bound person script."""
+
+    by_name = {}
+
+    def read(self, key):
+        raise KeyError(key)
+
+
+class _PadOnlyPak:
+    """The `.pad` descriptor is present, the animation sheets are not."""
+
+    def __init__(self, pak):
+        self._pak = pak
+        self.by_name = {_pad_key(RES): 1}
+
+    def read(self, key):
+        return self._pak.read(key)
 
 
 class _SheetOnlyPak:
@@ -168,13 +190,17 @@ class _StubScene:
 class TestPresentation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pak = sr._appearance_paks()[1]
+        cls.scripts, cls.pak = sr._appearance_paks()
 
     def setUp(self):
         # One fresh producer per test. The phase epoch is presentation state: an
         # epoch left behind by an earlier test silently clamps a later, smaller
         # clock to frame 0, which is a test artefact and not producer behaviour.
-        self.presentation = EntityPresentation().load(self.pak)
+        self.presentation = self._producer()
+
+    def _producer(self, binding=None):
+        return EntityPresentation(
+            binding or CONTROLLED_ACTOR_BINDING).load(self.pak, self.scripts)
 
     # -- pure direction vocabulary ----------------------------------------
     def test_heading_vocabularies_are_the_movers_own(self):
@@ -363,7 +389,7 @@ class TestPresentation(unittest.TestCase):
         cols = self.presentation.geometry(ANIM_WALK)['cols']
         changed = False
         for step in range(1, cols):
-            live = EntityPresentation().load(self.pak)
+            live = self._producer()
             live.update(True, False, 10, 7000)
             self.assertTrue(live.update(True, False, 10, 7000 + step * pace))
             if live.frame().tobytes() != frozen:
@@ -388,7 +414,7 @@ class TestPresentation(unittest.TestCase):
         def drive(active):
             world = GroundMovement(use_native_occupancy=True,
                                    native_snapshot_id='iteration1006-northeast-detour-command')
-            pres = EntityPresentation().load(self.pak)
+            pres = self._producer()
             pres.update(world.moving, world.turning, world.heading, 0)
             # NE_CELL (76,77) screen point at the admitted camera origin.
             self.assertTrue(world.command_screen(742, 403, 0))
@@ -423,24 +449,90 @@ class TestPresentation(unittest.TestCase):
     # -- fail-explicit policy ---------------------------------------------
     def test_missing_or_invalid_resources_fail_explicitly(self):
         with self.assertRaises(PresentationResourceError) as ctx:
-            EntityPresentation().load(None)
-        self.assertIn('archive is required', str(ctx.exception))
+            EntityPresentation(CONTROLLED_ACTOR_BINDING).load(None, None)
+        self.assertIn('needs both the scripts and the persons archive',
+                      str(ctx.exception))
         with self.assertRaises(PresentationResourceError) as ctx:
-            EntityPresentation().load(_EmptyPak())
-        self.assertIn('missing animation sheet', str(ctx.exception))
+            EntityPresentation(CONTROLLED_ACTOR_BINDING).load(self.pak,
+                                                              _NoScriptPak())
+        self.assertIn('person script', str(ctx.exception))
         with self.assertRaises(PresentationResourceError) as ctx:
-            EntityPresentation().load(_SheetOnlyPak(self.pak))
-        self.assertIn('missing .pad action record', str(ctx.exception))
+            EntityPresentation(CONTROLLED_ACTOR_BINDING).load(_EmptyPak(),
+                                                              self.scripts)
+        self.assertIn('missing .pad descriptor', str(ctx.exception))
         with self.assertRaises(PresentationResourceError) as ctx:
-            EntityPresentation().load(_SwappedSheetPak(self.pak, OTHER_RES))
+            EntityPresentation(CONTROLLED_ACTOR_BINDING).load(_PadOnlyPak(self.pak),
+                                                              self.scripts)
+        self.assertIn('missing idle animation sheet', str(ctx.exception))
+        with self.assertRaises(PresentationResourceError) as ctx:
+            EntityPresentation(CONTROLLED_ACTOR_BINDING).load(_SwappedSheetPak(self.pak, OTHER_RES),
+                                                              self.scripts)
         self.assertIn('geometry disagrees', str(ctx.exception))
 
-        fresh = EntityPresentation()
+        fresh = EntityPresentation(CONTROLLED_ACTOR_BINDING)
         with self.assertRaises(PresentationResourceError):
             fresh.update(False, False, 1, 0)
         with self.assertRaises(PresentationResourceError):
             fresh.frame()
         self.assertIn('no state yet', fresh.describe())
+
+    # -- the binding itself ------------------------------------------------
+    def test_the_producer_refuses_a_bare_resource_name(self):
+        """The module no longer associates a family with the controlled entity."""
+        with self.assertRaises(PresentationResourceError) as ctx:
+            EntityPresentation(RES)
+        self.assertIn('AppearanceBinding is required', str(ctx.exception))
+        with self.assertRaises(PresentationResourceError):
+            EntityPresentation(None)
+
+    def test_the_binding_resolves_through_the_native_chain(self):
+        resolved = resolve_appearance_binding(CONTROLLED_ACTOR_BINDING,
+                                              self.scripts, self.pak)
+        self.assertEqual(resolved['person_script'],
+                         'scripts\\persons\\l0.p142_siger.scr')
+        self.assertEqual(resolved['res_name'], 'L0.P1035_Siger')
+        self.assertEqual(resolved['family'], RES)
+        self.assertEqual(resolved['members']['pad']['member'],
+                         'persons\\l0.p1035_siger\\l0.p1035_siger.pad')
+        self.assertEqual(resolved['members']['idle']['member'],
+                         'persons\\l0.p1035_siger\\animation\\tb_stay.csx')
+        self.assertEqual(resolved['members']['walk']['member'],
+                         'persons\\l0.p1035_siger\\animation\\tb_go.csx')
+        for role in ('pad', 'idle', 'walk'):
+            self.assertEqual(len(resolved['members'][role]['sha256']), 64)
+            self.assertGreater(resolved['members'][role]['size'], 0)
+
+    def test_a_mismatched_binding_is_rejected(self):
+        """A binding whose chain resolves elsewhere is refused, not repaired."""
+        wrong = AppearanceBinding(person_id=CONTROLLED_ACTOR_BINDING.person_id,
+                                  res_name=OTHER_RES)
+        with self.assertRaises(PresentationResourceError) as ctx:
+            EntityPresentation(wrong).load(self.pak, self.scripts)
+        self.assertIn('binding mismatch', str(ctx.exception))
+
+    def test_an_absent_person_id_is_rejected(self):
+        absent = AppearanceBinding(person_id='l0.p999_not_a_person',
+                                   res_name=RES)
+        with self.assertRaises(PresentationResourceError) as ctx:
+            EntityPresentation(absent).load(self.pak, self.scripts)
+        self.assertIn('person script', str(ctx.exception))
+
+    def test_a_state_without_a_pad_record_is_rejected(self):
+        """`cast` ships a sheet but carries no .pad action record."""
+        bad = AppearanceBinding(person_id=CONTROLLED_ACTOR_BINDING.person_id,
+                                res_name=RES, walk_state='cast')
+        with self.assertRaises(PresentationResourceError) as ctx:
+            EntityPresentation(bad).load(self.pak, self.scripts)
+        self.assertIn('missing .pad action record', str(ctx.exception))
+
+    def test_the_producer_publishes_its_binding_provenance(self):
+        provenance = self.presentation.binding_provenance()
+        self.assertTrue(provenance['resolved'])
+        self.assertEqual(provenance['person_id'], 'l0.p142_siger')
+        self.assertEqual(provenance['res_name'], 'L0.P1035_Siger')
+        self.assertEqual(provenance['classification'], 'PORT_ONLY')
+        self.assertEqual(len(provenance['chain']), 5)
+        self.assertEqual(self.presentation.state()['binding']['family'], RES)
 
     # -- viewer composition ------------------------------------------------
     def test_movement_view_draws_the_presentation_frame_not_a_static_cutout(self):

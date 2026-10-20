@@ -1,0 +1,60 @@
+{
+  "iteration": "Iteration1015",
+  "cycle_id": "RE-C029",
+  "pre_change_revision": "HEAD",
+  "module": "replay/entity_presentation.py",
+  "pre_change_module_sha256": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
+  "production_module_sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+  "working_tree_modified": false,
+  "phases": [
+    {
+      "phase": "GREEN",
+      "module": "current production module",
+      "module_sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+      "probes": {
+        "bare_resource_name_refused": true,
+        "bare_resource_name_error": "an AppearanceBinding is required; this module no longer associates a resource family with the controlled entity",
+        "mismatched_binding_refused": true,
+        "mismatched_binding_error": "binding mismatch: person 'l0.p142_siger' resolves to res_name 'L0.P1035_Siger' but the binding declares 'l0.p1045_bandits_male03'",
+        "chain_resolution_available": true,
+        "chain_resolves_declared_family": true,
+        "all_probes_hold": true
+      },
+      "expected": "all probes hold",
+      "holds": true
+    },
+    {
+      "phase": "RED",
+      "module": "pre-change module (HEAD)",
+      "module_sha256": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
+      "probes": {
+        "bare_resource_name_refused": false,
+        "bare_resource_name_error": null,
+        "mismatched_binding_refused": false,
+        "mismatched_binding_error": "the module has no binding concept",
+        "chain_resolution_available": false,
+        "chain_resolves_declared_family": false,
+        "all_probes_hold": false
+      },
+      "expected": "the removed behaviour is observed",
+      "holds": true
+    },
+    {
+      "phase": "GREEN-again",
+      "module": "current production module",
+      "module_sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+      "probes": {
+        "bare_resource_name_refused": true,
+        "bare_resource_name_error": "an AppearanceBinding is required; this module no longer associates a resource family with the controlled entity",
+        "mismatched_binding_refused": true,
+        "mismatched_binding_error": "binding mismatch: person 'l0.p142_siger' resolves to res_name 'L0.P1035_Siger' but the binding declares 'l0.p1045_bandits_male03'",
+        "chain_resolution_available": true,
+        "chain_resolves_declared_family": true,
+        "all_probes_hold": true
+      },
+      "expected": "all probes hold",
+      "holds": true
+    }
+  ],
+  "ok": true
+}

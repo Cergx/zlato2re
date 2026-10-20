@@ -1,0 +1,307 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1015,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "title": "Explicit native-chain appearance binding for the RL_5 controlled actor: the bare global resource constant is replaced by a chain-resolved, provenance-carrying, fail-closed binding consumed by the real viewer",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Replace the RL_5 controlled entity's arbitrary 'l0.p1035_siger' resource-name association with an exact, native-backed selected-entity -> appearance-resource binding consumed by the actual RL_5 viewer for this one supported actor's idle/walk presentation, with observing wrong-binding discrimination, scale1/2 evidence, and unsupported animation/anchor/equipment details left explicitly PORT_ONLY/UNKNOWN.",
+  "actual_result": {
+    "native_producer_recovered": {
+      "classification": "PROVEN_STATIC",
+      "what": "The CLIENT's own per-actor appearance producer: a person id names 'scripts\\persons\\<person_id>.scr'; that script's 'res_name:' key names the resource family; the family carries 'persons\\<res_name>\\<res_name>.pad' (the kind-keyed .pad descriptor) and 'persons\\<res_name>\\animation\\<state>.csx'.",
+      "independently_re_derived": true,
+      "independently_re_derived_where": "Client.dll (the project's disposable runtime copy, base VA 0x12000000): the path templates, the 'res_name:' key and the two-hop call chain were decoded again in Iteration1015 and match the retained prior art entry for entry.",
+      "cross_checked_against_prior_art": [
+        "STATIC__CLIENT_ANIM_LOADER_AT_0x1207D894__USES_RETRY_LOADER",
+        "STATIC__LOADER_TAIL_BINDS_ANIMS_BY_INDEX__0x1207DB14",
+        "STATIC__CLIENT_PERSON_LOADER__FIXED_ANIMS_PLUS_HITS0_3",
+        "PERSONS_PAK__THE_DYNAMIC_LAYER__BEHAVIOUR_KEYED_ANIMATION_SPRITES",
+        "PORT__STATE_DRIVEN_ANIM_SWITCH__SEF_SUPPLEMENT_ADDITIVE"
+      ],
+      "prior_art_source": "evidence/client-dialogue-cs-20261004.json",
+      "state_vocabulary_correction": "The client binds only tb_stay (index 4) and tb_fun (index 8) plus hits0..hits3 at LOAD time. The prior art's server-side 16-way state table (0x1408F280) selects tb_stay vs tb_go BY STATE at runtime, so tb_go is the walk state and tb_fun is a third behaviour state whose role stays UNKNOWN. The port's tb_go choice for movers therefore stands; Iteration1015 did NOT change it and did NOT relabel tb_fun.",
+      "pad_record_fields": {
+        "classification": "PROVEN_STATIC (field values) / UNVERIFIED (semantics)",
+        "note": "Each .pad action record carries two u32 values at +24/+28 that scale with the frame size (tb_stay (31,74) on a 59x86 frame; tb_go (41,78) on 67x93; rt_go (29,75) on 57x90) and, for the movement actions, two floats at +32/+36 (6.0, 5.0). They are the CANDIDATE feet-anchor/movement fields, but the client code that consumes them was not decoded, so the port's anchor stays PORT_ONLY and the candidate is recorded, not used."
+      }
+    },
+    "person_id_to_family_join": {
+      "classification": "PROVEN_STATIC (packaged scripts.pak content)",
+      "what": "Scanning all 782 packaged 'scripts\\persons\\*.scr' members for the 'res_name:' key: exactly TWO person ids resolve to the family 'L0.P1035_Siger' - 'scripts\\persons\\l0.p142_siger.scr' and 'scripts\\persons\\l0.p898_victor.scr'. The family is a real shipped resource reached through the native chain, not a free-floating name.",
+      "negative": "No packaged person script names the party ('hero*'): the controlled actor has NO person id and therefore NO native appearance resource through this chain."
+    },
+    "level_entity_person_ids": {
+      "classification": "PROVEN_STATIC (packaged save content)",
+      "what": "The save's per-level L1_3 record carries a 'BT_ENTS' chunk whose entity records name the level's persons with their native ids: L0.P741_priest1, L1_2.P382_Weaponary_Leader, L1_3.P1_Kotar, L0.P744_oficer1, L1.P618_Svet_1Zav, L1_2.P134_Svetlograd_Guardian, plus the L1_3_T* trigger and door records. The controlled party member is NOT among them.",
+      "source": "C:/re/zlato2game/Saves/slot1.sav (authoritative, read-only)"
+    },
+    "binding_integrated": {
+      "production_code_changed": true,
+      "files": [
+        "replay/entity_presentation.py",
+        "replay/input_play.py",
+        "tests/test_entity_presentation.py",
+        "tests/run_all.py",
+        "replay/README.md"
+      ],
+      "what": "entity_presentation.AppearanceBinding is a frozen record of (person_id, res_name, idle_state, walk_state, classification, note). resolve_appearance_binding() walks the native chain and verifies every step, returning the exact package members with their sizes and SHA-256 digests. EntityPresentation now REQUIRES a binding and refuses a bare resource name; load() resolves the chain BEFORE any sheet is decoded, so a rejected binding never reaches the display. The removed global constant 'EXEMPLAR_RES_NAME' is gone; the controlled actor's binding is published as the distinct PORT_ONLY admission CONTROLLED_ACTOR_BINDING.",
+      "fail_closed_cases": [
+        "absent scripts/persons archive -> 'needs both the scripts and the persons archive'",
+        "absent person script -> 'person script ... is absent'",
+        "no res_name: key -> 'carries no res_name: key'",
+        "chain resolves to another family -> 'binding mismatch'",
+        "absent .pad member -> 'missing .pad descriptor'",
+        "absent animation sheet -> 'missing idle/walk animation sheet'",
+        "state without a .pad action record -> 'missing .pad action record'",
+        "sheet geometry disagreeing with its .pad record -> 'geometry disagrees'"
+      ],
+      "controlled_actor_association": "PORT_ONLY. The native party body is engine-built; no packaged person script names the party and the L1_3 entity list holds only level persons, so the controlled actor has NO native appearance resource. The plan's demand for an exact NATIVE-BACKED controlled-actor resource is therefore NOT met and is not claimed: what is recovered and integrated is the native PRODUCER, chain-resolved on the controlled actor's own binding, with the association itself kept an explicit PORT_ONLY admission."
+    },
+    "consumer_acceptance": {
+      "scale_1": {
+        "artifact": "runs/iteration1015-appearance-binding/viewer-scale1/viewer-result.json",
+        "clean_exit": true,
+        "errors": 0,
+        "binding_agrees_with_independent_reads": true,
+        "idle_window": {
+          "name": "idle-window",
+          "scale": 1,
+          "samples": 20,
+          "anims": [
+            "tb_stay"
+          ],
+          "distinct_frames": 12
+        },
+        "idle_display": {
+          "label": "idle",
+          "samples_pixel_checked": 20,
+          "exact_reconstruction_mismatches": 0
+        },
+        "idle_bound_feeding": {
+          "label": "idle",
+          "samples_checked": 20,
+          "bound_member_mismatches": 0,
+          "members": {
+            "pad": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+            "idle": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+            "walk": "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+          }
+        },
+        "walk_window": {
+          "name": "walk-window",
+          "scale": 1,
+          "samples": 12,
+          "anims": [
+            "tb_go",
+            "tb_stay"
+          ],
+          "moving_samples": 11,
+          "distinct_cells": 6
+        },
+        "walk_display": {
+          "label": "walk",
+          "samples_pixel_checked": 12,
+          "exact_reconstruction_mismatches": 0
+        },
+        "walk_bound_feeding": {
+          "label": "walk",
+          "samples_checked": 12,
+          "bound_member_mismatches": 0,
+          "members": {
+            "pad": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+            "idle": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+            "walk": "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+          }
+        }
+      },
+      "scale_2": {
+        "artifact": "runs/iteration1015-appearance-binding/viewer-scale2/viewer-result.json",
+        "clean_exit": true,
+        "errors": 0,
+        "idle_window": {
+          "name": "idle-window",
+          "scale": 2,
+          "samples": 20,
+          "anims": [
+            "tb_stay"
+          ],
+          "distinct_frames": 12
+        },
+        "walk_window": {
+          "name": "walk-window",
+          "scale": 2,
+          "samples": 21,
+          "anims": [
+            "tb_go",
+            "tb_stay"
+          ],
+          "moving_samples": 20,
+          "distinct_cells": 7
+        },
+        "walk_display": {
+          "label": "walk",
+          "samples_pixel_checked": 21,
+          "exact_reconstruction_mismatches": 0
+        },
+        "walk_bound_feeding": {
+          "label": "walk",
+          "samples_checked": 21,
+          "bound_member_mismatches": 0,
+          "members": {
+            "pad": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+            "idle": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+            "walk": "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+          }
+        }
+      },
+      "bound_package_members": {
+        "pad": {
+          "member": "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+          "size": 18072,
+          "sha256": "157ac17169fd0761a47c9fe977550f97e62b03022af9b32ce2cd140f8d2151d1"
+        },
+        "idle": {
+          "member": "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+          "size": 126787,
+          "sha256": "583a18491dc9ea25a4818135278ff0d9d624ac7dc88ef18d1fa23879de7eeb1a"
+        },
+        "walk": {
+          "member": "persons\\l0.p1035_siger\\animation\\tb_go.csx",
+          "size": 223947,
+          "sha256": "7937d70a2b57ebfa065b74e0a005cacebd93e7911ab7b75c87d6803c66f5e41f"
+        }
+      },
+      "person_script": "scripts\\persons\\l0.p142_siger.scr",
+      "person_script_sha256": "26833196f979ea7ba576604a524c6ac09c6583dde5467ef4b83c24666c2e2b33",
+      "published_chain": [
+        "scripts\\persons\\l0.p142_siger.scr",
+        "res_name: -> L0.P1035_Siger",
+        "persons\\l0.p1035_siger\\l0.p1035_siger.pad",
+        "persons\\l0.p1035_siger\\animation\\tb_stay.csx",
+        "persons\\l0.p1035_siger\\animation\\tb_go.csx"
+      ],
+      "wrong_binding_ablation": {
+        "artifact": "runs/iteration1015-appearance-binding/ablation-wrong-binding/ablation-result.json",
+        "binding": {
+          "person_id": "l0.p142_siger",
+          "res_name": "l0.p1045_bandits_male03"
+        },
+        "viewer_started": false,
+        "refused_with": "binding mismatch: person 'l0.p142_siger' resolves to res_name 'L0.P1035_Siger' but the binding declares 'l0.p1045_bandits_male03'",
+        "binding_mismatch_reported": true,
+        "note": "The ablation runs in its OWN --run-tag directory, so it cannot overwrite the acceptance artifact."
+      },
+      "independent_of_the_producers_own_output": "The harness re-reads the person script with its OWN regex and re-reads the .pad and both animation members from the archives, then decodes the BOUND member itself and crops the cell the producer selected. Every fed frame is compared pixel-by-pixel with that independent crop. The producer's own describe()/frame() output is never the identity evidence."
+    },
+    "observation_class": "PORT_ONLY calculated viewer behavior exercised through the real Tk RL_5 consumer and its own real ground bind; the appearance resources, the chain and the package members are SOURCE (shipped archive content, decoded independently)."
+  },
+  "new_executable_behavior": {
+    "present": true,
+    "production_code_changed": true,
+    "note": "The RL_5 viewer now resolves the controlled actor's appearance through the native person chain at start-up, refuses a binding whose chain does not resolve to the declared family, and publishes the chain steps, the exact member paths and their digests with the running window's status."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. The retained native observation used here is the already-recorded native appearance producer and the packaged archive content; the consumer acceptance is the project's own Tk RL_5 viewer."
+  },
+  "reused_evidence": {
+    "prior_art": "evidence/client-dialogue-cs-20261004.json - the retained client loader, animation-state and person-census entries. Iteration1015 re-derived the same loader addresses and templates and cross-checked them; it does not re-claim them.",
+    "c027": "evidence/product-iteration-1009.json (the admitted exemplar and its PORT_ONLY scope)",
+    "c028": "evidence/product-iteration-1014.json and runs/iteration1014-acceptance-composition/ (the retained scheduled-display pixel-reconstruction method, reused verbatim in substance)",
+    "controlled_actor": "evidence/scenarios/slot1-rl5-movement.json - the controlled entity (player_index 0, entity_id 1, client selected entity 1)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 1, G6"
+  },
+  "new_runtime_evidence": {
+    "harness": "runs/iteration1015-appearance-binding/viewer_verify.py",
+    "harness_sha256": "b570906ac0bc06b1d2df5c7d64a605e9e3bf7aac4dff5a7a1b2ce1c203449cd1",
+    "red_green_script": "runs/iteration1015-appearance-binding/red_green_log.py",
+    "red_green_script_sha256": "0ff9ae93650a52aa2909387f07e606ef4b845ab56d2ad03065cb0af8c1e3aafb",
+    "red_green_log": "runs/iteration1015-appearance-binding/red-green-log.json",
+    "scale_1": "runs/iteration1015-appearance-binding/viewer-scale1/",
+    "scale_2": "runs/iteration1015-appearance-binding/viewer-scale2/",
+    "ablation": "runs/iteration1015-appearance-binding/ablation-wrong-binding/",
+    "source_identity": {
+      "replay/entity_presentation.py": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+      "replay/input_play.py": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872",
+      "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+      "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c",
+      "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+      "replay/csx.py": "b5e2eab17135d6222ce0a59c798ac9cdf3cfb92bdaba44d088c3fe4ca07fb984",
+      "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "evidence/scenarios/slot1-rl5-terrain-detours.json": "e4c9d21d48b37c1322c1a60751ab8e4a299c54885a6c54179adb0507a7c19f59"
+    }
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "module": "tests/test_entity_presentation.py",
+      "tests": 17,
+      "result": "OK",
+      "added_in_this_iteration": [
+        "test_the_producer_refuses_a_bare_resource_name",
+        "test_the_binding_resolves_through_the_native_chain",
+        "test_a_mismatched_binding_is_rejected",
+        "test_an_absent_person_id_is_rejected",
+        "test_a_state_without_a_pad_record_is_rejected",
+        "test_the_producer_publishes_its_binding_provenance"
+      ],
+      "coverage_floor": "tests/run_all.py: test_entity_presentation.py 11 -> 17"
+    },
+    "red_green_detail": [
+      {
+        "phase": "GREEN",
+        "holds": true,
+        "probes": {
+          "bare_resource_name_refused": true,
+          "mismatched_binding_refused": true,
+          "chain_resolution_available": true,
+          "chain_resolves_declared_family": true,
+          "all_probes_hold": true
+        }
+      },
+      {
+        "phase": "RED",
+        "holds": true,
+        "probes": {
+          "bare_resource_name_refused": false,
+          "mismatched_binding_refused": false,
+          "chain_resolution_available": false,
+          "chain_resolves_declared_family": false,
+          "all_probes_hold": false
+        }
+      },
+      {
+        "phase": "GREEN-again",
+        "holds": true,
+        "probes": {
+          "bare_resource_name_refused": true,
+          "mismatched_binding_refused": true,
+          "chain_resolution_available": true,
+          "chain_resolves_declared_family": true,
+          "all_probes_hold": true
+        }
+      }
+    ],
+    "red_green_procedure": "red_green_log.py extracts the PRE-CHANGE replay/entity_presentation.py from git HEAD into a scratch directory outside the module path and loads it under its own module name, then runs the SAME observing probes against both versions. The RED case observes exactly the removed behaviour: a bare resource name is accepted and a family the chain does not resolve to is accepted silently. The working tree is never modified and the scratch directory is removed.",
+    "actual_consumer": "Fresh real Tk RL_5 sessions at scales 1 and 2 with the admitted iteration1006-northeast-detour-command world input, a real ground click on the supported north-extension cell (76,68) through the real Label <Button-1> bind, a stationary idle window and a moving walk window.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK. The full discovery run reports 4 errors, all PRE-EXISTING and unrelated (test_cscript_dialogue_subset and test_kotar_reply_focus_preflight, the latter failing on the unrelated dirty automation/lifecycle.py pin).",
+    "cleanup": "The verifier exited cleanly through its own owned Tk shutdown. No GoldenLand/DXWnd/native process was launched. The red/green scratch directory was removed."
+  },
+  "remaining_limits": [
+    "The controlled actor's ASSOCIATION with the bound family stays PORT_ONLY: the native party body is engine-built and no packaged person script names the party, so no exact native-backed controlled-actor appearance RESOURCE exists. The plan's success criterion 'one exact controlled-native-actor appearance association' is NOT met on the resource-identity reading and is not claimed; what is delivered is the native producer, a chain-resolved binding and a fail-closed consumer.",
+    "No native actor VIEW of the controlled actor was compared. The retained native frame of l1_3 shows the level's inhabitants, and the controlled actor is outside the captured camera window, so a pixel comparison of the controlled actor against a native view was not established.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY. The .pad candidate anchor fields at +24/+28 are recorded but unconsumed.",
+    "The party base body (the wear.pak paperdoll base) remains unlocated; the retained prior art's eight scoped negatives were not re-run, and this iteration did not attempt the party-spawn path.",
+    "Equipment layers on the controlled actor are not modelled at all."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1015,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1015 bumps the STATE header counter to 1015 and replaces the single Current NEXT. Only the iteration's own files are staged; the pre-existing unrelated dirty work in the tree is left untouched."
+  },
+  "next_action": "Request the RE-C029 interval review (N=4, 1 of 4 starts consumed) with the reviewable question: the plan's native-backed controlled-actor resource identity is not achievable on the recovered facts, so the review must either accept the chain-resolved explicit PORT_ONLY admission plus the recovered native producer, or re-plan the cycle onto the party-spawn / wear.pak base-body route."
+}

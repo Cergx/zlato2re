@@ -10,6 +10,14 @@ consumer only**: it observes movement state and never writes back to
 
 What is SOURCE-BACKED (established, not invented here)
 ------------------------------------------------------
+* The APPEARANCE CHAIN is the client's own (PROVEN_STATIC, the client's person
+  loader): a person id names `scripts\\persons\\<person_id>.scr`, that script's
+  `res_name:` key names the resource family, and the family carries
+  `persons\\<res_name>\\<res_name>.pad` plus
+  `persons\\<res_name>\\animation\\<state>.csx`. `resolve_appearance_binding`
+  walks exactly that chain and verifies every step, so a binding is
+  chain-resolved, not a bare constant. The port's `scene_render` already
+  implements the same two-hop lookup for level persons.
 * The sprite sheets are the shipped `persons.pak` members
   `persons\\l0.p1035_siger\\animation\\{tb_stay,tb_go}.csx`, decoded with the
   repository's existing CSX decoder and pixel convention (BGRA palette,
@@ -31,9 +39,14 @@ What is SOURCE-BACKED (established, not invented here)
 
 What is explicitly PORT_ONLY (asserted nowhere as native)
 --------------------------------------------------------
-* The exemplar's association with controlled entity 1. `rl_5` declares no
-  persons at all (0 placements), so no scene-declared appearance exists; the
-  family is an admitted stand-in, NOT native actor identity.
+* The controlled actor's ASSOCIATION with this family. The native party body
+  is engine-built (the client resolves every person through the chain above,
+  and no person script names the party; the L1_3 level entity list recovered
+  from the save's `BT_ENTS` chunk holds only level persons). So the RL_5
+  controlled actor has NO native appearance resource: the family is an
+  explicit admitted stand-in, NOT native actor identity. It is published as
+  `CONTROLLED_ACTOR_BINDING`, a distinct PORT_ONLY admission, and it is
+  resolved through the native chain like any other binding.
 * `direction_row`: mapping the native heading onto one of the sheet's rows. The
   sheet's own row order is NOT established. Only the row COUNT is source-backed
   (5 idle rows, 9 movement rows). A monotone bucket is used so a direction
@@ -52,7 +65,10 @@ or a success placeholder.
 """
 from __future__ import annotations
 
-EXEMPLAR_RES_NAME = 'l0.p1035_siger'
+import hashlib
+import re
+from dataclasses import dataclass
+
 ANIM_IDLE = 'tb_stay'
 ANIM_WALK = 'tb_go'
 
@@ -64,18 +80,123 @@ IDLE_DIRECTIONS = 8
 WALK_DIRECTIONS = 16
 
 PROVENANCE = {
-    'res_name': 'PORT_ONLY',
-    'sheet_keys': 'SOURCE',
+    'appearance_chain': 'SOURCE',
+    'package_members': 'SOURCE',
     'frame_geometry': 'SOURCE',
     'anim_selection': 'SOURCE',
-    'anchor': 'SOURCE',
     'heading_input': 'SOURCE',
+    'controlled_actor_association': 'PORT_ONLY',
+    'anchor': 'PORT_ONLY',
     'direction_row': 'PORT_ONLY',
     'phase_clock': 'PORT_ONLY',
     'mirror': 'PORT_ONLY',
 }
 
 _BACK = chr(92)
+
+# The client's own person-script key syntax (PROVEN_STATIC: the client reads
+# `scripts\persons\%s.scr` and searches the script for the `res_name:` key).
+_RES_NAME_RE = re.compile(r'res_name\s*:\s*"([^"]*)"')
+
+
+@dataclass(frozen=True)
+class AppearanceBinding:
+    """Immutable provenance of ONE actor -> appearance-resource binding.
+
+    `person_id` is the native person id the client's loader resolves: it reads
+    `scripts\\persons\\<person_id>.scr`, takes that script's `res_name:` key
+    and loads `persons\\<res_name>\\<res_name>.pad` plus
+    `persons\\<res_name>\\animation\\<state>.csx`.
+
+    `res_name` is the family the chain MUST resolve to. A chain that resolves
+    to a different family is a MISMATCHED binding and is rejected - the
+    resolver never falls back to another family or to a global default.
+    """
+
+    person_id: str
+    res_name: str
+    idle_state: str = ANIM_IDLE
+    walk_state: str = ANIM_WALK
+    classification: str = 'PORT_ONLY'
+    note: str = ''
+
+
+# The RL_5 controlled actor's binding. The native party body is engine-built
+# and no person script names the party, so the controlled actor has no native
+# appearance resource; this family is an explicitly admitted stand-in, reached
+# through the native chain from person id `l0.p142_siger` (person id
+# `l0.p898_victor` resolves to the SAME family, `res_name: L0.P1035_Siger`).
+CONTROLLED_ACTOR_BINDING = AppearanceBinding(
+    person_id='l0.p142_siger',
+    res_name='l0.p1035_siger',
+    classification='PORT_ONLY',
+    note=('admitted stand-in for the RL_5 controlled actor; the family is '
+          'chain-resolved from scripts\\persons\\l0.p142_siger.scr '
+          '(res_name: L0.P1035_Siger), also reached from l0.p898_victor'))
+
+
+def resolve_appearance_binding(binding, scripts_pak, persons_pak):
+    """Resolve ONE binding through the native client chain, or fail closed.
+
+    Returns a dict with the exact package members (path, byte size, SHA-256)
+    and the chain steps. Raises `PresentationResourceError` when a step is
+    absent or when the chain resolves to a family other than the one the
+    binding declares: the binding is never silently replaced.
+    """
+    if scripts_pak is None or persons_pak is None:
+        raise PresentationResourceError(
+            'the native appearance chain needs both the scripts and the '
+            'persons archive')
+    script_key = ('scripts' + _BACK + 'persons' + _BACK
+                  + binding.person_id.lower() + '.scr')
+    if script_key not in scripts_pak.by_name:
+        raise PresentationResourceError(
+            'person script %r is absent: the binding cannot be resolved '
+            'through the native chain' % script_key)
+    text = scripts_pak.read(script_key).decode('cp1251', 'replace')
+    match = _RES_NAME_RE.search(text)
+    if not match:
+        raise PresentationResourceError(
+            'person script %r carries no res_name: key' % script_key)
+    res = match.group(1)
+    if res.lower() != binding.res_name.lower():
+        raise PresentationResourceError(
+            'binding mismatch: person %r resolves to res_name %r but the '
+            'binding declares %r' % (binding.person_id, res, binding.res_name))
+    family = res.lower()
+    pad_key = 'persons' + _BACK + family + _BACK + family + '.pad'
+    if pad_key not in persons_pak.by_name:
+        raise PresentationResourceError(
+            'missing .pad descriptor %r for family %r' % (pad_key, family))
+    members = {'pad': pad_key}
+    for role, state in (('idle', binding.idle_state),
+                        ('walk', binding.walk_state)):
+        key = ('persons' + _BACK + family + _BACK + 'animation' + _BACK
+               + state + '.csx')
+        if key not in persons_pak.by_name:
+            raise PresentationResourceError(
+                'missing %s animation sheet %r for family %r'
+                % (role, key, family))
+        members[role] = key
+    digests = {}
+    for role, key in members.items():
+        data = persons_pak.read(key)
+        digests[role] = {'member': key, 'size': len(data),
+                         'sha256': hashlib.sha256(data).hexdigest()}
+    return {
+        'binding': binding,
+        'person_script': script_key,
+        'res_name': res,
+        'family': family,
+        'chain': (
+            'scripts\\persons\\%s.scr' % binding.person_id.lower(),
+            'res_name: -> %s' % res,
+            'persons\\%s\\%s.pad' % (family, family),
+            'persons\\%s\\animation\\%s.csx' % (family, binding.idle_state),
+            'persons\\%s\\animation\\%s.csx' % (family, binding.walk_state),
+        ),
+        'members': digests,
+    }
 
 
 def sheet_key(res_name, anim):
@@ -112,8 +233,14 @@ def direction_row(heading, rows):
 class EntityPresentation:
     """Frame producer for the controlled entity (observe-only)."""
 
-    def __init__(self, res_name=EXEMPLAR_RES_NAME):
-        self.res_name = res_name
+    def __init__(self, binding):
+        if not isinstance(binding, AppearanceBinding):
+            raise PresentationResourceError(
+                'an AppearanceBinding is required; this module no longer '
+                'associates a resource family with the controlled entity')
+        self.binding = binding
+        self.res_name = binding.res_name.lower()
+        self._resolved = None
         self._pak = None
         self._sheets = {}
         self._records = {}
@@ -126,14 +253,19 @@ class EntityPresentation:
         self._tick_ms = None
 
     # -- resource side -----------------------------------------------------
-    def load(self, persons_pak):
-        """Decode both admitted sheets ONCE and validate their geometry."""
-        if persons_pak is None:
-            raise PresentationResourceError(
-                'persons archive is required to resolve %s' % self.res_name)
+    def load(self, persons_pak, scripts_pak):
+        """Resolve the binding through the native chain, then decode its sheets.
+
+        The binding is resolved BEFORE any decoding: an absent or mismatched
+        chain raises `PresentationResourceError` and no sheet is decoded, so a
+        rejected binding can never reach the display.
+        """
+        self._resolved = resolve_appearance_binding(
+            self.binding, scripts_pak, persons_pak)
+        self.res_name = self._resolved['family']
         from csx import decode as csx_decode
         import scene_render as sr
-        for anim in (ANIM_IDLE, ANIM_WALK):
+        for anim in (self.binding.idle_state, self.binding.walk_state):
             key = sheet_key(self.res_name, anim)
             if key not in persons_pak.by_name:
                 raise PresentationResourceError('missing animation sheet %r' % key)
@@ -169,7 +301,8 @@ class EntityPresentation:
         """
         if self._pak is None:
             raise PresentationResourceError('load() must run before update()')
-        anim = ANIM_WALK if (moving or turning) else ANIM_IDLE
+        anim = (self.binding.walk_state if (moving or turning)
+                else self.binding.idle_state)
         cols = self._records[anim]['cols']
         rows = self._records[anim]['rows']
         pace_ms = self._records[anim]['duration_ms']
@@ -192,6 +325,7 @@ class EntityPresentation:
     def state(self):
         return {
             'res_name': self.res_name,
+            'binding': self.binding_provenance(),
             'anim': self._anim,
             'direction_index': (direction_index(self._heading)[0]
                                 if self._heading is not None else None),
@@ -212,13 +346,40 @@ class EntityPresentation:
             'provenance': dict(PROVENANCE),
         }
 
+    def binding_provenance(self):
+        """The resolved binding: chain steps, exact members, classification."""
+        resolved = self._resolved
+        if resolved is None:
+            return {'person_id': self.binding.person_id,
+                    'declared_res_name': self.binding.res_name,
+                    'classification': self.binding.classification,
+                    'resolved': False,
+                    'note': self.binding.note}
+        return {
+            'person_id': self.binding.person_id,
+            'declared_res_name': self.binding.res_name,
+            'res_name': resolved['res_name'],
+            'family': resolved['family'],
+            'person_script': resolved['person_script'],
+            'chain': list(resolved['chain']),
+            'members': {role: dict(info)
+                        for role, info in resolved['members'].items()},
+            'idle_state': self.binding.idle_state,
+            'walk_state': self.binding.walk_state,
+            'classification': self.binding.classification,
+            'resolved': True,
+            'note': self.binding.note,
+        }
+
     def describe(self):
+        tag = self.binding.classification
         if self._anim is None:
-            return 'PORT_ONLY presentation %s: no state yet' % self.res_name
-        return ('PORT_ONLY presentation %s: %s row %d/%d frame %d/%d (heading %s -> '
-                'row PORT_ONLY bucket; pacing PORT_ONLY)' % (
-                    self.res_name, self._anim, self._row,
-                    self._records[self._anim]['rows'], self._col,
+            return '%s presentation %s (person %s): no state yet' % (
+                tag, self.res_name, self.binding.person_id)
+        return ('%s presentation %s (person %s): %s row %d/%d frame %d/%d '
+                '(heading %s -> row PORT_ONLY bucket; pacing PORT_ONLY)' % (
+                    tag, self.res_name, self.binding.person_id, self._anim,
+                    self._row, self._records[self._anim]['rows'], self._col,
                     self._records[self._anim]['cols'], self._heading))
 
     # -- frame side --------------------------------------------------------

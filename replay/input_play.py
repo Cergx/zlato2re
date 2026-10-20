@@ -37,7 +37,7 @@ _REPLAY = os.path.dirname(os.path.abspath(__file__))
 if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
-from entity_presentation import EntityPresentation
+from entity_presentation import CONTROLLED_ACTOR_BINDING, EntityPresentation
 from host_data import pak_data_dir
 from scene_render import (DEBUG_MARK, Player, _composite_persons,
                           load_player_bmp, render_with_player)
@@ -522,10 +522,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     entity_presentation = None
     sprite = None
     if movement is not None:
-        if persons_pak is None:
+        if persons_pak is None or scripts_pak is None:
             from scene_render import _appearance_paks
-            persons_pak = _appearance_paks()[1]
-        entity_presentation = EntityPresentation().load(persons_pak)
+            _scripts_pak, _persons_pak = _appearance_paks()
+            if scripts_pak is None:
+                scripts_pak = _scripts_pak
+            if persons_pak is None:
+                persons_pak = _persons_pak
+        # The controlled actor's appearance is an EXPLICIT binding, resolved
+        # through the native person chain (person id -> scripts\persons\<id>.scr
+        # -> res_name -> persons\<res>\<res>.pad + animation sheets). An absent
+        # or mismatched chain raises HERE, at viewer start.
+        entity_presentation = EntityPresentation(
+            CONTROLLED_ACTOR_BINDING).load(persons_pak, scripts_pak)
         # Establish the initial admitted idle frame before the first paint. The
         # mover has no processed clock yet, so the phase starts at that clock's
         # documented base (0); it is not an invented world tick.

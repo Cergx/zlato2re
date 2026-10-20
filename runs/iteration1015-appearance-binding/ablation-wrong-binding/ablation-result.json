@@ -1,0 +1,23 @@
+{
+  "iteration": "Iteration1015",
+  "cycle_id": "RE-C029",
+  "mode": "wrong-binding-ablation",
+  "binding": {
+    "person_id": "l0.p142_siger",
+    "res_name": "l0.p1045_bandits_male03"
+  },
+  "viewer_started": false,
+  "refused_with": "binding mismatch: person 'l0.p142_siger' resolves to res_name 'L0.P1035_Siger' but the binding declares 'l0.p1045_bandits_male03'",
+  "binding_mismatch_reported": true,
+  "source_identity": {
+    "replay/entity_presentation.py": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+    "replay/input_play.py": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872",
+    "replay/ground_movement.py": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0",
+    "replay/ground_routes.py": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/csx.py": "b5e2eab17135d6222ce0a59c798ac9cdf3cfb92bdaba44d088c3fe4ca07fb984",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "e4c9d21d48b37c1322c1a60751ab8e4a299c54885a6c54179adb0507a7c19f59"
+  },
+  "harness_sha256": "b570906ac0bc06b1d2df5c7d64a605e9e3bf7aac4dff5a7a1b2ce1c203449cd1"
+}
