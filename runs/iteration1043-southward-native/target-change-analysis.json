@@ -1,0 +1,72 @@
+{
+  "classification": "OFFLINE_REPLAY_OF_CAPTURED_POSITION_AND_FINAL_DOWN_ROWS",
+  "native_mouse_down": false,
+  "position_frame": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+  "position_start": [
+    73,
+    81
+  ],
+  "position_target": [
+    76,
+    85
+  ],
+  "position_route": [
+    [
+      73,
+      84
+    ],
+    [
+      75,
+      85
+    ],
+    [
+      76,
+      85
+    ],
+    [
+      76,
+      85
+    ]
+  ],
+  "final_down_frame": "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e",
+  "final_down_start": [
+    73,
+    81
+  ],
+  "final_selector_target": [
+    77,
+    85
+  ],
+  "final_selector_route": [
+    [
+      74,
+      84
+    ],
+    [
+      76,
+      85
+    ],
+    [
+      77,
+      85
+    ],
+    [
+      77,
+      85
+    ]
+  ],
+  "final_candidate_count": 12,
+  "changed_occupancy_cells": 8,
+  "changed_occupancy_indices": [
+    311,
+    389,
+    463,
+    466,
+    489,
+    492,
+    515,
+    518
+  ],
+  "down_selected_entity_id": 1,
+  "down_phase": "iteration1043-southward-down"
+}

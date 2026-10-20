@@ -1,0 +1,941 @@
+{
+  "schema": "zlato2re.selector-replay-inputs.v1",
+  "classification": "CAPTURED_NATIVE_INPUT_ROWS; OFFLINE_REPLAY_ONLY",
+  "source": {
+    "run_id": "iteration1043-southward-native",
+    "samples": "samples.json",
+    "world_frames": "world-frames.json",
+    "adaptive_selections": "adaptive-selections.json"
+  },
+  "position_selection": {
+    "source_world_frame": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+    "start_cell": [
+      73,
+      81
+    ],
+    "target": [
+      76,
+      85
+    ],
+    "calculated_route": [
+      [
+        73,
+        84
+      ],
+      [
+        75,
+        85
+      ],
+      [
+        76,
+        85
+      ],
+      [
+        76,
+        85
+      ]
+    ],
+    "manhattan_distance": 7,
+    "client_cell_center": [
+      742,
+      475
+    ],
+    "candidate_count": 19,
+    "occupancy_le_i32_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "footprint": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "camera_fields": [
+      176,
+      294
+    ],
+    "viewport": [
+      0,
+      0
+    ],
+    "label": "PORT_CALCULATED_EXPECTATION_NOT_NATIVE_OBSERVATION"
+  },
+  "position_sample": {
+    "t": 1030792.8874172,
+    "phase": "iteration1043-southward-positioning",
+    "owner": "0x3cccc00",
+    "selected_party_slot": 0,
+    "selected_entity_id": 1,
+    "pending_command": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cursor_world": [
+      794,
+      987
+    ],
+    "camera_fields_9590": [
+      176,
+      294,
+      44,
+      73
+    ],
+    "viewport_95bc": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "entities": [
+      {
+        "id": 1,
+        "object": "0x109895f0",
+        "resource_key": 2249347597,
+        "resource": "-2045619699",
+        "flags": 66,
+        "position": [
+          882,
+          733
+        ],
+        "grid": [
+          73,
+          81
+        ],
+        "direction": 9,
+        "action": 0,
+        "name": "Cergx"
+      },
+      {
+        "id": 2,
+        "object": "0x1098a068",
+        "resource_key": 69,
+        "resource": "L0.P1044_Zemfira",
+        "flags": 66,
+        "position": [
+          964,
+          691
+        ],
+        "grid": [
+          80,
+          76
+        ],
+        "direction": 13,
+        "action": 5,
+        "name": "Земфира"
+      },
+      {
+        "id": 3,
+        "object": "0x1098aae0",
+        "resource_key": 126,
+        "resource": "L0.M14_Ghost_Guard",
+        "flags": 66,
+        "position": [
+          922,
+          746
+        ],
+        "grid": [
+          76,
+          82
+        ],
+        "direction": 2,
+        "action": 5,
+        "name": "Илон"
+      }
+    ],
+    "control_stage": "baseline",
+    "server": {
+      "world": "0x3f743a8",
+      "player_index": 0,
+      "player_record": "0x3ccd328",
+      "entity_id": 1,
+      "actor": "0x104ce858",
+      "vtable": "0x1408e4a8",
+      "position": [
+        882,
+        733
+      ],
+      "movement_mode": 1,
+      "queue_read": 0,
+      "queue_write": 0,
+      "queue_aux": [
+        0,
+        4194124
+      ],
+      "queue_records": [
+        [
+          10420136,
+          4286185393,
+          4285399265,
+          8519751
+        ],
+        [
+          4292476730,
+          4285792296,
+          8978612,
+          5963747
+        ],
+        [
+          4285267871,
+          4292476918,
+          1966278,
+          4291559538
+        ],
+        [
+          1244795,
+          4293918686,
+          4294902359,
+          13434712
+        ],
+        [
+          4288871871,
+          4279173493,
+          22610269,
+          13172318
+        ],
+        [
+          4275765082,
+          8847608,
+          13303905,
+          4285857598
+        ],
+        [
+          6815486,
+          4291756187,
+          4285464756,
+          24903280
+        ],
+        [
+          4290903876,
+          4267770205,
+          27852755,
+          12385908
+        ],
+        [
+          4261478402,
+          8257750,
+          15990708,
+          4274126636
+        ],
+        [
+          983048,
+          9764990,
+          4281204775,
+          1441717
+        ],
+        [
+          8126353,
+          4283039883,
+          4290642052,
+          5570266
+        ],
+        [
+          4287955010,
+          4290118166,
+          6881100,
+          4292214455
+        ],
+        [
+          4286710186,
+          6029444,
+          2424496,
+          4284743752
+        ],
+        [
+          4294901957,
+          5177397,
+          4292476915,
+          4289003371
+        ],
+        [
+          4287299750,
+          7799025,
+          14941902,
+          4280680409
+        ],
+        [
+          4286906741,
+          24379188,
+          4291231502,
+          4274651449
+        ],
+        [
+          16711690,
+          5766893,
+          4275306613,
+          7864481
+        ],
+        [
+          10420132,
+          4284284898,
+          3801179,
+          7209013
+        ],
+        [
+          4288479189,
+          327638,
+          2752625,
+          2162734
+        ],
+        [
+          9174923,
+          4293656699,
+          4289855621,
+          7274257
+        ],
+        [
+          4293197876,
+          4288151861,
+          7929589,
+          4294901541
+        ],
+        [
+          4286513477,
+          12189694,
+          10288904,
+          4282318907
+        ],
+        [
+          4292018223,
+          13369318,
+          1572754,
+          4286709573
+        ],
+        [
+          4292608190,
+          3014724,
+          1375837,
+          4291297426
+        ],
+        [
+          524732,
+          5242500,
+          4287102670,
+          4283498940
+        ],
+        [
+          4259953,
+          1441392,
+          4285005816,
+          4294443312
+        ],
+        [
+          5177254,
+          4289330974,
+          4286251244,
+          2031810
+        ],
+        [
+          7864069,
+          4292018126,
+          4288610523,
+          7733225
+        ],
+        [
+          393081,
+          4280156178,
+          4456612,
+          10747954
+        ],
+        [
+          4279369506,
+          4285595662,
+          12517627,
+          4294180758
+        ],
+        [
+          4284874684,
+          4915362,
+          5832603,
+          4288937999
+        ],
+        [
+          4290052284,
+          3276645,
+          1966097,
+          4294115547
+        ]
+      ],
+      "movement": {
+        "action": 0,
+        "animation": 0,
+        "heading": 1,
+        "frame": 9,
+        "tick_ms": 71,
+        "tick_clock": 146802,
+        "global_clock": 146859,
+        "next_float": [
+          882.0,
+          733.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "segment_stop_world": [
+          8650795,
+          2097094
+        ],
+        "previous_float": [
+          882.0,
+          733.0
+        ],
+        "path_count": 0,
+        "path_remaining": 0,
+        "path_cells": [],
+        "profile_xy_step": [
+          0.0,
+          0.0
+        ],
+        "turn_sign": 4292673442,
+        "turn_target": 4294377461,
+        "turn_complete": 1
+      },
+      "route": {
+        "initialized": 0,
+        "remaining_index": 0,
+        "retry": 0,
+        "cell_transition_pending": 65521,
+        "next_cell": [
+          73,
+          81
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "obstacle_at_destination": -1,
+        "last_index": 0,
+        "cells": [
+          [
+            -4063338,
+            -10354833
+          ]
+        ],
+        "footprint": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "request_hex": "0000000000000000000000000000000000000000281f40100900000001000000ffffffffd4e94c100000000000000000"
+      }
+    },
+    "world_frame": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+    "navigation_collision_mode": 0
+  },
+  "final_down_sample": {
+    "t": 1030792.9701007,
+    "phase": "iteration1043-southward-down",
+    "owner": "0x3cccc00",
+    "selected_party_slot": 0,
+    "selected_entity_id": 1,
+    "pending_command": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cursor_world": [
+      918,
+      769
+    ],
+    "camera_fields_9590": [
+      176,
+      294,
+      44,
+      73
+    ],
+    "viewport_95bc": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "entities": [
+      {
+        "id": 1,
+        "object": "0x109895f0",
+        "resource_key": 2249347597,
+        "resource": "-2045619699",
+        "flags": 66,
+        "position": [
+          882,
+          733
+        ],
+        "grid": [
+          73,
+          81
+        ],
+        "direction": 11,
+        "action": 0,
+        "name": "Cergx"
+      },
+      {
+        "id": 2,
+        "object": "0x1098a068",
+        "resource_key": 69,
+        "resource": "L0.P1044_Zemfira",
+        "flags": 66,
+        "position": [
+          967,
+          696
+        ],
+        "grid": [
+          80,
+          77
+        ],
+        "direction": 15,
+        "action": 5,
+        "name": "Земфира"
+      },
+      {
+        "id": 3,
+        "object": "0x1098aae0",
+        "resource_key": 126,
+        "resource": "L0.M14_Ghost_Guard",
+        "flags": 66,
+        "position": [
+          926,
+          743
+        ],
+        "grid": [
+          77,
+          82
+        ],
+        "direction": 3,
+        "action": 5,
+        "name": "Илон"
+      }
+    ],
+    "control_stage": "baseline",
+    "server": {
+      "world": "0x3f743a8",
+      "player_index": 0,
+      "player_record": "0x3ccd328",
+      "entity_id": 1,
+      "actor": "0x104ce858",
+      "vtable": "0x1408e4a8",
+      "position": [
+        882,
+        733
+      ],
+      "movement_mode": 1,
+      "queue_read": 0,
+      "queue_write": 0,
+      "queue_aux": [
+        0,
+        4194124
+      ],
+      "queue_records": [
+        [
+          10420136,
+          4286185393,
+          4285399265,
+          8519751
+        ],
+        [
+          4292476730,
+          4285792296,
+          8978612,
+          5963747
+        ],
+        [
+          4285267871,
+          4292476918,
+          1966278,
+          4291559538
+        ],
+        [
+          1244795,
+          4293918686,
+          4294902359,
+          13434712
+        ],
+        [
+          4288871871,
+          4279173493,
+          22610269,
+          13172318
+        ],
+        [
+          4275765082,
+          8847608,
+          13303905,
+          4285857598
+        ],
+        [
+          6815486,
+          4291756187,
+          4285464756,
+          24903280
+        ],
+        [
+          4290903876,
+          4267770205,
+          27852755,
+          12385908
+        ],
+        [
+          4261478402,
+          8257750,
+          15990708,
+          4274126636
+        ],
+        [
+          983048,
+          9764990,
+          4281204775,
+          1441717
+        ],
+        [
+          8126353,
+          4283039883,
+          4290642052,
+          5570266
+        ],
+        [
+          4287955010,
+          4290118166,
+          6881100,
+          4292214455
+        ],
+        [
+          4286710186,
+          6029444,
+          2424496,
+          4284743752
+        ],
+        [
+          4294901957,
+          5177397,
+          4292476915,
+          4289003371
+        ],
+        [
+          4287299750,
+          7799025,
+          14941902,
+          4280680409
+        ],
+        [
+          4286906741,
+          24379188,
+          4291231502,
+          4274651449
+        ],
+        [
+          16711690,
+          5766893,
+          4275306613,
+          7864481
+        ],
+        [
+          10420132,
+          4284284898,
+          3801179,
+          7209013
+        ],
+        [
+          4288479189,
+          327638,
+          2752625,
+          2162734
+        ],
+        [
+          9174923,
+          4293656699,
+          4289855621,
+          7274257
+        ],
+        [
+          4293197876,
+          4288151861,
+          7929589,
+          4294901541
+        ],
+        [
+          4286513477,
+          12189694,
+          10288904,
+          4282318907
+        ],
+        [
+          4292018223,
+          13369318,
+          1572754,
+          4286709573
+        ],
+        [
+          4292608190,
+          3014724,
+          1375837,
+          4291297426
+        ],
+        [
+          524732,
+          5242500,
+          4287102670,
+          4283498940
+        ],
+        [
+          4259953,
+          1441392,
+          4285005816,
+          4294443312
+        ],
+        [
+          5177254,
+          4289330974,
+          4286251244,
+          2031810
+        ],
+        [
+          7864069,
+          4292018126,
+          4288610523,
+          7733225
+        ],
+        [
+          393081,
+          4280156178,
+          4456612,
+          10747954
+        ],
+        [
+          4279369506,
+          4285595662,
+          12517627,
+          4294180758
+        ],
+        [
+          4284874684,
+          4915362,
+          5832603,
+          4288937999
+        ],
+        [
+          4290052284,
+          3276645,
+          1966097,
+          4294115547
+        ]
+      ],
+      "movement": {
+        "action": 0,
+        "animation": 0,
+        "heading": 1,
+        "frame": 11,
+        "tick_ms": 71,
+        "tick_clock": 146944,
+        "global_clock": 146976,
+        "next_float": [
+          882.0,
+          733.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "segment_stop_world": [
+          8650795,
+          2097094
+        ],
+        "previous_float": [
+          882.0,
+          733.0
+        ],
+        "path_count": 0,
+        "path_remaining": 0,
+        "path_cells": [],
+        "profile_xy_step": [
+          0.0,
+          0.0
+        ],
+        "turn_sign": 4292673442,
+        "turn_target": 4294377461,
+        "turn_complete": 1
+      },
+      "route": {
+        "initialized": 0,
+        "remaining_index": 0,
+        "retry": 0,
+        "cell_transition_pending": 65521,
+        "next_cell": [
+          73,
+          81
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          0,
+          0
+        ],
+        "obstacle_at_destination": -1,
+        "last_index": 0,
+        "cells": [
+          [
+            -4063338,
+            -10354833
+          ]
+        ],
+        "footprint": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "request_hex": "0000000000000000000000000000000000000000281f40100900000001000000ffffffffd4e94c100000000000000000"
+      }
+    },
+    "world_frame": "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e",
+    "navigation_collision_mode": 0
+  },
+  "world_frames": {
+    "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147": {
+      "bounds": [
+        54,
+        64,
+        80,
+        90
+      ],
+      "width": 100,
+      "height": 118,
+      "occupancy_le_i32_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "first_global_clock": 146859
+    },
+    "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e": {
+      "bounds": [
+        54,
+        64,
+        80,
+        90
+      ],
+      "width": 100,
+      "height": 118,
+      "occupancy_le_i32_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000ffffffff030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000100000001000000ffffffff030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff030000000300000003000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "first_global_clock": 146942
+    }
+  },
+  "frame_occupancy_sha256": {
+    "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+    "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e": "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e"
+  }
+}

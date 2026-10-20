@@ -1,0 +1,5 @@
+pre-down candidate/frame controls passed
+transform-only validation passed; no game process launched
+actual southward positioning/final-down selector controls passed
+retained frame candidate: [73, 81] -> [65, 82] route [(69, 83), (66, 83), (65, 82), (65, 82)] frame 50b904fabaf89dfb380e74f9cf67e5fe5b9f6c2ee6831b0cf558bf13956a4b74
+invalid final-down actor rejected before input; no game process launched

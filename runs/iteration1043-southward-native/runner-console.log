@@ -1,0 +1,26 @@
+FINGERPRINT authoritative_zlato2 68
+FINGERPRINT_COMPLETE authoritative_zlato2 {'file_count': 68, 'sha256': '1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d'}
+FINGERPRINT authoritative_dxwnd 2612
+FINGERPRINT_COMPLETE authoritative_dxwnd {'file_count': 2612, 'sha256': '978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89'}
+FINGERPRINT legacy_zlato2 76078
+FINGERPRINT_COMPLETE legacy_zlato2 {'file_count': 76078, 'sha256': '181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80'}
+FINGERPRINT authoritative_zlato2 68
+FINGERPRINT_COMPLETE authoritative_zlato2 {'file_count': 68, 'sha256': '1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d'}
+FINGERPRINT authoritative_dxwnd 2612
+FINGERPRINT_COMPLETE authoritative_dxwnd {'file_count': 2612, 'sha256': '978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89'}
+FINGERPRINT legacy_zlato2 76078
+FINGERPRINT_COMPLETE legacy_zlato2 {'file_count': 76078, 'sha256': '181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80'}
+BEFORE_COMMAND_READY
+FINGERPRINT authoritative_zlato2 68
+FINGERPRINT_COMPLETE authoritative_zlato2 {'file_count': 68, 'sha256': '1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d'}
+FINGERPRINT authoritative_dxwnd 2612
+FINGERPRINT_COMPLETE authoritative_dxwnd {'file_count': 2612, 'sha256': '978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89'}
+FINGERPRINT legacy_zlato2 76078
+FINGERPRINT_COMPLETE legacy_zlato2 {'file_count': 76078, 'sha256': '181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80'}
+{
+  "run": "C:\\re\\zlato2re\\runs\\iteration1043-southward-native",
+  "status": "NOT_RUN / PREREQUISITE_FAILED",
+  "reply_selection": "NOT_RUN",
+  "cleanup_ok": true,
+  "error": "RuntimeError: final pre-down selector changed the intended target; aborting before mouse-down"
+}

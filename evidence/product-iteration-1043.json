@@ -1,0 +1,47 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1043,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Final pre-down target drift safely blocked native input",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Exercise the actual bounded southward selector at positioning and final-down hooks, then make one freshly gated native attempt only if final target/start/frame remain valid.",
+  "actual_result": {
+    "offline_controls": {
+      "source": "runs/iteration1043-southward-contract/observe_south.py",
+      "result": "Actual southward positioning/final-down selector controls passed; unchanged candidate accepted and invalid final-down actor rejected before input. No game process launched during validation."
+    },
+    "native_attempt": {
+      "run": "runs/iteration1043-southward-native",
+      "position_selection": {
+        "frame": "6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147",
+        "entity_id": 1,
+        "start": [73, 81],
+        "target": [76, 85],
+        "route": [[73, 84], [75, 85], [76, 85], [76, 85]]
+      },
+      "final_pre_down": {
+        "frame": "adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e",
+        "captured_start": [73, 81],
+        "offline_replayed_target": [77, 85],
+        "offline_replayed_route": [[74, 84], [76, 85], [77, 85], [77, 85]],
+        "candidate_count": 12,
+        "occupancy_cells_changed_between_frames": 8
+      },
+      "guard": "Final selector target differed from the positioning target; the attempt aborted before mouse-down. No command, native route, traversal or arrival was observed."
+    },
+    "cleanup": "runtime-observation reports cleanup.ok=true; owned game/DXWnd processes terminated; disposable reset succeeded with baseline hashes; external_writes=false; HKCU restored; configured authoritative/legacy fingerprints unchanged."
+  },
+  "classification": "ACTUAL_SELECTOR_PRE_DOWN_DRIFT_REPRODUCED_AND_FAIL_CLOSED; NO_NATIVE_COMMAND_OR_MOVEMENT_RESULT",
+  "next_action": "Analyze why the selector changes from [76,85] to [77,85] across the captured command gate using the retained raw inputs and positive control; do not repeat an equivalent blind click. Continue the independently corroborated southward route and actual Tk acceptance only when supported.",
+  "evidence": {
+    "adapter": "runs/iteration1043-southward-contract/observe_south.py",
+    "offline_validation": "runs/iteration1043-southward-offline/runner-console.log",
+    "native_log": "runs/iteration1043-southward-native/runner-console.log",
+    "selector_replay": "runs/iteration1043-southward-native/target-change-analysis.json",
+    "selector_replay_inputs": "runs/iteration1043-southward-native/selector-replay-inputs.json",
+    "runtime_cleanup": "runs/iteration1043-southward-native/runtime-observation.json",
+    "report": "runs/iteration1043-southward-contract/iteration-report.md"
+  }
+}

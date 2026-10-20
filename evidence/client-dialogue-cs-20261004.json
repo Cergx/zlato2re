@@ -20705,5 +20705,16 @@
     "scope_correction": "runs/iteration996-t11-server-observer/observer-scope-correction.md",
     "finding": "Verified Server table had 23 occupied slots and zero class-code-4 entries; the observer read names/scripts only for class-code-4 objects, so it inspected zero names and cannot assert global T11 absence. Two sampled Client type20 records referenced assets13-16, not11; they do not census all Client types. Final target gate explicitly ABORT; no T11 target input or transition. Re-observed terminal reply route changed MainQuest0->1, LastPhrase82->15151, LastAnswer15021->13699; GetWeapon stayed0; current owner39 gained kind25/reference1019/1 while equipment owner37 stayed empty. No gameplay behavior implemented.",
     "cleanup": "Harness reset=true, baseline hashes match, external_writes=false; owned GoldenLand/DXWnd process check empty."
-  }
+  },
+  "PRODUCT_ITERATION_1012_RE_C027_R4_ABLATION_PIXELS": {
+    "iteration": 1012,
+    "cycle_id": "RE-C027",
+    "status": "DELIVERED_R4_ACCEPTANCE_PENDING_REVIEW",
+    "product": "evidence/product-iteration-1012.json",
+    "scale_1": "runs/iteration1012-ablation-pixels/viewer-scale1/viewer-result.json",
+    "scale_2": "runs/iteration1012-ablation-pixels/viewer-scale2/viewer-result.json",
+    "finding": "Both actual Tk RL_5 consumer scales pixel-check every scheduled-display sample in the frozen/restored temporal ablation. Frozen preserves live world translation with one displayed actor appearance and fails; restore has four appearances in row6 and passes. Zero pixel reconstruction mismatches in all four windows; both sessions clean, 23 events, 0 errors. No production/native gameplay change.",
+    "next": "Finish exactly once; request an early fresh Sol review because C027 r4 acceptance is achieved. Do not declare cycle closure or dispatch Luna until the reviewer produces a genuine close/transition."
+  },
+  "iteration_1043_note": "Iteration1043 (RE-C032 r2/G2, first of three new starts) adapted the current1005 observer and passed actual southward positioning/final-down selector offline controls. One freshly gated disposable attempt selected entity1 [73,81]->[76,85] on frame 6e0d6bc2e19ced418cf6075188a9a00fcc1baeccf7e3b300f865dc6999794147; the captured final pre-down frame was adefd7b458b53162d0703d1e6f8fcaa2212f40c34be4b0b3002e0780332ec03e (raw identity in product evidence), whose offline replay through the same selector chose [77,85] with 12 candidates. Eight occupancy cells changed between the two captured frames. The pre-down guard aborted before mouse-down: no command, native route/traversal/arrival, or movement behavior was observed. This proves selector drift across the actual input gate, not the cause of earlier route mismatch or atomic planner inputs. Cleanup/reset and protected fingerprints passed; see evidence/product-iteration-1043.json and the run artifacts. state_max_lesson=133 and state_lesson_count=132 unchanged."
 }
