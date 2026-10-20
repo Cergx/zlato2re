@@ -1,0 +1,35 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1041,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "The native route parent has two candidate-validation paths; the southward branch remains unobserved",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Trace the southward first-waypoint discrepancy through the native search/parent validation call site and determine a safe exact-pre-down selector gate without repeating native input.",
+  "actual_result": {
+    "static_trace": {
+      "artifact": "runs/iteration1041-route-call-analysis/analysis.json",
+      "method": "Capstone-decoded the configured authoritative Server.dll at the exact VAs with tools/pedis.py; compared the call-site flow with the retained southward mismatch and Iteration1006 positive control.",
+      "parent": "At 0x14011B70 the field [EBX+0x4C] selects the second candidate loop directly when nonzero. Otherwise, the first loop calls 0x14014D70 and accepts a nonzero result; after exhaustion, the parent enters the second loop and calls 0x14012D4C, also accepting a nonzero result.",
+      "limitation": "The retained native samples contain no [EBX+0x4C] or loop-index snapshot; the branch used for Iteration1039 cannot be identified. tools/fn_bounds.py did not validate the helper bounds because its canonical frame-pointer heuristic mis-anchored these EBX-based prologues. No helper semantics or function-wide control-flow claim is made."
+    },
+    "route_comparison": {
+      "southward_start": [73, 81],
+      "southward_target": [65, 82],
+      "native_first_route": [[70, 83], [66, 83], [65, 82], [65, 82]],
+      "port_same_sample_frame": [[69, 83], [66, 83], [65, 82], [65, 82]],
+      "positive_control_iteration1006": "native and port same-frame routes both [[74,78],[75,77],[76,77],[76,77]]"
+    },
+    "pre_down_selector": "Reuse the existing exact-frame selector after cursor positioning/settling; re-run it on the final pre-down world frame and abort before mouse-down if frame identity, target eligibility, or selected target differs from the intended command snapshot.",
+    "classification": "NATIVE_PARENT_HAS_TWO_DISTINCT_CANDIDATE_VALIDATION_CALL_PATHS; SOUTHWARD_BRANCH_AND_FIRST_WAYPOINT_CAUSE_UNRESOLVED"
+  },
+  "interpretation": "The parent disassembly narrows the native dependency to a state-dependent two-path candidate-validation region, but the prior captures did not sample its state. The Iteration1006 replay remains a positive control; it does not identify which path the southward request used. The 134.52 ms selection-to-pre-down gap and occupancy changes remain a stale-frame hazard, not the proven cause of the route divergence. No route behavior, whitelist, or acceptance claim is added.",
+  "next_action": "Before any new native input, adapt the local selector to validate the chosen target from the final pre-down frame and abort without input on any mismatch. Continue tracing the native parent/helper dependency only with branch-state evidence or another independent route sample; preserve the route-match guard and both validation paths. Then proceed toward supported integration and actual Tk acceptance at scales 1/2.",
+  "verification": {
+    "runtime": "No game process launched and no native input sent in Iteration1041.",
+    "static": "tools/pedis.py decoded the authoritative Server.dll at the parent call sites and both helper entries. The bounds helper returned UNVALIDATED for both EBX-frame helpers, so whole-function semantics are intentionally not claimed.",
+    "positive_control": "The retained Iteration1006 native/port same-frame route equality is preserved from the digest-checked Iteration1040 offline replay.",
+    "evidence_boundary": "Static call flow is not a trace of the route taken by Iteration1039. There is no captured helper branch state, no new input, no settled arrival, and no consumer acceptance."
+  }
+}
