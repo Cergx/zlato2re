@@ -1,6 +1,6 @@
-<!-- re-plan {"cycle_id":"RE-C032","revision":1,"status":"active","type":"native-backed bounded southward indirect RL_5 movement through the actual input/display consumer","global_milestone":"G2","baseline_iteration":1038,"review_baseline":1038,"N":4,"latest_review":"reviews/review-RE-C031-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C032","revision":2,"status":"active","type":"native-backed bounded southward indirect RL_5 movement through the actual input/display consumer","global_milestone":"G2","baseline_iteration":1038,"review_baseline":1042,"N":3,"latest_review":"reviews/review-RE-C032-r1.md"} -->
 
-# RE-C032 r1 — A usable native-backed southward indirect RL_5 detour
+# RE-C032 r2 — Guarded command-to-consumer southward indirect RL_5 detour
 
 ## Coherent outcome and accounting
 
@@ -12,20 +12,21 @@ No general pathfinder, dynamic NPC simulation, natural admission or native hero
 body is required. This is a genuinely different movement capability, not C031's
 unrecovered rarity outcome renamed to obtain more budget.
 
-**Selected pending transition activation and required closed-C031 reporting:
-RE-C032 r1,G2; baseline/review1038; N4,0/4 new starts; firstunused1039.**
-Hard cycle maximum10 unique starts including failed/research-only/interrupted.
-N4 is one review interval, not a quota. Do not begin while any transition/review/
-reporting gate remains pending. Metadata `active` is the helper's plan format,
-not evidence that default has activated this selected successor.
+**R1 reviewed PARTIAL: all four starts1039–1042 and four final partial reports
+preserved; cycle4/10, no unfinished IDs. R2 keeps baseline1038, review1042,
+N3 NEW starts,0/3; firstunused1043. Six cycle starts remain, only three currently
+authorized.** Do not start before default verifies/applies the in-cycle receipt:
+`reviews/transitions/RE-C032-r1-to-r2.json` via verify-revision/revise.
+No cycle close, rename, report reset, closed-cycle activation or reporter.
+N is one review interval, not a quota; every failed/interrupted start still counts.
 
-C031 is CLOSED PARTIAL,finalr3,1029–1038,10/10 starts,ten partial reports:
-no selector, actual host detail consumer, d5 result, classification integration
-or scale1/2 wrong-source/restoration acceptance. Its final plan/reports are
-verbatim under reviews/archive/RE-C031/. No C031 r4 or rarity/gate/loader campaign.
-Receipt: `reviews/transitions/RE-C031-to-RE-C032.json`; use verify-transition/
-activate, NOT revise. Parent aligns factual STATE and completes one closed-C031
-reporter before any C032 RE; no reviewer-owned workflow-status mutation.
+1039 issued one gated native click but failed first-waypoint agreement and did
+not settle.1040 reproduced mismatch on the initialized sample's occupancy while
+the retained1006 NE control matched; stale-frame risk is NOT a proven cause.
+1041 narrowed two candidate-validation paths without active-branch attribution.
+1042 added an offline-controlled final-pre-down guard, not native southward
+selection, sender-chain proof or gameplay. All original reports remain verbatim.
+C031 remains CLOSED PARTIAL at10/10; its result is acknowledged, no new reporter.
 
 ## Established inputs and required reuse
 
@@ -67,22 +68,31 @@ reporter before any C032 RE; no reviewer-owned workflow-status mutation.
   rarity line remain unchanged. C017/C020/P382/Ivlis stay paused; C023/C024/C029/
   C030/C031 stay closed. No checkpoint polish or reopened appearance campaign.
 
-## Dependent work — combine when supported, not one query per start
+## Dependent work — one guarded command-to-consumer pipeline
 
-1. **Produce a matched native command-to-arrival contract.** Firstunused1039:
-   adapt the existing exact-frame selector for y(destination)>y(start), a
-   terrain-clear target but blocked direct ray, at least one real intermediate
-   waypoint and route wholly inside the known patch. Select from the actual
-   command-time occupancy/footprint frame, not a stale target or fixed staging
-   cell. Validate selector controls offline first, then one bounded disposable
-   run with actual screenshot/input/state gates and verified cleanup. Independently
-   read the accepted native route buffer and sampled traversal through settled
-   cell/float/heading, action/velocity/remaining-path state. A predicted route,
-   issued command or in-flight frame is not arrival. Preserve the actual input
-   frame, start pose/heading/tick state, target and attributable output. If the
-   native route disagrees, follow the smallest queue/compression/segment dependency
-   with positive controls; do not just remove the guard. Local repairs/method
-   changes are allowed within scope; pivot after equivalent failures.
+1. **Produce a matched native command-to-arrival contract, not another guard-only
+   milestone.** Adapt the CURRENT1005 observer in a fresh attempt path; the old
+   1039 adapter's exact live-mode replacement anchor is obsolete after1042.
+   Preserve1039 outputs. Exercise the actual southward selector through the
+   positioning/final-down hooks offline with positive and no-input rejection
+   controls, not just `_validate_pre_down_choice` on synthetic dictionaries.
+   Then, under live safety gates, make one newly gated discriminating command
+   attempt and analyze its route/traversal/settling in the same meaningful
+   milestone. Keep y(destination)>y(start), terrain-clear destination, blocked
+   direct ray, real intermediate waypoint and route within the known patch.
+   Use actual command-time occupancy/identity/footprint, never a fixed target.
+   Refresh final-pre-down expectation; abort before input if target/start/frame
+   validation fails. This frame is not atomic proof of planner-call inputs.
+   Read the independent native route buffer and traversal through settled
+   cell/float/heading/action/velocity/remaining-path state. An issued command or
+   in-flight frame is not arrival. Preserve input frame and actor pose/tick state.
+   If route mismatch persists, preserve it and pivot to the smallest discriminating
+   queue/compression/validation-path dependency with the retained1006 control;
+   do not repeat an equivalent blind input, remove route-match protection, or
+   select a target whitelist. Branch-state evidence or a materially different
+   independent sample/method may resolve the dependency; full helper semantics
+   and all southern routes are not prerequisites. Default may repair local
+   harnesses/change methods/follow bounded dependencies without per-obstacle review.
 2. **Integrate only the proven bounded domain through all required producers/
    callers.** Generalize direction/segment checks only to the corroborated
    geometric/algorithmic subset, not a target whitelist or unrestricted south
@@ -118,12 +128,12 @@ does not complete C032. Keep unsupported behavior honest if recovery fails.
 
 ## Review, boundaries and safety
 
-Mandatory review after4 starts, or early only on achieved outcome, materially
-invalidated route/scope, necessary protected-file change, or repeated equivalent
-failures without a useful in-plan alternative. Checkpoints are dependent
-milestones, not four required queries. Default may fix local selectors/harnesses,
-follow necessary bounded dependencies and change methods without review per
-obstacle. At10 total starts close honestly; no renaming or accounting reset.
+Mandatory review after3 NEW starts above1042, or early only on achieved outcome,
+materially invalidated route/scope, necessary protected-file change, or repeated
+equivalent failures without a useful in-plan alternative. Checkpoints are dependent
+milestones, not three required queries. Combine recovery, implementation and
+observing acceptance as soon as supported. At10 total starts close honestly;
+no renaming or accounting reset. N exhaustion is not a user-required stop.
 
 No general world/terrain admission, actor appearance, dynamic occupancy/formation,
 whole-host unpacking, combat/equipment/trade/travel, rarity/d5/gate/registry work,
@@ -140,12 +150,13 @@ required; optional UA-C023-ATTACH remains dormant, not a PID/launch request.
 
 ## Provenance and activation
 
-Latest review: `reviews/review-RE-C031-r3.md`,close_partial,acceptance_met:false.
-Final C031r3/reports and earlier revisions preserved in `reviews/archive/RE-C031/`.
-Closure:`reviews/archive/RE-C031/closure.json`. Ready genuine-cycle receipt:
-`reviews/transitions/RE-C031-to-RE-C032.json`. Closed-cycle reporter inputs:
-`reviews/archive/RE-C031/reporter-inputs.json`; default dispatches exactly once
-AFTER activation and verifies/acknowledges before new RE. Historical
-`reviews/transitions/RE-C031.json` remains an immutable in-cycle revision receipt.
-STATE's sole Current NEXT belongs to default; high-water remains1038 until a
-real new start/finish. LOOP intentionally unchanged: stable policy already fits.
+Latest review: `reviews/review-RE-C032-r1.md`,revise_approach,acceptance_met:false.
+R1 plan and pre-r2 REPORTS archived VERBATIM under `reviews/archive/RE-C032/`;
+`revision1-closure.json` declares cycle_closed:false. Recovery:
+`reviews/transitions/RE-C032-r1-to-r2.pre-revision.json`; ready revision receipt:
+`reviews/transitions/RE-C032-r1-to-r2.json`. Default verifies/applies with
+verify-revision/revise, NOT verify-transition/activate. No reporter input paths.
+Historical C031 activation/closure/reporting remains completed and immutable.
+STATE's sole Current NEXT belongs to default; retain high-water1042 and lessons.
+LOOP intentionally unchanged: stable policy already fits. Guard/route-match
+protection stays mandatory; no native southward/arrival/Tk success is claimed.

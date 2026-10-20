@@ -1,27 +1,26 @@
-<!-- re-reports {"cycle_id":"RE-C032","revision":1,"review_baseline":1038,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C032","revision":2,"review_baseline":1042,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C032 r1,G2; baseline/review1038,N4,0/4 starts; firstunused1039.
-Selected pending default transition activation and verified closed-C031 reporting.
-Outcome: native-backed bounded southward INDIRECT RL_5 detour through the real
-movement/input/display consumer, scales1/2, with subsequent-command continuity.
-Direct southward return or a native-only fixture does not satisfy the outcome.
+RE-C032 r2,G2; original baseline1038,review1042,N3 NEW starts,0/3;
+cycle4/10 unique starts1039–1042, all four final partial reports, no unfinished IDs.
+Firstunused1043; six starts remain under the hard cycle cap, three authorized now.
+R1 reviewed PARTIAL; same cycle stays open, no report reset/rename/reporter.
+Decision:revise_approach. Default verifies/applies ready in-cycle receipt
+`reviews/transitions/RE-C032-r1-to-r2.json` with verify-revision/revise, NOT activate.
+Review:`reviews/review-RE-C032-r1.md`; r1 plan/pre-r2 reports VERBATIM under
+`reviews/archive/RE-C032/`, revision1-closure.json declares cycle_closed:false.
 
-RE-C031 CLOSED PARTIAL,finalr3,1029–1038,10/10 starts,ten partial final reports,
-no unfinished IDs. All entries and failed/aborted attempts are preserved VERBATIM
-at `reviews/archive/RE-C031/iteration-reports.md`; final plan:`task-plan-r3.md`,
-closure:`reviews/archive/RE-C031/closure.json`.
-1030 weight hardening retained;1035 visible d3 source-read control;1036 d5
-inconclusive;1037/1038 startup/registration only. No actual rarity selector/detail
-consumer, classification integration or classification consumer acceptance.
-No C031 extension/r4 or renamed continuation; the port keeps NO rarity line.
-
-Review:`reviews/review-RE-C031-r3.md`. Ready genuine-cycle receipt:
-`reviews/transitions/RE-C031-to-RE-C032.json`,verify-transition/activate,NOT revise.
-Reporter inputs:`reviews/archive/RE-C031/reporter-inputs.json`; default dispatches
-ONE fresh reporter AFTER activation, verifies/acknowledges before new-cycle RE.
-No start while transition/review/reporting or live safety gates remain pending.
+Outcome unchanged: native-backed bounded southward INDIRECT RL_5 detour through
+the actual movement/input/display consumer, scales1/2, settled arrival and
+subsequent-command continuity. Native capture/direct south return is insufficient.
+1039 issued one native click then failed route match;1040 same-sample mismatch
+persists;1041 active validation branch unknown;1042 synthetic pre-down controls
+only. No new movement behavior or actual consumer acceptance. Preserve all failures.
+Next interval combines guarded discriminating native contract, bounded supported
+source/caller integration and actual scale1/2 acceptance; no guard-only campaign.
+C031 remains closed partial10/10, acknowledged reporting, no rarity line.
+No start while pending review/application or live safety gates remain unsettled.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
 

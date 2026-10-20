@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C032-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C032",
+  "next_cycle": "RE-C032",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1042,
+  "preserved_iterations": [
+    1039,
+    1040,
+    1041,
+    1042
+  ],
+  "review_path": "reviews/review-RE-C032-r1.md",
+  "review_sha256": "7ac00d3107673f8639ea76b45d2ebd66246679c2f9a57013c1d0ee09319bb837",
+  "next_plan_sha256": "08e22964b31bd4b78b8d5e0e006c6eb9f19cdc40268c03cdf3ac2d3f6ce95679",
+  "global_plan_sha256": "2d486a3512685db23732f5b8e80df9f1dab4f89e1eec0cd7ace65fe984a8449e",
+  "user_actions_sha256": "117b163974f97079c6b91d419994b7b4f86b5f051377d4bf3e0f7f526de2edeb",
+  "reports_sha256": "b3a08832bde43f0c87cc6121e33566b555fe93b4298f14230f415f37e2f7021f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C032/task-plan-r1.md",
+      "sha256": "a2f39085c840bd7ea92472befa278f60b35d46f27d6e241073509190b3a1d9a5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C032/reports-before-r2.md",
+      "sha256": "19f562ece81cd9a02c09c6e3e4e89959b961584d8b3a9c56aa506cff99cba872"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C032/revision1-closure.json",
+      "sha256": "708d82b55738e67dff580216401e79997b1aeee9856789fe5aa99b9e917d9c07"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C032/revision1-closure.json",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "canonical_report_suffix_sha256": "e5f87ffe357bc202b89cdb51b06ade42af9703f56eb454995e08928e36ffba89",
+  "recovery_path": "reviews/transitions/RE-C032-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "b147170d5e1e7eb06855a18c1c45e3d1a8c67a487be6130065ff4eece3fe037b",
+  "additional_preimage_archives": [
+    {
+      "path": "reviews/archive/RE-C032/global-plan-before-r2.md",
+      "sha256": "d6e24c5294664eecc2a01d9d3a8f0bef4959711b6cb1af4ba6f10a4d5c3e75e8"
+    },
+    {
+      "path": "reviews/archive/RE-C032/user-actions-before-r2.md",
+      "sha256": "26dd4613fea548cbd032d94c373715700086778609047bc38654d9beebb50bf7"
+    }
+  ],
+  "state_summary_exact": "- **RE-C032 OPEN r2, G2; r1 reviewed PARTIAL, acceptance_met:false.** Original baseline1038, review1042, N3 NEW starts,0/3; cycle4/10 unique starts1039–1042, all four final reports partial, no unfinished IDs, firstunused1043. Six cycle starts remain, three currently authorized.1039 issued one gated native down/up then failed first-waypoint comparison; no settled arrival/continuity.1040 reproduced mismatch on the initialized sample occupancy while1006 NE control matched; stale-frame risk is not the cause proved.1041 found two validation paths but active branch/helper semantics remain unknown.1042 added offline-controlled final-pre-down revalidation only; no southward-selector/sender-chain native exercise or production movement change. Southward indirect integration and actual scales1/2 Tk arrival/next-command/ablation-restoration acceptance remain unmet. Guard and route-match protection remain; no whitelist. Review:reviews/review-RE-C032-r1.md; ready IN-CYCLE receipt:reviews/transitions/RE-C032-r1-to-r2.json; no cycle close/reset/reporter.",
+  "current_next_exact": "- **Current NEXT —** Verify `reviews/transitions/RE-C032-r1-to-r2.json` with `python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C032-r1-to-r2.json`, align this sole NEXT/active summary to r2 retaining high-water1042/all four starts, then apply `python tools/re_workflow.py revise --receipt reviews/transitions/RE-C032-r1-to-r2.json` and re-read live status/plan/mode/STOP/ownership. Only then begin unused1043 (N3 new,cycle4/10). In a fresh attempt path adapt the CURRENT1005 observer (old1039 adapter mode anchor is obsolete), exercise actual southward selector through final-down hooks offline, then one newly gated discriminating native command-to-settled-arrival attempt if gates permit. Preserve route-match protection; a repeated mismatch needs a materially changed bounded method with1006 positive control, not a blind click. Continue supported geometric/algorithmic integration and actual scales1/2 Tk acceptance in the same cycle; no target whitelist, output-as-input, forced pose/clock or new framework. Standing authorization continues; no new user gate or reporter.",
+  "state_alignment_instructions": [
+    "Keep Iteration:1042 and every method lesson/history/failed attempt. No STATE edit was made by strategist.",
+    "Replace the stale active-C032 r1/0-of-4/firstunused1039 clause in the C031 summary with state_summary_exact; keep the C031 closed-partial facts and acknowledged reporting. Do not leave two current-cycle summaries with contradictory counts.",
+    "Replace the sole Current NEXT with current_next_exact; after successful revise advance its completed application wording to execution, not another review.",
+    "Keep the latest1042 factual headline as historical r1 interval evidence; do not upgrade synthetic guard controls to southward selector/sender/native/arrival/Tk acceptance.",
+    "Occupancy snapshot admission is not pose/heading/clock initialization. Siger/follow/presentation remain PORT_ONLY; preserve bounded prior movement and no rarity line.",
+    "Product1040 first_sample.world_frame has a transcription mismatch versus analysis.json; use digest-checked raw/analysis ID for a future join and append any factual correction without rewriting canonical reports."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C032-r1-to-r2.json",
+    "Apply receipt STATE alignment without editing owner plans/reports.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C032-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No user-only blocker. Native first-waypoint cause/command-to-settled-arrival contract, supported southward indirect integration and real scales1/2 Tk acceptance remain missing technical dependencies; the revised bounded route is authorized after default verifies/applies this receipt.",
+  "reviewer_verification": "Selective reads, archive byte identity, documentary metadata/accounting and SHA-256 checks only. Canonical start/report suffix and all original integration/consumer/completion criteria byte/text-preserved. No tests/builds/formatters/game/debugger/research/agents/staging/commit or STATE/workflow-status changes. Parent verifies actual OMP routing and runs workflow verify-revision/revise."
+}

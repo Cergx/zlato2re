@@ -1,13 +1,14 @@
 # Autonomous RE global plan
 
-Selected successor: **RE-C032 r1,G2,N4,baseline/review1038,0/4 starts;
-firstunused1039**, pending default activation and required closed-C031 reporting.
-Outcome: one native-backed bounded SOUTHWARD INDIRECT RL_5 detour through the
-existing calculated mover and real scales1/2 consumer, with subsequent-command
-continuity. Direct south return is already supported and cannot satisfy it.
-Required native command-time inputs/settled-arrival oracle, supported integration
-and actual input/display acceptance belong to ONE cycle; no whole pathfinder.
-Ready genuine-cycle receipt:`reviews/transitions/RE-C031-to-RE-C032.json`.
+Current reviewed cycle: **RE-C032 r2,G2,N3 NEW starts,baseline1038/review1042;
+cycle4/10 starts1039–1042 preserved,0/3 new,firstunused1043**. Pending default
+verification/application of `reviews/transitions/RE-C032-r1-to-r2.json` with
+verify-revision/revise; no cycle close/reset/reporter. Six cycle starts remain.
+Outcome unchanged: one native-backed bounded SOUTHWARD INDIRECT RL_5 detour
+through the existing calculated mover and actual scales1/2 consumer, settled
+arrival and subsequent-command continuity. Direct south return is not this outcome.
+R1 PARTIAL: one native mismatch, same-sample replay, two-path static narrowing,
+offline final-pre-down guard; zero new movement behavior/consumer acceptance.
 **RE-C031 CLOSED PARTIAL**,finalr3,G3,1029–1038,10/10 unique starts,ten partial
 reports,no unfinished IDs; r1/r2 each3/3,r3=4/4. No r4 or renamed rarity work.
 1030 delivered digest-pinned1019/812 weight hardening, accepted scales1/2:
@@ -49,7 +50,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1038.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1042.
 
 ## Objective and completion criteria
 
@@ -74,7 +75,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open. C017/C020 admission campaigns paused. C026 completed1004–1008: native-backed NE indirect RL_5 detour/arrival and PORT_ONLY follow/current-camera continuity. C028 completed1013–1014: bounded return/replan repair with real scales1/2 composed acceptance; no new route family. Selected C032r1,N4,baseline1038: independently native-backed southward INDIRECT subset through the same actual consumer, pending activation/reporting; not direct-return reacceptance, new world admission or full pathfinding. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Partial movement/resource/native procedures; natural admission/player-world identity open. C017/C020 admission campaigns paused. C026 native-backed NE indirect detour/arrival and PORT_ONLY follow/current-camera continuity; C028 bounded return/replan repair, both accepted scales1/2. C032 OPEN r2,N3 new,baseline1038/review1042,cycle4/10: southward INDIRECT command-to-consumer outcome still unmet.1039 native first-waypoint mismatch;1040 same-sample replay mismatch;1041 branch unknown;1042 offline guard only. No new movement behavior or Tk acceptance. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10:1030 fail-closed weight accepted scales1/2,1035 visible d3 control,1036 inconclusive d5,1037/1038 startup registry only. Actual rarity selector/host detail consumer UNKNOWN; no rarity integration or classification acceptance. Zero suppression PORT_ONLY; per-item host weight-line producer open. Equipment/actions/general inventory remain open; C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
@@ -325,15 +326,24 @@ rarity/d5/gate/registry work; do not rename it as C032 or extend at the hard cap
 Retain1034's bounded negative and original attribution/animation caveat;1035's
 separate positive control is not a paired d0=0/d3=10 experiment.
 
-**C032 selected G2,N4**,baseline/review1038: recover one native southward
-INDIRECT command/settled-arrival contract using actual same-frame inputs,
-integrate only the corroborated domain through ground_routes/ground_movement/
-input_play and required snapshot producers, then actual scales1/2 scheduled
-display, direction-ablation/restoration and current-camera next-command
-acceptance. Existing pose initialization is separate from occupancy admission:
-prefer matched natural start or execute matching supported preparation through
-both real consumers, never inject pose. No whole world/pathfinder/body needed.
-The pre-existing direct south return and C028 fix cannot complete this outcome.
+**C032 r1 reviewed PARTIAL; r2 revise_approach,G2,N3 NEW**,baseline1038,
+review1042,cycle4/10,firstunused1043. Preserve1039–1042 starts/four partial reports
+and all failed attempts; no unfinished IDs. Move from separate replay/static/
+guard milestones to a guarded discriminating command-to-consumer pipeline.
+Adapt current1005 observer in a fresh path (old1039 adapter's mode anchor is
+obsolete), exercise actual southward selection/final-down offline controls,
+then one newly gated native command/settled-arrival analysis. The pre-down frame
+is not planner-call atomicity; stale-frame risk does not explain away1040's
+same-sample mismatch. Keep route-match protection. A recurring mismatch requires
+a materially different bounded search/compression/branch-state method against
+retained1006 control, not an equivalent blind click or full-helper campaign.
+Integrate only an independently corroborated geometric/algorithmic subset through
+ground_routes/ground_movement/snapshot/input/display, then actual scales1/2
+scheduled movement/arrival, direction ablation/restoration, follow/manual-camera
+next-command acceptance. No target whitelist or copied native route output.
+Pose initialization is distinct from occupancy admission: matched natural start
+or supported preparation through both real consumers, never injected pose/clock.
+No whole world/pathfinder/body required; direct south return cannot complete it.
 
 Cycles normally span3–5 dependent iterations, not one unresolved edge. N budgets
 each review interval; all unique cycle starts, including failures/interruption,
@@ -386,6 +396,15 @@ C032 deliberately reuses C026–C028's demonstrated source-to-consumer integrati
 path for a different bounded playable capability; native capture remains an
 intermediate dependency until the actual scales1/2 movement consumer passes.
 
+C032 r1 adds a four-start fragmentation proxy: one failed native route comparison,
+one replay, one static narrowing and one safety-gate-only milestone, with zero
+production movement integration or actual consumer acceptance. Local controls
+are useful intermediate dependencies, not standalone completion. Use the
+existing observer/positive control/1014 consumer path, combine supported recovery
+and implementation/observing acceptance, pin distinct attempts and avoid a second
+guard-only start. No CPU baseline/speedup, usage/time or optimization benefit
+is measured; no new observer framework/cache/telemetry campaign is selected.
+
 Optional unresolved `UA-C023-ATTACH` stays dormant, not a PID/launch request or
 blocker. C032 native work must name its exact matched southward-indirect command
 and arrival observable; recheck live mode/STOP/ownership/screenshot/input gates.
@@ -399,20 +418,17 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C031-r3.md`,**close_partial**,acceptance_met:false.
-Finalr3 plan/ten-start reports/global/user preimages archived VERBATIM under
-`reviews/archive/RE-C031/`; `closure.json` declares cycle_closed:true,PARTIAL.
-Earlier r1/r2 revision archives/receipts remain immutable. Genuine-cycle ready
-receipt:`reviews/transitions/RE-C031-to-RE-C032.json`; historical
-`reviews/transitions/RE-C031.json` is still an IN-CYCLE receipt, not this closure.
-Reporter inputs:`reviews/archive/RE-C031/reporter-inputs.json`.
-
-Default verifies transition, aligns factual STATE/sole NEXT retaining high-
-water1038/all lessons/history, activates C032r1/G2/N4/baseline1038,then dispatches
-ONE fresh verified task-role closed-C031 reporter and acknowledges it before
-any new RE. Do not repeat this completed review or revise C031 beyond10 starts.
-C032 starts0/4,firstunused1039 only after transition/reporting/live safety gates.
-No user action is required; parent verifies actual model routing from metadata.
-No runtime/research/tests/builds/agents/staging/commit/model-map change here.
+Latest review:`reviews/review-RE-C032-r1.md`,**revise_approach**,acceptance_met:false.
+R1 plan/pre-r2 REPORTS/global/user preimages archived VERBATIM under
+`reviews/archive/RE-C032/`; `revision1-closure.json` declares cycle_closed:false.
+Recovery:`reviews/transitions/RE-C032-r1-to-r2.pre-revision.json`.
+Ready in-cycle receipt:`reviews/transitions/RE-C032-r1-to-r2.json`.
+Default verify-revision, align factual STATE/sole NEXT retaining1042/all lessons/
+history and starts1039–1042, then revise and read live status. R2 licenses3 NEW
+starts (cycle4/10; firstunused1043), not a cycle reset. No closed-cycle reporter
+or activation. Prior C031 closure/activation/acknowledged report stays immutable.
+No repeat r1 review; N exhaustion/acceptance incomplete is not a user-only stop.
+No user action required; parent verifies actual OMP routing from metadata.
 STATE/results/evidence/implementation/workflow-status/LOOP intentionally unchanged.
+No runtime/research/tests/builds/agents/staging/commit/model-map change here.
 Only operator clears STOP.

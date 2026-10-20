@@ -1,0 +1,58 @@
+<!-- re-reports {"cycle_id":"RE-C032","revision":1,"review_baseline":1038,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C032 r1,G2; baseline/review1038,N4,0/4 starts; firstunused1039.
+Selected pending default transition activation and verified closed-C031 reporting.
+Outcome: native-backed bounded southward INDIRECT RL_5 detour through the real
+movement/input/display consumer, scales1/2, with subsequent-command continuity.
+Direct southward return or a native-only fixture does not satisfy the outcome.
+
+RE-C031 CLOSED PARTIAL,finalr3,1029–1038,10/10 starts,ten partial final reports,
+no unfinished IDs. All entries and failed/aborted attempts are preserved VERBATIM
+at `reviews/archive/RE-C031/iteration-reports.md`; final plan:`task-plan-r3.md`,
+closure:`reviews/archive/RE-C031/closure.json`.
+1030 weight hardening retained;1035 visible d3 source-read control;1036 d5
+inconclusive;1037/1038 startup/registration only. No actual rarity selector/detail
+consumer, classification integration or classification consumer acceptance.
+No C031 extension/r4 or renamed continuation; the port keeps NO rarity line.
+
+Review:`reviews/review-RE-C031-r3.md`. Ready genuine-cycle receipt:
+`reviews/transitions/RE-C031-to-RE-C032.json`,verify-transition/activate,NOT revise.
+Reporter inputs:`reviews/archive/RE-C031/reporter-inputs.json`; default dispatches
+ONE fresh reporter AFTER activation, verifies/acknowledges before new-cycle RE.
+No start while transition/review/reporting or live safety gates remain pending.
+
+Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1039, "iteration_id": "Iteration1039", "cycle_id": "RE-C032", "started_utc": "2026-10-20T14:01:10.971220+00:00"} -->
+
+<!-- re-report {"iteration": 1039, "iteration_id": "Iteration1039", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "77fce9eccce13179557c335d33f39177d5145e9ab1e84f316c3ff84f998f2f21"} -->
+# Iteration1039 — RE-C032 r1 (G2, 1/4) — live route mismatch
+
+**Outcome: partial.** Offline replay applied the southward predicate (`target.y > start.y`) to 1324 retained exact-frame rows: 466 selections, 10 distinct targets. This is not a new native result. In one disposable native run, all scene/slot/focus/module identity gates passed. The exact command-time frame selected start `[73,81]` → target `[65,82]`; the port expected `[[69,83],[66,83],[65,82],[65,82]]`, while the sampled native route was `[[70,83],[66,83],[65,82],[65,82]]`. The first waypoint diverged. One bounded mouse down/up occurred before the runner rejected the mismatch; the first post-up sample showed entity 1 at `[71,82]`, action 5, route active. No settled arrival or subsequent-command continuity was captured.
+
+The runner reported cleanup true; process enumeration found no GoldenLand/DXWnd process; disposable reset restored baseline hashes with no external writes. Protected-input fingerprints matched before/after. No production change. Product evidence: `evidence/product-iteration-1039.json`. Next: investigate the first-waypoint divergence from the captured request/frame before any equivalent repeat; preserve this failure and continue C032 toward integration and real Tk scales 1/2. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1040, "iteration_id": "Iteration1040", "cycle_id": "RE-C032", "started_utc": "2026-10-20T14:18:00.699957+00:00"} -->
+
+<!-- re-report {"iteration": 1040, "iteration_id": "Iteration1040", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "6a892b3b7c6131867f3a3831aed5ad846efbf4cf04a362964e861b97095c72ad"} -->
+# Iteration1040 — RE-C032 r1 (G2, 2/4) — route divergence isolated
+
+**Outcome: partial.** An offline replay (`runs/iteration1040-route-divergence/diagnose.py`) hash-validated the captured occupancy frames and compared `NativeRouteWorld.plan` with the first sampled initialized native route. For Iteration1039, entity1 remained at `[73,81]`; the sample frame predicted `[[69,83],[66,83],[65,82],[65,82]]`, while the native buffer held `[[70,83],[66,83],[65,82],[65,82]]`. The same replay method matched the retained Iteration1006 north/east native control exactly. Iteration1039's selector frame preceded pre-down by 134.52 ms; 10 raw occupancy cells changed before the first route sample, including party movement. This exposes stale-frame risk but does not explain the first waypoint: same-sample-frame replay still diverges. The planner's exact input-consumption instant and directional search/compression cause remain unresolved.
+
+No game runtime or input in Iteration1040; no production change. Evidence: `evidence/product-iteration-1040.json`; replay output: `runs/iteration1040-route-divergence/analysis.json`. Next: trace the bounded southward search/compression dependency against the positive control; validate the selected target from the final pre-down frame and abort before input if stale. No guard removal or target whitelist. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1041, "iteration_id": "Iteration1041", "cycle_id": "RE-C032", "started_utc": "2026-10-20T14:29:38.276024+00:00"} -->
+
+<!-- re-report {"iteration": 1041, "iteration_id": "Iteration1041", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "b4fa3a576260beab4865d66d9b075b42aeca60e6110b63323b7cf846f9705f25"} -->
+Intended: trace Iteration1039's southward first-waypoint mismatch through the native parent/search call site and set a safe pre-down selector gate, without equivalent native input. Capstone decoding of configured authoritative Server.dll shows the parent at 0x14011B70 selecting between two candidate-validation paths: a loop calling 0x14014D70, followed on exhaustion by a loop calling 0x14012D4C; [EBX+0x4C] can enter the second path directly. Captures do not include this branch state, so neither path is attributed to the southward mismatch. The retained Iteration1006 same-frame route remains an exact positive control. `fn_bounds.py` did not validate the EBX-frame helper bounds; no whole-function semantics are claimed. Safe next input gate: rerun the existing selector on the final pre-down world frame after cursor settling and send no input if frame identity, eligibility, or selected target changed. No game/input or production code in Iteration1041. Evidence: `evidence/product-iteration-1041.json`; analysis: `runs/iteration1041-route-call-analysis/analysis.json`. Outcome: PARTIAL; cause and port integration remain open.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1042, "iteration_id": "Iteration1042", "cycle_id": "RE-C032", "started_utc": "2026-10-20T14:37:29.513869+00:00"} -->
+
+<!-- re-report {"iteration": 1042, "iteration_id": "Iteration1042", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "690c2790469c2f893f95fb5ea36fbaaf7ab1701b806bf07830ccf83a01b020fb"} -->
+Intended: add final-pre-down selector validation before any equivalent native movement input. Updated the reusable exact-frame observer in `runs/iteration1005-nonsouthwest-arrival/observe.py`: the final `-down` capture now reruns the selector before `button(True)`, rejects a missing candidate, changed target, changed actor start cell, or frame-ID mismatch, and refreshes the route expectation from the final frame. Updated the validation path's live-mode prefix and STOP-marker check. `python runs/iteration1005-nonsouthwest-arrival/observe.py --run-dir=runs/iteration1042-route-selector-guard --validate-only` passed unchanged-candidate control and four fail-closed controls; output confirms no game process launched. No native input or production movement change. Evidence: `evidence/product-iteration-1042.json`; runner output: `runs/iteration1042-route-selector-guard/runner-console.log`. Outcome: PARTIAL; the southward selector has not yet used this gate, and arrival, continuity, integration and Tk scales1/2 acceptance remain open. Usage/time: unavailable.
+<!-- /re-report -->

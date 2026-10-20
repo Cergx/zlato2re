@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "pre-revision-recovery",
+  "cycle_id": "RE-C032",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "review_agent_id": "RE-C032Review1042",
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C032-r1.md",
+  "preserved_iterations": [
+    1039,
+    1040,
+    1041,
+    1042
+  ],
+  "factual_highwater": 1042,
+  "new_review_baseline": 1042,
+  "new_N": 3,
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C032/task-plan-r1.md",
+      "sha256": "a2f39085c840bd7ea92472befa278f60b35d46f27d6e241073509190b3a1d9a5"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C032/reports-before-r2.md",
+      "sha256": "19f562ece81cd9a02c09c6e3e4e89959b961584d8b3a9c56aa506cff99cba872"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C032/global-plan-before-r2.md",
+      "sha256": "d6e24c5294664eecc2a01d9d3a8f0bef4959711b6cb1af4ba6f10a4d5c3e75e8"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C032/user-actions-before-r2.md",
+      "sha256": "26dd4613fea548cbd032d94c373715700086778609047bc38654d9beebb50bf7"
+    }
+  ],
+  "revision_closure_path": "reviews/archive/RE-C032/revision1-closure.json",
+  "revision_closure_sha256": "708d82b55738e67dff580216401e79997b1aeee9856789fe5aa99b9e917d9c07",
+  "canonical_report_suffix_sha256": "e5f87ffe357bc202b89cdb51b06ade42af9703f56eb454995e08928e36ffba89",
+  "workflow_status_sha256_at_review": "3b06fd03293777a4ee65385f76005ee205a9f3d0a454757f3ed96cfcdc9497fd",
+  "recovery_instructions": "Keep review pending until default verifies/applies the ready in-cycle receipt. Restore from these verbatim preimages only if necessary; never reset reports, close the cycle, activate a successor or request a reporter. Preserve all four starts and attempt failures."
+}
