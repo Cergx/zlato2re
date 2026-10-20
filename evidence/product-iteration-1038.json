@@ -1,0 +1,35 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1038,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 3,
+  "global_milestone": "G3",
+  "title": "The recovered SDB registry setup is a startup initializer, not the item-detail consumer",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Trace the itemdescparts SDB registry from its recovered initialization toward an actual item-detail consumer without repeating generic loader analysis.",
+  "actual_result": {
+    "bounded_queries": [
+      {
+        "run": "runs/iteration1038-registry-orchestration/",
+        "script": "FuncAt.java",
+        "address": "0x0042dce8",
+        "result": "FUN_0042dce8 body 0x0042dce8..0x0042e068, size 635; its sole direct caller is 0x00437b9e in FUN_00437b9e, whose entry name is 'entry'."
+      },
+      {
+        "run": "runs/iteration1038-registry-dispatch/",
+        "script": "DispatchDump.java",
+        "address": "0x0042c624",
+        "result": "FUN_0042c624 body 0x0042c624..0x0042c86c, size 585; calls FUN_0042c350 at 0x0042c69e. Decompiler C section was empty; remaining string references were non-semantic/binary-looking literals and did not identify a detail consumer."
+      }
+    ],
+    "verification": "Both read-only project-copy runs returned status=passed, found the supplied positive control, verified source-project content hashes unchanged, and cleaned owned Ghidra processes/locks.",
+    "classification": "BOUNDED_INITIALIZATION_ONLY",
+    "interpretation": "The prior FUN_0042c350 -> FUN_0042c624 -> FUN_0042dce8 relationship remains an SDB registry initialization path. These two bounded queries did not reach a known actual item-detail consumer, nor establish a read/key lookup of the itemdescparts table. An unresolved/empty decompiler section is not a negative consumer proof.",
+    "predicate": "Native rarity selector and item1019-to-parts-key dataflow remain UNKNOWN. No d5 effect established; no production change or native runtime."
+  },
+  "next_action": "At the mandatory review checkpoint, recommend a same-cycle finite revision that reaches an actual item-detail consumer through an independent positive-controlled route, or honestly close/reselect if review deems the current target unsupportable under remaining constraints. Do not repeat startup registry or generic SDB-loader queries. Preserve all 10 starts and incomplete native acceptance; no rarity line without a proven selector.",
+  "verification": {
+    "runtime": "No game runtime or input launched.",
+    "evidence_boundary": "Only startup call relationships and the bounded string-reference output are claimed; no exhaustive absence or dynamic consumer conclusion is claimed."
+  }
+}

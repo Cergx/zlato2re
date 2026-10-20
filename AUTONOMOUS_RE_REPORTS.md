@@ -3,9 +3,9 @@
 # Active autonomous RE iteration reports
 
 RE-C031 remains OPEN, r3, G3; original baseline1028, review baseline1034;
-N=4 NEW starts, **3/4** consumed. Reviewed r1 and r2 each exhausted **3/3**.
-All nine unique starts **1029–1037** remain consumed (**9/10**). First unused
-**1038**; one more start remains before the hard cap10. No cycle rename, report
+N=4 NEW starts, **4/4** consumed. Reviewed r1 and r2 each exhausted **3/3**.
+All ten unique starts **1029–1038** remain consumed (**10/10 hard cap**). No
+iteration11; mandatory review is due before further RE. No cycle rename, report
 reset or reporter.
 
 Same outcome: recover the ACTUAL selecting input/producer of native `Уникальный`,
@@ -13,10 +13,11 @@ integrate through earned1019 current-owner read-only inspection and accept real
 scales1/2 wrong-source/restoration. Iteration1035 proved d3=weight by visible
 source consumption. Iteration1036's d5=15 experiment is inconclusive: its inherited
 Kotar 0x31B4 gate was mis-correlated, and the safe retry stopped before input.
-Iteration1037 connected GoldenLand.exe's itemdescparts SDB load to a registry slot,
-but not to the actual detail consumer or rarity selector. Next1038 may follow one
-bounded, positive-controlled registry-to-detail-consumer path or repair the gate's
-visible/state mismatch. Source controls and registration alone remain intermediate.
+Iteration1037 connected GoldenLand.exe's itemdescparts SDB load to a registry slot.
+Iteration1038 bounded the startup call path but still did not reach a detail
+consumer. No selector or rarity result is established. The interval review must
+decide honest closure/reselection or a protocol-authorized approach revision;
+preserve every start and acceptance criterion. No successor has been activated.
 
 Delivered1030 weight guard stays fail-closed for digest-pinned1019/812:
 corruption/missing pack NO weight line, pristine0.1kg, existing scales1/2 accepted.
@@ -436,4 +437,16 @@ Both disposable `items.pak` files were restored to pristine SHA256 `37bf69c8…`
 All read-only project-copy queries passed positive-control, content-hash and cleanup checks. `DispatchDump.java` returned blank C for two functions; instruction/ref outputs supplied the bounded registration evidence, and the first blank-decompile behavior was reported. No runtime or production code changed. The d5 result remains unknown; the port still omits `Уникальный`.
 
 Next: Iteration1038, one bounded path from the registry initializer into an actual detail consumer, or repair the Kotar gate only if visible text and sampled dialogue state can be congruent before input. Avoid repeat generic loader queries. Mandatory review follows Iteration1038. Evidence: `evidence/product-iteration-1037.json`. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1038, "iteration_id": "Iteration1038", "cycle_id": "RE-C031", "started_utc": "2026-10-20T13:41:08.817128+00:00"} -->
+
+<!-- re-report {"iteration": 1038, "iteration_id": "Iteration1038", "cycle_id": "RE-C031", "outcome": "partial", "body_sha256": "4ba0ac87bd72508b0ebe15606a8d3f35e0fe69aab53c92b50a1d8c7fa65fdc57"} -->
+# Iteration1038 — RE-C031 r3 (G3, 4/4) — initializer boundary, consumer unresolved
+
+**Outcome: partial.** Two bounded read-only `host_action_full` queries followed the recovered SDB registry path. `FUN_0042dce8` is called directly from `FUN_00437b9e` (`entry`). The registry routine `FUN_0042c624` calls `FUN_0042c350`, but its `DispatchDump.java` output again had an empty C section; its string-reference list did not identify a detail consumer. These results support startup/registration context only. They do not prove a table read, queried key, or absence of indirect consumers.
+
+Both project-copy runs passed positive-control, source-hash and cleanup checks. No runtime or input launched; no production changes. Native rarity selector, item1019-to-parts-key flow, and the d5 effect remain unknown; `Уникальный` stays unsupported.
+
+Review is due at the end of this interval and the hard cap: all 10 starts are consumed. Product evidence: `evidence/product-iteration-1038.json`. Usage/time: unavailable.
 <!-- /re-report -->
