@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C028-to-RE-C029",
+  "agent_id": "ReStrategistC028Review2",
+  "closed_cycle": "RE-C028",
+  "next_cycle": "RE-C029",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C028-r2.md",
+  "review_sha256": "b412d85e0ad68dbceb15b3798724a7296e582581c5a881cb8aea5aa0506c7695",
+  "next_plan_sha256": "0275d26e1ccd0b091d13531b73cb154d6e410ee606a4deefa4729d055b6983d6",
+  "global_plan_sha256": "b2f26b3189e169afcce0a4e0da449153935b208858d6b4eb206ddb628c87ac0a",
+  "user_actions_sha256": "84e1e958da9b9c08cd6fbb434a24c1b302b0989cc497f32cb21f82668fe495c8",
+  "reports_sha256": "3a31d7f13eba1a66b1e8e3b865094182a772b173a9e0993907405c8e139232ed",
+  "closure_path": "reviews/archive/RE-C028/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C028/task-plan-r1.md",
+      "sha256": "7f5d9c2d199875194fdaf15bd8c9d21464ffb03c7e9714bb9d9b2005a97b05e7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C028/iteration-reports.md",
+      "sha256": "2b8dfb0f4ce6380ae4e5db648aef801a344ab1ba056ca562bfe2d41b6e24669c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C028/closure.json",
+      "sha256": "4ae5c2be4a610f8e34b5db39432eef0fa33b18f4936c38029707a1a117e71e28"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C028/global-plan-before-c029.md",
+      "sha256": "461062fbe1f71bbc4ff0e5760b1220ab5bd23f467d2ecedeb9b43e221f0ed7f5"
+    },
+    {
+      "path": "reviews/archive/RE-C028/user-actions-before-c029.md",
+      "sha256": "5525f2ea7622e949dc07871ffb6a80350e85087e3058d31757cc380b9c68820e"
+    },
+    {
+      "path": "reviews/archive/RE-C028/review-r2-inputs.json",
+      "sha256": "26f154317f9740d6b628c4395c8b9fbdfd264b4428f6534451b95c36fd3d217c"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "revision": 1,
+    "baseline_iteration": 1012,
+    "review_baseline": 1012,
+    "N": 3,
+    "preserved_iterations": [
+      1013,
+      1014
+    ],
+    "counted_starts": 2,
+    "unfinished": []
+  },
+  "successor": {
+    "revision": 1,
+    "type": "native appearance binding and consumer integration",
+    "global_milestone": "G6",
+    "baseline_iteration": 1014,
+    "review_baseline": 1014,
+    "N": 4,
+    "counted_starts": 0
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs": [
+    "reviews/archive/RE-C028/task-plan-r1.md",
+    "reviews/archive/RE-C028/iteration-reports.md",
+    "reviews/archive/RE-C028/closure.json",
+    "reviews/review-RE-C028-r2.md",
+    "reviews/archive/RE-C028/review-r2-inputs.json",
+    "evidence/product-iteration-1013.json",
+    "evidence/product-iteration-1014.json"
+  ],
+  "activation_owner": "default per explicit parent handoff",
+  "state_alignment": "Keep high-water1014, all135 lesson IDs through136 and history; C028 completed1013-1014/two starts; C029 r1,G6,baseline/review1014,N4,0/4. Exactly one NEXT: verify/activate receipt, complete/ack one closed-C028 reporter, then separately counted native-appearance-binding work under live gates. No STATE edit by reviewer.",
+  "pending_review_resolution": "last_review resolved close_completed by ReStrategistC028Review2; review gate retained until default activate clears it and creates pending closed-C028 reporting."
+}

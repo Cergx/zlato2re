@@ -1,0 +1,1098 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C028",
+  "revision": 1,
+  "agent_id": "ReStrategistC028Review2",
+  "cycle_closed": false,
+  "purpose": "Immutable review input inspection, not a closure or RE iteration",
+  "accounting": {
+    "starts": [
+      1013,
+      1014
+    ],
+    "completed_reports": [
+      1013,
+      1014
+    ],
+    "N": 3,
+    "review_baseline": 1012,
+    "unfinished": []
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "726b24929a7498a32f9a3cc66b39faa772f6e31a54d0758171eb1797c4f41336"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+      "sha256": "19a5569c1b860ea0394ac17a21926ae8974b60c3aa7ed08a4653467f2ee540c9"
+    },
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "d593916193291d0c3abb513d6b0d22b8ee04063934c1c1aaa74310c54da22834"
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d"
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "a80e8e682797e53dc876745902187c7dd9aec56198d22ea7ad69c82b8574f55f"
+    },
+    {
+      "path": "reviews/review-RE-C028.md",
+      "sha256": "6a5dfbd330f4fd760b45abc56a2de68369385686af91580d88eab29566a1c282"
+    },
+    {
+      "path": "reviews/transitions/RE-C028-r1-review.json",
+      "sha256": "cf419742728fb478be333a3bf8dfab642e977a78e5555a672f221acc2776500b"
+    },
+    {
+      "path": "reviews/archive/RE-C028/review-r1-inputs.json",
+      "sha256": "48009ef5a2cb72be15a1f2d2ce68f3660ecf33f8bdf2107b88ad369d1f3d887f"
+    },
+    {
+      "path": "evidence/product-iteration-1013.json",
+      "sha256": "3ce7fff0ef3ffbef57d2546811548dbde7298281a2f2e7f1bee62765f15fb33f"
+    },
+    {
+      "path": "evidence/product-iteration-1014.json",
+      "sha256": "cc710b454b5b2a9d312abd0bd62f2543001aa580033585ea1be3a852c709db50"
+    },
+    {
+      "path": "runs/iteration1014-acceptance-composition/iteration-report.md",
+      "sha256": "16b475706c2aebbd48cb56a3599839bd730c70db5c827107a4cac986bbf94156"
+    },
+    {
+      "path": "runs/iteration1014-acceptance-composition/viewer_verify.py",
+      "sha256": "53dca3086ca6dfd275b5071dce007e7debbf88621ec40ec13b6d611d9ababf9d"
+    },
+    {
+      "path": "runs/iteration1014-acceptance-composition/red_green_log.py",
+      "sha256": "cde5adfa178d0db00cc86724d2c50943d5adfa46b9603139995ece96c5519af5"
+    },
+    {
+      "path": "runs/iteration1014-acceptance-composition/red-green-log.json",
+      "sha256": "f4bafb58297359c9309e52f99c170244b82c7a2943f6711c1596bb07e8ddfdc0"
+    },
+    {
+      "path": "runs/iteration1014-acceptance-composition/viewer-scale1/viewer-result.json",
+      "sha256": "a9670006d2871dc3706b56176d69d165786def03c4a5db22353040a3f660a81f"
+    },
+    {
+      "path": "runs/iteration1014-acceptance-composition/viewer-scale2/viewer-result.json",
+      "sha256": "03dbce442f17fd133bc44786a634f0f80546bde9ce0245fcfa0b0346ab56236c"
+    },
+    {
+      "path": "runs/iteration1013-return-recovery/viewer-scale1/viewer-result.json",
+      "sha256": "52aec5b85f351f92b308e6dd3e3abb23efb91fd6486e832442457d7893028475"
+    },
+    {
+      "path": "runs/iteration1013-return-recovery/viewer-scale2/viewer-result.json",
+      "sha256": "e73a2bd76b803bc2a902f76f4c5bcefa987af2392b0e2f28478af8722a10a651"
+    },
+    {
+      "path": "runs/iteration1013-return-recovery/ablation-oldcode-scale1/viewer-result.json",
+      "sha256": "4f3e3b71a4f4a4ac1ce655e9fe41be163f21b4fcf54950bd31cdf16103f9cf8c"
+    },
+    {
+      "path": "replay/ground_movement.py",
+      "sha256": "1f868d9c6a599ce12ba3ca8d887e4540939bf96b740d6026a7b2541979a9d8b0"
+    },
+    {
+      "path": "replay/ground_routes.py",
+      "sha256": "4be38a6b8c5122f30aee5d6bfbb0b084019e0da54e37ed96a2a9148fe30cd51c"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "fb4246364063b870f651a82c44d7702135ca18e499408ef1d79767bbde1090af"
+    },
+    {
+      "path": "replay/entity_presentation.py",
+      "sha256": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d"
+    },
+    {
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "sha256": "e4c9d21d48b37c1322c1a60751ab8e4a299c54885a6c54179adb0507a7c19f59"
+    },
+    {
+      "path": "evidence/scenarios/slot1-rl5-movement.json",
+      "sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+    }
+  ],
+  "consumer_outputs": [
+    {
+      "scale": 1,
+      "events": 28,
+      "errors": [],
+      "clean_exit": true,
+      "source_identity_matches": true,
+      "harness_identity_matches": true,
+      "screenshot_hashes": [
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/01-idle-start.png",
+          "expected": "7ee5a906d202701b71c17bfbbff9fc3df3b6d17dd00fcbc38ca387953f5e6abf",
+          "actual": "7ee5a906d202701b71c17bfbbff9fc3df3b6d17dd00fcbc38ca387953f5e6abf"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/02-ne-arrival.png",
+          "expected": "ac33dad8abcf326976e269fa2f8e1e2279452433b7cec54dd215afe498220ab7",
+          "actual": "ac33dad8abcf326976e269fa2f8e1e2279452433b7cec54dd215afe498220ab7"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/03-north-arrival.png",
+          "expected": "e2f85160306c4afc4a0f20e942caec7dc9909455d9bc2eebd9586f1a97ce05f5",
+          "actual": "e2f85160306c4afc4a0f20e942caec7dc9909455d9bc2eebd9586f1a97ce05f5"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/04-return-arrival.png",
+          "expected": "79d034b981e705f46f24453c69d2071e001597ba4a7728c3742d6b23f69188dd",
+          "actual": "79d034b981e705f46f24453c69d2071e001597ba4a7728c3742d6b23f69188dd"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/05-follow-camera.png",
+          "expected": "d2fdcc6c15be5460f63853c995f762fee468153180546d97ec5d9c7f78642f99",
+          "actual": "d2fdcc6c15be5460f63853c995f762fee468153180546d97ec5d9c7f78642f99"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/06-post-follow-arrival.png",
+          "expected": "184c9889e410922bd3a51019ebaddcb66f71f27191d0336e6d6913e3b3053490",
+          "actual": "184c9889e410922bd3a51019ebaddcb66f71f27191d0336e6d6913e3b3053490"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/07-idle-distinct-frames.png",
+          "expected": "dd055716a38248dd8b85ba10a9c554d97d99ac872db787f6b81fb6109d534adb",
+          "actual": "dd055716a38248dd8b85ba10a9c554d97d99ac872db787f6b81fb6109d534adb"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/08-rejection.png",
+          "expected": "e5f175df2203516107388f2a6a1358c4fe928934434d830631796d1c58d17938",
+          "actual": "e5f175df2203516107388f2a6a1358c4fe928934434d830631796d1c58d17938"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/09-manual-pan.png",
+          "expected": "8b8423c36c6366b8d3aaf7043091ff3bfa55fa7b503b979f42fd5bb655a6c605",
+          "actual": "8b8423c36c6366b8d3aaf7043091ff3bfa55fa7b503b979f42fd5bb655a6c605"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/10-modal.png",
+          "expected": "c59045f28a56aa85b590f7d2197bb1a753529a47b271ceeac2d4bc768890f75d",
+          "actual": "c59045f28a56aa85b590f7d2197bb1a753529a47b271ceeac2d4bc768890f75d"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale1/11-final.png",
+          "expected": "a4dc2e3332fc43d201cd9ef65be5cdfa757984bb7b48a3deeaa15b45acee4e0c",
+          "actual": "a4dc2e3332fc43d201cd9ef65be5cdfa757984bb7b48a3deeaa15b45acee4e0c"
+        }
+      ],
+      "callback_self_check_captures": 1,
+      "callback_acceptance_count": 0,
+      "callback_teardown_count": 1,
+      "events_selected": [
+        {
+          "name": "return-stays-live",
+          "scale": 1,
+          "fresh": true,
+          "criterion": "the retained failing return must not freeze the viewer or escape a traceback",
+          "tick_calls_before": 68,
+          "tick_calls_after": 101,
+          "tick_kept_rescheduling": true,
+          "moving_after": false,
+          "route_error_after": null,
+          "arrival_float_basis": "PORT_ONLY calculated; the retained native capture covers the NE detour and the north extension only",
+          "movement": {
+            "camera": [
+              176,
+              294
+            ],
+            "world": [
+              918,
+              697
+            ],
+            "float": [
+              918.70947265625,
+              697.557861328125
+            ],
+            "current_cell": [
+              76,
+              77
+            ],
+            "next_cell": [
+              76,
+              77
+            ],
+            "destination": [
+              76,
+              77
+            ],
+            "heading": 4,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                77
+              ],
+              [
+                76,
+                77
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998147004,
+            "error": null,
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 101
+          },
+          "presentation": {
+            "anim": "tb_stay",
+            "row": 2,
+            "col": 0,
+            "cell": 24,
+            "heading": 4
+          }
+        },
+        {
+          "name": "follow-camera-enabled",
+          "scale": 1,
+          "fresh": true,
+          "criterion": "the real follow button moves the camera and the moved camera maps screen input to the intended cell",
+          "camera_before": [
+            176,
+            294
+          ],
+          "camera_after": [
+            176,
+            342
+          ],
+          "camera_follow_enabled": true,
+          "screen_point": [
+            766,
+            274
+          ],
+          "resolved_cell_with_current_camera": [
+            78,
+            68
+          ],
+          "resolved_cell_with_stale_camera": [
+            78,
+            63
+          ],
+          "stale_camera_discriminator_rows": 5,
+          "movement": {
+            "camera": [
+              176,
+              342
+            ],
+            "world": [
+              918,
+              697
+            ],
+            "float": [
+              918.70947265625,
+              697.557861328125
+            ],
+            "current_cell": [
+              76,
+              77
+            ],
+            "next_cell": [
+              76,
+              77
+            ],
+            "destination": [
+              76,
+              77
+            ],
+            "heading": 4,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                77
+              ],
+              [
+                76,
+                77
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998147288,
+            "error": null,
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 103
+          }
+        },
+        {
+          "name": "post-follow-command",
+          "scale": 1,
+          "fresh": true,
+          "criterion": "a command issued from the moved camera reaches the intended cell and animates on the scheduled display",
+          "destination": [
+            78,
+            68
+          ],
+          "arrival_float": [
+            943.1822509765625,
+            614.9640502929688
+          ],
+          "arrival_world": [
+            943,
+            614
+          ],
+          "arrival_float_basis": "PORT_ONLY calculated: the post-recovery leg starts from the repaired south return at (918.709...,697.558...), so it is a different leg from the retained Iteration1008 one that started at (76,68). The retained 1008 arrival world (942,616) therefore does NOT apply here; the arrival CELL is the retained target, the exact float is calculated.",
+          "retained_iteration1008_arrival_world": [
+            942,
+            616
+          ],
+          "arrival_cell": [
+            78,
+            68
+          ],
+          "display_pixel_link": {
+            "label": "post-follow",
+            "samples_pixel_checked": 38,
+            "exact_reconstruction_mismatches": 0,
+            "captured_before_forced_refresh": true,
+            "checked_after_window": true
+          },
+          "movement": {
+            "camera": [
+              176,
+              300
+            ],
+            "world": [
+              943,
+              614
+            ],
+            "float": [
+              943.1822509765625,
+              614.9640502929688
+            ],
+            "current_cell": [
+              78,
+              68
+            ],
+            "next_cell": [
+              78,
+              67
+            ],
+            "destination": [
+              78,
+              68
+            ],
+            "heading": 7,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                78,
+                68
+              ],
+              [
+                78,
+                68
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998149295,
+            "error": null,
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 139
+          },
+          "presentation": {
+            "anim": "tb_stay",
+            "row": 4,
+            "col": 0,
+            "cell": 48,
+            "heading": 7
+          }
+        },
+        {
+          "name": "idle-distinct-frames-auto-repaint",
+          "scale": 1,
+          "fresh": true,
+          "criterion": "distinct stationary idle frames shown by the scheduled display with no forced refresh",
+          "samples": 60,
+          "world_positions": [
+            [
+              943,
+              614
+            ]
+          ],
+          "distinct_fed_frames": 12,
+          "distinct_scheduled_display_frames": 12,
+          "display_pixel_link": {
+            "label": "idle",
+            "samples_pixel_checked": 60,
+            "exact_reconstruction_mismatches": 0,
+            "captured_before_forced_refresh": true,
+            "checked_after_window": true
+          },
+          "forced_refresh_calls_in_window": 0,
+          "automatic_repaint_observed": true
+        },
+        {
+          "name": "manual-pan-disables-follow",
+          "scale": 1,
+          "fresh": true,
+          "criterion": "manual pan disables follow and moves no entity",
+          "camera_before": [
+            176,
+            302
+          ],
+          "camera_after": [
+            176,
+            318
+          ],
+          "entity_pose_unchanged": true,
+          "movement": {
+            "camera": [
+              176,
+              318
+            ],
+            "world": [
+              919,
+              616
+            ],
+            "float": [
+              919.9444580078125,
+              616.8231811523438
+            ],
+            "current_cell": [
+              76,
+              68
+            ],
+            "next_cell": [
+              76,
+              68
+            ],
+            "destination": [
+              76,
+              68
+            ],
+            "heading": 2,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                68
+              ],
+              [
+                76,
+                68
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998155336,
+            "error": "Target lies outside the captured terrain patch",
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 241
+          }
+        },
+        {
+          "name": "modal-excludes-ground-input",
+          "scale": 1,
+          "fresh": true,
+          "criterion": "a ground click while a modal is open issues no command and changes no command-relevant mover state",
+          "fields_compared": [
+            "_cell_pending",
+            "_turn_sign",
+            "_turn_target",
+            "current_cell",
+            "destination",
+            "float_world",
+            "heading",
+            "intermediate_target",
+            "moving",
+            "next_cell",
+            "route",
+            "route_index",
+            "route_retry",
+            "turning",
+            "velocity",
+            "world_position"
+          ],
+          "route_error_before": "Target lies outside the captured terrain patch",
+          "route_error_after": "Target lies outside the captured terrain patch",
+          "click": {
+            "heading_before": 2,
+            "clock_before": 998155620,
+            "clock_after": 998155620,
+            "heading_after": 2,
+            "turning_after": false,
+            "moving_after": false,
+            "destination_after": [
+              76,
+              68
+            ],
+            "error_after": "Target lies outside the captured terrain patch",
+            "expect_in_band": false
+          },
+          "movement": {
+            "camera": [
+              176,
+              318
+            ],
+            "world": [
+              919,
+              616
+            ],
+            "float": [
+              919.9444580078125,
+              616.8231811523438
+            ],
+            "current_cell": [
+              76,
+              68
+            ],
+            "next_cell": [
+              76,
+              68
+            ],
+            "destination": [
+              76,
+              68
+            ],
+            "heading": 2,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                68
+              ],
+              [
+                76,
+                68
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998155620,
+            "error": "Target lies outside the captured terrain patch",
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 243
+          }
+        }
+      ],
+      "active_rejection": [
+        [
+          20,
+          true
+        ]
+      ]
+    },
+    {
+      "scale": 2,
+      "events": 28,
+      "errors": [],
+      "clean_exit": true,
+      "source_identity_matches": true,
+      "harness_identity_matches": true,
+      "screenshot_hashes": [
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/01-idle-start.png",
+          "expected": "1a8168b62fae1a991c863cf2388fa9069aa16b9bf76ab8b60167be8ba0688e16",
+          "actual": "1a8168b62fae1a991c863cf2388fa9069aa16b9bf76ab8b60167be8ba0688e16"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/02-ne-arrival.png",
+          "expected": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d",
+          "actual": "407e269ecddb9f07d5564b528664c98cc4b3c2c7fdb2483772c7e0a1e5785c7d"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/03-north-arrival.png",
+          "expected": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde",
+          "actual": "8714d05b1fabf49be7e42ab259e7440c613250a98265e49713c35a1152e80fde"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/04-return-arrival.png",
+          "expected": "7d6602dc48d20807c77ce7c55445c230d66b896c1855da194cb38950b5f10722",
+          "actual": "7d6602dc48d20807c77ce7c55445c230d66b896c1855da194cb38950b5f10722"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/05-follow-camera.png",
+          "expected": "2ee33931dbbaf1653bd91183ba28ef392e1a70acb0826779e7e443c838939d60",
+          "actual": "2ee33931dbbaf1653bd91183ba28ef392e1a70acb0826779e7e443c838939d60"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/06-post-follow-arrival.png",
+          "expected": "a738c9460619cd42fdff4c07209c6fa2213d86d18e7df09fdcdef3d7071f5af0",
+          "actual": "a738c9460619cd42fdff4c07209c6fa2213d86d18e7df09fdcdef3d7071f5af0"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/07-idle-distinct-frames.png",
+          "expected": "a738c9460619cd42fdff4c07209c6fa2213d86d18e7df09fdcdef3d7071f5af0",
+          "actual": "a738c9460619cd42fdff4c07209c6fa2213d86d18e7df09fdcdef3d7071f5af0"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/08-rejection.png",
+          "expected": "bba4848178a5f1d93a6de2ccd223a05bd2017b278430251fb7de311499ef2414",
+          "actual": "bba4848178a5f1d93a6de2ccd223a05bd2017b278430251fb7de311499ef2414"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/09-manual-pan.png",
+          "expected": "b7f2b9d56b65b3e1f5e0d84db53364e0a7a2f2af20d5ac157176a6a183fac342",
+          "actual": "b7f2b9d56b65b3e1f5e0d84db53364e0a7a2f2af20d5ac157176a6a183fac342"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/10-modal.png",
+          "expected": "d239528fc79482d32c0c0b73b541153c5024bfd37f3018299600f62ba431b050",
+          "actual": "d239528fc79482d32c0c0b73b541153c5024bfd37f3018299600f62ba431b050"
+        },
+        {
+          "path": "runs/iteration1014-acceptance-composition/viewer-scale2/11-final.png",
+          "expected": "7893802d22456bef61f66fa70c28a3d9c116edfb3d8fd0965322e2151d045512",
+          "actual": "7893802d22456bef61f66fa70c28a3d9c116edfb3d8fd0965322e2151d045512"
+        }
+      ],
+      "callback_self_check_captures": 1,
+      "callback_acceptance_count": 0,
+      "callback_teardown_count": 0,
+      "events_selected": [
+        {
+          "name": "return-stays-live",
+          "scale": 2,
+          "fresh": true,
+          "criterion": "the retained failing return must not freeze the viewer or escape a traceback",
+          "tick_calls_before": 82,
+          "tick_calls_after": 119,
+          "tick_kept_rescheduling": true,
+          "moving_after": false,
+          "route_error_after": null,
+          "arrival_float_basis": "PORT_ONLY calculated; the retained native capture covers the NE detour and the north extension only",
+          "movement": {
+            "camera": [
+              176,
+              294
+            ],
+            "world": [
+              918,
+              697
+            ],
+            "float": [
+              918.70947265625,
+              697.557861328125
+            ],
+            "current_cell": [
+              76,
+              77
+            ],
+            "next_cell": [
+              76,
+              77
+            ],
+            "destination": [
+              76,
+              77
+            ],
+            "heading": 4,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                77
+              ],
+              [
+                76,
+                77
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998168010,
+            "error": null,
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 119
+          },
+          "presentation": {
+            "anim": "tb_stay",
+            "row": 2,
+            "col": 0,
+            "cell": 24,
+            "heading": 4
+          }
+        },
+        {
+          "name": "follow-camera-enabled",
+          "scale": 2,
+          "fresh": true,
+          "criterion": "the real follow button moves the camera and the moved camera maps screen input to the intended cell",
+          "camera_before": [
+            176,
+            294
+          ],
+          "camera_after": [
+            176,
+            342
+          ],
+          "camera_follow_enabled": true,
+          "screen_point": [
+            766,
+            274
+          ],
+          "resolved_cell_with_current_camera": [
+            78,
+            68
+          ],
+          "resolved_cell_with_stale_camera": [
+            78,
+            63
+          ],
+          "stale_camera_discriminator_rows": 5,
+          "movement": {
+            "camera": [
+              176,
+              342
+            ],
+            "world": [
+              918,
+              697
+            ],
+            "float": [
+              918.70947265625,
+              697.557861328125
+            ],
+            "current_cell": [
+              76,
+              77
+            ],
+            "next_cell": [
+              76,
+              77
+            ],
+            "destination": [
+              76,
+              77
+            ],
+            "heading": 4,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                77
+              ],
+              [
+                76,
+                77
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998168223,
+            "error": null,
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 122
+          }
+        },
+        {
+          "name": "post-follow-command",
+          "scale": 2,
+          "fresh": true,
+          "criterion": "a command issued from the moved camera reaches the intended cell and animates on the scheduled display",
+          "destination": [
+            78,
+            68
+          ],
+          "arrival_float": [
+            943.1822509765625,
+            614.9640502929688
+          ],
+          "arrival_world": [
+            943,
+            614
+          ],
+          "arrival_float_basis": "PORT_ONLY calculated: the post-recovery leg starts from the repaired south return at (918.709...,697.558...), so it is a different leg from the retained Iteration1008 one that started at (76,68). The retained 1008 arrival world (942,616) therefore does NOT apply here; the arrival CELL is the retained target, the exact float is calculated.",
+          "retained_iteration1008_arrival_world": [
+            942,
+            616
+          ],
+          "arrival_cell": [
+            78,
+            68
+          ],
+          "display_pixel_link": {
+            "label": "post-follow",
+            "samples_pixel_checked": 49,
+            "exact_reconstruction_mismatches": 0,
+            "captured_before_forced_refresh": true,
+            "checked_after_window": true
+          },
+          "movement": {
+            "camera": [
+              176,
+              300
+            ],
+            "world": [
+              943,
+              614
+            ],
+            "float": [
+              943.1822509765625,
+              614.9640502929688
+            ],
+            "current_cell": [
+              78,
+              68
+            ],
+            "next_cell": [
+              78,
+              67
+            ],
+            "destination": [
+              78,
+              68
+            ],
+            "heading": 7,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                78,
+                68
+              ],
+              [
+                78,
+                68
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998170159,
+            "error": null,
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 164
+          },
+          "presentation": {
+            "anim": "tb_stay",
+            "row": 4,
+            "col": 0,
+            "cell": 48,
+            "heading": 7
+          }
+        },
+        {
+          "name": "idle-distinct-frames-auto-repaint",
+          "scale": 2,
+          "fresh": true,
+          "criterion": "distinct stationary idle frames shown by the scheduled display with no forced refresh",
+          "samples": 60,
+          "world_positions": [
+            [
+              943,
+              614
+            ]
+          ],
+          "distinct_fed_frames": 12,
+          "distinct_scheduled_display_frames": 12,
+          "display_pixel_link": {
+            "label": "idle",
+            "samples_pixel_checked": 60,
+            "exact_reconstruction_mismatches": 0,
+            "captured_before_forced_refresh": true,
+            "checked_after_window": true
+          },
+          "forced_refresh_calls_in_window": 0,
+          "automatic_repaint_observed": true
+        },
+        {
+          "name": "manual-pan-disables-follow",
+          "scale": 2,
+          "fresh": true,
+          "criterion": "manual pan disables follow and moves no entity",
+          "camera_before": [
+            176,
+            302
+          ],
+          "camera_after": [
+            176,
+            318
+          ],
+          "entity_pose_unchanged": true,
+          "movement": {
+            "camera": [
+              176,
+              318
+            ],
+            "world": [
+              919,
+              616
+            ],
+            "float": [
+              919.9444580078125,
+              616.8231811523438
+            ],
+            "current_cell": [
+              76,
+              68
+            ],
+            "next_cell": [
+              76,
+              68
+            ],
+            "destination": [
+              76,
+              68
+            ],
+            "heading": 2,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                68
+              ],
+              [
+                76,
+                68
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998175845,
+            "error": "Target lies outside the captured terrain patch",
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 281
+          }
+        },
+        {
+          "name": "modal-excludes-ground-input",
+          "scale": 2,
+          "fresh": true,
+          "criterion": "a ground click while a modal is open issues no command and changes no command-relevant mover state",
+          "fields_compared": [
+            "_cell_pending",
+            "_turn_sign",
+            "_turn_target",
+            "current_cell",
+            "destination",
+            "float_world",
+            "heading",
+            "intermediate_target",
+            "moving",
+            "next_cell",
+            "route",
+            "route_index",
+            "route_retry",
+            "turning",
+            "velocity",
+            "world_position"
+          ],
+          "route_error_before": "Target lies outside the captured terrain patch",
+          "route_error_after": "Target lies outside the captured terrain patch",
+          "click": {
+            "heading_before": 2,
+            "clock_before": 998176271,
+            "clock_after": 998176271,
+            "heading_after": 2,
+            "turning_after": false,
+            "moving_after": false,
+            "destination_after": [
+              76,
+              68
+            ],
+            "error_after": "Target lies outside the captured terrain patch",
+            "expect_in_band": false
+          },
+          "movement": {
+            "camera": [
+              176,
+              318
+            ],
+            "world": [
+              919,
+              616
+            ],
+            "float": [
+              919.9444580078125,
+              616.8231811523438
+            ],
+            "current_cell": [
+              76,
+              68
+            ],
+            "next_cell": [
+              76,
+              68
+            ],
+            "destination": [
+              76,
+              68
+            ],
+            "heading": 2,
+            "moving": false,
+            "turning": false,
+            "route": [
+              [
+                76,
+                68
+              ],
+              [
+                76,
+                68
+              ]
+            ],
+            "route_index": 1,
+            "tick_clock": 998176271,
+            "error": "Target lies outside the captured terrain patch",
+            "snapshot_id": "iteration1006-northeast-detour-command",
+            "tick_calls": 285
+          }
+        }
+      ],
+      "active_rejection": [
+        [
+          20,
+          true
+        ]
+      ]
+    }
+  ],
+  "prior_workflow_status": {
+    "schema": 1,
+    "active_cycle": "RE-C028",
+    "last_transition": {
+      "id": "RE-C027-to-RE-C028",
+      "receipt": "reviews/transitions/RE-C027.json"
+    },
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C028",
+      "reason": "C028 r1 outcome achieved at 2/3 starts: Iteration1014 closed the three acceptance gaps the r1 review named, with real-consumer evidence at scales 1 and 2. (1) Attributable recovery: the scale1/2 acceptance runs are in runs/iteration1014-acceptance-composition/ with the source identity of all six dependency files and the harness pinned in each result JSON; the native oracles are unchanged and the retained failing return completes with an honest status. (2) Real follow/current-camera: the real follow button moved the camera (176,294)->(176,342), the retained Iteration1008 camera, and the screen point of the retained target resolves to cell (78,68) with that camera and (78,63) with the stale one, a five-row discriminator; the command from the moved camera reached the intended cell. (3) Scheduled DISPLAYED movement AND idle proof by the retained Iteration1012 pixel-reconstruction method (0 mismatches; 60-sample stationary idle window with 12 distinct scheduled-display frames and 0 forced refreshes), plus attributable callback capture whose non-vacuity is proven by a deliberately failing Tk callback. The red/green gap is closed by an executable log that never touches the working tree. A fresh strategist decision is required on whether RE-C028 closes and which successor follows.",
+      "agent_id": null
+    },
+    "reporting": null,
+    "last_review": {
+      "cycle_id": "RE-C028",
+      "revision": 1,
+      "review_path": "reviews/review-RE-C028.md",
+      "receipt": "reviews/transitions/RE-C028-r1-review.json",
+      "disposition": "reviews/transitions/RE-C028-r1-review.json",
+      "status": "resolved",
+      "resolved_by": "ReStrategistC028Review",
+      "agent_id": "ReStrategistC028Review",
+      "decision": "continue_existing_budget",
+      "authorized": {
+        "revision": 1,
+        "review_budget": 3,
+        "review_baseline": 1012,
+        "cycle_hard_max": 10,
+        "starts_preserved": [
+          1013
+        ],
+        "remaining_interval_starts": 2
+      }
+    }
+  },
+  "retained_failed_scale1_matches_r1_hash": true,
+  "red_green_log_inspected_not_rerun": true,
+  "report_body_sha256": "d7a173ec0add2d7705054f06920354cb22060d87dd5eb6f128e8eee02f30d185",
+  "commit": "99958947fee583103b373d7a953af0841a632728",
+  "corrections": [
+    "Two raw result JSONs inherit production_code_changed:true; commit changes only REPORTS/STATE/product1014 and dependency blobs match it, so this is stale harness metadata, not production work.",
+    "Each raw result references 11 screenshots, not product shorthand 01..10. All 22 hashes verified.",
+    "Product review_gaps_closed prose says 25 events; raw artifacts and canonical report have 28.",
+    "RED-2 scratch ground_routes bytes differ from current only by newline serialization; normalized source is unchanged, mover loses exactly the guard.",
+    "Display comparison is scheduled compositor-image crop readback, not independent native frame selection or per-sample desktop/Tk framebuffer readback. Walking reconstruction is asserted by harness but not emitted as a separate result summary; post-follow and idle summaries are retained."
+  ]
+}

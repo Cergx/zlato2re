@@ -5,7 +5,7 @@
   "cycle_revision": 1,
   "global_milestone": "G2",
   "title": "Composed RL_5 consumer acceptance of the repaired movement contract: real follow/current-camera, manual pan, modal exclusion, displayed temporal proof and attributable callback capture",
-  "status": "DELIVERED_ACCEPTANCE_PENDING_REVIEW",
+  "status": "DELIVERED_REVIEWED_C028_CLOSED_ACCEPTED",
   "intended_outcome": "Complete the ORIGINAL bounded live-consumer acceptance of the RE-C028 movement repair that the r1 review left open: in fresh real Tk RL_5 sessions at scales 1 and 2, the repaired producer must run through the original command sequence with an attributable recovery, the REAL follow button must move the camera and a command issued from that ACTUAL camera must reach the intended world cell, manual pan must disable follow without moving the entity, a modal must exclude ground input, the scheduled DISPLAYED movement/idle after recovery must be proven from display pixels rather than a selection state, and unhandled Tk callback errors must be captured attributably.",
   "actual_result": {
     "scale_1": {
@@ -169,7 +169,8 @@
         "fields_compared": 16,
         "route_error_before": "Target lies outside the captured terrain patch",
         "route_error_after": "Target lies outside the captured terrain patch"
-      }
+      },
+      "teardown_only_tclerror": "One attributed teardown-phase TclError (root.focus_force() on an already destroyed root) is recorded per run. It is the pre-existing Tk teardown race that also appears in the retained C027 run log, it is attributed to the teardown phase rather than the acceptance phase, and it is not an acceptance-phase error."
     },
     "scale_2": {
       "clean_exit": true,
@@ -327,10 +328,11 @@
         "fields_compared": 16,
         "route_error_before": "Target lies outside the captured terrain patch",
         "route_error_after": "Target lies outside the captured terrain patch"
-      }
+      },
+      "teardown_only_tclerror": "One attributed teardown-phase TclError (root.focus_force() on an already destroyed root) is recorded per run. It is the pre-existing Tk teardown race that also appears in the retained C027 run log, it is attributed to the teardown phase rather than the acceptance phase, and it is not an acceptance-phase error."
     },
     "review_gaps_closed": {
-      "attributable_scale1_recovery": "The scale1 acceptance was regenerated with the repaired code under this iteration's own run directory, with the source identity of all six dependency files and the harness itself pinned in the result JSON. It passes: clean_exit true, 25 ordered events, 0 errors, the retained failing return completing with an honest status and the movement tick keeping rescheduling. The scale2 run was produced the same way. The RE-C028 r1 review's premise that the scale1 record failed was an artifact of the overwritten file, already disclosed in evidence/product-iteration-1013.json.",
+      "attributable_scale1_recovery": "The scale1 acceptance was regenerated with the repaired code under this iteration's own run directory, with the source identity of all six dependency files and the harness itself pinned in the result JSON. It passes: clean_exit true, 28 ordered events, 0 errors, the retained failing return completing with an honest status and the movement tick keeping rescheduling. The scale2 run was produced the same way. The RE-C028 r1 review's premise that the scale1 record failed was an artifact of the overwritten file, already disclosed in evidence/product-iteration-1013.json.",
       "real_follow_and_current_camera": "The REAL 'Enable camera follow (PORT_ONLY)' button was invoked after the repaired return, at which point the actor's float is (918.709...,697.558...) in cell (76,77). The camera moved (176,294) -> (176,342), which is the SAME camera the retained Iteration1008 capture reached. The screen point of the retained Iteration1008 target (78,68) resolves to cell (78,68) with the CURRENT camera and to cell (78,63) with the stale pre-follow camera: a five-row discriminator, not a one-row one. A command issued from the moved camera reached the intended cell (78,68) and settled.",
       "manual_pan": "Invoking the real 'Pan view down' control disabled follow and moved the camera without changing the entity's float position.",
       "modal_exclusion": "With the inventory preview modal open, a real ground click issued NO command: all 16 command-relevant mover state fields were unchanged and the route error status was not even set.",
@@ -338,11 +340,26 @@
       "attributable_callback_capture": "The harness installs a real root.report_callback_exception hook, and its NON-VACUITY is proven by a deliberately failing Tk callback that the hook must capture before the real phases begin (1 capture recorded in the artifact). Both runs report 0 acceptance-phase callback tracebacks; any pre-existing Tk teardown race is attributed to the teardown phase rather than appearing as unattributed stderr noise.",
       "displayed_idle_proof": "The stationary idle half of the review's 'scheduled displayed movement/idle' requirement is proven with the retained Iteration1012 criterion: 60 fixed samples at 30ms at an identical world position, anim tb_stay, 12 distinct fed frames AND 12 distinct SCHEDULED-display frames with ZERO forced refreshes inside the window (so a broken automatic repaint trigger cannot pass), and all 60 samples pixel-checked against the production compositor with 0 reconstruction mismatches."
     },
-    "observation_class": "PORT_ONLY calculated viewer behavior exercised through the real Tk RL_5 consumer and its actual input/display callbacks; not a GoldenLand native-game observation. The NE detour and north extension arrivals remain the retained native-corroborated oracles; the repaired southward return's arrival float and the post-follow arrival are PORT_ONLY calculated."
+    "observation_class": "PORT_ONLY calculated viewer behavior exercised through the real Tk RL_5 consumer and its actual input/display callbacks; not a GoldenLand native-game observation. The NE detour and north extension arrivals remain the retained native-corroborated oracles; the repaired southward return's arrival float and the post-follow arrival are PORT_ONLY calculated.",
+    "review_disposition": {
+      "review": "reviews/review-RE-C028-r2.md",
+      "receipt": "reviews/transitions/RE-C028.json",
+      "decision": "close_completed",
+      "acceptance_met": true,
+      "starts_consumed": 2,
+      "remaining_interval_starts": 1,
+      "review_baseline": 1012,
+      "N": 3,
+      "closed_cycle": "RE-C028",
+      "next_cycle": "RE-C029",
+      "reporter_required": true,
+      "summary": "The RE-C028 r2 review accepted the cycle as completed: Iterations 1013-1014, 2/3 starts consumed, both reported exactly once, no failed start dropped. RE-C028 is closed and RE-C029 r1 is the successor."
+    }
   },
   "new_executable_behavior": {
     "present": false,
-    "note": "No production code changed in Iteration1014. This iteration is the CONSUMER ACCEPTANCE of the behavior delivered by Iteration1013, composed with the real follow/manual/current-camera input, the modal exclusion, the displayed temporal proof and attributable callback capture. The only added code is verification: a real-Tk acceptance harness and a red/green execution log under runs/iteration1014-acceptance-composition/."
+    "note": "No production code changed in Iteration1014. This iteration is the CONSUMER ACCEPTANCE of the behavior delivered by Iteration1013, composed with the real follow/manual/current-camera input, the modal exclusion, the displayed temporal proof and attributable callback capture. The only added code is verification: a real-Tk acceptance harness, a red/green execution log and this product record, all under runs/iteration1014-acceptance-composition/.",
+    "production_code_changed": false
   },
   "native_runtime": {
     "launched": false,
@@ -361,8 +378,8 @@
     "native_oracles": "NE float (915.74755859375,697.521728515625) heading 6; north float (918.70947265625,617.557861328125); retained Iteration1008 follow camera (176,342) and its target cell (78,68) - all unchanged"
   },
   "new_runtime_evidence": {
-    "scale_1": "runs/iteration1014-acceptance-composition/viewer-scale1/viewer-result.json; screenshots 01-idle-start.png .. 10-final.png",
-    "scale_2": "runs/iteration1014-acceptance-composition/viewer-scale2/viewer-result.json; screenshots 01-idle-start.png .. 10-final.png",
+    "scale_1": "runs/iteration1014-acceptance-composition/viewer-scale1/viewer-result.json; screenshots 01-idle-start.png, 02-ne-arrival.png, 03-north-arrival.png, 04-return-arrival.png, 05-follow-camera.png, 06-post-follow-arrival.png, 07-idle-distinct-frames.png, 08-rejection.png, 09-manual-pan.png, 10-modal.png, 11-final.png",
+    "scale_2": "runs/iteration1014-acceptance-composition/viewer-scale2/viewer-result.json; screenshots 01-idle-start.png, 02-ne-arrival.png, 03-north-arrival.png, 04-return-arrival.png, 05-follow-camera.png, 06-post-follow-arrival.png, 07-idle-distinct-frames.png, 08-rejection.png, 09-manual-pan.png, 10-modal.png, 11-final.png",
     "harness": "runs/iteration1014-acceptance-composition/viewer_verify.py",
     "red_green_log": "runs/iteration1014-acceptance-composition/red-green-log.json (produced by red_green_log.py)"
   },
@@ -438,5 +455,5 @@
     "unrelated_working_tree_changes_preserved": true,
     "note": "Iteration1014 bumped the STATE header counter from 1013 to 1014. No lesson was added, removed or renumbered; the lesson identifiers and the compact index are unchanged."
   },
-  "next_action": "The RE-C028 r1 review's three named acceptance gaps are now closed with real-consumer evidence at scales 1 and 2, and the observing regression's red/green execution is an inspectable artifact rather than an author claim. The RE-C028 r1 outcome (the original bounded live-consumer acceptance) is therefore achieved. Iteration1014 is finished exactly once; the next step is a fresh actual re-strategist (@slow) review of RE-C028, which owns any cycle close, successor selection, archive/reset and successor activation. Do not infer cycle closure, do not dispatch the results reporter unless the reviewer closes a genuine cycle, do not launch OpenCode/Ralph, and do not exceed N=3 (2/3 consumed) or the cycle hard maximum of 10 starts."
+  "next_action": "RE-C028 is CLOSED completed by the r2 review (receipt reviews/transitions/RE-C028.json, decision close_completed, acceptance_met true). Default verifies and activates that receipt, aligns STATE, and dispatches the one required closed-cycle results reporter for RE-C028; the reporter must be acknowledged before any RE-C029 work. RE-C029 r1, G6, N=4, baseline/review1014, 0/4 starts: recover the exact native controlled-actor appearance/resource binding and integrate it into the actual RL_5 consumer. That is a different target from C028's bounded movement robustness: it is not movement recovery, not a new routing family and not a reopening of the admission campaigns. Do not infer anything beyond the receipt: the RE-C028 r1 review stays an immutable historical inspection record, and the operative premise correction about the scale1 artifact lives in this file."
 }
