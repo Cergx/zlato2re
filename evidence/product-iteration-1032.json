@@ -17,6 +17,49 @@
         "the_repack_is_faithful": "every member of the repacked pak decompresses to the original bytes EXCEPT the patched one, whose d0 = 0 while its d3 (the weight) = 1 is untouched; the repack is 4044707 bytes against the original 4044708",
         "the_pristine_pak_is_untouched": "the disposable pak's digest is still 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
         "the_swap_procedure": "copy the pristine pak aside, copy the repack over `runtime/disposable/work/game/Data/items.pak`, launch the gated native session, then restore the pristine bytes and verify the digest - the disposable tree is the only writable game runtime"
+      },
+      "the_no_patch_control": {
+        "what": "The repack algorithm's LOSSLESSNESS is proved by a control: rebuilding the pak with the identical algorithm and NO patched member yields a file BYTE-IDENTICAL to the original - 4044708 bytes, sha256 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0, equal to the original's digest. So the only difference between the original and the patched repack is the patched member itself."
+      },
+      "the_verbatim_recipe": {
+        "the_scratch_repack": {
+          "path": ".tmp/items-1032-d0zero.pak",
+          "sha256": "10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c",
+          "bytes": 4044707,
+          "note": "kept OUTSIDE the disposable tree until the moment of the swap"
+        },
+        "the_pristine_disposable_pak": {
+          "path": "runtime/disposable/work/game/Data/items.pak",
+          "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+          "bytes": 4044708
+        },
+        "the_patched_member": {
+          "member": "items\\data\\1019.itm",
+          "usize": 131,
+          "before": {
+            "tail_first_dword_hex": "01000000",
+            "raw_sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43"
+          },
+          "after": {
+            "tail_first_dword_hex": "00000000",
+            "raw_sha256": "78fb642a4ff6894b (truncated in this record; recompute before the run)"
+          },
+          "the_edit": "the tail starts at member byte 55 (header 20 + puppet length 4 + icon length 4 + the 27-byte icon path), so the d0 dword is member bytes 55..58"
+        },
+        "the_swap_and_restore": [
+          "1. copy the pristine disposable items.pak to a backup beside it (byte-exact)",
+          "2. copy .tmp/items-1032-d0zero.pak over runtime/disposable/work/game/Data/items.pak",
+          "3. verify through the port's own reader that the 1019 member reads d0 = 0 and d3 = 1, and that every other member still matches the authoritative pak",
+          "4. run the gated native session",
+          "5. UNCONDITIONALLY restore the pristine bytes (trap/finally, so an abort at a confirmation gate still restores) and verify the digest is 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0 before leaving the start"
+        ],
+        "the_first_gate": "the GAME may be stricter than replay/pak_reader.py, so the run's FIRST gate is that the game starts and the inventory renders. If the game refuses the repacked pak, that is a TOOLING negative about the repack's format fidelity, NOT evidence about the predicate.",
+        "the_two_expected_readings": {
+          "the_weight_line_stays_and_the_rarity_line_vanishes": "the tooltip still shows `Вес: 0.1 кг` (d3 untouched) while `Уникальный` is gone => the detail demonstrably rendered and d0 is CAUSALLY the selector",
+          "the_rarity_line_survives_the_flip": "`Уникальный` is still present => d0 is REFUTED as the selector, which is an equally valuable negative"
+        },
+        "the_vacuous_control": "the 812 money hover must NOT be used as a rarity negative: its tooltip never rendered a detail panel (no description, no weight line), so its silence proves nothing.",
+        "the_alternative_route": "if the intervention is inconclusive, the cheaper association route is a chest or a merchant goods list - scripts\\inventory\\boxes\\*.inv and the packaged inv001_*.inv merchant lists - whose item id can be chosen statically for d0 = 0 and a descriptions.sdb key (so a rendered detail is guaranteed); but that supplies ASSOCIATION only, never causal proof."
       }
     },
     "the_disclosure_of_a_corruption_and_its_restoration": {
