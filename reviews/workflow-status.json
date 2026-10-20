@@ -6,13 +6,7 @@
     "receipt": "reviews/transitions/RE-C028.json"
   },
   "review": null,
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C028",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C028.json"
-  },
+  "reporting": null,
   "last_review": {
     "cycle_id": "RE-C028",
     "revision": 1,
