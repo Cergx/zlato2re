@@ -1,0 +1,103 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1020,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 3,
+  "global_milestone": "G6",
+  "title": "PROVEN_RUNTIME negative for the CONTROLLED ACTOR: in a live slot1 RL_5 session the client's person-appearance resolver was NEVER executed, while the drive and the instrument are both positively controlled",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r3: execute the prepared bounded native observation - load the disposable slot1 RL_5 game, capture the person ids at the client's resolver call site with the six known L1_3 BT_ENTS ids as the positive control, and read an id outside that set as the controlled actor's person id.",
+  "actual_result": {
+    "outcome": "The observation was EXECUTED, and the result is a PROVEN_RUNTIME NEGATIVE for the controlled actor: the client's person-appearance resolver was never called in the session, so the controlled party's appearance is NOT produced through the persons.pak person chain.",
+    "the_run": {
+      "runner": "runs/iteration1020-person-id-capture/run_capture.py (run-local; it CALLS the project's existing helpers and edits nothing in automation/)",
+      "probe": "tools/_native_client_person_id_probe.py --drive-slot1",
+      "status": "COMPLETED, no runner errors",
+      "attempts": "Eight attempts were needed and each failure was a harness defect, not a native negative: inspect() called without its exe argument; the client module row read before the DLL was mapped (the project's own _validate_client waits for it); the probe's drive missing the repo root on sys.path; the debuggee's startup events left uncontinued (the game stayed SUSPENDED and its window never rendered); and the WOW64 exception spellings - the INT3 arrives as 0x4000001F, not only 0x80000003 - plus the 64-bit ExceptionAddress, whose low 32 bits are the WOW64 target's address. Each was fixed against the retained proven probe tools/_native_door_registration_probe.py, and every attempt's cleanup was verified clean before the next one."
+    },
+    "positive_controls": {
+      "the_drive": "the main-menu renderability gate passed, the slot1 SELECTION gate passed (row0_mean 131.36, row1_mean 142.63, slot1_highlighted true), the load was activated, and the post-load frames show the RL_5 world with the party and the HUD; the walk phase then moved the party (the figures and the minimap marker shifted between the post-load and walk frames). The drive is proven.",
+      "the_instrument": "the client module identity gate passed like for like - module row base 0x12000000, module row image_size 1441792 (the PE SizeOfImage, NOT the on-disk 1331200) and module row file_sha256 fbf213b4... - and the probe's own pre-patch module read agreed (base_matches true), with the runtime targets computed from the module's ACTUAL base and the INT3 byte read back as 0xCC at both sites.",
+      "the_debugger": "the probe received the game's startup events normally (5 CREATE_THREAD, 4 CREATE_PROCESS, 6 LOAD_DLL, 3 UNLOAD_DLL), so the debug session was live and the attach was drained."
+    },
+    "the_negative": {
+      "classification": "PROVEN_RUNTIME (scoped)",
+      "what": "The probe received ZERO exception events of ANY kind - the debug event counts were {2:5, 4:4, 6:6, 7:3} with no code 1 at all, and the exception-code counter is empty. An armed INT3 that is executed always produces an exception event, so NEITHER the resolver entry 0x1207D894 (the MUST-FIRE control) NOR the id call site 0x1207F036 was executed in the session.",
+      "scope": "the loaded slot1 RL_5 outdoor area, with the party standing and then walking through it. The only actors present are the two PARTY figures (matching the two HUD portraits). The level's persons.pak-backed persons (the six L1_3 BT_ENTS persons: the priest, Kotar, the officer, Svetlograd's men) live in other cells and were never in range, so the control ids could not be produced.",
+      "what_it_is_not": "This is NOT a statement that the resolver site is wrong or that the instrument is blind - the drive control and the module/arming controls both pass, and a non-executed INT3 is reported as zero EXCEPTION events rather than as zero hits at the site. It is a property of the ACTOR SET in the loaded area, and it is scoped to that.",
+      "significance": "The controlled party actor's appearance is NOT produced through the persons.pak person chain. The chain the client's resolver serves is the LEVEL-PERSON path, and the party does not go through it. This is the first RUNTIME observation on the CONTROLLED ACTOR itself (the retained 'engine-built party body' note was a different character in a different scene, compared BY DESCRIPTION), so it corroborates the r2/r3 finding with runtime evidence on the actor the cycle is about, and it means the controlled actor's person id CANNOT be recovered through this chain: the actor is not in it."
+    },
+    "cleanup_verified": {
+      "hkcu_restored": true,
+      "hkcu_restore_errors": [],
+      "game_terminated_owned": true,
+      "dxwnd_terminated_owned": true,
+      "owned_orphans_absent": true,
+      "reset_after": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "passed": true
+      },
+      "input_integrity": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "host_check_returncode": 0,
+      "tree_changed_paths": 1
+    },
+    "not_claimed": [
+      "The controlled actor's person id is NOT recovered.",
+      "The six known level person ids were NOT observed (their cells were never in range), so the instrument has no POSITIVE end-to-end confirmation yet - only the drive and the arming controls.",
+      "No native party appearance resource is claimed.",
+      "No attributable native actor view comparison is claimed.",
+      "No production or consumer behaviour changed in this iteration."
+    ],
+    "observation_class": "PROVEN_RUNTIME scoped negative with positive controls on the drive, the module identity, the arming and the debug session."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "The instrument is now proven to arm, attach and drive; no consumer change is justified before a person id exists."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": "one-byte INT3 at the client's resolver entry 0x1207D894 (MUST-FIRE control) and id call site 0x1207F036, single-shot with trap-flag rearm, readback-verified restore; the disposable slot1 RL_5 game was driven through the retained menu flow (move-then-hold)",
+    "result": "One bounded disposable slot1 RL_5 session: the level loaded, the party moved, and the client's person-appearance resolver was never executed - zero exception events of any kind. The full cleanup checklist passed."
+  },
+  "reused_evidence": {
+    "probe_pattern": "tools/_native_door_registration_probe.py (the WOW64 exception spellings, the 64-bit ExceptionAddress selection, the arm/restore pattern) and tools/_native_weather_breakpoint_probe.py (the attach/rearm/restore machinery)",
+    "drive_pattern": "runs/iteration671-slot1move/slot1move.py (the slot1 load flow: main-menu renderability gate, load menu, slot1 row, selection gate, activate) and tools/_native_menu_input.py (the move-then-hold gesture)",
+    "runner_chain": "automation.goldenctl, automation.lifecycle, automation.render_capture, automation.disposable - CALLED, never edited",
+    "control_ids": "the six L1_3 BT_ENTS person ids recovered in Iteration1016 - the probe's positive control, not yet observed",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 3, G6"
+  },
+  "new_runtime_evidence": {
+    "run_dir": "runs/iteration1020-person-id-capture/",
+    "artifacts": "run-manifest.json (preflight, launch, module identity comparison, probe result, cleanup checklist), probe-result.json (hits, drive result, debug event/exception counters, cleanup), runner-console.log, and the gate frames under screenshots/ (main-menu, load-menu, slot1-selected, post-load 5/15/30 s, walk 0..2)"
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the milestone is the native observation, and the consumer must not change before a person id exists.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "The full retained checklist was executed and passed: HKCU restored, both owned processes terminated, no owned orphan, the disposable reset with its baseline hashes matched and external_writes false, and the immutable input signatures unchanged for all three roots."
+  },
+  "remaining_limits": [
+    "The controlled actor's person id remains UNKNOWN, and this iteration establishes that it is NOT obtainable through the persons.pak person chain - the actor is not in that chain.",
+    "The instrument still has no POSITIVE end-to-end confirmation: the six known level person ids were not observed because their cells were never in range. The single next target is to walk the party into the level's person cells so the control ids fire, which would validate the instrument end to end and establish where the chain IS used.",
+    "No attributable native actor view comparison is claimed.",
+    "wear.pak remains unexamined and unproven; with the person chain excluded for the party, it and the party-spawn path are the remaining routes.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1020,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1020 bumps the STATE header counter to 1020 and replaces the single Current NEXT. Only this iteration's own files are staged; tools/ carries pre-existing unrelated work, so the probe tool is staged by exact path."
+  },
+  "next_action": "The r3 interval has one start left (Iteration1021). The single most valuable next step is to give the instrument its POSITIVE end-to-end confirmation: walk the party into the l1_3 cells that hold the level's persons (the priest, Kotar, the officer and Svetlograd's men - the retained native frame of that room shows them) so the six known ids fire at the resolver, which validates the probe and establishes WHERE the person chain is used. Then the party body producer must be attacked on the remaining route (the party-spawn path and wear.pak, both unproven), because the persons.pak chain has now been excluded for the controlled actor at runtime. The r3 review falls due at the end of this interval."
+}

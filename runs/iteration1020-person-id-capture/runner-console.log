@@ -1,0 +1,81 @@
+{
+  "schema": "zlato2re.person-id-capture.v1",
+  "iteration": 1020,
+  "cycle_id": "RE-C029",
+  "started_utc": "2026-10-20T08:01:56.728470+00:00",
+  "status": "COMPLETED",
+  "errors": [],
+  "cleanup": {
+    "game_terminated_owned": true,
+    "dxwnd_terminated_owned": true,
+    "hkcu_restore_errors": [],
+    "hkcu_restored": true,
+    "reset_after": {
+      "returncode": 0,
+      "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+      "stderr": "",
+      "reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "passed": true
+    },
+    "tree_changed_paths": 1,
+    "owned_orphans": [],
+    "owned_orphans_absent": true
+  },
+  "host_check": {
+    "returncode": 0,
+    "stdout": "project_root: C:\\re\\zlato2re\nauthoritative_zlato2: C:\\re\\zlato2game\nauthoritative_dxwnd: C:\\re\\dxwnd\nlegacy_zlato2: C:\\re\\zlato2legacy\nghidra_home: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\nghidra_headless: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\\support\\analyzeHeadless.bat\nomp_sessions: C:\\re\\zlato2re\\.omp\\sessions\nruntime_disposable: C:\\re\\zlato2re\\runtime\\disposable\nruntime_work: C:\\re\\zlato2re\\runtime\\disposable\\work\nhost check: OK\n",
+    "stderr": ""
+  },
+  "reset_before": {
+    "returncode": 0,
+    "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+    "stderr": ""
+  },
+  "expected_client": {
+    "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "base": 301989888,
+    "image_size": 1441792,
+    "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "file_size": 1331200
+  },
+  "launch_paths": {
+    "dxwnd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+  },
+  "dxwnd_pid": 19504,
+  "client_validation": {
+    "polls": 3,
+    "loaded_module_count": 68
+  },
+  "client_module": {
+    "name": "Client.dll",
+    "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "base": "0x12000000",
+    "image_size": 1441792,
+    "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "client_identity_comparison": {
+    "module_row_base": "0x12000000",
+    "expected_base": "0x12000000",
+    "module_row_image_size": 1441792,
+    "expected_image_size": 1441792,
+    "module_row_file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "expected_file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "on_disk_file_size": 1331200,
+    "note": "image_size is the module row's PE SizeOfImage and is NOT the on-disk file size; the two are compared like for like"
+  },
+  "client_identity_gate_passed": true,
+  "window": {
+    "hwnd": 18286824,
+    "class": "GX-Class",
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_size": [
+      1024,
+      768
+    ]
+  },
+  "probe": {
+    "returncode": 0,
+    "stdout": ",\n          \"down_events\": 1,\n          \"up_events\": 1,\n          \"hold_s\": 0.35,\n          \"count\": 1\n        }\n      },\n      {\n        \"step\": \"load-menu\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\screenshots\\\\step-001-load-menu.png\"\n      },\n      {\n        \"step\": \"select-slot1\",\n        \"gesture\": {\n          \"key\": \"DRAG\",\n          \"screen_point\": [\n            219,\n            268\n          ],\n          \"client_point\": [\n            210,\n            232\n          ],\n          \"move_events\": 6,\n          \"down_events\": 1,\n          \"up_events\": 1,\n          \"hold_s\": 0.35,\n          \"count\": 1\n        }\n      },\n      {\n        \"step\": \"slot1-selected\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\screenshots\\\\step-002-slot1-selected.png\"\n      },\n      {\n        \"step\": \"activate-load\",\n        \"gesture\": {\n          \"key\": \"DRAG\",\n          \"screen_point\": [\n            627,\n            729\n          ],\n          \"client_point\": [\n            618,\n            693\n          ],\n          \"move_events\": 6,\n          \"down_events\": 1,\n          \"up_events\": 1,\n          \"hold_s\": 0.35,\n          \"count\": 1\n        }\n      },\n      {\n        \"step\": \"post-load-5s\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\screenshots\\\\post-load-5s.png\"\n      },\n      {\n        \"step\": \"post-load-15s\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\screenshots\\\\post-load-15s.png\"\n      },\n      {\n        \"step\": \"post-load-30s\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\screenshots\\\\post-load-30s.png\"\n      },\n      {\n        \"step\": \"walk-0\",\n        \"gesture\": {\n          \"key\": \"DRAG\",\n          \"screen_point\": [\n            521,\n            336\n          ],\n          \"client_point\": [\n            512,\n            300\n          ],\n          \"move_events\": 6,\n          \"down_events\": 1,\n          \"up_events\": 1,\n          \"hold_s\": 0.35,\n          \"count\": 1\n        }\n      },\n      {\n        \"step\": \"walk-0-frame\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\screenshots\\\\walk-0.png\"\n      },\n      {\n        \"step\": \"walk-1\",\n        \"gesture\": {\n          \"key\": \"DRAG\",\n          \"screen_point\": [\n            709,\n            436\n          ],\n          \"client_point\": [\n            700,\n            400\n          ],\n          \"move_events\": 6,\n          

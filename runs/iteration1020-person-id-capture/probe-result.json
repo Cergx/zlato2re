@@ -1,0 +1,218 @@
+{
+  "probe": "client person-id resolution",
+  "site": [
+    "0x1207f036",
+    "0x1207d894"
+  ],
+  "pid": 12472,
+  "hwnd": "0x11708e8",
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "image": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+  "client_module": {
+    "base": "0x12000000",
+    "size": 1441792,
+    "expected_base": "0x12000000",
+    "base_matches": true,
+    "runtime_targets": {
+      "0x1207f036": "0x1207f036",
+      "0x1207d894": "0x1207d894"
+    }
+  },
+  "known_control_ids": [
+    "l0.p741_priest1",
+    "l1_2.p382_weaponary_leader",
+    "l1_3.p1_kotar",
+    "l0.p744_oficer1",
+    "l1.p618_svet_1zav",
+    "l1_2.p134_svetlograd_guardian"
+  ],
+  "hits": [],
+  "errors": [],
+  "drive": true,
+  "cleanup": {
+    "int3_restored": true,
+    "restore_failures": [],
+    "debug_detached": true
+  },
+  "drive_result": {
+    "ok": true,
+    "error": null,
+    "steps": [
+      {
+        "step": "main-menu-gate",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\step-000-main-menu.png"
+      },
+      {
+        "step": "open-load-menu",
+        "gesture": {
+          "key": "DRAG",
+          "screen_point": [
+            779,
+            271
+          ],
+          "client_point": [
+            770,
+            235
+          ],
+          "move_events": 6,
+          "down_events": 1,
+          "up_events": 1,
+          "hold_s": 0.35,
+          "count": 1
+        }
+      },
+      {
+        "step": "load-menu",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\step-001-load-menu.png"
+      },
+      {
+        "step": "select-slot1",
+        "gesture": {
+          "key": "DRAG",
+          "screen_point": [
+            219,
+            268
+          ],
+          "client_point": [
+            210,
+            232
+          ],
+          "move_events": 6,
+          "down_events": 1,
+          "up_events": 1,
+          "hold_s": 0.35,
+          "count": 1
+        }
+      },
+      {
+        "step": "slot1-selected",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\step-002-slot1-selected.png"
+      },
+      {
+        "step": "activate-load",
+        "gesture": {
+          "key": "DRAG",
+          "screen_point": [
+            627,
+            729
+          ],
+          "client_point": [
+            618,
+            693
+          ],
+          "move_events": 6,
+          "down_events": 1,
+          "up_events": 1,
+          "hold_s": 0.35,
+          "count": 1
+        }
+      },
+      {
+        "step": "post-load-5s",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\post-load-5s.png"
+      },
+      {
+        "step": "post-load-15s",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\post-load-15s.png"
+      },
+      {
+        "step": "post-load-30s",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\post-load-30s.png"
+      },
+      {
+        "step": "walk-0",
+        "gesture": {
+          "key": "DRAG",
+          "screen_point": [
+            521,
+            336
+          ],
+          "client_point": [
+            512,
+            300
+          ],
+          "move_events": 6,
+          "down_events": 1,
+          "up_events": 1,
+          "hold_s": 0.35,
+          "count": 1
+        }
+      },
+      {
+        "step": "walk-0-frame",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\walk-0.png"
+      },
+      {
+        "step": "walk-1",
+        "gesture": {
+          "key": "DRAG",
+          "screen_point": [
+            709,
+            436
+          ],
+          "client_point": [
+            700,
+            400
+          ],
+          "move_events": 6,
+          "down_events": 1,
+          "up_events": 1,
+          "hold_s": 0.35,
+          "count": 1
+        }
+      },
+      {
+        "step": "walk-1-frame",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\walk-1.png"
+      },
+      {
+        "step": "walk-2",
+        "gesture": {
+          "key": "DRAG",
+          "screen_point": [
+            409,
+            486
+          ],
+          "client_point": [
+            400,
+            450
+          ],
+          "move_events": 6,
+          "down_events": 1,
+          "up_events": 1,
+          "hold_s": 0.35,
+          "count": 1
+        }
+      },
+      {
+        "step": "walk-2-frame",
+        "screenshot": "C:\\re\\zlato2re\\runs\\iteration1020-person-id-capture\\screenshots\\walk-2.png"
+      }
+    ],
+    "gates": {
+      "main_menu_renderable": true,
+      "slot1_selection": {
+        "row0_mean": 131.3568717948718,
+        "row1_mean": 142.63107692307693,
+        "slot1_highlighted": true
+      }
+    },
+    "load_started_utc": 1792483409.144475
+  },
+  "debug_event_counts": {
+    "2": 5,
+    "6": 6,
+    "7": 3,
+    "4": 4
+  },
+  "debug_exception_counts": {},
+  "debug_exception_addresses": {},
+  "observed_ids": [],
+  "resolver_entry_hits": 0,
+  "id_call_hits": 0,
+  "site_reached": false,
+  "read_zero_interpretation": "no hits at all: the DRIVE did not reach the appearance load (a drive failure, not a finding)",
+  "control_ids_seen": [],
+  "control_passed": false,
+  "unknown_ids": []
+}

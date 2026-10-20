@@ -45,10 +45,35 @@ reports none of them did not exercise the site, whatever else it produced; an id
 outside that set is a CANDIDATE party id, not a party id until the control
 passes.
 
+DRIVE MODES
+-----------
+`--drive-slot1` reproduces the RETAINED, PROVEN slot1 load flow of
+runs/iteration671-slot1move/slot1move.py, through the project's own menu helper
+(tools/_native_menu_input.py, move-then-hold):
+
+    1. the main-menu renderability gate (content_ratio > 0.05 and
+       distinct_colors >= 1800),
+    2. open the load menu      - move+click (770, 235),
+    3. select the slot1 row    - move+click (210, 232),
+    4. the slot1 SELECTION GATE - the slot1 row must be brighter than the slot0
+       row by more than 3 (row0 = the crop (60,110)-(360,175), row1 =
+       (60,200)-(360,265)); a failed gate aborts BEFORE the load is activated,
+    5. activate the load        - move+click (618, 693).
+
+The breakpoints are armed BEFORE any of this, because the person appearance
+resolution happens during the level load.
+
 Usage:
-    python tools/_native_client_person_id_probe.py <seconds> [--drive] [--out FILE]
+    python tools/_native_client_person_id_probe.py <seconds> [--drive-slot1] [--out FILE]
 """
-import ctypes as C, ctypes.wintypes as W, json, os, struct, sys, time, traceback
+import ctypes as C, ctypes.wintypes as W, json, os, struct, sys, threading, time, traceback
+
+# The repo root must be importable: the drive uses the project's own menu
+# helper (tools/_native_menu_input.py), and Python puts the SCRIPT's directory
+# (tools/) on sys.path, not the repository root.
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 
 k = C.WinDLL('kernel32', use_last_error=True)
 u = C.WinDLL('user32', use_last_error=True)
@@ -57,6 +82,16 @@ PROCESS_ALL_ACCESS = 0x1F0FFF
 DEBUG_EVENT_CODE = 1
 EXC_BREAK = 0x80000003
 EXC_SINGLE = 0x80000004
+# A WOW64 32-bit target reports its breakpoints and single-steps under the
+# WOW64 exception codes; the retained tools/_native_door_registration_probe.py
+# handles both spellings, and a probe that recognises only the 64-bit codes
+# never sees an INT3 at all (a silent, non-discriminating zero).
+WX86_BREAK = 0x4000001F
+WX86_SINGLE = 0x4000001E
+BREAKS = (EXC_BREAK, WX86_BREAK)
+SINGLE_BREAKS = (EXC_SINGLE, WX86_SINGLE)
+CONT = 0x00010002
+NOT_HANDLED = 0x80010001
 # The id-consuming call site (the target) and the resolver's ENTRY, which fires
 # for EVERY person appearance load. The entry is the MUST-FIRE control: hits at
 # the entry with no id hit at the call site mean the id read failed, while NO
@@ -205,7 +240,7 @@ def read_c_string(ph, addr, limit=0x104):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    drive = '--drive' in sys.argv
+    drive = '--drive-slot1' in sys.argv
     out_path = None
     if '--out' in sys.argv:
         out_path = sys.argv[sys.argv.index('--out') + 1]
@@ -237,38 +272,152 @@ def main():
     }
     assert k.DebugActiveProcess(pid); k.DebugSetProcessKillOnExit(False)
     original = {}; hits = []; pending_rearm = {}; restore_failures = []
+    event_counts = {}; exception_counts = {}; exception_addresses = {}
     try:
         for static_addr in TARGETS:
             addr = runtime_targets[static_addr]
             original[addr] = mem_read(ph, addr, 1)
             patch_code(ph, addr, b'\xCC')
             assert mem_read(ph, addr, 1) == b'\xCC', hex(addr)
-        for _ in range(20):
+        # DebugActiveProcess SUSPENDS the debuggee until every initial event
+        # is continued. A game with many modules produces far more than a
+        # couple of CREATE_PROCESS/LOAD_DLL events, so continuing only a fixed
+        # small number leaves the game frozen - which shows up as a window that
+        # never renders and therefore fails the main-menu gate. The burst is
+        # drained until it stops (bounded), then the drive starts.
+        attach_events = 0
+        while attach_events < 600:
             attach_ev = EV()
             if not k.WaitForDebugEvent(C.byref(attach_ev), 100):
                 break
             k.ContinueDebugEvent(attach_ev.pid, attach_ev.tid, 0x00010002)
+            attach_events += 1
+
+        drive_result = {'ok': False, 'error': None, 'steps': [], 'gates': {}}
+
+        def drive_slot1():
+            import threading
+            from tools import _native_menu_input as menu
+            from PIL import Image as PILImage
+            shots = os.path.dirname(os.path.abspath(out_path)) if out_path else None
+            if shots:
+                os.makedirs(os.path.join(shots, 'screenshots'), exist_ok=True)
+
+            def shot(label):
+                if not shots:
+                    return None
+                im = menu._grab(hwnd).convert('RGB')
+                path = os.path.join(shots, 'screenshots', label + '.png')
+                im.save(path)
+                return path
+
+            def rowmean(im, y0, y1, x0=60, x1=360):
+                crop = im.crop((x0, y0, x1, y1)).convert('L')
+                hist = crop.histogram(); count = sum(hist)
+                return sum(index * value for index, value in enumerate(hist)) / count
+
+            # 1. the main-menu renderability gate
+            end = time.time() + 120; menu_gate = None
+            while time.time() < end:
+                im = menu._grab(hwnd); stats = menu._stats(im)
+                if stats['content_ratio'] > 0.05 and stats['distinct_colors'] >= 1800:
+                    menu_gate = im; break
+                time.sleep(1)
+            if menu_gate is None:
+                raise RuntimeError('main-menu renderability gate failed')
+            drive_result['gates']['main_menu_renderable'] = True
+            drive_result['steps'].append({'step': 'main-menu-gate', 'screenshot': shot('step-000-main-menu')})
+            # 2. open the load menu
+            drive_result['steps'].append({'step': 'open-load-menu', 'gesture': menu._move_and_click(hwnd, 770, 235)})
+            time.sleep(3)
+            drive_result['steps'].append({'step': 'load-menu', 'screenshot': shot('step-001-load-menu')})
+            # 3. select the slot1 row
+            drive_result['steps'].append({'step': 'select-slot1', 'gesture': menu._move_and_click(hwnd, 210, 232)})
+            time.sleep(2)
+            sel = shot('step-002-slot1-selected')
+            drive_result['steps'].append({'step': 'slot1-selected', 'screenshot': sel})
+            # 4. the slot1 selection gate
+            im = menu._grab(hwnd).convert('RGB')
+            row0 = rowmean(im, 110, 175); row1 = rowmean(im, 200, 265)
+            drive_result['gates']['slot1_selection'] = {'row0_mean': row0, 'row1_mean': row1,
+                                                        'slot1_highlighted': bool(row1 > row0 + 3)}
+            if not drive_result['gates']['slot1_selection']['slot1_highlighted']:
+                raise RuntimeError('slot1 selection gate failed (row0=%.1f row1=%.1f); the load was NOT activated'
+                                   % (row0, row1))
+            # 5. activate the load
+            drive_result['steps'].append({'step': 'activate-load', 'gesture': menu._move_and_click(hwnd, 618, 693)})
+            drive_result['load_started_utc'] = time.time()
+            for target in (5.0, 15.0, 30.0):
+                time.sleep(max(0.0, target - (time.time() - drive_result['load_started_utc'])))
+                drive_result['steps'].append({'step': 'post-load-%ds' % target,
+                                               'screenshot': shot('post-load-%ds' % target)})
+            # Walk the party around the loaded area: the level's
+            # persons.pak-backed persons live in OTHER cells, and the client
+            # instantiates an actor's appearance when the actor is created, so
+            # the resolver site is only reached once a level person is in
+            # range. The gesture is the retained move-then-hold ground click.
+            for index, (gx, gy) in enumerate(((512, 300), (700, 400), (400, 450))):
+                drive_result['steps'].append({'step': 'walk-%d' % index,
+                                               'gesture': menu._move_and_click(hwnd, gx, gy)})
+                time.sleep(3)
+                drive_result['steps'].append({'step': 'walk-%d-frame' % index,
+                                               'screenshot': shot('walk-%d' % index)})
+            time.sleep(5)
+            drive_result['ok'] = True
+
+        worker = None
+        if drive:
+            def drive_wrapper():
+                try:
+                    drive_slot1()
+                except Exception as exc:
+                    drive_result['error'] = traceback.format_exc()
+            worker = threading.Thread(target=drive_wrapper, daemon=True)
+            worker.start()
+        grace_until = None
         while time.time() < deadline:
+            if worker is not None and not worker.is_alive() and grace_until is None:
+                # The drive is done: keep the loop alive a few more seconds so
+                # the tail of the level load is still captured, then stop.
+                grace_until = time.time() + 8
+            if grace_until is not None and time.time() > grace_until:
+                break
             ev = EV()
             if not k.WaitForDebugEvent(C.byref(ev), 100):
                 continue
             raw = bytes(ev.u); code = int(ev.code)
+            event_counts[str(code)] = event_counts.get(str(code), 0) + 1
             exc_code = struct.unpack_from('<I', raw, 0)[0] if code == 1 else 0
-            exc_addr = struct.unpack_from('<I', raw, 12)[0] if code == 1 else 0
-            if code == DEBUG_EVENT_CODE and exc_code == EXC_SINGLE and ev.tid in pending_rearm:
+            if code == 1:
+                exception_counts[hex(exc_code)] = exception_counts.get(hex(exc_code), 0) + 1
+            # The exception address is a 64-bit field on the x64 host: the low
+            # 32 bits are the WOW64 target's address. The retained proven probe
+            # reads BOTH spellings and selects the one that matches a target.
+            addr32 = struct.unpack_from('<I', raw, 12)[0] if code == 1 else 0
+            addr64_low32 = struct.unpack_from('<Q', raw, 16)[0] & 0xffffffff if code == 1 else 0
+            if addr64_low32 in original:
+                exc_addr = addr64_low32; address_source = 'addr64_low32'
+            elif addr32 in original:
+                exc_addr = addr32; address_source = 'addr32'
+            else:
+                exc_addr = None; address_source = 'none'
+            if code == 1:
+                key = hex(addr64_low32) + '/' + hex(addr32)
+                exception_addresses[key] = exception_addresses.get(key, 0) + 1
+            if code == DEBUG_EVENT_CODE and exc_code in SINGLE_BREAKS and ev.tid in pending_rearm:
                 th = k.OpenThread(0x1FFFFF, False, ev.tid)
                 ctx = C.create_string_buffer(716)
                 struct.pack_into('<I', ctx, 0, 0x1003F); k.Wow64GetThreadContext(th, ctx)
                 addr = pending_rearm.pop(ev.tid); patch_code(ph, addr, b'\xCC')
                 struct.pack_into('<I', ctx, 192, struct.unpack_from('<I', ctx, 192)[0] & ~0x100)
                 assert k.Wow64SetThreadContext(th, ctx); k.CloseHandle(th)
-                k.ContinueDebugEvent(ev.pid, ev.tid, 0x00010002); continue
-            if code == DEBUG_EVENT_CODE and exc_code == EXC_BREAK and exc_addr in original:
+                k.ContinueDebugEvent(ev.pid, ev.tid, CONT); continue
+            if code == DEBUG_EVENT_CODE and exc_code in BREAKS and exc_addr is not None:
                 th = k.OpenThread(0x1FFFFF, False, ev.tid)
                 ctx = C.create_string_buffer(716)
                 struct.pack_into('<I', ctx, 0, 0x1003F); k.Wow64GetThreadContext(th, ctx)
                 esp, edi = struct.unpack_from('<I', ctx, 196)[0], struct.unpack_from('<I', ctx, 156)[0]
-                hit = {'site': hex(exc_addr),
+                hit = {'site': hex(exc_addr), 'address_source': address_source,
                        'site_role': ('id-call' if exc_addr == runtime_targets[ID_SITE]
                                      else 'resolver-entry-control'),
                        'tid': ev.tid, 'esp': hex(esp),
@@ -281,33 +430,38 @@ def main():
                         hit['id_argument'] = read_c_string(ph, arg)
                     except Exception as exc:
                         hit['read_error'] = repr(exc)
-                    hits.append(hit)
-                    patch_code(ph, exc_addr, original[exc_addr])
-                    struct.pack_into('<I', ctx, 184, exc_addr)
-                    struct.pack_into('<I', ctx, 192, struct.unpack_from('<I', ctx, 192)[0] | 0x100)
-                    pending_rearm[ev.tid] = exc_addr
-                    assert k.Wow64SetThreadContext(th, ctx); k.CloseHandle(th)
-                    k.ContinueDebugEvent(ev.pid, ev.tid, 0x00010002); continue
-                try:
-                    buf_ptr = struct.unpack('<I', mem_read(ph, esp, 4))[0]
-                    hit['id_buffer'] = hex(buf_ptr)
-                    hit['person_id'] = read_c_string(ph, buf_ptr)
-                except Exception as exc:
-                    hit['read_error'] = repr(exc)
-                try:
-                    hit['candidate_index'] = struct.unpack('<I', mem_read(ph, edi + 0x43C, 4))[0]
-                    hit['key_table'] = hex(struct.unpack('<I', mem_read(ph, edi + 0x3F4, 4))[0])
-                except Exception as exc:
-                    hit['field_error'] = repr(exc)
+                else:
+                    try:
+                        buf_ptr = struct.unpack('<I', mem_read(ph, esp, 4))[0]
+                        hit['id_buffer'] = hex(buf_ptr)
+                        hit['person_id'] = read_c_string(ph, buf_ptr)
+                    except Exception as exc:
+                        hit['read_error'] = repr(exc)
+                    try:
+                        hit['candidate_index'] = struct.unpack('<I', mem_read(ph, edi + 0x43C, 4))[0]
+                        hit['key_table'] = hex(struct.unpack('<I', mem_read(ph, edi + 0x3F4, 4))[0])
+                    except Exception as exc:
+                        hit['field_error'] = repr(exc)
                 hits.append(hit)
                 patch_code(ph, exc_addr, original[exc_addr])
                 struct.pack_into('<I', ctx, 184, exc_addr)
                 struct.pack_into('<I', ctx, 192, struct.unpack_from('<I', ctx, 192)[0] | 0x100)
                 pending_rearm[ev.tid] = exc_addr
                 assert k.Wow64SetThreadContext(th, ctx); k.CloseHandle(th)
-                k.ContinueDebugEvent(ev.pid, ev.tid, 0x00010002); continue
-            if code == DEBUG_EVENT_CODE:
-                k.ContinueDebugEvent(ev.pid, ev.tid, 0x00010002)
+                k.ContinueDebugEvent(ev.pid, ev.tid, CONT); continue
+            # EVERY debug event must be continued, not only the exception ones:
+            # a CREATE_THREAD / LOAD_DLL / CREATE_PROCESS event that is left
+            # uncontinued leaves the debuggee SUSPENDED, which shows up as a
+            # window that never renders. The probe attaches while the game is
+            # still starting up, so its startup events arrive in this loop.
+            # A non-breakpoint exception is passed through to the debuggee
+            # (DBG_EXCEPTION_NOT_HANDLED); continuing it as handled would change
+            # the game's own SEH control flow.
+            k.ContinueDebugEvent(ev.pid, ev.tid,
+                                 NOT_HANDLED if (code == DEBUG_EVENT_CODE
+                                                  and exc_code not in BREAKS
+                                                  and exc_code not in SINGLE_BREAKS)
+                                 else CONT)
     except Exception:
         result['errors'].append(traceback.format_exc())
     finally:
@@ -322,6 +476,11 @@ def main():
         result['cleanup'] = {'int3_restored': not restore_failures,
                               'restore_failures': restore_failures,
                               'debug_detached': True}
+    result['drive_result'] = drive_result
+    result['debug_event_counts'] = event_counts
+    result['debug_exception_counts'] = exception_counts
+    result['debug_exception_addresses'] = dict(
+        sorted(exception_addresses.items(), key=lambda kv: -kv[1])[:12])
     result['hits'] = hits
     ids = [h.get('person_id') for h in hits if h.get('person_id')]
     lowered = [i.lower() for i in ids]
