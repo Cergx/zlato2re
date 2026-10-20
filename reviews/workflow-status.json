@@ -5,7 +5,12 @@
     "id": "RE-C031-to-RE-C032",
     "receipt": "reviews/transitions/RE-C031-to-RE-C032.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C032",
+    "reason": "RE-C032 r1 reached its authorized N=4 interval after Iterations1039-1042. Iteration1042 completed PARTIAL: the reusable final-pre-down selector gate passes offline positive/negative controls, but the southward selector has not yet been exercised under it; no settled arrival, continuity, or Tk scales1/2 acceptance. Review the evidence and choose an executable same-cycle extension/revision or an honest close-and-reselect; preserve all four starts.",
+    "agent_id": "RE-C032Review1042"
+  },
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C031",
