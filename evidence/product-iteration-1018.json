@@ -1,0 +1,75 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1018,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 2,
+  "global_milestone": "G6",
+  "title": "The key->person-id translation is HOST-PROVIDED: the client's appearance and record services come from the engine interface aggregate, so the controlled actor's person id is not recoverable from the unpacked client",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r2's LAST new-interval start: decode the SERVICE key->person-id translation (0x12110BBC for the record fetch, 0x12110BCC for the id->string call, vtable slot +0x28), resolve the retained controlled-actor resource key 0x8612520D through it, and carry the join into the RL_5 consumer with native-identity discrimination and scale1/2 acceptance.",
+  "actual_result": {
+    "service_provenance": {
+      "classification": "PROVEN_STATIC",
+      "what": "The two services the appearance path uses are HOST-PROVIDED engine interfaces, not client-side tables. The client's service-registration function is at 0x120CA88C: it takes the engine interface aggregate as an argument and stores it in the global 0x121112F0 (`mov edi,[esp+0xc]; mov dword ptr [0x121112f0], edi` at 0x120CA890/0x120CA898), builds its OWN client-side vtable in the third argument (`mov dword ptr [ebx], eax` .. `mov dword ptr [ebx+0x54], 0x12098FEC`, the entries being client addresses 0x120C9CC0, 0x120CA0D0, 0x120CA210, 0x120CA75C, 0x120CBD3C, 0x120CBD54, 0x120CA724, 0x120CBD18, 0x120CBCF4, 0x120CBCC8, 0x120CBF8C, 0x120CC188, 0x120CBCBC, 0x120C9C14, 0x12098FEC), and then COPIES the engine's interfaces out of the aggregate: `mov edx, dword ptr [0x121112f0]` (0x120CA8DF) followed by `mov ecx,[edx+0x34]; mov dword ptr [0x12110bcc], ecx` (0x120CA9E0/0x120CA9E3) for the id->string service and `mov ecx,[edx+0x44]; mov dword ptr [0x12110bbc], ecx` (0x120CA9FB/0x120CAA07) for the record-fetch service, with the pak service at [edx+4] -> 0x12110F38 and the list service at [edx+0x8c] -> 0x12110F4C.",
+      "consequence": "The vtable behind the appearance services - and therefore the key->person-id TRANSLATION TABLE - lives in the HOST module, not in the unpacked Client.dll. The retained prior art already records that the exe is packed (`STATIC__EXE_PACKED__STATIC_XREF_FROM_FILE_INVALID`), so a static xref into it is not available either."
+    },
+    "what_this_closes": {
+      "classification": "PROVEN_STATIC (route exhausted in the client binary)",
+      "what": "The static route from the controlled actor to its appearance RESOURCE is exhausted in the client: the client resolves the id from a host service, and the translation table is in the host. The client-side chain is fully mapped end to end - the candidate list at +0x440, the population site 0x1207F5CB, the generated '%02u.%02u.%04u' id, the record's three numeric fields, the id->string service 0x12110BCC, the resolver 0x1207D894 and its single caller 0x1207F036 - and the ONE remaining link is the host's translation.",
+      "the_one_remaining_value": "the person id string that the engine's id service returns for the controlled actor's RESOURCE KEY 2249347597 (0x8612520D), retained in runs/iteration1006-nonsouthwest-arrival/samples.json. From it the chain yields the family and the exact package members (`persons\\<res>\\<res>.pad`, `persons\\<res>\\animation\\*.csx`).",
+      "its_two_sources": "(a) a bounded NATIVE OBSERVATION of the service call - the r2 plan's own escape clause ('a bounded attributable native observation for exactly one precise missing value'), and (b) the host's own data table, reachable only through the packed module or the running game."
+    },
+    "carried_negative": {
+      "classification": "PROVEN_STATIC (packaged content census, unchanged from Iteration1017)",
+      "what": "No packaged member in any pak has the generated numeric shape (persons 5212, levels 10111, wear 6830, engineres 1041, items 3786, scripts 4485 members; and the 782 packaged `scripts\\persons\\*.scr`), and no plausible key-byte decomposition of 0x8612520D matches a packaged member. This remains a BOUNDED negative: the real generated id comes from the service RECORD's fields, which are not derivable from the key offline."
+    },
+    "not_claimed": [
+      "No native party appearance resource is claimed.",
+      "No native actor view comparison is claimed.",
+      "No production or consumer behaviour changed in this iteration.",
+      "The controlled actor's association with any specific packaged family remains UNPROVEN."
+    ],
+    "observation_class": "PROVEN_STATIC binary recovery of the client's service provenance. No native runtime was launched."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Research-only milestone. It establishes that the remaining identity value is host-side, which is the precondition for the r2 review's decision: either a bounded native observation is authorised for that one value, or the cycle closes with the controlled-actor identity recorded as UNRECOVERED-BY-CONSTRUCTION."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. The findings are static disassembly of the project's disposable runtime copy of Client.dll."
+  },
+  "reused_evidence": {
+    "prior_art": "evidence/client-dialogue-cs-20261004.json (the client loader entries and STATIC__EXE_PACKED__STATIC_XREF_FROM_FILE_INVALID), evidence/pe-inventory.json (the retained client string inventory).",
+    "previous_iterations": "evidence/product-iteration-1015.json, -1016.json, -1017.json (the chain, the instantiation path and the located population site this iteration completes).",
+    "retained_capture": "runs/iteration1006-nonsouthwest-arrival/samples.json - the controlled actor's resource key 2249347597 (0x8612520D) and the NPC keys, which is the input the host service must translate.",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 2, G6"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration produced static disassembly findings only."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the milestone is a static recovery of the service provenance, and the consumer must not change before the identity value is recovered.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "No native process was launched; the disposable runtime was read only. No scratch directory was left behind."
+  },
+  "remaining_limits": [
+    "The controlled actor's person id, and therefore its exact package members, remain UNKNOWN: the translation is host-side.",
+    "No native actor view comparison is claimed, and the controlled actor's appearance is still not a recovered resource.",
+    "wear.pak remains unexamined and unproven.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1018,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1018 bumps the STATE header counter to 1018 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "RE-C029 r2's interval budget is EXHAUSTED (3 of 3 new starts: Iterations 1016, 1017, 1018), so the r2 REVIEW falls due now. The review must decide the executable continuation with the recovered facts in hand: the client-side chain is fully mapped and the one remaining value - the person id the host service returns for the controlled actor's resource key 0x8612520D - is host-side, so the options are (a) authorise a bounded native observation of exactly that one value and then carry the join into the RL_5 consumer with native-identity discrimination and scale1/2 acceptance, or (b) close the cycle with the controlled-actor identity recorded as UNRECOVERED-BY-CONSTRUCTION and the recovered chain, the located population site and the explicit PORT_ONLY binding kept as the delivered outcome. No further static work in the client binary can supply the value."
+}
