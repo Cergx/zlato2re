@@ -1,162 +1,152 @@
-<!-- re-plan {"cycle_id":"RE-C032","revision":2,"status":"active","type":"native-backed bounded southward indirect RL_5 movement through the actual input/display consumer","global_milestone":"G2","baseline_iteration":1038,"review_baseline":1042,"N":3,"latest_review":"reviews/review-RE-C032-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C033","revision":1,"status":"active","type":"bounded registered RL_5 NPC initial dialogue through movement and current-camera interaction","global_milestone":"G2","baseline_iteration":1048,"review_baseline":1048,"N":4,"latest_review":"reviews/review-RE-C032-r3.md"} -->
 
-# RE-C032 r2 — Guarded command-to-consumer southward indirect RL_5 detour
+# RE-C033 r1 — Movement to one registered NPC's initial dialogue
 
 ## Coherent outcome and accounting
 
-Add ONE independently corroborated bounded southward INDIRECT route family to
-the existing calculated RL_5 mover and actual Tk consumer, with settled arrival
-and subsequent-command continuity at scales1/2. A direct southward return is
-already supported and is NOT this outcome. A capture/fixture alone is intermediate.
-No general pathfinder, dynamic NPC simulation, natural admission or native hero
-body is required. This is a genuinely different movement capability, not C031's
-unrecovered rarity outcome renamed to obtain more budget.
+Connect ONE independently supported RL_5 NPC's initial dialogue to the actual
+movement/current-camera input/display consumer, then close the modal and continue
+moving. A source dump, captured page or direct evaluator call alone is intermediate.
+This is a new movement→interaction playable link, NOT more C032 route directions,
+native selector-correction testing, shutdown-only polish or a renamed failed edge.
 
-**R1 reviewed PARTIAL: all four starts1039–1042 and four final partial reports
-preserved; cycle4/10, no unfinished IDs. R2 keeps baseline1038, review1042,
-N3 NEW starts,0/3; firstunused1043. Six cycle starts remain, only three currently
-authorized.** Do not start before default verifies/applies the in-cycle receipt:
-`reviews/transitions/RE-C032-r1-to-r2.json` via verify-revision/revise.
-No cycle close, rename, report reset, closed-cycle activation or reporter.
-N is one review interval, not a quota; every failed/interrupted start still counts.
+Baseline/review1048, N4 NEW starts,0/4; firstunused1049, cycle0/10.
+Selected pending default verify-transition/activate of
+`reviews/transitions/RE-C032-to-RE-C033.json` and ONE verified closed-C032
+@task results report. No new RE before transition/reporting/safety gates settle.
+Every failed/interrupted/substantive start counts. N budgets a review interval,
+not a quota or a project stop; hard cycle maximum10 unique starts.
 
-1039 issued one gated native click but failed first-waypoint agreement and did
-not settle.1040 reproduced mismatch on the initialized sample's occupancy while
-the retained1006 NE control matched; stale-frame risk is NOT a proven cause.
-1041 narrowed two candidate-validation paths without active-branch attribution.
-1042 added an offline-controlled final-pre-down guard, not native southward
-selection, sender-chain proof or gameplay. All original reports remain verbatim.
-C031 remains CLOSED PARTIAL at10/10; its result is acknowledged, no new reporter.
+RE-C032 CLOSED PARTIAL at1039–1048=10/10: bounded southwest native contract,
+producer integration and actual scale1/2 in-session acceptance delivered, but
+both restored1048 runs captured a teardown TclError after application destruction.
+Keep nine partial/one completed canonical reports verbatim, failed attempts and
+all r1/r2/r3 accounting. No extension or retroactive completion by this cycle.
+Native one-correction arm remains unverified; it is NOT this outcome.
 
-## Established inputs and required reuse
+## Established reuse and necessary inputs
 
-- Existing `replay/ground_routes.py:NativeRouteWorld` owns the recovered ordered
-  queue, terrain/footprint checks and compressed routes. `plan_bounded` admits
-  north/west and north/east indirect slices; southward indirect remains rejected.
-  `replay/ground_movement.py:GroundMovement` owns selection, command/tick/segments
-  and the current-camera transform. Extend these sources/callers, not a second
-  planner, route lookup or per-target exception.
-- Reuse products1005/1006 and
-  `runs/iteration1005-nonsouthwest-arrival/observe.py`: exact command-time natural-
-  start selector, same-frame raw occupancy capture and settled-arrival checks,
-  with no INT3 design. Inspect current source/callers before adapting. Existing
-  expectation is PORT_CALCULATED, not a native observation. Read the current
-  runtime skills/gates before native work; this plan does not authorize stale
-  screenshot labels or unreviewed input.
-- Terrain remains the verified [54,64,80,90] patch, native dimensions100x118,
-  registered controlled entity1 and captured static NPC occupancy. A new command
-  snapshot must have matching raw input/domain/identity; route/arrival outputs
-  are independent oracles, NEVER initialization inputs.
-- `GroundMovement` currently initializes pose/clock/heading from its existing
-  movement scenario, while `native_snapshot_id` changes occupancy. Do not treat
-  occupancy admission as arbitrary pose restoration. Prefer the same natural
-  supported start. If ordinary staging is required, make BOTH native and real
-  port execute the same already-supported preparatory commands to the matched
-  command-time pose, or recover only the necessary source-backed producer within
-  this outcome. No direct pose writes or synthetic initializer.
-- Reuse C026/C028 native route/arrival and actual consumer harnesses, especially
-  `runs/iteration1014-acceptance-composition/viewer_verify.py`
-  and retained1008/1012 displayed/follow acceptance methods. No new observer,
-  comparator or general acceptance framework. Pin new attempts/source identity;
-  never overwrite old run paths.
-- C028's destination/self-route/zero-displacement recovery fix remains. The
-  conservative occupied-cell recovery slice and second-replan rejection remain
-  unchanged unless a required bounded dependency is independently proven.
-  Existing NW/NE/direct/HUD/unknown-terrain behavior must survive.
-- Follow/layout/animation policy and Siger stand-in remain PORT_ONLY; Siger is
-  NOT the native controlled actor. C031's1019 description/weight guards and NO
-  rarity line remain unchanged. C017/C020/P382/Ivlis stay paused; C023/C024/C029/
-  C030/C031 stay closed. No checkpoint polish or reopened appearance campaign.
+- Existing `replay/ground_movement.py:GroundMovement`, `ground_routes.py` and
+  `input_play.py` own RL_5 selection, world/camera transform, scheduled movement
+  and guarded clicks. Reuse verified patch[54,64,80,90], dimensions100x118,
+  entity1 and an exact admitted command-time occupancy snapshot. Occupancy
+  admission alone does not restore arbitrary actor pose/clock. Reach staging
+  positions through supported production commands, not direct field writes.
+- Native1046 records registered entity2 at[62,84], resource
+  `L0.P1044_Zemfira`, displayed name Земфира; this is a CANDIDATE actor identity,
+  NOT proof of an authored dialogue path or talkability. Inspect exact source/
+  caller binding before choosing it. No guessed .scr filename from person name.
+  Another already registered target inside the verified patch is allowed only
+  if its actual source/identity provides a better bounded talkable route.
+- Reuse packaged resolver/parser and existing CScript evaluator/entry/delivery/
+  presentation pipeline (`replay/cs_dialogue.py`, `input_play.py`,
+  `interaction.DialoguePresentation`) and source/identity gates. Inspect current
+  callers before generalizing Kotar-specific assumptions; one implementation,
+  no second VM, captured-page playback shortcut or hardcoded response table.
+- Resolve the chosen NPC's exact authored dialogue reference, current runtime
+  actor association, finite entry scalars and any necessary initialization
+  producers. Page/reply outputs are independent oracles, NEVER initializer
+  inputs. Missing value/lookup/identity must not become zero/default state.
+- Native initial-page observation must be independently gated by exact current
+  actor/hit identity, current camera/foreground/scene and screenshot-visible
+  content. A client resource name alone is not Server script ownership.
+  Reuse current1005/1046 input/lifecycle and existing Kotar page/state capture
+  methods where compatible; no new general observer or framework.
+- No native visual-body recovery is required. A source/identity-labelled
+  PORT_ONLY target marker/hit region is an acceptable bounded presentation
+  if no native sprite association exists; it must represent the chosen exact
+  actor and current admitted pose, not a guessed person body. Label port-only
+  hit/proximity policy honestly; do not claim native distance or hit geometry.
+- Existing C032 route/arrival oracles, NW/NE/direct/C028 recovery, follow/pan,
+  rejection and scheduled display remain. Siger is NOT native hero appearance.
+  Captured static NPC occupancy is not dynamic NPC movement/formation.
 
-## Dependent work — one guarded command-to-consumer pipeline
+## Dependent work and consumer acceptance
 
-1. **Produce a matched native command-to-arrival contract, not another guard-only
-   milestone.** Adapt the CURRENT1005 observer in a fresh attempt path; the old
-   1039 adapter's exact live-mode replacement anchor is obsolete after1042.
-   Preserve1039 outputs. Exercise the actual southward selector through the
-   positioning/final-down hooks offline with positive and no-input rejection
-   controls, not just `_validate_pre_down_choice` on synthetic dictionaries.
-   Then, under live safety gates, make one newly gated discriminating command
-   attempt and analyze its route/traversal/settling in the same meaningful
-   milestone. Keep y(destination)>y(start), terrain-clear destination, blocked
-   direct ray, real intermediate waypoint and route within the known patch.
-   Use actual command-time occupancy/identity/footprint, never a fixed target.
-   Refresh final-pre-down expectation; abort before input if target/start/frame
-   validation fails. This frame is not atomic proof of planner-call inputs.
-   Read the independent native route buffer and traversal through settled
-   cell/float/heading/action/velocity/remaining-path state. An issued command or
-   in-flight frame is not arrival. Preserve input frame and actor pose/tick state.
-   If route mismatch persists, preserve it and pivot to the smallest discriminating
-   queue/compression/validation-path dependency with the retained1006 control;
-   do not repeat an equivalent blind input, remove route-match protection, or
-   select a target whitelist. Branch-state evidence or a materially different
-   independent sample/method may resolve the dependency; full helper semantics
-   and all southern routes are not prerequisites. Default may repair local
-   harnesses/change methods/follow bounded dependencies without per-obstacle review.
-2. **Integrate only the proven bounded domain through all required producers/
-   callers.** Generalize direction/segment checks only to the corroborated
-   geometric/algorithmic subset, not a target whitelist or unrestricted south
-   support. Reuse exact snapshot admission; preserve honest captured/admitted
-   labels. Source/caller changes, focused observing regressions and limits/docs
-   land together. Route output remains calculated from world inputs, not a
-   copied native waypoint list. Preserve rejection and movement-state invariance
-   for occupied/unknown/out-of-domain destinations, prior NW/NE oracles and C028
-   recovery. One useful bounded subset is sufficient; do not demand all quadrants.
-3. **Accept the actual intended consumer at scales1/2.** Fresh actual Tk RL_5
-   sessions must reach the matching start through supported production controls,
-   issue the new southward indirect command through the real ground click binding,
-   and display scheduled movement/arrival matching the independent native
-   route/settled cell/float/heading contract. No manual state injection, direct
-   mover-method-only acceptance, screenshot-only fixture or forced repaint hiding
-   broken scheduling. Enable the real follow control; after arrival exercise
-   ordinary follow/manual camera behavior and at least one subsequent valid click
-   resolved from a demonstrably changed current camera (manual pan is allowed and
-   must disable follow). The next command must move and settle without callback
-   failure. Observe HUD/modal exclusion, still-rejected unsupported inputs and
-   live scheduled presentation. Camera policy itself remains PORT_ONLY.
-   Deliberately ablate ONLY the new direction/input-to-route connection: the same
-   click must fail the new-route/arrival predicate; restore it and pass. Pin
-   source/member/scenario/harness/attempt identities, actual widget/display output,
-   callback attribution, clean exit and cleanup. Native inputs and outputs stay
-   independently distinguished.
+1. **Establish one executable target-to-entry contract.** Prove the exact
+   authored dialogue and runtime identity/required entry inputs for one nearby
+   registered NPC. Prefer entity2 only if supported. Recover just the finite
+   initial path and minimum producer/caller dependencies. Use a newly gated,
+   bounded disposable native approach/target interaction to independently
+   observe its initial visible phrase/reply ordering and relevant state; no
+   reply selection/reward campaign required. Confirm source-calculated output
+   from independently sourced inputs. If the candidate is not talkable, pivot
+   within this bounded registered population, not broad archive/host scans.
+   No supported candidate/entry route is material route invalidation: preserve
+   results and request review rather than fabricate an initial page. Local
+   harness repairs or necessary dependencies do not require per-query review.
+2. **Integrate the bounded interaction through existing producers/callers.**
+   Allow movement to a supported reachable staging cell; resolve the chosen
+   actor through the current camera and exact identity. A real target click
+   opens the source-calculated initial dialogue via existing delivery/presentation
+   with required inputs produced by supported sources. Generalize only needed
+   evaluator semantics/caller state; reject unsupported instructions/inputs.
+   No arbitrary actor admission, direct pose/state injection or copied native
+   page as output. Native entry effects, if any, must be sourced and supported;
+   do not silently drop them to label the page read-only. No new reward/reply
+   behavior is needed beyond a supported initial page and explicitly PORT_ONLY
+   dismiss control if native close policy is not recovered.
+   Repair the observed local viewer callback lifetime dependency while touching
+   this consumer: scheduled callbacks must not access a destroyed root. Fix
+   ownership/cancellation/lifecycle, not broad TclError suppression or dropping
+   teardown errors from logs. C032's historical partial close stays unchanged.
+3. **Verify actual movement→interaction→movement at scales1/2.** Fresh real Tk
+   RL_5 sessions use supported controls to stage the actor, change camera via
+   ordinary follow/pan, then click the exact target through its actual binding.
+   Demonstrate the same screen point has a different stale-camera resolution.
+   Source-calculated visible initial phrase/replies must match the independent
+   native contract, with explicit admission/policy/appearance labels. Dialogue
+   blocks ground commands without silently changing actor/owner state; dismiss
+   through the real control, issue a subsequent valid current-camera ground
+   click and observe scheduled movement/settled arrival, not just method calls.
+   Wrong identity/non-target, unsupported entry inputs and HUD/modal clicks fail
+   closed without opening the wrong page or mutating unrelated state. Independently
+   ablate ONLY the new target→entry connection: same target input must not open
+   dialogue; restore it and pass both scales. No forced repaint hides broken
+   scheduling. Inspect raw attributed callbacks INCLUDING teardown, require no
+   unexpected exception throughout exit, and pin source/member/scenario/harness/
+   attempt and actual display/screenshot identities. Preserve all failed attempts.
 
-**Completed means:** an independently native-backed southward INDIRECT contract,
-supported calculated producer/caller integration, and ALL actual scale1/2
-consumer/ablation/restoration/next-command criteria above. Native capture alone,
-direct south return, relaxed guard, unit fixture or pre-existing C028 recovery
-does not complete C032. Keep unsupported behavior honest if recovery fails.
+**Completed means:** actual current-camera NPC input connects supported movement
+to independently backed source-calculated initial dialogue, modal rejection/
+close and next movement at BOTH scales, ablation/restoration discriminates the
+new connection, and callback-clean consumer exit is demonstrated. Native capture
+or a new marker/evaluator fixture alone cannot complete it. One finite initial
+page is enough; an entire NPC/equipment/dialogue subsystem is not required.
 
 ## Review, boundaries and safety
 
-Mandatory review after3 NEW starts above1042, or early only on achieved outcome,
-materially invalidated route/scope, necessary protected-file change, or repeated
-equivalent failures without a useful in-plan alternative. Checkpoints are dependent
-milestones, not three required queries. Combine recovery, implementation and
-observing acceptance as soon as supported. At10 total starts close honestly;
-no renaming or accounting reset. N exhaustion is not a user-required stop.
+Review after at most4 NEW starts or early only on achieved outcome, materially
+invalidated route/scope, necessary protected-file change, repeated equivalent
+failures with no useful in-plan alternative, or immediate safety stop. Default
+may repair local queries/harnesses, follow required dependencies and change
+methods within target/boundaries. At10 starts close honestly and reselect.
+No review per obstacle; no quota or new user-approval gate.
 
-No general world/terrain admission, actor appearance, dynamic occupancy/formation,
-whole-host unpacking, combat/equipment/trade/travel, rarity/d5/gate/registry work,
-new audio/save/checkpoint path, speculative optimization/cache/telemetry,
-framework, driver or model-role change. Known unrelated suite failures stay out
-of scope. Optimization/time benefit unmeasured; no speedup is promised.
+No C017/C020 natural-start/admission/mask campaign, C023 travel continuity,
+C024 voice serialization, C029 native appearance, C031 rarity/d5/gate/registry,
+P382 equipment/XP or Ivlis invocation revival. No further route-quadrant or
+native one-correction campaign, general pathfinder, dynamic NPC simulation,
+combat/trade, checkpoint polish, full VM/world, whole-host unpacking, speculative
+optimization/cache/telemetry or new driver/framework/model mapping. Unrelated
+suite failures stay out of scope. CPU/time benefit unmeasured; no speedup claim.
 
-Resolve roots through automation.host_paths. Authoritative/legacy/base read-only;
-only disposable/work is writable runtime. Recheck live mode/STOP/one-primary/
-ownership and screenshot/input gates before native work. Distinct attempt paths,
-bounded input, attributable capture and verified owned cleanup on every exit;
-no security/privilege bypass. Only operator clears STOP. No user assistance
-required; optional UA-C023-ATTACH remains dormant, not a PID/launch request.
+Resolve roots through automation.host_paths before mutation; authoritative/
+legacy/base read-only, only disposable/work writable runtime. Fresh attempts,
+bounded input, live mode/STOP/one-primary/ownership/screenshot gates and verified
+owned cleanup on every exit. No speculative cleanup, security/UAC bypass,
+protected-root writes or output outside project_root. Only operator clears STOP.
+No user help required; UA-C023-ATTACH remains dormant, not a PID/launch request.
 
-## Provenance and activation
+## Transition provenance
 
-Latest review: `reviews/review-RE-C032-r1.md`,revise_approach,acceptance_met:false.
-R1 plan and pre-r2 REPORTS archived VERBATIM under `reviews/archive/RE-C032/`;
-`revision1-closure.json` declares cycle_closed:false. Recovery:
-`reviews/transitions/RE-C032-r1-to-r2.pre-revision.json`; ready revision receipt:
-`reviews/transitions/RE-C032-r1-to-r2.json`. Default verifies/applies with
-verify-revision/revise, NOT verify-transition/activate. No reporter input paths.
-Historical C031 activation/closure/reporting remains completed and immutable.
-STATE's sole Current NEXT belongs to default; retain high-water1042 and lessons.
-LOOP intentionally unchanged: stable policy already fits. Guard/route-match
-protection stays mandatory; no native southward/arrival/Tk success is claimed.
+Latest review:`reviews/review-RE-C032-r3.md`,close_partial,acceptance_met:false.
+Verbatim final C032 plan/reports and closure under `reviews/archive/RE-C032/`;
+ready receipt:`reviews/transitions/RE-C032-to-RE-C033.json`.
+Default verifies/activates, aligns factual STATE/sole NEXT retaining1048/all
+lessons/history, then dispatches and verifies ONE closed-C032 @task reporter
+using `reviews/archive/RE-C032/reporter-inputs.json` and acknowledges reporting.
+Only then reread live status/gates and begin unused1049. No revise of C032,
+duplicate reviewer/report or report reset outside this verified genuine close.
+LOOP intentionally unchanged; STATE/evidence/results/status belong to other
+owners. Selection here does not prove candidate talkability or native entry.

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C032",
+  "successor_cycle": "RE-C033",
+  "reporting_status": "pending",
+  "agent": "re-results-reporter",
+  "required_role": "@task",
+  "required_model": "openai-codex/gpt-6-luna:medium",
+  "observed_model_role": "opencode-go/longcat-2.5-preview-free:auto",
+  "task_agent_model_overrides": {},
+  "specialist_definition": ".omp/agents/re-results-reporter.md",
+  "bridge": "tools/omp_specialist_bridge.py",
+  "attempt": "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file runs/reporter-RE-C032-route-check-20261020/assignment.md --timeout 900",
+  "observed_failure": "RuntimeError: configured @task route mismatch: 'opencode-go/longcat-2.5-preview-free:auto'",
+  "failure_point": "The existing bridge rejected the configured role before launching OMP or invoking a model.",
+  "reporter_dispatched": false,
+  "role_mapping_changed": false,
+  "consequence": "Keep RE-C032 reporting pending; do not start RE-C033 iteration1049 until an allowed @task route with verified child usage is available and the closed-cycle reporter completes."
+}

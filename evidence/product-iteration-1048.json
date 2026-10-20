@@ -13,29 +13,85 @@
     "fixture": {
       "snapshot_id": "iteration1046-southwest-detour-command",
       "source_world_frame_sha256": "8b1e29bfc3fb2f66697af7fa7a830b7e6a3cd597d16e49bd2081c8fcb6cdd8f2",
-      "start_cell": [73, 81],
-      "target_cell": [59, 83],
-      "native_derived_route": [[60, 81], [59, 82], [59, 83], [59, 83]],
-      "settled_world": [714, 750],
-      "settled_float": [714.5847778320312, 750.19677734375],
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        59,
+        83
+      ],
+      "native_derived_route": [
+        [
+          60,
+          81
+        ],
+        [
+          59,
+          82
+        ],
+        [
+          59,
+          83
+        ],
+        [
+          59,
+          83
+        ]
+      ],
+      "settled_world": [
+        714,
+        750
+      ],
+      "settled_float": [
+        714.5847778320312,
+        750.19677734375
+      ],
       "heading": 4,
       "idle": true
     },
     "consumer_acceptance": {
       "input": "Tk Label.event_generate <Button-1> through actual RL_5 ground binding",
-      "scales": [1, 2],
+      "scales": [
+        1,
+        2
+      ],
       "camera_follow": {
-        "before": [176, 294],
-        "after": [176, 342],
+        "before": [
+          176,
+          294
+        ],
+        "after": [
+          176,
+          342
+        ],
         "follow_enabled": true,
-        "same_screen_point": [526, 409],
-        "current_camera_cell": [58, 83],
-        "stale_camera_cell": [58, 78]
+        "same_screen_point": [
+          526,
+          409
+        ],
+        "current_camera_cell": [
+          58,
+          83
+        ],
+        "stale_camera_cell": [
+          58,
+          78
+        ]
       },
       "post_follow_click": {
-        "target_cell": [58, 83],
-        "settled_world": [702, 751],
-        "calculated_float": [702.9699096679688, 751.1646728515625],
+        "target_cell": [
+          58,
+          83
+        ],
+        "settled_world": [
+          702,
+          751
+        ],
+        "calculated_float": [
+          702.9699096679688,
+          751.1646728515625
+        ],
         "heading": 2,
         "idle": true,
         "scheduled_display_pixel_checks_per_scale": 10,
@@ -43,26 +99,76 @@
         "basis": "PORT_ONLY calculated direct follow-up; native-derived oracle covers only [73,81] to [59,83]"
       },
       "rejected_input": {
-        "active_movement_target": [59, 83],
-        "unsupported_target": [40, 40],
-        "complete_mover_fields_compared": ["_cell_pending", "_turn_sign", "_turn_target", "camera", "camera_follow_enabled", "current_cell", "destination", "float_world", "heading", "intermediate_target", "moving", "next_cell", "route", "route_index", "route_retry", "tick_clock", "tick_ms", "turning", "velocity", "world_position"],
+        "active_movement_target": [
+          59,
+          83
+        ],
+        "unsupported_target": [
+          40,
+          40
+        ],
+        "complete_mover_fields_compared": [
+          "_cell_pending",
+          "_turn_sign",
+          "_turn_target",
+          "camera",
+          "camera_follow_enabled",
+          "current_cell",
+          "destination",
+          "float_world",
+          "heading",
+          "intermediate_target",
+          "moving",
+          "next_cell",
+          "route",
+          "route_index",
+          "route_retry",
+          "tick_clock",
+          "tick_ms",
+          "turning",
+          "velocity",
+          "world_position"
+        ],
         "unchanged_after_unsupported_click": true,
         "hud_band_click_unchanged": true
       },
       "manual_pan": {
-        "camera_before": [176, 342],
-        "camera_after": [176, 326],
+        "camera_before": [
+          176,
+          342
+        ],
+        "camera_after": [
+          176,
+          326
+        ],
         "follow_disabled": true,
         "entity_pose_unchanged": true
       },
-      "clean_exit_scales": [1, 2],
-      "callback_errors_scales": {"1": 0, "2": 0},
-      "scheduled_animation_and_idle_display_verified": true
+      "scheduled_animation_and_idle_display_verified": true,
+      "normal_process_exit_scales": [
+        1,
+        2
+      ],
+      "acceptance_phase_callback_errors_scales": {
+        "1": 0,
+        "2": 0
+      },
+      "teardown_callback_tracebacks_scales": {
+        "1": 1,
+        "2": 1
+      },
+      "teardown_callback_error": "movement_tick -> refresh -> root.focus_force(): TclError: can't invoke focus command: application has been destroyed"
     },
     "direction_ablation_restoration": {
       "ablation": "In-memory planner gate limited indirect routes to the existing north/west and north/east slices; no production files were edited.",
-      "same_click_target": [59, 83],
-      "scales": [1, 2],
+      "same_click_target": [
+        59,
+        83
+      ],
+      "scales": [
+        1,
+        2
+      ],
       "rejected_error": "native route leaves the recovered north/west and north/east slices",
       "movement_unchanged_at_start": true,
       "restoration": "Original production planner restored by using an unmodified process; subsequent actual Tk scale1 and scale2 runs both accepted and settled.",
@@ -80,11 +186,16 @@
   },
   "boundary": "PORT_ONLY consumer acceptance using the retained native-derived route; no native game runtime was launched. The native one-correction selector branch remains unverified. The whole RE project remains incomplete.",
   "classification": "SOUTHWEST_TK_SCALE1_SCALE2_ACCEPTANCE_WITH_FOLLOW_REJECTION_AND_DIRECTION_ABLATION_RESTORATION",
-  "next_action": "The 10th unique RE-C032 start completes the N3 interval and reaches the 10-start hard cap. Dispatch and complete mandatory strategist review; apply its executable decision and continue under the standing authorization without resetting cycle accounting.",
+  "next_action": "RE-C032 is closed PARTIAL and RE-C033 r1 is active. The required C032 reporter remains pending: the existing bridge refused before dispatch because @task resolves to opencode-go/longcat-2.5-preview-free:auto, not its verified required openai-codex/gpt-6-luna:medium route. No reporter model was invoked and no role mapping changed. Do not begin unused1049 until a permitted verified @task route completes the closed-cycle report and it is acknowledged. Route evidence: runs/reporter-RE-C032-route-check-20261020/route-check.json.",
   "evidence": {
     "report": "runs/iteration1048-southwest-acceptance/iteration-report.md",
     "scenario": "evidence/scenarios/slot1-rl5-terrain-detours.json",
-    "production_sources": ["replay/ground_movement.py", "replay/ground_routes.py", "replay/input_play.py", "replay/entity_presentation.py"],
+    "production_sources": [
+      "replay/ground_movement.py",
+      "replay/ground_routes.py",
+      "replay/input_play.py",
+      "replay/entity_presentation.py"
+    ],
     "screenshots": [
       "runs/iteration1048-southwest-acceptance/restored-scale1/02-ne-arrival.png",
       "runs/iteration1048-southwest-acceptance/restored-scale1/05-follow-camera.png",

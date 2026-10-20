@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C032",
+  "cycle_closed": false,
+  "status": "superseded-revision",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1038,
+  "old_review_baseline": 1042,
+  "old_N": 3,
+  "new_review_baseline": 1045,
+  "new_N": 3,
+  "started_iterations": [
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045
+  ],
+  "reported_iterations": [
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045
+  ],
+  "counted_iterations": 7,
+  "iteration_range": [
+    1039,
+    1045
+  ],
+  "reviewed_interval_iterations": [
+    1043,
+    1044,
+    1045
+  ],
+  "outcomes": {
+    "partial": [
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045
+    ]
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_retained": [
+    "1039 native first-waypoint mismatch after one down/up; no settled arrival",
+    "1041 helper function bounds unvalidated; active validation branch unknown",
+    "1043 final selector drift aborted before down; cleanup verified",
+    "1045 no correction implemented or validated; no input attempted"
+  ],
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C032/task-plan-r2.md",
+      "sha256": "08e22964b31bd4b78b8d5e0e006c6eb9f19cdc40268c03cdf3ac2d3f6ce95679"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C032/reports-before-r3.md",
+      "sha256": "2a934f74d45de31887ff4d063c8ad1b831cdad1098aa828fe22cbe03dfab3ee2"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C032/global-plan-before-r3.md",
+      "sha256": "2d486a3512685db23732f5b8e80df9f1dab4f89e1eec0cd7ace65fe984a8449e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C032/user-actions-before-r3.md",
+      "sha256": "117b163974f97079c6b91d419994b7b4f86b5f051377d4bf3e0f7f526de2edeb"
+    }
+  ],
+  "canonical_report_suffix_sha256": "518e608f662f607fe55aaf35a6af01c2ef6a69e9c0e6ae63d11d3018b6d83325"
+}

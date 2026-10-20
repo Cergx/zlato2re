@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C032",
+  "cycle_status": "partial",
+  "final_revision": 3,
+  "iteration_range": [1039,1048],
+  "counted_starts": 10,
+  "report_counts": {"partial":9,"completed":1,"unfinished":0},
+  "required_role": "@task",
+  "required_agent": "re-results-reporter",
+  "dispatch_after": "Default verifies and activates reviews/transitions/RE-C032-to-RE-C033.json; no C033 RE until verified reporting and acknowledgment.",
+  "explicit_required_reads": ["AGENTS.md","docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"],
+  "review_path": "reviews/review-RE-C032-r3.md",
+  "closure_path": "reviews/archive/RE-C032/closure.json",
+  "task_plan_archive": "reviews/archive/RE-C032/task-plan-r3.md",
+  "reports_archive": "reviews/archive/RE-C032/iteration-reports.md",
+  "primary_evidence": [
+    "evidence/product-iteration-1046.json",
+    "evidence/product-iteration-1047.json",
+    "evidence/product-iteration-1048.json",
+    "runs/iteration1048-southwest-acceptance/restored-scale1/viewer-result.json",
+    "runs/iteration1048-southwest-acceptance/restored-scale2/viewer-result.json"
+  ],
+  "result_facts": [
+    "1046 native stable-target command entity1 [73,81] to [59,83] independently matched calculated route [[60,81],[59,82],[59,83],[59,83]], contiguous traversal and settled [714,750]/float[714.5847778320312,750.19677734375]/heading4/action0/zero velocity/path_remaining0.",
+    "1047 integrated the exact command-time occupancy and bounded southwest indirect slice through existing planner/mover/callers; no copied output route, unrestricted south or natural world admission.",
+    "1048 actual Tk bindings at scales1/2 passed in-session native-derived arrival, follow/current-camera next click, scheduled display, rejection/HUD/modal invariance and direction-only ablation/restoration.",
+    "Both restored1048 JSONs nevertheless capture one real teardown movement_tick/refresh/focus_force TclError after application destruction. clean_exit:true/errors:[] is phase-filtered and does not establish zero callback errors throughout exit. Strategic cycle outcome is PARTIAL; original1048 completed report is preserved, not overwritten.",
+    "Native one-correction branch remains unverified; offline actual-sender correction controls are synthetic proof only.",
+    "Subsequent direct command/camera/animation and Siger association are PORT_ONLY; Siger is not native controlled actor appearance. Whole project incomplete."
+  ],
+  "successor": {"cycle_id":"RE-C033","revision":1,"global_milestone":"G2","N":4,"baseline_iteration":1048,"review_baseline":1048,"first_unused_iteration":1049,"outcome":"One source/identity-backed registered RL_5 NPC initial dialogue through movement/current-camera target input, modal close and next movement. Entity2 Zemfira is only a candidate; no talkability proven."},
+  "do_not_claim": ["C032 fully callback-clean or zero callback errors at teardown","native correction-arm execution","general southward pathfinding or dynamic NPCs","natural actor/dialogue admission","native follow/animation/hero appearance parity","completed whole game","performance speedup"],
+  "output_contract": "Edit only AUTONOMOUS_RE_RESULTS_RU.md under the existing reporter definition; append exactly one complete Russian cycle_result for genuinely closed RE-C032, preserving idempotency and distinguishing strategic partial closure from1048's canonical completed report. Explicitly read required ownership/protocol files; do not launch agents/game/research/tests or mutate plans/STATE/evidence/status. Parent owns verified completion and reported acknowledgment.",
+  "user_help": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH остаётся необязательным и отложенным."
+}

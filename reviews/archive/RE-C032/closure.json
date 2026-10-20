@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C032",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [1039, 1048],
+  "iterations": [1039, 1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048],
+  "counted_starts": 10,
+  "completed_reports": 10,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {"1039":"partial","1040":"partial","1041":"partial","1042":"partial","1043":"partial","1044":"partial","1045":"partial","1046":"partial","1047":"partial","1048":"completed"},
+  "failed_attempts_note": "Preserve1039 route mismatch/no arrival,1040 same-frame mismatch,1043 drift abort before down and1046 fresh-visual-gate timeout followed by a distinct successful attempt. Partial/final outcomes do not erase failed attempts. Both1048 restored runs captured real teardown TclErrors despite clean_exit:true; original1048 completed report remains verbatim.",
+  "baseline_iteration": 1038,
+  "review_baseline": 1045,
+  "N": 3,
+  "interval_iterations": [1046,1047,1048],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "review_intervals": [
+    {"revision":1,"review_baseline":1038,"N":4,"iterations":[1039,1040,1041,1042]},
+    {"revision":2,"review_baseline":1042,"N":3,"iterations":[1043,1044,1045]},
+    {"revision":3,"review_baseline":1045,"N":3,"iterations":[1046,1047,1048]}
+  ],
+  "outcome": "PARTIAL: independently native-backed southwest indirect route and settled arrival were integrated through existing producer/callers and accepted by actual Tk bindings at scales1/2, with direction ablation/restoration, follow/current-camera next command, rejection invariance and scheduled display proof. Both restored1048 runs contain a real teardown movement_tick/refresh/focus_force TclError after application destruction, so unqualified callback-clean exit is unmet. No extension at10 starts; whole project incomplete.",
+  "review_path": "reviews/review-RE-C032-r3.md",
+  "preserved_files": [
+    {"source":"AUTONOMOUS_RE_TASK_PLAN.md","path":"reviews/archive/RE-C032/task-plan-r3.md","sha256":"831dd3d25e8ac64e947817b3fa94aaf167ae88299188d62d6611834690ac1b80"},
+    {"source":"AUTONOMOUS_RE_REPORTS.md","path":"reviews/archive/RE-C032/iteration-reports.md","sha256":"94272f1f8b7399f39d7662e43018ea4f2c2f2b9ac630412c7a130c3eed3d361b"},
+    {"source":"AUTONOMOUS_RE_GLOBAL_PLAN.md","path":"reviews/archive/RE-C032/global-plan-before-c033.md","sha256":"956daecf2e7f8f07dce825270cfa80888acb8356ebf19ab6f08d46d1691d384c"},
+    {"source":"AUTONOMOUS_RE_USER_ACTIONS.md","path":"reviews/archive/RE-C032/user-actions-before-c033.md","sha256":"10c6f9b34b764eb93c6603a57bf84adb2dbdfb29e80a550d83deaac0e484c804"}
+  ],
+  "primary_consumer_results": [
+    {"path":"runs/iteration1048-southwest-acceptance/restored-scale1/viewer-result.json","sha256":"5adfa5df56d2e3cd4a66001fc83a736873869369d82ff1287f4e713bfc88812e","acceptance_errors":0,"teardown_callback_errors":1},
+    {"path":"runs/iteration1048-southwest-acceptance/restored-scale2/viewer-result.json","sha256":"7fb67e5fca522219a27611ca1223206ac4b8bc5e8b879fce0f2c7b46405a8c87","acceptance_errors":0,"teardown_callback_errors":1},
+    {"path":"runs/iteration1048-southwest-acceptance/ablation-scale1/viewer-result.json","sha256":"941aaf111474425d207f21c13df84496e8f70cbcb1b990b17f45c530010a87bd","acceptance_errors":0,"teardown_callback_errors":0},
+    {"path":"runs/iteration1048-southwest-acceptance/ablation-scale2/viewer-result.json","sha256":"b8a49ea6354ae402a784b5acdf49ab87bf5d395da98dc1c70f7998adfa174ef3","acceptance_errors":0,"teardown_callback_errors":0}
+  ],
+  "limits": [
+    "Native1046 stable-target path only; one-correction branch synthetic-only, not planner-call atomicity.",
+    "Captured/admitted terrain and static occupancy; no natural world admission, dynamic NPCs or general southward pathfinder.",
+    "1039/1040 different-case waypoint mismatch remains unresolved.",
+    "Follow-up command/camera policy, Siger association and animation pacing remain PORT_ONLY; Siger is not native controlled-actor appearance.",
+    "Scale2 no turning sample; tautological adapter assertion is not turn-hold proof.",
+    "Whole project remains incomplete; no CPU/time optimization baseline or benefit measured."
+  ],
+  "next_cycle": "RE-C033",
+  "next_task": "One source/identity-backed registered RL_5 NPC initial dialogue through actual movement/current-camera interaction, modal close and next movement; not a renamed C032 route/cleanup campaign.",
+  "reporter_inputs_path": "reviews/archive/RE-C032/reporter-inputs.json"
+}

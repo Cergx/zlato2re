@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C032",
+  "next_cycle": "RE-C033",
+  "review_path": "reviews/review-RE-C032-r3.md",
+  "review_sha256": "99c6bca1594aa7eb63b0db05415582ab3a2d522fe5facadf1ee504df031177c0",
+  "before_reports_reset": {
+    "archive_byte_identity_verified": true,
+    "four_preimage_hashes_verified": true,
+    "canonical_starts": [1039,1040,1041,1042,1043,1044,1045,1046,1047,1048],
+    "canonical_final_reports": 10,
+    "partial_reports": 9,
+    "completed_reports": 1,
+    "unfinished": [],
+    "active_reports_still_identical_to_archive_at_validation": true,
+    "successor_metadata_validated": {"cycle_id":"RE-C033","revision":1,"baseline_iteration":1048,"review_baseline":1048,"N":4}
+  },
+  "after_reports_reset": {
+    "active_reports_cycle": "RE-C033",
+    "active_reports_starts": 0,
+    "active_reports_final_reports": 0,
+    "review_baseline": 1048,
+    "N": 4,
+    "four_preimage_hashes_still_match": true,
+    "state_highwater": 1048,
+    "workflow_review_still_pending": true,
+    "reviewer_did_not_activate_or_edit_state_status": true
+  },
+  "primary_consumer_integrity": {
+    "runs_checked": ["restored-scale1","restored-scale2","ablation-scale1","ablation-scale2"],
+    "all_source_identity_hashes_match_current_files": true,
+    "all_referenced_screenshot_hashes_match": true,
+    "in_session_errors_each": 0,
+    "restored_teardown_errors_each": 1,
+    "ablation_teardown_errors_each": 0,
+    "scope": "Read/hash inspection of retained actual Tk outputs, not a new runtime execution."
+  },
+  "verification_executed": [
+    "python tools/re_workflow.py status returned review_pending",
+    "Configured project_root matched checkout; assert_writable_target accepted owner-file/archive/receipt destinations outside protected roots",
+    "Byte-copy/hash validation before plan/report replacement; Python accounting/parser validation before report reset",
+    "Python accounting/parser/hash validation after reset; no substantive RE or tests/builds/runtime"
+  ],
+  "handoff": "Ready receipt is written last; parent must verify-transition and activate, then one closed-C032 reporter/acknowledgment before C033 RE. No git staging/commit or model mappings changed."
+}
