@@ -1,0 +1,95 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1012,
+  "cycle_id": "RE-C027",
+  "cycle_revision": 4,
+  "global_milestone": "G6",
+  "title": "Display-pixel-linked frozen/restored temporal ablation on the actual RL_5 Tk viewer at scales 1 and 2",
+  "status": "DELIVERED_R4_ACCEPTANCE_PENDING_REVIEW",
+  "intended_outcome": "Complete the remaining C027 r4 consumer acceptance by validating every scheduled display sample in the frozen/restored ablation at both scales; frozen must fail while world motion remains live, restored must pass.",
+  "actual_result": {
+    "scale_1": {
+      "clean_exit": true,
+      "errors": [],
+      "events": 23,
+      "frozen": {
+        "samples": 16,
+        "controller_moving_samples": 15,
+        "world_first_last": [[942, 616], [918, 616]],
+        "world_translation_while_frozen": true,
+        "distinct_displayed_actor_appearances": 1,
+        "pixel_checked_samples": 16,
+        "exact_reconstruction_mismatches": 0,
+        "criterion": "FAILED as required"
+      },
+      "restored": {
+        "samples": 18,
+        "distinct_fed_frames": 4,
+        "row_6_displayed_appearances": 4,
+        "pixel_checked_samples": 18,
+        "exact_reconstruction_mismatches": 0,
+        "criterion": "PASSED as required"
+      }
+    },
+    "scale_2": {
+      "clean_exit": true,
+      "errors": [],
+      "events": 23,
+      "frozen": {
+        "samples": 20,
+        "controller_moving_samples": 19,
+        "world_first_last": [[942, 616], [918, 616]],
+        "world_translation_while_frozen": true,
+        "distinct_displayed_actor_appearances": 1,
+        "pixel_checked_samples": 20,
+        "exact_reconstruction_mismatches": 0,
+        "criterion": "FAILED as required"
+      },
+      "restored": {
+        "samples": 22,
+        "distinct_fed_frames": 4,
+        "row_6_displayed_appearances": 4,
+        "pixel_checked_samples": 22,
+        "exact_reconstruction_mismatches": 0,
+        "criterion": "PASSED as required"
+      }
+    },
+    "other_acceptance": "Both fresh Tk sessions also completed the existing initial idle, turn, walking/display pixel-link, arrival idle, stationary idle pixel-link, real follow, moved-camera click and moved-camera arrival phases. Camera was [176,303]; click [766,313] resolved world [942,616], cell [78,68], while stale camera [176,342] would yield cell [78,72]. Each final screenshot reports settled world [942,616], heading 6 and no movement error.",
+    "observation_class": "PORT_ONLY calculated viewer behavior exercised through the real Tk RL_5 consumer and its actual input/display callbacks; not a GoldenLand native-game observation."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "note": "No production code changed. This iteration closes the remaining visual acceptance gap for the already integrated PORT_ONLY resource-backed locomotion presentation; no claim of native animation parity."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. Only the project's Tk port viewer was exercised."
+  },
+  "reused_evidence": {
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 4, G6",
+    "review": "reviews/review-RE-C027-r3.md and reviews/transitions/RE-C027-r3-to-r4.json",
+    "consumer": "replay/input_play.py --play rl_5 and the existing RL_5 production Tk bindings/compositor",
+    "harness_source": "runs/iteration1012-ablation-pixels/viewer_verify.py",
+    "snapshot": "iteration1006-northeast-detour-command, admitted by the existing C026 route oracle"
+  },
+  "new_runtime_evidence": {
+    "scale_1": "runs/iteration1012-ablation-pixels/viewer-scale1/viewer-result.json; screenshots 06-ablation-frozen.png and 07-ablation-restored.png",
+    "scale_2": "runs/iteration1012-ablation-pixels/viewer-scale2/viewer-result.json; screenshots 06-ablation-frozen.png and 07-ablation-restored.png",
+    "scale_2_log": "runs/iteration1012-ablation-pixels/viewer-scale2-command.log",
+    "pixel_contract": "The retained scheduled-display crop/state samples were captured before forced refresh and reconstructed after each window through verify_display_pixels and the production compositor. Frozen/restored each report zero mismatches and zero forced refresh calls in the measured window."
+  },
+  "verification": {
+    "actual_consumer": "Fresh Tk RL_5 session at scales 1 and 2; 23 ordered events, clean_exit true, 0 errors at both scales. The frozen producer maintained one displayed actor appearance while the controller translated; restored presentation displayed four frame appearances in direction row 6 and passed. Every sample in both ablation windows was pixel-checked.",
+    "artifact_integrity": "Scale 1 and 2 screenshot SHA-256 values for both ablation captures were recomputed and matched their event records.",
+    "cleanup": "Verifier exited cleanly through its owned Tk shutdown. Pre/post process checks found no OpenCode/Ralph, GoldenLand/DXWnd or verifier owner processes. STOP was absent at both checks; no STOP was created or removed."
+  },
+  "remaining_limits": [
+    "All presentation choices remain PORT_ONLY: heading-to-row mapping, PAD timing interpretation, feet anchor and admitted exemplar association are not native actor/animation identity or native animation parity.",
+    "The supported consumer remains the RL_5 controlled entity under the retained Iteration1006 input; unrelated modes and general actors are not generalized.",
+    "The previously recorded southward indirect replan AssertionError remains open and out of scope."
+  ],
+  "next_action": "The explicit C027 r4 completion criteria are demonstrated. Finish Iteration1012 once, then request one fresh actual re-strategist (@slow) review now because the planned outcome is achieved; wait for verified Sol routing and its durable decision before any subsequent RE. Do not infer cycle closure or run the results reporter unless Sol completes a genuine close/transition. Preserve the 3 prior starts and all accounting."
+}

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C027",
+  "final_revision": 4,
+  "status": "completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "outcome": "Resource-backed phase/facing/idle/walk presentation integrated through the real RL_5 mover/viewer; scales1/2 normal consumer proof and observing display-linked frozen/restored temporal ablation completed. All visual association/mapping/pacing/anchor policies remain ADMITTED/PORT_ONLY, not native appearance or whole-game fidelity.",
+  "closure_reason": "Early review at achieved r4 outcome after1012; final interval1/2, not quota exhaustion.",
+  "baseline_iteration": 1008,
+  "review_baseline": 1011,
+  "N": 2,
+  "interval_counted_iterations": 1,
+  "unused_interval_starts": 1,
+  "iteration_range": [
+    1009,
+    1012
+  ],
+  "unique_started_iterations": [
+    1009,
+    1010,
+    1011,
+    1012
+  ],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "iteration_outcomes": {
+    "1009": "completed",
+    "1010": "completed",
+    "1011": "completed",
+    "1012": "completed"
+  },
+  "canonical_report_body_hashes": {
+    "1009": "285d032d5fb2b24c385a403e822ed2fd5ce52df475ad76c1558c137dfacd36a8",
+    "1010": "c25404969cccae109148161729e3a702f7846fed629fbf3c0d5f81fa4120480a",
+    "1011": "e8035938adabe560c33275e86b7a75e104f6d6d9ed0af6335fa42c76d358673e",
+    "1012": "26e00ffe81ab35adcb99f5b7b48559cfbd11b9ecc10d6245bfa567b1becb1e19"
+  },
+  "canonical_body_hashes_verified": true,
+  "unfinished_iterations": [],
+  "failed_or_interrupted_iterations": [],
+  "failed_or_stopped_attempts": [
+    {
+      "iteration": 1009,
+      "description": "Acceptance harness exposed southward return/replan AssertionError and stopped Tk tick; later proof used corroborated direct legs; hazard remains open."
+    },
+    {
+      "iteration": 1010,
+      "description": "Local sampler/clock/unit/filter harness corrections retained; initial achievement rejected by review."
+    },
+    {
+      "iteration": 1011,
+      "description": "Ordinary-clock turn coalescence and compositor-overlay reconstruction corrected; frozen/restored acceptance remained producer-only and was rejected by r3 review."
+    }
+  ],
+  "acceptance_evidence": [
+    "evidence/product-iteration-1009.json",
+    "evidence/product-iteration-1010.json",
+    "evidence/product-iteration-1011.json",
+    "evidence/product-iteration-1012.json",
+    "runs/iteration1012-ablation-pixels/viewer_verify.py",
+    "runs/iteration1012-ablation-pixels/viewer-scale1/viewer-result.json",
+    "runs/iteration1012-ablation-pixels/viewer-scale2/viewer-result.json"
+  ],
+  "acceptance_qualifications": [
+    "Composition checks use retained selected sprites and the production compositor, not independent frame selection or desktop readback of each sample.",
+    "Frozen/restored all-sample exact checks are supported by code/result records; full restored raw sample bytes are not serialized.",
+    "Same-input/tick differential is headless tuple equality with occupancy values,1320 advances/1321 snapshots each, not byte serialization or a second live trajectory.",
+    "Native appearance, animation timing, natural world admission, dynamic NPCs and new route families are not claimed.",
+    "Southward return/replan callback-stopping assertion remains a separate hazard with unverified cause.",
+    "No performance improvement claimed; prior measured composition cost and click blocking are limited proxies.",
+    "No reviewer test/validator/runtime run; current validator and cleanup assertions are supplied by default/evidence."
+  ],
+  "accounting_notes": [
+    "All1009-1012 starts and canonical reports archived verbatim;1012 was finished exactly once before review.",
+    "Final r4 plan pre1012 0/2 prose and initial report0/3 prose remain historical; final accounting is4 cycle starts,1 start above review1011.",
+    "R1-r3 supersession archives/dispositions remain historical, not separate closed cycles or reporters."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C027/task-plan-r4.md",
+      "sha256": "d6bfb9935853324609b91d9319143b76c588f0bc66f4f6604dbbda6a21e06479"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C027/iteration-reports.md",
+      "sha256": "8d7d7b6802ec7dc3edd79474041ae8dda1f0db9e7f43b5f8969902ec6e90c134"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C027/global-plan-before-c028.md",
+      "sha256": "7d301e342705ebca37794f5ddf2247d2cc8912fd05565f05a841cf8c3f060d19"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C027/user-actions-before-c028.md",
+      "sha256": "3ddcc7c7235efc90e93326bcbe3bf30c6f3e5183167725ebe7c89ec6ead6cde9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C027.md",
+  "review_sha256": "5d4e9bd97fcd3b21f797f9cc41d6dc1eb41d9f8a42a5c223a8433e141c51681e",
+  "screenshot_checks": [
+    {
+      "path": "runs/iteration1012-ablation-pixels/viewer-scale1/06-ablation-frozen.png",
+      "matches": true,
+      "sha256": "decafe0745124a07636a1ea81de8cc791c0b68b30981c05e656438dd75ba4c0a"
+    },
+    {
+      "path": "runs/iteration1012-ablation-pixels/viewer-scale1/07-ablation-restored.png",
+      "matches": true,
+      "sha256": "d7e0e21b4efce8d7f5d5a91dba4a33d0cff7cabe2ad919d8f3c570c3dcc92e29"
+    },
+    {
+      "path": "runs/iteration1012-ablation-pixels/viewer-scale2/06-ablation-frozen.png",
+      "matches": true,
+      "sha256": "229b4c477c84f3224b3cdbe405e25c3c063d6e3bc4866dca6c1a31c0fc84ab4e"
+    },
+    {
+      "path": "runs/iteration1012-ablation-pixels/viewer-scale2/07-ablation-restored.png",
+      "matches": true,
+      "sha256": "2e4e725de773451f171004b55e1bc5cfad4c9b5f62cb3b61fa4f57aeb0456730"
+    }
+  ],
+  "successor_cycle": "RE-C028",
+  "successor_outcome": "Bounded RL_5 return/replan failure must not kill the movement consumer; preserve supported route semantics and enable a subsequent valid ground command with live presentation/follow.",
+  "reporter_required_after_successor_activation": true
+}

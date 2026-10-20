@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C027-to-RE-C028",
+  "closed_cycle": "RE-C027",
+  "next_cycle": "RE-C028",
+  "review_path": "reviews/review-RE-C027.md",
+  "review_sha256": "5d4e9bd97fcd3b21f797f9cc41d6dc1eb41d9f8a42a5c223a8433e141c51681e",
+  "next_plan_sha256": "7f5d9c2d199875194fdaf15bd8c9d21464ffb03c7e9714bb9d9b2005a97b05e7",
+  "global_plan_sha256": "60a85b019621e887648005b5e1de1a0c1a14701f8596f45d401d4d94c698bc72",
+  "user_actions_sha256": "6d9a58410db44f18a941d51cfbcaa1fdda08099064a68c257b0b5375c648f7ed",
+  "reports_sha256": "f804932cca2a59aacec06f81ff89bc5dae6f075a2a53fc0d4c8f321233e8f8ea",
+  "closure_path": "reviews/archive/RE-C027/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C027/task-plan-r4.md",
+      "sha256": "d6bfb9935853324609b91d9319143b76c588f0bc66f4f6604dbbda6a21e06479"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C027/iteration-reports.md",
+      "sha256": "8d7d7b6802ec7dc3edd79474041ae8dda1f0db9e7f43b5f8969902ec6e90c134"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C027/closure.json",
+      "sha256": "22541af56bdca6eb04f3e4214ed53ad0a8488cf8c5e5cdca2da7fd9be8affdad"
+    }
+  ],
+  "decision": "close_completed_and_select_successor",
+  "closed_cycle_status": "completed",
+  "closed_iteration_range": [
+    1009,
+    1012
+  ],
+  "preserved_iterations": [
+    1009,
+    1010,
+    1011,
+    1012
+  ],
+  "cycle_starts": 4,
+  "final_interval_starts": 1,
+  "final_interval_N": 2,
+  "next_review_budget": 3,
+  "next_review_baseline": 1012,
+  "reporter_required_after_activation": true,
+  "reporter_inputs": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "reviews/archive/RE-C027/task-plan-r4.md",
+    "reviews/archive/RE-C027/iteration-reports.md",
+    "reviews/archive/RE-C027/closure.json",
+    "reviews/review-RE-C027.md",
+    "evidence/product-iteration-1012.json",
+    "runs/iteration1012-ablation-pixels/viewer-scale1/viewer-result.json",
+    "runs/iteration1012-ablation-pixels/viewer-scale2/viewer-result.json"
+  ],
+  "supplementary_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C027/global-plan-before-c028.md",
+      "sha256": "7d301e342705ebca37794f5ddf2247d2cc8912fd05565f05a841cf8c3f060d19"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C027/user-actions-before-c028.md",
+      "sha256": "3ddcc7c7235efc90e93326bcbe3bf30c6f3e5183167725ebe7c89ec6ead6cde9"
+    }
+  ],
+  "default_state_alignment": "Preserve high-water1012, historical facts and all135 lesson IDs through136. Mark RE-C027 completed/archived, final r4,4 starts1009-1012, final interval1/2.1012 is finished exactly once; remove stale NEXT to finish it. Verify-transition and activate this receipt, then dispatch exactly one genuine closed-C027 reporter and await verified report/ack. Align active summary to RE-C028 r1,baseline/review1012,N3,0/3. Sole NEXT: settle transition/reporting first, then diagnose and repair the retained bounded return/replan producer/consumer failure and verify scale1/2 live recovery/subsequent movement; respect live STOP/one-primary gates. No new approval or native run prerequisite.",
+  "verification": "Strategist selective reading, screenshots, four screenshot hashes, canonical normalized-text body hashes, exact archive bytes, closure and successor metadata/hashes; no tests/build/runtime/activation/reporting. Parent must verify effective specialist routing."
+}
