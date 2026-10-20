@@ -4,12 +4,57 @@
   "cleanup_verified": true,
   "protected_input_signatures_unchanged": true,
   "controlled_entity_id": 1,
-  "native_dimensions": [100, 118],
+  "native_dimensions": [
+    100,
+    118
+  ],
   "terrain_patch": {
-    "bounds": [54, 64, 80, 90],
+    "bounds": [
+      54,
+      64,
+      80,
+      90
+    ],
     "tile_word_sha256": "65bee97e071cd4a0f946b2c4500dcd1ec42b6b916520a2016f29c867e70da324"
   },
-  "controlled_footprint": [[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1]],
+  "controlled_footprint": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
   "occupancy_snapshots": [
     {
       "id": "movement758-detour-command",
@@ -20,14 +65,164 @@
       "confidence": "STRONG_INFERENCE",
       "controlled_entity_id": 1,
       "actors": [
-        {"entity_id": 1, "cell": [73,81]},
-        {"entity_id": 2, "cell": [68,88]},
-        {"entity_id": 3, "cell": [68,79]}
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            68,
+            88
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            68,
+            79
+          ]
+        }
       ],
       "occupancy_cells": [
-        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
-        [67,87,2],[68,87,2],[69,87,2],[67,88,2],[68,88,2],[69,88,2],[67,89,2],[68,89,2],[69,89,2],
-        [67,78,3],[68,78,3],[69,78,3],[67,79,3],[68,79,3],[69,79,3],[67,80,3],[68,80,3],[69,80,3]
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          67,
+          87,
+          2
+        ],
+        [
+          68,
+          87,
+          2
+        ],
+        [
+          69,
+          87,
+          2
+        ],
+        [
+          67,
+          88,
+          2
+        ],
+        [
+          68,
+          88,
+          2
+        ],
+        [
+          69,
+          88,
+          2
+        ],
+        [
+          67,
+          89,
+          2
+        ],
+        [
+          68,
+          89,
+          2
+        ],
+        [
+          69,
+          89,
+          2
+        ],
+        [
+          67,
+          78,
+          3
+        ],
+        [
+          68,
+          78,
+          3
+        ],
+        [
+          69,
+          78,
+          3
+        ],
+        [
+          67,
+          79,
+          3
+        ],
+        [
+          68,
+          79,
+          3
+        ],
+        [
+          69,
+          79,
+          3
+        ],
+        [
+          67,
+          80,
+          3
+        ],
+        [
+          68,
+          80,
+          3
+        ],
+        [
+          69,
+          80,
+          3
+        ]
       ]
     },
     {
@@ -39,14 +234,164 @@
       "confidence": "PROVEN_RUNTIME",
       "controlled_entity_id": 1,
       "actors": [
-        {"entity_id": 1, "cell": [73,81]},
-        {"entity_id": 2, "cell": [76,69]},
-        {"entity_id": 3, "cell": [65,74]}
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            76,
+            69
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            65,
+            74
+          ]
+        }
       ],
       "occupancy_cells": [
-        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
-        [75,68,2],[76,68,2],[77,68,2],[75,69,2],[76,69,2],[77,69,2],[75,70,2],[76,70,2],[77,70,2],
-        [64,73,3],[65,73,3],[66,73,3],[64,74,3],[65,74,3],[66,74,3],[64,75,3],[65,75,3],[66,75,3]
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          75,
+          68,
+          2
+        ],
+        [
+          76,
+          68,
+          2
+        ],
+        [
+          77,
+          68,
+          2
+        ],
+        [
+          75,
+          69,
+          2
+        ],
+        [
+          76,
+          69,
+          2
+        ],
+        [
+          77,
+          69,
+          2
+        ],
+        [
+          75,
+          70,
+          2
+        ],
+        [
+          76,
+          70,
+          2
+        ],
+        [
+          77,
+          70,
+          2
+        ],
+        [
+          64,
+          73,
+          3
+        ],
+        [
+          65,
+          73,
+          3
+        ],
+        [
+          66,
+          73,
+          3
+        ],
+        [
+          64,
+          74,
+          3
+        ],
+        [
+          65,
+          74,
+          3
+        ],
+        [
+          66,
+          74,
+          3
+        ],
+        [
+          64,
+          75,
+          3
+        ],
+        [
+          65,
+          75,
+          3
+        ],
+        [
+          66,
+          75,
+          3
+        ]
       ]
     },
     {
@@ -58,14 +403,134 @@
       "confidence": "PROVEN_RUNTIME",
       "controlled_entity_id": 1,
       "actors": [
-        {"entity_id": 1, "cell": [73,81]},
-        {"entity_id": 2, "cell": [76,76]},
-        {"entity_id": 3, "cell": [80,78]}
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            76,
+            76
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            80,
+            78
+          ]
+        }
       ],
       "occupancy_cells": [
-        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
-        [75,75,2],[76,75,2],[77,75,2],[75,76,2],[76,76,2],[77,76,2],[75,77,2],[76,77,2],[77,77,2],
-        [79,77,3],[79,78,3],[79,79,3]
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          75,
+          75,
+          2
+        ],
+        [
+          76,
+          75,
+          2
+        ],
+        [
+          77,
+          75,
+          2
+        ],
+        [
+          75,
+          76,
+          2
+        ],
+        [
+          76,
+          76,
+          2
+        ],
+        [
+          77,
+          76,
+          2
+        ],
+        [
+          75,
+          77,
+          2
+        ],
+        [
+          76,
+          77,
+          2
+        ],
+        [
+          77,
+          77,
+          2
+        ],
+        [
+          79,
+          77,
+          3
+        ],
+        [
+          79,
+          78,
+          3
+        ],
+        [
+          79,
+          79,
+          3
+        ]
       ]
     },
     {
@@ -77,12 +542,229 @@
       "confidence": "PROVEN_RUNTIME",
       "controlled_entity_id": 1,
       "actors": [
-        {"entity_id": 1, "cell": [73,81]},
-        {"entity_id": 2, "cell": [77,80]}
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            77,
+            80
+          ]
+        }
       ],
       "occupancy_cells": [
-        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
-        [76,79,2],[77,79,2],[78,79,2],[76,80,2],[77,80,2],[78,80,2],[76,81,2],[77,81,2],[78,81,2]
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          76,
+          79,
+          2
+        ],
+        [
+          77,
+          79,
+          2
+        ],
+        [
+          78,
+          79,
+          2
+        ],
+        [
+          76,
+          80,
+          2
+        ],
+        [
+          77,
+          80,
+          2
+        ],
+        [
+          78,
+          80,
+          2
+        ],
+        [
+          76,
+          81,
+          2
+        ],
+        [
+          77,
+          81,
+          2
+        ],
+        [
+          78,
+          81,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "iteration1046-southwest-detour-command",
+      "source_run": "runs/iteration1046-southward-correction-native2",
+      "source_world_frame": "8b1e29bfc3fb2f66697af7fa7a830b7e6a3cd597d16e49bd2081c8fcb6cdd8f2",
+      "source_phase": "exact command-time frame selected at final pre-down gate",
+      "capture_kind": "raw native 26x26 navigation occupancy array with registered actor IDs and 3x3 footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            62,
+            84
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          61,
+          83,
+          2
+        ],
+        [
+          62,
+          83,
+          2
+        ],
+        [
+          63,
+          83,
+          2
+        ],
+        [
+          61,
+          84,
+          2
+        ],
+        [
+          62,
+          84,
+          2
+        ],
+        [
+          63,
+          84,
+          2
+        ],
+        [
+          61,
+          85,
+          2
+        ],
+        [
+          62,
+          85,
+          2
+        ],
+        [
+          63,
+          85,
+          2
+        ]
       ]
     }
   ],
@@ -93,20 +775,71 @@
       "source_run": "runs/movement758-terrain-detour",
       "capture_manifest_status": "NOT_RUN / PREREQUISITE_FAILED: script compared against a terrain-only candidate after the route had already been captured",
       "accepted_native_command": true,
-      "start_cell": [73,81],
-      "target_cell": [58,68],
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        58,
+        68
+      ],
       "terrain_target_passable": true,
       "terrain_only_direct_ray_clear": false,
-      "terrain_only_prior_candidate_route": [[60,70],[58,68],[58,68]],
+      "terrain_only_prior_candidate_route": [
+        [
+          60,
+          70
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
       "occupancy_snapshot_id": "movement758-detour-command",
-      "native_route_buffer": [[70,76],[62,72],[58,68],[58,68]],
+      "native_route_buffer": [
+        [
+          70,
+          76
+        ],
+        [
+          62,
+          72
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
       "native_post_command": {
-        "position": [858,703],
-        "previous_float": [858.7138061523438,703.8921508789062],
-        "current_cell": [71,78],
-        "destination": [58,68],
+        "position": [
+          858,
+          703
+        ],
+        "previous_float": [
+          858.7138061523438,
+          703.8921508789062
+        ],
+        "current_cell": [
+          71,
+          78
+        ],
+        "destination": [
+          58,
+          68
+        ],
         "route_remaining_index": 2,
-        "route_next_cell": [71,77],
+        "route_next_cell": [
+          71,
+          77
+        ],
         "action": 4,
         "tick_ms": 53,
         "tick_clock": 77885
@@ -118,31 +851,95 @@
       "source_run": "runs/movement759-terrain-detour-distinct",
       "capture_manifest_status": "COMPLETED_SLOT1MOVE",
       "accepted_native_command": true,
-      "start_cell": [73,81],
-      "target_cell": [55,70],
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        55,
+        70
+      ],
       "terrain_target_passable": true,
       "terrain_only_direct_ray_clear": true,
       "occupancy_snapshot_id": "movement759-distinct-detour-command",
-      "native_route_buffer": [[61,76],[55,70],[55,70]],
+      "native_route_buffer": [
+        [
+          61,
+          76
+        ],
+        [
+          55,
+          70
+        ],
+        [
+          55,
+          70
+        ]
+      ],
       "native_post_command": {
-        "position": [854,724],
-        "previous_float": [854.5149536132812,724.4108276367188],
-        "current_cell": [71,80],
-        "destination": [55,70],
+        "position": [
+          854,
+          724
+        ],
+        "previous_float": [
+          854.5149536132812,
+          724.4108276367188
+        ],
+        "current_cell": [
+          71,
+          80
+        ],
+        "destination": [
+          55,
+          70
+        ],
         "route_remaining_index": 1,
-        "route_next_cell": [70,80],
+        "route_next_cell": [
+          70,
+          80
+        ],
         "action": 4,
         "tick_ms": 53,
         "tick_clock": 105814
       },
       "native_arrival": {
-        "position": [667,635],
-        "float_world": [667.8336181640625,635.6351318359375],
-        "current_cell": [55,70],
-        "destination": [55,70],
+        "position": [
+          667,
+          635
+        ],
+        "float_world": [
+          667.8336181640625,
+          635.6351318359375
+        ],
+        "current_cell": [
+          55,
+          70
+        ],
+        "destination": [
+          55,
+          70
+        ],
         "action": 0,
-        "route_buffer": [[61,76],[55,70],[55,70]],
-        "camera_fields": [176,277,44,69]
+        "route_buffer": [
+          [
+            61,
+            76
+          ],
+          [
+            55,
+            70
+          ],
+          [
+            55,
+            70
+          ]
+        ],
+        "camera_fields": [
+          176,
+          277,
+          44,
+          69
+        ]
       },
       "route_cause": "The terrain-only direct ray is clear; the captured ID2/ID3 occupancy makes the native planner choose an indirect route."
     },
@@ -151,33 +948,115 @@
       "source_run": "runs/movement759-original-raw-route",
       "capture_manifest_status": "COMPLETED_SLOT1MOVE",
       "accepted_native_command": true,
-      "start_cell": [73,81],
-      "target_cell": [58,68],
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        58,
+        68
+      ],
       "terrain_target_passable": true,
       "terrain_only_direct_ray_clear": false,
-      "terrain_only_prior_candidate_route": [[60,70],[58,68],[58,68]],
+      "terrain_only_prior_candidate_route": [
+        [
+          60,
+          70
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
       "occupancy_snapshot_id": "movement759-original-raw-command",
-      "native_route_buffer": [[60,70],[58,68],[58,68]],
+      "native_route_buffer": [
+        [
+          60,
+          70
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
       "native_post_command": {
-        "position": [853,715],
-        "previous_float": [853.660400390625,715.015380859375],
-        "current_cell": [71,79],
-        "destination": [58,68],
+        "position": [
+          853,
+          715
+        ],
+        "previous_float": [
+          853.660400390625,
+          715.015380859375
+        ],
+        "current_cell": [
+          71,
+          79
+        ],
+        "destination": [
+          58,
+          68
+        ],
         "route_remaining_index": 1,
-        "route_next_cell": [70,79],
-        "active_path_cells": [[60,70]],
+        "route_next_cell": [
+          70,
+          79
+        ],
+        "active_path_cells": [
+          [
+            60,
+            70
+          ]
+        ],
         "action": 4,
         "tick_ms": 53,
         "tick_clock": 81631
       },
       "native_arrival": {
-        "position": [703,617],
-        "float_world": [703.9987182617188,617.4845581054688],
-        "current_cell": [58,68],
-        "destination": [58,68],
+        "position": [
+          703,
+          617
+        ],
+        "float_world": [
+          703.9987182617188,
+          617.4845581054688
+        ],
+        "current_cell": [
+          58,
+          68
+        ],
+        "destination": [
+          58,
+          68
+        ],
         "action": 0,
-        "route_buffer": [[60,70],[58,68],[58,68]],
-        "camera_fields": [176,278,44,69]
+        "route_buffer": [
+          [
+            60,
+            70
+          ],
+          [
+            58,
+            68
+          ],
+          [
+            58,
+            68
+          ]
+        ],
+        "camera_fields": [
+          176,
+          278,
+          44,
+          69
+        ]
       },
       "route_comparison": "The port planner given this run's raw occupancy frame calculates the native route. The earlier iteration758 native buffer was captured with different actor positions; its raw occupancy grid was not persisted, so reconstructing its obstacle map remains STRONG_INFERENCE rather than exact-input parity."
     },
@@ -186,33 +1065,182 @@
       "source_run": "runs/iteration1006-nonsouthwest-arrival",
       "capture_manifest_status": "COMPLETED_SLOT1MOVE",
       "accepted_native_command": true,
-      "start_cell": [73,81],
-      "target_cell": [76,77],
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        76,
+        77
+      ],
       "terrain_target_passable": true,
       "terrain_only_direct_ray_clear": true,
       "occupancy_snapshot_id": "iteration1006-northeast-detour-command",
-      "native_route_buffer": [[74,78],[75,77],[76,77],[76,77]],
+      "native_route_buffer": [
+        [
+          74,
+          78
+        ],
+        [
+          75,
+          77
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          76,
+          77
+        ]
+      ],
       "native_post_command": {
-        "position": [892,709],
-        "previous_float": [892.4327392578125,709.5267944335938],
-        "current_cell": [74,78],
-        "destination": [76,77],
+        "position": [
+          892,
+          709
+        ],
+        "previous_float": [
+          892.4327392578125,
+          709.5267944335938
+        ],
+        "current_cell": [
+          74,
+          78
+        ],
+        "destination": [
+          76,
+          77
+        ],
         "route_remaining_index": 2,
         "action": 4,
         "tick_ms": 53,
         "tick_clock": 97531
       },
       "native_arrival": {
-        "position": [915,697],
-        "float_world": [915.74755859375,697.521728515625],
-        "current_cell": [76,77],
-        "destination": [76,77],
+        "position": [
+          915,
+          697
+        ],
+        "float_world": [
+          915.74755859375,
+          697.521728515625
+        ],
+        "current_cell": [
+          76,
+          77
+        ],
+        "destination": [
+          76,
+          77
+        ],
         "action": 0,
-        "route_buffer": [[74,78],[75,77],[76,77],[76,77]],
+        "route_buffer": [
+          [
+            74,
+            78
+          ],
+          [
+            75,
+            77
+          ],
+          [
+            76,
+            77
+          ],
+          [
+            76,
+            77
+          ]
+        ],
         "heading": 6,
-        "camera_fields": [176,294,44,73]
+        "camera_fields": [
+          176,
+          294,
+          44,
+          73
+        ]
       },
       "route_cause": "The terrain-only direct ray is clear; the captured ID2 occupancy at (77,80) makes the native planner choose a north/east indirect route."
+    },
+    {
+      "label": "iteration1046-southwest-indirect-detour",
+      "source_run": "runs/iteration1046-southward-correction-native2",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        59,
+        83
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "iteration1046-southwest-detour-command",
+      "native_route_buffer": [
+        [
+          60,
+          81
+        ],
+        [
+          59,
+          82
+        ],
+        [
+          59,
+          83
+        ],
+        [
+          59,
+          83
+        ]
+      ],
+      "native_arrival": {
+        "position": [
+          714,
+          750
+        ],
+        "float_world": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "action": 0,
+        "route_buffer": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "heading": 4,
+        "camera_fields": [
+          176,
+          294
+        ],
+        "tick_ms": 71,
+        "path_remaining": 0
+      },
+      "route_cause": "The terrain-only direct ray is clear; the captured command-time occupancy blocks it and the native planner records the indirect route."
     }
   ],
   "limits": [

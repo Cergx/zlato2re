@@ -1,0 +1,116 @@
+{
+  "callback_errors": [],
+  "timed_out": false,
+  "snapshot_id": "iteration1046-southwest-detour-command",
+  "initial": {
+    "camera": [
+      176,
+      294
+    ],
+    "world": [
+      882,
+      733
+    ],
+    "cell": [
+      73,
+      81
+    ],
+    "destination": null,
+    "moving": false
+  },
+  "click": {
+    "widget": ".!label",
+    "event": "<Button-1>",
+    "screen_cell": [
+      538,
+      457
+    ],
+    "destination": [
+      59,
+      83
+    ],
+    "route": [
+      [
+        60,
+        81
+      ],
+      [
+        59,
+        82
+      ],
+      [
+        59,
+        83
+      ],
+      [
+        59,
+        83
+      ]
+    ],
+    "route_error": null
+  },
+  "arrival": {
+    "world": [
+      714,
+      750
+    ],
+    "float_world": [
+      714.5847778320312,
+      750.19677734375
+    ],
+    "cell": [
+      59,
+      83
+    ],
+    "destination": [
+      59,
+      83
+    ],
+    "heading": 4,
+    "moving": false,
+    "route": [
+      [
+        60,
+        81
+      ],
+      [
+        59,
+        82
+      ],
+      [
+        59,
+        83
+      ],
+      [
+        59,
+        83
+      ]
+    ],
+    "tick_calls": 36,
+    "tick_clock": 1035824095,
+    "camera": [
+      176,
+      294
+    ],
+    "screenshot": "runs/iteration1047-southwest-integration/viewer-scale1-final/after.png",
+    "screenshot_sha256": "16390a41cc57070bfc0264c5b2cf9b6be99cf5bbdb46723559dec9f8cd1b5933",
+    "screenshot_size": [
+      1025,
+      1061
+    ]
+  },
+  "before_sha256": "c8051dd00643fe6ca447b5ba6ed33ff73abf0de1e7364880e0ed934d245b0e28",
+  "before_screenshot": "runs/iteration1047-southwest-integration/viewer-scale1-final/before.png",
+  "screenshot_changed": true,
+  "source_identity": {
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044",
+    "replay/input_play.py": "8441f6991d6113da90c58f5d8436f76462365f2b51a3916c0e2435dc7fb8a37c",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "b22b618b6040e0847f9004659e4e94a63b74edaaf8cf56543cef5f7858f59ea4",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "tick_calls_before_click": 0,
+  "tick_calls": 36,
+  "harness_sha256": "c5090f4fed794ceedbbeadc6bd0827e80d824b5bd2b9f01db1e3e24d96c83961"
+}

@@ -340,25 +340,21 @@ class NativeRouteWorld:
         return route + [destination]
 
     def plan_bounded(self, start, destination):
-        """Use the observed native planner while compressed legs stay in a
-        directionally corroborated slice.
+        """Use the native planner only within independently backed slices.
 
-        14010D38's ordered search and 14D70 compression are direction-agnostic,
-        but only two indirect families carry independent raw native
-        route/arrival evidence: the west/north slice (x <= start, y <= start)
-        and the east/north slice (x >= start, y <= start). Southward
-        destinations and routes that leave both slices are unrecovered and
-        rejected.
+        14010D38's ordered search and 14D70 compression are direction-agnostic.
+        Raw route/arrival evidence currently supports north/west, north/east,
+        and south/west indirect paths. Require every compressed waypoint to
+        remain in one such slice; the other southward directions stay rejected.
         """
-        if destination[1] > start[1]:
-            raise UnsupportedRoute(
-                'indirect native routing is recovered only north of the start cell')
         route = self.plan(start, destination)
         if route is None:
             return None
-        west = all(x <= start[0] and y <= start[1] for x, y in route)
-        east = all(x >= start[0] and y <= start[1] for x, y in route)
-        if not (west or east):
+        northwest = all(x <= start[0] and y <= start[1] for x, y in route)
+        northeast = all(x >= start[0] and y <= start[1] for x, y in route)
+        southwest = all(x <= start[0] and y >= start[1] for x, y in route)
+        if not (northwest or northeast or southwest):
             raise UnsupportedRoute(
-                'native route leaves the recovered north/west and north/east slices')
+                'native route leaves the recovered north/west, north/east, '
+                'and south/west slices')
         return route

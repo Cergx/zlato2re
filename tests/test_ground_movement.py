@@ -344,6 +344,74 @@ class TestGroundMovement(unittest.TestCase):
         self.assertIsNone(occupied.destination)
         self.assertFalse(occupied.moving)
 
+    def test_native_southwest_indirect_route_uses_exact_admitted_snapshot(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
+            evidence = json.load(stream)
+        sample = next(item for item in evidence['route_observations']
+                      if item['label'] == 'iteration1046-southwest-indirect-detour')
+        snapshot_id = sample['occupancy_snapshot_id']
+        world = NativeRouteWorld.load_native_occupancy(snapshot_id)
+        start, target = tuple(sample['start_cell']), tuple(sample['target_cell'])
+        self.assertLess(target[0], start[0])
+        self.assertGreater(target[1], start[1])
+        self.assertIsNone(world.direct_route(start, target))
+        self.assertEqual([list(cell) for cell in world.plan_bounded(start, target)],
+                         sample['native_route_buffer'])
+
+        movement = GroundMovement(use_native_occupancy=True,
+                                  native_snapshot_id=snapshot_id)
+        wx, wy = target[0] * 12 + 6, target[1] * 9 + 4
+        self.assertTrue(movement.command_screen(
+            wx - movement.camera[0], wy - movement.camera[1], 0))
+        self.assertEqual([list(cell) for cell in movement.route],
+                         sample['native_route_buffer'])
+        intermediate_targets = [movement.intermediate_target]
+        now = 0
+        for _ in range(3000):
+            now += movement.tick_ms + 1
+            movement.advance(now)
+            if movement.intermediate_target != intermediate_targets[-1]:
+                intermediate_targets.append(movement.intermediate_target)
+            if not movement.moving:
+                break
+        self.assertFalse(movement.moving)
+        self.assertEqual(intermediate_targets,
+                         [tuple(cell) for cell in sample['native_route_buffer'][:-1]])
+        arrival = sample['native_arrival']
+        self.assertEqual(list(movement.controlled.world_position),
+                         arrival['position'])
+        self.assertEqual(list(movement.controlled.float_world),
+                         arrival['float_world'])
+        self.assertEqual(movement.heading, arrival['heading'])
+
+        with self.assertRaises(UnsupportedRoute):
+            world.plan_bounded(start, (75, 83))
+
+        rejected = GroundMovement(use_native_occupancy=True,
+                                  native_snapshot_id=snapshot_id)
+        before = (
+            rejected.destination, rejected.route, rejected.route_index,
+            rejected.route_retry, rejected.controlled.float_world,
+            rejected.velocity, rejected.tick_clock, rejected.heading,
+            rejected.moving, rejected.turning, rejected.intermediate_target,
+            rejected.current_cell, rejected.next_cell, rejected._cell_pending,
+            rejected.tick_ms, rejected.camera,
+        )
+        # A captured occupied destination rejects at the caller without mutation.
+        unsupported = (61, 83)
+        self.assertFalse(rejected.command_screen(
+            unsupported[0] * 12 + 6 - rejected.camera[0],
+            unsupported[1] * 9 + 4 - rejected.camera[1], 0))
+        self.assertEqual((
+            rejected.destination, rejected.route, rejected.route_index,
+            rejected.route_retry, rejected.controlled.float_world,
+            rejected.velocity, rejected.tick_clock, rejected.heading,
+            rejected.moving, rejected.turning, rejected.intermediate_target,
+            rejected.current_cell, rejected.next_cell, rejected._cell_pending,
+            rejected.tick_ms, rejected.camera,
+        ), before)
+
     def test_admitted_native_snapshot_default_is_the_retained_viewer_frame(self):
         default = GroundMovement(use_native_occupancy=True)
         self.assertIsNone(default.native_snapshot_id)

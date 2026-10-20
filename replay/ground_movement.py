@@ -1,7 +1,8 @@
 """Executable slot1/RL_5 movement with bounded native terrain/occupancy routes.
 
 Normal gameplay uses a captured native occupancy snapshot and supports direct
-routes plus the recovered north/west and north/east indirect-route slices.
+routes plus the recovered north/west, north/east, and south/west indirect-route
+slices.
 Frozen synthetic occupancy remains a separate optional control.
 """
 from dataclasses import dataclass
@@ -394,7 +395,7 @@ class GroundMovement:
             'Frozen synthetic occupancy control; southwest routes only. '
             if self.route_world.frozen_occupancy_enabled else
             'Captured native occupancy snapshot (%s); NPCs do not move; indirect '
-            'routes are limited to the recovered north/west and north/east slices. '
+            'routes are limited to recovered north/west, north/east and south/west slices. '
             % (self.native_snapshot_id or 'movement759-distinct-detour-command')
             if self.route_world.native_occupancy_enabled else
             'Captured terrain patch; only clear direct rays are enabled. ')
@@ -408,5 +409,5 @@ class GroundMovement:
                     'turning' if self.turning else ('moving' if self.moving else 'idle'),
                     self.camera, camera_mode, mode,
                     self.route_error or
-                    'Southward indirect routes, dynamic NPC simulation and formation '
+                    'South/east indirect routes, dynamic NPC simulation and formation '
                     'remain unsupported.'))

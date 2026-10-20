@@ -1,0 +1,157 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1047,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Bounded south/west indirect route integration and scale1 Tk arrival",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Integrate only the independently evidenced south/west indirect route through the existing captured-snapshot producer/caller, preserve unsupported-route rejection, and exercise the actual consumer.",
+  "actual_result": {
+    "admitted_snapshot": {
+      "id": "iteration1046-southwest-detour-command",
+      "source_world_frame": "8b1e29bfc3fb2f66697af7fa7a830b7e6a3cd597d16e49bd2081c8fcb6cdd8f2",
+      "raw_occupancy_cells": 18,
+      "registered_actors": [
+        [
+          1,
+          73,
+          81
+        ],
+        [
+          2,
+          62,
+          84
+        ]
+      ],
+      "route": [
+        [
+          60,
+          81
+        ],
+        [
+          59,
+          82
+        ],
+        [
+          59,
+          83
+        ],
+        [
+          59,
+          83
+        ]
+      ],
+      "native_arrival": {
+        "cell": [
+          59,
+          83
+        ],
+        "world_position": [
+          714,
+          750
+        ],
+        "float_position": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "heading": 4,
+        "action": 0,
+        "path_remaining": 0
+      }
+    },
+    "implementation": {
+      "route_contract": "The existing planner admits compressed paths wholly in north/west, north/east, or west/south slices. South/east indirect paths remain rejected; direct routes remain supported in all quadrants.",
+      "caller": "GroundMovement uses the same explicit admitted native snapshot; occupied destinations reject without changing mover state.",
+      "ui_limits": "Viewer status and replay README name all three supported indirect slices; frozen synthetic occupancy remains separate.",
+      "production_files": [
+        "replay/ground_routes.py",
+        "replay/ground_movement.py",
+        "replay/input_play.py",
+        "tests/test_ground_movement.py"
+      ]
+    },
+    "verification": {
+      "focused_regression": "python tests/test_ground_movement.py TestGroundMovement.test_native_southwest_indirect_route_uses_exact_admitted_snapshot: passed",
+      "movement_regression_file": "python tests/test_ground_movement.py: 26 tests passed",
+      "tk_consumer": {
+        "scale": 1,
+        "snapshot_id": "iteration1046-southwest-detour-command",
+        "real_binding": "Label <Button-1>",
+        "start_cell": [
+          73,
+          81
+        ],
+        "target_cell": [
+          59,
+          83
+        ],
+        "route": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "arrival_cell": [
+          59,
+          83
+        ],
+        "arrival_world": [
+          714,
+          750
+        ],
+        "arrival_float": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "heading": 4,
+        "movement_ticks": 36,
+        "callback_errors": 0,
+        "desktop_pixels_changed": true,
+        "source_identity": "runs/iteration1047-southwest-integration/viewer-scale1-final/result.json"
+      }
+    },
+    "boundary": "One bounded route slice is integrated and observed at Tk scale1. Scale2, follow/manual camera transition, changed-camera subsequent click, and ablation/restoration acceptance remain unmet. No native runtime was used.",
+    "full_suite": {
+      "runner": "python tests/run_all.py",
+      "total_tests": 390,
+      "failing_files": {
+        "tests/test_cscript_dialogue_subset.py": {
+          "errors": 2,
+          "cause": "NameError: _calculated_retained_kotar_repeat is not defined"
+        },
+        "tests/test_kotar_reply_focus_preflight.py": {
+          "errors": 2,
+          "cause": "pinned automation/lifecycle.py SHA-256 mismatch: expected dbf4180bfd7ad74b83331fb32e111ac2339bc68755086a78e5c4a28e7f061eb7, got 80e762b4e8b733a8415cc1b830b1cc19575aecc966158edfab1a512e194ffeda"
+        }
+      }
+    }
+  },
+  "classification": "BOUNDED_SOUTHWEST_INDIRECT_PRODUCER_CALLER_INTEGRATION; SCALE1_TK_ARRIVAL_OBSERVED; SCALE2_FOLLOW_NEXT_COMMAND_ABLATION_ACCEPTANCE_OPEN",
+  "next_action": "Complete the actual scale1/2 consumer acceptance, including follow/manual camera transition, a subsequent click against changed camera state, rejection/state invariance, and direction-only ablation/restoration.",
+  "evidence": {
+    "report": "runs/iteration1047-southwest-integration/iteration-report.md",
+    "scenario": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+    "route_source": "replay/ground_routes.py",
+    "movement_source": "replay/ground_movement.py",
+    "viewer_source": "replay/input_play.py",
+    "regression_test": "tests/test_ground_movement.py",
+    "tk_result": "runs/iteration1047-southwest-integration/viewer-scale1-final/result.json",
+    "screenshots": [
+      "runs/iteration1047-southwest-integration/viewer-scale1-final/before.png",
+      "runs/iteration1047-southwest-integration/viewer-scale1-final/after.png"
+    ]
+  }
+}

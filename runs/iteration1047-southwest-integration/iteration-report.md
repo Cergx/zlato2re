@@ -1,0 +1,9 @@
+# Iteration1047 — RE-C032 r3 (G2, 2/3) — bounded southwest route integrated
+
+**Outcome: partial.** Admitted the exact Iteration1046 command-time raw occupancy frame as `iteration1046-southwest-detour-command`; decoded actor footprints match all 18 occupied cells. The existing native planner now admits only the captured west/south indirect slice in addition to north/west and north/east; every compressed waypoint must remain inside one backed slice. Direct routes remain supported in all quadrants; unsupported indirect directions still fail closed. Updated the real viewer label/status and limits docs.
+
+The focused route/caller test and full `test_ground_movement.py` passed (26 tests). A real Tk scale1 session used the actual `<Button-1>` binding from matched start `[73,81]` to `[59,83]`; calculated route matched `[[60,81],[59,82],[59,83],[59,83]]`, and scheduled movement settled at world `[714,750]`, float `[714.5847778320312,750.19677734375]`, heading4, idle. 36 ticks, changed desktop screenshot, zero Tk callback errors. A first negative test incorrectly treated a clear south/east direct ray as unsupported; corrected it to an occupied-target rejection and added a direct planner rejection control.
+
+Scale2, follow/manual camera transition, subsequent changed-camera command, and ablation/restoration acceptance remain open. No native runtime was used. See the run result, screenshots and updated scenario evidence.
+
+The full runner covered390 tests and reported only two unrelated failing files: `test_cscript_dialogue_subset.py` has two `NameError` failures for `_calculated_retained_kotar_repeat`; `test_kotar_reply_focus_preflight.py` has two pinned-source mismatches for untouched `automation/lifecycle.py`.
