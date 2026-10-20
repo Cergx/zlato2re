@@ -1,0 +1,19 @@
+{
+  "schema": "zlato2re.iteration-analysis.v1",
+  "iteration": 1045,
+  "classification": "SOURCE_BACKED_FAIL_CLOSED_INPUT_ORDER; NO_CORRECTION_HOOK",
+  "sources": {
+    "sender": "runs/movement756-ground-only/observe.py:32-72",
+    "adaptive_target_callsite": "runs/iteration1005-nonsouthwest-arrival/observe.py:180-203",
+    "current_final_gate": "runs/iteration1005-nonsouthwest-arrival/observe.py:238-249,251-275",
+    "southward_adapter": "runs/iteration1043-southward-contract/observe_south.py:84-110"
+  },
+  "observed_order": [
+    "The caller passes q.adaptive_target to q.send_world as the initial world-cell target.",
+    "send_world enters positioning and fixes its target argument for the bounded cursor loop; each loop maps that target through the sampled camera/viewport, moves the cursor, and checks cursor_world//(12,9)==target.",
+    "After the cursor-world gate, send_world sets phase to <label>-down, captures one final row, and calls button(True) immediately after record(handle).",
+    "The current adapter's final selector runs during that last capture; target/start/frame disagreement raises before button(True)."
+  ],
+  "decision": "Preserve the current fail-closed behavior. At the final capture the pointer has already been positioned for the earlier target; merely updating q.adaptive_target or its expectation cannot retarget the cursor. A safe correction would require a new explicit sender rewrite that moves to the final candidate and takes a second exact-frame selector/cursor-world check before the sole button-down. That transactional correction was not implemented or validated here, so no native input was authorized or sent in Iteration1045.",
+  "limits": "This proves the current source ordering and why the existing mismatch abort is necessary. It is not a claim that the guarded send_world path cannot be safely extended, nor native movement evidence."
+}

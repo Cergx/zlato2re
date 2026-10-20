@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1045,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Current input gate aborts safely but cannot retarget after final selection",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Recover a safe, bounded method to keep the cursor target aligned with the exact final pre-down selector frame, without repeating an equivalent blind click.",
+  "actual_result": {
+    "source_order": [
+      "The caller passes q.adaptive_target into q.send_world.",
+      "send_world positions the cursor for that fixed target through its bounded loop and checks the native cursor-world cell against it.",
+      "After the cursor gate, the sender captures a final -down row and calls button(True) immediately.",
+      "The current final selector wrapper reruns selection during that capture and aborts before button-down on target/start/frame mismatch."
+    ],
+    "safety_decision": "Do not mutate only q.adaptive_target after the final capture: the pointer would still be positioned at the prior target. No correction path was implemented or validated, so no Iteration1045 runtime or native input was attempted. A safe correction would require a bounded sender rewrite with a new cursor move, second exact-frame selection and cursor-world/start/frame validation before the sole button-down.",
+    "verification": "Source-order analysis: runs/iteration1045-selector-alignment/sender-order-analysis.json. Relevant current sender: runs/movement756-ground-only/observe.py:47-64; current selector/fail-closed wrapper: runs/iteration1005-nonsouthwest-arrival/observe.py:238-275. Live start gates were clear (STOP absent, owner idle, no GoldenLand/DXWnd process); no game process was launched in this iteration.",
+    "boundary": "No route, traversal, arrival, source integration or production behavior is claimed. Iteration1043 remains the last native attempt and aborted before mouse-down on target drift."
+  },
+  "classification": "SOURCE_BACKED_SAFE_ABORT_ORDER; COMMAND_TIME_RETARGETING_UNIMPLEMENTED; NO_ITERATION1045_NATIVE_INPUT",
+  "next_action": "Mandatory review after the third r2 start. Request one fresh re-strategist review, verify the executable decision, apply it without resetting cycle accounting, and continue the standing-authorized run.",
+  "evidence": {
+    "analysis": "runs/iteration1045-selector-alignment/sender-order-analysis.json",
+    "report": "runs/iteration1045-selector-alignment/iteration-report.md"
+  }
+}

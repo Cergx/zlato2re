@@ -75,3 +75,13 @@ Cleanup passed: owned processes terminated, disposable reset returned to baselin
 
 The retained Iteration1006 original-selector replay independently reproduced its recorded `[76,77]` target and route exactly. No game process or native input was used. No production behavior changed; there is still no native route/movement result for Iteration1043. Evidence: `runs/iteration1044-selector-drift-analysis/analysis.json`; source controls and positive control outputs under `runs/iteration1044-selector-drift-validation/` and `runs/iteration1044-selector-positive-control/`. Next: identify a bounded, command-time-consistent way to keep cursor target and selector frame aligned, then continue toward the native route contract. Usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1045, "iteration_id": "Iteration1045", "cycle_id": "RE-C032", "started_utc": "2026-10-20T15:22:20.936986+00:00"} -->
+
+<!-- re-report {"iteration": 1045, "iteration_id": "Iteration1045", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "bb3bbe828380076955e33233b3d9dc1b3d06e197ef0bb930c570ff3ebc9b223b"} -->
+# Iteration1045 — RE-C032 r2 (G2, 3/3) — final gate requires cursor alignment
+
+**Outcome: partial.** Inspected the actual generated sender. It fixes the selector's initial target through the bounded cursor-position loop, checks `cursor_world // (12,9) == target`, then captures one final `-down` row and calls `button(True)` immediately. The current adapter recomputes the exact-frame selector inside that final capture and aborts on target/start/frame drift. There is no retarget-and-recheck step between the final row and button-down; changing only `q.adaptive_target` at that point would leave the cursor on the old target. Therefore no correction or native input was attempted. This preserves fail-closed behavior; a future correction requires an explicit bounded sender rewrite that moves to the new candidate and revalidates cursor cell, actor start and exact final frame before the sole down event.
+
+No game process, input, route result, production change or new native claim. Source-order evidence: `runs/iteration1045-selector-alignment/sender-order-analysis.json`; sender `runs/movement756-ground-only/observe.py:47-64`; adapter gate `runs/iteration1005-nonsouthwest-arrival/observe.py:238-275`. The r2 interval is now3/3 and the mandatory strategist review is due. Next: request and apply the review decision, then continue the same authorized cycle under its executable decision. Usage/time: unavailable.
+<!-- /re-report -->
