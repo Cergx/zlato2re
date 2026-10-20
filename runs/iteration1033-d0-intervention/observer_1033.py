@@ -70,10 +70,6 @@ replace_once(
     f'if source.count({confirm_old!r}) != 1:\n'
     '    raise RuntimeError("base screenshot-gate anchor mismatch")\n'
     f'source = source.replace({confirm_old!r}, {confirm_new!r}, 1)\n'
-    'source = source.replace(\n'
-    '    "launcher = subprocess.Popen(",\n'
-    '    "_iter1033_swap()\\n"\n'
-    '    "        launcher = subprocess.Popen(")\n'
 )
 
 # Reuse the exact previously successful C021 route and gate implementation,

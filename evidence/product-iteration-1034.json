@@ -1,0 +1,84 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1034,
+  "cycle_id": "RE-C031",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "title": "NEGATIVE RESULT: with the 1019's `.itm` stat-tail first dword flipped 1->0 in the work tree's items.pak (provably in place at launch), the native 1019 tooltip is PIXEL-IDENTICAL to the retained pristine baseline - the `Уникальный` line and `Вес: 0.1 кг` both persist - so the tail's first dword is NOT the selector of the rarity row",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C031 r2's last start: execute the reversible d0 intervention in a live gated native session and read whether the native `Уникальный` line vanishes while `Вес: 0.1 кг` stays.",
+  "actual_result": {
+    "what_is_proven": {
+      "the_intervention_ran_at_launch": {
+        "classification": "PROVEN_RUNTIME",
+        "proof": "the swap hook runs immediately before the launcher's Popen and writes a marker file with the digests read at that instant: pristine_sha256_before_swap=37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0, patched_sha256_at_launch=10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c (= the expected repack), member=items\\data\\1019.itm, tail_first_dword=1->0, weight_dword=1 (untouched).",
+        "marker": "runs/iteration1033-d0-intervention-attempt2/INTERVENTION-SWAPPED.txt"
+      },
+      "the_gated_native_observation_completed": {
+        "classification": "PROVEN_RUNTIME",
+        "detail": "the whole ordinary Iteration987 gated route ran on the intervened pak - the Kotar stage2 (0x31B4), early (0x3AAD) and terminal (0x3583) dialogue gates, the HUD gate, the open-inventory gate and the 812 money control hover were each confirmed from the actual screenshots, then the 1019 was hovered read-only at the baseline's own client point 228:729; the run's item-observation.json status is COMPLETED."
+      },
+      "the_tooltip_is_pixel_identical_to_the_pristine_baseline": {
+        "classification": "PROVEN_RUNTIME",
+        "detail": "a pixel diff of runs/iteration1033-d0-intervention-attempt2/iter987-inventory-item1019-after-hover.png against the retained pristine baseline runs/iteration987-native-inventory-attempt6/iter987-inventory-item1019-after-hover.png gives max_delta = 0 over the WHOLE tooltip region (10,470)-(475,685) and over the panel's weight row (280,590)-(520,615) => the `Уникальный` line and `Вес: 0.1 кг` are rendered identically, so the rarity line PERSISTS under the d0 flip."
+      },
+      "the_1019_icon_rendering_changed": {
+        "classification": "PROVEN_RUNTIME (the difference is real; its cause is bounded below)",
+        "detail": "the 1019's inventory-slot icon differs between the two runs: 230 pixels differ by >8 (max delta 49) inside the slot box, confined to the icon's RIGHT arc, and a mirror/flip hypothesis is REFUTED mechanically (a vs mirror(b) differs in 1512 pixels, far worse than a vs b = 229). The difference is therefore a real rendering difference of the intervened item's icon."
+      },
+      "the_intervention_mechanism_and_its_root_cause": {
+        "classification": "PROVEN",
+        "detail": "Iteration1033's in-flow injection was a SILENT NO-OP because the harness template is IMPORTED as a module (`from tools import _native_menu_input as menu` in the Iteration885 observer), so patching its source TEXT could never reach the launcher - and the BASE script's own template is runs/iteration984-kotar-early-farewell/run_native_route6.py, not tools/_native_menu_input.py. The working hook replaces the IMPORTED module's `subprocess` reference with a proxy whose Popen installs the repack before the dxwnd launch - the same attribute-patching mechanism the 885 observer already uses for menu.focus and menu._move_and_click. The module contains exactly one Popen (the dxwnd launcher at tools/_native_menu_input.py:377, inside main(), AFTER the harness reset() at line 367)."
+      }
+    },
+    "the_conclusion": {
+      "classification": "PROVEN (bounded)",
+      "claim": "the `.itm` stat tail's FIRST dword (d0, the 'rarity' candidate) does NOT select the `Уникальный` row: flipping it 1->0 leaves the native tooltip pixel-identical, including the rarity line.",
+      "condition": "the claim is conditional on the game having read the patched member. The FILE state at launch is proven by the marker, and the 1019's icon rendering demonstrably changed under the patch - but a single pristine capture cannot exclude an animation-phase alternative for the icon difference, so the next start must supply a VISIBLE positive control (a patch whose change must appear on screen, e.g. the weight d3 1->10, which must render as `Вес: 1 кг`).",
+      "what_it_removes": "d0 is eliminated from the candidate set for the rarity predicate. The carrier of the `Уникальный` line remains unidentified."
+    },
+    "observation_class": "PROVEN_RUNTIME"
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No port change: the rarity line stays unmapped (the predicate's carrier is unidentified and the port keeps no rarity line). The iteration produced a narrowing negative result, not a claim."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": true,
+    "instrumentation": "the established Iteration987 gated route; six gates confirmed from the actual screenshots",
+    "result": "the full ordinary route ran on the intervened pak and the 1019's tooltip was captured; the 812 money control tooltip was `Деньги` (name only), matching the retained baseline."
+  },
+  "reused_evidence": {
+    "prior_iterations": "evidence/product-iteration-1029.json (the producer is host-side), -1031.json (the tail domain map: d0 {0,1}), -1032.json (the repack and its recipe), -1033.json (the mechanism and the harness's baseline guard)",
+    "retained_native_baseline": "runs/iteration987-native-inventory-attempt6/ (status COMPLETED)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C031 r2 G3"
+  },
+  "new_runtime_evidence": {
+    "run_dir": "runs/iteration1033-d0-intervention-attempt2/",
+    "tooling": "runs/iteration1033-d0-intervention/{observer_1033.py,launch2.py}",
+    "comparisons": "runs/iteration1033-d0-intervention-attempt2/compare-1019-slot.png, compare-1019-slot-wide.png, diff-1019-slot-heatmap.png, compare-rarity-line.png"
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed; the suites stay as recorded in Iteration1030 (389 tests with only the two pre-existing unrelated failures). The native observation itself is the observing check: the pixel diff against the retained pristine baseline."
+    },
+    "actual_consumer": "The native game's own item panel is the consumer: the tooltip under the intervention was compared pixel-wise with the retained pristine capture.",
+    "unit_suite": "unchanged from Iteration1030.",
+    "cleanup": "Both disposable trees are PRISTINE (work 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0, base 37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0), the game and DXWnd processes are stopped, and the authoritative Data/items.pak was only READ."
+  },
+  "remaining_limits": [
+    "The rarity predicate's carrier remains unidentified; d0 is now ELIMINATED from the candidate set (a negative result), which narrows the search but does not produce a producer.",
+    "The read-proof of the intervention has one residual alternative (an animation phase for the icon difference); the next start must supply a visible positive control - a patch whose change must appear on screen, e.g. the weight d3 1->10 rendering as `Вес: 1 кг` - to close it.",
+    "The `Уникальный` predicate's PACKAGED CARRIER is still unidentified (the client holds no item part text; the host composes those lines), so the port keeps no rarity line.",
+    "RE-C029's and RE-C030's carried limits stand: the RL_5 controlled actor shows the chain-resolved PORT_ONLY Siger stand-in; the controlled actor's visual body and startup window remain unrecovered."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1034,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1034 bumps the STATE header counter to 1034 and replaces the single Current NEXT. The unrelated pre-existing working-tree modifications (AUTONOMOUS_RE_LOOP.md, automation/disposable.py, automation/goldenctl.py, automation/host_paths.py, automation/lifecycle.py) were not touched or staged."
+  },
+  "next_action": "RE-C031 r2 is COMPLETE (N=3 starts: 1032, 1033, 1034) and its interval review is DUE. The review must decide the successor: the predicate's carrier is still unidentified and d0 is eliminated, so the productive next step is the VISIBLE POSITIVE CONTROL (patch the 1019's weight d3 1->10 and require `Вес: 1 кг` on screen, which closes the read-proof) and then the search for the rarity line's carrier - e.g. the remaining `.itm` tail dwords (d1, d4..d7) as selectors, and the host-side composition path. The port keeps no rarity line until a carrier is proven."
+}

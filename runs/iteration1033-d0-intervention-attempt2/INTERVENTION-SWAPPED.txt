@@ -1,0 +1,6 @@
+pristine_sha256_before_swap=37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0
+patched_sha256_at_launch=10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c
+expected_repack_sha256=10d7b95c54055084e01c9b3922d30f4e074918a3d63076b51c0baa618513030c
+member=items\data\1019.itm
+tail_first_dword=1->0
+weight_dword=1 (untouched)
