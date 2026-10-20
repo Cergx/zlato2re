@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1042,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "The exact-frame runner now fails closed on a changed final pre-down selection",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Adapt the existing exact-frame selector to revalidate the chosen target on the final pre-down world frame and abort before input if stale; exercise the guard offline without repeating native input.",
+  "actual_result": {
+    "implementation": {
+      "source": "runs/iteration1005-nonsouthwest-arrival/observe.py",
+      "hook": "The q.record wrapper re-runs the existing selector when the runner is in the final -down phase. This occurs before send_world calls button(True). It fails closed if no initial candidate exists, the target changes, the controlled actor start cell changes, or the selector's source_world_frame differs from the final pre-down row's world_frame. On a match it refreshes adaptive_expectation from the final frame, so the post-up native route comparison uses that frame's calculated route.",
+      "live_gate": "The reusable validation path now checks the authoritative USER_AWAY_RUNTIME_ALLOWED and CONTINUOUS_PROJECT_WORK_ALLOWED prefix and refuses when runs/opencode-control/STOP exists."
+    },
+    "verification": {
+      "command": "python runs/iteration1005-nonsouthwest-arrival/observe.py --run-dir=runs/iteration1042-route-selector-guard --validate-only",
+      "result": "pre-down candidate/frame controls passed; transform-only validation passed; no game process launched",
+      "controls": "Unchanged target/start with the exact final frame accepted; changed target, changed actor start cell, mismatched frame identity and absent final candidate each raised RuntimeError.",
+      "runtime": "No GoldenLand/DXWnd process launched and no native input sent."
+    },
+    "boundary": "This is a reusable observation-runner safety gate, not new movement behavior or a southward route integration. The actual southward target selector is not executed by this no-game validation; no arrival or Tk consumer acceptance is claimed."
+  },
+  "classification": "RUNNER_PRE_DOWN_TARGET_REVALIDATION_IMPLEMENTED_AND_OFFLINE_GUARD_CONTROLS_PASS; NOT_NATIVE_EXECUTED",
+  "next_action": "Use the guard when adapting the southward exact-frame selector. Recompute the candidate and route expectation from the final pre-down frame; abort on any target/start/frame mismatch before mouse-down. Then capture one fresh evidence-supported native command and continue through settled arrival, continuity, bounded integration and actual Tk acceptance at scales1/2. Preserve the route-match guard and existing conservative recovery behavior.",
+  "evidence": {
+    "analysis": "runs/iteration1042-route-selector-guard/runner-console.log",
+    "report": "runs/iteration1042-route-selector-guard/iteration-report.md"
+  }
+}
