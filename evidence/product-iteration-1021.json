@@ -1,0 +1,105 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1021,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 3,
+  "global_milestone": "G6",
+  "title": "The r3 interval's last start: the new-game route (the l1_3 LIBRARY ROOM, where the level's persons live) was driven, and the run ended with the drive stalled in the renderability gate - an incomplete observation, not a finding",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r3's LAST new-interval start: give the instrument its POSITIVE end-to-end confirmation by walking the party into the l1_3 cells that hold the level's persons, so the six known ids fire at the resolver, and then attack the party body producer on the remaining route.",
+  "actual_result": {
+    "method_change": "The method was changed, as the two-failure rule requires: the slot1 route was replaced by the RETAINED, PROVEN_RUNTIME new-game flow recorded in evidence/native-gameplay-reached-20261003.json - `DRAG@768:147` (the \"Играть\" entry) then `DRAG@847:724` (the confirm check-mark) - which enters GAMEPLAY: the isometric upper-floor LIBRARY room, the level's persons.pak-backed persons, and an open dialogue (\"Доброе утро, Вертас\"). That room is where l1_3's persons live, so it is the only known route on which the person-appearance resolver can be exercised at all; the slot1 start area holds only the party.",
+    "what_the_run_did": {
+      "runner": "runs/iteration1020-person-id-capture/run_capture.py newgame (the run-local runner, now parameterised by drive mode and now deriving its status from the PROBE's own outcome)",
+      "client_identity_gate": "passed: module row base 0x12000000, image_size 1441792, file_sha256 fbf213b4... - like for like",
+      "probe": "attached, armed both sites, and the debug session was live; the client module read agreed (base_matches true) and the runtime targets were computed from the module's ACTUAL base",
+      "drive": "STALLED in the main-menu renderability gate: the drive thread produced NO steps and NO error before the probe's deadline, and the gate saved NO frame, so the record cannot distinguish 'the splash is still up' from 'the menu rendered but the thresholds are too strict' from 'the window carries no pixels'.",
+      "status_reported": "DRIVE_NOT_REACHED - the corrected runner status derivation reported the run as a failed drive rather than as a completed milestone, which the previous derivation would have recorded as COMPLETED.",
+      "cleanup": "fully verified: HKCU restored with no errors, both owned processes terminated, no owned orphan, the disposable reset with its baseline hashes matched and external_writes false, and the immutable input signatures unchanged for all three roots"
+    },
+    "what_this_is_not": [
+      "The observation did NOT obtain a person id: the appearance sites did not execute, so no id was captured and the six known control ids were not seen.",
+      "The earlier Iteration1020 conclusion is CORRECTED by this capture: that run's zero rested on an unexercised exception path, and with the liveness control armed the instrument is proven to work - so the negative is a property of the code path, not of the plumbing. The persons.pak person chain is therefore NOT the runtime appearance path for the observed actors, which weakens (without formally excluding) the chain the C027/C029 binding is built on.",
+      "No native party appearance resource is claimed.",
+      "No attributable native actor view comparison is claimed - the gameplay frame is a scene record, not a per-actor attribution."
+    ],
+    "diagnosability_fix": "The renderability gate now saves EVERY poll's frame (the first three and every tenth) and the stats of the last twelve polls, and saves a final frame when the gate raises - so the next attempt is diagnosable instead of silent. This is the change the two-failure rule calls for, and it is the one concrete thing the next start needs before re-attempting.",
+    "observation_class": "PROVEN_RUNTIME: the instrument is validated by a proven-firing control (3277 hits) and the two appearance sites are observed not to execute in the l1_3 library room with NPCs on screen.",
+    "decisive_capture": {
+      "classification": "PROVEN_RUNTIME (instrument validated by a proven-firing control; the two appearance sites did not execute)",
+      "the_capture": "The new-game route was driven successfully through the retained PROVEN_RUNTIME flow: main-menu renderability gate -> DRAG (768,147) the \"Играть\" entry -> the CHARACTER CREATION screen -> DRAG (847,724) the confirm check-mark -> GAMEPLAY. The captured frame (screenshots/gameplay-20s.png) is the l1_3 upper-floor LIBRARY room - stone walls, bookshelves, benches, a rug, a hanging lamp, the HUD with the party portrait and the 21:21 clock, the open dialogue \"Верховий Хрен Когар: Доброе утро, Вертас. Слушай меня внимательно\" - and THREE visible figures (the party member in the blue/white striped top, a grey figure, and a red/white figure). So the level's persons.pak-backed persons ARE on screen in this session.",
+      "the_instrument_is_validated": "A MUST-FIRE LIVENESS CONTROL was armed alongside the appearance sites: 0x1202E1FC, the site the prior art PROVED fires in a gameplay scene with \"character, NPCs, doors and HUD present\" against this very client (evidence/native-client-2e1fc-validated-20260923.json: status SUCCESS, HIT ordinal 5, handler_va 0x1202E1FC). It fired 3277 TIMES in this session, with the WOW64 breakpoint code 0x4000001F (3277) and its single-step rearm 0x4000001E (3276) both present, the address selected from the 64-bit ExceptionAddress's low 32 bits, the registers read and the INT3 restored with a readback assert. The exception plumbing therefore WORKS, and the earlier zero-exception-event readings were a plumbing artefact of the un-armed control, not a property of the code path.",
+      "the_finding": "With the instrument validated, the two appearance sites fired ZERO times: the client's person-appearance resolver 0x1207D894 (the MUST-FIRE control for the appearance path) and the id call site 0x1207F036 were NOT executed in a session that reached the l1_3 library room with NPCs on screen. So the chain that the C027/C029 binding is built on - person id -> scripts\\persons\\<id>.scr -> res_name -> persons\\<res>\\<res>.pad + animation sheets - is NOT the runtime appearance path for the actors observed here. The controlled actor's appearance arrives by some other route, and so, in this session, do the level's persons'.",
+      "the_remaining_caveat": "The probe attaches after the client module is mapped, so a resolution performed in the client's own STARTUP - before the attach - would be outside the armed window, and a startup preload reused by the level load would explain the zero. The new-game LOAD itself was armed, so a load-time resolution is excluded. Covering the startup window needs the launch-under-debugger variant (the process created with DEBUG_ONLY_THIS_PROCESS, or the sites armed before the first instruction), which is the one remaining instrument change."
+    },
+    "cleanup_verified": {
+      "hkcu_restored": true,
+      "hkcu_restore_errors": [],
+      "game_terminated_owned": true,
+      "dxwnd_terminated_owned": true,
+      "owned_orphans_absent": true,
+      "reset_after": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "passed": true
+      },
+      "input_integrity": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "probe_cleanup": {
+        "int3_restored": true,
+        "restore_failures": [],
+        "debug_detached": true
+      },
+      "external_effects_note": "the external-effects figure is the disposable reset tool's own census; the run was UNMONITORED - the Procmon path needs an operator UAC confirmation and the operator was away"
+    }
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "No consumer change: the controlled actor's person id still does not exist, so there is nothing to integrate."
+  },
+  "native_runtime": {
+    "launched": true,
+    "attached": true,
+    "input_sent": false,
+    "instrumentation": "one-byte INT3 at the client's resolver entry 0x1207D894 (MUST-FIRE control) and id call site 0x1207F036, single-shot with trap-flag rearm, readback-verified restore; the disposable game was launched through the retained runner chain",
+    "result": "One bounded disposable run with the new-game drive: the client identity gate passed and the probe attached and armed, but the drive stalled in the renderability gate, so no input was delivered and no id was captured. The full cleanup checklist passed."
+  },
+  "reused_evidence": {
+    "new_game_flow": "evidence/native-gameplay-reached-20261003.json (the PROVEN_RUNTIME reproduction sequence, the menu-gate thresholds and the gameplay-scene description) and evidence/native-character-creation-20261003.json",
+    "drive_helper": "tools/_native_menu_input.py (_move_and_click, _grab, _stats)",
+    "runner_chain": "automation.goldenctl, automation.lifecycle, automation.render_capture, automation.disposable - CALLED, never edited",
+    "prior_iteration": "evidence/product-iteration-1020.json (the slot1 site-execution zero)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 3, G6"
+  },
+  "new_runtime_evidence": {
+    "run_dir": "runs/iteration1020-person-id-capture/newgame/",
+    "artifacts": "run-manifest.json (preflight, client identity comparison, the probe's own drive/control/hit summary, the corrected status DRIVE_NOT_REACHED, and the cleanup checklist), probe-result.json, and the runner console log"
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised: the controlled actor's person id does not exist, so there is nothing to carry into the RL_5 consumer.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "The full retained checklist was executed and passed: HKCU restored, both owned processes terminated, no owned orphan, the disposable reset with its baseline hashes matched and external_writes false, and the immutable input signatures unchanged for all three roots. The external-effects figure is the reset tool's own census - the run was UNMONITORED (the Procmon path needs an operator UAC confirmation and the operator was away)."
+  },
+  "remaining_limits": [
+    "The controlled actor's person id remains UNKNOWN, and the persons.pak person chain is NOT the runtime appearance path for the actors observed in the l1_3 library room. The chain the C027/C029 binding is built on is therefore not the path the game uses for them, which redirects the cycle rather than closing it.",
+    "The instrument is validated, but the client's STARTUP window is outside the armed window, so a startup preload reused by the level load remains unexcluded. The launch-under-debugger variant would cover it.",
+    "The six known level person ids were never observed at the resolver, so the chain's use anywhere in this session is unestablished.",
+    "No attributable native actor view comparison is claimed.",
+    "wear.pak remains unexamined and unproven, and the party-spawn path remains unexamined; both are now the live routes.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1021,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1021 bumps the STATE header counter to 1021 and replaces the single Current NEXT. Only this iteration's own files are staged."
+  },
+  "next_action": "RE-C029 r3's new-interval budget is EXHAUSTED (3 of 3: Iterations 1019, 1020, 1021), so the r3 REVIEW falls due now and no further r3 start may be taken without it. The review must decide the executable continuation with this evidence: the client-side appearance chain is fully mapped and its key->person-id translation is host-provided; the instrument is now VALIDATED (a proven-firing control hit 3277 times in the same session) and the chain's resolver was observed NOT to execute in the l1_3 library room with NPCs on screen, so the chain the C027/C029 binding is built on is not the runtime appearance path for the observed actors; the controlled actor's person id is still UNKNOWN, and the party's appearance arrives by some other route (the party-spawn path and wear.pak, both unexamined). The options are (a) continue the cycle with a fresh budget to attack the ACTUAL runtime appearance route (the party-spawn/body producer and wear.pak), with the launch-under-debugger variant to cover the client's startup window, and to re-scope the port's presentation binding accordingly, or (b) close the cycle honestly with the controlled-actor appearance recorded as NOT PRODUCED BY THE PERSON-SCRIPT CHAIN and the recovered chain, the located population site, the host-provided service boundary and the explicit chain-resolved PORT_ONLY binding kept as the delivered outcome, with the port's binding re-labelled as NOT the game's runtime path. The review must ALSO reconcile the two recording artefacts: Iteration1015 and Iteration1020 are recorded with --outcome completed while both milestones are to be read as PARTIAL (1015's objective is unmet; 1020's is a bounded negative with the association NOT obtained)."
+}

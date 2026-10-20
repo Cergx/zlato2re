@@ -47,6 +47,28 @@ passes.
 
 DRIVE MODES
 -----------
+`--drive-newgame` uses the RETAINED, PROVEN_RUNTIME new-game flow recorded in
+evidence/native-gameplay-reached-20261003.json:
+
+    1. the main-menu renderability gate (content_ratio > 0.05 and
+       distinct_colors >= 1800),
+    2. DRAG at (768, 147) - the "Играть" entry, which opens the CHARACTER
+       CREATION screen,
+    3. DRAG at (847, 724) - the confirm check-mark, which enters GAMEPLAY: the
+       isometric upper-floor LIBRARY room, the level's persons.pak-backed
+       persons, and an open dialogue.
+
+That room is where l1_3's level persons (L0.P741_priest1, L1_3.P1_Kotar, ...)
+live, so the new-game path is the one that can exercise the person-appearance
+resolver at all - the slot1 start area holds only the party. The gesture is the
+retained proven mouse pattern (SetCursorPos, N relative MOUSEEVENTF_MOVE steps,
+SetCursorPos to the exact target, pause, mouse down, hold ~0.35 s, mouse up).
+
+NOTE the gameplay frame has ~1554 distinct colours, BELOW the main menu's
+1800 threshold, so the renderability gate is only applied to the MAIN MENU; the
+later frames are captured and their stats recorded instead of being gated on
+that number.
+
 `--drive-slot1` reproduces the RETAINED, PROVEN slot1 load flow of
 runs/iteration671-slot1move/slot1move.py, through the project's own menu helper
 (tools/_native_menu_input.py, move-then-hold):
@@ -98,9 +120,23 @@ NOT_HANDLED = 0x80010001
 # hits at all mean the drive never reached the appearance load - a drive
 # failure, not a finding.
 CLIENT_IMAGE_BASE = 0x12000000
-TARGETS = [0x1207F036, 0x1207D894]
+# 0x120C6130 is the retained PROVEN probe's own client target
+# (tools/_native_door_registration_probe.py --single-client), i.e. a site the
+# prior art has actually HIT in this environment. Arming it as a LIVENESS
+# control separates the two possible readings of a zero: if it fires while the
+# appearance sites do not, the exception plumbing is sound and those two
+# instructions genuinely do not execute in the session; if it does not fire
+# either, THIS probe's exception delivery is broken and the honest record is
+# "the instrument is not yet validated".
+# 0x1202E1FC is the site the prior art PROVED fires in a gameplay scene with
+# "character, NPCs, doors and HUD present" against this very client
+# (evidence/native-client-2e1fc-validated-20260923.json: status SUCCESS, HIT
+# ordinal 5, handler_va 0x1202E1FC, software INT3) - i.e. exactly the situation
+# the new-game capture creates. It is the MUST-FIRE liveness control.
+TARGETS = [0x1207F036, 0x1207D894, 0x1202E1FC]
 ID_SITE = 0x1207F036
 RESOLVER_SITE = 0x1207D894
+LIVENESS_SITE = 0x1202E1FC
 KNOWN_CONTROL_IDS = [
     'l0.p741_priest1', 'l1_2.p382_weaponary_leader', 'l1_3.p1_kotar',
     'l0.p744_oficer1', 'l1.p618_svet_1zav', 'l1_2.p134_svetlograd_guardian',
@@ -240,7 +276,12 @@ def read_c_string(ph, addr, limit=0x104):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    drive = '--drive-slot1' in sys.argv
+    # The worker starts for EITHER drive mode. Deriving `drive` from one flag
+    # only left the new-game run with no worker at all: drive_result stayed
+    # empty (no steps, no error) and the run was misread as a stalled drive.
+    drive_mode = 'newgame' if '--drive-newgame' in sys.argv else (
+        'slot1' if '--drive-slot1' in sys.argv else None)
+    drive = drive_mode is not None
     out_path = None
     if '--out' in sys.argv:
         out_path = sys.argv[sys.argv.index('--out') + 1]
@@ -317,16 +358,43 @@ def main():
                 return sum(index * value for index, value in enumerate(hist)) / count
 
             # 1. the main-menu renderability gate
-            end = time.time() + 120; menu_gate = None
+            end = time.time() + 120; menu_gate = None; polls = []
             while time.time() < end:
                 im = menu._grab(hwnd); stats = menu._stats(im)
+                polls.append({'at': round(time.time(), 3), **stats})
+                # Save EVERY poll's frame: a gate that fails with no image is
+                # undiagnosable - the record cannot tell 'the splash is still
+                # up' from 'the menu rendered but the thresholds are too strict'
+                # from 'the window carries no pixels'.
+                if len(polls) <= 3 or len(polls) % 10 == 0:
+                    shot('gate-poll-%03d' % len(polls))
                 if stats['content_ratio'] > 0.05 and stats['distinct_colors'] >= 1800:
                     menu_gate = im; break
                 time.sleep(1)
+            drive_result['gates']['main_menu_polls'] = polls[-12:]
+            drive_result['gates']['main_menu_poll_count'] = len(polls)
             if menu_gate is None:
-                raise RuntimeError('main-menu renderability gate failed')
+                shot('gate-failed')
+                raise RuntimeError('main-menu renderability gate failed after %d polls' % len(polls))
             drive_result['gates']['main_menu_renderable'] = True
             drive_result['steps'].append({'step': 'main-menu-gate', 'screenshot': shot('step-000-main-menu')})
+            if drive_mode == 'newgame':
+                # 2. "Играть" -> the character creation screen
+                drive_result['steps'].append({'step': 'play',
+                                               'gesture': menu._move_and_click(hwnd, 768, 147)})
+                time.sleep(4)
+                drive_result['steps'].append({'step': 'character-creation',
+                                               'screenshot': shot('step-001-character-creation')})
+                # 3. the confirm check-mark -> gameplay (the l1_3 library room)
+                drive_result['steps'].append({'step': 'accept-character',
+                                               'gesture': menu._move_and_click(hwnd, 847, 724)})
+                drive_result['load_started_utc'] = time.time()
+                for target in (4.0, 10.0, 20.0, 30.0):
+                    time.sleep(max(0.0, target - (time.time() - drive_result['load_started_utc'])))
+                    drive_result['steps'].append({'step': 'gameplay-%ds' % target,
+                                                   'screenshot': shot('gameplay-%ds' % target)})
+                drive_result['ok'] = True
+                return
             # 2. open the load menu
             drive_result['steps'].append({'step': 'open-load-menu', 'gesture': menu._move_and_click(hwnd, 770, 235)})
             time.sleep(3)
@@ -419,7 +487,9 @@ def main():
                 esp, edi = struct.unpack_from('<I', ctx, 196)[0], struct.unpack_from('<I', ctx, 156)[0]
                 hit = {'site': hex(exc_addr), 'address_source': address_source,
                        'site_role': ('id-call' if exc_addr == runtime_targets[ID_SITE]
-                                     else 'resolver-entry-control'),
+                                     else ('resolver-entry-control'
+                                           if exc_addr == runtime_targets[RESOLVER_SITE]
+                                           else 'liveness-control')),
                        'tid': ev.tid, 'esp': hex(esp),
                        'person': hex(edi), 'time': time.time()}
                 if exc_addr != runtime_targets[ID_SITE]:

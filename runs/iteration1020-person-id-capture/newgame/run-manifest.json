@@ -1,0 +1,121 @@
+{
+  "schema": "zlato2re.person-id-capture.v1",
+  "iteration": 1021,
+  "cycle_id": "RE-C029",
+  "drive_mode": "newgame",
+  "started_utc": "2026-10-20T08:22:10.438514+00:00",
+  "status": "CONTROL_NOT_PASSED",
+  "errors": [],
+  "cleanup": {
+    "game_terminated_owned": true,
+    "dxwnd_terminated_owned": true,
+    "hkcu_restore_errors": [],
+    "hkcu_restored": true,
+    "reset_after": {
+      "returncode": 0,
+      "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+      "stderr": "",
+      "reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "passed": true
+    },
+    "tree_changed_paths": 1,
+    "owned_orphans": [],
+    "owned_orphans_absent": true
+  },
+  "input_before": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "host_check": {
+    "returncode": 0,
+    "stdout": "project_root: C:\\re\\zlato2re\nauthoritative_zlato2: C:\\re\\zlato2game\nauthoritative_dxwnd: C:\\re\\dxwnd\nlegacy_zlato2: C:\\re\\zlato2legacy\nghidra_home: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\nghidra_headless: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\\support\\analyzeHeadless.bat\nomp_sessions: C:\\re\\zlato2re\\.omp\\sessions\nruntime_disposable: C:\\re\\zlato2re\\runtime\\disposable\nruntime_work: C:\\re\\zlato2re\\runtime\\disposable\\work\nhost check: OK\n",
+    "stderr": ""
+  },
+  "reset_before": {
+    "returncode": 0,
+    "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+    "stderr": ""
+  },
+  "registry_snapshot_taken": true,
+  "expected_client": {
+    "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "base": 301989888,
+    "image_size": 1441792,
+    "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "file_size": 1331200
+  },
+  "launch_paths": {
+    "dxwnd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+  },
+  "dxwnd_pid": 25292,
+  "client_validation": {
+    "polls": 3,
+    "loaded_module_count": 68
+  },
+  "client_module": {
+    "name": "Client.dll",
+    "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "base": "0x12000000",
+    "image_size": 1441792,
+    "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "client_identity_comparison": {
+    "module_row_base": "0x12000000",
+    "expected_base": "0x12000000",
+    "module_row_image_size": 1441792,
+    "expected_image_size": 1441792,
+    "module_row_file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "expected_file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "on_disk_file_size": 1331200,
+    "note": "image_size is the module row's PE SizeOfImage and is NOT the on-disk file size; the two are compared like for like"
+  },
+  "client_identity_gate_passed": true,
+  "window": {
+    "hwnd": 52823942,
+    "class": "GX-Class",
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_size": [
+      1024,
+      768
+    ]
+  },
+  "probe": {
+    "returncode": 0,
+    "stdout": "eplay-20s\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\newgame\\\\screenshots\\\\gameplay-20s.png\"\n      },\n      {\n        \"step\": \"gameplay-30s\",\n        \"screenshot\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1020-person-id-capture\\\\newgame\\\\screenshots\\\\gameplay-30s.png\"\n      }\n    ],\n    \"gates\": {\n      \"main_menu_polls\": [\n        {\n          \"at\": 1792484603.141,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 505,\n          \"black_ratio\": 0.0,\n          \"content_ratio\": 1.0,\n          \"max_channel\": 255,\n          \"mean_channel\": 248.732\n        },\n        {\n          \"at\": 1792484604.175,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 303,\n          \"black_ratio\": 0.0,\n          \"content_ratio\": 1.0,\n          \"max_channel\": 255,\n          \"mean_channel\": 250.322\n        },\n        {\n          \"at\": 1792484605.222,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 59,\n          \"black_ratio\": 0.0,\n          \"content_ratio\": 1.0,\n          \"max_channel\": 253,\n          \"mean_channel\": 251.456\n        },\n        {\n          \"at\": 1792484606.255,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 113,\n          \"black_ratio\": 0.584961,\n          \"content_ratio\": 0.415039,\n          \"max_channel\": 61,\n          \"mean_channel\": 18.528\n        },\n        {\n          \"at\": 1792484607.29,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 251,\n          \"black_ratio\": 0.584961,\n          \"content_ratio\": 0.415039,\n          \"max_channel\": 156,\n          \"mean_channel\": 47.63\n        },\n        {\n          \"at\": 1792484608.387,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 337,\n          \"black_ratio\": 0.584635,\n          \"content_ratio\": 0.415365,\n          \"max_channel\": 251,\n          \"mean_channel\": 76.743\n        },\n        {\n          \"at\": 1792484609.429,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 383,\n          \"black_ratio\": 0.58431,\n          \"content_ratio\": 0.41569,\n          \"max_channel\": 255,\n          \"mean_channel\": 81.941\n        },\n        {\n          \"at\": 1792484610.474,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 383,\n          \"black_ratio\": 0.58431,\n          \"content_ratio\": 0.41569,\n          \"max_channel\": 255,\n          \"mean_channel\": 81.941\n        },\n        {\n          \"at\": 1792484611.507,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 265,\n          \"black_ratio\": 0.584961,\n          \"content_ratio\": 0.415039,\n          \"max_channel\": 173,\n          \"mean_channel\": 52.889\n        },\n        {\n          \"at\": 1792484612.568,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 145,\n          \"black_ratio\": 0.584961,\n          \"content_ratio\": 0.415039,\n          \"max_channel\": 78,\n          \"mean_channel\": 23.782\n        },\n        {\n          \"at\": 1792484613.605,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 2,\n          \"black_ratio\": 0.999349,\n          \"content_ratio\": 0.000651,\n          \"max_channel\": 2,\n          \"mean_channel\": 0.001\n        },\n        {\n          \"at\": 1792484614.642,\n          \"sampled_pixels\": 3072,\n          \"distinct_colors\": 2758,\n          \"black_ratio\": 0.0,\n          \"content_ratio\": 1.0,\n          \"max_channel\": 208,\n          \"mean_channel\": 96.048\n        }\n      ],\n      \"main_menu_poll_count\": 27,\n      \"main_menu_renderable\": true\n    },\n    \"load_started_utc\": 1792484621.481364\n  },\n  \"debug_event_counts\": {\n    \"2\": 5,\n    \"6\": 6,\n    \"7\": 3,\n    \"4\": 1,\n    \"1\": 6553\n  },\n  \"debug_exception_counts\": {\n    \"0x4000001f\": 3277,\n    \"0x4000001e\": 3276\n  },\n  \"debug_exception_addresses\": {\n    \"0x1202e1fc/0x0\": 3277,\n    \"0x1202e1fd/0x0\": 3276\n  },\n  \"observed_ids\": [],\n  \"resolver_entry_hits\": 0,\n  \"id_call_hits\": 0,\n  \"site_reached\": false,\n  \"read_zero_interpretation\": \"both sites fired\",\n  \"control_ids_seen\": [],\n  \"control_passed\": false,\n  \"unknown_ids\": []\n}\n",
+    "stderr": ""
+  },
+  "input_integrity": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "probe_result": {
+    "drive_ok": true,
+    "control_passed": false,
+    "site_reached": false,
+    "resolver_entry_hits": 0,
+    "id_call_hits": 0,
+    "zero_interpretation": "both sites fired"
+  },
+  "finished_utc": "2026-10-20T08:25:14.539091+00:00"
+}
