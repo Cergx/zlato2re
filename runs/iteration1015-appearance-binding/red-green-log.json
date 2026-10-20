@@ -1,16 +1,16 @@
 {
   "iteration": "Iteration1015",
   "cycle_id": "RE-C029",
-  "pre_change_revision": "HEAD",
+  "pre_change_revision": "e59e244",
   "module": "replay/entity_presentation.py",
   "pre_change_module_sha256": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
-  "production_module_sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+  "production_module_sha256": "bc4fe2389c91e5e2119abdd4e296d07ce7155ca31875469a85522de30d1da039",
   "working_tree_modified": false,
   "phases": [
     {
       "phase": "GREEN",
       "module": "current production module",
-      "module_sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+      "module_sha256": "bc4fe2389c91e5e2119abdd4e296d07ce7155ca31875469a85522de30d1da039",
       "probes": {
         "bare_resource_name_refused": true,
         "bare_resource_name_error": "an AppearanceBinding is required; this module no longer associates a resource family with the controlled entity",
@@ -25,7 +25,7 @@
     },
     {
       "phase": "RED",
-      "module": "pre-change module (HEAD)",
+      "module": "pre-change module (e59e244)",
       "module_sha256": "4aa604bd085f59069b636e86bc40ba12571d642e91708842306aceba09fdbf3d",
       "probes": {
         "bare_resource_name_refused": false,
@@ -42,7 +42,7 @@
     {
       "phase": "GREEN-again",
       "module": "current production module",
-      "module_sha256": "dff1eef9fac0a5e91ae65b62747df1e61a2da3a3aab46a78c0881b0f9aae9401",
+      "module_sha256": "bc4fe2389c91e5e2119abdd4e296d07ce7155ca31875469a85522de30d1da039",
       "probes": {
         "bare_resource_name_refused": true,
         "bare_resource_name_error": "an AppearanceBinding is required; this module no longer associates a resource family with the controlled entity",

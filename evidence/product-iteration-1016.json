@@ -21,14 +21,26 @@
         "The resolver's result is then applied to the person object: the frame geometry/anchor fields at +0x44/+0x48 and the offsets at +0x4C/+0x50 are halved and stored at +0x1C0/+0x1C4 (0x1207F03B-0x1207F06C), the chosen candidate index is stored at +0x38 (0x1207F072) and the animation/state list at +0x70C is initialised through 0x1207DF0C.",
         "The animation/state list at +0x70C is set up with the constants 0x1CC, 0x1D1, 0x22D and 0x6E through the list helpers 0x12082B78 / 0x12083124 / 0x12082B40."
       ],
-      "why_it_matters": "This is the party-spawn/appearance caller the RE-C029 r2 plan asks to follow: the controlled party's appearance is NOT chosen by a packed resource name but by an INDEX into that actor's own candidate list, and the index is turned into the person id by a service string table. Any native-backed party appearance must therefore be recovered as the CANDIDATE LIST CONTENT and the INDEX SELECTION, not as a res_name."
+      "why_it_matters": "This is the party-spawn/appearance caller the RE-C029 r2 plan asks to follow: the controlled party's appearance is NOT chosen by a packed resource name but by an INDEX into that actor's own candidate list, and the index is turned into the person id by a service string table. Any native-backed party appearance must therefore be recovered as the CANDIDATE LIST CONTENT and the INDEX SELECTION, not as a res_name.",
+      "population_path": {
+        "classification": "PROVEN_STATIC",
+        "what": "The candidate list is populated by a LIST INSERT fed by a GENERATED id: four sibling functions format three numeric record fields with the client's own '%02u.%02u.%04u' format (0x12129A74) and insert the result through the list insert 0x12082664, whose nodes carry +0x28 as the next pointer - the same node layout the walker 0x120822E4 traverses. Sites: 0x1207FC0F (fields +0x14/+0x18/+0x1C), 0x1207FD54 (fields +0x34/+0x38/+0x3C), 0x120800CD (+0x14/+0x18/+0x1C) and 0x12080214 (+0x34/+0x38/+0x3C), each followed by `push buf; mov ecx, [person]; call 0x12082664`. The record supplying those three fields is NOT yet identified.",
+        "field_reads": "+0x14/+0x18/+0x1C and +0x34/+0x38/+0x3C of an unidentified record structure, formatted as %02u.%02u.%04u",
+        "decisive_negative": "NONE of the 782 packaged `scripts\\persons\\*.scr` members has the generated numeric shape: a scan for a stem matching `\\d+\\.\\d+\\.\\d+` and for the literal `%02u.%02u.%04u` shape returns ZERO members. So a GENERATED id cannot be resolved through the `scripts\\persons\\<id>.scr` hop. Either the generated ids belong to a different list than the person-script candidates, or the party is created through this generated-id path WITHOUT a packaged person script - which is consistent with the engine-built party body and is the sharpest lead the r2 plan now has."
+      },
+      "role_words": {
+        "classification": "PROVEN_STATIC (string presence and xref sites)",
+        "what": "The client also carries the role words `persons good: ` (0x121319A4, pushed at 0x120B740D) and `persons evil: ` (0x1213197C, pushed at 0x120B7336): the client distinguishes a good (player/party) person from an evil one at the resource-resolution step. The two sites are in a region (0x120B73xx) separate from the person loader, and the record field that carries the role is NOT yet decoded.",
+        "why_it_matters": "This is the first client-side evidence that the good/party person is distinguished at appearance resolution, which is exactly the party-vs-NPC discriminator the r1 review's route needs."
+      }
     },
     "known_remaining_unknowns": [
       "The population site of the candidate list at +0x440 is NOT located: the whole .text contains only five accesses to that field (0x1207ED5D, 0x1207EE5A, 0x1207F005, 0x1207F132, 0x1207F27E) and all five are READS that call the walker 0x120822E4; a byte-level scan for a direct 32-bit write of the form `mov dword ptr [reg+0x440], ...` in .text returns ZERO sites, so the list is filled by a constructor/helper path that has not been decoded. Until that path is decoded, the party actor's candidate CONTENT and the selected index stay UNKNOWN.",
       "The service at 0x12110BCC (vtable slot +0x28) is the index->person-id string table. Its contents are not decoded, so the mapping from a candidate index to a concrete person id is not yet enumerable.",
       "`cl_skinname` (console variable, default value `Hero` at VA 0x121225D8, name at 0x121225CC) has exactly ONE push xref in the client - its registration at 0x120023D1 - and no direct read site was found, so it is NOT a proven party-identity source. The literal `Hero` in the client is the console variable's default, not a person id.",
       "The party body is still not located as a shipped resource: no packaged person script names the party, and the party is not an entry of the L1_3 BT_ENTS entity list. The exact party body/component inputs remain UNKNOWN, as the r1 review required.",
-      "wear.pak was NOT examined in this iteration; it remains an unproven lead."
+      "wear.pak was NOT examined in this iteration; it remains an unproven lead.",
+      "The '%s %s' format (0x12129A6C) is pushed at seven sites inside the person subsystem (0x1207E8DD, 0x1207EABE, 0x1207EB25, 0x1207EB98, 0x1207EBFF, 0x1207EC64, 0x1207ECCB) - in the type-dispatch region 0x1207ED37 chooses. It is the other id-composition idiom of that subsystem and is not yet decoded."
     ],
     "not_claimed": [
       "No native party appearance resource is claimed.",
@@ -70,12 +82,21 @@
     "The candidate-list population site and the index->person-id service table are not decoded, so the party actor's exact appearance inputs remain UNKNOWN.",
     "The r1 review's two unmet criteria - exact controlled-native-actor appearance identity and an attributable native-view comparison - are NOT met and are not claimed; this iteration supplies the route to attack the first of them.",
     "wear.pak remains unexamined and unproven.",
-    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY.",
+    "The generated-id producer functions and the good/evil role sites are located and classified, but the OWNING object and the supplying record are not decoded; the party actor's exact appearance inputs therefore remain UNKNOWN."
   ],
   "state_integrity": {
     "recorded_at_iteration": 1016,
     "unrelated_working_tree_changes_preserved": true,
     "note": "Iteration1016 bumps the STATE header counter to 1016 and replaces the single Current NEXT. Only this iteration's own files are staged; the pre-existing unrelated dirty work in the tree is left untouched."
   },
-  "next_action": "Continue RE-C029 r2 with the next counted start (Iteration1017): decode the candidate-list population path and the index->person-id service table to recover the party actor's candidate content and selected index, then carry the join into the RL_5 consumer with native-identity discrimination and scale1/2 acceptance."
+  "next_action": "Continue RE-C029 r2 with the next counted start (Iteration1017): decode the four generated-id producer functions (0x1207FBxx / 0x1207FDxx / 0x120800xx / 0x120802xx) to identify WHICH object owns the list that 0x12082664 inserts into and WHICH record supplies the three numeric fields, and decode the `persons good: `/`persons evil: ` role split at 0x120B7336/0x120B740D; then determine whether the party actor is created through that generated-id path (no packaged person script could match it) and carry the result into the RL_5 consumer with native-identity discrimination and scale1/2 acceptance. Do not re-run the packaged NPC census, the loader rediscovery or the name-based party-sprite probes.",
+  "known_remaining_unknowns": [
+    "The population site of the candidate list at +0x440 is NOT located: the whole .text contains only five accesses to that field (0x1207ED5D, 0x1207EE5A, 0x1207F005, 0x1207F132, 0x1207F27E) and all five are READS that call the walker 0x120822E4; a byte-level scan for a direct 32-bit write of the form `mov dword ptr [reg+0x440], ...` in .text returns ZERO sites, so the list is filled by a constructor/helper path that has not been decoded. Until that path is decoded, the party actor's candidate CONTENT and the selected index stay UNKNOWN.",
+    "The service at 0x12110BCC (vtable slot +0x28) is the index->person-id string table. Its contents are not decoded, so the mapping from a candidate index to a concrete person id is not yet enumerable.",
+    "`cl_skinname` (console variable, default value `Hero` at VA 0x121225D8, name at 0x121225CC) has exactly ONE push xref in the client - its registration at 0x120023D1 - and no direct read site was found, so it is NOT a proven party-identity source. The literal `Hero` in the client is the console variable's default, not a person id.",
+    "The party body is still not located as a shipped resource: no packaged person script names the party, and the party is not an entry of the L1_3 BT_ENTS entity list. The exact party body/component inputs remain UNKNOWN, as the r1 review required.",
+    "wear.pak was NOT examined in this iteration; it remains an unproven lead.",
+    "The '%s %s' format (0x12129A6C) is pushed at seven sites inside the person subsystem (0x1207E8DD, 0x1207EABE, 0x1207EB25, 0x1207EB98, 0x1207EBFF, 0x1207EC64, 0x1207ECCB) - in the type-dispatch region 0x1207ED37 chooses. It is the other id-composition idiom of that subsystem and is not yet decoded."
+  ]
 }

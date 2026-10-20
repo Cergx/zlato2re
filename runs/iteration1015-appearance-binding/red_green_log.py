@@ -29,10 +29,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRATCH = ROOT / '.tmp-red-green-binding'
+SCRATCH = ROOT / 'runs' / 'iteration1015-appearance-binding' / '.tmp-red-green-binding'
 LOG = ROOT / 'runs' / 'iteration1015-appearance-binding' / 'red-green-log.json'
 MODULE = 'replay/entity_presentation.py'
-PRE_CHANGE_REVISION = 'HEAD'
+# PINNED, NOT "HEAD": the pre-change module is the PARENT of the Iteration1015
+# commit. Using the moving HEAD label would silently turn the RED phase green
+# once the new module is committed - false evidence, not a failing probe.
+PRE_CHANGE_REVISION = 'e59e244'
+# A scratch module that still contains the new API is the wrong revision.
+ABSENT_IN_PRE_CHANGE = 'AppearanceBinding'
 
 
 def sha256(path):
@@ -125,6 +130,11 @@ def main():
     SCRATCH.mkdir(parents=True)
     try:
         source = git_show(PRE_CHANGE_REVISION, MODULE)
+        if ABSENT_IN_PRE_CHANGE.encode('utf-8') in source:
+            raise SystemExit(
+                'the pinned pre-change revision %s already contains %r: the RED '
+                'phase would be green by construction' % (PRE_CHANGE_REVISION,
+                                                          ABSENT_IN_PRE_CHANGE))
         scratch_module.write_bytes(source)
         pre_change_sha = hashlib.sha256(source).hexdigest()
 

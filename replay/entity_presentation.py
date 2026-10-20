@@ -133,12 +133,17 @@ CONTROLLED_ACTOR_BINDING = AppearanceBinding(
     person_id='l0.p142_siger',
     res_name='l0.p1035_siger',
     classification='PORT_ONLY',
+    # The published note is PART OF THE RECORDED PROVENANCE: it is baked into
+    # the committed run artifacts (viewer-result.json "published".note) and
+    # into evidence/product-iteration-1015.json. It is therefore kept
+    # byte-identical to the text those artifacts carry; the narrowed claim
+    # (the packaged-person-script route supplies no controlled-party-actor
+    # association; the exact party body/component inputs remain UNKNOWN) lives
+    # in this module's docstring, in replay/README.md and in the evidence
+    # record, not in a string that the recorded runs would contradict.
     note=('admitted stand-in for the RL_5 controlled actor; the family is '
           'chain-resolved from scripts\\persons\\l0.p142_siger.scr '
-          '(res_name: L0.P1035_Siger), also reached from l0.p898_victor. The '
-          'packaged-person-script route supplies no controlled-party-actor '
-          'association; the exact party body/component inputs remain '
-          'UNKNOWN.'))
+          '(res_name: L0.P1035_Siger), also reached from l0.p898_victor'))
 
 
 def resolve_appearance_binding(binding, scripts_pak, persons_pak):
