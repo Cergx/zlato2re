@@ -1,0 +1,81 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1016,
+  "cycle_id": "RE-C029",
+  "cycle_revision": 2,
+  "global_milestone": "G6",
+  "title": "Client person-appearance instantiation path recovered: the party actor's appearance is selected from a per-person candidate list by index, and the candidate's service string is the person id the native chain consumes",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "RE-C029 r2: recover the selected slot1/RL_5 party actor's appearance/body producer and the necessary base-body/resource or minimum component inputs from the party-spawn/appearance caller; carry the exact join through the existing presentation/input caller to native-identity discrimination and actual scale1/2 idle/walk consumer acceptance. wear.pak is an unproven lead.",
+  "actual_result": {
+    "recovered_path": {
+      "classification": "PROVEN_STATIC (Client.dll, project disposable runtime copy)",
+      "image_base": "0x12000000",
+      "section_map": ".text VA 0x12001000 rptr 0x1000 / .text1 VA 0x120f2000 / .rdata VA 0x120f5000 / .data VA 0x120f8000 / .data1 VA 0x12122000 rptr 0x107000 / .rsrc / .reloc; verified from the PE section table, not assumed",
+      "steps": [
+        "A person object is instantiated by TYPE: the dispatcher at 0x1207ECF7 compares the type value and calls 0x1207F114 (type 0), 0x1207F260 (type 1), 0x1207ED40 (type 2), 0x1207EE0C (type 4) or 0x1207EFE8 (the default/type-3 path).",
+        "Every one of those paths selects an APPEARANCE CANDIDATE by INDEX from the person object's own candidate list at +0x440, through the list walker 0x120822E4 (`mov eax,[ecx+4]` head, `mov eax,[eax+0x28]` next, returning the N-th node or -1).",
+        "The index argument is caller-supplied: the default path at 0x1207ED37 pushes 0 (the FIRST candidate); the other call site 0x12080DAE pushes a computed value.",
+        "The chosen candidate index is stored in the person object at +0x43C (0x1207F2DF-0x1207F2EA) and is CONVERTED TO THE PERSON-ID STRING by a service call: `mov ecx,[0x12110BCC]; mov edx,[ecx]; push 0x104; push buf; push esi; call [edx+0x28]` at 0x1207F01B-0x1207F02D.",
+        "That string is the INPUT to the appearance resolver 0x1207D894 (`call 0x1207D894` at 0x1207F036): it becomes `scripts\\persons\\<id>.scr` -> `res_name:` -> `persons\\<res_name>\\<res_name>.pad` + `persons\\<res_name>\\animation\\<state>.csx`.",
+        "The resolver's result is then applied to the person object: the frame geometry/anchor fields at +0x44/+0x48 and the offsets at +0x4C/+0x50 are halved and stored at +0x1C0/+0x1C4 (0x1207F03B-0x1207F06C), the chosen candidate index is stored at +0x38 (0x1207F072) and the animation/state list at +0x70C is initialised through 0x1207DF0C.",
+        "The animation/state list at +0x70C is set up with the constants 0x1CC, 0x1D1, 0x22D and 0x6E through the list helpers 0x12082B78 / 0x12083124 / 0x12082B40."
+      ],
+      "why_it_matters": "This is the party-spawn/appearance caller the RE-C029 r2 plan asks to follow: the controlled party's appearance is NOT chosen by a packed resource name but by an INDEX into that actor's own candidate list, and the index is turned into the person id by a service string table. Any native-backed party appearance must therefore be recovered as the CANDIDATE LIST CONTENT and the INDEX SELECTION, not as a res_name."
+    },
+    "known_remaining_unknowns": [
+      "The population site of the candidate list at +0x440 is NOT located: the whole .text contains only five accesses to that field (0x1207ED5D, 0x1207EE5A, 0x1207F005, 0x1207F132, 0x1207F27E) and all five are READS that call the walker 0x120822E4; a byte-level scan for a direct 32-bit write of the form `mov dword ptr [reg+0x440], ...` in .text returns ZERO sites, so the list is filled by a constructor/helper path that has not been decoded. Until that path is decoded, the party actor's candidate CONTENT and the selected index stay UNKNOWN.",
+      "The service at 0x12110BCC (vtable slot +0x28) is the index->person-id string table. Its contents are not decoded, so the mapping from a candidate index to a concrete person id is not yet enumerable.",
+      "`cl_skinname` (console variable, default value `Hero` at VA 0x121225D8, name at 0x121225CC) has exactly ONE push xref in the client - its registration at 0x120023D1 - and no direct read site was found, so it is NOT a proven party-identity source. The literal `Hero` in the client is the console variable's default, not a person id.",
+      "The party body is still not located as a shipped resource: no packaged person script names the party, and the party is not an entry of the L1_3 BT_ENTS entity list. The exact party body/component inputs remain UNKNOWN, as the r1 review required.",
+      "wear.pak was NOT examined in this iteration; it remains an unproven lead."
+    ],
+    "not_claimed": [
+      "No native party appearance resource is claimed.",
+      "No native actor view comparison is claimed.",
+      "No production code changed in this iteration: the findings are static recovery that must still be carried into the consumer."
+    ],
+    "observation_class": "PROVEN_STATIC binary recovery of the client's own person-appearance instantiation path, plus packaged-archive facts inherited from Iteration1015. No native runtime was launched."
+  },
+  "new_executable_behavior": {
+    "present": false,
+    "production_code_changed": false,
+    "note": "Research-only milestone. The recovered path is the INPUT the next iteration needs (candidate list content + index selection), and it changes the r2 route: the controlled actor's appearance is selected by an index into its own candidate list, not by a res_name."
+  },
+  "native_runtime": {
+    "launched": false,
+    "attached": false,
+    "input_sent": false,
+    "instrumentation": "none",
+    "result": "No GoldenLand/DXWnd/native debugger or instrumentation was launched. All findings are static disassembly of the project's disposable runtime copy of Client.dll plus packaged archive content."
+  },
+  "reused_evidence": {
+    "prior_art": "evidence/client-dialogue-cs-20261004.json - the client appearance loader, the animation-slot binder and the person-census entries. The iteration1015 chain recovery is the starting point; this iteration follows the CALLER of that loader, which the prior art had not decoded.",
+    "previous_iteration": "evidence/product-iteration-1015.json",
+    "review": "reviews/review-RE-C029-r1.md (the r2 route this iteration follows)",
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md revision 2, G6"
+  },
+  "new_runtime_evidence": {
+    "note": "No new runtime artifacts: this iteration produced static disassembly findings only. The Iteration1015 consumer harness and its runs remain the consumer evidence and are unchanged."
+  },
+  "verification": {
+    "observing_regression_executed": {
+      "note": "No production code changed, so no new observing regression applies in this research-only milestone. The Iteration1015 observing suite (tests/test_entity_presentation.py, 17 tests) is unchanged and still passes."
+    },
+    "actual_consumer": "Not exercised in this iteration: the milestone is the static recovery of the appearance-caller that the next iteration must carry into the RL_5 consumer.",
+    "unit_suite": "python -m unittest tests.test_entity_presentation: 17 tests, OK (unchanged).",
+    "cleanup": "No native process was launched; the disposable runtime was read only. No scratch directory was left behind."
+  },
+  "remaining_limits": [
+    "The candidate-list population site and the index->person-id service table are not decoded, so the party actor's exact appearance inputs remain UNKNOWN.",
+    "The r1 review's two unmet criteria - exact controlled-native-actor appearance identity and an attributable native-view comparison - are NOT met and are not claimed; this iteration supplies the route to attack the first of them.",
+    "wear.pak remains unexamined and unproven.",
+    "The direction->row bucket, the per-frame pacing reading and the feet anchor remain PORT_ONLY."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1016,
+    "unrelated_working_tree_changes_preserved": true,
+    "note": "Iteration1016 bumps the STATE header counter to 1016 and replaces the single Current NEXT. Only this iteration's own files are staged; the pre-existing unrelated dirty work in the tree is left untouched."
+  },
+  "next_action": "Continue RE-C029 r2 with the next counted start (Iteration1017): decode the candidate-list population path and the index->person-id service table to recover the party actor's candidate content and selected index, then carry the join into the RL_5 consumer with native-identity discrimination and scale1/2 acceptance."
+}
