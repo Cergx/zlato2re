@@ -1,25 +1,27 @@
-<!-- re-reports {"cycle_id":"RE-C032","revision":2,"review_baseline":1042,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C032","revision":3,"review_baseline":1045,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C032 r2,G2; original baseline1038,review1042,N3 NEW starts,0/3;
-cycle4/10 unique starts1039–1042, all four final partial reports, no unfinished IDs.
-Firstunused1043; six starts remain under the hard cycle cap, three authorized now.
-R1 reviewed PARTIAL; same cycle stays open, no report reset/rename/reporter.
+RE-C032 r3,G2; original baseline1038,review1045,N3 NEW starts,0/3;
+cycle7/10 unique starts1039–1045, all seven final PARTIAL reports, no unfinished IDs.
+Firstunused1046; only three cycle starts remain, authorized after revision application.
+R2 reviewed PARTIAL; same cycle stays open, no report reset/rename/reporter.
 Decision:revise_approach. Default verifies/applies ready in-cycle receipt
-`reviews/transitions/RE-C032-r1-to-r2.json` with verify-revision/revise, NOT activate.
-Review:`reviews/review-RE-C032-r1.md`; r1 plan/pre-r2 reports VERBATIM under
-`reviews/archive/RE-C032/`, revision1-closure.json declares cycle_closed:false.
+`reviews/transitions/RE-C032-r2-to-r3.json` with verify-revision/revise, NOT activate.
+Review:`reviews/review-RE-C032-r2.md`; r2 plan/pre-r3 reports VERBATIM under
+`reviews/archive/RE-C032/`, revision2-closure.json declares cycle_closed:false.
 
 Outcome unchanged: native-backed bounded southward INDIRECT RL_5 detour through
 the actual movement/input/display consumer, scales1/2, settled arrival and
 subsequent-command continuity. Native capture/direct south return is insufficient.
-1039 issued one native click then failed route match;1040 same-sample mismatch
-persists;1041 active validation branch unknown;1042 synthetic pre-down controls
-only. No new movement behavior or actual consumer acceptance. Preserve all failures.
-Next interval combines guarded discriminating native contract, bounded supported
-source/caller integration and actual scale1/2 acceptance; no guard-only campaign.
-C031 remains closed partial10/10, acknowledged reporting, no rarity line.
+1039 native route mismatch;1040 same-sample mismatch;1041 branch unknown;
+1042 offline guard;1043 drift abort before down;1044 occupancy/ranking replay;
+1045 source-order finding, no correction implemented/validated. No new production
+movement, native southern arrival or actual consumer acceptance. Preserve failures.
+Next interval combines at most one bounded cursor correction with second exact-frame
+revalidation, guarded native contract, supported integration and actual scales1/2
+acceptance; no guard-only campaign, blind repeat or weakening of fail-closed gates.
+C031 stays closed partial10/10, reporting acknowledged, no rarity line.
 No start while pending review/application or live safety gates remain unsettled.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
@@ -84,4 +86,14 @@ The retained Iteration1006 original-selector replay independently reproduced its
 **Outcome: partial.** Inspected the actual generated sender. It fixes the selector's initial target through the bounded cursor-position loop, checks `cursor_world // (12,9) == target`, then captures one final `-down` row and calls `button(True)` immediately. The current adapter recomputes the exact-frame selector inside that final capture and aborts on target/start/frame drift. There is no retarget-and-recheck step between the final row and button-down; changing only `q.adaptive_target` at that point would leave the cursor on the old target. Therefore no correction or native input was attempted. This preserves fail-closed behavior; a future correction requires an explicit bounded sender rewrite that moves to the new candidate and revalidates cursor cell, actor start and exact final frame before the sole down event.
 
 No game process, input, route result, production change or new native claim. Source-order evidence: `runs/iteration1045-selector-alignment/sender-order-analysis.json`; sender `runs/movement756-ground-only/observe.py:47-64`; adapter gate `runs/iteration1005-nonsouthwest-arrival/observe.py:238-275`. The r2 interval is now3/3 and the mandatory strategist review is due. Next: request and apply the review decision, then continue the same authorized cycle under its executable decision. Usage/time: unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1046, "iteration_id": "Iteration1046", "cycle_id": "RE-C032", "started_utc": "2026-10-20T15:40:24.724751+00:00"} -->
+
+<!-- re-report {"iteration": 1046, "iteration_id": "Iteration1046", "cycle_id": "RE-C032", "outcome": "partial", "body_sha256": "324e8379db52e9283cd228f1f548dfafc55648b2fdbc46fcf69499f299bee039"} -->
+# Iteration1046 — RE-C032 r3 (G2, 1/3) — one guarded southward detour settled
+
+**Outcome: partial.** Added a run-local, in-memory sender rewrite allowing at most one final-pre-down cursor correction. Actual transformed-sender offline controls passed: stable and one-correction cases each inserted exactly one down/up; second drift, no candidate, wrong cursor cell, changed actor start, invalid identity and invalid frame inserted zero downs. A first fresh runtime gate timed out before ground input and cleaned up. A second distinct run passed the fresh screenshot, Server.dll identity, slot1, focus, baseline, STOP/owner and protected-path gates, then issued exactly one selector-driven command from entity1 cell `[73,81]` to `[59,83]` (one down/up). Both exact-frame selections chose `[59,83]` from frame `8b1e29bf…`; the final cursor cell matched. The captured native route buffer `[60,81]→[59,82]→[59,83]→[59,83]` matched the independent exact-frame calculated route; selector eligibility required the direct route to be blocked. Read-only samples show westward traversal through the route cells and settled arrival at `[59,83]`, action0, zero velocity, no remaining path, stable float `[714.5848,750.1968]`, heading4. Cleanup verified owned-process termination, HKCU restoration, disposable baseline hashes, zero owned orphans and unchanged authoritative/legacy fingerprints.
+
+No production route integration or actual Tk consumer acceptance. The native run exercised the stable gate; the one-correction branch is synthetic-only. Continue with bounded source-backed integration, then actual scale1/2 consumer acceptance.
 <!-- /re-report -->

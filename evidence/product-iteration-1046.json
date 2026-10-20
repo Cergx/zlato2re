@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1046,
+  "cycle_id": "RE-C032",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Final-pre-down alignment and native southward detour settled",
+  "status": "DELIVERED_PENDING_REVIEW",
+  "intended_outcome": "Implement one bounded final-pre-down cursor correction with actual-sender offline controls, then attempt one freshly gated native southward indirect command and settled arrival.",
+  "actual_result": {
+    "offline_sender_controls": {
+      "source": "runs/iteration1046-southward-correction/observe_south.py",
+      "result": "Actual transformed sender/selector passed stable-target and one-correction success with exactly one down/up; second drift, no candidate, wrong cursor cell, changed actor start, invalid identity and invalid exact frame each produced zero downs.",
+      "classification": "SYNTHETIC_ACTUAL_SENDER_CONTROLS_NOT_NATIVE_INPUT_OR_ARRIVAL",
+      "output": "runs/iteration1046-southward-correction/offline-sender-controls.json"
+    },
+    "no_input_gate_attempt": {
+      "run": "runs/iteration1046-southward-correction-native",
+      "status": "NOT_RUN / PREREQUISITE_FAILED",
+      "error": "fresh visual gate timed out",
+      "ground_input": false,
+      "cleanup_ok": true
+    },
+    "native_attempt": {
+      "run": "runs/iteration1046-southward-correction-native2",
+      "status": "COMPLETED_SLOT1MOVE",
+      "start_cell": [73, 81],
+      "entity_id": 1,
+      "selected_party_slot": 0,
+      "selected_target": [59, 83],
+      "target_candidate_count": 41,
+      "exact_selector_frame": "8b1e29bfc3fb2f66697af7fa7a830b7e6a3cd597d16e49bd2081c8fcb6cdd8f2",
+      "position_and_final_selector_same_frame_and_target": true,
+      "final_cursor_world": [714, 751],
+      "final_cursor_cell": [59, 83],
+      "bounded_correction_used": false,
+      "mouse_down_count": 1,
+      "mouse_up_count": 1,
+      "native_route_buffer": [[60, 81], [59, 82], [59, 83], [59, 83]],
+      "calculated_route": [[60, 81], [59, 82], [59, 83], [59, 83]],
+      "native_route_match": true,
+      "direct_route_blocked_by_exact_frame_selector": true,
+      "sampled_traversal": "From [73,81], action4/path_remaining2 advanced cell-by-cell west along y=81 through [60,81]; path_remaining then decreased 2→1→0 through [59,82] to [59,83].",
+      "settled_arrival": {
+        "cell": [59, 83],
+        "world_position": [714, 750],
+        "float_position": [714.5847778320312, 750.19677734375],
+        "heading": 4,
+        "action": 0,
+        "velocity": [0.0, 0.0],
+        "path_remaining": 0,
+        "tick_ms": 71
+      },
+      "cleanup": "Verified: owned GoldenLand/DXWnd terminated; HKCU restored; disposable baseline hashes match; no owned orphans; authoritative/legacy fingerprints unchanged; external_writes=false."
+    },
+    "boundary": "The native sender used the stable-target path; the correction branch is offline-tested only. This establishes one native-backed southward indirect route and settled arrival. No production movement integration or actual Tk consumer acceptance is claimed."
+  },
+  "classification": "ONE_NATIVE_SOUTHWARD_INDIRECT_ROUTE_AND_SETTLED_ARRIVAL; OFFLINE_ONE_CORRECTION_CONTROLLED; PRODUCER_INTEGRATION_AND_TK_ACCEPTANCE_UNMET",
+  "next_action": "Integrate only the independently evidenced bounded route subset in the existing producer/callers, retain exact snapshot admission and rejection behavior, then test the actual Tk consumer at scales1/2.",
+  "evidence": {
+    "report": "runs/iteration1046-southward-correction/iteration-report.md",
+    "offline_controls": "runs/iteration1046-southward-correction/offline-sender-controls.json",
+    "native_runtime": "runs/iteration1046-southward-correction-native2/runtime-observation.json",
+    "command_and_route": "runs/iteration1046-southward-correction-native2/commands.json",
+    "exact_world_frames": "runs/iteration1046-southward-correction-native2/world-frames.json",
+    "traversal_samples": "runs/iteration1046-southward-correction-native2/samples.json",
+    "settled_arrival": "runs/iteration1046-southward-correction-native2/arrivals.json",
+    "screenshots": [
+      "runs/iteration1046-southward-correction-native2/screenshots/before-command.png",
+      "runs/iteration1046-southward-correction-native2/screenshots/detour-arrival.png"
+    ]
+  }
+}
