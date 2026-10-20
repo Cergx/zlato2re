@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_inputs",
+  "cycle_id": "RE-C029",
+  "revision": 3,
+  "reviewed_interval": [
+    1019,
+    1020,
+    1021
+  ],
+  "starting_point_iterations": [
+    1015,
+    1016,
+    1017,
+    1018
+  ],
+  "files": [
+    {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "2bdbb056bf33dd52eba92e4e54de07d6dcd39d2340ac39a189d662dafa3d178d",
+      "bytes": 67634
+    },
+    {
+      "path": "AUTONOMOUS_RE_RESULTS_RU.md",
+      "sha256": "0bf3db5cc15b84e8b352ad8421a420232389061e6e67d742d0bf98922ac209b4",
+      "bytes": 47579
+    },
+    {
+      "path": "AUTONOMOUS_RE_LOOP.md",
+      "sha256": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+      "bytes": 30618
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "726b24929a7498a32f9a3cc66b39faa772f6e31a54d0758171eb1797c4f41336",
+      "bytes": 10430
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+      "sha256": "19a5569c1b860ea0394ac17a21926ae8974b60c3aa7ed08a4653467f2ee540c9",
+      "bytes": 23997
+    },
+    {
+      "path": "reviews/workflow-status.json",
+      "sha256": "90159d29524db3b71d5703d49b7182a708e75beb734af24289dfb74a076328bb",
+      "bytes": 3022
+    },
+    {
+      "path": "replay/README.md",
+      "sha256": "9ef7d166f130e90b95047a4f30742090ceffb108d091d4e0da4f2a027b34f2e9",
+      "bytes": 74430
+    },
+    {
+      "path": "replay/entity_presentation.py",
+      "sha256": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+      "bytes": 20430
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872",
+      "bytes": 177686
+    },
+    {
+      "path": "tools/_native_client_person_id_probe.py",
+      "sha256": "dacc7820a3b40b365d47a32c14af59236e2ce4d8bbcaf4c68683fce92d20408d",
+      "bytes": 31237
+    },
+    {
+      "path": "evidence/product-iteration-1015.json",
+      "sha256": "22a4a0c8c431fe4ca289c78b917fd5e2e53c9a2615a85959f036d0522858d95f",
+      "bytes": 23142
+    },
+    {
+      "path": "evidence/product-iteration-1016.json",
+      "sha256": "4aef3e244bd79aeac6670e61058ea2cfac2ec04f6e6b7e2c3edc04becd70648d",
+      "bytes": 15169
+    },
+    {
+      "path": "evidence/product-iteration-1017.json",
+      "sha256": "2be3570158f2de103be2317d851492e4c3949ab89df7ee5688cd61a72c70f969",
+      "bytes": 11794
+    },
+    {
+      "path": "evidence/product-iteration-1018.json",
+      "sha256": "3f74c236d4178e57532f6e104fd1f7d26b5ed24c121a3a67a0fc0c3e09487a54",
+      "bytes": 8540
+    },
+    {
+      "path": "evidence/product-iteration-1019.json",
+      "sha256": "7cec7eaa0a9afeede4e8c73c34ac60d2411a0be4ad474bb5b3fd6c82ba9cb529",
+      "bytes": 13191
+    },
+    {
+      "path": "evidence/product-iteration-1020.json",
+      "sha256": "45b8bae3bf974f00ad7515394da8f084c0d7dd134d1b80898422894ccacb7009",
+      "bytes": 14697
+    },
+    {
+      "path": "evidence/product-iteration-1021.json",
+      "sha256": "3eb3104c73efa7bc7565e5effbdd7eddab5fe89ba94f8877b3bad20703c5223a",
+      "bytes": 13871
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "870a64ec306713c9915771ba56ee167ed6c13ea0eb5aba25af70bb38a6a51ae6",
+      "bytes": 25959
+    },
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "94361e3552928e86e7803c445fe6b0307952ddbd5328bf80c7847991dc277efc",
+      "bytes": 9715
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "e6e6ddaff311aa6dcd01a841bbe64720916cfbbd93df83c6e933d08987d14f5e",
+      "bytes": 47944
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "18b535f6f02ac7cbf2a763e70f8640782d45ff92ee16cffbfc66dcaa243c0723",
+      "bytes": 1199
+    },
+    {
+      "path": "evidence/client-dialogue-cs-20261004.json",
+      "sha256": "cb07fa34ab90153b0bc79648536b50bec815690d897c3d507b919dd48b797a8e",
+      "bytes": 2122678
+    },
+    {
+      "path": "evidence/native-client-2e1fc-validated-20260923.json",
+      "sha256": "777210d874e47428b3713d95d05c20a42a22fbc479a704cbab20ed62f5d90e7c",
+      "bytes": 2355
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/run_capture.py",
+      "sha256": "4348717a93bea70dc5065b73d0401f4157b369754f11688f9c67eef333ab1be1",
+      "bytes": 16108
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/runner-console.log",
+      "sha256": "87c24cbbf3a76fe7047e121df81c862dd27fc55d0de844b77ae6974477c0745b",
+      "bytes": 6082
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame-runner-console.log",
+      "sha256": "57b06e401ae55b3b7068bff534ec36ee470fd1964b4b98ffcfd8cde5d4a75276",
+      "bytes": 6083
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/iteration-report.md",
+      "sha256": "c5f7f43625a2a094c720d108c873ec242728a4c865d260d14cadff1cae163b74",
+      "bytes": 5477
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/iteration-report.md",
+      "sha256": "b4084c68d8b741bcb8b430e203e47a2f3a67f001e93544cb74e71e8f4d59cf1e",
+      "bytes": 4601
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/probe-result.json",
+      "sha256": "1258ee7ac76f6e19701332d06408f01ef53d4322f4bcffad09d198a9e66c9e83",
+      "bytes": 864393
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/run-manifest.json",
+      "sha256": "e926aa972140521d7cb5dfe35b87d51c05f7059f68560d561859a678af4084c4",
+      "bytes": 8851
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gameplay-10s.png",
+      "sha256": "f38f4224b764b013be8e0fc9358c6fcc1f447e367ddd0cf0db951db40de70fd0",
+      "bytes": 566552
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gameplay-20s.png",
+      "sha256": "65a9e6f9d8118185746e8c707c32f074b397d0e810e95ae7a01481fae4933353",
+      "bytes": 566437
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gameplay-30s.png",
+      "sha256": "90905b698adf28a3dec451223984f58d91069fb3a2dd350305dce73bccc16af9",
+      "bytes": 567524
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gameplay-4s.png",
+      "sha256": "88406105cb31a41242d8f3fa49907a0dce58108536a3447a2c675633bb92eae2",
+      "bytes": 564086
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gate-poll-001.png",
+      "sha256": "8a1af46baf20256221f4ab68c5d0cdf66707df18f5c862f1fcba545bb08b3881",
+      "bytes": 2545
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gate-poll-002.png",
+      "sha256": "8a1af46baf20256221f4ab68c5d0cdf66707df18f5c862f1fcba545bb08b3881",
+      "bytes": 2545
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gate-poll-003.png",
+      "sha256": "8a1af46baf20256221f4ab68c5d0cdf66707df18f5c862f1fcba545bb08b3881",
+      "bytes": 2545
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gate-poll-010.png",
+      "sha256": "aeb01469af83c21883e9e11cad1bdfa06174b342fec5fd4ad83d042528cf6b9c",
+      "bytes": 18174
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/gate-poll-020.png",
+      "sha256": "69943916b492ac635fccc090a78d2bdd1774b3b6bfb0bd3c393d35f593f19446",
+      "bytes": 34048
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/step-000-main-menu.png",
+      "sha256": "c4b04dc009d6b9e9d5f0a552c0dc8041ddcd9026dfe274cebc18ec3917ad1161",
+      "bytes": 932867
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/newgame/screenshots/step-001-character-creation.png",
+      "sha256": "c2cd10cfbb6989eb5af606d41d85cc2b8000d85c5b170ed586223bc6455a5a8e",
+      "bytes": 901813
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/probe-result.json",
+      "sha256": "411e02086e12b27f2e1bcbe5c2c07709b42df39069c6ef41f3302dcc882142cf",
+      "bytes": 5564
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/run-manifest.json",
+      "sha256": "99dcc24306b471de8124822e90e63e25ebe0118f3de5e2221c6a65cb6a610ec7",
+      "bytes": 8691
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/post-load-15s.png",
+      "sha256": "0d0c0e972acd6ea28fd3b545e525f54f88e549851bdc5dcd4367de4da1484729",
+      "bytes": 1111130
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/post-load-30s.png",
+      "sha256": "68d6bd11f781dc69761a7e3e31ddcb300aa425d7cc9c770c41b0b02409204b72",
+      "bytes": 1100442
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/post-load-5s.png",
+      "sha256": "842980043ceb7c124e3b01446ece3ab706f31769e90b9224348be04fa36b05ba",
+      "bytes": 1110770
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/step-000-main-menu.png",
+      "sha256": "0b0058386d32b35a6582d4ff472e3fab77ecba88c7aa0730321725876ea45077",
+      "bytes": 930757
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/step-001-load-menu.png",
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+      "bytes": 940833
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/step-002-slot1-selected.png",
+      "sha256": "974a67b662c44152dc682dfdcfc7574ec81c6e3f5b93b096384015e1a244ce40",
+      "bytes": 990138
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/walk-0.png",
+      "sha256": "d159252cbdfc171a636803e0e7501bcc4af0847566c1113b03ba72e3f392ae13",
+      "bytes": 1098099
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/walk-1.png",
+      "sha256": "45dd221df4bb20e3c97b6b61c16f4cff5f4a3ad12e2d2af26262db50ed9fb792",
+      "bytes": 1093239
+    },
+    {
+      "path": "runs/iteration1020-person-id-capture/screenshots/walk-2.png",
+      "sha256": "5be54f216505852dd398ccea5e393a257cc5035a54f5bd16ace04f7fceb8a79a",
+      "bytes": 1082513
+    }
+  ],
+  "workflow_status_command": "python tools/re_workflow.py status",
+  "workflow_status_observed": "review_pending",
+  "original_archive_records": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C029/task-plan-r3.md",
+      "sha256": "94361e3552928e86e7803c445fe6b0307952ddbd5328bf80c7847991dc277efc",
+      "bytes": 9715
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C029/reports-before-r4.md",
+      "sha256": "e6e6ddaff311aa6dcd01a841bbe64720916cfbbd93df83c6e933d08987d14f5e",
+      "bytes": 47944
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C029/global-plan-before-r4.md",
+      "sha256": "870a64ec306713c9915771ba56ee167ed6c13ea0eb5aba25af70bb38a6a51ae6",
+      "bytes": 25959
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C029/user-actions-before-r4.md",
+      "sha256": "18b535f6f02ac7cbf2a763e70f8640782d45ff92ee16cffbfc66dcaa243c0723",
+      "bytes": 1199
+    }
+  ],
+  "canonical_report_suffix_sha256": "79ef59c543fbef3ab68a7125b6c10bf71676cc1ebb95e384c8b8105266ec154b",
+  "canonical_report_suffix_bytes": 44437,
+  "preserved_iterations": [
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021
+  ],
+  "recorded_iteration_outcomes": {
+    "1015": "completed",
+    "1016": "research-only",
+    "1017": "research-only",
+    "1018": "research-only",
+    "1019": "research-only",
+    "1020": "completed",
+    "1021": "partial"
+  },
+  "raw_newgame_hit_census": {
+    "retained_hits": 3277,
+    "roles": {
+      "liveness-control": 3277
+    },
+    "address_sources": {
+      "addr64_low32": 3277
+    },
+    "debug_exception_counts": {
+      "0x4000001f": 3277,
+      "0x4000001e": 3276
+    },
+    "resolver_entry_hits": 0,
+    "id_call_hits": 0,
+    "drive_ok": true,
+    "person_id_control_passed": false,
+    "raw_summary_disposition": "both sites fired is a summarizer defect; all retained hits are liveness only"
+  },
+  "protected_surface_hashes_before": {
+    "AUTONOMOUS_RE_STATE.md": "2bdbb056bf33dd52eba92e4e54de07d6dcd39d2340ac39a189d662dafa3d178d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0bf3db5cc15b84e8b352ad8421a420232389061e6e67d742d0bf98922ac209b4",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AGENTS.md": "726b24929a7498a32f9a3cc66b39faa772f6e31a54d0758171eb1797c4f41336",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "19a5569c1b860ea0394ac17a21926ae8974b60c3aa7ed08a4653467f2ee540c9",
+    "reviews/workflow-status.json": "90159d29524db3b71d5703d49b7182a708e75beb734af24289dfb74a076328bb",
+    "replay/README.md": "9ef7d166f130e90b95047a4f30742090ceffb108d091d4e0da4f2a027b34f2e9",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/input_play.py": "efeb0a7402c33920f2b6dd4fbce1d26cd81ee9176c7004039aa85d10dd6b9872",
+    "tools/_native_client_person_id_probe.py": "dacc7820a3b40b365d47a32c14af59236e2ce4d8bbcaf4c68683fce92d20408d",
+    "evidence/product-iteration-1015.json": "22a4a0c8c431fe4ca289c78b917fd5e2e53c9a2615a85959f036d0522858d95f",
+    "evidence/product-iteration-1016.json": "4aef3e244bd79aeac6670e61058ea2cfac2ec04f6e6b7e2c3edc04becd70648d",
+    "evidence/product-iteration-1017.json": "2be3570158f2de103be2317d851492e4c3949ab89df7ee5688cd61a72c70f969",
+    "evidence/product-iteration-1018.json": "3f74c236d4178e57532f6e104fd1f7d26b5ed24c121a3a67a0fc0c3e09487a54",
+    "evidence/product-iteration-1019.json": "7cec7eaa0a9afeede4e8c73c34ac60d2411a0be4ad474bb5b3fd6c82ba9cb529",
+    "evidence/product-iteration-1020.json": "45b8bae3bf974f00ad7515394da8f084c0d7dd134d1b80898422894ccacb7009",
+    "evidence/product-iteration-1021.json": "3eb3104c73efa7bc7565e5effbdd7eddab5fe89ba94f8877b3bad20703c5223a"
+  },
+  "verification_scope": "Read-only review of existing evidence and artifacts; no native execution or new RE research, tests, builds, staging or commits."
+}

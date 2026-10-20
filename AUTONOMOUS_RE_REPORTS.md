@@ -1,29 +1,36 @@
-<!-- re-reports {"cycle_id":"RE-C029","revision":3,"review_baseline":1018,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C029","revision":4,"review_baseline":1021,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C029 r3, G6, original baseline1014, review baseline1018, N3 new starts;
-**0/3 new-interval starts; 4/10 total cycle starts**,1015–1018 retained once.
-R2's interval is exhausted3/3 (1016,1017,1018), all research-only; no new
-production/consumer behavior. Review: `reviews/review-RE-C029-r2.md`;
-decision `revise_approach`, option(a): bounded native observation of the
-person-id result for controlled-actor key0x8612520D, then same-outcome
-native-identity integration and actual scale1/2 idle/walk acceptance.
-Current runnable appearance stays the chain-resolved fail-closed PORT_ONLY
-Siger stand-in, not native controlled-actor identity. Host-service provenance
-and client population/selection are recovered; bounded negatives prove no
-absence of native appearance. Good/evil resource-role claim is withdrawn;
-1016's population-site absence is superseded by1017.
+RE-C029 r4, G6, original baseline1014, review baseline1021, N3 new starts;
+**0/3 new-interval starts; 7/10 total cycle starts**,1015–1021 retained once.
+R3 is exhausted3/3 (1019 research-only;1020 PARTIAL;1021 PARTIAL), with no
+production/consumer behavior added. Review: `reviews/review-RE-C029-r3.md`.
+Decision `revise_approach`, option(a): actual party-spawn/body producer and
+minimum required appearance inputs, one bounded startup-window discrimination,
+existing-caller integration and independent scale1/2 native-identity/idle/walk
+acceptance. Wear.pak is an unexamined lead, not an established solution.
+Current runnable appearance stays the explicit chain-resolved fail-closed
+PORT_ONLY Siger stand-in, **not a proven native-runtime binding**.
 
-**Outcome correction retained:**1015 ledger `completed` is a recording artefact
-read as PARTIAL. Its canonical start/report/body/hash remains unchanged, as do
-all1016–1018 bodies, including historical miscounts/overclaims qualified by review.
-Both1015 scales retain a teardown TclError, not exception-free shutdown.
-R2 plan/reports were archived verbatim under `reviews/archive/RE-C029/`
-before this metadata revision; `revision2-closure.json` says cycle_closed:false.
-Ready revision receipt: `reviews/transitions/RE-C029-r2-to-r3.json`.
-Default verifies/applies `verify-revision`/`revise`; no report reset, cycle close,
-successor, closed-cycle activation or results reporter. Pending status gates RE.
+1021 validates exception plumbing with3277 retained2E1FC liveness hits and both
+WOW64 breakpoint/rearm codes; both appearance sites stayed silent during the
+armed new-game/library load. Startup preload remains unresolved. This corrects
+1020's exclusion based on an unexercised exception path, not the static chain.
+Final newgame drive_ok=true; CONTROL_NOT_PASSED refers to person-id controls,
+not failed liveness. Raw “both sites fired” and product1021's stale failed-drive/
+input prose are superseded by raw counters/decisive capture as reviewed.
+
+**Outcome corrections retained:**1015 and1020 ledger `completed` values are
+recording artefacts read as PARTIAL. All1015–1021 canonical start/report/body/
+hash entries below remain verbatim, including historical errors qualified by
+review.1015's two teardown TclErrors remain separate from acceptance errors.
+R3 snapshots were byte/hash verified under `reviews/archive/RE-C029/` before
+this metadata-only revision; `revision3-closure.json` says cycle_closed:false.
+Ready revision receipt: `reviews/transitions/RE-C029-r3-to-r4.json`.
+Default verifies/applies verify-revision/revise with factual STATE alignment.
+No report reset, cycle close, successor, closed-cycle activation or reporter.
+Only three starts remain to hard maximum10; no extension/rename past it.
 
 RE-C028 genuinely completed1013–1014, final r1, **two unique starts and two
 completed reports**, final interval2/3. Its final plan and CURRENT active reports,

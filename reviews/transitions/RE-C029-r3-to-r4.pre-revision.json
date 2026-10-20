@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_revision_recovery",
+  "transition_id": "RE-C029-r3-to-r4",
+  "cycle_id": "RE-C029",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 3,
+  "to_revision": 4,
+  "decision": "revise_approach",
+  "review_baseline": 1021,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C029/task-plan-r3.md",
+      "sha256": "94361e3552928e86e7803c445fe6b0307952ddbd5328bf80c7847991dc277efc",
+      "bytes": 9715
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C029/reports-before-r4.md",
+      "sha256": "e6e6ddaff311aa6dcd01a841bbe64720916cfbbd93df83c6e933d08987d14f5e",
+      "bytes": 47944
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C029/global-plan-before-r4.md",
+      "sha256": "870a64ec306713c9915771ba56ee167ed6c13ea0eb5aba25af70bb38a6a51ae6",
+      "bytes": 25959
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C029/user-actions-before-r4.md",
+      "sha256": "18b535f6f02ac7cbf2a763e70f8640782d45ff92ee16cffbfc66dcaa243c0723",
+      "bytes": 1199
+    }
+  ],
+  "revision_closure_path": "reviews/archive/RE-C029/revision3-closure.json",
+  "revision_closure_sha256": "0a7c87c03e30ae0109035af083385e3a62f1fe0592549819c2d4058d962f0ba6",
+  "canonical_report_suffix_sha256": "79ef59c543fbef3ab68a7125b6c10bf71676cc1ebb95e384c8b8105266ec154b",
+  "workflow_status_sha256_before": "90159d29524db3b71d5703d49b7182a708e75beb734af24289dfb74a076328bb",
+  "review_path": "reviews/review-RE-C029-r3.md",
+  "review_sha256": "dda6d4b5c0ad5f9935b901e0640c88890e07149e1a120a38150cf49db32fbc59",
+  "report_reset": false,
+  "reporter_required": false,
+  "next_action": "Complete r4 owner files, verify suffix and hashes, write ready revision receipt last; default owns STATE/status and verify-revision/revise. No activate."
+}

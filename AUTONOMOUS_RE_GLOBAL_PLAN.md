@@ -1,12 +1,13 @@
 # Autonomous RE global plan
 
-Active outcome: **RE-C029 r3, G6; original baseline1014; review baseline1018;
-N=3 new starts,0/3; 4/10 cycle starts preserved (1015–1018).**
-R2 exhausted3/3 research-only starts; the recovered client chain reaches host-
-provided services, but native controlled-actor identity remains unmet. Review
-selects one bounded native observation of the person-id result for retained key
-0x8612520D, then existing-caller integration and actual scale1/2 acceptance.
-Same cycle, PARTIAL; no close, successor, report reset or reporter.
+Active outcome: **RE-C029 r4, G6; original baseline1014; review baseline1021;
+N=3 new starts,0/3; 7/10 cycle starts preserved (1015–1021).**
+R3 exhausted3/3 without production/consumer changes.1021 validated WOW64
+exception plumbing with3277 liveness hits while both appearance sites stayed
+silent during the armed new-game/library load. Startup preload is unresolved.
+Review selects the actual party-spawn/body producer and minimum required inputs
+(wear.pak unproven), bounded startup coverage, existing-caller integration and
+scale1/2 native-identity acceptance. Same cycle, PARTIAL; no reset or reporter.
 **RE-C028 completed1013–1014, final r1,2/3 starts**: bounded producer/caller repair
 and composed scale1/2 recovery/follow/current-camera/display acceptance are complete.
 The r1 failed scale1 inspection is preserved as old-code ablation evidence; its
@@ -33,7 +34,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1018.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1021.
 
 ## Objective and completion criteria
 
@@ -62,7 +63,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975. C022 completed987–988,2/4: native same-session owned1019 tooltip/content association; exact packaged description and actual live-owner selection/detail consumer with812 control, reopen/stale/invalidation and ablation. UI/join PORT_ONLY; native selector/name-source use, rarity/weight producers, actions/equipment/transfer remain open. G3 is not complete; C012/C013/P382 campaign stays paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
-| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked999–1002,4/4;805 OGG DARE remains PORT_ONLY. C025/C026 demonstrate bounded follow/current-camera input. C027/C028 preserve admitted locomotion presentation and recovery. C029 r3 retains1015 PARTIAL and1016–1018 research-only: recovered client appearance chain/population/host-service provenance, but runnable actor remains the chain-resolved PORT_ONLY stand-in. Observe the one missing native person-id result for key0x8612520D, integrate necessary inputs through existing callers and accept native-identity discrimination plus actual scale1/2 idle/walk. No native animation parity claimed. |
+| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked999–1002,4/4;805 OGG DARE remains PORT_ONLY. C025/C026 demonstrate bounded follow/current-camera input. C027/C028 preserve admitted locomotion presentation and recovery. C029 r4 retains7/10 starts1015–1021: static chain/population/host provenance and explicit fail-closed PORT_ONLY Siger binding; no native controlled-actor join.1021's3277-hit liveness validates scoped load-time non-execution of the two appearance sites, not global chain absence. Startup preload remains open. Recover the selected actor's actual body producer/required inputs, integrate existing callers and accept native-identity discrimination plus actual scale1/2 idle/walk. No native animation parity claimed. |
 
 Current bounded play is explicitly admitted. Captured limited row/name bindings
 and independent comparisons remain; placement/HUD/inferred slots, manual scene/
@@ -241,29 +242,39 @@ Return/follow-up floats and camera/presentation policy stay PORT_ONLY; native
 NE/north oracles remain distinct. Review `reviews/review-RE-C028-r2.md`,
 archives `reviews/archive/RE-C028/`, ready transition `reviews/transitions/RE-C028.json`.
 
-**C029 r3,G6,original baseline1014,review1018,N3 new starts,0/3;4/10 total.**
-R2 exhausted1016–1018,3/3 research-only starts, without production changes or
-new consumer behavior. Client-side appearance chain is mapped through key/
-record, generated candidates, located population0x1207F5CB/list+0x440 and
-cached selection to the host id/string service and existing script/PAD/sheets.
-Registration0x120CA88C copies the engine aggregate's services via0x121112F0;
-packed-exe prior art rules out raw-file xrefs, not a bounded native observation.
+**C029 r4,G6,original baseline1014,review1021,N3 new starts,0/3;7/10 total.**
+R3 exhausted1019–1021,3/3:1019 research-only,1020 PARTIAL,1021 PARTIAL.
+No production/consumer behavior was added1016–1021. The recovered static
+script/res_name/PAD/sheet chain, population0x1207F5CB and host service boundary
+remain useful; their universal/controlled-actor runtime application is not proven.
 
-One missing association is the host's person-id result for the controlled
-actor's retained key2249347597/0x8612520D. Review selects its bounded attributable
-native observation plus same-session native actor view, necessary input
-resolution/integration and native-identity discrimination/scale1/2 acceptance.
-Use existing callers/helpers, not another client walk/census or unpacking project.
-Do not require the whole equipment system, natural admission or every animation.
-No UNRECOVERED-BY-CONSTRUCTION conclusion follows from the scoped negative.
-The good/evil resource-role reading is withdrawn; population absence superseded.
+1021 reached the l1_3 library with NPCs visible and3277 same-session liveness
+hits at0x1202E1FC, both WOW64 breakpoint/rearm codes and restored bytes. The
+appearance resolver0x1207D894 and call site0x1207F036 did not fire during the
+armed new-game/load window. This corrects1020's exclusion based on an
+unexercised exception path. Startup preload remains unresolved: do not claim
+universal non-use, no person id or no native appearance. No native actor join
+follows from a scene frame. Final drive succeeded; CONTROL_NOT_PASSED refers
+to the unobserved person-id controls, not failed liveness. Raw “both sites
+fired” and product1021's stale failed-drive/input prose are explicitly superseded
+by the raw counters/decisive capture in the r3 review.
+
+Select the actual party-spawn/body producer and necessary resource/component
+inputs, with one bounded launch-controlled startup discrimination. Re-identify
+the selected slot1/RL_5 entity/key; a new-game actor or wear sheet is not the
+association. Wear.pak remains an unexamined lead, not a solution. Resolve only
+the actual required minimum inputs, integrate existing presentation/input callers
+and accept independent native-content/valid-wrong-actor discrimination plus real
+scale1/2 scheduled idle/walk. No complete equipment/world/animation subsystem,
+generic host hunt, packed-exe static xrefs or repeated loader/archive census.
 
 1015's chain-resolved fail-closed PORT_ONLY exemplar remains useful real behavior,
-not native controlled-actor identity. Its completed ledger is a disclosed
-recording artefact reviewed as PARTIAL; retain the canonical report verbatim.
-Both runs retain teardown TclErrors and post-arrival stills labelled walk.
-Valid wrong actor discrimination and independent native actor-view/content
-comparison remain required; chain-inconsistent NPC refusal cannot replace them.
+not a proven native-runtime binding. **1015 and1020 completed ledger values are
+recording artefacts read as PARTIAL**; canonical starts/reports remain verbatim.
+1015's teardown TclErrors/post-arrival walk stills and insufficient inconsistent
+pair ablation remain qualified. Three starts remain to hard maximum10; at that
+ceiling close honestly and reselect a genuinely different outcome, never rename
+this unresolved association to regain budget.
 
 Cycles normally span3–5 dependent iterations, not one unresolved edge. N budgets
 each review interval; all unique cycle starts, including failures/interruption,
@@ -294,13 +305,17 @@ demonstrated observation/provenance bottlenecks, not measured CPU cost.1014
 closed its acceptance with existing deferred reconstruction, positive callback
 controls and pinned source/attempt identity; do not make observation polishing
 the next outcome. Preserve C026 native inputs/oracles and ordinary retained clocks.
-The missing producer is now the host-returned native identity value and its live
-controlled-actor attribution, not the recovered client chain or a new framework.
+The missing input is now the actual selected actor's native appearance/body
+producer and attributable descriptor/components, not necessarily a person-id
+return.1020's eight reported harness failures,1021 worker/gate defects and
+overwritten attempts show an observation/recording bottleneck. Fix local issues
+inside producer work, preserve attempt/source hashes and reuse proven controls;
+no stand-alone preparation or speculative performance claim.
 No optimization/framework/cache/telemetry cycle or performance improvement is claimed.
 
 Optional unresolved `UA-C023-ATTACH` remains dormant advisory information, not
-a launch/PID request or blocker. C029 r3 selects a bounded native observation;
-the experiment must recheck live mode/STOP/ownership
+a launch/PID request or blocker. C029 r4 selects bounded startup discrimination
+and the actual appearance-producer route; recheck live mode/STOP/ownership
 and screenshot/input gates. A supplied PID neither revives exhausted campaigns
 nor authorizes input under an attach-only/read-only recipe.
 
@@ -312,29 +327,29 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review: `reviews/review-RE-C029-r2.md`, accepting r2 research as PARTIAL
-and revising the same open outcome to bounded native observation/integration.
-Inspection: `reviews/archive/RE-C029/review-r2-inputs.json`. Verbatim r2 plan,
-reports/global/user snapshots and `revision2-closure.json` are archived there;
-`cycle_closed:false`, all1015–1018 starts/report bodies preserved. R1 archives/
-review/receipt remain immutable history, not separate cycle closures.
-Recovery: `reviews/transitions/RE-C029-r2-to-r3.pre-revision.json`.
-Ready revision receipt: `reviews/transitions/RE-C029-r2-to-r3.json`.
+Latest review: `reviews/review-RE-C029-r3.md`, PARTIAL; revises the same open
+outcome to actual body-producer recovery/integration, N3 final available starts.
+Inspection: `reviews/archive/RE-C029/review-r3-inputs.json`. Verbatim r3 plan,
+reports/global/user snapshots and `revision3-closure.json` are archived there;
+`cycle_closed:false`, all1015–1021 starts/report bodies preserved. R1/r2
+archives/reviews/receipts remain immutable history, not separate cycle closes.
+Recovery: `reviews/transitions/RE-C029-r3-to-r4.pre-revision.json`.
+Ready revision receipt: `reviews/transitions/RE-C029-r3-to-r4.json`.
 Historical C028 closure/activation remains `reviews/transitions/RE-C028.json`.
 
 C027 final r4 plan/reports1009–1012, closure and earlier revisions remain
 immutable under `reviews/archive/RE-C027/`. Its genuine closure/activation and
 required reporting are already acknowledged; do not repeat them.
 
-Default preserves STATE high-water1018/history/all lessons and aligns its active
-summary/sole NEXT to C029 r3,N3 new starts,0/3,4/10 total, explicitly retaining
-r2's exhausted3/3. Keep1015 once and its reviewed PARTIAL correction. Apply
-verify-revision, factual STATE alignment and revise; no closed-cycle activation,
-report reset or reporter. C028 remains closed/reported/acknowledged.
-Next unused start1019 targets the exact person-id result for key0x8612520D,
-attributable native actor view, existing-caller integration and actual scale1/2
-identity/idle/walk acceptance. Default may fix local queries/follow dependencies
-without review; review at N3 or protocol early gates, hard maximum10 cycle starts.
+Default preserves STATE high-water1021/history/all lessons and aligns its active
+summary/sole NEXT to C029 r4,N3 new starts,0/3,7/10 total, explicitly retaining
+r3's exhausted3/3 and both1015/1020 PARTIAL corrections. Apply verify-revision,
+factual STATE alignment and revise; no closed-cycle activation, report reset or
+reporter. C028 remains closed/reported/acknowledged. Next unused start1022
+covers startup and targets the actual selected actor's producer/required inputs
+through existing callers and scale1/2 consumer acceptance. Local query/harness
+repairs and dependency/method changes belong to default; review at N3/outcome
+or protocol early gates, hard maximum10. At10 close honestly; no same-task rename.
 
 Parent verifies actual specialist routing. This review starts no RE/native
 process, tests/build, results reporter or primary and changes no model mappings.

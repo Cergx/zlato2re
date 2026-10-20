@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C029-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C029",
+  "next_cycle": "RE-C029",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1021,
+  "preserved_iterations": [
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021
+  ],
+  "review_path": "reviews/review-RE-C029-r3.md",
+  "review_sha256": "dda6d4b5c0ad5f9935b901e0640c88890e07149e1a120a38150cf49db32fbc59",
+  "next_plan_sha256": "66e074ac0f27efae53441e00013f8f8ebe27aff805bb6bb6ddda14bb6ed6cc30",
+  "global_plan_sha256": "c400b178d8de8a245db58d82b0386610f3c572dc2e0a8efd6ebb54724f0ea2b5",
+  "user_actions_sha256": "bb641ea5d147efba80e8aa9215626ca0ca7e29e1b326afa78c259eafc4d20777",
+  "reports_sha256": "f01cf21d3779aa7b387276cf2652033ecb06400c1dab937dd201ae27094aefb1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C029/task-plan-r3.md",
+      "sha256": "94361e3552928e86e7803c445fe6b0307952ddbd5328bf80c7847991dc277efc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C029/reports-before-r4.md",
+      "sha256": "e6e6ddaff311aa6dcd01a841bbe64720916cfbbd93df83c6e933d08987d14f5e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C029/revision3-closure.json",
+      "sha256": "0a7c87c03e30ae0109035af083385e3a62f1fe0592549819c2d4058d962f0ba6"
+    }
+  ],
+  "acceptance_met": false,
+  "reviewed_interval": [
+    1019,
+    1020,
+    1021
+  ],
+  "reviewed_iteration_outcomes": {
+    "1019": "research-only",
+    "1020": "partial",
+    "1021": "partial"
+  },
+  "cycle_outcome_to_date": "partial",
+  "cycle_started_iterations": 7,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "recording_corrections": {
+    "1015": "completed ledger recording artefact, read as PARTIAL; native identity not obtained",
+    "1020": "completed ledger recording artefact, read as PARTIAL; association not obtained and exclusion superseded by1021"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "selected_continuation": "option_a_actual_party_spawn_body_producer_required_inputs_and_consumer_integration_with_bounded_startup_coverage",
+  "canonical_report_suffix_sha256": "79ef59c543fbef3ab68a7125b6c10bf71676cc1ebb95e384c8b8105266ec154b",
+  "recovery_path": "reviews/transitions/RE-C029-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "87b8a7742e3ff74e49267334c6500b0b9ad172f913d9e84d4ab73f67092e4fbc",
+  "input_inspection_path": "reviews/archive/RE-C029/review-r3-inputs.json",
+  "input_inspection_sha256": "b4a000e38dd78bd5fae1d40b379aa65ea2aa20fed5806aed2a0128453566a999",
+  "state_alignment_path": "reviews/review-RE-C029-r3.md",
+  "state_alignment_section": "Application, preservation and exact STATE alignment",
+  "verification_scope": "Selective reading, parsed accounting/raw-hit census, byte-identical archive and canonical suffix comparisons, SHA-256 checks;17 protected surfaces unchanged. No tests/builds/runtime/research/staging/commits. Parent must verify-revision, align factual STATE/NEXT, and apply revise; no activate/reporter."
+}
