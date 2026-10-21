@@ -1,197 +1,160 @@
-<!-- re-plan {"cycle_id":"RE-C038","revision":3,"status":"active","type":"bounded native-backed ally-state decision with required-input producers and consumed session transitions","global_milestone":"G2","baseline_iteration":1077,"review_baseline":1084,"N":3,"latest_review":"reviews/review-RE-C038-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C039","revision":1,"status":"active","type":"native-backed current-owner carried-weight aggregate and live inventory consumer","global_milestone":"G3","baseline_iteration":1087,"review_baseline":1087,"N":4,"latest_review":"reviews/review-RE-C038-r3.md"} -->
 
-# RE-C038 — Ally policy drives a supported session state decision
+# RE-C039 — Live current-owner carried weight follows the actual earned-item grant
 
 ## Coherent outcome and accounting
 
-SAME original outcome: connect the authored Zemfira ally-policy choice to ONE
-independently supported bounded native state-decision path, its actual required
-input producers and a persisted session transition consumed by subsequent
-production evaluation. A decision dictionary or policy readback is intermediate.
-No full combat AI, attack/flee motion or unknown nonzero-order input prerequisite.
+Recover the real native carried-weight aggregate for one independently supported
+current-owner subset,connect its required ownership/item/quantity inputs to the
+existing live inventory summary,and accept the real consumer before/after the
+actual Kotar grant and owner invalidation. A selected-item tooltip,field dump,
+diagnostic dictionary or hardcoded0.1 is not this outcome.
 
-**C038 r2 reviewed PARTIAL,acceptance_met:false:** seven starts1078–1084,
-seven completed canonical reports,no failed/interrupted/unfinished IDs.
-Original baseline1077;r1 spent4/4,r2 spent3/3 above1081;cycle7/10.
-1082 stores per-member flag1 for explicit4462/code0 and readback consumes
-that stored flag.1083 proves same-session state-write/input restoration and
-actual retries plus positive4512/568 composed pixels. These are supported.
-There is STILL no subsequent/downstream production flag consumer or rendered
-state consequence:re-entry's readback is called by the harness,not production.
-1083's six-session matrix omits4443;its contrast is in the1082 harness.
+**NEW cycle RE-C039 r1/G3,N4,baseline/review1087,0/4,cycle0/10,
+firstunused1088.** Normally four dependent starts;N is a maximum,not a quota.
+Hard maximum10 unique starts includes failed/research-only/interrupted work.
+Review by four new starts,earlier only under standing review conditions.
 
-**C038 r3/G2,N3 NEW,review1084,0/3 interval,cycle7/10,firstunused1085.**
-Three starts remain under hard maximum10. No further interval after10 starts:
-close honestly and reselect. N is a maximum,not a quota. Preserve every start,
-report and original outcome. This is NOT an extension of exhausted r2.
-No cycle close,report reset,successor activation or reporter. Default verifies
-the revision,aligns STATE/sole NEXT and applies revise before substantive work.
+**RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10.**
+Ten completed canonical reports,no unfinished/failed/interrupted IDs;r1=4/4,
+r2=3/3,r3=3/3.1085 adds production decision publication and eight common-harness
+sessions,but no downstream result reader/native gate/state presentation exists.
+Known0 per-member flag and dialogue/recovery proof remain useful.1086/1087 add
+candidate saved-state/property-name findings,not admitted nonzero-order inputs.
+All canonical bodies and final plan are archived verbatim;no extension or ally
+gap renamed to gain budget. This successor is a different G3 ownership aggregate.
 
-C037 stays CLOSED COMPLETED finalr2/G2,1074–1077,four starts/reports.
-Earlier C037 partial reviews and all supersessions remain historical.
+Selected plan is NOT permission to start. Default verifies completed specialist/
+provider metadata and reviews/transitions/RE-C038-to-RE-C039.json,aligns factual
+STATE/sole NEXT,activates,and dispatches ONE closed-C038 reporter via existing
+@task with reviews/archive/RE-C038/reporter-inputs.json. Verify/acknowledge the
+unique Russian cycle_result before C039 RE. Standing authorization continues;
+no new user approval,primary,adapter or model mapping.
 
-## Required reuse and concrete recovery anchors
+## Existing baseline and required reuse
 
-- Read review-C038-r2 and products1082–1084 selectively;reuse existing
-  party/input_play/dialogue_entry/cs_dialogue paths,D143 graph,resolver,SDB
-  text and admitted RL_5 member/session contracts. No new actor framework.
-- Known4462 writes CMD_ALLY_DO_NOT_FIGHT/code0;party.evaluate writes flag1.
-  Retained native full body:32827–32862 supports this independently of initial
-  flag,LIFE,threshold and reference. Do not replace working storage with a
-  second state representation or broaden to nonzero-order capture.
-- Native downstream body:32890–33048,gate1401a335→1401a38c returns0 for
-  nonzero flag before list/target inputs. Caller:35209–35358 invokes decision
-  at1401c0fe and gate at1401c1d6/1401c200/1401c269. Recover the minimal
-  useful caller consequence;these anchors do NOT prove a port AI tick.
-  No constant-return/no-op wrapper with no load-bearing production effect.
-- Current apply_policy_command only sets order→evaluates once→reads back.
-  input_play only stores that object/last result;subsequent re-entry readback
-  in1083:1555–1557 is harness code. Supply a real production invocation that
-  consumes stored state without reseeding it;dictionary equality is insufficient.
-- Unknown order/flag is UNKNOWN,not0. Nonzero order with flag0 returns
-  without announcement/write;ATTACK is not inferred. Unknown/nonzero inputs
-  stay unsupported without invented flags,list contents,target or global mode.
-- Threshold uses+0x6c4 times0.01 times unnamed X;+0x6c8 feeds sibling.
-  Preserve canonical bodies and supersessions,including1081 stale1077 labels
-  and the qualified4485-entry literal search,not universal no-script-handling.
--1084 reports a ten-save raw Zemfira/P143 negative with a BT_PNAME control;
-  its run retains only a report,no per-save census/control/source hashes.
-  Treat as REPORTED finite literal absence,NOT structural proof of no actor
-  record or live capture as the ONLY source. No new save campaign is required.
-- By-name member selection uses admitted HERO roster,not proven general
-  native group equivalence. Byte-exact lookup/native unknown fallback0 and
-  missing-actor uncheckedNULL differ;port refusals remain PORT-level strictness.
-- Positive4512 pixels are now proven;state/FLEE/gate presentation is not.
-  Restored1083 cases have dictionary checks but no rendered_* comparator.
- 4502 has authored close but no own consumer acceptance;do not add branch quotas.
+- Product1026 records the native hero panel's carried-weight accessor and
+  renderer:Client FUN_1201e92c invokes actor vtable+0x3C,then conversion helper
+  FUN_12004794;FUN_120661cc presents %g/%g. This is a concrete recovery anchor,
+  NOT a recovered item-aggregate or quantity/equipment contract. Read the
+  retained bodies/callers before naming the virtual implementation.
+- Products1028/1030 and item_catalog.resolve_item_weight supply exact supported
+  812/1019 member identities,tail weight dword and native0.1kg unit. Product1035
+  has a discriminating native d3 weight-read control. C030 completed item-detail
+  weight and C031 partial rarity are historical,not reopened.1030 supersedes
+  corrupt-source2.1kg with unsupported/no line;keep that guard.
+- CurrentInventory,CurrentItem,ScriptPersonOwnerBinding and the actual
+  apply_person_item_commands grant already carry the current owner's812/1000
+  and earned1019/1. input_play/UI panel already refreshes/reopens and invalidates
+  live-owner rows. Reuse these models,resource resolver/host paths and current
+  renderer/callers;discover exact references before editing. No second owner
+  store,weight registry,parallel item parser or generic inspector framework.
+- Retained native987 panel0.1/20.1 is an AFTER-grant independent value oracle,
+  not proof of before-grant0,total formula,maximum base or general capacity.
+  Do not hardcode20.1,Strength/Agility5 or inferred base1. Maximum attributes/
+  modifiers and burden consequences are not required for a useful carried total.
+  Expose unsupported capacity explicitly;no fabricated denominator.
+- Live owner is a calculated/admitted Hero projection,not general saved-world
+  restoration or native visible-actor identity. Selection/layout/summary
+  placement are PORT_ONLY unless independently recovered. Do not upgrade them.
 
-## r3 execution focus — actual production consumption, not a new decision case
+## Dependent source-to-consumer work
 
-Finish the missing ORIGINAL consumer:the supported code0 write already stores
-flag1. Recover a minimal real downstream gate/caller consequence and connect it
-to normal production execution for the SAME admitted member. An actual later
-production invocation,including after568 close/re-entry,must consume stored
-state and its supported consequence,not run a harness-only readback or copy a
-diagnostic result. Honest visible state/consequence presentation is required;
-it is not native attack/flee motion or a full combat subsystem.
+1. **Recover the aggregate and only its real required inputs.** Follow the
+   retained actor-weight accessor through its actual implementation to the
+   ownership/item contribution producer. Establish inclusion domain and
+   quantity/stack/rounding semantics for the bounded actual812/1019 owner;
+   distinguish item template mass,instance state,inventory amount and actor
+   aggregate. A sum of guessed template weights is not native-backed merely
+   because the final number equals0.1. Retain full relevant bodies/branches,
+   exact source identities and an informative independent control. Follow
+   concrete caller/service dependencies within this outcome;no broad census.
+   If a native observation is necessary,name the missing discriminating value
+   and use existing bounded guarded machinery,not a preparation-only milestone.
+2. **Integrate a bounded inventory-wide producer into the actual live summary.**
+   Consume the current ScriptPersonOwnerBinding and supported item sources,
+   not selected-row data,save-browser rows,captured text or an independent
+   diagnostic dict. Refresh after real initialization/grant and on reopen;
+   retire the total with owner invalidation. Every contributing item must be
+   covered by the supported contract;missing/changed/unsupported required input
+   makes the TOTAL unsupported,never silently omits an item or publishes a
+   partial sum as complete. No game-state/RNG/quest mutation for inspection.
+   Preserve existing name/description/detail behavior and source guards.
+   Cleanly migrate affected callers/contracts/docs without compatibility shims.
+3. **Accept one composed real-Tk consumer matrix at scales1/2.** Through ordinary
+   current controls,show the source-backed total for the initialized812 owner,
+   drive the actual Kotar farewell/grant once,observe the new owner total and
+   compare the AFTER-grant value with independent retained native0.1kg evidence.
+   Show both values are inventory-wide and independent of selected row,then
+   close/reopen with owner/quest/diary/RNG continuity. Inspect the scheduled
+   rendered total,not only a model field or label string. No whole native
+   layout/pixel parity claim from port composition.
+4. On the SAME retained harness/production/input revision,ablate ONLY the new
+   aggregate-to-summary connection while the real grant/owner/detail path stays
+   live:the observing rendered-total gate must discriminate the missing/stale
+   result. Restore IN THAT session and actually refresh/reopen successfully.
+   Exercise a wrong/missing supported weight source through the real caller:
+   total unavailable with no owner/quest/RNG corruption;restore input in-session
+   and actually retry/refresh. Keep failed/recovered snapshots and counts
+   separately;prove recovered rendered totals. Exercise existing owner
+   invalidation so no stale total remains,then observed callback-clean Quit.
+   Freeze actual transitive source/harness/input identities at acquisition
+   using existing finite manifests and distinct run namespaces.
 
-One common retained harness/production/input revision,real Tk scales1/2:
-4462 positive,4443 unsupported-decision contrast,new-state connection-only
-ablation with policy/page retained and missing DOWNSTREAM consequence observed,
-same-session restoration and actual retry/evaluation,required-input refusal
-without policy/roster/state corruption then restoration and actual retry.
-Record failed/recovered snapshots and delivery/consequence counts separately.
-Verify scheduled4512/568 and claimed state/consequence presentation,including
-recovered frames where claimed. Production consumes persisted state after568
-close/re-entry;then ordinary movement and observed callback-clean Quit.
-
-The ORIGINAL acceptance below stays verbatim.4443 remains the unsupported
-nonzero contrast;4462 supplies the independently supported bounded subset.
-No extra LIFE/save/lookup/nonzero capture prerequisite,no helper-only fixture,
-no observer-only flag,no constant-result consumer and no acceptance weakening.
-
-## Dependent work and observable intended-consumer acceptance
-
-1. **Recover decision AND its actual input/output edges.** Establish the
-   finite exact native branch/early-return and flag-update contract,what
-   state request (if any) it emits,and how the immediate downstream consumer
-   uses it. Retain full relevant bodies/callers,not one string/call/simplified
-   prose. Choose a useful bounded reachable subset; do not require all combat
-   AI. Follow concrete required dependencies within this outcome.
-2. **Supply required inputs from their real producers.** Recover one usable
-   admitted RL_5 Zemfira context and enough independent supported contrasts
-   to distinguish the decision. Freeze the required source/input identities
-   at acquisition using existing finite manifests. If target absence suffices,
-   prove that absence; do not replace an unknown target withNULL. A fixture or
-   static truth table alone is intermediate. Missing inputs stay unsupported,
-   with no fabricated transition or partially mutated session.
-3. **Integrate only the supported transition through production callers.**
-   The actual authored command sets the same actor's policy; the actual
-   session evaluation consumes admitted state inputs and applies the proven
-   request/hold/flag result to that actor's session state. Subsequent evaluation
-   must consume the resulting state,not re-seed defaults or merely copy a
-   diagnostic result. Expose the bounded state/request honestly in the existing
-   consumer; it does not mean attack/flee motion was executed. No debug-only
-   decision dict,global fallback or guessed combat behavior. Migrate affected
-   callers/contracts/docs cleanly. Correct touched stale party.py contract
-   comments/decision prose;do not manufacture a comments-only milestone.
-4. **One composed real-Tk scale1/2 acceptance.** Fresh admitted RL_5 sessions,
-   ordinary current-camera target→886→4391→4394→4443,scheduled9741/568,
-   source-backed policy and new consumed state result;568 close/re-entry and
-   another actual evaluation consume persisted state correctly. Exercise a
-   supported contrast that changes the recovered decision,using4462 only if
-   useful/source-supported. Preserve raw/presented text and effect attribution.
-   On the SAME retained harness/production/input revision,ablate ONLY the new
-   decision→session-application connection: the old policy/page path still
-   works but the downstream state consumer must distinguish the missing
-   transition. Restore in THAT session and actually retry/evaluate successfully.
-   Missing/wrong-context required input must fail closed without new success
-   transition or state/roster/policy corruption;restore and actually retry in
-   the same session. Keep failed/recovered snapshots and delivery/transition
-   counts separately. Verify recovered rendered rows where claimed,then resume
-   ordinary movement and invoke actual callback-clean Quit through teardown.
-
-Combine dependent recovery,implementation and consumer work when supported;
-four checkpoints do not require four starts. No evaluator-only fixture,
-synthetic acceptance image,unsupported decision label or flag with no subsequent
-consumer counts as completion. A bounded real state machine is sufficient:
-attack execution,damage,autonomous target selection,actor movement,formation/
-follow and a complete AI subsystem are NOT acceptance prerequisites.
+Combine recovery,integration and consumer work when supported;four checkpoints
+do not mean four query-only starts. Permanent tests must observe plausible
+consumer-visible aggregation/owner transitions/errors,not source wiring or copied
+diagnostics. A standalone fixture or repeated old tooltip acceptance is intermediate.
 
 ## Completed means
 
-Exact bounded native-backed state-decision plus required input producers and
-immediate output consumer are supported;the real authored policy choice drives
-the correct actor's production session transition;its stored state is consumed
-again without invented defaults;the actual intended Tk consumer at scales1/2
-discriminates supported contrast and connection-only ablation,restores/retries
-the real connection and refused input,retains continuation/policy continuity,
-resumes movement and exits callback-clean. Unsupported branches stay explicit.
-If no useful input-backed subset is supportable,retain findings and decide
-honestly at review;do not silently replace this outcome with readback/fixtures.
+The bounded native aggregate/ownership/item/quantity contract and actual inputs
+are supported;the existing live-owner summary consumes that producer across
+initialization and the real earned-item transition;the actual intended scale1/2
+consumer independently discriminates the new connection,required-input failure
+and same-session restoration/retry,retains continuity,clears on owner invalidation
+and exits callback-clean. Unsupported cases remain explicit. No full equipment,
+capacity/encumbrance simulation,combat or save restore is required. If recovery
+cannot support this aggregate,record a partial/blocked result honestly at review;
+do not silently replace it with selected-item weight or a screenshot constant.
 
-## Review, operational and safety boundaries
+## Review, bottleneck and boundaries
 
-Review on achieved original outcome,materially invalidated route/scope,necessary
-protected-file change,repeated equivalent failures with no useful in-plan
-alternative,or by THREE new starts above1084 (through1087). Local query/harness
-repair remains in-plan. At10 total starts honest cycle closure/reselection is
-mandatory;do not rename this consumer gap to reset budget. No new user gate.
+Review on achieved outcome,materially invalidated route/scope,necessary protected
+file change,repeated equivalent failures with no useful in-plan alternative,or
+after FOUR new starts above1087. Local query/harness repair and concrete input
+dependencies stay in-plan. At10 total starts close honestly;no rename/reset.
+N exhaustion or incomplete acceptance is a review decision,not a user-only stop.
 
-Measured proxy:r2 consumed three starts,one production-state-storage change,
-twelve retained Tk sessions across two harnesses,but zero subsequent production
-flag consumers/zero rendered state-result checks. Recovery improved;consumer
-completion is the bottleneck. CPU/time/usage/speedup unmeasured. Combine
-recovery/integration/acceptance;no observer/cache/telemetry/provenance-only cycle.
+C038's r3 proxy:three starts,one publication change/eight Tk sessions,two input
+investigations,zero downstream decision-result readers/state-render comparators.
+That consumer-completion bottleneck motivates a different source-to-live-owner
+outcome. CPU/time/usage/speedup unmeasured;no cache,telemetry,observer or universal
+manifest project. Default verifies significant changed behavior through the real
+consumer and targeted checks;do not repeatedly run broad tests mid-flight.
 
-Native892/900 result/close/re-entry,natural-world admission/general identity,
-appearance,rarity,terrain,travel,voice and checkpoint polish remain parked.
-C034 partial,C035/C036/C037 completed stay unchanged. Reply controls and
-marker/hit/dismiss remain calculated/PORT_ONLY;Kotar captured playback unchanged.
-39 exit-time pins cover38 replay modules plus name capture,not every local/
-configured input or pre-run immutability. Composed crops are not native parity.
-Never reuse1061's observer unchanged: fail closed on failed refinement AND
-failed fresh unique current Client ID2/Server join. No new native892 campaign.
+Park C038 ally-state/nonzero inputs/BT_ENTS/lookup/AI work,4502 branch quotas,
+native892/900 activation,appearance,rarity,terrain,travel,voice and checkpoint
+polish. Do not resume closed/paused campaigns without a genuinely new justified
+direction. C034 partial,C035/C036/C037 completed and all prior closures unchanged.
+Kotar captured playback unchanged. C038 decisions remain session diagnostics,
+not attack/flee motion or native-save state.
 
-Resolve roots through automation.host_paths before every mutation. Intentional
-outputs stay inside project_root;authoritative/legacy/base immutable;game/runtime
-changes only disposable/work;captures in distinct runs namespaces. Re-read live
-mode/STOP/one-primary/ownership;only operator clears STOP. Preserve unrelated
-changes,bound attributable side effects and verify owned cleanup. Existing
-native-driver/model-role choices unchanged;no new primary,adapter or fallback.
+Resolve roots via automation.host_paths before every mutation;intentional outputs
+inside project_root;authoritative/legacy/base immutable;game/runtime changes only
+disposable/work;captures in distinct runs paths. Re-read live mode/STOP/one-primary/
+ownership before work. Only operator clears STOP. Use existing validated
+instrumentation,input/identity/screenshot gates,cleanup and bounded side effects;
+never reuse unsafe1061 fresh-join bypass. No global security change,UAC bypass,
+new primary/driver/model fallback. Optional UA-C023-ATTACH is not a PID request,
+native-launch prerequisite or gate;UA-OMO-VERSION remains fulfilled.
 
-## Revision prerequisites and continuation
+## Transition provenance
 
-Review:reviews/review-RE-C038-r2.md. Verbatim r2 plan,pre-revision reports and
-global/user preimages:reviews/archive/RE-C038/. Revision2 closure declares
-cycle_closed:false;all seven starts/reports remain active and byte-exact.
-Recovery:reviews/transitions/RE-C038-r2-to-r3.pre-revision.json.
-Ready revision:reviews/transitions/RE-C038-r2-to-r3.json,written LAST.
-Default verifies completed specialist/provider metadata and verify-revision,
-aligns factual STATE/sole NEXT preserving1084/all lessons/history and review
-qualifications,then applies revise,NOT activate. No reset or reporter.
-Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;begin1085 ONCE
-toward SAME original known0 production-state consumer and composed acceptance.
-Nonzero capture is parked. Reviewer leaves STATE/status/LOOP/results/code/
-evidence untouched and does not apply revision/dispatch/commit. Standing
-authorization continues after gates;whole project incomplete;no user blocker.
+Latest review:reviews/review-RE-C038-r3.md,CLOSED PARTIAL at hard ceiling.
+Finalr3 plan and all ten reports archived byte-exact under reviews/archive/RE-C038/
+before successor replacement. Closure/verification/reporter inputs are there.
+Ready transition:reviews/transitions/RE-C038-to-RE-C039.json,written LAST after
+validation and reports reset. Reviewer does not mutate STATE/status or activate.
+Default owns verify-transition,sole NEXT alignment,activation,one reporter and
+acknowledgement. Re-read live gates before first unused1088. Whole project incomplete.

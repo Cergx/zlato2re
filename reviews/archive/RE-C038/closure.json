@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C038",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1078,
+    1087
+  ],
+  "iterations": [
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087
+  ],
+  "counted_starts": 10,
+  "completed_reports": 10,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1078": "completed",
+    "1079": "completed",
+    "1080": "completed",
+    "1081": "completed",
+    "1082": "completed",
+    "1083": "completed",
+    "1084": "completed",
+    "1085": "completed",
+    "1086": "completed",
+    "1087": "completed"
+  },
+  "baseline_iteration": 1077,
+  "review_baseline": 1084,
+  "N": 3,
+  "interval_iterations": [
+    1085,
+    1086,
+    1087
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "outcome": "PARTIAL original ally-state consumed-transition outcome. Known4462/code0 per-member flag and production publication are implemented, and one eight-session real-Tk matrix verifies policy/dialogue/recovery/continuity at scales1/2. No downstream reader of zemfira_decisions, native gate/caller consequence or state-result presentation exists; later evaluation still rewrites the flag before readback. Original acceptance remains unmet. Cycle closes at hard ceiling; no renamed ally-state continuation. Whole project incomplete.",
+  "review_path": "reviews/review-RE-C038-r3.md",
+  "review_sha256": "d984f39d695abe3d9723071380419e45cb9b5b82f8a59d9a5667f5b6fa1bb6eb",
+  "preserved_files": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C038/task-plan-r3.md",
+      "sha256": "588c8a387cd754b3e2a98982880b738e0ff79e4bc93833a7fa493e683a6cef88"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C038/iteration-reports.md",
+      "sha256": "300882b7486cac9a9a45aa45aff336ca29ad84220370aff7d1f79eb5e5e9477b"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C038/global-plan-before-close.md",
+      "sha256": "664eb271e063fe59586abe9a98f61890ce5c4ee1ebe763bbd4e2c117cbf80ef6"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C038/user-actions-before-close.md",
+      "sha256": "ee4088c7bcb85b0cac90268c83cfdf19dbe967c5005a98c7ddfa3a9555ed8ef2"
+    }
+  ],
+  "prior_revision_closures": [
+    "reviews/archive/RE-C038/revision1-closure.json",
+    "reviews/archive/RE-C038/revision2-closure.json"
+  ],
+  "verification_path": "reviews/archive/RE-C038/transition-verification.json",
+  "verification_sha256": "8c4cdc8288c365b60e885eb68514ab61bd2b10cdc4540973f004bc9c25694ea1",
+  "remaining_limits": [
+    "Nonzero-order decision unsupported; no admitted companion LIFE, escape percentage or referenced object.",
+    "BT_ENTS field layout unproven; other-save candidate bytes cannot be transplanted into the admitted slot1 RL_5 session.",
+    "X and world lookup implementation unnamed; flag is session-only, not native-save persistence.",
+    "1085 revision2 labels stale; census reading false despite positive counters; probe not exact entity framing.",
+    "4502 own consumer acceptance and native892/900 result/close/re-entry unobserved; reply/marker/hit/dismiss calculated/PORT_ONLY; Kotar playback unchanged."
+  ],
+  "operational_proxy": {
+    "r3_starts": 3,
+    "r3_retained_tk_sessions": 8,
+    "new_downstream_decision_readers": 0,
+    "new_state_render_comparators": 0,
+    "cpu_time_usage_speedup": "unmeasured"
+  },
+  "next_cycle": "RE-C039",
+  "next_task": "Native current-owner carried-weight aggregate through live inventory summary, actual grant and owner invalidation. Not ally-state, rarity or selected-item tooltip.",
+  "reporter_inputs_path": "reviews/archive/RE-C038/reporter-inputs.json"
+}

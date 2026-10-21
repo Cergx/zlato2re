@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C038",
+  "final_revision": 3,
+  "kind": "strategic_inspection_not_runtime_rerun",
+  "consumer_results": [
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-4462-ablation-scale1/acceptance.json",
+      "sha256": "16062339756d8d41d17484b859af76155348680a1a9d802e197cecd9ceada125",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally-4462-ablation",
+      "scale": 1,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": {},
+      "restored": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "reentry": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "rendered": {
+        "rendered_ally-4462-restored": {
+          "rows": [
+            "Договорились, парень.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-4462-ablation-scale2/acceptance.json",
+      "sha256": "4e74482f7fbd0e20cc3558636b3099fd77f0a66a5c93d8bc01724ed11f821757",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally-4462-ablation",
+      "scale": 2,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": {},
+      "restored": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "reentry": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "rendered": {
+        "rendered_ally-4462-restored": {
+          "rows": [
+            "Договорились, парень.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-4462-refused-scale1/acceptance.json",
+      "sha256": "b95d894e190d485219fbc18f046fd936c0da11edf96a7046fb30d3533a2a9f76",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally-4462-refused",
+      "scale": 1,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": {},
+      "restored": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "reentry": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "rendered": {
+        "rendered_ally-4462-restored": {
+          "rows": [
+            "Договорились, парень.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-4462-refused-scale2/acceptance.json",
+      "sha256": "a45e9ab2a4901fd4d9532438893001cdcfeda20cead000b225555b49da8b87af",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally-4462-refused",
+      "scale": 2,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": {},
+      "restored": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "reentry": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "rendered": {
+        "rendered_ally-4462-restored": {
+          "rows": [
+            "Договорились, парень.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-4462-scale1/acceptance.json",
+      "sha256": "6ecbc3d29c5e5e8753865ac5e8a7adcc1fa80c77eca3f3e4916073841ca896a3",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally-4462",
+      "scale": 1,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "restored": null,
+      "reentry": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "rendered": {
+        "rendered_ally-4462": {
+          "rows": [
+            "Договорились, парень.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-4462-scale2/acceptance.json",
+      "sha256": "69ea07b1472e0f0fa986fa581cb3432dcbebb94c53320ca7200c3ee6246cb208",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally-4462",
+      "scale": 2,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "restored": null,
+      "reentry": {
+        "L2_1.P143_Zemfira": "FLEE"
+      },
+      "rendered": {
+        "rendered_ally-4462": {
+          "rows": [
+            "Договорились, парень.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-contrast-scale1/acceptance.json",
+      "sha256": "5f356404b4861080c14dd265c866552fe98bb05dd6bde17dfc709aaba6f3ba72",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally",
+      "scale": 1,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": null,
+      "restored": null,
+      "reentry": {},
+      "rendered": {
+        "rendered_ally": {
+          "rows": [
+            "Хорошо, я так и сделаю.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    },
+    {
+      "path": "runs/iteration1085-zemfira-ally-production-consumer/ally-contrast-scale2/acceptance.json",
+      "sha256": "e1310624f303ed2a1f8ea1fda708fdc41057175593262fa205f3e4ce106914bd",
+      "iteration": 1085,
+      "revision": 2,
+      "arm": "ally",
+      "scale": 2,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "pins": 39,
+      "mismatched_pins": [],
+      "harness_matches": true,
+      "production_decisions": null,
+      "restored": null,
+      "reentry": {},
+      "rendered": {
+        "rendered_ally": {
+          "rows": [
+            "Хорошо, я так и сделаю.",
+            "*уйти*"
+          ],
+          "diff_bbox": null
+        }
+      }
+    }
+  ],
+  "harness_sha256": "e6fd1cb4523fe5d6971a53174866b2b5bc7184901e311c001d886acc5e08a27d",
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "archive": "reviews/archive/RE-C038/task-plan-r3.md",
+      "sha256": "588c8a387cd754b3e2a98982880b738e0ff79e4bc93833a7fa493e683a6cef88"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "archive": "reviews/archive/RE-C038/iteration-reports.md",
+      "sha256": "300882b7486cac9a9a45aa45aff336ca29ad84220370aff7d1f79eb5e5e9477b"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "archive": "reviews/archive/RE-C038/global-plan-before-close.md",
+      "sha256": "664eb271e063fe59586abe9a98f61890ce5c4ee1ebe763bbd4e2c117cbf80ef6"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "archive": "reviews/archive/RE-C038/user-actions-before-close.md",
+      "sha256": "ee4088c7bcb85b0cac90268c83cfdf19dbe967c5005a98c7ddfa3a9555ed8ef2"
+    }
+  ],
+  "nonowner_preimages": {
+    "AUTONOMOUS_RE_STATE.md": "74fd74396410e47dd123b3130e37e85ba7e7543e457011d68766eabb8ed54e6e",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1081838b71b525b241056473edd82b721823534f0f0e7e34aa7e97e3ec2fe3cf",
+    "reviews/workflow-status.json": "d0174a706542d457b8a6d44cf7364dd3b2d52e9f31860b559c195f68d0c0daa4",
+    "replay/input_play.py": "ebf0b8cb2e25ba34daaf3ef8d9e8b239c732f5cdfd79b3aa3efc7b24f9127a34",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "evidence/product-iteration-1085.json": "63c49d68daf14cd12b192ad5c97e5b7f09c83b55037b30a39fb3e67c179077c5",
+    "evidence/product-iteration-1086.json": "32521b248ae93ccdb61b634eb076ce8d6984981fb45eb23296d699bdc8a18689",
+    "evidence/product-iteration-1087.json": "e9d2c394d9927416b9870aef4161a58d9685acd2d024bae792dd9713ce207ed2"
+  },
+  "census": {
+    "path": "runs/iteration1085-zemfira-ally-production-consumer/save-census.json",
+    "sha256": "547c7b4a2234cb657d92a19c991b13ae8d89bf49029eec4beada565dd3a753c7",
+    "totals": {
+      "saves": 10,
+      "records": 328,
+      "raw_hits": {
+        "Zemfira": 0,
+        "zemfira": 0,
+        "P143": 0,
+        "p143": 0
+      },
+      "record_hits": {
+        "Zemfira": 6,
+        "zemfira": 6,
+        "P143": 6,
+        "p143": 3
+      },
+      "control_person_names_found": 246
+    },
+    "negative_reading_stale": true
+  },
+  "findings": [
+    "Production publishes zemfira_decisions but replay contains no reader of that state field; no native-backed downstream gate/caller consequence or state-result rendering.",
+    "AllyPolicyState.evaluate still uses only policy_of, rewrites flag1 and never reads the prior flag.",
+    "Ablation checks immediate readback, not production_decisions absence before restoration.",
+    "All eight acceptance records retain revision2 metadata although iteration1085 belongs to revision3.",
+    "BT_ENTS probe walks at most three assumed name-plus12-byte entries, then uses a literal find; not a complete entity-layout/closure proof."
+  ],
+  "tests_builds_native_agents_launched": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C038",
+  "kind": "cycle_result",
+  "dispatch_only_after_successor_activation": true,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C038/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C038/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C038/closure.json",
+  "review_path": "reviews/review-RE-C038-r3.md",
+  "verification_path": "reviews/archive/RE-C038/transition-verification.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1085.json",
+    "evidence/product-iteration-1086.json",
+    "evidence/product-iteration-1087.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "transition_receipt": "reviews/transitions/RE-C038-to-RE-C039.json",
+  "output_path": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "outcome": "partial",
+  "acceptance_met": false,
+  "iterations": [
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087
+  ],
+  "instructions": [
+    "Read AGENTS.md and workflow explicitly. Edit only RESULTS_RU and own temporary artifacts; no STATE/code/evidence/plans/agents/runtime.",
+    "Append or repair exactly one Russian cycle_result block for RE-C038, normally60-120 words; verify no completed duplicate first.",
+    "Describe useful production flag/publication and eight clean Tk sessions, but state the original downstream-consumed state transition and state presentation are NOT delivered; no attack/flee motion.",
+    "Keep nonzero-order inputs unsupported and old raw-save negative withdrawn; do not repeat stale census reading or structural-complete claims.",
+    "Native892/900 result remains unobserved; PORT_ONLY/calculated/admitted limits remain.",
+    "Optimization unmeasured. Mention new G3 aggregate outcome only as direction, not delivered behavior; whole project incomplete."
+  ],
+  "verified_source_hashes": {
+    "reviews/archive/RE-C038/task-plan-r3.md": "588c8a387cd754b3e2a98982880b738e0ff79e4bc93833a7fa493e683a6cef88",
+    "reviews/archive/RE-C038/iteration-reports.md": "300882b7486cac9a9a45aa45aff336ca29ad84220370aff7d1f79eb5e5e9477b",
+    "reviews/archive/RE-C038/closure.json": "f65581c27c542bde963fdf55c0f9d8ffef08dd68e9515bc75c5e06c097928573",
+    "reviews/review-RE-C038-r3.md": "d984f39d695abe3d9723071380419e45cb9b5b82f8a59d9a5667f5b6fa1bb6eb",
+    "reviews/archive/RE-C038/transition-verification.json": "8c4cdc8288c365b60e885eb68514ab61bd2b10cdc4540973f004bc9c25694ea1"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C038-to-RE-C039",
+  "closed_cycle": "RE-C038",
+  "next_cycle": "RE-C039",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C038-r3.md",
+  "review_sha256": "d984f39d695abe3d9723071380419e45cb9b5b82f8a59d9a5667f5b6fa1bb6eb",
+  "next_plan_sha256": "d7d8aaaec7daebe4f3039aba06d8f9ccd228e3561ccbe7c21be8bbb1ad79c8d0",
+  "global_plan_sha256": "0e3921bfe6333a03c7cb0b95c92c2a6836d627f5de54f1cfc2204314f76f6f74",
+  "user_actions_sha256": "2db403253eedb7790d037eb2196458ab9e8998718ff15080ef76539bbf5d22ca",
+  "reports_sha256": "22346971206b72c1cbb66cbfbfe8ddf760f26e96e696f212ea7afae5167badde",
+  "closure_path": "reviews/archive/RE-C038/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C038/task-plan-r3.md",
+      "sha256": "588c8a387cd754b3e2a98982880b738e0ff79e4bc93833a7fa493e683a6cef88"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C038/iteration-reports.md",
+      "sha256": "300882b7486cac9a9a45aa45aff336ca29ad84220370aff7d1f79eb5e5e9477b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C038/closure.json",
+      "sha256": "f65581c27c542bde963fdf55c0f9d8ffef08dd68e9515bc75c5e06c097928573"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C038/global-plan-before-close.md",
+      "sha256": "664eb271e063fe59586abe9a98f61890ce5c4ee1ebe763bbd4e2c117cbf80ef6"
+    },
+    {
+      "path": "reviews/archive/RE-C038/user-actions-before-close.md",
+      "sha256": "ee4088c7bcb85b0cac90268c83cfdf19dbe967c5005a98c7ddfa3a9555ed8ef2"
+    },
+    {
+      "path": "reviews/archive/RE-C038/transition-verification.json",
+      "sha256": "8c4cdc8288c365b60e885eb68514ab61bd2b10cdc4540973f004bc9c25694ea1"
+    },
+    {
+      "path": "reviews/archive/RE-C038/reporter-inputs.json",
+      "sha256": "d09023dfba9fb4998879121c1ddab995d3be7e5cb48845b1a8c6e681490b317c"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "iterations": [
+      1078,
+      1079,
+      1080,
+      1081,
+      1082,
+      1083,
+      1084,
+      1085,
+      1086,
+      1087
+    ],
+    "counted_starts": 10,
+    "completed_reports": 10,
+    "unfinished_iterations": [],
+    "failed_iteration_ids": [],
+    "interrupted_iteration_ids": [],
+    "cycle_hard_max": 10,
+    "hard_max_reached": true,
+    "interval_starts_consumed": 3
+  },
+  "successor": {
+    "cycle_id": "RE-C039",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "native-backed current-owner carried-weight aggregate and live inventory consumer",
+    "N": 4,
+    "baseline_iteration": 1087,
+    "review_baseline": 1087,
+    "first_unused_iteration": 1088,
+    "counted_starts": 0
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C038/reporter-inputs.json",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C038-r3.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078-1087=10/10 starts and ten completed reports,no unfinished/failed/interrupted IDs;r1=4/4,r2=3/3,r3=3/3,baseline1077,final review1084,N3. Production publishes known0 flag/FLEE diagnostics after branch and re-entry;one eight-session scale1/2 matrix passes dialogue,recovery,movement and clean Quit,including recovered4512/568 pixels. No downstream zemfira_decisions reader/native gate/state-result presentation;evaluate rewrites flag1 before readback,so original consumed-transition acceptance unmet. Preserve raw1085 revision2 labels,correct attribution;withdraw1084 negative using328-record census counters and qualify its stale negative prose;BT_ENTS probe is localized literal evidence,not complete entity framing/field layout. Nonzero inputs unadmitted,other-save bytes not current slot1 state;X/lookup unnamed;flag session-only;port refusals strictness;4502 own acceptance and native892/900 result/close/re-entry unobserved;choices/marker/hit/dismiss calculated/PORT_ONLY;Kotar unchanged. RE-C039r1/G3/N4,baseline/review1087,0/4,cycle0/10,firstunused1088 selected pending activation/one closed-C038 reporter. Ally-state,rarity and other parked campaigns not resumed. Whole project incomplete.",
+  "current_next_exact": "Verify completed specialist/provider metadata and reviews/transitions/RE-C038-to-RE-C039.json via verify-transition;align factual STATE/sole Current NEXT preserving Iteration1087/all lessons/history and review qualifications;activate and inspect status;dispatch ONE fresh existing @task re-results-reporter with reviews/archive/RE-C038/reporter-inputs.json;verify one complete unique Russian RE-C038 cycle_result and acknowledge reported --cycle RE-C038. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;then begin unused1088 ONCE under RE-C039r1/G3/N4,baseline/review1087,toward native carried-weight aggregate/required ownership-item-quantity producer recovery,live current-owner summary integration across actual Kotar grant/reopen/invalidation,and one composed scale1/2 rendered-total connection-ablation/restoration,required-input refusal/restoration/actual retry,continuity and callback-clean Quit acceptance. No assumed aggregate formula/capacity20.1,ally-state continuation,rarity/tooltip quota,new user gate or project-done claim. Only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C038-to-RE-C039.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C038-to-RE-C039.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C038",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify completed provider metadata first;align factual STATE/NEXT after verify-transition and before activate. Dispatch/verify ONE closed-C038 reporter after activation/status and BEFORE reported. Re-read live gates before begin1088. Reviewer does not apply activation,status,NEXT,reporting or begin.",
+  "pending_review_resolution": "Parent resolves by verified activation;workflow-status remains pending unchanged in this bounded specialist.",
+  "unresolved_blocker": null,
+  "verification_path": "reviews/archive/RE-C038/transition-verification.json",
+  "verification_sha256": "8c4cdc8288c365b60e885eb68514ab61bd2b10cdc4540973f004bc9c25694ea1",
+  "owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "d7d8aaaec7daebe4f3039aba06d8f9ccd228e3561ccbe7c21be8bbb1ad79c8d0",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0e3921bfe6333a03c7cb0b95c92c2a6836d627f5de54f1cfc2204314f76f6f74",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2db403253eedb7790d037eb2196458ab9e8998718ff15080ef76539bbf5d22ca",
+    "AUTONOMOUS_RE_REPORTS.md": "22346971206b72c1cbb66cbfbfe8ddf760f26e96e696f212ea7afae5167badde",
+    "reviews/review-RE-C038-r3.md": "d984f39d695abe3d9723071380419e45cb9b5b82f8a59d9a5667f5b6fa1bb6eb"
+  },
+  "reviewer_verification": "Final plan/reports byte-exact archives and ten-start/ten-report accounting verified BEFORE reset;closure/review/successor metadata checked;new reports empty;nonowner hashes unchanged;ready receipt written LAST. No runtime/tests/builds/staging/commit. Parent owns application and reporting."
+}
