@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1071,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 3,
+  "title": "One frozen harness proves the expanded 899 text on the rendered surface, the ablation, the post-rejection retry and the full route",
+  "status": "COMPOSED_ACCEPTANCE_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "On ONE frozen harness and production revision, is the expanded 899 text verified on the scheduled rendered surface, is the expansion connection load-bearing there, and does the route survive a rejected topic reply and continue to 900, 15090, the movement and a clean Quit?",
+  "method": "A single new harness revision serves all three arms, and each arm runs at scales 1 and 2 in fresh real-Tk RL_5 sessions: the composed positive route, the connection-only ablation and the missing-capture control with its restoration and retry.",
+  "uncertainty_reduced": [
+    "THE EXPANDED 899 TEXT IS VERIFIED ON THE RENDERED SURFACE (PROVEN_RUNTIME, real Tk, scales 1 and 2): the composed arm compares the viewer's scheduled dialogue box against the composed expectation of the expanded rows and the difference is EMPTY (diff_bbox null) - the presented text is proven by the rendered pixels, not only by the page and delivery records, which is the gap the r2 review named.",
+    "THE CONNECTION-ONLY ABLATION IS MATCHED ON THE SAME REVISION (PROVEN_RUNTIME, scales 1 and 2): with ONLY the token-expansion connection removed, the same route renders the RAW packaged token instead (diff_bbox null against the raw rows), and the rest of the route is unchanged, so the expansion connection is what produces the rendered name.",
+    "THE POST-REJECTION TOPIC RETRY IS PROVEN (PROVEN_RUNTIME, scales 1 and 2): with the admitted capture unavailable the topic reply fails closed - the topic page is not published, a visible error is shown and the session state and the party roster are untouched - the capture is then restored IN THE SAME SESSION and the 6645 reply is RETRIED, which recovers the topic page 899/900 with the expanded text (again rendered, diff_bbox null). The r2 review's gap - the control run never retried the reply - is closed.",
+    "THE FULL ROUTE STILL COMPLETES AFTER THE REJECTION (PROVEN_RUNTIME, scales 1 and 2): after the recovered topic page the authored reply 900 closes the dialogue, the re-entry shows the party page 15090, the movement resumes and settles, and every session ends callback-clean with 0 errors and 0 failures.",
+    "THE ACCEPTANCE ARTIFACTS BELONG TO THIS MILESTONE: the harness is a new revision under runs/iteration1071-zemfira-composed-acceptance/ with its own run directories and arm labels, and the eight earlier acceptance JSONs with their stale 1060/C034 metadata are not reused as this milestone's acceptance.",
+    "NOTHING WAS FABRICATED: the presented name is the native session's own admitted value, no token was guessed away, the raw SDB text is unchanged and separately attributable, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is the r3 acceptance the review required: the composed proof on one frozen revision. The production code is unchanged since Iteration1070, and the suite stays green at 427 tests."
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1071-zemfira-composed-acceptance/composed-scale1", "result": "clean_exit true; 0 errors, 0 failures; the rendered topic dialoguE box matches the expanded rows exactly (diff_bbox null) and the route continues to 900, 15090, the movement and a clean Quit"},
+      {"run": "runs/iteration1071-zemfira-composed-acceptance/composed-scale2", "result": "the same composed acceptance at scale 2"},
+      {"run": "runs/iteration1071-zemfira-composed-acceptance/expansion-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures; the rendered topic dialoguE box matches the RAW packaged rows exactly"},
+      {"run": "runs/iteration1071-zemfira-composed-acceptance/expansion-ablation-scale2", "result": "the same matched ablation at scale 2"},
+      {"run": "runs/iteration1071-zemfira-composed-acceptance/expansion-controls-scale1", "result": "clean_exit true; 0 errors, 0 failures; the missing capture is refused, the capture is restored, the 6645 reply is retried and the topic page 899/900 with the expanded text is recovered and rendered"},
+      {"run": "runs/iteration1071-zemfira-composed-acceptance/expansion-controls-scale2", "result": "the same control and retry at scale 2"}
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 427 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The engine's setter of the native runtime default table (DAT_1407fcc8+4) is not located, so the value is admitted from the session rather than derived statically.",
+    "The other packaged tokens ('%%money', '%%price', '%%race_race') stay unsupported: their native values are runtime values this port does not have.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position."
+  ],
+  "next_milestone": "The r3 acceptance is achieved on one frozen revision. The next bounded step is the r3 interval review, which should close RE-C036 with the honest remaining limits or extend the same cycle with a new finite budget.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1071
+  }
+}

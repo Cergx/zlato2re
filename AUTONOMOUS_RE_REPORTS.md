@@ -168,3 +168,25 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** The r2 interval review is due: it decides whether RE-C036 closes with the honest remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or whether the same cycle continues with a new finite budget. Evidence: `evidence/product-iteration-1070.json`; runs: `runs/iteration1070-zemfira-expansion-controls/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1071, "iteration_id": "Iteration1071", "cycle_id": "RE-C036", "started_utc": "2026-10-21T10:22:26.055682+00:00"} -->
+
+<!-- re-report {"iteration": 1071, "iteration_id": "Iteration1071", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "752a6e1c237a40447c9a8d07460724005bd64d6b345086201344cef0234c04eb"} -->
+# Iteration1071 — RE-C036 r3 (G2, 1/3) — one frozen harness proves the composed acceptance
+
+**Outcome: completed.** The r3 acceptance the review required is now achieved on ONE frozen harness and production revision: the expanded 899 text is verified on the scheduled rendered surface, the expansion connection is discriminated there, and the route survives a rejected topic reply and continues to 900, 15090, the movement and a clean Quit.
+
+**The expanded 899 text is verified on the rendered surface (proven runtime, real Tk, scales 1 and 2).** The composed arm compares the viewer's scheduled dialogue box against the composed expectation of the expanded rows and the difference is EMPTY (`diff_bbox` null) — the presented text is proven by the rendered pixels, not only by the page and delivery records, which is the gap the r2 review named.
+
+**The connection-only ablation is matched on the same revision (proven runtime, scales 1 and 2).** With ONLY the token-expansion connection removed, the same route renders the RAW packaged token instead (again `diff_bbox` null) and the rest of the route is unchanged, so the expansion connection is what produces the rendered name.
+
+**The post-rejection topic retry is proven (proven runtime, scales 1 and 2).** With the admitted capture unavailable the topic reply fails closed — the topic page is not published, a visible error is shown, the session state and the party roster are untouched — the capture is then restored IN THE SAME SESSION and the 6645 reply is RETRIED, which recovers the topic page 899/900 with the expanded text (again rendered). The r2 review's gap — the control run never retried the reply — is closed.
+
+**The full route still completes after the rejection (proven runtime, scales 1 and 2).** The authored reply 900 closes the dialogue, the re-entry shows the party page 15090, the movement resumes and settles, and every session ends callback-clean with 0 errors and 0 failures.
+
+**The acceptance artifacts belong to this milestone.** The harness is a new revision under `runs/iteration1071-zemfira-composed-acceptance/` with its own run directories and arm labels, and the eight earlier acceptance JSONs with their stale 1060/C034 metadata are not reused as this milestone's acceptance.
+
+**Nothing was fabricated.** The presented name is the native session's own admitted value, no token was guessed away, the raw SDB text is unchanged and separately attributable, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices.
+
+**Next.** The r3 interval review is due: it decides whether RE-C036 closes with the honest remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or whether the same cycle continues with a new finite budget. Evidence: `evidence/product-iteration-1071.json`; runs: `runs/iteration1071-zemfira-composed-acceptance/`.
+<!-- /re-report -->
