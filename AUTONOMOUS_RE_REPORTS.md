@@ -30,3 +30,27 @@ ignored operation or renamed native892 campaign. PORT_ONLY/admitted labels stay.
 Ready receipt: reviews/transitions/RE-C034-to-RE-C035.json.
 
 Append canonical start/report markers below through tools/re_workflow.py.
+
+<!-- re-start {"iteration": 1062, "iteration_id": "Iteration1062", "cycle_id": "RE-C035", "started_utc": "2026-10-21T07:50:45.689603+00:00"} -->
+
+<!-- re-report {"iteration": 1062, "iteration_id": "Iteration1062", "cycle_id": "RE-C035", "outcome": "completed", "body_sha256": "f1709756abebfe07342a223fb96b7a0928771dbf8966981fca445f19df01d521"} -->
+# Iteration1062 — RE-C035 r1 (G2, 1/4) — the authored 900 branch recovered exactly
+
+**Outcome: completed.** The plan's first work item for RE-C035 is done: the exact authored 900 path, the native command semantics, the required producers and the resulting entry conditions are recovered. The port production code is unchanged; the integration is the next milestone.
+
+**The authored 900 branch is exactly three steps (proven packaged, D143 member `scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs`, sha256 `2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd`).** Node 314 issues command `0x04000008` with the single string argument `L2_1.P143_Zemfira`; node 318 writes the script variable `L23_zevfira_povtor = 4.0`; node 321 issues `D_CloseDialog(0)`. The branch was walked with the strict evaluator's own control-flow rules, so the visited path is the authored one and not an inferred summary.
+
+**Command `0x04000008` is `RS_RemoveFromHeroPartyName` (proven static, Server.dll).** The registry function `0x14042464` registers the ID `0x04000008` with the name pointer `0x14091ADC` and the handler `0x14041E24` (the push sequence at `0x14042B3B` and `0x14042B50`). The name was read from the authoritative binary through the PE section map, not guessed — so the effect is named from the native registry, not from the reply wording.
+
+**The native handler semantics are recovered (proven static, `0x14041E24`).** The handler validates the argument type through `FUN_14038c6c`, resolves the person by script name through `FUN_1402914c` (the same resolver the `RS_PersonAddItem` handler uses), locates the person's slot through `FUN_14027f7c`, tests the party-membership bitset at `world+0x2568`, reads the party roster array at `world+0x2564` and calls `FUN_14017134` with the person's party index: it removes that person from the hero's party roster.
+
+**The resulting entry conditions are exact (proven packaged + proven static).** After the 900 branch a fresh dialogue entry with `L23_zevfira_povtor = 4.0` produces `D_Say(15090)`, `D_PlaySound('Zemfira\rada_tebja_videt.ogg')` and command `0x04000007` with the same person name. The registry maps `0x04000007` to `RS_AddToHeroPartyName` (name pointer `0x14091AC4`, handler `0x14041D28`), so the authored script removes Земфира from the hero's party and later adds her back — a closed authored loop whose re-entry page consumes the state write.
+
+**The re-entry gate is exact (proven static + admitted save).** The branch is selected by a tag-10 comparison of the script variable `HeroHasParty` against a tag-15 node; the captured native operator table shows that native case `0xf` returns the SECOND child's value, so the gate is `HeroHasParty > 1.0`, and the admitted RL_5 save holds `HeroHasParty = 2.0`, so the branch is reachable with admitted data. The port's evaluator currently rejects this shape.
+
+**The sibling 4391 branch is also recovered (proven packaged).** The 4443 reply issues `D_Say(9741)`, command `0x0400000A` (`RS_AllyCmd`, name pointer `0x14091BB0`, handler `0x14042308`) with `L2_1.P143_Zemfira` and `CMD_ALLY_ALL_TARGET`, and `D_Answer(568)`. The port still fails closed on it; its producer is not recovered.
+
+**Nothing was fabricated and no scope was invented.** No wait flag, no party owner, no result page and no close were guessed; no native reply was observed or claimed; the ESC probe was not repeated.
+
+**Next.** Iteration1063 integrates the recovered contract: the two party commands with their exact argument shape, the `L23_zevfira_povtor` write, the tag-15 comparison operand and the `HeroHasParty` variable, with a bounded party model in which the removal is a real consumed state with admitted membership — followed by the composed real-Tk consumer at scales 1 and 2. Evidence: `evidence/product-iteration-1062.json`; runs: `runs/iteration1062-zemfira-900-command/`.
+<!-- /re-report -->
