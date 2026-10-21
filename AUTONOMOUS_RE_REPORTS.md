@@ -88,3 +88,23 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1091 identifies the client actor proxy's vtable through the proxy's own construction or its class's vtable store, so the `+0x3C` accessor can be read and the port's aggregate compared with the engine's rule; the r1 interval review is due after that fourth start. Evidence: `evidence/product-iteration-1090.json`; runs: `runs/iteration1090-client-weight-accessor/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1091, "iteration_id": "Iteration1091", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:48:04.165+00:00"} -->
+
+<!-- re-report {"iteration": 1091, "iteration_id": "Iteration1091", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "3f4b54f2c02294a56c045d32e6108ad9653f2f3db53f262273d88dca543a8c96"} -->
+# Iteration1091 — RE-C039 r1 (G3, 4/4) — the accessor hunt is bounded to an exact next step
+
+**Outcome: completed.** The r1 interval's fourth start bounds where the native's carried-weight accessor can live and names the only remaining route to it, without claiming the accessor.
+
+**The carried weight is a client-side computation (proven static, the table censuses).** The server's type-2 actor vtable (`0x1408E4A8`) has fourteen slots and ends at `+0x34`, so the server's actor class has no `+0x3C` accessor; the client's type-2 **entity** vtable (`0x12125B28`) has six slots. The carried value is therefore computed by the CLIENT's actor proxy, exactly as the retained Iteration1026 producer code shows.
+
+**The actor proxy's own methods are not vtable entries (proven static, a bounded negative with a positive control).** The proxy's key setter (`0x1201B034`), its count call (`0x1201FAB4`), its modifier lookup (`0x1201B1C4`) and the rounding helper (`0x12004794`) occur nowhere in the client's data as vtable pointers, while the ITEM class's table IS identified by its `+0x3C` slot, whose target (`0x12035758`) reads an item record's kind, flags and limit — a positive control for the table census.
+
+**The proxy's setter call sites are methods, not a constructor (proven static, the xrefs).** The proxy's key setter has twelve call sites, and the one nearest the panel producer (`0x1201E398`) is another attribute method rather than a construction site, so the vtable store was not reached from that direction either.
+
+**The exact next step is the proxy's own vtable store (a named next step, not a claim).** The client's actor proxy must be identified where its class's vtable is written into a freshly allocated proxy, which is the only place that yields the table's address and therefore the `+0x3C` target; the server's table, the client's entity table and the twelve long tables are excluded by the item control.
+
+**The port's aggregate remains a reconstruction (honest limit).** The engine-side rule is still not transcribed, so the port's once-per-record sum stays the port-level choice it is and the maximum carry stays unsupported, exactly as the live summary states. Nothing was fabricated: no accessor address, vtable address, weight rule, maximum formula or denominator was invented, and every claim is a read-only query with its manifest. The suite is 443 tests OK.
+
+**Next.** The r1 interval review, due after this fourth start. The successor direction is the client actor proxy's vtable store — the only remaining route to the `+0x3C` accessor — and, if that stays closed, the explicit decision to keep the engine-side rule unrecovered and to carry the port's reconstruction with its stated limits. Evidence: `evidence/product-iteration-1091.json`; runs: `runs/iteration1091-actor-proxy-vtable-*/`.
+<!-- /re-report -->
