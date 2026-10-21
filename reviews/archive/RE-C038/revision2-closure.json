@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C038",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "partial",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "iteration_range": [
+    1078,
+    1084
+  ],
+  "iterations": [
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084
+  ],
+  "counted_starts": 7,
+  "completed_reports": 7,
+  "recorded_outcomes": {
+    "1078": "completed",
+    "1079": "completed",
+    "1080": "completed",
+    "1081": "completed",
+    "1082": "completed",
+    "1083": "completed",
+    "1084": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "baseline_iteration": 1077,
+  "review_baseline": 1081,
+  "N": 3,
+  "interval_iterations": [
+    1082,
+    1083,
+    1084
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "next_review_baseline": 1084,
+  "next_N": 3,
+  "remaining_cycle_capacity": 3,
+  "cycle_hard_max": 10,
+  "outcome": "PARTIAL original acceptance. Explicit code0 now writes stored per-member session flag1, with actual same-session state-write/input restoration retries and positive4512/568 composed pixels at scales1/2. Re-entry readback is harness-only; no subsequent/downstream production flag consumer or rendered state consequence.1083 common harness lacks4443 contrast. SAME cycle r3/N3 finishes ORIGINAL known0 production-consumer acceptance, not nonzero-order capture. Reported1084 raw-literal negative is not structural actor-record absence proof.",
+  "review_path": "reviews/review-RE-C038-r2.md",
+  "review_sha256": "7cb6730de150cac563800ae4072dec63ef9503053e76dbf14742ba52fe962e12",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C038/task-plan-r2.md",
+      "sha256": "c090f8bcb67721e02f2178bb5a801d430aeded395db191194504f0715aefb557"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C038/iteration-reports-before-r3.md",
+      "sha256": "b2c78c3956f2d3287dd6043c23940ba53acfc71aed5a3f06956510b9ba4ac6e5"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C038/global-plan-before-r3.md",
+      "sha256": "e2d4399c0f61c98f592845ad2826ef2fb7be7167bb55d33d87ec8afab29a7b7b"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C038/user-actions-before-r3.md",
+      "sha256": "392764e53f1c05e35f6daac3df29188778ff63ae4e15657629516942016c8d47"
+    }
+  ],
+  "canonical_report_suffix_sha256": "d1900035c2d1397f42710f7dc4874e240b90b55d02967d52ffb2f897f06ab5ac",
+  "original_consumer_acceptance_text_sha256": "962670e34a06121ab3f8478b0438c538ecfe090494b17295b7ff54ef9a3eaa7a",
+  "report_reset": false,
+  "reporter_required": false
+}

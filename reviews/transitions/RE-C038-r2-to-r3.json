@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C038-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C038",
+  "next_cycle": "RE-C038",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1084,
+  "preserved_iterations": [
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084
+  ],
+  "review_path": "reviews/review-RE-C038-r2.md",
+  "review_sha256": "7cb6730de150cac563800ae4072dec63ef9503053e76dbf14742ba52fe962e12",
+  "next_plan_sha256": "588c8a387cd754b3e2a98982880b738e0ff79e4bc93833a7fa493e683a6cef88",
+  "global_plan_sha256": "664eb271e063fe59586abe9a98f61890ce5c4ee1ebe763bbd4e2c117cbf80ef6",
+  "user_actions_sha256": "ee4088c7bcb85b0cac90268c83cfdf19dbe967c5005a98c7ddfa3a9555ed8ef2",
+  "reports_sha256": "c64c32f1533488aedbd4cb5cbd802680c20fdbe5f5e012e51256dd59e49149c3",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C038/task-plan-r2.md",
+      "sha256": "c090f8bcb67721e02f2178bb5a801d430aeded395db191194504f0715aefb557"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C038/iteration-reports-before-r3.md",
+      "sha256": "b2c78c3956f2d3287dd6043c23940ba53acfc71aed5a3f06956510b9ba4ac6e5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C038/revision2-closure.json",
+      "sha256": "114131c32261f3b8362ec385bf169f70cf6968524f39cb154ad3c9c3739c74ec"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C038/global-plan-before-r3.md",
+      "sha256": "e2d4399c0f61c98f592845ad2826ef2fb7be7167bb55d33d87ec8afab29a7b7b"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C038/user-actions-before-r3.md",
+      "sha256": "392764e53f1c05e35f6daac3df29188778ff63ae4e15657629516942016c8d47"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C038/revision2-closure.json",
+  "verification_path": "reviews/archive/RE-C038/revision3-verification.json",
+  "verification_sha256": "24d69cce344920e8b743594d53f33a9105d03946da9ff42c4702411f87e32aa1",
+  "recovery_path": "reviews/transitions/RE-C038-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "a3e936cd970e4141f56f7c5fd5f801d5b75da1bf99e929c309a25de7d9f394c3",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1077,
+  "cycle_started_iterations": 7,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "old_interval_unused_starts": 0,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "d1900035c2d1397f42710f7dc4874e240b90b55d02967d52ffb2f897f06ab5ac",
+  "original_consumer_acceptance_text_sha256": "962670e34a06121ab3f8478b0438c538ecfe090494b17295b7ff54ef9a3eaa7a",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Preserve factual high-water1084, all seven starts1078-1084 and seven completed canonical reports, every lesson/history entry and earlier supersessions. Record r2 reviewed PARTIAL for ORIGINAL acceptance; do not rewrite canonical report bodies or raw captures.",
+    "Qualify1082-1084 completion claims: real per-member session flag1 storage and immediate stored readback are supported; normal subsequent/downstream production consumption and rendered state consequence remain absent. Harness1555-1557 invokes re-entry readback directly.1083 full six-session matrix omits4443; restored cases have no rendered_* comparator; positive4512/568 pixel proof remains valid.",
+    "Qualify1084 as REPORTED ten-save raw Zemfira/P143 literal negative with reported BT_PNAME control, no retained per-save census/control/source hashes in assigned run. This is not structural proof that no saved actor record exists or live capture is the only possible source; admitted companion inputs remain unavailable. No new save or capture campaign is selected.",
+    "Verify completed specialist/provider metadata, run verify-revision, align factual STATE and replace its single Current NEXT, then apply revise; never activate this in-cycle receipt. Parent owns review/workflow-status mutation. No reset, reporter or cycle rename.",
+    "Re-read live STATE/plan/status/mode/STOP/one-primary/ownership. Begin first-unused1085 ONCE in SAME RE-C038r3/G2,N3,review1084,original baseline1077,cycle7/10. Finish original known0 downstream production gate/caller consequence and subsequent evaluation, then one common-harness scale1/2 full matrix. At10 total starts close honestly and select a genuinely different outcome; continue authorized run after required gates. Only operator clears STOP."
+  ],
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C038-r2-to-r3.json with verify-revision; align STATE/sole NEXT preserving1084,all seven starts/reports,lessons/history and r2 qualifications; apply revise,NOT activate. SAME RE-C038r3/G2,N3 NEW,review1084,original baseline1077,0/3 interval,cycle7/10,firstunused1085. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership; begin1085 ONCE to finish ORIGINAL known0 downstream production state consumer/caller consequence and subsequent production evaluation,including after568 close/re-entry; then ONE common retained harness/production/input scale1/2 matrix with4462 positive,4443 unsupported-decision contrast,only-new-state connection ablation and same-session restoration/actual retry,required-input refusal/restoration/actual retry,scheduled4512/568 and state/consequence presentation,movement and callback-clean Quit. Preserve unknown inputs;no diagnostic-only/no-op consumer,full AI,nonzero-order/save/lookup capture prerequisite,native892 retry,cycle rename or project-done claim. Review by1087 or standing early criteria;at10 starts close honestly/reselect. No cycle close/reset/reporter now;standing authorization continues after gates;only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C038-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C038-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify completed child/provider metadata;verify-revision;parent aligns factual STATE/sole NEXT and supersessions;revise;status;re-read live gates before begin1085. Reviewer does not apply revision or edit STATE/status.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Verbatim preimages and recovery verified before owner edits;seven starts/canonical report suffix and original acceptance bytes preserved;12 retained consumers parsed with39 current pins/harness checks;nonowners unchanged. Ready receipt written LAST. No new runtime/research/tests/builds/agents/git/model-map changes;parent owns application and behavioral verification."
+}

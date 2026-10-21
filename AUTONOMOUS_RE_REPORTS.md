@@ -1,49 +1,53 @@
-<!-- re-reports {"cycle_id":"RE-C038","revision":2,"review_baseline":1081,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C038","revision":3,"review_baseline":1084,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C038 SAME cycle r2/G2,N3 NEW,original baseline1077,review1081,
-0/3 interval,cycle4/10,firstunused1082. r1 spent4/4;four completed canonical
-reports1078–1081,no failed/interrupted/unfinished IDs. Review PARTIAL,
-acceptance_met:false for ORIGINAL bounded native state-transition outcome.
-No close,report reset,successor activation or reporter;all bodies below stay
-verbatim. Prior r1 plan/reports and preimages were archived/verified BEFORE
-metadata replacement:reviews/archive/RE-C038/. Ready revision:
-reviews/transitions/RE-C038-r1-to-r2.json. Review:reviews/review-RE-C038-r1.md.
+RE-C038 SAME cycle r3/G2,N3 NEW,original baseline1077,review1084,
+0/3 interval,cycle7/10,firstunused1085. r1 spent4/4;r2 spent3/3.
+Seven starts1078–1084,seven completed canonical reports,no failed/interrupted/
+unfinished IDs. Review PARTIAL,acceptance_met:false for ORIGINAL outcome.
+Only three starts remain;at10 close honestly/reselect,no renamed continuation.
+No cycle close,report reset,successor activation or reporter. All canonical
+bodies below remain verbatim. r2 plan/reports/global/user preimages verified
+BEFORE edits:reviews/archive/RE-C038/. Review:reviews/review-RE-C038-r2.md.
+Ready revision:reviews/transitions/RE-C038-r2-to-r3.json.
 
-Current review qualification SUPERSEDES historical completion prose below:
-1081 implements explicit-code0 FLEE decision READBACK,not a persisted+0x6d0
-transition or subsequent production state consumer. Four real-Tk positives
-at scales1/2 prove4462→4512/568/code0/NO_POLICY and4443 contrast,policy
-persistence,movement/clean Quit. No executed NEW decision-state connection
-ablation/restoration/refused-input recovery. Retained JSON iteration1077
-labels are stale;preserve originals. Initial886 pixels are not4512 proof.
-Absent policy is unknown,not proven0. Nonzero order with flag0 RETURNS,
-not ATTACK;broader decision execution remains unsupported. Reported4485-entry
-announcement literal absence is not proof of no generic script handling.
+Review qualification SUPERSEDES historical completion prose below:
+1082 adds real per-member session flag storage and explicit4462/code0→flag1.
+1082/1083 prove state-write ablation and required-input refusal,each restored
+in-session with an actual retry at scales1/2,568 close/re-entry persistence,
+movement and clean Quit.1083 positive4512/568 pixels have empty composed diff.
+BUT production only writes state/last readback;the re-entry readback is invoked
+by the HARNESS,not a subsequent production consumer. No rendered state/gate
+consequence is verified. Restored cases have no rendered_* comparator.
+1083's six executed sessions omit4443;its contrast is in another1082 harness.
+Original downstream/subsequent production acceptance remains unmet.
 
-Preserve1078/1079 canonical wording and their evidence/STATE supersessions:
-threshold uses+0x6c4 times0.01 times computed unnamed X; +0x6c8 feeds sibling;
-correct threshold artifact is1080; recorded X clamp[1,999],+0xf58 unnamed.
-4502 evaluates authored close but lacks own consumer acceptance.4462 now has
-positive consumer acceptance with the state/rendered-frame qualifications.
-Native892/900 result/close/re-entry remain unobserved;group admission and
-PORT-level refusals stay explicit;reply rows/marker/hit/dismiss calculated/
-PORT_ONLY;Kotar unchanged.39 exit-time pins mean38 modules plus capture,
-not every configured input/pre-run immutability/native pixel parity.
+1084 REPORTS a ten-save raw Zemfira/P143 negative with a BT_PNAME control.
+Its run retains only a report,no per-save census artifact/hashes. Literal
+absence does NOT structurally prove no saved actor record or that a live
+capture is the only source. No new save/capture campaign is selected.
+Companion LIFE/threshold/reference remain unavailable in admitted port inputs.
 
-r2 finishes SAME original outcome:known4462/code0 producer→persisted per-member
-state flag1→actual subsequent/downstream production consumer,then composed
-scale1/2 contrast/connection-only ablation/in-session restoration and actual
-retry/refused-input recovery/rendered4512/continuity/movement/Quit. Missing
-companion LIFE/threshold/reference does not block this bounded subset;
-no full combat AI or nonzero/save/lookup prerequisite. C037 stays completed.
-Default owns factual STATE/status/revision application;only operator clears
-STOP. Standing authorization continues;whole project incomplete.
+Preserve earlier supersessions:missing order is unknown,not0;nonzero order
+with flag0 returns,not ATTACK;threshold uses+0x6c4 times0.01 times unnamed X;
+ +0x6c8 feeds sibling;correct artifact1080;X clamp[1,999],+0xf58 unnamed.
+1081 original consumed-transition claim is withdrawn;its stale1077 JSON labels
+are corrected only by later attribution,not raw rewrites. Reported4485-entry
+literal absence is not universal no-script-handling proof.4502 has authored
+close but no own consumer acceptance. Native892/900 result/close/re-entry
+unobserved;PORT-level strictness/roster admission remain;reply rows and marker/
+hit/dismiss calculated/PORT_ONLY;Kotar unchanged;session flag is not native save.
+39 exit-time pins cover38 replay modules plus name capture,not every configured
+input/pre-run immutability/native pixel parity. C037 remains completed.
 
-Append canonical start/report markers below through tools/re_workflow.py
-after revision/live mode/STOP/one-primary/ownership gates. Existing bodies
-are immutable,not reset or rewritten by this revision.
+r3 finishes SAME original known0 outcome:minimal native-backed downstream
+gate/caller consequence→actual subsequent production consumption of stored
+state→one common-harness scale1/2 positive/contrast/connection-restoration/
+input-restoration/rendered state/re-entry/movement/Quit acceptance. No full AI
+or nonzero-order/save/lookup prerequisite. Default owns STATE/status/revise;
+only operator clears STOP. Append through re_workflow.py after live gates;
+preserve every canonical start/report below. Whole project remains incomplete.
 
 <!-- re-start {"iteration": 1078, "iteration_id": "Iteration1078", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:16:16.265750+00:00"} -->
 

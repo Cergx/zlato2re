@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C038",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C038/task-plan-r2.md",
+      "sha256": "c090f8bcb67721e02f2178bb5a801d430aeded395db191194504f0715aefb557"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C038/iteration-reports-before-r3.md",
+      "sha256": "b2c78c3956f2d3287dd6043c23940ba53acfc71aed5a3f06956510b9ba4ac6e5"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C038/global-plan-before-r3.md",
+      "sha256": "e2d4399c0f61c98f592845ad2826ef2fb7be7167bb55d33d87ec8afab29a7b7b"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C038/user-actions-before-r3.md",
+      "sha256": "392764e53f1c05e35f6daac3df29188778ff63ae4e15657629516942016c8d47"
+    }
+  ],
+  "nonowner_before": {
+    "AUTONOMOUS_RE_STATE.md": "611eb84d63064077eacc48161b4e7f925c3ed5044536b7f4179cfd14bb881de8",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1081838b71b525b241056473edd82b721823534f0f0e7e34aa7e97e3ec2fe3cf",
+    "reviews/workflow-status.json": "30c8099f90e6433706470e0ec194f60c775656e9757d0d19e42b077633ae3837",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/input_play.py": "f90d66e02ba58e81f9c647ff3834659102017095fa44766e6deda704fcdf63cc",
+    "tests/test_ally_policy.py": "47ef600988b2b1c05749461d907aa6f8e8e1d80546152d4e7602d73e41a85d34",
+    "evidence/product-iteration-1078.json": "a172b28bbb51b216273e51f870d8461b4e080bfb88811a865c895db7de530e21",
+    "evidence/product-iteration-1079.json": "93dfea6528b5f901cc6d9f5d230a97eea08c908530c303d1f56851964b0e7905",
+    "evidence/product-iteration-1080.json": "102b71971375a297b2322f5a44a346c32ac5d10fc74d1f1f6fec3de3f8f4bec9",
+    "evidence/product-iteration-1081.json": "27761423311dc21dbf19a72bf640f2ad05c4f8776dae8c4e10ae5a735ad31fd1",
+    "evidence/product-iteration-1082.json": "d207d8d1f7311b1b013dad7dd8e1aec4427263b4e1a27aa6182f003850009715",
+    "evidence/product-iteration-1083.json": "23d24bd9c84d9210e796908653a9c35fb6c1d82e125b3a07f3a60926133e8fe0",
+    "evidence/product-iteration-1084.json": "75a5f176c1c093b3c23ec784dfde11ffe9f8b2baf36cb67021d443c06cbb500d"
+  },
+  "canonical_report_suffix_sha256": "d1900035c2d1397f42710f7dc4874e240b90b55d02967d52ffb2f897f06ab5ac",
+  "original_consumer_acceptance_text_sha256": "962670e34a06121ab3f8478b0438c538ecfe090494b17295b7ff54ef9a3eaa7a",
+  "status": "preimages_verified_before_owner_replacement"
+}
