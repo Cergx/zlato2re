@@ -94,3 +94,25 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** Iteration1068 closes the value link — locate the engine's setter of the `HeroName` script variable, or read that variable's live value in one bounded native session and compare it with the admitted hero actor name record — so the expansion can be integrated into the Земфира page presentation with a proven contract. Evidence: `evidence/product-iteration-1067.json`; runs: `runs/iteration1067-zemfira-heroname-substitution/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1068, "iteration_id": "Iteration1068", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:27:30.109727+00:00"} -->
+
+<!-- re-report {"iteration": 1068, "iteration_id": "Iteration1068", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "d275a71c7e8254197da5f553ad6a2234417f67a512330148ff6993f17ca7ae40"} -->
+# Iteration1068 — RE-C036 r1 (G2, 4/4) — the %%HeroName value join is closed
+
+**Outcome: completed.** The r1 interval budget is spent with the outcome achieved: the `%%` formatting contract (1067) and the session's token value (1068) are both proven. This milestone also corrects Iteration1066's identification.
+
+**The value join is closed (proven runtime + proven static).** The native token expander `FUN_14043638` compares the token name with the literal `'HeroName'` (`FUN_14074260` is a case-insensitive string comparison) and, when they match, copies the bytes at `DAT_1407fcc8+4` into the output slot. In the configured RL_5 session that runtime table is at `0x39b1800` and its +4 bytes are `Cergx` — so the `%%HeroName` token expands to `Cergx`.
+
+**Two independent native sources agree in the same session (proven runtime).** The client's hero entity (client entity id 1, the controlled hero) carries `Cergx` in its name region at `pointer+0x44`, and the Server's runtime default table at +4 carries the same `Cergx`. The value is therefore not a single-source artefact.
+
+**The Iteration1066 identification was wrong and is corrected here.** The Server ACTOR name record at `actor+0x48` reads `Hero`, but that is a different field — the Iteration921 initializer's literal default, copied into the actor's name record when the record is empty — and not the token's value. Iteration1066 named that field as the session's hero name; the live value of the token is `Cergx`. The correction is recorded in the live STATE; the Iteration1066 product and report keep their original text and are not rewritten.
+
+**The configured username is unrelated (proven runtime).** The configured game's `cl_username Вертас` is neither the token's value nor the client's hero name region, so the plan's exclusion of a copied Вертас fixture is answered by the native value itself.
+
+**The engine's setter of the runtime table is not located, but the value is admitted.** The table is filled at start-up (its global reads 0 in the file), so the port cannot derive the value statically; it takes the admitted session value and labels the expansion as native-backed formatting plus an admitted session value.
+
+**Nothing was fabricated.** No name was invented, no token expansion was guessed, the raw SDB text is unchanged, and the port still shows the raw `%%HeroName` token because the integration is the next step.
+
+**Next.** The r1 interval review is due: it should consider the bounded presentation change — expand the `%%HeroName` token in the Земфира page text with the admitted session value under the recovered native formatting contract, keep the raw SDB text separately attributable, and prove it through the real dialogue presentation at scales 1 and 2. Evidence: `evidence/product-iteration-1068.json`; runs: `runs/iteration1068-zemfira-heroname-default-table/`.
+<!-- /re-report -->

@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1068,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 1,
+  "title": "The %%HeroName value is closed: the native token expands to the session's hero name 'Cergx', and the Iteration1066 identification was wrong",
+  "status": "VALUE_JOIN_CLOSED; INTEGRATION_PENDING; THE_1066_CLAIM_IS_CORRECTED",
+  "missing_gameplay_contract": "What value does the native '%%HeroName' token expand to in the configured RL_5 session?",
+  "method": "One bounded read-only native session that reads the Server's runtime default table (the global DAT_1407fcc8 and the bytes at +4, exactly the source the native token expander copies) next to the client entity's name region, the server actor's name record and the configured username.",
+  "uncertainty_reduced": [
+    "THE VALUE JOIN IS CLOSED (PROVEN_RUNTIME + PROVEN_STATIC): the native token expander FUN_14043638 compares the token name with the literal 'HeroName' (FUN_14074260 is a case-insensitive string comparison) and, when they match, copies the bytes at DAT_1407fcc8+4 into the output slot. In the configured RL_5 session that runtime table is at 0x39b1800 and its +4 bytes are 'Cergx' - so the '%%HeroName' token expands to 'Cergx'.",
+    "TWO INDEPENDENT NATIVE SOURCES AGREE IN THE SAME SESSION (PROVEN_RUNTIME): the client's hero entity (client entity id 1, the controlled hero) carries 'Cergx' in its name region at pointer+0x44, and the Server's runtime default table at +4 carries the same 'Cergx'. The value is therefore not a single-source artefact.",
+    "THE ITERATION1066 IDENTIFICATION WAS WRONG AND IS CORRECTED HERE: the Server ACTOR name record at actor+0x48 reads 'Hero', but that is a different field - the Iteration921 initializer's literal default, copied into the actor's name record when the record is empty - and not the token's value. Iteration1066 named the field as the session's hero name; the live value of the token is 'Cergx'. The correction is recorded in the live STATE; the Iteration1066 product and report keep their original text and are not rewritten.",
+    "THE CONFIGURED USERNAME IS UNRELATED (PROVEN_RUNTIME): the configured game's 'cl_username Вертас' is neither the token's value nor the client's hero name region; the native session's own hero name is 'Cergx'. The plan's exclusion of a copied Вертас fixture is answered by the native value itself.",
+    "THE ENGINE'S SETTER OF THE RUNTIME TABLE IS NOT LOCATED, BUT THE VALUE IS ADMITTED: the table is filled at start-up (its global reads 0 in the file), so the port cannot derive the value statically; it takes the admitted session value and labels the expansion as the native-backed formatting plus the admitted session value.",
+    "NOTHING WAS FABRICATED: no name was invented, no token expansion was guessed, the raw SDB text is unchanged, and the port still shows the raw '%%HeroName' token because the integration is the next step."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The contract and the value are now both known, so the integration can be done on a proven contract in the next milestone; publishing the expansion without a recorded acceptance would skip the consumer step."
+  },
+  "verification": {
+    "session": {
+      "run": "runs/iteration1068-zemfira-heroname-default-table",
+      "outcome": "status COMPLETED, return code 0, 128 seconds; the baseline and cursor-hover snapshots record the Server's runtime default table pointer 0x39b1800, its +4 bytes 'Cergx', the client hero entity's name region 'Cergx', the server actor name record 'Hero' and the configured cl_username 'Вертас'"
+    },
+    "artifacts": [
+      "runs/iteration1068-zemfira-heroname-default-table/hero-name-observer.py - the observer that reads the runtime default table",
+      "runs/iteration1068-zemfira-heroname-default-table/route-observation.json - the recorded session observation"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 415 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The engine's setter of the runtime default table is not located, so the value is admitted from the session rather than derived statically.",
+    "The failure fallback's bytes (DAT_1407fcc8+4 when the token does not match) are the same runtime table, so the unsupported-input behaviour is a runtime fact as well.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor."
+  ],
+  "next_milestone": "The r1 interval budget is spent (1065-1068), so the next step is the r1 review. The integration that the review should consider is the bounded presentation change: expand the '%%HeroName' token in the Земфира page text with the admitted session value 'Cergx' under the recovered native formatting contract, keep the raw SDB text separately attributable, and prove it through the real dialogue presentation at scales 1 and 2.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1068
+  }
+}
