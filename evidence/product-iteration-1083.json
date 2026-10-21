@@ -1,0 +1,51 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1083,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 2,
+  "title": "The state transition's required input is refused, restored in-session and actually retried, and the rendered page 4512 is pixel-verified instead of the initial page only",
+  "status": "REQUIRED_INPUT_REFUSAL_ACCEPTED",
+  "missing_gameplay_contract": "The r2 review required, besides the new-state-connection ablation: a required-input refusal with its in-session restoration and an actual retry, and a scheduled pixel proof of the new route's rendered pages.",
+  "method": "A new throwaway arm of the accepted Iteration1082 harness: the authored 4462 route with the policy literal removed from the resolver, so the command is refused before anything is committed; the input is then restored in the same session and the same route is re-driven through the real reply controls. The rendered page 4512 is compared with the composition of its exact packaged text, and the 568 close, the re-entry state consumption, the movement and the clean Quit are asserted as before.",
+  "uncertainty_reduced": [
+    "THE STATE TRANSITION'S REQUIRED INPUT IS REFUSED, RESTORED AND ACTUALLY RETRIED (PROVEN_RUNTIME, real Tk, scales 1 and 2): with the policy literal of the authored 4462 route removed from the resolver, the command is refused - no page is published, no record is delivered, a visible error names the refusal, and no policy result, no stored policy and no state flag appear. The resolver is then restored IN THE SAME SESSION and the same route is re-driven through the real reply controls: the native code 0 is stored, the state flag becomes 1, the readback reports the flee decision, the continuation 568 closes the dialogue, the re-entry keeps the stored flag and the decision, the movement resumes and the Quit is clean.",
+    "THE RENDERED PAGE 4512 IS NOW PIXEL-VERIFIED (PROVEN_RUNTIME, the scheduled composition check): the positive arm compares the rendered dialogue box with the composition of the page's exact packaged text ('Договорились, парень.' and '*уйти*', read from the packaged SDB) and the difference is empty, so the pixel proof covers the new route's page and not only the initial page. The 568 close and the re-entry's state consumption are asserted in the same sessions.",
+    "THE ACCEPTANCE SET NOW COVERS THE WHOLE r2 SCOPE IN ONE HARNESS (PROVEN_RUNTIME, scales 1 and 2): the positive 4462 route with the state flag, the new-state-connection-only ablation with its in-session restoration and the actual retry, and the required-input refusal with its in-session restoration and the actual retry. All six sessions have 0 errors, 0 failures, 0 callback errors and the 39 source-identity pins.",
+    "NO PRODUCTION CODE CHANGED IN THIS MILESTONE: the acceptance uses the production port as it stands after Iteration1082; the harness is a throwaway copy under the run directory.",
+    "THE REMAINING DECISION CASE IS UNCHANGED AND UNSUPPORTED (HONEST LIMITS): with a nonzero stored order the native's branch also needs the LIFE against the threshold and the referenced object's +0x244, and the port admits none of them. The companion's actor state is still not in the port's admitted inputs, the referenced object's world vtable slot at +0x0C is located but not named, and the port's flag is session state while the native also persists it in the save.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, referenced object, flag value, stat or policy was invented, and the refused arm proves that the port refuses before it commits."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [],
+    "reason": "This milestone is the acceptance half of the r2 scope: the required-input refusal with its in-session restoration and the actual retry, plus the scheduled pixel proof of the new route's page. The production port already carries the behaviour from Iteration1082."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1083-zemfira-ally-refusal-restoration/build_harness.py - the build of the harness copy with the required-input refusal arm and the scheduled pixel check",
+      "runs/iteration1083-zemfira-ally-refusal-restoration/viewer_verify.py - the harness with the positive route, the state-connection ablation and the refusal arm",
+      "runs/iteration1083-zemfira-ally-refusal-restoration/ally-4462-scale1/acceptance.json, ally-4462-scale2/acceptance.json - the positive route with the rendered page 4512",
+      "runs/iteration1083-zemfira-ally-refusal-restoration/ally-4462-refused-scale1/acceptance.json, ally-4462-refused-scale2/acceptance.json - the required-input refusal, its restoration and the actual retry",
+      "runs/iteration1083-zemfira-ally-refusal-restoration/ally-4462-ablation-scale1/acceptance.json, ally-4462-ablation-scale2/acceptance.json - the new-state-connection ablation with its in-session restoration"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 441 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The decision with a nonzero stored order stays unsupported: the companion's LIFE, the threshold that is a percentage of the computed stat X and the referenced object's +0x244 are not admitted by the port.",
+    "The referenced object's lookup (the world object's vtable slot at +0x0C) is located but not named, so the port cannot model it.",
+    "The port's flag is session state; the native also persists it in the save, and the port's save writer does not carry it yet.",
+    "The native's announcement channel is a script-engine message; no packaged script contains the two literals, and the port models no announcement channel.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "The r2 interval review after the third start of the interval, or Iteration1084 for the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition as well.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1083
+  }
+}
