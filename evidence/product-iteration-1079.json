@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1079,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 1,
+  "title": "The native ally-state decision's input set is closed on three of four inputs: the threshold's factor is the attack value, the initial LIFE is attack+999, the LIFE's restore path raises only under a max, and the state request is a script-engine message",
+  "status": "INPUT_PRODUCERS_RECOVERED_EXCEPT_TARGET",
+  "missing_gameplay_contract": "Which real producers supply the decision's required inputs - the state flag, the LIFE, the threshold and the current target - and what does the decision's state request feed?",
+  "method": "Static recovery from the authoritative Server.dll: the full decision body, the decompilation of the threshold's factor function FUN_1400c304 and of the state-request sender FUN_1405cd34, the LIFE's initialization and restore sites, the state flag's writer and reader set, and the two literal addresses, cross-checked against the Iteration1074 reader recovery and the corrected Iteration1078 threshold chain.",
+  "uncertainty_reduced": [
+    "THE DECISION'S BRANCH SEMANTICS ARE NOW EXACT (PROVEN_STATIC, FUN_1401a24c at 0x1401a24c-0x1401a2cd): the state flag at +0x6d0 is read first; when it equals 1 the LIFE check is skipped, otherwise the LIFE at +0x14fc is compared with the threshold at +0x6bc. A LIFE below the threshold, or a stored order of zero at +0x6cc, takes the FLEE branch, which sends the literal at 0x1408E798 ('Изменим состояние на бегство') through FUN_1405cd34 and sets the flag to 1. Otherwise, with the flag zero, the LIFE at or above the threshold, a nonzero order and a current target whose +0x244 is zero (no target), the ATTACK branch sends the literal at 0x1408E7B8 ('Изменим состояние на атаку') and sets the flag to 0. A valid current target returns without any message. The flag therefore encodes the requested state, 1 = flee and 0 = attack.",
+    "THE THRESHOLD'S FACTOR X IS THE ACTOR'S ATTACK VALUE (PROVEN_STATIC, FUN_1400c304 at 0x1400c304, decompiled): the function takes the character class from the global 0x14088E00 and the actor's +0x04, combines three sub-results through FUN_1400d678, FUN_1400d610 and FUN_1400cbc0 into a float expression scaled by the constants at 0x1408DBD4 and 0x1408DBD8, truncates it with FUN_1400619c and clamps it to the range [2, 999]. The threshold at +0x6bc is therefore the saved percentage field +0x6c4 (native default 5) applied as a percentage of the actor's attack value: (int)([+0x6c4] * 0.01 * attack).",
+    "THE ACTOR'S INITIAL LIFE IS ATTACK + 999 (PROVEN_STATIC, 0x14017528-0x14017547): the actor's initialization calls the same FUN_1400c304, adds 0x3E7 (999) to the returned attack value and stores the sum in the LIFE field at +0x14fc, so the admitted LIFE and the threshold's factor share one producer.",
+    "THE LIFE'S RESTORE PATH RAISES ONLY UNDER A MAX (PROVEN_STATIC, 0x14019674-0x14019699): the setter reads the actor's max at +0xf58; when it is zero the new value is written unconditionally, and otherwise a value below the current LIFE is rejected while a value at or above it is written. This is the raise/restore path; the damage path that LOWERS the LIFE is a separate site that is not yet identified.",
+    "THE STATE REQUEST IS A SCRIPT-ENGINE MESSAGE (PROVEN_STATIC, FUN_1405cd34 at 0x1405cd34, decompiled): the sender returns immediately when the global 0x1407FC0C+0x8C is nonzero, otherwise it calls the server API object at 0x140891BC+0xCC, takes the script object at its +0x18 and invokes the vtable slot at +0x04 with the literal and the actor's +0x04. The two state requests are therefore script-level notifications, not a direct client packet or an engine state write, and their consumer is the script.",
+    "THE SUPERSESSION OF THE ITERATION1078 REPORT BODY IS STATED HERE (the canonical body is immutable and retained as recorded): that body stated that the threshold is produced by 'loading the two saved actor fields +0x6c4 and +0x6c8 as integers, multiplying them with the float constant 0.01 at 0x1408e2fc and storing the result as an int32'. The stored value is (int)([+0x6c4] * 0.01 * X) with X = the attack value returned by FUN_1400c304; the field +0x6c8 is loaded and multiplied in the same FPU chain but does not reach the stored value. The two-fields reading would have yielded 1 for the native defaults (5 and 20) and is wrong. The correction is carried in evidence/product-iteration-1078.json (supersessions) and in AUTONOMOUS_RE_STATE.md.",
+    "TWO ITEMS REMAIN OPEN (HONEST LIMITS): the current target's producer is not identified - the decision only tests the referenced object's +0x244 for zero - and the damage path that LOWERS the LIFE is not yet identified, so the admitted session's LIFE trajectory is not yet reproduced end to end.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, target, flag, attack value or policy was invented, no state request was modelled, no port behaviour changed and no test was added in this milestone - the port's decision stays unsupported and its readback stays the bounded one accepted by RE-C037."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone closes the decision's input set on the static side. The port changes only when the remaining producers and a consumed session transition are proven, so that the port models the native contract instead of a diagnostic field."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1078-zemfira-ally-decision/query-0x1400c304-ghidra.log - the read-only decompilation of the attack-value function",
+      "runs/iteration1078-zemfira-ally-decision/query-0x1405cd34-ghidra.log - the read-only decompilation of the state-request sender",
+      "runs/iteration1078-zemfira-ally-decision/query-0x1400c304.log, runs/iteration1078-zemfira-ally-decision/query-0x1405cd34.log - the script logs of the same queries",
+      "evidence/native-server-full-disassembly-20260916.txt - the covered disassembly the decision body, the LIFE sites and the literal addresses were read from"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 437 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The current target's producer is not identified, so the decision's target condition cannot be reproduced from a real producer yet.",
+    "The damage path that lowers the LIFE is not identified, so the admitted session's LIFE trajectory is not reproduced end to end.",
+    "The state request's consumer is the script engine, and the script-side effect of the two messages is not traced into the packaged CScript.",
+    "The port's native decision stays unsupported; the RE-C037 readback (the stored policy and its nonzero read) remains the only supported consumer, and the 4462 sibling still has no consumer acceptance of its own."
+  ],
+  "next_milestone": "Iteration1080 - identify the current target's producer and the damage path that lowers the LIFE, and trace the two state-request messages into the packaged CScript so the reachable subset can be expressed as a supported session transition in the port rather than as a diagnostic field.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1079
+  }
+}
