@@ -1,0 +1,44 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1065,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 1,
+  "title": "The %%HeroName token contract is recovered; the hero-name bytes producer is still missing",
+  "status": "TOKEN_CONTRACT_RECOVERED; NAME_PRODUCER_MISSING",
+  "missing_gameplay_contract": "What is the exact %% token contract of the packaged dialogue text, and which admitted input supplies the hero-name bytes that the RL_5 page must show?",
+  "method": "Offline recovery from the packaged SDB, the authoritative Server.dll string block and script-VM lookup, and the configured RL_5 save. No native session was launched, no name was guessed and the port's raw-token behaviour was left unchanged.",
+  "uncertainty_reduced": [
+    "THE PACKAGED TOKEN CONTRACT IS EXACT (PROVEN_PACKAGED): the SDB member sdb\\dialogs\\dialogsphrases.sdb (854634 bytes) holds the literal token '%%HeroName' 98 times, and the whole token set is {HeroName: 98, money: 2, race_race: 3, price: 1}. The token boundary is '%%' plus the name, with the surrounding spaces and punctuation outside it: the RL_5 page text is 'Как скажешь, %%HeroName . Только возвращайся, ладно?'. The substitution therefore replaces the token in place and leaves the surrounding spacing.",
+    "'HeroName' IS A NAME OF THE SERVER'S DIALOGUE SERVER, NOT A WORDING GUESS (PROVEN_STATIC, Server.dll): the CBDialogServer string block at file offset 547940-547980 holds 'LastPhrase', 'HeroName' and 'LastAnswer' immediately before the dialogue member templates 'scripts\\dialogs\\%s.cs' and 'scripts\\dialogs\\%s.scr' and the '!!! \"%s\" ...' message - the same block that holds the RS_AllyCmd command names and the CMD_ALLY_* argument names. The script VM looks a name up through FUN_14074260 (the 'HeroName' lookup site is 0x14043960) and, when the name is absent, copies the default bytes from the table at 0x1407fcc8 into the slot.",
+    "THE SAVE DOES NOT SUPPLY THE NAME (PROVEN_PACKAGED): the configured RL_5 save (slot1.sav, 495544 bytes) was scanned for CP1251 Cyrillic strings; the only hits are mojibake inside the compressed chunks, so the hero-name bytes are NOT in the save and cannot be read from it.",
+    "THE SUBSTITUTION SITE IS NOT YET LOCATED (HONEST LIMIT): the Server holds no '%%HeroName' literal and no '%%' token literal in a data string (the single '%%' byte pair in the file is an instruction immediate), and the Client holds no 'HeroName' string, so the routine that rewrites the token in the phrase text is still unidentified. The VM's numeric substitution ('%u' through FUN_1406ad5a) is proven, the name substitution site is not.",
+    "THE PORT KEEPS THE RAW TOKEN, AS THE PLAN REQUIRES: no unsupported token is guessed away, silently deleted or replaced by a retained player's name. The %%HeroName text is still what the RL_5 page shows, and the only visible caption that changes is nothing - the port's behaviour is unchanged in this milestone."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is the recovery the plan requires before integration. The name producer is missing, so an integration would have to publish a guessed expanded page, which the plan forbids."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1065-zemfira-heroname-token/probe_token_contract.py - the packaged SDB token census, the Server string block and the save scan",
+      "runs/iteration1065-zemfira-heroname-token/token-recovery.json - the recorded probe output"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 415 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The hero-name bytes producer is not recovered: the save has no name, the native's hero actor name field (the +0x220 name field of the Iteration921 finding) is the candidate producer, and no admitted capture of the configured RL_5 session's hero name exists yet.",
+    "The routine that rewrites '%%HeroName' in the phrase text is not identified, so the substitution's exact punctuation and failure semantics are not yet proven.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor."
+  ],
+  "next_milestone": "Iteration1066 - recover the substitution site and the hero-name bytes producer: locate the Server routine that expands the '%%' token in the phrase text, and take a bounded read-only native capture of the configured RL_5 session's hero name from the native hero actor's name field, so an admitted producer exists. If the capture cannot be reached, record the honest limit and the alternative admitted source.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1065
+  }
+}

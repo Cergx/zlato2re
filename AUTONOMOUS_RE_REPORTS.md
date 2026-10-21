@@ -32,3 +32,23 @@ campaign or ally AI expansion. PORT_ONLY/admitted labels remain.
 Ready receipt: reviews/transitions/RE-C035-to-RE-C036.json.
 
 Append canonical start/report markers below through tools/re_workflow.py.
+
+<!-- re-start {"iteration": 1065, "iteration_id": "Iteration1065", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:13:06.804296+00:00"} -->
+
+<!-- re-report {"iteration": 1065, "iteration_id": "Iteration1065", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "2726a81f205576609e2ee30d2d9cf4b0488adb339d88486283f99f4143af087e"} -->
+# Iteration1065 — RE-C036 r1 (G2, 1/4) — the %%HeroName token contract recovered
+
+**Outcome: completed.** The first RE-C036 work item is partially done: the exact packaged token contract is recovered, and the hero-name bytes producer is recorded as a missing dependency rather than guessed. The port is unchanged in this milestone.
+
+**The packaged token contract is exact (proven packaged).** The SDB member `sdb\dialogs\dialogsphrases.sdb` (854634 bytes) holds the literal token `%%HeroName` 98 times, and the whole token set is {HeroName: 98, money: 2, race_race: 3, price: 1}. The token boundary is `%%` plus the name with the surrounding spaces and punctuation outside it — the RL_5 page text is `Как скажешь, %%HeroName . Только возвращайся, ладно?` — so the substitution replaces the token in place and leaves the surrounding spacing.
+
+**'HeroName' is a name of the Server's dialogue server, not a wording guess (proven static, Server.dll).** The CBDialogServer string block holds `LastPhrase`, `HeroName` and `LastAnswer` immediately before the dialogue member templates `scripts\dialogs\%s.cs` and `%s.scr`, in the same block as the `RS_AllyCmd` command names and the `CMD_ALLY_*` argument names. The script VM looks a name up through `FUN_14074260` (the 'HeroName' lookup site is `0x14043960`) and, when the name is absent, copies the default bytes from the table at `0x1407fcc8` into the slot.
+
+**The save does not supply the name (proven packaged).** The configured RL_5 save (495544 bytes) was scanned for CP1251 Cyrillic strings and holds only mojibake inside the compressed chunks, so the hero-name bytes are not in the save and cannot be read from it.
+
+**The substitution site is not yet located (honest limit).** The Server holds no `%%HeroName` literal and no `%%` token literal in a data string, and the Client holds no 'HeroName' string, so the routine that rewrites the token in the phrase text is still unidentified. The VM's numeric `%u` substitution through `FUN_1406ad5a` is proven; the name substitution site is not.
+
+**The port keeps the raw token, as the plan requires.** No unsupported token is guessed away, silently deleted or replaced by a retained player's name, and the port's behaviour is unchanged in this milestone.
+
+**Next.** Iteration1066 recovers the substitution site and the hero-name bytes producer: locate the Server routine that expands the `%%` token in the phrase text, and take a bounded read-only native capture of the configured RL_5 session's hero name from the native hero actor's name field (the `+0x220` name field of the Iteration921 finding), so an admitted producer exists for the port's expansion. Evidence: `evidence/product-iteration-1065.json`; runs: `runs/iteration1065-zemfira-heroname-token/`.
+<!-- /re-report -->
