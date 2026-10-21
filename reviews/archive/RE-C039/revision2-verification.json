@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "strategic_revision_pre_receipt_verification",
+  "cycle_id": "RE-C039",
+  "revision": 2,
+  "decision": "revise_approach",
+  "checks": {
+    "archive_preimages_byte_exact": true,
+    "canonical_report_suffix_byte_exact": true,
+    "original_completed_means_byte_exact": true,
+    "preserved_started_ids": [
+      1088,
+      1089,
+      1090,
+      1091
+    ],
+    "preserved_reported_ids": [
+      1088,
+      1089,
+      1090,
+      1091
+    ],
+    "completed_reports": 4,
+    "unfinished_iterations": [],
+    "original_baseline": 1087,
+    "review_baseline": 1091,
+    "new_interval_budget": 3,
+    "cycle_starts_consumed": 4,
+    "nonowner_sha256_unchanged": {
+      "AUTONOMOUS_RE_STATE.md": "3d4131bc4e64213770aa3d73cb1742c139c59d79b1b4b457ba23e00338e3a595",
+      "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+      "AUTONOMOUS_RE_RESULTS_RU.md": "20d6b3badbe29d6cf895e6c3950dc16ab37df4366e0e94386b453eafb4cfa839",
+      "reviews/workflow-status.json": "ef379180f335d7c3c0b1317a13db725264862884ee12289b0c84622581c83fbd",
+      "replay/inventory.py": "04ede4c220d23319c23e1ea7ba1dd624ac039c4467ff912686d596aeb228a7b3",
+      "replay/input_play.py": "57cdecd34a9e484a3ceb66527ae6679b0588f519e015f9823a709809dac49487",
+      "evidence/product-iteration-1088.json": "525c37778a12d0b56d94b826942359723b22904dc3837132afa5fcc35a805c30",
+      "evidence/product-iteration-1089.json": "a59a6b181de9813f640a88d55c354e910dd010298351b07db1916eea5451d9a3",
+      "evidence/product-iteration-1090.json": "43ab9d778b74a7892a4a7b948df1700b989b9d0acb513e2c8ba27cb66c385f0f",
+      "evidence/product-iteration-1091.json": "9b47aa392c811762fcc7906eeacb36d1aae1a845b20d80ffe325cad54f43eea5"
+    },
+    "reports_reset": false,
+    "closed_cycle": false,
+    "reporter_required": false
+  },
+  "file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "46941a71c961efdff56999531d5121c91d670ae32cefdc9eee4d33fdac9417fd",
+    "AUTONOMOUS_RE_REPORTS.md": "daddedd2a4b64991db56ad9030866fe0d4c6499a4677b044995460b1ec25e8fa",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e3cdbe628f271660faae51f7d277bd10ce5742a4f084db558eb637bea2921804",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "0a749d825b662249b182c9d3d1f9c6d1ad044b666db2e261aa1367feb8be0e4b",
+    "reviews/review-RE-C039-r1.md": "7440587b8ecd13803c4c5ade120af3363c1081f08c1c3a015f00a056e19f34dd",
+    "reviews/archive/RE-C039/revision1-closure.json": "e5abb82c25a8e6b79cd37697d896deecd2df776f34f50805a92fd9c56762fb1e",
+    "reviews/transitions/RE-C039-r1-to-r2.pre-revision.json": "bf65d5f9fdf99f561236900839868729c3277f63c637cf3f9bfe40d852809176",
+    "reviews/archive/RE-C039/task-plan-r1.md": "d7d8aaaec7daebe4f3039aba06d8f9ccd228e3561ccbe7c21be8bbb1ad79c8d0",
+    "reviews/archive/RE-C039/iteration-reports-before-r2.md": "29bf4b4f3fea6986a618a3dd25333ac99ad825a682c3dfac324996aac91c68a5",
+    "reviews/archive/RE-C039/global-plan-before-r2.md": "0e3921bfe6333a03c7cb0b95c92c2a6836d627f5de54f1cfc2204314f76f6f74",
+    "reviews/archive/RE-C039/user-actions-before-r2.md": "2db403253eedb7790d037eb2196458ab9e8998718ff15080ef76539bbf5d22ca"
+  },
+  "observed_artifacts": {
+    "model_result": "runs/iteration1088-carried-weight-aggregate/carried-weight-acceptance.json",
+    "tk_result": "runs/iteration1089-carried-weight-consumer/ui/smoke-result.json",
+    "positive_screenshot": "runs/iteration1089-carried-weight-consumer/ui/inventory-after-farewell-reopen.png",
+    "producer_decompilation": "runs/iteration1090-client-weight-accessor/query-ghidra.log",
+    "server_slot_query": "runs/iteration1089-carried-weight-vtable/query-script.log"
+  },
+  "runtime_test_build_or_research_executed": false,
+  "workflow_status_before": "review_pending",
+  "application_owner": "default",
+  "scope_note": "Read-only strategic inspection plus owner-document revision and archive/accounting/hash checks. Ready receipt follows this record; verify-revision is then invoked without applying it. Existing native/static claims not independently re-decoded; source-error defect is source-inspected, not runtime reproduced. Ten nonowner identities remain unchanged."
+}

@@ -45,5 +45,13 @@
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
     "recorded_at_iteration": 1091
-  }
+  },
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1091 canonical report body and this entry claim that the assigned run directory holds the primary queries of the bounded disassembly census.",
+      "correction": "The r1 review established that the assigned run directory holds only the iteration's report: the bounded ListingAt queries were run against the client project without a script log, so no query artifact is retained there. The census facts themselves - the server's actor table ending at +0x34, the client's entity table with six slots, the item class's table identified by its +0x3C slot and the twelve setter call sites - stand as read-only query results, but the artifact attribution is corrected here, and the primary queries are retained from the next iteration onward.",
+      "status": "The canonical report body is immutable and is retained as recorded; the correction is carried here, in AUTONOMOUS_RE_STATE.md and in the Iteration1092 body.",
+      "detected_by": "the RE-C039 r1 interval review"
+    }
+  ]
 }

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C039-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C039",
+  "next_cycle": "RE-C039",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1091,
+  "preserved_iterations": [
+    1088,
+    1089,
+    1090,
+    1091
+  ],
+  "review_path": "reviews/review-RE-C039-r1.md",
+  "review_sha256": "7440587b8ecd13803c4c5ade120af3363c1081f08c1c3a015f00a056e19f34dd",
+  "next_plan_sha256": "46941a71c961efdff56999531d5121c91d670ae32cefdc9eee4d33fdac9417fd",
+  "global_plan_sha256": "e3cdbe628f271660faae51f7d277bd10ce5742a4f084db558eb637bea2921804",
+  "user_actions_sha256": "0a749d825b662249b182c9d3d1f9c6d1ad044b666db2e261aa1367feb8be0e4b",
+  "reports_sha256": "daddedd2a4b64991db56ad9030866fe0d4c6499a4677b044995460b1ec25e8fa",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C039/task-plan-r1.md",
+      "sha256": "d7d8aaaec7daebe4f3039aba06d8f9ccd228e3561ccbe7c21be8bbb1ad79c8d0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C039/iteration-reports-before-r2.md",
+      "sha256": "29bf4b4f3fea6986a618a3dd25333ac99ad825a682c3dfac324996aac91c68a5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C039/revision1-closure.json",
+      "sha256": "e5abb82c25a8e6b79cd37697d896deecd2df776f34f50805a92fd9c56762fb1e"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C039/global-plan-before-r2.md",
+      "sha256": "0e3921bfe6333a03c7cb0b95c92c2a6836d627f5de54f1cfc2204314f76f6f74"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C039/user-actions-before-r2.md",
+      "sha256": "2db403253eedb7790d037eb2196458ab9e8998718ff15080ef76539bbf5d22ca"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C039/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C039/revision2-verification.json",
+  "verification_sha256": "59cf96a5cddff2e89ea1fc77d4d08eb4943e2d3ddd76372bc95a2338919591f7",
+  "recovery_path": "reviews/transitions/RE-C039-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "bf65d5f9fdf99f561236900839868729c3277f63c637cf3f9bfe40d852809176",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1087,
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "old_interval_unused_starts": 0,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "6f06995af861c9c0bf6ced6f29dfc8f8d6db1b1bf36c463bdd20d8a0385071a4",
+  "original_consumer_acceptance_text_sha256": "9548b00b3c4fd4e7a3e70d342bc55d3449e0e621c1c28f63e4ebec3936ce7db9",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Preserve factual high-water1091,all starts/reports/lessons/history;mark r1 PARTIAL,acceptance_met:false,cycle open.",
+    "Keep actual live publication/invalidation fix;supersede native-sum,full original acceptance,only-route and unlocated1091 primary-evidence claims with the narrower review.",
+    "Record source-inspected omission of failed per-item weights;resolved812 zero is distinct from missing/corrupt required source.",
+    "Verify completed specialist/provider metadata and verify-revision,align sole NEXT,apply revise (not activate),then status/live gates before begin1092.",
+    "No cycle closure/reset/reporter;retain historical C038 activation/reporting."
+  ],
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C039-r1-to-r2.json with verify-revision; align factual STATE/sole NEXT preserving1091,all four starts/reports,lessons/history and the r1 partial verdict; apply revise,NOT activate. SAME RE-C039r2/G3,N3 NEW,review1091,original baseline1087,0/3 interval,cycle4/10,firstunused1092. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;begin1092 ONCE to trace the concrete panel receiver owner/construction/vptr and actual carried-weight accessor,integrate only supported native aggregate inputs with fail-closed WHOLE-total source handling,and finish ORIGINAL same-revision scale1/2 rendered initialization/actual Kotar grant/selection independence/reopen continuity/connection-only ablation-restoration/required-source refusal-restoration-actual retry/owner invalidation/callback-clean Quit matrix. Native rule remains unrecovered and once-per-record PORT-level until independently discriminated;missing/corrupt weight is not zero;1091 primary query attribution remains open. No maximum denominator,sentinel13 substitution,ally-state restart,repeated broad table census,cycle rename,REPORTS reset,cycle close,reporter or project-done claim. Review by1094 or standing early criteria;honest partial closure if route materially fails. Standing authorization continues after gates;only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C039-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C039-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Reviewer verifies only;default aligns STATE/NEXT and applies revision after completed child/provider verification. Pending status remains default-owned. No further RE until application and live gate checks.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Verbatim preimages/recovery preserved before edits;all four starts/reports and ORIGINAL Completed means preserved byte-exact;ten nonowner identities unchanged;receipt written LAST. No runtime/research/tests/builds/agents/git/model-map changes."
+}
