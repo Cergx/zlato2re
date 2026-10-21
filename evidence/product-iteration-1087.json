@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1087,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 3,
+  "title": "The decision's threshold is proven to be the actor's escape threshold: the native names the fields life_escape and life_healing, and the decision's threshold is the escape percentage of the computed stat",
+  "status": "DECISION_INPUTS_NAMED",
+  "missing_gameplay_contract": "The decision with a nonzero stored order still needs the companion's LIFE, her escape percentage and her referenced object from a real producer, and the per-entity record's field layout is not yet proven.",
+  "method": "The native's per-actor restore is read at the tag dispatch (0x1401e002-0x1401e0ee), the three compared tag strings are read from the binary, and the resulting field semantics are matched with the decision's own reads.",
+  "uncertainty_reduced": [
+    "THE DECISION'S THRESHOLD IS THE ACTOR'S ESCAPE THRESHOLD (PROVEN_STATIC, the tag strings at 0x1408EB10, 0x1408EB20 and 0x1408EB30 read from the binary and the restore at 0x1401E002-0x1401E0EE): the per-actor restore compares the record's property name against the literals 'life_healing:', 'life_escape:' and 'battle_magic_use', and on a match reads one integer from the stream - through FUN_140069D4 - and stores it into the actor's field +0x6c8 ('life_healing'), +0x6c4 ('life_escape') or, for 'battle_magic_use', into +0x6b8 as a float scaled by the constant 0.01 at 0x1408E8F4. The decision's threshold at +0x6bc is computed from the 'life_escape' field (+0x6c4) as ROUND([+0x6c4] * 0.01 * X), and the decision compares the actor's LIFE against it, so the native's own naming says the branch that sends the flee literal is the actor's ESCAPE, and the sibling field +0x6c0 is the healing threshold built from 'life_healing' (+0x6c8). The semantics of the decision's inputs are therefore named by the binary and not by the port.",
+    "THE STAT X REMAINS AN UNNAMED COMPUTED VALUE (HONEST LIMIT): FUN_1400c304 still returns a computed quantity clamped into [1, 999] whose meaning the binary does not carry; the escape threshold is a percentage OF that value, so the actor escapes when its LIFE falls below a percentage of an unnamed stat. No name is asserted for it.",
+    "THE PER-ENTITY RECORD'S FIELD LAYOUT IS STILL NOT PROVEN (HONEST LIMIT): the fields restored here arrive through the record's property names, while the companion's saved actor state sits in the BT_ENTS entity block of the L2_2_1 record, whose own layout the covered disassembly does not show. The port must not read a value out of that block before its layout is proven, and the slot the port admits does not carry her entity record anyway.",
+    "THE REMAINING CASE IS THEREFORE STILL NOT ADMITTABLE (HONEST LIMITS): the companion's LIFE, her escape percentage and her referenced object are not available to the port, and the nonzero-order decision stays unsupported. The world vtable slot's implementation is still not named.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, referenced object, flag value, stat or policy was invented, and the names used here are the binary's own property names, read from the binary."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [],
+    "reason": "This milestone is the recovery of the native's own names for the decision's input fields; the port changes only when the remaining producers are available."
+  },
+  "verification": {
+    "artifacts": [
+      "the tag strings read from the authoritative Server.dll: 'life_healing:' at 0x1408EB10, 'life_escape:' at 0x1408EB20, 'battle_magic_use' at 0x1408EB30 and the 0.01 scale at 0x1408E8F4",
+      "evidence/native-server-full-disassembly-20260916.txt - the per-actor restore's tag dispatch at 0x1401E002-0x1401E0EE",
+      "runs/iteration1086-zemfira-companion-state/probe_entity_records.py - the structural probe that located the companion's saved actor record"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 442 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The per-entity record's field layout is not proven, so the companion's LIFE, her escape percentage and her state flag cannot be read out of the located block yet.",
+    "The slot the port admits (slot 1) does not carry the companion's entity record, and the three slots that do carry it have other area keys; the admission source is an open question.",
+    "The decision with a nonzero stored order stays unsupported; the referenced object's world vtable slot's implementation is still not named.",
+    "The port's flag is session state; the native also persists it in the save, and the port's save writer does not carry it yet.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "The r3 interval review, and then the honest close of RE-C038: the cycle is at its tenth unique start, so the successor must select a genuinely different outcome rather than extend this one.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1087
+  }
+}

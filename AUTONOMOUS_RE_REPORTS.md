@@ -260,3 +260,23 @@ preserve every canonical start/report below. Whole project remains incomplete.
 
 **Next.** Iteration1087 proves the per-entity record's field layout from the native's own reader, so the companion's LIFE and threshold factor can be decoded from the located block, and settles whether the port may read a configured save other than the session's own; then the r3 interval review. Evidence: `evidence/product-iteration-1086.json`; runs: `runs/iteration1086-zemfira-companion-state/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1087, "iteration_id": "Iteration1087", "cycle_id": "RE-C038", "started_utc": "2026-10-21T13:49:51.539+00:00"} -->
+
+<!-- re-report {"iteration": 1087, "iteration_id": "Iteration1087", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "7fb12bff9164d9def73aa611a3271e2e2aaedd59e16d105b49719e8d36069cbb"} -->
+# Iteration1087 — RE-C038 r3 (G2, 3/3) — the decision's threshold is the actor's escape threshold
+
+**Outcome: completed.** The r3 interval's last start names the decision's input fields from the binary itself: the native's own property names show that the threshold the decision compares against is the actor's ESCAPE threshold, and that the sibling field is the healing threshold.
+
+**The decision's threshold is the actor's escape threshold (proven static).** The per-actor restore compares the record's property name against the literals `life_healing:`, `life_escape:` and `battle_magic_use` (read from the binary at `0x1408EB10`, `0x1408EB20` and `0x1408EB30`), and on a match reads one integer from the stream and stores it into the actor's field `+0x6c8` (`life_healing`), `+0x6c4` (`life_escape`) or, for `battle_magic_use`, into `+0x6b8` as a float scaled by the constant 0.01 at `0x1408E8F4`. The decision's threshold at `+0x6bc` is computed from the `life_escape` field (`+0x6c4`) as `ROUND([+0x6c4] * 0.01 * X)`, and the decision compares the actor's LIFE against it — so the native's own naming says that the branch which sends the flee literal is the actor's ESCAPE, and the sibling field `+0x6c0` is the healing threshold built from `life_healing` (`+0x6c8`). The semantics of the decision's inputs are therefore named by the binary and not by the port.
+
+**The stat X remains an unnamed computed value (honest limit).** `FUN_1400c304` still returns a computed quantity clamped into [1, 999] whose meaning the binary does not carry; the escape threshold is a percentage OF that value, so the actor escapes when its LIFE falls below a percentage of an unnamed stat. No name is asserted for it.
+
+**The per-entity record's field layout is still not proven (honest limit).** The fields restored here arrive through the record's property names, while the companion's saved actor state sits in the `BT_ENTS` entity block of the `L2_2_1` record, whose own layout the covered disassembly does not show. The port must not read a value out of that block before its layout is proven, and the slot the port admits does not carry her entity record anyway.
+
+**The remaining case is therefore still not admittable (honest limits).** The companion's LIFE, her escape percentage and her referenced object are not available to the port, and the nonzero-order decision stays unsupported; the world vtable slot's implementation is still not named. The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own, the native 892/900 results stay unobserved, and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag value, stat or policy was invented, and the names used here are the binary's own property names, read from the binary. The suite is 442 tests OK.
+
+**Next.** The r3 interval review, and then the honest close of RE-C038: the cycle reaches its tenth unique start with this milestone, so the successor must select a genuinely different outcome rather than extend this one. Evidence: `evidence/product-iteration-1087.json`.
+<!-- /re-report -->
