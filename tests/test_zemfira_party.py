@@ -124,6 +124,24 @@ class Authored900BranchTests(unittest.TestCase):
         self.assertEqual(commands[0]['result'], 2.0)
         self.assertIn(('HeroHasParty', 2.0), reentry['state_writes'])
 
+    def test_the_production_evaluation_publishes_the_decision(self):
+        # The production step CONSUMES the stored state flag and publishes
+        # the decision into the session, so the session - not a reader that
+        # recomputes it - carries the consequence of the state transition.
+        from input_play import apply_zemfira_branch
+        branch = zemfira_calculated_page(
+            SCRIPTS, save_rows(), last_phrase=4394, last_answer=4462,
+            party_members=(ZEMFIRA_PERSON_ID,))
+        state = {'zemfira_session_state': {},
+                 'hero_party_members': (ZEMFIRA_PERSON_ID,),
+                 'zemfira_policies': None, 'zemfira_policy_result': None,
+                 'zemfira_decisions': None}
+        apply_zemfira_branch(state, branch)
+        self.assertEqual(state['zemfira_decisions'],
+                         {ZEMFIRA_PERSON_ID: 'FLEE'})
+        self.assertEqual(
+            state['zemfira_policies'].flag_of(ZEMFIRA_PERSON_ID), 1)
+
     def test_the_persisted_rows_alone_select_the_initial_page(self):
         # The contrast that makes the session state load-bearing: without it
         # the re-entry would show the initial page again.

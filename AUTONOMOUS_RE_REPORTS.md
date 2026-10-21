@@ -218,3 +218,25 @@ preserve every canonical start/report below. Whole project remains incomplete.
 
 **Next.** The r2 interval review. The successor direction is a bounded, read-only native capture of the companion's runtime state in a live session, or the explicit decision to keep the nonzero-order case unsupported. Evidence: `evidence/product-iteration-1084.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1085, "iteration_id": "Iteration1085", "cycle_id": "RE-C038", "started_utc": "2026-10-21T13:29:19.692306+00:00"} -->
+
+<!-- re-report {"iteration": 1085, "iteration_id": "Iteration1085", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "aa4377282b4086e7b2127191b730947e516dfa6e6ad64f0fff420c06d712f149"} -->
+# Iteration1085 — RE-C038 r3 (G2, 1/3) — the production path consumes the stored flag, one common matrix, and the 1084 negative is withdrawn
+
+**Outcome: completed.** The r2 review's four findings are addressed: the production path now consumes the stored state flag and publishes the decision into the session, the acceptance reads the production session state under one common harness that includes the 4443 contrast, and the Iteration1084 negative is withdrawn by a retained structural census.
+
+**The production path consumes the stored state flag (production change).** `input_play.evaluate_zemfira_decisions` is the production step that evaluates every party member, keeps the stored flag in the session's policy state and publishes each decided member's decision into the session's new `zemfira_decisions` state. The branch application calls it after the policy is stored and the later entry — the re-entry path — calls it again, so the session carries the consequence of the state transition and a later evaluation reads the same stored state instead of recomputing a value.
+
+**The acceptance now reads the production session state (proven runtime).** The harness observes `state['zemfira_decisions']` — the decision the production evaluation published — and the session's decision survives the re-entry, so the re-entry is no longer a readback the harness calls itself.
+
+**One common harness covers the whole matrix (proven runtime, scales 1 and 2).** The same retained harness runs the 4462 positive route, the 4443 unsupported-decision contrast, the only-new-state-connection ablation with its same-session restoration and the actual retry, and the required-input refusal with its restoration and the actual retry — eight sessions, 0 errors, 0 failures, 0 callback errors and the 39 source-identity pins. The restored cases carry the same rendered comparator as the positive route, whose 4512/568 pixel proof remains valid.
+
+**The Iteration1084 negative is withdrawn (proven packaged, a structural census with a positive control).** The ten-save raw-byte search reported by Iteration1084 covered only the COMPRESSED file bytes; the retained per-save census decompresses every per-level record of every configured save (328 records in ten saves) and finds the person name `L2_1.P143_Zemfira` in the `L2_2_1` level record of slots 2, 3 and 6, with the per-save sha256, the record counts and the person-name counts retained as an artifact. The r2 review's qualification — that the negative was not a structural proof — was correct.
+
+**What remains true after the withdrawal (honest limits).** The companion's actor STATE — her LIFE, her threshold factor and her referenced object — is not decoded by the port, and the slot the port admits (slot 1, whose `L2_1` record has no such person) does not carry her, so the admitted companion inputs remain unavailable to the port and the nonzero-order decision stays unsupported. The world vtable slot's implementation is still not named, and the port's flag is session state while the native also persists it in the save. The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own, the native 892/900 results stay unobserved, and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag value, stat or policy was invented; the production step decides only the case the binary proves unconditionally, and the withdrawn negative is withdrawn with its evidence. The suite is 442 tests OK.
+
+**Next.** Iteration1086 decodes the companion's saved actor state from the per-level person records that the census located — the `L2_2_1` record of slots 2, 3 and 6 — so her LIFE, her threshold factor and her referenced object can be admitted from the packaged inputs. Evidence: `evidence/product-iteration-1085.json`; runs: `runs/iteration1085-zemfira-ally-production-consumer/`.
+<!-- /re-report -->

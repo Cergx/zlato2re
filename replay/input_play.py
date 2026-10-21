@@ -2390,6 +2390,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_delivery'] = next_delivery
         state['zemfira_page'] = page
         state['zemfira_save_rows'] = save_rows
+        # A later entry is a native tick as well: the production step
+        # consumes the stored state flag again, so the decision of the
+        # session is the consequence of the stored state and not of a
+        # recomputed value.
+        evaluate_zemfira_decisions(state)
         state['dialogue_page'] = page
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_index'] = 'zemfira_initial'
@@ -3213,6 +3218,33 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
         'close_requested': result['close_requested'],
     }
 
+def evaluate_zemfira_decisions(state):
+    """The native's per-tick state decision for every party member.
+
+    The native's decision WRITES the actor's state flag and the next
+    evaluation READS the stored flag, so the flag is consumed by the
+    production path and not by a reader that recomputes it. This is that
+    production step: it evaluates every party member, keeps the stored
+    flag in the session's policy state and publishes the decision of every
+    member whose decision is decided into the session.
+
+    The session therefore carries the consequence of the state transition,
+    and a later entry, a close or a re-entry consumes the same stored
+    state instead of recomputing a value.
+    """
+    stored = state.get('zemfira_policies')
+    decisions = {}
+    if stored is not None:
+        for person in state.get('hero_party_members') or ():
+            stored = stored.evaluate(person)
+            result = stored.readback(person)
+            if result.get('decision_supported'):
+                decisions[person] = result['decision']
+        state['zemfira_policies'] = stored
+    state['zemfira_decisions'] = decisions
+    return decisions
+
+
 def apply_zemfira_branch(state, calculated):
     """Apply one calculated Земфира branch to the SESSION state.
 
@@ -3249,6 +3281,11 @@ def apply_zemfira_branch(state, calculated):
     if policies:
         state['zemfira_policies'] = stored
         state['zemfira_policy_result'] = result
+    # The production step that CONSUMES the stored state flag: the native
+    # evaluates the member on the next tick and the next evaluation reads
+    # the stored flag, so the decision belongs to the session and not to a
+    # reader that recomputes it.
+    evaluate_zemfira_decisions(state)
 
 
 def _expand_zemfira_lines(source_lines, hero_name=None, area_key='RL_5',
