@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C036",
+  "revision": 2,
+  "verification": "offline retained-source/artifact/accounting/hash inspection only",
+  "plan_metadata": {
+    "cycle_id": "RE-C036",
+    "revision": 2,
+    "status": "active",
+    "type": "bounded source-backed dialogue hero-name expansion through actual presentation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1064,
+    "review_baseline": 1068,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C036-r1.md"
+  },
+  "starts": [
+    1065,
+    1066,
+    1067,
+    1068
+  ],
+  "reports": [
+    {
+      "iteration": 1065,
+      "outcome": "completed"
+    },
+    {
+      "iteration": 1066,
+      "outcome": "completed"
+    },
+    {
+      "iteration": 1067,
+      "outcome": "completed"
+    },
+    {
+      "iteration": 1068,
+      "outcome": "completed"
+    }
+  ],
+  "canonical_suffix_byte_equivalent": true,
+  "canonical_suffix_sha256": "712bdaf0cd60baa38bf91972ce7a5ae04ca2c6adf8da07e9523654e6932b11c4",
+  "original_completed_means_verbatim": true,
+  "original_completed_means_sha256": "49aa777fec8bfc0e85e09e622794b639938472f609d73861a99f6d307342bc2b",
+  "preimages_byte_equal": true,
+  "nonowner_sha256_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "e3f5ab018383fbeb7a4fa9ae9ffc368626b4a7d9ace3ac95c7fbd813fd5c4ac1",
+    "reviews/workflow-status.json": "1af28bec171415adaad9a1b06bbf05aec91f956656f3565e63eaa6021553b935",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "replay/input_play.py": "05f931df1c9d5979aa47c7f270265e4065e35c24c014f83f5cbc98d0d11a2df9",
+    "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+    "evidence/product-iteration-1065.json": "3084c0e0124586c4c8ab83531fdf77b1e52376858f7665c3539b1d2ab014e548",
+    "evidence/product-iteration-1066.json": "20932e08651f45baaf7dc2eb71490248100b840fdeaa75f356afda8f76d933d7",
+    "evidence/product-iteration-1067.json": "8c11847d1ef15576e291ce2403b7d6c6735a402542ba999a6fc1c4ade414c1f7",
+    "evidence/product-iteration-1068.json": "9e19372f268f8a724fe8997e466c57460f9da3090d3818d5ec0eda517b16f638"
+  },
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7056c5867d5b4d1b731e136c82299843378d225bb15de7af27f681943bfaef55",
+    "AUTONOMOUS_RE_REPORTS.md": "4ba01bd266d220b38a079f4eaffca94b5236bec487711f2cb61f26e1fb56fadb",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6ddcde78529ff579529eea0ab764d3b2826d35b865f933894d8f9c3d593fc739",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "06450d53c2ec3483e8c748f6a5b4653f955d55a5cda959e1738926a798241a5e",
+    "reviews/review-RE-C036-r1.md": "c3f6c3a5a299956e9c34b8ff79c87e80b37ef75dea0e7d7a6d9f6ba67916e4fd"
+  },
+  "artifact_sha256": {
+    "runs/iteration1065-zemfira-heroname-token/probe_token_contract.py": "6ef8ebebd8b222bed5df1c51f3b08a79b2ebf975fa6f182fefe8a137da9ad3ea",
+    "runs/iteration1065-zemfira-heroname-token/token-recovery.json": "0832663de2936968377ce608626634a71dc5cb9222e93afd67134154d0439c35",
+    "runs/iteration1067-zemfira-heroname-substitution/decompiled-token-expander.txt": "182ab7d8b24e704c72131ee581440de1eda79b1fea96fd99f6cb73cd0e6d360f",
+    "runs/iteration1067-zemfira-heroname-substitution/query-lookup-ghidra.log": "36c8cfa32f679bccd7c471d4ef625b0456b3958082fac46d0b94ef8e166d924b",
+    "runs/iteration1066-zemfira-heroname-native/route-observation.json": "94a560eadf2a9fd6d5e115f28ebf2c218876a9485366de10ebcd026fa8565080",
+    "runs/iteration1066-zemfira-heroname-native/runner-manifest.json": "5fb44c0f3017d2f7237428c01e86c7da813c338b42f4a6a6638758b4b01bb5fd",
+    "runs/iteration1066-zemfira-heroname-native/execution-manifest.json": "83feb0d873ed013e4f3509a964cab8a1c6fcbd9cf0558e10e32f170344cf07f4",
+    "runs/iteration1066-zemfira-heroname-native/hero-name-observer.py": "7713980e9e943e1e9eea9540e44c389048dc5df3eea6752b1b1288417481e040",
+    "runs/iteration1066-zemfira-heroname-native/prepared-observer.py": "ac8632820ee2548b49336938040c29c3402d396a70a47fd581f0250acd7d5cad",
+    "runs/iteration1068-zemfira-heroname-default-table/route-observation.json": "f4ed4395421293c06a899a0d20db3396acb2e5cce1385ea6d3ff05a8e681832b",
+    "runs/iteration1068-zemfira-heroname-default-table/runner-manifest.json": "d5fe1ef6e23c665e8357a464c20f410d4cb4c5560b5a5195bd2787107949c340",
+    "runs/iteration1068-zemfira-heroname-default-table/execution-manifest.json": "81e8d1be3d75ff3d89d31eb7814be70e24774a1c83ad360c41b0a02e9415e12c",
+    "runs/iteration1068-zemfira-heroname-default-table/hero-name-observer.py": "b59ea355edd54462373d9b1e51220ad6643696a1686b1d65cf749f9a2561cdcd",
+    "runs/iteration1068-zemfira-heroname-default-table/prepared-observer.py": "454cef71158d6e53249337e1e53866c86235aa8f9c975f29a1db7bfa4bacc4da",
+    "runs/iteration1068-zemfira-heroname-default-table/baseline.png": "2d19969a3f203923caaf566aa2780ac41c5c3e8cdf0bb06653dad433fcfa9a58"
+  },
+  "snapshot_value_checks": [
+    {
+      "iteration": 1066,
+      "phase": "baseline",
+      "client_name": "Cergx",
+      "actor_name": "Hero",
+      "table_name": null
+    },
+    {
+      "iteration": 1066,
+      "phase": "cursor-hover",
+      "client_name": "Cergx",
+      "actor_name": "Hero",
+      "table_name": null
+    },
+    {
+      "iteration": 1066,
+      "phase": "cursor-hover",
+      "client_name": "Cergx",
+      "actor_name": "Hero",
+      "table_name": null
+    },
+    {
+      "iteration": 1068,
+      "phase": "baseline",
+      "client_name": "Cergx",
+      "actor_name": "Hero",
+      "table_name": "Cergx"
+    },
+    {
+      "iteration": 1068,
+      "phase": "cursor-hover",
+      "client_name": "Cergx",
+      "actor_name": "Hero",
+      "table_name": "Cergx"
+    },
+    {
+      "iteration": 1068,
+      "phase": "cursor-hover",
+      "client_name": "Cergx",
+      "actor_name": "Hero",
+      "table_name": "Cergx"
+    }
+  ],
+  "native_gameplay_clicks_recorded": {
+    "1066": [
+      585,
+      347
+    ],
+    "1068": [
+      660,
+      340
+    ]
+  },
+  "visual_inspection": "1068 baseline shows outdoor gameplay, two figures and HUD; no dialogue panel or expanded899 text. No native text-output acceptance inferred.",
+  "reviewer_tests_builds_runtime_launched": false,
+  "status_or_state_mutated": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "ready_receipt_verification": "Parent must independently verify completed specialist/provider metadata and run verify-revision/revise; status stays pending here.",
+  "verification_note": "Initial suffix comparison used universal-newline read_text against raw preimage text and failed on mixed CRLF/LF. Raw-byte decoded suffix comparison passes; no file normalization or repair performed."
+}

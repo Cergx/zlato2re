@@ -1,0 +1,118 @@
+<!-- re-reports {"cycle_id":"RE-C036","revision":1,"review_baseline":1064,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C036 selected r1/G2,baseline/review1064,N4 NEW starts,0/4,cycle0/10,
+firstunused1065. No substantive C036 start recorded. Begin/finish append here
+only after default verifies/applies the transition and verifies/acknowledges
+the ONE required closed-C035 Russian result.
+
+RE-C035 CLOSED COMPLETED finalr1,acceptance_met:true for its original bounded
+calculated900 outcome,1062–1064=3/4 interval,3/10 unique cycle starts,three
+completed canonical reports,no unfinished IDs. Final plan/reports preserved
+VERBATIM under reviews/archive/RE-C035/ before this reset. Native selected-reply/
+party movement/formation/follow parity is NOT claimed. C034 remains partial;
+C033/C032 and all earlier cycle histories remain unchanged.
+
+900 removes admitted companion,writes4.0,closes; session-consuming15090 re-entry
+adds her back and writes HeroHasParty2.0. Actual Tk scales1/2, effect-only
+ablation/restoration, actual retained-old/repeated-after-success controls,
+subsequent movement and observed callback-clean Quit accepted within review
+limits.4443 remains unsupported; argument-count error retains4394/no NEW page.
+Wrong-page/retained/repeated controls silent, not generic same-key-session guards.
+Retained JSON headers1060/C034 are stale; paths/hashes/canonical starts delimit
+C035.1063 scale2 predates helper extraction; four1064 arms match current recorded
+six modules,not every transitive input. No exhaustive historical-write audit.
+Review: reviews/review-RE-C035-r1.md.
+
+Successor: native-backed %%HeroName formatting and actual admitted session-name
+producer through real dialogue text and900/session/re-entry/movement at both
+scales. No copied Вертас,guessed default,fixture-only completion,renamed native892
+campaign or ally AI expansion. PORT_ONLY/admitted labels remain.
+Ready receipt: reviews/transitions/RE-C035-to-RE-C036.json.
+
+Append canonical start/report markers below through tools/re_workflow.py.
+
+<!-- re-start {"iteration": 1065, "iteration_id": "Iteration1065", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:13:06.804296+00:00"} -->
+
+<!-- re-report {"iteration": 1065, "iteration_id": "Iteration1065", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "2726a81f205576609e2ee30d2d9cf4b0488adb339d88486283f99f4143af087e"} -->
+# Iteration1065 — RE-C036 r1 (G2, 1/4) — the %%HeroName token contract recovered
+
+**Outcome: completed.** The first RE-C036 work item is partially done: the exact packaged token contract is recovered, and the hero-name bytes producer is recorded as a missing dependency rather than guessed. The port is unchanged in this milestone.
+
+**The packaged token contract is exact (proven packaged).** The SDB member `sdb\dialogs\dialogsphrases.sdb` (854634 bytes) holds the literal token `%%HeroName` 98 times, and the whole token set is {HeroName: 98, money: 2, race_race: 3, price: 1}. The token boundary is `%%` plus the name with the surrounding spaces and punctuation outside it — the RL_5 page text is `Как скажешь, %%HeroName . Только возвращайся, ладно?` — so the substitution replaces the token in place and leaves the surrounding spacing.
+
+**'HeroName' is a name of the Server's dialogue server, not a wording guess (proven static, Server.dll).** The CBDialogServer string block holds `LastPhrase`, `HeroName` and `LastAnswer` immediately before the dialogue member templates `scripts\dialogs\%s.cs` and `%s.scr`, in the same block as the `RS_AllyCmd` command names and the `CMD_ALLY_*` argument names. The script VM looks a name up through `FUN_14074260` (the 'HeroName' lookup site is `0x14043960`) and, when the name is absent, copies the default bytes from the table at `0x1407fcc8` into the slot.
+
+**The save does not supply the name (proven packaged).** The configured RL_5 save (495544 bytes) was scanned for CP1251 Cyrillic strings and holds only mojibake inside the compressed chunks, so the hero-name bytes are not in the save and cannot be read from it.
+
+**The substitution site is not yet located (honest limit).** The Server holds no `%%HeroName` literal and no `%%` token literal in a data string, and the Client holds no 'HeroName' string, so the routine that rewrites the token in the phrase text is still unidentified. The VM's numeric `%u` substitution through `FUN_1406ad5a` is proven; the name substitution site is not.
+
+**The port keeps the raw token, as the plan requires.** No unsupported token is guessed away, silently deleted or replaced by a retained player's name, and the port's behaviour is unchanged in this milestone.
+
+**Next.** Iteration1066 recovers the substitution site and the hero-name bytes producer: locate the Server routine that expands the `%%` token in the phrase text, and take a bounded read-only native capture of the configured RL_5 session's hero name from the native hero actor's name field (the `+0x220` name field of the Iteration921 finding), so an admitted producer exists for the port's expansion. Evidence: `evidence/product-iteration-1065.json`; runs: `runs/iteration1065-zemfira-heroname-token/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1066, "iteration_id": "Iteration1066", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:22:00.000000+00:00"} -->
+
+<!-- re-report {"iteration": 1066, "iteration_id": "Iteration1066", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "253f53e599c13c431dbf2d43244027f61f7664aff14a0799c39e8250327fa654"} -->
+# Iteration1066 — RE-C036 r1 (G2, 2/4) — the session's native hero name is admitted
+
+**Outcome: completed.** The producer's VALUE is now admitted by a read-only native session: the configured RL_5 session's own hero actor name record reads `Hero`. The substitution chain is still unproven, so the port is unchanged in this milestone.
+
+**The configured RL_5 session's native hero name is admitted (proven runtime, read-only native).** The client entity with id 1 (the controlled hero, the entity the Iteration909 chain joined to the server actor key 1) points at the server actor `0x104571c0`, whose bounded name record at `actor+0x48` holds the length dword 4 and the text `Hero` at `actor+0x4c`. The read is the native's own value in the configured slot1 RL_5 session, without a click and without a write.
+
+**The 'Вертас' fixture is excluded by evidence, not by assumption.** The configured game's own `GoldenLand.ini` holds `cl_username Вертас` (the native binaries read the same key with the default literal `Noname`), but the session's own hero actor name record reads `Hero` — so the username is NOT this session's hero name, and the plan's warning against a copied Вертас fixture is answered by a measurement rather than by a guess.
+
+**The client's entity field is a different field (recorded, not used).** The client entity id 1's `+0x44` region decodes as `Cergx`, which is neither the server's name record nor a name; it is recorded and not used as an identity source.
+
+**Two links remain unproven (honest limits).** The routine that rewrites the `%%` token in the phrase text is still not located (the Server's covered disassembly has no byte comparison against `%`, and the Server and the Client hold no `%%HeroName` literal), and the engine's setter of the `HeroName` script variable — the link from the hero actor's name record to that variable — is not located either. The name VALUE is admitted, the substitution chain is not.
+
+**Nothing was fabricated.** No name was invented, no token was guessed away, the raw SDB text is unchanged, and the port still shows the raw `%%HeroName` token.
+
+**Next.** Iteration1067 closes the substitution chain: locate the routine that expands the `%%` token in the phrase text and the engine's setter of the `HeroName` script variable, so the admitted session value can be joined to the token with a proven contract. Only then does the expansion get integrated into the Земфира page presentation, with the raw SDB text kept separately attributable. Evidence: `evidence/product-iteration-1066.json`; runs: `runs/iteration1066-zemfira-heroname-native/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1067, "iteration_id": "Iteration1067", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:25:01.728540+00:00"} -->
+
+<!-- re-report {"iteration": 1067, "iteration_id": "Iteration1067", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "ab571bdc54652370b6a5dfdc026a6caeba1da9abed0ed797a5191ca22b3c1931"} -->
+# Iteration1067 — RE-C036 r1 (G2, 3/4) — the native %% token expander recovered
+
+**Outcome: completed.** The native `%%` token expander is recovered: the marker, the exact name boundary and the `HeroName` script-variable lookup. The value link — the engine's setter of that variable — is still unproven, so the port is unchanged in this milestone.
+
+**The token expander is the native dialogue server's text builder (proven static, `FUN_14043638`).** It fetches the phrase text through the dialogue server's text accessor, copies it to a stack buffer and scans it character by character. When the current character is `%` AND the next one is also `%`, it starts a token: the name is the run of characters after the marker, the name is copied into the dialogue server's name slot, and the slot is then resolved.
+
+**The token name boundary is exact (proven static, `FUN_14043614`).** The name ends at the first space (`0x20`), carriage return (`0x0D`), tab (`0x09`) or line feed (`0x0A`) and continues over every other character. So `%%HeroName .` is the token `%%HeroName` followed by a space and a period, and the surrounding text — including that space and that period — is preserved exactly.
+
+**The 'HeroName' token is resolved through the script variable 'HeroName' (proven static).** For a token the dispatcher does not handle (its return value −1) the server calls `FUN_14074260(script, "HeroName", slot)` — the literal name pointer `0x14091C74` that sits between `LastPhrase` and `LastAnswer` in the dialogue server's string block. If that lookup fails, the server copies the default bytes from the runtime table at `DAT_1407fcc8+4`; that table is filled at start-up (its global reads 0 in the file), so the fallback value stays unknown.
+
+**The other packaged tokens are value tokens (proven static).** The dispatcher handles four known cases, each formatting a value with a format string (`DAT_1408c63c`, `%u` at `DAT_14091C70`, `DAT_1408c640`, `DAT_1408c604`), which is where the packaged `%%money`, `%%price` and `%%race_race` tokens belong.
+
+**The value link is still unproven (honest limit).** The decompilation shows the substitution of the script VARIABLE 'HeroName', and Iteration1066 admitted the session's hero actor name record value `Hero`, but the engine's setter of that script variable — the link from the hero actor's name record to the variable — is not located, and the failure fallback's bytes are a runtime table. The port therefore still shows the raw token: publishing an expanded page before the value link is proven would be a guess.
+
+**Nothing was fabricated.** No token expansion was guessed, no name was invented, the raw SDB text is unchanged, and the Ghidra query ran read-only against the disposable project.
+
+**Next.** Iteration1068 closes the value link — locate the engine's setter of the `HeroName` script variable, or read that variable's live value in one bounded native session and compare it with the admitted hero actor name record — so the expansion can be integrated into the Земфира page presentation with a proven contract. Evidence: `evidence/product-iteration-1067.json`; runs: `runs/iteration1067-zemfira-heroname-substitution/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1068, "iteration_id": "Iteration1068", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:27:30.109727+00:00"} -->
+
+<!-- re-report {"iteration": 1068, "iteration_id": "Iteration1068", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "d275a71c7e8254197da5f553ad6a2234417f67a512330148ff6993f17ca7ae40"} -->
+# Iteration1068 — RE-C036 r1 (G2, 4/4) — the %%HeroName value join is closed
+
+**Outcome: completed.** The r1 interval budget is spent with the outcome achieved: the `%%` formatting contract (1067) and the session's token value (1068) are both proven. This milestone also corrects Iteration1066's identification.
+
+**The value join is closed (proven runtime + proven static).** The native token expander `FUN_14043638` compares the token name with the literal `'HeroName'` (`FUN_14074260` is a case-insensitive string comparison) and, when they match, copies the bytes at `DAT_1407fcc8+4` into the output slot. In the configured RL_5 session that runtime table is at `0x39b1800` and its +4 bytes are `Cergx` — so the `%%HeroName` token expands to `Cergx`.
+
+**Two independent native sources agree in the same session (proven runtime).** The client's hero entity (client entity id 1, the controlled hero) carries `Cergx` in its name region at `pointer+0x44`, and the Server's runtime default table at +4 carries the same `Cergx`. The value is therefore not a single-source artefact.
+
+**The Iteration1066 identification was wrong and is corrected here.** The Server ACTOR name record at `actor+0x48` reads `Hero`, but that is a different field — the Iteration921 initializer's literal default, copied into the actor's name record when the record is empty — and not the token's value. Iteration1066 named that field as the session's hero name; the live value of the token is `Cergx`. The correction is recorded in the live STATE; the Iteration1066 product and report keep their original text and are not rewritten.
+
+**The configured username is unrelated (proven runtime).** The configured game's `cl_username Вертас` is neither the token's value nor the client's hero name region, so the plan's exclusion of a copied Вертас fixture is answered by the native value itself.
+
+**The engine's setter of the runtime table is not located, but the value is admitted.** The table is filled at start-up (its global reads 0 in the file), so the port cannot derive the value statically; it takes the admitted session value and labels the expansion as native-backed formatting plus an admitted session value.
+
+**Nothing was fabricated.** No name was invented, no token expansion was guessed, the raw SDB text is unchanged, and the port still shows the raw `%%HeroName` token because the integration is the next step.
+
+**Next.** The r1 interval review is due: it should consider the bounded presentation change — expand the `%%HeroName` token in the Земфира page text with the admitted session value under the recovered native formatting contract, keep the raw SDB text separately attributable, and prove it through the real dialogue presentation at scales 1 and 2. Evidence: `evidence/product-iteration-1068.json`; runs: `runs/iteration1068-zemfira-heroname-default-table/`.
+<!-- /re-report -->

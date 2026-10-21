@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C036",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "decision": "extend_budget",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1064,
+  "old_review_baseline": 1064,
+  "review_baseline": 1068,
+  "iterations": [
+    1065,
+    1066,
+    1067,
+    1068
+  ],
+  "iteration_range": [
+    1065,
+    1068
+  ],
+  "counted_starts": 4,
+  "completed_reports": 4,
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iterations": [],
+  "old_interval_budget": 4,
+  "old_interval_iterations": [
+    1065,
+    1066,
+    1067,
+    1068
+  ],
+  "old_interval_starts_consumed": 4,
+  "new_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "original_acceptance_preserved": true,
+  "outcome": "Supported equal-HeroName branch and captured configured-session Cergx input; no production behavior added; real text integration and original consumer/discrimination acceptance remain unmet. Original false claims are preserved as history with explicit review corrections.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r1.md",
+      "sha256": "2d6e8f99a1598b9eb02d41597fd2597c450577d692b2625f43da83c68eb6482e"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r2.md",
+      "sha256": "0f33b62b15c9304e0a6072f506734ce189655a69f301c139e4cb18071e2c88cf"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r2.md",
+      "sha256": "7725add786ce458e0ba158f79421b3a07a6cb0358e20e008a53caafad681f090"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r2.md",
+      "sha256": "3c2ddd7c3c82c69332561aebb680423d08ffa579630120053719a0f6f8f8e18f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C036-r1.md",
+  "review_sha256": "c3f6c3a5a299956e9c34b8ff79c87e80b37ef75dea0e7d7a6d9f6ba67916e4fd",
+  "verification_path": "reviews/archive/RE-C036/revision2-verification.json",
+  "verification_sha256": "f69a2bb5af4696749f302ebdff99e70b04968bef0ca0d2f0327207faefa696cf",
+  "recovery_path": "reviews/transitions/RE-C036-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "4da6660f462d0e4b2004cbf984b0de1109526dd7dca3dd2234d8a1fc63782394"
+}
