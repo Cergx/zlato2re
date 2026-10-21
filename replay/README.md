@@ -1116,3 +1116,54 @@ native party system, follower movement, the native reply result, the
 `RS_AllyCmd` producer of the 4443 branch, the deeper topic branches, the
 global-map dispatch, the live pose or native save/load.
 Evidence: `evidence/product-iteration-1063.json`.
+
+## Carried weight and the source-backed Hero attribute sheet (Iterations1088–1098)
+
+The current owner's carried weight is a native-backed aggregate. The
+client's actor proxy carries the carried weight in its own virtual slot
+`+0x3C`: the proxy's constructor `FUN_120B3784` writes the vtable
+`&PTR_FUN_12131340`, so the table is `0x12131340`, and that slot holds
+`FUN_120B096C`. The accessor walks the actor's three equipment container
+passes (the record's `+0x10` chain, the record's `+0x0C` and the proxy's
+`+0xFC`) and, for every carried item that passes the membership bitmaps,
+accumulates the item's weight field (`+0xB0`) TIMES the item's count
+(`+0x14`).
+
+`replay/inventory.py`'s `carried_weight` follows that rule: the packaged
+0.1 kg weight times the item's amount, summed over the owner's records. A
+record whose packaged weight cannot be resolved makes the WHOLE total
+unknown - the function fails closed, so a partial total can never pass for
+a complete one - while a resolved zero weight (the money) stays a
+legitimate zero. The live inventory summary publishes the result as
+«Carried weight: 1 native unit(s) (0.1 kg)».
+
+The maximum carry stays unsupported. The native's maximum is the actor's
+own formula (Strength x 20 + Agility x 20 + the derived base) with the
+modifier rows, and the client reads the effective Strength and Agility
+from the SERVER's actor record, not from a local sheet, so the port does
+not publish a denominator.
+
+`replay/hero_attributes.py` publishes the Hero's OWN packaged attribute
+sheet, read-only. The native client reads `scripts\hero.scr` in the
+function `FUN_1209d794`, walks its `name:` blocks and reads
+`strength:`, `constitution:`, `dexterity:`, `perception:`,
+`intelligence:`, `wisdom:`, `luck:`, `reputation:` and `experience:` from
+the block it is asked for - the literal `Default` is what the client
+pushes. The port reads the same packaged file and the same block, so the
+values it shows are the native's own packaged numbers. The sheet is
+admitted for the bound `Hero` owner only: a foreign owner, an unbound
+owner or a missing/corrupt source is refused, and the refusal is shown
+instead of a plausible default. The sheet has its OWN read-only label, so
+selecting a current-owner record cannot overwrite it.
+
+The sheet is the client-side Hero sheet, not the effective attribute the
+maximum-carry formula consumes; the server-side join is not recovered.
+
+Actual Tk acceptance at scales 1 and 2 shows the sheet in the live
+viewer, proves it survives a selected record, ablates only the rendered
+output while the producer, the owner and the gameplay stay live, restores
+it in the same session through the ordinary control, refuses a REAL
+missing packaged source (the session's own archive rebuilt without the
+member) and recovers it with the SAME owner. The owner invalidation
+clears the sheet.
+Evidence: `evidence/product-iteration-1088.json` … `1098.json`.

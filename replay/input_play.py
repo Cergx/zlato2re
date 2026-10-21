@@ -624,6 +624,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # The current owner's carried weight in the native 0.1 kg unit, as
         # the live inventory summary publishes it.
         'carried_weight_units': None,
+        # The source-backed Hero attribute sheet the live viewer publishes
+        # read-only: the packaged native values, admitted for the bound
+        # Hero owner only. A missing or foreign source leaves it None with
+        # the refusal reason, so no plausible default is ever shown.
+        'hero_attributes': None, 'hero_attributes_error': None,
         'movement_after_id': None,
     }
     from interaction import DialoguePresentation
@@ -782,6 +787,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_status_label = tkinter.Label(
         root, text='', wraplength=max(260, frame_width))
     inventory_status_label.pack_forget()
+    # The source-backed Hero attribute sheet has its OWN read-only label, so
+    # it is not overwritten by the selected-item detail the way a shared
+    # label would be.
+    hero_attribute_label = tkinter.Label(
+        root, text='', wraplength=max(260, frame_width))
+    hero_attribute_label.pack_forget()
     inventory_detail_frame = tkinter.Frame(root)
     inventory_detail_heading = tkinter.Label(
         inventory_detail_frame,
@@ -907,6 +918,36 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'unsupported.'
                 % (detail.name.text, raw, weight_line, detail.description))
         show_inventory_detail(message)
+
+    def refresh_hero_attribute_sheet():
+        """Publish the packaged Hero attribute sheet, read-only.
+
+        The values come from the native's own packaged Hero script through
+        the same reader the native client uses. The sheet is admitted for
+        the bound Hero owner only: a foreign owner, a missing owner or a
+        missing/corrupt source is refused, and the refusal is shown instead
+        of a plausible default. The sheet is NOT the effective
+        strength/agility the maximum-carry formula consumes - those come
+        from the server actor record the client copies into its actor
+        proxy, and that join is not recovered.
+        """
+        from hero_attributes import describe, sheet_for_owner
+        binding = state['current_person_owner']
+        if binding is None or state['scene_changed']:
+            state['hero_attributes'] = None
+            state['hero_attributes_error'] = (
+                'the current owner is not bound, so no Hero sheet is admitted')
+        else:
+            values, reason = sheet_for_owner(scripts_pak, binding.person_name)
+            state['hero_attributes'] = values
+            state['hero_attributes_error'] = reason
+        values = state['hero_attributes']
+        if values is None:
+            hero_attribute_label.configure(
+                text=('Hero attribute sheet unavailable: %s'
+                      % (state['hero_attributes_error'] or 'unknown reason')))
+        else:
+            hero_attribute_label.configure(text=describe(values))
 
     def refresh_inventory_detail_controls():
         binding = state['current_person_owner']
@@ -1858,6 +1899,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         else:
             img = compose_world_view()
         img = _overlay_static_hud(img, static_hud_layer)
+        refresh_hero_attribute_sheet()
         refresh_inventory_detail_controls()
         if state['inventory_visible']:
             panel = inventory_preview_image()
@@ -2601,11 +2643,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             inventory_preview_image()
             inventory_status_label.configure(text=inventory_caption())
             inventory_status_label.pack(before=label)
+            # The read-only Hero attribute sheet is shown by the SAME
+            # ordinary control as the current owner's records, in its own
+            # label, so selecting a record cannot overwrite it.
+            refresh_hero_attribute_sheet()
+            hero_attribute_label.pack(before=label)
             inventory_button.configure(
                 text='Hide inventory preview (PORT_ONLY)')
         else:
             state['inventory_visible'] = False
             inventory_status_label.pack_forget()
+            hero_attribute_label.pack_forget()
             inventory_button.configure(
                 text='Show inventory preview (PORT_ONLY)')
         refresh()

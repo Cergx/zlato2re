@@ -521,6 +521,62 @@ class TestUiPanel(unittest.TestCase):
         self.assertEqual(carried_weight(one, items), 1)
         self.assertEqual(carried_weight(stack, items), 3)
 
+    def test_the_hero_sheet_reads_the_packaged_hero_script(self):
+        # The native client reads scripts\hero.scr and takes the "Default"
+        # block: strength 5, constitution 5, dexterity 5, perception 5,
+        # intelligence 5, wisdom 5, luck 5, reputation 0, experience 0.
+        from hero_attributes import read_hero_attributes
+
+        values = read_hero_attributes(scripts_pak())
+        self.assertEqual(values['block'], 'Default')
+        self.assertEqual(values['script'], r'scripts\hero.scr')
+        self.assertEqual(values['strength'], 5)
+        self.assertEqual(values['constitution'], 5)
+        self.assertEqual(values['dexterity'], 5)
+        self.assertEqual(values['perception'], 5)
+        self.assertEqual(values['intelligence'], 5)
+        self.assertEqual(values['wisdom'], 5)
+        self.assertEqual(values['luck'], 5)
+        self.assertEqual(values['reputation'], 0)
+        self.assertEqual(values['experience'], 0)
+
+    def test_the_hero_sheet_is_admitted_for_the_hero_owner_only(self):
+        # A foreign owner is refused, not given the Hero's values.
+        from hero_attributes import sheet_for_owner
+
+        values, reason = sheet_for_owner(scripts_pak(), 'Hero')
+        self.assertIsNotNone(values)
+        self.assertIsNone(reason)
+        values, reason = sheet_for_owner(scripts_pak(), 'L1_3.P1_Kotar')
+        self.assertIsNone(values)
+        self.assertIn('not the native Hero name', reason)
+
+    def test_the_hero_sheet_fails_closed_on_a_missing_source(self):
+        # A missing packaged source is refused: no plausible default.
+        from hero_attributes import HeroAttributesError, read_hero_attributes
+
+        class _NoScriptPak:
+            by_name = {}
+
+            def read(self, name):
+                raise KeyError(name)
+
+        with self.assertRaises(HeroAttributesError):
+            read_hero_attributes(_NoScriptPak())
+
+    def test_the_hero_sheet_never_produces_a_capacity(self):
+        # The sheet publishes the native's own attribute values only. The
+        # maximum carry needs the effective values, the derived base and the
+        # modifier rows, which are not recovered, so no denominator is
+        # modelled here.
+        from hero_attributes import read_hero_attributes
+
+        values = read_hero_attributes(scripts_pak())
+        for key in values:
+            self.assertNotIn('maximum', key.casefold())
+            self.assertNotIn('capacity', key.casefold())
+        self.assertNotIn('maximum', str(values).casefold())
+
     def test_the_carried_weight_fails_closed_on_a_failed_weight_source(self):
         # A missing or corrupt per-item weight source makes the WHOLE total
         # unknown: the aggregate must not return a partial total that could
