@@ -1,0 +1,52 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1093,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 2,
+  "title": "The money's weight is proven to RESOLVE to zero units, the fail-closed change is therefore clean, and the client object's +0x3C slot is a name accessor - a decided negative that closes the wrong table",
+  "status": "MONEY_RESOLUTION_PROVEN_AND_TABLE_CLOSED",
+  "missing_gameplay_contract": "The r2 review required the fail-closed whole-total handling, the concrete receiver chain, and the original rendered scale1/2 matrix. The fail-closed handling and the receiver chain are delivered; this milestone proves the money's resolution, closes the wrong table, and leaves the rendered matrix as the last start's work.",
+  "method": "A direct resolution of the port's item weight for the money and the granted bracelet, a read of the client object's vtable entries from the binary with the 1667 note as the alignment control, and a read-only decompilation of that table's +0x3C target.",
+  "uncertainty_reduced": [
+    "THE MONEY'S WEIGHT RESOLVES TO ZERO UNITS, SO THE FAIL-CLOSED CHANGE IS CLEAN (PROVEN_PACKAGED): resolve_item_weight(items.pak, 812) returns items\\data\\812.itm with raw_units 0 and 0.0 kg, and resolve_item_weight(items.pak, 1019) returns one unit (0.1 kg). The money therefore contributes a legitimate zero, not an omitted source, and the accepted 0.1 kg total is unchanged by the fail-closed change; the previously accepted numbers stand.",
+    "THE CLIENT OBJECT'S VTABLE IS CONFIRMED AND ITS +0x3C SLOT IS NOT THE CARRIED-WEIGHT ACCESSOR (PROVEN_STATIC, a decided negative with an alignment control): the table at 0x121332A0 has the entries the 1667 note pins - slot +0x00 is 0x120C35F0, slot +0x10 is 0x120C7D70 and slot +0x14 is 0x120C4588 - and its slot +0x3C is 0x120C4EFC. The decompilation of 0x120C4EFC shows a NAME accessor: it walks the object's name list at +0x3EC with the count at +0x3F0, resolves each name through the membership bitmaps and copies a 0x42-byte name into the record at +0x40, or, for the other parameter mode, copies a name obtained through the global service tables. It computes no weight, so this table is not the class the panel producer calls and the hunt is closed on it.",
+    "THE PRODUCER'S RECEIVER IS THE GLOBAL ACTOR OBJECT AND ITS CONSTRUCTION IS THE OPEN LINK (PROVEN_STATIC): the producer is called as FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30), and the reference query on DAT_12110EFC returns 256 references, all of them reads; the global itself lives in the client's uninitialized data, so its vtable pointer is a runtime value and cannot be read from the file. The construction that writes the class's vptr into a freshly allocated object is therefore the single remaining link, and the broad table census is not repeated.",
+    "THE FAIL-CLOSED CONTRACT IS PINNED TO THE CONCRETE FAILURE (a test correction): a missing template makes the weight resolver raise KeyError, so the aggregate's fail-closed test now asserts that exact type instead of a broad Exception, and the suite is green.",
+    "THE RENDERED SCALE1/2 MATRIX IS STILL THE NEXT START'S WORK (HONEST LIMIT): the connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales; the harness's escaped-string injection proved brittle, so those checks move into a separate module with a single import and call.",
+    "NOTHING WAS FABRICATED: no accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the decompilation that closes the wrong table is retained with its manifest."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": true,
+    "changed_files": [
+      "tests/test_ui_panel.py"
+    ],
+    "reason": "The fail-closed contract test is pinned to the concrete resolver failure; no production behaviour changed in this milestone."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1093-carried-weight-accessor/query-ghidra.log and run-manifest.json - the read-only decompilation of 0x120C4EFC, the name accessor that closes the 0x121332A0 table",
+      "runs/iteration1092-panel-receiver-chain/query-ghidra.log - the producer call with the global receiver",
+      "runs/iteration1092-proxy-global-refs/query-ghidra.log - the 256 read references of the global"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 444 tests OK",
+      "targeted": "python -m unittest tests.test_ui_panel -> 20 tests OK, including the fail-closed contract test pinned to KeyError"
+    }
+  },
+  "remaining_limits": [
+    "The rendered scale1/2 matrix - the connection-only ablation, the weight-source refusal and the same-session restoration - is not yet exercised in the live consumer at both scales.",
+    "The native's carried-weight accessor (the producer's class's vtable slot +0x3C) is still not identified; the construction that writes the class's vptr is the single remaining link.",
+    "The port's once-per-record rule remains a port-level choice that agrees with the oracle on the admitted subset; the money's zero weight is now proven, not assumed.",
+    "The maximum carry is not modelled and no capacity denominator is exposed.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1094, the last start of the r2 interval: move the matrix checks into a separate module and run the rendered scale1/2 matrix in the live consumer - the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration - and continue the receiver's construction towards the +0x3C accessor.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1093
+  }
+}

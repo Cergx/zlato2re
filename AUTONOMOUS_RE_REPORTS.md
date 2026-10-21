@@ -127,3 +127,25 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1093 exercises the rendered scale1/2 matrix in the live consumer — the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration — and continues the proxy's construction and vptr store towards the `+0x3C` accessor. Evidence: `evidence/product-iteration-1092.json`; runs: `runs/iteration1092-panel-receiver-chain/`, `runs/iteration1092-proxy-global-refs/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1093, "iteration_id": "Iteration1093", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:09:48.555+00:00"} -->
+
+<!-- re-report {"iteration": 1093, "iteration_id": "Iteration1093", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "71a9a4015d6eca4ab4c9fa0290cff069cfa4b8a4390f6f639ebd7867c3816ada"} -->
+# Iteration1093 — RE-C039 r2 (G3, 2/3) — the money's resolution is proven and the wrong table is closed
+
+**Outcome: completed.** The fail-closed change is verified clean against the packaged data, the client object's `+0x3C` slot is proven to be a name accessor — a decided negative that closes that table — and the remaining link to the native's carried-weight rule is named exactly.
+
+**The money's weight resolves to zero units, so the fail-closed change is clean (proven packaged).** `resolve_item_weight(items.pak, 812)` returns `items\data\812.itm` with `raw_units` 0 and 0.0 kg, and `resolve_item_weight(items.pak, 1019)` returns one unit (0.1 kg). The money therefore contributes a legitimate zero, not an omitted source, and the accepted 0.1 kg total is unchanged by the fail-closed change; the previously accepted numbers stand.
+
+**The client object's vtable is confirmed and its `+0x3C` slot is not the carried-weight accessor (proven static, a decided negative with an alignment control).** The table at `0x121332A0` has the entries the 1667 note pins — slot `+0x00` is `0x120C35F0`, slot `+0x10` is `0x120C7D70` and slot `+0x14` is `0x120C4588` — and its slot `+0x3C` is `0x120C4EFC`. The decompilation of `0x120C4EFC` shows a NAME accessor: it walks the object's name list at `+0x3EC` with the count at `+0x3F0`, resolves each name through the membership bitmaps and copies a 0x42-byte name into the record at `+0x40`, or, for the other parameter mode, copies a name obtained through the global service tables. It computes no weight, so this table is not the class the panel producer calls and the hunt is closed on it.
+
+**The producer's receiver is the global actor object and its construction is the open link (proven static).** The producer is called as `FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30)`, and the reference query on `DAT_12110EFC` returns 256 references, all of them reads; the global itself lives in the client's uninitialized data, so its vtable pointer is a runtime value and cannot be read from the file. The construction that writes the class's vptr into a freshly allocated object is therefore the single remaining link, and the broad table census is not repeated.
+
+**The fail-closed contract is pinned to the concrete failure (a test correction).** A missing template makes the weight resolver raise `KeyError`, so the aggregate's fail-closed test now asserts that exact type instead of a broad `Exception`, and the suite is green at 444 tests.
+
+**The rendered scale1/2 matrix is still the next start's work (honest limit).** The connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales; the harness's escaped-string injection proved brittle, so those checks move into a separate module with a single import and call.
+
+**Nothing was fabricated.** No accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the decompilation that closes the wrong table is retained with its manifest.
+
+**Next.** Iteration1094, the last start of the r2 interval, moves the matrix checks into a separate module and runs the rendered scale1/2 matrix in the live consumer — the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration — and continues the receiver's construction towards the `+0x3C` accessor. Evidence: `evidence/product-iteration-1093.json`; runs: `runs/iteration1093-carried-weight-accessor/`.
+<!-- /re-report -->

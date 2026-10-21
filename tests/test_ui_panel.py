@@ -520,7 +520,7 @@ class TestUiPanel(unittest.TestCase):
             (CurrentItem(0x19, 1019, 1, 0x28, 1),
              CurrentItem(0x19, 0x7FFFFFF, 1, 0x28, 1)),
             0, 0)
-        with self.assertRaises(Exception):
+        with self.assertRaises(KeyError):
             carried_weight(owner, items)
 
     def test_item1019_weight_is_the_packaged_stat_tail_value(self):
