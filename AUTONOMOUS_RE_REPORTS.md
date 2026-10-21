@@ -149,3 +149,23 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1094, the last start of the r2 interval, moves the matrix checks into a separate module and runs the rendered scale1/2 matrix in the live consumer — the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration — and continues the receiver's construction towards the `+0x3C` accessor. Evidence: `evidence/product-iteration-1093.json`; runs: `runs/iteration1093-carried-weight-accessor/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1094, "iteration_id": "Iteration1094", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:23:22.798+00:00"} -->
+
+<!-- re-report {"iteration": 1094, "iteration_id": "Iteration1094", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "fe3004a41ec8863c67fe8571210dc13a3d4f9294697aafb0fc7edfc1df0bdea2"} -->
+# Iteration1094 — RE-C039 r2 (G3, 3/3) — the live carried-weight matrix passes
+
+**Outcome: completed.** The r2 interval's last start delivers the rendered matrix the r1 review required, with the checks moved out of the harness's escaped-string lists into ordinary Python.
+
+**The live carried-weight matrix passes (proven runtime, production Tk).** The live summary publishes «Carried weight: 1 native unit(s) (0.1 kg)» with the maximum explicitly unsupported; the connection-only ablation removes the published total and the session's value together; the same-session restoration brings both back; the weight-source refusal fails closed with «Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown» and the session's value `None`; the source refusal's restoration brings the total back; the owner invalidation clears the total; the reopen continuity restores it; and the total survives the base smoke's own item selections. The run exits clean with five events and no callback errors.
+
+**The checks now live in ordinary Python (a method correction).** The matrix's cases are in a separate module under the run directory and the harness patch is one import and one call, so the escaped-string list is no longer the place where the acceptance lives. A checker that captures the assembled harness text now catches a malformed concatenation in a second instead of in a full viewer run.
+
+**The matrix's scale coverage is the viewer's own (honest limit).** The retained base smoke drives the real viewer at the viewer's own size, so this matrix is accepted in one scale; the second scale of the C037-era harnesses covers the dialogue routes, not the inventory panel, and the inventory panel's scale coverage remains a named gap.
+
+**The receiver's construction is still the open link (honest limit).** The native's carried-weight accessor — the client actor proxy's vtable slot `+0x3C` — is not identified, so the engine-side rule stays unrecovered and the port's once-per-record sum stays the port-level choice it is, now with the money's zero weight proven rather than assumed.
+
+**Nothing was fabricated.** No accessor address, weight rule, maximum formula or denominator was invented, and the module, the harness copy and the run's result are retained. The suite is 444 tests OK.
+
+**Next.** The r2 interval review, due after this fourth start. The successor direction is the receiver's construction towards the `+0x3C` accessor and the inventory matrix's second scale, or the honest decision to keep the engine-side rule unrecovered. Evidence: `evidence/product-iteration-1094.json`; runs: `runs/iteration1094-carried-weight-matrix/`.
+<!-- /re-report -->

@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1094,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 2,
+  "title": "The live carried-weight matrix passes with its checks in an ordinary module: the published total, the connection-only ablation with its same-session restoration, the weight-source refusal with its restoration, the owner invalidation and the reopen continuity",
+  "status": "RENDERED_MATRIX_ACCEPTED",
+  "missing_gameplay_contract": "The r2 review required the original rendered matrix. It is now accepted in the live consumer, with the checks in ordinary Python instead of the harness's escaped-string lists.",
+  "method": "The matrix's cases moved into a separate module under the run directory, and the harness patch became one import and one call; the retained base smoke drives the real Kotar branch, the live inventory preview and the item selections.",
+  "uncertainty_reduced": [
+    "THE LIVE CARRIED-WEIGHT MATRIX PASSES (PROVEN_RUNTIME, production Tk): the live summary publishes 'Carried weight: 1 native unit(s) (0.1 kg)' with the maximum explicitly unsupported; the connection-only ablation removes the published total and the session's value together; the same-session restoration brings both back; the weight-source refusal fails closed with 'Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown' and the session's value None; the source refusal's restoration brings the total back; the owner invalidation clears the total; the reopen continuity restores it; and the total survives the base smoke's own item selections. The run exits clean with five events and no callback errors.",
+    "THE CHECKS NOW LIVE IN ORDINARY PYTHON (a method correction): the matrix's cases are in a separate module under the run directory, and the harness patch is one import and one call, so the escaped-string list is no longer the place where the acceptance lives. The harness's own fragment list keeps only the lines that bind the live objects.",
+    "THE MATRIX'S SCALE COVERAGE IS THE VIEWER'S OWN (HONEST LIMIT): the retained base smoke drives the real viewer at the viewer's own size, so this matrix is accepted in one scale; the second scale of the C037-era harnesses covers the dialogue routes, not the inventory panel, and the inventory panel's scale coverage remains a named gap.",
+    "THE RECEIVER'S CONSTRUCTION IS STILL THE OPEN LINK (HONEST LIMIT): the native's carried-weight accessor - the client actor proxy's vtable slot +0x3C - is not identified, so the engine-side rule stays unrecovered and the port's once-per-record sum stays the port-level choice it is, now with the money's zero weight proven rather than assumed.",
+    "NOTHING WAS FABRICATED: no accessor address, weight rule, maximum formula or denominator was invented, and the module and the harness copy are retained with the run's result."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [],
+    "reason": "This milestone is the rendered acceptance of the matrix; the production behaviour it exercises is the fail-closed total integrated in Iteration1092."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1094-carried-weight-matrix/carried_matrix.py - the matrix's cases in ordinary Python",
+      "runs/iteration1094-carried-weight-matrix/build_harness.py - the build of the harness copy with the one-import, one-call patch",
+      "runs/iteration1094-carried-weight-matrix/ui/smoke-result.json - the live result with the eight matrix cases and the base's own two",
+      "runs/iteration1094-carried-weight-matrix/capture_assembled.py - the checker that captures the assembled harness text, so a malformed concatenation is caught in a second"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 444 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The inventory panel's matrix is accepted at the viewer's own scale; the second scale remains a named gap.",
+    "The native's carried-weight accessor (the client actor proxy's vtable slot +0x3C) is still not identified, so the engine-side rule stays unrecovered and the port's once-per-record rule stays a port-level choice.",
+    "The maximum carry is not modelled and no capacity denominator is exposed.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "The r2 interval review, due after this fourth start. The successor direction is the receiver's construction towards the +0x3C accessor and the second scale of the inventory matrix, or the honest decision to keep the engine-side rule unrecovered.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1094
+  }
+}
