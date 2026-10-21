@@ -15,6 +15,7 @@ from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
 from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
     _calculated_kotar_farewell_choice, _calculated_kotar_page,
+    _calculated_retained_kotar_repeat,
     _kotar_dialogue_binding, _kotar_native_anchor_records,
     _kotar_script_nodes, _observed_kotar_pages, _initial_kotar_page,
     _kotar_initial_world_inputs)
@@ -61,6 +62,45 @@ def predicate_graph(tag):
         node(48, float(0x01000004), links={0x18: ('node', 10)}), node(24, 222.0),
         node(49),
     ]
+
+
+def or_graph(left_expected=7, right_expected=99, right_name=b'L23_IvlisHome_HelpIvlis'):
+    """A graph whose entry is a native tag-0 OR node over two comparisons."""
+    nodes = []
+
+    def add(node):
+        nodes.append(node)
+        return len(nodes) - 1
+
+    def node(kind, value=None, text=None, links=None):
+        return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+
+    or_index = add(node(0))
+
+    def compare(expected, name):
+        name_index = add(node(23, text=name))
+        number_index = add(node(24, float(expected)))
+        return add(node(7, links={0x10: ('node', name_index),
+                                  0x14: ('node', number_index)}))
+
+    def say(key):
+        result_index = add(node(23, text=b'result'))
+        argument_index = add(node(24, float(key)))
+        call_index = add(node(48, float(0x01000004),
+                              links={0x18: ('node', argument_index)}))
+        wrapper_index = add(node(50))
+        nodes[wrapper_index].dword.update({0x10: ('node', result_index),
+                                           0x14: ('node', call_index)})
+        return wrapper_index
+
+    left = compare(left_expected, b'L23_IvlisHome_HelpIvlis')
+    right = compare(right_expected, right_name)
+    true_branch = say(111)
+    false_branch = say(222)
+    nodes[or_index].dword.update({0x10: ('node', left), 0x14: ('node', right),
+                                   0x0C: ('node', true_branch),
+                                   0x08: ('node', false_branch)})
+    return nodes
 
 
 class TestKotarCscriptSubset(unittest.TestCase):
@@ -186,6 +226,26 @@ class TestKotarCscriptSubset(unittest.TestCase):
                 evaluate_supported_dialogue(predicate_graph(tag), {
                     'LastPhrase':0, 'LastAnswer':0,
                     'L23_IvlisHome_HelpIvlis':float('nan')})
+
+    def test_or_arm_evaluates_both_operands_and_takes_the_true_branch(self):
+        state = {'LastPhrase': 0, 'LastAnswer': 0}
+        with self.assertRaises(UnsupportedDialogueScript):
+            evaluate_supported_dialogue(or_graph(), state)
+        result = evaluate_supported_dialogue(
+            or_graph(), {**state, 'L23_IvlisHome_HelpIvlis': 99.0})
+        self.assertEqual(result['phrase_key'], 111)
+        result = evaluate_supported_dialogue(
+            or_graph(), {**state, 'L23_IvlisHome_HelpIvlis': 6.0})
+        self.assertEqual(result['phrase_key'], 222)
+
+    def test_or_does_not_read_unsupported_right_operand_when_left_true(self):
+        nodes = or_graph(right_name=b'UnrecoveredVariable')
+        state = {'LastPhrase': 0, 'LastAnswer': 0,
+                 'L23_IvlisHome_HelpIvlis': 7.0}
+        self.assertEqual(evaluate_supported_dialogue(nodes, state)['phrase_key'], 111)
+        with self.assertRaises(UnsupportedDialogueScript):
+            evaluate_supported_dialogue(nodes, {**state,
+                                                'L23_IvlisHome_HelpIvlis': 6.0})
 
     def test_and_does_not_read_unsupported_right_operand_when_left_false(self):
         nodes=predicate_graph(11)

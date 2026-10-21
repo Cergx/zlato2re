@@ -1,0 +1,82 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1049,
+  "cycle_id": "RE-C033",
+  "cycle_revision": 1,
+  "title": "Authored Zemfira dialogue, finite entry inputs and the source-calculated initial page",
+  "status": "ENTRY_CONTRACT_ESTABLISHED_WITH_INDEPENDENT_NATIVE_PAGE; PORT_CLICK_PATH_NOT_INTEGRATED",
+  "missing_gameplay_contract": "Which authored dialogue, runtime actor identity and finite entry inputs produce the initial visible page of the registered RL_5 actor Земфира (Client type2 entity ID2), and does the port calculate that same page from source-backed inputs?",
+  "method": "Read-only packaged-resource and configured-save analysis plus one freshly gated disposable native slot1 observation, followed by a bounded port integration of the recovered entry contract.",
+  "uncertainty_reduced": [
+    "The authored dialogue is the ENGINE's own loader input, not a comment: the level person record levels\\single\\l2_2_1\\l2_2_1.sef places person L2_1.P143_Zemfira (display name Земфира, tribe L2_zemfira, literary_name 12, position 110 63) with scr_dialog \"zlato_czen_1\\l2_1.p143_zemfira.d143.age\". The Server dialogue loader formats scripts\\dialogs\\%s.cs from that key, so the key resolves to the exact packaged member scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs (21543 bytes, sha256 2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd, Tier A, 1311 nodes, exact end, zero out-of-range links). This closes the Iteration902/903 open item 'scene-directory resolution to the D143 member'; the ally_sprite.scr annotation //L2_1.P143_Zemfira.D143 is only a cross-reference.",
+    "The runtime actor identity joins the level person to the client resource: scripts\\persons\\l2_1.p143_zemfira.scr declares res_name \"L0.P1044_Zemfira\", which is the resource key of the registered Client type2 entity ID2 named Земфира.",
+    "The native operator table is complete for this path. Server FUN_1403A010 case 0 (node+0x3C == 0) evaluates the +0x10 child, returns 1 without evaluating the +0x14 child when it is nonzero, and otherwise evaluates the +0x14 child: tag 0 is boolean OR with short-circuit. Captured decompilation runs/iteration903-tag2-consumer/query-console.log lines 92-106. The D143 graph has exactly two tag-0 nodes (1081 and 1098), each with two tag-2 AND children.",
+    "The finite entry inputs are exactly three variables. With a fresh dialogue (LastPhrase 0) the D143 path reads only LastPhrase, L23_IvlisHome_HelpIvlis and L23_zevfira_povtor; LastAnswer and every other variable are not read on the initial path. The two L23 values come from the configured slot1 RL_5 save's persisted BT_VARS table (945 rows): L23_IvlisHome_HelpIvlis 26.0 and L23_zevfira_povtor 10.0. Both are also declared in the packaged scripts\\dialogs_special\\zlato_vars.scr (lines 569 and 578, int ... 0) and are written by no level script: the archive scan found the level writers only for L23_IvlisHome_HelpIvlis (levels\\single\\l1_2_6\\scripts\\core.scr = 9, levels\\single\\l52_2\\scripts\\core.scr = 13), and the RL_5 level ships no person or core script.",
+    "The source-calculated initial page is D_Say(886) with D_Answer(892), D_Answer(6645) and D_Answer(4391), no state write, 149 graph nodes visited, ending cleanly. The SDB text is 'О чем ты хотел поговорить?', 'Ни о чем. Пойдем дальше.', 'Я хотел, что бы ты подождала меня здесь.' and 'Я хотел бы поговорить о твоей манере боя.'",
+    "An INDEPENDENT native observation reproduces that page. One bounded disposable slot1 run passed seven screenshot-content gates, derived a fresh cursor candidate from the gameplay frame, and clicked only after a fresh unique join of Client type2 ID2 (pointer 0x1098a068) with the unique Server type2 actor key2 (pointer 0x10523ea8). The pre-click gate frame shows the outdoor scene with no dialogue panel; the post-click frame shows the panel headed 'Земфира: О чем ты хотел поговорить?' with exactly the three numbered replies. No reply was selected.",
+    "The page is selected by the persisted values, not hardcoded: over the ten configured saves the same fresh-entry calculation yields 886 for slot1 only, 14316 (reply 13015) for slots 2, 3 and 6, and 14302 (reply 14303) for slots 0, 4, 5, 7, 8 and 9, where the path then needs the still unsupported 'money' comparison. The packaged fresh defaults (0/0) do not reach 886 at all.",
+    "The LastPhrase==0 branch is the only route to the observed page: with the saved nonzero LastPhrase the D143 graph ends after 127 nodes with no D_Say and no close request, in every configured slot. The native page therefore proves the dialogue is entered with a fresh phrase, and the port's existing initial-entry convention (LastPhrase 0) is the matching one."
+  ],
+  "new_executable_gameplay_behavior": [
+    "replay/dialogue_entry.py resolves the authored dialogue of the Земфира level person from the level record, verifies the person-script res_name and the packaged member, and calculates the initial page from the configured save's persisted variables with the native-proven OR arm.",
+    "replay/cs_dialogue.py evaluates the native tag-0 OR arm (short-circuit on a nonzero left operand) and admits the L23_zevfira_povtor variable as a supported read."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "files": [
+      "replay/cs_dialogue.py",
+      "replay/dialogue_entry.py",
+      "tests/test_zemfira_entry.py",
+      "tests/test_cscript_dialogue_subset.py",
+      "tests/run_all.py"
+    ],
+    "reason": "The authored dialogue, the actor identity and the finite entry inputs are source-backed, so the port can calculate the exact initial page. The native OR arm was recovered from the captured decompilation, so the evaluator extension is proven rather than assumed."
+  },
+  "verification": {
+    "native_run": {
+      "run": "runs/iteration1049-zemfira-initial-page",
+      "status": "COMPLETED",
+      "return_code": 0,
+      "elapsed_seconds": 132.237,
+      "input_scope": "three screenshot-content-gated slot1 menu drags, bounded cursor-only candidate scan from the fresh gameplay frame, at most one gated 0.35s left hold, no keyboard, no save, no second click, read-only process memory access",
+      "target": "fresh screenshot-derived candidate [671,384]; Client type2 ID2 pointer 0x1098a068; unique Server type2 actor key2 pointer 0x10523ea8",
+      "gate": "PASS_FRESH_UNIQUE_ID2_KEY2_JOIN_SINGLE_CLICK",
+      "screenshots": [
+        "runs/iteration1049-zemfira-initial-page/gate-06-gameplay.png",
+        "runs/iteration1049-zemfira-initial-page/hover-671-384.png",
+        "runs/iteration1049-zemfira-initial-page/zoom-replies.png"
+      ],
+      "cleanup": "The runner completed with return code 0 and empty stderr; process enumeration after the run found no GoldenLand.exe or dxwnd.exe rows.",
+      "wording_artifact": "execution-manifest.json inherits the 897 template purpose string, which still says 'Server key3'; the executed gate and observation used Server actor key2."
+    },
+    "static_analysis": {
+      "script": "runs/iteration1049-zemfira-d143-entry/trace_entry.py",
+      "output": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+      "scope": "ten configured saves x two entry modes, exact packaged graph, proven operator table",
+      "archive_scan": "All configured .pak archives were inventoried and their .scr/.cs/.csx members scanned for both L23 identifiers, with the known-positive control scripts\\dialogs_special\\zlato_vars.scr asserted present in the result set."
+    },
+    "tests": {
+      "test_zemfira_entry.py": "7 tests OK",
+      "test_cscript_dialogue_subset.py": "24 tests OK",
+      "full_suite": "python tests/run_all.py -> TOTAL 399 tests OK (260.98s)",
+      "red_green": "With the OR arm mutated to AND in replay/cs_dialogue.py the new operator test failed (222 != 111) and the suite was red; restoring the native OR arm returned it to green. The Zemfira page test is deliberately insensitive to that arm because both tag-0 operands are false on the slot1 path.",
+      "pre_existing_defects_repaired": "Two defects unrelated to this milestone made the committed suite red and were repaired so it could be verified: tests/test_cscript_dialogue_subset.py called _calculated_retained_kotar_repeat without importing it, and the source-provenance pin of automation/lifecycle.py in tools/kotar_reply_focus_preflight.py still held the C008 baseline hash dbf4180b... while commit 8bcc2b6 had already changed that file to 80e762b4... (the other eleven pins matched). The pin was re-pinned to the committed content and still detects any further change."
+    }
+  },
+  "remaining_limits": [
+    "The port still does not open the page from a target click: the movement -> current-camera target -> page -> dismiss -> next movement path and its scale1/2 consumer acceptance are the next plan step.",
+    "The Zemfira actor visible in the RL_5 scene is a global-map actor: the RL_5 level ships no person record (levels\\single\\rl_5\\rl_5.sef has only the GM exit). The authored dialogue is proven for the same person id in the level record, and the native frame confirms the same graph, but the engine dispatch for the global-map actor itself is not directly observed.",
+    "The native site that resets LastPhrase to 0 on dialogue entry is not recovered; the fresh-entry contract is derived from the branch structure plus the observed native page.",
+    "Reply selection, reply effects and follow-on dialogue remain unobserved; no reply was clicked.",
+    "The 'money', 'slava' and 'HeroHasParty' predicates stay unsupported, so the pages of the other configured slots still fail closed in the port.",
+    "A pre-existing suite defect unrelated to this milestone (tests/test_cscript_dialogue_subset.py called _calculated_retained_kotar_repeat without importing it, so that file was red at HEAD) was repaired with the missing import to make the suite verifiable, and the stale automation/lifecycle.py provenance pin in tools/kotar_reply_focus_preflight.py was re-pinned to the committed content."
+  ],
+  "next_milestone": "Iteration1050 — integrate the calculated Zemfira initial page into the RL_5 target interaction through the existing movement and current-camera path (target -> calculated page -> explicit dismiss -> next movement), with scale1/2 consumer acceptance, and record the native page's own dismiss/reply ordering separately. Do not open a page for an actor whose identity or entry inputs are not source-backed, and do not select a reply.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1049
+  }
+}

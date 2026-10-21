@@ -19,6 +19,7 @@ RS_SET_LOCATION_ACCESS = 0x07000008
 WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest'))
 SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state',
                              'L23_IvlisHome_HelpIvlis',
+                             'L23_zevfira_povtor',
                              'L1_Svetlograd_n1_GetWeapon')) | WRITABLE_STATE
 
 
@@ -83,7 +84,17 @@ def _string(node, label):
 
 
 def _predicate(nodes, index, state, active=None):
-    """Finite numeric comparisons and native short-circuit AND only."""
+    """Finite numeric comparisons and the native short-circuit AND/OR arms.
+
+    Native Server.dll FUN_1403A010 dispatches on node+0x3C. Its case 2 arm
+    evaluates the +0x10 child and returns 0 when it is zero, otherwise
+    evaluates the +0x14 child and returns 1 only when both are nonzero
+    (boolean AND, short-circuit on a zero left operand). Its case 0 arm
+    returns 1 when the +0x10 child is nonzero without evaluating the +0x14
+    child, otherwise it evaluates the +0x14 child (boolean OR, short-circuit
+    on a nonzero left operand). Captured decompilation:
+    runs/iteration903-tag2-consumer/query-console.log.
+    """
     if active is None:
         active = set()
     if index in active:
@@ -97,6 +108,9 @@ def _predicate(nodes, index, state, active=None):
         if node.tag == 2:
             return (_predicate(nodes, left_index, state, active)
                     and _predicate(nodes, right_index, state, active))
+        if node.tag == 0:
+            return (_predicate(nodes, left_index, state, active)
+                    or _predicate(nodes, right_index, state, active))
         if node.tag not in (7, 10, 11):
             raise UnsupportedDialogueScript('unsupported predicate tag %d' % node.tag)
         left, right = nodes[left_index], nodes[right_index]
@@ -126,8 +140,8 @@ def evaluate_supported_dialogue(nodes, initial_state):
     owns generation. Full wire/timing remain open; audio is PORT_ONLY.
 
     Control flow is limited to tag49 continuations, finite tag7 equality,
-    tag10 strict-greater/tag11 strict-less and short-circuit tag2 AND,
-    plus convergent tag50 wrappers.
+    tag10 strict-greater/tag11 strict-less and the short-circuit tag2 AND /
+    tag0 OR arms, plus convergent tag50 wrappers.
     Native binary loading binds the first allocated graph node as the entry.
     """
     if not nodes or not isinstance(initial_state, dict):
@@ -158,7 +172,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
             pc = _link(nodes, node, 0x0C)
             continue
 
-        if node.tag in (2, 7, 10, 11):
+        if node.tag in (0, 2, 7, 10, 11):
             pc = _link(nodes, node, 0x0C if _predicate(nodes, pc, state) else 0x08)
             continue
 
