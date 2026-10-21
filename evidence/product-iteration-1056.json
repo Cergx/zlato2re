@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1056,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 1,
+  "title": "A materially different native input method: the client-anchored click opens the page, the reply row is derived but not yet acted on",
+  "status": "NATIVE_PAGE_OPENED_BY_THE_CLIENT_ANCHORED_METHOD; NATIVE_REPLY_ROW_GEOMETRY_DERIVED_OFFLINE; REPLY_CLICK_NOT_REACHED",
+  "missing_gameplay_contract": "Can the native reply ordering be observed by anchoring the click on the CLIENT's own actor record instead of a frame-wide colour scan, and can the first numbered reply row be derived from the opened page?",
+  "method": "Two bounded native sessions with a materially different input method - the click point is anchored on the client's own Земфира record (its world position at +0x18 and the client camera view at 0x12111360+0x9590), with the frame colour only refining the body pixel - plus an offline validation of the panel/row detector against the frame that session captured.",
+  "uncertainty_reduced": [
+    "The client-anchored method works at least once: in the first session the client record gave the camera view [176,294,44,73] and the actor position [906,625], the anchor (730,331) was refined to the sprite's blue component [719,294,742,338], the fresh unique Client ID2 / Server type2 actor key2 gate passed and the single click OPENED the native dialogue: the captured frame shows the Земфира panel with the prompt and the three numbered replies.",
+    "The numbered reply row geometry is now derived exactly, offline, from that captured frame: the dialogue panel is the contiguous run of light-heavy rows whose light span starts at the panel's left edge (rows 514..665, x 199..942, the HUD bar below starting further left), the prompt row is the first dark band (532..538, first_x 231) and the three NUMBERED rows are the indented bands after it (548..558 at x=245, 572..578 at x=244, 588..598 at x=243), so the first numbered reply row's click point is (249, 553). The detector rule was then installed in the harness and runs against the same frame.",
+    "The remaining blocker is the input, not the row derivation. In the follow-up session the client-recorded position did not match the drawn actor - the click landed about 170 px below Земфира and no panel opened - so the client's +0x18 position field is not a stable screen anchor in every session, and the bounded identity gate (which now retries the fresh read at the same point) passed only when the anchor happened to be right.",
+    "Nothing was fabricated: no reply was selected natively, the native close through a numbered row stays unobserved, and the port keeps its calculated reply route as the supported behaviour. The ESC probe was not repeated and none of the earlier equivalent close probes was repeated."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is a bounded native input-dependency attempt plus an offline geometry derivation. No production file was edited and no port behaviour was added."
+  },
+  "verification": {
+    "native_sessions": [
+      {
+        "run": "runs/iteration1056-zemfira-native-clientpoint",
+        "outcome": "the client-anchored click PASSED the fresh unique ID2 / Server key2 gate and opened the native dialogue; the captured frame runs/iteration1056-zemfira-native-clientpoint/hover-730-296.png shows the prompt and the three numbered replies; the in-session row detector had not yet been fixed, so no reply row was derived and no reply was clicked"
+      },
+      {
+        "run": "runs/iteration1056-zemfira-native-replyrow",
+        "outcome": "no click: the fresh identity gate did not pass for the screenshot-derived candidate [593,390]"
+      },
+      {
+        "run": "runs/iteration1056-zemfira-native-replyrow2",
+        "outcome": "the gate passed and one click was sent, but the client-recorded position did not match the drawn actor (the click at [598,414] landed below Земфира) and no dialogue opened, so no reply row was derived"
+      }
+    ],
+    "offline_geometry": {
+      "frame": "runs/iteration1056-zemfira-native-clientpoint/hover-730-296.png",
+      "panel_rows": [514, 665],
+      "panel_x": [199, 942],
+      "prompt_row": {"top": 532, "bottom": 538, "first_x": 231},
+      "numbered_rows": [
+        {"top": 548, "bottom": 558, "first_x": 245},
+        {"top": 572, "bottom": 578, "first_x": 244},
+        {"top": 588, "bottom": 598, "first_x": 243}],
+      "first_numbered_row_click_point": [249, 553]
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native reply selection and the native close through a numbered row remain unobserved: the click point is derived from the client's own actor record, but that record's position is not a stable screen anchor in every session, and the fresh identity gate is sensitive to the actor's movement.",
+    "The derived numbered-row geometry is validated against one captured frame and installed in the harness, but no native action has yet been taken on a derived row.",
+    "The port's deeper topic branches (900, 4443, 4462) stay unsupported; the native equivalents of those branches are unknown.",
+    "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position, and the global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved."
+  ],
+  "next_milestone": "Iteration1057 - close the last native input dependency with the row geometry now derived: take the reply action on a DERIVED first numbered row in a session whose page is opened, which requires an activation point that survives the actor's movement (for example re-reading the client record immediately before the click and re-deriving the row from the freshly captured frame), and record the resulting native page or close. If the native reply ordering still cannot be observed, record the bounded limit and request the interval review; the calculated reply route stays the port's supported behaviour either way. Do not repeat the ESC probe.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1056
+  }
+}

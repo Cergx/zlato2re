@@ -64,3 +64,21 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1056 closes the native input dependency with a materially different method — read the CLIENT-side hover pointer of the Земфира record in the same session, derive the first numbered reply row from the OPENED page, record the selected point and act on it — and records the bounded limit if the native reply ordering still cannot be observed. It also decides whether the unsupported deeper topic branches (900, 4443, 4462) are worth a static recovery from the packaged graph, since they are the only remaining authored paths of this dialogue. Evidence: `evidence/product-iteration-1055.json`; runs: `runs/iteration1055-zemfira-topics/` and `runs/iteration1055-zemfira-native-reply/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1056, "iteration_id": "Iteration1056", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:16:31.798025+00:00"} -->
+
+<!-- re-report {"iteration": 1056, "iteration_id": "Iteration1056", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "31bbe1b6041b335f22f4d15ce5bcc81ce898cb1818e9929a4e4e59ec7524e625"} -->
+# Iteration1056 — RE-C034 r1 (G2, 3/4) — a materially different native input method
+
+**Outcome: completed.** The native input dependency was attacked with a materially different method: the click point is anchored on the CLIENT's own Земфира record instead of a frame-wide colour scan, and the first numbered reply row is now derived exactly from the captured frame. The page opened in one session; no native reply action has yet been taken. No production file changed.
+
+**The client-anchored method works at least once (PROVEN_RUNTIME).** The client record gave the camera view `[176,294,44,73]` and the actor position `[906,625]`; the anchor `(730,331)` was refined to the sprite's blue component `[719,294,742,338]`; the fresh unique Client ID2 / Server type2 actor key2 gate passed and the single click OPENED the native dialogue. The captured frame shows the Земфира panel with the prompt and the three numbered replies.
+
+**The numbered reply row geometry is derived exactly.** Offline on that captured frame: the dialogue panel is the contiguous run of light-heavy rows whose light span starts at the panel's left edge (rows 514..665, x 199..942 — the HUD bar below starts further left, so the run is cut there); the prompt row is the first dark band (532..538 at x=231); the three NUMBERED rows are the indented bands after it (548..558 at x=245, 572..578 at x=244, 588..598 at x=243); the first numbered reply row's click point is therefore `(249, 553)`. That detector rule is now installed in the harness.
+
+**The remaining blocker is the input, not the geometry.** In the follow-up session the client-recorded position did not match the drawn actor — the click landed about 170 px below Земфира and no panel opened — so the client's `+0x18` position field is not a stable screen anchor in every session. A third session did not pass the fresh identity gate at all, despite the bounded retry of the fresh read at the same point.
+
+**Nothing was fabricated.** No native reply was selected, the native close through a numbered row stays unobserved, the ESC probe was not repeated and none of the earlier equivalent close probes was repeated. The port keeps its calculated reply route as the supported behaviour, with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** Iteration1057, the last start of this interval, takes the native reply action on a derived first numbered row in a session whose page is actually open, making the activation survive the actor's movement by re-reading the client record immediately before the click and re-deriving the row from the freshly captured frame. If the native reply ordering still cannot be observed, the bounded limit is recorded and the interval review is requested. Evidence: `evidence/product-iteration-1056.json`; runs: `runs/iteration1056-zemfira-native-clientpoint/`, `-native-replyrow/`, `-native-replyrow2/`.
+<!-- /re-report -->
