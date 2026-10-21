@@ -1,0 +1,61 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1058,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 2,
+  "title": "The review's harness repairs land and the independent real-Tk reply controls pass; the native 892 result is still not reached",
+  "status": "HARNESS_REPAIRED_AND_REPLY_CONTROLS_ACCEPTED_AT_SCALES_1_AND_2; NATIVE_892_RESULT_NOT_REACHED",
+  "missing_gameplay_contract": "With the harness handle lifetime repaired and a stale-point fallback added, can the native 892 result be obtained in the same opened-page session, and do the port's reply-only connection ablation and rejection controls behave as the acceptance requires?",
+  "method": "Three bounded native attempts with the repaired harness, and four fresh real-Tk RL_5 sessions (two arms x two scales) that drive the real viewer's reply controls.",
+  "uncertainty_reduced": [
+    "The review's diagnosis is confirmed and repaired: the prepared observer closed its read-only process handle and then reused the closed handle, which is what produced the Iteration1057 'ReadProcessMemory 0x41e3680: 0/4'. The probe now opens a FRESH handle for the pre-click pointer read, and the run completes cleanly instead of dying. A stale-point fallback was added at the same time: the derived point is the centre of a bounded 49-sample cursor-only neighbourhood, and the already verified scan point is kept when the refinement is rejected.",
+    "The reply-only connection ablation is accepted at scales 1 and 2. In that arm only the reply->page connection is removed in the throwaway execution: the target click still opens the source-calculated page, the reply control changes NOTHING (the page stays open, no presentation record is delivered, no close is recorded) and the visible error is 'the reply connection is removed in this execution'; the PORT_ONLY dismissal then closes the page and the movement resumes on [71,79]. Four sessions, 0 errors, 0 failures, 0 callback exceptions.",
+    "The reply rejection control is accepted at scales 1 and 2. With NO reply selected, the PORT_ONLY dismissal closes the page, records NO reply, delivers NO page (the production CLEAR header is the only publication, which is the dismissal's own contract) and the movement resumes on [71,79]. Four sessions, 0 errors, 0 failures, 0 callback exceptions.",
+    "The native 892 result is still not reached, and the reason is now a measured input race rather than a harness defect: in the neighbourhood attempt the cursor-only scan DID reach the Земфира record (one ID2 hit), yet the fresh read immediately afterwards found no hovered record (owner+0x418 = 0), because the actor moved between the sample and the read; the fresh-classification gate (which no longer compares pointers across time) therefore could not be satisfied. The page itself was opened by the same method in Iteration1056, and the numbered reply row geometry is derived exactly, so the remaining gap is a stationary-actor activation or the client's own dialogue UI geometry.",
+    "Nothing was fabricated: no native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone applies the review's harness repairs and evidences the port-side reply controls. The reply production and delivery were integrated in Iteration1054; no production file was edited here."
+  },
+  "verification": {
+    "native_attempts": [
+      {
+        "run": "runs/iteration1058-zemfira-native-handlefix",
+        "outcome": "the harness no longer crashes on a closed handle and the run ends cleanly, but the fresh identity gate did not pass (candidate [652,397]) and no click was sent"
+      },
+      {
+        "run": "runs/iteration1058-zemfira-native-neighbourhood",
+        "outcome": "the bounded 49-sample cursor-only neighbourhood reached the Земфира record (one ID2 hit), but the fresh read right afterwards found no hovered record (owner+0x418 = 0) because the actor had moved, so the gate did not pass and no click was sent"
+      },
+      {
+        "run": "runs/iteration1058-zemfira-native-freshgate",
+        "outcome": "the gate now classifies the record in the FRESH read instead of comparing a pointer captured earlier, but the same race recurred (fresh_pointer 0x0 after one ID2 scan hit), so no click was sent"
+      }
+    ],
+    "reply_controls": [
+      {"run": "runs/iteration1058-zemfira-reply-controls/reply-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"},
+      {"run": "runs/iteration1058-zemfira-reply-controls/reply-ablation-scale2", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"},
+      {"run": "runs/iteration1058-zemfira-reply-controls/reply-rejection-scale1", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"},
+      {"run": "runs/iteration1058-zemfira-reply-controls/reply-rejection-scale2", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"}
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native 892 result is not reached: the cursor-only scan finds the Земфира record, but the fresh identity read immediately afterwards finds no hovered record because the actor moves between the two. A stationary actor or the client's own dialogue UI geometry would be the next activation source; neither is established.",
+    "The native closure and re-entry of the 892 reply therefore stay unobserved, and the port's calculated reply route remains the supported behaviour with the reply rows labelled calculated PORT_ONLY choices.",
+    "The port's deeper topic branches (900, 4443, 4462) stay unsupported, and their native equivalents are unknown.",
+    "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position, and the global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved."
+  ],
+  "next_milestone": "Iteration1059 - the last start of the r2 interval: obtain the native 892 result with an activation source that survives the actor's movement (for example hold the actor still by not moving the cursor, or derive the reply row from the client's own dialogue UI geometry instead of the scene sprite), and record the native page or close it produces; if the native result still cannot be observed, record the bounded limit, keep the calculated reply route as the port's supported behaviour and request the r2 review. Do not repeat the ESC probe or the equivalent failed close probes.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1058
+  }
+}

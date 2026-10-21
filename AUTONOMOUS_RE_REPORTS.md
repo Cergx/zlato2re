@@ -103,3 +103,23 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** The mandatory RE-C034 r1 interval review is due now: request it, wait for and verify the fresh `re-strategist` through the existing `@slow` role, and apply its executable decision. The review should judge the interval against the original criteria and decide whether the native reply ordering is still worth a stationary-actor or UI-geometry activation source, or whether the calculated reply route is the port's supported behaviour and the next bounded consumer step lies elsewhere. Evidence: `evidence/product-iteration-1057.json`; runs: `runs/iteration1057-zemfira-native-preclick/` and the Iteration1056 native runs.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1058, "iteration_id": "Iteration1058", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:40:13.426398+00:00"} -->
+
+<!-- re-report {"iteration": 1058, "iteration_id": "Iteration1058", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "3ed4d11d40fb46eeb24e4254d5233d8e4da7cbb0d31e17392a7604f3e3a5e41c"} -->
+# Iteration1058 — RE-C034 r2 (G2, 1/2) — harness repairs and the reply controls
+
+**Outcome: completed.** The review's harness repairs land, the independent real-Tk reply controls are accepted at scales 1 and 2, and the native 892 result is still not reached — now with a measured input race as the reason. No production file changed.
+
+**The review's diagnosis is confirmed and repaired.** The prepared observer closed its read-only process handle and then reused the closed handle — that was the Iteration1057 `ReadProcessMemory 0x41e3680: 0/4`. The probe now opens a FRESH handle for the pre-click pointer read, so the run ends cleanly instead of dying, and a bounded 49-sample cursor-only neighbourhood plus an explicit stale-point fallback were added.
+
+**The reply-only connection ablation is accepted (scales 1 and 2).** With only the reply→page connection removed in the throwaway execution, the target click still opens the source-calculated page, the reply control changes NOTHING — the page stays open, no presentation record is delivered, no close is recorded — and the visible error is `the reply connection is removed in this execution`. The PORT_ONLY dismissal then closes the page and the movement resumes on `[71,79]`.
+
+**The reply rejection control is accepted (scales 1 and 2).** With NO reply selected, the PORT_ONLY dismissal closes the page, records NO reply and delivers NO page, and the movement resumes. Four sessions in total, 0 errors, 0 failures, 0 callback exceptions.
+
+**The native 892 result is still not reached, and the reason is a measured input race.** In the neighbourhood attempt the cursor-only scan DID reach the Земфира record (one ID2 hit), yet the fresh read immediately afterwards found no hovered record (`owner+0x418` = 0) because the actor moved between the two, so even the fresh-classification gate — which no longer compares pointers across time — could not be satisfied. The page itself was opened by the same method in Iteration1056, and the numbered reply row geometry is derived exactly, so the remaining gap is a stationary-actor activation or the client's own dialogue UI geometry.
+
+**Nothing was fabricated.** No native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** Iteration1059, the last start of the r2 interval, obtains the native 892 result with an activation source that survives the actor's movement — keeping the actor still by not moving the cursor between the scan sample and the fresh read, or deriving the reply row from the client's own dialogue UI geometry instead of the scene sprite — and records the native page or close it produces. If the native result still cannot be observed, the bounded limit is recorded, the calculated reply route stays the port's supported behaviour and the r2 review is requested. Evidence: `evidence/product-iteration-1058.json`; runs: `runs/iteration1058-zemfira-native-handlefix/`, `-native-neighbourhood/`, `-native-freshgate/` and `runs/iteration1058-zemfira-reply-controls/`.
+<!-- /re-report -->
