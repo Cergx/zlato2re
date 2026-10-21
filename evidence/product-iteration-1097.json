@@ -46,6 +46,13 @@
     "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
   ],
   "next_milestone": "The r3 interval's three starts are consumed (1095, 1096, 1097), so the interval review is due. The next cycle should take the native hero's Strength and Agility values, which are the only missing input for the denominator the native panel shows.",
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1097 canonical report body and this entry claim that the native's maximum-carry formula is complete on the native side and that the only missing inputs are the modifier lookup's type-0x1E entry and the hero's Strength and Agility values.",
+      "correction": "The r3 review qualified this. The base producer's input (FUN_1201FBD4) is not supplied for the current port Hero, the type-0x1E modifier's actual participating rows and values remain unrecovered, and any applicable conditional inputs are unresolved, so Strength and Agility are NOT the only missing numerical inputs. The producer-reported constant arrays do not establish operand widths or the complete effective scaling, so the effective denominator must not be called complete, 5/5/base1 must not be inferred from the retained 20.1 oracle, and the diagnostic formula text must not be turned into an evaluated capacity. The maximum carry was outside RE-C039's original acceptance and its absence is not the reason for the cycle's partial closure. What stands: the base producer's own body is recovered and read, the two constants are read, the port still exposes no denominator, and the summary's wording change is a wording change only.",
+      "status": "The canonical body is immutable and is retained as recorded; the correction is carried here, in AUTONOMOUS_RE_STATE.md and in the RE-C039 r3 review's verdict."
+    }
+  ],
   "state_integrity": {
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",

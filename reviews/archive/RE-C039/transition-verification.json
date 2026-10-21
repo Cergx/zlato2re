@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "kind": "strategic_close_transition_verification",
+  "cycle_id": "RE-C039",
+  "next_cycle": "RE-C040",
+  "pre_reset_archive_verification_passed": true,
+  "archival_order": "Final r3 task plan and complete active reports plus global/actions preimages written and byte-compared before owner plan changes; closure/reporter inputs and successor metadata verified before REPORTS reset; final verification precedes ready receipt.",
+  "verbatim_preimages": [
+    {
+      "path": "reviews/archive/RE-C039/task-plan-r3.md",
+      "sha256": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e",
+      "source_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "source_sha256": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e"
+    },
+    {
+      "path": "reviews/archive/RE-C039/iteration-reports.md",
+      "sha256": "64624567456958e923094c59b9b255160f5f325b5fbd60d6a907f45577069abd",
+      "source_path": "AUTONOMOUS_RE_REPORTS.md",
+      "source_sha256": "64624567456958e923094c59b9b255160f5f325b5fbd60d6a907f45577069abd"
+    },
+    {
+      "path": "reviews/archive/RE-C039/global-plan-before-close.md",
+      "sha256": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358",
+      "source_path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "source_sha256": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358"
+    },
+    {
+      "path": "reviews/archive/RE-C039/user-actions-before-close.md",
+      "sha256": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523",
+      "source_path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "source_sha256": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523"
+    }
+  ],
+  "old_accounting": {
+    "iterations": [
+      1088,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1097
+    ],
+    "starts": 10,
+    "completed_reports": 10,
+    "unfinished": [],
+    "failed": [],
+    "interrupted": [],
+    "final_revision": 3,
+    "baseline_iteration": 1087,
+    "review_baseline": 1094,
+    "N": 3,
+    "interval_iterations": [
+      1095,
+      1096,
+      1097
+    ]
+  },
+  "closure": {
+    "path": "reviews/archive/RE-C039/closure.json",
+    "sha256": "9f68af9f1572f4ce3f0197f0b68e5810840cec75ad01d9ff2f976649f01862ee",
+    "status": "partial",
+    "acceptance_met": false
+  },
+  "review": {
+    "path": "reviews/review-RE-C039-r3.md",
+    "sha256": "4e894c9e9389655567b9da9cd374245d80ce1ae79b47abedfcef91aca2ce57dc"
+  },
+  "successor_metadata": {
+    "cycle_id": "RE-C040",
+    "revision": 1,
+    "status": "active",
+    "type": "source-backed current-Hero Strength and Agility through a live read-only attribute consumer",
+    "global_milestone": "G3",
+    "baseline_iteration": 1097,
+    "review_baseline": 1097,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C039-r3.md"
+  },
+  "new_active_reports": {
+    "path": "AUTONOMOUS_RE_REPORTS.md",
+    "sha256": "093fbe35554e7fdd277f1f869f55403cdc0b01347a4f35137c1125472284997c",
+    "header": {
+      "cycle_id": "RE-C040",
+      "revision": 1,
+      "review_baseline": 1097,
+      "N": 4
+    },
+    "starts": [],
+    "reports": []
+  },
+  "current_owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c364e1d869e5c6c592a4169039e5483a6740b3c5b12d80086d61f8b4a33361e9",
+    "AUTONOMOUS_RE_REPORTS.md": "093fbe35554e7fdd277f1f869f55403cdc0b01347a4f35137c1125472284997c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e85bf71e84554debd124fcf38c9eeef8ffa1f2a95a046a4722cd017946c8b8ee",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "52d56a53a2aa79aed637497fe2186e29c02af667257d5c6150117badbf9fb0a0",
+    "reviews/review-RE-C039-r3.md": "4e894c9e9389655567b9da9cd374245d80ce1ae79b47abedfcef91aca2ce57dc",
+    "reviews/archive/RE-C039/reporter-inputs.json": "b447426e947a4f50ff8a2555eb7886007b8e52eed08f5a3378723931f47d431f"
+  },
+  "review_time_primary_artifact_hashes": {
+    "runs/iteration1095-proxy-assignment/query-ghidra.log": "c87d56c998c6eab63a41858c6149b9d496850073138554889fab18393eb47c09",
+    "runs/iteration1095-proxy-constructor/query-ghidra.log": "0ec3f12c75936071f530b1f0f4259ccfd4ca1f9906661b076a6a5d53b87f2647",
+    "runs/iteration1095-carried-weight-accessor/query-ghidra.log": "c70b399e8149cdef5426c9b3d0904f5aa14ab18fed2981d3765514a0da63d3c3",
+    "runs/iteration1095-carried-weight-accessor/run-manifest.json": "5b01dfe9ead65cc558166ebbcad538d21e628e70c6425e1803a02009505e460b",
+    "runs/iteration1096-carried-weight-pixels/carried_matrix.py": "7fc2d641b006f22253754b5bcf31ac7d2c19981e369c9745dc7bf6df3a0c2cac",
+    "runs/iteration1096-carried-weight-pixels/build_harness.py": "5c04763e8c7400786d2f7bdba367c656306fb3231115f236913b968756b11c4e",
+    "runs/iteration1096-carried-weight-pixels/ui_smoke.py": "c5b6e8f0731eb5878d8d9e047ee42c5e80838d220964f77f9e33e82e280a4baa",
+    "runs/iteration1096-carried-weight-pixels/run-scale1.log": "1852a65b3de8eb555285c54afa02948aa2a5cdbab9d87a2e1d77837497501092",
+    "runs/iteration1096-carried-weight-pixels/run-scale2.log": "232400c5ee3be834e97eb795d3dc2630d5b5ba989ec51cfbf90203840fab0caa",
+    "runs/iteration1096-carried-weight-pixels/run-scale1-1097.log": "eb134ec2b6a05a13b0c41520264d7f54a3cd7a13ddec33f15b43f4e3306c3961",
+    "runs/iteration1096-carried-weight-pixels/ui/smoke-result.json": "008add40fed00b9e85fff219c38f5b71419a93afed5e1f9aef1431bfc4fe9892",
+    "runs/iteration1096-carried-weight-pixels/ui/summary-ablated.png": "d2867d933c5324d9211677d4477e8f0fb75c7d3ecca538f798154a06a313002d",
+    "runs/iteration1096-carried-weight-pixels/ui/summary-refused.png": "d1937c589a065bfe39692e8f94632b775b4578109a5cff607718cc1de21f9c83",
+    "runs/iteration1096-carried-weight-pixels/ui/summary-restored.png": "33beb1e1ab68909c18db7e29f1e5793f0cba9af7392a74c874dc8d354ea53a88",
+    "runs/iteration1097-max-base/query-ghidra.log": "ac30dbaa4d937d221392bbdea239ebf64331b6f9a84f57d03ae399fba6924f64",
+    "runs/iteration1097-max-modifier/query-ghidra.log": "bc89c99887b1b4a49877ac7091290662f877e3396100b5f45f2cb7d30bf8201f"
+  },
+  "image_observations": {
+    "runs/iteration1096-carried-weight-pixels/ui/summary-ablated.png": {
+      "sha256": "d2867d933c5324d9211677d4477e8f0fb75c7d3ecca538f798154a06a313002d",
+      "size": [
+        1924,
+        94
+      ]
+    },
+    "runs/iteration1096-carried-weight-pixels/ui/summary-refused.png": {
+      "sha256": "d1937c589a065bfe39692e8f94632b775b4578109a5cff607718cc1de21f9c83",
+      "size": [
+        1924,
+        109
+      ]
+    },
+    "runs/iteration1096-carried-weight-pixels/ui/summary-restored.png": {
+      "sha256": "33beb1e1ab68909c18db7e29f1e5793f0cba9af7392a74c874dc8d354ea53a88",
+      "size": [
+        1924,
+        109
+      ]
+    }
+  },
+  "primary_evidence_limit": "Review-time hashes, NOT acquisition-time frozen identities. Shared ui outputs currently contain1097 wording. Distinct images show visible total/error/absence; comparisons use unequal dimensions and are not scheduled semantic gates. Scale-named logs are not realized-scale records.",
+  "latest_consumer_result": {
+    "events": 5,
+    "carried_checks": 10,
+    "errors": [],
+    "clean_exit": true,
+    "native_game_launched": false,
+    "reviewer_launched": false
+  },
+  "nonowner_hashes_before": {
+    "AUTONOMOUS_RE_STATE.md": "04e8b28871c1db1e967ded1eac79470ce45af2f4b09e1d660033a9c5be909600",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "20d6b3badbe29d6cf895e6c3950dc16ab37df4366e0e94386b453eafb4cfa839",
+    "reviews/workflow-status.json": "2d7f6472921afdaf79604c1fd78501a0784106b0e56a27b52cee0b7fffe7b0f0",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/input_play.py": "65be4ef946bf986d1b266629c5b9bda41d0fcab02fbbb7d04775e676544a13b1",
+    "evidence/product-iteration-1095.json": "ddadf455db051814058d0f1e215ef3e206cb5fa20ac3d9037d44c3e2a271b60c",
+    "evidence/product-iteration-1096.json": "5e7b19e5c4de721e86121ac79269ba4e47c9a20688208b8f5768fee8818a4f88",
+    "evidence/product-iteration-1097.json": "e591499af01795db61c95a495a8399fba7f7ae66d61c73a655a90a236ac3ca9c"
+  },
+  "nonowner_hashes_after": {
+    "AUTONOMOUS_RE_STATE.md": "04e8b28871c1db1e967ded1eac79470ce45af2f4b09e1d660033a9c5be909600",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "20d6b3badbe29d6cf895e6c3950dc16ab37df4366e0e94386b453eafb4cfa839",
+    "reviews/workflow-status.json": "2d7f6472921afdaf79604c1fd78501a0784106b0e56a27b52cee0b7fffe7b0f0",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/input_play.py": "65be4ef946bf986d1b266629c5b9bda41d0fcab02fbbb7d04775e676544a13b1",
+    "evidence/product-iteration-1095.json": "ddadf455db051814058d0f1e215ef3e206cb5fa20ac3d9037d44c3e2a271b60c",
+    "evidence/product-iteration-1096.json": "5e7b19e5c4de721e86121ac79269ba4e47c9a20688208b8f5768fee8818a4f88",
+    "evidence/product-iteration-1097.json": "e591499af01795db61c95a495a8399fba7f7ae66d61c73a655a90a236ac3ca9c"
+  },
+  "nonowner_files_unchanged": true,
+  "reviewer_executions": [
+    "python tools/re_workflow.py status -> review_pending",
+    "Host path resolution and assert_writable_target for every owner destination",
+    "Byte equality and SHA-256 checks of archives, accounting and current owner metadata",
+    "Read-only parse of retained result JSON and image dimensions"
+  ],
+  "not_executed": [
+    "game",
+    "debugger",
+    "Ghidra query",
+    "ordinary implementation",
+    "tests",
+    "builds",
+    "formatters",
+    "agents",
+    "git staging/commit",
+    "activation/reporting/status mutation"
+  ],
+  "application_owner": "default"
+}

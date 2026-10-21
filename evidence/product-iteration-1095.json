@@ -47,6 +47,13 @@
     "The 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
   ],
   "next_milestone": "Iteration1096 - the ordinary unchanged-owner recovery without the helper's forced cache invalidation, the scheduled ablated, refused and restored summary pixels and the inventory panel's second scale, so the ORIGINAL rendered scale1/2 acceptance is complete.",
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1095 canonical report body and this entry describe the accessor's traversal in a two-container shorthand: the record's +0x10 chain and the proxy's +0xFC.",
+      "correction": "The r3 review read the retained accessor body and found a THIRD container pass at the record's +0x0C. The accumulation itself is confirmed: the visible accumulation is the item's +0xB0 weight times the item's +0x14 count, so the bounded weight-times-amount rule stands, but the traversal is three passes and the shorthand understated it. No fresh slot-byte decode was performed by the reviewer.",
+      "status": "The canonical body is immutable and is retained as recorded; the correction is carried here and in AUTONOMOUS_RE_STATE.md."
+    }
+  ],
   "state_integrity": {
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C039",
+  "kind": "cycle_result",
+  "dispatch_only_after_successor_activation": true,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C039/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C039/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C039/closure.json",
+  "review_path": "reviews/review-RE-C039-r3.md",
+  "verification_path": "reviews/archive/RE-C039/transition-verification.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1095.json",
+    "evidence/product-iteration-1096.json",
+    "evidence/product-iteration-1097.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "transition_receipt": "reviews/transitions/RE-C039-to-RE-C040.json",
+  "output_path": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "outcome": "partial",
+  "acceptance_met": false,
+  "iterations": [
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097
+  ],
+  "instructions": [
+    "Explicitly read AGENTS.md and workflow. Edit only RESULTS_RU and own temporary artifacts; no STATE/code/evidence/plans/agents/runtime.",
+    "Append or repair exactly one Russian cycle_result for RE-C039, normally60-120 words; completed duplicate is a no-op.",
+    "State the useful native weight-times-amount recovery, implementation, fail-closed total and observed live Tk images. Do NOT call the original full consumer matrix accepted.",
+    "Review supersedes product1096/1097 completion claims: source restoration still forces cache; refusal substitutes entire resolver; selection replaces summary label; scale/rerun outputs overwrite and actual scale is not recorded. Canonical reports remain verbatim, not acceptance authority.",
+    "Maximum unsupported and outside original acceptance; not merely two missing attributes. Source base input and modifier participation remain unresolved.",
+    "Successor C040 current-Hero Strength/Agility readout is direction only, not delivered capacity or an entire sheet; no renamed aggregate hunt.",
+    "Keep calculated/admitted/PORT_ONLY limits, unobserved native892/900 and cap-one equipment subset. Whole project incomplete. Optimization unmeasured."
+  ],
+  "verified_source_hashes": {
+    "reviews/archive/RE-C039/task-plan-r3.md": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e",
+    "reviews/archive/RE-C039/iteration-reports.md": "64624567456958e923094c59b9b255160f5f325b5fbd60d6a907f45577069abd",
+    "reviews/archive/RE-C039/closure.json": "9f68af9f1572f4ce3f0197f0b68e5810840cec75ad01d9ff2f976649f01862ee",
+    "reviews/review-RE-C039-r3.md": "4e894c9e9389655567b9da9cd374245d80ce1ae79b47abedfcef91aca2ce57dc"
+  }
+}

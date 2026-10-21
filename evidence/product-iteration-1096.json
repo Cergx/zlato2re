@@ -45,6 +45,13 @@
     "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
   ],
   "next_milestone": "Iteration1097 - the r3 interval's last start: the remaining consumer gap, the selection and the layout, stays PORT_ONLY, so the milestone is the honest close-out of the matrix's acceptance with a final check that the native's own maximum-carry formula stays out of the port, and the interval review follows.",
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1096 canonical report body and this entry claim that the original rendered scale1/2 acceptance is complete, that the ordinary unchanged-owner recovery is proven without a forced cache invalidation, and that the scheduled summary pixels are the promised scheduled observations.",
+      "correction": "The r3 review established that the ORIGINAL consumer acceptance remains unmet. The source restoration still forces the module's private cache reset (the same outstanding r2 obligation), so the ordinary unchanged-owner recovery is not proven. The source refusal substitutes the ENTIRE resolver with an always-raising function instead of exercising a missing, wrong or corrupt required packaged source through the real resolver. The selection case only reasserts stored state and invokes no selection control, while production select_inventory_record writes the item detail into the SAME label that holds the aggregate, and the initial carried zero is not asserted. The pixel evidence is improved rather than the promised scheduled and frozen matrix: the captures run synchronously inside one callback, the bare tobytes inequality also accepts changed dimensions, the source-restoration pixels are not captured separately, and both scale runs and the 1097 rerun write the same ui filenames, so the per-scale artifacts are not independently retained. What stands: the live checks pass with a clean exit, the retained images genuinely show distinct ablated, refused and restored text, the module's cases live in an ordinary-Python module, and the viewer's second scale was requested through the production attribute.",
+      "status": "The canonical body is immutable and is retained as recorded; the correction is carried here, in AUTONOMOUS_RE_STATE.md and in the RE-C039 r3 review's verdict."
+    }
+  ],
   "state_integrity": {
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",

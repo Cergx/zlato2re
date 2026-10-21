@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C039",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1088,
+    1097
+  ],
+  "iterations": [
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097
+  ],
+  "counted_starts": 10,
+  "completed_reports": 10,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1088": "completed",
+    "1089": "completed",
+    "1090": "completed",
+    "1091": "completed",
+    "1092": "completed",
+    "1093": "completed",
+    "1094": "completed",
+    "1095": "completed",
+    "1096": "completed",
+    "1097": "completed"
+  },
+  "baseline_iteration": 1087,
+  "review_baseline": 1094,
+  "N": 3,
+  "interval_iterations": [
+    1095,
+    1096,
+    1097
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "outcome": "PARTIAL original carried-weight outcome. Native actor-proxy construction and weight-times-amount accessor recovered; bounded aggregate and live summary implemented with fail-closed total and real Tk positive/ablated/refused/restored images. Original consumer acceptance remains unmet: required-source restoration still forces private cache reset; always-raising resolver substitutes real packaged-source failure; item selection replaces summary label; no initial-zero/scheduled/frozen independently retained two-scale matrix. Maximum was outside original acceptance and remains unsupported; current attributes, base input and modifier participation are unresolved. No r4 or renamed aggregate hunt; whole project incomplete.",
+  "review_path": "reviews/review-RE-C039-r3.md",
+  "review_sha256": "4e894c9e9389655567b9da9cd374245d80ce1ae79b47abedfcef91aca2ce57dc",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C039/task-plan-r3.md",
+      "sha256": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e",
+      "source_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "source_sha256": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e"
+    },
+    {
+      "path": "reviews/archive/RE-C039/iteration-reports.md",
+      "sha256": "64624567456958e923094c59b9b255160f5f325b5fbd60d6a907f45577069abd",
+      "source_path": "AUTONOMOUS_RE_REPORTS.md",
+      "source_sha256": "64624567456958e923094c59b9b255160f5f325b5fbd60d6a907f45577069abd"
+    },
+    {
+      "path": "reviews/archive/RE-C039/global-plan-before-close.md",
+      "sha256": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358",
+      "source_path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "source_sha256": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358"
+    },
+    {
+      "path": "reviews/archive/RE-C039/user-actions-before-close.md",
+      "sha256": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523",
+      "source_path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "source_sha256": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523"
+    }
+  ],
+  "prior_revision_closures": [
+    {
+      "path": "reviews/archive/RE-C039/revision1-closure.json",
+      "sha256": "e5abb82c25a8e6b79cd37697d896deecd2df776f34f50805a92fd9c56762fb1e"
+    },
+    {
+      "path": "reviews/archive/RE-C039/revision2-closure.json",
+      "sha256": "60cf651735f7dabf4e55618c993fa60840800824f3d9f1f8ac99107c77154185"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C039/transition-verification.json",
+  "remaining_limits": [
+    "Current owner calculated/admitted; selection/layout/summary placement and viewer pixels PORT_ONLY.",
+    "General equipment unsupported beyond recovered cap-one grant subset; 4502 own consumer acceptance absent.",
+    "Native892/900 results/closure/re-entry unobserved; replies and marker/hit/dismiss calculated/PORT_ONLY.",
+    "Capacity denominator not representable; Strength/Agility are not its only missing numerical inputs.",
+    "C038 remains closed partial; other parked campaigns unchanged."
+  ],
+  "operational_proxy": {
+    "r3_starts": 3,
+    "aggregation_rule_production_change": [
+      1095
+    ],
+    "acceptance_only": [
+      1096
+    ],
+    "base_modifier_research_plus_wording_only": [
+      1097
+    ],
+    "optimization": "unmeasured"
+  },
+  "next_cycle": "RE-C040",
+  "next_task": "Bounded current-Hero Strength/Agility source values and live read-only attribute consumer; not C039 acceptance repair or capacity.",
+  "reporter_inputs_path": "reviews/archive/RE-C039/reporter-inputs.json"
+}
