@@ -43,3 +43,25 @@ Kotar's unrelated captured-name playback is untouched. Whole project incomplete.
 
 Append canonical start/report markers below through tools/re_workflow.py ONLY
 after required transition/reporting/live mode/STOP/one-primary/ownership gates.
+
+<!-- re-start {"iteration": 1074, "iteration_id": "Iteration1074", "cycle_id": "RE-C037", "started_utc": "2026-10-21T10:52:45.008845+00:00"} -->
+
+<!-- re-report {"iteration": 1074, "iteration_id": "Iteration1074", "cycle_id": "RE-C037", "outcome": "completed", "body_sha256": "92dbce0167ee7fe0636b0ff8f19ebb83d247a71c136f4ef9c204b83e4617c58a"} -->
+# Iteration1074 — RE-C037 r1 (G2, 1/4) — the 4443 ally-policy effect and its actual reader recovered
+
+**Outcome: completed.** The authored 4443 branch's effect and the native code that reads it are recovered exactly, so the integration can model only the proven subset. The production code is unchanged.
+
+**The setter is exact (proven static, Server.dll `FUN_14042308`).** The handler validates the two string arguments (`FUN_14038c6c`), resolves the CURRENT INTERLOCUTOR's slot through `FUN_14027f7c`, requires the slot to be inside the party roster (`world+0x256c`) and the party-membership bitset (`world+0x2568`) to be set, resolves the person record through `FUN_14016c88` and writes the policy code to `person+0x6cc`. The person-name argument is validated but the actor join is the interlocutor, not a name lookup.
+
+**The policy table is exact (proven static, `FUN_140421a8`).** A case-insensitive chain over the `CMD_ALLY_*` names maps `CMD_ALLY_DO_NOT_FIGHT` to 0, `CMD_ALLY_ALL_TARGET` to 1, `CMD_ALLY_WEAK_TARGET` to 2, `CMD_ALLY_HERO_DANGER` to 3, `CMD_ALLY_HERO_TARGET` to 4 and `CMD_ALLY_NOT_HERO_TARGET` to 5, and an unknown name yields 0 — so the D143 4443 branch stores 1 for its `CMD_ALLY_ALL_TARGET` argument.
+
+**The reader is recovered (proven static, `FUN_1401a24c`).** The actor's stored policy (`+0x6cc`) is read together with a state flag (`+0x6d0`), the actor's LIFE (`+0x14fc`) against a threshold (`+0x6bc`) and the current target (`+0x244` of the target object): with a policy and a target the policy is acted upon, with a policy and NO target the message `Изменим состояние на атаку` (change the state to ATTACK) is sent and the flag cleared, and with no policy or a LIFE below the threshold `Изменим состояние на бегство` (change the state to FLEE) is sent and the flag set. The stored value is therefore a COMBAT-STATE policy and the reader is the actor's own state decision.
+
+**The authored path is confirmed against the packaged trace.** The D143 4443 branch is `D_Say(9741)`, command `0x0400000A` with `L2_1.P143_Zemfira` and `CMD_ALLY_ALL_TARGET`, and `D_Answer(568)`; the port still rejects that branch at the evaluator's argument-count guard BEFORE the command, so no effect is applied yet.
+
+**The reader's readback depends on an admitted input (honest limit).** The reader consults the actor's LIFE and its threshold and the current target, so a bounded readback needs an admitted policy value and an admitted actor state; the port must not invent a default policy or a default LIFE.
+
+**Nothing was fabricated.** No policy value, no flag, no combat behaviour and no page was invented, the production code is unchanged, the strict rejection of unsupported shapes is untouched, and the Ghidra queries ran read-only against the disposable project.
+
+**Next.** Iteration1075 integrates the proven subset: command `0x0400000A` with its two-string argument shape, the policy-name mapping, the application to the correct admitted companion through the existing party and session contracts, and a bounded reader mirroring the native decision — without simulating attack, damage, formations or target selection, and with honest failure for a missing actor, a missing admitted input or an unknown policy. Evidence: `evidence/product-iteration-1074.json`; runs: `runs/iteration1074-zemfira-ally-effect/`.
+<!-- /re-report -->
