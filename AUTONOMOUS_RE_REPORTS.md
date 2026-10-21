@@ -150,3 +150,25 @@ are immutable,not reset or rewritten by this revision.
 
 **Next.** The r1 interval review is due after this fourth start. The successor direction is the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition instead of staying unsupported. Evidence: `evidence/product-iteration-1081.json`; runs: `runs/iteration1081-zemfira-ally-decision/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1082, "iteration_id": "Iteration1082", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:58:59.249214+00:00"} -->
+
+<!-- re-report {"iteration": 1082, "iteration_id": "Iteration1082", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "a5a37f95ddb425b4f6c6043bdf0756848d3eb69f44f3ac35ad56283b949fbab3"} -->
+# Iteration1082 — RE-C038 r2 (G2, 1/3) — the state flag is persisted per member and consumed
+
+**Outcome: completed.** The r1 review's central gap is closed for the code-0 case: the port now stores the native's per-member state flag, writes it in a separate decision step and reads it back from the stored value, and the new-state-connection ablation with its same-session restoration is accepted in the real consumer.
+
+**The state flag is a persisted per-actor field (proven static).** The flag at `+0x6d0` is written by the decision's flee branch (`0x1401a2bf`, value 1) and by its attack branch (`0x1401a2a6`, value 0), by the actor's own setup (`0x14018d3b` and `0x14019003`) and by the save restore (`0x1401ec27` and `0x1401f3f9`), and it is read by the decision (`0x1401a24f`) and by one other consumer (`0x1401a335`). The save restore writes it back, so the flag survives a save and a load exactly like the stored order: it is state, not a value recomputed on every read.
+
+**The port now stores the flag per member and reads it back from the stored value (production change).** `AllyPolicyState` keeps the flag next to the stored order, the decision is a separate step that writes the flag (the native's per-tick evaluation), and the readback REPORTS the stored flag instead of recomputing a decision. A member whose flag was never evaluated has no decision, and a member whose order the port does not know has no decision either.
+
+**The state connection is ablated and restored in the same session, and the route is re-driven (proven runtime, real Tk, scales 1 and 2).** With ONLY the decision's write of the state flag removed, the authored 4462 route still stores the native code 0 and still opens the authored page 4512, but the readback reports no flag and no decision; the connection is then restored IN THE SAME SESSION and the same route is re-driven through the real reply controls, so the flag becomes 1, the readback reports the flee decision and the re-entry keeps the stored flag. The positive 4462 route and the 4443 contrast complete the set in the same harness: 0 errors, 0 failures, 0 callback errors and the 39 source-identity pins in all six sessions.
+
+**The attribution defect of the Iteration1081 records is corrected (record hygiene).** The retained Iteration1081 acceptance JSONs carry the inherited `iteration: 1077` label, because that build replaced the run directory, the cycle id and the revision but not the iteration field. The Iteration1082 harness carries the correct labels (iteration 1082, cycle RE-C038, revision 2), and the defect is recorded in the evidence and the STATE; the Iteration1081 acceptance itself is not affected, because its content and its session results are those of its own runs.
+
+**The remaining decision case is unchanged and unsupported (honest limits).** With a nonzero stored order the native's branch also needs the LIFE against the threshold and the referenced object's `+0x244`, and the port admits none of them, so the readback reports no decision and `decision_supported` false. The companion's actor state is still not in the port's admitted inputs, and the referenced object's world vtable slot at `+0x0C` is located but not named. The port's flag is session state; the native also persists it in the save, and the port's save writer does not carry it yet.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag value, stat or policy was invented; the flag is written only by the case the binary proves unconditionally, and every other case stays explicitly unsupported. The suite is 441 tests OK, with two new contract tests for the stored state flag.
+
+**Next.** Iteration1083 takes the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition as well. Evidence: `evidence/product-iteration-1082.json`; runs: `runs/iteration1082-zemfira-ally-state-transition/`.
+<!-- /re-report -->

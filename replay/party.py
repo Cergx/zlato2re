@@ -193,22 +193,61 @@ class AllyPolicyState:
     so this is the party's per-member policy state, not a global flag.
     """
 
-    def __init__(self, policies=None):
+    def __init__(self, policies=None, flags=None):
         self._policies = dict(policies or {})
+        self._flags = dict(flags or {})
 
     def __eq__(self, other):
         return isinstance(other, AllyPolicyState) and \
-            self._policies == other._policies
+            self._policies == other._policies and \
+            self._flags == other._flags
 
     def policy_of(self, person):
         """The stored policy code of one member, or None."""
         return self._policies.get(person)
 
+    def flag_of(self, person):
+        """The stored state flag of one member, or None.
+
+        The native stores the actor's combat state in the state flag at
+        +0x6d0: the branch that sends the flee literal sets it to 1 and
+        the branch that sends the attack literal sets it to 0. The flag is
+        a persisted actor field - the save restore at 0x1401ec27 writes it
+        back - so this port keeps it per member next to the stored order.
+        None means the flag was never evaluated for that member, which is
+        not the same as a flag of 0.
+        """
+        return self._flags.get(person)
+
     def with_policy(self, person, code):
         """The state after the policy of one member is set."""
         updated = dict(self._policies)
         updated[person] = code
-        return AllyPolicyState(updated)
+        return AllyPolicyState(updated, self._flags)
+
+    def with_flag(self, person, flag):
+        """The state after the state flag of one member is set."""
+        updated = dict(self._flags)
+        updated[person] = flag
+        return AllyPolicyState(self._policies, updated)
+
+    def evaluate(self, person):
+        """The native's per-tick state decision for one member.
+
+        The native reader (FUN_1401a24c) is the actor's own state
+        decision and it WRITES the state flag: the branch that sends the
+        flee literal sets it to 1, the branch that sends the attack literal
+        sets it to 0. Only the case this port can decide is evaluated: an
+        EXPLICIT zero stored order always takes the flee branch,
+        independently of the LIFE, the threshold and the referenced object,
+        so the flag becomes 1. Every other case - a member whose order
+        field the port does not know, and a nonzero stored order, whose
+        branch also needs the LIFE threshold and the referenced object -
+        leaves the flag untouched, because the port cannot decide it.
+        """
+        if self.policy_of(person) == 0:
+            return self.with_flag(person, 1)
+        return self
 
     def readback(self, person):
         """The bounded native reader's result for one member.
@@ -219,7 +258,13 @@ class AllyPolicyState:
         sends the native's flee literal when the stored order is zero
         (0x1401a26e: testl %eax,%eax -> je) or when the LIFE is below the
         threshold; otherwise it takes the branch that sends the native's
-        attack literal when the referenced object's +0x244 is zero.
+        attack literal when the referenced object's +0x244 is zero, and
+        that branch is reachable only from the flag 1.
+
+        The readback REPORTS the STORED state flag, the way the native's
+        own next evaluation reads it: the flag is written by the decision
+        and kept (the save restore at 0x1401ec27 writes it back), so it is
+        state, not a value recomputed on every read.
 
         ONE bounded case of that decision is proven end to end and is
         modelled here: an EXPLICIT zero stored order - the code 0 of
@@ -232,13 +277,16 @@ class AllyPolicyState:
         order field holds whatever its setup wrote, and this port does not
         know that value, so nothing is decided for it. The same holds for
         a nonzero stored order, whose branch also depends on the LIFE
-        threshold and on the referenced object. In both cases 'decision'
-        stays None and 'decision_supported' stays False.
+        threshold and on the referenced object. In both cases the flag was
+        never evaluated, so 'decision' stays None and 'decision_supported'
+        stays False.
         """
         code = self.policy_of(person)
+        flag = self.flag_of(person)
         if code is None:
             return {'person': person, 'policy_code': None,
                     'policy_name': None, 'readback': 'NO_POLICY',
+                    'state_flag': flag,
                     'decision': None, 'decision_supported': False,
                     'decision_limit': 'the native order field of a member '
                                        'without a stored order is unknown '
@@ -253,8 +301,9 @@ class AllyPolicyState:
             # applied policy.
             return {'person': person, 'policy_code': code,
                     'policy_name': POLICY_NAMES.get(code),
-                    'readback': 'NO_POLICY', 'decision': NATIVE_FLEE_DECISION,
-                    'decision_supported': True,
+                    'readback': 'NO_POLICY', 'state_flag': flag,
+                    'decision': NATIVE_FLEE_DECISION if flag == 1 else None,
+                    'decision_supported': flag == 1,
                     'decision_limit': 'a zero stored order always takes the '
                                        'native branch that sends the flee '
                                        'literal and sets the state flag to '
@@ -262,6 +311,7 @@ class AllyPolicyState:
                                        'threshold and the referenced object'}
         return {'person': person, 'policy_code': code,
                 'policy_name': POLICY_NAMES.get(code), 'readback': 'POLICY_SET',
+                'state_flag': flag,
                 'decision': None, 'decision_supported': False,
                 'decision_limit': 'the native reader decides with the LIFE '
                                   'threshold and the current target, which '
@@ -278,6 +328,10 @@ def apply_policy_command(members, policies, policy_name, person=None):
     port selects the party member by the same name argument and refuses the
     command when no such member is in the party.
 
+    After the order is stored, the native's own state decision runs on the
+    next tick and writes the member's state flag, so this port evaluates
+    the member once as well; the result is read back from the stored flag.
+
     Returns (policies, result).
     """
     if person is not None and not isinstance(person, str) or not person:
@@ -289,4 +343,5 @@ def apply_policy_command(members, policies, policy_name, person=None):
         raise UnsupportedPolicy(
             'the ally policy target %r is not in the party' % (person,))
     updated = policies.with_policy(person, code)
+    updated = updated.evaluate(person)
     return updated, updated.readback(person)

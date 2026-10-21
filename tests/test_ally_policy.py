@@ -99,6 +99,25 @@ class PolicyApplicationTests(unittest.TestCase):
         self.assertIsNone(result['decision'])
         self.assertFalse(result['decision_supported'])
 
+    def test_the_state_flag_is_stored_and_read_back(self):
+        # The native's decision WRITES the actor's state flag at +0x6d0 and
+        # the flag is kept (the save restore writes it back), so the port
+        # stores it per member next to the stored order.
+        policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_DO_NOT_FIGHT', person=PARTY[0])
+        self.assertEqual(policies.flag_of(PARTY[0]), 1)
+        self.assertEqual(result['state_flag'], 1)
+        self.assertEqual(result['decision'], 'FLEE')
+
+    def test_the_decision_is_read_from_the_stored_flag(self):
+        # The flag is state, not a value recomputed on every read: a member
+        # whose flag was never evaluated has no decision at all.
+        policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_ALL_TARGET', person=PARTY[0])
+        self.assertIsNone(policies.flag_of(PARTY[0]))
+        self.assertIsNone(result['state_flag'])
+        self.assertIsNone(result['decision'])
+
     def test_the_do_not_fight_order_decides_the_native_flee_branch(self):
         # The code 0 of CMD_ALLY_DO_NOT_FIGHT is a ZERO stored order for the
         # native reader, so the same branch is decided.

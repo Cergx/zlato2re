@@ -1,0 +1,59 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1082,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 2,
+  "title": "The native's state flag is a persisted per-member field: the port stores it, reads it back from the stored value and consumes it, with the new-state-connection ablation and its in-session restoration accepted in the real consumer",
+  "status": "CONSUMED_STATE_TRANSITION",
+  "missing_gameplay_contract": "The r1 review's gap: the port stored no per-member state flag and no downstream production consumer read the decision. This milestone closes that gap for the code-0 case only; the remaining decision case still needs the companion's LIFE, the threshold and the referenced object.",
+  "method": "Static recovery of the state flag's writers, its save restore and its other reader; the port integration of the flag as persisted per-member state with a decision step and a readback that reads the stored value; and a real-Tk acceptance of the positive 4462 route, the 4443 unsupported-decision contrast and a NEW-STATE-CONNECTION-ONLY ablation with its same-session restoration, at scales 1 and 2.",
+  "uncertainty_reduced": [
+    "THE STATE FLAG IS A PERSISTED PER-ACTOR FIELD (PROVEN_STATIC): the flag at +0x6d0 is written by the decision's flee branch (0x1401a2bf, value 1) and by its attack branch (0x1401a2a6, value 0), by the actor's own setup (0x14018d3b and 0x14019003) and by the save restore (0x1401ec27 and 0x1401f3f9), and it is read by the decision (0x1401a24f) and by one other consumer (0x1401a335). The save restore writes it back, so the flag survives a save and a load exactly like the stored order; it is state, not a value recomputed on every read.",
+    "THE PORT NOW STORES THE FLAG PER MEMBER AND READS IT BACK FROM THE STORED VALUE (production change): AllyPolicyState keeps the flag next to the stored order, the decision is a separate step that writes the flag (the native's per-tick evaluation), and the readback REPORTS the stored flag instead of recomputing a decision. A member whose flag was never evaluated has no decision, and a member whose order the port does not know has no decision either.",
+    "THE STATE CONNECTION IS ABLATED AND RESTORED IN THE SAME SESSION, AND THE ROUTE IS RE-DRIVEN (PROVEN_RUNTIME, real Tk, scales 1 and 2): with ONLY the decision's write of the state flag removed, the authored 4462 route still stores the native code 0 and still opens the authored page 4512, but the readback reports no flag and no decision; the connection is then restored IN THE SAME SESSION and the same route is re-driven through the real reply controls, so the flag becomes 1, the readback reports the flee decision and the re-entry keeps the stored flag. The positive 4462 route and the 4443 contrast in the same harness complete the set: 0 errors, 0 failures, 0 callback errors and the 39 source-identity pins in all six sessions.",
+    "THE ATTRIBUTION DEFECT OF THE ITERATION1081 RECORDS IS CORRECTED (record hygiene): the retained Iteration1081 acceptance JSONs carry the inherited 'iteration: 1077' label, because that build replaced the run directory, the cycle id and the revision but not the iteration field. The Iteration1082 harness carries the correct labels (iteration 1082, cycle RE-C038, revision 2) and the defect is recorded here and in AUTONOMOUS_RE_STATE.md; the Iteration1081 acceptance itself is not affected, because its content and its session results are those of its own runs.",
+    "THE REMAINING DECISION CASE IS UNCHANGED AND UNSUPPORTED (HONEST LIMITS): with a nonzero stored order the native's branch also needs the LIFE against the threshold and the referenced object's +0x244, and the port admits none of them, so the readback reports no decision and decision_supported false. The companion's actor state is still not in the port's admitted inputs, and the referenced object's world vtable slot at +0x0C is located but not named.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, referenced object, flag value, stat or policy was invented, the flag is written only by the case the binary proves unconditionally, and every other case stays explicitly unsupported."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The party state now keeps the native's per-member state flag next to the stored order, so the decision is persisted state: the readback reports the stored flag and a member with no evaluated flag has no decision.",
+    "The 4462 route's effect is now a consumed state transition: the authored reply stores the native code 0, the decision writes the flag 1, the readback reports the flee decision and the re-entry keeps the stored flag."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "changed_files": [
+      "replay/party.py",
+      "tests/test_ally_policy.py"
+    ],
+    "reason": "The r1 review found that the port stored no per-member state flag and that no downstream production consumer read the decision. The flag is now persisted per member, written by a separate decision step and read back from the stored value, which is the native's own structure (the decision writes the flag, the next evaluation reads it, the save restore keeps it)."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1082-zemfira-ally-state-transition/build_harness.py - the build of the harness copy with the new-state-connection arm",
+      "runs/iteration1082-zemfira-ally-state-transition/viewer_verify.py - the harness with the positive 4462 route, the 4443 contrast and the ablation arm",
+      "runs/iteration1082-zemfira-ally-state-transition/ally-4462-scale1/acceptance.json, ally-4462-scale2/acceptance.json - the positive route",
+      "runs/iteration1082-zemfira-ally-state-transition/ally-contrast-scale1/acceptance.json, ally-contrast-scale2/acceptance.json - the unsupported-decision contrast",
+      "runs/iteration1082-zemfira-ally-state-transition/ally-4462-ablation-scale1/acceptance.json, ally-4462-ablation-scale2/acceptance.json - the new-state-connection ablation with its same-session restoration",
+      "evidence/native-server-full-disassembly-20260916.txt - the covered disassembly the flag's writers and readers were read from"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 441 tests OK",
+      "targeted": "python -m unittest tests.test_ally_policy -> 14 tests OK (two new contract tests for the stored state flag)"
+    }
+  },
+  "remaining_limits": [
+    "The decision with a nonzero stored order stays unsupported: the companion's LIFE, the threshold that is a percentage of the computed stat X and the referenced object's +0x244 are not admitted by the port.",
+    "The referenced object's lookup (the world object's vtable slot at +0x0C) is located but not named, so the port cannot model it.",
+    "The port's flag is session state; the native also persists it in the save, and the port's save writer does not carry it yet.",
+    "The native's announcement channel is a script-engine message; no packaged script contains the two literals, and the port models no announcement channel.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1083 - the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition as well; or the r2 interval review, depending on the interval budget.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1082
+  }
+}
