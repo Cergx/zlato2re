@@ -1,6 +1,6 @@
-<!-- re-plan {"cycle_id":"RE-C033","revision":1,"status":"active","type":"bounded registered RL_5 NPC initial dialogue through movement and current-camera interaction","global_milestone":"G2","baseline_iteration":1048,"review_baseline":1048,"N":4,"latest_review":"reviews/review-RE-C032-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C033","revision":2,"status":"active","type":"bounded registered RL_5 NPC initial dialogue through movement and current-camera interaction","global_milestone":"G2","baseline_iteration":1048,"review_baseline":1052,"N":3,"latest_review":"reviews/review-RE-C033-r1.md"} -->
 
-# RE-C033 r1 — Movement to one registered NPC's initial dialogue
+# RE-C033 r2 — Complete the existing movement→NPC initial-dialogue acceptance
 
 ## Coherent outcome and accounting
 
@@ -10,10 +10,12 @@ moving. A source dump, captured page or direct evaluator call alone is intermedi
 This is a new movement→interaction playable link, NOT more C032 route directions,
 native selector-correction testing, shutdown-only polish or a renamed failed edge.
 
-Baseline/review1048, N4 NEW starts,0/4; firstunused1049, cycle0/10.
-Selected pending default verify-transition/activate of
-`reviews/transitions/RE-C032-to-RE-C033.json` and ONE verified closed-C032
-@task results report. No new RE before transition/reporting/safety gates settle.
+Original baseline1048; review baseline1052; N3 NEW starts,0/3,firstunused1053.
+Cycle4/10 starts1049–1052, four completed canonical reports, no unfinished IDs.
+R1 interval4/4 reviewed PARTIAL: useful integration, full acceptance not yet met.
+Pending default verify-revision/revise of
+`reviews/transitions/RE-C033-r1-to-r2.json`; no new RE before application/gates.
+Same cycle/outcome, no reset, no closed-cycle reporter and no new activation.
 Every failed/interrupted/substantive start counts. N budgets a review interval,
 not a quota or a project stop; hard cycle maximum10 unique starts.
 
@@ -32,12 +34,12 @@ Native one-correction arm remains unverified; it is NOT this outcome.
   entity1 and an exact admitted command-time occupancy snapshot. Occupancy
   admission alone does not restore arbitrary actor pose/clock. Reach staging
   positions through supported production commands, not direct field writes.
-- Native1046 records registered entity2 at[62,84], resource
-  `L0.P1044_Zemfira`, displayed name Земфира; this is a CANDIDATE actor identity,
-  NOT proof of an authored dialogue path or talkability. Inspect exact source/
-  caller binding before choosing it. No guessed .scr filename from person name.
-  Another already registered target inside the verified patch is allowed only
-  if its actual source/identity provides a better bounded talkable route.
+- Iteration1049 established the authored D143 member for person
+  `L2_1.P143_Zemfira`, its `res_name "L0.P1044_Zemfira"` join to registered
+  entity2 and the finite configured-RL_5-save entry inputs. The independently
+  gated native page is phrase886 with replies892/6645/4391, in that order.
+  Reuse it, not a new candidate campaign. Engine global-map dispatch remains
+  unobserved; the marker uses the retained world[774,796], not a live pose.
 - Reuse packaged resolver/parser and existing CScript evaluator/entry/delivery/
   presentation pipeline (`replay/cs_dialogue.py`, `input_play.py`,
   `interaction.DialoguePresentation`) and source/identity gates. Inspect current
@@ -60,6 +62,45 @@ Native one-correction arm remains unverified; it is NOT this outcome.
 - Existing C032 route/arrival oracles, NW/NE/direct/C028 recovery, follow/pan,
   rejection and scheduled display remain. Siger is NOT native hero appearance.
   Captured static NPC occupancy is not dynamic NPC movement/formation.
+
+## R2 decision and remaining coherent work
+
+The original acceptance below is unchanged.1049/1050 delivered source→consumer;
+1051 added real non-target/HUD rejection.1052 added no port behavior. Native
+reply-close recovery is NOT a prerequisite: r1 already permits labelled
+PORT_ONLY dismissal. Do not spend this interval on further native close,
+reply-row detector, global-map dispatch or static close-branch research.
+
+1. Reuse current `on_ground_click`→`open_zemfira_dialogue` and the existing
+   entry/delivery/presentation producers. In fresh real-Tk scale1/2 sessions,
+   reach staging by supported commands, pan/follow normally BEFORE the target
+   click, show stale-point rejection, then click the correctly transformed
+   target and display the source-calculated native-backed initial page.
+   Current retained runs open at camera[176,294] and pan only afterwards;
+   that does not yet exercise successful target entry at a changed camera.
+2. Complete the ORIGINAL target→entry-only ablation/restoration at both scales.
+   Remove only that dispatch connection in an isolated throwaway execution,
+   retain the marker, entry inputs, normal movement and delivery/compositor,
+   and show the same actual target click no longer opens/delivers/displays the
+   page. Restore production connection and pass. No permanent feature flag,
+   page/VM stub, direct opener invocation, whole-feature disable or copied frame.
+3. In the restored sessions exercise invalid/missing entry input through the
+   actual caller without changing authoritative saves; no default scalar/page,
+   delivery or unrelated state mutation. Distinguish this fault control from
+   the connection ablation. Preserve supported non-target ground behavior,
+   HUD/modal rejection, PORT_ONLY dismiss, subsequent changed-camera movement/
+   settled arrival and callback-clean Quit including teardown. Only repair
+   implementation if these real controls reveal a defect.
+
+Combine these dependent checks where practical; N3 is a ceiling, not three
+manufactured tasks. Review early once every original criterion is evidenced.
+Pin distinct attempt paths, production/harness/member/scenario/screenshot hashes
+and raw callbacks; never overwrite the existing1050/1051 acceptance artifacts.
+Self-composition pixel equality proves the port overlay path, not native layout
+parity. Retained scale2 JSON region is488x223, not the product's499x111.
+An adjacent non-target click is ordinary ground input and may move the actor;
+only the wrong dialogue must stay closed. HUD/modal/failed-entry invariance is
+a different contract. Preserve all failed attempts and original reports.
 
 ## Dependent work and consumer acceptance
 
@@ -116,7 +157,7 @@ page is enough; an entire NPC/equipment/dialogue subsystem is not required.
 
 ## Review, boundaries and safety
 
-Review after at most4 NEW starts or early only on achieved outcome, materially
+Review after at most3 NEW starts or early only on achieved outcome, materially
 invalidated route/scope, necessary protected-file change, repeated equivalent
 failures with no useful in-plan alternative, or immediate safety stop. Default
 may repair local queries/harnesses, follow required dependencies and change
@@ -140,13 +181,15 @@ No user help required; UA-C023-ATTACH remains dormant, not a PID/launch request.
 
 ## Transition provenance
 
-Latest review:`reviews/review-RE-C032-r3.md`,close_partial,acceptance_met:false.
-Verbatim final C032 plan/reports and closure under `reviews/archive/RE-C032/`;
-ready receipt:`reviews/transitions/RE-C032-to-RE-C033.json`.
-Default verifies/activates, aligns factual STATE/sole NEXT retaining1048/all
-lessons/history, then dispatches and verifies ONE closed-C032 @task reporter
-using `reviews/archive/RE-C032/reporter-inputs.json` and acknowledges reporting.
-Only then reread live status/gates and begin unused1049. No revise of C032,
-duplicate reviewer/report or report reset outside this verified genuine close.
-LOOP intentionally unchanged; STATE/evidence/results/status belong to other
-owners. Selection here does not prove candidate talkability or native entry.
+Latest review:`reviews/review-RE-C033-r1.md`,decision:revise_approach,
+reviewed_interval:partial,acceptance_met:false. Baseline1048 retained; all
+four starts/reports1049–1052 remain verbatim. Superseded r1 and pre-revision
+REPORTS/global/user-actions are under `reviews/archive/RE-C033/`; revision
+closure declares cycle_closed:false. Recovery record and ready receipt:
+`reviews/transitions/RE-C033-r1-to-r2.pre-revision.json` and
+`reviews/transitions/RE-C033-r1-to-r2.json`.
+Default verify-revision, align factual STATE/sole NEXT retaining1052/all
+history/lessons, then revise and reread live gates before unused1053.
+No verify-transition/activate, report reset, new reporter or cycle rename.
+The historical C032 activation/report stays settled and unchanged.
+LOOP, STATE, evidence, results, implementation and status are not reviewer edits.

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C033",
+  "cycle_closed": false,
+  "status": "superseded-revision",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1048,
+  "old_review_baseline": 1048,
+  "old_N": 4,
+  "new_review_baseline": 1052,
+  "new_N": 3,
+  "started_iterations": [
+    1049,
+    1050,
+    1051,
+    1052
+  ],
+  "reported_iterations": [
+    1049,
+    1050,
+    1051,
+    1052
+  ],
+  "counted_iterations": 4,
+  "iteration_range": [
+    1049,
+    1052
+  ],
+  "outcomes": {
+    "completed": [
+      1049,
+      1050,
+      1051,
+      1052
+    ]
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_retained": [
+    "All seven diagnosed native attempts under runs/iteration1051-zemfira-dismiss{,-b,-c,-d,-e,-f,-g}/; no canonical start/report erased."
+  ],
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C033/task-plan-r1.md",
+      "sha256": "2e36fbb68bff1c820eb521211230c6e981ee60e2ef42f50944743bfd3f2f6b51"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C033/reports-before-r2.md",
+      "sha256": "a365b875a0c7fb4bb9cfa1d55147f8d35eacc3163a9407d6e1a10ca16c502ca7"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C033/global-plan-before-r2.md",
+      "sha256": "19e9a52e1672438bc816f7413b033f3797b5136d831c4e359827103b0c5ed85c"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C033/user-actions-before-r2.md",
+      "sha256": "e6fec7f8923fe7e307416660d99103206a223bf8f0c7799cd507c887c881d4d0"
+    }
+  ],
+  "canonical_report_suffix_sha256": "27b1d7fdd6393e49f259dfbbc8b0829cb6a57321f125682fb4a73bcd9c2ae64a"
+}

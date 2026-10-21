@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C033-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C033",
+  "next_cycle": "RE-C033",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1052,
+  "preserved_iterations": [
+    1049,
+    1050,
+    1051,
+    1052
+  ],
+  "review_path": "reviews/review-RE-C033-r1.md",
+  "review_sha256": "2f1412cc3e2ec6183f6ea6557f5ed11006df2bc65cffed4bb144281f584937d8",
+  "next_plan_sha256": "5e5ce373aeae52360eb3d576ae4a685c6ccce7d3b2ddcef4427886323b930709",
+  "global_plan_sha256": "fcd2fb744a19fae02c1e7ff3117cca1d1840299d94650aa475547cb02c00591b",
+  "user_actions_sha256": "9d81f23ba1f2ada635f4c3de663a2d5f9d842477560148102bcfac7a91dbf837",
+  "reports_sha256": "35e6bfbb334823cb82c16673bbf698254f395b140b79fde708c4916ed420bc07",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C033/task-plan-r1.md",
+      "sha256": "2e36fbb68bff1c820eb521211230c6e981ee60e2ef42f50944743bfd3f2f6b51"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C033/reports-before-r2.md",
+      "sha256": "a365b875a0c7fb4bb9cfa1d55147f8d35eacc3163a9407d6e1a10ca16c502ca7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C033/revision1-closure.json",
+      "sha256": "ffe8f9942f6b421ab45dbd3dbb4f4a0c5292a82d2b20607bacd7301282be9014"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C033/revision1-closure.json",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "canonical_report_suffix_sha256": "27b1d7fdd6393e49f259dfbbc8b0829cb6a57321f125682fb4a73bcd9c2ae64a",
+  "original_consumer_acceptance_text_sha256": "dd0f0861da446d93897f820a5665830e7680fbb2c633ecf6a9de90fffd94ceec",
+  "recovery_path": "reviews/transitions/RE-C033-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "8b98005e67758a56fc3b793dc16fe54b612d76f0e85111de7758da9519140a7e",
+  "additional_preimage_archives": [
+    {
+      "path": "reviews/archive/RE-C033/global-plan-before-r2.md",
+      "sha256": "19e9a52e1672438bc816f7413b033f3797b5136d831c4e359827103b0c5ed85c"
+    },
+    {
+      "path": "reviews/archive/RE-C033/user-actions-before-r2.md",
+      "sha256": "e6fec7f8923fe7e307416660d99103206a223bf8f0c7799cd507c887c881d4d0"
+    }
+  ],
+  "inspected_primary_artifacts": [
+    {
+      "path": "runs/iteration1050-zemfira-target/scale1/acceptance.json",
+      "sha256": "4afe9a9687e6aceb7feecba9c5c578220795297a90bdc04d6b27da61f2a6fcc7"
+    },
+    {
+      "path": "runs/iteration1050-zemfira-target/scale2/acceptance.json",
+      "sha256": "ff18a4dfce31b58a52362cd35ed86df48c8110e706f2a9c90476847907f3c039"
+    },
+    {
+      "path": "runs/iteration1050-zemfira-target/viewer_verify.py",
+      "sha256": "66c043bc576158ec42091c2828d8e7d63faab7b2599c8dd5569a2a30c34b3c1a"
+    },
+    {
+      "path": "runs/iteration1049-zemfira-initial-page/zoom-replies.png",
+      "sha256": "15574f0e7eba9326bc4e80570f482ab6c323f5d97596806748c8647b1479405f"
+    },
+    {
+      "path": "runs/iteration1050-zemfira-target/scale1/page-open.png",
+      "sha256": "ba59d8d915c0611798e28efce92c5b7957b0c4ae1ce499558b9026c842d1a1da"
+    },
+    {
+      "path": "runs/iteration1050-zemfira-target/scale2/page-open.png",
+      "sha256": "ae01685441d47b1f9f4bc04beec638457ce53bd7dbac1992194f0b50fd6eca91"
+    }
+  ],
+  "state_summary_exact": "- **RE-C033 OPEN r2/G2; r1 interval reviewed PARTIAL, acceptance_met:false.** Original baseline1048, review1052, N3 NEW starts,0/3; cycle4/10 unique starts1049–1052, four completed canonical reports, no unfinished IDs, firstunused1053.1049 established authored D143/person/resource/finite saved-input entry and independently observed native initial content;1050 integrated target→calculated page→PORT_ONLY dismiss→movement, with current retained scale1/2 callback-clean runs;1051 added non-target/HUD rejection;1052 added no production behavior. Original target-only ablation/restoration, successful changed-camera entry and actual-caller unsupported-entry acceptance remain to be demonstrated. Marker/hit/dismiss remain PORT_ONLY, pose retained capture, global-map dispatch/native close/reply selection/effects unobserved. Whole project incomplete.",
+  "current_next_exact": "- **Current NEXT —** Verify `reviews/transitions/RE-C033-r1-to-r2.json` with `python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C033-r1-to-r2.json`, align this sole NEXT and active summary to r2 retaining Iteration:1052/all four starts/history/lessons, then apply `python tools/re_workflow.py revise --receipt reviews/transitions/RE-C033-r1-to-r2.json` and reread live status/plan/mode/STOP/ownership. Only then begin unused1053 (N3 NEW,cycle4/10). In distinct fresh real-Tk attempt paths at scales1/2, stage by supported ground commands, pan/follow BEFORE successful transformed target click, show stale-point rejection and source-calculated native-backed page, complete target→entry-only ablation/restoration and real-caller unsupported-entry fail-closed controls without protected-save writes, then modal reject→PORT_ONLY dismiss→current-camera next movement/settled arrival and callback-clean Quit. Preserve all failed attempts and raw callbacks. Reuse existing native initial-page evidence; no new native-close/reply-row/static-close campaign. No cycle rename, activate, report reset, reporter or duplicate review. Review early when original acceptance is met, otherwise before exceeding three new starts. Whole project incomplete.",
+  "state_alignment_instructions": [
+    "Keep Iteration:1052, all four canonical completed iteration outcomes, failed attempt paths and every method lesson/history. Reviewer did not edit STATE.",
+    "Use state_summary_exact for the current active-cycle summary and replace the sole Current NEXT with current_next_exact. After successful revise change application wording to execution, not another review.",
+    "Correct the current NEXT non-target claim: click60px beside marker is ordinary ground movement to[69,88], not no mutation. Only dialogue must stay closed; HUD/modal/failed-entry invariance is separate.",
+    "Qualify ESC as no visible dismissal after this VK injection in the three reported sessions. SendInput insertion is not a positive game-level keyboard delivery control; native ESC policy remains unproven. Preserve measured panel observation and original canonical reports.",
+    "Use retained scale2 page region488x223 (scale1 998x223), not product499x111; self-composition equality is not native pixel/layout parity.",
+    "Preserve1052 attempt rows f opened/prompt-clicked, g no panel; do not repeat prose that both last attempts opened. A nonactivating identity-gated click does not recover native hit geometry.",
+    "Default may append precise evidence corrections under its ownership, never rewrite canonical reports. Do not launch another native close experiment to repair a summary.",
+    "Current1051 acceptance reuses1050 paths. Receipt freezes inspected JSON/harness/screenshot hashes; all new runs need distinct attempt paths.",
+    "Historical C032 partial close and settled reporting remain unchanged. No reporter for this revision; no model-role/routing claim inferred from reviewer label."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C033-r1-to-r2.json",
+    "Align factual STATE/sole NEXT without editing owner plans/reports.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C033-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No user-only blocker. Original consumer acceptance controls remain technical work; r2 is executable after default verifies/applies the receipt. No native close is required.",
+  "reviewer_verification": "Selective primary-source/result/screenshot reads, matching production/harness hashes, verbatim archive byte identity, unchanged original consumer criteria, canonical start/report suffix and documentary accounting checks. No tests/builds/game/debugger/probe/agents/staging/commit or non-owner mutation. Parent owns revise and STATE/status alignment."
+}

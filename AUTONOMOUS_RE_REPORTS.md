@@ -1,16 +1,16 @@
-<!-- re-reports {"cycle_id":"RE-C033","revision":1,"review_baseline":1048,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C033","revision":2,"review_baseline":1052,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C033 r1,G2; baseline/review1048,N4 NEW starts,0/4; cycle0/10.
-Firstunused1049. Selected pending default verification/activation of
-`reviews/transitions/RE-C032-to-RE-C033.json`, then verified closed-C032
-@task reporting and acknowledgment. No substantive start before those gates.
+RE-C033 r2,G2; original baseline1048,review1052,N3 NEW starts,0/3;
+cycle4/10 starts1049–1052, four completed reports, no unfinished IDs.
+Firstunused1053, pending default verify-revision/revise of
+`reviews/transitions/RE-C033-r1-to-r2.json`. No reset or closed-cycle reporter.
 
 Outcome: one registered RL_5 NPC initial dialogue through supported movement,
 current-camera target input, modal rejection/close and next movement at scales1/2,
 with independently backed source/identity/entry inputs and connection ablation/
-restoration. Entity2 Zemfira is a candidate, not proven talkable.
+restoration. Authored Zemfira initial entry is established; full acceptance pending.
 
 RE-C032 CLOSED PARTIAL at10/10 starts1039–1048; all ten canonical starts/reports
 preserved VERBATIM under `reviews/archive/RE-C032/iteration-reports.md` and

@@ -11,7 +11,7 @@
     "The target is resolved through the CURRENT CAMERA, not a fixed pixel. The registered actor's retained native capture position is world [774,796] (cell [64,88]) with the native camera origin [176,294] and viewport 1024x720, exactly the world/camera space of the RL_5 movement scenario; the marker therefore resolves to screen (598,502) at the start camera and moves with every camera change. The acceptance shows the same screen point resolving to world [774,780] after one 'Pan view up' step, and that stale point opens no page.",
     "The marker is drawn in world coordinates inside the production compositor, so it is panned and scaled by the same path as the ground cells. It is a labelled PORT_ONLY marker, not a native body: the live actor pose is not tracked and no native distance, hit geometry or sprite is claimed.",
     "The page is CALCULATED, not captured. The production path delivers keys [886, 892, 6645, 4391] with the exact SDB lines and source CSCRIPT_CALCULATED, captured from the production presentation itself in both sessions; the page is then cleared by the explicit control.",
-    "The DISPLAYED dialogue box is pixel-exact against the same production composition of those lines (dialogue box region, 998x223 at scale 1 and 499x111 at scale 2), so the visible text is the calculated page and not a leftover frame.",
+    "The DISPLAYED dialogue box is pixel-exact against the same production composition of those lines (dialogue box region, 998x223 at scale 1 and 488x223 at scale 2), so the visible text is the calculated page and not a leftover frame.",
     "The modal contract holds: while the page is open a ground click changed neither the actor position nor the destination, and the page stayed open.",
     "The dismissal is explicit and labelled PORT_ONLY, because the native close policy of this dialogue was not recovered; after it, a ground click again commands movement and the actor settles on the requested cell [71,79].",
     "The viewer teardown is now callback-clean. The previously recorded teardown race (a queued movement_tick calling focus_force on a destroyed root) no longer occurs: the tick is cancelled on quit, refresh() checks that the root still exists before touching it, and the focus request is guarded because a re-entrant update can destroy the root inside refresh. Both sessions ended with the viewer's own 'Quit viewer' control and zero callback exceptions.",
@@ -47,7 +47,7 @@
     "acceptance_scale2": {
       "run": "runs/iteration1050-zemfira-target/scale2",
       "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
-      "pixel_check": "the displayed dialogue box equals the production composition of the delivered lines (499x111 region, exact)",
+      "pixel_check": "the displayed dialogue box equals the production composition of the delivered lines (488x223 region, exact)",
       "screenshots": [
         "runs/iteration1050-zemfira-target/scale1/page-open.png",
         "runs/iteration1050-zemfira-target/scale1/page-dismissed.png",
