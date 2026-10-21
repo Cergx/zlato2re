@@ -47,3 +47,29 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Integrate the calculated Zemfira initial page into the RL_5 target interaction through the existing movement and current-camera producers (target → calculated page → explicit dismiss → next movement) with scale1/2 consumer acceptance, without selecting a reply and without opening a page for an actor whose identity or entry inputs are not source-backed; record the native page's own dismiss/reply ordering separately. Evidence: `evidence/product-iteration-1049.json`; run: `runs/iteration1049-zemfira-initial-page/`; analysis: `runs/iteration1049-zemfira-d143-entry/entry-analysis.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1050, "iteration_id": "Iteration1050", "cycle_id": "RE-C033", "started_utc": "2026-10-21T04:25:33.128109+00:00"} -->
+
+<!-- re-report {"iteration": 1050, "iteration_id": "Iteration1050", "cycle_id": "RE-C033", "outcome": "completed", "body_sha256": "faa11fe037efc1a12957a0d8db8bfb9dc6ad784d321dfa79764a3c6e23702d8f"} -->
+# Iteration1050 — RE-C033 r1 (G2, 2/4) — RL_5 Zemfira target opens the calculated page
+
+**Outcome: completed.** The plan's second dependent step is integrated and accepted for one registered RL_5 NPC: a real target click in the RL_5 movement viewer opens the source-calculated Земфира initial page through the existing delivery and presentation producers, ground input is blocked while it is open, an explicit control closes it, and the movement path works again afterwards. Reply selection stays out of scope and the native dispatch of the global-map actor stays unproven.
+
+**The target resolves through the current camera (PROVEN_RUNTIME).** The registered actor's retained native capture position is world `[774,796]` (cell `[64,88]`) with native camera origin `[176,294]` and viewport 1024x720 — exactly the RL_5 movement scenario's world/camera space — so the marker resolves to screen `(598,502)` at the start camera and moves with every camera change. After one `Pan view up` step the same screen point resolves to world `[774,780]` and opens no page. The marker is a labelled PORT_ONLY cross drawn in world coordinates inside the production compositor: it is not a native body, the live actor pose is not tracked, and no native distance, hit geometry or sprite is claimed.
+
+**The page is calculated, not captured (PROVEN_RUNTIME).** The production path delivers keys `[886, 892, 6645, 4391]` with the four exact SDB lines and source `CSCRIPT_CALCULATED`, captured from the production `DialoguePresentation.receive` in both sessions, and the displayed dialogue box is pixel-exact against the same production composition of those lines (998x223 region at scale 1, 499x111 at scale 2).
+
+**The modal and dismiss contract holds.** While the page is open a ground click changed neither the actor position nor the destination and the page stayed open. The dismissal is an explicit labelled PORT_ONLY control, because the native close policy of this dialogue was not recovered; after it, a ground click again commands movement and the actor settles on the requested cell `[71,79]`.
+
+**The viewer teardown is callback-clean now.** The previously recorded teardown race — a queued `movement_tick` calling `focus_force` on a destroyed root — no longer occurs: the tick is cancelled on quit, `refresh()` checks that the root still exists, and the focus request is guarded because a re-entrant `root.update()` inside `refresh` can destroy the root. Both sessions ended through the viewer's own `Quit viewer` control with zero callback exceptions.
+
+**The acceptance found its own defect.** The new overlay initially scaled the dialogue box twice, because the viewer's `dialogue_box` is already expressed in the scaled frame's coordinates; that clipped the third reply at scale 2. The box is now used unchanged, and the scale-2 frame shows all three replies.
+
+**Production.** `replay/input_play.py` gained the target marker, the click routing, the calculated-page delivery, the explicit dismiss control, the dialogue overlay for the RL_5 view and the teardown repairs; `replay/dialogue_entry.py` gained the marker/hit/save-row producers; `tests/test_zemfira_entry.py` grew to 12 tests (marker contract, camera-relative hit, RL_5 entry rows, page assembly, fail-closed cases). The suite is 404 tests OK.
+
+**Acceptance.** Two fresh real-Tk RL_5 sessions at scales 1 and 2 drove the actual viewer through its own widgets and observed the live viewer's movement, state, frame and presentation objects; both ended with 0 errors, 0 failures and 0 callback exceptions. Harness: `runs/iteration1050-zemfira-target/viewer_verify.py`; artifacts: `runs/iteration1050-zemfira-target/scale1/` and `scale2/`.
+
+**Remaining limits.** The engine's own dispatch of the global-map actor to the D143 graph is still not observed natively; the marker uses the retained capture position rather than a tracked live pose; reply selection, reply effects and follow-on dialogue remain unimplemented and unobserved; the dismissal is PORT_ONLY; other slots' pages still fail closed on the unsupported `money` comparison; and the wrong-identity case is covered by the unit-level hit policy rather than by a separate in-session click on a non-target actor.
+
+**Next.** Iteration1051 closes the remaining in-session acceptance gaps for the same path: a wrong-identity/non-target click and a HUD click that must fail closed without opening a page, the page's own ordering against the native contract in one session, and a separate record of the native page's dismiss and reply ordering. Evidence: `evidence/product-iteration-1050.json`.
+<!-- /re-report -->

@@ -18,12 +18,15 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay')]
 
 from automation.host_paths import resolve_host_path
 from cs_dialogue import UnsupportedDialogueScript
-from dialogue_entry import (DialogueEntryError, ZEMFIRA_DIALOGUE_KEY,
-                            ZEMFIRA_DIALOGUE_MEMBER, ZEMFIRA_PERSON_ID,
-                            ZEMFIRA_RESOURCE,
-                            authored_dialogue, dialogue_member_for_key,
-                            page_text, verify_ally_cross_reference,
-                            zemfira_entry_state, zemfira_initial_page)
+from dialogue_entry import (DialogueEntryError, ZEMFIRA_CAPTURE_CAMERA,
+                            ZEMFIRA_CAPTURE_CELL, ZEMFIRA_CAPTURE_WORLD,
+                            ZEMFIRA_DIALOGUE_KEY, ZEMFIRA_DIALOGUE_MEMBER,
+                            ZEMFIRA_PERSON_ID, ZEMFIRA_RESOURCE,
+                            authored_dialogue, configured_area_save_rows,
+                            dialogue_member_for_key, page_text,
+                            verify_ally_cross_reference, zemfira_entry_state,
+                            zemfira_initial_page, zemfira_target_hit,
+                            zemfira_target_marker)
 from pak_reader import Pak
 from save_reader import load_vars, load_world
 
@@ -107,6 +110,55 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
     def test_dialogue_member_requires_a_scene_qualified_key(self):
         with self.assertRaises(DialogueEntryError):
             dialogue_member_for_key('zemfira')
+
+    def test_target_marker_is_the_retained_native_capture_position(self):
+        marker = zemfira_target_marker(ZEMFIRA_CAPTURE_CAMERA)
+        self.assertEqual(tuple(marker['world_position']), ZEMFIRA_CAPTURE_WORLD)
+        self.assertEqual(tuple(marker['cell']), ZEMFIRA_CAPTURE_CELL)
+        self.assertEqual(marker['entity_id'], 2)
+        self.assertEqual(marker['resource'], ZEMFIRA_RESOURCE)
+        self.assertEqual(marker['screen_point'],
+                         [ZEMFIRA_CAPTURE_WORLD[0] - ZEMFIRA_CAPTURE_CAMERA[0],
+                          ZEMFIRA_CAPTURE_WORLD[1] - ZEMFIRA_CAPTURE_CAMERA[1]])
+        self.assertIn('PORT_ONLY', marker['policy'])
+
+    def test_target_hit_is_camera_relative(self):
+        camera = ZEMFIRA_CAPTURE_CAMERA
+        point = zemfira_target_marker(camera)['screen_point']
+        self.assertTrue(zemfira_target_hit(point[0], point[1], camera))
+        self.assertFalse(zemfira_target_hit(point[0] + 40, point[1], camera))
+        self.assertFalse(zemfira_target_hit(point[0], point[1] + 40, camera))
+        # The same screen point resolves to another world cell once the
+        # camera moves, so it is no longer the marked actor.
+        moved = (camera[0] + 100, camera[1] + 50)
+        self.assertFalse(zemfira_target_hit(point[0], point[1], moved))
+        self.assertTrue(zemfira_target_hit(point[0] - 100, point[1] - 50, moved))
+
+    def test_rl5_entry_rows_are_the_configured_slot_values(self):
+        rows = configured_area_save_rows('RL_5')
+        self.assertEqual(rows['L23_IvlisHome_HelpIvlis'], 26.0)
+        self.assertEqual(rows['L23_zevfira_povtor'], 10.0)
+        with self.assertRaises(DialogueEntryError):
+            configured_area_save_rows('NOT_A_CONFIGURED_AREA')
+
+    def test_calculated_page_assembly_matches_the_native_page(self):
+        from input_play import _calculated_zemfira_page
+
+        page = _calculated_zemfira_page(scripts_pak(), sdb_pak(), slot1_rows())
+        self.assertEqual(page['keys'], [NATIVE_PHRASE_KEY, *NATIVE_REPLY_KEYS])
+        self.assertEqual(page['lines'][0], NATIVE_PHRASE_TEXT)
+        self.assertEqual(page['speaker'], 'Земфира')
+        self.assertEqual(page['selectable_keys'], ())
+        self.assertEqual(page['source'], 'CSCRIPT_CALCULATED')
+        self.assertEqual(page['state_writes'], ())
+
+    def test_calculated_page_assembly_fails_closed_without_entry_inputs(self):
+        from input_play import _calculated_zemfira_page
+
+        rows = dict(slot1_rows())
+        del rows['L23_IvlisHome_HelpIvlis']
+        with self.assertRaises(DialogueEntryError):
+            _calculated_zemfira_page(scripts_pak(), sdb_pak(), rows)
 
 
 if __name__ == '__main__':

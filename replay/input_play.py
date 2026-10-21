@@ -168,7 +168,8 @@ def compose(scene, player, sprite, scale=1, debug=False,
     return out
 
 
-def compose_movement_view(scene, movement, sprite, scale=1, presentation=None):
+def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
+                          target_markers=()):
     """Compose the observed terrain patch and independent controlled entity.
 
     `presentation`, when supplied, is the RL_5 resource-backed locomotion
@@ -176,6 +177,11 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None):
     phase/facing selects, and the obsolete static cutout is not used. The
     producer only OBSERVES movement state - world position, route, occupancy,
     processed clock and camera are untouched by every visual choice.
+
+    `target_markers` are PORT_ONLY labelled markers for registered actors that
+    this port does not draw as bodies. Each marker is drawn at its world
+    position, so it follows the camera exactly like a ground click does. The
+    marker is not a native sprite and claims no native hit geometry.
     """
     from PIL import Image, ImageDraw
     if presentation is not None:
@@ -200,6 +206,16 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None):
         x, y = movement.destination[0] * 12 + 6, movement.destination[1] * 9 + 4
         draw.line((x - 4, y, x + 4, y), fill=(255, 220, 0))
         draw.line((x, y - 4, x, y + 4), fill=(255, 220, 0))
+    for marker in target_markers or ():
+        world_x, world_y = marker['world_position']
+        radius = max(1, int(marker.get('hit_radius', 6)))
+        draw.ellipse((world_x - radius, world_y - radius,
+                      world_x + radius, world_y + radius),
+                     outline=(255, 150, 40))
+        draw.line((world_x - radius, world_y, world_x + radius, world_y),
+                  fill=(255, 150, 40))
+        draw.line((world_x, world_y - radius, world_x, world_y + radius),
+                  fill=(255, 150, 40))
     x, y = movement.camera
     width, height = movement.scenario['viewport_extent']
     frame = Image.new('RGB', tuple(movement.scenario['frame_size']))
@@ -225,6 +241,30 @@ def _wrap_dialogue(lines, font, width):
     return wrapped
 
 
+def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None):
+    """Draw the dialogue box on an already composed frame (screen space).
+
+    The box coordinates are in the frame's own pixel space, so a scaled frame
+    needs a scaled box.
+    """
+    from PIL import ImageDraw
+    if not lines:
+        return frame
+    font = _ui_font()
+    d = ImageDraw.Draw(frame)
+    d.rectangle(list(box), fill=(8, 8, 16), outline=(210, 180, 90))
+    y = box[1] + 8
+    if speaker:
+        d.text((box[0] + 10, y), speaker, fill=(255, 220, 130), font=font)
+        y += 24
+    for line in _wrap_dialogue(lines, font, box[2] - box[0] - 20):
+        if y + 22 > box[3] - 4:
+            break
+        d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
+        y += 24
+    return frame
+
+
 def compose_with_dialogue(scene, player, sprite, lines, scale=1,
                           box=(12, 12, 1010, 235), speaker=None,
                           viewport_offset=None):
@@ -233,24 +273,9 @@ def compose_with_dialogue(scene, player, sprite, lines, scale=1,
     Source semantics are caller-owned: l1_3 supplies recorded checkpoint pages;
     l93_4 supplies PORT_ONLY text candidates.
     """
-    from PIL import ImageDraw
     img = compose(scene, player, sprite, scale,
                   viewport_offset=viewport_offset)
-    if lines:
-        font = _ui_font()
-        d = ImageDraw.Draw(img)
-        d.rectangle(list(box), fill=(8, 8, 16), outline=(210, 180, 90))
-        y = box[1] + 8
-        if speaker:
-            d.text((box[0] + 10, y), speaker, fill=(255, 220, 130),
-                   font=font)
-            y += 24
-        for line in _wrap_dialogue(lines, font, box[2] - box[0] - 20):
-            if y + 22 > box[3] - 4:
-                break
-            d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
-            y += 24
-    return img
+    return overlay_dialogue(img, lines, box, speaker)
 
 
 def _overlay_static_hud(frame, hud_layer):
@@ -583,12 +608,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'save_scene_window': None, 'save_scene_photo': None,
         'spell_window': None, 'spell_photo': None,
         'spell_frames': None,
+        'zemfira_target': None, 'zemfira_page': None,
+        'zemfira_dismiss_button': None,
+        'movement_after_id': None,
     }
     from interaction import DialoguePresentation
     from dialogue_delivery import DialogueDelivery
     presentation = DialoguePresentation(
         cached_id=(resumed_session.presentation_cached_id
                    if resumed_session is not None else None))  # PORT_ONLY scope.
+    # PORT_ONLY target marker for the registered Земфира actor of the RL_5
+    # session. It carries the actor's retained native capture position; it is
+    # not a native body, and it claims no native distance or hit geometry.
+    if movement is not None:
+        from dialogue_entry import zemfira_target_marker
+        state['zemfira_target'] = zemfira_target_marker(movement.camera)
     clear_record = None
     if dialogue_pages:
         import json
@@ -633,6 +667,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if audio_status_label is not None:
         audio_status_label.pack()
     dialogue_choice_frame = tkinter.Frame(root) if dialogue_pages else None
+    # PORT_ONLY dismiss control for the calculated Zemfira page. The native
+    # close policy of that dialogue was not recovered, so the control is
+    # labelled and explicit instead of implying a native dismissal.
+    zemfira_dismiss_frame = tkinter.Frame(root)
     if movement is not None:
         tkinter.Label(
             root,
@@ -1650,8 +1688,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def compose_world_view():
         if movement is not None:
+            markers = (state['zemfira_target'],) if state['zemfira_target'] else ()
             return compose_movement_view(scene, movement, sprite, scale,
-                                         presentation=entity_presentation)
+                                         presentation=entity_presentation,
+                                         target_markers=markers)
         return compose(scene, player, sprite, scale,
                        viewport_offset=viewport['offset'])
 
@@ -1688,9 +1728,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if state['dialogue_choice_buttons']:
             dialogue_choice_frame.pack(before=label, fill='x')
 
+    def root_alive():
+        """Whether the viewer root still exists.
+
+        A scheduled callback must not touch a destroyed root: the teardown
+        path destroys the root while callbacks are still scheduled.
+        """
+        try:
+            return bool(root.winfo_exists())
+        except tkinter.TclError:
+            return False
+
     def refresh():
         if state['done']:
-            root.destroy()
+            if root_alive():
+                root.destroy()
+            return
+        if not root_alive():
             return
         index = state['dialogue_index']
         is_calculated_choice_page = (
@@ -1712,6 +1766,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if movement is not None:
             img = compose_world_view()
             viewport_status_label.configure(text=movement.status())
+            if not presentation.closed:
+                page = presentation.content
+                # dialogue_box is already expressed in the scaled frame's
+                # coordinates (frame_width/frame_height are scaled), so it is
+                # used unchanged here.
+                img = overlay_dialogue(
+                    img, page['lines'], box=dialogue_box,
+                    speaker=page['speaker'])
         elif port_only_mode and state['port_only_active']:
             img = compose_with_dialogue(
                 scene, player, sprite, port_only_text, scale, dialogue_box,
@@ -1771,7 +1833,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         label.configure(image=holder['img'])
         root.update_idletasks()
         root.update()
-        root.focus_force()
+        # The root can be destroyed by a re-entrant update inside refresh(),
+        # so the focus request is guarded instead of assumed.
+        if root_alive():
+            root.focus_force()
 
     follow_camera_button = None
     follow_ground_band = (
@@ -2225,6 +2290,80 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
         # Do not drain within the VM or merely by opening the journal.
         root.after_idle(pull_quest_registrations)
+    def show_zemfira_dismiss_control():
+        for button in state['zemfira_dismiss_button'] or ():
+            button.destroy()
+        state['zemfira_dismiss_button'] = []
+        button = tkinter.Button(
+            zemfira_dismiss_frame,
+            text=('Close calculated Земфира page (PORT_ONLY; the native close '
+                  'policy of this dialogue was not recovered)'),
+            command=dismiss_zemfira_dialogue)
+        button.pack(side='left')
+        state['zemfira_dismiss_button'] = [button]
+        if not zemfira_dismiss_frame.winfo_manager():
+            zemfira_dismiss_frame.pack(before=label, fill='x')
+
+    def hide_zemfira_dismiss_control():
+        for button in state['zemfira_dismiss_button'] or ():
+            button.destroy()
+        state['zemfira_dismiss_button'] = []
+        zemfira_dismiss_frame.pack_forget()
+
+    def dismiss_zemfira_dialogue():
+        """Close the calculated page through the explicit PORT_ONLY control."""
+        delivery = state['dialogue_delivery']
+        if delivery is None or state['zemfira_page'] is None:
+            return
+        next_delivery, header = delivery.close()
+        if presentation.receive(header, lambda _record: None) != 'CLEARED':
+            return
+        state['dialogue_delivery'] = next_delivery
+        state['zemfira_page'] = None
+        state['dialogue_page'] = None
+        state['dialogue_page_kind'] = None
+        state['dialogue_index'] = None
+        hide_zemfira_dismiss_control()
+        refresh()
+
+    def open_zemfira_dialogue():
+        """Open the calculated Земфира initial page for the marked actor.
+
+        The page is calculated from the exact packaged D143 graph and the
+        persisted entry inputs of the configured RL_5 save. No captured page
+        is replayed, no reply is offered, and an unsupported input fails
+        closed without opening a page or mutating the session.
+        """
+        if movement is None or state['zemfira_target'] is None:
+            state['dialogue_error'] = 'no supported target actor in this scene'
+            refresh()
+            return
+        if not presentation.closed:
+            return
+        try:
+            from dialogue_entry import configured_area_save_rows
+            save_rows = configured_area_save_rows('RL_5')
+            page = _calculated_zemfira_page(scripts_pak, sdb_pak, save_rows)
+        except ValueError as exc:
+            state['dialogue_error'] = str(exc)
+            refresh()
+            return
+        delivery = DialogueDelivery(0, True)
+        next_delivery, header = delivery.page(page['keys'][0], page['keys'][1:])
+        if presentation.receive(header, lambda _record: page) != 'DISPLAYED':
+            state['dialogue_error'] = (
+                'viewer cache rejected the calculated dialogue header')
+            refresh()
+            return
+        state['dialogue_delivery'] = next_delivery
+        state['zemfira_page'] = page
+        state['dialogue_page'] = page
+        state['dialogue_page_kind'] = 'calculated'
+        state['dialogue_index'] = 'zemfira_initial'
+        state['dialogue_error'] = None
+        show_zemfira_dismiss_control()
+        refresh()
+
     def start_kotar_dialogue():
         if (not dialogue_pages or state['scene_changed']
                 or state['dialogue_admission'] not in (None, 'closed_initial')):
@@ -2312,6 +2451,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             except tkinter.TclError:
                 pass
             state['clock_after_id'] = None
+        movement_id = state.get('movement_after_id')
+        if movement_id is not None:
+            try:
+                root.after_cancel(movement_id)
+            except tkinter.TclError:
+                pass
+            state['movement_after_id'] = None
         refresh()
     def run_port_only_scene_switch():
         nonlocal scene, player, viewport_size, sef_inventory_records
@@ -2469,7 +2615,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Keep all of its bottom-band input out of ground-command dispatch.
         if event.y * scale >= 630:
             return
-        if movement.command_screen(event.x * scale, event.y * scale,
+        screen_x, screen_y = event.x * scale, event.y * scale
+        if state['zemfira_target'] is not None:
+            from dialogue_entry import zemfira_target_hit
+            if zemfira_target_hit(screen_x, screen_y, movement.camera):
+                open_zemfira_dialogue()
+                return
+        if movement.command_screen(screen_x, screen_y,
                                    int(time.monotonic() * 1000)):
             refresh()
         else:
@@ -2488,7 +2640,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
     def movement_tick():
         import time
-        if state['done']:
+        if state['done'] or not root_alive():
+            state['movement_after_id'] = None
             return
         now_ms = int(time.monotonic() * 1000)
         changed = movement.advance(now_ms)
@@ -2507,13 +2660,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 0 if clock_ms is None else clock_ms)
         if changed or camera_changed or presentation_changed:
             refresh()
-        if not state['done']:
-            root.after(16, movement_tick)
+        if not state['done'] and root_alive():
+            state['movement_after_id'] = root.after(16, movement_tick)
+        else:
+            state['movement_after_id'] = None
 
     root.bind_all('<Key>', on_key)
     if movement is not None:
         label.bind('<Button-1>', on_ground_click)
-        root.after(16, movement_tick)
+        state['movement_after_id'] = root.after(16, movement_tick)
     for text, dx, dy in (
             ('Pan view left', -VIEWPORT_STEP, 0),
             ('Pan view right', VIEWPORT_STEP, 0),
@@ -2940,6 +3095,45 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
         'current_person_owner': current_person_owner,
         'close_requested': result['close_requested'],
     }
+
+def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows):
+    """Calculate the Земфира initial page from the authored graph.
+
+    The page is produced by the strict evaluator from the exact packaged
+    D143 graph and the persisted entry inputs; no captured page is replayed
+    and no reply is selected. The speaker label is the level person record's
+    display name, not a recovered native speaker attribution.
+    """
+    from dialogue_entry import (ZEMFIRA_DISPLAY_NAME, page_text,
+                                zemfira_initial_page)
+
+    result = zemfira_initial_page(pak_scripts, save_rows)
+    keys = ([] if result['phrase_key'] is None else
+            [result['phrase_key'], *result['reply_keys']])
+    rows = page_text(pak_sdb, keys[0], keys[1:]) if keys else []
+    if len(rows) != len(keys) or any(text is None for _key, text in rows):
+        raise ValueError('calculated Zemfira keys did not resolve to exact SDB text')
+    return {
+        'title': 'calculated from compiled Zemfira CScript',
+        'speaker': ZEMFIRA_DISPLAY_NAME,
+        'lines': [text for _key, text in rows],
+        'keys': keys,
+        'display_keys': keys,
+        'selectable_keys': (),
+        'selected_reply_key': None,
+        'source': 'CSCRIPT_CALCULATED',
+        'audio_commands': result['audio_commands'],
+        'deferred_commands': result['deferred_commands'],
+        'audio_playbacks': (),
+        'script_state': {
+            name: value for name, value in result['state'].items()
+            if name not in ('LastPhrase', 'LastAnswer')
+        },
+        'state_writes': result['state_writes'],
+        'item_commands': result['item_commands'],
+        'close_requested': result['close_requested'],
+    }
+
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
     """Resolve resource-backed Kotar checkpoints for native anchoring."""

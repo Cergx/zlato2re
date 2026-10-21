@@ -25,6 +25,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from automation.host_paths import resolve_host_path
 
 ZEMFIRA_RESOURCE = 'L0.P1044_Zemfira'
 ZEMFIRA_PERSON_ID = 'L2_1.P143_Zemfira'
@@ -37,6 +40,25 @@ ZEMFIRA_DIALOGUE_MEMBER = (
 ZEMFIRA_WORLD_VARIABLES = ('L23_IvlisHome_HelpIvlis', 'L23_zevfira_povtor')
 ZEMFIRA_ALLY_MEMBER = r'scripts\ally_sprite.scr'
 ZEMFIRA_ALLY_ANNOTATION = 'L2_1.P143_Zemfira.D143'
+
+# The registered actor's retained native capture. The slot1 RL_5 census
+# (evidence/product-iteration-807.json, existing_native_capture) recorded
+# client entity ID2 named Земфира with resource L0.P1044_Zemfira at world
+# [774,796] (cell [64,88]) while the native camera origin was [176,294] and
+# the captured viewport was 1024x720 - the same world/camera space the port's
+# RL_5 movement model uses.
+ZEMFIRA_ENTITY_ID = 2
+ZEMFIRA_CAPTURE_WORLD = (774, 796)
+ZEMFIRA_CAPTURE_CELL = (64, 88)
+ZEMFIRA_CAPTURE_CAMERA = (176, 294)
+ZEMFIRA_CAPTURE_VIEWPORT = (1024, 720)
+ZEMFIRA_CAPTURE_SOURCE = (
+    'evidence/product-iteration-807.json#existing_native_capture.observations'
+    '.entity_id_2')
+# PORT_ONLY marker radius in screen pixels. It is a viewer hit region, not a
+# recovered native distance, radius or sprite.
+ZEMFIRA_TARGET_HIT_RADIUS = 12
+ZEMFIRA_TARGET_LABEL = 'Земфира (PORT_ONLY target marker)'
 
 
 class DialogueEntryError(ValueError):
@@ -181,3 +203,70 @@ def page_text(pak_sdb, phrase_key, reply_keys):
     payload = pak_sdb.read('sdb\\dialogs\\dialogsphrases.sdb')
     return [(key, phrase_by_key(payload, key))
             for key in [phrase_key] + list(reply_keys)]
+
+
+def configured_area_save_rows(area_key='RL_5'):
+    """The persisted variables of the unique configured save in one area.
+
+    The RL_5 session is the slot whose BT_INFO area key is RL_5, so its
+    persisted variables are the supported entry inputs. An absent or
+    ambiguous area fails closed instead of falling back to another slot.
+    """
+    from save_browser import configured_save_slots
+    from save_reader import load_vars, load_world
+
+    matches = [slot for slot in configured_save_slots()
+               if slot.saved_area_key == area_key]
+    if len(matches) != 1:
+        raise DialogueEntryError(
+            'expected one configured %s save, found %d' % (area_key, len(matches)))
+    path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
+            / matches[0].file_name)
+    _tag, world = load_world(path.read_bytes())
+    _count, rows = load_vars(world)
+    return {name: value for name, value, _flags in rows}
+
+
+def zemfira_target_marker(camera):
+    """The PORT_ONLY target marker of the registered Земфира actor.
+
+    The marker carries the actor's retained native capture position and
+    resolves it through the current camera, so it follows the viewport the
+    same way a ground click does. It is a labelled viewer marker, not a
+    native sprite, and it claims no native distance or hit geometry.
+    """
+    if not (isinstance(camera, (tuple, list)) and len(camera) == 2):
+        raise DialogueEntryError('camera origin is not a pair')
+    world_x, world_y = ZEMFIRA_CAPTURE_WORLD
+    return {
+        'entity_id': ZEMFIRA_ENTITY_ID,
+        'resource': ZEMFIRA_RESOURCE,
+        'display_name': ZEMFIRA_DISPLAY_NAME,
+        'world_position': [world_x, world_y],
+        'cell': list(ZEMFIRA_CAPTURE_CELL),
+        'screen_point': [world_x - int(camera[0]), world_y - int(camera[1])],
+        'hit_radius': ZEMFIRA_TARGET_HIT_RADIUS,
+        'label': ZEMFIRA_TARGET_LABEL,
+        'source': ZEMFIRA_CAPTURE_SOURCE,
+        'policy': 'PORT_ONLY marker at the retained native capture position; '
+                  'the live actor pose is not tracked and no native hit '
+                  'geometry, distance or sprite is claimed.',
+    }
+
+
+def zemfira_target_hit(screen_x, screen_y, camera,
+                        radius=ZEMFIRA_TARGET_HIT_RADIUS):
+    """Whether a screen point falls inside the Zemfira target marker.
+
+    The radius is a PORT_ONLY viewer hit region around the marker point.
+    """
+    marker = zemfira_target_marker(camera)
+    target_x, target_y = marker['screen_point']
+    if target_x < 0 or target_y < 0:
+        return False
+    if target_x >= ZEMFIRA_CAPTURE_VIEWPORT[0]:
+        return False
+    if target_y >= ZEMFIRA_CAPTURE_VIEWPORT[1]:
+        return False
+    return (abs(screen_x - target_x) <= radius
+            and abs(screen_y - target_y) <= radius)

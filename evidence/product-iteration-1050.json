@@ -1,0 +1,82 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1050,
+  "cycle_id": "RE-C033",
+  "cycle_revision": 1,
+  "title": "RL_5 Zemfira target click opens the source-calculated page in the real viewer",
+  "status": "TARGET_TO_CALCULATED_PAGE_INTEGRATED_AND_ACCEPTED_AT_SCALES_1_AND_2; REPLY_SELECTION_AND_NATIVE_DISPATCH_OPEN",
+  "missing_gameplay_contract": "Can a real target click in the RL_5 movement viewer open the source-calculated Земфира initial page through the existing delivery and presentation producers, block ground input while it is open, close through an explicit control, and leave the movement path working afterwards?",
+  "method": "Bounded port integration over the Iteration1049 entry contract, followed by two fresh real-Tk RL_5 sessions that drive the actual viewer through its own widgets and observe the live viewer's own objects.",
+  "uncertainty_reduced": [
+    "The target is resolved through the CURRENT CAMERA, not a fixed pixel. The registered actor's retained native capture position is world [774,796] (cell [64,88]) with the native camera origin [176,294] and viewport 1024x720, exactly the world/camera space of the RL_5 movement scenario; the marker therefore resolves to screen (598,502) at the start camera and moves with every camera change. The acceptance shows the same screen point resolving to world [774,780] after one 'Pan view up' step, and that stale point opens no page.",
+    "The marker is drawn in world coordinates inside the production compositor, so it is panned and scaled by the same path as the ground cells. It is a labelled PORT_ONLY marker, not a native body: the live actor pose is not tracked and no native distance, hit geometry or sprite is claimed.",
+    "The page is CALCULATED, not captured. The production path delivers keys [886, 892, 6645, 4391] with the exact SDB lines and source CSCRIPT_CALCULATED, captured from the production presentation itself in both sessions; the page is then cleared by the explicit control.",
+    "The DISPLAYED dialogue box is pixel-exact against the same production composition of those lines (dialogue box region, 998x223 at scale 1 and 499x111 at scale 2), so the visible text is the calculated page and not a leftover frame.",
+    "The modal contract holds: while the page is open a ground click changed neither the actor position nor the destination, and the page stayed open.",
+    "The dismissal is explicit and labelled PORT_ONLY, because the native close policy of this dialogue was not recovered; after it, a ground click again commands movement and the actor settles on the requested cell [71,79].",
+    "The viewer teardown is now callback-clean. The previously recorded teardown race (a queued movement_tick calling focus_force on a destroyed root) no longer occurs: the tick is cancelled on quit, refresh() checks that the root still exists before touching it, and the focus request is guarded because a re-entrant update can destroy the root inside refresh. Both sessions ended with the viewer's own 'Quit viewer' control and zero callback exceptions.",
+    "A double-scaling defect in the new overlay was found and fixed by the acceptance itself: the viewer's dialogue_box is already expressed in the scaled frame's coordinates, so scaling it again clipped the third reply at scale 2. The box is now used unchanged, and the scale-2 frame shows all three replies."
+  ],
+  "new_executable_gameplay_behavior": [
+    "A click on the PORT_ONLY Земфира target marker in the RL_5 movement viewer opens the source-calculated initial page (D_Say 886 with replies 892/6645/4391) through the existing DialogueDelivery and DialoguePresentation producers.",
+    "The page is rendered in the RL_5 view with an explicit PORT_ONLY dismiss control; ground input stays blocked while the page is open and works again after the dismissal.",
+    "The viewer's scheduled callbacks no longer touch a destroyed root."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "files": [
+      "replay/input_play.py",
+      "replay/dialogue_entry.py",
+      "tests/test_zemfira_entry.py",
+      "tests/run_all.py"
+    ],
+    "reason": "The Iteration1049 entry contract is source-backed, so the port can open the exact page for the exact actor. The target is a labelled marker because no native sprite association exists for the global-map actor, and the dismissal is explicit because the native close policy was not recovered."
+  },
+  "verification": {
+    "acceptance_scale1": {
+      "run": "runs/iteration1050-zemfira-target/scale1",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
+      "delivered": "one DISPLAYED page (keys [886, 892, 6645, 4391], the four native lines, source CSCRIPT_CALCULATED) and one CLEARED",
+      "pixel_check": "the displayed dialogue box equals the production composition of the delivered lines (998x223 region, exact)",
+      "movement": "the staged ground command moved the actor to cell [72,80]; the post-dismissal ground command moved it to [71,79]",
+      "modal": "the blocked ground click changed neither the position nor the destination",
+      "stale_camera": "after 'Pan view up' the camera moved [176,294]->[176,278]; the same screen point resolved to world [774,780] and opened no page"
+    },
+    "acceptance_scale2": {
+      "run": "runs/iteration1050-zemfira-target/scale2",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
+      "pixel_check": "the displayed dialogue box equals the production composition of the delivered lines (499x111 region, exact)",
+      "screenshots": [
+        "runs/iteration1050-zemfira-target/scale1/page-open.png",
+        "runs/iteration1050-zemfira-target/scale1/page-dismissed.png",
+        "runs/iteration1050-zemfira-target/scale2/page-open.png",
+        "runs/iteration1050-zemfira-target/scale2/page-dismissed.png"
+      ]
+    },
+    "tests": {
+      "test_zemfira_entry.py": "12 tests OK (7 from Iteration1049 plus the target marker, camera-relative hit, RL_5 entry rows, page assembly and fail-closed cases)",
+      "full_suite": "python tests/run_all.py -> TOTAL 404 tests OK"
+    },
+    "harness": {
+      "script": "runs/iteration1050-zemfira-target/viewer_verify.py",
+      "drives": "the real viewer through input_play.main(['--play','rl_5',...]) with the Tk mainloop replaced by a phase driver",
+      "observables": "the live viewer's own movement, state, holder frame and presentation objects, reached through the closure cells of the widgets' commands; the delivered page is captured by wrapping the production DialoguePresentation.receive"
+    }
+  },
+  "remaining_limits": [
+    "The engine's own dispatch of the global-map actor to the D143 graph is still not observed natively: the level person record remains the authored loader input, and the port's marker is an explicit PORT_ONLY presentation of the retained capture.",
+    "Reply selection, reply effects and follow-on dialogue remain unimplemented and unobserved; the port offers no reply control for this page.",
+    "The marker uses the actor's retained capture position, not a tracked live pose, so it does not follow the actor if the native scene moves it.",
+    "The dismissal control is PORT_ONLY: the native close policy of this dialogue was not recovered.",
+    "The page is calculated from the configured RL_5 save's persisted variables; another slot or a moved world would select another page, and the port fails closed for the slots whose pages need the still unsupported 'money' comparison.",
+    "The plan's remaining acceptance (a movement->target->page->close->movement sequence in a session with an ordinary camera change and a wrong-identity rejection inside the same session) is covered for movement, target, modal, dismissal and stale-camera resolution, but the wrong-identity case is covered by the unit-level hit policy rather than by a separate in-session click on a non-target actor."
+  ],
+  "next_milestone": "Iteration1051 — close the remaining in-session acceptance gaps for the same path: a wrong-identity/non-target click that must not open a page, a HUD/modal click that must not open a page, and the page's own ordering against the native contract in one session, and record the native page's dismiss/reply ordering separately. Keep reply selection out of scope and keep the global-map dispatch labelled unproven.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1050
+  }
+}
