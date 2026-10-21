@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1086,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 3,
+  "title": "The companion's saved actor record is located structurally: the BT_ENTS section of the L2_2_1 level record carries her name, her state block and her D143 script name, in slots 2, 3 and 6",
+  "status": "COMPANION_STATE_RECORD_LOCATED",
+  "missing_gameplay_contract": "The decision with a nonzero stored order needs the companion's LIFE, her threshold factor and her referenced object from a real producer. This milestone locates the saved record that carries her state and states exactly what is still needed to decode it.",
+  "method": "A structural probe of the per-level record: the BT_ENTS section of the L2_2_1 record is located, its length is read, its entity records are walked, and the companion's record is located by her person name, together with the configured slots' area keys and their level record lists.",
+  "uncertainty_reduced": [
+    "THE COMPANION'S SAVED ACTOR RECORD IS LOCATED (PROVEN_PACKAGED, structural): the L2_2_1 level record of slots 2, 3 and 6 carries a BT_ENTS section - 29633 bytes in slot 2, 28885 in slots 3 and 6 - whose entity records are a length-prefixed person name followed by the entity's state; the record for L2_1.P143_Zemfira is present and its bytes carry her state values (12, 0, 110, 63, 110, 63, 0, 99, 32, 0, 99, 16, 100, 32, 0, 100, 16, 48, 0, 15, 0, 40, 35, 0, 219, 39) and the tail of her D143 script name 'zlato_czen_...'. The companion's actor state is therefore in the configured inputs, and the Iteration1084 raw-byte negative was wrong for exactly this reason.",
+    "THE PORT'S ADMITTED SLOT DOES NOT CARRY HER ENTITY RECORD (PROVEN_PACKAGED): the BT_ENTS section of the L2_2_1 record of the slot the port admits - slot 1 - is 23861 bytes and contains no L2_1.P143_Zemfira entity, although its BT_PNAME person list does contain the person name; the three slots that carry her entity record have the area keys L106, L3_1 and L25_2. The port's RL_5 admission therefore cannot supply the companion's actor state, and admitting it would mean reading a different configured save's level record than the session's own.",
+    "THE PER-ENTITY RECORD'S FIELD LAYOUT IS NOT YET PROVEN (HONEST LIMIT): the native's BT_ENTS reader is not part of the covered disassembly - the covered text contains no reference to the BT_ENTS literal - and the Ghidra reference query for that literal failed on the address space of the analysed project, so the exact offset of the LIFE, of the threshold factor at +0x6c4, of the order at +0x6cc and of the state flag at +0x6d0 inside the entity's state block is not yet established. The values above are read as bytes, not as fields.",
+    "THE REMAINING CASE IS THEREFORE NOT YET ADMITTABLE (HONEST LIMITS): the port must not read a value out of the entity block before the field layout is proven, and the slot choice is a second, separate question that the plan does not settle. The nonzero-order decision stays unsupported.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, referenced object, flag value, stat or policy was invented and no byte was interpreted as a field before its layout was proven."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [],
+    "reason": "This milestone is the structural location of the companion's saved actor record; the port changes only when the field layout is proven and the slot question is settled."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1086-zemfira-companion-state/probe_entity_records.py - the structural probe of the BT_ENTS section",
+      "runs/iteration1086-zemfira-companion-state/query-ents-refs-ghidra.log - the reference query for the BT_ENTS literal, with its address-space error recorded",
+      "runs/iteration1085-zemfira-ally-production-consumer/save-census.json - the retained per-save census that located the person name"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 442 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The per-entity record's field layout is not proven, so the companion's LIFE, her threshold factor, her order and her state flag cannot be read out of the block yet.",
+    "The slot the port admits (slot 1) does not carry the companion's entity record, and the three slots that do carry it have other area keys; the admission source is an open question.",
+    "The decision with a nonzero stored order stays unsupported; the referenced object's world vtable slot's implementation is still not named.",
+    "The port's flag is session state; the native also persists it in the save, and the port's save writer does not carry it yet.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1087 - prove the per-entity record's field layout from the native's own reader, so the companion's LIFE and threshold factor can be decoded from the located block, and settle whether the port may read a configured save other than the session's own; then the r3 interval review.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1086
+  }
+}

@@ -240,3 +240,23 @@ preserve every canonical start/report below. Whole project remains incomplete.
 
 **Next.** Iteration1086 decodes the companion's saved actor state from the per-level person records that the census located — the `L2_2_1` record of slots 2, 3 and 6 — so her LIFE, her threshold factor and her referenced object can be admitted from the packaged inputs. Evidence: `evidence/product-iteration-1085.json`; runs: `runs/iteration1085-zemfira-ally-production-consumer/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1086, "iteration_id": "Iteration1086", "cycle_id": "RE-C038", "started_utc": "2026-10-21T13:42:49.711+00:00"} -->
+
+<!-- re-report {"iteration": 1086, "iteration_id": "Iteration1086", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "531c001333e3b37767dbf2cbc5be830a35892c556919ba41f1b884613632530b"} -->
+# Iteration1086 — RE-C038 r3 (G2, 2/3) — the companion's saved actor record is located structurally
+
+**Outcome: completed.** The companion's saved actor state — the record the withdrawn Iteration1084 negative claimed was absent — is located structurally, together with the exact limits of what may be read out of it.
+
+**The companion's saved actor record is located (proven packaged, structural).** The `L2_2_1` level record of slots 2, 3 and 6 carries a `BT_ENTS` section — 29633 bytes in slot 2, 28885 in slots 3 and 6 — whose entity records are a length-prefixed person name followed by the entity's state. The record for `L2_1.P143_Zemfira` is present, and its bytes carry her state values (12, 0, 110, 63, 110, 63, 0, 99, 32, 0, 99, 16, 100, 32, 0, 100, 16, 48, 0, 15, 0, 40, 35, 0, 219, 39) and the tail of her D143 script name «zlato_czen_…». The companion's actor state is therefore in the configured inputs, and the Iteration1084 raw-byte negative was wrong for exactly this reason.
+
+**The port's admitted slot does not carry her entity record (proven packaged).** The `BT_ENTS` section of the `L2_2_1` record of the slot the port admits — slot 1 — is 23861 bytes and contains no `L2_1.P143_Zemfira` entity, although its `BT_PNAME` person list does contain the person name; the three slots that carry her entity record have the area keys `L106`, `L3_1` and `L25_2`. The port's RL_5 admission therefore cannot supply the companion's actor state, and admitting it would mean reading a different configured save's level record than the session's own — a separate, open question.
+
+**The per-entity record's field layout is not yet proven (honest limit).** The native's `BT_ENTS` reader is not part of the covered disassembly — the covered text contains no reference to the `BT_ENTS` literal — and the Ghidra reference query for that literal failed on the address space of the analysed project, so the exact offset of the LIFE, of the threshold factor at `+0x6c4`, of the order at `+0x6cc` and of the state flag at `+0x6d0` inside the entity's state block is not yet established. The values above are read as bytes, not as fields.
+
+**The remaining case is therefore not yet admittable (honest limits).** The port must not read a value out of the entity block before its layout is proven, and the slot choice is a second, separate question that the plan does not settle. The nonzero-order decision stays unsupported, and the referenced object's world vtable slot's implementation is still not named.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag value, stat or policy was invented, and no byte was interpreted as a field before its layout was proven. The suite is 442 tests OK.
+
+**Next.** Iteration1087 proves the per-entity record's field layout from the native's own reader, so the companion's LIFE and threshold factor can be decoded from the located block, and settles whether the port may read a configured save other than the session's own; then the r3 interval review. Evidence: `evidence/product-iteration-1086.json`; runs: `runs/iteration1086-zemfira-companion-state/`.
+<!-- /re-report -->
