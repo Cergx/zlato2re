@@ -217,3 +217,27 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1097 is the r3 interval's last start: the remaining consumer gaps are PORT_ONLY by evidence, so the milestone is the honest close-out of the matrix's acceptance — including a final check that the native's own maximum-carry formula stays out of the port — and the interval review follows. Evidence: `evidence/product-iteration-1096.json`; runs: `runs/iteration1096-carried-weight-pixels/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1097, "iteration_id": "Iteration1097", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:59:39.525890+00:00"} -->
+
+<!-- re-report {"iteration": 1097, "iteration_id": "Iteration1097", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "cd1872a6b3508910ea73880bc1e29502853431afd51236ab84a559a4d583f6ca"} -->
+# Iteration1097 — RE-C039 r3 (G3, 3/3) — the native's maximum-carry formula is completed and the port's gap is named
+
+**Outcome: completed.** The r3 interval's three starts are consumed. The denominator, the last open piece of the panel's own summary, is completed on the native side, and what the port can and cannot represent is stated plainly.
+
+**The native's base producer is recovered (proven static, the decompilation of `FUN_1201FB10`).** The function derives a value in 1..99 from `FUN_1201FBD4` — when that input exceeds 99 it walks 50-step blocks, incrementing the level until the level's own capacity exceeds the input, then clamps the level to 99. This is the base term of the native's maximum-carry formula, so the formula *Strength × 20 + Agility × 20 + the base* is now complete on the native side except for the modifier lookup's type-`0x1E` entry.
+
+**The two scale constants are read (proven static, the client's `.data`).** The constant at `0x12123E80` begins with the float 1.0 and the constant at `0x12123E90` begins with 1.0, 0.02, 1.0, 0.01 — so in the common case, neither the count condition nor the flag condition, the maximum is not scaled at all.
+
+**The port models no hero attribute sheet, so the maximum stays unrepresentable (verified).** The port's tree carries the native's attribute *tags* in the script reader but no Strength or Agility values for the hero, so the recovered formula cannot be evaluated in the port and no denominator may be exposed.
+
+**The port's summary now names the recovered formula and its own gap (production change).** Both summary branches state that the native maximum is the actor's own formula (Strength × 20 + Agility × 20 + the derived base) and that the port has no hero attribute sheet, so no denominator is modelled. The phrase that pins the honesty — *the maximum carry is unsupported* — is unchanged, and the formula stays out of the port's computation: a computed denominator would be a fabricated number.
+
+**The live consumer still passes after the wording change (proven runtime, production Tk).** The 21 UI panel tests pass and the accepted matrix runs clean with its ten cases, so the sharper wording did not disturb the consumer.
+
+**What remains open (honest limits).** The modifier lookup's type-`0x1E` entry and the native hero's Strength and Agility values are not recovered, so the port cannot show the denominator the native panel shows; the selection, the layout and the summary's placement remain PORT_ONLY, and the summary's pixels are the viewer's own rendering; the item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Nothing was fabricated.** The base producer, the modifier lookup and the constants are read from the binary, the port's lack of an attribute sheet is verified in the port's own tree, and the port shows no denominator. The suite is 445 tests OK.
+
+**Next.** The r3 interval's three starts are consumed, so the interval review is due. The next cycle should take the native hero's Strength and Agility values, which are the only missing input for the denominator the native panel shows. Evidence: `evidence/product-iteration-1097.json`; runs: `runs/iteration1097-max-base/`, `runs/iteration1097-max-modifier/`.
+<!-- /re-report -->

@@ -966,8 +966,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'Carried weight: unavailable. A required per-item weight '
                     'source is missing or corrupt, so no total is shown. The '
                     'maximum carry is unsupported: the native maximum is the '
-                    'actor own attribute formula and no denominator is '
-                    'modelled.\n'
+                    "actor's own formula (Strength x 20 + Agility x 20 + the "
+                    'derived base), and the port has no hero attribute sheet, '
+                    'so no denominator is modelled.\n'
                     'Select an exact bound current-owner record. This '
                     'PORT_ONLY control inspects packaged text only; it does '
                     'not use or equip.')
@@ -978,8 +979,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 summary = (
                     'Carried weight: %d native unit(s) (%.1f kg). The maximum '
-                    'carry is unsupported: the native maximum is the actor own '
-                    'attribute formula and no denominator is modelled.\n'
+                    "carry is unsupported: the native maximum is the actor's own "
+                    "formula (Strength x 20 + Agility x 20 + the derived base), "
+                    'and the port has no hero attribute sheet, so no '
+                    'denominator is modelled.\n'
                     'Select an exact bound current-owner record. This '
                     'PORT_ONLY control inspects packaged text only; it does '
                     'not use or equip.'

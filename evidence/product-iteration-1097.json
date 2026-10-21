@@ -1,0 +1,54 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1097,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 3,
+  "title": "The native's maximum-carry formula is completed on the native side and the port's honest gap is named: the base producer is recovered, and the port still exposes no denominator",
+  "status": "MAXIMUM_CARRY_NATIVE_FORMULA_COMPLETED_PORT_GAP_NAMED",
+  "missing_gameplay_contract": "The carried-weight aggregate's denominator was the last open piece of the panel's own summary. The native's formula was known in outline from Iteration1090; this iteration completes it on the native side and pins what the port can and cannot represent.",
+  "method": "The base producer and the modifier lookup were read from the client's read-only project, the two scale constants were read from the binary, and the port's own summary wording was checked against what the port actually models.",
+  "uncertainty_reduced": [
+    "THE NATIVE'S BASE PRODUCER IS RECOVERED (PROVEN_STATIC, the decompilation of FUN_1201FB10 in the client project): the function derives a value in 1..99 from FUN_1201FBD4 - when that input exceeds 99 it walks 50-step blocks, incrementing the level until the level's own capacity exceeds the input, then clamps the level to 99. This is the base term of the native's maximum-carry formula, so the formula Strength times 20 plus Agility times 20 plus the base is now complete on the native side except for the modifier lookup's type-0x1E entry.",
+    "THE TWO SCALE CONSTANTS ARE READ (PROVEN_STATIC, the client's .data): the constant at 0x12123E80 begins with the float 1.0 and the constant at 0x12123E90 begins with 1.0, 0.02, 1.0, 0.01, so in the common case - neither the count condition nor the flag condition - the maximum is not scaled at all.",
+    "THE PORT MODELS NO HERO ATTRIBUTE SHEET, SO THE MAXIMUM STAYS UNREPRESENTABLE (VERIFIED): the port's tree carries the native's attribute TAGS in the script reader but no Strength or Agility values for the hero, so the recovered formula cannot be evaluated in the port and no denominator may be exposed.",
+    "THE PORT'S SUMMARY NOW NAMES THE RECOVERED FORMULA AND ITS OWN GAP (production change): both summary branches state that the native maximum is the actor's own formula (Strength x 20 + Agility x 20 + the derived base) and that the port has no hero attribute sheet, so no denominator is modelled. The phrase that pins the honesty - the maximum carry is unsupported - is unchanged, and the formula stays OUT of the port's computation.",
+    "THE LIVE CONSUMER STILL PASSES AFTER THE WORDING CHANGE (PROVEN_RUNTIME, production Tk): the 21 UI panel tests pass and the accepted matrix runs clean with its ten cases, so the sharper wording did not disturb the consumer.",
+    "WHAT REMAINS OPEN (HONEST LIMITS): the modifier lookup's type-0x1E entry and the native's hero Strength and Agility values are not recovered, so the port cannot show the denominator the native panel shows; the selection, the layout and the summary's placement remain PORT_ONLY, and the summary's pixels are the viewer's own rendering; the item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.",
+    "NOTHING WAS FABRICATED: the base producer, the modifier lookup and the constants are read from the binary, the port's lack of an attribute sheet is verified in the port's own tree, and the port shows no denominator."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The carried-weight summary names the native's recovered maximum-carry formula and states plainly that the port has no hero attribute sheet and models no denominator, so the user is not told a number the port cannot compute."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [
+      "replay/input_play.py"
+    ],
+    "reason": "The native's maximum-carry formula is now recovered, so the summary can name it and state the exact reason no denominator is shown. The formula itself stays out of the port: the port has no hero attribute sheet, and a computed denominator would be a fabricated number."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1097-max-base/query-ghidra.log and run-manifest.json - the decompilation of the base producer",
+      "runs/iteration1097-max-modifier/query-ghidra.log and run-manifest.json - the decompilation of the modifier lookup",
+      "runs/iteration1096-carried-weight-pixels/ui/smoke-result.json and run-scale1-1097.log - the live consumer after the wording change"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 445 tests OK",
+      "targeted": "python -m unittest tests.test_ui_panel -> 21 tests OK, and the live matrix runs clean with its ten cases"
+    }
+  },
+  "remaining_limits": [
+    "The modifier lookup's type-0x1E entry and the native hero's Strength and Agility values are not recovered, so the port shows no denominator.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY, and the summary's pixels are the viewer's own rendering.",
+    "The item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "The r3 interval's three starts are consumed (1095, 1096, 1097), so the interval review is due. The next cycle should take the native hero's Strength and Agility values, which are the only missing input for the denominator the native panel shows.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1097
+  }
+}
