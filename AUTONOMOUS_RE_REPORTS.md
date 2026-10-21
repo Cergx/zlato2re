@@ -119,3 +119,21 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** The mandatory RE-C033 r1 interval review is due before any further start. The open items for the next interval are, in value order: a native session whose click point is derived from the actor's body and whose reply-row selector distinguishes the prompt band from the numbered rows, so the native close ordering can be observed; then, if that stays unobservable, a static reading of the D143 close branch so the port's dismiss control can be tied to the authored close path. Evidence: `evidence/product-iteration-1052.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1053, "iteration_id": "Iteration1053", "cycle_id": "RE-C033", "started_utc": "2026-10-21T05:31:59.361109+00:00"} -->
+
+<!-- re-report {"iteration": 1053, "iteration_id": "Iteration1053", "cycle_id": "RE-C033", "outcome": "completed", "body_sha256": "3683fd8cb23673225a38b2659bc8838069a45ac4cfda9f35baeca3cb2a626cd8"} -->
+# Iteration1053 — RE-C033 r2 (G2, 1/3) — the r2 consumer acceptance
+
+**Outcome: completed.** The r2 acceptance is now evidenced at scales 1 and 2 with no production change. Three harness arms, each a fresh real-Tk RL_5 session driving the actual viewer, all with 0 errors, 0 failures and 0 callback exceptions.
+
+**A successful target entry after an ordinary camera change.** The restored sessions enable the viewer's own `Enable camera follow (PORT_ONLY)` control BEFORE the target click, so the camera moves `[176,294]→[176,342]`. The old screen point `[598,502]` then opens no page, while the correctly transformed target point `[598,454]` opens the source-calculated page — dialogue index `zemfira_initial`, the delivered keys `[886, 892, 6645, 4391]` in the native row order, and a pixel-exact dialogue box. The modal blocks the ground input, the PORT_ONLY dismissal closes the page, the following ground command settles the actor on `[71,79]` under the changed camera, and the teardown through the viewer's own `Quit viewer` control is callback-clean. This closes the r1 gap that the retained runs opened at the start camera and panned only afterwards.
+
+**The target→entry connection is ablated and restored.** In the throwaway ablation arm only the dispatch connection that routes the target input to the entry is disabled; the marker, the entry inputs (`L23_zevfira_povtor` 10.0 still readable), the normal movement, the delivery and the compositor are retained and asserted. The SAME actual target click `[598,454]` then opens no page and delivers no record at both scales, while the click falls through to ordinary ground input and the actor moves — the correct, distinguishable behaviour of a click that is no longer a target.
+
+**The real-caller failed-entry control is distinct from the ablation.** With the entry input itself invalid — the configured-save entry rows replaced in the throwaway execution so `L23_zevfira_povtor` is absent — the ACTUAL caller consumes the target click, fails closed with the visible error `saved variable 'L23_zevfira_povtor' is absent`, opens no page and delivers no record at both scales. The ordinary ground behaviour and the settled resume are unchanged, and no default scalar, page or unrelated state is produced.
+
+**Limits.** The ablation lives in the harness rather than in the production module; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position; the global-map native dispatch, reply selection and reply effects stay unobserved; the other saves' pages still fail closed on the unsupported `money` predicate; and no dismissal was observed after an injected ESC without a positive keyboard-delivery control.
+
+**Next.** The r2 interval review is the next checkpoint and should be requested as soon as an outcome is achieved — N3 is a ceiling, not a quota. If the cycle continues, the next bounded consumer steps are to tie the labelled PORT_ONLY dismiss control to the authored D143 close branch statically, or to extend the same source-calculated entry contract to a second registered actor. Evidence: `evidence/product-iteration-1053.json`; runs: `runs/iteration1053-zemfira-r2-acceptance/`.
+<!-- /re-report -->

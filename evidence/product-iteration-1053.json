@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1053,
+  "cycle_id": "RE-C033",
+  "cycle_revision": 2,
+  "title": "R2 consumer acceptance: changed-camera target entry, connection ablation and failed-entry control",
+  "status": "R2_ACCEPTANCE_ARMS_PASSED_AT_SCALES_1_AND_2; NO_PRODUCTION_CHANGE",
+  "missing_gameplay_contract": "Does the supported RL_5 target path still open the source-calculated page after an ordinary camera change, does the target->entry connection actually cause it, and does an invalid entry input fail closed through the real caller without mutating unrelated state?",
+  "method": "Three harness arms, each a fresh real-Tk RL_5 session driving the actual viewer: the restored path, a throwaway execution with only the target->entry dispatch connection removed, and a throwaway execution that feeds the actual caller an invalid entry input. Scales 1 and 2 for each arm. No production file was edited.",
+  "uncertainty_reduced": [
+    "A successful target entry after an ORDINARY camera change is now exercised. The restored sessions enable the viewer's own 'Enable camera follow (PORT_ONLY)' control BEFORE the target click, so the camera moves from [176,294] to [176,342]; the old screen point [598,502] then opens no page (the stale-point rejection), while the correctly transformed target point [598,454] opens the source-calculated page (dialogue index zemfira_initial, the delivered keys [886, 892, 6645, 4391] in the native row order, and a pixel-exact dialogue box). This closes the r1 gap that the retained runs opened at the start camera and panned only afterwards.",
+    "The target->entry connection is now ablated and restored. In the ablation arm the dispatch connection that routes the target input to the entry is disabled in the throwaway execution only; the marker, the entry inputs (L23_zevfira_povtor 10.0 still readable), the normal movement, the delivery and the compositor are all retained and asserted. The SAME actual target click [598,454] then opens no page and delivers no record at both scales, while the click falls through to ordinary ground input and the actor moves - which is the correct, distinguishable behaviour of a click that is no longer a target.",
+    "The real-caller failed-entry control is distinct from the ablation. With the entry input itself invalid (the configured-save entry rows replaced in the throwaway execution so that L23_zevfira_povtor is absent), the ACTUAL caller consumes the target click, fails closed with the visible error \"saved variable 'L23_zevfira_povtor' is absent\", opens no page and delivers no record, at both scales. The ordinary ground behaviour and the following movement are unchanged, and no default scalar, page or unrelated state is produced.",
+    "The complete r2 path holds in the restored sessions at both scales: the staged ground command, the camera change, the stale-point rejection, the transformed target entry, the blocked modal input, the PORT_ONLY dismissal, the following ground command settling the actor on [71,79] under the changed camera, and a callback-clean teardown through the viewer's own Quit control. Six sessions, 0 errors, 0 failures, 0 callback exceptions."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The r2 acceptance arms are throwaway executions of the existing production path: the restored arm uses it unchanged, the ablation arm disables one dispatch connection for that execution only, and the failed-entry arm feeds the real caller an invalid input for that execution only. No production file was edited, no feature flag was added and no captured page is replayed."
+  },
+  "verification": {
+    "harness": "runs/iteration1053-zemfira-r2-acceptance/viewer_verify.py (arms restored | ablation | failed-entry, scales 1 and 2)",
+    "restored_scale1": {
+      "run": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d",
+      "camera": "[176,294] -> [176,342] before the target click",
+      "stale_point": "[598,502] opened no page",
+      "target_point": "[598,454] opened the calculated page (2 delivery records: DISPLAYED then CLEARED)",
+      "modal": "the ground click while the page was open changed neither the position nor the destination",
+      "resume": "the following ground command settled the actor on [71,79] with the changed camera",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"
+    },
+    "restored_scale2": {
+      "run": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the same camera change, stale rejection, transformed entry, modal block, dismissal and settled resume"
+    },
+    "ablation_scale1": {
+      "run": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
+      "observation": "the same target click [598,454] opened no page and delivered no record; the marker and the entry inputs were asserted present; the click fell through to ordinary ground input and the actor moved to [69,82]"
+    },
+    "ablation_scale2": {
+      "run": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the same observations as scale 1"
+    },
+    "failed_entry_scale1": {
+      "run": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
+      "observation": "the actual caller consumed the target click, opened no page, delivered no record and reported \"saved variable 'L23_zevfira_povtor' is absent\"; the ordinary ground behaviour and the settled resume were unchanged"
+    },
+    "failed_entry_scale2": {
+      "run": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the same observations as scale 1"
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 404 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The ablation is executed in the harness, not in the production module: the target->entry dispatch connection is a real code path in replay/input_play.py, and this milestone proves its causal role by removing it in a throwaway execution rather than by a production-level switch.",
+    "The port's target marker, hit policy and dismiss control remain PORT_ONLY: the marker uses the retained capture position [774,796] rather than a tracked live pose, and the native close policy of that dialogue was not recovered.",
+    "The engine's own dispatch of the global-map actor to the D143 graph remains unobserved natively.",
+    "Reply selection, reply effects and the follow-on dialogue remain unimplemented and unobserved in both the port and the native game.",
+    "The other configured saves' pages still fail closed on the unsupported 'money' predicate, and the native close after an injected ESC remains unobserved with no positive keyboard-delivery control."
+  ],
+  "next_milestone": "Iteration1054 — with the r2 acceptance evidenced, decide with the strategist whether the C033 outcome is met (the r2 review is the next checkpoint) and, if the cycle continues, take the next bounded consumer step rather than another native close campaign: tie the port's dismiss control to the authored D143 close branch statically, or extend the same source-calculated entry contract to a second registered actor. Request the review as soon as an outcome is achieved; N3 is a ceiling, not a quota.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1053
+  }
+}
