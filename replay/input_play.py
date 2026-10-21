@@ -3232,19 +3232,37 @@ def apply_zemfira_branch(state, calculated):
     state['hero_party_members'] = roster.members
 
 
-def _expand_zemfira_lines(source_lines, hero_name=None):
-    """The presented Zemфира page text: the native token expansion.
+def _expand_zemfira_lines(source_lines, hero_name=None, area_key='RL_5',
+                         slot=1):
+    """The presented page text: the native token expansion.
 
-    The admitted session value is used when no value is supplied. A missing
-    value, an unsupported packaged token or a wrong-context value fails
-    closed: the page is not published with a guessed expansion.
+    The hero name comes from the ADMITTED CAPTURE with its session scope, so
+    the value is never a hardcoded default: a missing capture, a missing
+    value, an unsupported packaged token or a wrong-context capture fails
+    closed and the page is not published with a guessed expansion.
     """
-    from dialogue_text import (ADMITTED_RL5_HERO_NAME,
-                               ADMITTED_RL5_HERO_NAME_SOURCE,
-                               UnsupportedDialogueToken,
-                               expand_native_lines)
+    from dialogue_text import (AdmittedCaptureError, UnsupportedDialogueToken,
+                               expand_native_lines, load_admitted_hero_name,
+                               token_names)
+    if hero_name is None and not any(token_names(line) for line in source_lines):
+        # No packaged token in this text: the admitted value is not needed
+        # and the page does not depend on it.
+        return list(source_lines)
     if hero_name is None:
-        hero_name = ADMITTED_RL5_HERO_NAME
+        try:
+            admitted = load_admitted_hero_name(area_key, slot, _REPO)
+        except AdmittedCaptureError as error:
+            raise ValueError('the admitted hero name is unavailable: %s'
+                             % error) from error
+        # The loaded capture must belong to THIS session: a capture of another
+        # area or slot is a wrong-context value and is refused here, so no
+        # foreign name can reach the presented text.
+        if (admitted.get('area_key') != area_key
+                or admitted.get('slot') != slot):
+            raise ValueError(
+                'the admitted hero name is of another context: %r'
+                % (admitted,))
+        hero_name = admitted['hero_name']
     if not isinstance(hero_name, str) or not hero_name:
         raise ValueError('the admitted hero name is missing')
     try:
@@ -3254,13 +3272,17 @@ def _expand_zemfira_lines(source_lines, hero_name=None):
                          % error) from error
 
 
-def _hero_name_source(hero_name=None):
+def _hero_name_source(hero_name=None, area_key='RL_5', slot=1):
     """The attributable source of the presented hero name."""
-    from dialogue_text import (ADMITTED_RL5_HERO_NAME,
-                               ADMITTED_RL5_HERO_NAME_SOURCE)
-    if hero_name is None or hero_name == ADMITTED_RL5_HERO_NAME:
-        return ADMITTED_RL5_HERO_NAME_SOURCE
-    return 'supplied value (not the admitted capture)'
+    from dialogue_text import (ADMITTED_CAPTURE_FIELD, ADMITTED_CAPTURE_PATH,
+                               AdmittedCaptureError, load_admitted_hero_name)
+    if hero_name is not None:
+        return 'supplied value (not the admitted capture)'
+    try:
+        load_admitted_hero_name(area_key, slot, _REPO)
+    except AdmittedCaptureError as error:
+        return 'unavailable: %s' % error
+    return '%s#%s' % (ADMITTED_CAPTURE_PATH, ADMITTED_CAPTURE_FIELD)
 
 
 def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,

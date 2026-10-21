@@ -31,10 +31,11 @@ HERO_NAME_TOKEN = 'HeroName'
 NAME_STOP = ' \r\t\n'
 _TOKEN_RE = re.compile(re.escape(TOKEN_MARKER) + r'([^ \r\t\n]*)')
 
-# The admitted value of the configured slot1 RL_5 session.
-ADMITTED_RL5_HERO_NAME = 'Cergx'
-ADMITTED_RL5_HERO_NAME_SOURCE = (
-    'evidence/rl5-hero-name-capture.json#admitted_capture')
+# The admitted capture of the session's hero name. The VALUE is not a
+# constant here: it is read from the capture, together with its session
+# scope, so a missing, ambiguous or wrong-context capture fails closed.
+ADMITTED_CAPTURE_PATH = 'evidence/rl5-hero-name-capture.json'
+ADMITTED_CAPTURE_FIELD = 'admitted_capture'
 
 
 class UnsupportedDialogueToken(ValueError):
@@ -46,7 +47,7 @@ def token_names(text):
     return _TOKEN_RE.findall(text)
 
 
-def expand_native_tokens(text, hero_name=ADMITTED_RL5_HERO_NAME):
+def expand_native_tokens(text, hero_name):
     """Expand the packaged '%%' tokens the way the native dialogue server does.
 
     The 'HeroName' token becomes the admitted session value. Any other token
@@ -67,6 +68,64 @@ def expand_native_tokens(text, hero_name=ADMITTED_RL5_HERO_NAME):
     return expanded
 
 
-def expand_native_lines(lines, hero_name=ADMITTED_RL5_HERO_NAME):
+def expand_native_lines(lines, hero_name):
     """Expand every packaged line, or fail closed on the first unsupported one."""
     return [expand_native_tokens(line, hero_name) for line in lines]
+
+
+class AdmittedCaptureError(ValueError):
+    """The admitted capture is missing, ambiguous or of another context."""
+
+
+def load_admitted_hero_name(area_key, slot=1, repo_root=None):
+    """The admitted hero name of one session, with its provenance and scope.
+
+    The capture is read from the repository's evidence file, so the value is
+    never a hardcoded default. A missing file, a missing field, an ambiguous
+    value or a capture of another area or slot fails closed.
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+    path = root / ADMITTED_CAPTURE_PATH
+    try:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        raise AdmittedCaptureError(
+            'the admitted hero name capture is unreadable: %s' % error) from error
+    capture = payload.get(ADMITTED_CAPTURE_FIELD)
+    if not isinstance(capture, dict):
+        raise AdmittedCaptureError('the admitted capture has no capture record')
+    value = capture.get('hero_name')
+    if not isinstance(value, str) or not value:
+        raise AdmittedCaptureError('the admitted capture has no hero name')
+    captured_area = capture.get('area_key') or payload.get('area_key')
+    if captured_area is not None and captured_area != area_key:
+        raise AdmittedCaptureError(
+            'the admitted capture is for area %r, not %r'
+            % (captured_area, area_key))
+    captured_slot = capture.get('slot')
+    if captured_slot is not None and captured_slot != slot:
+        raise AdmittedCaptureError(
+            'the admitted capture is for slot %r, not %r'
+            % (captured_slot, slot))
+    session = payload.get('session') or {}
+    captured_session_area = session.get('area_key')
+    if (captured_session_area is not None
+            and captured_session_area != area_key):
+        raise AdmittedCaptureError(
+            'the admitted capture session is for area %r, not %r'
+            % (captured_session_area, area_key))
+    captured_session_slot = session.get('slot')
+    if (captured_session_slot is not None
+            and captured_session_slot != slot):
+        raise AdmittedCaptureError(
+            'the admitted capture session is for slot %r, not %r'
+            % (captured_session_slot, slot))
+    return {
+        'hero_name': value,
+        'area_key': area_key,
+        'slot': slot,
+        'source': '%s#%s' % (ADMITTED_CAPTURE_PATH, ADMITTED_CAPTURE_FIELD),
+    }

@@ -144,3 +144,23 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** Iteration1070 runs the r2 discrimination: a throwaway ablation of ONLY the token-expansion connection with the matched restoration, and the missing/wrong-context controls, at scales 1 and 2 — then the r2 interval review. Evidence: `evidence/product-iteration-1069.json`; runs: `runs/iteration1069-zemfira-heroname-expansion/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1070, "iteration_id": "Iteration1070", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:55:00.000000+00:00"} -->
+
+<!-- re-report {"iteration": 1070, "iteration_id": "Iteration1070", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "6d3910fa5bdce982e912d383d990088154c24db21bf4b576b776862be4b13a34"} -->
+# Iteration1070 — RE-C036 r2 (G2, 2/3) — the token expansion is discriminated
+
+**Outcome: completed.** The expansion is discriminated: the connection-only ablation shows the connection is load-bearing, and the missing and wrong-context controls show that a capture that is not this session's fails closed through the real caller. Accepted at scales 1 and 2 with 0 errors, 0 failures and 0 callback exceptions.
+
+**The token-expansion connection is load-bearing (proven runtime, real Tk, scales 1 and 2).** With ONLY the expansion connection removed in the throwaway execution the Земфира topic page presents the RAW packaged token (`Как скажешь, %%HeroName . Только возвращайся, ладно?`) instead of the expanded one, and the raw source lines stay separately attributable. The rest of the route — the entry, the topic page, the 900 branch, the party removal, the re-entry, the movement and the clean Quit — is unchanged, so the expansion is what produces the presented name.
+
+**A missing admitted capture fails closed through the real caller (proven runtime, scales 1 and 2).** The topic page is NOT published (the page stays the initial page 886), a visible error names the missing capture, and the session state and the party roster are untouched. The initial page, which has no packaged token, is still delivered, so the failure is scoped to the page that needs the value; the capture is then restored in the same session, so the failure leaves no stale state.
+
+**A wrong-context capture fails closed too (proven runtime, scales 1 and 2).** With a capture of another session returned by the loader, the viewer refuses it: the topic page is not published, a visible error is shown, and the session state and the party roster are untouched.
+
+**The admitted value is no longer a hardcoded default (the review's correction applied).** The value is read from `evidence/rl5-hero-name-capture.json` together with its session scope, the viewer refuses a loaded capture whose area key or slot is not the session's, and the expansion loads the capture only when a packaged token is actually present.
+
+**Nothing was fabricated.** No name was invented, no token was guessed away, the raw SDB text is unchanged, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices.
+
+**Next.** The r2 interval review is due: it decides whether RE-C036 closes with the honest remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or whether the same cycle continues with a new finite budget. Evidence: `evidence/product-iteration-1070.json`; runs: `runs/iteration1070-zemfira-expansion-controls/`.
+<!-- /re-report -->

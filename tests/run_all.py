@@ -79,7 +79,7 @@ FLOORS = {
     'test_entity_presentation.py': 17,
     'test_zemfira_entry.py': 14,
     'test_zemfira_party.py': 9,
-    'test_dialogue_text.py': 9,
+    'test_dialogue_text.py': 12,
 }
 
 

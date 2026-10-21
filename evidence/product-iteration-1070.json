@@ -1,0 +1,57 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1070,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 2,
+  "title": "The token expansion is discriminated: the connection-only ablation and the missing/wrong-context controls",
+  "status": "ABLATION_AND_CONTROLS_ACCEPTED_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "Is the token-expansion connection load-bearing, and do a missing or wrong-context admitted capture fail closed through the real caller without publishing a guessed expanded page or corrupting the session?",
+  "method": "Three fresh real-Tk RL_5 sessions per scale in a throwaway harness: one with ONLY the token-expansion connection removed, one with the admitted capture made unavailable, and one with a capture of another session. The production files are not edited by the harness.",
+  "uncertainty_reduced": [
+    "THE TOKEN-EXPANSION CONNECTION IS LOAD-BEARING (PROVEN_RUNTIME, real Tk, scales 1 and 2): with ONLY the expansion connection removed in the throwaway execution, the Земфира topic page presents the RAW packaged token ('Как скажешь, %%HeroName . Только возвращайся, ладно?') instead of the expanded one, and the raw source lines stay separately attributable. The rest of the route - the entry, the topic page, the 900 branch, the party removal, the re-entry, the movement and the clean Quit - is unchanged, so the expansion is what produces the presented name.",
+    "A MISSING ADMITTED CAPTURE FAILS CLOSED THROUGH THE REAL CALLER (PROVEN_RUNTIME, real Tk, scales 1 and 2): with the capture unavailable, the topic page is NOT published - the page stays the initial page 886 - a visible error names the missing capture, and the session state and the party roster are untouched. The initial page, which has no packaged token, is still delivered, so the failure is scoped to the page that needs the value. The capture is then restored in the same session and the re-entry publishes the party page again, so the failure leaves no stale state.",
+    "A WRONG-CONTEXT CAPTURE FAILS CLOSED TOO (PROVEN_RUNTIME, real Tk, scales 1 and 2): with a capture of another session returned by the loader, the viewer refuses it - the topic page is not published, a visible error is shown, and the session state and the party roster are untouched. This is the review's requirement that no foreign name can reach the presented text.",
+    "THE ADMITTED VALUE IS NO LONGER A HARDCODED DEFAULT (review correction applied): the value is read from the capture file evidence/rl5-hero-name-capture.json together with its session scope, and the viewer refuses a loaded capture whose area key or slot is not the session's. The expansion also loads the capture only when a packaged token is actually present.",
+    "NOTHING WAS FABRICATED: no name was invented, no token was guessed away, the raw SDB text is unchanged, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [
+    "replay/dialogue_text.py: the admitted hero name is read from the capture with its session scope instead of a hardcoded default; a missing, ambiguous or wrong-context capture fails closed.",
+    "replay/input_play.py: the expansion loads the capture only when a packaged token is present and refuses a loaded capture of another area or slot."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": false,
+    "tests_added": true,
+    "files": [
+      "replay/dialogue_text.py",
+      "replay/input_play.py",
+      "tests/test_dialogue_text.py",
+      "tests/run_all.py"
+    ],
+    "reason": "The review's correction - the value must not be a hardcoded universal default - is applied here: the capture is read with its session scope, and the three new tests cover its missing, wrong-context and unreadable paths."
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1070-zemfira-expansion-controls/expansion-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures; the raw packaged token is presented"},
+      {"run": "runs/iteration1070-zemfira-expansion-controls/expansion-ablation-scale2", "result": "the same accepted ablation at scale 2"},
+      {"run": "runs/iteration1070-zemfira-expansion-controls/expansion-controls-scale1", "result": "clean_exit true; 0 errors, 0 failures; the missing capture is refused, the error is visible and the state is untouched"},
+      {"run": "runs/iteration1070-zemfira-expansion-controls/expansion-controls-scale2", "result": "the same accepted controls at scale 2"},
+      {"run": "runs/iteration1070-zemfira-expansion-controls/expansion-wrong-context-scale1", "result": "clean_exit true; 0 errors, 0 failures; a foreign capture is refused"},
+      {"run": "runs/iteration1070-zemfira-expansion-controls/expansion-wrong-context-scale2", "result": "the same accepted wrong-context control at scale 2"}
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 427 tests OK (424 before, plus 3 new capture-scope tests)"
+    }
+  },
+  "remaining_limits": [
+    "The engine's setter of the native runtime default table is not located, so the value is admitted from the session rather than derived statically.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices.",
+    "The other packaged tokens ('%%money', '%%price', '%%race_race') stay unsupported: their native values are runtime values this port does not have."
+  ],
+  "next_milestone": "The r2 outcome is achieved: the expansion is integrated, accepted at both scales and discriminated by the connection-only ablation and the missing/wrong-context controls. The next bounded step is the r2 interval review, which should close RE-C036 or extend it with a new finite budget for the remaining limits.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1070
+  }
+}
