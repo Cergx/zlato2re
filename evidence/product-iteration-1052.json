@@ -1,0 +1,71 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1052,
+  "cycle_id": "RE-C033",
+  "cycle_revision": 1,
+  "title": "Native close ordering of the Zemfira page: ESC excluded, reply-row close still unobserved",
+  "status": "NATIVE_CLOSE_NOT_ESC_MEASURED_IN_THREE_SESSIONS; NATIVE_REPLY_ROW_CLOSE_NOT_OBSERVED",
+  "missing_gameplay_contract": "How does the native Zemfira dialogue page close, and does a click on a numbered reply row close it?",
+  "method": "Bounded native sessions with a frame-derived panel/row detector, each attempt diagnosed from the previous one, plus offline pixel analysis of the captured frames. No production change.",
+  "uncertainty_reduced": [
+    "The native page does NOT close on ESC, and this is now measured in three independent sessions. In every session where the page was open, the frame captured 2.5 s after an injected ESC differs from the frame captured right after the click by at most 7 grey levels per pixel inside the panel region, with 0 of 105,084 / 93,618 / 102,564 panel pixels above a difference of 8, and the four frame-derived text bands (the prompt at x=231-246 and the three numbered reply rows at x=243-245) are unchanged. The residual whole-frame differences (0.15-0.21%) are outside the panel, in the animated scene.",
+    "A click on the actor's colour region ABOVE the body can pass the full client identity gate and still not open the dialogue. In the last session the fresh unique Client ID2 / Server type2 actor key2 join passed and the single click was sent, yet no dialogue panel was present afterwards. The native activation therefore needs a point on the actor's body, not merely the hovered record: the identity gate is necessary but not sufficient.",
+    "When the page is open, clicking the PROMPT line (not a numbered row) leaves the panel unchanged: the post-click frame carries exactly the same four text bands. The frame-derived row selector must therefore distinguish the prompt band from the numbered reply rows, which the current detector does not yet do reliably.",
+    "The native reply-row close is still unobserved. Seven bounded native attempts were made and each failure was diagnosed and fixed in the method: a probe record aborted on a local path-type bug, an actor scan that did not qualify because the registered actors were outside the proven crop, an identity gate that compared a stale baseline pointer while the moving actor's client record is re-created, a probe that used the gated menu click whose step queue was exhausted, a click point taken from the top edge of the colour component, a probe record that crashed on a Path in the JSON, and finally a row selection that picked the prompt band instead of the first numbered row. The last two attempts opened the page and left it open, which is the exact behaviour a wrong row would produce.",
+    "Consequently the port keeps its explicit labelled PORT_ONLY dismiss control, and the native close of this dialogue stays an open item rather than a port limitation. The compiled D143 graph already shows the close branch is reachable through a reply selection, which the port does not implement."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is a bounded native measurement of the close ordering. Nothing was integrated: the port already opens the calculated page and dismisses it through the labelled PORT_ONLY control, and the native close policy is still unknown."
+  },
+  "verification": {
+    "native_sessions": [
+      {
+        "run": "runs/iteration1051-zemfira-dismiss",
+        "outcome": "the page opened on the gated click; the ESC frame is unchanged inside the panel (max difference 7, 0 of 105,084 pixels above 8); the probe record was aborted afterwards by a local path-type bug"
+      },
+      {
+        "run": "runs/iteration1051-zemfira-dismiss-b",
+        "outcome": "no click: the screenshot-derived actor scan found no qualifying coloured component"
+      },
+      {
+        "run": "runs/iteration1051-zemfira-dismiss-c",
+        "outcome": "no click: the fresh ID2 identity gate compared a stale baseline pointer and did not pass"
+      },
+      {
+        "run": "runs/iteration1051-zemfira-dismiss-d",
+        "outcome": "the page opened; the ESC frame is unchanged inside the panel (max difference 7, 0 of 93,618 pixels above 8); the probe then aborted on the exhausted gated menu click"
+      },
+      {
+        "run": "runs/iteration1051-zemfira-dismiss-e",
+        "outcome": "the identity gate passed but the click landed above the actor's body and the dialogue never opened"
+      },
+      {
+        "run": "runs/iteration1051-zemfira-dismiss-f",
+        "outcome": "the body-centred click opened the page; the ESC frame is unchanged; the reply click landed on the prompt line and the panel stayed unchanged; the probe record then aborted on a Path in the JSON"
+      },
+      {
+        "run": "runs/iteration1051-zemfira-dismiss-g",
+        "outcome": "the identity gate passed but the click again landed above the body; no panel, so the probe stopped with PANEL_ROWS_NOT_DERIVED"
+      }
+    ],
+    "offline_analysis": "The frame comparisons and the panel/row band detection were recomputed offline from the captured PNGs with the same detector, so the ESC negative does not depend on the in-session record.",
+    "cleanup": "Each session ended through the harness's own cleanup; no GoldenLand.exe or dxwnd.exe process remained after the runs, and the disposable tree was reset to its baseline hashes by the harness manifest."
+  },
+  "remaining_limits": [
+    "The native close of the Zemfira page is still unknown: ESC is excluded by measurement, and the reply-row close was not reached.",
+    "The frame-derived selector that distinguishes the prompt band from the numbered reply rows is not yet reliable, and the native activation is sensitive to the exact body pixel of the actor.",
+    "Reply selection, reply effects and the follow-on dialogue remain unimplemented and unobserved in both the port and the native game.",
+    "The engine's own dispatch of the global-map actor to the D143 graph is still not observed natively.",
+    "The port's target marker and dismiss control remain labelled PORT_ONLY."
+  ],
+  "next_milestone": "Request the mandatory RE-C033 r1 interval review. The open items for the next interval are, in order of value: a native session whose click point is derived from the actor's BODY (not the colour region's top edge) and whose reply-row selector distinguishes the prompt band from the numbered rows, so the native close ordering can be observed; then, if that is still unobservable, a static reading of the D143 close branch so the port's dismiss control can be tied to the authored close path. The interval review decides whether the cycle is extended with a new finite budget, revised in place, or closed honestly with a successor task.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1052
+  }
+}

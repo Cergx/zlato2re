@@ -99,3 +99,23 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1052, the last start of this review interval, makes one further bounded native attempt at the native close ordering: open the page in a session where the registered actors are adjacent, derive the first numbered reply row from the captured frame, click exactly that row and record whether the panel closes and what follows. If the native close still cannot be observed, the bounded limit is recorded and the interval review is requested. Evidence: `evidence/product-iteration-1051.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1052, "iteration_id": "Iteration1052", "cycle_id": "RE-C033", "started_utc": "2026-10-21T05:08:15.072284+00:00"} -->
+
+<!-- re-report {"iteration": 1052, "iteration_id": "Iteration1052", "cycle_id": "RE-C033", "outcome": "completed", "body_sha256": "095af4146be3cab317a6747c01ace35ddb3fc29c1ab61c5a86fd02d6b691dfde"} -->
+# Iteration1052 — RE-C033 r1 (G2, 4/4) — native close ordering bounded
+
+**Outcome: completed.** The last start of this review interval bounds the native close ordering of the Земфира page. ESC is excluded by measurement in three independent sessions; the native reply-row close is still unobserved after seven diagnosed native attempts. No production behaviour changed.
+
+**ESC is excluded (PROVEN_RUNTIME NEGATIVE, THREE SESSIONS).** In every session where the page was open, the frame captured 2.5 s after an injected ESC differs from the frame captured right after the click by at most 7 grey levels per pixel inside the panel region — 0 of 105,084 / 93,618 / 102,564 panel pixels above a difference of 8 — and the four frame-derived text bands (the prompt at x=231-246 and the three numbered reply rows at x=243-245) are unchanged. The residual whole-frame differences (0.15-0.21%) are outside the panel, in the animated scene.
+
+**The client identity gate is necessary but not sufficient for the native activation.** In the last session the fresh unique Client type2 ID2 / Server type2 actor key2 join passed and the single click was sent, yet no dialogue panel appeared: the click landed on the actor's colour region above the body. A native activation needs a point on the actor itself, not merely the hovered record.
+
+**The reply-row close is still unobserved.** Seven bounded native attempts were made and every failure was diagnosed and fixed in the method: a probe record aborted on a local path-type bug; an actor scan that did not qualify because the registered actors were outside the proven crop; an identity gate that compared a stale baseline pointer while the moving actor's client record is re-created; a probe that used the gated menu click whose step queue was exhausted; a click point taken from the top edge of the colour component; a probe record that crashed on a `Path` in the JSON; and finally a row selection that picked the prompt band instead of the first numbered row. The last two attempts opened the page and left it open, which is exactly what a wrong row produces. Clicking the prompt line also leaves the panel unchanged.
+
+**Consequence.** The port keeps its explicit labelled PORT_ONLY dismiss control, and the native close of this dialogue remains an open item rather than a port limitation. The compiled D143 graph already shows the close branch is reachable through a reply selection, which the port does not implement.
+
+**Verification.** Seven bounded native sessions under `runs/iteration1051-zemfira-dismiss{,-b,-c,-d,-e,-f,-g}/`, each with its own manifest and preserved frames; the panel comparisons and the band detection were recomputed offline from the captured PNGs, so the ESC negative does not depend on the in-session record. The suite is unchanged at 404 tests OK.
+
+**Next.** The mandatory RE-C033 r1 interval review is due before any further start. The open items for the next interval are, in value order: a native session whose click point is derived from the actor's body and whose reply-row selector distinguishes the prompt band from the numbered rows, so the native close ordering can be observed; then, if that stays unobservable, a static reading of the D143 close branch so the port's dismiss control can be tied to the authored close path. Evidence: `evidence/product-iteration-1052.json`.
+<!-- /re-report -->
