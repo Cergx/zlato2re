@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C034",
+  "kind": "cycle_result",
+  "required_after_successor_activation": true,
+  "specialist": "re-results-reporter",
+  "role": "@task",
+  "explicit_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C034/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C034/iteration-reports.md",
+  "review_path": "reviews/review-RE-C034-r3.md",
+  "closure_path": "reviews/archive/RE-C034/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1054.json",
+    "evidence/product-iteration-1055.json",
+    "evidence/product-iteration-1060.json",
+    "evidence/product-iteration-1061.json"
+  ],
+  "verification_path": "reviews/archive/RE-C034/transition-verification.json",
+  "next_plan_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "result_status": "partial",
+  "iteration_range": [
+    1054,
+    1061
+  ],
+  "counted_starts": 8,
+  "reporting_guidance": [
+    "Read current RESULTS_RU exact path from repository; edit only it and your own temporary artifacts; no agents/experiments/review/activation.",
+    "One unique complete Russian cycle_result, normally60–120 words. Preserve prior content; idempotent repair not duplicate.",
+    "Calculated892 close/re-entry integrated1054; topic pages, reply-only ablation/current-caller rejection-restoration and observed clean Quit pass scales1/2 within review limits.1060/1061 add evidence, not gameplay.",
+    "Native892 result/close/re-entry unobserved: cycle PARTIAL, not completed. Retained old-session/duplicate-after-successful-close acceptance also unmet.",
+    "Invalid/stale silent; repeated unsupported900 is not duplicate-after-close. Record recreation not shown; rejected-refinement no-click only, final fresh-gate bypass unexecuted and unsafe for reuse.",
+    "All8 starts/reports preserved. No performance speedup measured. C035 topic900 effect selected, not a renamed native892 campaign.",
+    "Do not report whole project complete; optional user help not required; reference the detailed r3 review."
+  ]
+}

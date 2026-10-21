@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C034-to-RE-C035",
+  "closed_cycle": "RE-C034",
+  "next_cycle": "RE-C035",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C034-r3.md",
+  "review_sha256": "2f3a64fa5b6b4dda8b1b331ae8a68c32f6a16c156e210563da197879de7a8e4e",
+  "next_plan_sha256": "3e80a2b3a4cba9d83937cc74161f59ab16013e4aae6662b22ab0140614b0ceb5",
+  "global_plan_sha256": "6e45d4d705e7a4c59791b74b8a9193d91a368a5545d4ed7305db810538df6be2",
+  "user_actions_sha256": "3c933824492fbdddfbecb417e200efa882d58febda3ab3f756a99b116fa58929",
+  "reports_sha256": "130d8a26e22b3dc80f2b16a2c98ccbab0f492a5c783c3892d6fc57d88bf3e82c",
+  "closure_path": "reviews/archive/RE-C034/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C034/task-plan-r3.md",
+      "sha256": "9ef987115c93c9cf6505ad615988ec5f1065320dbacd4004620ccd2d636bb842"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C034/iteration-reports.md",
+      "sha256": "7f3a3cd044bbbc2490f51ebc5f2c8cadf55d0c1a7514322f8db235d8f73c0310"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C034/closure.json",
+      "sha256": "4a6b6ff1e56f97d83a04f51881f6ecdc5e9c2ff3fd313ee4678d86b19fb7a7a1"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C034/global-plan-before-close.md",
+      "sha256": "1c43f283195540bbc53e061f91cf4c94f7a19b820a5333a0a88c94b9f61e3f3e"
+    },
+    {
+      "path": "reviews/archive/RE-C034/user-actions-before-close.md",
+      "sha256": "4b67d0db1fa42a67bffe4f8761a9f12263ee6e58714d5e0af27b1c3987dab1d3"
+    },
+    {
+      "path": "reviews/archive/RE-C034/reporter-inputs.json",
+      "sha256": "a7d6ecd7e58adc053dd9de2c8846b5f9f75eb1785c594c4a888cbe21b0d6bb70"
+    },
+    {
+      "path": "reviews/archive/RE-C034/transition-verification.json",
+      "sha256": "5f595be6b69c20e1e2a50e3c4cca23bd314c6b576591ba027b7e163f2deb6f9c"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "iterations": [
+      1054,
+      1055,
+      1056,
+      1057,
+      1058,
+      1059,
+      1060,
+      1061
+    ],
+    "counted_starts": 8,
+    "completed_reports": 8,
+    "unfinished": [],
+    "original_baseline": 1053,
+    "review_baseline": 1059,
+    "N": 3,
+    "interval_starts_consumed": 2,
+    "unused_interval_starts": 1,
+    "cycle_hard_max": 10
+  },
+  "successor": {
+    "cycle_id": "RE-C035",
+    "revision": 1,
+    "global_milestone": "G2",
+    "type": "bounded authored topic900 effect and consequent session integration",
+    "baseline_iteration": 1061,
+    "review_baseline": 1061,
+    "N": 4,
+    "starts": 0,
+    "first_unused": 1062,
+    "outcome": "Exact authored899→900 effect, all required producers and real viewer session/result/re-entry/next movement, not native892 conformance."
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C034/reporter-inputs.json",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C034-r3.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C034 CLOSED PARTIAL finalr3/G2,original baseline1053,review1059,N3,r1=4/4,r2=2/2,r3=2/3,1054–1061=8/10 unique starts,eight completed canonical reports,no unfinished IDs,acceptance_met:false. Calculated892 close/re-entry/topics,reply-only ablation,current-caller rejection/restoration supported at scales1/2; native892 result/close/re-entry and retained-old-session/duplicate-after-close acceptance unmet. Invalid/stale silently return; unsupported900 error retained.1061 rejected-refinement no-click exercised; record recreation not demonstrated, final observer unexecuted fresh-gate bypass forbids unchanged reuse.1060/1061 add evidence,not production gameplay. Marker/choice/hit/dismiss remain PORT_ONLY; occupancy/save entry admitted; native dispatch/live pose/effects/follow-on unknown. C035r1/G2,N4,baseline/review1061,0/4,cycle0/10,firstunused1062 selected pending verified transition and closed-C034 reporting. Whole project incomplete.",
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C034-to-RE-C035.json via verify-transition; align factual STATE/sole NEXT retaining1061/all lessons/history and review corrections; activate,inspect status,dispatch ONE fresh existing @task re-results-reporter with reviews/archive/RE-C034/reporter-inputs.json; verify unique complete Russian cycle_result and acknowledge reported --cycle RE-C034. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership; then begin unused1062 once to recover exact authored899→900 command/effect/required-producer contract toward real C035 session/result/re-entry/next-movement acceptance at scales1/2. No native892 relaunch, no guessed wait/no-op and no new user authorization.",
+  "state_compaction_instructions": [
+    "Keep high-water1061,every lesson/history/start/report and prior closed outcomes.",
+    "Correct C034 original baseline1048→1053.",
+    "Qualify1060 current-caller versus retained-old-session/after-close coverage and silent invalid/stale behavior.",
+    "Qualify1061 record-recreation/pixel-identity/top-level status claims; document unexecuted fresh-identity bypass and do not reuse unsafe variant unchanged.",
+    "Do not edit immutable reports/evidence or weaken original acceptance."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C034-to-RE-C035.json",
+    "Align factual STATE/sole NEXT per owner review; do not rewrite owner files.",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C034-to-RE-C035.json",
+    "Dispatch ONE fresh existing @task re-results-reporter with reviews/archive/RE-C034/reporter-inputs.json",
+    "Verify unique complete Russian closed-cycle result.",
+    "python tools/re_workflow.py reported --cycle RE-C034",
+    "python tools/re_workflow.py status"
+  ],
+  "pending_review_resolution": "Default keeps pending until completed specialist metadata and transition verification; reviewer leaves status unchanged, does not activate or dispatch reporter.",
+  "unresolved_blocker": "No user-only blocker. C035 exact command/effect and required producers remain research dependencies, not established behavior. Unsafe final native observer parked.",
+  "verification_path": "reviews/archive/RE-C034/transition-verification.json",
+  "reviewer_verification": "Verbatim archive preimages/accounting and closure/successor verified BEFORE reports reset; empty successor reports/nonowner preservation/hash inventory verified AFTER reset. Ready receipt written last; parent must verify-transition, align STATE, activate and report. No runtime/tests/builds/agents/staging/commit."
+}

@@ -1,19 +1,26 @@
 # Autonomous RE global plan
 
-Active direction: **RE-C034 r3,G2,N3 NEW starts,original baseline1053,
-review baseline1059,0/3,cycle6/10,first unused1060**, pending default
-verify-revision/revise of `reviews/transitions/RE-C034-r2-to-r3.json`.
-R2 reviewed PARTIAL,acceptance_met:false. Calculated892 close/re-entry and
-topics pass scales1/2;1058 reply-only ablation is valid, but its rejection
-arm selects NO reply and proves dismissal-not-reply only. Native892 result/
-close/re-entry and actual invalid/stale/duplicate caller controls remain unmet.
-Fresh-handle repair exists; stale-point fallback remains unsafe/unexercised.
-1059 exits after49 zero-hit samples BEFORE the proposed no-cursor-move read;
-race elimination is NOT demonstrated. Four r2 native arms, not five.
-Same outcome/cycle; preserve six starts1054–1059 and every original report.
-Select true rejection/restoration controls and ONE bounded ordinary-settling
-activation route with current-point fail-close, not client-UI internals.
-No reset/reporter/new user approval. Closed C033 starts remain separate.
+Selected successor: **RE-C035 r1/G2,N4 NEW starts,baseline/review1061,
+0/4,cycle0/10,firstunused1062**, pending verified default transition/activation
+and ONE closed-C034 results report. Outcome: exact authored899→900 effect,
+all required producers, actual reply/session/result/re-entry and next movement
+through real Tk at scales1/2. Semantics UNKNOWN; do not infer wait/party removal
+from wording or turn unsupported0x04000008 into a no-op. Reuse existing graph/
+evaluator/caller/delivery; actual consumed effects, not a fixture/flag, required.
+Native-backed static semantics can support calculated behavior with explicit
+unobserved native-selection limits. No renamed native892 activation campaign.
+**RE-C034 CLOSED PARTIAL finalr3/G2,1054–1061=8/10**,eight completed canonical
+reports/no unfinished IDs;r1=4/4,r2=2/2,r3=2/3,N3,review1059,original baseline1053.
+Calculated892 close/re-entry/topics and reply-only ablation remain supported.
+1060 proves current-caller invalid/stale-key and repeated unsupported900 rejection
+with matched restoration at scales1/2, NOT retained old-session/after-close input.
+Invalid/stale errors are null; only unsupported900 has the visible error.
+1061 proves rejected-refinement no-click. Record recreation is NOT observed;
+all r3 scan pointers equal baseline. Final observer bypasses failed fresh join
+after accepted refinement: unexecuted in retained run, unsafe to reuse unchanged.
+Native892 result/close/re-entry remain unmet; original acceptance NOT weakened.
+Park stable-activation/UI-internals, global-map dispatch and live-pose campaigns.
+Close archives/review/receipt retain all starts, failed attempts and corrections.
 **RE-C033 CLOSED COMPLETED**,finalr2,G2,1049–1053=5/10 starts,r1=4/4,r2=1/3
 EARLY on achieved outcome, five completed canonical reports/no unfinished IDs.
 Initial page/current-camera target, PORT_ONLY dismiss and resumed movement
@@ -64,7 +71,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1059.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1061.
 
 ## Objective and completion criteria
 
@@ -89,7 +96,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C017/C020 paused. C026/C028 bounded movement accepted scales1/2. C032 remains PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10: initial-page target/dismiss/resume accepted. C034 OPEN r3:1054 calculated892 close/re-entry,1055 topics/fail-closed deeper branches,1058 reply-only ablation and dismissal-not-reply pass scales1/2. Native892 result/re-entry and actual invalid/stale/duplicate rejection unmet; r3 N3,cycle6/10. No live-pose/native-dispatch/geometry parity upgrade. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 CLOSED PARTIAL1054–1061,8/10: calculated892 close/re-entry/topics, reply-only ablation/current-caller rejection-restoration supported; native892 and retained old-session/after-close controls unmet. C035r1/N4 selects exact authored900 effect→real session/result/re-entry/movement. No live-pose/native-dispatch/geometry parity upgrade. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10:1030 fail-closed weight accepted scales1/2,1035 visible d3 control,1036 inconclusive d5,1037/1038 startup registry only. Actual rarity selector/host detail consumer UNKNOWN; no rarity integration or classification acceptance. Zero suppression PORT_ONLY; per-item host weight-line producer open. Equipment/actions/general inventory remain open; C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
@@ -461,27 +468,30 @@ Pin actual identities; retain exact future harness revisions. Self-composition
 is overlay proof, not native pixel parity. Unchanged panels after injected ESC
 do not exclude an engine key policy without positive game-level delivery.
 No speedup/cache/telemetry/framework or native-input-polishing outcome selected.
-C034's six starts add gameplay in1054, topic acceptance1055, native-only
-work1056/1057, then harness/consumer controls1058 and native-only1059.
-Four native r2 arms returned0 without selecting a reply; recorded elapsed
-seconds120.908/117.372/118.065/120.074 total476.419, not a CPU benchmark
-or an optimization baseline comparison. Closed-handle reuse, stale manifest
-iteration1055/action scope, unsafe fallback, unexecuted correction claims and
-no-reply-as-rejection are observed control/provenance bottlenecks.
-Actual reply-only ablation improves causal coverage; valid matched restoration
-and real invalid/stale/duplicate inputs remain. Correct boundaries, combine
-meaningful source/native/consumer work, stop equivalent failed relaunches.
-No measured speedup, cache/telemetry/framework or UI-internals campaign selected.
+C034 closed PARTIAL after eight starts:1054 production integration,1055/1058/
+1060 consumer evidence,1056/1057/1059/1061 native investigation/control work.
+Four r2 native manifests total476.419 elapsed seconds; three r3 total358.079,
+all without actor/reply input. These are operational cost proxies, not CPU
+benchmarks/speedups. Closed-handle reuse, stale manifest iteration1055/action
+scope, unsafe fallback/gate bypass, unexecuted correction claims and overbroad
+rejection/record-recreation claims are observed control/provenance bottlenecks.
+1060 matched current-caller rejection/restoration improves coverage; it does
+not prove retained old-session callbacks or duplicate-after-successful-close.
+1061 repairs/exercises rejected-point return, but record-activation script
+line644 can bypass a failed fresh identity gate after accepted refinement.
+No unsafe input observed; do not reuse unchanged. Preserve original attempts.
+Stable-native892 activation is parked: no universal impossibility or necessary
+UI-internals subsystem is established. Native initial-page positive remains.
+C035 instead selects the concrete existing unsupported900 effect boundary;
+combine exact graph/native-backed command recovery with real producer/consumer
+integration and discriminating actual Tk acceptance. No fixture-only close,
+guessed wait flag, ignored operation, full-party prerequisite or new observer.
+No measured speedup/cache/telemetry/framework campaign selected.
 
-
-Optional unresolved `UA-C023-ATTACH` stays dormant, not a PID/launch request
-or blocker. C034 native selected-reply result remains its original finite
-dependency, not a retroactive C033 requirement. A bounded ordinary-settling
-observation is selected because no stationary scene was yet demonstrated;
-it is not proof that cursor immobility stops the actor. Remove stale-point
-fallback before launch; no click after a missing/rejected current-point gate.
-If that finite method fails, finish independent controls and review honestly;
-do not build client-UI internals or rename the native892 edge under a new cycle.
+Optional unresolved `UA-C023-ATTACH` remains dormant, not a PID/launch request
+or blocker. UA-OMO-VERSION remains fulfilled. Native892 acceptance remains
+unmet in honestly partial C034, not a retroactive C033 requirement or a renamed
+C035 task. General dispatch/live-pose follow separately when justified.
 Recheck live mode/STOP/ownership; only operator clears STOP. A supplied PID
 does not revive exhausted campaigns or grant input.
 
@@ -493,17 +503,18 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C034-r2.md`,**revise_approach**,
-acceptance_met:false,reviewed interval PARTIAL. Verbatim r2 task plan/reports/
-global/user-actions and revision2-closure.json (cycle_closed:false), recovery
-and verification records are under `reviews/archive/RE-C034/` and
-`reviews/transitions/RE-C034-r2-to-r3.pre-revision.json`.
-Ready REVISION receipt:`reviews/transitions/RE-C034-r2-to-r3.json`.
-Default verifies, aligns factual STATE/sole NEXT retaining1059/all lessons,
-corrects eight-start/five-attempt/race-elimination/rejection overclaims and
-applies revise. No activate/reset/reporter; all six canonical reports preserved.
-C033 genuine closure/receipt/reporting remain historical and untouched.
-No user action required; parent verifies actual model/provider routing metadata.
+Latest review:`reviews/review-RE-C034-r3.md`,**close_partial**,
+acceptance_met:false. Finalr3 task plan/reports and global/user-action preimages,
+closure/reporter inputs/verification are under `reviews/archive/RE-C034/`;
+earlier revision closures remain cycle_closed:false historical records.
+Ready transition:`reviews/transitions/RE-C034-to-RE-C035.json`.
+Default verifies completed specialist/provider metadata and verify-transition,
+aligns factual STATE/sole NEXT retaining1061/all lessons, corrects original
+baseline and record-recreation/pixel-gate/rejection overclaims, activates,
+dispatches ONE fresh existing @task closed-C034 reporter, verifies/acknowledges
+its complete Russian result, then follows C035 under standing authorization.
+No further review for this completed state, no new user gate or lost accounting.
+C033 closure/reporting and C032 historical partial remain untouched.
 STATE/results/evidence/implementation/workflow-status/LOOP unchanged by reviewer.
 No runtime/tests/builds/agents/staging/commit/model-map change here.
 Only operator clears STOP. Whole project incomplete.

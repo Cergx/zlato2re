@@ -1,0 +1,624 @@
+{
+  "schema": 1,
+  "accounting": {
+    "iterations": [
+      1054,
+      1055,
+      1056,
+      1057,
+      1058,
+      1059,
+      1060,
+      1061
+    ],
+    "recorded_outcomes": {
+      "1054": "completed",
+      "1055": "completed",
+      "1056": "completed",
+      "1057": "completed",
+      "1058": "completed",
+      "1059": "completed",
+      "1060": "completed",
+      "1061": "completed"
+    },
+    "unfinished": []
+  },
+  "verbatim_archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C034/task-plan-r3.md",
+      "sha256": "9ef987115c93c9cf6505ad615988ec5f1065320dbacd4004620ccd2d636bb842"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C034/iteration-reports.md",
+      "sha256": "7f3a3cd044bbbc2490f51ebc5f2c8cadf55d0c1a7514322f8db235d8f73c0310"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C034/global-plan-before-close.md",
+      "sha256": "1c43f283195540bbc53e061f91cf4c94f7a19b820a5333a0a88c94b9f61e3f3e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C034/user-actions-before-close.md",
+      "sha256": "4b67d0db1fa42a67bffe4f8761a9f12263ee6e58714d5e0af27b1c3987dab1d3"
+    }
+  ],
+  "consumer": [
+    {
+      "path": "runs/iteration1060-zemfira-rejection-controls/rejection-scale1/acceptance.json",
+      "sha256": "8abced37dc6f883b5fe8e20c9511612843f21c6931e105df04d645b157d99b79",
+      "scale": 1,
+      "harness_sha256": "0cbc8918c43ce5abc9dfdff68c891e2e19a68052b6755e453dd598c1d43ba8f9",
+      "production_hashes_match": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "rejections": {
+        "invalid": {
+          "key": 4242,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 1
+        },
+        "stale": {
+          "key": 892,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 2
+        },
+        "duplicate": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        },
+        "duplicate_repeat": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        }
+      },
+      "closed_reply": {
+        "selected_reply_key": 892,
+        "state_writes": [],
+        "source": "CSCRIPT_CALCULATED"
+      },
+      "delivered_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      }
+    },
+    {
+      "path": "runs/iteration1060-zemfira-rejection-controls/rejection-scale2/acceptance.json",
+      "sha256": "26042b2131eb95e11cdc550f5624fcc4432d8c0cc159e04ef1ce57e851e5e3a7",
+      "scale": 2,
+      "harness_sha256": "0cbc8918c43ce5abc9dfdff68c891e2e19a68052b6755e453dd598c1d43ba8f9",
+      "production_hashes_match": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "rejections": {
+        "invalid": {
+          "key": 4242,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 1
+        },
+        "stale": {
+          "key": 892,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 2
+        },
+        "duplicate": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        },
+        "duplicate_repeat": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        }
+      },
+      "closed_reply": {
+        "selected_reply_key": 892,
+        "state_writes": [],
+        "source": "CSCRIPT_CALCULATED"
+      },
+      "delivered_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      }
+    }
+  ],
+  "native": [
+    {
+      "path": "runs/iteration1060-zemfira-native-failclose/route-observation.json",
+      "sha256": "7cf97079e23979ccf429182dbfa55c88fffeab570b7a53242635ff340ee528fa",
+      "samples": 1,
+      "hit_counts": {
+        "2": 1
+      },
+      "baseline_pointer": "0x10985cd0",
+      "scan_pointer": "0x10985cd0",
+      "scan_status": null,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "pre_click_refinement_rejected": null,
+      "fail_closed_no_click": null,
+      "refined_point": null,
+      "fresh_gate_passed": false,
+      "target_click_sent": false,
+      "elapsed_seconds": 119.914,
+      "stale_manifest_iteration": 1055,
+      "prepared_sha256": "d797c079ae8676b3ede1bcbb7ccdef41f801b34fa4b1f4b24d07cb896513ed3a"
+    },
+    {
+      "path": "runs/iteration1061-zemfira-native-failclose-first/route-observation.json",
+      "sha256": "6172962a66a25057ac8e1ebc8062a799ccb45cfad225bd82ad825c929a1523c8",
+      "samples": 1,
+      "hit_counts": {
+        "2": 1
+      },
+      "baseline_pointer": "0x10985cd0",
+      "scan_pointer": "0x10985cd0",
+      "scan_status": null,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "pre_click_refinement_rejected": null,
+      "fail_closed_no_click": null,
+      "refined_point": [
+        672,
+        437
+      ],
+      "fresh_gate_passed": false,
+      "target_click_sent": false,
+      "elapsed_seconds": 119.255,
+      "stale_manifest_iteration": 1055,
+      "prepared_sha256": "67c20f1a31ec8558fa396c1b2f0c83c9c488ba7aa706fd2cc2dcde60240f40ab"
+    },
+    {
+      "path": "runs/iteration1061-zemfira-native-record-activation/route-observation.json",
+      "sha256": "6805618dfca72879291f3f01f6b1b605cdae0d99e7427e2e3bb7ae0bf09971e0",
+      "samples": 4,
+      "hit_counts": {
+        "2": 1
+      },
+      "baseline_pointer": "0x10985cd0",
+      "scan_pointer": "0x10985cd0",
+      "scan_status": "REFINEMENT_REJECTED_NO_CLICK",
+      "target_gate": "SCREENSHOT_DERIVED_CLIENT_ID2_ENTITY_MATCHED",
+      "pre_click_refinement_rejected": true,
+      "fail_closed_no_click": true,
+      "refined_point": null,
+      "fresh_gate_passed": null,
+      "target_click_sent": false,
+      "elapsed_seconds": 118.91,
+      "stale_manifest_iteration": 1055,
+      "prepared_sha256": "b97852e26a1f56cea882be81e8062e6a97929216ff54becb8e7c7c0f03e57ef8"
+    }
+  ],
+  "review_path": "reviews/review-RE-C034-r3.md",
+  "verdict": {
+    "decision": "close_partial",
+    "acceptance_met": false,
+    "next_cycle": "RE-C035",
+    "revision": 1,
+    "N": 4,
+    "baseline_iteration": 1061,
+    "review_baseline": 1061,
+    "first_unused": 1062
+  },
+  "archive_before_reset_verified": true,
+  "successor_empty_reports_verified": true,
+  "nonowner_sha256_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "4975f689d5953298f73b7e6b3269aadcb65426a5758e7da1a3bfacbf32537300",
+    "reviews/workflow-status.json": "6d8f1698e5d2e8808869094d428998149614c8f7183ff06a6472c207d2fa9cd0",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "393b3e555ffbffb0415f472607b77ac86d89d38a0011a44d28427356acb02420",
+    "replay/input_play.py": "13b7eb4edc3c2286756ef42d66e63a8e9b1909ee1ba83d0472ba786d8fd27106",
+    "replay/dialogue_entry.py": "67e0ac2a3c5b2be7ffebdc143ca7f3f09efe2dc6f93e042e22025a97a2ef1dce",
+    "replay/cs_dialogue.py": "03ab3b7935e59ddd02292bfca8ed1741b4da3a82daa33fd95e8844edb4e007ea",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044",
+    "evidence/product-iteration-1060.json": "cb5f8f859d03de8d1ae01f74f443d5c5bde2211cba8404e2de1c4bd336a34804",
+    "evidence/product-iteration-1061.json": "cb546839fceca2bf7e2cf68e38c4171273ef95a61c83e10df5d04f959f30cd10"
+  },
+  "file_hashes": {
+    "reviews/review-RE-C034-r3.md": "2f3a64fa5b6b4dda8b1b331ae8a68c32f6a16c156e210563da197879de7a8e4e",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6e45d4d705e7a4c59791b74b8a9193d91a368a5545d4ed7305db810538df6be2",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "3e80a2b3a4cba9d83937cc74161f59ab16013e4aae6662b22ab0140614b0ceb5",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "3c933824492fbdddfbecb417e200efa882d58febda3ab3f756a99b116fa58929",
+    "AUTONOMOUS_RE_REPORTS.md": "130d8a26e22b3dc80f2b16a2c98ccbab0f492a5c783c3892d6fc57d88bf3e82c",
+    "reviews/archive/RE-C034/closure.json": "4a6b6ff1e56f97d83a04f51881f6ecdc5e9c2ff3fd313ee4678d86b19fb7a7a1",
+    "reviews/archive/RE-C034/reporter-inputs.json": "a7d6ecd7e58adc053dd9de2c8846b5f9f75eb1785c594c4a888cbe21b0d6bb70",
+    "reviews/archive/RE-C034/task-plan-r3.md": "9ef987115c93c9cf6505ad615988ec5f1065320dbacd4004620ccd2d636bb842",
+    "reviews/archive/RE-C034/iteration-reports.md": "7f3a3cd044bbbc2490f51ebc5f2c8cadf55d0c1a7514322f8db235d8f73c0310",
+    "reviews/archive/RE-C034/global-plan-before-close.md": "1c43f283195540bbc53e061f91cf4c94f7a19b820a5333a0a88c94b9f61e3f3e",
+    "reviews/archive/RE-C034/user-actions-before-close.md": "4b67d0db1fa42a67bffe4f8761a9f12263ee6e58714d5e0af27b1c3987dab1d3"
+  },
+  "source_findings": {
+    "rejection_driver": "Current live button command captured and called with overridden key; no old callback retained across close/re-entry. Invalid/stale errors null; unsupported900 repeated while page open. Only sampled world/cell/camera/destination invariant, no full mover snapshot.",
+    "record_recreation": "Not demonstrated: all three scan pointers equal baseline. Actor position change does not imply allocation replacement.",
+    "identity_gate": "Live hover/client/Server memory join plus scene screenshot gate, not independent pixel-classified actor identity.",
+    "final_observer_risk": "record-activation prepared-observer.py:644 permits failed fresh join after accepted refinement. Run exits earlier on rejection; no unsafe click observed. Do not reuse unchanged.",
+    "first_observer_complement": "failclose-first prepared-observer.py:644 unconditionally rejects failed gate; retained no click.",
+    "settling_and_scope": "No observed stationary-target60s settling established; manifests retain iteration1055 and obsolete action scope."
+  },
+  "verification_scope": "Read-only retained JSON/source/images and workflow verification only; no game/debugger/research runs, tests/builds/formatter, agents, activation/status acknowledgement, staging or commit."
+}

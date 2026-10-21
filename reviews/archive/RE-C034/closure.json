@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C034",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1054,
+    1061
+  ],
+  "iterations": [
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061
+  ],
+  "counted_starts": 8,
+  "completed_reports": 8,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1054": "completed",
+    "1055": "completed",
+    "1056": "completed",
+    "1057": "completed",
+    "1058": "completed",
+    "1059": "completed",
+    "1060": "completed",
+    "1061": "completed"
+  },
+  "recorded_outcome_qualification": "Eight canonical completed milestone reports preserved verbatim; these do not imply completed cycle acceptance. Review corrects overclaims without rewriting evidence/reports.",
+  "baseline_iteration": 1053,
+  "review_baseline": 1059,
+  "N": 3,
+  "interval_iterations": [
+    1060,
+    1061
+  ],
+  "interval_starts_consumed": 2,
+  "unused_interval_starts": 1,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "review_intervals": [
+    {
+      "revision": 1,
+      "iterations": [
+        1054,
+        1055,
+        1056,
+        1057
+      ],
+      "N": 4
+    },
+    {
+      "revision": 2,
+      "iterations": [
+        1058,
+        1059
+      ],
+      "N": 2
+    },
+    {
+      "revision": 3,
+      "iterations": [
+        1060,
+        1061
+      ],
+      "N": 3
+    }
+  ],
+  "outcome": "PARTIAL: calculated892 reply close/re-entry and topic pages integrated/accepted with reply-only ablation, current-caller rejection/restoration at scales1/2 and observed clean exits. Rejected-refinement no-click branch exercised. Original finite native892 result/close/re-entry and retained-old-session/duplicate-after-close acceptance remain unmet. No production gameplay added1060/1061. Do not reuse final native observer unchanged: accepted-refinement path bypasses failed fresh identity. Whole project incomplete.",
+  "review_path": "reviews/review-RE-C034-r3.md",
+  "preserved_files": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C034/task-plan-r3.md",
+      "sha256": "9ef987115c93c9cf6505ad615988ec5f1065320dbacd4004620ccd2d636bb842"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C034/iteration-reports.md",
+      "sha256": "7f3a3cd044bbbc2490f51ebc5f2c8cadf55d0c1a7514322f8db235d8f73c0310"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C034/global-plan-before-close.md",
+      "sha256": "1c43f283195540bbc53e061f91cf4c94f7a19b820a5333a0a88c94b9f61e3f3e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C034/user-actions-before-close.md",
+      "sha256": "4b67d0db1fa42a67bffe4f8761a9f12263ee6e58714d5e0af27b1c3987dab1d3"
+    }
+  ],
+  "primary_consumer_results": [
+    {
+      "path": "runs/iteration1060-zemfira-rejection-controls/rejection-scale1/acceptance.json",
+      "sha256": "8abced37dc6f883b5fe8e20c9511612843f21c6931e105df04d645b157d99b79",
+      "scale": 1,
+      "harness_sha256": "0cbc8918c43ce5abc9dfdff68c891e2e19a68052b6755e453dd598c1d43ba8f9",
+      "production_hashes_match": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "rejections": {
+        "invalid": {
+          "key": 4242,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 1
+        },
+        "stale": {
+          "key": 892,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 2
+        },
+        "duplicate": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        },
+        "duplicate_repeat": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        }
+      },
+      "closed_reply": {
+        "selected_reply_key": 892,
+        "state_writes": [],
+        "source": "CSCRIPT_CALCULATED"
+      },
+      "delivered_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      }
+    },
+    {
+      "path": "runs/iteration1060-zemfira-rejection-controls/rejection-scale2/acceptance.json",
+      "sha256": "26042b2131eb95e11cdc550f5624fcc4432d8c0cc159e04ef1ce57e851e5e3a7",
+      "scale": 2,
+      "harness_sha256": "0cbc8918c43ce5abc9dfdff68c891e2e19a68052b6755e453dd598c1d43ba8f9",
+      "production_hashes_match": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "rejections": {
+        "invalid": {
+          "key": 4242,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 1
+        },
+        "stale": {
+          "key": 892,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "deliveries": 2
+        },
+        "duplicate": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": null
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        },
+        "duplicate_repeat": {
+          "key": 900,
+          "before": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "after": {
+            "world": [
+              868,
+              723
+            ],
+            "cell": [
+              72,
+              80
+            ],
+            "camera": [
+              176,
+              342
+            ],
+            "destination": [
+              72,
+              80
+            ],
+            "page_open": true,
+            "dialogue_index": "zemfira_initial",
+            "dialogue_error": "unsupported command 0x04000008"
+          },
+          "deliveries": 2
+        }
+      },
+      "closed_reply": {
+        "selected_reply_key": 892,
+        "state_writes": [],
+        "source": "CSCRIPT_CALCULATED"
+      },
+      "delivered_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      }
+    }
+  ],
+  "native_attempts": [
+    {
+      "path": "runs/iteration1060-zemfira-native-failclose/route-observation.json",
+      "sha256": "7cf97079e23979ccf429182dbfa55c88fffeab570b7a53242635ff340ee528fa",
+      "samples": 1,
+      "hit_counts": {
+        "2": 1
+      },
+      "baseline_pointer": "0x10985cd0",
+      "scan_pointer": "0x10985cd0",
+      "scan_status": null,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "pre_click_refinement_rejected": null,
+      "fail_closed_no_click": null,
+      "refined_point": null,
+      "fresh_gate_passed": false,
+      "target_click_sent": false,
+      "elapsed_seconds": 119.914,
+      "stale_manifest_iteration": 1055,
+      "prepared_sha256": "d797c079ae8676b3ede1bcbb7ccdef41f801b34fa4b1f4b24d07cb896513ed3a"
+    },
+    {
+      "path": "runs/iteration1061-zemfira-native-failclose-first/route-observation.json",
+      "sha256": "6172962a66a25057ac8e1ebc8062a799ccb45cfad225bd82ad825c929a1523c8",
+      "samples": 1,
+      "hit_counts": {
+        "2": 1
+      },
+      "baseline_pointer": "0x10985cd0",
+      "scan_pointer": "0x10985cd0",
+      "scan_status": null,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "pre_click_refinement_rejected": null,
+      "fail_closed_no_click": null,
+      "refined_point": [
+        672,
+        437
+      ],
+      "fresh_gate_passed": false,
+      "target_click_sent": false,
+      "elapsed_seconds": 119.255,
+      "stale_manifest_iteration": 1055,
+      "prepared_sha256": "67c20f1a31ec8558fa396c1b2f0c83c9c488ba7aa706fd2cc2dcde60240f40ab"
+    },
+    {
+      "path": "runs/iteration1061-zemfira-native-record-activation/route-observation.json",
+      "sha256": "6805618dfca72879291f3f01f6b1b605cdae0d99e7427e2e3bb7ae0bf09971e0",
+      "samples": 4,
+      "hit_counts": {
+        "2": 1
+      },
+      "baseline_pointer": "0x10985cd0",
+      "scan_pointer": "0x10985cd0",
+      "scan_status": "REFINEMENT_REJECTED_NO_CLICK",
+      "target_gate": "SCREENSHOT_DERIVED_CLIENT_ID2_ENTITY_MATCHED",
+      "pre_click_refinement_rejected": true,
+      "fail_closed_no_click": true,
+      "refined_point": null,
+      "fresh_gate_passed": null,
+      "target_click_sent": false,
+      "elapsed_seconds": 118.91,
+      "stale_manifest_iteration": 1055,
+      "prepared_sha256": "b97852e26a1f56cea882be81e8062e6a97929216ff54becb8e7c7c0f03e57ef8"
+    }
+  ],
+  "operational_proxy": {
+    "population": "Three r3 native runner manifests from named1060/1061 directories; zero actor/reply clicks",
+    "elapsed_seconds": 358.079,
+    "cpu_speedup": "unmeasured"
+  },
+  "limits": [
+    "Native892 selection/result/closure/re-entry remain unobserved; original acceptance not met.",
+    "1060 rejects keys through current captured command; no retained old-session callback or duplicate-after-successful-close proof.",
+    "Invalid/stale errors are null; visible error only for unsupported900 and its repeat.",
+    "1061 record-activation proves rejected refinement sends no click, not complete fresh identity safety; its accepted-refinement path bypasses failed fresh join and was not reached.",
+    "All r3 scan pointers equal baseline; record recreation not demonstrated. No stationary-scene observation established.",
+    "Marker/hit/dismiss/follow/layout/choices calculated PORT_ONLY; occupancy/save inputs admitted. Native dispatch/live pose/effects/follow-on unknown.",
+    "Deeper900/4443/4462 unsupported;4502 close source-calculated only. No dismissal observed after injected ESC without positive delivery control."
+  ],
+  "prior_attempts_preserved": "All previous distinct run paths, failed attempts, r1/r2 plans/reports, revision closures and receipts remain unchanged; these are not extra iteration IDs. Closed C033 starts1049–1053 remain separate.",
+  "next_cycle": "RE-C035",
+  "next_task": "Exact authored899→900 effect through necessary producers, actual session/result/re-entry and next movement at scales1/2; semantics unknown, not renamed native892 conformance.",
+  "reporter_inputs_path": "reviews/archive/RE-C034/reporter-inputs.json"
+}
