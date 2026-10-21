@@ -1,0 +1,57 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1055,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 1,
+  "title": "The authored Zemfira topic pages are delivered and the deeper branches fail closed",
+  "status": "TOPIC_PAGES_DELIVERED_AND_ACCEPTED_AT_SCALES_1_AND_2; NATIVE_REPLY_ORDERING_STILL_UNOBSERVED",
+  "missing_gameplay_contract": "Do the authored topic replies (6645 and 4391) deliver their own pages through the existing delivery and presentation producers, and do the port's unsupported deeper branches fail closed instead of inventing a page?",
+  "method": "Static recovery of the whole reply tree from the exact packaged D143 graph with the port's own strict evaluator, followed by four fresh real-Tk RL_5 sessions (two topics x two scales) that drive the real viewer through the target click, the topic reply, the deeper reply and the resumed movement, plus one bounded native attempt at the native reply ordering with a frame-derived first numbered row.",
+  "uncertainty_reduced": [
+    "The whole authored reply tree is recovered from the packaged graph: 886 -> 892 closes the dialogue with no state write; 886 -> 6645 opens D_Say(899) with reply 900; 886 -> 4391 opens D_Say(4394) with replies 4443, 4462 and 4502, of which 4502 closes the dialogue and the two others reach branches the port does not support.",
+    "The unsupported deeper branches fail closed instead of inventing semantics: selecting reply 900 raises 'unsupported command 0x04000008' and selecting 4443 or 4462 raises 'command has too many arguments'. In the viewer both keep the delivered topic page on screen, deliver no further record and show the visible error, and no close is recorded.",
+    "The two authored topic pages are delivered through the existing producers at scales 1 and 2. Each session delivered three presentation records (the initial page, the topic page, and the dismissal), and the topic page keys are exactly the authored ones: [899, 900] for the 6645 topic and [4394, 4443, 4462, 4502] for the 4391 topic.",
+    "The native reply ordering is still unobserved. The bounded attempt implemented the method the r2 review prescribed - the numbered reply rows are derived as the INDENTED panel bands after the prompt band, and the selected point is recorded before the mouse action - but the session never reached the click: the fresh unique Client ID2 / Server type2 actor key2 identity gate did not pass for the screenshot-derived candidate [738,284], so no input was sent and the page was never opened. This is the same input-dependency class as the earlier attempts (the derived actor point is not stable while the actor moves) and it is not repeated in this iteration.",
+    "Nothing was fabricated: the port's reply rows remain labelled calculated PORT_ONLY choices, the native reply selection, the native close, the global-map dispatch, the live pose and the reply effects stay unobserved, and the unsupported deeper branches stay unsupported."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The topic-page delivery and the fail-closed deeper branches were already integrated in Iteration1054; this milestone evidences them in the real viewer and bounds the native reply ordering. No production file was edited."
+  },
+  "verification": {
+    "reply_tree": {
+      "source": "the exact packaged member scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs evaluated with the configured slot1 RL_5 save's persisted entry inputs",
+      "892": "close requested, no page, no state write",
+      "6645": "D_Say(899) with D_Answer(900); selecting 900 reaches an unsupported command",
+      "4391": "D_Say(4394) with D_Answer(4443), D_Answer(4462), D_Answer(4502); 4502 closes, 4443 and 4462 reach unsupported command shapes"
+    },
+    "acceptance": [
+      {"run": "runs/iteration1055-zemfira-topics/topic6645-scale1", "topic": "6645", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the topic page keys [899, 900]; the deeper reply failed closed with 'unsupported command 0x04000008'"},
+      {"run": "runs/iteration1055-zemfira-topics/topic6645-scale2", "topic": "6645", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"},
+      {"run": "runs/iteration1055-zemfira-topics/topic4391-scale1", "topic": "4391", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the topic page keys [4394, 4443, 4462, 4502]; the deeper reply failed closed with 'command has too many arguments'"},
+      {"run": "runs/iteration1055-zemfira-topics/topic4391-scale2", "topic": "4391", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"}
+    ],
+    "native_attempt": {
+      "run": "runs/iteration1055-zemfira-native-reply",
+      "result": "no input sent: the fresh ID2 / Server key2 identity gate did not pass for the screenshot-derived candidate [738,284]; the probe therefore never derived a reply row and never acted"
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native reply ordering and the native close through a numbered row remain unobserved; the last attempt did not reach a click, and the derived actor point is not stable while the actor moves.",
+    "The port's deeper topic branches (900, 4443, 4462) stay unsupported: the packaged graph reaches command shapes the recovered evaluator subset does not model, and the port fails closed instead of guessing them.",
+    "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position, and the global-map native dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved.",
+    "The other configured saves' pages still fail closed on the unsupported 'money' predicate."
+  ],
+  "next_milestone": "Iteration1056 - close the native input dependency with a materially different method rather than another screenshot-derived actor point: read the CLIENT-side hover pointer of the Zemfira record directly in the same session, derive the numbered reply row from the opened page, and act on the recorded point; if the native reply ordering still cannot be observed, record the bounded limit and keep the calculated reply route as the port's supported behaviour. Independently, decide with the strategist whether the unsupported deeper topic branches (900, 4443, 4462) are worth a static recovery from the packaged graph, since they are the only remaining authored paths of this dialogue.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1055
+  }
+}

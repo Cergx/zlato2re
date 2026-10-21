@@ -44,3 +44,23 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1055 delivers the authored 6645 and 4391 topic pages through the same calculated reply path and accepts that flow at scales 1 and 2, and separately attempts the native reply ordering with a positively gated page and a frame-derived first numbered row — deriving the numbered row separately from the prompt band and inspecting the selected point before the bounded mouse action. The ESC probe and the seven equivalent failed close probes are not repeated. Evidence: `evidence/product-iteration-1054.json`; runs: `runs/iteration1054-zemfira-reply/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1055, "iteration_id": "Iteration1055", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:06:44.389124+00:00"} -->
+
+<!-- re-report {"iteration": 1055, "iteration_id": "Iteration1055", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "56bbf0d750c3c2e180f58172a1ee9492951b2ac5edfaf4d23eba9a8e6aed358d"} -->
+# Iteration1055 — RE-C034 r1 (G2, 2/4) — the authored topic pages are delivered
+
+**Outcome: completed.** The authored topic replies now deliver their own pages through the existing delivery and presentation producers, the port's unsupported deeper branches fail closed instead of inventing a page, and the whole flow is accepted at scales 1 and 2. No production file changed: the delivery and the fail-closed behaviour were integrated in Iteration1054, and this milestone evidences them.
+
+**The whole authored reply tree is recovered (PROVEN_STATIC).** 886 → 892 closes the dialogue with no state write; 886 → 6645 opens `D_Say(899)` with reply 900; 886 → 4391 opens `D_Say(4394)` with replies 4443, 4462 and 4502, of which 4502 closes the dialogue and the other two reach unsupported command shapes.
+
+**The topic pages are delivered (PROVEN_RUNTIME, scales 1 and 2).** Four fresh real-Tk RL_5 sessions drove the real viewer through the target click, the topic reply, the deeper reply and the resumed movement. Each session delivered three presentation records and the topic page keys are exactly the authored ones — `[899, 900]` for the 6645 topic and `[4394, 4443, 4462, 4502]` for the 4391 topic — with 0 errors, 0 failures and 0 callback exceptions, and the movement resumed on `[71,79]`.
+
+**The unsupported deeper branches fail closed.** Selecting reply 900 raises `unsupported command 0x04000008` and selecting 4443 or 4462 raises `command has too many arguments`. In the viewer the delivered topic page stays on screen, no further record is delivered, no close is recorded and the error is visible: nothing is invented.
+
+**The native reply ordering is still unobserved.** The bounded attempt implemented the method the r2 review prescribed — the numbered reply rows are derived as the INDENTED panel bands after the prompt band, and the selected point is recorded before the mouse action — but the session never reached the click: the fresh unique Client ID2 / Server type2 actor key2 identity gate did not pass for the screenshot-derived candidate `[738,284]`, so no input was sent and the page was never opened. That is the same input-dependency class as the earlier attempts (the derived actor point is not stable while the actor moves) and it is not repeated in this iteration.
+
+**Limits.** The native reply selection and close, the global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved; the reply rows remain labelled calculated PORT_ONLY choices; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position; the deeper topic branches stay unsupported; the other saves' pages still fail closed on the unsupported `money` predicate.
+
+**Next.** Iteration1056 closes the native input dependency with a materially different method — read the CLIENT-side hover pointer of the Земфира record in the same session, derive the first numbered reply row from the OPENED page, record the selected point and act on it — and records the bounded limit if the native reply ordering still cannot be observed. It also decides whether the unsupported deeper topic branches (900, 4443, 4462) are worth a static recovery from the packaged graph, since they are the only remaining authored paths of this dialogue. Evidence: `evidence/product-iteration-1055.json`; runs: `runs/iteration1055-zemfira-topics/` and `runs/iteration1055-zemfira-native-reply/`.
+<!-- /re-report -->
