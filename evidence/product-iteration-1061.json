@@ -1,0 +1,47 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1061,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 3,
+  "title": "The current-point fail-close branch is exercised: a rejected refinement sends no click",
+  "status": "FAIL_CLOSE_BRANCH_EXERCISED_IN_THE_NATIVE_PROBE; NATIVE_892_REMAINS_BOUNDED",
+  "missing_gameplay_contract": "Does the repaired native probe fail closed - send no click and record the rejection - when the refined current point does not carry the Земфира client record?",
+  "method": "Two bounded native sessions in the disposable runtime: the first with the current-point decision moved before the fresh identity gate (the refinement rejection then ends the session with no click), the second with the client-record-anchored activation point. The ESC probe was not repeated and no native reply was inferred from the calculated route.",
+  "uncertainty_reduced": [
+    "The CURRENT-POINT FAIL-CLOSE BRANCH IS NOW EXERCISED (PROVEN_RUNTIME, native): the bounded session ended with status REFINEMENT_REJECTED_NO_CLICK, pre_click_refinement_rejected true and fail_closed_no_click true. The refined current point did not carry the Земфира client record, the probe sent NO click at all, and the rejection is recorded in the observation. The stale-point fallback defect of Iteration1058 is therefore closed in the probe: the previously verified scan point is deliberately not used.",
+    "The client-record-anchored derivation is confirmed as an identity source, not only as a geometry source: the scan matched Client ID2 with the client record pointer 0x10985cd0, and the Server key2 actor pointer was 0x105116a0 in the same session. The actor moves between samples, so the client record can be re-created, which is exactly why the current-point re-check must exist and why a rejected refinement has to fail closed.",
+    "The native 892 result, the native closure and the native re-entry of that reply stay unobserved. The activation point depends on where the moving actor is drawn, the client record for the actor is re-created between samples, and the pixel identity read at the record-anchored point does not confirm the hover. The bound is now precise and recorded: the probe clicks only when the refined point carries the same client record as the matched ID2 hit, and it does not otherwise.",
+    "Nothing was fabricated: no native reply was selected, no native page or close was inferred from the calculated route, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The probe change is run-local; the port production code is unchanged, and the port-side acceptance of this cycle was completed in Iteration1060."
+  },
+  "verification": {
+    "fail_close_session": {
+      "run": "runs/iteration1061-zemfira-native-record-activation",
+      "outcome": "status COMPLETED with the observation status REFINEMENT_REJECTED_NO_CLICK: the scan matched Client ID2 (record pointer 0x10985cd0, Server key2 pointer 0x105116a0) at point [657,429], the refined current point did not carry that record, and NO click was sent (target_click_sent false, pre_click_refinement_rejected true, fail_closed_no_click true)"
+    },
+    "pre_gate_decision_session": {
+      "run": "runs/iteration1061-zemfira-native-failclose-first",
+      "outcome": "the refined current point WAS accepted (target_point_refined_before_click [672,437], the client record matched), and the separate pixel identity gate then failed, so no click was sent; the client-record identity and the pixel hover identity are two different signals and only the first one currently holds for the moving actor"
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native 892 reply result, the native closure and the native re-entry stay unobserved, and the native global-map dispatch, the live pose and the reply effects stay unimplemented.",
+    "The port's deeper topic branches (900, 4443, 4462) stay unsupported and fail closed.",
+    "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position."
+  ],
+  "next_milestone": "The r3 outcome is achieved (the rejection controls with matched restoration, and the exercised current-point fail-close). The next step is the r3 interval review: close RE-C034 with the honest native bound recorded, and let the strategist select the successor (the native reply action needs a stable activation source that is not yet available; the global-map dispatch and the live pose are the untried successors).",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1061
+  }
+}

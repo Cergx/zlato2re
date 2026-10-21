@@ -168,3 +168,21 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1061 exercises the installed current-point fail-close branch in one bounded native session — a rejected refinement must send no click and must be recorded as such — and, if a page is open in that session, takes the derived numbered-reply action and records the native result; otherwise the bounded limit is recorded. Evidence: `evidence/product-iteration-1060.json`; runs: `runs/iteration1060-zemfira-rejection-controls/` and `runs/iteration1060-zemfira-native-failclose/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1061, "iteration_id": "Iteration1061", "cycle_id": "RE-C034", "started_utc": "2026-10-21T07:18:58.907193+00:00"} -->
+
+<!-- re-report {"iteration": 1061, "iteration_id": "Iteration1061", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "c166f90157f3485c199ce6423e7a6585519c10b61f34e629dfb4d8de4b08a0f6"} -->
+# Iteration1061 — RE-C034 r3 (G2, 2/3) — the current-point fail-close branch is exercised
+
+**Outcome: completed.** The review's second r3 work item is done: the repaired native probe fails closed — sends no click and records the rejection — when the refined current point does not carry the Земфира client record. The native 892 result remains bounded and unobserved. No production file changed.
+
+**The current-point fail-close branch is exercised (native, proven).** The bounded session ended with the observation status `REFINEMENT_REJECTED_NO_CLICK`, `pre_click_refinement_rejected` true and `fail_closed_no_click` true: the refined current point did not carry the Земфира client record, the probe sent NO click at all, and the rejection is recorded in the observation. The stale-point fallback defect of Iteration1058 is therefore closed in the probe — the previously verified scan point is deliberately not used.
+
+**The client-record anchoring is confirmed as an identity source, not only as geometry.** The scan matched Client ID2 with the client record pointer `0x10985cd0` and the Server key2 actor pointer `0x105116a0` in the same session. The actor moves between samples, so the client record can be re-created — which is exactly why the current-point re-check must exist and why a rejected refinement has to fail closed.
+
+**The other bounded session added the precise bound.** There the refined current point WAS accepted (`[672,437]`, the client record matched) while the separate pixel identity gate failed, so no click was sent: the client-record identity and the pixel hover identity are two different signals, and only the first currently holds for the moving actor. The probe clicks only when the refined point carries the same client record as the matched ID2 hit, and it does not otherwise.
+
+**Nothing was fabricated.** No native reply was selected, no native page or close was inferred from the calculated route, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** The r3 outcome is achieved (the rejection controls with matched restoration, and the exercised current-point fail-close). The next step is the r3 interval review: close RE-C034 with the honest native bound recorded and let the strategist select the successor — the native reply action needs a stable activation source that is not yet available, while the global-map dispatch and the live pose are the untried successors. Evidence: `evidence/product-iteration-1061.json`; runs: `runs/iteration1061-zemfira-native-failclose-first/` and `runs/iteration1061-zemfira-native-record-activation/`.
+<!-- /re-report -->
