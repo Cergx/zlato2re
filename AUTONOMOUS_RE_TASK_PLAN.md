@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C037","revision":1,"status":"active","type":"bounded source-backed ally policy effect through authored dialogue and consumed session state","global_milestone":"G2","baseline_iteration":1073,"review_baseline":1073,"N":4,"latest_review":"reviews/review-RE-C036-r5.md"} -->
+<!-- re-plan {"cycle_id":"RE-C037","revision":2,"status":"active","type":"bounded source-backed ally policy effect through authored dialogue and consumed session state","global_milestone":"G2","baseline_iteration":1073,"review_baseline":1076,"N":2,"latest_review":"reviews/review-RE-C037-r1.md"} -->
 
 # RE-C037 — Authored Zemfira targeting-policy choice with a real consumed effect
 
@@ -18,24 +18,25 @@ stored-policy/readback consumer can be useful without actor movement, attack,
 damage, formations or autonomous target selection. It must be independently
 supported; those absent systems must not be simulated by a diagnostic property.
 
-RE-C037 r1/G2: baseline/review1073,N4 NEW starts,0/4 interval,cycle0/10,
-firstunused1074. Count every unique substantive start, including failed,
-research-only/interrupted. N is a ceiling,not quota; combine dependent work.
-Review on actual acceptance or by4 starts; at10 unique starts close honestly
-and reselect,never rename the same outcome to escape accounting.
+RE-C037 r2/G2: ORIGINAL baseline1073,review1076,N2 NEW starts,0/2 interval,
+cycle3/10,firstunused1077. Preserve1074–1076 and their three completed
+canonical reports;no unfinished/failed/interrupted IDs. r1 consumed3/4 and
+is REVIEWED PARTIAL,acceptance_met:false. This is an in-cycle revision,
+not a closed/replaced outcome or permission to spend the old interval.
+Review on achieved original acceptance or by2 NEW starts. N is a ceiling,
+not quota;combine dependent recovery work. Hard maximum10 unique starts.
 
-Predecessor RE-C036 CLOSED COMPLETED finalr5/G2,acceptance_met:true for its
-ORIGINAL bounded source-backed/admitted HeroName-to-render contract.
-1065–1073=9/10 unique starts,nine completed reports,no unfinished/failed/
-interrupted IDs;r1=4/4,r2=2/3,r3=1/3,r4=1/3,r5=1/2,N2,review1072.
-1073's eight-session positive/raw-ablation/missing/foreign matrix closes the
-r4 named helper-body/control/module omissions at scales1/2 with900→15090→
-movement and clean observed Quit. Cergx remains ADMITTED RL_5/slot1.
-The39 exit-time pins cover38 replay modules plus capture,not all local modules/
-configured inputs or a proven pre-run immutable snapshot. Scheduled composed
-pixels are not native parity/independent desktop readback. Earlier partial
-reviews and original contradicted reports remain historical. C034 partial,
-C035 completed and all earlier closures are unchanged.
+Supported1076: positive4443→9741/568,code1/POLICY_SET,568 close,re-entry
+with policy persistence;effect-only ablation delivers same page but reads
+NO_POLICY;both refused controls deliver no new success page and preserve
+state/roster/policy. All eight retained sessions at scales1/2 resume movement
+and invoke callback-clean Quit. MISSING: the ablation never restores its
+effect in-session;both refused arms restore inputs but only reopen886,
+never retry4391→4443,never deliver9741 or read a recovered policy.
+See review for exact phase/delivery records;clean_exit is not that retry.
+
+C036 completed original bounded HeroName acceptance,C035 completed and
+C034 partial remain unchanged. No new cycle/reporting or native AI claim.
 
 ## Required reuse and concrete dependency anchors
 
@@ -45,9 +46,9 @@ C035 completed and all earlier closures are unchanged.
   D_Say9741,command0x0400000A with strings L2_1.P143_Zemfira and
   CMD_ALLY_ALL_TARGET,D_Answer568. Its registry name is RS_AllyCmd; a name or
   literal alone does NOT recover the policy setter/actor join/reader.
-- The current4443/4462 rejection is `command has too many arguments` BEFORE
-  RS_AllyCmd; page4394 remains,there is no NEW delivery/state change.
-  Do not raise a global argument limit and discard an unimplemented command.
+- The4443 argument shape/effect is now implemented.4462 also evaluates
+  to4512/568 with DO_NOT_FIGHT/code0,but has no consumer acceptance.
+  Do not reinstate obsolete argument-count rejection claims or expand scope.
   Preserve strict rejection of unsupported shapes,actors and policy values.
 - Reuse the exact packaged D143 graph/resolver,SDB text,existing strict
   evaluator and command registry evidence. Trace the finite native setter
@@ -120,11 +121,45 @@ required for an independently supported bounded stored-policy/readback subset.
 If no such reader/subset is supportable,record useful results and close/revise
 honestly at review; do not silently replace this acceptance with page display.
 
+## r2 remaining work — finish original checkpoint4,not a new outcome
+
+Keep the original numbered acceptance and Completed means above unchanged.
+Repair the existing finite consumer harness so restoration actually reaches
+the previously failed command,not only an initial-page reopen. On one retained
+common revision at scales1/2,run positive4443 and these dependent arms:
+
+- Effect-only ablation: retain9741/568 and code:null/NO_POLICY;restore the
+  saved real apply_policy_command in THAT session,then use actual4391→4443
+  again and show code1/POLICY_SET,rendered9741/568,568 close and re-entry
+  persistence. A separate positive process is not this recovery.
+- Wrong actor: retain rejected4443/no new delivery/visible error and unchanged
+  session/roster/policy;restore the admitted roster in THAT session,then
+  actually invoke4391→4443 and observe one NEW9741 delivery,the cleared
+  error,code1/POLICY_SET,rendered rows,568 close and re-entry persistence.
+- Policy resolver connection: retain refusal while the known literal is
+  removed from the lookup;restore its real mapping in THAT session and
+  execute the same actual retry/reader/render/continuation. Label this
+  connection control honestly,not an actual unknown packaged policy spelling.
+
+Keep failed/ablated and recovered snapshots/counters separately attributable;
+never overwrite the failed result with recovery. Finish every arm through
+movement and actual callback-clean Quit. Production needs no speculative
+change;fix only a demonstrated recovery defect. Reconcile stale touched
+policy-contract comments (case-insensitive/interlocutor-only) with the current
+byte-exact/by-name implementation. Reuse source recovery and finite manifests;
+do not start another source census or provenance-only milestone.
+
+Decision/AI stays unsupported: FUN_1401a24c has state-flag-gated early returns,
+not the simplified universal attack/flee truth table. Missing input producers
+are NOT required for the original bounded readback acceptance. Do not silently
+promote a policy readback into native state transitions.
+
+
 ## Review, operational and safety boundaries
 
-Review no later than4 NEW starts above1073; early only on achieved outcome,
-materially invalidated route/scope,necessary protected-file change,repeated
-equivalent failures without useful in-plan alternative,or immediate safety.
+Review no later than2 NEW starts above1076;early only on achieved ORIGINAL
+outcome,materially invalidated route/scope,necessary protected-file change,
+repeated equivalent failures without useful in-plan alternative,or safety.
 Default may repair local harnesses/queries and follow concrete dependencies
 without reviewing each obstacle. No new user approval gate.
 
@@ -135,10 +170,10 @@ do not prove every local import/configured input or historical immutability.
 No framework,cache,telemetry,new observer or optimization cycle; benefit is
 unmeasured. Do not repeat metadata-only/missing-arm acceptance milestones.
 
-Native892/900 activation,table setter/general identity,4443-unrelated combat/
+Native892/900 activation,table setter/general identity,combat decision/
 formation/follow AI,appearance/rarity/admission/terrain/travel/voice/checkpoint
-polish remain parked.4462 is a required dependency/control only if the bounded
-policy contract needs it,not an obligation to complete the whole dialogue.
+polish remain parked.4462/4502 are not a branch-count quota or successor
+cycle now. General partner-group scope is not implied by hero-roster lookup.
 Never reuse1061's record-activation observer unchanged: fail closed on BOTH
 failed refinement and failed fresh unique current Client ID2/Server join.
 Native reply/close/parity claims require their own real evidence.
@@ -151,16 +186,18 @@ clears STOP. Bound attributable side effects and verify owned cleanup.
 
 ## Transition prerequisites and continuation
 
-Review: reviews/review-RE-C036-r5.md. Verbatim FINAL C036r5 plan/reports and
-closure under reviews/archive/RE-C036/. Ready CLOSED-CYCLE receipt:
-reviews/transitions/RE-C036-to-RE-C037.json. Parent verifies completed
-specialist/provider metadata and verify-transition,aligns factual STATE/sole
-NEXT preserving1073/all lessons/history,then activates. Do NOT apply revise.
-After activation,dispatch ONE fresh @task re-results-reporter with
-reviews/archive/RE-C036/reporter-inputs.json,verify unique complete Russian
-cycle result and acknowledge reported --cycle RE-C036 before next-cycle RE.
-Do not repeat prior cycle reporting or re-review this completed state.
-Then re-read live gates and begin unused1074 ONCE for checkpoint1 toward the
-composed policy consumer. Standing authorization continues,not project done.
-Reviewer leaves STATE/status/LOOP/results/implementation/evidence unchanged,
+Review:reviews/review-RE-C037-r1.md. Verbatim r1 plan and pre-r2 REPORTS
+under reviews/archive/RE-C037/;revision1-closure.json says cycle_closed:false.
+Ready REVISION receipt:reviews/transitions/RE-C037-r1-to-r2.json.
+Parent verifies completed specialist/provider metadata and verify-revision,
+aligns factual STATE/sole NEXT preserving1076/all lessons/history and missing
+recovery qualifications,then applies revise,NOT activate. Reports retain
+all three start/report bodies byte-exact. No cycle close/reset/reporter.
+Do not repeat C036 reporting or re-review this completed decision.
+Re-read live gates;begin unused1077 ONCE toward the composed remaining
+recovery acceptance above. Standing authorization continues;project incomplete.
+After true acceptance,a bounded native decision with actual input producers
+is a useful distinct candidate;4462 can discriminate zero order there,not
+a new branch-count cycle. This is advice,not an active successor budget.
+Reviewer leaves STATE/status/LOOP/results/implementation/evidence unchanged;
 does not dispatch/apply/stage/commit.

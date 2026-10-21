@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "strategic_revision_verification",
+  "cycle_id": "RE-C037",
+  "revision": 2,
+  "verification_scope": "Existing retained records and workflow artifacts only; no new runtime/tests/builds/research",
+  "archive_before_replacement": true,
+  "pre_revision_recovery_path": "reviews/transitions/RE-C037-r1-to-r2.pre-revision.json",
+  "accounting": {
+    "iterations": [
+      1074,
+      1075,
+      1076
+    ],
+    "recorded_outcomes": [
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "unfinished": [],
+    "old_N": 4,
+    "old_interval_consumed": 3,
+    "new_N": 2,
+    "new_review_baseline": 1076,
+    "cycle_count": 3
+  },
+  "canonical_report_suffix_byte_exact": true,
+  "canonical_report_suffix_sha256": "315df16629aa97434b0bec4927afe81f639557d42332f4e5f2accba5cd1264eb",
+  "original_acceptance_byte_exact": true,
+  "original_acceptance_sha256": "47c24e9743e39fd05cbaec2a1a86f69fd493069e2a6d5bfd470ecedede2902a8",
+  "archives_byte_exact": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C037/task-plan-r1.md",
+      "sha256": "7d026c0f031b92e60eb0a25d7ab9fc93f42756af1ef00f646b8f7eddf142a05e"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C037/iteration-reports-before-r2.md",
+      "sha256": "0dd1aaa777fee13249e6cd3bd5bcf8fe5b256196dea80ee88733c6935c45a8a1"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C037/global-plan-before-r2.md",
+      "sha256": "3d863ed8d316ae07c0d9ae523b01606ac945219c51f401244a692332cba0dfb7"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C037/user-actions-before-r2.md",
+      "sha256": "4f7fa1dc6d68bc84cc87ae76374dd062b87c58b6cc8241a43cca976a737d3423"
+    }
+  ],
+  "source_maps_equal_and_current": true,
+  "harness_sha256": "c3d7c166f784eccf4dbab10331e021a92aa8ca07dd2ef6a947747027d058a1c8",
+  "finite_source_identity": {
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/cs_reader.py": "636497a0125b680a4b7d1a929da888c78620d53de0867e16273e232666787bad",
+    "replay/csx.py": "b5e2eab17135d6222ce0a59c798ac9cdf3cfb92bdaba44d088c3fe4ca07fb984",
+    "replay/dare_audio.py": "a315d5ce640bcac3ec1e0eda9788935c415d6ee3b54a7997be070b56555544fb",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+    "replay/dialogue_key.py": "5abdff7f662b3b75a95495e1c92a93a62d809b04d53a310b0d06bd06319e0e81",
+    "replay/dialogue_render.py": "82f9bd2735fd345b01b13d2105885724b5c72ea6b3566f4e860d203e8d9889db",
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/global_map.py": "0c02061b31042a0bdf6ecb583e2071f8234ea98dba1d336a4f2f5fe8d348b647",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044",
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "f90d66e02ba58e81f9c647ff3834659102017095fa44766e6deda704fcdf63cc",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/inv_reader.py": "4f451e4f6dbba672c9aa9dfa1868b02f9ff72cd338b66c77fcee089bf3ec5126",
+    "replay/inventory.py": "5df79197ecfc2146fe0b2e139623c0668cb4f998c38b81a26a3d65f4728c2dde",
+    "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/lvl_reader.py": "aeaa9ac5997ce4e21180f13e3fb94e4f8df1abea128ce1415da960435ee01d16",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/party.py": "a61e42e1336104f5a7ace8989fd9f435cab16b602553be5dd485b65bc543ca05",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/render_exits.py": "525e9c735058d463cb408167b37c0d56fa5c53bb1b4a83e65c107448760a81c6",
+    "replay/save_browser.py": "b688a6830539d864a59a15706dccbcda13e7cae320fc614567a2d8f33af1c3b4",
+    "replay/save_reader.py": "69799b37335c0c5461fc3a974a80d37e150804df2ac2e8d54475ec90a7725086",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/script_parser.py": "fc2bac068c599d641691d91023176152e4c15cc0e4c791b3386179d2e2cdf502",
+    "replay/sdb_text.py": "ffcaffe129c5202faafdf699a780d38b0e652220af74c4c6bcbfa52fd2fa197d",
+    "replay/sdsc_reader.py": "5d81296602eeb4c87d9eb2ac55abd1660cfa6fe6348a175effc14dba01d44c18",
+    "replay/sef_text.py": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807",
+    "replay/sound_map.py": "b4f1aa74efd05b70da180023943a42e35087db5fb7d7344eeaa0d65e19939440",
+    "replay/spell_fx.py": "e86a1b72b14dcafbfa946f92296c4325dbf738d3e10b32b90e8969bc22f489eb",
+    "replay/tdsc_reader.py": "cd47027cc0c0d36eafe876064696fa4fa68c6d0c789a211a1dcdbe141f9aab5e",
+    "replay/travel.py": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435"
+  },
+  "retained_artifact_hashes": {
+    "runs/iteration1076-zemfira-ally-acceptance/ally-ablation-scale1/acceptance.json": "dba04717bf08bcf92e7a4c65ccf77ed75833b0716e83e6aad295f2b76f204c9f",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-ablation-scale2/acceptance.json": "c45100d1969a616276fe21bac264b5b1153b136ac683ec82a41a29de27e34ce0",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-scale1/acceptance.json": "d30f4c87df1c82742ea9d841fd6278ab44ad53808624ec59d5942e9151561100",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-scale2/acceptance.json": "c206fe3cc77cb9ac0b9a82d0157f91652a2d4541f11eb60ef9002e144039ea68",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-unsupported-policy-scale1/acceptance.json": "299dc1bc31ee86a72088b66d77d1056c4fbd28c78d526748bee8db18baf28874",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-unsupported-policy-scale2/acceptance.json": "5cece3bba3fa4397d3bc89ac880cba47ac4fce393c49ca59a1c31be3a49cae36",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-wrong-actor-scale1/acceptance.json": "e9d41b7260403d5621fac9ddd9520f96d084192c8d13eee26a11da4b648cf968",
+    "runs/iteration1076-zemfira-ally-acceptance/ally-wrong-actor-scale2/acceptance.json": "78f68fbd784f486bdc4044edb2d544428968d1c8d44026746c91c68e999b45b2",
+    "runs/iteration1076-zemfira-ally-acceptance/viewer_verify.py": "c3d7c166f784eccf4dbab10331e021a92aa8ca07dd2ef6a947747027d058a1c8",
+    "runs/iteration1076-zemfira-ally-acceptance/build_harness.py": "4ae770f7b8a9a2ba952074972df4a2593fc579cd6e5ae3789245e07008888e4d",
+    "evidence/product-iteration-1074.json": "5443beb8a21a397b2a991522417a0cedf091411a998c9af93ed4bd97408578aa",
+    "evidence/product-iteration-1075.json": "e0222be54419f191d06230150e0ac0c09b5350e7c03c05e3f956ddf0d72c1ea9",
+    "evidence/product-iteration-1076.json": "5b0f21708b2b12434fb019176014faf5384cfaa1be600e9adbd76da961d04cde",
+    "evidence/native-server-full-disassembly-20260916.txt": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+    "runs/iteration1074-zemfira-ally-effect/query-allycmd-ghidra.log": "391ae32c8ba5d33ede02378c3e5c37b6f9c440341a39137885ebcef967e1a586",
+    "runs/iteration1074-zemfira-ally-effect/query-ordercode-ghidra.log": "6c8bd85f0610022bae8d0e0370361505d8bd12b166da683d0332bdc00f67118d",
+    "runs/iteration1074-zemfira-ally-effect/query-member-select-ghidra.log": "77531da12ed3895da3a2968c0dec2e076fe0f39c97176e9d630c209ba8cdc96d"
+  },
+  "consumer_record_population": 8,
+  "missing_refusal_retry_population": 4,
+  "ablation_without_in_session_restoration_population": 2,
+  "all_eight_recorded_clean_exit": true,
+  "nonowner_before_and_after": {
+    "AUTONOMOUS_RE_STATE.md": "1467a14f78f91f13b4f25d4e44e41568645620bd2eee481d87d16e0c5adf07ab",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6ee351b84b3babd99bc25b2bea01f2677af5c16d736bd13e0b212997d03799c8",
+    "reviews/workflow-status.json": "0cf3519541e826205e776553299609604f143a48bcfe5f91fd1fec494e27fcb4"
+  },
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "03257c996162abfcc3a23ef49761893a3d7600d51f218857ac2cd4a7704641aa",
+    "AUTONOMOUS_RE_REPORTS.md": "fd9ab31b5f06c64b870c05ae4838c5a322184edab2e1534381fb1542b2814461",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ec24c6f779f1d8d6d15c0e7455575fc900b6a9225b7ea9b2e85372fe5967cfc6",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "074cc9581e02c6999782a68900732e0e34dc4b9ebc4f119fb683950504bb2eb3"
+  },
+  "review_path": "reviews/review-RE-C037-r1.md",
+  "review_sha256": "ffbb92453c9cefad1733701be0b4975e514f38d86b8c0315278ee9ee67c0e57a",
+  "receipt_ready_written_last": true,
+  "no_reporter_or_cycle_close": true
+}

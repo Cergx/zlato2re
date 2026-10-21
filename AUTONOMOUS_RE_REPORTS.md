@@ -1,48 +1,49 @@
-<!-- re-reports {"cycle_id":"RE-C037","revision":1,"review_baseline":1073,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C037","revision":2,"review_baseline":1076,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C037 r1/G2,baseline/review1073,N4 NEW starts,0/4 interval,cycle0/10,
-firstunused1074. Coherent outcome: source-backed Zemfira4443 RS_AllyCmd
-targeting-policy effect plus actual required actor/policy setter AND consumed
-reader through authored9741/568 continuation and intended real-Tk consumer.
-No discarded effect,made-up debug flag or full combat AI prerequisite.
+RE-C037 r2/G2 OPEN,original baseline1073,review1076,N2 NEW starts,0/2
+interval,cycle3/10,firstunused1077. Preserve ALL three canonical starts/
+completed reports1074–1076 below;no unfinished,failed or interrupted IDs.
+r1 consumed3/4 and is REVIEWED PARTIAL,acceptance_met:false,not closed.
+No report reset,cycle rename,activation or closed-cycle reporter.
 
-RE-C036 CLOSED COMPLETED finalr5/G2,acceptance_met:true for its ORIGINAL
-bounded HeroName source/value-to-render contract.1065–1073=9/10 unique starts,
-nine completed canonical reports,no unfinished/failed/interrupted IDs.
-r1=4/4,r2=2/3,r3=1/3,r4=1/3,r5=1/2,N2,review1072.1073's eight-session
-positive/raw-ablation/missing/foreign recovery matrix at scales1/2 retains
-the actual helper and full900→15090→movement→observed callback-clean Quit.
-Cergx remains ADMITTED RL_5/slot1;no natural identity/native reply/AI upgrade.
-39 exit-time pins cover38 replay modules plus capture,not every local module/
-configured input or a proven pre-run immutable snapshot. Scheduled composed
-pixels are not native parity/independent desktop readback.1073 adds evidence,
-not new gameplay;C036 integration was1069/1070.
+Supported1076: real-Tk positive4443→9741/568/code1/POLICY_SET,568 close/
+re-entry persistence;matched ablation displays the page but reads NO_POLICY;
+both refused controls preserve state/roster/policy with no success delivery.
+All eight runs at scales1/2 resume movement and invoke callback-clean Quit.
+MISSING ORIGINAL RECOVERY: ablation never restores its effect in-session;
+wrong-actor and policy-connection arms restore inputs but only reopen886,
+never retry4391→4443 or deliver9741/read recovered policy. Clean exit and
+error clearing on reopen do not prove the restored command. Prior report
+claims remain verbatim historical records,qualified by the r1 review.
 
-FINAL C036r5 task plan and all nine canonical start/report bodies preserved
-VERBATIM with hashes under reviews/archive/RE-C036/ BEFORE this reset:
-task-plan-r5.md,iteration-reports.md,closure.json. Prior revisions/partial
-reviews and contradicted original claims remain historical,not rewritten.
-Review:reviews/review-RE-C036-r5.md. Closed-cycle ready receipt:
-reviews/transitions/RE-C036-to-RE-C037.json.
+Correct actor semantics: native by-name selection within partner's group;
+byte-exact policy table,unknown policy→0. Hero roster is admitted narrower
+scope,not general native group equivalence. Port refusals are PORT-level
+strictness;unknown native policy fallback is NOT the NULL actor failure.
+Native decision unsupported;code0 reads NO_POLICY.4462 evaluates4512/568/
+DO_NOT_FIGHT but lacks its own real consumer acceptance. No actor-motion/AI
+or native892/900 result/close/re-entry upgrade. Reply/marker/hit/dismiss
+remain calculated/PORT_ONLY;Kotar captured playback unchanged.
 
-Parent verifies specialist/provider metadata and verify-transition,aligns
-factual STATE/sole NEXT preserving1073/all lessons/history,then activates.
-Dispatch ONE fresh existing @task re-results-reporter AFTER activation with
-reviews/archive/RE-C036/reporter-inputs.json;verify unique complete Russian
-cycle_result and acknowledge reported --cycle RE-C036 before C037 RE.
-Do not apply revise/re-review this completed state/repeat older reporting.
-Reporting failure stays pending;no retry spin. Standing authorization continues.
+39 exit-time pins are38 replay modules plus name capture,not every local
+or configured input/pre-run immutability. Scheduled composed pixels are
+not native parity/independent desktop readback. C036/C035 completed,C034
+partial and all prior closures/reporting remain unchanged;project incomplete.
 
-C035 completed,C034 partial and all earlier closures/results remain unchanged.
-Native892/900 results/close/re-entry unobserved;4443/4462 currently unsupported;
-roster moves no actor;reply rows and marker/hit/dismiss calculated/PORT_ONLY.
-Native table setter/general identity/value tokens remain unsupported.
-Kotar's unrelated captured-name playback is untouched. Whole project incomplete.
+Verbatim pre-r2 plan/reports/global/user preimages verified BEFORE edits:
+reviews/archive/RE-C037/. revision1-closure.json says cycle_closed:false.
+Review:reviews/review-RE-C037-r1.md. Ready REVISION receipt:
+reviews/transitions/RE-C037-r1-to-r2.json. Parent verifies metadata and
+verify-revision,aligns factual STATE/sole NEXT,then applies revise,NOT activate.
+No new reporter. Re-read live gates;begin1077 once toward ORIGINAL composed
+positive/ablation→restore→actual retry/both refused→restore→actual retry at
+scales1/2,scheduled9741/568,actual readback,568 close/re-entry,movement/Quit.
+Review on acceptance or by2 NEW starts. Standing authorization continues.
 
 Append canonical start/report markers below through tools/re_workflow.py ONLY
-after required transition/reporting/live mode/STOP/one-primary/ownership gates.
+after required revision/live mode/STOP/one-primary/ownership gates.
 
 <!-- re-start {"iteration": 1074, "iteration_id": "Iteration1074", "cycle_id": "RE-C037", "started_utc": "2026-10-21T10:52:45.008845+00:00"} -->
 

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C037-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C037",
+  "next_cycle": "RE-C037",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 1076,
+  "preserved_iterations": [
+    1074,
+    1075,
+    1076
+  ],
+  "review_path": "reviews/review-RE-C037-r1.md",
+  "review_sha256": "ffbb92453c9cefad1733701be0b4975e514f38d86b8c0315278ee9ee67c0e57a",
+  "next_plan_sha256": "03257c996162abfcc3a23ef49761893a3d7600d51f218857ac2cd4a7704641aa",
+  "global_plan_sha256": "ec24c6f779f1d8d6d15c0e7455575fc900b6a9225b7ea9b2e85372fe5967cfc6",
+  "user_actions_sha256": "074cc9581e02c6999782a68900732e0e34dc4b9ebc4f119fb683950504bb2eb3",
+  "reports_sha256": "fd9ab31b5f06c64b870c05ae4838c5a322184edab2e1534381fb1542b2814461",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C037/task-plan-r1.md",
+      "sha256": "7d026c0f031b92e60eb0a25d7ab9fc93f42756af1ef00f646b8f7eddf142a05e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C037/iteration-reports-before-r2.md",
+      "sha256": "0dd1aaa777fee13249e6cd3bd5bcf8fe5b256196dea80ee88733c6935c45a8a1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C037/revision1-closure.json",
+      "sha256": "b61295199231f88748055a74c8247d653cf3e73eac95b986f9ab3a0ac6749325"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C037/global-plan-before-r2.md",
+      "sha256": "3d863ed8d316ae07c0d9ae523b01606ac945219c51f401244a692332cba0dfb7"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C037/user-actions-before-r2.md",
+      "sha256": "4f7fa1dc6d68bc84cc87ae76374dd062b87c58b6cc8241a43cca976a737d3423"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C037/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C037/revision2-verification.json",
+  "verification_sha256": "964b76a7e3a848bab4702444a5f8e4d204a763f8e095469de82ec8d0a1a80361",
+  "recovery_path": "reviews/transitions/RE-C037-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "30e245c5690860df641f7807204a7b4bccea6d12628d65be8f848ebd76f0a15a",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1073,
+  "cycle_started_iterations": 3,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 4,
+  "old_interval_unused_starts": 1,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "315df16629aa97434b0bec4927afe81f639557d42332f4e5f2accba5cd1264eb",
+  "original_consumer_acceptance_text_sha256": "47c24e9743e39fd05cbaec2a1a86f69fd493069e2a6d5bfd470ecedede2902a8",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Preserve high-water1076 and all history/lessons;qualify r1 as reviewed partial for original recovery acceptance,not a failed iteration or new cycle.",
+    "Positive4443/readback/render/close/re-entry and effect discrimination/refusals remain supported;four refused records never retry after restoration,two ablation records never restore in-session.",
+    "Native by-name partner-group lookup and byte-exact policy table supersede original interlocutor/casefold report prose;unknown native policy->0 differs from NULL actor write.",
+    "Keep actual decision unsupported and group-scope/admitted/PORT_ONLY/exit-time39-pin/composed-pixel limits;4462 evaluates but lacks consumer acceptance.",
+    "Verify-revision,align factual STATE/sole NEXT,then revise;do not activate,reset,re-report C036,or dispatch a C037 reporter."
+  ],
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C037-r1-to-r2.json with verify-revision; align factual STATE/sole NEXT preserving1076/all lessons/history and r1 corrections; apply revise,NOT activate. RE-C037 remains OPEN r2/G2,original baseline1073,review1076,N2 NEW,0/2 interval,cycle3/10,firstunused1077. Re-read live status/STATE/plan/mode/STOP/one-primary/ownership; begin1077 ONCE to finish ORIGINAL composed4443 recovery acceptance: positive,ablation->restore real effect->actual4391/4443 retry,and both refused inputs->restore->actual4391/4443 retry in their sessions at scales1/2 on one retained revision; preserve distinct failed/recovered reader results,scheduled9741/568,exact recovered delivery,error clearing,568 close/re-entry persistence,movement and callback-clean Quit. No native-decision/sibling-count/party-scope/native892 expansion now. Review on acceptance or by2 NEW starts. No cycle close,report reset,activation or reporter;standing authorization continues.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C037-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C037-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify completed child metadata;verify-revision;default aligns STATE/NEXT;revise;status;re-read live gates before begin1077. Reviewer does not apply these operations.",
+  "remaining_technical_work": "Original real-Tk recovery acceptance through actual4391/4443 retries after restoration at both scales,with separate failed/recovered snapshots and continuation. No production regression inferred.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Verbatim preimages and pre-revision recovery index written/verified before owner replacement. Original acceptance and three-start canonical suffix byte-exact;all eight retained results and same39-path exit-time maps/harness parsed/current-checked;nonowners,evidence,runs unchanged. Ready revision receipt written LAST. Parent owns factual alignment,metadata verification,application and subsequent runtime verification. No runtime/tests/builds/agents/git/model-map changes."
+}
