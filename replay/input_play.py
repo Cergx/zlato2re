@@ -951,11 +951,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 button.pack(fill='x')
                 state['inventory_inspection_buttons'].append(button)
             from inventory import carried_weight as _carried_weight
+            carried = None
+            carried_failed = False
             try:
                 carried = _carried_weight(binding.current_owner, items_pak)
             except (KeyError, OSError, ValueError):
+                # A missing or corrupt per-item weight source makes the
+                # whole total unknown: the summary says so instead of
+                # showing a partial total.
                 carried = None
-            if carried is None:
+                carried_failed = True
+            if carried_failed:
+                summary = (
+                    'Carried weight: unavailable. A required per-item weight '
+                    'source is missing or corrupt, so no total is shown. The '
+                    'maximum carry is unsupported: the native maximum is the '
+                    'actor own attribute formula and no denominator is '
+                    'modelled.\n'
+                    'Select an exact bound current-owner record. This '
+                    'PORT_ONLY control inspects packaged text only; it does '
+                    'not use or equip.')
+            elif carried is None:
                 summary = (
                     'Select an exact bound current-owner record. The carried '
                     'weight is not available for this owner.')

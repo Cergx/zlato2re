@@ -107,3 +107,23 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** The r1 interval review, due after this fourth start. The successor direction is the client actor proxy's vtable store — the only remaining route to the `+0x3C` accessor — and, if that stays closed, the explicit decision to keep the engine-side rule unrecovered and to carry the port's reconstruction with its stated limits. Evidence: `evidence/product-iteration-1091.json`; runs: `runs/iteration1091-actor-proxy-vtable-*/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1092, "iteration_id": "Iteration1092", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:56:47.939290+00:00"} -->
+
+<!-- re-report {"iteration": 1092, "iteration_id": "Iteration1092", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "d6f68140689bc2a24840e1ce29749fee2cec796dd8113039475dda325b855877"} -->
+# Iteration1092 — RE-C039 r2 (G3, 1/3) — the total fails closed and the receiver chain is concrete
+
+**Outcome: completed.** The r1 review's two blocking findings are closed: the carried-weight total can no longer present a partial sum as a complete one, and the native's receiver chain is now concrete.
+
+**The carried-weight total now fails closed (production change, the r1 review's finding).** `inventory.carried_weight` no longer skips a per-item record whose weight source cannot be resolved — a missing or corrupt required source raises, so a partial total can never appear as a complete one, while a RESOLVED zero weight (the 812 money) still contributes nothing as a legitimate zero. The live summary distinguishes the two and shows «Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown» for a failed source. A contract test pins the behaviour.
+
+**The receiver chain is concrete (proven static, the retained decompilation of the panel renderer).** The client's panel renderer `FUN_120661CC` calls the weight producer `FUN_1201E92C` as `FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30)` — the receiver owner is the CLIENT'S GLOBAL ACTOR PROXY at `DAT_12110EFC`, the second argument is the actor key, and the two out-parameters are the carried and the maximum values. The proxy's own key setter is the one the producer calls when the key differs, so the proxy is the object the engine's carried total belongs to.
+
+**The proxy's global has 257 read-and-write references (proven static, the retained reference query).** The query on `DAT_12110EFC` returns 257 references, so the proxy is a shared client object rather than a per-entity one, and its construction that writes the class's vptr store is the single remaining link to the `+0x3C` accessor; the broad table census is explicitly not repeated.
+
+**The rendered scale1/2 matrix is not yet proven (honest limit).** The connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales. The source refusal is now implemented fail-closed in the port, but its live rendering and the matrix's scale coverage are the next start's work.
+
+**Nothing was fabricated.** No accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the two Ghidra queries are retained with their manifests. The suite is 444 tests OK.
+
+**Next.** Iteration1093 exercises the rendered scale1/2 matrix in the live consumer — the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration — and continues the proxy's construction and vptr store towards the `+0x3C` accessor. Evidence: `evidence/product-iteration-1092.json`; runs: `runs/iteration1092-panel-receiver-chain/`, `runs/iteration1092-proxy-global-refs/`.
+<!-- /re-report -->

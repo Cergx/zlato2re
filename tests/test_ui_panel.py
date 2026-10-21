@@ -509,6 +509,20 @@ class TestUiPanel(unittest.TestCase):
         # An invalidated owner carries nothing.
         self.assertEqual(carried_weight(None, items), 0)
 
+    def test_the_carried_weight_fails_closed_on_a_failed_weight_source(self):
+        # A missing or corrupt per-item weight source makes the WHOLE total
+        # unknown: the aggregate must not return a partial total that could
+        # pass for a complete one.
+        from inventory import (CurrentInventory, CurrentItem, carried_weight)
+
+        items = Pak(os.path.join(BASE, 'items.pak'))
+        owner = CurrentInventory(
+            (CurrentItem(0x19, 1019, 1, 0x28, 1),
+             CurrentItem(0x19, 0x7FFFFFF, 1, 0x28, 1)),
+            0, 0)
+        with self.assertRaises(Exception):
+            carried_weight(owner, items)
+
     def test_item1019_weight_is_the_packaged_stat_tail_value(self):
         import struct
 

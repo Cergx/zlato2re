@@ -53,9 +53,12 @@ def carried_weight(current_owner, items_pak):
     bracelet and the zero-unit money.
 
     This port's aggregate is the sum of the carried records' packaged
-    weights in the native's own 0.1 kg unit, and a record without a
-    packaged weight contributes nothing, which is how the money is
-    excluded from the carry.
+    weights in the native's own 0.1 kg unit. A record whose packaged weight
+    RESOLVES to zero - the money among them - contributes nothing, which
+    is how the money is excluded from the carry. A record whose weight
+    source is MISSING or CORRUPT is a different case: the total is then
+    incomplete, and this function FAILS CLOSED instead of returning a
+    partial total that could pass for a complete one.
 
     Counting a record ONCE, instead of multiplying its weight by the
     stack amount, is a PORT-level choice: the retained oracle does not
@@ -72,12 +75,10 @@ def carried_weight(current_owner, items_pak):
 
     total = 0
     for item in getattr(current_owner, 'items', ()):
-        try:
-            weight = resolve_item_weight(items_pak, item.item_reference)
-        except (KeyError, OSError, ValueError):
-            # A record with no packaged weight (the money among them)
-            # carries nothing.
-            continue
+        # No silent skip: a missing or corrupt weight source makes the
+        # whole total unknown, and the caller must show that instead of a
+        # partial total.
+        weight = resolve_item_weight(items_pak, item.item_reference)
         total += weight.raw_units
     return total
 

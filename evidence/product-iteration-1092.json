@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1092,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 2,
+  "title": "The carried-weight total now fails closed on a missing or corrupt per-item source, and the native's receiver chain is concrete: the panel renderer calls the producer with the client's global actor proxy",
+  "status": "FAIL_CLOSED_TOTAL_AND_RECEIVER_CHAIN",
+  "missing_gameplay_contract": "The r1 review required the fail-closed whole-total handling, the concrete receiver/construction/vptr chain, and the original rendered scale1/2 matrix. The first two are delivered here; the rendered matrix at both scales is the next start.",
+  "method": "A production change to the aggregate with its contract test, and a read-only decompilation of the client's panel renderer plus a reference query on the actor proxy's global, both retained with their manifests.",
+  "uncertainty_reduced": [
+    "THE CARRIED-WEIGHT TOTAL NOW FAILS CLOSED (production change, the r1 review's finding): inventory.carried_weight no longer skips a per-item record whose weight source cannot be resolved. A missing or corrupt required source raises, so a partial total can never appear as a complete one; a RESOLVED zero weight - the 812 money - still contributes nothing, which is a legitimate zero and not an omission. The live summary distinguishes the two: a failed source shows 'Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown', while a resolved zero shows the total.",
+    "THE RECEIVER CHAIN IS CONCRETE (PROVEN_STATIC, the retained decompilation of the panel renderer): the client's panel renderer FUN_120661CC calls the weight producer FUN_1201E92C as FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30) - the receiver owner is the CLIENT'S GLOBAL ACTOR PROXY at DAT_12110EFC, the second argument is the actor key, and the two out-parameters are the carried and the maximum values. The proxy's own key setter is the one the producer calls when the key differs, so the proxy is the object the engine's carried total belongs to.",
+    "THE PROXY'S GLOBAL HAS 257 READ-AND-WRITE REFERENCES (PROVEN_STATIC, the retained reference query): the query on DAT_12110EFC returns 257 references, so the proxy is a shared client object rather than a per-entity one; the construction that writes its class's vptr store is therefore the single remaining link to the +0x3C accessor, and the broad table census is explicitly not repeated.",
+    "THE RENDERED SCALE1/2 MATRIX IS NOT YET PROVEN (HONEST LIMIT): the connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales; the source refusal is now implemented fail-closed in the port, but its live rendering and the matrix's scale coverage are the next start's work.",
+    "NOTHING WAS FABRICATED: no accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the two Ghidra queries are retained with their manifests."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The carried-weight total fails closed: a missing or corrupt per-item weight source yields no total and a visible 'unavailable' summary instead of a partial sum."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "changed_files": [
+      "replay/inventory.py",
+      "replay/input_play.py",
+      "tests/test_ui_panel.py"
+    ],
+    "reason": "The r1 review found that the aggregate silently skipped a failed weight source, so a partial total could pass for a complete one."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1092-panel-receiver-chain/query-ghidra.log and run-manifest.json - the read-only decompilation of the client's panel renderer with the producer call",
+      "runs/iteration1092-proxy-global-refs/query-ghidra.log and run-manifest.json - the reference query on the actor proxy's global",
+      "tests/test_ui_panel.py - the fail-closed contract test for the aggregate"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 444 tests OK",
+      "targeted": "python -m unittest tests.test_ui_panel -> 20 tests OK, including the new fail-closed contract test"
+    }
+  },
+  "remaining_limits": [
+    "The rendered scale1/2 matrix - the connection-only ablation, the weight-source refusal and the same-session restoration - is not yet exercised in the live consumer at both scales.",
+    "The native's carried-weight accessor (the client actor proxy's vtable slot +0x3C) is still not identified; the proxy's construction and vptr store is the single remaining link.",
+    "The port's once-per-record rule remains a port-level choice that agrees with the oracle on the admitted subset.",
+    "The maximum carry is not modelled and no capacity denominator is exposed.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1093 - exercise the rendered scale1/2 matrix in the live consumer: the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration; and continue the proxy's construction and vptr store towards the +0x3C accessor.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1092
+  }
+}
