@@ -160,14 +160,18 @@ class UnsupportedPolicy(ValueError):
 def policy_code(name):
     """The native policy code of one policy name, or None when unknown.
 
-    The native returns 0 for an unknown name, which is the code of
-    CMD_ALLY_DO_NOT_FIGHT; the port reports the unknown name as unsupported
-    instead of silently applying a policy nobody asked for.
+    The native lookup (FUN_140421a8) compares the name BYTE FOR BYTE against
+    the CMD_ALLY_* literals - there is no case folding - and falls back to 0
+    (CMD_ALLY_DO_NOT_FIGHT) for a name it does not know. This port compares
+    byte-exactly too and reports the unknown name as unsupported instead of
+    silently applying a policy nobody asked for; that strictness is a
+    PORT-level decision, because the native's own fallback would apply
+    CMD_ALLY_DO_NOT_FIGHT.
     """
     if not isinstance(name, str) or not name:
         raise UnsupportedPolicy('the policy name is missing')
     for known, code in POLICY_CODES.items():
-        if known.casefold() == name.casefold():
+        if known == name:
             return code
     return None
 

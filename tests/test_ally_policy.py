@@ -31,8 +31,13 @@ class PolicyTableTests(unittest.TestCase):
         self.assertEqual(policy_code('CMD_ALLY_HERO_TARGET'), 4)
         self.assertEqual(policy_code('CMD_ALLY_NOT_HERO_TARGET'), 5)
 
-    def test_the_comparison_is_case_insensitive(self):
-        self.assertEqual(policy_code('cmd_ally_all_target'), 1)
+    def test_the_lookup_is_byte_exact_like_the_native(self):
+        # The native lookup (FUN_140421a8) compares the name byte for byte;
+        # a differently cased name is not one of its literals.
+        self.assertIsNone(policy_code('cmd_ally_all_target'))
+        with self.assertRaises(UnsupportedPolicy):
+            apply_policy_command(PARTY, AllyPolicyState(),
+                                  'cmd_ally_all_target', person=PARTY[0])
 
     def test_an_unknown_policy_is_unsupported(self):
         self.assertIsNone(policy_code('CMD_ALLY_SOMETHING_ELSE'))
@@ -49,6 +54,15 @@ class PolicyApplicationTests(unittest.TestCase):
         self.assertEqual(result['readback'], 'POLICY_SET')
         self.assertEqual(result['policy_code'], 1)
         self.assertEqual(result['policy_name'], 'CMD_ALLY_ALL_TARGET')
+
+    def test_a_refused_policy_leaves_no_partial_effect(self):
+        # The policy is resolved before the branch is committed, so an
+        # unknown policy or an actor outside the party changes nothing.
+        policies = AllyPolicyState()
+        with self.assertRaises(UnsupportedPolicy):
+            apply_policy_command(PARTY, policies, 'CMD_ALLY_NOPE',
+                                  person=PARTY[0])
+        self.assertEqual(policies.policy_of(PARTY[0]), None)
 
     def test_a_member_without_a_policy_reads_back_as_none(self):
         policies, result = apply_policy_command(
