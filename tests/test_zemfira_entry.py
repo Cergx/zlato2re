@@ -148,7 +148,7 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
         self.assertEqual(page['keys'], [NATIVE_PHRASE_KEY, *NATIVE_REPLY_KEYS])
         self.assertEqual(page['lines'][0], NATIVE_PHRASE_TEXT)
         self.assertEqual(page['speaker'], 'Земфира')
-        self.assertEqual(page['selectable_keys'], ())
+        self.assertEqual(page['selectable_keys'], NATIVE_REPLY_KEYS)
         self.assertEqual(page['source'], 'CSCRIPT_CALCULATED')
         self.assertEqual(page['state_writes'], ())
 
@@ -159,6 +159,37 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
         del rows['L23_IvlisHome_HelpIvlis']
         with self.assertRaises(DialogueEntryError):
             _calculated_zemfira_page(scripts_pak(), sdb_pak(), rows)
+
+    def test_reply_892_closes_the_dialogue_without_a_state_write(self):
+        from input_play import _calculated_zemfira_page
+
+        page = _calculated_zemfira_page(scripts_pak(), sdb_pak(), slot1_rows())
+        self.assertEqual(page['selectable_keys'], NATIVE_REPLY_KEYS)
+        self.assertEqual(page['calculated_only_selectable_keys'],
+                         NATIVE_REPLY_KEYS)
+        reply = _calculated_zemfira_page(
+            scripts_pak(), sdb_pak(), slot1_rows(),
+            last_phrase=NATIVE_PHRASE_KEY, last_answer=892)
+        self.assertTrue(reply['close_requested'],
+                        'the authored 892 reply does not request a close')
+        self.assertEqual(reply['keys'], [],
+                         'the closing reply still produced a page')
+        self.assertEqual(reply['keys'], [])
+        self.assertEqual(reply['state_writes'], ())
+        self.assertEqual(reply['selected_reply_key'], 892)
+
+    def test_the_other_authored_replies_open_their_own_pages(self):
+        from input_play import _calculated_zemfira_page
+
+        for selected, phrase, replies in ((6645, 899, (900,)),
+                                          (4391, 4394, (4443, 4462, 4502))):
+            with self.subTest(reply=selected):
+                page = _calculated_zemfira_page(
+                    scripts_pak(), sdb_pak(), slot1_rows(),
+                    last_phrase=NATIVE_PHRASE_KEY, last_answer=selected)
+                self.assertEqual(page['keys'][0], phrase)
+                self.assertEqual(page['keys'][1:], list(replies))
+                self.assertFalse(page['close_requested'])
 
 
 if __name__ == '__main__':

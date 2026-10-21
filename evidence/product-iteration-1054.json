@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1054,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 1,
+  "title": "Authored Zemfira reply 892 executes through the existing script and delivery producers",
+  "status": "REPLY_ROUTE_INTEGRATED_AND_ACCEPTED_AT_SCALES_1_AND_2; NATIVE_REPLY_SELECTION_UNOBSERVED",
+  "missing_gameplay_contract": "What is the exact authored 886->892 selected-reply contract - its state reads and writes, its close or effect, and its re-entry - and can the port execute that one authored reply through the existing script/session/delivery consumer and then resume the target and movement path?",
+  "method": "Recovery of the reply contract from the exact packaged D143 graph with the port's own strict evaluator, integration of the calculated reply selection into the existing delivery and presentation producers, and two fresh real-Tk RL_5 sessions that drive the real viewer through the target click, the reply control, the re-entry and the resumed movement.",
+  "uncertainty_reduced": [
+    "The authored reply contract is recovered exactly from the packaged graph. With the shown phrase 886 and the selected reply key 892 the D143 graph produces NO further phrase, requests a close, writes NO state and produces no deferred, item or audio command: the 892 branch («Ни о чем. Пойдем дальше.») is the authored close path. The two other authored replies open their own pages: 6645 -> D_Say(899) with reply 900, and 4391 -> D_Say(4394) with replies 4443, 4462 and 4502.",
+    "The reply now executes through the EXISTING producers in the real viewer. The calculated Zemfira page carries its reply rows as calculated choices, the reply control recomputes the page with the shown phrase and the selected key, and the resulting close goes through the same DialogueDelivery close header and DialoguePresentation clear path the initial page already used. The native reply selection was never observed, so the control is labelled as a calculated PORT_ONLY choice, and the closed reply is recorded with its key, its state writes and its source.",
+    "Both scales accept the whole route: the target click opens the source-calculated page, the authored 892 reply closes it with no state write, the target opens the page again through the current camera, the modal still blocks the ground input, the PORT_ONLY dismissal closes the page, and the movement resumes and settles on [71,79]. Each session delivered four presentation records (DISPLAYED, CLEARED by the reply, DISPLAYED again, CLEARED by the dismissal) with 0 errors, 0 failures and 0 callback exceptions.",
+    "The recovery is source-backed rather than assumed: the reply rows come from the same packaged graph and the same configured-save entry inputs as the initial page, and the only new producer is the explicit dialogue state (the shown phrase and the selected reply key) that the native script state carries."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The calculated Zemfira page now offers its three authored reply rows as calculated choices, and selecting one executes that authored branch through the existing delivery and presentation producers.",
+    "The authored 892 reply closes the dialogue through the authored close branch with no state write, after which the target can be opened again and the movement resumed."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "files": [
+      "replay/dialogue_entry.py",
+      "replay/input_play.py",
+      "tests/test_zemfira_entry.py",
+      "tests/run_all.py"
+    ],
+    "reason": "The reply contract is recovered from the exact packaged graph, so the port can execute that authored branch through the producers it already owns instead of hardcoding a response table or replaying a captured page."
+  },
+  "verification": {
+    "reply_contract": {
+      "source": "the exact packaged member scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs, evaluated by replay/cs_dialogue.py with the configured slot1 RL_5 save's persisted entry inputs",
+      "892": "no phrase, close requested, no state write, no deferred/item/audio command",
+      "6645": "D_Say(899) with D_Answer(900)",
+      "4391": "D_Say(4394) with D_Answer(4443), D_Answer(4462), D_Answer(4502)"
+    },
+    "acceptance_scale1": {
+      "run": "runs/iteration1054-zemfira-reply/reply-scale1c",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
+      "flow": "target click -> page open -> reply 892 selected -> page closed (closed_reply {selected_reply_key 892, state_writes [], source CSCRIPT_CALCULATED}) -> target re-opened through camera [176,342] -> modal blocked -> dismissal -> movement settled on [71,79]"
+    },
+    "acceptance_scale2": {
+      "run": "runs/iteration1054-zemfira-reply/reply-scale2",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the same flow and the same closed-reply record"
+    },
+    "tests": {
+      "test_zemfira_entry.py": "14 tests OK, including the 892 close contract and the 6645/4391 page contracts",
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK"
+    }
+  },
+  "remaining_limits": [
+    "The native reply selection was never observed: the reply control is a calculated PORT_ONLY choice, and the native close through a numbered reply row is still unobserved (no dismissal was observed after an injected ESC, and no positive game-level keyboard-delivery control was run).",
+    "Only the 892 close branch is exercised in the viewer; the 6645 and 4391 topic pages are recovered and tested but not yet delivered through the viewer.",
+    "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position, and the global-map actor's native dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved.",
+    "The other configured saves' pages still fail closed on the unsupported 'money' predicate."
+  ],
+  "next_milestone": "Iteration1055 - deliver the 6645 and 4391 topic pages through the same calculated reply path and accept the topic flow at scales 1/2, and record the native reply ordering separately with a positively gated page and a frame-derived FIRST NUMBERED row; do not repeat the ESC probe. Keep the reply control labelled as calculated, keep the marker/hit/dismiss policy PORT_ONLY, and keep the global-map dispatch and reply effects unproven.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1054
+  }
+}

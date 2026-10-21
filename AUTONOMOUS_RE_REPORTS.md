@@ -26,3 +26,21 @@ execution/effects/close remain unknown. C032 historical partial closure unchange
 All prior revision archives, reports and failed attempt paths remain preserved.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1054, "iteration_id": "Iteration1054", "cycle_id": "RE-C034", "started_utc": "2026-10-21T05:57:02.321110+00:00"} -->
+
+<!-- re-report {"iteration": 1054, "iteration_id": "Iteration1054", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "88205315313008adbf9f23773e38bcfa73231f851b4e9bcf910e6ba05f3ba59b"} -->
+# Iteration1054 — RE-C034 r1 (G2, 1/4) — the authored Zemfira reply executes
+
+**Outcome: completed.** The authored reply contract is recovered exactly from the packaged graph, the calculated reply selection is integrated into the existing delivery and presentation producers, and the whole route is accepted at scales 1 and 2.
+
+**The reply contract is recovered exactly (PROVEN_STATIC).** With the shown phrase 886 and the selected reply key 892, the packaged D143 graph produces no further phrase, REQUESTS A CLOSE, writes no state and produces no deferred, item or audio command: the 892 branch («Ни о чем. Пойдем дальше.») is the authored close path. The two other authored replies open their own pages: 6645 → D_Say(899) with reply 900, and 4391 → D_Say(4394) with replies 4443, 4462 and 4502. The recovery uses the same exact packaged member and the same configured-save entry inputs as the initial page, so the only new producer is the explicit dialogue state the native script carries (the shown phrase and the selected reply key).
+
+**The route executes through the existing producers (PROVEN_RUNTIME, scales 1 and 2).** The calculated page carries its reply rows as calculated choices; the reply control recomputes the page with the shown phrase and the selected key; the resulting close goes through the same `DialogueDelivery` close header and `DialoguePresentation` clear path the initial page already used. Each session delivered four presentation records — DISPLAYED, CLEARED by the reply, DISPLAYED again, CLEARED by the dismissal — with 0 errors, 0 failures and 0 callback exceptions. The observed flow is: the target click opens the page; the authored 892 reply closes it with no state write (closed-reply record: key 892, no state writes, source `CSCRIPT_CALCULATED`); the target opens the page again through the changed camera `[176,342]`; the modal still blocks the ground input; the PORT_ONLY dismissal closes the page; and the movement resumes and settles on `[71,79]`.
+
+**Production.** `replay/dialogue_entry.py` gained the calculated reply state; `replay/input_play.py` gained the reply rows, the selection, the calculated close, and the choice frame in every viewer mode; `tests/test_zemfira_entry.py` grew to 14 tests covering the 892 close contract and the 6645/4391 page contracts. The suite is 406 tests OK.
+
+**Limits.** The native reply selection was never observed, so the control is a labelled calculated PORT_ONLY choice; only the 892 close branch is exercised in the viewer; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position; and the global-map native dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved.
+
+**Next.** Iteration1055 delivers the authored 6645 and 4391 topic pages through the same calculated reply path and accepts that flow at scales 1 and 2, and separately attempts the native reply ordering with a positively gated page and a frame-derived first numbered row — deriving the numbered row separately from the prompt band and inspecting the selected point before the bounded mouse action. The ESC probe and the seven equivalent failed close probes are not repeated. Evidence: `evidence/product-iteration-1054.json`; runs: `runs/iteration1054-zemfira-reply/`.
+<!-- /re-report -->

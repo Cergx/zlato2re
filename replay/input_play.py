@@ -610,6 +610,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'spell_frames': None,
         'zemfira_target': None, 'zemfira_page': None,
         'zemfira_dismiss_button': None,
+        'zemfira_save_rows': None, 'zemfira_closed_reply': None,
         'movement_after_id': None,
     }
     from interaction import DialoguePresentation
@@ -666,7 +667,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if dialogue_pages else None)
     if audio_status_label is not None:
         audio_status_label.pack()
-    dialogue_choice_frame = tkinter.Frame(root) if dialogue_pages else None
+    # The choice frame also carries the calculated Zemfira reply rows, so
+    # it exists in every viewer mode; it is packed only when a page has
+    # selectable rows.
+    dialogue_choice_frame = tkinter.Frame(root)
     # PORT_ONLY dismiss control for the calculated Zemfira page. The native
     # close policy of that dialogue was not recovered, so the control is
     # labelled and explicit instead of implying a native dismissal.
@@ -1722,7 +1726,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 anchor='w', justify='left',
                 wraplength=max(240, frame_width - 24),
                 command=lambda selected_key=key:
-                    select_calculated_choice(selected_key))
+                    (select_calculated_zemfira_choice(selected_key)
+                     if state['dialogue_index'] == 'zemfira_initial'
+                     else select_calculated_choice(selected_key)))
             button.pack(fill='x')
             state['dialogue_choice_buttons'].append(button)
         if state['dialogue_choice_buttons']:
@@ -1753,7 +1759,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                  or (index == 'retained_repeat'
                      and state['dialogue_admission'] == 'retained_repeat')
                  or (index == 'calculated_farewell'
-                     and state['dialogue_admission'] == 'initial')))
+                     and state['dialogue_admission'] == 'initial')
+                 or index == 'zemfira_initial'))
         if is_calculated_choice_page:
             if (dialogue_choice_frame is not None
                     and state['dialogue_choice_buttons']
@@ -2357,12 +2364,85 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         state['dialogue_delivery'] = next_delivery
         state['zemfira_page'] = page
+        state['zemfira_save_rows'] = save_rows
         state['dialogue_page'] = page
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_index'] = 'zemfira_initial'
         state['dialogue_error'] = None
         show_zemfira_dismiss_control()
+        show_dialogue_choice_buttons(page)
         refresh()
+
+    def receive_calculated_zemfira_page(page):
+        """Deliver a calculated Zemfira page through the existing producers."""
+        delivery = state['dialogue_delivery']
+        if (delivery is None or delivery.generation != presentation.cached_id
+                or presentation.closed):
+            raise ValueError('calculated Zemfira page lacks a synchronized dialogue')
+        next_delivery, header = delivery.page(page['keys'][0], page['keys'][1:])
+        if presentation.receive(header, lambda _record: page) != 'DISPLAYED':
+            raise ValueError('viewer cache rejected the calculated Zemfira header')
+        state['dialogue_delivery'] = next_delivery
+        state['zemfira_page'] = page
+        state['dialogue_page'] = page
+        state['dialogue_page_kind'] = 'calculated'
+        state['dialogue_index'] = 'zemfira_initial'
+        state['dialogue_error'] = None
+        show_dialogue_choice_buttons(page)
+        refresh()
+
+    def close_calculated_zemfira_dialogue(calculated):
+        """Close the calculated page through the existing delivery producer."""
+        delivery = state['dialogue_delivery']
+        if delivery is None or presentation.closed:
+            raise ValueError('calculated Zemfira close lacks an active dialogue')
+        next_delivery, close_header = delivery.close()
+        if presentation.receive(close_header, lambda _record: None) != 'CLEARED':
+            raise ValueError('calculated Zemfira close header did not clear the presentation')
+        state['dialogue_delivery'] = next_delivery
+        state['zemfira_page'] = None
+        state['dialogue_page'] = None
+        state['dialogue_page_kind'] = None
+        state['dialogue_index'] = None
+        state['dialogue_error'] = None
+        state['zemfira_closed_reply'] = {
+            'selected_reply_key': calculated.get('selected_reply_key'),
+            'state_writes': calculated.get('state_writes', ()),
+            'source': 'CSCRIPT_CALCULATED',
+        }
+        clear_dialogue_choice_buttons()
+        hide_zemfira_dismiss_control()
+        refresh()
+
+    def select_calculated_zemfira_choice(selected_key):
+        """Apply one authored reply through the existing script/delivery path.
+
+        The reply is calculated from the packaged graph with the shown phrase
+        and the selected reply key. A native reply selection was never
+        observed, so the control is a calculated choice only.
+        """
+        page = state['zemfira_page']
+        if (state['scene_changed'] or page is None
+                or state['dialogue_page_kind'] != 'calculated'
+                or state['dialogue_index'] != 'zemfira_initial'
+                or selected_key not in page.get('selectable_keys', ())):
+            return
+        try:
+            calculated = _calculated_zemfira_page(
+                scripts_pak, sdb_pak, state['zemfira_save_rows'],
+                last_phrase=page['keys'][0], last_answer=selected_key)
+        except ValueError as exc:
+            state['dialogue_error'] = str(exc)
+            refresh()
+            return
+        try:
+            if calculated['close_requested']:
+                close_calculated_zemfira_dialogue(calculated)
+            else:
+                receive_calculated_zemfira_page(calculated)
+        except ValueError as exc:
+            state['dialogue_error'] = str(exc)
+            refresh()
 
     def start_kotar_dialogue():
         if (not dialogue_pages or state['scene_changed']
@@ -3096,18 +3176,24 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
         'close_requested': result['close_requested'],
     }
 
-def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows):
-    """Calculate the Земфира initial page from the authored graph.
+def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
+                             last_phrase=None, last_answer=None):
+    """Calculate a Земфира page from the authored graph.
 
     The page is produced by the strict evaluator from the exact packaged
-    D143 graph and the persisted entry inputs; no captured page is replayed
-    and no reply is selected. The speaker label is the level person record's
-    display name, not a recovered native speaker attribution.
+    D143 graph and the persisted entry inputs; no captured page is replayed.
+    A reply selection supplies the shown phrase and the selected reply key,
+    which is how the authored script state advances. The speaker label is the
+    level person record's display name, not a recovered native speaker
+    attribution, and the reply rows are offered as calculated choices only:
+    the native reply selection was never observed.
     """
     from dialogue_entry import (ZEMFIRA_DISPLAY_NAME, page_text,
-                                zemfira_initial_page)
+                                zemfira_calculated_page)
 
-    result = zemfira_initial_page(pak_scripts, save_rows)
+    result = zemfira_calculated_page(pak_scripts, save_rows,
+                                     last_phrase=last_phrase,
+                                     last_answer=last_answer)
     keys = ([] if result['phrase_key'] is None else
             [result['phrase_key'], *result['reply_keys']])
     rows = page_text(pak_sdb, keys[0], keys[1:]) if keys else []
@@ -3119,8 +3205,9 @@ def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows):
         'lines': [text for _key, text in rows],
         'keys': keys,
         'display_keys': keys,
-        'selectable_keys': (),
-        'selected_reply_key': None,
+        'selectable_keys': tuple(keys[1:]),
+        'calculated_only_selectable_keys': tuple(keys[1:]),
+        'selected_reply_key': last_answer,
         'source': 'CSCRIPT_CALCULATED',
         'audio_commands': result['audio_commands'],
         'deferred_commands': result['deferred_commands'],

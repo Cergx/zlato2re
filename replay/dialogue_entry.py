@@ -183,17 +183,31 @@ def zemfira_graph(pak_scripts, member=ZEMFIRA_DIALOGUE_MEMBER):
     return parsed['nodes']
 
 
+def zemfira_calculated_page(pak_scripts, save_rows, last_phrase=None,
+                            last_answer=None):
+    """Calculate a Земфира page for an explicit dialogue state.
+
+    The default state is the fresh entry: LastPhrase 0 with the persisted
+    LastAnswer. A reply selection supplies the shown phrase and the selected
+    reply key, which is how the native script state advances.
+    """
+    from cs_dialogue import evaluate_supported_dialogue
+
+    state = zemfira_entry_state(save_rows)
+    if last_phrase is not None:
+        state['LastPhrase'] = float(last_phrase)
+    if last_answer is not None:
+        state['LastAnswer'] = float(last_answer)
+    return evaluate_supported_dialogue(zemfira_graph(pak_scripts), state)
+
+
 def zemfira_initial_page(pak_scripts, save_rows):
     """Calculate the Земфира initial page from the exact packaged graph.
 
     Returns the strict evaluator result: phrase_key, reply_keys and the
     calculated state. No reply is selected and no effect is applied.
     """
-    from cs_dialogue import evaluate_supported_dialogue
-
-    nodes = zemfira_graph(pak_scripts)
-    state = zemfira_entry_state(save_rows)
-    return evaluate_supported_dialogue(nodes, state)
+    return zemfira_calculated_page(pak_scripts, save_rows)
 
 
 def page_text(pak_sdb, phrase_key, reply_keys):
