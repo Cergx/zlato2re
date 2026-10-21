@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C034",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "decision": "revise_approach",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1053,
+  "old_review_baseline": 1057,
+  "review_baseline": 1059,
+  "iterations": [
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059
+  ],
+  "iteration_range": [
+    1054,
+    1059
+  ],
+  "counted_starts": 6,
+  "completed_reports": 6,
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iterations": [],
+  "old_interval_budget": 2,
+  "old_interval_iterations": [
+    1058,
+    1059
+  ],
+  "old_interval_starts_consumed": 2,
+  "new_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "original_acceptance_preserved": true,
+  "accounting_correction": "Canonical C034 starts1054-1059 total six. Closed C033 five starts1049-1053 remain separately archived. No starts fabricated, erased, renumbered or reclassified.",
+  "outcome": "Partial: real reply-only ablation and dismissal-not-reply controls pass both scales without new production behavior. Actual invalid/stale/duplicate controls and native892 result/closure/re-entry remain unmet. Fresh-handle source repair present; stale fallback persists;1059 no-cursor-move read never reached.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C034/task-plan-r2.md",
+      "sha256": "af90a68f7d661aa27729ad4d22f0104c2c1023baef09d7cb380db763b705eb24"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C034/iteration-reports-before-r3.md",
+      "sha256": "c45a68288966da98e7244ac9d7962138328b49c4f6cacf28cae7e2dc7c76c08d"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C034/global-plan-before-r3.md",
+      "sha256": "455da0b121d777c8bc73de9e7f7a7ef08237a72bbf25e9c1fed5af15be5173b9"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C034/user-actions-before-r3.md",
+      "sha256": "5cf30bc355622215c0bcfb8792b8b012cffe34f1fdb7109c9d5de231a42af355"
+    }
+  ],
+  "review_path": "reviews/review-RE-C034-r2.md",
+  "review_sha256": "62f58b0fbe55c84837a0f8d177e86bbd7a0f68695b96c92e851764d4c64d9e20",
+  "verification_path": "reviews/archive/RE-C034/revision3-verification.json",
+  "verification_sha256": "889cfb77be2e0d20aa2864dae8dc4dc9306defd129978b786858475ea69bfe8b",
+  "recovery_path": "reviews/transitions/RE-C034-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "b2a0381b46b3ab345fc73b452a68b94cc848ada43a5fc7680a5283883b65284d"
+}

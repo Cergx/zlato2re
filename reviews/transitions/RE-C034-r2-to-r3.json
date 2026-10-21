@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C034-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C034",
+  "next_cycle": "RE-C034",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1059,
+  "preserved_iterations": [
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059
+  ],
+  "review_path": "reviews/review-RE-C034-r2.md",
+  "review_sha256": "62f58b0fbe55c84837a0f8d177e86bbd7a0f68695b96c92e851764d4c64d9e20",
+  "next_plan_sha256": "9ef987115c93c9cf6505ad615988ec5f1065320dbacd4004620ccd2d636bb842",
+  "global_plan_sha256": "1c43f283195540bbc53e061f91cf4c94f7a19b820a5333a0a88c94b9f61e3f3e",
+  "user_actions_sha256": "4b67d0db1fa42a67bffe4f8761a9f12263ee6e58714d5e0af27b1c3987dab1d3",
+  "reports_sha256": "44c064a38e8bae20c33c082e8e75e088f3596a28762782a350c79df69d7a3eec",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C034/task-plan-r2.md",
+      "sha256": "af90a68f7d661aa27729ad4d22f0104c2c1023baef09d7cb380db763b705eb24"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C034/iteration-reports-before-r3.md",
+      "sha256": "c45a68288966da98e7244ac9d7962138328b49c4f6cacf28cae7e2dc7c76c08d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C034/revision2-closure.json",
+      "sha256": "4f847d192f1f843cbd6a29f5991569b5de6f1540e4b5b63bcb058c2678c24aa1"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C034/global-plan-before-r3.md",
+      "sha256": "455da0b121d777c8bc73de9e7f7a7ef08237a72bbf25e9c1fed5af15be5173b9"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C034/user-actions-before-r3.md",
+      "sha256": "5cf30bc355622215c0bcfb8792b8b012cffe34f1fdb7109c9d5de231a42af355"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C034/revision2-closure.json",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "cycle_started_iterations": 6,
+  "baseline_iteration": 1053,
+  "old_interval_starts_consumed": 2,
+  "old_interval_budget": 2,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 4,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "canonical_report_suffix_sha256": "e4755d2a72b6d96434ad47def1705336918b3fc658329e4eaef762361cf2abb3",
+  "original_consumer_acceptance_text_sha256": "ef9ebf89c7ba91c29cbd40cfe0edbca71210d190f3658a85ddc9b9ffdac60c94",
+  "recovery_path": "reviews/transitions/RE-C034-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "b2a0381b46b3ab345fc73b452a68b94cc848ada43a5fc7680a5283883b65284d",
+  "verification_path": "reviews/archive/RE-C034/revision3-verification.json",
+  "verification_sha256": "889cfb77be2e0d20aa2864dae8dc4dc9306defd129978b786858475ea69bfe8b",
+  "state_alignment_instructions": [
+    "Retain Iteration:1059, all lessons/history and original six canonical reports1054-1059. C034 original baseline1053,cycle6/10,not8/10; closed C0331049-1053 stays separately archived.",
+    "Record r2 PARTIAL,acceptance_met:false,r1=4/4,r2=2/2; OPEN r3/G2,N3 NEW,review1059,0/3,firstunused1060. Original Completed means unchanged.",
+    "Explicitly supersede race-elimination claim:1059 stops before its new identity read, with49 zero-hit samples,one baseline snapshot,no click_gate or no-cursor-move marker. This is a session-bound negative,not proof of actor immobility or impossible activation.",
+    "Correct four r2 native attempts,not five; fresh-handle source repair exists,but stale-point fallback remains and no retained r2 run reaches the later refinement/click path.",
+    "1058 reply-only ablation and dismissal-not-reply pass scales1/2. Its reply-rejection arm selects no reply; actual invalid/stale/duplicate caller controls and matched restored arms remain required. Native892 result/closure/re-entry unobserved. Preserve all PORT_ONLY/admitted/unsupported limits.",
+    "Verify completed specialist/routing metadata and verify-revision; align factual STATE/evidence/sole NEXT,then revise only. No activate/report reset/reporter. Begin1060 once after live preflight; combine true consumer controls with one bounded ordinary-settling native route,correct current-point fail-close first,no UI-internals campaign."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C034-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C034-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No user-only blocker. Native892 result and actual reply rejection/restoration acceptance remain technical work. Parent owns STATE/evidence corrections,receipt application,and all runtime/consumer verification.",
+  "reviewer_verification": "Read-only workflow status,primary source/JSON/screenshot audit,ten final consumer JSONs with zero errors/failures/callback errors and clean exits,current production hash matches,four native manifests/observations,byte-equal verbatim preimages and canonical suffix,unchanged original Completed means and nonowner hashes. No game/debugger/research probe/tests/build/agents/git."
+}

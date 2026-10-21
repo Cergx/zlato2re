@@ -1,16 +1,19 @@
 # Autonomous RE global plan
 
-Active direction: **RE-C034 r2,G2,N2 NEW starts,original baseline1053,
-review baseline1057,0/2,cycle4/10,first unused1058**, pending default
-verify-revision/revise of `reviews/transitions/RE-C034-r1-to-r2.json`.
-R1 reviewed PARTIAL,acceptance_met:false: source-calculated892 close/re-entry
-and two topic pages accepted scales1/2, but native892 result/re-entry and
-reply-connection-only ablation/rejection acceptance remain unmet.
-1057's Errno6 came from a CLOSED process handle reused for owner+0x418,
-not proof of moving-actor record recreation. Repair local lifetime/gating,
-attempt the exact finite native result and finish independent port controls.
-Same outcome/cycle; no reset/reporter/new approval. Four canonical C034
-starts1054–1057 are preserved; closed C033's five starts are separate.
+Active direction: **RE-C034 r3,G2,N3 NEW starts,original baseline1053,
+review baseline1059,0/3,cycle6/10,first unused1060**, pending default
+verify-revision/revise of `reviews/transitions/RE-C034-r2-to-r3.json`.
+R2 reviewed PARTIAL,acceptance_met:false. Calculated892 close/re-entry and
+topics pass scales1/2;1058 reply-only ablation is valid, but its rejection
+arm selects NO reply and proves dismissal-not-reply only. Native892 result/
+close/re-entry and actual invalid/stale/duplicate caller controls remain unmet.
+Fresh-handle repair exists; stale-point fallback remains unsafe/unexercised.
+1059 exits after49 zero-hit samples BEFORE the proposed no-cursor-move read;
+race elimination is NOT demonstrated. Four r2 native arms, not five.
+Same outcome/cycle; preserve six starts1054–1059 and every original report.
+Select true rejection/restoration controls and ONE bounded ordinary-settling
+activation route with current-point fail-close, not client-UI internals.
+No reset/reporter/new user approval. Closed C033 starts remain separate.
 **RE-C033 CLOSED COMPLETED**,finalr2,G2,1049–1053=5/10 starts,r1=4/4,r2=1/3
 EARLY on achieved outcome, five completed canonical reports/no unfinished IDs.
 Initial page/current-camera target, PORT_ONLY dismiss and resumed movement
@@ -61,7 +64,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1057.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1059.
 
 ## Objective and completion criteria
 
@@ -86,7 +89,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C017/C020 paused. C026/C028 bounded movement accepted scales1/2. C032 remains PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10: initial-page target/dismiss/resume accepted. C034 OPEN r2:1054 integrated calculated892 close/re-entry;1055 accepted topic pages/fail-closed deeper branches scales1/2. Native892 result/re-entry and reply-only ablation/rejections unmet; r2 N2,cycle4/10. Marker/hit/dismiss/live-pose/native-dispatch limits remain. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C017/C020 paused. C026/C028 bounded movement accepted scales1/2. C032 remains PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10: initial-page target/dismiss/resume accepted. C034 OPEN r3:1054 calculated892 close/re-entry,1055 topics/fail-closed deeper branches,1058 reply-only ablation and dismissal-not-reply pass scales1/2. Native892 result/re-entry and actual invalid/stale/duplicate rejection unmet; r3 N3,cycle6/10. No live-pose/native-dispatch/geometry parity upgrade. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10:1030 fail-closed weight accepted scales1/2,1035 visible d3 control,1036 inconclusive d5,1037/1038 startup registry only. Actual rarity selector/host detail consumer UNKNOWN; no rarity integration or classification acceptance. Zero suppression PORT_ONLY; per-item host weight-line producer open. Equipment/actions/general inventory remain open; C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
@@ -458,21 +461,29 @@ Pin actual identities; retain exact future harness revisions. Self-composition
 is overlay proof, not native pixel parity. Unchanged panels after injected ESC
 do not exclude an engine key policy without positive game-level delivery.
 No speedup/cache/telemetry/framework or native-input-polishing outcome selected.
-C034's four-start interval adds gameplay in1054, consumer topic proof in1055,
-and native-only attempts in1056/1057 with no further production change.
-Closed-handle reuse, stale manifest iteration1055/action scopes, and unsupported
-record-recreation conclusions are observed provenance/control defects.
-Repair exact local causes and retain immutable attempt identities; a working
-detector or harness alone is not intended-consumer acceptance. Start-count
-proxy only; no measured CPU/time benefit, cache/telemetry/framework selected.
+C034's six starts add gameplay in1054, topic acceptance1055, native-only
+work1056/1057, then harness/consumer controls1058 and native-only1059.
+Four native r2 arms returned0 without selecting a reply; recorded elapsed
+seconds120.908/117.372/118.065/120.074 total476.419, not a CPU benchmark
+or an optimization baseline comparison. Closed-handle reuse, stale manifest
+iteration1055/action scope, unsafe fallback, unexecuted correction claims and
+no-reply-as-rejection are observed control/provenance bottlenecks.
+Actual reply-only ablation improves causal coverage; valid matched restoration
+and real invalid/stale/duplicate inputs remain. Correct boundaries, combine
+meaningful source/native/consumer work, stop equivalent failed relaunches.
+No measured speedup, cache/telemetry/framework or UI-internals campaign selected.
 
 
-Optional unresolved `UA-C023-ATTACH` stays dormant, not a PID/launch request or
-blocker. C034 native selected-reply result remains its original finite
-dependency, not a retroactive C033 close requirement. Repair the diagnosed
-handle/gating defect before another bounded native action; no ESC inference
-or detector-only campaign. Recheck live mode/STOP/ownership. A supplied PID
-never revives an exhausted campaign or grants input. Only operator clears STOP.
+Optional unresolved `UA-C023-ATTACH` stays dormant, not a PID/launch request
+or blocker. C034 native selected-reply result remains its original finite
+dependency, not a retroactive C033 requirement. A bounded ordinary-settling
+observation is selected because no stationary scene was yet demonstrated;
+it is not proof that cursor immobility stops the actor. Remove stale-point
+fallback before launch; no click after a missing/rejected current-point gate.
+If that finite method fails, finish independent controls and review honestly;
+do not build client-UI internals or rename the native892 edge under a new cycle.
+Recheck live mode/STOP/ownership; only operator clears STOP. A supplied PID
+does not revive exhausted campaigns or grant input.
 
 ## Provenance and retained history
 
@@ -482,15 +493,15 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C034-r1.md`,**revise_approach**,
-acceptance_met:false,reviewed interval PARTIAL. Verbatim r1 task plan/reports/
-global/user-actions plus revision1-closure.json (cycle_closed:false), recovery
+Latest review:`reviews/review-RE-C034-r2.md`,**revise_approach**,
+acceptance_met:false,reviewed interval PARTIAL. Verbatim r2 task plan/reports/
+global/user-actions and revision2-closure.json (cycle_closed:false), recovery
 and verification records are under `reviews/archive/RE-C034/` and
-`reviews/transitions/RE-C034-r1-to-r2.pre-revision.json`.
-Ready REVISION receipt:`reviews/transitions/RE-C034-r1-to-r2.json`.
-Default verifies, aligns factual STATE/sole NEXT retaining1057/all lessons
-and correcting cycle attribution/closed-handle diagnosis, then runs revise.
-No activate/reset/reporter; preserve all active canonical starts/reports.
+`reviews/transitions/RE-C034-r2-to-r3.pre-revision.json`.
+Ready REVISION receipt:`reviews/transitions/RE-C034-r2-to-r3.json`.
+Default verifies, aligns factual STATE/sole NEXT retaining1059/all lessons,
+corrects eight-start/five-attempt/race-elimination/rejection overclaims and
+applies revise. No activate/reset/reporter; all six canonical reports preserved.
 C033 genuine closure/receipt/reporting remain historical and untouched.
 No user action required; parent verifies actual model/provider routing metadata.
 STATE/results/evidence/implementation/workflow-status/LOOP unchanged by reviewer.

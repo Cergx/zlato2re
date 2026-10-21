@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C034","revision":2,"status":"active","type":"bounded authored Zemfira reply execution with dialogue session close and re-entry","global_milestone":"G2","baseline_iteration":1053,"review_baseline":1057,"N":2,"latest_review":"reviews/review-RE-C034-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C034","revision":3,"status":"active","type":"bounded authored Zemfira reply execution with dialogue session close and re-entry","global_milestone":"G2","baseline_iteration":1053,"review_baseline":1059,"N":3,"latest_review":"reviews/review-RE-C034-r2.md"} -->
 
 # RE-C034 — One authored reply through the movement/dialogue consumer
 
@@ -12,19 +12,19 @@ re-entry state, and continue normal scheduled movement. One finite reply is
 enough; no party-management/combat-mode dialogue subsystem is required.
 
 This is selected-reply execution, explicitly excluded from completed C033.
-1054 integrated source-calculated892 close/re-entry and1055 accepted topic pages;
-native892 closure/re-entry and reply-connection-only ablation remain UNMET.
-Calculated PORT_ONLY controls are supported behavior, not native reply parity.
-The original coherent outcome and Completed means below are unchanged.
+1054 integrated source-calculated892 close/re-entry;1055 accepted topic pages.
+1058 established reply-only ablation and dismissal-not-reply at scales1/2,
+NOT actual invalid/stale/duplicate reply rejection. Native892 result/closure/
+re-entry remain UNMET. Calculated PORT_ONLY controls are supported behavior,
+not native reply parity. Original coherent outcome and Completed means unchanged.
 
-Original baseline1053; review baseline1057; r2 N2 NEW starts,0/2,cycle4/10,
-first unused1058. R1 exhausted4/4:1054–1057, four completed canonical reports,
-no unfinished IDs. Closed C033's1049–1053 are NOT C034 starts; preserve its
-five archived reports separately. Assignment/STATE totals8/9 and baseline1048
-are attribution errors, not missing starts to fabricate or accounting to erase.
+Original baseline1053; review baseline1059; r3 N3 NEW starts,0/3,cycle6/10,
+first unused1060. R1 consumed4/4:1054–1057; r2 consumed2/2:1058–1059.
+Exactly SIX completed canonical reports, no unfinished IDs. Closed C033's
+1049–1053 are five separately archived starts, NOT C034 starts. Assignment's
+eight-start/eight-report totals are false; preserve every actual start.
 Pending default verify-revision/revise of
-`reviews/transitions/RE-C034-r1-to-r2.json`. No activate/reset/reporter.
-Standing authorization continues; reviews/reporting/setup are not RE starts.
+`reviews/transitions/RE-C034-r2-to-r3.json`. No activate/reset/reporter.
 Count every failed/research-only/interrupted start. N is a review interval ceiling,
 not a quota or project stop; hard cycle maximum10 unique substantive starts.
 
@@ -70,41 +70,48 @@ RE-C032 remains historically PARTIAL at10/10 with its original teardown errors.
   is source-calculated, not native-observed. No deeper-branch recovery campaign,
   invented inputs, party owner, native dispatch or reward in this interval.
 
-## R2 residual work and method correction
+## R3 residual work and method correction
 
-Review:`reviews/review-RE-C034-r1.md`,decision:revise_approach,
-reviewed interval PARTIAL,acceptance_met:false. Keep the original acceptance.
-R1 six final real-Tk JSONs pass scales1/2 with clean observed exit; original
-reply-only connection ablation and invalid/stale/duplicate reply controls are
-not established by those runs. Existing C033 target-entry ablation is different.
+Review:`reviews/review-RE-C034-r2.md`,decision:revise_approach,
+reviewed interval PARTIAL,acceptance_met:false. Keep original acceptance.
+R2 adds no production behavior. Four1058 final Tk JSONs have zero errors,
+failures and callback errors through clean Quit; reply-only ablation is useful.
+But `reply-rejection` skips reply selection and invokes dismissal: it does NOT
+exercise invalid/stale/duplicate reply input. The two ablation finals record
+harness97f7db83..., while current harnessf115c47b... matches rejection finals;
+do not call all arms one immutable driver or claim a new matched restoration.
 
-1057 did NOT prove actor-record recreation: `prepared-observer.py` closes the
-scan process handle at519 then reuses it at605. Errno6 occurs at owner+0x418;
-fresh actor-position/camera reads already succeeded and baseline pointer was
-stable in the recorded gate. Review's primary hashes/values are pinned under
-`reviews/archive/RE-C034/revision2-verification.json`. Preserve original reports
-and failed artifacts; default must add an explicit factual correction, not
-rewrite old evidence. Actor motion/coordinate mismatch remains observed;
-its cause and impossibility of native reply input are not established.
+The fresh-handle repair is present. The requested stale-point fail-close is NOT:
+1059 prepared-observer.py:619–640 moves to a refined point, rejects its identity,
+then still clicks the earlier point. Missing refinement also falls through.
+All four retained r2 native arms exited BEFORE this path; no ungated actor
+click is observed, but the next run must remove the fallback before launch.
+Stale iteration1055/one-click scope metadata also persists; preserve originals.
 
-Two NEW starts maximum for this interval, not two mandatory isolated queries:
-1. Repair only the retained native harness's handle lifetime, stale identity/
-   coordinate fallback and manifest scope, then observe exact892 close/re-entry
-   in one gated session. Combine source/result reconciliation when supported.
-2. Complete reply-only ablation/restoration and actual invalid/stale/duplicate
-   controls through real Tk at scales1/2, retaining the composed movement route.
-   If the native result changes the finite contract, integrate only supported
-   corrections before acceptance. Can combine both milestones and review early.
+1059 records49 scan samples, zero hovered IDs, no click_gate, one baseline
+snapshot and NO identity_read_without_cursor_move marker. It returns at530–536,
+before the new no-cursor-move read at552–565. Thus the proposed race correction
+was NOT exercised. Cursor immobility does not establish actor immobility or
+prevent game-side hover updates. Four native r2 directories exist, not five.
+The input dependency is real; its cause/impossibility is not proven.
 
-Do not spend this interval building stationary-actor or client-UI internals.
-Use the existing successful actor/page activation route with valid resource
-lifetime and current scene/identity gates. Once the exact page is open, derive
-the numbered row from THAT live frame and act in the SAME session; do not
-reopen another session merely to validate a detector offline. Stationarity may
-be observed via bounded ordinary settling, never forced pose/freeze writes.
-If corrected attempts cannot reach native close, preserve that measured limit
-and finish independent port controls before review. No repeating equivalent
-launches after a diagnosed failure without a concrete local correction.
+Select a bounded ordinary-settling activation observation, NOT client-UI
+internals. Before another launch, remove every stale/missing/refined-point
+fallthrough and pin accurate scope. In ONE owned session allow at most60s of
+ordinary settling, recording successive current actor/scene observations;
+do not freeze/write pose or assume a stationary cursor stops the actor.
+Only an observed stationary drawn target plus a fresh unique hover join at
+the actual current cursor permits activation. Include a same-session positive
+hover/read control before interpreting a zero scan. Reuse current read-only
+snapshot and mouse helpers; no new observer/framework/geometry subsystem.
+If settling/gate fails, record that session's bound, stop that native arm,
+and finish independent consumer controls. No equivalent relaunch loop.
+
+N3 is a ceiling across dependent native contract, supported repair/integration
+and composed consumer acceptance, not three mandatory queries. Combine work
+where possible. If the changed route is materially invalidated and no useful
+in-plan alternative remains, review early and close PARTIAL honestly rather
+than rebuilding UI internals or renaming native892 under a successor cycle.
 
 ## Dependent execution through actual consumer
 
@@ -117,20 +124,20 @@ launches after a diagnosed failure without a concrete local correction.
    required, source its exact producer and integrate it instead of dropping it.
    Reuse existing branch/effect machinery, do not require the entire VM.
    Combine supported source recovery and implementation when possible.
-2. **Observe the finite native answer/result with a corrected harness.** Before
-   another launch repair the closed-handle reuse: every read must use an owned
-   currently open read-only process handle and current owner/entity census.
-   Reacquire fresh Client ID2 / unique Server type2 actor key2 at the actual
-   proposed point, verify foreground/scene/frame, and abort on any failed gate.
-   A missing/rejected refined point MUST NOT fall back to the stale point.
-   Retain script revision and accurate two-action scope: actor activation,
-   then one derived numbered-reply action only if the exact page is open.
-   No ESC. Derive first NUMBERED row separately from prompt in the freshly
-   opened page, retain frame/crop/interior point, send bounded mouse action,
-   observe visible closure/result and sampled finite inputs/outputs, then
-   supported re-entry. The offline1056 point(249,553) is not a reusable coordinate.
-   Keep normal owned cleanup on every exit. A repaired harness alone is not
-   a milestone; retain actual action/result or honest failed/research-only work.
+2. **Observe the finite native answer/result with a corrected current-point gate.**
+   Use the bounded ordinary-settling route above; handle repair alone is not a
+   milestone. Every read uses an owned open read-only handle/current census.
+   Verify foreground/scene and fresh Client ID2 / unique Server type2 key2 at
+   the actual current cursor immediately before input; no intervening cursor
+   relocation or stale-point fallback. Reject missing/refined-point mismatch
+   with NO click. Keep exact timestamps/snapshots, positive read/hover control,
+   actual iteration and two-action scope in immutable attempt provenance.
+   Once the exact886 page is visibly open, derive the first NUMBERED row
+   separately from the prompt in THAT frame, retain crop/interior point and
+   select892 in the SAME session; observe closure/result/finite state and
+   supported re-entry.1056 point(249,553) belongs to its frame, not future runs.
+   No ESC, pose/freeze write or UI-internals campaign; normal owned cleanup
+   on every exit. Failed/research-only milestones still consume starts.
 3. **Integrate answer→script/session→delivery/result/re-entry.** Bind the one
    supported current-page answer through actual input; evaluate the source path
    against supported current session state, route close/result through existing
@@ -151,6 +158,16 @@ launches after a diagnosed failure without a concrete local correction.
    entry/delivery/presentation/movement present, same answer input must NOT
    produce its result, restore and pass BOTH scales. A direct evaluator call,
    static graph dump or calling the old dismiss control is intermediate only.
+   Additionally invoke the real reply caller with an unoffered key and a
+   retained old-page/old-session callback after replacement, close and re-entry;
+   duplicate-after-close input must be inert. Observe page/delivery/session/
+   movement invariants, then a valid current reply and normal re-entry.
+   Dismissal without selecting a reply is a distinct useful control, not
+   invalid/stale/duplicate rejection. If these expose a producer/caller defect,
+   repair only that boundary and retain failing-before/passing-after evidence.
+   Pin one retained harness revision for new negative/restored arms at BOTH
+   scales; retain raw callback capture through observed Quit. Do not use
+   direct evaluator-only checks or forced refresh as consumer acceptance.
 
 ## Completed means
 
@@ -171,10 +188,10 @@ not mock echoes, wiring, source strings or a forced refresh that hides schedulin
 
 ## Review and boundaries
 
-Review after at most2 NEW starts in r2, or early on achieved outcome, materially
-invalidated route/scope, necessary protected-file change, repeated equivalent
-failures with no useful in-plan alternative, or immediate safety stop. Local
-queries/harness repairs/dependencies are default's work within the target.
+Review after at most3 NEW starts in r3 (cycle at most9/10), or early on achieved
+outcome, materially invalidated route/scope, necessary protected-file change,
+repeated equivalent failures with no useful in-plan alternative, or safety stop.
+Do not spend a start on harness repair alone or repeat a zero scan unchanged.
 At10 unique starts close honestly and reselect; no task rename to gain budget,
 weakened acceptance, manufactured starts or new user-approval gate.
 
@@ -195,14 +212,15 @@ operator clears STOP. No user help required; UA-C023-ATTACH remains dormant.
 
 ## Revision and next action
 
-Review:`reviews/review-RE-C034-r1.md`,decision:revise_approach,
-acceptance_met:false. R1 plan/reports/global/user-action preimages are archived
-verbatim under `reviews/archive/RE-C034/`; revision1-closure.json explicitly
-declares cycle_closed:false. All four canonical starts/reports remain active.
-Ready receipt:`reviews/transitions/RE-C034-r1-to-r2.json`.
+Review:`reviews/review-RE-C034-r2.md`,decision:revise_approach,
+acceptance_met:false. R2 task plan/reports/global/user-action preimages are
+archived verbatim under `reviews/archive/RE-C034/`; revision2-closure.json
+declares cycle_closed:false. All SIX canonical starts/reports stay active.
+Ready receipt:`reviews/transitions/RE-C034-r2-to-r3.json`.
 Default verifies specialist metadata and verify-revision, aligns factual
-STATE/sole NEXT retaining1057/all lessons and correcting attribution/Errno6,
-then runs revise. No activate, report reset or reporter. Reread live
-status/plan/mode/STOP/one-primary before beginning unused1058.
-Continue same authorized project. Reviewer leaves STATE/status/LOOP/results/
-evidence/implementation unchanged; no whole-project completion or user gate.
+STATE/sole NEXT retaining1059/all lessons, explicitly corrects unexercised
+race-elimination, five-attempt and reply-rejection claims, then runs revise.
+No activate/report reset/reporter. Reread live status/plan/mode/STOP/one-primary
+before beginning unused1060 once. Native acceptance is unchanged, not replaced
+by calculated PORT_ONLY behavior. Standing authorization continues; no user gate.
+Reviewer leaves STATE/status/LOOP/results/evidence/implementation unchanged.

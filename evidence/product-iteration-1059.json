@@ -8,8 +8,8 @@
   "missing_gameplay_contract": "Can the native 892 result be obtained in the same opened-page session with an activation source that survives the actor's movement?",
   "method": "One further bounded native attempt in which the identity read deliberately does NOT move the cursor, so the hover cannot be re-evaluated between the scan sample and the read.",
   "uncertainty_reduced": [
-    "The identity race is removed as a cause: the probe now reads the client memory with the cursor exactly where the scan left it, so the hovered record cannot change between the sample and the read. The attempt ended with 49 cursor-only neighbourhood samples and NO ID2 hover hit at all ('NO_FRESH_ID2_HOVER_HIT_NO_CLICK'), so in that session the derived point and its neighbourhood never touched the actor at all.",
-    "The bound across the r2 interval's five native attempts is therefore precise: the click point is derived from the CLIENT's own actor record (position at +0x18 and the camera view at 0x12111360+0x9590) and refined by the frame colour; that derivation located Земфира and opened the native dialogue in the Iteration1056 session, but in later sessions the actor was elsewhere or had moved before the sample, and the identity gate then failed closed. The native reply row is known exactly (the panel rows 514..665, the prompt row at x=231, the numbered rows at 548..558, 572..578 and 588..598, the first row's click point (249, 553)), so the remaining dependency is an activation source that does not depend on where the actor is drawn.",
+    "CORRECTION (RE-C034 r2 review): the no-cursor-move identity read was installed, but it was NEVER EXERCISED. The attempt ended after 49 zero-hit cursor-only samples ('NO_FRESH_ID2_HOVER_HIT_NO_CLICK'), i.e. before the fresh read, so this attempt does NOT show that the identity race was removed as a cause. What it shows is that in that session the derived point and its 49-sample neighbourhood never touched the actor at all.",
+    "The bound across the r2 interval's FOUR native attempts is therefore: the click point is derived from the CLIENT's own actor record (position at +0x18, camera view at 0x12111360+0x9590) and refined by the frame colour; that derivation located Земфира and opened the native dialogue in the Iteration1056 session, but in later sessions the actor was elsewhere or had moved before the sample and the identity gate failed closed. The native reply row is known exactly (panel rows 514..665, prompt row at x=231, numbered rows at 548..558, 572..578 and 588..598, the first row's click point (249, 553)), so the remaining dependency is an activation source that does not depend on where the actor is drawn. The race-elimination change is installed but unproven.",
     "Nothing was fabricated: no native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route as the supported behaviour with the reply rows labelled calculated PORT_ONLY choices.",
     "The port-side acceptance of this cycle is complete and unchanged: the authored 892 reply executes and closes the dialogue through the authored close branch, the authored topic pages are delivered, the deeper branches fail closed, the reply-only connection ablation and the reply rejection control are accepted at scales 1 and 2, and every session ends callback-clean."
   ],
@@ -23,13 +23,13 @@
   "verification": {
     "native_attempt": {
       "run": "runs/iteration1059-zemfira-native-nocursormove",
-      "outcome": "the identity read was performed without moving the cursor, and the bounded 49-sample cursor-only neighbourhood around the client-derived point produced no ID2 hover hit at all, so no click was sent and the run ended with NO_FRESH_ID2_HOVER_HIT_NO_CLICK"
+      "outcome": "the attempt ended after 49 zero-hit cursor-only samples and NO ID2 hover hit at all, so no click was sent; the installed no-cursor-move identity read was never reached"
     },
     "r2_native_attempts": [
       "runs/iteration1058-zemfira-native-handlefix: the harness no longer dies on a closed handle; the identity gate did not pass and no click was sent",
       "runs/iteration1058-zemfira-native-neighbourhood: the scan reached the ID2 record once, but the fresh read right afterwards found no hovered record (owner+0x418 = 0) because the actor moved",
       "runs/iteration1058-zemfira-native-freshgate: the gate classified the record in the fresh read instead of comparing a pointer captured earlier; the same race recurred (fresh_pointer 0x0)",
-      "runs/iteration1059-zemfira-native-nocursormove: the race was removed by not moving the cursor, and the derived point plus its 49-sample neighbourhood never reached the actor"
+      "runs/iteration1059-zemfira-native-nocursormove: the attempt ended after 49 zero-hit samples BEFORE the no-cursor-move read, so that read was never exercised"
     ],
     "port_side_acceptance": [
       "runs/iteration1054-zemfira-reply/reply-scale1c and reply-scale2: the authored 892 reply closes the dialogue with no state write and the target re-opens",
@@ -41,7 +41,7 @@
     }
   },
   "remaining_limits": [
-    "The native 892 result, the native closure and the native re-entry of that reply stay unobserved: the click point is derived from where the actor is drawn, and the actor moves between the frame and the sample.",
+    "The native 892 result, the native closure and the native re-entry of that reply stay unobserved. The bound is an input dependency - the click point depends on where the moving actor is drawn - and the installed race-elimination read is UNPROVEN because the attempt never reached it.",
     "The port's calculated reply route remains the supported behaviour, with the reply rows labelled calculated PORT_ONLY choices and the marker/hit/dismiss policy PORT_ONLY at the retained capture position.",
     "The port's deeper topic branches (900, 4443, 4462) stay unsupported, and their native equivalents are unknown.",
     "The global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved."

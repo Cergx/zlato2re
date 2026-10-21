@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_primary_artifact_audit",
+  "cycle_id": "RE-C034",
+  "reviewed_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1053,
+  "review_baseline": 1059,
+  "new_interval_budget": 3,
+  "starts": [
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059
+  ],
+  "recorded_outcomes": {
+    "1054": "completed",
+    "1055": "completed",
+    "1056": "completed",
+    "1057": "completed",
+    "1058": "completed",
+    "1059": "completed"
+  },
+  "unfinished_iterations": [],
+  "prior_consumer_finals": [
+    {
+      "path": "runs/iteration1054-zemfira-reply/reply-scale1c/acceptance.json",
+      "sha256": "3fd370f685322d449f18f50ee4e46b828ac5878b20056397a308208ed16b4d75",
+      "recorded_harness_sha256": "778297c48adaa81636850223515fa4a0161f8cf61c2d6e2151d863580663be81",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1054-zemfira-reply/reply-scale2/acceptance.json",
+      "sha256": "5e6eff5517c157d27f8f1b148193ed486dda1e80ab59d6edf7b89078f2c2637a",
+      "recorded_harness_sha256": "778297c48adaa81636850223515fa4a0161f8cf61c2d6e2151d863580663be81",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic6645-scale1/acceptance.json",
+      "sha256": "86a15eefdf5963109879c199ef2a066024163aed3521b07a670a9382ea1255f5",
+      "recorded_harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic6645-scale2/acceptance.json",
+      "sha256": "bd0a7771a04490f47f4261491aa9417381d743d47f211f179519037d2610097f",
+      "recorded_harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic4391-scale1/acceptance.json",
+      "sha256": "1da5d92d167f6d12eb77aeb88f574ad890ccefed015094019e592ee9c7d4a194",
+      "recorded_harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic4391-scale2/acceptance.json",
+      "sha256": "7660324380c9bc47121d14e1d785127775b97ca137c2c0c5cfe143f11b1ad661",
+      "recorded_harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "production_hashes_match_current": true
+    }
+  ],
+  "new_consumer_finals": [
+    {
+      "path": "runs/iteration1058-zemfira-reply-controls/reply-ablation-scale1/acceptance.json",
+      "sha256": "6f7f1ba504373e441a3941228cb9dbea986231b0083ad7920b2a0b4379d464b0",
+      "arm": "reply-ablation",
+      "scale": 1,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "recorded_harness_sha256": "97f7db8340c7a9a643c7b5c984769799e0b8b663403ab27167cc74135042769a",
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 3,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "reply_selected": null,
+      "ablation_error": "the reply connection is removed in this execution",
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1058-zemfira-reply-controls/reply-ablation-scale2/acceptance.json",
+      "sha256": "eaead1d12bbb789fda96aa3feebabea67c2c1d4b158726557fb757642af82738",
+      "arm": "reply-ablation",
+      "scale": 2,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "recorded_harness_sha256": "97f7db8340c7a9a643c7b5c984769799e0b8b663403ab27167cc74135042769a",
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "reply_selected": null,
+      "ablation_error": "the reply connection is removed in this execution",
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1058-zemfira-reply-controls/reply-rejection-scale1/acceptance.json",
+      "sha256": "243f4c78159966615efc44eb370fa8cd832a47f0b81c6a50eb09b8766fbb4659",
+      "arm": "reply-rejection",
+      "scale": 1,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "recorded_harness_sha256": "f115c47b742b782c6cdb58a3b1ffe66c3f95597ebc0f842b48c6ca91722f6da5",
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "reply_selected": false,
+      "ablation_error": null,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "production_hashes_match_current": true
+    },
+    {
+      "path": "runs/iteration1058-zemfira-reply-controls/reply-rejection-scale2/acceptance.json",
+      "sha256": "ce3d54f3ade7a044a11371fff3d057937beeab3d9eea816048583529f9574497",
+      "arm": "reply-rejection",
+      "scale": 2,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "recorded_harness_sha256": "f115c47b742b782c6cdb58a3b1ffe66c3f95597ebc0f842b48c6ca91722f6da5",
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "reply_selected": false,
+      "ablation_error": null,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "production_hashes_match_current": true
+    }
+  ],
+  "native_attempts": [
+    {
+      "run": "runs/iteration1058-zemfira-native-handlefix",
+      "observation_sha256": "f78e46a6bfed85e14c803118165d4ef72944bf95d59f84159f5713923a6d24a1",
+      "script_sha256": "9d83ab40b308e34458fdc83078ead1d639394a22dc4e264d4fb0fe718b1716f6",
+      "manifest_sha256": "a1e5df58e17890621a24326d4f8a61719361bacd19eebeefc92a53f830bc406b",
+      "recorded_iteration": 1055,
+      "samples": 1,
+      "hit_counts": {
+        "2": 1
+      },
+      "target_click_sent": false,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "click_gate": {
+        "iteration": 1055,
+        "target": "fresh screenshot-derived Client ID2 / numeric Server actor key2 join",
+        "point_client_xy": [
+          652,
+          397
+        ],
+        "screenshot_gate": {
+          "expected": "gameplay",
+          "score_rgb_mean_by_roi": [
+            5.802604817127565,
+            14.414204466638923,
+            1.1478169143276464
+          ],
+          "threshold": 18,
+          "path": "runs\\iteration1058-zemfira-native-handlefix\\gate-06-gameplay.png",
+          "reference": "runs\\iteration858-id3-life-transition\\screenshots\\baseline-before-ground-step.png",
+          "foreground_verified": true
+        },
+        "fresh_screenshot_sha256": "b5ab55625bab5d2d3c86e9b83dadc41ba1ae309bef97e48963d4f2a45be92fde",
+        "owner_hit_pointer": "0x0",
+        "fresh_hit_client_ids": [],
+        "baseline_client_pointer": "0x10985cd0",
+        "baseline_server_key2_pointer": "0x105116a0",
+        "fresh_server_key2_pointer": "0x105116a0",
+        "input_attempted": false,
+        "button_down_sent": false,
+        "button_up_sent": false,
+        "target_click_sent": false,
+        "interpretation_limit": "Pointer equality and numeric Client ID-to-Server actor key association only; field semantics are not inferred",
+        "scanned_hit_pointer": "0x10985cd0",
+        "baseline_pointer_stable": true,
+        "passed": false
+      },
+      "identity_read_without_cursor_move": null,
+      "snapshot_count": 4,
+      "return_code": 0,
+      "elapsed_seconds": 120.908
+    },
+    {
+      "run": "runs/iteration1058-zemfira-native-neighbourhood",
+      "observation_sha256": "908406f8f9903f564e33be58b54e59db51c67008692f299683e242ddd0f12d3b",
+      "script_sha256": "5e107ee70370bdf85ca8658cc273c0d431505522cc019fb521f3d1770b5a348b",
+      "manifest_sha256": "c9861553f2fd78f90c4704c671b22bdea0bc54917e73ac5515cb5544fe9cd11d",
+      "recorded_iteration": 1055,
+      "samples": 2,
+      "hit_counts": {
+        "2": 1
+      },
+      "target_click_sent": false,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "click_gate": {
+        "iteration": 1055,
+        "target": "fresh screenshot-derived Client ID2 / numeric Server actor key2 join",
+        "point_client_xy": [
+          730,
+          438
+        ],
+        "screenshot_gate": {
+          "expected": "gameplay",
+          "score_rgb_mean_by_roi": [
+            5.802604817127565,
+            16.968955472326257,
+            1.2974041460282517
+          ],
+          "threshold": 18,
+          "path": "runs\\iteration1058-zemfira-native-neighbourhood\\gate-06-gameplay.png",
+          "reference": "runs\\iteration858-id3-life-transition\\screenshots\\baseline-before-ground-step.png",
+          "foreground_verified": true
+        },
+        "fresh_screenshot_sha256": "45fde4a96a5502cac8a60adb8be24e3bfe55a5478dabe12f5e66fdfc918ca7c5",
+        "owner_hit_pointer": "0x0",
+        "fresh_hit_client_ids": [],
+        "baseline_client_pointer": "0x1098ac88",
+        "baseline_server_key2_pointer": "0x105f4db8",
+        "fresh_server_key2_pointer": "0x105f4db8",
+        "input_attempted": false,
+        "button_down_sent": false,
+        "button_up_sent": false,
+        "target_click_sent": false,
+        "interpretation_limit": "Pointer equality and numeric Client ID-to-Server actor key association only; field semantics are not inferred",
+        "scanned_hit_pointer": "0x1098ac88",
+        "baseline_pointer_stable": true,
+        "passed": false
+      },
+      "identity_read_without_cursor_move": null,
+      "snapshot_count": 4,
+      "return_code": 0,
+      "elapsed_seconds": 117.372
+    },
+    {
+      "run": "runs/iteration1058-zemfira-native-freshgate",
+      "observation_sha256": "428f0c58333e7d4a5da3f789807c611dcdb6a4f120cbd82c2703a8ef6d99f8a0",
+      "script_sha256": "c102f372fc5c33659afa16a3d8cdc2ea0cd1c8f5bc438c9622116ab53b21f3a4",
+      "manifest_sha256": "b0df2b9657c88969974e9ef6e15f1da003710c78853cf2b441b2fb5c953b953a",
+      "recorded_iteration": 1055,
+      "samples": 2,
+      "hit_counts": {
+        "2": 1
+      },
+      "target_click_sent": false,
+      "target_gate": "FRESH_IDENTITY_GATE_FAILED_NO_CLICK",
+      "click_gate": {
+        "iteration": 1055,
+        "target": "fresh screenshot-derived Client ID2 / numeric Server actor key2 join",
+        "point_client_xy": [
+          592,
+          339
+        ],
+        "screenshot_gate": {
+          "expected": "gameplay",
+          "score_rgb_mean_by_roi": [
+            5.802604817127565,
+            13.169981966985711,
+            1.1478169143276464
+          ],
+          "threshold": 18,
+          "path": "runs\\iteration1058-zemfira-native-freshgate\\gate-06-gameplay.png",
+          "reference": "runs\\iteration858-id3-life-transition\\screenshots\\baseline-before-ground-step.png",
+          "foreground_verified": true
+        },
+        "fresh_screenshot_sha256": "1815b3ff93dbbaa84ea9bdb71d62f70578ae964d90b528b55cc2a3cc8b9e06e7",
+        "owner_hit_pointer": "0x0",
+        "fresh_hit_client_ids": [],
+        "baseline_client_pointer": "0x1098e248",
+        "baseline_server_key2_pointer": "0x105e9080",
+        "fresh_server_key2_pointer": "0x105e9080",
+        "input_attempted": false,
+        "button_down_sent": false,
+        "button_up_sent": false,
+        "target_click_sent": false,
+        "interpretation_limit": "Pointer equality and numeric Client ID-to-Server actor key association only; field semantics are not inferred",
+        "scanned_hit_pointer": "0x1098e248",
+        "baseline_pointer_stable": true,
+        "fresh_pointer": "0x0",
+        "passed": false
+      },
+      "identity_read_without_cursor_move": null,
+      "snapshot_count": 4,
+      "return_code": 0,
+      "elapsed_seconds": 118.065
+    },
+    {
+      "run": "runs/iteration1059-zemfira-native-nocursormove",
+      "observation_sha256": "ee4b36fd8131b56dc8834ca0af165f4942199535f947b528a1137cbe82ac80c1",
+      "script_sha256": "025357a15eded3132ea78c2c1ee4a6b8e213e12fe9c0c84a6e00004c5b31a03e",
+      "manifest_sha256": "9330bc5a60a5ea7ff72a5caf1711c353f6ca2a391f4931f9b29b811058894ba5",
+      "recorded_iteration": 1055,
+      "samples": 49,
+      "hit_counts": {},
+      "target_click_sent": false,
+      "target_gate": "NO_FRESH_ID2_HOVER_HIT_NO_CLICK",
+      "click_gate": null,
+      "identity_read_without_cursor_move": null,
+      "snapshot_count": 1,
+      "return_code": 0,
+      "elapsed_seconds": 120.074
+    }
+  ],
+  "native_attempt_count": 4,
+  "recorded_native_elapsed_seconds_total": 476.419,
+  "production_hashes": {
+    "replay/input_play.py": "13b7eb4edc3c2286756ef42d66e63a8e9b1909ee1ba83d0472ba786d8fd27106",
+    "replay/dialogue_entry.py": "67e0ac2a3c5b2be7ffebdc143ca7f3f09efe2dc6f93e042e22025a97a2ef1dce",
+    "replay/cs_dialogue.py": "03ab3b7935e59ddd02292bfca8ed1741b4da3a82daa33fd95e8844edb4e007ea",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+  },
+  "current_harness_sha256": "f115c47b742b782c6cdb58a3b1ffe66c3f95597ebc0f842b48c6ca91722f6da5",
+  "preimages": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C034/task-plan-r2.md",
+      "sha256": "af90a68f7d661aa27729ad4d22f0104c2c1023baef09d7cb380db763b705eb24"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C034/iteration-reports-before-r3.md",
+      "sha256": "c45a68288966da98e7244ac9d7962138328b49c4f6cacf28cae7e2dc7c76c08d"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C034/global-plan-before-r3.md",
+      "sha256": "455da0b121d777c8bc73de9e7f7a7ef08237a72bbf25e9c1fed5af15be5173b9"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C034/user-actions-before-r3.md",
+      "sha256": "5cf30bc355622215c0bcfb8792b8b012cffe34f1fdb7109c9d5de231a42af355"
+    }
+  ],
+  "canonical_report_suffix_sha256": "e4755d2a72b6d96434ad47def1705336918b3fc658329e4eaef762361cf2abb3",
+  "canonical_report_suffix_preserved": true,
+  "original_consumer_acceptance_text_sha256": "ef9ebf89c7ba91c29cbd40cfe0edbca71210d190f3658a85ddc9b9ffdac60c94",
+  "original_consumer_acceptance_preserved": true,
+  "nonowner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "acc6aded762f260992866b7f8a588eeac3a688c002097ab8bb55a293d77e229a",
+    "reviews/workflow-status.json": "42b4c6a117c62c147cc57c9c769ccdf312776c4526b7d0cf50c69900bb2c07da",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "393b3e555ffbffb0415f472607b77ac86d89d38a0011a44d28427356acb02420",
+    "evidence/product-iteration-1058.json": "f836744fe79f1570f15f895006357f10775cae753710aa2c700731349f2f2eae",
+    "evidence/product-iteration-1059.json": "60315dd5cfc523bbc6b6615933fb9bb352af7fbd22c15cfd4191b6ff56fbe132",
+    "replay/input_play.py": "13b7eb4edc3c2286756ef42d66e63a8e9b1909ee1ba83d0472ba786d8fd27106",
+    "replay/dialogue_entry.py": "67e0ac2a3c5b2be7ffebdc143ca7f3f09efe2dc6f93e042e22025a97a2ef1dce",
+    "replay/cs_dialogue.py": "03ab3b7935e59ddd02292bfca8ed1741b4da3a82daa33fd95e8844edb4e007ea",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+  },
+  "corrections": [
+    "Six C034 starts/reports1054-1059, not eight; closed C033 starts1049-1053 retained separately.",
+    "Four r2 native directories, not five; none sends actor/reply click.",
+    "1059 no-hit return occurs before added no-cursor-move identity read: one baseline snapshot, no click_gate or identity_read_without_cursor_move marker. Race elimination untested.",
+    "Unmoved cursor does not establish actor immobility or stable hover.",
+    "1058 fresh-handle refinement repair exists in source but the later read/click path is not reached in retained r2 arms.",
+    "Stale-point fallback remains in source after rejected refinement, and missing refinement falls through. No unsafe actor click observed because earlier gate exits.",
+    "reply-rejection skips reply selection entirely, proving dismissal-not-reply only; actual invalid/stale/duplicate controls still required.",
+    "Ablation and rejection finals record distinct harness revisions; current retained driver matches rejection finals."
+  ],
+  "production_mutation_scope": "Native prepared/launcher explicit outputs inspected as run-local. Current six production files match earlier and new port acceptance hashes. No observed production change; this is not a transient-write audit.",
+  "verification_executed": [
+    "read-only python tools/re_workflow.py status -> review_pending",
+    "offline UTF-8 JSON/hash/accounting/control-flow audit",
+    "retained port screenshot inspection",
+    "byte-equal archive checks before replacement",
+    "unchanged original Completed means and raw canonical report suffix (mixed line endings retained)",
+    "nonowner SHA256 equality"
+  ],
+  "not_run": [
+    "game",
+    "debugger",
+    "research probe",
+    "tests",
+    "builds",
+    "formatters",
+    "agents",
+    "git staging",
+    "git commit"
+  ],
+  "review_path": "reviews/review-RE-C034-r2.md",
+  "review_sha256": "62f58b0fbe55c84837a0f8d177e86bbd7a0f68695b96c92e851764d4c64d9e20"
+}

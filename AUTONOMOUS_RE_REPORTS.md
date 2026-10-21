@@ -1,32 +1,41 @@
-<!-- re-reports {"cycle_id":"RE-C034","revision":2,"review_baseline":1057,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C034","revision":3,"review_baseline":1059,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C034 OPEN r2/G2; original baseline1053,review baseline1057,N2 NEW starts,
-0/2,cycle4/10; first unused1058. R1 consumed4/4 starts1054–1057, four completed
-canonical reports, no unfinished IDs. Closed C033's five starts1049–1053 remain
-separately archived; assignment/STATE totals8/9 and baseline1048 are errors.
-No start/report has been removed, renumbered or reclassified.
+RE-C034 OPEN r3/G2; original baseline1053,review baseline1059,N3 NEW starts,
+0/3,cycle6/10; first unused1060. R1 consumed4/4:1054–1057; r2 consumed2/2:
+1058–1059. Exactly six completed canonical reports, no unfinished IDs.
+Closed C033's five starts1049–1053 remain separately archived. Assignment's
+eight-start/eight-report total is false; no actual accounting is discarded.
 
-R1 reviewed PARTIAL,acceptance_met:false. Calculated892 close/re-entry and
-movement pass scales1/2; two authored topic pages and deeper-command rejection
-also pass. Native892 close/result/re-entry and new reply-only ablation/rejection
-acceptance remain unmet. Original coherent outcome/Completed means unchanged.
+R2 reviewed PARTIAL,acceptance_met:false. Calculated892 close/re-entry,
+topic pages and deeper-command fail-close remain supported at scales1/2.
+1058 adds reply-only ablation and dismissal-not-reply controls, NOT actual
+invalid/stale/duplicate reply rejection. Native892 result/close/re-entry unmet.
+Original coherent outcome/Completed means unchanged; no calculated/native upgrade.
 
-Review correction (original reports below preserved VERBATIM):1057's Errno6
-is from a process handle closed at prepared-observer.py:519 and reused at605
-for owner+0x418, not evidence of moving-actor record recreation. Fresh actor/
-camera reads succeeded, recorded baseline pointer was stable. Actor motion/
-coordinate mismatch observed; underlying recreation/impossibility unproven.
-Native artifacts retain stale iteration1055/action-scope metadata; pin actual
-script/directory identities. No native numbered reply was selected.
+Review corrections (original reports below preserved VERBATIM):
+-1057 Errno6 is closed-handle reuse, not proven actor-record recreation.
+-1058 fresh-handle repair exists, but stale-point fallback still clicks after
+ rejected refinement; all r2 native arms exit BEFORE that path.
+-1059 stops after49 scan samples/zero hovered IDs; one baseline snapshot,
+ no click_gate/no no-cursor-move marker. Its proposed identity read is NOT
+ reached. Race elimination, cursor-caused actor immobility and universal
+ impossibility of the activation method are not demonstrated.
+-Exactly FOUR r2 native attempt directories are retained, not five.
+-1058 reply-rejection explicitly skips reply selection and dismisses; clean
+ exit does not prove invalid/stale/duplicate caller rejection. Ablation and
+ rejection finals record distinct harness hashes; retain that qualification.
 
-Revision review:`reviews/review-RE-C034-r1.md`. R1 plan/reports/global/actions
-archived verbatim under `reviews/archive/RE-C034/`, cycle_closed:false.
-Pending default verify-revision/revise of
-`reviews/transitions/RE-C034-r1-to-r2.json`. No activate/reset/reporter.
-All original starts/reports remain below unchanged. Marker/hit/dismiss/choices
-remain PORT_ONLY; no native live pose/global dispatch/effects/layout parity.
+R2 preimages archived verbatim under `reviews/archive/RE-C034/`;
+revision2-closure.json explicitly cycle_closed:false. Review:
+`reviews/review-RE-C034-r2.md`; ready REVISION receipt:
+`reviews/transitions/RE-C034-r2-to-r3.json`. Default verify-revision/revise;
+NO report reset, activate or reporter. All canonical starts/reports stay below.
+R3 selects true rejection/restoration controls and one bounded ordinary-settling
+native route with current-point fail-close; no UI-internals campaign.
+Marker/hit/dismiss/follow/choices remain PORT_ONLY; saved/captured inputs
+are admitted, not natural world restore or native live pose/global dispatch.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
 
