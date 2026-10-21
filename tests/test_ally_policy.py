@@ -1,12 +1,15 @@
 """The authored ally-policy effect and its bounded reader.
 
 The contract is the native one: Server.dll FUN_14042308 (RS_AllyCmd) stores
-the policy code of the CURRENT INTERLOCUTOR on the person's order field
-(actor+0x6cc) after the party-membership condition, and FUN_140421a8 maps
-the policy name to that code. The native reader (FUN_1401a24c) reads the
-stored policy with the actor's state flag, its LIFE against a threshold and
-the current target; this port models the stored policy and its readback and
-does NOT simulate the decision.
+the policy code of the member NAMED BY THE COMMAND on the person's order
+field (actor+0x6cc) after the party-membership condition, and FUN_140421a8
+maps the policy name to that code byte for byte. The native reader
+(FUN_1401a24c) reads the stored order with the actor's state flag, its LIFE
+against a threshold and the referenced object; this port models the stored
+order and its readback, and it models the ONE proven case of the decision -
+a zero stored order always takes the native's flee branch - while the case
+that also needs the LIFE threshold and the referenced object is left
+unsupported.
 """
 import os
 import sys
@@ -86,6 +89,26 @@ class PolicyApplicationTests(unittest.TestCase):
             PARTY, AllyPolicyState(), 'CMD_ALLY_ALL_TARGET', person=PARTY[0])
         self.assertFalse(result['decision_supported'])
         self.assertIn('LIFE', result['decision_limit'])
+
+    def test_a_zero_stored_order_decides_the_native_flee_branch(self):
+        # The native reader takes the branch that sends the flee literal
+        # whenever the stored order is zero (0x1401a26e), and that branch
+        # does not depend on the LIFE, the threshold or the referenced
+        # object: the LIFE check can only divert into the same branch.
+        # A member with no stored order therefore has a decided state.
+        result = AllyPolicyState().readback(PARTY[0])
+        self.assertEqual(result['readback'], 'NO_POLICY')
+        self.assertEqual(result['decision'], 'FLEE')
+        self.assertTrue(result['decision_supported'])
+
+    def test_the_do_not_fight_order_decides_the_native_flee_branch(self):
+        # The code 0 of CMD_ALLY_DO_NOT_FIGHT is a ZERO stored order for the
+        # native reader, so the same branch is decided.
+        policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_DO_NOT_FIGHT', person=PARTY[0])
+        self.assertEqual(result['readback'], 'NO_POLICY')
+        self.assertEqual(result['decision'], 'FLEE')
+        self.assertTrue(result['decision_supported'])
 
     def test_an_actor_outside_the_party_is_refused(self):
         with self.assertRaises(UnsupportedPolicy):

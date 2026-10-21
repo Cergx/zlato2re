@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1081,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 1,
+  "title": "The native's combat announcements are a script-level channel with no packaged script consumer, and the ONE provable case of the native's state decision - a zero stored order - is integrated and accepted in the real consumer",
+  "status": "BOUNDED_DECISION_INTEGRATED",
+  "missing_gameplay_contract": "Which real producers supply the decision's required inputs, and what does the decision's state request feed? The remaining case needs the LIFE threshold and the referenced object, which the port does not admit.",
+  "method": "Static recovery of the announcement channel and of the referenced object's lookup, a census of the packaged scripts for the two announcement literals, the port integration of the ONE proven case of the native's decision, and a real-Tk consumer acceptance of the authored 4462 route at scales 1 and 2 with the 4443 route as the contrast.",
+  "uncertainty_reduced": [
+    "THE TWO ANNOUNCEMENTS ARE THE NATIVE'S COMBAT MESSAGES, NOT SCRIPT COMMANDS (PROVEN_STATIC): FUN_1405cd34 is the channel of the native's Russian combat announcements - 'Рукопашный бой' (0x14019faf), 'Идем искать врага' (0x1401a4b4) and the two decision announcements at 0x1408E798 and 0x1408E7B8 - while the neighbouring English trace strings ('calc damage' at 0x1401bd1f) use a different channel (0x140053f8). The two decision announcements are therefore the native telling the script engine what it decided, and the native's EFFECT is the state flag write at +0x6d0.",
+    "NO PACKAGED SCRIPT CONSUMES THE TWO ANNOUNCEMENTS (PROVEN_PACKAGED): all 4485 entries of the packaged scripts.pak were searched for the cp1251 bytes of 'Изменим состояние на атаку' and 'Изменим состояние на бегство' and neither literal occurs in any packaged script. The script side therefore does not act on these announcements, and the native's decision has no script-side consumer to model.",
+    "THE ONE PROVABLE CASE OF THE NATIVE'S DECISION IS INTEGRATED (PROVEN_STATIC + PROVEN_RUNTIME): with a ZERO stored order the native reader takes the branch that sends the flee literal and sets the state flag to 1, and that branch does not depend on the LIFE, the threshold or the referenced object - the LIFE check can only divert into the same branch. The port now reports that decision for a member whose stored order is zero (no stored order, or the code 0 of CMD_ALLY_DO_NOT_FIGHT), with 'decision' = the native's own word 'FLEE' and 'decision_supported' true; the case that also needs the LIFE threshold and the referenced object is still reported as unsupported.",
+    "THE CONSUMED SESSION TRANSITION IS ACCEPTED IN THE REAL CONSUMER (PROVEN_RUNTIME, real Tk, scales 1 and 2): the authored 4462 route - the initial page 886, the reply 4391 opening the page 4394, the reply 4462 issuing RS_AllyCmd with CMD_ALLY_DO_NOT_FIGHT and opening the authored page 4512 - stores the native code 0 on the admitted companion L2_1.P143_Zemfira, reads back NO_POLICY and reports the proven flee decision; the continuation 568 closes the dialogue, the re-entry keeps the zero stored order and the decision, the movement resumes and the Quit is clean. The 4443 route is the contrast in the same harness: a nonzero stored order reads back POLICY_SET with no decision and decision_supported false. All four sessions: 0 errors, 0 failures, 0 callback errors, 39 source-identity pins.",
+    "THE REFERENCED OBJECT'S LOOKUP IS A NAME-BASED ACTOR LOOKUP (PROVEN_STATIC, 0x14017a1c-0x14017a62): the function reads the world object at DAT_140891BC+0x98, calls its vtable slot at +0x0C with the actor's +0x08 reference and the actor's +0x04 id, and stores the returned pointer into +0x5e0; the same slot and the same call shape are used a second time for the actor's +0x6b0 reference. The slot's implementation is not named yet, so the referenced object is still not admitted by the port.",
+    "THE PORT'S REMAINING GAP IS EXACTLY THE DECISION'S OTHER CASE (HONEST LIMITS): the decision with a nonzero stored order needs the companion's LIFE, the threshold that is a percentage of the computed stat X, and the referenced object's +0x244. The port admits none of them: the packaged inputs carry the ROOT actor's LIFE, the companion's actor state is not decoded, and the referenced object is not modelled. The port therefore asserts no decision there, and the readback says so.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, referenced object, flag, stat or policy was invented, the port's decision is asserted only in the case the binary proves unconditionally, and the other case stays explicitly unsupported."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The policy readback now reports the native's decided state for a member whose stored order is zero: 'decision' is the native's own word FLEE and 'decision_supported' is true, because the native's flee branch is taken unconditionally in that case.",
+    "The readback for a member with a nonzero stored order is unchanged: 'decision' stays None and 'decision_supported' stays False, because that case also needs the LIFE threshold and the referenced object."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "changed_files": [
+      "replay/party.py",
+      "tests/test_ally_policy.py"
+    ],
+    "reason": "The RE-C038 plan asks for ONE independently supported bounded native state-decision path with a consumed session transition. The zero stored order is the one case of the native's decision that is proven without the LIFE, the threshold or the referenced object, and the port now models it where the readback consumes it."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1081-zemfira-ally-decision/build_harness.py - the build of the harness copy with the new arm",
+      "runs/iteration1081-zemfira-ally-decision/viewer_verify.py - the harness with the authored 4462 route and the 4443 contrast",
+      "runs/iteration1081-zemfira-ally-decision/ally-4462-scale1/acceptance.json, ally-4462-scale2/acceptance.json - the real-Tk acceptance of the 4462 route",
+      "runs/iteration1081-zemfira-ally-decision/ally-contrast-scale1/acceptance.json, ally-contrast-scale2/acceptance.json - the real-Tk acceptance of the 4443 contrast",
+      "runs/iteration1081-zemfira-ally-decision/packaged-path-acceptance.json - the packaged-path trace of the 4462 and 4443 branches through the production branch application"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 439 tests OK",
+      "targeted": "python -m unittest tests.test_ally_policy -> 12 tests OK (two new contract tests for the zero-order decision)"
+    }
+  },
+  "remaining_limits": [
+    "The decision with a nonzero stored order stays unsupported: the companion's LIFE, the threshold and the referenced object are not admitted by the port.",
+    "The referenced object's lookup (the world object's vtable slot at +0x0C) is located but not named, so the port cannot model it.",
+    "The native's announcement channel is a script-engine message; no packaged script consumes the two literals, and the port models no announcement channel.",
+    "The 4462 sibling now has a consumer acceptance of its own, while the 4502 sibling still evaluates to the authored close without one."
+  ],
+  "next_milestone": "The r1 interval review is due after this fourth start. The successor direction is the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition instead of staying unsupported.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1081
+  }
+}

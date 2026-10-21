@@ -154,6 +154,14 @@ POLICY_CODES = {
 POLICY_COMMAND = 0x0400000A
 POLICY_NAMES = {code: name for name, code in POLICY_CODES.items()}
 
+# The native's state decision for a ZERO stored order. The native sends the
+# literal 'Изменим состояние на бегство' (Server.dll 0x1408E798) and sets
+# the actor's state flag at +0x6d0 to 1. The name is the native's own word
+# from that literal, and the case is proven end to end: with a zero stored
+# order the reader's branch does not depend on the LIFE, the threshold or
+# the referenced object.
+NATIVE_FLEE_DECISION = 'FLEE'
+
 
 class UnsupportedPolicy(ValueError):
     """The ally-policy command cannot be applied to this context."""
@@ -207,25 +215,33 @@ class AllyPolicyState:
 
         The native reader (FUN_1401a24c, body 0x1401a24c-0x1401a2cd) reads
         the stored order, the actor's state flag, the actor's LIFE against
-        a threshold and the referenced current target: a zero stored order,
-        or a LIFE below the threshold, takes the branch that sends the
-        native's flee state request, and otherwise a referenced object whose
-        +0x244 is zero takes the branch that sends the native's attack
-        state request. This port models the STORED ORDER and its readback
-        only. The native's state request is a script-level message, its
-        branch also depends on the LIFE threshold and on the referenced
-        object, and this port models neither, so no decision is asserted
-        here: 'decision' stays None and 'decision_supported' stays False.
+        a threshold and the referenced object, and it takes the branch that
+        sends the native's flee literal when the stored order is zero
+        (0x1401a26e: testl %eax,%eax -> je) or when the LIFE is below the
+        threshold; otherwise it takes the branch that sends the native's
+        attack literal when the referenced object's +0x244 is zero.
+
+        ONE bounded case of that decision is proven end to end and is
+        modelled here: a ZERO stored order always takes the flee branch,
+        independently of the LIFE, the threshold and the referenced object,
+        because the LIFE check can only divert into the same branch. The
+        native's state flag then becomes 1, and the native announces the
+        flee literal. The other case is NOT modelled: with a nonzero stored
+        order the branch also depends on the LIFE threshold and on the
+        referenced object, which this port does not admit, so 'decision'
+        stays None and 'decision_supported' stays False.
         """
         code = self.policy_of(person)
         if code is None:
             return {'person': person, 'policy_code': None,
                     'policy_name': None, 'readback': 'NO_POLICY',
-                    'decision': None, 'decision_supported': False,
-                    'decision_limit': 'the native reader decides with the '
-                                       'LIFE threshold and the current '
-                                       'target, which this port does not '
-                                       'model'}
+                    'decision': NATIVE_FLEE_DECISION,
+                    'decision_supported': True,
+                    'decision_limit': 'a zero stored order always takes the '
+                                       'native branch that sends the flee '
+                                       'literal and sets the state flag to '
+                                       '1, independently of the LIFE, the '
+                                       'threshold and the referenced object'}
         if code == 0:
             # The native reader tests the stored order for NONZERO
             # (0x1401a26e: testl %eax,%eax -> je), so the code 0 of
@@ -233,12 +249,13 @@ class AllyPolicyState:
             # applied policy.
             return {'person': person, 'policy_code': code,
                     'policy_name': POLICY_NAMES.get(code),
-                    'readback': 'NO_POLICY', 'decision': None,
-                    'decision_supported': False,
-                    'decision_limit': 'the native reader decides with the '
-                                       'LIFE threshold and the current '
-                                       'target, which this port does not '
-                                       'model'}
+                    'readback': 'NO_POLICY', 'decision': NATIVE_FLEE_DECISION,
+                    'decision_supported': True,
+                    'decision_limit': 'a zero stored order always takes the '
+                                       'native branch that sends the flee '
+                                       'literal and sets the state flag to '
+                                       '1, independently of the LIFE, the '
+                                       'threshold and the referenced object'}
         return {'person': person, 'policy_code': code,
                 'policy_name': POLICY_NAMES.get(code), 'readback': 'POLICY_SET',
                 'decision': None, 'decision_supported': False,
