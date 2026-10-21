@@ -123,3 +123,21 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1059, the last start of the r2 interval, obtains the native 892 result with an activation source that survives the actor's movement — keeping the actor still by not moving the cursor between the scan sample and the fresh read, or deriving the reply row from the client's own dialogue UI geometry instead of the scene sprite — and records the native page or close it produces. If the native result still cannot be observed, the bounded limit is recorded, the calculated reply route stays the port's supported behaviour and the r2 review is requested. Evidence: `evidence/product-iteration-1058.json`; runs: `runs/iteration1058-zemfira-native-handlefix/`, `-native-neighbourhood/`, `-native-freshgate/` and `runs/iteration1058-zemfira-reply-controls/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1059, "iteration_id": "Iteration1059", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:50:17.878291+00:00"} -->
+
+<!-- re-report {"iteration": 1059, "iteration_id": "Iteration1059", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "f5e0d63516fe97ff35b839e4b61179b247bfa401507536aa71ec746c6f92aae0"} -->
+# Iteration1059 — RE-C034 r2 (G2, 2/2) — the native 892 result stays unobserved, with a precise bound
+
+**Outcome: completed.** The last start of the r2 interval removes the identity race as a cause and records the bound precisely: the native 892 result is not observable with a click point derived from where the moving actor is drawn. No production file changed.
+
+**The identity race is removed as a cause.** The probe now reads the client memory with the cursor exactly where the scan left it, so the hovered record cannot change between the sample and the read. That attempt ended with 49 cursor-only neighbourhood samples and NO ID2 hover hit at all (`NO_FRESH_ID2_HOVER_HIT_NO_CLICK`): in that session the derived point and its neighbourhood never touched the actor at all.
+
+**The bound across the interval's five native attempts is precise.** The click point is derived from the CLIENT's own actor record (position at `+0x18`, camera view at `0x12111360+0x9590`) and refined by the frame colour. That derivation located Земфира and OPENED the native dialogue in the Iteration1056 session, but in later sessions the actor was elsewhere or had moved before the sample and the identity gate failed closed. The native reply row itself is known exactly — the panel rows 514..665, the prompt row at x=231, the numbered rows at 548..558, 572..578 and 588..598, the first row's click point (249, 553) — so the remaining dependency is an activation source that does not depend on where the actor is drawn.
+
+**Nothing was fabricated.** No native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices.
+
+**The port-side acceptance of this cycle is complete and unchanged.** The authored 892 reply executes and closes the dialogue through the authored close branch, the authored topic pages are delivered, the deeper branches fail closed, the reply-only connection ablation and the reply rejection control are accepted at scales 1 and 2, and every session ends callback-clean.
+
+**Next.** The mandatory RE-C034 r2 review is due now: request it, wait for and verify the fresh `re-strategist` through the existing `@slow` role, and apply its executable decision. The review should judge the interval against the original acceptance and decide whether a client-UI-geometry or stationary-actor activation source is worth building, or whether the calculated reply route is the port's supported behaviour and the next bounded consumer step lies elsewhere. Evidence: `evidence/product-iteration-1059.json`; runs: `runs/iteration1059-zemfira-native-nocursormove/` and the Iteration1058 runs.
+<!-- /re-report -->

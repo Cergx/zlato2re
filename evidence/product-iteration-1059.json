@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1059,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 2,
+  "title": "The identity race is removed but the moving actor still escapes the derived point; the native 892 result stays unobserved",
+  "status": "NATIVE_892_RESULT_NOT_OBSERVED; BOUNDED_LIMIT_RECORDED; CALCULATED_REPLY_ROUTE_REMAINS_THE_PORT_SUPPORT",
+  "missing_gameplay_contract": "Can the native 892 result be obtained in the same opened-page session with an activation source that survives the actor's movement?",
+  "method": "One further bounded native attempt in which the identity read deliberately does NOT move the cursor, so the hover cannot be re-evaluated between the scan sample and the read.",
+  "uncertainty_reduced": [
+    "The identity race is removed as a cause: the probe now reads the client memory with the cursor exactly where the scan left it, so the hovered record cannot change between the sample and the read. The attempt ended with 49 cursor-only neighbourhood samples and NO ID2 hover hit at all ('NO_FRESH_ID2_HOVER_HIT_NO_CLICK'), so in that session the derived point and its neighbourhood never touched the actor at all.",
+    "The bound across the r2 interval's five native attempts is therefore precise: the click point is derived from the CLIENT's own actor record (position at +0x18 and the camera view at 0x12111360+0x9590) and refined by the frame colour; that derivation located Земфира and opened the native dialogue in the Iteration1056 session, but in later sessions the actor was elsewhere or had moved before the sample, and the identity gate then failed closed. The native reply row is known exactly (the panel rows 514..665, the prompt row at x=231, the numbered rows at 548..558, 572..578 and 588..598, the first row's click point (249, 553)), so the remaining dependency is an activation source that does not depend on where the actor is drawn.",
+    "Nothing was fabricated: no native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route as the supported behaviour with the reply rows labelled calculated PORT_ONLY choices.",
+    "The port-side acceptance of this cycle is complete and unchanged: the authored 892 reply executes and closes the dialogue through the authored close branch, the authored topic pages are delivered, the deeper branches fail closed, the reply-only connection ablation and the reply rejection control are accepted at scales 1 and 2, and every session ends callback-clean."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone records the bounded limit of the native reply observation for the r2 interval. No production file was edited."
+  },
+  "verification": {
+    "native_attempt": {
+      "run": "runs/iteration1059-zemfira-native-nocursormove",
+      "outcome": "the identity read was performed without moving the cursor, and the bounded 49-sample cursor-only neighbourhood around the client-derived point produced no ID2 hover hit at all, so no click was sent and the run ended with NO_FRESH_ID2_HOVER_HIT_NO_CLICK"
+    },
+    "r2_native_attempts": [
+      "runs/iteration1058-zemfira-native-handlefix: the harness no longer dies on a closed handle; the identity gate did not pass and no click was sent",
+      "runs/iteration1058-zemfira-native-neighbourhood: the scan reached the ID2 record once, but the fresh read right afterwards found no hovered record (owner+0x418 = 0) because the actor moved",
+      "runs/iteration1058-zemfira-native-freshgate: the gate classified the record in the fresh read instead of comparing a pointer captured earlier; the same race recurred (fresh_pointer 0x0)",
+      "runs/iteration1059-zemfira-native-nocursormove: the race was removed by not moving the cursor, and the derived point plus its 49-sample neighbourhood never reached the actor"
+    ],
+    "port_side_acceptance": [
+      "runs/iteration1054-zemfira-reply/reply-scale1c and reply-scale2: the authored 892 reply closes the dialogue with no state write and the target re-opens",
+      "runs/iteration1055-zemfira-topics/topic6645-scale1, topic6645-scale2, topic4391-scale1 and topic4391-scale2: the authored topic pages are delivered and the deeper branches fail closed",
+      "runs/iteration1058-zemfira-reply-controls/reply-ablation-scale1, reply-ablation-scale2, reply-rejection-scale1 and reply-rejection-scale2: the reply-only connection ablation and the reply rejection control are accepted"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native 892 result, the native closure and the native re-entry of that reply stay unobserved: the click point is derived from where the actor is drawn, and the actor moves between the frame and the sample.",
+    "The port's calculated reply route remains the supported behaviour, with the reply rows labelled calculated PORT_ONLY choices and the marker/hit/dismiss policy PORT_ONLY at the retained capture position.",
+    "The port's deeper topic branches (900, 4443, 4462) stay unsupported, and their native equivalents are unknown.",
+    "The global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved."
+  ],
+  "next_milestone": "Request the mandatory RE-C034 r2 interval review now. The interval's two starts delivered the review's harness repairs, the independent real-Tk reply controls (the reply-only connection ablation and the rejection control) and a bounded native measurement, and the native 892 result is bounded by a diagnosed input dependency - the click point depends on where the moving actor is drawn - rather than an unknown rule. The successor should decide whether a client-UI-geometry or stationary-actor activation source is worth building, or whether the calculated reply route is the port's supported behaviour and the next bounded consumer step lies elsewhere.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1059
+  }
+}
