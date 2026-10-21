@@ -922,8 +922,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 clear_inventory_detail_buttons()
             state['inventory_inspection_binding'] = None
             state['inventory_inspection_rows'] = None
+            # The owner is gone, so nothing is carried: the session must not
+            # keep the previous owner's total.
+            state['carried_weight_units'] = None
             show_inventory_detail(
-                'Current-owner binding unavailable; selection/detail cleared.')
+                'Current-owner binding unavailable; selection/detail cleared. '
+                'The carried weight is unavailable for this owner.')
         elif (binding is not state['inventory_inspection_binding']
                 or rows_changed):
             clear_inventory_detail_buttons()

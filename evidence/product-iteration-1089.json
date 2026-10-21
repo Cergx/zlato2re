@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1089,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 1,
+  "title": "The carried weight is accepted in the real consumer: the live inventory summary publishes it and the owner invalidation clears it, and the server's type-2 actor vtable is enumerated with the threshold's producer confirmed as its slot +0x0C",
+  "status": "CARRIED_WEIGHT_ACCEPTED_IN_REAL_CONSUMER",
+  "missing_gameplay_contract": "The cycle's outcome asks for the carried-weight aggregate with its required inputs, connected to the live inventory summary and accepted in the real consumer across the Kotar grant and the owner invalidation. This milestone delivers the live acceptance and the vtable census; the native's engine-side aggregate stays unlocated.",
+  "method": "A production-Tk smoke over the accepted Iteration959 flow (the Kotar branch and the live inventory preview) with the carried-weight consumer checks inserted into the live viewer; a read-only VtableSlotDump of the server's type-2 actor vtable; and the census of the client's type-2 entity vtable.",
+  "uncertainty_reduced": [
+    "THE CARRIED WEIGHT IS ACCEPTED IN THE REAL CONSUMER (PROVEN_RUNTIME, production Tk): the live inventory summary publishes 'Carried weight: 1 native unit(s) (0.1 kg)' and states that the maximum carry is unsupported, the session's carried_weight_units is 1, and the owner invalidation - the viewer refusing the current-owner binding - clears the summary to 'the carried weight is unavailable for this owner' and the session's value to None. The stale total that the invalidation branch would have kept is fixed, and the fix is proved by the same run.",
+    "THE SERVER'S TYPE-2 ACTOR VTABLE IS ENUMERATED (PROVEN_STATIC, VtableSlotDump of 0x1408E4A8): the table has fourteen slots, from +0x00 (0x1401EC40) to +0x34 (0x14017798), and its slot +0x0C is FUN_14018648 - the function that computes the actor's escape and healing thresholds from the life_escape and life_healing properties. The threshold producer recovered in Iterations1079-1081 is therefore the type-2 actor's own vtable slot, which cross-checks the recovery.",
+    "THE CARRIED WEIGHT'S ACCESSOR IS NOT IN THE SERVER'S ACTOR TABLE (PROVEN_STATIC, a negative with a positive control): the server's type-2 actor vtable ends at +0x34, so the +0x3C accessor of the retained Iteration1026 anchor is not a slot of that class; the client's type-2 ENTITY vtable (0x12125B28) has only six slots (+0x00 to +0x14), so the +0x3C accessor belongs to the client's actor-proxy class, whose vtable is not identified. The native's own carried-weight rule therefore stays unrecovered, and the port's aggregate remains a reconstruction anchored by the retained oracle.",
+    "THE ONCE-PER-RECORD RULE IS A PORT-LEVEL CHOICE (a correction of the Iteration1088 wording): the retained oracle does not separate 'once per record' from 'weight times the stack amount', because the admitted subset's money is weightless and both rules give the same total there. The port's rule is now stated as a port-level choice that agrees with the oracle on that subset, and the native's own per-record or per-unit rule lives in the unrecovered +0x3C accessor.",
+    "THE MAXIMUM CARRY STAYS EXPLICITLY UNSUPPORTED: the native's maximum is the actor's own attribute formula (20*Strength + 20*Agility + base, the modifier lookup over the 0x14-byte property rows, then the clamp to [1, 9999]) and no denominator is fabricated; the live summary says so.",
+    "NOTHING WAS FABRICATED: no weight value, maximum, capacity, denominator or vtable slot was invented, and the vtable census is a read-only query with the retained manifest."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The owner invalidation now clears the published carried weight instead of leaving the previous owner's total in the session."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": false,
+    "changed_files": [
+      "replay/inventory.py",
+      "replay/input_play.py"
+    ],
+    "reason": "The real-consumer acceptance exposed a stale carried weight after the owner invalidation, and the aggregate's per-record rule had to be stated as the port-level choice it is."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1089-carried-weight-consumer/ui_smoke.py - the production-Tk smoke with the carried-weight consumer checks",
+      "runs/iteration1089-carried-weight-consumer/ui/smoke-result.json - the result with the two carried-weight checks",
+      "runs/iteration1089-carried-weight-vtable/query-script.log and query-ghidra.log - the read-only VtableSlotDump of the server's type-2 actor vtable, with the run manifest",
+      "runs/iteration1085-zemfira-ally-production-consumer/save-census.json - the retained per-save census"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 443 tests OK"
+    }
+  },
+  "remaining_limits": [
+    "The native's own carried-weight aggregate (the client's actor-proxy +0x3C accessor) is not recovered; the port's aggregate is a reconstruction anchored by the retained oracle, and its once-per-record rule is a port-level choice.",
+    "The maximum carry is not modelled and no capacity denominator is exposed.",
+    "The item/equipment contract behind the carry is not modelled: the grant is the recovered cap-one path only.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1090 - recover the client's actor-proxy class and its +0x3C accessor, so the native's carried-weight rule can be compared with the port's reconstruction; and settle the ownership-item-quantity producer the native's aggregate uses, so the aggregate can be accepted on the engine's rule rather than only on the retained oracle.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1089
+  }
+}

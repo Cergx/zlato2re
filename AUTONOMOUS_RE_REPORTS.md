@@ -46,3 +46,25 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1089 accepts the aggregate in the real consumer — the live viewer panel — across the actual Kotar grant, the reopen and the owner invalidation, and recovers the required ownership-item-quantity producer the native's own aggregate uses, so the port's aggregate can be checked against the engine's rule rather than only against the retained oracle. Evidence: `evidence/product-iteration-1088.json`; runs: `runs/iteration1088-carried-weight-aggregate/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1089, "iteration_id": "Iteration1089", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:21:57.684273+00:00"} -->
+
+<!-- re-report {"iteration": 1089, "iteration_id": "Iteration1089", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "3c630a0a26a562167876e2b67a82c6eda53f292a3f1889b1c0fd3d441387e8a4"} -->
+# Iteration1089 — RE-C039 r1 (G3, 2/4) — the carried weight is accepted in the real consumer
+
+**Outcome: completed.** The carried weight is now accepted in the live consumer, the owner invalidation no longer leaves a stale total behind, and the server's type-2 actor vtable is enumerated, which cross-checks the threshold producer recovered earlier and bounds where the native's own carried-weight accessor can live.
+
+**The carried weight is accepted in the real consumer (proven runtime, production Tk).** The live inventory summary publishes «Carried weight: 1 native unit(s) (0.1 kg)» and states that the maximum carry is unsupported, the session's `carried_weight_units` is 1, and the owner invalidation — the viewer refusing the current-owner binding — clears the summary to «the carried weight is unavailable for this owner» and the session's value to `None`. The stale total that the invalidation branch would have kept is fixed, and the fix is proved by the same run.
+
+**The server's type-2 actor vtable is enumerated (proven static, VtableSlotDump of `0x1408E4A8`).** The table has fourteen slots, from `+0x00` (`0x1401EC40`) to `+0x34` (`0x14017798`), and its slot `+0x0C` is `FUN_14018648` — the function that computes the actor's escape and healing thresholds from the `life_escape` and `life_healing` properties. The threshold producer recovered in Iterations1079–1081 is therefore the type-2 actor's own vtable slot, which cross-checks that recovery.
+
+**The carried weight's accessor is not in the server's actor table (proven static, a negative with a positive control).** The server's type-2 actor vtable ends at `+0x34`, so the `+0x3C` accessor of the retained Iteration1026 anchor is not a slot of that class; the client's type-2 **entity** vtable (`0x12125B28`) has only six slots (`+0x00` to `+0x14`), so the `+0x3C` accessor belongs to the client's actor-proxy class, whose vtable is not identified. The native's own carried-weight rule therefore stays unrecovered, and the port's aggregate remains a reconstruction anchored by the retained oracle.
+
+**The once-per-record rule is a port-level choice (a correction of the Iteration1088 wording).** The retained oracle does not separate «once per record» from «weight times the stack amount», because the admitted subset's money is weightless and both rules give the same total there. The port's rule is now stated as a port-level choice that agrees with the oracle on that subset, and the native's own per-record or per-unit rule lives in the unrecovered `+0x3C` accessor.
+
+**The maximum carry stays explicitly unsupported.** The native's maximum is the actor's own attribute formula — `20*Strength + 20*Agility + base`, the modifier lookup over the 0x14-byte property rows, then the clamp to [1, 9999] — and no denominator is fabricated; the live summary says so.
+
+**Nothing was fabricated.** No weight value, maximum, capacity, denominator or vtable slot was invented, and the vtable census is a read-only query with the retained manifest. The suite is 443 tests OK.
+
+**Next.** Iteration1090 recovers the client's actor-proxy class and its `+0x3C` accessor, so the native's carried-weight rule can be compared with the port's reconstruction, and settles the ownership-item-quantity producer the native's aggregate uses. Evidence: `evidence/product-iteration-1089.json`; runs: `runs/iteration1089-carried-weight-consumer/`, `runs/iteration1089-carried-weight-vtable/`.
+<!-- /re-report -->

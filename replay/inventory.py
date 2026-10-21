@@ -50,11 +50,19 @@ def carried_weight(current_owner, items_pak):
     The native's hero panel producer reads the actor's own carried total
     through the actor's virtual +0x3C accessor, and the retained native
     panel shows 0.1 kg for a hero whose carried records are the one-unit
-    bracelet and the zero-unit money. The carried weight is therefore the
-    sum of the carried records' packaged weights, counted ONCE per record
-    and not multiplied by the stack amount, in the native's own 0.1 kg
-    unit. A record without a packaged weight contributes nothing, which is
-    how the money is excluded from the carry.
+    bracelet and the zero-unit money.
+
+    This port's aggregate is the sum of the carried records' packaged
+    weights in the native's own 0.1 kg unit, and a record without a
+    packaged weight contributes nothing, which is how the money is
+    excluded from the carry.
+
+    Counting a record ONCE, instead of multiplying its weight by the
+    stack amount, is a PORT-level choice: the retained oracle does not
+    separate the two rules, because the admitted subset's money is
+    weightless, so both rules give the same total there. The native's own
+    per-record or per-unit rule lives in the engine's +0x3C accessor, which
+    is not recovered.
 
     The maximum carry is NOT recovered and is not modelled here: the
     native's maximum is the actor's own attribute formula, and no
