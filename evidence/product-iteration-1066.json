@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1066,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 1,
+  "title": "The configured RL_5 session's native hero name is admitted: the hero actor's own name record reads 'Hero'",
+  "status": "SESSION_NAME_VALUE_ADMITTED; SUBSTITUTION_LINK_STILL_UNPROVEN",
+  "missing_gameplay_contract": "What is the hero-name value of the configured RL_5 session, read from the native session itself rather than from a fixture?",
+  "method": "One bounded read-only native session in the disposable runtime: the base observer was extended to read the client entity with id 1, the server actor with key 1 and its bounded name record, and the configured game's own 'cl_username' setting. Nothing was clicked and nothing was written.",
+  "uncertainty_reduced": [
+    "THE CONFIGURED RL_5 SESSION'S NATIVE HERO NAME IS ADMITTED (PROVEN_RUNTIME, read-only native): the client entity with id 1 (the controlled hero, the client's type2 census entity ID1 that Iteration909 joined to the server actor key 1) points at the server actor 0x104571c0, whose bounded name record at actor+0x48 holds the length dword 4 and the text 'Hero' at actor+0x4c. The read is the native's own value in the configured slot1 RL_5 session, read without a click and without a write.",
+    "THE 'Вертас' FIXTURE IS EXCLUDED BY EVIDENCE, NOT BY ASSUMPTION: the configured game's own GoldenLand.ini holds 'cl_username Вертас' (the native binaries read the same key with the default literal 'Noname'), but the session's own hero actor name record reads 'Hero' - so the username is NOT the hero name of this session, and the plan's warning against a copied Вертас fixture is answered by a measurement rather than by a guess.",
+    "THE CLIENT'S ENTITY FIELD IS A DIFFERENT FIELD (RECORDED, NOT USED): the client entity id 1's +0x44 region decodes as 'Cergx', which is neither the server's name record nor a name; it is recorded as an observation and is not used as an identity source.",
+    "TWO LINKS REMAIN UNPROVEN (HONEST LIMITS): the routine that rewrites the '%%' token in the phrase text is still not located (the Server's covered disassembly has no byte comparison against '%' and the Server and the Client hold no '%%HeroName' literal), and the engine's setter of the 'HeroName' script variable - the link from the hero actor's name record to that variable - is not located either. The name VALUE is therefore admitted, while the substitution chain is not.",
+    "NOTHING WAS FABRICATED: no name was invented, no token was guessed away, the raw SDB text is unchanged, and the port still shows the raw '%%HeroName' token."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is the producer read the plan requires before the integration. The port's expansion is still blocked on the substitution chain, and publishing a guessed expanded page is forbidden."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1066-zemfira-heroname-native/patch_observer.py - the observer patch that adds the hero identity read",
+      "runs/iteration1066-zemfira-heroname-native/hero-name-observer.py - the patched observer",
+      "runs/iteration1066-zemfira-heroname-native/prepare_and_run.py - the disposable-runtime launcher",
+      "runs/iteration1066-zemfira-heroname-native/route-observation.json - the recorded session observation with both snapshots"
+    ],
+    "session": {
+      "run": "runs/iteration1066-zemfira-heroname-native",
+      "outcome": "status COMPLETED, return code 0, 139 seconds, observation written; the baseline and cursor-hover snapshots both record the hero client entity, the hero server actor with its name record and the configured cl_username"
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 415 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The substitution site - the routine that expands '%%HeroName' in the phrase text - is not located, and the engine's setter of the 'HeroName' script variable is not located either, so the admitted value is not yet linked to the displayed token.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor.",
+    "The client's +0x44 region is an unexplained field and stays unused."
+  ],
+  "next_milestone": "Iteration1067 - close the substitution chain: locate the routine that expands the '%%' token in the phrase text and the engine's setter of the 'HeroName' script variable, so the admitted session value can be joined to the token with a proven contract. Only then integrate the expansion into the Zemfira page presentation, keeping the raw SDB text separately attributable.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1066
+  }
+}
