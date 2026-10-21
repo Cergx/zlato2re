@@ -221,6 +221,19 @@ class AllyPolicyState:
                                        'LIFE threshold and the current '
                                        'target, which this port does not '
                                        'model'}
+        if code == 0:
+            # The native reader tests the stored order for NONZERO
+            # (0x1401a26e: testl %eax,%eax -> je), so the code 0 of
+            # CMD_ALLY_DO_NOT_FIGHT is NO ORDER for the reader, not an
+            # applied policy.
+            return {'person': person, 'policy_code': code,
+                    'policy_name': POLICY_NAMES.get(code),
+                    'readback': 'NO_POLICY', 'decision': 'FLEE',
+                    'decision_supported': False,
+                    'decision_limit': 'the native reader decides with the '
+                                       'LIFE threshold and the current '
+                                       'target, which this port does not '
+                                       'model'}
         return {'person': person, 'policy_code': code,
                 'policy_name': POLICY_NAMES.get(code), 'readback': 'POLICY_SET',
                 'decision': None, 'decision_supported': False,

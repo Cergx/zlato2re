@@ -55,6 +55,16 @@ class PolicyApplicationTests(unittest.TestCase):
         self.assertEqual(result['policy_code'], 1)
         self.assertEqual(result['policy_name'], 'CMD_ALLY_ALL_TARGET')
 
+    def test_the_do_not_fight_code_reads_back_as_no_order(self):
+        # The native reader tests the stored order for NONZERO, so the code 0
+        # of CMD_ALLY_DO_NOT_FIGHT is no order, not an applied policy.
+        policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_DO_NOT_FIGHT', person=PARTY[0])
+        self.assertEqual(policies.policy_of(PARTY[0]), 0)
+        self.assertEqual(result['readback'], 'NO_POLICY')
+        self.assertEqual(result['policy_code'], 0)
+        self.assertEqual(result['policy_name'], 'CMD_ALLY_DO_NOT_FIGHT')
+
     def test_a_refused_policy_leaves_no_partial_effect(self):
         # The policy is resolved before the branch is committed, so an
         # unknown policy or an actor outside the party changes nothing.
