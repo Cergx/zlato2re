@@ -65,3 +65,25 @@ after required transition/reporting/live mode/STOP/one-primary/ownership gates.
 
 **Next.** Iteration1075 integrates the proven subset: command `0x0400000A` with its two-string argument shape, the policy-name mapping, the application to the correct admitted companion through the existing party and session contracts, and a bounded reader mirroring the native decision — without simulating attack, damage, formations or target selection, and with honest failure for a missing actor, a missing admitted input or an unknown policy. Evidence: `evidence/product-iteration-1074.json`; runs: `runs/iteration1074-zemfira-ally-effect/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1075, "iteration_id": "Iteration1075", "cycle_id": "RE-C037", "started_utc": "2026-10-21T11:05:00.000000+00:00"} -->
+
+<!-- re-report {"iteration": 1075, "iteration_id": "Iteration1075", "cycle_id": "RE-C037", "outcome": "completed", "body_sha256": "e98733372afa9154b625d6c9fe47c84dbd051bcebe9d0e6b77955848238c38fc"} -->
+# Iteration1075 — RE-C037 r1 (G2, 2/4) — the authored 4443 ally-policy effect integrated
+
+**Outcome: completed.** The authored 4443 branch now executes with its real effect instead of being rejected at the argument-count guard: the policy code is stored on the correct admitted companion and read back by a bounded reader. The real-Tk consumer acceptance is the next step.
+
+**The authored 4443 branch now evaluates with its real effect (proven packaged + proven runtime, production path).** The reply 4391 opens the page 4394 with its replies 4443/4462/4502, and the reply 4443 now produces the page 9741 with the reply 568, the policy command (`0x0400000A`, the person `L2_1.P143_Zemfira`, the policy `CMD_ALLY_ALL_TARGET`) and no close. Before this milestone the branch was rejected at the evaluator's argument-count guard BEFORE the command, so the effect was discarded.
+
+**The policy is stored on the correct admitted companion (proven runtime).** The native joins the CURRENT INTERLOCUTOR, requires the party membership and writes the code to the person's order field; the port applies the policy to the dialogue's interlocutor (`L2_1.P143_Zemfira`, the admitted roster member) and refuses it when that actor is not in the party — the native's membership condition — and the name argument does not redirect the effect, exactly as in the native.
+
+**The policy table is the native table (proven static + proven runtime).** The six `CMD_ALLY_*` names map to the native codes 0..5 with a case-insensitive comparison, and an unknown name is UNSUPPORTED in the port instead of silently applying `CMD_ALLY_DO_NOT_FIGHT`, which the native's fallback would do.
+
+**The bounded reader reads the policy back and does not simulate the decision (proven runtime + unit tests).** The stored policy, its name and its code are read back per member, a member without one reads back as `NO_POLICY`, and the native's decision — which needs the actor's LIFE threshold and the current target — is reported as unsupported with that limit recorded. No attack, damage, formation, follow behaviour or target selection is simulated.
+
+**The state write and the continuation are preserved.** The 4443 branch writes no state and requests no close, so the authored continuation 9741/568 is delivered and the dialogue continues, unlike the 892 close branch.
+
+**Nothing was fabricated.** No policy value, no default LIFE, no display label, no global fallback and no combat behaviour was invented, the global argument limit was NOT raised, the raw SDB text and the C036 expansion are unchanged, and the strict rejection of unsupported shapes stays. The suite is 435 tests OK with 8 new tests in `tests/test_ally_policy.py`.
+
+**Next.** Iteration1076 is the real-Tk consumer acceptance of the 4391 → 4394 → 4443 route at scales 1 and 2: the scheduled 9741 and 568 controls with the correct raw and presented text, the policy stored on the correct admitted companion and the reader's result, the source-supported continuation and the re-entry preserving it, the resumed movement and the clean Quit — followed by the effect-only ablation with its restoration and the wrong-actor and unsupported-policy controls through the actual caller, on one retained harness/production/input revision. Evidence: `evidence/product-iteration-1075.json`.
+<!-- /re-report -->
