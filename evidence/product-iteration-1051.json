@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1051,
+  "cycle_id": "RE-C033",
+  "cycle_revision": 1,
+  "title": "Fail-closed in-session target policy and the native close probe",
+  "status": "IN_SESSION_POLICY_ACCEPTED_AT_SCALES_1_AND_2; NATIVE_CLOSE_NOT_ESC_AND_NATIVE_REPLY_CLOSE_NOT_OBSERVED",
+  "missing_gameplay_contract": "Do the wrong-identity, HUD and stale-camera inputs fail closed inside the real session, does the calculated page reproduce the native row order, and how does the native Zemfira page actually close?",
+  "method": "Two fresh real-Tk RL_5 sessions with three added fail-closed phases, plus one bounded native session that opened the page and probed a dismiss input, followed by an offline frame analysis of the captured native frames.",
+  "uncertainty_reduced": [
+    "A click beside the marked actor is NOT the marked actor. In both sessions a click 60 px to the right of the marker opened no page and was dispatched as ordinary ground input (the mover accepted the cell and the actor walked to [69,88]). The target click remains the only path that opens the page.",
+    "A click in the declared-art HUD band is not ground input and not a target: it opened no page and changed neither the destination nor the actor position.",
+    "The calculated page reproduces the native row ORDER. The delivered lines are asserted against the native frame's recorded order (the prompt 'О чем ты хотал поговорить?' followed by the three numbered replies), so the port's page is the native page, not merely the same key set.",
+    "The whole previously accepted path still holds in the same sessions: the staged ground command moved the actor to [72,80], the target click opened the page (dialogue index zemfira_initial, pixel-exact dialogue box), the ground click while the page was open changed nothing, the PORT_ONLY dismiss control closed the page, the following ground command settled the actor on [71,79], the stale screen point after a camera change opened no page, and the teardown through the viewer's own Quit control produced no callback exception.",
+    "The native page does NOT close on ESC (PROVEN_RUNTIME NEGATIVE). In the bounded native session the page was opened by the fresh unique Client ID2 / Server actor key2 join, and the frame captured 2.5 s after an injected ESC is pixel-identical to the frame captured right after the click inside the panel region: 0 of 105,084 panel pixels changed, and the four frame-derived text bands (the prompt at x=215 and the three reply rows starting at x=245) are unchanged. The 1,143 changed pixels of the whole frame (0.15%) are outside the panel, in the animated scene.",
+    "The native close is therefore not ESC, and the port keeps its explicit labelled PORT_ONLY dismiss control. The native close through a reply row was not observed: of three bounded native attempts, one recorded the ESC negative but aborted its own record on a local path-type bug, one never reached a click because the screenshot-derived actor scan found no qualifying coloured component (the registered actors were outside the proven crop), and one never reached a click because the fresh ID2 identity gate did not pass. The scan was widened to every coloured component for the last attempt; the identity gate was never weakened."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is acceptance and measurement of the Iteration1050 integration plus a bounded native probe. The fail-closed behaviour already existed in the port; this iteration proves it in the real session and records the native close negative. No production behaviour was added or changed, and the run-local harness changes are not committed (runs/ is ignored)."
+  },
+  "verification": {
+    "acceptance_scale1": {
+      "run": "runs/iteration1050-zemfira-target/scale1",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions",
+      "phases": "stage -> wrong-identity -> HUD click -> target -> modal block -> dismiss -> resume move -> stale camera -> teardown, each phase run exactly once"
+    },
+    "acceptance_scale2": {
+      "run": "runs/iteration1050-zemfira-target/scale2",
+      "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions"
+    },
+    "native_probe": {
+      "run": "runs/iteration1051-zemfira-dismiss",
+      "target": "fresh screenshot-derived Client type2 ID2 with the unique Server type2 actor key2",
+      "esc_result": "the panel region is pixel-identical after ESC (0 of 105,084 pixels changed); the four text bands are unchanged",
+      "frames": [
+        "runs/iteration1051-zemfira-dismiss/hover-615-334.png",
+        "runs/iteration1051-zemfira-dismiss/dismiss-after-esc.png"
+      ],
+      "failed_attempts": [
+        "runs/iteration1051-zemfira-dismiss-b: the screenshot-derived actor scan found no qualifying coloured component, so no click was sent",
+        "runs/iteration1051-zemfira-dismiss-c: the fresh ID2 identity gate did not pass, so no click was sent"
+      ]
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 404 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native close policy of the Zemfira page is still unknown: ESC is excluded by measurement, and the reply-row close was not reached in three bounded attempts. The port therefore keeps an explicit PORT_ONLY dismiss control.",
+    "Reply selection, reply effects and the follow-on dialogue remain unimplemented and unobserved in both the port and the native game.",
+    "The engine's own dispatch of the global-map actor to the D143 graph is still not observed natively.",
+    "The marker still uses the actor's retained capture position rather than a tracked live pose.",
+    "The wrong-identity and HUD cases are now covered in the real session, but they are covered with the port's own camera and actor placement; a native wrong-identity click was not performed."
+  ],
+  "next_milestone": "Iteration1052 — one further bounded native attempt to observe the native close ordering: open the page in a session where the registered actors are adjacent, derive the first numbered reply row from the captured frame and click exactly that row, then record whether the panel closes and what follows. If the native close still cannot be observed, record the bounded limit and request the interval review. Keep the widened scan and the unchanged identity gate, and keep reply selection out of the port.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1051
+  }
+}

@@ -73,3 +73,29 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1051 closes the remaining in-session acceptance gaps for the same path: a wrong-identity/non-target click and a HUD click that must fail closed without opening a page, the page's own ordering against the native contract in one session, and a separate record of the native page's dismiss and reply ordering. Evidence: `evidence/product-iteration-1050.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1051, "iteration_id": "Iteration1051", "cycle_id": "RE-C033", "started_utc": "2026-10-21T04:52:40.643026+00:00"} -->
+
+<!-- re-report {"iteration": 1051, "iteration_id": "Iteration1051", "cycle_id": "RE-C033", "outcome": "completed", "body_sha256": "1c4a6629a602cfdf216c2a456088abf7db604f29b7b7e8b5bf61e508bf0afddd"} -->
+# Iteration1051 — RE-C033 r1 (G2, 3/4) — fail-closed target policy and the native close probe
+
+**Outcome: completed.** No production behaviour changed in this iteration: it is acceptance of the Iteration1050 integration plus a bounded native measurement. The in-session fail-closed policy of the Земфира target path is now accepted at scales 1 and 2, and the native close probe produced a measured negative.
+
+**A click beside the marked actor is not the marked actor.** In both sessions a click 60 px to the right of the marker opened no page and was dispatched as ordinary ground input: the mover accepted the cell and the actor walked to `[69,88]`. The target click remains the only path that opens the page.
+
+**A click in the declared-art HUD band is neither ground input nor a target.** It opened no page and changed neither the destination nor the actor position.
+
+**The calculated page reproduces the native row ORDER.** The delivered lines are asserted against the native frame's recorded order — the prompt `О чем ты хотал поговорить?` followed by the three numbered replies — so the port's page is the native page, not merely the same key set.
+
+**The whole previously accepted path still holds in the same sessions:** the staged ground command moved the actor to `[72,80]`, the target click opened the page with a pixel-exact dialogue box, the ground click while the page was open changed nothing, the PORT_ONLY dismiss control closed the page, the following ground command settled the actor on `[71,79]`, the stale screen point after a camera change opened no page, and the teardown through the viewer's own `Quit viewer` control produced no callback exception.
+
+**The native page does not close on ESC (PROVEN_RUNTIME NEGATIVE).** In the bounded native session the page was opened by the fresh unique Client type2 ID2 / Server actor key2 join, and the frame captured 2.5 s after an injected ESC is pixel-identical to the frame captured right after the click inside the panel region: 0 of 105,084 panel pixels changed, with the four frame-derived text bands (the prompt at x=215 and the three reply rows starting at x=245) unchanged. The 1,143 changed whole-frame pixels (0.15%) are outside the panel, in the animated scene.
+
+**The native reply-row close was not reached.** Of three bounded native attempts, one recorded the ESC negative but aborted its own record on a local path-type bug, one never reached a click because the screenshot-derived actor scan found no qualifying coloured component (the registered actors were outside the proven crop), and one never reached a click because the fresh ID2 identity gate did not pass. The scan was widened to every coloured component for the last attempt; the identity gate was never weakened. The port therefore keeps its explicit labelled PORT_ONLY dismiss control.
+
+**Verification.** Two fresh real-Tk RL_5 sessions at scales 1 and 2, each phase run exactly once, 0 errors, 0 failures, 0 callback exceptions. Native session: `runs/iteration1051-zemfira-dismiss/` with the frames `hover-615-334.png` and `dismiss-after-esc.png`; the two bounded attempts that never reached a click are preserved in `runs/iteration1051-zemfira-dismiss-b/` and `runs/iteration1051-zemfira-dismiss-c/`. The suite is unchanged at 404 tests OK.
+
+**Remaining limits.** The native close policy is still unknown (ESC is excluded by measurement, the reply-row close unobserved); reply selection, reply effects and the follow-on dialogue remain unimplemented and unobserved in both the port and the native game; the engine's own dispatch of the global-map actor to the D143 graph is still not observed natively; the marker still uses the retained capture position rather than a tracked live pose; and the wrong-identity and HUD cases are proven with the port's own camera and placement, not by a native wrong-identity click.
+
+**Next.** Iteration1052, the last start of this review interval, makes one further bounded native attempt at the native close ordering: open the page in a session where the registered actors are adjacent, derive the first numbered reply row from the captured frame, click exactly that row and record whether the panel closes and what follows. If the native close still cannot be observed, the bounded limit is recorded and the interval review is requested. Evidence: `evidence/product-iteration-1051.json`.
+<!-- /re-report -->
