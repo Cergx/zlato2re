@@ -1,13 +1,19 @@
 # Autonomous RE global plan
 
-Selected successor: **RE-C036 r1/G2,N4 NEW starts,baseline/review1064,
-0/4,cycle0/10,firstunused1065**, pending default transition/activation and ONE
-closed-C035 results report. Outcome: native-backed %%HeroName formatting and
-actual admitted session-name producer through existing dialogue presentation,
-visible899 text,900/session/re-entry/next movement at scales1/2, with connection-
-only ablation/restoration and missing/wrong-context controls. Current899 renders
-the literal token; copying captured Вертас is not source-backed identity.
-Formatting/name source UNKNOWN; recover dependencies before implementation.
+Selected continuation: **RE-C036 r2/G2,N3 NEW starts,original baseline1064,
+review1068,0/3,cycle4/10,firstunused1069**, pending default verify-revision/revise
+of reviews/transitions/RE-C036-r1-to-r2.json. Same outcome, no cycle close or
+reporter. r1 exhausted1065–1068=4/4: recovery supports the equal-HeroName branch
+and configured-session ADMITTED Cergx value, but consumer acceptance is FALSE;
+NO executable behavior added and899 still renders the raw token. Integrate now
+through existing text/delivery/presentation, then real Tk scales1/2 and matched
+name-connection ablation/restoration/missing-wrong-context controls with900,
+session15090 re-entry/add-back and movement/observed clean Quit unchanged.
+The table setter/general identity/save producer remain unknown.1066's Hero
+identification and1067's script-variable lookup are superseded; unmatched-token
+fallback is NOT established. Retain historical products/reports and corrections.
+Read-only process memory did not imply no input:1066/1068 each record a gameplay
+click. No further activation/setter campaign required for this finite producer.
 **RE-C035 CLOSED COMPLETED finalr1/G2,1062–1064=3/4 interval,3/10 cycle**,
 three completed canonical reports/no unfinished IDs,acceptance_met:true for
 ORIGINAL bounded calculated900 outcome. Exact native-backed party remove/write/
@@ -81,7 +87,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1064.
+C018 completed974; C017 partial966–973. STATE retains sole NEXT/high-water1068.
 
 ## Objective and completion criteria
 
@@ -106,7 +112,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back, effect-only ablation/actual retained-repeat controls and movement pass scales1/2. C036r1/N4 selects source-backed %%HeroName/name-input→actual dialogue text. No native identity/dispatch/live-pose/party-motion parity upgrade. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back, effect-only ablation/actual retained-repeat controls and movement pass scales1/2. C036 r1 PARTIAL1065–1068,4/10: equal-HeroName formatting/session Cergx recovered; raw token still displayed. Same-cycle r2/N3/review1068 selects integration and original actual consumer acceptance, no reset/reporter. No native identity/dispatch/live-pose/party-motion parity upgrade. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10:1030 fail-closed weight accepted scales1/2,1035 visible d3 control,1036 inconclusive d5,1037/1038 startup registry only. Actual rarity selector/host detail consumer UNKNOWN; no rarity integration or classification acceptance. Zero suppression PORT_ONLY; per-item host weight-line producer open. Equipment/actions/general inventory remain open; C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |

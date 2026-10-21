@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C036-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C036",
+  "next_cycle": "RE-C036",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 1068,
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068
+  ],
+  "review_path": "reviews/review-RE-C036-r1.md",
+  "review_sha256": "c3f6c3a5a299956e9c34b8ff79c87e80b37ef75dea0e7d7a6d9f6ba67916e4fd",
+  "next_plan_sha256": "7056c5867d5b4d1b731e136c82299843378d225bb15de7af27f681943bfaef55",
+  "global_plan_sha256": "6ddcde78529ff579529eea0ab764d3b2826d35b865f933894d8f9c3d593fc739",
+  "user_actions_sha256": "06450d53c2ec3483e8c748f6a5b4653f955d55a5cda959e1738926a798241a5e",
+  "reports_sha256": "4ba01bd266d220b38a079f4eaffca94b5236bec487711f2cb61f26e1fb56fadb",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r1.md",
+      "sha256": "2d6e8f99a1598b9eb02d41597fd2597c450577d692b2625f43da83c68eb6482e"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r2.md",
+      "sha256": "0f33b62b15c9304e0a6072f506734ce189655a69f301c139e4cb18071e2c88cf"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision1-closure.json",
+      "sha256": "5e250c2a67d9887234fbf6cdb4a18eaa79b6960d073829472565aac49fa3cd10"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r2.md",
+      "sha256": "7725add786ce458e0ba158f79421b3a07a6cb0358e20e008a53caafad681f090"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r2.md",
+      "sha256": "3c2ddd7c3c82c69332561aebb680423d08ffa579630120053719a0f6f8f8e18f"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C036/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C036/revision2-verification.json",
+  "verification_sha256": "f69a2bb5af4696749f302ebdff99e70b04968bef0ca0d2f0327207faefa696cf",
+  "recovery_path": "reviews/transitions/RE-C036-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "4da6660f462d0e4b2004cbf984b0de1109526dd7dca3dd2234d8a1fc63782394",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1064,
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "712bdaf0cd60baa38bf91972ce7a5ae04ca2c6adf8da07e9523654e6932b11c4",
+  "original_consumer_acceptance_text_sha256": "49aa777fec8bfc0e85e09e622794b639938472f609d73861a99f6d307342bc2b",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "state_alignment_instructions": [
+    "Preserve Iteration1068, all lessons/history, original baseline1064 and every1065-1068 start/report. r1 PARTIAL,acceptance_met:false,4/4 interval,4/10 cycle,four completed reports,no unfinished IDs,zero new executable behavior. Recovery subset supported; original consumer outcome unmet.",
+    "Explicitly supersede live1066 Hero identity and1065/1067 script-variable lookup readings; equal-HeroName arm copies runtime table +4 Cergx. Setter/general identity/save producer remain unknown. No unmatched-token fallback proven. Preserve original canonical products/reports as history.",
+    "Correct live no-click prose:1066/1068 each record one gameplay click; memory reads were read-only, sessions were not no-input. Paths/canonical starts distinguish stale iteration1055 manifest labels. Delimiter listing missing from named retained primary artifacts; verify locally if using the general scanner. Raw compressed high-byte save scan did not exclude ASCII or decoded save names.",
+    "Set sole NEXT to same-cycle RE-C036 r2/G2,N3 NEW,review1068,0/3,cycle4/10,firstunused1069. Verify completed specialist/provider metadata and verify-revision; then apply revise only, never activate/reset/report.",
+    "After live status/STATE/plan/mode/STOP/one-primary preflight, begin1069 once for supported admitted-name-to-existing-presentation integration, exact899 Cergx text, original real Tk scales1/2 composition and connection-only ablation/missing-wrong-context/restoration. No further activation/setter campaign or whole-identity system prerequisite."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C036-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C036-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No user-only blocker. Integration and original consumer acceptance remain technical work; default owns live factual corrections, review-status application and subsequent consumer/runtime verification.",
+  "reviewer_verification": "Read-only workflow status; retained-source/JSON/screenshot audit; six native snapshot value checks; byte-equal preimages/canonical report suffix/Completed means; nonowner hashes unchanged. No new RE probe, runtime, tests/builds, agents or git. Runtime routing not inferred from specialist label."
+}

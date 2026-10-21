@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C036","revision":1,"status":"active","type":"bounded source-backed dialogue hero-name expansion through actual presentation","global_milestone":"G2","baseline_iteration":1064,"review_baseline":1064,"N":4,"latest_review":"reviews/review-RE-C035-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C036","revision":2,"status":"active","type":"bounded source-backed dialogue hero-name expansion through actual presentation","global_milestone":"G2","baseline_iteration":1064,"review_baseline":1068,"N":3,"latest_review":"reviews/review-RE-C036-r1.md"} -->
 
 # RE-C036 — Source-backed hero-name text in the playable dialogue session
 
@@ -14,14 +14,20 @@ an NPC display label, resource basename or invented default.
 
 This is one input-to-render consumer outcome, not another branch-count quota,
 new formatter framework, natural-world admission campaign or generic token VM.
-The concrete name source, encoding, native substitution and punctuation rules
-are UNKNOWN. Existing Kotar captured-name substitution is independent playback
-context, not proof of the RL_5 name producer. Recover before choosing behavior.
+The bounded HeroName branch and a configured-session value are now supported:
+1067's retained expander compares the token name (not a script-variable lookup);
+on the equal HeroName arm it copies the runtime table's +4 string.1068 records
+that string and the Client ID1 +0x44 string as Cergx. This is ADMITTED session
+input plus native-backed formatting, not a natural identity/save producer.
+The setter/general identity and unmatched-token behavior remain unrecovered.
+Hero and cl_username Вертас are NOT substitutes for this session's token value.
 
-Baseline/review1064,N4 NEW starts,0/4,cycle0/10,firstunused1065. Count every
-failed/research-only/interrupted substantive start. Setup/reviews/reporting are
-not starts. N is a ceiling, not a quota; hard maximum10 unique starts per cycle.
-In-cycle revisions preserve ID/all starts/reports. No rename to escape budget.
+Original baseline1064; r1 review1064,N4 consumed1065–1068=4/4. r1 PARTIAL,
+acceptance_met:false; no executable behavior added. Same-cycle r2 review1068,
+N3 NEW starts,0/3,cycle4/10,firstunused1069. Preserve ALL four starts/reports
+verbatim, including the corrected1066/1067 claims. No reset/reporter/activation.
+Count failed/research-only/interrupted starts. N is a ceiling, not a quota;
+hard maximum10 unique starts. This revision extends budget, not acceptance.
 
 Predecessor C035 CLOSED COMPLETED finalr1/G2,acceptance_met:true for its bounded
 calculated900 outcome,1062–1064=3/4 interval,3/10 cycle,three completed reports,
@@ -96,6 +102,42 @@ Final C035 plan/reports/preimages/closure remain under reviews/archive/RE-C035/.
    Do not invent a second identity fixture if real independent input is absent;
    use an attributable throwaway input/connection control and label it.
 
+### r2 remaining execution — original four items and acceptance stay binding
+
+- **First remaining milestone1069: integrate, not another isolated lookup.**
+  Reuse the finite1068 session capture as a provenance-bound ADMITTED input for
+  this configured RL_5 scenario. Validate its session/context association before
+  use; no universal Cergx default, live pointer constant or inferred natural-save
+  name. Keep source rows distinct from expanded rows. Expected899 text is exactly
+  `Как скажешь, Cergx . Только возвращайся, ладно?` including the space before
+  the period. Do not apply historical Kotar punctuation normalization here.
+- Retained1067 decompilation supports the equal-name arm and four dispatcher
+  value cases, NOT a mapping of each numeric case to money/price/race_race, a
+  generic VM or a fallback for unmatched names. Implement only the supported
+  subset; unhandled names and missing/ambiguous/wrong-context port inputs remain
+  explicitly unsupported. Never copy Cergx into an unknown token or call a
+  failed port provenance guard native fallback behavior.
+- The delimiter set space/CR/tab/LF is reported1067, but the named runs retain
+  only the helper call, not a decoded helper listing. Preserve a decoded/helper
+  contract check as part of integration if applying that general scanner; do
+  not promote a raw Ghidra string-xref rendering into decoded instructions or
+  spend a separate milestone redoing the proven equal-name/value join.
+- **Composed real consumer, then discrimination/restoration:** execute original
+  items3/4 at scales1/2 through ordinary camera/target/topic/reply controls.
+  Include900 close,15090 session re-entry/add-back,dismiss,movement,scheduled
+  display and observed Quit. The ONLY ablated connection is admitted-name→text;
+  retain page/delivery/effects/movement. Test absent/ambiguous/wrong-context
+  input through the actual caller, not only a formatter fixture. Preserve
+  raw text/keys/effect/roster/generation invariants and recover a valid page.
+  Combine milestones when supported; no obligation to consume all three starts.
+- Pin the same actual harness and relevant transitive production inputs for
+  matched arms. New distinct paths/accurate cycle,iteration,scale,arm metadata;
+  never overwrite historical outputs. Need no more moving-NPC activation,
+  full player-admission system, table-setter search or native selected899 frame
+  to admit this finite calculated contract. Read-only MEMORY does not mean no
+  UI input: both1066/1068 observations record one gameplay click. Do not reuse
+  their inherited activation observer for name-only work.
+
 ## Completed means
 
 Native-backed bounded token/formatting semantics AND the actual session-name
@@ -110,7 +152,7 @@ honestly at review; do not weaken acceptance or rename the unresolved edge.
 
 ## Review conditions, runtime and parked work
 
-Review no later than4 NEW starts; early only on achieved outcome, materially
+Review no later than3 NEW starts above1068; early only on achieved outcome, materially
 invalidated route/scope, necessary protected-file change, repeated equivalent
 failures without useful in-plan alternative, or immediate safety. Default may
 repair local queries/harnesses and follow concrete dependencies without reviewing
@@ -133,15 +175,20 @@ disposable/work. Honor live mode/STOP/one-primary/ownership, screenshot gates,
 bounded attributable side effects and verified owned cleanup. No speculative
 cleanup/security/UAC bypass; only operator clears STOP.
 
-## Transition prerequisite
+## Revision prerequisite
 
-Review: reviews/review-RE-C035-r1.md. Ready receipt:
-reviews/transitions/RE-C035-to-RE-C036.json. Default verifies completed
-specialist/provider metadata and verify-transition, aligns factual STATE/sole
-NEXT preserving1064/lessons and review qualifications, activates, then dispatches
-ONE fresh existing @task re-results-reporter with
-reviews/archive/RE-C035/reporter-inputs.json. Verify one complete unique Russian
-cycle_result and acknowledge reported --cycle RE-C035 before C036 substantive RE.
-Re-read live status/STATE/plan/mode/STOP/one-primary/ownership; begin unused1065
-once. Standing authorization continues, no new user gate. Reviewer does not
-edit STATE/status/LOOP/results/evidence/implementation or dispatch/activate/commit.
+Review: reviews/review-RE-C036-r1.md. Ready IN-CYCLE receipt:
+reviews/transitions/RE-C036-r1-to-r2.json. Superseded r1 plan and pre-r2 reports
+are verbatim under reviews/archive/RE-C036/, with revision1-closure.json
+declaring cycle_closed:false. Every1065–1068 start/report remains in active
+REPORTS; only its revision/accounting header changed. Original Completed means
+is unchanged. C035 activation/closed-cycle result stay historical/acknowledged.
+
+Default verifies completed specialist/provider metadata and verify-revision,
+aligns factual STATE/sole NEXT preserving1068/all lessons and review corrections,
+then applies revise (NOT activate/verify-transition). No reporter/input paths:
+this is not a cycle close. Re-read status/STATE/plan/mode/STOP/one-primary/
+ownership and begin unused1069 once for the supported name→presentation
+integration and real-consumer proof. Standing authorization continues.
+Reviewer does not edit STATE/status/LOOP/results/evidence/implementation or
+dispatch/apply/commit. No new user permission or whole-project completion.

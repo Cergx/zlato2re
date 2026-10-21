@@ -1,11 +1,19 @@
-<!-- re-reports {"cycle_id":"RE-C036","revision":1,"review_baseline":1064,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C036","revision":2,"review_baseline":1068,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C036 selected r1/G2,baseline/review1064,N4 NEW starts,0/4,cycle0/10,
-firstunused1065. No substantive C036 start recorded. Begin/finish append here
-only after default verifies/applies the transition and verifies/acknowledges
-the ONE required closed-C035 Russian result.
+RE-C036 continues r2/G2,original baseline1064,review1068,N3 NEW starts,
+0/3 interval,cycle4/10,firstunused1069. r1 consumed1065–1068=4/4 with FOUR
+completed canonical reports/no unfinished IDs; r1 PARTIAL,acceptance_met:false,
+NO executable behavior added. Existing start/report suffix below is VERBATIM.
+Recovery supports equal-HeroName→runtime +4 Cergx, ADMITTED for configured RL_5;
+real text integration and original consumer/discrimination acceptance remain.
+Review reviews/review-RE-C036-r1.md explicitly supersedes1066 Hero identity,
+1067 script-variable lookup,1068 unmatched fallback and1066/1068 no-click prose.
+Original reports/products stay historical. Verbatim pre-r2 plan/reports:
+reviews/archive/RE-C036/. Apply verify-revision/revise with
+reviews/transitions/RE-C036-r1-to-r2.json; no reset/activation/reporter. C035's
+closed-cycle result is already acknowledged; do not request it again.
 
 RE-C035 CLOSED COMPLETED finalr1,acceptance_met:true for its original bounded
 calculated900 outcome,1062–1064=3/4 interval,3/10 unique cycle starts,three

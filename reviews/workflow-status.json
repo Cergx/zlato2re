@@ -2,33 +2,33 @@
   "schema": 1,
   "active_cycle": "RE-C036",
   "last_transition": {
-    "id": "RE-C035-to-RE-C036",
-    "receipt": "reviews/transitions/RE-C035-to-RE-C036.json"
+    "id": "RE-C036-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C036-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
   "review": null,
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C034",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C034-r2.md",
-    "receipt": "reviews/transitions/RE-C034-r2-to-r3.json",
+    "cycle_id": "RE-C036",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C036-r1.md",
+    "receipt": "reviews/transitions/RE-C036-r1-to-r2.json",
     "disposition": null,
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
-    "decision": "revise_approach",
+    "decision": "extend_budget",
     "authorized": {
-      "revision": 3,
+      "revision": 2,
       "review_budget": 3,
-      "review_baseline": 1059,
+      "review_baseline": 1068,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1054,
-        1055,
-        1056,
-        1057,
-        1058,
-        1059
+        1065,
+        1066,
+        1067,
+        1068
       ]
     }
   }
