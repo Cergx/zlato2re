@@ -1,0 +1,51 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1067,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 1,
+  "title": "The native %% token expander is recovered: the marker, the name boundary and the HeroName variable lookup",
+  "status": "SUBSTITUTION_CONTRACT_RECOVERED; THE_VARIABLE_SETTER_STILL_UNPROVEN",
+  "missing_gameplay_contract": "What exactly does the native do with a '%%' token in the packaged phrase text, and where does the substituted value come from?",
+  "method": "A read-only Ghidra headless decompilation of the native token expander (FUN_14043638) in the existing disposable Server.dll project, plus the native disassembly of its name-character test.",
+  "uncertainty_reduced": [
+    "THE TOKEN EXPANDER IS THE NATIVE DIALOGUE SERVER'S TEXT BUILDER (PROVEN_STATIC, FUN_14043638): it fetches the phrase text through the dialogue server's text accessor, copies it to a stack buffer and scans it character by character. When the current character is '%' AND the next one is also '%', it starts a token: the name is the run of characters after the marker, terminated by the first whitespace, the name is copied into the dialogue server's name slot, and the slot is then resolved.",
+    "THE TOKEN NAME BOUNDARY IS EXACT (PROVEN_STATIC, FUN_14043614): the name ends at the first space (0x20), carriage return (0x0D), tab (0x09) or line feed (0x0A) and continues over every other character. So '%%HeroName .' is the token '%%HeroName' followed by a space and a period, and the surrounding text - including that space and that period - is preserved exactly.",
+    "THE 'HeroName' TOKEN IS RESOLVED THROUGH THE SCRIPT VARIABLE 'HeroName' (PROVEN_STATIC): for a token the dispatcher does not handle (its return value -1), the server calls FUN_14074260(script, \"HeroName\", slot) - the literal name pointer 0x14091C74 that sits between 'LastPhrase' and 'LastAnswer' in the dialogue server's string block. If that lookup fails, the server copies the default bytes from the runtime table at DAT_1407fcc8+4 (that table is filled at start-up: its global reads 0 in the file, so the fallback VALUE is not a file constant and stays unknown).",
+    "THE OTHER PACKAGED TOKENS ARE VALUE TOKENS (PROVEN_STATIC): the dispatcher handles four known cases, each formatting a value with a format string (DAT_1408c63c, '%u' at DAT_14091C70, DAT_1408c640 and DAT_1408c604), which is where the packaged '%%money', '%%price' and '%%race_race' tokens belong; the 'HeroName' token is the one that falls through to the script variable lookup.",
+    "THE VALUE LINK IS STILL UNPROVEN (HONEST LIMIT): the decompilation shows the substitution of the script VARIABLE 'HeroName', and Iteration1066 admitted the session's hero actor name record value 'Hero', but the engine's setter of that script variable - the link from the hero actor's name record to the variable - is not located, and the failure fallback's bytes are a runtime table. The port therefore still shows the raw token: publishing an expanded page before the value link is proven would be a guess.",
+    "NOTHING WAS FABRICATED: no token expansion was guessed, no name was invented, the raw SDB text is unchanged, and the Ghidra query ran read-only against the disposable project."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The substitution contract is recovered but the value link is not, so an integration would have to publish a guessed expanded page, which the plan forbids."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1067-zemfira-heroname-substitution/decompiled-token-expander.txt - the captured decompilation of FUN_14043638",
+      "runs/iteration1067-zemfira-heroname-substitution/query-ghidra.log - the full headless log of the read-only query",
+      "runs/iteration1067-zemfira-heroname-substitution/query-script.log - the script log"
+    ],
+    "query": {
+      "tool": "Ghidra 12.1.2 headless, -readOnly -noanalysis, the existing disposable Server.dll project (srv_p3) and the repository's DispatchDump.java",
+      "target": "0x14043640 (the function containing the 'HeroName' lookup at 0x14043960)",
+      "outcome": "the decompilation of the token expander, captured verbatim in the artifact"
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 415 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The engine's setter of the 'HeroName' script variable is not located, so the admitted session value ('Hero', Iteration1066) is not yet proven to be what the token expands to.",
+    "The failure fallback's bytes are a runtime table (DAT_1407fcc8+4), so the unsupported-input behaviour is not yet a file constant.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor."
+  ],
+  "next_milestone": "Iteration1068 - close the value link: locate the engine's setter of the 'HeroName' script variable (or read the variable's live value in a bounded native session and compare it with the admitted hero actor name record), so the expansion can be integrated into the Земфира page presentation with a proven contract, keeping the raw SDB text separately attributable.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1067
+  }
+}

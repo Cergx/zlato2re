@@ -72,3 +72,25 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** Iteration1067 closes the substitution chain: locate the routine that expands the `%%` token in the phrase text and the engine's setter of the `HeroName` script variable, so the admitted session value can be joined to the token with a proven contract. Only then does the expansion get integrated into the Земфира page presentation, with the raw SDB text kept separately attributable. Evidence: `evidence/product-iteration-1066.json`; runs: `runs/iteration1066-zemfira-heroname-native/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1067, "iteration_id": "Iteration1067", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:25:01.728540+00:00"} -->
+
+<!-- re-report {"iteration": 1067, "iteration_id": "Iteration1067", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "ab571bdc54652370b6a5dfdc026a6caeba1da9abed0ed797a5191ca22b3c1931"} -->
+# Iteration1067 — RE-C036 r1 (G2, 3/4) — the native %% token expander recovered
+
+**Outcome: completed.** The native `%%` token expander is recovered: the marker, the exact name boundary and the `HeroName` script-variable lookup. The value link — the engine's setter of that variable — is still unproven, so the port is unchanged in this milestone.
+
+**The token expander is the native dialogue server's text builder (proven static, `FUN_14043638`).** It fetches the phrase text through the dialogue server's text accessor, copies it to a stack buffer and scans it character by character. When the current character is `%` AND the next one is also `%`, it starts a token: the name is the run of characters after the marker, the name is copied into the dialogue server's name slot, and the slot is then resolved.
+
+**The token name boundary is exact (proven static, `FUN_14043614`).** The name ends at the first space (`0x20`), carriage return (`0x0D`), tab (`0x09`) or line feed (`0x0A`) and continues over every other character. So `%%HeroName .` is the token `%%HeroName` followed by a space and a period, and the surrounding text — including that space and that period — is preserved exactly.
+
+**The 'HeroName' token is resolved through the script variable 'HeroName' (proven static).** For a token the dispatcher does not handle (its return value −1) the server calls `FUN_14074260(script, "HeroName", slot)` — the literal name pointer `0x14091C74` that sits between `LastPhrase` and `LastAnswer` in the dialogue server's string block. If that lookup fails, the server copies the default bytes from the runtime table at `DAT_1407fcc8+4`; that table is filled at start-up (its global reads 0 in the file), so the fallback value stays unknown.
+
+**The other packaged tokens are value tokens (proven static).** The dispatcher handles four known cases, each formatting a value with a format string (`DAT_1408c63c`, `%u` at `DAT_14091C70`, `DAT_1408c640`, `DAT_1408c604`), which is where the packaged `%%money`, `%%price` and `%%race_race` tokens belong.
+
+**The value link is still unproven (honest limit).** The decompilation shows the substitution of the script VARIABLE 'HeroName', and Iteration1066 admitted the session's hero actor name record value `Hero`, but the engine's setter of that script variable — the link from the hero actor's name record to the variable — is not located, and the failure fallback's bytes are a runtime table. The port therefore still shows the raw token: publishing an expanded page before the value link is proven would be a guess.
+
+**Nothing was fabricated.** No token expansion was guessed, no name was invented, the raw SDB text is unchanged, and the Ghidra query ran read-only against the disposable project.
+
+**Next.** Iteration1068 closes the value link — locate the engine's setter of the `HeroName` script variable, or read that variable's live value in one bounded native session and compare it with the admitted hero actor name record — so the expansion can be integrated into the Земфира page presentation with a proven contract. Evidence: `evidence/product-iteration-1067.json`; runs: `runs/iteration1067-zemfira-heroname-substitution/`.
+<!-- /re-report -->
