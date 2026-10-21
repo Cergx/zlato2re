@@ -172,3 +172,25 @@ are immutable,not reset or rewritten by this revision.
 
 **Next.** Iteration1083 takes the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition as well. Evidence: `evidence/product-iteration-1082.json`; runs: `runs/iteration1082-zemfira-ally-state-transition/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1083, "iteration_id": "Iteration1083", "cycle_id": "RE-C038", "started_utc": "2026-10-21T13:14:24.030+00:00"} -->
+
+<!-- re-report {"iteration": 1083, "iteration_id": "Iteration1083", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "509b27dc87851d17cd23a70e4d7d6e333b9a8df61c3c6d04bcc71bef5e246cbf"} -->
+# Iteration1083 — RE-C038 r2 (G2, 2/3) — the required input is refused, restored and actually retried; the rendered page 4512 is pixel-verified
+
+**Outcome: completed.** The r2 scope's remaining acceptance is in place: the state transition's required input is refused, restored in-session and actually retried, and the pixel proof now covers the new route's page instead of the initial page only.
+
+**The state transition's required input is refused, restored and actually retried (proven runtime, real Tk, scales 1 and 2).** With the policy literal of the authored 4462 route removed from the resolver, the command is refused — no page is published, no record is delivered, a visible error names the refusal, and no policy result, no stored policy and no state flag appear. The resolver is then restored IN THE SAME SESSION and the same route is re-driven through the real reply controls: the native code 0 is stored, the state flag becomes 1, the readback reports the flee decision, the continuation 568 closes the dialogue, the re-entry keeps the stored flag and the decision, the movement resumes and the Quit is clean.
+
+**The rendered page 4512 is now pixel-verified (proven runtime, the scheduled composition check).** The positive arm compares the rendered dialogue box with the composition of the page's exact packaged text — «Договорились, парень.» and «*уйти*», read from the packaged SDB — and the difference is empty, so the pixel proof covers the new route's page and not only the initial page. The 568 close and the re-entry's state consumption are asserted in the same sessions.
+
+**The acceptance set now covers the whole r2 scope in one harness (proven runtime, scales 1 and 2).** The positive 4462 route with the state flag, the new-state-connection-only ablation with its in-session restoration and the actual retry, and the required-input refusal with its in-session restoration and the actual retry. All six sessions have 0 errors, 0 failures, 0 callback errors and the 39 source-identity pins.
+
+**No production code changed in this milestone.** The acceptance uses the production port as it stands after Iteration1082; the harness is a throwaway copy under the run directory.
+
+**The remaining decision case is unchanged and unsupported (honest limits).** With a nonzero stored order the native's branch also needs the LIFE against the threshold and the referenced object's `+0x244`, and the port admits none of them. The companion's actor state is still not in the port's admitted inputs, the referenced object's world vtable slot at `+0x0C` is located but not named, and the port's flag is session state while the native also persists it in the save. The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own, the native 892/900 results stay unobserved, and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag value, stat or policy was invented, and the refused arm proves that the port refuses before it commits. The suite is 441 tests OK.
+
+**Next.** The r2 interval review after the third start of the interval, or Iteration1084 for the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition as well. Evidence: `evidence/product-iteration-1083.json`; runs: `runs/iteration1083-zemfira-ally-refusal-restoration/`.
+<!-- /re-report -->
