@@ -22,6 +22,10 @@ RS_SET_LOCATION_ACCESS = 0x07000008
 # pointer 0x14091ADC ('RS_RemoveFromHeroPartyName', handler 0x14041E24).
 RS_ADD_TO_HERO_PARTY_NAME = 0x04000007
 RS_REMOVE_FROM_HERO_PARTY_NAME = 0x04000008
+# The ally-policy command: 0x0400000A is registered with the name pointer
+# 0x14091BB0 ('RS_AllyCmd', handler 0x14042308). It takes TWO string
+# arguments - the person name and the policy name.
+RS_ALLY_CMD = 0x0400000A
 WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest',
                              'L23_zevfira_povtor', 'HeroHasParty'))
 SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state',
@@ -192,6 +196,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
     deferred_commands = []
     item_commands = []
     party_commands = []
+    policy_commands = []
     # The party roster of the evaluation: the companions of the hero, which
     # the native party commands change. The result of a party command is
     # measured against the native party size, so the walk needs the roster.
@@ -241,7 +246,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
                                             RS_REMOVE_FROM_HERO_PARTY_NAME)):
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
                 count = (3 if command == RS_PERSON_ADD_ITEM else
-                         2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS) else 1)
+                         2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS,
+                                          RS_ALLY_CMD) else 1)
                 arguments = _arguments(nodes, right, count)
                 arg = arguments[0]
                 if command == D_SAY:
@@ -252,7 +258,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
                         return _result(phrase_key, reply_keys, state, audio_commands,
                                        state_writes, deferred_commands, visited,
                                        item_commands, party_commands,
-                                       close_requested)
+                                       policy_commands, close_requested)
                     phrase_key = key
                 elif command == D_ANSWER:
                     if phrase_key is None or arg.tag != 24:
@@ -280,6 +286,12 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
                     deferred_commands.append({
                         'command_id': command,
                         'reference': quest_reference,
+                    })
+                elif command == RS_ALLY_CMD:
+                    policy_commands.append({
+                        'command_id': command,
+                        'person': _string(arg, 'ally command person'),
+                        'policy': _string(arguments[1], 'ally command policy'),
                     })
                 elif command in (RS_ADD_TO_HERO_PARTY_NAME,
                                  RS_REMOVE_FROM_HERO_PARTY_NAME):
@@ -352,12 +364,12 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
         raise UnsupportedDialogueScript('path produced neither D_Say nor close request')
     return _result(phrase_key, reply_keys, state, audio_commands, state_writes,
                    deferred_commands, visited, item_commands, party_commands,
-                   close_requested)
+                   policy_commands, close_requested)
 
 
 def _result(phrase_key, reply_keys, state, audio_commands, state_writes,
             deferred_commands, visited, item_commands, party_commands,
-            close_requested):
+            policy_commands, close_requested):
     return {
         'phrase_key': phrase_key,
         'reply_keys': tuple(reply_keys),
@@ -367,6 +379,7 @@ def _result(phrase_key, reply_keys, state, audio_commands, state_writes,
         'deferred_commands': tuple(deferred_commands),
         'item_commands': tuple(item_commands),
         'party_commands': tuple(party_commands),
+        'policy_commands': tuple(policy_commands),
         'close_requested': close_requested,
         'visited_nodes': len(visited),
     }

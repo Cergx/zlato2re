@@ -615,6 +615,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # roster the native party commands change. A later entry consumes
         # the session state instead of reseeding the persisted rows.
         'zemfira_session_state': None, 'hero_party_members': None,
+        # The stored ally policy per party member (the native's person
+        # order field) and the reader's result of the last policy command.
+        'zemfira_policies': None, 'zemfira_policy_result': None,
+        'zemfira_interlocutor': None,
         'movement_after_id': None,
     }
     from interaction import DialoguePresentation
@@ -628,6 +632,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if movement is not None:
         from dialogue_entry import zemfira_target_marker
         state['zemfira_target'] = zemfira_target_marker(movement.camera)
+        # The dialogue's interlocutor: the native RS_AllyCmd applies its
+        # policy to the CURRENT INTERLOCUTOR, not to the name argument.
+        from dialogue_entry import ZEMFIRA_PERSON_ID
+        state['zemfira_interlocutor'] = ZEMFIRA_PERSON_ID
         # The admitted party roster of the RL_5 scene. The membership comes
         # from the packaged level record: L2_1.P143_Zemfira is the only
         # person of l2_2_1 with a 'party\' inventory reference, and the
@@ -3213,16 +3221,17 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
 def apply_zemfira_branch(state, calculated):
     """Apply one calculated Земфира branch to the SESSION state.
 
-    The state writes and the party commands of the branch are the authored
-    effects. They are applied together, after the whole branch was
-    calculated, so an unsupported operation cannot leave a partial mutation
-    behind. The function is module level so a throwaway run can ablate ONLY
-    this effect connection while the entry, the controls, the presentation
-    and the movement stay.
+    The state writes, the party commands and the ally-policy command of the
+    branch are the authored effects. They are applied together, after the
+    whole branch was calculated, so an unsupported operation cannot leave a
+    partial mutation behind. The function is module level so a throwaway run
+    can ablate ONLY this effect connection while the entry, the controls, the
+    presentation and the movement stay.
     """
-    from party import HeroParty
+    from party import AllyPolicyState, HeroParty
     writes = dict(calculated.get('state_writes', ()))
     commands = tuple(calculated.get('party_commands', ()))
+    policies = tuple(calculated.get('policy_commands', ()))
     session = dict(state['zemfira_session_state'] or {})
     session.update(writes)
     roster = HeroParty(tuple(state['hero_party_members'] or ()))
@@ -3230,6 +3239,16 @@ def apply_zemfira_branch(state, calculated):
         roster, _changed = roster.apply(command)
     state['zemfira_session_state'] = session
     state['hero_party_members'] = roster.members
+    if policies:
+        from party import apply_policy_command
+        stored = state['zemfira_policies'] or AllyPolicyState()
+        interlocutor = state['zemfira_interlocutor']
+        for command in policies:
+            stored, result = apply_policy_command(
+                roster.members, stored, command['policy'],
+                person=interlocutor)
+        state['zemfira_policies'] = stored
+        state['zemfira_policy_result'] = result
 
 
 def _expand_zemfira_lines(source_lines, hero_name=None, area_key='RL_5',

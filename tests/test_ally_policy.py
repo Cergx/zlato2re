@@ -1,0 +1,79 @@
+"""The authored ally-policy effect and its bounded reader.
+
+The contract is the native one: Server.dll FUN_14042308 (RS_AllyCmd) stores
+the policy code of the CURRENT INTERLOCUTOR on the person's order field
+(actor+0x6cc) after the party-membership condition, and FUN_140421a8 maps
+the policy name to that code. The native reader (FUN_1401a24c) reads the
+stored policy with the actor's state flag, its LIFE against a threshold and
+the current target; this port models the stored policy and its readback and
+does NOT simulate the decision.
+"""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [ROOT, os.path.join(ROOT, 'replay')]
+
+from party import (AllyPolicyState, UnsupportedPolicy,  # noqa: E402
+                   apply_policy_command, policy_code)
+
+PARTY = ('L2_1.P143_Zemfira',)
+
+
+class PolicyTableTests(unittest.TestCase):
+    def test_the_native_codes_are_mapped(self):
+        self.assertEqual(policy_code('CMD_ALLY_DO_NOT_FIGHT'), 0)
+        self.assertEqual(policy_code('CMD_ALLY_ALL_TARGET'), 1)
+        self.assertEqual(policy_code('CMD_ALLY_WEAK_TARGET'), 2)
+        self.assertEqual(policy_code('CMD_ALLY_HERO_DANGER'), 3)
+        self.assertEqual(policy_code('CMD_ALLY_HERO_TARGET'), 4)
+        self.assertEqual(policy_code('CMD_ALLY_NOT_HERO_TARGET'), 5)
+
+    def test_the_comparison_is_case_insensitive(self):
+        self.assertEqual(policy_code('cmd_ally_all_target'), 1)
+
+    def test_an_unknown_policy_is_unsupported(self):
+        self.assertIsNone(policy_code('CMD_ALLY_SOMETHING_ELSE'))
+        with self.assertRaises(UnsupportedPolicy):
+            apply_policy_command(PARTY, AllyPolicyState(),
+                                  'CMD_ALLY_SOMETHING_ELSE', person=PARTY[0])
+
+
+class PolicyApplicationTests(unittest.TestCase):
+    def test_the_policy_is_stored_and_read_back(self):
+        policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_ALL_TARGET', person=PARTY[0])
+        self.assertEqual(policies.policy_of(PARTY[0]), 1)
+        self.assertEqual(result['readback'], 'POLICY_SET')
+        self.assertEqual(result['policy_code'], 1)
+        self.assertEqual(result['policy_name'], 'CMD_ALLY_ALL_TARGET')
+
+    def test_a_member_without_a_policy_reads_back_as_none(self):
+        policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_ALL_TARGET', person=PARTY[0])
+        other = policies.readback('L2_1.P999_Someone')
+        self.assertEqual(other['readback'], 'NO_POLICY')
+        self.assertIsNone(other['policy_code'])
+
+    def test_the_decision_is_not_simulated(self):
+        _policies, result = apply_policy_command(
+            PARTY, AllyPolicyState(), 'CMD_ALLY_ALL_TARGET', person=PARTY[0])
+        self.assertFalse(result['decision_supported'])
+        self.assertIn('LIFE', result['decision_limit'])
+
+    def test_an_actor_outside_the_party_is_refused(self):
+        with self.assertRaises(UnsupportedPolicy):
+            apply_policy_command(PARTY, AllyPolicyState(),
+                                  'CMD_ALLY_ALL_TARGET',
+                                  person='L2_1.P999_Someone')
+
+    def test_a_missing_interlocutor_is_refused(self):
+        with self.assertRaises(UnsupportedPolicy):
+            apply_policy_command(PARTY, AllyPolicyState(),
+                                  'CMD_ALLY_ALL_TARGET', person=None)
+
+
+if __name__ == '__main__':
+    unittest.main()

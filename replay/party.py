@@ -137,3 +137,113 @@ def admitted_hero_party(pak_levels, level, expected=None):
         raise PartyError('level %s party member %r is not %r'
                          % (level, member, expected))
     return HeroParty((member,))
+
+# The native ally-policy table. Server.dll FUN_140421a8 compares the policy
+# name case-insensitively against this chain and returns the code; an
+# unknown name yields 0 (CMD_ALLY_DO_NOT_FIGHT).
+POLICY_CODES = {
+    'CMD_ALLY_DO_NOT_FIGHT': 0,
+    'CMD_ALLY_ALL_TARGET': 1,
+    'CMD_ALLY_WEAK_TARGET': 2,
+    'CMD_ALLY_HERO_DANGER': 3,
+    'CMD_ALLY_HERO_TARGET': 4,
+    'CMD_ALLY_NOT_HERO_TARGET': 5,
+}
+POLICY_COMMAND = 0x0400000A
+POLICY_NAMES = {code: name for name, code in POLICY_CODES.items()}
+
+
+class UnsupportedPolicy(ValueError):
+    """The ally-policy command cannot be applied to this context."""
+
+
+def policy_code(name):
+    """The native policy code of one policy name, or None when unknown.
+
+    The native returns 0 for an unknown name, which is the code of
+    CMD_ALLY_DO_NOT_FIGHT; the port reports the unknown name as unsupported
+    instead of silently applying a policy nobody asked for.
+    """
+    if not isinstance(name, str) or not name:
+        raise UnsupportedPolicy('the policy name is missing')
+    for known, code in POLICY_CODES.items():
+        if known.casefold() == name.casefold():
+            return code
+    return None
+
+
+class AllyPolicyState:
+    """The stored ally policy of every party member.
+
+    The native stores the policy code on the PERSON RECORD (actor+0x6cc),
+    so this is the party's per-member policy state, not a global flag.
+    """
+
+    def __init__(self, policies=None):
+        self._policies = dict(policies or {})
+
+    def __eq__(self, other):
+        return isinstance(other, AllyPolicyState) and \
+            self._policies == other._policies
+
+    def policy_of(self, person):
+        """The stored policy code of one member, or None."""
+        return self._policies.get(person)
+
+    def with_policy(self, person, code):
+        """The state after the policy of one member is set."""
+        updated = dict(self._policies)
+        updated[person] = code
+        return AllyPolicyState(updated)
+
+    def readback(self, person):
+        """The bounded native reader's result for one member.
+
+        The native reader (FUN_1401a24c) reads the stored policy, the
+        actor's state flag, the actor's LIFE against a threshold and the
+        current target: a policy with a target is acted upon, a policy
+        without a target switches the state to attack, and no policy - or a
+        LIFE below the threshold - switches the state to flee. This port
+        models the stored policy and its readback; the LIFE threshold and
+        the target are NOT modelled, so the decision itself is reported as
+        unsupported instead of simulated.
+        """
+        code = self.policy_of(person)
+        if code is None:
+            return {'person': person, 'policy_code': None,
+                    'policy_name': None, 'readback': 'NO_POLICY',
+                    'decision': 'FLEE', 'decision_supported': False,
+                    'decision_limit': 'the native reader decides with the '
+                                       'LIFE threshold and the current '
+                                       'target, which this port does not '
+                                       'model'}
+        return {'person': person, 'policy_code': code,
+                'policy_name': POLICY_NAMES.get(code), 'readback': 'POLICY_SET',
+                'decision': None, 'decision_supported': False,
+                'decision_limit': 'the native reader decides with the LIFE '
+                                  'threshold and the current target, which '
+                                  'this port does not model'}
+
+
+def apply_policy_command(members, policies, policy_name, person=None):
+    """Apply the native RS_AllyCmd to the interlocutor and read it back.
+
+    The native handler resolves the CURRENT INTERLOCUTOR, requires it to be
+    in the hero's party and writes the policy code to the person's order
+    field; the name argument is validated but the actor join is the
+    interlocutor. This port applies the policy to the given interlocutor and
+    refuses it when that actor is not a party member, which is the native's
+    membership condition.
+
+    Returns (policies, result).
+    """
+    if person is not None and not isinstance(person, str) or not person:
+        raise UnsupportedPolicy('the ally policy needs an interlocutor')
+    code = policy_code(policy_name)
+    if code is None:
+        raise UnsupportedPolicy('unknown ally policy %r' % (policy_name,))
+    if person not in tuple(members):
+        raise UnsupportedPolicy(
+            'the ally policy target %r is not in the party' % (person,))
+    updated = policies.with_policy(person, code)
+    return updated, updated.readback(person)
