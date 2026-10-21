@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C036-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C036",
+  "next_cycle": "RE-C036",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1070,
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070
+  ],
+  "review_path": "reviews/review-RE-C036-r2.md",
+  "review_sha256": "c7fbcd4ddf6324bc707418fff0b68edd806d7e3f98445edd7c4a037e48ba79f2",
+  "next_plan_sha256": "032c9082b4286eb67f15b2e5728581ec69d3fb67f9fd4a53199526bb5874bc61",
+  "global_plan_sha256": "63ed055d24c95d3a46d65b3a6c141e6f2f540ee3ec0095c027f670b637ccc39a",
+  "user_actions_sha256": "66bf13292a06b91b0a4b4882b4e2c36ca57d8f009d99fb403f1fa7e1f5c73911",
+  "reports_sha256": "9c5acd695f86b423587f0ba72687050d774ee2c784c0ea0af2e0ce9c42899865",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r2.md",
+      "sha256": "7056c5867d5b4d1b731e136c82299843378d225bb15de7af27f681943bfaef55"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r3.md",
+      "sha256": "517349c9594825c67dbbdd49510a8f8bdd0eff28718ad6593e2e7356948c5baa"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision2-closure.json",
+      "sha256": "fdb8e3706be068809999e6569efe6265990888edea4a7d14cbfda8fcb077b43b"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r3.md",
+      "sha256": "6ddcde78529ff579529eea0ab764d3b2826d35b865f933894d8f9c3d593fc739"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r3.md",
+      "sha256": "06450d53c2ec3483e8c748f6a5b4653f955d55a5cda959e1738926a798241a5e"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C036/revision2-closure.json",
+  "verification_path": "reviews/archive/RE-C036/revision3-verification.json",
+  "verification_sha256": "7a6e8e440d49af9353210df3978c03bcdfd662462d598e10a54f15167f5348db",
+  "recovery_path": "reviews/transitions/RE-C036-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "adc3b3566bb727f03881929476f335a804b12e715448d10190e1ace454d885cf",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1064,
+  "cycle_started_iterations": 6,
+  "old_interval_starts_consumed": 2,
+  "old_interval_budget": 3,
+  "old_interval_unused_starts": 1,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 4,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "a3ba55f65645e78f865308cac6199b4f5ef4f0792769c824a2a479cb99229734",
+  "original_consumer_acceptance_text_sha256": "0eebbe2181901e664d05e4c7b9326cdbc69302d2b50ae47d76fa2cb81b623805",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "state_alignment_instructions": [
+    "Preserve high-water1070,all lessons/history,all1065-1070 starts/reports and predecessor closures. r2 PARTIAL,acceptance_met:false,2/3 interval,6/10 cycle,six completed canonical reports,no unfinished IDs. Integration and exercised rejection delivered; original rendered-consumer/matched-restoration acceptance remains.",
+    "Explicitly supersede1070 successful restoration/party-page/no-stale-state conclusion: reinstating loader then clicking already-modal target never retries6645; both missing controls retain886/error and deliver only886 then CLEARED. Foreign controls never restore their loader. Preserve original report/product/run artifacts.",
+    "Qualify1069/1070 display/pinning/provenance: live page.lines and delivery899 are supported,not rendered899 pixel proof; page-open is886. Positive versus ablated/missing/foreign arms use different harness and positive input_play revision; inherited six pins omit formatter/capture/party. All eight JSONs still name1060/C034/r1; actual run paths/hashes/canonical starts delimit provenance. Prior r1 corrections/ADMITTED scope remain.",
+    "Set sole NEXT to same-cycle RE-C036 r3/G2,N3 NEW,review1070,0/3,cycle6/10,firstunused1071. Verify completed specialist/provider metadata and verify-revision,then apply revise ONLY. No activate/verify-transition/reset/reporter; no reporter inputs.",
+    "After live status/STATE/plan/mode/STOP/one-primary/ownership preflight,begin1071 once for original actual scheduled899 text proof,same-frozen-revision positive/expansion-only-ablation/restoration and successful missing/foreign-rejection topic retry at both scales,then900/remove/write/close/15090-add-back/dismiss/movement/clean Quit. Retain native delimiter helper contract locally,not another lookup/activation/setter campaign."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C036-r2-to-r3.json",
+    "Align factual STATE/sole NEXT preserving1070/all lessons and explicit review corrections.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C036-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No user-only blocker. Original consumer proof remains technical in-cycle work; default owns factual alignment,pending-status resolution and subsequent consumer verification.",
+  "reviewer_verification": "Read-only workflow status; parse eight retained JSON phase/delivery records; inspect retained harness/consumer and initial886 image; byte-equal archives,unchanged canonical suffix/Completed means and nonowner hashes; parent applies revise. No new game/debugger/RE probe,implementation,tests/builds,agents or git. Initial text-mode suffix assertion rejected universal-newline conversion; direct byte-preserving comparison passed without changing files."
+}

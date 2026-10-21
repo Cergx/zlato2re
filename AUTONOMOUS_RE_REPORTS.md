@@ -1,19 +1,23 @@
-<!-- re-reports {"cycle_id":"RE-C036","revision":2,"review_baseline":1068,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C036","revision":3,"review_baseline":1070,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C036 continues r2/G2,original baseline1064,review1068,N3 NEW starts,
-0/3 interval,cycle4/10,firstunused1069. r1 consumed1065–1068=4/4 with FOUR
-completed canonical reports/no unfinished IDs; r1 PARTIAL,acceptance_met:false,
-NO executable behavior added. Existing start/report suffix below is VERBATIM.
-Recovery supports equal-HeroName→runtime +4 Cergx, ADMITTED for configured RL_5;
-real text integration and original consumer/discrimination acceptance remain.
-Review reviews/review-RE-C036-r1.md explicitly supersedes1066 Hero identity,
-1067 script-variable lookup,1068 unmatched fallback and1066/1068 no-click prose.
-Original reports/products stay historical. Verbatim pre-r2 plan/reports:
+RE-C036 continues r3/G2,original baseline1064,review1070,N3 NEW starts,
+0/3 interval,cycle6/10,firstunused1071. r1 consumed1065–1068=4/4;
+r2 consumed1069–1070=2/3. SIX completed canonical reports/no unfinished IDs.
+r2 PARTIAL,acceptance_met:false: native-backed/admitted Cergx expansion and
+actual-caller missing/foreign rejection are delivered, but rendered899,
+same-revision positive/ablation/restoration and successful post-failure topic
+recovery remain unestablished.1070 loader restoration did not retry6645;
+after_reopen retains886/error,not15090. Original suffix below stays VERBATIM.
+Review reviews/review-RE-C036-r2.md supersedes successful-recovery/no-stale-state
+overclaims and qualifies stale1060/C034 headers,omitted transitive pins and
+initial886-only display checks. Prior r1 corrections remain binding.
+Verbatim pre-r3 plan/reports and revision2-closure.json (cycle_closed:false):
 reviews/archive/RE-C036/. Apply verify-revision/revise with
-reviews/transitions/RE-C036-r1-to-r2.json; no reset/activation/reporter. C035's
-closed-cycle result is already acknowledged; do not request it again.
+reviews/transitions/RE-C036-r2-to-r3.json; NO reset/activation/reporter.
+C035 reporting is acknowledged; do not request it again. This is a new finite
+interval with original acceptance and all six starts preserved,not a cycle close.
 
 RE-C035 CLOSED COMPLETED finalr1,acceptance_met:true for its original bounded
 calculated900 outcome,1062–1064=3/4 interval,3/10 unique cycle starts,three

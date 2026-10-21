@@ -1,13 +1,13 @@
-<!-- re-plan {"cycle_id":"RE-C036","revision":2,"status":"active","type":"bounded source-backed dialogue hero-name expansion through actual presentation","global_milestone":"G2","baseline_iteration":1064,"review_baseline":1068,"N":3,"latest_review":"reviews/review-RE-C036-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C036","revision":3,"status":"active","type":"bounded source-backed dialogue hero-name expansion through actual presentation","global_milestone":"G2","baseline_iteration":1064,"review_baseline":1070,"N":3,"latest_review":"reviews/review-RE-C036-r2.md"} -->
 
 # RE-C036 — Source-backed hero-name text in the playable dialogue session
 
 ## Coherent outcome and accounting
 
-The existing RL_5 target→886→6645→899 route currently shows the raw SDB token
-`%%HeroName` (retained1064 JSON: `Как скажешь, %%HeroName . Только возвращайся,
-ладно?`). Recover the native token/formatting contract and its actual hero-name
-input producer, then deliver the supported expanded text through the existing
+The RL_5 target→886→6645→899 route now delivers the expanded SDB token
+`%%HeroName` as `Cergx` with the raw packaged text separately attributable.
+Finish the original rendered-consumer and matched restoration acceptance on
+one pinned revision through the existing
 page/delivery/presentation and real controls. The displayed name must belong
 to the supported session's admitted hero identity, not a copied Вертас fixture,
 an NPC display label, resource basename or invented default.
@@ -22,12 +22,14 @@ input plus native-backed formatting, not a natural identity/save producer.
 The setter/general identity and unmatched-token behavior remain unrecovered.
 Hero and cl_username Вертас are NOT substitutes for this session's token value.
 
-Original baseline1064; r1 review1064,N4 consumed1065–1068=4/4. r1 PARTIAL,
-acceptance_met:false; no executable behavior added. Same-cycle r2 review1068,
-N3 NEW starts,0/3,cycle4/10,firstunused1069. Preserve ALL four starts/reports
-verbatim, including the corrected1066/1067 claims. No reset/reporter/activation.
-Count failed/research-only/interrupted starts. N is a ceiling, not a quota;
-hard maximum10 unique starts. This revision extends budget, not acceptance.
+Original baseline1064; r1 review1064,N4 consumed1065–1068=4/4. r1 PARTIAL.
+r2 review1068,N3 consumed1069–1070=2/3: integration and fail-closed controls
+delivered; original acceptance still FALSE. r3 revises the consumer-proof
+approach: review1070,N3 NEW starts,0/3,cycle6/10,firstunused1071. All SIX
+completed canonical reports and starts remain verbatim; no unfinished IDs.
+No reset/reporter/activation. Failed/research-only/interrupted starts count.
+N is a ceiling, not a quota; using all three reaches9/10; hard maximum10.
+This is a new finite interval, not an extension of the superseded r2 interval.
 
 Predecessor C035 CLOSED COMPLETED finalr1/G2,acceptance_met:true for its bounded
 calculated900 outcome,1062–1064=3/4 interval,3/10 cycle,three completed reports,
@@ -102,41 +104,54 @@ Final C035 plan/reports/preimages/closure remain under reviews/archive/RE-C035/.
    Do not invent a second identity fixture if real independent input is absent;
    use an attributable throwaway input/connection control and label it.
 
-### r2 remaining execution — original four items and acceptance stay binding
+### r3 remaining execution — original four items and acceptance stay binding
 
-- **First remaining milestone1069: integrate, not another isolated lookup.**
-  Reuse the finite1068 session capture as a provenance-bound ADMITTED input for
-  this configured RL_5 scenario. Validate its session/context association before
-  use; no universal Cergx default, live pointer constant or inferred natural-save
-  name. Keep source rows distinct from expanded rows. Expected899 text is exactly
-  `Как скажешь, Cergx . Только возвращайся, ладно?` including the space before
-  the period. Do not apply historical Kotar punctuation normalization here.
-- Retained1067 decompilation supports the equal-name arm and four dispatcher
-  value cases, NOT a mapping of each numeric case to money/price/race_race, a
-  generic VM or a fallback for unmatched names. Implement only the supported
-  subset; unhandled names and missing/ambiguous/wrong-context port inputs remain
-  explicitly unsupported. Never copy Cergx into an unknown token or call a
-  failed port provenance guard native fallback behavior.
-- The delimiter set space/CR/tab/LF is reported1067, but the named runs retain
-  only the helper call, not a decoded helper listing. Preserve a decoded/helper
-  contract check as part of integration if applying that general scanner; do
-  not promote a raw Ghidra string-xref rendering into decoded instructions or
-  spend a separate milestone redoing the proven equal-name/value join.
-- **Composed real consumer, then discrimination/restoration:** execute original
-  items3/4 at scales1/2 through ordinary camera/target/topic/reply controls.
-  Include900 close,15090 session re-entry/add-back,dismiss,movement,scheduled
-  display and observed Quit. The ONLY ablated connection is admitted-name→text;
-  retain page/delivery/effects/movement. Test absent/ambiguous/wrong-context
-  input through the actual caller, not only a formatter fixture. Preserve
-  raw text/keys/effect/roster/generation invariants and recover a valid page.
-  Combine milestones when supported; no obligation to consume all three starts.
-- Pin the same actual harness and relevant transitive production inputs for
-  matched arms. New distinct paths/accurate cycle,iteration,scale,arm metadata;
-  never overwrite historical outputs. Need no more moving-NPC activation,
-  full player-admission system, table-setter search or native selected899 frame
-  to admit this finite calculated contract. Read-only MEMORY does not mean no
-  UI input: both1066/1068 observations record one gameplay click. Do not reuse
-  their inherited activation observer for name-only work.
+- **First milestone1071: composed consumer proof, not another lookup.**
+ 1069/1070 delivered the formatter, captured input/provenance loading and
+ actual caller rejection. Preserve them. Do not repeat value admission,
+ native activation or table-setter research. The assigned retained runs do
+ not yet establish rendered899 output, a same-revision positive/ablation/
+ restoration or a successful post-rejection topic retry.
+- **Correct the recovery path.**1070 restore_capture reinstates the loader
+ then clicks the target while886 is still modal. after_reopen retains886 and
+ the missing-capture error; delivered_pages is initial886 then CLEARED only.
+ The foreign arm never restores its loader. Neither produces a recovered899,
+ a900 effect or15090. Restore the input and invoke the actual6645 choice
+ again, or explicitly dismiss/reopen then choose it. Require error clearance,
+ exactly one correct899 delivery/display,900/remove/write/close,15090/add-back,
+ dismiss,movement and observed callback-clean Quit. Do not call a modal-blocked
+ target click successful recovery or claim no stale state from loader reassignment.
+- **One pinned harness/production revision at both scales.**1069 positives
+ and1070 negative arms have different harness/input_play hashes; the foreign
+ arm has another harness hash. Retain NEW distinct positive/connection-only
+ ablated/restored attempts with truthful cycle/revision/iteration/scale/arm.
+ Pin dialogue_text.py,capture JSON and relevant transitive page/delivery/
+ presentation/effect/party inputs, not only the inherited six-module list.
+ Original JSONs still name1060/C034/r1; preserve rather than rewrite them.
+- **Observe the scheduled TOPIC surface.** Current after_topic900 checks live
+ page.lines; page_pixel_exact/page-open.png concerns initial886. Retain actual
+ scheduled899 display at scales1/2 and discriminate expanded text versus raw
+ token in ablation. Expected text remains exactly
+ `Как скажешь, Cergx . Только возвращайся, ладно?`; keep its space before the
+ period. No forced-refresh/synthetic-frame acceptance or Kotar normalization.
+- Exercise missing/wrong-context inputs through the real caller and a VALID
+ continuation after each. Preserve raw source/keys/effects/roster/generation
+ invariants. Scope is finite ADMITTED RL_5/slot1, not arbitrary-save identity;
+ claim only actual exercised provenance guards. Correct production only if
+ the consumer exercise exposes a defect; no speculative validation expansion.
+- Keep original recovery item1 honest: the named1069/1070 run trees have no
+ decoded FUN_14043614 helper listing. Preserve its small native boundary
+ contract check during composed verification if using the general scanner;
+ port tests merely repeat the reported set. No isolated recovery milestone,
+ full identity system, token VM or dispatcher-name/value-case mapping.
+- Cergx remains a finite session admission, not a universal default. Hero and
+ cl_username Вертас are not substitutes. Unsupported names/value tokens stay
+ explicit PORT failures, not recovered native fallback semantics. Preserve
+ historical Kotar captured playback and all r1 corrections. Read-only MEMORY
+ did not mean no UI input in1066/1068; do not reuse their activation observer.
+- Combine supported work; no obligation to use all three starts. All original
+ items3/4 and Completed means below remain unchanged.
+
 
 ## Completed means
 
@@ -152,13 +167,13 @@ honestly at review; do not weaken acceptance or rename the unresolved edge.
 
 ## Review conditions, runtime and parked work
 
-Review no later than3 NEW starts above1068; early only on achieved outcome, materially
-invalidated route/scope, necessary protected-file change, repeated equivalent
-failures without useful in-plan alternative, or immediate safety. Default may
-repair local queries/harnesses and follow concrete dependencies without reviewing
-every obstacle. Native892 activation,4443/4462/ally AI/combat,live pose/global-map
-dispatch,C017/C020 admission/terrain,C023 travel,C024 voice,C029 appearance,
-C031 rarity,P382/XP/equipment/Ivlis and checkpoint polish remain parked.
+Review no later than3 NEW starts above1070; early only on achieved outcome,
+materially invalidated route/scope, necessary protected-file change, repeated
+equivalent failures without useful in-plan alternative, or immediate safety.
+Default may repair local harness/queries and follow concrete dependencies
+without reviewing every obstacle. Native892 activation,4443/4462/ally AI/combat,
+live pose/global-map dispatch,C017/C020 admission/terrain,C023 travel,C024 voice,
+C029 appearance,C031 rarity,P382/XP/equipment/Ivlis/checkpoint polish stay parked.
 No optimization/cache/telemetry/new observer/framework; CPU benefit unmeasured.
 
 Do not reuse1061's record-activation observer unchanged: it bypasses a failed
@@ -177,18 +192,19 @@ cleanup/security/UAC bypass; only operator clears STOP.
 
 ## Revision prerequisite
 
-Review: reviews/review-RE-C036-r1.md. Ready IN-CYCLE receipt:
-reviews/transitions/RE-C036-r1-to-r2.json. Superseded r1 plan and pre-r2 reports
-are verbatim under reviews/archive/RE-C036/, with revision1-closure.json
-declaring cycle_closed:false. Every1065–1068 start/report remains in active
-REPORTS; only its revision/accounting header changed. Original Completed means
-is unchanged. C035 activation/closed-cycle result stay historical/acknowledged.
+Review: reviews/review-RE-C036-r2.md. Ready IN-CYCLE receipt:
+reviews/transitions/RE-C036-r2-to-r3.json. Superseded r2 plan and pre-r3 reports
+are verbatim under reviews/archive/RE-C036/, with revision2-closure.json
+declaring cycle_closed:false. All1065–1070 starts/reports remain in active
+REPORTS; only its revision/accounting summary changes. Original Completed means
+is unchanged. Prior r1/r2 and C035 activation/reporting remain historical.
 
 Default verifies completed specialist/provider metadata and verify-revision,
-aligns factual STATE/sole NEXT preserving1068/all lessons and review corrections,
-then applies revise (NOT activate/verify-transition). No reporter/input paths:
+aligns factual STATE/sole NEXT preserving1070/all lessons and explicit review
+corrections (especially unexecuted1070 recovery,display and provenance claims),
+then applies revise, NOT activate/verify-transition. No reporter/input paths:
 this is not a cycle close. Re-read status/STATE/plan/mode/STOP/one-primary/
-ownership and begin unused1069 once for the supported name→presentation
-integration and real-consumer proof. Standing authorization continues.
-Reviewer does not edit STATE/status/LOOP/results/evidence/implementation or
-dispatch/apply/commit. No new user permission or whole-project completion.
+ownership and begin unused1071 once for composed real-consumer acceptance.
+Standing authorization continues; no new user permission/project completion.
+Reviewer leaves STATE/status/LOOP/results/evidence/implementation untouched
+and does not dispatch/apply/commit.

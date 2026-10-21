@@ -1,0 +1,1109 @@
+{
+  "schema": 1,
+  "kind": "strategist_in_cycle_revision_verification",
+  "cycle_id": "RE-C036",
+  "from_revision": 2,
+  "to_revision": 3,
+  "decision": "revise_approach",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "review_baseline": 1070,
+  "review_budget": 3,
+  "started_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070
+  ],
+  "completed_report_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_starts": 6,
+  "hard_max": 10,
+  "first_unused_iteration": 1071,
+  "verbatim_archives_verified": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r2.md",
+      "sha256": "7056c5867d5b4d1b731e136c82299843378d225bb15de7af27f681943bfaef55"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r3.md",
+      "sha256": "517349c9594825c67dbbdd49510a8f8bdd0eff28718ad6593e2e7356948c5baa"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r3.md",
+      "sha256": "6ddcde78529ff579529eea0ab764d3b2826d35b865f933894d8f9c3d593fc739"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r3.md",
+      "sha256": "06450d53c2ec3483e8c748f6a5b4653f955d55a5cda959e1738926a798241a5e"
+    }
+  ],
+  "canonical_start_report_suffix_unchanged": true,
+  "canonical_report_suffix_sha256": "a3ba55f65645e78f865308cac6199b4f5ef4f0792769c824a2a479cb99229734",
+  "original_completed_means_unchanged": true,
+  "original_completed_means_sha256": "0eebbe2181901e664d05e4c7b9326cdbc69302d2b50ae47d76fa2cb81b623805",
+  "consumer_inventory": [
+    {
+      "path": "runs/iteration1069-zemfira-heroname-expansion/expansion-scale1/acceptance.json",
+      "sha256": "79ced3593faf16f54b372d74b7a07fac7bfc204b4feca08f35af4b584999c50d",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "topic900",
+      "scale": 1,
+      "harness_sha256": "c8438c7f3d10712360f9b376b8eab33c702bed99ca3334a6a141fea2cdb0ecd6",
+      "source_identity": {
+        "replay/input_play.py": "bd1fdbd9ecd5c2148ea63fb95c2da432c445a146c72b5f243a6f9d00c1c48930",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "Как скажешь, Cergx . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "source_lines": [
+        "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          899,
+          900
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          15090,
+          15088
+        ],
+        "session_state": {
+          "L23_zevfira_povtor": 4.0,
+          "HeroHasParty": 2.0
+        },
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          899,
+          900
+        ],
+        null,
+        [
+          15090,
+          15088
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1069-zemfira-heroname-expansion/expansion-scale2/acceptance.json",
+      "sha256": "b0a67bd04ed8fbeecff480ba558e34fc0114bdc35559540dda2f41d496ef3552",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "topic900",
+      "scale": 2,
+      "harness_sha256": "c8438c7f3d10712360f9b376b8eab33c702bed99ca3334a6a141fea2cdb0ecd6",
+      "source_identity": {
+        "replay/input_play.py": "bd1fdbd9ecd5c2148ea63fb95c2da432c445a146c72b5f243a6f9d00c1c48930",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "Как скажешь, Cergx . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "source_lines": [
+        "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          899,
+          900
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          15090,
+          15088
+        ],
+        "session_state": {
+          "L23_zevfira_povtor": 4.0,
+          "HeroHasParty": 2.0
+        },
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          899,
+          900
+        ],
+        null,
+        [
+          15090,
+          15088
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1070-zemfira-expansion-controls/expansion-ablation-scale1/acceptance.json",
+      "sha256": "0a056d5589bcebd317a9234a3f19a0b3d9ad3eaeb90ce4b4c969a68e80812094",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "expansion-ablation",
+      "scale": 1,
+      "harness_sha256": "731a3e45b3865ca82f60e51f0d15211847fc2355ad8d5f747347cab892f8d459",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "source_lines": [
+        "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          899,
+          900
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          15090,
+          15088
+        ],
+        "session_state": {
+          "L23_zevfira_povtor": 4.0,
+          "HeroHasParty": 2.0
+        },
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          899,
+          900
+        ],
+        null,
+        [
+          15090,
+          15088
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1070-zemfira-expansion-controls/expansion-ablation-scale2/acceptance.json",
+      "sha256": "9f5c6faa0b9943e1ce2f6641a86d4f12e5cbf1b31edb80a24206c0d077805a18",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "expansion-ablation",
+      "scale": 2,
+      "harness_sha256": "731a3e45b3865ca82f60e51f0d15211847fc2355ad8d5f747347cab892f8d459",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "source_lines": [
+        "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+        "Я не надолго."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          899,
+          900
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          15090,
+          15088
+        ],
+        "session_state": {
+          "L23_zevfira_povtor": 4.0,
+          "HeroHasParty": 2.0
+        },
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          899,
+          900
+        ],
+        null,
+        [
+          15090,
+          15088
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1070-zemfira-expansion-controls/expansion-controls-scale1/acceptance.json",
+      "sha256": "31c8a110a50293eb8c10b666dddce014cf694379cdb0eb781b89d4841c38f456",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "expansion-controls",
+      "scale": 1,
+      "harness_sha256": "731a3e45b3865ca82f60e51f0d15211847fc2355ad8d5f747347cab892f8d459",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "restore_capture": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "source_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1070-zemfira-expansion-controls/expansion-controls-scale2/acceptance.json",
+      "sha256": "67bd2ab1bfb31de4f53a22203946cdc026767f38ade86a8c4d73a3a2a8c0c063",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "expansion-controls",
+      "scale": 2,
+      "harness_sha256": "731a3e45b3865ca82f60e51f0d15211847fc2355ad8d5f747347cab892f8d459",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "restore_capture": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "source_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1070-zemfira-expansion-controls/expansion-wrong-context-scale1/acceptance.json",
+      "sha256": "9a5793f5a7db6c54db60ae5b11adf0306b4749bb7d1897a02b86e6c2e1346c7a",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "expansion-wrong-context",
+      "scale": 1,
+      "harness_sha256": "59acbb48242a6d7dc08407509421c77c652968564567cf216f7a7eba2d054c9c",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "source_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is of another context: {'hero_name': 'Вертас', 'area_key': 'L1_3', 'slot': 1, 'source': 'foreign capture'}",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is of another context: {'hero_name': 'Вертас', 'area_key': 'L1_3', 'slot': 1, 'source': 'foreign capture'}",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        null
+      ]
+    },
+    {
+      "path": "runs/iteration1070-zemfira-expansion-controls/expansion-wrong-context-scale2/acceptance.json",
+      "sha256": "f5b1ede69340eb60d7dd68d41148a19692c6abf2cbbf46bfd6d4b37445eea11e",
+      "reported_iteration": 1060,
+      "reported_cycle": "RE-C034",
+      "arm": "expansion-wrong-context",
+      "scale": 2,
+      "harness_sha256": "59acbb48242a6d7dc08407509421c77c652968564567cf216f7a7eba2d054c9c",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "phases": {
+        "stage": 1,
+        "settle_probe": 6,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "topic_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "source_lines": [
+        "О чем ты хотел поговорить?",
+        "Ни о чем. Пойдем дальше.",
+        "Я хотел, что бы ты подождала меня здесь.",
+        "Я хотел бы поговорить о твоей манере боя."
+      ],
+      "after_topic": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is of another context: {'hero_name': 'Вертас', 'area_key': 'L1_3', 'slot': 1, 'source': 'foreign capture'}",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "after_reopen": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the admitted hero name is of another context: {'hero_name': 'Вертас', 'area_key': 'L1_3', 'slot': 1, 'source': 'foreign capture'}",
+        "page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        null
+      ]
+    }
+  ],
+  "review_sha256": "c7fbcd4ddf6324bc707418fff0b68edd806d7e3f98445edd7c4a037e48ba79f2",
+  "owner_file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "032c9082b4286eb67f15b2e5728581ec69d3fb67f9fd4a53199526bb5874bc61",
+    "AUTONOMOUS_RE_REPORTS.md": "9c5acd695f86b423587f0ba72687050d774ee2c784c0ea0af2e0ce9c42899865",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "63ed055d24c95d3a46d65b3a6c141e6f2f540ee3ec0095c027f670b637ccc39a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "66bf13292a06b91b0a4b4882b4e2c36ca57d8f009d99fb403f1fa7e1f5c73911"
+  },
+  "nonowner_sha256_before_and_after": {
+    "AUTONOMOUS_RE_STATE.md": "3d682ac40d4c5e4dc7298a7d37df0c1a2c071bc27e66a4e2753eaefb15ec5ae7",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "reviews/workflow-status.json": "d6e792816365fd39f294d58d4bc364502c71785b9572fc431655e9710be98867",
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+    "evidence/product-iteration-1069.json": "10ca883131a621a3579d120b607dcfcddc6fed5d8b52902dff0ee62aeb79a002",
+    "evidence/product-iteration-1070.json": "dff9590760b0b26c18ed68aa8725c734cce62d2b99e52b43c71b857f5415435d",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "nonowners_unchanged": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "ready_receipt_written_after_this_record": true,
+  "verification_method": "Read-only workflow status; parse eight retained JSON phase/delivery records; inspect retained harness/consumer and initial886 image; byte-equal archives,unchanged canonical suffix/Completed means and nonowner hashes; parent applies revise. No new game/debugger/RE probe,implementation,tests/builds,agents or git. Initial text-mode suffix assertion rejected universal-newline conversion; direct byte-preserving comparison passed without changing files."
+}
