@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1095,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 3,
+  "title": "The native's carried-weight accessor is recovered and the port now follows the native's own rule: the item's packaged weight TIMES the item's amount",
+  "status": "NATIVE_AGGREGATE_RULE_RECOVERED",
+  "missing_gameplay_contract": "The r2 review required the retained assignment to be traced to the proxy's vptr store. That trace is complete: the accessor is identified and its aggregation rule is now the native's own, so the port's once-per-record choice is superseded.",
+  "method": "The retained assignment was followed: the global's assignment decompiles to an allocation of 0x28C bytes and a construction call, the constructor's vptr store names the vtable, the vtable's +0x3C slot names the accessor, and the accessor's accumulation is read from its decompilation.",
+  "uncertainty_reduced": [
+    "THE ACTOR PROXY'S CONSTRUCTION AND ITS VTABLE ARE IDENTIFIED (PROVEN_STATIC): the global's assignment sits in FUN_120C92F8, which allocates 0x28C bytes with FUN_12003F58 and constructs the object with FUN_120B3784 before publishing it in DAT_12110EFC; the constructor calls the base constructor FUN_1202078C and then writes the vtable pointer &PTR_FUN_12131340, so the actor proxy's vtable is 0x12131340.",
+    "THE NATIVE'S CARRIED-WEIGHT ACCESSOR IS FUN_120B096C (PROVEN_STATIC): the vtable's +0x3C slot holds 0x120B096C, the method the panel producer's retained Iteration1026 code calls. The accessor checks that the proxy's key at +0x14 matches the current actor, resolves the actor's record through the global's membership bitmaps, and walks the actor's equipment containers - the record's +0x10 chain and the proxy's +0xFC - accumulating, for every carried item that passes the bitmaps, THE ITEM'S WEIGHT FIELD (+0xB0) TIMES THE ITEM'S COUNT (+0x14). The accessor is the client's own carried-weight total, and the native's rule is a per-item weight times the amount, not one weight per record.",
+    "THE PORT NOW FOLLOWS THE NATIVE'S OWN RULE (production change): inventory.carried_weight accumulates the packaged weight times the item's amount. The once-per-record rule that Iterations1088-1094 carried as a PORT-level choice is withdrawn, because the accessor settles it; the fail-closed handling of a missing or corrupt per-item source stays, and the resolved zero weight of the money still contributes nothing, so the previously accepted numbers are unchanged (the money is 0 units times 1000, the granted bracelet is 1 unit times 1). A contract test pins the stack case: one bracelet weighs 1 unit and three weigh 3.",
+    "THE LIVE MATRIX STILL PASSES UNDER THE NATIVE'S RULE (PROVEN_RUNTIME, production Tk): the published total is 1 unit (0.1 kg), the connection-only ablation removes it, the same-session restoration brings it back, the weight-source refusal fails closed, the owner invalidation clears it and the reopen continuity restores it; the run exits clean.",
+    "WHAT REMAINS OPEN (HONEST LIMITS): the maximum carry is still the actor's own attribute formula and is not modelled, and no capacity denominator is exposed; the matrix is accepted at the viewer's own size and the scheduled summary pixels and the panel's second scale are still missing; the selection, the layout and the summary's placement remain PORT_ONLY; the item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.",
+    "NOTHING WAS FABRICATED: the accessor, the vtable, the construction and the rule are read from the binary, and every claim is a read-only query with its retained manifest."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The carried-weight total follows the native's own rule: the item's packaged weight times the item's amount, so a stack of three bracelets weighs three units and not one."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "changed_files": [
+      "replay/inventory.py",
+      "tests/test_ui_panel.py"
+    ],
+    "reason": "The recovered accessor settles the rule the port had been carrying as a port-level choice, so the port now follows the native's own aggregation."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1095-proxy-assignment/query-ghidra.log and run-manifest.json - the decompilation of the function that allocates, constructs and publishes the actor proxy",
+      "runs/iteration1095-proxy-constructor/query-ghidra.log and run-manifest.json - the decompilation of the constructor that writes the vtable",
+      "runs/iteration1095-carried-weight-accessor/query-ghidra.log and run-manifest.json - the decompilation of the native's carried-weight accessor",
+      "runs/iteration1094-carried-weight-matrix/ui/smoke-result.json - the live matrix under the native's rule"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 445 tests OK",
+      "targeted": "python -m unittest tests.test_ui_panel -> 21 tests OK, including the new stack-rule contract test"
+    }
+  },
+  "remaining_limits": [
+    "The maximum carry is not modelled and no capacity denominator is exposed.",
+    "The matrix is accepted at the viewer's own size; the scheduled summary pixels and the inventory panel's second scale are still missing, and the module's helper still forces the panel's binding cache to re-render.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY; the item/equipment support remains the recovered cap-one grant path.",
+    "The 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1096 - the ordinary unchanged-owner recovery without the helper's forced cache invalidation, the scheduled ablated, refused and restored summary pixels and the inventory panel's second scale, so the ORIGINAL rendered scale1/2 acceptance is complete.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1095
+  }
+}

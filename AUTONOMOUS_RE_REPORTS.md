@@ -171,3 +171,25 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** The r2 interval review, due after this fourth start. The successor direction is the receiver's construction towards the `+0x3C` accessor and the inventory matrix's second scale, or the honest decision to keep the engine-side rule unrecovered. Evidence: `evidence/product-iteration-1094.json`; runs: `runs/iteration1094-carried-weight-matrix/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1095, "iteration_id": "Iteration1095", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:36:01.101457+00:00"} -->
+
+<!-- re-report {"iteration": 1095, "iteration_id": "Iteration1095", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "c3b54afe7723e51f7b42c557ca8d21a7d84d817924e75002d31dc3dac975b534"} -->
+# Iteration1095 — RE-C039 r3 (G3, 1/3) — the native's carried-weight accessor is recovered and the port follows its rule
+
+**Outcome: completed.** The r2 review's retained-assignment lead is followed to the end: the actor proxy's construction, its vtable, the accessor at slot `+0x3C` and the native's own aggregation rule are all recovered, and the port now implements that rule instead of the port-level choice it was carrying.
+
+**The actor proxy's construction and its vtable are identified (proven static).** The global's assignment sits in `FUN_120C92F8`, which allocates 0x28C bytes with `FUN_12003F58` and constructs the object with `FUN_120B3784` before publishing it in `DAT_12110EFC`; the constructor calls the base constructor `FUN_1202078C` and then writes the vtable pointer `&PTR_FUN_12131340`, so the actor proxy's vtable is `0x12131340`.
+
+**The native's carried-weight accessor is `FUN_120B096C` (proven static).** The vtable's `+0x3C` slot holds `0x120B096C` — the method the panel producer's retained Iteration1026 code calls. The accessor checks that the proxy's key at `+0x14` matches the current actor, resolves the actor's record through the global's membership bitmaps, and walks the actor's equipment containers — the record's `+0x10` chain and the proxy's `+0xFC` — accumulating, for every carried item that passes the bitmaps, **the item's weight field (`+0xB0`) times the item's count (`+0x14`)**. The native's rule is a per-item weight times the amount, not one weight per record.
+
+**The port now follows the native's own rule (production change).** `inventory.carried_weight` accumulates the packaged weight times the item's amount. The once-per-record rule that Iterations1088–1094 carried as a PORT-level choice is withdrawn, because the accessor settles it; the fail-closed handling of a missing or corrupt per-item source stays, and the resolved zero weight of the money still contributes nothing, so the previously accepted numbers are unchanged (the money is 0 units times 1000, the granted bracelet is 1 unit times 1). A contract test pins the stack case: one bracelet weighs 1 unit and three weigh 3.
+
+**The live matrix still passes under the native's rule (proven runtime, production Tk).** The published total is 1 unit (0.1 kg), the connection-only ablation removes it, the same-session restoration brings it back, the weight-source refusal fails closed, the owner invalidation clears it and the reopen continuity restores it; the run exits clean.
+
+**What remains open (honest limits).** The maximum carry is still the actor's own attribute formula and is not modelled, and no capacity denominator is exposed; the matrix is accepted at the viewer's own size and the scheduled summary pixels and the panel's second scale are still missing, and the module's helper still forces the panel's binding cache to re-render; the selection, the layout and the summary's placement remain PORT_ONLY; the item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Nothing was fabricated.** The accessor, the vtable, the construction and the rule are read from the binary, and every claim is a read-only query with its retained manifest. The suite is 445 tests OK.
+
+**Next.** Iteration1096 delivers the ordinary unchanged-owner recovery without the helper's forced cache invalidation, the scheduled ablated, refused and restored summary pixels and the inventory panel's second scale, so the ORIGINAL rendered scale1/2 acceptance is complete. Evidence: `evidence/product-iteration-1095.json`; runs: `runs/iteration1095-proxy-assignment/`, `runs/iteration1095-proxy-constructor/`, `runs/iteration1095-carried-weight-accessor/`.
+<!-- /re-report -->

@@ -52,20 +52,17 @@ def carried_weight(current_owner, items_pak):
     panel shows 0.1 kg for a hero whose carried records are the one-unit
     bracelet and the zero-unit money.
 
-    This port's aggregate is the sum of the carried records' packaged
-    weights in the native's own 0.1 kg unit. A record whose packaged weight
-    RESOLVES to zero - the money among them - contributes nothing, which
-    is how the money is excluded from the carry. A record whose weight
-    source is MISSING or CORRUPT is a different case: the total is then
-    incomplete, and this function FAILS CLOSED instead of returning a
-    partial total that could pass for a complete one.
-
-    Counting a record ONCE, instead of multiplying its weight by the
-    stack amount, is a PORT-level choice: the retained oracle does not
-    separate the two rules, because the admitted subset's money is
-    weightless, so both rules give the same total there. The native's own
-    per-record or per-unit rule lives in the engine's +0x3C accessor, which
-    is not recovered.
+    This port's aggregate follows the NATIVE'S OWN RULE, recovered from the
+    client actor proxy's carried-weight accessor (the vtable at 0x12131340
+    written by the constructor FUN_120B3784, slot +0x3C -> FUN_120B096C):
+    the accessor walks the actor's equipment containers and accumulates, for
+    every carried record, THE ITEM'S PACKAGED WEIGHT TIMES THE ITEM'S
+    AMOUNT. A record whose packaged weight RESOLVES to zero - the money
+    among them - contributes nothing, which is how the money is excluded
+    from the carry. A record whose weight source is MISSING or CORRUPT is a
+    different case: the total is then incomplete, and this function FAILS
+    CLOSED instead of returning a partial total that could pass for a
+    complete one.
 
     The maximum carry is NOT recovered and is not modelled here: the
     native's maximum is the actor's own attribute formula, and no
@@ -79,7 +76,7 @@ def carried_weight(current_owner, items_pak):
         # whole total unknown, and the caller must show that instead of a
         # partial total.
         weight = resolve_item_weight(items_pak, item.item_reference)
-        total += weight.raw_units
+        total += weight.raw_units * item.amount
     return total
 
 
