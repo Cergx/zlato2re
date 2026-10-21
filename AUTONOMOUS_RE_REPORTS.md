@@ -82,3 +82,21 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** Iteration1057, the last start of this interval, takes the native reply action on a derived first numbered row in a session whose page is actually open, making the activation survive the actor's movement by re-reading the client record immediately before the click and re-deriving the row from the freshly captured frame. If the native reply ordering still cannot be observed, the bounded limit is recorded and the interval review is requested. Evidence: `evidence/product-iteration-1056.json`; runs: `runs/iteration1056-zemfira-native-clientpoint/`, `-native-replyrow/`, `-native-replyrow2/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1057, "iteration_id": "Iteration1057", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:26:42.459746+00:00"} -->
+
+<!-- re-report {"iteration": 1057, "iteration_id": "Iteration1057", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "8272416339c0f192ac8cfa56a8dbe8d8ea4699e72ea61a9edfc7de70b592ca67"} -->
+# Iteration1057 — RE-C034 r1 (G2, 4/4) — the native reply action is bounded
+
+**Outcome: completed.** The last start of the interval records the bounded limit of the native reply-ordering attempt: the moving actor's client record is not stable, so a point derived from it cannot carry a native reply action. The calculated reply route remains the port's supported behaviour. No production file changed.
+
+**The blocker is diagnosed as record instability.** The last attempt re-read the client's Земфира record immediately before the click and the read failed with `ReadProcessMemory 0x41e3680: 0/4`: the client record is re-created while the actor moves, so the pointer read earlier in the session is stale. The earlier attempts failed in the same family — one clicked about 170 px below the drawn actor because the recorded position no longer matched the sprite, and one never passed the fresh identity gate.
+
+**What is established.** The client-anchored click opened the native page in the Iteration1056 session: the fresh unique Client ID2 / Server type2 actor key2 gate passed and the captured frame shows the Земфира prompt with the three numbered replies. The first numbered reply row's geometry is derived exactly from that frame — the panel rows 514..665, the prompt row at x=231, the numbered rows at 548..558, 572..578 and 588..598 with the digit column at x=243-245, the first row's click point (249, 553) — and that rule is installed in the harness.
+
+**The bound.** The native reply ordering is not observable with a point derived from the moving actor's own client record: neither the record pointer nor its position is stable while the actor walks. A different activation source — a stationary actor, or the client's own dialogue UI geometry rather than the scene sprite — would be needed, and none of those is established.
+
+**Nothing was fabricated.** No native reply was selected, no native page or close was inferred, the ESC probe was not repeated and none of the equivalent failed close probes was repeated. The port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** The mandatory RE-C034 r1 interval review is due now: request it, wait for and verify the fresh `re-strategist` through the existing `@slow` role, and apply its executable decision. The review should judge the interval against the original criteria and decide whether the native reply ordering is still worth a stationary-actor or UI-geometry activation source, or whether the calculated reply route is the port's supported behaviour and the next bounded consumer step lies elsewhere. Evidence: `evidence/product-iteration-1057.json`; runs: `runs/iteration1057-zemfira-native-preclick/` and the Iteration1056 native runs.
+<!-- /re-report -->
