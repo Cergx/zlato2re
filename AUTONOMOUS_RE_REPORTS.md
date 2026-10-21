@@ -54,3 +54,27 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** Iteration1063 integrates the recovered contract: the two party commands with their exact argument shape, the `L23_zevfira_povtor` write, the tag-15 comparison operand and the `HeroHasParty` variable, with a bounded party model in which the removal is a real consumed state with admitted membership — followed by the composed real-Tk consumer at scales 1 and 2. Evidence: `evidence/product-iteration-1062.json`; runs: `runs/iteration1062-zemfira-900-command/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1063, "iteration_id": "Iteration1063", "cycle_id": "RE-C035", "started_utc": "2026-10-21T08:00:00.000000+00:00"} -->
+
+<!-- re-report {"iteration": 1063, "iteration_id": "Iteration1063", "cycle_id": "RE-C035", "outcome": "completed", "body_sha256": "316bc3181948def8fa3de5d00ac3536f6c08d51650421ef391762c9a40cf2a5e"} -->
+# Iteration1063 — RE-C035 r1 (G2, 2/4) — the authored 900 party branch integrated and accepted
+
+**Outcome: completed.** The authored reply 900 now executes in the real viewer with its party removal, its state write and its close, and the later entry shows the authored re-entry page that consumes the resulting session state. Accepted at scales 1 and 2 with 0 errors, 0 failures and 0 callback exceptions.
+
+**The authored 900 branch now executes in the port (proven runtime, real Tk, scales 1 and 2).** The reply 900 removes `L2_1.P143_Zemfira` from the hero's party, writes `L23_zevfira_povtor = 4.0` and closes the dialogue. The accepted session drove the real controls: the initial page 886, the topic reply 6645, the topic page 899/900, the authored reply 900, its close, the re-entry, the PORT_ONLY dismiss and the resumed movement.
+
+**The re-entry consumes the session state (proven runtime + proven packaged).** After the branch the session holds `L23_zevfira_povtor = 4.0`, and the next entry shows the authored party page 15090 with the reply 15088 and the sound `Zemfira\rada_tebja_videt.ogg`, and adds Земфира back to the party. The contrast is load-bearing: the persisted rows alone (10.0) still select the initial page 886, which is exactly the reseeding the plan forbids.
+
+**The party roster is a real, admitted membership (proven packaged + proven static).** The new `replay/party.py` admits the membership from the packaged level record — in `levels\single\l2_2_1\l2_2_1.sef` `L2_1.P143_Zemfira` is the only person with a `party\` inventory reference, and only six persons across the 261 packaged level records carry one — and applies the two native commands. The accepted session observed the roster emptied by the removal and restored by the add-back.
+
+**The native command result is the party size (proven static).** Both native helpers (the add `0x14016FCC` and the remove `0x14017134`) end with `movl 0xf44(%edi), %eax; negl %eax; addl $0x4, %eax`, where `world+0xf44` is the party roster count, so a party command returns 4 − the party size. The configured RL_5 save holds `HeroHasParty = 2.0`, which is 4 − 2 for the hero and Земфира: the persisted value is the positive control for the admitted membership, while the removal result is 3.0 and the add-back result is 2.0.
+
+**The re-entry gate is exact (proven static).** The native operator table shows that case `0xf` returns the SECOND child's value, so the D143 gate is `HeroHasParty > 1.0`; the port's evaluator now supports that operand shape, and the re-entry writes the native add result 2.0 into `HeroHasParty`.
+
+**Production changes.** `replay/cs_dialogue.py` (the two party commands, the two writes, the tag-15 operand, the ordered party commands in the result), the new `replay/party.py`, `replay/dialogue_entry.py` (the `HeroHasParty` input and the session-state overrides), `replay/input_play.py` (the session state and the party roster, the branch application after the whole branch was calculated, the re-entry that consumes them), the new `tests/test_zemfira_party.py` (9 tests), the new floor in `tests/run_all.py` and a `replay/README.md` section. The suite is 415 tests OK.
+
+**Nothing was fabricated.** No native reply was observed or claimed, the reply rows remain calculated PORT_ONLY choices, the roster does not model the native party formation or the companion's follow behaviour and moves no actor, and the ESC probe was not repeated.
+
+**Next.** Iteration1064 takes the remaining RE-C035 acceptance items and the sibling branch the same graph already names — the 4443 `RS_AllyCmd` path, whose command and arguments are recovered but whose producer is not — and closes the r1 interval with the honest remaining limits. Evidence: `evidence/product-iteration-1063.json`; runs: `runs/iteration1063-zemfira-900-integration/`.
+<!-- /re-report -->
