@@ -1,0 +1,47 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1060,
+  "cycle_id": "RE-C034",
+  "cycle_revision": 3,
+  "title": "The real reply caller rejects invalid, stale and duplicate keys, and the supported reply still works afterwards",
+  "status": "REJECTION_CONTROLS_ACCEPTED_AT_SCALES_1_AND_2_WITH_MATCHED_RESTORATION; NATIVE_FAIL_CLOSE_REPAIR_INSTALLED_BUT_UNEXERCISED",
+  "missing_gameplay_contract": "Do invalid, stale and duplicate reply keys fail closed through the real caller in the real viewer, and does the supported reply still work afterwards?",
+  "method": "Two fresh real-Tk RL_5 sessions per scale that drive the reply control exactly as a user does, plus one bounded native session with the current-point fail-close repair installed.",
+  "uncertainty_reduced": [
+    "The three rejection cases now fail closed through the REAL caller at scales 1 and 2. Every case is sent through the reply button's own captured command - exactly the path a user click takes: an INVALID key (4242) that the page never offered, a STALE key (892, the previous page's key, sent while the authored topic page 899/900 is displayed) and a DUPLICATE (the topic page's own key 900 sent twice, the unsupported branch leaving the page on screen). In every case the page stays open, no presentation record is delivered, no close is recorded, the world and the mover are untouched and the error stays visible.",
+    "The MATCHED RESTORATION is proven: after all three rejections the topic page is dismissed, the target is re-opened through the current camera and the SUPPORTED 892 reply still closes the dialogue with the closed-reply record (selected_reply_key 892, no state writes, source CSCRIPT_CALCULATED), and the movement resumes and settles on [71,79]. Two sessions, 0 errors, 0 failures, 0 callback exceptions.",
+    "The current-point fail-close repair is INSTALLED but UNEXERCISED: the native probe now sends NO click when the refined current point fails the identity check, instead of falling through to the previously verified scan point. The bounded session ended earlier, at the fresh identity gate (one ID2 scan hit, then the gate did not pass), so the fail-close branch was not reached. The stale-point fallback defect is therefore repaired in the source but not yet demonstrated.",
+    "Nothing was fabricated: no native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The rejection behaviour already existed in the reply caller (the guard on the offered keys and the live dialogue state); this milestone proves it in the real viewer through the real caller and pairs it with the matched restoration. The native probe change is run-local."
+  },
+  "verification": {
+    "rejection_controls": [
+      {"run": "runs/iteration1060-zemfira-rejection-controls/rejection-scale1", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the invalid, stale and duplicate rejections each left the page open with no delivery, no close record and an unchanged world, and the supported 892 reply still closed the page afterwards"},
+      {"run": "runs/iteration1060-zemfira-rejection-controls/rejection-scale2", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the same behaviour at scale 2"}
+    ],
+    "native_attempt": {
+      "run": "runs/iteration1060-zemfira-native-failclose",
+      "outcome": "the current-point fail-close repair is installed (no click when the refined point fails the identity check), but the session ended at the fresh identity gate (one ID2 scan hit, the gate did not pass), so the fail-close branch was not exercised"
+    },
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 406 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native 892 result, the native closure and the native re-entry of that reply stay unobserved, and the installed current-point fail-close branch is unexercised.",
+    "The port's deeper topic branches (900, 4443, 4462) stay unsupported: the packaged graph reaches command shapes the recovered evaluator subset does not model, and the port fails closed instead of guessing them.",
+    "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position, and the global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved."
+  ],
+  "next_milestone": "Iteration1061 - exercise the installed current-point fail-close branch in one bounded native session (a rejected refinement must send no click and must be recorded as such) and, if a page is open in that session, take the derived numbered-reply action and record the native result; otherwise record the bounded limit. Keep the reply control labelled as a calculated PORT_ONLY choice and do not repeat the ESC probe.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1060
+  }
+}

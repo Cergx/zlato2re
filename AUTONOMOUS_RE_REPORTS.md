@@ -150,3 +150,21 @@ Append canonical start/report markers below through `tools/re_workflow.py`.
 
 **Next.** The mandatory RE-C034 r2 review is due now: request it, wait for and verify the fresh `re-strategist` through the existing `@slow` role, and apply its executable decision. The review should judge the interval against the original acceptance and decide whether a client-UI-geometry or stationary-actor activation source is worth building, or whether the calculated reply route is the port's supported behaviour and the next bounded consumer step lies elsewhere. Evidence: `evidence/product-iteration-1059.json`; runs: `runs/iteration1059-zemfira-native-nocursormove/` and the Iteration1058 runs.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1060, "iteration_id": "Iteration1060", "cycle_id": "RE-C034", "started_utc": "2026-10-21T07:07:09.936884+00:00"} -->
+
+<!-- re-report {"iteration": 1060, "iteration_id": "Iteration1060", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "8927af3aa4013b2847f6f3c3f24a7a43b867f6df1580e370e834596989c3f56c"} -->
+# Iteration1060 — RE-C034 r3 (G2, 1/3) — the reply caller rejects invalid, stale and duplicate keys
+
+**Outcome: completed.** The review's r3 work on the port side is done: the real reply caller rejects invalid, stale and duplicate keys with a matched restoration, accepted at scales 1 and 2. The native current-point fail-close repair is installed but was not exercised. No production file changed.
+
+**The three rejection cases fail closed through the real caller (scales 1 and 2).** Every case is sent through the reply button's own captured command — exactly the path a user click takes: an INVALID key (4242) the page never offered, a STALE key (892, the previous page's key, sent while the authored topic page 899/900 is displayed) and a DUPLICATE (the topic page's own key 900 sent twice, the unsupported branch leaving the page on screen). In every case the page stays open, no presentation record is delivered, no close is recorded, the world and the mover are untouched and the error stays visible.
+
+**The matched restoration is proven (scales 1 and 2).** After all three rejections the topic page is dismissed, the target is re-opened through the current camera and the SUPPORTED 892 reply still closes the dialogue with the closed-reply record (key 892, no state writes, source `CSCRIPT_CALCULATED`), and the movement resumes and settles on `[71,79]`. Two sessions, 0 errors, 0 failures, 0 callback exceptions.
+
+**The current-point fail-close repair is installed but unexercised.** The native probe now sends NO click when the refined current point fails the identity check, instead of falling through to the previously verified scan point. The bounded session ended earlier, at the fresh identity gate (one ID2 scan hit, the gate did not pass), so the fail-close branch was not reached: the stale-point fallback defect is repaired in the source but not yet demonstrated.
+
+**Nothing was fabricated.** No native reply was selected, no native page or close was inferred, the ESC probe was not repeated, and the port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** Iteration1061 exercises the installed current-point fail-close branch in one bounded native session — a rejected refinement must send no click and must be recorded as such — and, if a page is open in that session, takes the derived numbered-reply action and records the native result; otherwise the bounded limit is recorded. Evidence: `evidence/product-iteration-1060.json`; runs: `runs/iteration1060-zemfira-rejection-controls/` and `runs/iteration1060-zemfira-native-failclose/`.
+<!-- /re-report -->
