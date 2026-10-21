@@ -1,0 +1,53 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1096,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 3,
+  "title": "The original rendered scale1/2 acceptance is complete: the ordinary unchanged-owner recovery, the scheduled ablated, refused and restored summary pixels, and the inventory panel's second scale",
+  "status": "RENDERED_MATRIX_ACCEPTED",
+  "missing_gameplay_contract": "The r2 review qualified Iteration1094: it proved live label and session checks, not the original rendered matrix, because the helper forcibly invalidated the panel's binding cache and the matrix was accepted only at the viewer's own size.",
+  "method": "The matrix's cases moved into a separate ordinary-Python module that the harness imports and calls once, the ordinary cases were driven through the panel's own re-render path, the scheduled summary pixels of the ablated, the refused and the restored states were captured and compared, and the viewer's second scale was requested by patching the production attribute instead of splicing source text.",
+  "uncertainty_reduced": [
+    "THE ORDINARY UNCHANGED-OWNER RECOVERY IS PROVEN WITHOUT A FORCED CACHE INVALIDATION (PROVEN_RUNTIME, production Tk): the owner invalidation clears the cached binding through the panel's own branch, and the reopen finds the binding changed, so the panel republishes the total on its own path; the module's helper drops the cached binding only for the two cases that change nothing else, the connection-only ablation and the weight-source refusal, and the ordinary cases use no forced invalidation at all. The reopen continuity is therefore proven on the real transition, not on a poked cache.",
+    "THE SCHEDULED SUMMARY PIXELS OF THE ABLATED, THE REFUSED AND THE RESTORED STATES ARE CAPTURED AND COMPARED (PROVEN_RUNTIME): the module grabs the published summary's own region in each of the three states and saves the images; the pixels of the ablated state and of the restored state differ, and the pixels of the refused state and of the restored state differ, so the summary's rendering follows the state rather than only its text. The images are retained as summary-ablated.png, summary-refused.png and summary-restored.png.",
+    "THE INVENTORY PANEL'S SECOND SCALE IS ACCEPTED (PROVEN_RUNTIME): the viewer's production scale argument is requested through the module-attribute lookup the base smoke already uses, and the whole matrix passes again at scale 2 with the same eight cases and the same results; the harness patches no source text for the scale, and the production viewer code is unchanged.",
+    "THE MATRIX'S CASES LIVE IN A SEPARATE ORDINARY-PYTHON MODULE (harness hygiene): the harness imports the module and calls it once, so the checks are plain Python instead of escaped-string lists spliced into a base smoke.",
+    "WHAT REMAINS OPEN (HONEST LIMITS): the maximum carry is still the actor's own attribute formula and is not modelled, and no capacity denominator is exposed; the selection, the layout and the summary's placement remain PORT_ONLY, and the summary's pixels are the viewer's own rendering rather than the native's; the item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY; the native's own rendered panel geometry is still not observed.",
+    "NOTHING WAS FABRICATED: every case is a live production-Tk run whose result JSON and images are retained, and the pixel comparisons are assertions over the captured images."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The carried-weight matrix is accepted in the live consumer at the viewer's own size and at the second scale, with the ordinary unchanged-owner recovery, the scheduled ablated, refused and restored summary pixels, the connection-only ablation and the weight-source refusal all restoring in-session."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [],
+    "reason": "This milestone completes the acceptance of already-implemented behavior: the port's carried-weight rule and its consumer were delivered in Iteration1095, and this iteration proves the original rendered matrix in the live consumer. The matrix's cases live in a throwaway run module, so the production tree stays unchanged."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1096-carried-weight-pixels/ui/smoke-result.json - the scale 1 result with the eight matrix cases and the base's own checks",
+      "runs/iteration1096-carried-weight-pixels/ui/summary-ablated.png, summary-refused.png, summary-restored.png - the scheduled summary pixels of the three states",
+      "runs/iteration1096-carried-weight-pixels/run-scale1.log and run-scale2.log - the two runs, both clean",
+      "runs/iteration1096-carried-weight-pixels/carried_matrix.py - the matrix's cases as ordinary Python",
+      "runs/iteration1096-carried-weight-pixels/build_harness.py - the harness build"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 445 tests OK",
+      "targeted": "no production code changed in this iteration; the acceptance is the two live runs"
+    }
+  },
+  "remaining_limits": [
+    "The maximum carry is not modelled and no capacity denominator is exposed.",
+    "The summary's pixels are the viewer's own rendering; the native's rendered panel geometry is not observed, and the selection, the layout and the summary's placement remain PORT_ONLY.",
+    "The item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1097 - the r3 interval's last start: the remaining consumer gap, the selection and the layout, stays PORT_ONLY, so the milestone is the honest close-out of the matrix's acceptance with a final check that the native's own maximum-carry formula stays out of the port, and the interval review follows.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1096
+  }
+}

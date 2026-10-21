@@ -193,3 +193,27 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1096 delivers the ordinary unchanged-owner recovery without the helper's forced cache invalidation, the scheduled ablated, refused and restored summary pixels and the inventory panel's second scale, so the ORIGINAL rendered scale1/2 acceptance is complete. Evidence: `evidence/product-iteration-1095.json`; runs: `runs/iteration1095-proxy-assignment/`, `runs/iteration1095-proxy-constructor/`, `runs/iteration1095-carried-weight-accessor/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1096, "iteration_id": "Iteration1096", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:45:36.710896+00:00"} -->
+
+<!-- re-report {"iteration": 1096, "iteration_id": "Iteration1096", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "8a3e11a00d0c5dd586ce095a49949d17517c97817858092a2f6aa63170286e3f"} -->
+# Iteration1096 — RE-C039 r3 (G3, 2/3) — the original rendered scale1/2 acceptance is complete
+
+**Outcome: completed.** The r2 review's qualification of Iteration1094 is answered: the matrix is now accepted in the live consumer as the original rendered scale1/2 matrix, with the ordinary unchanged-owner recovery, the scheduled summary pixels and the inventory panel's second scale.
+
+**The ordinary unchanged-owner recovery is proven without a forced cache invalidation (proven runtime, production Tk).** The owner invalidation clears the cached binding through the panel's own branch, and the reopen finds the binding changed, so the panel republishes the total on its own path; the module's helper drops the cached binding only for the two cases that change nothing else, the connection-only ablation and the weight-source refusal, and the ordinary cases use no forced invalidation at all. The reopen continuity is therefore proven on the real transition, not on a poked cache.
+
+**The scheduled summary pixels of the ablated, the refused and the restored states are captured and compared (proven runtime).** The module grabs the published summary's own region in each of the three states and saves the images; the pixels of the ablated state and of the restored state differ, and the pixels of the refused state and of the restored state differ, so the summary's rendering follows the state rather than only its text. The images are retained as `summary-ablated.png`, `summary-refused.png` and `summary-restored.png`.
+
+**The inventory panel's second scale is accepted (proven runtime).** The viewer's production scale argument is requested through the module-attribute lookup the base smoke already uses, and the whole matrix passes again at scale 2 with the same eight cases and the same results. The harness patches no source text for the scale — the first method, splicing the launch line into the base's patch list, broke the assembled base and was dropped after repeated equivalent failures — and the production viewer code is unchanged.
+
+**The matrix's cases live in a separate ordinary-Python module (harness hygiene).** The harness imports the module and calls it once, so the checks are plain Python instead of escaped-string lists spliced into a base smoke.
+
+**The accepted matrix (live production Tk, both scales, clean exits):** the published total of 1 native unit (0.1 kg); the connection-only ablation removing it; the same-session restoration bringing it back; the weight-source refusal failing closed; the refusal's restoration; the owner invalidation clearing it; the ordinary reopen continuity restoring it; and the total surviving the base's selection checks.
+
+**What remains open (honest limits).** The maximum carry is still the actor's own attribute formula and is not modelled, and no capacity denominator is exposed; the summary's pixels are the viewer's own rendering, not the native's, and the selection, the layout and the summary's placement remain PORT_ONLY; the item/equipment support remains the recovered cap-one grant path; the 4502 sibling still has no consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Nothing was fabricated.** Every case is a live production-Tk run whose result JSON and images are retained, and the pixel comparisons are assertions over the captured images. The suite is 445 tests OK.
+
+**Next.** Iteration1097 is the r3 interval's last start: the remaining consumer gaps are PORT_ONLY by evidence, so the milestone is the honest close-out of the matrix's acceptance — including a final check that the native's own maximum-carry formula stays out of the port — and the interval review follows. Evidence: `evidence/product-iteration-1096.json`; runs: `runs/iteration1096-carried-weight-pixels/`.
+<!-- /re-report -->
