@@ -3,13 +3,13 @@
   "iteration": 1078,
   "cycle_id": "RE-C038",
   "cycle_revision": 1,
-  "title": "The native ally-state decision's required inputs are traced: the threshold is a computed value from two saved actor fields, and the state flag's writers and readers are enumerated",
+  "title": "The native ally-state decision's required inputs are traced: the threshold is a computed value from one saved field and a computed stat, and the state flag's writers and readers are enumerated",
   "status": "INPUT_PRODUCERS_PARTLY_RECOVERED",
   "missing_gameplay_contract": "Which real producers supply the decision's required inputs - the state flag, the LIFE, the threshold and the current target - and what does the decision's state request feed?",
-  "method": "Static recovery from the authoritative Server.dll disassembly: the field writers and readers of the state flag, the single producer of the threshold field, the source fields behind it and the constants involved, plus the retained reader body from Iteration1074.",
+  "method": "Static recovery from the authoritative Server.dll disassembly: the field writers and readers of the state flag, the single producer of the threshold field, the saved field behind it, the computed stat it is scaled by and the constants involved, plus the retained reader body from Iteration1074. The decompilation artifact for the threshold's own function was produced in Iteration1080 (the log cited here is the preceding function).",
   "uncertainty_reduced": [
     "THE THRESHOLD IS A COMPUTED VALUE, NOT A DEFAULT (PROVEN_STATIC, 0x14018713-0x14018749): the actor's threshold field at +0x6bc is produced in one FPU chain that loads the saved field +0x6c4 as an int, loads the saved field +0x6c8 as an int, multiplies by the float constant 0.01 at 0x1408e2fc, multiplies by the int returned by the call at 0x140186f6 (FUN_1400c304) and stores the int32 truncation with fistpl. The decision's LIFE comparison therefore has a REAL producer for its threshold side, and the port must not invent one.",
-    "THE THRESHOLD'S FACTOR X IS THE PRODUCER THAT IS STILL OPEN (PROVEN_STATIC for the chain, OPEN for X): tracing the FPU stack exactly, the stored value is (int)([+0x6c4] * 0.01 * X) with X = the int returned by FUN_1400c304 (the call at 0x140186f6, whose arguments are the actor fields at +0x5e4, +0x5e8 and +0x04); the field +0x6c8 is loaded and multiplied inside the same chain but does NOT reach the stored value, so it is not a factor of the threshold.",
+    "THE THRESHOLD'S FACTOR X IS THE PRODUCER THAT IS STILL OPEN (PROVEN_STATIC for the chain, OPEN for X): tracing the FPU stack exactly, the stored value is (int)([+0x6c4] * 0.01 * X) with X = the int returned by FUN_1400c304 at the call 0x140186f6, which passes ecx = DAT_14088e00 and the actor's +0x04; the actor fields at +0x5e4 and +0x5e8 are the arguments of the EARLIER call to FUN_140061e4 at 0x140186d7 and are popped by it, so they are not arguments of FUN_1400c304. The field +0x6c8 is loaded and multiplied inside the same FPU chain but does NOT reach the stored value, so it is not a factor of the threshold; it feeds the sibling field +0x6c0 instead (confirmed by the decompilation of FUN_14018648 in Iteration1080).",
     "THE THRESHOLD'S FACTOR FIELD IS A SAVED ACTOR FIELD WITH A NATIVE DEFAULT (PROVEN_STATIC): +0x6c4 is set to 5 at 0x14018ff9 and +0x6c8 to 20 (0x14) at 0x14019015, and both are written from computed values in the save/restore region at 0x1401e0b0 and 0x1401e0c6, so they are saved actor state rather than constants of the code; only +0x6c4 reaches the threshold.",
     "THE STATE FLAG'S WRITERS AND READERS ARE ENUMERATED (PROVEN_STATIC): the flag at +0x6d0 is read by the decision (0x1401a24f) and by one other consumer (0x1401a335, which scans the actor's list at +0x6e4/+0x6e8 against +0x1640 when the flag is zero), and it is written by the decision itself (0 or 1 at 0x1401a2a6 and 0x1401a2bf) and by four other sites (0x14018d3b, 0x14019003, 0x1401ec27, 0x1401f3f9). The flag is therefore a persistent actor state with several producers, not a local.",
     "THE DECISION'S STRUCTURE STANDS AS RECOVERED IN ITERATION1074 (PROVEN_STATIC, FUN_1401a24c): the state flag, the LIFE at +0x14fc against the threshold at +0x6bc, the nonzero test of the stored order at +0x6cc (0x1401a26e) and the current target at +0x244 of the target object, with the two state requests 'Изменим состояние на атаку' and 'Изменим состояние на бегство' sent through FUN_1405cd34 and the flag updated to 0 or 1 accordingly.",
@@ -25,8 +25,9 @@
   },
   "verification": {
     "artifacts": [
-      "runs/iteration1078-zemfira-ally-decision/query-threshold-ghidra.log - the read-only decompilation of the actor update function that produces the threshold",
+      "runs/iteration1078-zemfira-ally-decision/query-threshold-ghidra.log - the read-only decompilation dumped in Iteration1078; it resolves the PRECEDING function (body 0x14018350-0x14018645) and does NOT contain the threshold chain, which lives in the next function",
       "runs/iteration1078-zemfira-ally-decision/query-threshold.log - the script log of the same query",
+      "runs/iteration1080-zemfira-ally-producers/query-threshold-func-ghidra.log - the read-only decompilation of FUN_14018648, the function that actually writes the threshold (the correct artifact for this entry)",
       "evidence/native-server-full-disassembly-20260916.txt - the covered disassembly the field writers and readers were read from"
     ],
     "tests": {
@@ -45,6 +46,12 @@
       "correction": "The recorded formula omitted a third factor and included one that does not reach the stored value. Tracing the FPU stack exactly, the stored threshold is (int)([+0x6c4] * 0.01 * X) with X = the int returned by the call at 0x140186f6 (FUN_1400c304); the field +0x6c8 is loaded and multiplied in the same chain but does not reach the stored value. The two-fields-times-0.01 reading would have yielded 1 for the native defaults (5 and 20) and is therefore wrong.",
       "status": "The canonical report body is immutable and is retained as recorded; the correction is carried here and in AUTONOMOUS_RE_STATE.md, and the supersession is stated explicitly in the Iteration1079 body.",
       "detected_by": "advisory review of the recorded milestone"
+    },
+    {
+      "supersedes": "This entry's original argument description of FUN_1400c304 ('whose arguments are the actor fields at +0x5e4, +0x5e8 and +0x04') and its original artifact description, which cited the Iteration1078 decompilation log as the decompilation of the threshold's producer.",
+      "correction": "The call at 0x140186f6 passes ecx = DAT_14088e00 and the actor's +0x04; the actor fields at +0x5e4 and +0x5e8 are the arguments of the earlier call to FUN_140061e4 at 0x140186d7 and are popped by it. The Iteration1078 decompilation log resolves the preceding function (body 0x14018350-0x14018645) and contains no threshold chain; the decompilation of the function that writes the threshold is FUN_14018648, dumped in Iteration1080. The decompilation also confirms the FPU trace exactly: the threshold is (int)ROUND([+0x6c4] * 0.01 * X) and the field +0x6c8 feeds the sibling field +0x6c0 instead.",
+      "status": "The canonical report body is immutable and is retained as recorded; the correction is carried here and in AUTONOMOUS_RE_STATE.md, and the supersession is stated explicitly in the Iteration1080 body.",
+      "detected_by": "advisory review, confirmed by the Iteration1080 decompilation of FUN_14018648"
     }
   ],
   "next_milestone": "Iteration1079 - complete the input set: identify the admitted session's LIFE producer, the current target's producer and the meaning of the threshold's third factor X (FUN_1400c304 at 0x140186f6), and trace the state request's downstream consumer, so a bounded reachable subset of the native decision can be integrated as a consumed session transition rather than as a diagnostic field.",

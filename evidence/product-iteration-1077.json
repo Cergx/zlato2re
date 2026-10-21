@@ -45,7 +45,15 @@
     "The native combat decisions remain unsupported: the port models the stored policy and its readback, and the reader reports the decision as unsupported with the LIFE threshold and the current target named as the reason.",
     "The admitted roster scope stays explicit: the native's search scope is the dialogue partner's own group list, the port's admitted roster is the hero's party, and for this branch the named member is the partner itself.",
     "The 4462 sibling evaluates (the page 4512 with the CMD_ALLY_DO_NOT_FIGHT policy, whose code 0 the native reader treats as no order) but has no consumer acceptance of its own.",
-    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4502 sibling stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4502 sibling evaluates to the authored close (close_requested true) but has no consumer acceptance of its own; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1077 canonical report body's clause 'the 4502 sibling stays unsupported' and the same clause in this entry's original remaining_limits.",
+      "correction": "The port's own evaluator trace shows the 4502 sibling evaluates to the authored close: zemfira_calculated_page with last_phrase 4394 and last_answer 4502 returns phrase None with close_requested True and no policy, party or item command. The sibling is therefore evaluated, not unsupported; what it lacks is a consumer acceptance of its own, exactly like the 4462 sibling. The claim is carried by the port's trace, not by the native.",
+      "status": "The canonical report body is immutable and is retained as recorded; the correction is carried here and in AUTONOMOUS_RE_STATE.md, and the supersession is stated explicitly in the Iteration1080 body.",
+      "detected_by": "advisory review, confirmed by a direct evaluator trace"
+    }
   ],
   "next_milestone": "The RE-C037 r2 composed acceptance is complete: the positive route, the effect-only ablation with its in-session restoration, and both refused inputs with their restoration and retry all pass at scales 1/2. The next bounded step is the r2 interval review, which should close RE-C037 with the honest remaining limits or extend the same cycle with its last start for the bounded native-state decision work with recovered input producers.",
   "state_integrity": {

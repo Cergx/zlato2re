@@ -91,3 +91,37 @@ after transition/reporting/live mode/STOP/one-primary/ownership gates.
 
 **Next.** Iteration1080 identifies the current target's producer and the damage path that lowers the LIFE, and traces the two state-request messages into the packaged CScript, so the reachable subset can be expressed as a supported session transition in the port rather than as a diagnostic field. Evidence: `evidence/product-iteration-1079.json`; runs: `runs/iteration1078-zemfira-ally-decision/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1080, "iteration_id": "Iteration1080", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:35:20.725+00:00"} -->
+
+<!-- re-report {"iteration": 1080, "iteration_id": "Iteration1080", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "e24a458ca2bb95ba5dd46dad426c0b2b654cbb4b701a4ae8d368d8c918b9c664"} -->
+# Iteration1080 — RE-C038 r1 (G2, 3/4) — the remaining producers located, the durable records corrected, the stale wording reconciled
+
+**Outcome: completed.** The two producers left open in Iteration1079 are located, the durable records that carried wrong or overstated claims are corrected with explicit supersessions, and the contract wording the RE-C037 r2 review asked the successor to reconcile is now reconciled in `replay/party.py`.
+
+**The referenced object's assignment is located (proven static, 0x14017a30-0x14017a49).** The actor's field `+0x5e0` — the reference the decision dereferences and tests at `+0x244` — is written from a virtual lookup: the code reads the world object at `DAT_140891BC+0x98`, calls its vtable slot at `+0x0C` and stores the returned pointer into `+0x5e0`. The other writers are the actor's own setup (`0x14018cf4`), the save restore (`0x1401e618`), the type-2 restore (`0x1401f391`), an initialization to zero (`0x14022431`) and a clear to -1 (`0x1401e83e`).
+
+**The LIFE's damage path is located (proven static, 0x1401cee1-0x1401cef1).** The damage site reads the LIFE at `+0x14fc`, subtracts the damage amount at `+0x0C` of the damage record and calls the clamped setter at `0x14019674`. The LIFE's writer set in the covered disassembly is now closed: the initialization (`0x14017547`), the zeroing (`0x14018558` and `0x14018564`), the setter (`0x1401968a` and `0x14019693`), the damage path and the two save restores (`0x1401e49c` and `0x1401eb11`).
+
+**The LIFE's save restore matches the port's existing root decoder (proven static + proven port).** The native restore at `0x1401e489` reads the 0x11C-byte block into `+0xFF0` and the next dword into the LIFE at `0x1401e49c`; `replay/save_reader.py` already decodes exactly that layout for the saved root object (`HERO_ROOT_LIFE_OFFSET = 3 * 4 + 0x11C`). The port therefore already holds a packaged-sourced LIFE for the ROOT actor.
+
+**The companion's actor state is not in the port's admitted inputs (proven port).** The configured slot1 save's per-level record for RL_5 is 144 bytes and carries only the level's BT_PNAME and BT_RGIN blocks and its variables — no actor block — and the port's reader documents the same limit. The decision runs for a companion, so its LIFE, threshold factor and referenced object are still unavailable from the packaged inputs; nothing may be invented for them.
+
+**The threshold's decompilation confirms the FPU trace (proven static, FUN_14018648).** The function writes the threshold as `(int)ROUND([+0x6c4] * 0.01 * iVar5)` and the sibling field `+0x6c0` as `(int)ROUND([+0x6c8] * 0.01 * iVar5)`, so `+0x6c8` feeds the sibling threshold and not the one the decision compares. The Iteration1078 decompilation log resolves the PRECEDING function and contains no threshold chain; the correct artifact is the Iteration1080 log.
+
+**The sibling branches' real port outcome is now measured (proven port).** The evaluator trace returns for 4502 a phrase of None with `close_requested` true and no command, for 4462 the policy `CMD_ALLY_DO_NOT_FIGHT` and for 4443 `CMD_ALLY_ALL_TARGET`.
+
+**The stale contract wording is reconciled (production change, no behaviour change).** `replay/party.py`'s policy-table comment now states the byte-for-byte lookup and the native's own fallback instead of claiming a case-insensitive comparison; the readback docstring now describes the native's branch structure as recovered in Iteration1079 and states that the port asserts no decision; the readback no longer emits the unsupported `FLEE` label — `decision` is None in every case and `decision_supported` stays False; and the command docstring and refusal message now say that the member is selected BY NAME instead of calling it "the interlocutor". No test asserted the removed label, and the suite is green at 437 tests.
+
+**Supersessions stated here (the canonical bodies are immutable and retained as recorded).**
+
+1. The Iteration1078 body stated the threshold as the two saved fields times 0.01, omitting the factor from `0x1400c304`; the stored value is `(int)([+0x6c4] * 0.01 * X)` and `+0x6c8` does not reach it.
+2. The Iteration1078 body and evidence described `FUN_1400c304`'s arguments as the actor fields `+0x5e4`, `+0x5e8` and `+0x04`; the call at `0x140186f6` passes `ecx = DAT_14088e00` and the actor's `+0x04`, and `+0x5e4`/`+0x5e8` are the arguments of the earlier `FUN_140061e4` call.
+3. The Iteration1078 evidence cited a decompilation log that resolves the preceding function rather than the threshold's producer.
+4. The Iteration1079 body and evidence called the threshold's factor the "attack value" and the `+0xf58` field "the max"; the binary proves a computed stat clamped into [1, 999] and an unnamed field, so no name is asserted.
+5. The Iteration1077 body and evidence and this STATE claimed the 4502 sibling "stays unsupported"; the port's own trace shows it evaluates to the authored close.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag, stat or policy was invented, the port's native decision stays unsupported and no default was added anywhere.
+
+**Next.** Iteration1081 is the last start of the r1 interval: name the virtual lookup that assigns the referenced object, determine whether the packaged CScript consumes the two state-request messages, and then request the r1 interval review. Evidence: `evidence/product-iteration-1080.json`; runs: `runs/iteration1080-zemfira-ally-producers/`.
+<!-- /re-report -->

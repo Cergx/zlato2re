@@ -1,0 +1,54 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1080,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 1,
+  "title": "The remaining input producers are located (the referenced object's assignment and the LIFE's damage path), the durable records are corrected, and the stale contract wording in replay/party.py is reconciled",
+  "status": "INPUT_PRODUCERS_LOCATED_NOT_YET_ADMITTED",
+  "missing_gameplay_contract": "Which real producers supply the decision's required inputs - the state flag, the LIFE, the threshold and the referenced object - and what does the decision's state request feed?",
+  "method": "Static recovery from the authoritative Server.dll (the writer census of the referenced-object field and the LIFE field, the decompilation of the threshold's own function FUN_14018648, the port's own evaluator trace for the sibling branches, the save's per-level record census) plus the durable-record corrections demanded by advisory review, and the contract-wording reconciliation the RE-C037 r2 review asked the successor to perform.",
+  "uncertainty_reduced": [
+    "THE REFERENCED OBJECT'S ASSIGNMENT IS LOCATED (PROVEN_STATIC, 0x14017a30-0x14017a49): the actor's field +0x5e0 - the reference the decision dereferences and tests at +0x244 - is written from a virtual lookup. The code reads the world object at DAT_140891BC+0x98, calls its vtable slot at +0x0C with the actor's +0x08 and the computed name pointer, and stores the returned pointer into +0x5e0. The other writers of the field are the actor's own setup (0x14018cf4), the save restore (0x1401e618) and the type-2 restore (0x1401f391), with an initialization to zero at 0x14022431 and a clear to -1 at 0x1401e83e. The decision's target condition therefore has a real producer, but the lookup's semantics (what the vtable slot resolves) are not yet named.",
+    "THE LIFE'S DAMAGE PATH IS LOCATED (PROVEN_STATIC, 0x1401cee1-0x1401cef1): the damage site reads the actor's LIFE at +0x14fc, subtracts the damage amount at +0x0C of the damage record and passes the result to the clamped setter at 0x14019674. The LIFE's full writer set in the covered disassembly is now closed: the initialization (0x14017547), the zeroing (0x14018558 and 0x14018564), the clamped setter (0x1401968a and 0x14019693), the damage path (0x1401cef1 through the setter) and the two save restores (0x1401e49c and 0x1401eb11).",
+    "THE LIFE'S SAVE RESTORE MATCHES THE PORT'S EXISTING ROOT DECODER (PROVEN_STATIC + PROVEN_PORT): the native restore at 0x1401e489 reads the 0x11C-byte block into the actor at +0xFF0 and the next dword into the LIFE at 0x1401e49c; the port's replay/save_reader.py already decodes exactly that layout for the saved root object (HERO_ROOT_LIFE_OFFSET = 3 * 4 + 0x11C). The port therefore already holds a packaged-sourced LIFE for the saved ROOT actor.",
+    "THE COMPANION'S ACTOR STATE IS NOT IN THE PORT'S ADMITTED INPUTS (PROVEN_PORT): the configured slot1 save's per-level record for RL_5 is 144 bytes long and carries only the level's BT_PNAME and BT_RGIN blocks and its variables - no actor block. The port's save reader documents the same limit ('additional actors ... are not restored'). The decision runs for a companion, so the admitted companion LIFE, threshold factor and referenced object are still unavailable from the packaged inputs; nothing may be invented for them.",
+    "THE THRESHOLD'S DECOMPILATION CONFIRMS THE FPU TRACE (PROVEN_STATIC, FUN_14018648, dumped in this iteration): the function writes the threshold as (int)ROUND([+0x6c4] * 0.01 * iVar5) with iVar5 the value FUN_1400c304 returns, and writes the sibling field +0x6c0 as (int)ROUND([+0x6c8] * 0.01 * iVar5). The field +0x6c8 therefore feeds the sibling threshold and not the one the decision compares. The Iteration1078 decompilation log resolves the PRECEDING function and contains no threshold chain, so the correct artifact is the Iteration1080 log.",
+    "THE SIBLING BRANCHES' REAL PORT OUTCOME IS NOW MEASURED (PROVEN_PORT, evaluator trace): zemfira_calculated_page with the shown phrase 4394 returns for 4502 a phrase of None with close_requested true and no policy, party or item command - the authored close; for 4462 the policy command CMD_ALLY_DO_NOT_FIGHT on L2_1.P143_Zemfira; for 4443 the policy command CMD_ALLY_ALL_TARGET. The durable claim that the 4502 sibling 'stays unsupported' contradicted the port's own trace and is corrected in the mutable records.",
+    "THE STALE CONTRACT WORDING IS RECONCILED (production change, no behaviour change): replay/party.py's policy-table comment now states the byte-for-byte lookup and the native's own fallback instead of claiming a case-insensitive comparison; the readback docstring now describes the native's branch structure as recovered in Iteration1079 and states that the port asserts no decision; the readback no longer emits the unsupported 'FLEE' label - 'decision' is None in every case and 'decision_supported' stays False; and the command docstring and refusal message now say that the member is selected BY NAME instead of calling it 'the interlocutor'. This is the wording reconciliation the RE-C037 r2 review asked the successor to perform.",
+    "THE DURABLE RECORDS ARE CORRECTED (evidence and STATE, the canonical bodies stay immutable): the Iteration1078 argument description of FUN_1400c304, the Iteration1078 artifact description and title, the Iteration1079 naming of the computed stat as an 'attack value' and of the +0xf58 field as 'the max', and the '4502 stays unsupported' clause in the Iteration1077 limits and in the STATE. Each correction is recorded as an explicit supersession entry, and the two affected bodies state them in the Iteration1080 body.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, target, flag, stat or policy was invented, the port's native decision stays unsupported, and no default was added anywhere."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [
+      "replay/party.py"
+    ],
+    "reason": "The RE-C037 r2 review asked the successor to reconcile the touched contract wording. The change is comments, docstrings and the removal of an unsupported decision label: the readback still reports the stored policy, the readback name and decision_supported false, and the refusal paths are unchanged. No test asserted the removed label, and the suite is green."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1080-zemfira-ally-producers/query-threshold-func-ghidra.log - the read-only decompilation of FUN_14018648, the function that writes the threshold and its sibling field",
+      "runs/iteration1080-zemfira-ally-producers/query-threshold-func.log - the script log of the same query",
+      "evidence/native-server-full-disassembly-20260916.txt - the covered disassembly the writer census was read from",
+      "the port's evaluator trace of the 4502, 4462 and 4443 branches and the configured slot1 save's per-level record census"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 437 tests OK"
+    }
+  },
+  "remaining_limits": [
+    "The semantics of the virtual lookup that assigns the referenced object are not named, and the port does not admit a referenced object at all.",
+    "The port holds a packaged-sourced LIFE for the saved ROOT actor only; the companion's actor state is not in the port's admitted inputs, so the decision's LIFE, threshold factor and referenced object remain unavailable for a companion.",
+    "The two state-request messages are script-level notifications; their effect inside the packaged CScript is still not traced.",
+    "The port's native decision stays unsupported; the RE-C037 readback (the stored policy and its readback name) remains the only supported consumer, and the 4462 and 4502 siblings still have no consumer acceptance of their own."
+  ],
+  "next_milestone": "Iteration1081 - name the virtual lookup that assigns the referenced object, and determine whether the packaged CScript consumes the two state-request messages, so a bounded reachable subset of the native decision can be expressed as a consumed session transition rather than as a diagnostic field.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1080
+  }
+}

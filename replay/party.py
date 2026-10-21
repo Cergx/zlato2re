@@ -139,8 +139,10 @@ def admitted_hero_party(pak_levels, level, expected=None):
     return HeroParty((member,))
 
 # The native ally-policy table. Server.dll FUN_140421a8 compares the policy
-# name case-insensitively against this chain and returns the code; an
-# unknown name yields 0 (CMD_ALLY_DO_NOT_FIGHT).
+# name BYTE FOR BYTE against this chain (there is no case folding) and
+# returns the code; a name it does not know falls back to 0
+# (CMD_ALLY_DO_NOT_FIGHT) in the native, while this port refuses an unknown
+# name instead of applying that fallback.
 POLICY_CODES = {
     'CMD_ALLY_DO_NOT_FIGHT': 0,
     'CMD_ALLY_ALL_TARGET': 1,
@@ -203,20 +205,23 @@ class AllyPolicyState:
     def readback(self, person):
         """The bounded native reader's result for one member.
 
-        The native reader (FUN_1401a24c) reads the stored policy, the
-        actor's state flag, the actor's LIFE against a threshold and the
-        current target: a policy with a target is acted upon, a policy
-        without a target switches the state to attack, and no policy - or a
-        LIFE below the threshold - switches the state to flee. This port
-        models the stored policy and its readback; the LIFE threshold and
-        the target are NOT modelled, so the decision itself is reported as
-        unsupported instead of simulated.
+        The native reader (FUN_1401a24c, body 0x1401a24c-0x1401a2cd) reads
+        the stored order, the actor's state flag, the actor's LIFE against
+        a threshold and the referenced current target: a zero stored order,
+        or a LIFE below the threshold, takes the branch that sends the
+        native's flee state request, and otherwise a referenced object whose
+        +0x244 is zero takes the branch that sends the native's attack
+        state request. This port models the STORED ORDER and its readback
+        only. The native's state request is a script-level message, its
+        branch also depends on the LIFE threshold and on the referenced
+        object, and this port models neither, so no decision is asserted
+        here: 'decision' stays None and 'decision_supported' stays False.
         """
         code = self.policy_of(person)
         if code is None:
             return {'person': person, 'policy_code': None,
                     'policy_name': None, 'readback': 'NO_POLICY',
-                    'decision': 'FLEE', 'decision_supported': False,
+                    'decision': None, 'decision_supported': False,
                     'decision_limit': 'the native reader decides with the '
                                        'LIFE threshold and the current '
                                        'target, which this port does not '
@@ -228,7 +233,7 @@ class AllyPolicyState:
             # applied policy.
             return {'person': person, 'policy_code': code,
                     'policy_name': POLICY_NAMES.get(code),
-                    'readback': 'NO_POLICY', 'decision': 'FLEE',
+                    'readback': 'NO_POLICY', 'decision': None,
                     'decision_supported': False,
                     'decision_limit': 'the native reader decides with the '
                                        'LIFE threshold and the current '
@@ -243,19 +248,19 @@ class AllyPolicyState:
 
 
 def apply_policy_command(members, policies, policy_name, person=None):
-    """Apply the native RS_AllyCmd to the interlocutor and read it back.
+    """Apply the native RS_AllyCmd to the member named by the command.
 
     The native handler resolves the dialogue partner's group, selects the
     member whose NAME matches the command's name argument (FUN_14016c88
-    compares the name with each group member's name record at +0x4c) and
-    writes the policy code to that person's order field. This port selects
-    the party member by the same name argument and refuses the command when
-    no such member is in the party.
+    compares the name byte for byte with each group member's name record at
+    +0x4c) and writes the policy code to that person's order field. This
+    port selects the party member by the same name argument and refuses the
+    command when no such member is in the party.
 
     Returns (policies, result).
     """
     if person is not None and not isinstance(person, str) or not person:
-        raise UnsupportedPolicy('the ally policy needs an interlocutor')
+        raise UnsupportedPolicy('the ally policy needs a member name')
     code = policy_code(policy_name)
     if code is None:
         raise UnsupportedPolicy('unknown ally policy %r' % (policy_name,))
