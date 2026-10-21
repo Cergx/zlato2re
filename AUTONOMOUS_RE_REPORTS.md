@@ -52,3 +52,23 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** Iteration1066 recovers the substitution site and the hero-name bytes producer: locate the Server routine that expands the `%%` token in the phrase text, and take a bounded read-only native capture of the configured RL_5 session's hero name from the native hero actor's name field (the `+0x220` name field of the Iteration921 finding), so an admitted producer exists for the port's expansion. Evidence: `evidence/product-iteration-1065.json`; runs: `runs/iteration1065-zemfira-heroname-token/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1066, "iteration_id": "Iteration1066", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:22:00.000000+00:00"} -->
+
+<!-- re-report {"iteration": 1066, "iteration_id": "Iteration1066", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "253f53e599c13c431dbf2d43244027f61f7664aff14a0799c39e8250327fa654"} -->
+# Iteration1066 — RE-C036 r1 (G2, 2/4) — the session's native hero name is admitted
+
+**Outcome: completed.** The producer's VALUE is now admitted by a read-only native session: the configured RL_5 session's own hero actor name record reads `Hero`. The substitution chain is still unproven, so the port is unchanged in this milestone.
+
+**The configured RL_5 session's native hero name is admitted (proven runtime, read-only native).** The client entity with id 1 (the controlled hero, the entity the Iteration909 chain joined to the server actor key 1) points at the server actor `0x104571c0`, whose bounded name record at `actor+0x48` holds the length dword 4 and the text `Hero` at `actor+0x4c`. The read is the native's own value in the configured slot1 RL_5 session, without a click and without a write.
+
+**The 'Вертас' fixture is excluded by evidence, not by assumption.** The configured game's own `GoldenLand.ini` holds `cl_username Вертас` (the native binaries read the same key with the default literal `Noname`), but the session's own hero actor name record reads `Hero` — so the username is NOT this session's hero name, and the plan's warning against a copied Вертас fixture is answered by a measurement rather than by a guess.
+
+**The client's entity field is a different field (recorded, not used).** The client entity id 1's `+0x44` region decodes as `Cergx`, which is neither the server's name record nor a name; it is recorded and not used as an identity source.
+
+**Two links remain unproven (honest limits).** The routine that rewrites the `%%` token in the phrase text is still not located (the Server's covered disassembly has no byte comparison against `%`, and the Server and the Client hold no `%%HeroName` literal), and the engine's setter of the `HeroName` script variable — the link from the hero actor's name record to that variable — is not located either. The name VALUE is admitted, the substitution chain is not.
+
+**Nothing was fabricated.** No name was invented, no token was guessed away, the raw SDB text is unchanged, and the port still shows the raw `%%HeroName` token.
+
+**Next.** Iteration1067 closes the substitution chain: locate the routine that expands the `%%` token in the phrase text and the engine's setter of the `HeroName` script variable, so the admitted session value can be joined to the token with a proven contract. Only then does the expansion get integrated into the Земфира page presentation, with the raw SDB text kept separately attributable. Evidence: `evidence/product-iteration-1066.json`; runs: `runs/iteration1066-zemfira-heroname-native/`.
+<!-- /re-report -->
