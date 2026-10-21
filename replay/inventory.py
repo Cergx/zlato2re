@@ -44,6 +44,36 @@ class CurrentInventory:
         return total - 0x100000000 if total & 0x80000000 else total
 
 
+def carried_weight(current_owner, items_pak):
+    """The current owner's carried weight in the native 0.1 kg unit.
+
+    The native's hero panel producer reads the actor's own carried total
+    through the actor's virtual +0x3C accessor, and the retained native
+    panel shows 0.1 kg for a hero whose carried records are the one-unit
+    bracelet and the zero-unit money. The carried weight is therefore the
+    sum of the carried records' packaged weights, counted ONCE per record
+    and not multiplied by the stack amount, in the native's own 0.1 kg
+    unit. A record without a packaged weight contributes nothing, which is
+    how the money is excluded from the carry.
+
+    The maximum carry is NOT recovered and is not modelled here: the
+    native's maximum is the actor's own attribute formula, and no
+    denominator is fabricated here.
+    """
+    from item_catalog import resolve_item_weight
+
+    total = 0
+    for item in getattr(current_owner, 'items', ()):
+        try:
+            weight = resolve_item_weight(items_pak, item.item_reference)
+        except (KeyError, OSError, ValueError):
+            # A record with no packaged weight (the money among them)
+            # carries nothing.
+            continue
+        total += weight.raw_units
+    return total
+
+
 @dataclass(frozen=True)
 class ScriptPersonOwnerBinding:
     """Source-grounded script name bound to its current-owner projection.

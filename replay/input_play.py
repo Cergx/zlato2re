@@ -618,6 +618,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # The stored ally policy per party member (the native's person
         # order field) and the reader's result of the last policy command.
         'zemfira_policies': None, 'zemfira_policy_result': None,
+        # The DECISION of every party member whose state the native's
+        # decision has decided, published by the production evaluation.
+        'zemfira_decisions': None,
+        # The current owner's carried weight in the native 0.1 kg unit, as
+        # the live inventory summary publishes it.
+        'carried_weight_units': None,
         'movement_after_id': None,
     }
     from interaction import DialoguePresentation
@@ -940,9 +946,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         select_inventory_record(row, owner))
                 button.pack(fill='x')
                 state['inventory_inspection_buttons'].append(button)
-            show_inventory_detail(
-                'Select an exact bound current-owner record. This PORT_ONLY '
-                'control inspects packaged text only; it does not use or equip.')
+            from inventory import carried_weight as _carried_weight
+            try:
+                carried = _carried_weight(binding.current_owner, items_pak)
+            except (KeyError, OSError, ValueError):
+                carried = None
+            if carried is None:
+                summary = (
+                    'Select an exact bound current-owner record. The carried '
+                    'weight is not available for this owner.')
+            else:
+                summary = (
+                    'Carried weight: %d native unit(s) (%.1f kg). The maximum '
+                    'carry is unsupported: the native maximum is the actor own '
+                    'attribute formula and no denominator is modelled.\n'
+                    'Select an exact bound current-owner record. This '
+                    'PORT_ONLY control inspects packaged text only; it does '
+                    'not use or equip.'
+                    % (carried, carried / 10.0))
+            state['carried_weight_units'] = carried
+            show_inventory_detail(summary)
         selection = state['inventory_inspection_selection']
         if selection is not None:
             selected_binding, selected_item = selection

@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1088,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 1,
+  "title": "The current owner's carried weight is a native-backed aggregate of the carried records' packaged weights, published by the live inventory summary and accepted against the retained native panel oracle across the Kotar grant and the owner invalidation",
+  "status": "CARRIED_WEIGHT_AGGREGATE_INTEGRATED",
+  "missing_gameplay_contract": "RE-C039 asks for the native carried-weight aggregate and its live consumer. This milestone delivers the aggregate and the live publication; the native's own engine-side aggregate (the client's actor vtable slot +0x3C) and the maximum carry stay unmodelled and are named as such.",
+  "method": "The recovered item weight resolver is used over the current owner's carried records, the aggregate is published by the live inventory summary, and the production path is exercised across the Kotar grant and the owner invalidation against the retained native Iteration987 panel oracle.",
+  "uncertainty_reduced": [
+    "THE CARRIED WEIGHT IS THE SUM OF THE CARRIED RECORDS' PACKAGED WEIGHTS (PROVEN_PACKAGED + PROVEN_RUNTIME, the port's aggregate and the retained oracle): the aggregate sums the native 0.1 kg weight units of the current owner's records, counted once per record and not multiplied by the stack amount, and a record with no packaged weight contributes nothing. Through the production path the fresh owner carries the money only and the aggregate is 0; the Kotar grant adds the one-unit bracelet and the aggregate becomes 1 unit - 0.1 kg - which is exactly the retained native Iteration987 panel's 'Вес 0.1/20.1'; the owner invalidation drops the aggregate back to 0.",
+    "THE LIVE INVENTORY SUMMARY PUBLISHES THE AGGREGATE (production change): the panel's summary now states the carried weight in the native unit and in kilograms and exposes it in the session state, and it states explicitly that the MAXIMUM carry is unsupported, because the native maximum is the actor's own attribute formula (20*Strength + 20*Agility + base, then the modifier lookup and the clamp to [1, 9999]) and no denominator is fabricated.",
+    "THE MONEY'S EXCLUSION IS THE PORT'S OWN ZERO WEIGHT (PROVEN_PACKAGED): the money's packaged weight is zero units, so it contributes nothing to the carry without a special case - the same control the retained item-weight work already used.",
+    "THE NATIVE'S ENGINE-SIDE AGGREGATE IS STILL NOT LOCATED (HONEST LIMIT): the native reads the carried total through the actor's virtual +0x3C accessor (the recovered Iteration1026 anchor) and that implementation has not been recovered, so the port's aggregate is a reconstruction anchored by the retained oracle rather than a transcription of the native's own rule; the native's maximum carry and the item/equipment contract behind it are not modelled.",
+    "THE SELECTION, THE LAYOUT AND THE SUMMARY PLACEMENT REMAIN PORT_ONLY: the panel's rows and the summary's place in the window are the port's own, and the native's visible-actor identity and the general saved-world restoration are not claimed.",
+    "NOTHING WAS FABRICATED: no weight value, maximum, capacity or denominator was invented, the 0.1 kg unit and the per-record weight come from the packaged stat tail, and the aggregate is checked against the retained native panel."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The live inventory summary publishes the current owner's carried weight in the native 0.1 kg unit and in kilograms, and states that the maximum carry is unsupported."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "changed_files": [
+      "replay/inventory.py",
+      "replay/input_play.py",
+      "tests/test_ui_panel.py"
+    ],
+    "reason": "The cycle's outcome requires the aggregate to be connected to the live inventory summary and to the real consumer, not to be a diagnostic value."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1088-carried-weight-aggregate/accept_carried_weight.py - the production-path acceptance across the grant and the invalidation",
+      "runs/iteration1088-carried-weight-aggregate/carried-weight-acceptance.json - its result: 0 units before the grant, 1 unit (0.1 kg) after it, 0 after the invalidation, and the oracle match",
+      "the retained native Iteration987 panel with 'Вес 0.1/20.1' - the independent after-grant value oracle"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 443 tests OK",
+      "targeted": "python -m unittest tests.test_ui_panel tests.test_inventory -> 31 tests OK, including the new carried-weight contract test"
+    }
+  },
+  "remaining_limits": [
+    "The native's own carried-weight aggregate (the actor's virtual +0x3C accessor) is not recovered; the port's aggregate is a reconstruction anchored by the retained oracle.",
+    "The maximum carry is not modelled and no capacity denominator is exposed, because the native maximum is the actor's attribute formula and the modifier layer.",
+    "The item/equipment contract behind the carry is not modelled: the grant is the recovered cap-one path only.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1089 - accept the aggregate in the real consumer (the live viewer panel) across the actual Kotar grant, the reopen and the owner invalidation, and recover the required ownership-item-quantity producer the native's own aggregate uses, so the port's aggregate can be checked against the engine's rule rather than only against the retained oracle.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1088
+  }
+}

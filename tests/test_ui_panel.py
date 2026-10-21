@@ -477,6 +477,38 @@ class TestUiPanel(unittest.TestCase):
         with self.assertRaisesRegex(ItemTemplateError, 'raw record'):
             resolve_item_inspection_detail(MutatedDescriptionSdb(), 0x19, 1019)
 
+    def test_the_carried_weight_sums_the_current_owner_records(self):
+        from inventory import (apply_person_item_commands,
+                               bind_fresh_hero_current_owner, carried_weight,
+                               initialize_fresh_hero_inventory,
+                               technical_item_references)
+
+        items = Pak(os.path.join(BASE, 'items.pak'))
+        sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+        scripts = scripts_pak()
+
+        owner = initialize_fresh_hero_inventory(
+            scripts, sdb, items, world_level=0, rng_seed=0)
+        binding = bind_fresh_hero_current_owner(owner)
+        # The fresh owner carries the money only, and the money has no
+        # weight, so nothing is carried.
+        self.assertEqual(carried_weight(binding.current_owner, items), 0)
+
+        references = technical_item_references(
+            sdb.read(r'sdb\items\tech_names.sdb'))
+        granted_name = next(name for name, template in references.items()
+                            if template == 1019)
+        granted = apply_person_item_commands(
+            binding,
+            ({'command_id': 0x05000004, 'person': 'Hero', 'amount': 1,
+              'reference': granted_name},),
+            sdb, items)
+        # The granted bracelet is one native unit (0.1 kg) and it is
+        # counted once, not multiplied by the stack amount.
+        self.assertEqual(carried_weight(granted.current_owner, items), 1)
+        # An invalidated owner carries nothing.
+        self.assertEqual(carried_weight(None, items), 0)
+
     def test_item1019_weight_is_the_packaged_stat_tail_value(self):
         import struct
 
