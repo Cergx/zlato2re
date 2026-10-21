@@ -194,3 +194,23 @@ are immutable,not reset or rewritten by this revision.
 
 **Next.** The r2 interval review after the third start of the interval, or Iteration1084 for the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition as well. Evidence: `evidence/product-iteration-1083.json`; runs: `runs/iteration1083-zemfira-ally-refusal-restoration/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1084, "iteration_id": "Iteration1084", "cycle_id": "RE-C038", "started_utc": "2026-10-21T13:16:27.013+00:00"} -->
+
+<!-- re-report {"iteration": 1084, "iteration_id": "Iteration1084", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "94a94a780ec4ebebc418390804f27cd5ca9b4ec9851820fd1735946321f602d3"} -->
+# Iteration1084 — RE-C038 r2 (G2, 3/3) — the remaining case is bounded by a decisive packaged negative
+
+**Outcome: completed.** The r2 interval's last start bounds what the remaining decision case would need, with a packaged negative that has a positive control, and confirms the referenced object's producer at a second call site.
+
+**The companion's saved actor state is not in the configured inputs (proven packaged, negative result with a positive control).** Every one of the ten configured slot saves was searched as raw bytes for «Zemfira» and for «P143» and neither string occurs in any of them; the search does find the level records and their BT_PNAME person lists — for example `L0.P711_citizen8` in the L2_1 record — so the corpus is readable and the negative is not a decoding failure. The companion Земфира, the person the 4462 route commands, has no saved actor record in any configured save, so the port cannot admit her LIFE, her threshold factor or her referenced object from the packaged inputs, and no amount of save decoding would produce them.
+
+**The referenced object's producer is confirmed as the world object's vtable slot (proven static).** A second call site of the same lookup exists at `0x14016c45-0x14016c62`: it reads the world object at `DAT_140891BC+0x98`, takes its vtable, calls the slot at `+0x0C` with the actor's `+0x08` reference and stores the returned pointer into the same field `+0x5e0`, and it then calls the same slot a second time with the actor's `+0x6b0` reference. The decision's referenced object is therefore the result of that slot's lookup applied to the actor's `+0x08` reference; the slot's implementation is still not named.
+
+**The remaining case therefore needs a live native observation, not more save work.** The nonzero-order branch needs three runtime values of the companion — the LIFE, the computed stat X and the referenced object — and none of them is in the packaged data. The next bounded step is a bounded, read-only native capture of the companion's state in a live session (the same technique that produced the admitted hero-name capture), or an explicit decision to keep that case unsupported; a broader save or lookup recovery is not a prerequisite and cannot supply the values.
+
+**The r2 scope is delivered and unchanged.** The code-0 case is a consumed state transition (Iteration1082); the new-state-connection ablation and the required-input refusal are restored in-session and actually retried with the rendered page 4512 pixel-verified (Iteration1083); this milestone bounds what the remaining case would need.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag value, stat or policy was invented, the negative is reported with its positive control, and the port's decision stays unsupported for every case it cannot decide. The suite is 441 tests OK.
+
+**Next.** The r2 interval review. The successor direction is a bounded, read-only native capture of the companion's runtime state in a live session, or the explicit decision to keep the nonzero-order case unsupported. Evidence: `evidence/product-iteration-1084.json`.
+<!-- /re-report -->
