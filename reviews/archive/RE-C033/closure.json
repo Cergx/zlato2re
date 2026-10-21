@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C033",
+  "final_revision": 2,
+  "status": "completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "decision": "close_completed",
+  "iteration_range": [
+    1049,
+    1053
+  ],
+  "iterations": [
+    1049,
+    1050,
+    1051,
+    1052,
+    1053
+  ],
+  "counted_starts": 5,
+  "completed_reports": 5,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1049": "completed",
+    "1050": "completed",
+    "1051": "completed",
+    "1052": "completed",
+    "1053": "completed"
+  },
+  "baseline_iteration": 1048,
+  "review_baseline": 1052,
+  "N": 3,
+  "interval_iterations": [
+    1053
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "review_intervals": [
+    {
+      "revision": 1,
+      "review_baseline": 1048,
+      "N": 4,
+      "iterations": [
+        1049,
+        1050,
+        1051,
+        1052
+      ]
+    },
+    {
+      "revision": 2,
+      "review_baseline": 1052,
+      "N": 3,
+      "iterations": [
+        1053
+      ],
+      "early_review": "achieved outcome"
+    }
+  ],
+  "outcome": "COMPLETED: bounded source/identity-backed RL_5 Zemfira initial page through supported movement/current-camera target input, modal rejection, explicit PORT_ONLY dismiss and next settled movement at scales1/2. Original connection-only ablation/restoration and missing-entry actual-caller controls pass, with recorded callback-clean Quit. Iteration1053 adds acceptance, not production behavior. Native reply selection/effects/close are not part of this closed outcome and remain unknown. Whole project incomplete.",
+  "review_path": "reviews/review-RE-C033-r2.md",
+  "preserved_files": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C033/task-plan-r2.md",
+      "sha256": "5e5ce373aeae52360eb3d576ae4a685c6ccce7d3b2ddcef4427886323b930709"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C033/iteration-reports.md",
+      "sha256": "9a63e5ebb77d242ebaf8f428d8549bb495ba6a8033b48ac07ecdb55e631bc110"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C033/global-plan-before-c034.md",
+      "sha256": "fcd2fb744a19fae02c1e7ff3117cca1d1840299d94650aa475547cb02c00591b"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C033/user-actions-before-c034.md",
+      "sha256": "9d81f23ba1f2ada635f4c3de663a2d5f9d842477560148102bcfac7a91dbf837"
+    }
+  ],
+  "primary_consumer_results": [
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/acceptance.json",
+      "sha256": "4b939036e5b9d6c54865a8d9e0a175d6daaa63b087eac6ff433761ee8619e447",
+      "arm": "restored",
+      "scale": 1,
+      "recorded_harness_sha256": "b9521f32ce4a0c226dc98df90e55a3d1a36abfe0297b505aebbfd60f4c5ea1f5",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/play_start.png",
+          "sha256": "980ce5076ab7b37c5e9fa4177d0fdf1fd7b08c29c4e598b69b686d9b12fda46a"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/play_last.png",
+          "sha256": "8057758ce554588fabc5dc2e16698248c8eb35d8f66e5fb092d338497e33d6fc"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/page-open.png",
+          "sha256": "e8ba5e3ea19eee2ba9056f711ca5a81dae05ffd8ae123482bf78fae810714e7b"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/acceptance.json",
+      "sha256": "c001916096237713d4917f1d6b530981c75aedd4f41c8f2f6bc3dff76385a29d",
+      "arm": "restored",
+      "scale": 2,
+      "recorded_harness_sha256": "b9521f32ce4a0c226dc98df90e55a3d1a36abfe0297b505aebbfd60f4c5ea1f5",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/play_start.png",
+          "sha256": "b6393a34cae96d5bec513728dfbbe7fc429242248b979d0aa04aec4f79759193"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/play_last.png",
+          "sha256": "3e6e76c2f7a39d1af935259b053509303e52e9c0490f199a66fcb1f19982ac98"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/page-open.png",
+          "sha256": "91a6af4ff0de0b50424db62c0a6d606e8a528ce7396d026c0d3353867f0aef8f"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c/acceptance.json",
+      "sha256": "3e564f2d111b045c1eecff50563c64315ff3919122b5f7766a18141478c0fd01",
+      "arm": "ablation",
+      "scale": 1,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c/play_start.png",
+          "sha256": "980ce5076ab7b37c5e9fa4177d0fdf1fd7b08c29c4e598b69b686d9b12fda46a"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c/play_last.png",
+          "sha256": "018d73b34cc0fd0ec049ff7dcb05427cfc3780df34b2c6c8a40ebc7fa3808843"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2/acceptance.json",
+      "sha256": "afcbad6ae2741489fe60c1b543c6875160eff6e4f269e80ad08835b4b37fbffc",
+      "arm": "ablation",
+      "scale": 2,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2/play_start.png",
+          "sha256": "b6393a34cae96d5bec513728dfbbe7fc429242248b979d0aa04aec4f79759193"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2/play_last.png",
+          "sha256": "8c0850613c1dbf2d5a8ad8490d7502da137ad44d2e7b80e5e88393ab31ca70fb"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1/acceptance.json",
+      "sha256": "20c1455215af50cfa6e5497e8305d6a4e23be21cc558aaa35ec5e732121ae5b1",
+      "arm": "failed-entry",
+      "scale": 1,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1/play_start.png",
+          "sha256": "980ce5076ab7b37c5e9fa4177d0fdf1fd7b08c29c4e598b69b686d9b12fda46a"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1/play_last.png",
+          "sha256": "8057758ce554588fabc5dc2e16698248c8eb35d8f66e5fb092d338497e33d6fc"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2/acceptance.json",
+      "sha256": "1c31bcf498b872a7a87cb251a42b7eff7a0e43487db80702d7a99f767971168b",
+      "arm": "failed-entry",
+      "scale": 2,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2/play_start.png",
+          "sha256": "b6393a34cae96d5bec513728dfbbe7fc429242248b979d0aa04aec4f79759193"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2/play_last.png",
+          "sha256": "351aa021cc268c078266180050742a94da1789d321ebb6320a9519d03e890ed9"
+        }
+      ]
+    }
+  ],
+  "prior_attempts_preserved": [
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1",
+      "final_acceptance": false,
+      "acceptance_json_present": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1b",
+      "final_acceptance": false,
+      "acceptance_json_present": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1c",
+      "final_acceptance": false,
+      "acceptance_json_present": true,
+      "acceptance_sha256": "9bb225ea4fefc39d016df9e7bb144ca89373d5bb4352d4d1ef4aba97a0063ed3",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 258, in run\n    fn()\n    ~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 400, in after_target\n    expected = expected_page_frame()\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 331, in expected_page_frame\n    return input_play._overlay_static_hud(base, static_hud_layer)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 286, in _overlay_static_hud\n    if hud_layer.size != frame.size:\n       ^^^^^^^^^^^^^^\nAttributeError: 'function' object has no attribute 'size'\n"
+      ],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1",
+      "final_acceptance": false,
+      "acceptance_json_present": true,
+      "acceptance_sha256": "b1fd0354ba47a2a8dec6f8679ea4954526b8d71946a514bc4fc664e452fc4377",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 487, in main\n    input_play.main(['--play', 'rl_5', '--scale', str(scale),\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--native-snapshot', SNAPSHOT_ID,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--output', os.fspath(out)])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 3983, in main\n    play(scene, scale, args.output, dialogue_pages=pages,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         levels_pak=levels, scripts_pak=scripts,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n         resume_checkpoint_path=args.resume_checkpoint,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         native_snapshot_id=args.native_snapshot)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2799, in play\n    root.mainloop()\n    ~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 222, in mainloop\n    for candidate in (getattr(label, '_tclCommands', {}) or {}).values():\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'values'\n"
+      ],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1b",
+      "final_acceptance": false,
+      "acceptance_json_present": true,
+      "acceptance_sha256": "fdb110f2a0da65e3a964855e0a17c825d0ae200707ddb827d85f370ffeab8873",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 490, in main\n    input_play.main(['--play', 'rl_5', '--scale', str(scale),\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--native-snapshot', SNAPSHOT_ID,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--output', os.fspath(out)])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 3983, in main\n    play(scene, scale, args.output, dialogue_pages=pages,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         levels_pak=levels, scripts_pak=scripts,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n         resume_checkpoint_path=args.resume_checkpoint,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         native_snapshot_id=args.native_snapshot)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2799, in play\n    root.mainloop()\n    ~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 229, in mainloop\n    assert click_handler is not None, 'the bound click handler was not found'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the bound click handler was not found\n"
+      ],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": false
+    }
+  ],
+  "failed_attempts_note": "All distinct failed/incomplete native and port attempts remain in their original paths; they are not new iteration IDs. Canonical reports1049–1053 remain verbatim, including earlier overstrong ESC/native-close claims qualified by reviews. Current restored and negative acceptance arms record different harness identities; no identical-harness or before/after filesystem audit claim.",
+  "limits": [
+    "PORT_ONLY target marker/hit/dismiss at retained capture position, no live pose/native geometry/proximity/body/global-map dispatch.",
+    "Configured-save and captured occupancy admission, not natural fresh start/general save restore.",
+    "Reply selection/effects/follow-on dialogue/native reply close unimplemented/unobserved at closure. Other saves fail closed on unsupported predicates.",
+    "No observed dismissal after injected ESC without positive game-level keyboard-delivery control; universal ESC exclusion not proven.",
+    "Self-composition pixel equality is port overlay consistency, not independent native layout parity.",
+    "Failed-entry invariance covers recorded caller snapshots and inspected exception-before-delivery path, not every world/owner field.",
+    "C032 historical partial closure and original teardown exceptions unchanged. No performance speedup measured."
+  ],
+  "next_cycle": "RE-C034",
+  "next_task": "One authored Zemfira selected reply892 through real answer input, exact script/session/effect and delivery close/result, supported target re-entry and subsequent movement at scales1/2.",
+  "reporter_inputs_path": "reviews/archive/RE-C033/reporter-inputs.json"
+}

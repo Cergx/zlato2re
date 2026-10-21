@@ -1,15 +1,18 @@
 # Autonomous RE global plan
 
-Active direction: **RE-C033 r2,G2,N3,original baseline1048,review1052,
-0/3 NEW starts,cycle4/10,firstunused1053**, pending default verify-revision/
-revise of `reviews/transitions/RE-C033-r1-to-r2.json`. Same cycle/outcome;
-four completed canonical reports1049–1052 and all failed attempts preserved.
-Authored Zemfira D143 entry and target→calculated-page→PORT_ONLY dismiss→movement
-now run in real Tk at scales1/2 with callback-clean exit. Full acceptance remains
-unmet: target-only ablation/restoration, successful entry AFTER camera change and
-actual-caller unsupported-entry controls remain to be demonstrated. Do those,
-not another native-close campaign. Native initial content is backed independently;
-global-map dispatch/live pose/native close/reply effects remain unknown.
+Active direction: **RE-C034 r1,G2,N4,baseline/review1053,0/4 NEW starts,
+cycle0/10,first unused1054**, pending default verify-transition/activate of
+`reviews/transitions/RE-C033-to-RE-C034.json` and verified closed-C033 reporting.
+Outcome: one authored Zemfira reply892 through actual answer input, script/session/
+effect and delivery close/result, supported target re-entry and next movement at
+scales1/2. Recover exact branch/native result first; no assumed no-op close.
+**RE-C033 CLOSED COMPLETED**,finalr2,G2,1049–1053=5/10 starts,r1=4/4,r2=1/3
+EARLY on achieved outcome, five completed canonical reports/no unfinished IDs.
+Source-backed initial dialogue through movement/current-camera target, PORT_ONLY
+dismiss and next movement is accepted at both scales, including original
+connection-only ablation/restoration and failed-entry control, callback-clean
+observed Quit.1053 adds acceptance, not production behavior. Native global-map
+dispatch/live pose/reply selection/effects/close remain unknown; no full-game claim.
 **RE-C032 CLOSED PARTIAL**,finalr3,1039–1048,10/10 starts: bounded southwest native
 route/settled arrival, integration and scales1/2 in-session consumer acceptance
 delivered; both restored1048 runs captured teardown TclError after destruction,
@@ -55,7 +58,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1052.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1053.
 
 ## Objective and completion criteria
 
@@ -80,7 +83,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C017/C020 paused. C026 NE indirect and C028 bounded recovery accepted scales1/2. C032 CLOSED PARTIAL1039–1048,10/10: native-backed southwest route/follow/current-camera/rejection/ablation delivered;1048 teardown errors remain historical. C0331049/1050 established and integrated one authored Zemfira initial page;1051 real non-target/HUD rejection and clean exit retained at scales1/2. R2 N3/review1052 preserves4/10 starts and completes original target-only ablation/restoration, changed-camera entry and unsupported-entry caller acceptance. Native body/hit/dispatch/close/effects are not claimed. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C017/C020 paused. C026/C028 bounded movement accepted scales1/2. C032 remains PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10: one authored Zemfira initial page through actual movement/current-camera input, PORT_ONLY dismiss/resume, connection ablation/restoration, failed-entry/rejection and clean observed Quit at scales1/2. C034 selects one new authored reply892 with exact session/effect/close/re-entry through the consumer; native reply result is a dependency, not a fact. Native body/hit/dispatch/live pose remain unknown. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10:1030 fail-closed weight accepted scales1/2,1035 visible d3 control,1036 inconclusive d5,1037/1038 startup registry only. Actual rarity selector/host detail consumer UNKNOWN; no rarity integration or classification acceptance. Zero suppression PORT_ONLY; per-item host weight-line producer open. Equipment/actions/general inventory remain open; C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
@@ -352,20 +355,32 @@ Scale2 turn sampling absent/adapter tautology is not turn-hold proof. The
 strategic cycle closes PARTIAL rather than weakening exit acceptance or erasing
 1048's original completed report. No C032 extension/route/selector campaign.
 
-**C033 r1 reviewed PARTIAL**,1049–1052=4/4 starts, four completed canonical
-reports, no unfinished IDs; cycle remains OPEN r2,original baseline1048,
-review1052,N3 NEW starts,0/3,firstunused1053.1049 recovers authored D143/person/
-resource/finite saved-input contract and independent native initial content.
-1050 connects movement/current-camera target to calculated page, labelled
-PORT_ONLY dismiss and next movement; callback lifetime repair passes current
-scale1/2 retained runs.1051 adds adjacent non-target/HUD rejection;1052 adds no
-port behavior. Reply selection/effects are not part of this finite initial page.
-The r1 criteria already allow PORT_ONLY marker/dismiss; native close is not a
-completion dependency. Remaining original acceptance is target→entry-only
-ablation/restoration, successful target open at a normally changed camera and
-fail-closed unsupported input through the actual caller. Keep original movement/
-modal/close/resume/teardown and source/identity constraints; do not weaken them.
-No new VM/world/body/dispatch/native-close/reply campaign or renamed cycle.
+**C033 finalr2 CLOSED COMPLETED**,1049–1053=5/10 unique starts, five completed
+canonical reports/no unfinished IDs; r1=4/4,r2=1/3 EARLY on achieved outcome.
+1049 recovers authored D143/person/resource/finite saved-input contract and
+independent native initial content.1050 connects movement/target to calculated
+page, PORT_ONLY dismiss and next movement with callback lifetime repair.
+1051 adds beside-marker/HUD rejection;1052 adds no production behavior.
+1053 closes the ORIGINAL changed-camera successful entry, target-only ablation/
+restoration and failed-entry actual-caller acceptance at both scales; all six
+final JSONs have no errors/failures/callback errors through actual Quit. No new
+production behavior in1053. R1/r2/failures and all canonical reports remain
+verbatim; C032 historical partial closure is unchanged. PORT_ONLY target/dismiss
+and admitted inputs are not native dispatch/body/live pose/close or world restore.
+
+**C034 r1/G2,N4,baseline/review1053** selects one authored Zemfira answer892
+through actual reply input→script/session/effect→delivery close/result, supported
+target re-entry and next movement at scales1/2. This new reply execution was
+excluded from C033. It is not initial-page breadth or tying a PORT_ONLY button
+to static text. Recover exact finite LastPhrase/LastAnswer/read/write/re-entry
+contract and independently observe the native numbered-reply result; never
+assume zero effects, hardcode reply→dismiss or reseed the session from save.
+Reuse current evaluator, Kotar answer/session, delivery/presentation and movement
+producers. A no-effect branch suffices if sourced; no entire party/VM needed.
+Native attempt method must positively separate FIRST NUMBERED row from prompt
+after an exact-page gate, with retained point/crop; no blind retry/ESC inference.
+Consumer acceptance includes new connection-only ablation/restoration and
+callback-clean observed exit. Unknown replies6645/4391 remain unsupported.
 
 Cycles normally span3–5 dependent iterations, not one unresolved edge. N budgets
 each review interval; all unique cycle starts, including failures/interruption,
@@ -427,22 +442,23 @@ distinct pinned attempts and inspect raw attributed callback output across exit.
 No new observer/framework/cache/telemetry or native-correction campaign selected.
 Usage/time and performance benefit remain unavailable/unmeasured.
 
-C033 used two starts to establish/integrate a new playable link, then two more
-for acceptance/native close investigation, including seven diagnosed native
-attempt paths. The last start added no executable behavior. Current consumer
-artifacts share1050 paths despite1051 reruns; freeze their inspected hashes and
-use new per-attempt paths. Target-only ablation and changed-camera success were
-not exercised. This is an observation/scope-selection bottleneck, not a CPU
-measurement. Self-composition is port plumbing proof, not native pixel parity.
-Injected ESC with an unchanged panel is a bounded observation, not an engine
-key-policy exclusion without proof of game-level keyboard delivery. No speedup/
-cache/telemetry/framework or native-input polishing outcome is selected.
+C033's first two starts established/integrated one new playable link;1051/1052
+added acceptance/native close investigation with seven diagnosed native attempt
+paths.1053 completed three original consumer gaps in one start with six final
+sessions. This is a dependency/consumer and scope-selection proxy, not a CPU
+measurement. Current1050 rejection paths remain mutable;1053 uses distinct
+attempts but restored versus negative arms record different harness hashes.
+Pin actual identities; retain exact future harness revisions. Self-composition
+is overlay proof, not native pixel parity. Unchanged panels after injected ESC
+do not exclude an engine key policy without positive game-level delivery.
+No speedup/cache/telemetry/framework or native-input-polishing outcome selected.
 
 Optional unresolved `UA-C023-ATTACH` stays dormant, not a PID/launch request or
-blocker. C033 r2 reuses existing native initial-page evidence; additional native
-input is not required for its remaining consumer acceptance. Recheck live mode/
-STOP/ownership before permitted UI work. A supplied PID never revives an exhausted
-campaign or grants input. Only the operator clears STOP.
+blocker. C034 native selected-reply result is a new finite dependency, not a
+retroactive C033 close requirement. Change failed row-selection method before
+further native input; reuse existing gates and do not repeat a detector-repair
+campaign. Recheck live mode/STOP/ownership before permitted UI work. A supplied
+PID never revives an exhausted campaign or grants input. Only operator clears STOP.
 
 ## Provenance and retained history
 
@@ -452,17 +468,15 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C033-r1.md`,**revise_approach**,
-reviewed_interval:partial,acceptance_met:false. Verbatim r1 plan/pre-revision
-reports/global/user-actions under `reviews/archive/RE-C033/`; revision1-closure
-declares cycle_closed:false. Ready in-cycle receipt:
-`reviews/transitions/RE-C033-r1-to-r2.json`; recovery uses the adjacent
-`.pre-revision.json`. All1049–1052 start/report blocks remain byte-identical.
-Default verify-revision, align factual STATE/sole NEXT retaining1052/all lessons,
-then revise and reread status/plan/live gates before unused1053. No activate,
-report reset, closed-cycle reporter, duplicate review or cycle rename.
-Historical C032 close/activation/acknowledged reporting stay settled; original
-completed reports are not changed by the partial interval acceptance verdict.
+Latest review:`reviews/review-RE-C033-r2.md`,**close_completed**,
+acceptance_met:true. Verbatim finalr2 task plan/reports/global/user-actions,
+closure and reporter inputs are under `reviews/archive/RE-C033/`; prior r1
+revision archives/receipt remain immutable. Ready genuine-cycle receipt:
+`reviews/transitions/RE-C033-to-RE-C034.json`. Default verify-transition, align
+factual STATE/sole NEXT retaining1053/all lessons and limits, activate, then
+verify ONE @task closed-C033 result and acknowledge before unused1054.
+Do not rename an unresolved task/reset accounting or declare the whole project
+complete. Historical C032/C031 partial closes remain unchanged.
 No user action required; parent verifies actual model/provider routing metadata.
 STATE/results/evidence/implementation/workflow-status/LOOP intentionally unchanged
 by reviewer. No runtime/tests/builds/agents/staging/commit/model-map change here.

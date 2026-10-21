@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "kind": "strategic_cycle_close_verification",
+  "cycle_id": "RE-C033",
+  "successor_cycle": "RE-C034",
+  "review_path": "reviews/review-RE-C033-r2.md",
+  "method": "Offline structured checks of retained acceptance JSONs, production callers/harness and screenshot visual inspection; no new RE/runtime/tests/builds.",
+  "configured_project_root": "C:\\re\\zlato2re",
+  "destination_guards": "All mutated owner paths resolved inside project_root and outside configured authoritative/legacy roots using automation.host_paths. No runtime mutation.",
+  "pre_reset_verification": {
+    "passed": true,
+    "archives_byte_identical_before_replacement": [
+      {
+        "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+        "path": "reviews/archive/RE-C033/task-plan-r2.md",
+        "sha256": "5e5ce373aeae52360eb3d576ae4a685c6ccce7d3b2ddcef4427886323b930709"
+      },
+      {
+        "source": "AUTONOMOUS_RE_REPORTS.md",
+        "path": "reviews/archive/RE-C033/iteration-reports.md",
+        "sha256": "9a63e5ebb77d242ebaf8f428d8549bb495ba6a8033b48ac07ecdb55e631bc110"
+      },
+      {
+        "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+        "path": "reviews/archive/RE-C033/global-plan-before-c034.md",
+        "sha256": "fcd2fb744a19fae02c1e7ff3117cca1d1840299d94650aa475547cb02c00591b"
+      },
+      {
+        "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+        "path": "reviews/archive/RE-C033/user-actions-before-c034.md",
+        "sha256": "9d81f23ba1f2ada635f4c3de663a2d5f9d842477560148102bcfac7a91dbf837"
+      }
+    ],
+    "archived_plan_revision": 2,
+    "archived_cycle": "RE-C033",
+    "archived_review_baseline": 1052,
+    "start_ids": [
+      1049,
+      1050,
+      1051,
+      1052,
+      1053
+    ],
+    "report_ids": [
+      1049,
+      1050,
+      1051,
+      1052,
+      1053
+    ],
+    "outcomes": [
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "unfinished_ids": [],
+    "closure_status": "completed",
+    "successor_metadata": {
+      "cycle_id": "RE-C034",
+      "revision": 1,
+      "status": "active",
+      "type": "bounded authored Zemfira reply execution with dialogue session close and re-entry",
+      "global_milestone": "G2",
+      "baseline_iteration": 1053,
+      "review_baseline": 1053,
+      "N": 4,
+      "latest_review": "reviews/review-RE-C033-r2.md"
+    },
+    "active_reports_still_equal_archive_at_validation": true
+  },
+  "post_reset_verification": {
+    "passed": true,
+    "new_reports_header": {
+      "cycle_id": "RE-C034",
+      "revision": 1,
+      "review_baseline": 1053,
+      "N": 4
+    },
+    "new_start_ids": [],
+    "new_report_ids": [],
+    "closed_cycle_reports_still_byte_identical": true,
+    "nonowner_files_unchanged": {
+      "AUTONOMOUS_RE_STATE.md": "0ecb97b2dcc7c0b31d7769bb38d72dd4538b2599d442d0add389d954d212d3b4",
+      "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+      "reviews/workflow-status.json": "b782b25fb9f8276a8b81314cecee3e0b13b66d5dfc2c736f382722cd8febfa22",
+      "AUTONOMOUS_RE_RESULTS_RU.md": "dca23f4763565fcd1a910f89e384d7fa3c99f8e1489221a24df9d4c4a9609b1a",
+      "evidence/product-iteration-1053.json": "db57aa4547e454783940bfef8ba463212899dbea3bdd605cb75d1f8cf9677e72"
+    },
+    "owner_sha256": {
+      "AUTONOMOUS_RE_TASK_PLAN.md": "309a608c3d4c6e96dd84a73870fd3bbe60a8aca2180a893725aea2d57bc4803f",
+      "AUTONOMOUS_RE_GLOBAL_PLAN.md": "610b935941148186528b6c8370fa5c2dffbe4a454689c9a1007436b856d9ca48",
+      "AUTONOMOUS_RE_USER_ACTIONS.md": "6fe81a5a8c5d7b4a4abe61349f2dd7d3e2570d0ad09a5daac03c16bc948fa586",
+      "AUTONOMOUS_RE_REPORTS.md": "cb344845462d0047b70179a60c3014d8b83547c7282b0c27a5823615f43d27b4",
+      "reviews/review-RE-C033-r2.md": "06470710c7d8d9f0432372b0bc675ec071cf97a473dd96e2601a7007e105b6c1",
+      "reviews/archive/RE-C033/closure.json": "c676afa581ebbbc3b0dd85f3c5151106302b2eab95c7575fa6b1822e7fec1258",
+      "reviews/archive/RE-C033/reporter-inputs.json": "633410ec44485b93ad9da1d1c6f1f470924bb85f1221e2a6c2fe355275663b03"
+    }
+  },
+  "production_module_sha256": {
+    "replay/input_play.py": "5c584df33e43b7f80767ffc4ebec12472bf176b8c0ccbb0d3f76fffe98aed2bf",
+    "replay/dialogue_entry.py": "5aad2b2326d94dcf69c23e9dde2299be613adc6c8f45723b4af71f820e65e9aa",
+    "replay/cs_dialogue.py": "03ab3b7935e59ddd02292bfca8ed1741b4da3a82daa33fd95e8844edb4e007ea",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+  },
+  "production_identity_check": "All six modules in every one of the six final JSONs match current files. Reviewed harness has no production writes. No independent before/after filesystem audit was supplied.",
+  "current_harness": {
+    "path": "runs/iteration1053-zemfira-r2-acceptance/viewer_verify.py",
+    "sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289"
+  },
+  "harness_provenance_limit": "Restored runs record b9521f32ce4a0c226dc98df90e55a3d1a36abfe0297b505aebbfd60f4c5ea1f5; four negative runs and current harness record c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289. Earlier restored harness source is not separately retained; no one-immutable-harness claim.",
+  "final_consumer_results": [
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/acceptance.json",
+      "sha256": "4b939036e5b9d6c54865a8d9e0a175d6daaa63b087eac6ff433761ee8619e447",
+      "arm": "restored",
+      "scale": 1,
+      "recorded_harness_sha256": "b9521f32ce4a0c226dc98df90e55a3d1a36abfe0297b505aebbfd60f4c5ea1f5",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/play_start.png",
+          "sha256": "980ce5076ab7b37c5e9fa4177d0fdf1fd7b08c29c4e598b69b686d9b12fda46a"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/play_last.png",
+          "sha256": "8057758ce554588fabc5dc2e16698248c8eb35d8f66e5fb092d338497e33d6fc"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1d/page-open.png",
+          "sha256": "e8ba5e3ea19eee2ba9056f711ca5a81dae05ffd8ae123482bf78fae810714e7b"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/acceptance.json",
+      "sha256": "c001916096237713d4917f1d6b530981c75aedd4f41c8f2f6bc3dff76385a29d",
+      "arm": "restored",
+      "scale": 2,
+      "recorded_harness_sha256": "b9521f32ce4a0c226dc98df90e55a3d1a36abfe0297b505aebbfd60f4c5ea1f5",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/play_start.png",
+          "sha256": "b6393a34cae96d5bec513728dfbbe7fc429242248b979d0aa04aec4f79759193"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/play_last.png",
+          "sha256": "3e6e76c2f7a39d1af935259b053509303e52e9c0490f199a66fcb1f19982ac98"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale2/page-open.png",
+          "sha256": "91a6af4ff0de0b50424db62c0a6d606e8a528ce7396d026c0d3353867f0aef8f"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c/acceptance.json",
+      "sha256": "3e564f2d111b045c1eecff50563c64315ff3919122b5f7766a18141478c0fd01",
+      "arm": "ablation",
+      "scale": 1,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c/play_start.png",
+          "sha256": "980ce5076ab7b37c5e9fa4177d0fdf1fd7b08c29c4e598b69b686d9b12fda46a"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1c/play_last.png",
+          "sha256": "018d73b34cc0fd0ec049ff7dcb05427cfc3780df34b2c6c8a40ebc7fa3808843"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2/acceptance.json",
+      "sha256": "afcbad6ae2741489fe60c1b543c6875160eff6e4f269e80ad08835b4b37fbffc",
+      "arm": "ablation",
+      "scale": 2,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2/play_start.png",
+          "sha256": "b6393a34cae96d5bec513728dfbbe7fc429242248b979d0aa04aec4f79759193"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale2/play_last.png",
+          "sha256": "8c0850613c1dbf2d5a8ad8490d7502da137ad44d2e7b80e5e88393ab31ca70fb"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1/acceptance.json",
+      "sha256": "20c1455215af50cfa6e5497e8305d6a4e23be21cc558aaa35ec5e732121ae5b1",
+      "arm": "failed-entry",
+      "scale": 1,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1/play_start.png",
+          "sha256": "980ce5076ab7b37c5e9fa4177d0fdf1fd7b08c29c4e598b69b686d9b12fda46a"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale1/play_last.png",
+          "sha256": "8057758ce554588fabc5dc2e16698248c8eb35d8f66e5fb092d338497e33d6fc"
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2/acceptance.json",
+      "sha256": "1c31bcf498b872a7a87cb251a42b7eff7a0e43487db80702d7a99f767971168b",
+      "arm": "failed-entry",
+      "scale": 2,
+      "recorded_harness_sha256": "c4254938ce9a371802b6314ffa29300afe39e17a3693c2a36029ce81ebe8f289",
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "clean_exit": true,
+      "screenshots": [
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2/play_start.png",
+          "sha256": "b6393a34cae96d5bec513728dfbbe7fc429242248b979d0aa04aec4f79759193"
+        },
+        {
+          "path": "runs/iteration1053-zemfira-r2-acceptance/failed-entry-scale2/play_last.png",
+          "sha256": "351aa021cc268c078266180050742a94da1789d321ebb6320a9519d03e890ed9"
+        }
+      ]
+    }
+  ],
+  "earlier_rejection_results": [
+    {
+      "path": "runs/iteration1050-zemfira-target/scale1/acceptance.json",
+      "sha256": "4afe9a9687e6aceb7feecba9c5c578220795297a90bdc04d6b27da61f2a6fcc7",
+      "harness_sha256": "66c043bc576158ec42091c2828d8e7d63faab7b2599c8dd5569a2a30c34b3c1a",
+      "hud_sample_invariant": true,
+      "beside_marker_ground_arrival": [
+        69,
+        88
+      ]
+    },
+    {
+      "path": "runs/iteration1050-zemfira-target/scale2/acceptance.json",
+      "sha256": "ff18a4dfce31b58a52362cd35ed86df48c8110e706f2a9c90476847907f3c039",
+      "harness_sha256": "66c043bc576158ec42091c2828d8e7d63faab7b2599c8dd5569a2a30c34b3c1a",
+      "hud_sample_invariant": true,
+      "beside_marker_ground_arrival": [
+        69,
+        88
+      ]
+    }
+  ],
+  "preserved_nonfinal_attempts": [
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1",
+      "final_acceptance": false,
+      "acceptance_json_present": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1b",
+      "final_acceptance": false,
+      "acceptance_json_present": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/restored-scale1c",
+      "final_acceptance": false,
+      "acceptance_json_present": true,
+      "acceptance_sha256": "9bb225ea4fefc39d016df9e7bb144ca89373d5bb4352d4d1ef4aba97a0063ed3",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 258, in run\n    fn()\n    ~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 400, in after_target\n    expected = expected_page_frame()\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 331, in expected_page_frame\n    return input_play._overlay_static_hud(base, static_hud_layer)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 286, in _overlay_static_hud\n    if hud_layer.size != frame.size:\n       ^^^^^^^^^^^^^^\nAttributeError: 'function' object has no attribute 'size'\n"
+      ],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1",
+      "final_acceptance": false,
+      "acceptance_json_present": true,
+      "acceptance_sha256": "b1fd0354ba47a2a8dec6f8679ea4954526b8d71946a514bc4fc664e452fc4377",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 487, in main\n    input_play.main(['--play', 'rl_5', '--scale', str(scale),\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--native-snapshot', SNAPSHOT_ID,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--output', os.fspath(out)])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 3983, in main\n    play(scene, scale, args.output, dialogue_pages=pages,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         levels_pak=levels, scripts_pak=scripts,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n         resume_checkpoint_path=args.resume_checkpoint,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         native_snapshot_id=args.native_snapshot)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2799, in play\n    root.mainloop()\n    ~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 222, in mainloop\n    for candidate in (getattr(label, '_tclCommands', {}) or {}).values():\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'values'\n"
+      ],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": false
+    },
+    {
+      "path": "runs/iteration1053-zemfira-r2-acceptance/ablation-scale1b",
+      "final_acceptance": false,
+      "acceptance_json_present": true,
+      "acceptance_sha256": "fdb110f2a0da65e3a964855e0a17c825d0ae200707ddb827d85f370ffeab8873",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 490, in main\n    input_play.main(['--play', 'rl_5', '--scale', str(scale),\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--native-snapshot', SNAPSHOT_ID,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--output', os.fspath(out)])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 3983, in main\n    play(scene, scale, args.output, dialogue_pages=pages,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         levels_pak=levels, scripts_pak=scripts,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n         resume_checkpoint_path=args.resume_checkpoint,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         native_snapshot_id=args.native_snapshot)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2799, in play\n    root.mainloop()\n    ~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1053-zemfira-r2-acceptance\\viewer_verify.py\", line 229, in mainloop\n    assert click_handler is not None, 'the bound click handler was not found'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the bound click handler was not found\n"
+      ],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": false
+    }
+  ],
+  "retained_provenance_inputs": [
+    {
+      "path": "evidence/product-iteration-1049.json",
+      "sha256": "db1cd53b310c12a2510503a07172b4e45d606b42bed22f29ec084825b4510e0f"
+    },
+    {
+      "path": "evidence/product-iteration-1053.json",
+      "sha256": "db57aa4547e454783940bfef8ba463212899dbea3bdd605cb75d1f8cf9677e72"
+    },
+    {
+      "path": "runs/iteration1049-zemfira-initial-page/zoom-replies.png",
+      "sha256": "15574f0e7eba9326bc4e80570f482ab6c323f5d97596806748c8647b1479405f"
+    },
+    {
+      "path": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+      "sha256": "93985d8e226ae85d2a39633c72169cb439dd0b71ef71aff93e868c6f1feb3439"
+    },
+    {
+      "path": "runs/iteration1050-zemfira-target/viewer_verify.py",
+      "sha256": "66c043bc576158ec42091c2828d8e7d63faab7b2599c8dd5569a2a30c34b3c1a"
+    }
+  ],
+  "authored_member": {
+    "name": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+    "recorded_sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+    "basis": "Retained1049 evidence, not a new member extraction by reviewer."
+  },
+  "scenario": {
+    "native_snapshot_id": "iteration1046-southwest-detour-command",
+    "source": "Retained1053 harness invocation and production module hashes; no new native scenario execution."
+  },
+  "semantic_checks": {
+    "changed_camera_precedes_successful_target_entry_both_scales": true,
+    "stale_point_does_not_open_page_both_scales": true,
+    "restored_delivered_keys": [
+      886,
+      892,
+      6645,
+      4391
+    ],
+    "restored_modal_snapshots_equal": true,
+    "restored_dismiss_clears_delivery": true,
+    "resume_cell_both_scales": [
+      71,
+      79
+    ],
+    "ablation_only_hit_dispatch_predicate_replaced": true,
+    "ablation_marker_and_real_entry_scalar_retained": true,
+    "ablation_no_page_or_delivery": true,
+    "ablation_ground_fallthrough_observed_not_settled_arrival": true,
+    "missing_entry_reaches_real_caller_and_raises_before_delivery": true,
+    "missing_entry_sample_invariance_except_error": true,
+    "hud_sample_invariance_and_beside_marker_ground_behavior_retained": true,
+    "all_final_errors_failures_callback_errors_empty": true,
+    "actual_quit_phase_once_in_each_final": true
+  },
+  "scope_limits": [
+    "PORT_ONLY marker/hit/dismiss and retained actor position.",
+    "No native global-map dispatch/live pose/appearance/reply selection/effects/close recovery.",
+    "No universal ESC exclusion without positive game-level delivery control.",
+    "Overlay self-composition is not native layout parity.",
+    "No new game/debugger/probe/test/build execution, agents, git staging/commit, status/STATE/evidence/RESULTS/LOOP changes."
+  ],
+  "ready_receipt_written_after_this_verification": true
+}
