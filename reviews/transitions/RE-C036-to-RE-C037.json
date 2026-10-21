@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C036-to-RE-C037",
+  "closed_cycle": "RE-C036",
+  "next_cycle": "RE-C037",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C036-r5.md",
+  "review_sha256": "2055cbe8de93e24bf541daaa9013ed762d77a9e6283028fa4485d538b8e74915",
+  "next_plan_sha256": "7d026c0f031b92e60eb0a25d7ab9fc93f42756af1ef00f646b8f7eddf142a05e",
+  "global_plan_sha256": "3d863ed8d316ae07c0d9ae523b01606ac945219c51f401244a692332cba0dfb7",
+  "user_actions_sha256": "4f7fa1dc6d68bc84cc87ae76374dd062b87c58b6cc8241a43cca976a737d3423",
+  "reports_sha256": "29bfb84b23c12c4856507e114ed99ad39b3febe810cadefab2c22eb2222371fd",
+  "closure_path": "reviews/archive/RE-C036/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C036/task-plan-r5.md",
+      "sha256": "6e9b7f3a12496dde776ffd90882a0584f460124be0bbf3ef21aabf08997fa1e0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C036/iteration-reports.md",
+      "sha256": "bb157d467bde4dfcc2be397b2a736d549e033ed5679f0a6da760b0a73f2bf6ae"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/closure.json",
+      "sha256": "38d32279ec3defe758b7ed74b749d1d7967fc3d1b342f0f6888594918401076f"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C036/global-plan-before-close.md",
+      "sha256": "de356fa3e447b9a4f6eb0b7eff9a34d3beed8e682c3379fd99f8f849eb7ddf71"
+    },
+    {
+      "path": "reviews/archive/RE-C036/user-actions-before-close.md",
+      "sha256": "b2e8f88ce6c71e69f692c6a30a33f6869edf5e46fd271473e43d0fca6c38ad3f"
+    },
+    {
+      "path": "reviews/archive/RE-C036/reporter-inputs.json",
+      "sha256": "a8d7ea531f777f2593fe91e58f87dc184c7ed1444c554a0fd8bafc9298f1341a"
+    },
+    {
+      "path": "reviews/archive/RE-C036/transition-verification.json",
+      "sha256": "017a6d4a37f4e522a44a4fd06c63edbbcf44e58f5bc9e1e0d1b3c33a351b1831"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "final_revision": 5,
+    "baseline_iteration": 1064,
+    "review_baseline": 1072,
+    "N": 2,
+    "interval_iterations": [
+      1073
+    ],
+    "interval_consumed": 1,
+    "interval_unused": 1,
+    "cycle_iterations": [
+      1065,
+      1066,
+      1067,
+      1068,
+      1069,
+      1070,
+      1071,
+      1072,
+      1073
+    ],
+    "counted_iterations": 9,
+    "cycle_hard_max": 10,
+    "completed_reports": 9,
+    "unfinished_iterations": []
+  },
+  "successor": {
+    "cycle_id": "RE-C037",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 4,
+    "baseline_iteration": 1073,
+    "review_baseline": 1073,
+    "interval_consumed": 0,
+    "cycle_consumed": 0,
+    "first_unused_iteration": 1074,
+    "task": "Source-backed Zemfira4443 RS_AllyCmd targeting-policy effect plus actual required reader through authored9741/568 continuation and intended real-Tk consumer. Full combat AI not prerequisite; invented flag/page-only acknowledgement not acceptance."
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C036/reporter-inputs.json",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C036-r5.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C036 CLOSED COMPLETED finalr5/G2,acceptance_met:true for original bounded source-backed/admitted HeroName-to-render contract,1065-1073=9/10 unique starts,nine completed canonical reports,no unfinished IDs;final1073=1/2,N2,review1072. Actual helper body and one eight-session rendered positive/raw-ablation/missing/foreign restore/retry matrix at scales1/2 support900/15090/movement and observed callback-clean Quit. Cergx remains ADMITTED RL_5/slot1;table setter/general identity/value tokens unsupported;native892/900 result/close/re-entry unobserved;4443/4462 unsupported;roster moves no actor;choices/marker/hit/dismiss calculated/PORT_ONLY.39 exit-time pins are38 replay modules plus capture,not every local/configured input or demonstrated pre-run immutable snapshot;composed pixels not native parity/desktop readback.1073 adds evidence,not gameplay. C037r1/G2,N4,baseline/review1073,0/4,cycle0/10,firstunused1074 selected pending activation/reporting. Earlier partial reviews and C034/C035/prior closures unchanged. Whole project incomplete.",
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C036-to-RE-C037.json via verify-transition; align factual STATE/sole NEXT preserving1073/all lessons/history and review qualifications; activate and inspect status; dispatch ONE fresh existing @task re-results-reporter with reviews/archive/RE-C036/reporter-inputs.json; verify unique complete Russian cycle_result and acknowledge reported --cycle RE-C036. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership; then begin unused1074 ONCE under RE-C037r1/G2,N4,baseline/review1073 to recover the bounded RS_AllyCmd actor/policy setter and actual consumed reader needed by authored4443,then supported session/9741/568 integration and real-Tk effect-ablation/restoration/rejection/movement/Quit acceptance at scales1/2. No invented flag,ignored effect,full combat AI prerequisite,native892 retry or new user approval.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C036-to-RE-C037.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C036-to-RE-C037.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C036",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Align factual STATE/NEXT after verify-transition,before activate. Dispatch/verify ONE reporter between activate/status and reported. Re-read live gates before begin1074; reviewer does not apply these operations.",
+  "pending_review_resolution": "Parent verifies completed specialist/provider metadata and receipt,then activates;reviewer leaves status/STATE unchanged.",
+  "unresolved_blocker": null,
+  "verification_path": "reviews/archive/RE-C036/transition-verification.json",
+  "verification_sha256": "017a6d4a37f4e522a44a4fd06c63edbbcf44e58f5bc9e1e0d1b3c33a351b1831",
+  "reviewer_verification": "Byte-exact archives/accounting/closure/successor checked BEFORE reports reset;empty successor reports,hashes and nonowner preservation checked AFTER reset;ready receipt written LAST. Parent owns activation and closed-cycle reporting."
+}

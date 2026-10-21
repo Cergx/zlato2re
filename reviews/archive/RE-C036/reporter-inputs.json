@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "cycle_result",
+  "cycle_id": "RE-C036",
+  "status": "ready_for_reporter_after_successor_activation",
+  "role": "@task",
+  "specialist": "re-results-reporter",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C036-r5.md",
+  "review_sha256": "2055cbe8de93e24bf541daaa9013ed762d77a9e6283028fa4485d538b8e74915",
+  "closure_path": "reviews/archive/RE-C036/closure.json",
+  "closure_sha256": "38d32279ec3defe758b7ed74b749d1d7967fc3d1b342f0f6888594918401076f",
+  "archived_plan": "reviews/archive/RE-C036/task-plan-r5.md",
+  "archived_plan_sha256": "6e9b7f3a12496dde776ffd90882a0584f460124be0bbf3ef21aabf08997fa1e0",
+  "archived_reports": "reviews/archive/RE-C036/iteration-reports.md",
+  "archived_reports_sha256": "bb157d467bde4dfcc2be397b2a736d549e033ed5679f0a6da760b0a73f2bf6ae",
+  "evidence_paths": [
+    "evidence/product-iteration-1073.json",
+    "evidence/rl5-hero-name-capture.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_cycle": "RE-C037",
+  "output_only": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "summary_facts": {
+    "status": "completed",
+    "acceptance_met": true,
+    "range": [
+      1065,
+      1073
+    ],
+    "starts": 9,
+    "final_interval": "1073=1/2,revision5,N2,review1072",
+    "result": "Native-backed %%HeroName expansion of actual admitted RL_5/slot1 Cergx reaches real rendered899, with raw text retained and full900/15090/movement/clean Quit; matched ablation and both rejection/restore/retry arms pass scales1/2. Actual helper body retained.",
+    "new_behavior_in_cycle": "1069/1070 integrated expansion and scoped admitted input;1073 adds acceptance evidence only,not new gameplay.",
+    "limits": [
+      "Cergx is ADMITTED RL_5/slot1; runtime table setter and general identity unknown.",
+      "Other packaged value tokens unsupported; native892/900 results/close/re-entry unobserved.",
+      "4443/4462 unsupported at closure; roster moves no actor and has no combat/formation/follow AI.",
+      "Replies and marker/hit/dismiss remain calculated/PORT_ONLY; unrelated Kotar captured playback unchanged.",
+      "39 exit-time pins cover38 replay modules plus admitted capture, not all local/configured inputs or proven pre-run immutability.",
+      "Rendered comparator uses scheduled RGB composed crop and independent expected text, shared compositor/font/layout; no native parity or independent desktop readback."
+    ],
+    "performance": "unmeasured",
+    "whole_project_complete": false
+  },
+  "instructions": "Read required repo/protocol files explicitly. After parent verifies activation, append/repair exactly one complete unique RE-C036 cycle_result in Russian, normally60–120 words. Preserve earlier results, write no code/evidence/plans/STATE/status; no agents/runtime/tests/staging/commit. Include review reference and finite admitted/native/PORT_ONLY limits. Optional user check only if useful; no required user action. Parent verifies and acknowledges reported --cycle RE-C036."
+}
