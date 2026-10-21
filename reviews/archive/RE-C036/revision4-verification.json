@@ -1,0 +1,1628 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_artifact_audit",
+  "cycle_id": "RE-C036",
+  "reviewed_revision": 3,
+  "selected_revision": 4,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "population": "All six assigned1071 acceptance.json files: composed,expansion-ablation,expansion-controls x scales1/2; seven canonical starts/reports1065-1071. No claim about absent helper elsewhere in the repository.",
+  "workflow_status_observed": "review_pending",
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071
+  ],
+  "recorded_outcomes": {
+    "1065": "completed",
+    "1066": "completed",
+    "1067": "completed",
+    "1068": "completed",
+    "1069": "completed",
+    "1070": "completed",
+    "1071": "completed"
+  },
+  "unfinished_iterations": [],
+  "archived_preimages": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r3.md",
+      "sha256": "032c9082b4286eb67f15b2e5728581ec69d3fb67f9fd4a53199526bb5874bc61"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r4.md",
+      "sha256": "0a6848f558464315a71da0a3a6f6ff95adcdd76ee34d43b587513fa8ce54559b"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r4.md",
+      "sha256": "63ed055d24c95d3a46d65b3a6c141e6f2f540ee3ec0095c027f670b637ccc39a"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r4.md",
+      "sha256": "66bf13292a06b91b0a4b4882b4e2c36ca57d8f009d99fb403f1fa7e1f5c73911"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision3-closure.json",
+      "sha256": "96df7a12d3ac90181f0e63e8268857d876b1b4c49cbf0e732061186866480fb1"
+    }
+  ],
+  "canonical_suffix_byte_equal": true,
+  "canonical_report_suffix_sha256": "0a726535e06e46099a83637d92dff7dccacc50649623f695a9797ec06b8b8016",
+  "original_numbered_acceptance_text_unchanged": true,
+  "original_completed_means_text_unchanged": true,
+  "original_consumer_acceptance_text_sha256": "49aa777fec8bfc0e85e09e622794b639938472f609d73861a99f6d307342bc2b",
+  "nonowner_sha256_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "174c3872d32114a87eb59a8c6265bc8584cdf5aee8345371f21fa543e6b011ab",
+    "reviews/workflow-status.json": "a120b3df7b9986c27ab23d32ebb4d594a972121767a0dc5f40731ff773c015a3",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "replay/party.py": "6a137c7c0332cffb160fc164e83bbd43430262954a318b7f38dea214b1620386",
+    "evidence/product-iteration-1071.json": "0bfc3bccbdf442e4321884c3f11f0297bbf1db5248f1d5def2415af7aef1838f",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "current_unpinned_input_sha256_not_historical_run_pins": {
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+    "replay/party.py": "6a137c7c0332cffb160fc164e83bbd43430262954a318b7f38dea214b1620386"
+  },
+  "consumer_results": [
+    {
+      "path": "runs/iteration1071-zemfira-composed-acceptance/composed-scale1/acceptance.json",
+      "sha256": "880d912bec3e7441c2adba2c949b3d6f93856423686032b4c2614fe2a66126cc",
+      "metadata": {
+        "iteration": 1060,
+        "cycle_id": "RE-C034",
+        "revision": 1,
+        "arm": "composed",
+        "scale": 1,
+        "run_tag": "composed-scale1"
+      },
+      "harness_sha256": "82d87f391135b411f0773cb47e6fc28a8968b81d98c89104cb3c536ebd2df0ba",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "rendered": {
+        "rendered_expanded": {
+          "rows": [
+            "Как скажешь, Cergx . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "diff_bbox": null
+        }
+      },
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "states": {
+        "after_topic900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            899,
+            900
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "control_missing_capture": null,
+        "after_retry": null,
+        "after_reply900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "party_members": []
+        },
+        "after_reopen": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            15090,
+            15088
+          ],
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_resume": {
+          "world": [
+            860,
+            716
+          ],
+          "cell": [
+            71,
+            79
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            71,
+            79
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        }
+      },
+      "deliveries": [
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              886,
+              892,
+              6645,
+              4391
+            ],
+            "lines": [
+              "О чем ты хотел поговорить?",
+              "Ни о чем. Пойдем дальше.",
+              "Я хотел, что бы ты подождала меня здесь.",
+              "Я хотел бы поговорить о твоей манере боя."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              899,
+              900
+            ],
+            "lines": [
+              "Как скажешь, Cergx . Только возвращайся, ладно?",
+              "Я не надолго."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1071-zemfira-composed-acceptance/composed-scale2/acceptance.json",
+      "sha256": "8b9d30ff8fea47e30961a19af10bd53a987740ed1d383b1846b0482fc52b3d1f",
+      "metadata": {
+        "iteration": 1060,
+        "cycle_id": "RE-C034",
+        "revision": 1,
+        "arm": "composed",
+        "scale": 2,
+        "run_tag": "composed-scale2"
+      },
+      "harness_sha256": "82d87f391135b411f0773cb47e6fc28a8968b81d98c89104cb3c536ebd2df0ba",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "rendered": {
+        "rendered_expanded": {
+          "rows": [
+            "Как скажешь, Cergx . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "diff_bbox": null
+        }
+      },
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "states": {
+        "after_topic900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            899,
+            900
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "control_missing_capture": null,
+        "after_retry": null,
+        "after_reply900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "party_members": []
+        },
+        "after_reopen": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            15090,
+            15088
+          ],
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_resume": {
+          "world": [
+            860,
+            716
+          ],
+          "cell": [
+            71,
+            79
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            71,
+            79
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        }
+      },
+      "deliveries": [
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              886,
+              892,
+              6645,
+              4391
+            ],
+            "lines": [
+              "О чем ты хотел поговорить?",
+              "Ни о чем. Пойдем дальше.",
+              "Я хотел, что бы ты подождала меня здесь.",
+              "Я хотел бы поговорить о твоей манере боя."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              899,
+              900
+            ],
+            "lines": [
+              "Как скажешь, Cergx . Только возвращайся, ладно?",
+              "Я не надолго."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1071-zemfira-composed-acceptance/expansion-ablation-scale1/acceptance.json",
+      "sha256": "7273a23fdebce8d412a6c102612116c60057c109098b0ddb64f0b28a8d417ec6",
+      "metadata": {
+        "iteration": 1060,
+        "cycle_id": "RE-C034",
+        "revision": 1,
+        "arm": "expansion-ablation",
+        "scale": 1,
+        "run_tag": "expansion-ablation-scale1"
+      },
+      "harness_sha256": "82d87f391135b411f0773cb47e6fc28a8968b81d98c89104cb3c536ebd2df0ba",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "rendered": {
+        "rendered_raw": {
+          "rows": [
+            "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "diff_bbox": null
+        }
+      },
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "states": {
+        "after_topic900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            899,
+            900
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "control_missing_capture": null,
+        "after_retry": null,
+        "after_reply900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "party_members": []
+        },
+        "after_reopen": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            15090,
+            15088
+          ],
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_resume": {
+          "world": [
+            860,
+            716
+          ],
+          "cell": [
+            71,
+            79
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            71,
+            79
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        }
+      },
+      "deliveries": [
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              886,
+              892,
+              6645,
+              4391
+            ],
+            "lines": [
+              "О чем ты хотел поговорить?",
+              "Ни о чем. Пойдем дальше.",
+              "Я хотел, что бы ты подождала меня здесь.",
+              "Я хотел бы поговорить о твоей манере боя."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              899,
+              900
+            ],
+            "lines": [
+              "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+              "Я не надолго."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1071-zemfira-composed-acceptance/expansion-ablation-scale2/acceptance.json",
+      "sha256": "e3e2c1aa360713abfe681dde81d315773ba6c93da777846b4ff966d5d9e8db84",
+      "metadata": {
+        "iteration": 1060,
+        "cycle_id": "RE-C034",
+        "revision": 1,
+        "arm": "expansion-ablation",
+        "scale": 2,
+        "run_tag": "expansion-ablation-scale2"
+      },
+      "harness_sha256": "82d87f391135b411f0773cb47e6fc28a8968b81d98c89104cb3c536ebd2df0ba",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "rendered": {
+        "rendered_raw": {
+          "rows": [
+            "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "diff_bbox": null
+        }
+      },
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "states": {
+        "after_topic900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            899,
+            900
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "control_missing_capture": null,
+        "after_retry": null,
+        "after_reply900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "party_members": []
+        },
+        "after_reopen": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            15090,
+            15088
+          ],
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_resume": {
+          "world": [
+            860,
+            716
+          ],
+          "cell": [
+            71,
+            79
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            71,
+            79
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        }
+      },
+      "deliveries": [
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              886,
+              892,
+              6645,
+              4391
+            ],
+            "lines": [
+              "О чем ты хотел поговорить?",
+              "Ни о чем. Пойдем дальше.",
+              "Я хотел, что бы ты подождала меня здесь.",
+              "Я хотел бы поговорить о твоей манере боя."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              899,
+              900
+            ],
+            "lines": [
+              "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+              "Я не надолго."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1071-zemfira-composed-acceptance/expansion-controls-scale1/acceptance.json",
+      "sha256": "5261bceebe2c9298ef09b0791bec0d375458496473619f40430f0c7c95da2622",
+      "metadata": {
+        "iteration": 1060,
+        "cycle_id": "RE-C034",
+        "revision": 1,
+        "arm": "expansion-controls",
+        "scale": 1,
+        "run_tag": "expansion-controls-scale1"
+      },
+      "harness_sha256": "82d87f391135b411f0773cb47e6fc28a8968b81d98c89104cb3c536ebd2df0ba",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "rendered": {
+        "rendered_expanded": {
+          "rows": [
+            "Как скажешь, Cergx . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "diff_bbox": null
+        }
+      },
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "restore_capture": 1,
+        "retry_topic": 1,
+        "after_retry": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "states": {
+        "after_topic900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+          "page_keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "control_missing_capture": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+          "page_keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_retry": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            899,
+            900
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_reply900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "party_members": []
+        },
+        "after_reopen": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            15090,
+            15088
+          ],
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_resume": {
+          "world": [
+            860,
+            716
+          ],
+          "cell": [
+            71,
+            79
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            71,
+            79
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        }
+      },
+      "deliveries": [
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              886,
+              892,
+              6645,
+              4391
+            ],
+            "lines": [
+              "О чем ты хотел поговорить?",
+              "Ни о чем. Пойдем дальше.",
+              "Я хотел, что бы ты подождала меня здесь.",
+              "Я хотел бы поговорить о твоей манере боя."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              899,
+              900
+            ],
+            "lines": [
+              "Как скажешь, Cergx . Только возвращайся, ладно?",
+              "Я не надолго."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1071-zemfira-composed-acceptance/expansion-controls-scale2/acceptance.json",
+      "sha256": "3dc8f39ce4b051558092adc0fc147a2acb5d72080f48c5fc501be917012fcd21",
+      "metadata": {
+        "iteration": 1060,
+        "cycle_id": "RE-C034",
+        "revision": 1,
+        "arm": "expansion-controls",
+        "scale": 2,
+        "run_tag": "expansion-controls-scale2"
+      },
+      "harness_sha256": "82d87f391135b411f0773cb47e6fc28a8968b81d98c89104cb3c536ebd2df0ba",
+      "source_identity": {
+        "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+        "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+        "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+        "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+        "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+        "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+      },
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "rendered": {
+        "rendered_expanded": {
+          "rows": [
+            "Как скажешь, Cergx . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "diff_bbox": null
+        }
+      },
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 6,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_topic900": 1,
+        "after_topic900": 1,
+        "restore_capture": 1,
+        "retry_topic": 1,
+        "after_retry": 1,
+        "select_reply900": 1,
+        "after_reply900": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "states": {
+        "after_topic900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+          "page_keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "control_missing_capture": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": "the admitted hero name is unavailable: the admitted hero name capture is unavailable",
+          "page_keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_retry": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            899,
+            900
+          ],
+          "session_state": null,
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_reply900": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "party_members": []
+        },
+        "after_reopen": {
+          "world": [
+            868,
+            723
+          ],
+          "cell": [
+            72,
+            80
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "page_open": true,
+          "dialogue_index": "zemfira_initial",
+          "dialogue_error": null,
+          "page_keys": [
+            15090,
+            15088
+          ],
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "after_resume": {
+          "world": [
+            860,
+            716
+          ],
+          "cell": [
+            71,
+            79
+          ],
+          "camera": [
+            176,
+            342
+          ],
+          "destination": [
+            71,
+            79
+          ],
+          "page_open": false,
+          "dialogue_index": null,
+          "dialogue_error": null,
+          "page_keys": null,
+          "session_state": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "party_members": [
+            "L2_1.P143_Zemfira"
+          ]
+        }
+      },
+      "deliveries": [
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              886,
+              892,
+              6645,
+              4391
+            ],
+            "lines": [
+              "О чем ты хотел поговорить?",
+              "Ни о чем. Пойдем дальше.",
+              "Я хотел, что бы ты подождала меня здесь.",
+              "Я хотел бы поговорить о твоей манере боя."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              899,
+              900
+            ],
+            "lines": [
+              "Как скажешь, Cergx . Только возвращайся, ладно?",
+              "Я не надолго."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        },
+        {
+          "result": "DISPLAYED",
+          "content": {
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "source": "CSCRIPT_CALCULATED"
+          }
+        },
+        {
+          "result": "CLEARED",
+          "content": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "Rendered expanded/raw checks and actual missing-capture retry/full continuation supported at scales1/2.",
+    "One actual harness hash and six-file identities match all six records/current files; full transitive revision freeze not established.",
+    "Every new1071 JSON still names1060/RE-C034/r1; immutable original IDs preserved.",
+    "No foreign-input run among six assigned records; generated foreign branch lacks restore/retry.",
+    "No decoded native delimiter helper in named1071 tree;1067 retained expander only calls it."
+  ],
+  "verification_performed": "Read-only workflow status, retained JSON parsing and state/delivery/harness inspection; byte-equal archives and canonical suffix,unchanged original acceptance,hash checks on nonowner files. No new RE/game/debugger/probe,tests/builds,ordinary implementation,agents,git or application. Parent verifies completed specialist/provider metadata and applies revision."
+}

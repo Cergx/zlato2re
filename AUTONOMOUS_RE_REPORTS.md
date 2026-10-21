@@ -1,23 +1,26 @@
-<!-- re-reports {"cycle_id":"RE-C036","revision":3,"review_baseline":1070,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C036","revision":4,"review_baseline":1071,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C036 continues r3/G2,original baseline1064,review1070,N3 NEW starts,
-0/3 interval,cycle6/10,firstunused1071. r1 consumed1065–1068=4/4;
-r2 consumed1069–1070=2/3. SIX completed canonical reports/no unfinished IDs.
-r2 PARTIAL,acceptance_met:false: native-backed/admitted Cergx expansion and
-actual-caller missing/foreign rejection are delivered, but rendered899,
-same-revision positive/ablation/restoration and successful post-failure topic
-recovery remain unestablished.1070 loader restoration did not retry6645;
-after_reopen retains886/error,not15090. Original suffix below stays VERBATIM.
-Review reviews/review-RE-C036-r2.md supersedes successful-recovery/no-stale-state
-overclaims and qualifies stale1060/C034 headers,omitted transitive pins and
-initial886-only display checks. Prior r1 corrections remain binding.
-Verbatim pre-r3 plan/reports and revision2-closure.json (cycle_closed:false):
-reviews/archive/RE-C036/. Apply verify-revision/revise with
-reviews/transitions/RE-C036-r2-to-r3.json; NO reset/activation/reporter.
-C035 reporting is acknowledged; do not request it again. This is a new finite
-interval with original acceptance and all six starts preserved,not a cycle close.
+RE-C036 continues r4/G2,original baseline1064,review1071,N3 NEW starts,
+0/3 interval,cycle7/10,firstunused1072. r1 consumed1065–1068=4/4;
+r2 consumed1069–1070=2/3;r3 consumed1071=1/3. SEVEN completed canonical
+reports/no unfinished,failed or interrupted IDs. r3 PARTIAL,acceptance_met:false:
+scheduled expanded/raw899 and successful missing-capture restore→6645 retry/
+full900→15090→movement/clean Quit delivered at scales1/2 on one retained harness.
+Remaining ORIGINAL acceptance: foreign-input restoration/retry,accurate NEW
+IDs/actual required-input pins and retained small native delimiter contract.
+All six1071 JSONs STILL name1060/C034/r1; only six modules historically pinned,
+not formatter/capture/party/relevant transitive inputs. Paths/canonical1071/
+common harness distinguish useful records;do not backdate pins or rewrite them.
+Review reviews/review-RE-C036-r3.md qualifies whole-acceptance/full-freeze/IDs
+overclaims while preserving demonstrated rendered/missing-retry results.
+Prior r1/r2 corrections remain binding. Verbatim pre-r4 plan/reports,
+revision3-closure.json (cycle_closed:false):reviews/archive/RE-C036/.
+Apply verify-revision/revise with reviews/transitions/RE-C036-r3-to-r4.json;
+NO reset/activation/reporter. C035 reporting acknowledged;do not request again.
+All canonical start/report bodies below stay VERBATIM. New finite interval,
+not a cycle close/rename or extension of superseded r3. At10 starts close/reselect.
 
 RE-C035 CLOSED COMPLETED finalr1,acceptance_met:true for its original bounded
 calculated900 outcome,1062–1064=3/4 interval,3/10 unique cycle starts,three

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C036",
+  "revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "status": "superseded",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1064,
+  "review_baseline": 1070,
+  "N": 3,
+  "iteration_range": [
+    1065,
+    1071
+  ],
+  "iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071
+  ],
+  "interval_iterations": [
+    1071
+  ],
+  "counted_starts": 7,
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "completed_reports": 7,
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iterations": [],
+  "cycle_hard_max": 10,
+  "new_review_baseline": 1071,
+  "new_review_budget": 3,
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r3.md",
+      "sha256": "032c9082b4286eb67f15b2e5728581ec69d3fb67f9fd4a53199526bb5874bc61"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r4.md",
+      "sha256": "0a6848f558464315a71da0a3a6f6ff95adcdd76ee34d43b587513fa8ce54559b"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r4.md",
+      "sha256": "63ed055d24c95d3a46d65b3a6c141e6f2f540ee3ec0095c027f670b637ccc39a"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r4.md",
+      "sha256": "66bf13292a06b91b0a4b4882b4e2c36ca57d8f009d99fb403f1fa7e1f5c73911"
+    }
+  ],
+  "canonical_report_suffix_sha256": "0a726535e06e46099a83637d92dff7dccacc50649623f695a9797ec06b8b8016",
+  "original_consumer_acceptance_text_sha256": "49aa777fec8bfc0e85e09e622794b639938472f609d73861a99f6d307342bc2b",
+  "review_path": "reviews/review-RE-C036-r3.md",
+  "reason": "Rendered expanded/raw 899 and missing-capture retry/full continuation now supported on one retained harness. Original acceptance is still incomplete: wrong-context restoration/retry absent; manifest labels remain1060/C034/r1; formatter/capture/transitive pins and small decoded native delimiter contract remain absent from named runs. Finish together without a cycle rename or new producer campaign."
+}
