@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C036",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "status": "partial",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "iteration_range": [
+    1065,
+    1072
+  ],
+  "iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072
+  ],
+  "counted_starts": 8,
+  "completed_reports": 8,
+  "recorded_outcomes": {
+    "1065": "completed",
+    "1066": "completed",
+    "1067": "completed",
+    "1068": "completed",
+    "1069": "completed",
+    "1070": "completed",
+    "1071": "completed",
+    "1072": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "baseline_iteration": 1064,
+  "review_baseline": 1071,
+  "N": 3,
+  "interval_iterations": [
+    1072
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "next_review_baseline": 1072,
+  "next_N": 2,
+  "remaining_cycle_capacity": 2,
+  "cycle_hard_max": 10,
+  "outcome": "PARTIAL: foreign-context restoration/retry and accurate1072/C036/r4 JSON IDs supported, positive/raw/foreign full route at scales1/2 on common retained harness/nine current-matching pins. Actual native delimiter helper body still absent from copied caller file, missing-capture executions absent from new matrix, actual graph/text/render dependencies not all pinned. Original acceptance unchanged; no production regression inferred. Same cycle r5/N2 to finish one composed consumer milestone.",
+  "review_path": "reviews/review-RE-C036-r4.md",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r4.md",
+      "sha256": "677452b0a2fa4b29ca2c0623727440be8b035328c10b96227939a2ca8745e436"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r5.md",
+      "sha256": "aebe84a61f5f93174c6cb9e366411d35ad200ed8d1a61bbc7c4a7d26025b77f3"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r5.md",
+      "sha256": "23e532918f2e106e363845b11cb67965ae199394b0afd9b90cd45c8c291c67fb"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r5.md",
+      "sha256": "0635aecee0a21c691bfc5ec64907198ab8341f7477c57846093b1a66cd2d14f0"
+    }
+  ],
+  "canonical_report_suffix_sha256": "2f010786dd02e91710ddf50a481ae6db24a675abc36c9b63bf061c37b8624bcb",
+  "original_consumer_acceptance_text_sha256": "2aeef9b3002cd48fd1451cd9ed4fd37ac7b45271b93b7de5480df2f6e2db97ba",
+  "completed_means_sha256": "9e033f4f5f4159438a50277936da74a4911095a428ab9c26b16ceba15a3a9643",
+  "report_reset": false,
+  "reporter_required": false
+}

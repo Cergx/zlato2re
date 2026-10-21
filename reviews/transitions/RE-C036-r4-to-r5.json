@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C036-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C036",
+  "next_cycle": "RE-C036",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 1072,
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072
+  ],
+  "review_path": "reviews/review-RE-C036-r4.md",
+  "review_sha256": "92b4bd6cb962194a646d4c9569421cbf519cd5314045a49cf60ad4847697913b",
+  "next_plan_sha256": "6e9b7f3a12496dde776ffd90882a0584f460124be0bbf3ef21aabf08997fa1e0",
+  "global_plan_sha256": "de356fa3e447b9a4f6eb0b7eff9a34d3beed8e682c3379fd99f8f849eb7ddf71",
+  "user_actions_sha256": "b2e8f88ce6c71e69f692c6a30a33f6869edf5e46fd271473e43d0fca6c38ad3f",
+  "reports_sha256": "f8e40f633e68db6ad8d7309037c60af84c07c0d5b3ce998034a89c093d38afdd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r4.md",
+      "sha256": "677452b0a2fa4b29ca2c0623727440be8b035328c10b96227939a2ca8745e436"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r5.md",
+      "sha256": "aebe84a61f5f93174c6cb9e366411d35ad200ed8d1a61bbc7c4a7d26025b77f3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision4-closure.json",
+      "sha256": "d65920735dceaace2d510e16886ff0591245f78bfb1a5e7faad6f918c2918cad"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r5.md",
+      "sha256": "23e532918f2e106e363845b11cb67965ae199394b0afd9b90cd45c8c291c67fb"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r5.md",
+      "sha256": "0635aecee0a21c691bfc5ec64907198ab8341f7477c57846093b1a66cd2d14f0"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C036/revision4-closure.json",
+  "verification_path": "reviews/archive/RE-C036/revision5-verification.json",
+  "verification_sha256": "1789e26bfa188264846b1c0f623bc944311bb38ac2fe380e21d5e6d42d9c7a36",
+  "recovery_path": "reviews/transitions/RE-C036-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "af6bf3d42f615660820cde26d51c757900a81fed7f9eb6b4faf6a4ef323a6ff4",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1064,
+  "cycle_started_iterations": 8,
+  "old_interval_starts_consumed": 1,
+  "old_interval_budget": 3,
+  "old_interval_unused_starts": 2,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 2,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "2f010786dd02e91710ddf50a481ae6db24a675abc36c9b63bf061c37b8624bcb",
+  "original_consumer_acceptance_text_sha256": "2aeef9b3002cd48fd1451cd9ed4fd37ac7b45271b93b7de5480df2f6e2db97ba",
+  "completed_means_sha256": "9e033f4f5f4159438a50277936da74a4911095a428ab9c26b16ceba15a3a9643",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "state_alignment_instructions": [
+    "Keep high-water1072/all lessons/history and eight starts/reports; record r4 PARTIAL,acceptance_met:false,1/3 interval,8/10 cycle,no unfinished IDs.",
+    "Preserve actual1072 foreign restoration/retry,correct NEW IDs,rendered positive/ablation/full route;1071 missing recovery remains separately supported. Qualify all-four-gaps/full-acceptance/helper-body/complete-pins claims: copied file has only helper CALL,new matrix has no missing arm,nine pins omit actual graph/text/render dependencies. Preserve evidence originals.",
+    "Set sole Current NEXT to the exact executable instruction in this receipt and review; after completed specialist/provider verification and verify-revision,default applies revise. No activation/reporter/reset."
+  ],
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C036-r4-to-r5.json with verify-revision; align factual STATE/sole NEXT preserving1072/all lessons/history and the r4 review corrections,then apply revise (not activate). RE-C036 remains OPEN r5/G2,original baseline1064,review1072,N2 NEW,0/2 interval,cycle8/10,firstunused1073. Re-read live status/STATE/plan/mode/STOP/one-primary/ownership; begin1073 ONCE to finish unchanged original composed name-input-to-render acceptance: retain actual native delimiter helper body,complete finite required graph/text/render/effect input pins,and execute accurately labelled positive/connection-only ablation/missing->restore->6645 retry/foreign->restore->6645 retry at scales1/2 on ONE retained harness/source/input revision through scheduled expanded/raw899,900/session15090/movement/clean Quit. Preserve1072 foreign recovery and ID correction plus1071 missing recovery separately; no setter/native892 campaign,new subsystem or user gate. Review on acceptance or by2 new starts;at cycle10 close honestly/reselect. No cycle close,report reset,activation or reporter now.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C036-r4-to-r5.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C036-r4-to-r5.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": null,
+  "remaining_technical_work": "Same-cycle original acceptance: actual delimiter helper body,complete same-revision missing/foreign/positive/ablation matrix and finite required-input pins. No production regression inferred; no user-only prerequisite.",
+  "reviewer_verification": "Preimage archives byte-verified before replacement; eight-start canonical suffix is byte-exact after repairing edit/MV newline normalization; numbered acceptance/Completed means unchanged. Six retained records,harness/current nine pins and actual dependencies audited; nonowner/evidence/run hashes preserved. Recovery index written after owner edits,as explicitly recorded. Ready receipt written LAST. Parent owns STATE/status alignment,metadata verification,application and future runtime checks. No runtime/tests/builds/agents/git/model-map change."
+}
