@@ -87,3 +87,25 @@ after required transition/reporting/live mode/STOP/one-primary/ownership gates.
 
 **Next.** Iteration1076 is the real-Tk consumer acceptance of the 4391 → 4394 → 4443 route at scales 1 and 2: the scheduled 9741 and 568 controls with the correct raw and presented text, the policy stored on the correct admitted companion and the reader's result, the source-supported continuation and the re-entry preserving it, the resumed movement and the clean Quit — followed by the effect-only ablation with its restoration and the wrong-actor and unsupported-policy controls through the actual caller, on one retained harness/production/input revision. Evidence: `evidence/product-iteration-1075.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1076, "iteration_id": "Iteration1076", "cycle_id": "RE-C037", "started_utc": "2026-10-21T11:23:09.890013+00:00"} -->
+
+<!-- re-report {"iteration": 1076, "iteration_id": "Iteration1076", "cycle_id": "RE-C037", "outcome": "completed", "body_sha256": "e5d2e7ca00cc40dd8a57e2b15ab13c1597571d0001e03b5d2e7f6e3cc08c46f3"} -->
+# Iteration1076 — RE-C037 r1 (G2, 3/4) — the authored 4443 ally-policy effect accepted in the real consumer
+
+**Outcome: completed.** The authored 4443 branch now runs in the real viewer with its real effect, and that effect is discriminated by an effect-only ablation and by two refused-input controls at scales 1 and 2.
+
+**The real consumer executes the authored 4443 route with its effect (proven runtime, real Tk, scales 1 and 2).** The initial page 886, the reply 4391 opens the authored page 4394 (`Конечно. Что ты хотал?`), the reply 4443 opens the authored page 9741 (`Хорошо, я так и сделаю.`) with the reply 568 (`*уйти*`), and the policy is stored on the correct admitted companion with the reader's result — the person `L2_1.P143_Zemfira`, the native policy code 1, the policy name `CMD_ALLY_ALL_TARGET` and the readback `POLICY_SET`. The scheduled 9741 and 568 rows are verified on the RENDERED surface with an empty difference.
+
+**The authored continuation and the re-entry preserve the effect (proven runtime, scales 1 and 2).** The continuation 568 closes the dialogue as the graph requires, the re-entry shows the initial page again (the 4443 branch writes no state) and the stored policy is still read back as `POLICY_SET` after the re-entry. The route ends with the resumed movement and the clean Quit.
+
+**The effect connection is load-bearing and the reader discriminates it (proven runtime, scales 1 and 2).** With ONLY the command→policy application removed, the page 9741 is still delivered and still renders the authored rows, but no policy is stored and the reader reads `NO_POLICY` — the reader distinguishes the ablated execution from the restored one, which is the acceptance oracle the plan requires.
+
+**The refused inputs fail honestly (proven runtime, scales 1 and 2).** With the named actor outside the admitted roster, and with the packaged policy name not one of the native literals, the command is refused — the page 9741 is NOT published, no record is delivered, a visible error names the refusal, and the session state, the party roster and the stored policy are untouched. The refused page is then dismissed and the supported route is restored in the same session, so no stale state is left behind.
+
+**The acceptance artifacts belong to this milestone** (iteration 1076, cycle RE-C037, revision 1) with the complete 39-path import closure pinned.
+
+**Nothing was fabricated.** No attack, damage, formation, follow behaviour or target selection is simulated, the native's decision stays unsupported and is reported as such, the port's refusals are PORT-level strictness (the native writes to a NULL record), and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Next.** The r1 interval review is due: it decides whether RE-C037 closes with the honest remaining limits — the native decision is not simulated, the native's search scope is the partner's own group list while the port's admitted roster is the hero's party (they coincide for this branch), the refusals are port-level strictness, the native 892/900 results, closure and re-entry stay unobserved, the 4462 and 4502 siblings stay unsupported, the party roster moves no actor — or whether the same cycle continues with a new finite budget for the native decision, the 4462 sibling or the party scope. Evidence: `evidence/product-iteration-1076.json`; runs: `runs/iteration1076-zemfira-ally-acceptance/`.
+<!-- /re-report -->

@@ -3358,6 +3358,7 @@ def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
         'state_writes': result['state_writes'],
         'item_commands': result['item_commands'],
         'party_commands': result['party_commands'],
+        'policy_commands': result['policy_commands'],
         'close_requested': result['close_requested'],
     }
 

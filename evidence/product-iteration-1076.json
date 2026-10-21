@@ -1,0 +1,62 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1076,
+  "cycle_id": "RE-C037",
+  "cycle_revision": 1,
+  "title": "The authored 4443 ally-policy effect is accepted in the real consumer: the policy is stored on the correct admitted companion, read back, and discriminated by an ablation and two refused controls",
+  "status": "CONSUMER_ACCEPTANCE_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "Does the real viewer execute the authored 4391 -> 4394 -> 4443 route with its real effect - the policy stored on the correct admitted companion and read back by the supported reader - and do the ablation and the refused inputs fail honestly?",
+  "method": "One frozen harness and production revision with four arms at scales 1 and 2: the positive route, the effect-only ablation, the wrong-actor control and the unsupported-policy control.",
+  "uncertainty_reduced": [
+    "THE REAL CONSUMER EXECUTES THE AUTHORED 4443 ROUTE WITH ITS EFFECT (PROVEN_RUNTIME, real Tk, scales 1 and 2): the initial page 886, the reply 4391 opens the authored page 4394 ('Конечно. Что ты хотал?'), the reply 4443 opens the authored page 9741 ('Хорошо, я так и сделаю.') with the reply 568 ('*уйти*'), and the policy is stored on the correct admitted companion with the reader's result: the person L2_1.P143_Zemfira, the native policy code 1, the policy name CMD_ALLY_ALL_TARGET and the readback POLICY_SET. The scheduled 9741 and 568 rows are verified on the RENDERED surface with an empty difference.",
+    "THE AUTHORED CONTINUATION AND THE RE-ENTRY PRESERVE THE EFFECT (PROVEN_RUNTIME, scales 1 and 2): the continuation 568 closes the dialogue as the graph requires, the re-entry shows the initial page again (the 4443 branch writes no state), and the stored policy is still read back as POLICY_SET after the re-entry. The route ends with the resumed movement and the clean Quit, 0 errors and 0 failures.",
+    "THE EFFECT CONNECTION IS LOAD-BEARING AND THE READER DISCRIMINATES IT (PROVEN_RUNTIME, scales 1 and 2): with ONLY the command->policy application removed, the page 9741 is still delivered and still renders the authored rows, but no policy is stored and the reader reads NO_POLICY - the reader distinguishes the ablated execution from the restored one, which is the acceptance oracle the plan requires.",
+    "THE REFUSED INPUTS FAIL HONESTLY (PROVEN_RUNTIME, scales 1 and 2): with the named actor outside the admitted roster, and with the packaged policy name not one of the native literals, the command is refused - the page 9741 is NOT published, no record is delivered, a visible error names the refusal, and the session state, the party roster and the stored policy are untouched. The refused page is then dismissed and the supported route is restored in the same session, so no stale state is left behind.",
+    "THE ACCEPTANCE ARTIFACTS BELONG TO THIS MILESTONE: the records identify iteration 1076, cycle RE-C037 and revision 1, with their own run directories, and they pin the complete 39-path import closure of the route.",
+    "NOTHING WAS FABRICATED: no attack, damage, formation, follow behaviour or target selection is simulated, the native's decision (which needs the actor's LIFE threshold and the current target) stays unsupported and is reported as such, the port's wrong-actor refusal and its unknown-policy refusal are PORT-level strictness - the native would write to a NULL record - and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "new_executable_gameplay_behavior": [
+    "replay/input_play.py: the calculated Земфира page carries the ordered policy commands, so the viewer's branch application applies the native command to the correct companion instead of dropping it."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "files": [
+      "replay/input_play.py"
+    ],
+    "reason": "The page producer had to carry the branch's policy commands; the effect itself was integrated in Iteration1075."
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-scale1", "result": "clean_exit true; 0 errors, 0 failures; the policy is stored on L2_1.P143_Zemfira with the code 1 and the readback POLICY_SET, the rendered 9741/568 rows match exactly, and the policy survives the re-entry"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures; the page is delivered and rendered but no policy is stored and the reader reads NO_POLICY"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-ablation-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-wrong-actor-scale1", "result": "clean_exit true; 0 errors, 0 failures; the command is refused, the page is not published, the error is visible and no state, roster or policy mutation happens"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-wrong-actor-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-unsupported-policy-scale1", "result": "clean_exit true; 0 errors, 0 failures; the unknown policy name is refused the same way"},
+      {"run": "runs/iteration1076-zemfira-ally-acceptance/ally-unsupported-policy-scale2", "result": "the same at scale 2"}
+    ],
+    "artifacts": [
+      "runs/iteration1076-zemfira-ally-acceptance/viewer_verify.py - the frozen harness revision",
+      "runs/iteration1076-zemfira-ally-acceptance/build_harness.py - the build of the harness revision",
+      "runs/iteration1076-zemfira-ally-acceptance/native-name-boundary-helper.txt - the decoded Server.dll FUN_14043614 helper with the disassembly sha256"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 436 tests OK"
+    }
+  },
+  "remaining_limits": [
+    "The native decision - a policy with a target acts, a policy without a target switches to attack, no policy or a low LIFE switches to flee - is NOT simulated: the port models the stored policy and its readback only, and the reader reports the decision as unsupported with that limit recorded.",
+    "The native's search scope is the dialogue partner's own group list, while the port's admitted roster is the hero's party; for this branch the named member is the dialogue partner itself, so the two coincide, and that coincidence is recorded rather than papered over.",
+    "The wrong-actor and unknown-policy refusals are PORT-level strictness: the native writes to a NULL record without a null check.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4462 and 4502 siblings stay unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "next_milestone": "The RE-C037 r1 consumer acceptance is achieved for the authored 4443 ally-policy effect: the effect is stored on the correct admitted companion, read back, preserved across the continuation and the re-entry, and discriminated by the effect-only ablation and the two refused controls at scales 1/2. The next bounded step is the r1 interval review, which should close RE-C037 with the honest remaining limits or extend the same cycle with a new finite budget for the native decision, the 4462 sibling or the party scope.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1076
+  }
+}
