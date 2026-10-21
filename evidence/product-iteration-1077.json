@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1077,
+  "cycle_id": "RE-C037",
+  "cycle_revision": 2,
+  "title": "The composed restoration and retry acceptance is finished: every refused or ablated arm restores its input or effect in-session and the same route is retried through the real controls",
+  "status": "RESTORATION_ACCEPTANCE_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "After a refused policy command or an effect-only ablation, does the restoration really work - does the same authored route, retried through the actual reply controls, publish the authored page 9741 and apply the effect again?",
+  "method": "One frozen harness and production revision with four arms at scales 1 and 2: the positive route, the effect-only ablation, the wrong-actor control and the unsupported-policy control, each of the three non-positive arms now restoring its input or effect in-session and retrying the route.",
+  "uncertainty_reduced": [
+    "THE EFFECT-ONLY ABLATION IS NOW MATCHED BY AN IN-SESSION RESTORATION (PROVEN_RUNTIME, real Tk, scales 1 and 2): with ONLY the command->policy application removed the page 9741 is delivered and the reader reads NO_POLICY; the effect connection is then restored in the SAME session, the route 4391 -> 4443 is retried through the real reply controls, and the reader reads POLICY_SET again with the native code 1 on L2_1.P143_Zemfira - the matched restoration the r1 review found missing.",
+    "BOTH REFUSED INPUTS ARE NOW RESTORED AND RETRIED (PROVEN_RUNTIME, scales 1 and 2): with the named actor outside the admitted roster, and with the packaged policy name not one of the native literals, the command is refused - the page 9741 is not published, no record is delivered, a visible error names the refusal and the session state, the party roster and the stored policy are untouched. The input is then restored in the same session (the roster resp. the native policy table) and the same route is retried: the page 9741 is published and the policy is stored on the correct admitted companion with the native code 1.",
+    "THE RESTORED ROUTE COMPLETES THE AUTHORED CONTINUATION (PROVEN_RUNTIME, scales 1 and 2): after the restored 9741 the continuation 568 closes the dialogue as the graph requires, the re-entry shows the initial page again and the restored policy is still read back as POLICY_SET; the route ends with the resumed movement and the clean Quit, 0 errors and 0 failures in all eight sessions.",
+    "THE ACCEPTANCE ARTIFACTS BELONG TO THIS MILESTONE: the records identify iteration 1077, cycle RE-C037 and revision 2, with their own run directories and the complete 39-path import closure pinned; the native helper artifact travels with the run and the disassembly's sha256 is recorded in it.",
+    "NOTHING WAS FABRICATED: no attack, damage, formation, follow behaviour or target selection is simulated, the native's decision stays unsupported and is reported as such, the port's refusals remain PORT-level strictness (the native writes to a NULL record), the 4462 sibling still has no consumer acceptance of its own, and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is the missing acceptance half - the composed restoration and retry through the real controls - on the frozen revision the r1 review inspected; the production code is unchanged since Iteration1076."
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-scale1", "result": "clean_exit true; 0 errors, 0 failures; the positive route with the policy stored, the rendered 9741/568 rows, the continuation, the re-entry and the clean Quit"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures; NO_POLICY under the ablation, then the in-session restoration and the retried route read POLICY_SET again"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-ablation-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-wrong-actor-scale1", "result": "clean_exit true; 0 errors, 0 failures; the refusal with no mutation, then the restored roster and the retried route with the policy stored"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-wrong-actor-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-unsupported-policy-scale1", "result": "clean_exit true; 0 errors, 0 failures; the refusal, then the restored native policy table and the retried route with the policy stored"},
+      {"run": "runs/iteration1077-zemfira-ally-restoration/ally-unsupported-policy-scale2", "result": "the same at scale 2"}
+    ],
+    "artifacts": [
+      "runs/iteration1077-zemfira-ally-restoration/viewer_verify.py - the frozen harness revision with the restoration and retry chain",
+      "runs/iteration1077-zemfira-ally-restoration/build_harness.py - the build of the harness revision",
+      "runs/iteration1077-zemfira-ally-restoration/native-name-boundary-helper.txt - the decoded Server.dll FUN_14043614 helper with the disassembly sha256"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 437 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native combat decisions remain unsupported: the port models the stored policy and its readback, and the reader reports the decision as unsupported with the LIFE threshold and the current target named as the reason.",
+    "The admitted roster scope stays explicit: the native's search scope is the dialogue partner's own group list, the port's admitted roster is the hero's party, and for this branch the named member is the partner itself.",
+    "The 4462 sibling evaluates (the page 4512 with the CMD_ALLY_DO_NOT_FIGHT policy, whose code 0 the native reader treats as no order) but has no consumer acceptance of its own.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4502 sibling stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "next_milestone": "The RE-C037 r2 composed acceptance is complete: the positive route, the effect-only ablation with its in-session restoration, and both refused inputs with their restoration and retry all pass at scales 1/2. The next bounded step is the r2 interval review, which should close RE-C037 with the honest remaining limits or extend the same cycle with its last start for the bounded native-state decision work with recovered input producers.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1077
+  }
+}

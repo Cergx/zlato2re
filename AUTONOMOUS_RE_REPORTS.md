@@ -110,3 +110,23 @@ after required revision/live mode/STOP/one-primary/ownership gates.
 
 **Next.** The r1 interval review is due: it decides whether RE-C037 closes with the honest remaining limits — the native decision is not simulated, the native's search scope is the partner's own group list while the port's admitted roster is the hero's party (they coincide for this branch), the refusals are port-level strictness, the native 892/900 results, closure and re-entry stay unobserved, the 4462 and 4502 siblings stay unsupported, the party roster moves no actor — or whether the same cycle continues with a new finite budget for the native decision, the 4462 sibling or the party scope. Evidence: `evidence/product-iteration-1076.json`; runs: `runs/iteration1076-zemfira-ally-acceptance/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1077, "iteration_id": "Iteration1077", "cycle_id": "RE-C037", "started_utc": "2026-10-21T11:54:32.002454+00:00"} -->
+
+<!-- re-report {"iteration": 1077, "iteration_id": "Iteration1077", "cycle_id": "RE-C037", "outcome": "completed", "body_sha256": "6e46b0fe578836fb4f8624f9f0f94de3298d639b21dd5282be72768ec6a29a71"} -->
+# Iteration1077 — RE-C037 r2 (G2, 1/2) — the composed restoration and retry acceptance finished
+
+**Outcome: completed.** The half of the acceptance the r1 review found missing is now in place: every refused or ablated arm restores its input or effect in-session and the same route is retried through the actual reply controls.
+
+**The effect-only ablation is now matched by an in-session restoration (proven runtime, real Tk, scales 1 and 2).** With ONLY the command→policy application removed the page 9741 is delivered and the reader reads `NO_POLICY`; the effect connection is then restored in the SAME session, the route 4391 → 4443 is retried through the real reply controls, and the reader reads `POLICY_SET` again with the native code 1 on `L2_1.P143_Zemfira`.
+
+**Both refused inputs are now restored and retried (proven runtime, scales 1 and 2).** With the named actor outside the admitted roster, and with the packaged policy name not one of the native literals, the command is refused — the page 9741 is not published, no record is delivered, a visible error names the refusal, and the session state, the party roster and the stored policy are untouched. The input is then restored in the same session (the roster resp. the native policy table) and the same route is retried: the page 9741 is published and the policy is stored on the correct admitted companion with the native code 1.
+
+**The restored route completes the authored continuation (proven runtime, scales 1 and 2).** After the restored 9741 the continuation 568 closes the dialogue as the graph requires, the re-entry shows the initial page again and the restored policy is still read back as `POLICY_SET`; all eight sessions end with the resumed movement and the clean Quit, 0 errors and 0 failures.
+
+**The acceptance artifacts belong to this milestone** (iteration 1077, cycle RE-C037, revision 2) with the complete 39-path import closure pinned and the native helper artifact's disassembly sha256 recorded.
+
+**Nothing was fabricated.** No attack, damage, formation, follow behaviour or target selection is simulated, the native's decision stays unsupported and is reported as such, the port's refusals remain PORT-level strictness, the 4462 sibling still has no consumer acceptance of its own, and the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.
+
+**Next.** The r2 interval review is due: it decides whether RE-C037 closes with the honest remaining limits — the native combat decisions stay unsupported, the admitted roster scope stays explicit, the 4462 sibling evaluates but has no consumer acceptance of its own, the native 892/900 results, closure and re-entry stay unobserved, the 4502 sibling stays unsupported, the party roster moves no actor — or whether the same cycle continues with its last start for the bounded native-state decision work with recovered input producers, which the r1 review named as the preferred direction after genuine closure. Evidence: `evidence/product-iteration-1077.json`; runs: `runs/iteration1077-zemfira-ally-restoration/`.
+<!-- /re-report -->
