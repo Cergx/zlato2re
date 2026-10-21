@@ -215,3 +215,25 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** The r4 interval review is due: it decides whether RE-C036 closes with the honest remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or whether the same cycle continues with a new finite budget. Evidence: `evidence/product-iteration-1072.json`; runs: `runs/iteration1072-zemfira-composed-acceptance/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1073, "iteration_id": "Iteration1073", "cycle_id": "RE-C036", "started_utc": "2026-10-21T10:41:39.412175+00:00"} -->
+
+<!-- re-report {"iteration": 1073, "iteration_id": "Iteration1073", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "c326b284b0cd5c9d01a434bdca45a3b4bcfbdfca653b11666b6e45f3a3d33e39"} -->
+# Iteration1073 — RE-C036 r5 (G2, 1/2) — the full matrix on one frozen revision
+
+**Outcome: completed.** The r4 review's three remaining gaps are closed: the run carries the actual native helper body, the full four-arm matrix runs on this one frozen revision, and the source pins are the complete import closure.
+
+**The full matrix passes on one frozen revision (proven runtime, real Tk, eight sessions).** The positive arm, the connection-only ablation, the missing-capture arm and the foreign-capture arm each run at scales 1 and 2 with 0 errors, 0 failures and 0 callback exceptions. The missing-capture recovery is therefore proven ON THIS MATRIX and not only in 1071, which was the r4 review's second gap.
+
+**Both rejection arms restore and retry (proven runtime, scales 1 and 2).** With the admitted capture unavailable the topic reply fails closed with a visible error and no state or roster mutation; with a capture of another session the same refusal happens with the wrong-context error. In both arms the loader is restored in the same session, the 6645 reply is retried, the topic page 899/900 is recovered with the expanded text, and the route continues through 900, the re-entry page 15090, the movement and the clean Quit.
+
+**The rendered discrimination is unchanged on this revision.** The positive and the retried arms render the expanded rows with an empty difference, and the ablation arm renders the RAW packaged rows with an empty difference.
+
+**The source pins are now the complete import closure (review gap closed).** The acceptance records pin 39 paths — the transitive local import closure of the route's modules, among them `cs_reader.py`, `sdb_text.py`, `scene_render.py` and `entity_presentation.py`, plus the admitted capture — so every module the route can execute is recorded, not only the six that were named before.
+
+**The actual native helper body travels with the run (review gap closed).** The run directory carries `native-name-boundary-helper.txt` with the decoded Server.dll `FUN_14043614` instructions — the name ends at the first space, carriage return, tab or line feed — next to the token expander that calls it, so the contract the port implements is attributable from the run itself and not only from a call site.
+
+**Nothing was fabricated.** The presented name is the native session's own admitted value, no token was guessed away, the raw SDB text is unchanged and separately attributable, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices.
+
+**Next.** The r5 interval review is due. The cycle is at nine of ten unique starts, so the review should close RE-C036 honestly with the remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or extend the same cycle with its last start. Evidence: `evidence/product-iteration-1073.json`; runs: `runs/iteration1073-zemfira-full-matrix/`.
+<!-- /re-report -->

@@ -1,0 +1,57 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1073,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 5,
+  "title": "The full matrix on one frozen revision: positive, ablation, missing-capture and foreign-capture, with complete pins and the native helper body",
+  "status": "FULL_MATRIX_ACCEPTED_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "Does the whole route hold on ONE frozen revision for all four arms - the positive route, the connection-only ablation, the missing admitted capture and the foreign capture - with each rejection restored and retried, and with a complete dependency record?",
+  "method": "One new harness revision with the r4 review's three gaps closed, run as eight fresh real-Tk RL_5 sessions: four arms at scales 1 and 2.",
+  "uncertainty_reduced": [
+    "THE FULL MATRIX PASSES ON ONE FROZEN REVISION (PROVEN_RUNTIME, real Tk, eight sessions): the positive arm, the connection-only ablation, the missing-capture arm and the foreign-capture arm each run at scales 1 and 2 with 0 errors, 0 failures and 0 callback exceptions. The missing-capture recovery is therefore proven ON THIS MATRIX and not only in 1071, which was the r4 review's second gap.",
+    "BOTH REJECTION ARMS RESTORE AND RETRY (PROVEN_RUNTIME, scales 1 and 2): with the admitted capture unavailable the topic reply fails closed with a visible error and no state or roster mutation; with a capture of another session the same refusal happens with the wrong-context error. In both arms the loader is restored in the same session, the 6645 reply is retried, the topic page 899/900 is recovered with the expanded text and the route continues through 900, the re-entry page 15090, the movement and the clean Quit.",
+    "THE RENDERED DISCRIMINATION IS UNCHANGED ON THIS REVISION (PROVEN_RUNTIME, scales 1 and 2): the positive and the retried arms render the expanded rows with an empty difference and the ablation arm renders the RAW packaged rows with an empty difference.",
+    "THE SOURCE PINS ARE NOW THE COMPLETE IMPORT CLOSURE (review gap closed): the acceptance records pin 39 paths - the transitive local import closure of the route's modules, among them cs_reader.py, sdb_text.py, scene_render.py and entity_presentation.py, plus the admitted capture - so every module the route can execute is recorded, not only the six that were named before.",
+    "THE ACTUAL NATIVE HELPER BODY TRAVELS WITH THE RUN (review gap closed): the run directory carries native-name-boundary-helper.txt with the decoded Server.dll FUN_14043614 instructions (the name ends at the first space, carriage return, tab or line feed) next to the token expander that calls it, so the contract the port implements is attributable from the run itself and not only from a call site.",
+    "NOTHING WAS FABRICATED: the presented name is the native session's own admitted value, no token was guessed away, the raw SDB text is unchanged and separately attributable, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone closes the r4 review's artifact and provenance gaps on one frozen revision; the production code is unchanged since Iteration1070 and the suite stays green at 427 tests."
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1073-zemfira-full-matrix/composed-scale1", "result": "clean_exit true; 0 errors, 0 failures; the rendered topic dialoguE box matches the expanded rows exactly and the route completes"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/composed-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/expansion-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures; the rendered dialoguE box matches the RAW packaged rows exactly"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/expansion-ablation-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/expansion-controls-scale1", "result": "clean_exit true; 0 errors, 0 failures; the missing capture is refused, restored, retried and the topic page is recovered and rendered"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/expansion-controls-scale2", "result": "the same at scale 2"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/expansion-wrong-context-scale1", "result": "clean_exit true; 0 errors, 0 failures; the foreign capture is refused, restored, retried and the topic page is recovered and rendered"},
+      {"run": "runs/iteration1073-zemfira-full-matrix/expansion-wrong-context-scale2", "result": "the same at scale 2"}
+    ],
+    "artifacts": [
+      "runs/iteration1073-zemfira-full-matrix/viewer_verify.py - the frozen harness revision",
+      "runs/iteration1073-zemfira-full-matrix/native-name-boundary-helper.txt - the decoded Server.dll FUN_14043614 helper body",
+      "runs/iteration1073-zemfira-full-matrix/decompiled-token-expander.txt - the decoded token expander",
+      "runs/iteration1073-zemfira-full-matrix/build_harness.py - the build of the harness revision"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 427 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The engine's setter of the native runtime default table (DAT_1407fcc8+4) is not located, so the value is admitted from the session rather than derived statically.",
+    "The other packaged tokens ('%%money', '%%price', '%%race_race') stay unsupported: their native values are runtime values this port does not have.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position."
+  ],
+  "next_milestone": "The r5 full matrix is complete with all three r4 gaps closed. The next bounded step is the r5 interval review, which should close RE-C036 with the honest remaining limits - the cycle is at 9 of 10 unique starts, and at ten the cycle closes honestly and reselects - or extend the same cycle with the last start.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1073
+  }
+}
