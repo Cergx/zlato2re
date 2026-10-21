@@ -1,0 +1,1058 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C037",
+  "successor_cycle": "RE-C038",
+  "kind": "strategic_closure_verification",
+  "verification_scope": "Read-only parsing/hashing of retained runtime evidence and workflow docs; no new game/tests/builds/research.",
+  "pre_reset": {
+    "all_four_preimages_archived_verbatim": true,
+    "archive_verification_before_report_reset": true,
+    "final_revision": 2,
+    "canonical_start_ids": [
+      1074,
+      1075,
+      1076,
+      1077
+    ],
+    "canonical_report_ids": [
+      1074,
+      1075,
+      1076,
+      1077
+    ],
+    "all_recorded_outcomes": "completed",
+    "unfinished_ids": [],
+    "closure_review_successor_validated": true
+  },
+  "post_reset": {
+    "next_cycle": "RE-C038",
+    "revision": 1,
+    "N": 4,
+    "baseline_iteration": 1077,
+    "review_baseline": 1077,
+    "active_report_starts": 0,
+    "active_final_reports": 0,
+    "nonowner_hashes_unchanged": true,
+    "factual_high_water_preserved": 1077,
+    "ready_receipt_written_after_this_verification": true
+  },
+  "retained_acceptance": {
+    "population": "eight1077 records,four named arms at scales1/2;1076 eight predecessors inspected for comparison",
+    "count": 8,
+    "all_ids_correct": true,
+    "all_errors_failures_callback_errors_empty": true,
+    "all_actual_quit_invocations": 1,
+    "harness_sha256": "1e621514a68b06f9b2a34ce9eac8983141696b0d8a9b17cbeef22c2bf0793325",
+    "finite_source_map_count": 39,
+    "finite_current_mismatches": [],
+    "finite_map_matches1076": true,
+    "recoveries": 6,
+    "each_actual_restored_route_controls": 1,
+    "each_restored_delivery_delta": 1,
+    "restored_policy_code": 1,
+    "restored_policy_readback": "POLICY_SET",
+    "all_reentry_policy_code": 1,
+    "all_resume_cell": [
+      71,
+      79
+    ],
+    "separate_restored_pixel_assertion": false
+  },
+  "consumer_results": [
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-ablation-scale1/acceptance.json",
+      "sha256": "5b74c45afe27cc1f0dc3a3300bf759d3c46ae9a185f0f07bb2efb269632d3300",
+      "arm": "ally-ablation",
+      "scale": 1,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "after_dismiss_ablated": 1,
+        "restore_route": 1,
+        "reopen_target": 2,
+        "after_reopen": 2,
+        "select_4391_restored": 1,
+        "after_4391_restored": 1,
+        "select_4443_restored": 1,
+        "after_4443_restored": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "initial_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": null,
+        "policy_name": null,
+        "readback": "NO_POLICY",
+        "decision": "FLEE",
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "restored_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_delivery_index": 6,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": {
+        "rows": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ],
+        "diff_bbox": null
+      },
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-ablation-scale2/acceptance.json",
+      "sha256": "4fe6aed5185db4ddad3aa5e85739e9ba57b9397e4c3659f86df6c05445e45524",
+      "arm": "ally-ablation",
+      "scale": 2,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "after_dismiss_ablated": 1,
+        "restore_route": 1,
+        "reopen_target": 2,
+        "after_reopen": 2,
+        "select_4391_restored": 1,
+        "after_4391_restored": 1,
+        "select_4443_restored": 1,
+        "after_4443_restored": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "initial_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": null,
+        "policy_name": null,
+        "readback": "NO_POLICY",
+        "decision": "FLEE",
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "restored_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_delivery_index": 6,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": {
+        "rows": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ],
+        "diff_bbox": null
+      },
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-scale1/acceptance.json",
+      "sha256": "aa23708832c92e2ccd005b0970e4fcb6c800e2a424aee4d65645696df3bee382",
+      "arm": "ally",
+      "scale": 1,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "initial_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_page": null,
+      "restored_policy": null,
+      "restored_delivery_index": null,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": {
+        "rows": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ],
+        "diff_bbox": null
+      },
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-scale2/acceptance.json",
+      "sha256": "2791f456343c848d631d711a8244ac713a54bcf1ba3e0092ec4ad74639c04f92",
+      "arm": "ally",
+      "scale": 2,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "initial_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_page": null,
+      "restored_policy": null,
+      "restored_delivery_index": null,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": {
+        "rows": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ],
+        "diff_bbox": null
+      },
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-unsupported-policy-scale1/acceptance.json",
+      "sha256": "f4f8f3e1e4baa17c816b226733338aab9b7863faf08486f97d694b91360c1bae",
+      "arm": "ally-unsupported-policy",
+      "scale": 1,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "dismiss_refused": 1,
+        "after_dismiss_refused": 1,
+        "restore_route": 1,
+        "reopen_target": 2,
+        "after_reopen": 2,
+        "select_4391_restored": 1,
+        "after_4391_restored": 1,
+        "select_4443_restored": 1,
+        "after_4443_restored": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "unknown ally policy 'CMD_ALLY_ALL_TARGET'",
+        "page_keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "initial_policy": null,
+      "restored_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "restored_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_delivery_index": 5,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": null,
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-unsupported-policy-scale2/acceptance.json",
+      "sha256": "0e720b6eb685321dfc6c173d6a4b77f257bae0be8d5867035d09eb4a4be6eef2",
+      "arm": "ally-unsupported-policy",
+      "scale": 2,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "dismiss_refused": 1,
+        "after_dismiss_refused": 1,
+        "restore_route": 1,
+        "reopen_target": 2,
+        "after_reopen": 2,
+        "select_4391_restored": 1,
+        "after_4391_restored": 1,
+        "select_4443_restored": 1,
+        "after_4443_restored": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "unknown ally policy 'CMD_ALLY_ALL_TARGET'",
+        "page_keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "initial_policy": null,
+      "restored_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "restored_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_delivery_index": 5,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": null,
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-wrong-actor-scale1/acceptance.json",
+      "sha256": "e9d34ede86c6706050a25d35b26b20bae6079d5d16888ae149ea65357a6ce5b8",
+      "arm": "ally-wrong-actor",
+      "scale": 1,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "dismiss_refused": 1,
+        "after_dismiss_refused": 1,
+        "restore_route": 1,
+        "reopen_target": 2,
+        "after_reopen": 2,
+        "select_4391_restored": 1,
+        "after_4391_restored": 1,
+        "select_4443_restored": 1,
+        "after_4443_restored": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the ally policy target 'L2_1.P143_Zemfira' is not in the party",
+        "page_keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "session_state": null,
+        "party_members": []
+      },
+      "initial_policy": null,
+      "restored_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "restored_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_delivery_index": 5,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": null,
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    },
+    {
+      "path": "runs/iteration1077-zemfira-ally-restoration/ally-wrong-actor-scale2/acceptance.json",
+      "sha256": "a81c7eb06e0957bc999154b2e49b103ff99730bbc587fd442329070add2f1909",
+      "arm": "ally-wrong-actor",
+      "scale": 2,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 6,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_4391": 1,
+        "after_4391": 1,
+        "select_4443": 1,
+        "after_4443": 1,
+        "dismiss_refused": 1,
+        "after_dismiss_refused": 1,
+        "restore_route": 1,
+        "reopen_target": 2,
+        "after_reopen": 2,
+        "select_4391_restored": 1,
+        "after_4391_restored": 1,
+        "select_4443_restored": 1,
+        "after_4443_restored": 1,
+        "select_568": 1,
+        "after_568": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "failed_or_initial_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": "the ally policy target 'L2_1.P143_Zemfira' is not in the party",
+        "page_keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "session_state": null,
+        "party_members": []
+      },
+      "initial_policy": null,
+      "restored_page": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null,
+        "page_keys": [
+          9741,
+          568
+        ],
+        "session_state": null,
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "restored_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "restored_delivery_index": 5,
+      "reentry_policy": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      },
+      "rendered_initial": null,
+      "restored_pixel_check": false,
+      "resume_cell": [
+        71,
+        79
+      ],
+      "clean_exit": true
+    }
+  ],
+  "owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "967785d981b0e9267e7f4a3fe3e228b37057fe69d47d8337ac1e1bea14016053",
+    "AUTONOMOUS_RE_REPORTS.md": "7c75081af7824980d8d2434285525afeaac9b587d08f63c9f662af30e848ae43",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1feb0339db15f97cd81839714b7d127123b0452cefeed0e52129040ca6011ecd",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "95c07085ab49f0126d927b6490185d38658eabddf5ee29bf417be83b335988ba",
+    "reviews/review-RE-C037-r2.md": "58f5428598a7967f70f12b136c76aa7d71125a10edd7bbe39b0f83cf99573113",
+    "reviews/archive/RE-C037/closure.json": "d5af04b18e15c7c0f962344b75818c3306e4c915c81046af807193067d2d9f0d",
+    "reviews/archive/RE-C037/reporter-inputs.json": "d38b396e15ed5c94464f6c916cbfba9f302d48a397739005a0456594a742ce2e",
+    "reviews/archive/RE-C037/task-plan-r2.md": "03257c996162abfcc3a23ef49761893a3d7600d51f218857ac2cd4a7704641aa",
+    "reviews/archive/RE-C037/iteration-reports.md": "b1b19276a2368aba2878085296feb6c58384722b5e59e02d7485fce07b740c0b",
+    "reviews/archive/RE-C037/global-plan-before-c038.md": "ec24c6f779f1d8d6d15c0e7455575fc900b6a9225b7ea9b2e85372fe5967cfc6",
+    "reviews/archive/RE-C037/user-actions-before-c038.md": "074cc9581e02c6999782a68900732e0e34dc4b9ebc4f119fb683950504bb2eb3"
+  },
+  "unchanged_nonowners": {
+    "AUTONOMOUS_RE_STATE.md": "698cb51075ee8e99650fc98230d0691df5585c76ae346298dcc73cef2e2873a4",
+    "reviews/workflow-status.json": "46437fdb40a8e9d8093f4a6d59262f417e0ee177c8f9eddb01341f89a56f76bf",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6ee351b84b3babd99bc25b2bea01f2677af5c16d736bd13e0b212997d03799c8",
+    "replay/party.py": "a61e42e1336104f5a7ace8989fd9f435cab16b602553be5dd485b65bc543ca05",
+    "replay/input_play.py": "f90d66e02ba58e81f9c647ff3834659102017095fa44766e6deda704fcdf63cc",
+    "evidence/product-iteration-1076.json": "5b0f21708b2b12434fb019176014faf5384cfaa1be600e9adbd76da961d04cde",
+    "evidence/product-iteration-1077.json": "40efe153c42ec380e356d07289134c548187c729da253cc2215c82c2c9f8bcd2"
+  },
+  "not_executed": [
+    "game",
+    "debugger",
+    "research queries",
+    "tests",
+    "builds",
+    "formatters",
+    "agents",
+    "activation",
+    "reporter dispatch",
+    "STATE/status edits",
+    "git staging/commit",
+    "model mapping changes"
+  ],
+  "pending_parent_operations": [
+    "verify completed specialist/provider metadata",
+    "verify-transition",
+    "align factual STATE and sole NEXT",
+    "activate",
+    "one closed-C037 reporter",
+    "verify unique complete cycle_result",
+    "reported --cycle RE-C037",
+    "re-read live gates before begin1078"
+  ]
+}

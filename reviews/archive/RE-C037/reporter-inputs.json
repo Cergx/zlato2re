@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "cycle_result",
+  "cycle_id": "RE-C037",
+  "status": "ready_for_reporter_after_successor_activation",
+  "role": "@task",
+  "specialist": "re-results-reporter",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C037-r2.md",
+  "review_sha256": "58f5428598a7967f70f12b136c76aa7d71125a10edd7bbe39b0f83cf99573113",
+  "closure_path": "reviews/archive/RE-C037/closure.json",
+  "closure_sha256": "d5af04b18e15c7c0f962344b75818c3306e4c915c81046af807193067d2d9f0d",
+  "archived_plan": "reviews/archive/RE-C037/task-plan-r2.md",
+  "archived_plan_sha256": "03257c996162abfcc3a23ef49761893a3d7600d51f218857ac2cd4a7704641aa",
+  "archived_reports": "reviews/archive/RE-C037/iteration-reports.md",
+  "archived_reports_sha256": "b1b19276a2368aba2878085296feb6c58384722b5e59e02d7485fce07b740c0b",
+  "evidence_paths": [
+    "evidence/product-iteration-1076.json",
+    "evidence/product-iteration-1077.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_cycle": "RE-C038",
+  "output_only": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "summary_facts": {
+    "status": "completed",
+    "acceptance_met": true,
+    "range": [
+      1074,
+      1077
+    ],
+    "starts": 4,
+    "final_interval": "1077=1/2,revision2,N2,review1076",
+    "result": "Authored4443 stores native-backed code1 on admitted Zemfira and reads POLICY_SET;9741/568,close/re-entry,movement/Quit at scales1/2.1077 preserves ablated NO_POLICY then restores/retries in-session;both refused-input arms restore and actually retry the same controls. Original bounded acceptance met.",
+    "new_behavior_in_cycle": "1075/1076 integrated carried policy commands and per-actor stored-policy/nonzero readback.1077 adds acceptance evidence,not new gameplay.",
+    "limits": [
+      "Native combat-state decision unsupported; decision_supported:false is authoritative, not the unsupported FLEE string. No attack/damage/target selection/actor motion/formation/follow.",
+      "Native by-name lookup is within partner group; port admitted hero roster is narrower. This branch names the partner itself; no generic scope equivalence.",
+      "Byte-exact native policy literals, unknown policy falls back to0; missing actor can yieldNULL before unchecked write. Port refusals are stricter and these are distinct native paths.",
+      "Unsupported-policy arm removes a known literal from resolver map; it is a connection control, not an actual packaged unknown spelling.",
+      "4462 evaluates4512/568 and DO_NOT_FIGHT/code0 reads NO_POLICY, without its own consumer acceptance;4502 unsupported.",
+      "Native892/900 result/close/re-entry unobserved. Choices/marker/hit/dismiss calculated/PORT_ONLY; Kotar captured playback unchanged.",
+      "39 exit-time pins cover38 replay modules plus name capture, not every local/configured input or proven pre-run immutability.",
+      "Positive/initial ablated9741 have scheduled composed pixel assertions, not native parity/independent desktop readback. Restored9741 has delayed-control/delivery/page/readback/568 proof, no separate restored pixel comparator.",
+      "Stale party.py comments/headings and simplified decision prose remain non-authoritative; reconcile touched contract wording in successor integration."
+    ],
+    "performance": "unmeasured",
+    "whole_project_complete": false
+  },
+  "instructions": "Read AGENTS/protocol explicitly. After parent verifies successor activation,append/repair exactly one complete unique RE-C037 cycle_result in Russian,normally60–120 words,preserving earlier results. Include review reference and finite native/admitted/PORT_ONLY limits. Write only RESULTS_RU and owned scratch;no code/evidence/plans/STATE/status/runtime/tests/agents/staging/commit. No required user action or whole-project completion claim. Parent verifies and acknowledges reported --cycle RE-C037."
+}
