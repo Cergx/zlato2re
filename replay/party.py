@@ -228,12 +228,12 @@ class AllyPolicyState:
 def apply_policy_command(members, policies, policy_name, person=None):
     """Apply the native RS_AllyCmd to the interlocutor and read it back.
 
-    The native handler resolves the CURRENT INTERLOCUTOR, requires it to be
-    in the hero's party and writes the policy code to the person's order
-    field; the name argument is validated but the actor join is the
-    interlocutor. This port applies the policy to the given interlocutor and
-    refuses it when that actor is not a party member, which is the native's
-    membership condition.
+    The native handler resolves the dialogue partner's group, selects the
+    member whose NAME matches the command's name argument (FUN_14016c88
+    compares the name with each group member's name record at +0x4c) and
+    writes the policy code to that person's order field. This port selects
+    the party member by the same name argument and refuses the command when
+    no such member is in the party.
 
     Returns (policies, result).
     """

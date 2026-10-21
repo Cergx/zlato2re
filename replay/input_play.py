@@ -3242,11 +3242,13 @@ def apply_zemfira_branch(state, calculated):
     if policies:
         from party import apply_policy_command
         stored = state['zemfira_policies'] or AllyPolicyState()
-        interlocutor = state['zemfira_interlocutor']
         for command in policies:
+            # The native selects the member BY THE NAME ARGUMENT
+            # (FUN_14016c88 compares the name with the group members' name
+            # records at +0x4c), not by the interlocutor.
             stored, result = apply_policy_command(
                 roster.members, stored, command['policy'],
-                person=interlocutor)
+                person=command['person'])
         state['zemfira_policies'] = stored
         state['zemfira_policy_result'] = result
 

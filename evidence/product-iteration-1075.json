@@ -1,56 +1,56 @@
 {
-  "schema": "zlato2re.product-iteration.v1",
-  "iteration": 1075,
-  "cycle_id": "RE-C037",
-  "cycle_revision": 1,
-  "title": "The authored 4443 ally-policy effect is integrated: the policy code is stored on the correct admitted companion and read back by a bounded reader",
-  "status": "EFFECT_INTEGRATED; CONSUMER_ACCEPTANCE_PENDING",
-  "missing_gameplay_contract": "Can the port execute the authored 4443 branch with its real effect - the policy stored on the correct admitted companion and read back by the supported reader - instead of rejecting the command?",
-  "method": "The strict evaluator, the party model and the viewer's branch application were extended with the recovered contract, and the authored 4443 branch was evaluated offline through the production entry contract.",
-  "uncertainty_reduced": [
-    "THE AUTHORED 4443 BRANCH NOW EVALUATES WITH ITS REAL EFFECT (PROVEN_PACKAGED + PROVEN_RUNTIME, production path): the reply 4391 opens the page 4394 with its replies 4443/4462/4502, and the reply 4443 now produces the page 9741 with the reply 568, the policy command (0x0400000A, the person 'L2_1.P143_Zemfira' and the policy 'CMD_ALLY_ALL_TARGET') and no close. Before this milestone the branch was rejected at the evaluator's argument-count guard BEFORE the command, so the effect was discarded; now the command is executed with its two-string argument shape and the strict rejection of every other unsupported shape is untouched.",
-    "THE POLICY IS STORED ON THE CORRECT ADMITTED COMPANION (PROVEN_RUNTIME, production path): the native joins the CURRENT INTERLOCUTOR, requires the party membership and writes the code to the person's order field; the port applies the policy to the dialogue's interlocutor ('L2_1.P143_Zemfira' ✓, the admitted roster member ✓) and refuses it when that actor is not in the party - the native's membership condition. The name argument is validated but does not redirect the effect, exactly as in the native.",
-    "THE POLICY TABLE IS THE NATIVE TABLE (PROVEN_STATIC + PROVEN_RUNTIME): the six CMD_ALLY_* names map to the native codes 0..5 with a case-insensitive comparison, and an unknown name is UNSUPPORTED in the port instead of silently applying CMD_ALLY_DO_NOT_FIGHT, which the native's fallback would do.",
-    "THE BOUNDED READER READS THE POLICY BACK AND DOES NOT SIMULATE THE DECISION (PROVEN_RUNTIME + unit tests): the stored policy and its name and code are read back per member, and the reader reports 'NO_POLICY' for a member without one. The native's decision needs the actor's LIFE threshold and the current target, which this port does not model, so the decision is reported as unsupported with that limit recorded - no attack, damage, formation, follow behaviour or target selection is simulated.",
-    "THE STATE WRITE AND THE CONTINUATION ARE PRESERVED (PROVEN_RUNTIME): the 4443 branch writes no state and requests no close, so the authored continuation 9741/568 is delivered and the dialogue continues, unlike the 892 close branch.",
-    "NOTHING WAS FABRICATED: no policy value, no default LIFE, no display label, no global fallback and no combat behaviour was invented, the global argument limit was NOT raised, the raw SDB text and the C036 expansion are unchanged, and the strict rejection of unsupported shapes stays."
-  ],
-  "new_executable_gameplay_behavior": [
-    "replay/cs_dialogue.py: command 0x0400000A (RS_AllyCmd) is supported with its two-string argument shape, and the result carries the ordered policy commands.",
-    "replay/party.py: the native policy table and code lookup, the per-member stored policy state (the port-shaped person order field) and the bounded reader's readback.",
-    "replay/input_play.py: the branch application stores the policy on the dialogue's interlocutor and records the reader's result in the session."
-  ],
-  "implementation": {
-    "production_code_changed": true,
-    "executable_behavior_added": true,
-    "tests_added": true,
-    "files": [
-      "replay/cs_dialogue.py",
-      "replay/party.py",
-      "replay/input_play.py",
-      "tests/test_ally_policy.py",
-      "tests/run_all.py"
-    ]
+ "schema": "zlato2re.product-iteration.v1",
+ "iteration": 1075,
+ "cycle_id": "RE-C037",
+ "cycle_revision": 1,
+ "title": "The authored 4443 ally-policy effect is integrated: the policy code is stored on the correct admitted companion and read back by a bounded reader",
+ "status": "EFFECT_INTEGRATED; CONSUMER_ACCEPTANCE_PENDING",
+ "missing_gameplay_contract": "Can the port execute the authored 4443 branch with its real effect - the policy stored on the correct admitted companion and read back by the supported reader - instead of rejecting the command?",
+ "method": "The strict evaluator, the party model and the viewer's branch application were extended with the recovered contract, and the authored 4443 branch was evaluated offline through the production entry contract.",
+ "uncertainty_reduced": [
+  "THE AUTHORED 4443 BRANCH NOW EVALUATES WITH ITS REAL EFFECT (PROVEN_PACKAGED + PROVEN_RUNTIME, production path): the reply 4391 opens the page 4394 with its replies 4443/4462/4502, and the reply 4443 now produces the page 9741 with the reply 568, the policy command (0x0400000A, the person 'L2_1.P143_Zemfira' and the policy 'CMD_ALLY_ALL_TARGET') and no close. Before this milestone the branch was rejected at the evaluator's argument-count guard BEFORE the command, so the effect was discarded; now the command is executed with its two-string argument shape and the strict rejection of every other unsupported shape is untouched.",
+  "THE POLICY IS STORED ON THE CORRECT ADMITTED COMPANION (PROVEN_RUNTIME, production path): the native selects the member BY THE COMMAND'S NAME ARGUMENT within the dialogue partner's group - FUN_14016c88 compares the name with each group member's name record at +0x4c and keeps only the members that are in the hero's party - and writes the code to that person's order field; the port selects the party member by the same name argument and refuses the command when no such member is in the party. For this authored branch the name argument names the dialogue partner itself, so the name selection and the interlocutor coincide; the difference is recorded as a limit rather than papered over.",
+  "THE POLICY TABLE IS THE NATIVE TABLE (PROVEN_STATIC + PROVEN_RUNTIME): the six CMD_ALLY_* names map to the native codes 0..5 with a case-insensitive comparison, and an unknown name is UNSUPPORTED in the port instead of silently applying CMD_ALLY_DO_NOT_FIGHT, which the native's fallback would do.",
+  "THE BOUNDED READER READS THE POLICY BACK AND DOES NOT SIMULATE THE DECISION (PROVEN_RUNTIME + unit tests): the stored policy and its name and code are read back per member, and the reader reports 'NO_POLICY' for a member without one. The native's decision needs the actor's LIFE threshold and the current target, which this port does not model, so the decision is reported as unsupported with that limit recorded - no attack, damage, formation, follow behaviour or target selection is simulated.",
+  "THE STATE WRITE AND THE CONTINUATION ARE PRESERVED (PROVEN_RUNTIME): the 4443 branch writes no state and requests no close, so the authored continuation 9741/568 is delivered and the dialogue continues, unlike the 892 close branch.",
+  "NOTHING WAS FABRICATED: no policy value, no default LIFE, no display label, no global fallback and no combat behaviour was invented, the global argument limit was NOT raised, the raw SDB text and the C036 expansion are unchanged, and the strict rejection of unsupported shapes stays."
+ ],
+ "new_executable_gameplay_behavior": [
+  "replay/cs_dialogue.py: command 0x0400000A (RS_AllyCmd) is supported with its two-string argument shape, and the result carries the ordered policy commands.",
+  "replay/party.py: the native policy table and code lookup, the per-member stored policy state (the port-shaped person order field) and the bounded reader's readback.",
+  "replay/input_play.py: the branch application stores the policy on the dialogue's interlocutor and records the reader's result in the session."
+ ],
+ "implementation": {
+  "production_code_changed": true,
+  "executable_behavior_added": true,
+  "tests_added": true,
+  "files": [
+   "replay/cs_dialogue.py",
+   "replay/party.py",
+   "replay/input_play.py",
+   "tests/test_ally_policy.py",
+   "tests/run_all.py"
+  ]
+ },
+ "verification": {
+  "offline": {
+   "route": "4391 -> the page 4394 with the replies 4443/4462/4502; 4443 -> the page 9741 with the reply 568, the policy command 0x0400000A ('L2_1.P143_Zemfira', 'CMD_ALLY_ALL_TARGET') and no close",
+   "source": "the production entry contract (dialogue_entry.zemfira_calculated_page) over the packaged D143 member"
   },
-  "verification": {
-    "offline": {
-      "route": "4391 -> the page 4394 with the replies 4443/4462/4502; 4443 -> the page 9741 with the reply 568, the policy command 0x0400000A ('L2_1.P143_Zemfira', 'CMD_ALLY_ALL_TARGET') and no close",
-      "source": "the production entry contract (dialogue_entry.zemfira_calculated_page) over the packaged D143 member"
-    },
-    "tests": {
-      "full_suite": "python tests/run_all.py -> TOTAL 435 tests OK (427 before, plus 8 new tests in tests/test_ally_policy.py)",
-      "new_tests": "tests/test_ally_policy.py covers the native code table, the case-insensitive lookup, an unknown policy, the stored policy and its readback, a member without a policy, the unsupported decision, an actor outside the party and a missing interlocutor"
-    }
-  },
-  "remaining_limits": [
-    "The real-Tk consumer acceptance of the 4391 -> 4394 -> 4443 route with the policy effect, its readback, the continuation and the re-entry is not yet run; the effect-only ablation and the wrong-actor/unsupported-policy controls are not yet run either.",
-    "The native decision (attack or flee) is not simulated: the port models the stored policy and its readback only.",
-    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4462 branch stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
-  ],
-  "next_milestone": "Iteration1076 - the real-Tk consumer acceptance on the 4391 -> 4394 -> 4443 route at scales 1 and 2: the scheduled 9741 and 568 controls with the correct raw and presented text, the policy stored on the correct admitted companion and the reader's result, the source-supported continuation and the re-entry preserving it, the resumed movement and the clean Quit - followed by the effect-only ablation with its restoration and the wrong-actor and unsupported-policy controls through the actual caller.",
-  "state_integrity": {
-    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
-    "mode": "USER_AWAY_RUNTIME_ALLOWED",
-    "recorded_at_iteration": 1075
+  "tests": {
+   "full_suite": "python tests/run_all.py -> TOTAL 435 tests OK (427 before, plus 8 new tests in tests/test_ally_policy.py)",
+   "new_tests": "tests/test_ally_policy.py covers the native code table, the case-insensitive lookup, an unknown policy, the stored policy and its readback, a member without a policy, the unsupported decision, an actor outside the party and a missing interlocutor"
   }
+ },
+ "remaining_limits": [
+  "The real-Tk consumer acceptance of the 4391 -> 4394 -> 4443 route with the policy effect, its readback, the continuation and the re-entry is not yet run; the effect-only ablation and the wrong-actor/unsupported-policy controls are not yet run either.",
+  "The native decision (attack or flee) is not simulated: the port models the stored policy and its readback only.",
+  "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4462 branch stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
+ ],
+ "next_milestone": "Iteration1076 - the real-Tk consumer acceptance on the 4391 -> 4394 -> 4443 route at scales 1 and 2: the scheduled 9741 and 568 controls with the correct raw and presented text, the policy stored on the correct admitted companion and the reader's result, the source-supported continuation and the re-entry preserving it, the resumed movement and the clean Quit - followed by the effect-only ablation with its restoration and the wrong-actor and unsupported-policy controls through the actual caller.",
+ "state_integrity": {
+  "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+  "mode": "USER_AWAY_RUNTIME_ALLOWED",
+  "recorded_at_iteration": 1075
+ }
 }
