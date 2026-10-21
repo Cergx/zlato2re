@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1090,
+  "cycle_id": "RE-C039",
+  "cycle_revision": 1,
+  "title": "The native's carried-weight producer is read exactly: the actor proxy's own +0x3C accessor, the native's 13 sentinel for an unavailable carry, and the maximum's two modifier factors - while the accessor itself stays unrecovered",
+  "status": "CARRIED_WEIGHT_PRODUCER_READ",
+  "missing_gameplay_contract": "The native's carried-weight rule is behind the client actor proxy's vtable slot +0x3C. The producer's code is now read exactly, but the slot's target is not identified.",
+  "method": "A read-only decompilation of the client's panel row producer in the disposable client project, a binary census of the client's long code-pointer tables and their +0x3C targets, and a bounded scan for the client actor-proxy table.",
+  "uncertainty_reduced": [
+    "THE NATIVE'S CARRIED-WEIGHT PRODUCER IS READ EXACTLY (PROVEN_STATIC, the decompilation of FUN_1201E92C in the client project): the function takes the actor proxy as `this` - the object whose first dword is the vtable and whose +0x14 holds the actor key, and it refreshes the key through FUN_1201B034 when it differs - and the carried value is the actor proxy's own virtual slot +0x3C, passed through the rounding helper FUN_12004794. The maximum is the proxy's Strength (FUN_12020620) times 20 plus its Agility (FUN_120205B8) times 20 plus its base (FUN_1201FB10), run through the modifier lookup FUN_1201B1C4 with type 0x1E, then scaled by the constant at 0x12123E80 when the proxy's count call FUN_1201FAB4 with 6 exceeds 4, and again by the constant at 0x12123E90 when the proxy's flag at +0xF8 has bit 0x2000 set and the mode flag at DAT_12106BC0+0x8C is zero.",
+    "THE NATIVE'S OWN SENTINEL FOR AN UNAVAILABLE CARRY IS 13 (PROVEN_STATIC, the same decompilation): when the mode flag at DAT_12106AB8+0x8C is nonzero the producer does not call the accessor at all and stores 0xD (13) as the carried value. The port's 'unavailable' state is the session's None, and the native's own sentinel is now recorded rather than guessed.",
+    "THE CLIENT'S LONG CODE-POINTER TABLES ARE CENSUSED (PROVEN_STATIC, a bounded binary census): the client's data holds twelve tables of at least 0x40 consecutive code pointers, and their +0x3C targets are the twelve functions decompiled in this milestone; none of them is the carried-weight accessor, and the actor proxy's own methods (FUN_1201B034, FUN_1201FAB4, FUN_1201B1C4, FUN_12004794) are not vtable entries of any of them.",
+    "THE ACCESSOR ITSELF STAYS UNRECOVERED (HONEST LIMIT): a relaxed scan of the client's data for a table with code pointers at both +0x00 and +0x3C yields 310 candidates, dominated by string data, so the actor proxy's table is not identified by that route; the retained Iteration1026 anchor and the producer's code are the exact facts, and the engine-side carried-weight rule is still not transcribed.",
+    "NOTHING WAS FABRICATED: no accessor address, no weight rule, no maximum formula and no denominator was invented, and every claim above comes from a read-only query with the retained manifest."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "changed_files": [],
+    "reason": "This milestone is the static reading of the native's carried-weight producer; the port changes only when the accessor is identified or a proven rule replaces the reconstruction."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1090-client-weight-accessor/query-ghidra.log and run-manifest.json - the read-only decompilation of the client's panel row producer",
+      "runs/iteration1090-client-weight-accessor-*/query-ghidra.log - the twelve candidate +0x3C targets decompiled in the disposable client project",
+      "runs/iteration1089-carried-weight-consumer/ui/smoke-result.json - the accepted live-consumer result the producer must eventually match"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 443 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The native's carried-weight accessor (the client actor proxy's vtable slot +0x3C) is not identified, so the engine-side rule is not transcribed and the port's aggregate stays a reconstruction anchored by the retained oracle.",
+    "The port's once-per-record rule remains a port-level choice that agrees with the oracle on the admitted subset.",
+    "The maximum carry is not modelled and no capacity denominator is exposed, although the native's two modifier factors are now known.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY.",
+    "The 4502 sibling still evaluates to the authored close without a consumer acceptance of its own; the native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1091 - identify the client actor proxy's vtable through the proxy's own construction or its class's vtable store, so the +0x3C accessor can be read and the port's aggregate compared with the engine's rule; then the r1 interval review, which is due after the fourth start.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1090
+  }
+}

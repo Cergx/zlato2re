@@ -68,3 +68,23 @@ Append durable starts/reports through tools/re_workflow.py after those gates.
 
 **Next.** Iteration1090 recovers the client's actor-proxy class and its `+0x3C` accessor, so the native's carried-weight rule can be compared with the port's reconstruction, and settles the ownership-item-quantity producer the native's aggregate uses. Evidence: `evidence/product-iteration-1089.json`; runs: `runs/iteration1089-carried-weight-consumer/`, `runs/iteration1089-carried-weight-vtable/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1090, "iteration_id": "Iteration1090", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:37:54.624987+00:00"} -->
+
+<!-- re-report {"iteration": 1090, "iteration_id": "Iteration1090", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "c8c483ad84d3b801ada4f4b8c48094684c84456febad3d571f133f268780bb67"} -->
+# Iteration1090 — RE-C039 r1 (G3, 3/4) — the native's carried-weight producer is read exactly
+
+**Outcome: completed.** The native's carried-weight producer is now read exactly — the actor proxy's own `+0x3C` accessor, the native's 13 sentinel for an unavailable carry and the maximum's two modifier factors — while the accessor itself stays unrecovered and is recorded as a bounded limit.
+
+**The native's carried-weight producer is read exactly (proven static).** The client's panel row producer `FUN_1201E92C` takes the actor proxy as `this` — the object whose first dword is the vtable and whose `+0x14` holds the actor key, refreshed through `FUN_1201B034` when it differs — and the carried value is the actor proxy's own virtual slot `+0x3C`, passed through the rounding helper `FUN_12004794`. The maximum is the proxy's Strength (`FUN_12020620`) times 20 plus its Agility (`FUN_120205B8`) times 20 plus its base (`FUN_1201FB10`), run through the modifier lookup `FUN_1201B1C4` with type `0x1E`, then scaled by the constant at `0x12123E80` when the proxy's count call `FUN_1201FAB4` with 6 exceeds 4, and again by the constant at `0x12123E90` when the proxy's flag at `+0xF8` has bit `0x2000` set and the mode flag at `DAT_12106BC0+0x8C` is zero.
+
+**The native's own sentinel for an unavailable carry is 13 (proven static).** When the mode flag at `DAT_12106AB8+0x8C` is nonzero the producer does not call the accessor at all and stores `0xD` (13) as the carried value. The port's "unavailable" state is the session's `None`, and the native's own sentinel is now recorded rather than guessed.
+
+**The client's long code-pointer tables are censused (proven static, a bounded binary census).** The client's data holds twelve tables of at least `0x40` consecutive code pointers, and their `+0x3C` targets are the twelve functions decompiled in this milestone; none of them is the carried-weight accessor, and the actor proxy's own methods (`FUN_1201B034`, `FUN_1201FAB4`, `FUN_1201B1C4`, `FUN_12004794`) are not vtable entries of any of them.
+
+**The accessor itself stays unrecovered (honest limit).** A relaxed scan of the client's data for a table with code pointers at both `+0x00` and `+0x3C` yields 310 candidates, dominated by string data, so the actor proxy's table is not identified by that route; the retained Iteration1026 anchor and the producer's code are the exact facts, and the engine-side carried-weight rule is still not transcribed. The port's aggregate therefore stays a reconstruction anchored by the retained oracle, and its once-per-record rule stays the port-level choice it is.
+
+**Nothing was fabricated.** No accessor address, weight rule, maximum formula or denominator was invented, and every claim comes from a read-only query with the retained manifest. The suite is 443 tests OK.
+
+**Next.** Iteration1091 identifies the client actor proxy's vtable through the proxy's own construction or its class's vtable store, so the `+0x3C` accessor can be read and the port's aggregate compared with the engine's rule; the r1 interval review is due after that fourth start. Evidence: `evidence/product-iteration-1090.json`; runs: `runs/iteration1090-client-weight-accessor/`.
+<!-- /re-report -->
