@@ -65,3 +65,29 @@ after transition/reporting/live mode/STOP/one-primary/ownership gates.
 
 **Next.** Iteration1079 completes the input set: the admitted session's LIFE producer, the current target's producer and the state request's downstream consumer, so a bounded reachable subset of the native decision can be integrated as a consumed session transition rather than as a diagnostic field. Evidence: `evidence/product-iteration-1078.json`; runs: `runs/iteration1078-zemfira-ally-decision/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1079, "iteration_id": "Iteration1079", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:21:47.818+00:00"} -->
+
+<!-- re-report {"iteration": 1079, "iteration_id": "Iteration1079", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "86b3ab178e5200e0062b47215edb7099a970c125893b1ad66f39ebd1e983d311"} -->
+# Iteration1079 — RE-C038 r1 (G2, 2/4) — the decision's input set is closed on three of four inputs
+
+**Outcome: completed.** The threshold's factor, the initial LIFE, the LIFE's restore path and the state request's consumer are now recovered from the native. Two items stay open: the current target's producer and the damage path that lowers the LIFE.
+
+**The decision's branch semantics are now exact (proven static, `FUN_1401a24c` at `0x1401a24c-0x1401a2cd`).** The state flag at `+0x6d0` is read first; when it equals 1 the LIFE check is skipped, otherwise the LIFE at `+0x14fc` is compared with the threshold at `+0x6bc`. A LIFE below the threshold, or a stored order of zero at `+0x6cc`, takes the FLEE branch, which sends the literal at `0x1408E798` («Изменим состояние на бегство») through `FUN_1405cd34` and sets the flag to 1. Otherwise, with the flag zero, the LIFE at or above the threshold, a nonzero order and a current target whose `+0x244` is zero, the ATTACK branch sends the literal at `0x1408E7B8` («Изменим состояние на атаку») and sets the flag to 0. A valid current target returns without any message — the flag encodes the requested state, 1 = flee and 0 = attack.
+
+**The threshold's factor X is the actor's attack value (proven static, `FUN_1400c304` at `0x1400c304`, decompiled).** It takes the character class from the global `0x14088E00` and the actor's `+0x04`, combines three sub-results through `FUN_1400d678`, `FUN_1400d610` and `FUN_1400cbc0` into a float expression scaled by the constants at `0x1408DBD4` and `0x1408DBD8`, truncates it and clamps it to [2, 999]. The threshold is therefore the saved percentage field `+0x6c4` (native default 5) applied as a percentage of the attack value: `(int)([+0x6c4] * 0.01 * attack)`.
+
+**The actor's initial LIFE is attack + 999 (proven static, `0x14017528-0x14017547`).** The initialization calls the same `FUN_1400c304`, adds 0x3E7 (999) and stores the sum in the LIFE field, so the admitted LIFE and the threshold's factor share one producer.
+
+**The LIFE's restore path raises only under a max (proven static, `0x14019674-0x14019699`).** The setter reads the max at `+0xf58`; when it is zero the new value is written unconditionally, otherwise a value below the current LIFE is rejected — the raise/restore path, while the damage path that LOWERS the LIFE is a separate, not yet identified site.
+
+**The state request is a script-engine message (proven static, `FUN_1405cd34` at `0x1405cd34`, decompiled).** The sender returns immediately when the global `0x1407FC0C+0x8c` is nonzero, otherwise it calls the server API object at `0x140891BC+0xCC`, takes the script object at its `+0x18` and invokes the vtable slot at `+0x04` with the literal and the actor's `+0x04` — the two state requests are script-level notifications, not a direct client packet or an engine state write, and their consumer is the script.
+
+**The supersession of the Iteration1078 report body is stated here (the canonical body is immutable and retained as recorded).** That body stated the threshold as the two saved fields times 0.01. The stored value is `(int)([+0x6c4] * 0.01 * X)` with X = the attack value, and `+0x6c8` does not reach the stored value — the two-fields reading would have yielded 1 for the native defaults (5 and 20) and is wrong. The correction is carried in `evidence/product-iteration-1078.json` (supersessions) and in `AUTONOMOUS_RE_STATE.md`.
+
+**Two items remain open (honest limits).** The current target's producer is not identified — the decision only tests the referenced object's `+0x244` for zero — and the damage path that LOWERS the LIFE is not identified, so the admitted session's LIFE trajectory is not reproduced end to end.
+
+**Nothing was fabricated.** No LIFE, threshold, target, flag, attack value or policy was invented, no state request was modelled and no port behaviour changed — the port's decision stays unsupported and its readback stays the bounded one accepted by RE-C037.
+
+**Next.** Iteration1080 identifies the current target's producer and the damage path that lowers the LIFE, and traces the two state-request messages into the packaged CScript, so the reachable subset can be expressed as a supported session transition in the port rather than as a diagnostic field. Evidence: `evidence/product-iteration-1079.json`; runs: `runs/iteration1078-zemfira-ally-decision/`.
+<!-- /re-report -->
