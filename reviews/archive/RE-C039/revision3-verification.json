@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "strategic_revision_pre_receipt_verification",
+  "cycle_id": "RE-C039",
+  "revision": 3,
+  "decision": "revise_approach",
+  "checks": {
+    "archive_preimages_byte_exact": true,
+    "canonical_report_suffix_byte_exact": true,
+    "original_completed_means_byte_exact": true,
+    "preserved_started_ids": [
+      1088,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094
+    ],
+    "preserved_reported_ids": [
+      1088,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094
+    ],
+    "completed_reports": 7,
+    "unfinished_iterations": [],
+    "original_baseline": 1087,
+    "review_baseline": 1094,
+    "new_interval_budget": 3,
+    "cycle_starts_consumed": 7,
+    "remaining_cycle_starts": 3,
+    "nonowner_sha256_unchanged": {
+      "AUTONOMOUS_RE_STATE.md": "56b9359abd038001d56599a3092ffe58197941414d907e1864015e5d40a7c4f7",
+      "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+      "AUTONOMOUS_RE_RESULTS_RU.md": "20d6b3badbe29d6cf895e6c3950dc16ab37df4366e0e94386b453eafb4cfa839",
+      "reviews/workflow-status.json": "c30717543696663784b508c4e0f0c76ce01d26240fe8b719d2ccdc28af438b01",
+      "replay/inventory.py": "8633c148b977c320a5ef515cc20c5957875e9e8957ec64b362d19528cc0f1cef",
+      "replay/input_play.py": "0d5dcd979c305717f1a51b8804e19e3feb66051f3009d2327e6db257edef6fc7",
+      "tools/ghidra/GlobalDataRefs.java": "f771ea32b3e00584075762e4a2854f7239b33f166db51167270f0b0f7502eac0",
+      "evidence/product-iteration-1092.json": "0fb50648afcd30b59580db067d574bd6f21cf2cc5fb00346df0bf0bc69a7d1bb",
+      "evidence/product-iteration-1093.json": "a2b71ea9feac42da5f2028c970a564eb06fa141f8720651e11e73c408dfb7b11",
+      "evidence/product-iteration-1094.json": "3b9cb8a1953979b2a88c06ba91f6aa17dc9d598b8f39e2ee9f4dfe8473716ca8"
+    },
+    "reports_reset": false,
+    "closed_cycle": false,
+    "reporter_required": false
+  },
+  "file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e",
+    "AUTONOMOUS_RE_REPORTS.md": "2aeba5d691ebb6219db16c6da5beec826fb309ca766839ffc7a3992c344c705a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523",
+    "reviews/review-RE-C039-r2.md": "43b06d66bfc53f4ce6d370e46c02247074590cf9655c1b5e92bc112a216a4371",
+    "reviews/archive/RE-C039/revision2-closure.json": "60cf651735f7dabf4e55618c993fa60840800824f3d9f1f8ac99107c77154185",
+    "reviews/transitions/RE-C039-r2-to-r3.pre-revision.json": "d86d5c5cf2d990dee3cbee917fb1dbc97e172c5d45201cd0f919fc46cced03e3"
+  },
+  "archive_sha256": {
+    "reviews/archive/RE-C039/task-plan-r2.md": "46941a71c961efdff56999531d5121c91d670ae32cefdc9eee4d33fdac9417fd",
+    "reviews/archive/RE-C039/iteration-reports-before-r3.md": "c8f6e2c53dc6cc47b19523b9c5798cb937cd5a0b4dfa48dbc13e46c9701b6579",
+    "reviews/archive/RE-C039/global-plan-before-r3.md": "e3cdbe628f271660faae51f7d277bd10ce5742a4f084db558eb637bea2921804",
+    "reviews/archive/RE-C039/user-actions-before-r3.md": "0a749d825b662249b182c9d3d1f9c6d1ad044b666db2e261aa1367feb8be0e4b"
+  },
+  "primary_observations": {
+    "reference_log": "runs/iteration1092-proxy-global-refs/query-script.log",
+    "emitted_rows": 256,
+    "emitted_reference_types": {
+      "READ": 254,
+      "WRITE": 2
+    },
+    "truncated": true,
+    "retained_assignment_context": "120c93c9 in FUN_120c92f8",
+    "retained_clear_context": "120c9951 in FUN_120c9554",
+    "tk_result": "runs/iteration1094-carried-weight-matrix/ui/smoke-result.json",
+    "matrix_source": "runs/iteration1094-carried-weight-matrix/carried_matrix.py",
+    "positive_screenshot": "runs/iteration1094-carried-weight-matrix/ui/inventory-after-farewell-reopen.png",
+    "scope": "Retained log/source inspection,not newly decoded binary semantics or runtime reproduction. Tk cases read label/session and force binding reset;not original rendered acceptance."
+  },
+  "runtime_test_build_or_research_executed": false,
+  "workflow_status_before": "review_pending",
+  "application_owner": "default",
+  "scope_note": "Strategic read-only evidence inspection plus owner-document revision,byte archival,accounting and hash checks. Parent applies revise/status/STATE. Ready receipt follows LAST;no closed-cycle reporter."
+}

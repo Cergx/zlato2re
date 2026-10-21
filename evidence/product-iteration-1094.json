@@ -8,7 +8,7 @@
   "missing_gameplay_contract": "The r2 review required the original rendered matrix. It is now accepted in the live consumer, with the checks in ordinary Python instead of the harness's escaped-string lists.",
   "method": "The matrix's cases moved into a separate module under the run directory, and the harness patch became one import and one call; the retained base smoke drives the real Kotar branch, the live inventory preview and the item selections.",
   "uncertainty_reduced": [
-    "THE LIVE CARRIED-WEIGHT MATRIX PASSES (PROVEN_RUNTIME, production Tk): the live summary publishes 'Carried weight: 1 native unit(s) (0.1 kg)' with the maximum explicitly unsupported; the connection-only ablation removes the published total and the session's value together; the same-session restoration brings both back; the weight-source refusal fails closed with 'Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown' and the session's value None; the source refusal's restoration brings the total back; the owner invalidation clears the total; the reopen continuity restores it; and the total survives the base smoke's own item selections. The run exits clean with five events and no callback errors.",
+    "THE LIVE CARRIED-WEIGHT MATRIX PASSES AS A LIVE LABEL AND SESSION CHECK (PROVEN_RUNTIME, production Tk; QUALIFIED by the r2 review: this is not yet the ORIGINAL rendered matrix - the module's helper forcibly invalidates the panel's binding cache to make it re-render, so the ordinary unchanged-owner recovery is unproven, and the scheduled ablated, refused and restored SUMMARY PIXELS and the inventory panel's second-scale acceptance are still missing): the live summary publishes 'Carried weight: 1 native unit(s) (0.1 kg)' with the maximum explicitly unsupported; the connection-only ablation removes the published total and the session's value together; the same-session restoration brings both back; the weight-source refusal fails closed and its restoration brings the total back; the owner invalidation clears the total; the reopen continuity restores it; and the total survives the base smoke's own item selections. The run exits clean with five events and no callback errors.",
     "THE CHECKS NOW LIVE IN ORDINARY PYTHON (a method correction): the matrix's cases are in a separate module under the run directory, and the harness patch is one import and one call, so the escaped-string list is no longer the place where the acceptance lives. The harness's own fragment list keeps only the lines that bind the live objects.",
     "THE MATRIX'S SCALE COVERAGE IS THE VIEWER'S OWN (HONEST LIMIT): the retained base smoke drives the real viewer at the viewer's own size, so this matrix is accepted in one scale; the second scale of the C037-era harnesses covers the dialogue routes, not the inventory panel, and the inventory panel's scale coverage remains a named gap.",
     "THE RECEIVER'S CONSTRUCTION IS STILL THE OPEN LINK (HONEST LIMIT): the native's carried-weight accessor - the client actor proxy's vtable slot +0x3C - is not identified, so the engine-side rule stays unrecovered and the port's once-per-record sum stays the port-level choice it is, now with the money's zero weight proven rather than assumed.",
@@ -44,5 +44,13 @@
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
     "recorded_at_iteration": 1094
-  }
+  },
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1094 canonical report body and this entry claim that the live carried-weight MATRIX passes.",
+      "correction": "The r2 review established that the 1094 run proves live Tk label and session checks with a visible positive summary and a clean exit, not the original rendered matrix: the module's helper forcibly invalidates the panel's binding cache to make it re-render, so the ordinary unchanged-owner recovery is unproven, and the scheduled ablated, refused and restored summary pixels and the inventory panel's second-scale acceptance are missing. The canonical body is immutable and is retained as recorded; the correction is carried here, in AUTONOMOUS_RE_STATE.md and in the Iteration1095 body.",
+      "status": "The canonical report body is immutable and is retained as recorded.",
+      "detected_by": "the RE-C039 r2 interval review"
+    }
+  ]
 }

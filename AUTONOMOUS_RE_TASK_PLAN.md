@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C039","revision":2,"status":"active","type":"native-backed current-owner carried-weight aggregate and live inventory consumer","global_milestone":"G3","baseline_iteration":1087,"review_baseline":1091,"N":3,"latest_review":"reviews/review-RE-C039-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C039","revision":3,"status":"active","type":"native-backed current-owner carried-weight aggregate and live inventory consumer","global_milestone":"G3","baseline_iteration":1087,"review_baseline":1094,"N":3,"latest_review":"reviews/review-RE-C039-r2.md"} -->
 
 # RE-C039 — Live current-owner carried weight follows the actual earned-item grant
 
@@ -10,23 +10,25 @@ existing live inventory summary,and accept the real consumer before/after the
 actual Kotar grant and owner invalidation. A selected-item tooltip,field dump,
 diagnostic dictionary or hardcoded0.1 is not this outcome.
 
-**SAME cycle RE-C039 r2/G3,N3 NEW,original baseline1087,review1091,
-0/3 new interval,cycle4/10,firstunused1092.** r1 spent all four starts1088–1091;
-four completed canonical reports,no unfinished/failed/interrupted IDs. Preserve
-every start/report. Review by1094 or standing early criteria;hard maximum10.
-N is a maximum,not a quota. No cycle close,report reset or reporter now.
+**SAME cycle RE-C039 r3/G3,N3 NEW,original baseline1087,review1094,
+0/3 new interval,cycle7/10,firstunused1095.** r1 spent4/4 (1088–1091);
+r2 spent3/3 (1092–1094). Seven completed canonical reports;no unfinished,
+failed or interrupted IDs. Preserve every start/report. Review by1097 or standing
+early criteria;at10 total starts close honestly and select a different task.
+No r4 extension,renamed hunt,REPORTS reset,cycle close or reporter now.
 
-**r1 verdict:PARTIAL,acceptance_met:false.**1088 added a reconstructed per-record
-sum and live summary;1089 proved post-grant label/session publication and cleared
-the stale total on owner invalidation. Native aggregate/inclusion/quantity rule,
-fail-closed required-source handling and the original composed scale1/2 matrix
-remain unmet.1090/1091 add reported static anchors,no executable behavior.
-The retained after-grant0.1 oracle does not distinguish quantity rules.
+**r2 verdict:PARTIAL,acceptance_met:false.**1092 fixes per-item source omission;
+1094 retains real Tk label/session refusal/restoration and a visible positive
+summary,but not the original rendered matrix. Its helper resets the binding cache
+before refresh;ordinary unchanged-owner retry/reopen is not proven. Native
+aggregate/inclusion/quantity rule and original scale1/2 consumer acceptance remain
+unmet. Crucially,the retained1092 log contains TWO WRITES,not all reads:
+assignment120c93c9 in FUN_120c92f8 and clear120c9951 in FUN_120c9554.
 
-Default verifies completed specialist/provider metadata and
-reviews/transitions/RE-C039-r1-to-r2.json with verify-revision,aligns factual
+Default verifies actual completed specialist/provider metadata and
+reviews/transitions/RE-C039-r2-to-r3.json with verify-revision,aligns factual
 STATE/sole NEXT,then applies revise,NOT activate. Pending review remains until
-that application. Re-read live gates before unused1092. No new approval,
+that application. Re-read live gates before unused1095. No new approval,
 primary,adapter,model mapping or closed-cycle reporter.
 
 RE-C038 remains CLOSED PARTIAL finalr3/G2,1078–1087=10/10;its reports and
@@ -60,44 +62,50 @@ an ally-state continuation or a renamed unresolved edge.
   restoration or native visible-actor identity. Selection/layout/summary
   placement are PORT_ONLY unless independently recovered. Do not upgrade them.
 
-## r2 route and source/consumer corrections
+## r3 route and source/consumer corrections
 
 Keep the ORIGINAL outcome and Completed means below unchanged. Three dependent
-milestones are a budget,not three query tasks;combine when supported:
+milestones are the FINAL remaining cycle budget,not three query tasks:
 
-1. Trace the receiver of the retained panel producer back through its concrete
-   caller/global owner to construction/vptr initialization,then read the actual
-   +0x3C target and required ownership/item/quantity inputs. Reuse retained
-   queries;no repeated broad table census. No direct references to known
-   NONvirtual helpers is not proof that the proxy has no table. The store is
-   a targeted next method,not the only possible route or a proven location.
-   Check delegation/service calls before saying where the sum is computed.
-   1091's assigned directory contains only its report;locate any claimed primary
-   queries/manifests or explicitly retain their claims as producer-reported.
-   Do not manufacture evidence. A materially closed route warrants early
-   review/partial closure,not a renamed cycle or endless candidate dumps.
-2. Integrate only supported aggregate semantics;reuse inventory/item_catalog/
-   input_play. Current inventory.carried_weight catches missing/corrupt/unsupported
-   source errors and continues,so it can publish a partial sum as complete.
-   A genuine resolved zero (812) is not a missing weight. Required-source failure
-   must retire the WHOLE total via the actual caller,without swallowing the
-   resolver guard or corrupting owner/quest/diary/RNG. Scope every contributing
-   record to the supported native contract;once-per-record remains PORT-level
-   until independently discriminated. Restore input and refresh/reopen in the
-   SAME session;unchanged owner rows must not prevent actual recomputation.
-3. Finish the original composed scale1/2 matrix on one retained production/
-   harness/input revision:initial owner total,actual Kotar grant,selection
-   independence,reopen/continuity,ONLY aggregate-to-summary ablation with rendered
-   discrimination and same-session restoration,missing/wrong required source
-   refusal/restoration/actual retry,owner invalidation and callback-clean Quit.
-   Inspect the summary's scheduled rendered surface,not cget/session alone.
-   The1089 old owner-panel render ablation is not this connection-only ablation.
-   Freeze actual transitive identities at acquisition under distinct namespaces.
+1. Follow the actual assignment at120c93c9 in FUN_120c92f8 from retained
+   runs/iteration1092-proxy-global-refs/query-script.log:129;read its complete
+   assignment producer/returned object/interface initialization. Use the clear
+   at120c9951 in FUN_120c9554 as lifecycle context,not a guessed constructor.
+   The emitted population is256 rows:254 READ,2 WRITE;the log explicitly says
+   TRUNCATED after256. GlobalDataRefs.java caps emission before the next row.
+   Thus256 is NOT a complete reference count,and all-read/no-writer claims are
+   withdrawn. No repeated broad census. Reuse analysed projects and retained
+   primary bodies;trace the ACTUAL+0x3C target and any delegation,then only its
+   required ownership/item/quantity producers. Construction is not the only
+   possible method. If a runtime value is required,name the discriminator and
+   use existing bounded identity/capture/cleanup machinery within live gates.
+   Do not spend an iteration merely preparing another query.
+2. Keep1092's fail-closed WHOLE-total handling and legitimate resolved812 zero.
+   Integrate only independently supported aggregate semantics;once-per-record
+   remains PORT-level until discriminated. Repair/prove ordinary refresh/reopen
+   after required-source restoration with the SAME owner and SAME records:
+   production currently recalculates only on binding/record identity change.
+   Do not set inventory_inspection_binding=None in a harness to claim recovery.
+   Keep the total inventory-wide and its visible summary independent of selected
+   detail through normal controls. Reuse inventory/item_catalog/input_play;no
+   second owner store,parser,inspector framework or speculative cache.
+3. Finish the ORIGINAL composed scale1/2 matrix on one retained production/
+   harness/input revision.1094 proves live label/session controls and a positive
+   screenshot,NOT scheduled rendered ablated/refused/restored summary output.
+   Use normal unchanged-owner hide/show/refresh and real required-source
+   missing/wrong/corrupt input guards with same-session restoration/actual retry;
+   no private binding reset or always-raising resolver as sole source proof.
+   Assert initial total,actual Kotar grant,selection independence,reopen and
+   owner/quest/diary/RNG continuity,connection-only rendered discrimination,
+   owner invalidation and callback-clean observed Quit. Keep failed/recovered
+   output separately;freeze finite transitive identities at acquisition.
+   A session field,cget or dialogue-scale run is not inventory rendered proof.
 
-Native aggregate recovery is still required for COMPLETED;an honest,explicitly
-labelled reconstruction plus consumer improvement can remain PARTIAL. Do not
-weaken acceptance if recovery fails. No maximum/capacity denominator,sentinel13
-port substitution,equipment/encumbrance expansion or native layout parity.
+Native aggregate recovery remains required for COMPLETED;honest labelled
+reconstruction plus consumer improvement can remain PARTIAL. No maximum/capacity
+denominator,sentinel13 substitution,equipment expansion or native layout parity.
+If the concrete route is materially invalidated with no useful in-plan alternative,
+review early and close honestly/reselect;do not spend a quota or rename the hunt.
 
 ## Dependent source-to-consumer work
 
@@ -163,17 +171,18 @@ do not silently replace it with selected-item weight or a screenshot constant.
 
 Review on achieved outcome,materially invalidated route/scope,necessary protected
 file change,repeated equivalent failures with no useful in-plan alternative,or
-after THREE new starts above1091 (by1094). Preserve1088–1091 and original
-baseline1087. Local query/harness repair and concrete dependencies stay in-plan.
-At10 total starts close honestly;no rename/reset. A failed construction route
-does not justify another unbounded census. Honest partial close/reselection
-remains available at review;N exhaustion is not a user-only stop.
+after THREE new starts above1094 (by1097). Preserve1088–1094 and original
+baseline1087. Local query/harness repairs and required dependencies stay in-plan.
+At10 total starts close honestly;no r4 extension,rename or reset. Native-rule
+recovery and original rendered scale1/2 acceptance are not optionalized.
 
-r1 proxy:four starts,two production changes with one retained Tk smoke,two
-static-only iterations;zero original aggregate-connection/required-source
-scale1/2 matrices. Consumer and native-rule proof lag publication/candidate
-queries. CPU/time/usage/speedup unmeasured;no optimization project. Parent runs
-behavioral verification after owner completion;reviewer runs no tests/builds.
+r2 proxy:three starts,one production-changing milestone1092,one source/test
+milestone1093,one Tk acceptance-only1094;zero recovered native aggregate and zero
+original two-scale rendered matrices. Global writers were already in1092;
+1093's all-read summary missed them. Ordinary-module extraction reduces brittle
+escaped strings,but cget/private-state reset do not prove the consumer. CPU/time/
+usage/speedup unmeasured;no optimization framework. Parent runs behavioral
+verification after owner completion;reviewer runs no tests/builds.
 
 Park C038 ally-state/nonzero inputs/BT_ENTS/lookup/AI work,4502 branch quotas,
 native892/900 activation,appearance,rarity,terrain,travel,voice and checkpoint
@@ -193,10 +202,10 @@ dormant,not a PID request or launch gate;UA-OMO-VERSION remains fulfilled.
 
 ## Transition provenance
 
-Latest review:reviews/review-RE-C039-r1.md,PARTIAL in SAME cycle.
-Verbatim r1 plan/pre-r2 reports/global/user preimages and revision closure:
+Latest review:reviews/review-RE-C039-r2.md,PARTIAL in SAME cycle.
+Verbatim r2 plan/pre-r3 reports/global/user preimages and revision closure:
 reviews/archive/RE-C039/. Recovery record precedes owner replacement.
-Ready REVISION receipt:reviews/transitions/RE-C039-r1-to-r2.json,written LAST.
+Ready REVISION receipt:reviews/transitions/RE-C039-r2-to-r3.json,written LAST.
 Default owns verify-revision,STATE/sole NEXT alignment,revise and pending status.
 No activate,REPORTS reset,cycle closure or reporter now. Preserve historical
 C038 activation/reporting. Whole project incomplete;standing work continues.

@@ -10,7 +10,7 @@
   "uncertainty_reduced": [
     "THE CARRIED-WEIGHT TOTAL NOW FAILS CLOSED (production change, the r1 review's finding): inventory.carried_weight no longer skips a per-item record whose weight source cannot be resolved. A missing or corrupt required source raises, so a partial total can never appear as a complete one; a RESOLVED zero weight - the 812 money - still contributes nothing, which is a legitimate zero and not an omission. The live summary distinguishes the two: a failed source shows 'Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown', while a resolved zero shows the total.",
     "THE RECEIVER CHAIN IS CONCRETE (PROVEN_STATIC, the retained decompilation of the panel renderer): the client's panel renderer FUN_120661CC calls the weight producer FUN_1201E92C as FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30) - the receiver owner is the CLIENT'S GLOBAL ACTOR PROXY at DAT_12110EFC, the second argument is the actor key, and the two out-parameters are the carried and the maximum values. The proxy's own key setter is the one the producer calls when the key differs, so the proxy is the object the engine's carried total belongs to.",
-    "THE PROXY'S GLOBAL HAS 257 READ-AND-WRITE REFERENCES (PROVEN_STATIC, the retained reference query): the query on DAT_12110EFC returns 257 references, so the proxy is a shared client object rather than a per-entity one; the construction that writes its class's vptr store is therefore the single remaining link to the +0x3C accessor, and the broad table census is explicitly not repeated.",
+    "THE PROXY'S GLOBAL HAS 254 READ AND 2 WRITE REFERENCES (PROVEN_STATIC, the retained reference query, CORRECTED by the r2 review: the earlier claim that all 256 references were reads was wrong): the assignment is at 0x120C93C9 in FUN_120C92F8 and the clearing is at 0x120C9951 in FUN_120C9554, followed by the query's TRUNCATED marker. The producer's construction is therefore located in those two functions rather than in a further table census, and the constructor's vptr semantics stay unproven.",
     "THE RENDERED SCALE1/2 MATRIX IS NOT YET PROVEN (HONEST LIMIT): the connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales; the source refusal is now implemented fail-closed in the port, but its live rendering and the matrix's scale coverage are the next start's work.",
     "NOTHING WAS FABRICATED: no accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the two Ghidra queries are retained with their manifests."
   ],
@@ -51,5 +51,13 @@
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
     "recorded_at_iteration": 1092
-  }
+  },
+  "supersessions": [
+    {
+      "supersedes": "The Iteration1092 canonical report body and this entry claim that the reference query on DAT_12110EFC returns 256 references, all of them reads.",
+      "correction": "The retained query log shows 254 READ and 2 WRITE references: the assignment of the global is at 0x120C93C9 in FUN_120C92F8 and its clearing at 0x120C9951 in FUN_120C9554. The 'all reads' claim was wrong, and the concrete next step is those two functions, not another table census. The canonical body is immutable and is retained as recorded; the correction is carried here, in AUTONOMOUS_RE_STATE.md and in the Iteration1095 body.",
+      "status": "The canonical report body is immutable and is retained as recorded.",
+      "detected_by": "the RE-C039 r2 interval review"
+    }
+  ]
 }

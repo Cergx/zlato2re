@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C039-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C039",
+  "next_cycle": "RE-C039",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1094,
+  "preserved_iterations": [
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094
+  ],
+  "review_path": "reviews/review-RE-C039-r2.md",
+  "review_sha256": "43b06d66bfc53f4ce6d370e46c02247074590cf9655c1b5e92bc112a216a4371",
+  "next_plan_sha256": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e",
+  "global_plan_sha256": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358",
+  "user_actions_sha256": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523",
+  "reports_sha256": "2aeba5d691ebb6219db16c6da5beec826fb309ca766839ffc7a3992c344c705a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C039/task-plan-r2.md",
+      "sha256": "46941a71c961efdff56999531d5121c91d670ae32cefdc9eee4d33fdac9417fd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C039/iteration-reports-before-r3.md",
+      "sha256": "c8f6e2c53dc6cc47b19523b9c5798cb937cd5a0b4dfa48dbc13e46c9701b6579"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C039/revision2-closure.json",
+      "sha256": "60cf651735f7dabf4e55618c993fa60840800824f3d9f1f8ac99107c77154185"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C039/global-plan-before-r3.md",
+      "sha256": "e3cdbe628f271660faae51f7d277bd10ce5742a4f084db558eb637bea2921804"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C039/user-actions-before-r3.md",
+      "sha256": "0a749d825b662249b182c9d3d1f9c6d1ad044b666db2e261aa1367feb8be0e4b"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C039/revision2-closure.json",
+  "verification_path": "reviews/archive/RE-C039/revision3-verification.json",
+  "verification_sha256": "5406f68d4564ab591deed497aa8cf0263fe6ebd86eeed034aee6a53bfc47fd1f",
+  "recovery_path": "reviews/transitions/RE-C039-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "d86d5c5cf2d990dee3cbee917fb1dbc97e172c5d45201cd0f919fc46cced03e3",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1087,
+  "cycle_started_iterations": 7,
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "old_interval_unused_starts": 0,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "ac5f04d963d4ba82360b835af89d2f1c7103f1bdbc3e23857606603dae15dadf",
+  "original_consumer_acceptance_text_sha256": "d068ac107915e0f0fa8617594525f9a85d2af0398a0934cbc923bd2cc1ef24f8",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Preserve factual high-water1094,all seven starts/reports and every lesson/history item;mark r2 PARTIAL,acceptance_met:false,cycle open.",
+    "Keep implemented whole-total source failure and812 resolved zero;keep real Tk label/session restoration and positive screenshot,not original rendered matrix.",
+    "Explicitly supersede all-read/no-writer claims:retained1092 emits254 READ and2 WRITE,then truncates. Trace assignment120c93c9/FUN_120c92f8;clear120c9951/FUN_120c9554 is context,not constructor proof.",
+    "Qualify1094 forced cache reset,cget/session controls,injected always-raising resolver and test-only scene flip;ordinary unchanged-owner source recovery,selection-independent visible total and original scheduled rendered scale1/2 matrix remain unmet.",
+    "Verify actual specialist/provider metadata and verify-revision;align sole NEXT;revise,not activate;check status/live gates before begin1095.",
+    "At10 starts close honestly/no r4. No reset/closure/reporter/new cycle;preserve historical C038 activation/reporting."
+  ],
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C039-r2-to-r3.json with verify-revision;align factual STATE/sole Current NEXT preserving Iteration1094,all seven starts/reports,lessons/history and r2 PARTIAL acceptance_met:false. Supersede all-read/no-writer/complete-reference-population and completed-rendered-matrix/ordinary-reopen claims:retained1092 emits254 READ plus2 WRITE then truncates at256;1094 forces binding reset and observes label/session,not scheduled rendered negative/recovered summary. Apply revise,NOT activate. SAME RE-C039r3/G3,N3 NEW,review1094,original baseline1087,0/3 interval,cycle7/10,firstunused1095. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;begin1095 ONCE to follow retained assignment120c93c9 in FUN_120c92f8 through actual receiver/interface and +0x3C aggregate semantics,integrate supported inputs and ordinary unchanged-owner source-restoration/selection-independent summary,and finish ORIGINAL same-revision scale1/2 rendered initial/actual Kotar grant/selection/reopen/connection-only ablation-restoration/real bad-source refusal-restoration-actual retry/owner invalidation/continuity/callback-clean Quit matrix. Review by1097 or standing early criteria;at10 starts close honestly,no r4/renamed hunt. No REPORTS reset,closed-cycle reporter,new user gate or project-done claim;only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C039-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C039-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Reviewer verifies only;default aligns STATE/NEXT and applies revision after completed provider metadata verification. Pending review remains default-owned. No further RE until application/live gate checks.",
+  "unresolved_blocker": null,
+  "owner_files_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "170d0fd60fe4ef705e4641bb9479490b26755a462fb83d34d65ffeeb9edf590e",
+    "AUTONOMOUS_RE_REPORTS.md": "2aeba5d691ebb6219db16c6da5beec826fb309ca766839ffc7a3992c344c705a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "331d61179e3d3bdbb2cdc9e91d5b9c24f54f4caf3a0bb7058bac35477204b358",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a0fc3ccbd6fd535576cd853de50c3ee04335c5dd638e917a32314a2372ea5523",
+    "reviews/review-RE-C039-r2.md": "43b06d66bfc53f4ce6d370e46c02247074590cf9655c1b5e92bc112a216a4371",
+    "reviews/archive/RE-C039/revision2-closure.json": "60cf651735f7dabf4e55618c993fa60840800824f3d9f1f8ac99107c77154185",
+    "reviews/archive/RE-C039/revision3-verification.json": "5406f68d4564ab591deed497aa8cf0263fe6ebd86eeed034aee6a53bfc47fd1f",
+    "reviews/transitions/RE-C039-r2-to-r3.pre-revision.json": "d86d5c5cf2d990dee3cbee917fb1dbc97e172c5d45201cd0f919fc46cced03e3"
+  },
+  "reviewer_verification": "Exact preimages and recovery preserved before owner edits;all seven starts/reports and original Completed means preserved byte-exact;ten nonowner identities unchanged;ready receipt written LAST. No runtime/research/tests/builds/agents/git/model-map changes."
+}

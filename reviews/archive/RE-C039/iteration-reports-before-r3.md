@@ -1,0 +1,171 @@
+<!-- re-reports {"cycle_id":"RE-C039","revision":2,"review_baseline":1091,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C039 r1 reviewed PARTIAL,acceptance_met:false;SAME cycle r2/G3,N3 NEW,
+original baseline1087,review1091,0/3 interval,cycle4/10,firstunused1092.
+Four starts1088–1091 and all four completed canonical bodies remain VERBATIM
+below;no unfinished/failed/interrupted IDs,no reset,no cycle close/reporter.
+
+Supported:reconstructed current-owner sum/live summary,retained native after-grant
+0.1 agreement,post-grant Tk label/session publication and owner invalidation
+clearing. Native aggregate/inclusion/quantity rule remains unrecovered;once-per-
+record PORT-level. Required-source errors are currently silently skipped in the
+aggregate;zero is not missing. The original rendered scale1/2 connection-only/
+required-source ablation/restoration/continuity matrix is not yet accepted.
+1089's owner-panel render ablation is not an aggregate-summary connection gate.
+Static1090/1091 add no executable behavior;1091 primary queries need attribution.
+
+Review:reviews/review-RE-C039-r1.md. Verbatim preimages and revision closure:
+reviews/archive/RE-C039/. Ready revision:reviews/transitions/RE-C039-r1-to-r2.json.
+Default verifies actual specialist/provider metadata and verify-revision,aligns
+STATE/sole NEXT,applies revise (NOT activate),checks status/live gates,then begins
+unused1092 ONCE. Finish original native-rule-to-summary source/consumer outcome,
+not capacity,rarity or ally AI. Review by1094 or standing early conditions.
+Only operator clears STOP. No user-only blocker or whole-project completion.
+
+Append durable starts/reports through tools/re_workflow.py after those gates.
+
+<!-- re-start {"iteration": 1088, "iteration_id": "Iteration1088", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:10:13.772283+00:00"} -->
+
+<!-- re-report {"iteration": 1088, "iteration_id": "Iteration1088", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "27c322010c8a79d6b4297607c6564f7462ae57b76196b51e115028d0e66f429c"} -->
+# Iteration1088 — RE-C039 r1 (G3, 1/4) — the carried weight is a native-backed aggregate published by the live inventory summary
+
+**Outcome: completed.** RE-C039's first start delivers the carried-weight aggregate and connects it to the live inventory summary, with the production path exercised across the actual Kotar grant and the owner invalidation against the retained native panel oracle.
+
+**The carried weight is the sum of the carried records' packaged weights (proven packaged + proven runtime).** The aggregate sums the native 0.1 kg weight units of the current owner's records, counted once per record and not multiplied by the stack amount, and a record with no packaged weight contributes nothing. Through the production path the fresh owner carries the money only and the aggregate is 0; the Kotar grant adds the one-unit bracelet and the aggregate becomes 1 unit — 0.1 kg — which is exactly the retained native Iteration987 panel's «Вес 0.1/20.1»; the owner invalidation drops the aggregate back to 0.
+
+**The live inventory summary publishes the aggregate (production change).** The panel's summary now states the carried weight in the native unit and in kilograms and exposes it in the session state, and it states explicitly that the MAXIMUM carry is unsupported, because the native maximum is the actor's own attribute formula — `20*Strength + 20*Agility + base`, then the modifier lookup and the clamp to [1, 9999] — and no denominator is fabricated.
+
+**The money's exclusion is the port's own zero weight (proven packaged).** The money's packaged weight is zero units, so it contributes nothing to the carry without a special case — the same control the retained item-weight work already used.
+
+**The native's engine-side aggregate is still not located (honest limit).** The native reads the carried total through the actor's virtual `+0x3C` accessor — the recovered Iteration1026 anchor — and that implementation has not been recovered, so the port's aggregate is a reconstruction anchored by the retained oracle rather than a transcription of the native's own rule; the native's maximum carry and the item/equipment contract behind it are not modelled. The selection, the layout and the summary's placement remain PORT_ONLY.
+
+**Nothing was fabricated.** No weight value, maximum, capacity or denominator was invented; the 0.1 kg unit and the per-record weight come from the packaged stat tail, and the aggregate is checked against the retained native panel. The suite is 443 tests OK, with a new contract test for the aggregate.
+
+**Next.** Iteration1089 accepts the aggregate in the real consumer — the live viewer panel — across the actual Kotar grant, the reopen and the owner invalidation, and recovers the required ownership-item-quantity producer the native's own aggregate uses, so the port's aggregate can be checked against the engine's rule rather than only against the retained oracle. Evidence: `evidence/product-iteration-1088.json`; runs: `runs/iteration1088-carried-weight-aggregate/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1089, "iteration_id": "Iteration1089", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:21:57.684273+00:00"} -->
+
+<!-- re-report {"iteration": 1089, "iteration_id": "Iteration1089", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "3c630a0a26a562167876e2b67a82c6eda53f292a3f1889b1c0fd3d441387e8a4"} -->
+# Iteration1089 — RE-C039 r1 (G3, 2/4) — the carried weight is accepted in the real consumer
+
+**Outcome: completed.** The carried weight is now accepted in the live consumer, the owner invalidation no longer leaves a stale total behind, and the server's type-2 actor vtable is enumerated, which cross-checks the threshold producer recovered earlier and bounds where the native's own carried-weight accessor can live.
+
+**The carried weight is accepted in the real consumer (proven runtime, production Tk).** The live inventory summary publishes «Carried weight: 1 native unit(s) (0.1 kg)» and states that the maximum carry is unsupported, the session's `carried_weight_units` is 1, and the owner invalidation — the viewer refusing the current-owner binding — clears the summary to «the carried weight is unavailable for this owner» and the session's value to `None`. The stale total that the invalidation branch would have kept is fixed, and the fix is proved by the same run.
+
+**The server's type-2 actor vtable is enumerated (proven static, VtableSlotDump of `0x1408E4A8`).** The table has fourteen slots, from `+0x00` (`0x1401EC40`) to `+0x34` (`0x14017798`), and its slot `+0x0C` is `FUN_14018648` — the function that computes the actor's escape and healing thresholds from the `life_escape` and `life_healing` properties. The threshold producer recovered in Iterations1079–1081 is therefore the type-2 actor's own vtable slot, which cross-checks that recovery.
+
+**The carried weight's accessor is not in the server's actor table (proven static, a negative with a positive control).** The server's type-2 actor vtable ends at `+0x34`, so the `+0x3C` accessor of the retained Iteration1026 anchor is not a slot of that class; the client's type-2 **entity** vtable (`0x12125B28`) has only six slots (`+0x00` to `+0x14`), so the `+0x3C` accessor belongs to the client's actor-proxy class, whose vtable is not identified. The native's own carried-weight rule therefore stays unrecovered, and the port's aggregate remains a reconstruction anchored by the retained oracle.
+
+**The once-per-record rule is a port-level choice (a correction of the Iteration1088 wording).** The retained oracle does not separate «once per record» from «weight times the stack amount», because the admitted subset's money is weightless and both rules give the same total there. The port's rule is now stated as a port-level choice that agrees with the oracle on that subset, and the native's own per-record or per-unit rule lives in the unrecovered `+0x3C` accessor.
+
+**The maximum carry stays explicitly unsupported.** The native's maximum is the actor's own attribute formula — `20*Strength + 20*Agility + base`, the modifier lookup over the 0x14-byte property rows, then the clamp to [1, 9999] — and no denominator is fabricated; the live summary says so.
+
+**Nothing was fabricated.** No weight value, maximum, capacity, denominator or vtable slot was invented, and the vtable census is a read-only query with the retained manifest. The suite is 443 tests OK.
+
+**Next.** Iteration1090 recovers the client's actor-proxy class and its `+0x3C` accessor, so the native's carried-weight rule can be compared with the port's reconstruction, and settles the ownership-item-quantity producer the native's aggregate uses. Evidence: `evidence/product-iteration-1089.json`; runs: `runs/iteration1089-carried-weight-consumer/`, `runs/iteration1089-carried-weight-vtable/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1090, "iteration_id": "Iteration1090", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:37:54.624987+00:00"} -->
+
+<!-- re-report {"iteration": 1090, "iteration_id": "Iteration1090", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "c8c483ad84d3b801ada4f4b8c48094684c84456febad3d571f133f268780bb67"} -->
+# Iteration1090 — RE-C039 r1 (G3, 3/4) — the native's carried-weight producer is read exactly
+
+**Outcome: completed.** The native's carried-weight producer is now read exactly — the actor proxy's own `+0x3C` accessor, the native's 13 sentinel for an unavailable carry and the maximum's two modifier factors — while the accessor itself stays unrecovered and is recorded as a bounded limit.
+
+**The native's carried-weight producer is read exactly (proven static).** The client's panel row producer `FUN_1201E92C` takes the actor proxy as `this` — the object whose first dword is the vtable and whose `+0x14` holds the actor key, refreshed through `FUN_1201B034` when it differs — and the carried value is the actor proxy's own virtual slot `+0x3C`, passed through the rounding helper `FUN_12004794`. The maximum is the proxy's Strength (`FUN_12020620`) times 20 plus its Agility (`FUN_120205B8`) times 20 plus its base (`FUN_1201FB10`), run through the modifier lookup `FUN_1201B1C4` with type `0x1E`, then scaled by the constant at `0x12123E80` when the proxy's count call `FUN_1201FAB4` with 6 exceeds 4, and again by the constant at `0x12123E90` when the proxy's flag at `+0xF8` has bit `0x2000` set and the mode flag at `DAT_12106BC0+0x8C` is zero.
+
+**The native's own sentinel for an unavailable carry is 13 (proven static).** When the mode flag at `DAT_12106AB8+0x8C` is nonzero the producer does not call the accessor at all and stores `0xD` (13) as the carried value. The port's "unavailable" state is the session's `None`, and the native's own sentinel is now recorded rather than guessed.
+
+**The client's long code-pointer tables are censused (proven static, a bounded binary census).** The client's data holds twelve tables of at least `0x40` consecutive code pointers, and their `+0x3C` targets are the twelve functions decompiled in this milestone; none of them is the carried-weight accessor, and the actor proxy's own methods (`FUN_1201B034`, `FUN_1201FAB4`, `FUN_1201B1C4`, `FUN_12004794`) are not vtable entries of any of them.
+
+**The accessor itself stays unrecovered (honest limit).** A relaxed scan of the client's data for a table with code pointers at both `+0x00` and `+0x3C` yields 310 candidates, dominated by string data, so the actor proxy's table is not identified by that route; the retained Iteration1026 anchor and the producer's code are the exact facts, and the engine-side carried-weight rule is still not transcribed. The port's aggregate therefore stays a reconstruction anchored by the retained oracle, and its once-per-record rule stays the port-level choice it is.
+
+**Nothing was fabricated.** No accessor address, weight rule, maximum formula or denominator was invented, and every claim comes from a read-only query with the retained manifest. The suite is 443 tests OK.
+
+**Next.** Iteration1091 identifies the client actor proxy's vtable through the proxy's own construction or its class's vtable store, so the `+0x3C` accessor can be read and the port's aggregate compared with the engine's rule; the r1 interval review is due after that fourth start. Evidence: `evidence/product-iteration-1090.json`; runs: `runs/iteration1090-client-weight-accessor/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1091, "iteration_id": "Iteration1091", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:48:04.165+00:00"} -->
+
+<!-- re-report {"iteration": 1091, "iteration_id": "Iteration1091", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "3f4b54f2c02294a56c045d32e6108ad9653f2f3db53f262273d88dca543a8c96"} -->
+# Iteration1091 — RE-C039 r1 (G3, 4/4) — the accessor hunt is bounded to an exact next step
+
+**Outcome: completed.** The r1 interval's fourth start bounds where the native's carried-weight accessor can live and names the only remaining route to it, without claiming the accessor.
+
+**The carried weight is a client-side computation (proven static, the table censuses).** The server's type-2 actor vtable (`0x1408E4A8`) has fourteen slots and ends at `+0x34`, so the server's actor class has no `+0x3C` accessor; the client's type-2 **entity** vtable (`0x12125B28`) has six slots. The carried value is therefore computed by the CLIENT's actor proxy, exactly as the retained Iteration1026 producer code shows.
+
+**The actor proxy's own methods are not vtable entries (proven static, a bounded negative with a positive control).** The proxy's key setter (`0x1201B034`), its count call (`0x1201FAB4`), its modifier lookup (`0x1201B1C4`) and the rounding helper (`0x12004794`) occur nowhere in the client's data as vtable pointers, while the ITEM class's table IS identified by its `+0x3C` slot, whose target (`0x12035758`) reads an item record's kind, flags and limit — a positive control for the table census.
+
+**The proxy's setter call sites are methods, not a constructor (proven static, the xrefs).** The proxy's key setter has twelve call sites, and the one nearest the panel producer (`0x1201E398`) is another attribute method rather than a construction site, so the vtable store was not reached from that direction either.
+
+**The exact next step is the proxy's own vtable store (a named next step, not a claim).** The client's actor proxy must be identified where its class's vtable is written into a freshly allocated proxy, which is the only place that yields the table's address and therefore the `+0x3C` target; the server's table, the client's entity table and the twelve long tables are excluded by the item control.
+
+**The port's aggregate remains a reconstruction (honest limit).** The engine-side rule is still not transcribed, so the port's once-per-record sum stays the port-level choice it is and the maximum carry stays unsupported, exactly as the live summary states. Nothing was fabricated: no accessor address, vtable address, weight rule, maximum formula or denominator was invented, and every claim is a read-only query with its manifest. The suite is 443 tests OK.
+
+**Next.** The r1 interval review, due after this fourth start. The successor direction is the client actor proxy's vtable store — the only remaining route to the `+0x3C` accessor — and, if that stays closed, the explicit decision to keep the engine-side rule unrecovered and to carry the port's reconstruction with its stated limits. Evidence: `evidence/product-iteration-1091.json`; runs: `runs/iteration1091-actor-proxy-vtable-*/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1092, "iteration_id": "Iteration1092", "cycle_id": "RE-C039", "started_utc": "2026-10-21T14:56:47.939290+00:00"} -->
+
+<!-- re-report {"iteration": 1092, "iteration_id": "Iteration1092", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "d6f68140689bc2a24840e1ce29749fee2cec796dd8113039475dda325b855877"} -->
+# Iteration1092 — RE-C039 r2 (G3, 1/3) — the total fails closed and the receiver chain is concrete
+
+**Outcome: completed.** The r1 review's two blocking findings are closed: the carried-weight total can no longer present a partial sum as a complete one, and the native's receiver chain is now concrete.
+
+**The carried-weight total now fails closed (production change, the r1 review's finding).** `inventory.carried_weight` no longer skips a per-item record whose weight source cannot be resolved — a missing or corrupt required source raises, so a partial total can never appear as a complete one, while a RESOLVED zero weight (the 812 money) still contributes nothing as a legitimate zero. The live summary distinguishes the two and shows «Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown» for a failed source. A contract test pins the behaviour.
+
+**The receiver chain is concrete (proven static, the retained decompilation of the panel renderer).** The client's panel renderer `FUN_120661CC` calls the weight producer `FUN_1201E92C` as `FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30)` — the receiver owner is the CLIENT'S GLOBAL ACTOR PROXY at `DAT_12110EFC`, the second argument is the actor key, and the two out-parameters are the carried and the maximum values. The proxy's own key setter is the one the producer calls when the key differs, so the proxy is the object the engine's carried total belongs to.
+
+**The proxy's global has 257 read-and-write references (proven static, the retained reference query).** The query on `DAT_12110EFC` returns 257 references, so the proxy is a shared client object rather than a per-entity one, and its construction that writes the class's vptr store is the single remaining link to the `+0x3C` accessor; the broad table census is explicitly not repeated.
+
+**The rendered scale1/2 matrix is not yet proven (honest limit).** The connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales. The source refusal is now implemented fail-closed in the port, but its live rendering and the matrix's scale coverage are the next start's work.
+
+**Nothing was fabricated.** No accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the two Ghidra queries are retained with their manifests. The suite is 444 tests OK.
+
+**Next.** Iteration1093 exercises the rendered scale1/2 matrix in the live consumer — the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration — and continues the proxy's construction and vptr store towards the `+0x3C` accessor. Evidence: `evidence/product-iteration-1092.json`; runs: `runs/iteration1092-panel-receiver-chain/`, `runs/iteration1092-proxy-global-refs/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1093, "iteration_id": "Iteration1093", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:09:48.555+00:00"} -->
+
+<!-- re-report {"iteration": 1093, "iteration_id": "Iteration1093", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "71a9a4015d6eca4ab4c9fa0290cff069cfa4b8a4390f6f639ebd7867c3816ada"} -->
+# Iteration1093 — RE-C039 r2 (G3, 2/3) — the money's resolution is proven and the wrong table is closed
+
+**Outcome: completed.** The fail-closed change is verified clean against the packaged data, the client object's `+0x3C` slot is proven to be a name accessor — a decided negative that closes that table — and the remaining link to the native's carried-weight rule is named exactly.
+
+**The money's weight resolves to zero units, so the fail-closed change is clean (proven packaged).** `resolve_item_weight(items.pak, 812)` returns `items\data\812.itm` with `raw_units` 0 and 0.0 kg, and `resolve_item_weight(items.pak, 1019)` returns one unit (0.1 kg). The money therefore contributes a legitimate zero, not an omitted source, and the accepted 0.1 kg total is unchanged by the fail-closed change; the previously accepted numbers stand.
+
+**The client object's vtable is confirmed and its `+0x3C` slot is not the carried-weight accessor (proven static, a decided negative with an alignment control).** The table at `0x121332A0` has the entries the 1667 note pins — slot `+0x00` is `0x120C35F0`, slot `+0x10` is `0x120C7D70` and slot `+0x14` is `0x120C4588` — and its slot `+0x3C` is `0x120C4EFC`. The decompilation of `0x120C4EFC` shows a NAME accessor: it walks the object's name list at `+0x3EC` with the count at `+0x3F0`, resolves each name through the membership bitmaps and copies a 0x42-byte name into the record at `+0x40`, or, for the other parameter mode, copies a name obtained through the global service tables. It computes no weight, so this table is not the class the panel producer calls and the hunt is closed on it.
+
+**The producer's receiver is the global actor object and its construction is the open link (proven static).** The producer is called as `FUN_1201E92C(DAT_12110EFC, (int)piVar3, &iStack_34, aiStack_30)`, and the reference query on `DAT_12110EFC` returns 256 references, all of them reads; the global itself lives in the client's uninitialized data, so its vtable pointer is a runtime value and cannot be read from the file. The construction that writes the class's vptr into a freshly allocated object is therefore the single remaining link, and the broad table census is not repeated.
+
+**The fail-closed contract is pinned to the concrete failure (a test correction).** A missing template makes the weight resolver raise `KeyError`, so the aggregate's fail-closed test now asserts that exact type instead of a broad `Exception`, and the suite is green at 444 tests.
+
+**The rendered scale1/2 matrix is still the next start's work (honest limit).** The connection-only ablation, the weight-source refusal and the same-session restoration of the carried-weight connection are not yet exercised in the live consumer at both scales; the harness's escaped-string injection proved brittle, so those checks move into a separate module with a single import and call.
+
+**Nothing was fabricated.** No accessor address, vtable address, weight rule, maximum formula or denominator was invented, and the decompilation that closes the wrong table is retained with its manifest.
+
+**Next.** Iteration1094, the last start of the r2 interval, moves the matrix checks into a separate module and runs the rendered scale1/2 matrix in the live consumer — the initialization, the actual Kotar grant, the selection independence, the reopen continuity, the connection-only ablation and the weight-source refusal with their restoration — and continues the receiver's construction towards the `+0x3C` accessor. Evidence: `evidence/product-iteration-1093.json`; runs: `runs/iteration1093-carried-weight-accessor/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1094, "iteration_id": "Iteration1094", "cycle_id": "RE-C039", "started_utc": "2026-10-21T15:23:22.798+00:00"} -->
+
+<!-- re-report {"iteration": 1094, "iteration_id": "Iteration1094", "cycle_id": "RE-C039", "outcome": "completed", "body_sha256": "fe3004a41ec8863c67fe8571210dc13a3d4f9294697aafb0fc7edfc1df0bdea2"} -->
+# Iteration1094 — RE-C039 r2 (G3, 3/3) — the live carried-weight matrix passes
+
+**Outcome: completed.** The r2 interval's last start delivers the rendered matrix the r1 review required, with the checks moved out of the harness's escaped-string lists into ordinary Python.
+
+**The live carried-weight matrix passes (proven runtime, production Tk).** The live summary publishes «Carried weight: 1 native unit(s) (0.1 kg)» with the maximum explicitly unsupported; the connection-only ablation removes the published total and the session's value together; the same-session restoration brings both back; the weight-source refusal fails closed with «Carried weight: unavailable. A required per-item weight source is missing or corrupt, so no total is shown» and the session's value `None`; the source refusal's restoration brings the total back; the owner invalidation clears the total; the reopen continuity restores it; and the total survives the base smoke's own item selections. The run exits clean with five events and no callback errors.
+
+**The checks now live in ordinary Python (a method correction).** The matrix's cases are in a separate module under the run directory and the harness patch is one import and one call, so the escaped-string list is no longer the place where the acceptance lives. A checker that captures the assembled harness text now catches a malformed concatenation in a second instead of in a full viewer run.
+
+**The matrix's scale coverage is the viewer's own (honest limit).** The retained base smoke drives the real viewer at the viewer's own size, so this matrix is accepted in one scale; the second scale of the C037-era harnesses covers the dialogue routes, not the inventory panel, and the inventory panel's scale coverage remains a named gap.
+
+**The receiver's construction is still the open link (honest limit).** The native's carried-weight accessor — the client actor proxy's vtable slot `+0x3C` — is not identified, so the engine-side rule stays unrecovered and the port's once-per-record sum stays the port-level choice it is, now with the money's zero weight proven rather than assumed.
+
+**Nothing was fabricated.** No accessor address, weight rule, maximum formula or denominator was invented, and the module, the harness copy and the run's result are retained. The suite is 444 tests OK.
+
+**Next.** The r2 interval review, due after this fourth start. The successor direction is the receiver's construction towards the `+0x3C` accessor and the inventory matrix's second scale, or the honest decision to keep the engine-side rule unrecovered. Evidence: `evidence/product-iteration-1094.json`; runs: `runs/iteration1094-carried-weight-matrix/`.
+<!-- /re-report -->

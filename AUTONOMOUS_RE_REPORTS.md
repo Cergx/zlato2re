@@ -1,27 +1,29 @@
-<!-- re-reports {"cycle_id":"RE-C039","revision":2,"review_baseline":1091,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C039","revision":3,"review_baseline":1094,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C039 r1 reviewed PARTIAL,acceptance_met:false;SAME cycle r2/G3,N3 NEW,
-original baseline1087,review1091,0/3 interval,cycle4/10,firstunused1092.
-Four starts1088–1091 and all four completed canonical bodies remain VERBATIM
-below;no unfinished/failed/interrupted IDs,no reset,no cycle close/reporter.
+RE-C039 r2 reviewed PARTIAL,acceptance_met:false;SAME cycle r3/G3,N3 NEW,
+original baseline1087,review1094,0/3 interval,cycle7/10,firstunused1095.
+All seven starts1088–1094 and completed canonical bodies remain VERBATIM below;
+no unfinished/failed/interrupted IDs,no reset,no cycle close/reporter.
 
-Supported:reconstructed current-owner sum/live summary,retained native after-grant
-0.1 agreement,post-grant Tk label/session publication and owner invalidation
-clearing. Native aggregate/inclusion/quantity rule remains unrecovered;once-per-
-record PORT-level. Required-source errors are currently silently skipped in the
-aggregate;zero is not missing. The original rendered scale1/2 connection-only/
-required-source ablation/restoration/continuity matrix is not yet accepted.
-1089's owner-panel render ablation is not an aggregate-summary connection gate.
-Static1090/1091 add no executable behavior;1091 primary queries need attribution.
+Supported:reconstructed sum/live summary,1092 fail-closed WHOLE-total source
+handling,812 resolved zero,retained native after-grant0.1 agreement,real Tk
+label/session refusal/restoration and a positive screenshot/clean exit.
+Native aggregate/inclusion/quantity rule remains unrecovered;once-per-record
+PORT-level.1094's binding-cache reset,cget/session checks and test-only scene flip
+do NOT establish ordinary unchanged-owner recovery or original rendered matrix;
+inventory second scale and scheduled ablated/refused/restored output remain open.
 
-Review:reviews/review-RE-C039-r1.md. Verbatim preimages and revision closure:
-reviews/archive/RE-C039/. Ready revision:reviews/transitions/RE-C039-r1-to-r2.json.
-Default verifies actual specialist/provider metadata and verify-revision,aligns
-STATE/sole NEXT,applies revise (NOT activate),checks status/live gates,then begins
-unused1092 ONCE. Finish original native-rule-to-summary source/consumer outcome,
-not capacity,rarity or ally AI. Review by1094 or standing early conditions.
+CORRECTION:the retained1092 global-reference log emits256 rows:254 READ,2 WRITE
+(assignment120c93c9/FUN_120c92f8;clear120c9951/FUN_120c9554),then TRUNCATED.
+This is NOT an all-read or complete-reference population. Full bodies/actual
++0x3C implementation still need recovery;do not invent constructor semantics.
+Review:reviews/review-RE-C039-r2.md. Verbatim preimages/revision closure:
+reviews/archive/RE-C039/. Ready revision:reviews/transitions/RE-C039-r2-to-r3.json.
+Default verifies completed provider metadata and verify-revision,aligns STATE/sole
+NEXT,applies revise (NOT activate),checks live gates,then begins unused1095 ONCE.
+Review by1097 or standing early criteria;at10 starts close honestly,no r4.
 Only operator clears STOP. No user-only blocker or whole-project completion.
 
 Append durable starts/reports through tools/re_workflow.py after those gates.
