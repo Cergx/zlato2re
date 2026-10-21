@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C035-to-RE-C036",
+  "closed_cycle": "RE-C035",
+  "next_cycle": "RE-C036",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C035-r1.md",
+  "review_sha256": "3ef062b6eaf3b5d8b47ed114b4adb8811b0150cd96cb934c27a3aed14aed2c90",
+  "next_plan_sha256": "2d6e8f99a1598b9eb02d41597fd2597c450577d692b2625f43da83c68eb6482e",
+  "global_plan_sha256": "7725add786ce458e0ba158f79421b3a07a6cb0358e20e008a53caafad681f090",
+  "user_actions_sha256": "3c2ddd7c3c82c69332561aebb680423d08ffa579630120053719a0f6f8f8e18f",
+  "reports_sha256": "15a0af3d27a7783a788e544464fc57fb5bb388853f8e74040b1b836b3613a14f",
+  "closure_path": "reviews/archive/RE-C035/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C035/task-plan-r1.md",
+      "sha256": "3e80a2b3a4cba9d83937cc74161f59ab16013e4aae6662b22ab0140614b0ceb5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C035/iteration-reports.md",
+      "sha256": "288710cc187889cc9e2747934cb28645d992d158f6252bf707542018757ac179"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C035/closure.json",
+      "sha256": "0131f673743c1e2d81c66f4e00c4cf5e0858fd325aea48aa2f97087bdc60b08c"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C035/global-plan-before-close.md",
+      "sha256": "6e45d4d705e7a4c59791b74b8a9193d91a368a5545d4ed7305db810538df6be2"
+    },
+    {
+      "path": "reviews/archive/RE-C035/user-actions-before-close.md",
+      "sha256": "3c933824492fbdddfbecb417e200efa882d58febda3ab3f756a99b116fa58929"
+    },
+    {
+      "path": "reviews/archive/RE-C035/reporter-inputs.json",
+      "sha256": "d31fbc977afdd20ddd9c364067b4bbdc94eeb7a61a4b9311658420f9e09c2441"
+    },
+    {
+      "path": "reviews/archive/RE-C035/transition-verification.json",
+      "sha256": "1fe76fe2d026b13cf168a628c54d4443b1dbe90dc6e38b9407fc45af16aaf750"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "baseline_iteration": 1061,
+    "review_baseline": 1061,
+    "final_revision": 1,
+    "N": 4,
+    "iterations": [
+      1062,
+      1063,
+      1064
+    ],
+    "interval_starts": 3,
+    "cycle_starts": 3,
+    "hard_max": 10,
+    "completed_reports": 3,
+    "unfinished_iterations": [],
+    "unused_interval_starts": 1
+  },
+  "successor": {
+    "cycle_id": "RE-C036",
+    "revision": 1,
+    "type": "bounded source-backed dialogue hero-name expansion through actual presentation",
+    "global_milestone": "G2",
+    "N": 4,
+    "baseline_iteration": 1064,
+    "review_baseline": 1064,
+    "counted_starts": 0,
+    "first_unused_iteration": 1065
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C035/reporter-inputs.json",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C035-r1.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "C035 CLOSED COMPLETED finalr1/G2,acceptance_met:true for original calculated900 outcome,baseline/review1061,N4,1062-1064=3/4 interval,3/10 cycle,three completed canonical reports,no unfinished IDs. Calculated900/remove/write/close/session15090/add-back,matched effect-only ablation/actual retained-and-repeat controls and movement/clean Quit pass scales1/2. Admitted roster moves no actor; native892/900/effect/re-entry parity unobserved.4443 fails at argument-count guard and retains4394. Historical JSON headers1060/C034 stale;1063 scale2 predates helper extraction;four1064 arms match current recorded six modules,not all transitive inputs. Correct blanket reply-effects-unimplemented limit for calculated900 subset only. C034 stays partial. C036r1/G2,N4,baseline/review1064,0/4,cycle0/10,firstunused1065 selected pending activation/reporting. Whole project incomplete.",
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C035-to-RE-C036.json via verify-transition; align factual STATE/sole NEXT preserving1064/all lessons/history and review qualifications; activate and inspect status; dispatch ONE fresh existing @task re-results-reporter with reviews/archive/RE-C035/reporter-inputs.json; verify unique complete Russian cycle_result and acknowledge reported --cycle RE-C035. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership; then begin unused1065 ONCE to recover native-backed %%HeroName formatting plus actual admitted session-name producer toward real C036 dialogue-text/900/re-entry/movement acceptance at scales1/2. No copied Вертас/default name,4443/native892 relaunch or new user approval.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C035-to-RE-C036.json",
+    "Align factual STATE/sole NEXT preserving high-water1064/all lessons and review corrections.",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C035-to-RE-C036.json",
+    "Dispatch ONE fresh existing @task re-results-reporter using reviews/archive/RE-C035/reporter-inputs.json; wait and verify completed unique block.",
+    "python tools/re_workflow.py reported --cycle RE-C035",
+    "python tools/re_workflow.py status",
+    "After live gates and current-iteration plan: python tools/re_workflow.py begin --iteration 1065"
+  ],
+  "pending_review_resolution": "Parent verifies completed specialist/provider metadata and receipt,then activates; reviewer leaves status/STATE unchanged and dispatches no reporter.",
+  "unresolved_blocker": null,
+  "verification_path": "reviews/archive/RE-C035/transition-verification.json",
+  "verification_sha256": "1fe76fe2d026b13cf168a628c54d4443b1dbe90dc6e38b9407fc45af16aaf750",
+  "reviewer_verification": "Verbatim preimages/accounting,closure and successor checked BEFORE reports reset; successor empty reports,controls,hashes and nonowner preservation checked AFTER reset; ready receipt written LAST. Parent owns state alignment,activation and required closed-cycle reporting. No tests/builds/runtime/agents/staging/commit."
+}

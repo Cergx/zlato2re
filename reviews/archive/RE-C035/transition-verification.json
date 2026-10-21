@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C035",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "next_cycle": "RE-C036",
+  "method": "Read-only parsed retained consumer/accounting audit and selective source/image inspection; workflow metadata/hash execution; no new game/debugger/research/tests/builds/agents/commit.",
+  "pre_reset_checks": {
+    "verbatim_archives_verified": true,
+    "original_reports_intact_until_archive_closure_successor_validation": true,
+    "started_ids": [
+      1062,
+      1063,
+      1064
+    ],
+    "final_report_ids": [
+      1062,
+      1063,
+      1064
+    ],
+    "unfinished_ids": [],
+    "old_plan_revision": 1,
+    "old_budget": 4,
+    "interval_starts": 3,
+    "cycle_starts": 3,
+    "cycle_hard_max": 10
+  },
+  "post_reset_checks": {
+    "new_reports_empty": true,
+    "cycle_id": "RE-C036",
+    "N": 4,
+    "review_baseline": 1064,
+    "state_high_water": 1064,
+    "successor_plan_fields_valid": true,
+    "nonowners_preserved": true
+  },
+  "consumer_summary": [
+    {
+      "path": "runs/iteration1060-zemfira-rejection-controls/topic900-scale1/acceptance.json",
+      "sha256": "bca2c501e8748340fc3b99c8f47b39c1e2972d9d6aa6942a4bfa24600a3a9fa3",
+      "arm": "topic900",
+      "scale": 1,
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "quit_calls": 1,
+      "source_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "stale_header_iteration": 1060,
+      "stale_header_cycle": "RE-C034",
+      "harness_sha256": "7188572232d477637bf3c5107e830623ecfa5ab0ae65d0d2c6cbf320aaa2bf29"
+    },
+    {
+      "path": "runs/iteration1060-zemfira-rejection-controls/topic900-scale2/acceptance.json",
+      "sha256": "b16a957924bee42d15c2b0acc0aa157be2968cf7f4aed5a1ee1bde076fff852c",
+      "arm": "topic900",
+      "scale": 2,
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "quit_calls": 1,
+      "source_matches": {
+        "replay/input_play.py": false,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "stale_header_iteration": 1060,
+      "stale_header_cycle": "RE-C034",
+      "harness_sha256": "7188572232d477637bf3c5107e830623ecfa5ab0ae65d0d2c6cbf320aaa2bf29"
+    },
+    {
+      "path": "runs/iteration1064-zemfira-effect-controls/effect-ablation-scale1/acceptance.json",
+      "sha256": "8ea7accdad760c949f85b91d33a36f3c1f1962e83789f05b5518fb9d3c2dfd81",
+      "arm": "effect-ablation",
+      "scale": 1,
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "quit_calls": 1,
+      "source_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "stale_header_iteration": 1060,
+      "stale_header_cycle": "RE-C034",
+      "harness_sha256": "00120c3e0806f5abd84e9dbd76e3fb0d8cb718267d4eebc94980439579f1275c"
+    },
+    {
+      "path": "runs/iteration1064-zemfira-effect-controls/effect-ablation-scale2/acceptance.json",
+      "sha256": "406c5e64c129cd659069d76358887b0d718faff9c7946121aa8b664ee16b27c2",
+      "arm": "effect-ablation",
+      "scale": 2,
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "quit_calls": 1,
+      "source_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "stale_header_iteration": 1060,
+      "stale_header_cycle": "RE-C034",
+      "harness_sha256": "00120c3e0806f5abd84e9dbd76e3fb0d8cb718267d4eebc94980439579f1275c"
+    },
+    {
+      "path": "runs/iteration1064-zemfira-effect-controls/effect-controls-scale1/acceptance.json",
+      "sha256": "1d46d2fa4b6994fecc5a031aa1f7fd2f9ab3df160bba1017371e7178c8ca7d1c",
+      "arm": "effect-controls",
+      "scale": 1,
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "quit_calls": 1,
+      "source_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "stale_header_iteration": 1060,
+      "stale_header_cycle": "RE-C034",
+      "harness_sha256": "00120c3e0806f5abd84e9dbd76e3fb0d8cb718267d4eebc94980439579f1275c"
+    },
+    {
+      "path": "runs/iteration1064-zemfira-effect-controls/effect-controls-scale2/acceptance.json",
+      "sha256": "d38c06620c77e8538cffc57663857c811526222f0ae0935ccdb2148c684605d9",
+      "arm": "effect-controls",
+      "scale": 2,
+      "clean_exit": true,
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "quit_calls": 1,
+      "source_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "stale_header_iteration": 1060,
+      "stale_header_cycle": "RE-C034",
+      "harness_sha256": "00120c3e0806f5abd84e9dbd76e3fb0d8cb718267d4eebc94980439579f1275c"
+    }
+  ],
+  "control_assertions": "All four1064 arms current recorded six-module pins; one retained harness; ablated null session/present companion/initial886 versus restored4.0/empty companion/15090 add-back; four rejected controls preserve sampled world/camera/page/session/roster and delivery count; unsupported error exactly command has too many arguments; movement cell71,79 and observed clean Quit in all six JSONs.",
+  "limits": "Historical six-module source pins omit party.py/transitive inputs;1063 scale2 source predates helper extraction; stale1060/C034 JSON metadata retained; no exhaustive historical transient-write audit, no native reply/formation/follow/audio acceptance.",
+  "owner_file_sha256": {
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "7725add786ce458e0ba158f79421b3a07a6cb0358e20e008a53caafad681f090",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2d6e8f99a1598b9eb02d41597fd2597c450577d692b2625f43da83c68eb6482e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "3c2ddd7c3c82c69332561aebb680423d08ffa579630120053719a0f6f8f8e18f",
+    "AUTONOMOUS_RE_REPORTS.md": "15a0af3d27a7783a788e544464fc57fb5bb388853f8e74040b1b836b3613a14f",
+    "reviews/review-RE-C035-r1.md": "3ef062b6eaf3b5d8b47ed114b4adb8811b0150cd96cb934c27a3aed14aed2c90",
+    "reviews/archive/RE-C035/task-plan-r1.md": "3e80a2b3a4cba9d83937cc74161f59ab16013e4aae6662b22ab0140614b0ceb5",
+    "reviews/archive/RE-C035/iteration-reports.md": "288710cc187889cc9e2747934cb28645d992d158f6252bf707542018757ac179",
+    "reviews/archive/RE-C035/global-plan-before-close.md": "6e45d4d705e7a4c59791b74b8a9193d91a368a5545d4ed7305db810538df6be2",
+    "reviews/archive/RE-C035/user-actions-before-close.md": "3c933824492fbdddfbecb417e200efa882d58febda3ab3f756a99b116fa58929",
+    "reviews/archive/RE-C035/closure.json": "0131f673743c1e2d81c66f4e00c4cf5e0858fd325aea48aa2f97087bdc60b08c",
+    "reviews/archive/RE-C035/reporter-inputs.json": "d31fbc977afdd20ddd9c364067b4bbdc94eeb7a61a4b9311658420f9e09c2441"
+  },
+  "unchanged_nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "aa059e48619834e895d9d28495f573027ec62e0e13d3d8c90b401b0b24758192",
+    "reviews/workflow-status.json": "ef29afd26291a608ff0d8a2416dc76cdefa1752b07ba6122bf0da6ea34845392",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "a09ebe64e4d063406a318e37a88353b18e4ae2cb816f8dbd2f0b425aaa071f38",
+    "replay/input_play.py": "81a18082e17d39ffd2cf5355a01f221633c3d802edba22bb208e67a25843c45c",
+    "replay/party.py": "6a137c7c0332cffb160fc164e83bbd43430262954a318b7f38dea214b1620386",
+    "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+    "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+    "evidence/product-iteration-1062.json": "ae5426f0451c23b17ae4c2a1678f2f9f0fa4414d895034439b59eb847b9fd841",
+    "evidence/product-iteration-1063.json": "bb5055e5554e5c802b6e17e378c7c0f412c7727b1dd93d8aa77560c9f22ad7b5",
+    "evidence/product-iteration-1064.json": "db784b725dcc04c5a4e0f60d2f490e51f3b467ae477abc6c3d4d9923fc0f093b"
+  },
+  "inspected_images": [
+    "runs/iteration1064-zemfira-effect-controls/effect-controls-scale1/page-open.png",
+    "runs/iteration1064-zemfira-effect-controls/effect-controls-scale2/play_last.png"
+  ],
+  "ready_receipt_written_after_this_inventory": true,
+  "default_activation_and_reporting_required": true,
+  "parent_verification_command": "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C035-to-RE-C036.json"
+}

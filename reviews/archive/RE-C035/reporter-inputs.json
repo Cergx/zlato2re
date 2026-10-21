@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C035",
+  "kind": "cycle_result",
+  "required_after_successor_activation": true,
+  "specialist": "re-results-reporter",
+  "role": "@task",
+  "explicit_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C035/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C035/iteration-reports.md",
+  "review_path": "reviews/review-RE-C035-r1.md",
+  "closure_path": "reviews/archive/RE-C035/closure.json",
+  "verification_path": "reviews/archive/RE-C035/transition-verification.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1062.json",
+    "evidence/product-iteration-1063.json",
+    "evidence/product-iteration-1064.json"
+  ],
+  "next_plan_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "result_status": "completed",
+  "iteration_range": [
+    1062,
+    1064
+  ],
+  "counted_starts": 3,
+  "reporting_guidance": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Edit only AUTONOMOUS_RE_RESULTS_RU.md and your own temporary artifacts; no agents/experiments/activation/plans/state/evidence.",
+    "One unique complete Russian cycle_result, normally60-120 words; preserve prior content, idempotent repair not duplicate.",
+    "C035 COMPLETED for original calculated900 outcome: removal of admitted companion, L23_zevfira_povtor=4,close,session-consuming15090 re-entry/add-back and subsequent movement at scales1/2; effect-only ablation/actual retained and repeated controls and clean observed Quit. Production gameplay added1063;1064 changes producer shape for discrimination, no additional gameplay.",
+    "Native selected892/900/effects/closure/re-entry parity unobserved; roster moves no actor and models neither formation nor follow. C034 remains partial, not retroactively completed.",
+    "4443 fails closed at argument-count parser; retains4394, not no displayed page. Wrong-page/retained/repeated controls silent. Blanket reply-effects-unimplemented limitation is stale for calculated900 subset only.",
+    "Six JSON headers say1060/C034 despite C035 accounting; paths/hash payloads delimit scope.1063 scale2 predates helper extraction; four1064 arms pin current six modules, not all transitive dependencies. Do not rewrite historical evidence.",
+    "C036/N4 selects source-backed HeroName text/name producer; no copied Вертас, no restarted native892/4443 campaign. No speedup measured, no user help required. Do not report whole project complete. Reference review."
+  ]
+}

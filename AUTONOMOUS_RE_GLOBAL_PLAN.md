@@ -1,14 +1,24 @@
 # Autonomous RE global plan
 
-Selected successor: **RE-C035 r1/G2,N4 NEW starts,baseline/review1061,
-0/4,cycle0/10,firstunused1062**, pending verified default transition/activation
-and ONE closed-C034 results report. Outcome: exact authored899→900 effect,
-all required producers, actual reply/session/result/re-entry and next movement
-through real Tk at scales1/2. Semantics UNKNOWN; do not infer wait/party removal
-from wording or turn unsupported0x04000008 into a no-op. Reuse existing graph/
-evaluator/caller/delivery; actual consumed effects, not a fixture/flag, required.
-Native-backed static semantics can support calculated behavior with explicit
-unobserved native-selection limits. No renamed native892 activation campaign.
+Selected successor: **RE-C036 r1/G2,N4 NEW starts,baseline/review1064,
+0/4,cycle0/10,firstunused1065**, pending default transition/activation and ONE
+closed-C035 results report. Outcome: native-backed %%HeroName formatting and
+actual admitted session-name producer through existing dialogue presentation,
+visible899 text,900/session/re-entry/next movement at scales1/2, with connection-
+only ablation/restoration and missing/wrong-context controls. Current899 renders
+the literal token; copying captured Вертас is not source-backed identity.
+Formatting/name source UNKNOWN; recover dependencies before implementation.
+**RE-C035 CLOSED COMPLETED finalr1/G2,1062–1064=3/4 interval,3/10 cycle**,
+three completed canonical reports/no unfinished IDs,acceptance_met:true for
+ORIGINAL bounded calculated900 outcome. Exact native-backed party remove/write/
+close and session-consuming15090 add-back integrated; scales1/2 real Tk,
+effect-only ablation and actual retained/duplicate controls pass. Membership
+ADMITTED; no formation/follow/actor motion/native selected-reply parity.
+Retained JSON iteration1060/C034 labels are stale; paths/hashes/actual durable
+starts identify C035.1063 scale2 predates helper extraction; all four1064
+arms match current six recorded module pins. party.py was not historically
+pinned by those six-module manifests. No exhaustive filesystem-audit claim.
+4443/4462/ally-target producer parked, not silently absorbed into completed900.
 **RE-C034 CLOSED PARTIAL finalr3/G2,1054–1061=8/10**,eight completed canonical
 reports/no unfinished IDs;r1=4/4,r2=2/2,r3=2/3,N3,review1059,original baseline1053.
 Calculated892 close/re-entry/topics and reply-only ablation remain supported.
@@ -71,7 +81,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1061.
+C018 completed974; C017 partial966–973,8/8. STATE retains sole NEXT/high-water1064.
 
 ## Objective and completion criteria
 
@@ -96,7 +106,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 CLOSED PARTIAL1054–1061,8/10: calculated892 close/re-entry/topics, reply-only ablation/current-caller rejection-restoration supported; native892 and retained old-session/after-close controls unmet. C035r1/N4 selects exact authored900 effect→real session/result/re-entry/movement. No live-pose/native-dispatch/geometry parity upgrade. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back, effect-only ablation/actual retained-repeat controls and movement pass scales1/2. C036r1/N4 selects source-backed %%HeroName/name-input→actual dialogue text. No native identity/dispatch/live-pose/party-motion parity upgrade. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10:1030 fail-closed weight accepted scales1/2,1035 visible d3 control,1036 inconclusive d5,1037/1038 startup registry only. Actual rarity selector/host detail consumer UNKNOWN; no rarity integration or classification acceptance. Zero suppression PORT_ONLY; per-item host weight-line producer open. Equipment/actions/general inventory remain open; C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
@@ -482,11 +492,24 @@ line644 can bypass a failed fresh identity gate after accepted refinement.
 No unsafe input observed; do not reuse unchanged. Preserve original attempts.
 Stable-native892 activation is parked: no universal impossibility or necessary
 UI-internals subsystem is established. Native initial-page positive remains.
-C035 instead selects the concrete existing unsupported900 effect boundary;
-combine exact graph/native-backed command recovery with real producer/consumer
-integration and discriminating actual Tk acceptance. No fixture-only close,
-guessed wait flag, ignored operation, full-party prerequisite or new observer.
-No measured speedup/cache/telemetry/framework campaign selected.
+C035 closed COMPLETED at three starts:1062 exact command/source recovery,
+1063 supported consumed roster/session integration,1064 matched effect-only
+ablation and actual retained-callback/repeated-input controls at both scales.
+This source→implementation→consumer sequence is a start-count proxy, not CPU
+speedup. Wrong1060/C034 metadata, reused1060 output namespace and omitted
+transitive party.py pin are observed provenance costs, not a new framework
+mandate. Correct NEW attempt metadata/pins using existing conventions.
+Repeated input is after successful900 against live15090, not generic stale-
+callback security for reoffered keys. Unsupported4443 reports argument-count
+error and retains4394; blanket “all reply effects unimplemented” is obsolete
+for calculated900/add-back only. Preserve immutable originals and qualify STATE.
+C036 selects a different visible consumer defect: literal %%HeroName in899
+versus historical Kotar captured-name playback. Recover native formatting AND
+the admitted session's name producer; no guessed name/fixture fallback or
+natural-admission overclaim. Keep keys/effects/party/gameplay unchanged while
+connecting source identity to actual text.4443/4462 and native activation stay
+parked; no entire AI/party subsystem or unconsumed mode flag. No measured
+speedup/cache/telemetry/framework campaign selected.
 
 Optional unresolved `UA-C023-ATTACH` remains dormant, not a PID/launch request
 or blocker. UA-OMO-VERSION remains fulfilled. Native892 acceptance remains
@@ -503,18 +526,18 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C034-r3.md`,**close_partial**,
-acceptance_met:false. Finalr3 task plan/reports and global/user-action preimages,
-closure/reporter inputs/verification are under `reviews/archive/RE-C034/`;
-earlier revision closures remain cycle_closed:false historical records.
-Ready transition:`reviews/transitions/RE-C034-to-RE-C035.json`.
+Latest review:`reviews/review-RE-C035-r1.md`,**close_completed**,
+acceptance_met:true for bounded calculated900. Finalr1 plan/reports and
+global/user-action preimages,closure/reporter inputs/verification:
+`reviews/archive/RE-C035/`. Ready transition:
+`reviews/transitions/RE-C035-to-RE-C036.json`.
 Default verifies completed specialist/provider metadata and verify-transition,
-aligns factual STATE/sole NEXT retaining1061/all lessons, corrects original
-baseline and record-recreation/pixel-gate/rejection overclaims, activates,
-dispatches ONE fresh existing @task closed-C034 reporter, verifies/acknowledges
-its complete Russian result, then follows C035 under standing authorization.
-No further review for this completed state, no new user gate or lost accounting.
-C033 closure/reporting and C032 historical partial remain untouched.
-STATE/results/evidence/implementation/workflow-status/LOOP unchanged by reviewer.
-No runtime/tests/builds/agents/staging/commit/model-map change here.
-Only operator clears STOP. Whole project incomplete.
+aligns factual STATE/sole NEXT retaining1064/all lessons and review corrections,
+activates,dispatches ONE fresh existing @task closed-C035 reporter,verifies/
+acknowledges complete unique Russian result,then follows C036 under standing
+authorization. No further review for this completed state,new user gate or
+lost starts. C034 partial/native892 remains unchanged; C033/C032 and earlier
+archives/reporting remain untouched. STATE/results/evidence/implementation/
+workflow-status/LOOP unchanged by reviewer. No runtime/tests/builds/agents/
+staging/commit/model-map change here. Only operator clears STOP.
+Whole project incomplete.

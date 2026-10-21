@@ -1,148 +1,147 @@
-<!-- re-plan {"cycle_id":"RE-C035","revision":1,"status":"active","type":"bounded authored topic900 effect and consequent session integration","global_milestone":"G2","baseline_iteration":1061,"review_baseline":1061,"N":4,"latest_review":"reviews/review-RE-C034-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C036","revision":1,"status":"active","type":"bounded source-backed dialogue hero-name expansion through actual presentation","global_milestone":"G2","baseline_iteration":1064,"review_baseline":1064,"N":4,"latest_review":"reviews/review-RE-C035-r1.md"} -->
 
-# RE-C035 — One authored follow-on effect through the dialogue consumer
+# RE-C036 — Source-backed hero-name text in the playable dialogue session
 
 ## Coherent outcome and accounting
 
-From supported RL_5 movement/current-camera target input, enter the calculated
-Земфира page886, select6645 to display899/900, and execute exact authored reply900
-through its recovered script/session/effect producers, visible result/close and
-source-supported subsequent entry. Continue ordinary movement in the same
-session at scales1/2. This is an actual effectful follow-on capability, not a
-second no-effect close, a graph dump, a fixture, or suppression of an error.
+The existing RL_5 target→886→6645→899 route currently shows the raw SDB token
+`%%HeroName` (retained1064 JSON: `Как скажешь, %%HeroName . Только возвращайся,
+ладно?`). Recover the native token/formatting contract and its actual hero-name
+input producer, then deliver the supported expanded text through the existing
+page/delivery/presentation and real controls. The displayed name must belong
+to the supported session's admitted hero identity, not a copied Вертас fixture,
+an NPC display label, resource basename or invented default.
 
-The effect's semantics are UNKNOWN. Existing evidence1055 reaches unsupported
-command0x04000008. Wording «Я хотел, что бы ты подождала меня здесь» / «Я не
-надолго» is not proof of a wait/party-removal command. Establish exact operations,
-arguments, input producers, writes/effects and re-entry before implementation.
-Do not invent a wait flag, party owner, scalar default, result page or close.
+This is one input-to-render consumer outcome, not another branch-count quota,
+new formatter framework, natural-world admission campaign or generic token VM.
+The concrete name source, encoding, native substitution and punctuation rules
+are UNKNOWN. Existing Kotar captured-name substitution is independent playback
+context, not proof of the RL_5 name producer. Recover before choosing behavior.
 
-Baseline/review1061,N4 NEW starts,0/4,cycle0/10,firstunused1062. Setup/review/
-reporting are not starts. Count failed/research-only/interrupted milestones.
-N is a ceiling, not a quota; hard cycle maximum10. All revisions of THIS outcome
-preserve the cycle ID and every start/report. No renamed continuation to escape N.
+Baseline/review1064,N4 NEW starts,0/4,cycle0/10,firstunused1065. Count every
+failed/research-only/interrupted substantive start. Setup/reviews/reporting are
+not starts. N is a ceiling, not a quota; hard maximum10 unique starts per cycle.
+In-cycle revisions preserve ID/all starts/reports. No rename to escape budget.
 
-Predecessor RE-C034 CLOSED PARTIAL finalr3/G2,acceptance_met:false,
-1054–1061=8/10 starts,eight completed canonical reports,no unfinished IDs;
-r1=4/4,r2=2/2,r3=2/3. Original baseline1053,review1059,N3. Native892 result/
-closure/re-entry and original retained-old-session/duplicate-after-close
-acceptance remain unmet. Calculated892 close/re-entry, topic pages, reply-only
-ablation and1060 current-caller rejection/restoration remain supported with the
-review's limits.1060/1061 add evidence, not production gameplay. Final plan and
-reports stay verbatim under reviews/archive/RE-C034/; earlier revisions retained.
-Closed C033's1049–1053 are separate. C032 historical teardown errors remain.
+Predecessor C035 CLOSED COMPLETED finalr1/G2,acceptance_met:true for its bounded
+calculated900 outcome,1062–1064=3/4 interval,3/10 cycle,three completed reports,
+no unfinished IDs. Source/native-backed party commands, state write, close,
+session-consuming15090 re-entry/add-back and movement accepted scales1/2, with
+connection-only ablation/negative/retained-callback/repeated-input controls.
+Native reply/effect/wire parity remains unobserved; roster admitted, no actor
+movement/formation/follow. C034 stays CLOSED PARTIAL; C035 does not rewrite it.
+Final C035 plan/reports/preimages/closure remain under reviews/archive/RE-C035/.
 
-## Required reuse and supported boundary
+## Required reuse and input boundaries
 
-- Reuse replay/dialogue_entry.py, strict cs_dialogue evaluator, packaged resolver/
-  parser and current select_calculated_zemfira_choice caller. Exact member:
-  scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs, recorded sha256
-  2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd.
-  Read current callers and relevant existing registration/native-handler evidence
-  before extending. No second VM, hardcoded effect table or permissive fallback.
-- Reuse configured RL_5 save entry inputs, LastPhrase/LastAnswer distinction,
-  DialogueDelivery/DialoguePresentation and existing current-owner/quest/session
-  consumers when their actual contracts apply. Derive any new required producer
-  from the exact branch; unknown input stays unsupported, not zero.
-- Reuse actual topic6645→899/900 path and existing movement/current-camera
-  target/open/reply control, GroundMovement/routes and admitted
-  iteration1046-southwest-detour-command scenario. Stage/change camera through
-  ordinary controls, not injected pose/clock/owner/session values.
-- Source-backed calculated effects and independently native-backed command
-  semantics are required. A native selected900 observation is useful ONLY if
-  reachable with an already safe bounded gate; it is not permission to restart
-  C034's failed native892 activation campaign. Static native-backed handler
-  semantics may support the calculated route; label unobserved native selection/
-  wire/timing explicitly. No invented captured result may supply missing inputs.
-- Marker/hit/dismiss/follow/layout/choice policy stays explicitly PORT_ONLY at
-  retained world[774,796]; not a live NPC pose or native hit/distance geometry.
-  Appearance remains the PORT_ONLY Siger stand-in. Captured occupancy and saved
-  entry are admitted, not natural world initialization/general restore.
+- Inspect replay/input_play.py's _calculated_zemfira_page and existing Kotar
+  captured-name adapters, dialogue_entry.page_text, strict graph evaluator,
+  packaged resolver/SDB parsing and current delivery/presentation before editing.
+  Keep raw source text separately attributable from presented text; keys,
+  selectable rows, state writes, roster and delivery generations are unchanged
+  by a text substitution. No second parser/VM or hardcoded per-phrase rewrite.
+- Use configured saved/session identity inputs only when the actual producer/
+  field/reference contract supports the hero-name join. Existing current-owner,
+  save decoding and runtime/static evidence are dependencies to reuse, not
+  proof that a name field already exists. Follow concrete required producers
+  inside this cycle. Do not infer identity from “Hero”, inventory ownership,
+  a pictured portrait or a string near an unrelated object.
+- Native-backed static formatting plus independently supported name-input
+  semantics can support a CALCULATED/ADMITTED bounded consumer without native
+  selected899 capture. Reuse retained visible-name anchors as independent
+  controls only within their original contexts. Do not restart moving-Zemfira
+  native activation or require a complete player-admission/save/identity system
+  if a finite supported read-only producer supplies the necessary name.
+- Replace captured-name shortcuts ONLY where the new producer actually applies;
+  migrate all affected callers of that supported contract without shims. Preserve
+  explicit captured playback for unrelated historical scenes; no false claim
+  that all fixture names become natural identities. No unsupported token guessed
+  away, silently deleted, or globally replaced by one retained player's name.
+- Reuse RL_5 movement/current-camera target, admitted scenario1046, calculated
+  Zemfira900 session/party producers and ordinary follow/pan controls. Keep all
+  existing PORT_ONLY/admitted labels. No new pose, target or NPC placement.
 
-## Dependent work and actual consumer acceptance
+## Dependent work and observable consumer acceptance
 
-1. **Recover exact900 path and necessary producers.** Start with existing packaged
-   graph and command0x04000008 failure; establish command registration/argument
-   shape/native handler semantics, complete visited-path read/write/effect/close
-   set and resulting entry conditions. Do not name the effect from wording.
-   Follow concrete required producer/caller dependencies within this cycle;
-   combine recovery and integration when supported. A registration name alone
-   is not an effect contract. No entire VM/party/combat subsystem is required
-   when a bounded independently supported operation can execute.
-2. **Integrate effect and consequent session.** Carry all supported operations
-   through existing producers and the actual viewer reply caller. Visible
-   result/close and later target entry must consume the resulting state rather
-   than reseeding old saved values. Reject unknown/unsupported operations before
-   partial mutation; preserve existing892/topic/dismiss/movement behavior.
-   If the branch requires a real actor/party effect, implement its bounded
-   consumer, not an unconsumed flag or success label. Unsupported dependencies
-   cannot be silently dropped.
-3. **Exercise composed real Tk consumer at BOTH scales.** Fresh sessions: stage,
-   ordinary camera change, target→886→6645→899/900→900, observe exact sourced
-   finite effects/delivery/session, source-supported re-entry and subsequent
-   movement settling. Observe actual scheduled display and Quit/teardown,
-   raw callbacks included. Do not force refresh to hide scheduling.
-4. **Discriminate the new effect path.** In a throwaway run ablate ONLY its newly
-   integrated effect connection while keeping entry/topic/controls/presentation/
-   movement present. Same900 input must NOT deliver successful effect/result;
-   observe no partial world/session mutation. Restore and pass matched arms
-   at scales1/2 using one retained harness revision. Exercise unsupported effect/
-   missing producer, wrong current page and an ACTUALLY RETAINED old callback
-   after replacement/close/re-entry, plus repeated-after-successful-application
-   input: no duplicate effect, delivery or state corruption. Passing an old key
-   to a new live control or repeating a still-unsupported branch is different
-   evidence. Follow with a valid supported action and normal movement.
+1. **Recover token and actual required name producer together.** Trace a concrete
+   native formatting/token consumer and its source of hero-name bytes, encoding,
+   identity/context selection, token boundaries, whitespace/punctuation behavior
+   and failure/unsupported semantics. Start from %%HeroName and existing
+   captured-name adapters, not a broad text/PE census. Establish the exact
+   configured-session name join or honest missing dependency. A token hit,
+   string literal, nearby name or standalone dump is not an accepted producer.
+2. **Integrate the supported contract through the real text consumer.** Feed the
+   source-backed session name to the actual Zemfira899 presentation without
+   changing raw SDB text, phrase/reply keys, effects, roster, input eligibility
+   or movement. Reuse current presentation and any existing applicable formatter.
+   Unknown/missing/ambiguous/wrong-context input must be explicitly unsupported;
+   it must not publish a guessed successful expanded page or mutate gameplay.
+   Combine source recovery and implementation when supported, not one query
+   per start. Update affected callers/contracts/docs as part of integration.
+3. **Exercise actual real Tk presentation at scales1/2.** Fresh sessions, ordinary
+   camera change, target→886→6645→899: observe rendered text and actual controls,
+   not evaluator-only output. Compare name/token/punctuation to an independently
+   supported expected output. Complete900 close, source-supported15090 re-entry,
+   PORT_ONLY dismiss and normal movement in the same session; preserve all C035
+   semantics. Observe scheduled display and actual Quit/raw callback exceptions.
+   No forced-refresh workaround or synthetic screenshot supplied as acceptance.
+4. **Discriminate the name connection and restore.** Same pinned harness revision,
+   distinct attempts at both scales: ablate ONLY new name→text connection while
+   keeping source page/delivery/control/effects/movement. Same input must no
+   longer produce the accepted expanded text; restored arm must. Exercise
+   absent/ambiguous or stale wrong-session name through the real caller, and
+   a valid supported continuation/restoration. Match actual failure semantics
+   recovered in item1; never silence an error as success. Verify no stale-name
+   leak, source mutation, key/effect/party/delivery corruption or callback error.
+   Do not invent a second identity fixture if real independent input is absent;
+   use an attributable throwaway input/connection control and label it.
 
 ## Completed means
 
-Exact authored900 semantics and every required input/effect are independently
-supported; the actual port control executes them through real consumers, visibly
-affecting the supported session/world/result as authored, then source-supported
-re-entry and continued movement work at scales1/2. Matched connection-only
-ablation/restoration and negative/duplicate controls discriminate the new path;
-observed Quit is callback-clean. Static graph/fixture/evaluator-only proof,
-ignored command, guessed no-op or unconsumed state flag is NOT completion.
-Native selection/wire/timing limits stay explicit; no native892 parity upgrade.
+Native-backed bounded token/formatting semantics AND the actual session-name
+producer are supported; existing real controls visibly render the correct
+expanded text with independent expected-output support at scales1/2; C035
+party/session/re-entry/movement survive; connection-only ablation/restoration,
+missing/wrong-context controls and observed callback-clean Quit pass. A formatter
+fixture alone, copying captured Вертас, merely hiding %%HeroName, reporting a
+nonempty label, or claiming all identity/admission is solved is NOT completion.
+If a necessary producer cannot be supported, preserve useful results and close
+honestly at review; do not weaken acceptance or rename the unresolved edge.
 
-## Review conditions and boundaries
+## Review conditions, runtime and parked work
 
-Review no later than4 NEW starts; early only on achieved coherent outcome,
-materially invalidated route/scope, necessary protected-file change, repeated
-equivalent failures with no useful in-plan alternative, or immediate safety.
-Local query/harness repairs and concrete producer dependencies need no review
-per obstacle. No harness-fix-only milestone or manufactured starts. If required
-effect cannot be supported, preserve useful results and close honestly; no
-weakened acceptance or rename of the same unresolved edge.
+Review no later than4 NEW starts; early only on achieved outcome, materially
+invalidated route/scope, necessary protected-file change, repeated equivalent
+failures without useful in-plan alternative, or immediate safety. Default may
+repair local queries/harnesses and follow concrete dependencies without reviewing
+every obstacle. Native892 activation,4443/4462/ally AI/combat,live pose/global-map
+dispatch,C017/C020 admission/terrain,C023 travel,C024 voice,C029 appearance,
+C031 rarity,P382/XP/equipment/Ivlis and checkpoint polish remain parked.
+No optimization/cache/telemetry/new observer/framework; CPU benefit unmeasured.
 
-Park native892 stable-activation/UI-internals work, global-map dispatch/live-pose
-campaigns, deeper4443/4462, second NPC/general party/combat/trade/full VM/world,
-C017/C020 admission/terrain,C023 travel,C024 voice,C029 appearance,C031 rarity,
-P382/XP/equipment/Ivlis and checkpoint polish. No speculative optimization,
-cache/telemetry/observer/framework or model-role changes; CPU benefit unmeasured.
+Do not reuse1061's record-activation observer unchanged: it bypasses a failed
+fresh identity gate after accepted refinement. Any future separately justified
+native input must fail closed on BOTH refinement failure and failed fresh
+unique current ID2/Server join. Record recreation/native ESC semantics remain
+unproven. Preserve originals; accurate cycle/iteration/arm metadata and actual
+transitive source pins in NEW distinct outputs. Do not overwrite1060/1063/1064
+acceptance or relabel their stale iteration/cycle headers in place.
 
-No launch of retained1061 record-activation observer unchanged: it bypasses a
-failed fresh identity gate after accepted refinement. Any future authorized
-native input must fail closed on BOTH missing/rejected refinement AND failed
-fresh unique ID2/Server identity at the actual current point. Record recreation,
-stationarity and universal activation failure are NOT demonstrated. Preserve
-raw original artifacts; pin accurate future scope/iteration/script hashes.
-ESC behavior remains unknown without positive game-level keyboard delivery.
-
-Resolve roots through automation.host_paths before mutation. Authoritative/
-legacy/base immutable; only disposable/work writable runtime. Intentional
-outputs under project_root/runs, distinct pinned attempts, live mode/STOP/
-one-primary/ownership/screenshot gates and verified owned cleanup on every exit.
-No speculative cleanup/security/UAC bypass. Only operator clears STOP.
+Resolve roots through automation.host_paths before mutation; outputs inside
+project_root/runs. Authoritative/legacy/base immutable; writable runtime only
+disposable/work. Honor live mode/STOP/one-primary/ownership, screenshot gates,
+bounded attributable side effects and verified owned cleanup. No speculative
+cleanup/security/UAC bypass; only operator clears STOP.
 
 ## Transition prerequisite
 
-Review: reviews/review-RE-C034-r3.md. Ready close receipt:
-reviews/transitions/RE-C034-to-RE-C035.json. Default verifies completed specialist
-metadata and verify-transition, aligns factual STATE/sole NEXT retaining1061/
-all lessons and corrections, activates, then dispatches ONE fresh existing
-@task re-results-reporter with reviews/archive/RE-C034/reporter-inputs.json.
-Verify unique complete Russian cycle_result and acknowledge reported --cycle
-RE-C034 before corresponding C035 RE continuation. Re-read live status/STATE/
-plan/mode/STOP/one-primary/ownership before unused1062 begins once. Standing
-authorization continues; no new user gate. Reviewer does not edit STATE/status/
-LOOP/results/evidence/implementation or dispatch/activate/commit.
+Review: reviews/review-RE-C035-r1.md. Ready receipt:
+reviews/transitions/RE-C035-to-RE-C036.json. Default verifies completed
+specialist/provider metadata and verify-transition, aligns factual STATE/sole
+NEXT preserving1064/lessons and review qualifications, activates, then dispatches
+ONE fresh existing @task re-results-reporter with
+reviews/archive/RE-C035/reporter-inputs.json. Verify one complete unique Russian
+cycle_result and acknowledge reported --cycle RE-C035 before C036 substantive RE.
+Re-read live status/STATE/plan/mode/STOP/one-primary/ownership; begin unused1065
+once. Standing authorization continues, no new user gate. Reviewer does not
+edit STATE/status/LOOP/results/evidence/implementation or dispatch/activate/commit.

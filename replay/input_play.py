@@ -2465,15 +2465,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
             return
         try:
-            apply_zemfira_branch(state, calculated)
-        except ValueError as exc:
-            state['dialogue_error'] = str(exc)
-            refresh()
-            return
-        try:
             if calculated['close_requested']:
+                # The close path does not apply the branch, so the closing
+                # branch is applied exactly once here.
+                apply_zemfira_branch(state, calculated)
                 close_calculated_zemfira_dialogue(calculated)
             else:
+                # The delivery path applies the branch itself, so it is NOT
+                # applied again here.
                 receive_calculated_zemfira_page(calculated)
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
