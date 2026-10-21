@@ -611,6 +611,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'zemfira_target': None, 'zemfira_page': None,
         'zemfira_dismiss_button': None,
         'zemfira_save_rows': None, 'zemfira_closed_reply': None,
+        # The SESSION script state of the Земфира dialogue and the party
+        # roster the native party commands change. A later entry consumes
+        # the session state instead of reseeding the persisted rows.
+        'zemfira_session_state': None, 'hero_party_members': None,
         'movement_after_id': None,
     }
     from interaction import DialoguePresentation
@@ -624,6 +628,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if movement is not None:
         from dialogue_entry import zemfira_target_marker
         state['zemfira_target'] = zemfira_target_marker(movement.camera)
+        # The admitted party roster of the RL_5 scene. The membership comes
+        # from the packaged level record: L2_1.P143_Zemfira is the only
+        # person of l2_2_1 with a 'party\' inventory reference, and the
+        # configured save holds HeroHasParty = 2.0, which is the native
+        # command result 4 - 2 for the hero and Земфира.
+        from dialogue_entry import (ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID)
+        from party import admitted_hero_party
+        if levels_pak is None:
+            raise ValueError('the RL_5 viewer needs the packaged levels')
+        state['hero_party_members'] = admitted_hero_party(
+            levels_pak, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
     clear_record = None
     if dialogue_pages:
         import json
@@ -2350,7 +2365,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             from dialogue_entry import configured_area_save_rows
             save_rows = configured_area_save_rows('RL_5')
-            page = _calculated_zemfira_page(scripts_pak, sdb_pak, save_rows)
+            # A later entry consumes the SESSION state of the earlier
+            # branch, not the persisted rows: the D143 root selects its
+            # party page by L23_zevfira_povtor == 4, and reseeding the
+            # persisted 10.0 would select the initial page instead.
+            page = _calculated_zemfira_page(
+                scripts_pak, sdb_pak, save_rows, last_phrase=0.0,
+                state_overrides=state['zemfira_session_state'],
+                party_members=state['hero_party_members'] or ())
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
             refresh()
@@ -2369,12 +2391,35 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_index'] = 'zemfira_initial'
         state['dialogue_error'] = None
+        # The page's own effects are part of the entry: the authored party
+        # page adds Земфира back to the party and writes the native result.
+        apply_zemfira_branch(page)
         show_zemfira_dismiss_control()
         show_dialogue_choice_buttons(page)
         refresh()
 
+    def apply_zemfira_branch(calculated):
+        """Apply one calculated branch to the SESSION state.
+
+        The state writes and the party commands of the branch are the
+        authored effects. They are applied together, after the whole branch
+        was calculated, so an unsupported operation cannot leave a partial
+        mutation behind.
+        """
+        from party import HeroParty
+        writes = dict(calculated.get('state_writes', ()))
+        commands = tuple(calculated.get('party_commands', ()))
+        session = dict(state['zemfira_session_state'] or {})
+        session.update(writes)
+        roster = HeroParty(tuple(state['hero_party_members'] or ()))
+        for command in commands:
+            roster, _changed = roster.apply(command)
+        state['zemfira_session_state'] = session
+        state['hero_party_members'] = roster.members
+
     def receive_calculated_zemfira_page(page):
         """Deliver a calculated Zemfira page through the existing producers."""
+        apply_zemfira_branch(page)
         delivery = state['dialogue_delivery']
         if (delivery is None or delivery.generation != presentation.cached_id
                 or presentation.closed):
@@ -2408,6 +2453,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['zemfira_closed_reply'] = {
             'selected_reply_key': calculated.get('selected_reply_key'),
             'state_writes': calculated.get('state_writes', ()),
+            'party_commands': calculated.get('party_commands', ()),
             'source': 'CSCRIPT_CALCULATED',
         }
         clear_dialogue_choice_buttons()
@@ -2430,7 +2476,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             calculated = _calculated_zemfira_page(
                 scripts_pak, sdb_pak, state['zemfira_save_rows'],
-                last_phrase=page['keys'][0], last_answer=selected_key)
+                last_phrase=page['keys'][0], last_answer=selected_key,
+                state_overrides=state['zemfira_session_state'],
+                party_members=state['hero_party_members'] or ())
+        except ValueError as exc:
+            state['dialogue_error'] = str(exc)
+            refresh()
+            return
+        try:
+            apply_zemfira_branch(calculated)
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
             refresh()
@@ -3177,7 +3231,8 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
     }
 
 def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
-                             last_phrase=None, last_answer=None):
+                             last_phrase=None, last_answer=None,
+                             state_overrides=None, party_members=()):
     """Calculate a Земфира page from the authored graph.
 
     The page is produced by the strict evaluator from the exact packaged
@@ -3193,7 +3248,9 @@ def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
 
     result = zemfira_calculated_page(pak_scripts, save_rows,
                                      last_phrase=last_phrase,
-                                     last_answer=last_answer)
+                                     last_answer=last_answer,
+                                     state_overrides=state_overrides,
+                                     party_members=party_members)
     keys = ([] if result['phrase_key'] is None else
             [result['phrase_key'], *result['reply_keys']])
     rows = page_text(pak_sdb, keys[0], keys[1:]) if keys else []
@@ -3218,6 +3275,7 @@ def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
         },
         'state_writes': result['state_writes'],
         'item_commands': result['item_commands'],
+        'party_commands': result['party_commands'],
         'close_requested': result['close_requested'],
     }
 

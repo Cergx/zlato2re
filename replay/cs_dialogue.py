@@ -16,10 +16,18 @@ RS_PERSON_ADD_ITEM = 0x05000004
 RS_STORYLINE_ENABLE = 0x07000004
 RS_STAGE_ENABLE = 0x07000001
 RS_SET_LOCATION_ACCESS = 0x07000008
-WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest'))
+# The two party commands of the D143 graph. The native Server.dll registry
+# function 0x14042464 registers 0x04000007 with the name pointer 0x14091AC4
+# ('RS_AddToHeroPartyName', handler 0x14041D28) and 0x04000008 with the name
+# pointer 0x14091ADC ('RS_RemoveFromHeroPartyName', handler 0x14041E24).
+RS_ADD_TO_HERO_PARTY_NAME = 0x04000007
+RS_REMOVE_FROM_HERO_PARTY_NAME = 0x04000008
+WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest',
+                             'L23_zevfira_povtor', 'HeroHasParty'))
 SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state',
                              'L23_IvlisHome_HelpIvlis',
                              'L23_zevfira_povtor',
+                             'HeroHasParty',
                              'L1_Svetlograd_n1_GetWeapon')) | WRITABLE_STATE
 
 
@@ -83,6 +91,28 @@ def _string(node, label):
     return value
 
 
+def _comparison_value(nodes, node):
+    """The numeric value a comparison operand evaluates to.
+
+    A plain number node (tag 24) is its own value. A tag-15 node is the
+    native operator case 0xf: the captured native operator table
+    (runs/iteration903-tag2-consumer/query-console.log) shows that case
+    evaluating the left child and returning the SECOND child's value, so the
+    comparison reads the second child's number.
+    """
+    if node.tag == 24:
+        return node.f64
+    if node.tag != 15:
+        return None
+    second = _link(nodes, node, 0x14)
+    if second is None:
+        return None
+    target = nodes[second]
+    if target.tag != 24:
+        return None
+    return target.f64
+
+
 def _predicate(nodes, index, state, active=None):
     """Finite numeric comparisons and the native short-circuit AND/OR arms.
 
@@ -114,12 +144,15 @@ def _predicate(nodes, index, state, active=None):
         if node.tag not in (7, 10, 11):
             raise UnsupportedDialogueScript('unsupported predicate tag %d' % node.tag)
         left, right = nodes[left_index], nodes[right_index]
-        if left.tag != 23 or right.tag != 24:
+        if left.tag != 23:
+            raise UnsupportedDialogueScript('unsupported predicate operands')
+        expected = _comparison_value(nodes, right)
+        if expected is None:
             raise UnsupportedDialogueScript('unsupported predicate operands')
         name = _name(left)
         if name not in SUPPORTED_STATE or name not in state:
             raise UnsupportedDialogueScript('unsupported or absent state variable %r' % name)
-        actual, expected = state[name], right.f64
+        actual = state[name]
         if any(not isinstance(value, (int, float)) or not math.isfinite(value)
                for value in (actual, expected)):
             raise UnsupportedDialogueScript('predicate operand is not finite numeric state')
@@ -130,7 +163,7 @@ def _predicate(nodes, index, state, active=None):
         active.remove(index)
 
 
-def evaluate_supported_dialogue(nodes, initial_state):
+def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -158,6 +191,11 @@ def evaluate_supported_dialogue(nodes, initial_state):
     state_writes = []
     deferred_commands = []
     item_commands = []
+    party_commands = []
+    # The party roster of the evaluation: the companions of the hero, which
+    # the native party commands change. The result of a party command is
+    # measured against the native party size, so the walk needs the roster.
+    party = tuple(party_members)
     close_requested = False
 
     while pc is not None:
@@ -197,9 +235,11 @@ def evaluate_supported_dialogue(nodes, initial_state):
                 state_writes.append((name, value))
             elif left.tag == 23 and right.tag == 48:
                 name = _name(left)
-                if name != 'result':
-                    raise UnsupportedDialogueScript('unsupported call result target %r' % name)
                 command = _number(right, 'command ID')
+                if (name != 'result'
+                        and command not in (RS_ADD_TO_HERO_PARTY_NAME,
+                                            RS_REMOVE_FROM_HERO_PARTY_NAME)):
+                    raise UnsupportedDialogueScript('unsupported call result target %r' % name)
                 count = (3 if command == RS_PERSON_ADD_ITEM else
                          2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS) else 1)
                 arguments = _arguments(nodes, right, count)
@@ -211,7 +251,8 @@ def evaluate_supported_dialogue(nodes, initial_state):
                     if phrase_key is not None:
                         return _result(phrase_key, reply_keys, state, audio_commands,
                                        state_writes, deferred_commands, visited,
-                                       item_commands, close_requested)
+                                       item_commands, party_commands,
+                                       close_requested)
                     phrase_key = key
                 elif command == D_ANSWER:
                     if phrase_key is None or arg.tag != 24:
@@ -240,6 +281,28 @@ def evaluate_supported_dialogue(nodes, initial_state):
                         'command_id': command,
                         'reference': quest_reference,
                     })
+                elif command in (RS_ADD_TO_HERO_PARTY_NAME,
+                                 RS_REMOVE_FROM_HERO_PARTY_NAME):
+                    from party import native_party_result
+                    person = _string(arg, 'party command person')
+                    if command == RS_ADD_TO_HERO_PARTY_NAME:
+                        if person not in party:
+                            party = party + (person,)
+                    elif person in party:
+                        party = tuple(member for member in party
+                                      if member != person)
+                    result = native_party_result(party)
+                    party_commands.append({
+                        'command_id': command,
+                        'person': person,
+                        'result': result,
+                    })
+                    if name != 'result':
+                        if name not in WRITABLE_STATE:
+                            raise UnsupportedDialogueScript(
+                                'unsupported party result variable %r' % name)
+                        state[name] = result
+                        state_writes.append((name, result))
                 elif command == RS_PERSON_ADD_ITEM:
                     if arguments[2].tag != 24:
                         raise UnsupportedDialogueScript('item count is not numeric')
@@ -288,11 +351,13 @@ def evaluate_supported_dialogue(nodes, initial_state):
     if phrase_key is None and not close_requested:
         raise UnsupportedDialogueScript('path produced neither D_Say nor close request')
     return _result(phrase_key, reply_keys, state, audio_commands, state_writes,
-                   deferred_commands, visited, item_commands, close_requested)
+                   deferred_commands, visited, item_commands, party_commands,
+                   close_requested)
 
 
 def _result(phrase_key, reply_keys, state, audio_commands, state_writes,
-            deferred_commands, visited, item_commands, close_requested):
+            deferred_commands, visited, item_commands, party_commands,
+            close_requested):
     return {
         'phrase_key': phrase_key,
         'reply_keys': tuple(reply_keys),
@@ -301,6 +366,7 @@ def _result(phrase_key, reply_keys, state, audio_commands, state_writes,
         'state_writes': tuple(state_writes),
         'deferred_commands': tuple(deferred_commands),
         'item_commands': tuple(item_commands),
+        'party_commands': tuple(party_commands),
         'close_requested': close_requested,
         'visited_nodes': len(visited),
     }

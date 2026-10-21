@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1063,
+  "cycle_id": "RE-C035",
+  "cycle_revision": 1,
+  "title": "The authored 900 party branch is integrated: the removal, the state write, the close and the re-entry that consumes the session state",
+  "status": "INTEGRATED_AND_ACCEPTED_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "Can the real viewer execute the authored reply 900 with its party removal and its state write, close, and then show the authored re-entry page that consumes the resulting session state?",
+  "method": "The strict evaluator, the entry contract, a new party roster module and the real viewer's reply caller were extended, and the composed loop was exercised in fresh real-Tk RL_5 sessions at scales 1 and 2 through the real viewer controls.",
+  "uncertainty_reduced": [
+    "THE AUTHORED 900 BRANCH NOW EXECUTES IN THE PORT (PROVEN_RUNTIME, real Tk, scales 1 and 2): the reply 900 removes L2_1.P143_Zemfira from the hero's party, writes L23_zevfira_povtor = 4.0 and closes the dialogue. The accepted session drove the real controls: the initial page 886, the topic reply 6645, the topic page 899/900, the authored reply 900, its close, the re-entry, the PORT_ONLY dismiss and the resumed movement, with 0 errors, 0 failures and 0 callback exceptions at both scales.",
+    "THE RE-ENTRY CONSUMES THE SESSION STATE (PROVEN_RUNTIME and PROVEN_PACKAGED): after the 900 branch the session holds L23_zevfira_povtor = 4.0, and the next entry shows the authored party page 15090 with the reply 15088 and the sound 'Zemfira\\rada_tebja_videt.ogg', and adds Земфира back to the party. The contrast is load-bearing: the persisted rows alone (L23_zevfira_povtor 10.0) still select the initial page 886, which is exactly the reseeding the plan forbids.",
+    "THE PARTY ROSTER IS A REAL, ADMITTED MEMBERSHIP (PROVEN_PACKAGED + PROVEN_STATIC): the new module replay/party.py admits the membership from the packaged level record - in levels\\single\\l2_2_1\\l2_2_1.sef the person L2_1.P143_Zemfira is the only one with a 'party\\' inventory reference, and only six persons across the 261 packaged level records carry such a reference - and applies the two native commands. The accepted session observed the roster emptied by the removal and restored by the add-back.",
+    "THE NATIVE COMMAND RESULT IS THE PARTY SIZE (PROVEN_STATIC): both native helpers (the add 0x14016FCC and the remove 0x14017134) end with 'movl 0xf44(%edi), %eax; negl %eax; addl $0x4, %eax', where world+0xf44 is the party roster count, so a party command returns 4 - the party size. The configured RL_5 save holds HeroHasParty = 2.0, which is 4 - 2 for the hero and Земфира: the persisted value is the positive control for the admitted membership, and the removal result is 3.0 while the add-back result is 2.0.",
+    "THE RE-ENTRY GATE IS EXACT (PROVEN_STATIC): the native operator table shows that case 0xf returns the SECOND child's value, so the D143 gate is 'HeroHasParty > 1.0'; the port's evaluator now supports that operand shape, and the re-entry writes the native add result 2.0 into HeroHasParty.",
+    "NOTHING WAS FABRICATED: no native reply was observed or claimed, the reply rows remain calculated PORT_ONLY choices, the party roster does not model the native party formation or the companion's follow behaviour and moves no actor, and the ESC probe was not repeated."
+  ],
+  "new_executable_gameplay_behavior": [
+    "replay/cs_dialogue.py: the strict evaluator now supports the two native party commands (0x04000007 RS_AddToHeroPartyName, 0x04000008 RS_RemoveFromHeroPartyName) with their one-string argument shape, the L23_zevfira_povtor and HeroHasParty writes, the tag-15 comparison operand (native operator case 0xf returns the second child) and the party commands' native result (4 - the party size); the result carries the ordered party commands.",
+    "replay/party.py (new): the hero's party roster, its admission from the packaged level record and the two native membership changes.",
+    "replay/dialogue_entry.py: the HeroHasParty entry input and the session-state overrides, so a later entry consumes the session state instead of reseeding the persisted rows.",
+    "replay/input_play.py: the viewer keeps the Земфира session state and the party roster, applies each calculated branch's writes and party commands together after the whole branch was calculated, and the re-entry consumes them."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "files": [
+      "replay/cs_dialogue.py",
+      "replay/party.py",
+      "replay/dialogue_entry.py",
+      "replay/input_play.py",
+      "tests/test_zemfira_party.py",
+      "tests/run_all.py",
+      "replay/README.md"
+    ]
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1060-zemfira-rejection-controls/topic900-scale1", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the 900 branch emptied the party roster and wrote L23_zevfira_povtor = 4.0, and the re-entry showed the page keys [15090, 15088] with the party restored to ['L2_1.P143_Zemfira']"},
+      {"run": "runs/iteration1060-zemfira-rejection-controls/topic900-scale2", "result": "the same accepted loop at scale 2"}
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 415 tests OK (406 before, plus 9 new tests in tests/test_zemfira_party.py)",
+      "new_tests": "tests/test_zemfira_party.py covers the admitted membership, the native result formula, the one-shot membership changes, the 900 branch's command and write and close, the session-state re-entry, the contrast with the persisted rows and the fail-closed override"
+    }
+  },
+  "remaining_limits": [
+    "The party roster is the port-shaped membership set: the native party formation, the companion's follow behaviour and the native party wire are not modelled, and a membership change moves no actor.",
+    "The native 892 result, the native closure and the native re-entry stay unobserved; the reply rows remain calculated PORT_ONLY choices.",
+    "The 4443 branch (RS_AllyCmd) stays unsupported: its command is registered and its arguments are recovered, but its producer is not.",
+    "The global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unimplemented."
+  ],
+  "next_milestone": "Iteration1064 - the RE-C035 acceptance at the consumer level is complete for the 900 loop; the next bounded step is the sibling authored branch that the same graph already names (the 4443 RS_AllyCmd path) or the remaining RE-C035 acceptance items (the visible result of the removal in the viewer's world model and the follow-on movement), decided by the r1 review.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1063
+  }
+}

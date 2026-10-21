@@ -38,6 +38,10 @@ ZEMFIRA_DIALOGUE_KEY = r'zlato_czen_1\l2_1.p143_zemfira.d143.age'
 ZEMFIRA_DIALOGUE_MEMBER = (
     r'scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs')
 ZEMFIRA_WORLD_VARIABLES = ('L23_IvlisHome_HelpIvlis', 'L23_zevfira_povtor')
+# The persisted script variable the D143 party branch reads. The re-entry
+# page after the authored 900 reply is selected by 'HeroHasParty > 1.0', and
+# the configured RL_5 save holds 2.0.
+ZEMFIRA_PARTY_FLAG = 'HeroHasParty'
 ZEMFIRA_ALLY_MEMBER = r'scripts\ally_sprite.scr'
 ZEMFIRA_ALLY_ANNOTATION = 'L2_1.P143_Zemfira.D143'
 
@@ -144,11 +148,17 @@ def zemfira_entry_state(save_rows):
     LastPhrase against 0 and the observed native page is only reachable on
     that branch. The two L23 variables are read from the save; an absent or
     non-numeric value fails closed instead of becoming zero.
+
+    HeroHasParty is the script variable the D143 party branch reads (the
+    re-entry page after the authored 900 reply is selected by
+    'HeroHasParty > 1.0'). It is a persisted script variable, not the
+    roster: the native remove command changes the party roster and does not
+    change this variable.
     """
     if not isinstance(save_rows, dict):
         raise DialogueEntryError('saved variables are not a mapping')
     state = {}
-    for name in ZEMFIRA_WORLD_VARIABLES:
+    for name in ZEMFIRA_WORLD_VARIABLES + (ZEMFIRA_PARTY_FLAG,):
         if name not in save_rows:
             raise DialogueEntryError('saved variable %r is absent' % name)
         value = save_rows[name]
@@ -184,21 +194,45 @@ def zemfira_graph(pak_scripts, member=ZEMFIRA_DIALOGUE_MEMBER):
 
 
 def zemfira_calculated_page(pak_scripts, save_rows, last_phrase=None,
-                            last_answer=None):
+                            last_answer=None, state_overrides=None,
+                            party_members=()):
     """Calculate a Земфира page for an explicit dialogue state.
 
     The default state is the fresh entry: LastPhrase 0 with the persisted
     LastAnswer. A reply selection supplies the shown phrase and the selected
     reply key, which is how the native script state advances.
+
+    party_members is the party roster of the session, so a party command
+    measures its native result against the native party size.
+
+    state_overrides carries the SESSION state of an earlier branch - the
+    values the script wrote, not the persisted ones. The re-entry after the
+    authored 900 reply must use them: the D143 root selects its party page
+    by L23_zevfira_povtor == 4, and reseeding the persisted 10.0 would
+    select the initial page instead. An override of an unknown variable, or
+    a non-numeric one, fails closed.
     """
     from cs_dialogue import evaluate_supported_dialogue
 
     state = zemfira_entry_state(save_rows)
+    if state_overrides:
+        if not isinstance(state_overrides, dict):
+            raise DialogueEntryError('session state overrides are not a mapping')
+        for name, value in state_overrides.items():
+            if name not in state:
+                raise DialogueEntryError('session state override %r is not an '
+                                         'entry input' % name)
+            if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                    or not math.isfinite(value)):
+                raise DialogueEntryError('session state override %r is not '
+                                         'finite numeric' % name)
+            state[name] = float(value)
     if last_phrase is not None:
         state['LastPhrase'] = float(last_phrase)
     if last_answer is not None:
         state['LastAnswer'] = float(last_answer)
-    return evaluate_supported_dialogue(zemfira_graph(pak_scripts), state)
+    return evaluate_supported_dialogue(zemfira_graph(pak_scripts), state,
+                                       party_members=party_members)
 
 
 def zemfira_initial_page(pak_scripts, save_rows):

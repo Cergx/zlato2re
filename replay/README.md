@@ -1062,3 +1062,57 @@ equipment/combat/travel, completion invocation and persistence limits remain.
 Evidence: `evidence/product-iteration-935.json`; `runs/iteration935-startup-state/`.
 
 
+
+## Authored Земфира party contract and its re-entry (Iteration1063)
+
+The D143 graph's reply 900 is three authored steps: the command `0x04000008`
+with the single string argument `L2_1.P143_Zemfira`, the script write
+`L23_zevfira_povtor = 4.0`, and `D_CloseDialog(0)`. The native Server.dll
+registry function `0x14042464` registers `0x04000008` with the name pointer
+`0x14091ADC` (`RS_RemoveFromHeroPartyName`, handler `0x14041E24`) and
+`0x04000007` with `0x14091AC4` (`RS_AddToHeroPartyName`, handler
+`0x14041D28`); the names were read from the authoritative binary through the
+PE section map, so the effect is named from the registry and not from the
+reply wording. The remove handler resolves the person by script name through
+`FUN_1402914c`, locates the person's slot through `FUN_14027f7c`, tests the
+party-membership bitset at `world+0x2568`, reads the party roster array at
+`world+0x2564` and calls `FUN_14017134` with the person's party index.
+
+Both native helpers end with `movl 0xf44(%edi), %eax; negl %eax; addl $0x4,
+%eax`, where `world+0xf44` is the party roster count, so a party command
+returns 4 - the party size. The configured RL_5 save holds
+`HeroHasParty = 2.0`, which is 4 - 2 for the hero and Земфира and is the
+positive control for the membership itself.
+
+`replay/party.py` is the port-shaped roster: the admitted membership comes
+from the packaged level record (in `levels\single\l2_2_1\l2_2_1.sef`
+`L2_1.P143_Zemfira` is the only person with a `party\` inventory reference;
+only six persons across the 261 packaged level records carry one), and the
+two native commands change the membership. The roster is a real membership
+set, not a success label: the removal empties it and the add-back restores
+it. It does NOT model the native party formation or the companion's follow
+behaviour, and a membership change moves no actor.
+
+The strict evaluator now supports the two party commands, the
+`L23_zevfira_povtor` write, the `HeroHasParty` variable and the tag-15
+comparison operand. The native operator table shows that case `0xf` returns
+the SECOND child's value, so the D143 re-entry gate is `HeroHasParty > 1.0`.
+
+A later entry consumes the SESSION state, not the persisted rows: the D143
+root selects its party page by `L23_zevfira_povtor == 4`, so reseeding the
+persisted 10.0 would select the initial page 886 again. With the session
+state the re-entry shows the authored page 15090 (reply 15088), the sound
+`Zemfira\rada_tebja_videt.ogg` and the add-back to the party.
+
+Actual Tk acceptance at scales 1 and 2 drives the whole loop through the
+real viewer: the initial page 886, the topic reply 6645, the topic page
+899/900, the authored reply 900, its close, and the re-entry with the party
+page, the party roster restored and the movement resumed; every session ends
+callback-clean. The reply rows stay calculated PORT_ONLY choices: no native
+reply selection was ever observed.
+
+This adds the authored follow-on effect of one reply. It does not add a
+native party system, follower movement, the native reply result, the
+`RS_AllyCmd` producer of the 4443 branch, the deeper topic branches, the
+global-map dispatch, the live pose or native save/load.
+Evidence: `evidence/product-iteration-1063.json`.

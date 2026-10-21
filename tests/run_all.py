@@ -78,6 +78,7 @@ FLOORS = {
     'test_scenario_oracle.py': 6, 'test_server_dialogue.py': 4,
     'test_entity_presentation.py': 17,
     'test_zemfira_entry.py': 14,
+    'test_zemfira_party.py': 9,
 }
 
 
