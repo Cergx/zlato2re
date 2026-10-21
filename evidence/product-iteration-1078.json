@@ -1,0 +1,46 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1078,
+  "cycle_id": "RE-C038",
+  "cycle_revision": 1,
+  "title": "The native ally-state decision's required inputs are traced: the threshold is a computed value from two saved actor fields, and the state flag's writers and readers are enumerated",
+  "status": "INPUT_PRODUCERS_PARTLY_RECOVERED",
+  "missing_gameplay_contract": "Which real producers supply the decision's required inputs - the state flag, the LIFE, the threshold and the current target - and what does the decision's state request feed?",
+  "method": "Static recovery from the authoritative Server.dll disassembly: the field writers and readers of the state flag, the single producer of the threshold field, the source fields behind it and the constants involved, plus the retained reader body from Iteration1074.",
+  "uncertainty_reduced": [
+    "THE THRESHOLD IS A COMPUTED VALUE, NOT A DEFAULT (PROVEN_STATIC, 0x14018713-0x14018749): the actor's threshold field at +0x6bc is produced by loading the two saved actor fields +0x6c4 and +0x6c8 as integers, multiplying them with the float constant 0.01 at 0x1408e2fc and storing the result as an int32 with fistpl. The decision's LIFE comparison therefore has a REAL producer for its threshold side, and the port must not invent one.",
+    "THE THRESHOLD'S SOURCE FIELDS HAVE NATIVE DEFAULTS AND ARE PERSISTED (PROVEN_STATIC): +0x6c4 is set to 5 and +0x6c8 to 20 (0x14) at 0x14018ff9 and 0x14019015, and both are written from computed values in the save/restore region at 0x1401e0b0 and 0x1401e0c6, so they are saved actor state rather than constants of the code.",
+    "THE STATE FLAG'S WRITERS AND READERS ARE ENUMERATED (PROVEN_STATIC): the flag at +0x6d0 is read by the decision (0x1401a24f) and by one other consumer (0x1401a335, which scans the actor's list at +0x6e4/+0x6e8 against +0x1640 when the flag is zero), and it is written by the decision itself (0 or 1 at 0x1401a2a6 and 0x1401a2bf) and by four other sites (0x14018d3b, 0x14019003, 0x1401ec27, 0x1401f3f9). The flag is therefore a persistent actor state with several producers, not a local.",
+    "THE DECISION'S STRUCTURE STANDS AS RECOVERED IN ITERATION1074 (PROVEN_STATIC, FUN_1401a24c): the state flag, the LIFE at +0x14fc against the threshold at +0x6bc, the nonzero test of the stored order at +0x6cc (0x1401a26e) and the current target at +0x244 of the target object, with the two state requests 'Изменим состояние на атаку' and 'Изменим состояние на бегство' sent through FUN_1405cd34 and the flag updated to 0 or 1 accordingly.",
+    "TWO REQUIRED PRODUCERS ARE STILL OPEN (HONEST LIMITS): the LIFE field at +0x14fc has about forty write sites in the covered disassembly and its ACTUAL producer for the admitted session is not yet identified, and the current target's producer is not identified either. The downstream consumer of the two state requests is the script notification path (FUN_1405cd34) and its session-level effect is not yet traced.",
+    "NOTHING WAS FABRICATED: no LIFE, threshold, target or flag value was invented, no state request was modelled and no port behaviour changed in this milestone - the port's decision stays unsupported and its readback stays the bounded one accepted by RE-C037."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "This milestone is the recovery of the decision's required input producers; the port changes only once the producers and the consumed transition are proven."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1078-zemfira-ally-decision/query-threshold-ghidra.log - the read-only decompilation of the actor update function that produces the threshold",
+      "runs/iteration1078-zemfira-ally-decision/query-threshold.log - the script log of the same query",
+      "evidence/native-server-full-disassembly-20260916.txt - the covered disassembly the field writers and readers were read from"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 437 tests OK (no production change in this iteration)"
+    }
+  },
+  "remaining_limits": [
+    "The LIFE producer for the admitted session is not identified, and neither is the current target's producer, so the decision's input set is not yet complete.",
+    "The downstream consumer of the two state requests (the script notification path) is not traced to a session-level effect.",
+    "The port's native decision stays unsupported; the RE-C037 readback (the stored policy and its nonzero read) remains the only supported consumer, and the 4462 sibling still has no consumer acceptance of its own."
+  ],
+  "next_milestone": "Iteration1079 - complete the input set: identify the admitted session's LIFE producer and the current target's producer, and trace the state request's downstream consumer, so a bounded reachable subset of the native decision can be integrated as a consumed session transition rather than as a diagnostic field.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1078
+  }
+}
