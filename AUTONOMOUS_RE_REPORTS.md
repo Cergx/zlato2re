@@ -193,3 +193,25 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** The r3 interval review is due: it decides whether RE-C036 closes with the honest remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or whether the same cycle continues with a new finite budget. Evidence: `evidence/product-iteration-1071.json`; runs: `runs/iteration1071-zemfira-composed-acceptance/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1072, "iteration_id": "Iteration1072", "cycle_id": "RE-C036", "started_utc": "2026-10-21T10:30:53.403935+00:00"} -->
+
+<!-- re-report {"iteration": 1072, "iteration_id": "Iteration1072", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "e7d6a93387eb3561f1408a396db3fb5c96db9f65013256ecd63bb4749039b968"} -->
+# Iteration1072 — RE-C036 r4 (G2, 1/3) — the remaining composed acceptance, all four review gaps closed
+
+**Outcome: completed.** The r3 review named four gaps; this milestone closes all of them on one frozen harness and production revision, with six fresh real-Tk sessions at scales 1 and 2.
+
+**The wrong-context arm now has its restoration and its retry (proven runtime, real Tk, scales 1 and 2).** A capture of another session is refused with a visible error and no state or roster mutation, the real loader is restored IN THE SAME SESSION, the 6645 reply is retried and the topic page 899/900 is recovered with the expanded text, which is verified again on the rendered surface (`diff_bbox` null). The r3 review's gap — the retained branch lacked a restoration — is closed.
+
+**The acceptance artifacts now carry this milestone's own labels.** The acceptance records identify iteration 1072, cycle RE-C036 and revision 4, with their own run directories and arm labels, and the inherited 1060/RE-C034/r1 header is gone; the eight earlier JSONs are not reused as this milestone's acceptance.
+
+**The source pins are complete.** Every acceptance record pins the formatter `replay/dialogue_text.py`, the admitted capture `evidence/rl5-hero-name-capture.json`, the party module `replay/party.py` and the other six modules the route uses.
+
+**The decoded native delimiter-helper contract travels with the run.** The captured decompilation of the token expander `FUN_14043638` and its name-boundary test `FUN_14043614` is carried in the run directory as `decompiled-token-expander.txt`, so the contract the port implements is attributable from the run itself.
+
+**The rendered discrimination holds on this revision (proven runtime, scales 1 and 2).** The composed arm's dialogue box matches the expanded rows exactly and the ablation arm's matches the RAW packaged rows exactly, on the same frozen harness and the same production bytes.
+
+**Nothing was fabricated.** The presented name is the native session's own admitted value, no token was guessed away, the raw SDB text is unchanged and separately attributable, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices.
+
+**Next.** The r4 interval review is due: it decides whether RE-C036 closes with the honest remaining limits — the engine's setter of the native runtime default table is not located, so the value is admitted from the session; the other packaged tokens stay unsupported; the native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor — or whether the same cycle continues with a new finite budget. Evidence: `evidence/product-iteration-1072.json`; runs: `runs/iteration1072-zemfira-composed-acceptance/`.
+<!-- /re-report -->
