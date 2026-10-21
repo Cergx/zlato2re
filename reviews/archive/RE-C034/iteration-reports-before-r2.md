@@ -1,0 +1,102 @@
+<!-- re-reports {"cycle_id":"RE-C034","revision":1,"review_baseline":1053,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C034 r1/G2; baseline/review1053,N4 NEW starts,0/4,cycle0/10;
+first unused1054. Pending default verify-transition/activate of
+`reviews/transitions/RE-C033-to-RE-C034.json` and verified closed-C033 reporting.
+No RE until activation/reporting gates settle.
+
+Outcome: one authored Zemfira reply892 through actual answer input, exact
+script/session/effect and delivery close/result, supported target re-entry and
+subsequent movement at scales1/2. Exact selected-branch/native result are required
+dependencies, not established facts; no shortcut to the PORT_ONLY dismiss action.
+
+RE-C033 CLOSED COMPLETED finalr2/G2,1049–1053=5/10 unique starts,
+r1=4/4,r2=1/3 EARLY on achieved outcome, five completed reports/no unfinished IDs.
+Finalr2 task plan and all canonical starts/reports are archived VERBATIM in
+`reviews/archive/RE-C033/task-plan-r2.md` and `iteration-reports.md`;
+closure.json/reporter-inputs.json preserve actual accounting, limits and failures.
+Archives/hashes/accounting, closure and successor metadata validated BEFORE reset.
+Review:`reviews/review-RE-C033-r2.md`. Initial dialogue path is accepted at both
+scales with changed-camera target success, connection-only ablation/restoration,
+failed-entry control and callback-clean observed Quit.1053 adds acceptance only.
+Marker/hit/dismiss remain PORT_ONLY; native global-map dispatch/live pose/reply
+execution/effects/close remain unknown. C032 historical partial closure unchanged.
+All prior revision archives, reports and failed attempt paths remain preserved.
+
+Append canonical start/report markers below through `tools/re_workflow.py`.
+
+<!-- re-start {"iteration": 1054, "iteration_id": "Iteration1054", "cycle_id": "RE-C034", "started_utc": "2026-10-21T05:57:02.321110+00:00"} -->
+
+<!-- re-report {"iteration": 1054, "iteration_id": "Iteration1054", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "88205315313008adbf9f23773e38bcfa73231f851b4e9bcf910e6ba05f3ba59b"} -->
+# Iteration1054 — RE-C034 r1 (G2, 1/4) — the authored Zemfira reply executes
+
+**Outcome: completed.** The authored reply contract is recovered exactly from the packaged graph, the calculated reply selection is integrated into the existing delivery and presentation producers, and the whole route is accepted at scales 1 and 2.
+
+**The reply contract is recovered exactly (PROVEN_STATIC).** With the shown phrase 886 and the selected reply key 892, the packaged D143 graph produces no further phrase, REQUESTS A CLOSE, writes no state and produces no deferred, item or audio command: the 892 branch («Ни о чем. Пойдем дальше.») is the authored close path. The two other authored replies open their own pages: 6645 → D_Say(899) with reply 900, and 4391 → D_Say(4394) with replies 4443, 4462 and 4502. The recovery uses the same exact packaged member and the same configured-save entry inputs as the initial page, so the only new producer is the explicit dialogue state the native script carries (the shown phrase and the selected reply key).
+
+**The route executes through the existing producers (PROVEN_RUNTIME, scales 1 and 2).** The calculated page carries its reply rows as calculated choices; the reply control recomputes the page with the shown phrase and the selected key; the resulting close goes through the same `DialogueDelivery` close header and `DialoguePresentation` clear path the initial page already used. Each session delivered four presentation records — DISPLAYED, CLEARED by the reply, DISPLAYED again, CLEARED by the dismissal — with 0 errors, 0 failures and 0 callback exceptions. The observed flow is: the target click opens the page; the authored 892 reply closes it with no state write (closed-reply record: key 892, no state writes, source `CSCRIPT_CALCULATED`); the target opens the page again through the changed camera `[176,342]`; the modal still blocks the ground input; the PORT_ONLY dismissal closes the page; and the movement resumes and settles on `[71,79]`.
+
+**Production.** `replay/dialogue_entry.py` gained the calculated reply state; `replay/input_play.py` gained the reply rows, the selection, the calculated close, and the choice frame in every viewer mode; `tests/test_zemfira_entry.py` grew to 14 tests covering the 892 close contract and the 6645/4391 page contracts. The suite is 406 tests OK.
+
+**Limits.** The native reply selection was never observed, so the control is a labelled calculated PORT_ONLY choice; only the 892 close branch is exercised in the viewer; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position; and the global-map native dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved.
+
+**Next.** Iteration1055 delivers the authored 6645 and 4391 topic pages through the same calculated reply path and accepts that flow at scales 1 and 2, and separately attempts the native reply ordering with a positively gated page and a frame-derived first numbered row — deriving the numbered row separately from the prompt band and inspecting the selected point before the bounded mouse action. The ESC probe and the seven equivalent failed close probes are not repeated. Evidence: `evidence/product-iteration-1054.json`; runs: `runs/iteration1054-zemfira-reply/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1055, "iteration_id": "Iteration1055", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:06:44.389124+00:00"} -->
+
+<!-- re-report {"iteration": 1055, "iteration_id": "Iteration1055", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "56bbf0d750c3c2e180f58172a1ee9492951b2ac5edfaf4d23eba9a8e6aed358d"} -->
+# Iteration1055 — RE-C034 r1 (G2, 2/4) — the authored topic pages are delivered
+
+**Outcome: completed.** The authored topic replies now deliver their own pages through the existing delivery and presentation producers, the port's unsupported deeper branches fail closed instead of inventing a page, and the whole flow is accepted at scales 1 and 2. No production file changed: the delivery and the fail-closed behaviour were integrated in Iteration1054, and this milestone evidences them.
+
+**The whole authored reply tree is recovered (PROVEN_STATIC).** 886 → 892 closes the dialogue with no state write; 886 → 6645 opens `D_Say(899)` with reply 900; 886 → 4391 opens `D_Say(4394)` with replies 4443, 4462 and 4502, of which 4502 closes the dialogue and the other two reach unsupported command shapes.
+
+**The topic pages are delivered (PROVEN_RUNTIME, scales 1 and 2).** Four fresh real-Tk RL_5 sessions drove the real viewer through the target click, the topic reply, the deeper reply and the resumed movement. Each session delivered three presentation records and the topic page keys are exactly the authored ones — `[899, 900]` for the 6645 topic and `[4394, 4443, 4462, 4502]` for the 4391 topic — with 0 errors, 0 failures and 0 callback exceptions, and the movement resumed on `[71,79]`.
+
+**The unsupported deeper branches fail closed.** Selecting reply 900 raises `unsupported command 0x04000008` and selecting 4443 or 4462 raises `command has too many arguments`. In the viewer the delivered topic page stays on screen, no further record is delivered, no close is recorded and the error is visible: nothing is invented.
+
+**The native reply ordering is still unobserved.** The bounded attempt implemented the method the r2 review prescribed — the numbered reply rows are derived as the INDENTED panel bands after the prompt band, and the selected point is recorded before the mouse action — but the session never reached the click: the fresh unique Client ID2 / Server type2 actor key2 identity gate did not pass for the screenshot-derived candidate `[738,284]`, so no input was sent and the page was never opened. That is the same input-dependency class as the earlier attempts (the derived actor point is not stable while the actor moves) and it is not repeated in this iteration.
+
+**Limits.** The native reply selection and close, the global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved; the reply rows remain labelled calculated PORT_ONLY choices; the marker/hit/dismiss policy stays PORT_ONLY at the retained capture position; the deeper topic branches stay unsupported; the other saves' pages still fail closed on the unsupported `money` predicate.
+
+**Next.** Iteration1056 closes the native input dependency with a materially different method — read the CLIENT-side hover pointer of the Земфира record in the same session, derive the first numbered reply row from the OPENED page, record the selected point and act on it — and records the bounded limit if the native reply ordering still cannot be observed. It also decides whether the unsupported deeper topic branches (900, 4443, 4462) are worth a static recovery from the packaged graph, since they are the only remaining authored paths of this dialogue. Evidence: `evidence/product-iteration-1055.json`; runs: `runs/iteration1055-zemfira-topics/` and `runs/iteration1055-zemfira-native-reply/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1056, "iteration_id": "Iteration1056", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:16:31.798025+00:00"} -->
+
+<!-- re-report {"iteration": 1056, "iteration_id": "Iteration1056", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "31bbe1b6041b335f22f4d15ce5bcc81ce898cb1818e9929a4e4e59ec7524e625"} -->
+# Iteration1056 — RE-C034 r1 (G2, 3/4) — a materially different native input method
+
+**Outcome: completed.** The native input dependency was attacked with a materially different method: the click point is anchored on the CLIENT's own Земфира record instead of a frame-wide colour scan, and the first numbered reply row is now derived exactly from the captured frame. The page opened in one session; no native reply action has yet been taken. No production file changed.
+
+**The client-anchored method works at least once (PROVEN_RUNTIME).** The client record gave the camera view `[176,294,44,73]` and the actor position `[906,625]`; the anchor `(730,331)` was refined to the sprite's blue component `[719,294,742,338]`; the fresh unique Client ID2 / Server type2 actor key2 gate passed and the single click OPENED the native dialogue. The captured frame shows the Земфира panel with the prompt and the three numbered replies.
+
+**The numbered reply row geometry is derived exactly.** Offline on that captured frame: the dialogue panel is the contiguous run of light-heavy rows whose light span starts at the panel's left edge (rows 514..665, x 199..942 — the HUD bar below starts further left, so the run is cut there); the prompt row is the first dark band (532..538 at x=231); the three NUMBERED rows are the indented bands after it (548..558 at x=245, 572..578 at x=244, 588..598 at x=243); the first numbered reply row's click point is therefore `(249, 553)`. That detector rule is now installed in the harness.
+
+**The remaining blocker is the input, not the geometry.** In the follow-up session the client-recorded position did not match the drawn actor — the click landed about 170 px below Земфира and no panel opened — so the client's `+0x18` position field is not a stable screen anchor in every session. A third session did not pass the fresh identity gate at all, despite the bounded retry of the fresh read at the same point.
+
+**Nothing was fabricated.** No native reply was selected, the native close through a numbered row stays unobserved, the ESC probe was not repeated and none of the earlier equivalent close probes was repeated. The port keeps its calculated reply route as the supported behaviour, with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** Iteration1057, the last start of this interval, takes the native reply action on a derived first numbered row in a session whose page is actually open, making the activation survive the actor's movement by re-reading the client record immediately before the click and re-deriving the row from the freshly captured frame. If the native reply ordering still cannot be observed, the bounded limit is recorded and the interval review is requested. Evidence: `evidence/product-iteration-1056.json`; runs: `runs/iteration1056-zemfira-native-clientpoint/`, `-native-replyrow/`, `-native-replyrow2/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1057, "iteration_id": "Iteration1057", "cycle_id": "RE-C034", "started_utc": "2026-10-21T06:26:42.459746+00:00"} -->
+
+<!-- re-report {"iteration": 1057, "iteration_id": "Iteration1057", "cycle_id": "RE-C034", "outcome": "completed", "body_sha256": "8272416339c0f192ac8cfa56a8dbe8d8ea4699e72ea61a9edfc7de70b592ca67"} -->
+# Iteration1057 — RE-C034 r1 (G2, 4/4) — the native reply action is bounded
+
+**Outcome: completed.** The last start of the interval records the bounded limit of the native reply-ordering attempt: the moving actor's client record is not stable, so a point derived from it cannot carry a native reply action. The calculated reply route remains the port's supported behaviour. No production file changed.
+
+**The blocker is diagnosed as record instability.** The last attempt re-read the client's Земфира record immediately before the click and the read failed with `ReadProcessMemory 0x41e3680: 0/4`: the client record is re-created while the actor moves, so the pointer read earlier in the session is stale. The earlier attempts failed in the same family — one clicked about 170 px below the drawn actor because the recorded position no longer matched the sprite, and one never passed the fresh identity gate.
+
+**What is established.** The client-anchored click opened the native page in the Iteration1056 session: the fresh unique Client ID2 / Server type2 actor key2 gate passed and the captured frame shows the Земфира prompt with the three numbered replies. The first numbered reply row's geometry is derived exactly from that frame — the panel rows 514..665, the prompt row at x=231, the numbered rows at 548..558, 572..578 and 588..598 with the digit column at x=243-245, the first row's click point (249, 553) — and that rule is installed in the harness.
+
+**The bound.** The native reply ordering is not observable with a point derived from the moving actor's own client record: neither the record pointer nor its position is stable while the actor walks. A different activation source — a stationary actor, or the client's own dialogue UI geometry rather than the scene sprite — would be needed, and none of those is established.
+
+**Nothing was fabricated.** No native reply was selected, no native page or close was inferred, the ESC probe was not repeated and none of the equivalent failed close probes was repeated. The port keeps its calculated reply route with the reply rows labelled calculated PORT_ONLY choices.
+
+**Next.** The mandatory RE-C034 r1 interval review is due now: request it, wait for and verify the fresh `re-strategist` through the existing `@slow` role, and apply its executable decision. The review should judge the interval against the original criteria and decide whether the native reply ordering is still worth a stationary-actor or UI-geometry activation source, or whether the calculated reply route is the port's supported behaviour and the next bounded consumer step lies elsewhere. Evidence: `evidence/product-iteration-1057.json`; runs: `runs/iteration1057-zemfira-native-preclick/` and the Iteration1056 native runs.
+<!-- /re-report -->

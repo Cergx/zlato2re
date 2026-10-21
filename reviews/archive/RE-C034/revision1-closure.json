@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C034",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "reviewed_interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1053,
+  "review_baseline": 1057,
+  "iterations": [
+    1054,
+    1055,
+    1056,
+    1057
+  ],
+  "iteration_range": [
+    1054,
+    1057
+  ],
+  "counted_starts": 4,
+  "completed_reports": 4,
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iterations": [],
+  "old_interval_budget": 4,
+  "old_interval_starts_consumed": 4,
+  "new_interval_budget": 2,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "accounting_correction": "Assignment/STATE NEXT incorrectly merge closed C033 starts1049-1053 into C034 and disagree between8 and9 totals. Canonical C034 plan baseline1053 and four starts/reports1054-1057 establish4/10; all predecessor five remain archived under C033, none discarded.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C034/task-plan-r1.md",
+      "sha256": "309a608c3d4c6e96dd84a73870fd3bbe60a8aca2180a893725aea2d57bc4803f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C034/iteration-reports-before-r2.md",
+      "sha256": "25ce2530b5aba970cdb59b83beafb1a9e6c492ba953113b2afd98f02ee236eed"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C034/global-plan-before-r2.md",
+      "sha256": "610b935941148186528b6c8370fa5c2dffbe4a454689c9a1007436b856d9ca48"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C034/user-actions-before-r2.md",
+      "sha256": "6fe81a5a8c5d7b4a4abe61349f2dd7d3e2570d0ad09a5daac03c16bc948fa586"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C034/revision2-verification.json",
+  "verification_sha256": "8a4f167cca66a17eca6164c3d98d3c33c9c342a7f9f211089d5dbab6ce0ac64c"
+}

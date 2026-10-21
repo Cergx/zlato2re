@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C034","revision":1,"status":"active","type":"bounded authored Zemfira reply execution with dialogue session close and re-entry","global_milestone":"G2","baseline_iteration":1053,"review_baseline":1053,"N":4,"latest_review":"reviews/review-RE-C033-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C034","revision":2,"status":"active","type":"bounded authored Zemfira reply execution with dialogue session close and re-entry","global_milestone":"G2","baseline_iteration":1053,"review_baseline":1057,"N":2,"latest_review":"reviews/review-RE-C034-r1.md"} -->
 
 # RE-C034 — One authored reply through the movement/dialogue consumer
 
@@ -11,17 +11,20 @@ deliver its supported close/result, reopen through the target with supported
 re-entry state, and continue normal scheduled movement. One finite reply is
 enough; no party-management/combat-mode dialogue subsystem is required.
 
-This is NEW selected-reply execution, explicitly excluded from completed C033.
-It is not another initial-page capture, second-actor breadth, static annotation
-of PORT_ONLY dismiss, or a renamed failed native-close-only campaign. The exact
-892 branch output/effects and native close/re-entry are NOT yet established.
-Recover them rather than assume the Russian wording means a no-op close.
+This is selected-reply execution, explicitly excluded from completed C033.
+1054 integrated source-calculated892 close/re-entry and1055 accepted topic pages;
+native892 closure/re-entry and reply-connection-only ablation remain UNMET.
+Calculated PORT_ONLY controls are supported behavior, not native reply parity.
+The original coherent outcome and Completed means below are unchanged.
 
-Baseline/review1053; N4 NEW starts,0/4,cycle0/10,first unused1054.
-Pending default verify-transition/activate of
-`reviews/transitions/RE-C033-to-RE-C034.json`, then ONE closed-C033 reporter and
-verified acknowledgment. No RE before these gates settle. Standing authorization
-continues; reviews/reporting/setup are not substantive RE starts.
+Original baseline1053; review baseline1057; r2 N2 NEW starts,0/2,cycle4/10,
+first unused1058. R1 exhausted4/4:1054–1057, four completed canonical reports,
+no unfinished IDs. Closed C033's1049–1053 are NOT C034 starts; preserve its
+five archived reports separately. Assignment/STATE totals8/9 and baseline1048
+are attribution errors, not missing starts to fabricate or accounting to erase.
+Pending default verify-revision/revise of
+`reviews/transitions/RE-C034-r1-to-r2.json`. No activate/reset/reporter.
+Standing authorization continues; reviews/reporting/setup are not RE starts.
 Count every failed/research-only/interrupted start. N is a review interval ceiling,
 not a quota or project stop; hard cycle maximum10 unique substantive starts.
 
@@ -62,9 +65,46 @@ RE-C032 remains historically PARTIAL at10/10 with its original teardown errors.
   is unnecessary; Siger is not the controlled actor's native appearance.
   Camera follow, layout and current dismissal are PORT_ONLY. Captured occupancy/
   saved inputs are not natural world admission or general saved-world restore.
-- Other saves' unsupported predicates, reply6645 wait/party behavior and
-  reply4391 combat-manner/follow-on behavior remain unsupported. No invented
-  inputs, party owner, native dispatch or reward merely to reach a branch.
+- Topic6645→899/900 and4391→4394/4443/4462/4502 are delivered in the port.
+  Deeper900/4443/4462 command semantics/effects remain unsupported;4502 close
+  is source-calculated, not native-observed. No deeper-branch recovery campaign,
+  invented inputs, party owner, native dispatch or reward in this interval.
+
+## R2 residual work and method correction
+
+Review:`reviews/review-RE-C034-r1.md`,decision:revise_approach,
+reviewed interval PARTIAL,acceptance_met:false. Keep the original acceptance.
+R1 six final real-Tk JSONs pass scales1/2 with clean observed exit; original
+reply-only connection ablation and invalid/stale/duplicate reply controls are
+not established by those runs. Existing C033 target-entry ablation is different.
+
+1057 did NOT prove actor-record recreation: `prepared-observer.py` closes the
+scan process handle at519 then reuses it at605. Errno6 occurs at owner+0x418;
+fresh actor-position/camera reads already succeeded and baseline pointer was
+stable in the recorded gate. Review's primary hashes/values are pinned under
+`reviews/archive/RE-C034/revision2-verification.json`. Preserve original reports
+and failed artifacts; default must add an explicit factual correction, not
+rewrite old evidence. Actor motion/coordinate mismatch remains observed;
+its cause and impossibility of native reply input are not established.
+
+Two NEW starts maximum for this interval, not two mandatory isolated queries:
+1. Repair only the retained native harness's handle lifetime, stale identity/
+   coordinate fallback and manifest scope, then observe exact892 close/re-entry
+   in one gated session. Combine source/result reconciliation when supported.
+2. Complete reply-only ablation/restoration and actual invalid/stale/duplicate
+   controls through real Tk at scales1/2, retaining the composed movement route.
+   If the native result changes the finite contract, integrate only supported
+   corrections before acceptance. Can combine both milestones and review early.
+
+Do not spend this interval building stationary-actor or client-UI internals.
+Use the existing successful actor/page activation route with valid resource
+lifetime and current scene/identity gates. Once the exact page is open, derive
+the numbered row from THAT live frame and act in the SAME session; do not
+reopen another session merely to validate a detector offline. Stationarity may
+be observed via bounded ordinary settling, never forced pose/freeze writes.
+If corrected attempts cannot reach native close, preserve that measured limit
+and finish independent port controls before review. No repeating equivalent
+launches after a diagnosed failure without a concrete local correction.
 
 ## Dependent execution through actual consumer
 
@@ -77,18 +117,20 @@ RE-C032 remains historically PARTIAL at10/10 with its original teardown errors.
    required, source its exact producer and integrate it instead of dropping it.
    Reuse existing branch/effect machinery, do not require the entire VM.
    Combine supported source recovery and implementation when possible.
-2. **Independently observe the finite native answer/result.** Reuse disposable
-   slot1 launch/entry and fresh actor identity/scene/foreground/screenshot gates.
-   Change the failed method BEFORE another attempt: after confirming the exact
-   open page, positively identify the FIRST NUMBERED reply row separately from
-   the prompt, retain a screenshot/crop with its proposed interior click point,
-   and only then send a bounded mouse action. Observe visible closure/result,
-   relevant finite branch inputs/outputs and supported re-entry, not an injected
-   ESC or a stale pointer. Retain pre/post frames and sampled-state scope.
-   A seven-attempt detector-repair campaign is not the outcome. Default may
-   repair local harnesses/change methods/follow dependencies without per-query
-   review; repeated equivalent failures without a useful in-plan alternative or
-   material invalidation requires early review. No relaxed identity/content gate.
+2. **Observe the finite native answer/result with a corrected harness.** Before
+   another launch repair the closed-handle reuse: every read must use an owned
+   currently open read-only process handle and current owner/entity census.
+   Reacquire fresh Client ID2 / unique Server type2 actor key2 at the actual
+   proposed point, verify foreground/scene/frame, and abort on any failed gate.
+   A missing/rejected refined point MUST NOT fall back to the stale point.
+   Retain script revision and accurate two-action scope: actor activation,
+   then one derived numbered-reply action only if the exact page is open.
+   No ESC. Derive first NUMBERED row separately from prompt in the freshly
+   opened page, retain frame/crop/interior point, send bounded mouse action,
+   observe visible closure/result and sampled finite inputs/outputs, then
+   supported re-entry. The offline1056 point(249,553) is not a reusable coordinate.
+   Keep normal owned cleanup on every exit. A repaired harness alone is not
+   a milestone; retain actual action/result or honest failed/research-only work.
 3. **Integrate answer→script/session→delivery/result/re-entry.** Bind the one
    supported current-page answer through actual input; evaluate the source path
    against supported current session state, route close/result through existing
@@ -129,7 +171,7 @@ not mock echoes, wiring, source strings or a forced refresh that hides schedulin
 
 ## Review and boundaries
 
-Review after at most4 NEW starts, or early on achieved outcome, materially
+Review after at most2 NEW starts in r2, or early on achieved outcome, materially
 invalidated route/scope, necessary protected-file change, repeated equivalent
 failures with no useful in-plan alternative, or immediate safety stop. Local
 queries/harness repairs/dependencies are default's work within the target.
@@ -151,13 +193,16 @@ ownership/screenshot gates, bounded actions and verified owned cleanup on every
 exit. No speculative cleanup/UAC-security bypass/protected-root writes. Only
 operator clears STOP. No user help required; UA-C023-ATTACH remains dormant.
 
-## Transition and next action
+## Revision and next action
 
-Review:`reviews/review-RE-C033-r2.md`,decision:close_completed,
-acceptance_met:true. Closure and reporter inputs:
-`reviews/archive/RE-C033/closure.json` and `reporter-inputs.json`.
-Ready receipt:`reviews/transitions/RE-C033-to-RE-C034.json`.
-Default verifies, aligns factual STATE/sole NEXT retaining1053/all lessons,
-activates and verifies ONE completed @task closed-C033 result before beginning
-unused1054. Continue the same authorized project; no whole-project completion.
-Reviewer leaves STATE/status/LOOP/results/evidence/implementation unchanged.
+Review:`reviews/review-RE-C034-r1.md`,decision:revise_approach,
+acceptance_met:false. R1 plan/reports/global/user-action preimages are archived
+verbatim under `reviews/archive/RE-C034/`; revision1-closure.json explicitly
+declares cycle_closed:false. All four canonical starts/reports remain active.
+Ready receipt:`reviews/transitions/RE-C034-r1-to-r2.json`.
+Default verifies specialist metadata and verify-revision, aligns factual
+STATE/sole NEXT retaining1057/all lessons and correcting attribution/Errno6,
+then runs revise. No activate, report reset or reporter. Reread live
+status/plan/mode/STOP/one-primary before beginning unused1058.
+Continue same authorized project. Reviewer leaves STATE/status/LOOP/results/
+evidence/implementation unchanged; no whole-project completion or user gate.

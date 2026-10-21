@@ -1,29 +1,32 @@
-<!-- re-reports {"cycle_id":"RE-C034","revision":1,"review_baseline":1053,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C034","revision":2,"review_baseline":1057,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C034 r1/G2; baseline/review1053,N4 NEW starts,0/4,cycle0/10;
-first unused1054. Pending default verify-transition/activate of
-`reviews/transitions/RE-C033-to-RE-C034.json` and verified closed-C033 reporting.
-No RE until activation/reporting gates settle.
+RE-C034 OPEN r2/G2; original baseline1053,review baseline1057,N2 NEW starts,
+0/2,cycle4/10; first unused1058. R1 consumed4/4 starts1054–1057, four completed
+canonical reports, no unfinished IDs. Closed C033's five starts1049–1053 remain
+separately archived; assignment/STATE totals8/9 and baseline1048 are errors.
+No start/report has been removed, renumbered or reclassified.
 
-Outcome: one authored Zemfira reply892 through actual answer input, exact
-script/session/effect and delivery close/result, supported target re-entry and
-subsequent movement at scales1/2. Exact selected-branch/native result are required
-dependencies, not established facts; no shortcut to the PORT_ONLY dismiss action.
+R1 reviewed PARTIAL,acceptance_met:false. Calculated892 close/re-entry and
+movement pass scales1/2; two authored topic pages and deeper-command rejection
+also pass. Native892 close/result/re-entry and new reply-only ablation/rejection
+acceptance remain unmet. Original coherent outcome/Completed means unchanged.
 
-RE-C033 CLOSED COMPLETED finalr2/G2,1049–1053=5/10 unique starts,
-r1=4/4,r2=1/3 EARLY on achieved outcome, five completed reports/no unfinished IDs.
-Finalr2 task plan and all canonical starts/reports are archived VERBATIM in
-`reviews/archive/RE-C033/task-plan-r2.md` and `iteration-reports.md`;
-closure.json/reporter-inputs.json preserve actual accounting, limits and failures.
-Archives/hashes/accounting, closure and successor metadata validated BEFORE reset.
-Review:`reviews/review-RE-C033-r2.md`. Initial dialogue path is accepted at both
-scales with changed-camera target success, connection-only ablation/restoration,
-failed-entry control and callback-clean observed Quit.1053 adds acceptance only.
-Marker/hit/dismiss remain PORT_ONLY; native global-map dispatch/live pose/reply
-execution/effects/close remain unknown. C032 historical partial closure unchanged.
-All prior revision archives, reports and failed attempt paths remain preserved.
+Review correction (original reports below preserved VERBATIM):1057's Errno6
+is from a process handle closed at prepared-observer.py:519 and reused at605
+for owner+0x418, not evidence of moving-actor record recreation. Fresh actor/
+camera reads succeeded, recorded baseline pointer was stable. Actor motion/
+coordinate mismatch observed; underlying recreation/impossibility unproven.
+Native artifacts retain stale iteration1055/action-scope metadata; pin actual
+script/directory identities. No native numbered reply was selected.
+
+Revision review:`reviews/review-RE-C034-r1.md`. R1 plan/reports/global/actions
+archived verbatim under `reviews/archive/RE-C034/`, cycle_closed:false.
+Pending default verify-revision/revise of
+`reviews/transitions/RE-C034-r1-to-r2.json`. No activate/reset/reporter.
+All original starts/reports remain below unchanged. Marker/hit/dismiss/choices
+remain PORT_ONLY; no native live pose/global dispatch/effects/layout parity.
 
 Append canonical start/report markers below through `tools/re_workflow.py`.
 

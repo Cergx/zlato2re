@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C034-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C034",
+  "next_cycle": "RE-C034",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 1057,
+  "preserved_iterations": [
+    1054,
+    1055,
+    1056,
+    1057
+  ],
+  "review_path": "reviews/review-RE-C034-r1.md",
+  "review_sha256": "6d57a8dda3600db0c551be6ba1d2ba67d72d9b1ee88dbefed46b04f77dc56d0c",
+  "next_plan_sha256": "af90a68f7d661aa27729ad4d22f0104c2c1023baef09d7cb380db763b705eb24",
+  "global_plan_sha256": "455da0b121d777c8bc73de9e7f7a7ef08237a72bbf25e9c1fed5af15be5173b9",
+  "user_actions_sha256": "5cf30bc355622215c0bcfb8792b8b012cffe34f1fdb7109c9d5de231a42af355",
+  "reports_sha256": "3bea24c0fd26000c6ae74319b66cf2a3c2b6748d803bd8e9d2742248cfddccba",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C034/task-plan-r1.md",
+      "sha256": "309a608c3d4c6e96dd84a73870fd3bbe60a8aca2180a893725aea2d57bc4803f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C034/iteration-reports-before-r2.md",
+      "sha256": "25ce2530b5aba970cdb59b83beafb1a9e6c492ba953113b2afd98f02ee236eed"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C034/revision1-closure.json",
+      "sha256": "d67dbc2b0fa9b56c3b6a8a8c117bb6da08799fe765e21fa20c7d048ff925e67e"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C034/global-plan-before-r2.md",
+      "sha256": "610b935941148186528b6c8370fa5c2dffbe4a454689c9a1007436b856d9ca48"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C034/user-actions-before-r2.md",
+      "sha256": "6fe81a5a8c5d7b4a4abe61349f2dd7d3e2570d0ad09a5daac03c16bc948fa586"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C034/revision1-closure.json",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "cycle_started_iterations": 4,
+  "baseline_iteration": 1053,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "canonical_report_suffix_sha256": "5f267eca31abeed985d9a0ebcfff713d6e66b121c567e3a474b1d08dd3de1536",
+  "original_consumer_acceptance_text_sha256": "7c387a5a3dfc18f8ff80fe597aeadfb066a8fcf6b553074639af40e5a44a8dd7",
+  "recovery_path": "reviews/transitions/RE-C034-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "d91bb26096e072e412b28106546fec51a68785f8f987a548bb64cd038f5a2380",
+  "verification_path": "reviews/archive/RE-C034/revision2-verification.json",
+  "verification_sha256": "8a4f167cca66a17eca6164c3d98d3c33c9c342a7f9f211089d5dbab6ce0ac64c",
+  "state_alignment_instructions": [
+    "Retain Iteration:1057, all historical lessons/findings/reports. C034 original baseline1053, starts1054-1057=4/10; predecessor1049-1053 remains closed C033, not C034.",
+    "Record C034 OPEN r2/G2,N2 NEW starts,0/2,review1057,firstunused1058; r1 reviewed PARTIAL,acceptance_met:false. Original Completed means unchanged.",
+    "Supersede1057 actor-record recreation diagnosis: closed scan process handle reused for owner+0x418 at605 after CloseHandle at519; fresh actor position succeeded. Errno6 does not prove actor recreation. Preserve raw artifacts and original reports.",
+    "Reply892 calculated close/re-entry and topics supported scales1/2; native close/result/re-entry and reply-only ablation/rejection controls remain unmet. Preserve all PORT_ONLY/admitted/unsupported limits.",
+    "Verify receipt and apply revise only after owner alignment; no activate/reset/reporter. Begin1058 once after live preflight and execute repaired finite native route plus independent consumer controls."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C034-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C034-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No user-only blocker. Native892 result/re-entry and reply-only consumer controls remain technical acceptance work. Reviewer did not repair implementation/harness/evidence; default owns execution after receipt application.",
+  "reviewer_verification": "Selective primary reads, screenshots, parsed six final JSONs and two preserved failed port attempts, native closed-handle call-path audit, matching current production/harness identities, verbatim preimage byte equality, unchanged canonical report suffix and original Completed means, all observed nonowner hashes unchanged. No game/debugger/probe/tests/build/agents/git launched."
+}

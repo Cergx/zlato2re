@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C034",
+  "reviewed_revision": 1,
+  "canonical_iterations": [
+    1054,
+    1055,
+    1056,
+    1057
+  ],
+  "canonical_suffix_sha256": "5f267eca31abeed985d9a0ebcfff713d6e66b121c567e3a474b1d08dd3de1536",
+  "acceptance": [
+    {
+      "path": "runs/iteration1054-zemfira-reply/reply-scale1c/acceptance.json",
+      "sha256": "3fd370f685322d449f18f50ee4e46b828ac5878b20056397a308208ed16b4d75",
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "CLEARED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          886,
+          892,
+          6645,
+          4391
+        ]
+      ],
+      "harness_sha256": "778297c48adaa81636850223515fa4a0161f8cf61c2d6e2151d863580663be81",
+      "production_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "after_reply": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      },
+      "closed_reply": {
+        "selected_reply_key": 892,
+        "state_writes": [],
+        "source": "CSCRIPT_CALCULATED"
+      },
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      }
+    },
+    {
+      "path": "runs/iteration1054-zemfira-reply/reply-scale2/acceptance.json",
+      "sha256": "5e6eff5517c157d27f8f1b148193ed486dda1e80ab59d6edf7b89078f2c2637a",
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "CLEARED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          886,
+          892,
+          6645,
+          4391
+        ]
+      ],
+      "harness_sha256": "778297c48adaa81636850223515fa4a0161f8cf61c2d6e2151d863580663be81",
+      "production_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "after_reply": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      },
+      "closed_reply": {
+        "selected_reply_key": 892,
+        "state_writes": [],
+        "source": "CSCRIPT_CALCULATED"
+      },
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": null
+      }
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic6645-scale1/acceptance.json",
+      "sha256": "86a15eefdf5963109879c199ef2a066024163aed3521b07a670a9382ea1255f5",
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "select_deeper": 1,
+        "after_deeper": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          899,
+          900
+        ]
+      ],
+      "harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "production_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "after_reply": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null
+      },
+      "closed_reply": null,
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": "unsupported command 0x04000008"
+      }
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic6645-scale2/acceptance.json",
+      "sha256": "bd0a7771a04490f47f4261491aa9417381d743d47f211f179519037d2610097f",
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 6,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "select_deeper": 1,
+        "after_deeper": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          899,
+          900
+        ]
+      ],
+      "harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "production_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "after_reply": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null
+      },
+      "closed_reply": null,
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": "unsupported command 0x04000008"
+      }
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic4391-scale1/acceptance.json",
+      "sha256": "1da5d92d167f6d12eb77aeb88f574ad890ccefed015094019e592ee9c7d4a194",
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 4,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "select_deeper": 1,
+        "after_deeper": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          4394,
+          4443,
+          4462,
+          4502
+        ]
+      ],
+      "harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "production_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "after_reply": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null
+      },
+      "closed_reply": null,
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": "command has too many arguments"
+      }
+    },
+    {
+      "path": "runs/iteration1055-zemfira-topics/topic4391-scale2/acceptance.json",
+      "sha256": "7660324380c9bc47121d14e1d785127775b97ca137c2c0c5cfe143f11b1ad661",
+      "errors": [],
+      "failures": [],
+      "callback_errors": [],
+      "clean_exit": true,
+      "phase_runs": {
+        "stage": 1,
+        "settle_probe": 5,
+        "camera_change": 1,
+        "stale_point": 1,
+        "after_stale": 1,
+        "target_click": 1,
+        "after_target": 1,
+        "select_reply": 1,
+        "after_reply": 1,
+        "select_deeper": 1,
+        "after_deeper": 1,
+        "reopen_target": 1,
+        "after_reopen": 1,
+        "modal_click": 1,
+        "after_modal": 1,
+        "dismiss": 1,
+        "after_dismiss": 1,
+        "resume_move": 1,
+        "after_resume": 1,
+        "quit_viewer": 1
+      },
+      "delivery_results": [
+        "DISPLAYED",
+        "DISPLAYED",
+        "CLEARED"
+      ],
+      "delivered_keys": [
+        [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        [
+          4394,
+          4443,
+          4462,
+          4502
+        ]
+      ],
+      "harness_sha256": "652b1e6ba24fe30ba8b2472df725906b0d40389933a37772d30eb7552616b0f3",
+      "production_matches": {
+        "replay/input_play.py": true,
+        "replay/dialogue_entry.py": true,
+        "replay/cs_dialogue.py": true,
+        "replay/interaction.py": true,
+        "replay/dialogue_delivery.py": true,
+        "replay/ground_movement.py": true
+      },
+      "after_reply": {
+        "world": [
+          868,
+          723
+        ],
+        "cell": [
+          72,
+          80
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          72,
+          80
+        ],
+        "page_open": true,
+        "dialogue_index": "zemfira_initial",
+        "dialogue_error": null
+      },
+      "closed_reply": null,
+      "after_resume": {
+        "world": [
+          860,
+          716
+        ],
+        "cell": [
+          71,
+          79
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "destination": [
+          71,
+          79
+        ],
+        "page_open": false,
+        "dialogue_index": null,
+        "dialogue_error": "command has too many arguments"
+      }
+    }
+  ],
+  "production_sha256": {
+    "replay/input_play.py": "13b7eb4edc3c2286756ef42d66e63a8e9b1909ee1ba83d0472ba786d8fd27106",
+    "replay/dialogue_entry.py": "67e0ac2a3c5b2be7ffebdc143ca7f3f09efe2dc6f93e042e22025a97a2ef1dce",
+    "replay/cs_dialogue.py": "03ab3b7935e59ddd02292bfca8ed1741b4da3a82daa33fd95e8844edb4e007ea",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+  },
+  "native_artifact_sha256": {
+    "runs/iteration1056-zemfira-native-clientpoint/route-observation.json": "f79f3ec82e0a5e0cc9b3025183413c3c0ec58a7387474ad0933b7827ece6b10c",
+    "runs/iteration1056-zemfira-native-clientpoint/hover-730-296.png": "6c586b5c33208faa6c1dc05666ab5dc167567d9ee1c9ee84cf6e4cedbb5f832d",
+    "runs/iteration1056-zemfira-native-clientpoint/prepared-observer.py": "a262c32bb6eb07d2befb5501f941ee7f069dd59c6401634ba37d64bc23494f65",
+    "runs/iteration1056-zemfira-native-replyrow/route-observation.json": "d6dc4d2cbb970bd27b20467aaa76dcff0e1af76e167013978d9f3932e63c2731",
+    "runs/iteration1056-zemfira-native-replyrow2/route-observation.json": "732cbd2b92cdf290124df368508a6aac001db04e9841d093a45fe38aeda2f13c",
+    "runs/iteration1057-zemfira-native-preclick/route-observation.json": "a380247a415b391923e647594bbe8b50047072d43aafdeca73d4e3e8941e6ce2",
+    "runs/iteration1057-zemfira-native-preclick/prepared-observer.py": "ff27bd6e0a202794c1e28c3a1eaad11a8750d820e4a8bb4f617967d2645d9047",
+    "runs/iteration1057-zemfira-native-preclick/patch_preclick.py": "5335016b0ce1e31718eef51f081075e4927f812fb1c5cef5c7fc85889d4c4b56"
+  },
+  "pre_review_nonowner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "d2593cb3ea6e1ca5e758cc8c0c65e85cc3ec14dfb0691acaf6cf2ff5a6897d48",
+    "reviews/workflow-status.json": "73e5f0f954944024b6e4464975aef49233747188ecd191c9fe63e08563a409e9",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "393b3e555ffbffb0415f472607b77ac86d89d38a0011a44d28427356acb02420",
+    "evidence/product-iteration-1054.json": "be8e12f6bfbf17d3251db7b80af9c175bb38dfaada79b91dad631de74d5d679f",
+    "evidence/product-iteration-1055.json": "01a2701daac5cb3307b73118309e94741e287a2250d83a8617d63b8a898e3813",
+    "evidence/product-iteration-1056.json": "902e57db31cc3c70d7a1ee43739920cbeb1199c27d2eb77fee6c3419c129445e",
+    "evidence/product-iteration-1057.json": "6ccf4372f0ceb1fd5cc2929c042fd8ffc1a45f2b7c6fed0f2517f5635831432c",
+    "replay/input_play.py": "13b7eb4edc3c2286756ef42d66e63a8e9b1909ee1ba83d0472ba786d8fd27106",
+    "replay/dialogue_entry.py": "67e0ac2a3c5b2be7ffebdc143ca7f3f09efe2dc6f93e042e22025a97a2ef1dce",
+    "replay/cs_dialogue.py": "03ab3b7935e59ddd02292bfca8ed1741b4da3a82daa33fd95e8844edb4e007ea",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044"
+  },
+  "limits": [
+    "Current production hashes match all six final port runs; native script inspection found run-local writes, not production-file writes. No before/after filesystem audit exists.",
+    "Final native failure is Errno 6 at owner+0x418 using a previously closed process handle; moving-actor record recreation is not proven.",
+    "Native artifacts retain stale iteration:1055 labels; directory and retained script identity distinguish the later attempts.",
+    "No runtime/tests/builds/debugger/research or agent launched by reviewer."
+  ]
+}

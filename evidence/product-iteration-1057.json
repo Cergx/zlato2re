@@ -3,14 +3,15 @@
   "iteration": 1057,
   "cycle_id": "RE-C034",
   "cycle_revision": 1,
-  "title": "The native reply action is bounded: the moving actor's client record is not stable",
-  "status": "NATIVE_REPLY_ORDERING_NOT_OBSERVED; BOUNDED_LIMIT_RECORDED; CALCULATED_REPLY_ROUTE_REMAINS_THE_PORT_SUPPORT",
+  "title": "The native reply action remains unobserved; the attempt ended in a harness handle defect",
+  "status": "NATIVE_REPLY_ORDERING_NOT_OBSERVED; ATTEMPT_ENDED_IN_A_HARNESS_HANDLE_DEFECT; CALCULATED_REPLY_ROUTE_REMAINS_THE_PORT_SUPPORT",
   "missing_gameplay_contract": "Can the native reply ordering be observed by acting on a derived first numbered reply row in a session whose Zemfira page is open?",
   "method": "One further bounded native attempt that re-derives the activation point from a fresh frame and a fresh client record immediately before the click, after the row geometry had been derived offline and installed; the outcome is recorded as the bounded limit.",
   "uncertainty_reduced": [
-    "The blocker is now DIAGNOSED as record instability, not as an unknown input rule. The last attempt re-read the client's Земфира record immediately before the click and the read failed with 'ReadProcessMemory 0x41e3680: 0/4': the client record is re-created while the actor moves, so the pointer read earlier in the session is stale. The earlier attempts failed in the same family: one clicked about 170 px below the drawn actor because the recorded position no longer matched the sprite, and one never passed the fresh identity gate.",
+    "CORRECTION (RE-C034 r1 review): the previous diagnosis of this milestone was WRONG. The 'ReadProcessMemory 0x41e3680: 0/4' failure was NOT evidence that the client's actor record is re-created. The prepared observer closes its read-only process handle at line 519 and then REUSES the closed handle at line 605 for the pre-click pointer read, so the error is a HARNESS HANDLE-LIFETIME DEFECT, and the fresh actor-position reads in the same attempt had already succeeded. The native record instability is therefore NOT established.",
+    "What the attempt actually establishes: the gate passed, the pre-click re-derivation ran (actor position [773,778], anchor [597,484], blue component [585,447,609,491]) and the run then failed in the harness's own handle handling before any reply row was derived or acted on. The native reply ordering remains unobserved, but the remaining blocker is a LOCAL HARNESS REPAIR (the handle lifetime, plus a stale-point fallback), not a proven engine-side record instability.",
     "The native page itself was opened by this method in Iteration1056 (the client-anchored click, the fresh unique Client ID2 / Server type2 actor key2 gate, and the captured frame showing the Земфира prompt with the three numbered replies), and the first numbered reply row's geometry is derived exactly from that frame (the panel rows 514..665, the prompt row at x=231 and the numbered rows at 548..558, 572..578 and 588..598 with the digit column at x=243-245, the first row's click point (249, 553)).",
-    "The bound is therefore precise: the native reply ordering is not observable with a point derived from the moving actor's own client record, because neither the record pointer nor its position is stable while the actor walks. A different activation source - for example a stationary actor, or the client's own dialogue UI geometry rather than the scene sprite - would be needed, and none of those is established.",
+    "The bound is therefore: the native reply ordering was not observed in this interval, and the immediate blocker is the harness's own handle lifetime plus the still-open question of a stale activation point; a native 892 result in the SAME opened-page session is the next attempt, not a proven impossibility.",
     "Nothing was fabricated: no native reply was selected, no native page or close was inferred, the ESC probe was not repeated and none of the equivalent failed close probes was repeated. The port keeps its calculated reply route as the supported behaviour, with the reply rows labelled calculated PORT_ONLY choices."
   ],
   "new_executable_gameplay_behavior": [],
@@ -36,18 +37,41 @@
       },
       {
         "run": "runs/iteration1057-zemfira-native-preclick",
-        "outcome": "the gate passed and the pre-click re-derivation ran (actor position [773,778], anchor [597,484], blue component [585,447,609,491]), but the re-read of the client record failed with 'ReadProcessMemory 0x41e3680: 0/4' - the record was re-created while the actor moved - so the run ended without a reply action"
+        "outcome": "the gate passed and the pre-click re-derivation ran (actor position [773,778], anchor [597,484], blue component [585,447,609,491]), but the run then failed with \"ReadProcessMemory 0x41e3680: 0/4\" because the prepared observer REUSES the process handle it already closed at line 519 - a local harness handle-lifetime defect, NOT evidence that the client record was re-created; the fresh actor-position reads in the same attempt had already succeeded"
       }
     ],
     "row_geometry": {
       "source_frame": "runs/iteration1056-zemfira-native-clientpoint/hover-730-296.png",
-      "panel_rows": [514, 665],
-      "prompt_row": {"top": 532, "bottom": 538, "first_x": 231},
+      "panel_rows": [
+        514,
+        665
+      ],
+      "prompt_row": {
+        "top": 532,
+        "bottom": 538,
+        "first_x": 231
+      },
       "numbered_rows": [
-        {"top": 548, "bottom": 558, "first_x": 245},
-        {"top": 572, "bottom": 578, "first_x": 244},
-        {"top": 588, "bottom": 598, "first_x": 243}],
-      "first_numbered_row_click_point": [249, 553],
+        {
+          "top": 548,
+          "bottom": 558,
+          "first_x": 245
+        },
+        {
+          "top": 572,
+          "bottom": 578,
+          "first_x": 244
+        },
+        {
+          "top": 588,
+          "bottom": 598,
+          "first_x": 243
+        }
+      ],
+      "first_numbered_row_click_point": [
+        249,
+        553
+      ],
       "installed_in": "runs/iteration1056-zemfira-native-replyrow/prepare_and_run.py and its descendants"
     },
     "tests": {
@@ -55,11 +79,11 @@
     }
   },
   "remaining_limits": [
-    "The native reply ordering and the native close through a numbered row remain unobserved: the actor's client record and its position are not stable while it moves, so a point derived from that record cannot be relied on for a native action.",
+    "The native reply ordering and the native close through a numbered row remain unobserved. The immediate blocker is the harness handle lifetime plus the still-open stale-activation-point question; the actor-record instability that this milestone originally claimed is NOT established.",
     "The port's deeper topic branches (900, 4443, 4462) stay unsupported, and their native equivalents are unknown.",
     "The marker/hit/dismiss policy stays PORT_ONLY at the retained capture position, and the global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unobserved."
   ],
-  "next_milestone": "Request the mandatory RE-C034 r1 interval review now: the interval's four starts (1054-1057) delivered the authored reply execution, the topic pages, the fail-closed deeper branches and a bounded native measurement, and the native reply ordering is now bounded by a diagnosed record instability rather than an unknown rule. The successor should either use a stationary-actor or UI-geometry activation source for the native reply observation, or accept the calculated reply route as the port's supported behaviour and move to the next bounded consumer step.",
+  "next_milestone": "Apply the RE-C034 r1 review decision: C034 continues as r2/G2 with N2 new starts (review baseline1057, first unused 1058). Repair the harness handle lifetime and add a stale-point fallback, attempt the finite native 892 result in the SAME opened-page session, and complete the independent real-Tk reply controls: the native 892 closure/re-entry and the reply-only connection ablation and rejection controls remain unmet. Do not repeat the ESC probe.",
   "state_integrity": {
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
