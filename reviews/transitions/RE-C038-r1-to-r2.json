@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C038-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C038",
+  "next_cycle": "RE-C038",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1081,
+  "preserved_iterations": [
+    1078,
+    1079,
+    1080,
+    1081
+  ],
+  "review_path": "reviews/review-RE-C038-r1.md",
+  "review_sha256": "d125e0b441623821ff6145fa47e10bdf28bae0ad2167a31bfb40b9393a297935",
+  "next_plan_sha256": "c090f8bcb67721e02f2178bb5a801d430aeded395db191194504f0715aefb557",
+  "global_plan_sha256": "e2d4399c0f61c98f592845ad2826ef2fb7be7167bb55d33d87ec8afab29a7b7b",
+  "user_actions_sha256": "392764e53f1c05e35f6daac3df29188778ff63ae4e15657629516942016c8d47",
+  "reports_sha256": "d367eb146de3e4180530a6aa59aebefb122529ca77102756a54ef8916af97b99",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C038/task-plan-r1.md",
+      "sha256": "967785d981b0e9267e7f4a3fe3e228b37057fe69d47d8337ac1e1bea14016053"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C038/iteration-reports-before-r2.md",
+      "sha256": "02faa6c742b20ebf74358229e65e00d53e4a1e8017265afcfb63e91c698b5fc4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C038/revision1-closure.json",
+      "sha256": "69dfc2af08baaaadf6cbe58f06787582bd27bf1e3ab3b886e181690ab4ca5792"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C038/global-plan-before-r2.md",
+      "sha256": "1feb0339db15f97cd81839714b7d127123b0452cefeed0e52129040ca6011ecd"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C038/user-actions-before-r2.md",
+      "sha256": "95c07085ab49f0126d927b6490185d38658eabddf5ee29bf417be83b335988ba"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C038/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C038/revision2-verification.json",
+  "verification_sha256": "297c27a4bd56740cf69365c1b5f6d04c3ee7b30ca748b0245ac22462e8499bd8",
+  "recovery_path": "reviews/transitions/RE-C038-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "ac33bccd27f2a244010dd044f152dccaac71a2e670561154dcfff3325d58d768",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1077,
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "old_interval_unused_starts": 0,
+  "new_interval_starts_consumed": 0,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "f607f51607ddeae142ab1b5f5cce97bb196e1d3ab8923cf4674c46217a860c4e",
+  "original_consumer_acceptance_text_sha256": "57f16826e0f21d1e9b0e3160e76ab4ff06bedcc9afbd962748d47a708fb75023",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Preserve high-water1081,all history/lessons,four unique starts and four completed canonical reports. C038r1 reviewed PARTIAL for original acceptance,not failed/reopened C037.",
+    "1081 adds explicit-code0 decision readback and actual4462 continuation,not persisted+0x6d0 or subsequent production consumer. No new-state ablation/recovery was executed.",
+    "Preserve retained raw1081 JSON with1077 labels;record attribution correction. Initial886 pixels are not4512/568 rendered proof.",
+    "Missing policy is unknown,not known0. Nonzero order with flag0 returns in retained full body,not ATTACK;supersede incorrect inherited prose via evidence/STATE,not canonical-body edits.",
+    "Qualify4485-entry literal-search claim:review did not locate retained census/control artifact and literal absence cannot exclude generic handling.",
+    "Keep nonzero-order missing companion LIFE/threshold/reference inputs,admitted group scope,PORT strictness,4502 no consumer acceptance,native892/900 unobserved,calculated/PORT_ONLY reply policy,Kotar unchanged.",
+    "Verify-revision,align STATE/sole NEXT,revise;no activate,report reset,reporter or new cycle. Finish known0 state producer/persistence/consumer and original composed acceptance;broader save/lookup recovery not prerequisite."
+  ],
+  "current_next_exact": "Verify completed strategist/provider metadata and reviews/transitions/RE-C038-r1-to-r2.json with verify-revision; align factual STATE/sole NEXT preserving1081/all lessons/history and r1 corrections; apply revise,NOT activate. RE-C038 remains OPEN r2/G2,original baseline1077,review1081,N3 NEW,0/3 interval,cycle4/10,firstunused1082. Re-read live status/STATE/plan/mode/STOP/one-primary/ownership; begin1082 ONCE to finish ORIGINAL known-code0 state-transition outcome: actual native flag1 producer and minimal downstream consumer,existing per-member session persistence and subsequent production evaluation,then one common-revision real-Tk scale1/2 positive4462/4443 unsupported-decision contrast/new-state-connection-only ablation->same-session restoration->actual retry and required-input refusal->restoration->actual retry,scheduled4512/568/state presentation,568 close/re-entry state consumption,movement and clean Quit. Missing policy is UNKNOWN,not proven0;do not fabricate initial flag or nonzero-order transition. Nonzero-order/save/lookup recovery is not prerequisite to the zero-order subset. Preserve original canonical reports;correct1081 consumed-transition claim/stale1077 JSON labels and1079 flag0 ATTACK prose durably. No reset,cycle close,reporter,full AI,native892 retry or project-done claim. Review by1084 or standing early criteria;only operator clears STOP;standing authorization continues after gates.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C038-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C038-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify completed child/provider metadata;verify-revision;default aligns factual STATE/NEXT and corrections;revise;status;re-read live gates before begin1082. Reviewer never applies revision or edits status/STATE.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Preimages and recovery written/verified before owner edits;all starts/report bodies and original acceptance byte-exact;four retained consumers parsed with current finite39-pin/harness checks;nonowners unchanged. Ready receipt written LAST. No game/debugger/query/tests/builds/agents/git/model-map changes;parent owns application and runtime verification."
+}

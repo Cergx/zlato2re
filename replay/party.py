@@ -222,26 +222,30 @@ class AllyPolicyState:
         attack literal when the referenced object's +0x244 is zero.
 
         ONE bounded case of that decision is proven end to end and is
-        modelled here: a ZERO stored order always takes the flee branch,
-        independently of the LIFE, the threshold and the referenced object,
-        because the LIFE check can only divert into the same branch. The
-        native's state flag then becomes 1, and the native announces the
-        flee literal. The other case is NOT modelled: with a nonzero stored
-        order the branch also depends on the LIFE threshold and on the
-        referenced object, which this port does not admit, so 'decision'
+        modelled here: an EXPLICIT zero stored order - the code 0 of
+        CMD_ALLY_DO_NOT_FIGHT - always takes the flee branch, independently
+        of the LIFE, the threshold and the referenced object, because the
+        LIFE check can only divert into the same branch. The native's state
+        flag then becomes 1, and the native announces the flee literal.
+
+        A member with NO stored order is a different case: the native's
+        order field holds whatever its setup wrote, and this port does not
+        know that value, so nothing is decided for it. The same holds for
+        a nonzero stored order, whose branch also depends on the LIFE
+        threshold and on the referenced object. In both cases 'decision'
         stays None and 'decision_supported' stays False.
         """
         code = self.policy_of(person)
         if code is None:
             return {'person': person, 'policy_code': None,
                     'policy_name': None, 'readback': 'NO_POLICY',
-                    'decision': NATIVE_FLEE_DECISION,
-                    'decision_supported': True,
-                    'decision_limit': 'a zero stored order always takes the '
-                                       'native branch that sends the flee '
-                                       'literal and sets the state flag to '
-                                       '1, independently of the LIFE, the '
-                                       'threshold and the referenced object'}
+                    'decision': None, 'decision_supported': False,
+                    'decision_limit': 'the native order field of a member '
+                                       'without a stored order is unknown '
+                                       'to this port, and the native '
+                                       'decision also depends on the LIFE '
+                                       'threshold and the referenced object, '
+                                       'which this port does not model'}
         if code == 0:
             # The native reader tests the stored order for NONZERO
             # (0x1401a26e: testl %eax,%eax -> je), so the code 0 of

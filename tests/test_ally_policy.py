@@ -90,16 +90,14 @@ class PolicyApplicationTests(unittest.TestCase):
         self.assertFalse(result['decision_supported'])
         self.assertIn('LIFE', result['decision_limit'])
 
-    def test_a_zero_stored_order_decides_the_native_flee_branch(self):
-        # The native reader takes the branch that sends the flee literal
-        # whenever the stored order is zero (0x1401a26e), and that branch
-        # does not depend on the LIFE, the threshold or the referenced
-        # object: the LIFE check can only divert into the same branch.
-        # A member with no stored order therefore has a decided state.
+    def test_a_member_without_a_stored_order_decides_nothing(self):
+        # The native's order field holds whatever its setup wrote for a
+        # member that never received a policy command, and this port does
+        # not know that value: no decision may be asserted for it.
         result = AllyPolicyState().readback(PARTY[0])
         self.assertEqual(result['readback'], 'NO_POLICY')
-        self.assertEqual(result['decision'], 'FLEE')
-        self.assertTrue(result['decision_supported'])
+        self.assertIsNone(result['decision'])
+        self.assertFalse(result['decision_supported'])
 
     def test_the_do_not_fight_order_decides_the_native_flee_branch(self):
         # The code 0 of CMD_ALLY_DO_NOT_FIGHT is a ZERO stored order for the

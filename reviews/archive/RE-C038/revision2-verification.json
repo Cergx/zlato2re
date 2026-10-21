@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_verification",
+  "cycle_id": "RE-C038",
+  "revision": 2,
+  "status": "verified_before_ready_receipt",
+  "plan": {
+    "cycle_id": "RE-C038",
+    "revision": 2,
+    "status": "active",
+    "type": "bounded native-backed ally-state decision with required-input producers and consumed session transitions",
+    "global_milestone": "G2",
+    "baseline_iteration": 1077,
+    "review_baseline": 1081,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C038-r1.md"
+  },
+  "report_metadata": {
+    "cycle_id": "RE-C038",
+    "revision": 2,
+    "review_baseline": 1081,
+    "N": 3
+  },
+  "preserved_iterations": [
+    1078,
+    1079,
+    1080,
+    1081
+  ],
+  "canonical_suffix_byte_exact": true,
+  "original_consumer_acceptance_byte_exact": true,
+  "canonical_report_suffix_sha256": "f607f51607ddeae142ab1b5f5cce97bb196e1d3ab8923cf4674c46217a860c4e",
+  "original_consumer_acceptance_text_sha256": "57f16826e0f21d1e9b0e3160e76ab4ff06bedcc9afbd962748d47a708fb75023",
+  "preimage_archives_byte_exact": true,
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "5594fc1504d5a4509bfbcd73cbf42b4b3b2f63019ad06eb82de6fe31b610613f",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1081838b71b525b241056473edd82b721823534f0f0e7e34aa7e97e3ec2fe3cf",
+    "reviews/workflow-status.json": "f1c0a9793d23c46623f24b1b041ad4c1a71390389e4512f805ae4559357c2df2",
+    "replay/party.py": "92cedb3815ca5fb129222c3b46a43331231af0ef515918ad6e1b991dbfa02266",
+    "replay/input_play.py": "f90d66e02ba58e81f9c647ff3834659102017095fa44766e6deda704fcdf63cc",
+    "tests/test_ally_policy.py": "46e2bb5309e2d08e5ee7e29675a9d55364ddf9fb6128a0e573da35cf323b7860",
+    "evidence/product-iteration-1078.json": "a172b28bbb51b216273e51f870d8461b4e080bfb88811a865c895db7de530e21",
+    "evidence/product-iteration-1079.json": "769d4b843f72dd941a59f7d5f15e9bdaf2676b5802159e295b99bd263d7f6834",
+    "evidence/product-iteration-1080.json": "102b71971375a297b2322f5a44a346c32ac5d10fc74d1f1f6fec3de3f8f4bec9",
+    "evidence/product-iteration-1081.json": "d78f150e8793ffa7c74d43d75e38cc6c6cb448bc190fb9791560f2d9e330b2eb"
+  },
+  "finite_consumer_maps_match_current": true,
+  "consumer_record_count": 4,
+  "source_pin_count_per_record": 39,
+  "harness_sha256": "e71033e61da636c235db23ee47d3c45edf9a435cc471441a2fa108a3a28bfe62",
+  "all_four_json_iteration_labels": 1077,
+  "all_four_error_lists_empty": true,
+  "all_four_callback_lists_empty": true,
+  "all_four_clean_exit": true,
+  "new_state_ablation_recovery_session_count": 0,
+  "known_positive_readback_not_state_transition": true,
+  "parent_must_align_state_and_apply_revision": true,
+  "runtime_tests_builds_agents_git_executed": false,
+  "review_path": "reviews/review-RE-C038-r1.md",
+  "review_sha256": "d125e0b441623821ff6145fa47e10bdf28bae0ad2167a31bfb40b9393a297935",
+  "closure_path": "reviews/archive/RE-C038/revision1-closure.json",
+  "closure_sha256": "69dfc2af08baaaadf6cbe58f06787582bd27bf1e3ab3b886e181690ab4ca5792",
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c090f8bcb67721e02f2178bb5a801d430aeded395db191194504f0715aefb557",
+    "AUTONOMOUS_RE_REPORTS.md": "d367eb146de3e4180530a6aa59aebefb122529ca77102756a54ef8916af97b99",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e2d4399c0f61c98f592845ad2826ef2fb7be7167bb55d33d87ec8afab29a7b7b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "392764e53f1c05e35f6daac3df29188778ff63ae4e15657629516942016c8d47"
+  },
+  "recovery_path": "reviews/transitions/RE-C038-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "ac33bccd27f2a244010dd044f152dccaac71a2e670561154dcfff3325d58d768",
+  "no_cycle_close_no_reporter": true
+}

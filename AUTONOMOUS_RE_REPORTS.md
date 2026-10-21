@@ -1,48 +1,49 @@
-<!-- re-reports {"cycle_id":"RE-C038","revision":1,"review_baseline":1077,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C038","revision":2,"review_baseline":1081,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C038 r1/G2 selected,N4,baseline/review1077,0/4 interval,cycle0/10,
-firstunused1078. Pending default verify-transition/factual STATE alignment/
-activation and ONE closed-C037 reporter;no successor RE before those gates.
+RE-C038 SAME cycle r2/G2,N3 NEW,original baseline1077,review1081,
+0/3 interval,cycle4/10,firstunused1082. r1 spent4/4;four completed canonical
+reports1078–1081,no failed/interrupted/unfinished IDs. Review PARTIAL,
+acceptance_met:false for ORIGINAL bounded native state-transition outcome.
+No close,report reset,successor activation or reporter;all bodies below stay
+verbatim. Prior r1 plan/reports and preimages were archived/verified BEFORE
+metadata replacement:reviews/archive/RE-C038/. Ready revision:
+reviews/transitions/RE-C038-r1-to-r2.json. Review:reviews/review-RE-C038-r1.md.
 
-RE-C037 CLOSED COMPLETED finalr2:original bounded stored-policy/readback
-acceptance_met:true;1074–1077,four completed starts/reports,no unfinished/
-failed/interrupted IDs;r1=3/4,r2=1/2,cycle4/10. Verbatim final plan and ALL
-four canonical report bodies were archived and verified BEFORE this reset:
-reviews/archive/RE-C037/task-plan-r2.md and iteration-reports.md.
-Review:reviews/review-RE-C037-r2.md. Closure:reviews/archive/RE-C037/closure.json.
-Ready genuine-cycle receipt:reviews/transitions/RE-C037-to-RE-C038.json.
-Closed-cycle reporter inputs:reviews/archive/RE-C037/reporter-inputs.json.
+Current review qualification SUPERSEDES historical completion prose below:
+1081 implements explicit-code0 FLEE decision READBACK,not a persisted+0x6d0
+transition or subsequent production state consumer. Four real-Tk positives
+at scales1/2 prove4462→4512/568/code0/NO_POLICY and4443 contrast,policy
+persistence,movement/clean Quit. No executed NEW decision-state connection
+ablation/restoration/refused-input recovery. Retained JSON iteration1077
+labels are stale;preserve originals. Initial886 pixels are not4512 proof.
+Absent policy is unknown,not proven0. Nonzero order with flag0 RETURNS,
+not ATTACK;broader decision execution remains unsupported. Reported4485-entry
+announcement literal absence is not proof of no generic script handling.
 
-1077's matched eight sessions at scales1/2 preserve failed/ablated phases,
-restore effect/inputs IN SESSION and ACTUALLY retry4391→4443 through the
-real reply controls;one new9741 delivery,code1/POLICY_SET,568 close,re-entry
-persistence,movement and callback-clean Quit.1075/1076 added consumed policy
-behavior;1077 adds acceptance evidence only. Earlier partial reviews remain.
+Preserve1078/1079 canonical wording and their evidence/STATE supersessions:
+threshold uses+0x6c4 times0.01 times computed unnamed X; +0x6c8 feeds sibling;
+correct threshold artifact is1080; recorded X clamp[1,999],+0xf58 unnamed.
+4502 evaluates authored close but lacks own consumer acceptance.4462 now has
+positive consumer acceptance with the state/rendered-frame qualifications.
+Native892/900 result/close/re-entry remain unobserved;group admission and
+PORT-level refusals stay explicit;reply rows/marker/hit/dismiss calculated/
+PORT_ONLY;Kotar unchanged.39 exit-time pins mean38 modules plus capture,
+not every configured input/pre-run immutability/native pixel parity.
 
-Native combat decision unsupported;by-name partner-group lookup is not generic
-hero-roster equivalence. Port refusals are strictness;unknown native policy→0
-differs from absent actor→uncheckedNULL. The unsupported-policy control removes
-a KNOWN literal from resolver map,not an actual unknown packaged spelling.
-4462 evaluates4512/568/code0→NO_POLICY but lacks own consumer acceptance;
-4502 unsupported. Native892/900 result/close/re-entry unobserved;no actor
-movement/AI;choices/marker/hit/dismiss calculated/PORT_ONLY;Kotar unchanged.
-39 exit-time pins are38 replay modules plus name capture,not all configured/
-local inputs or pre-run immutability. Positive/initial ablated9741 have
-scheduled pixel checks;restored9741 has actual controls/delivery/page/readback
-proof,not a separate restored-frame comparator or native pixel parity.
-
-C038's DISTINCT outcome:bounded native ally-state decision,actual required
-flag/LIFE/threshold/target input producers and consumed session transitions,
-then composed real-Tk scale1/2 contrast/ablation/restoration/input recovery/
-continuity/movement/Quit. Not a debug dict,full combat AI prerequisite,
-standalone4462 count,native892 retry or another provenance-only milestone.
-Whole project incomplete;standing authorization continues after required gates.
-Default owns STATE/status/activation/reporting;only operator clears STOP.
+r2 finishes SAME original outcome:known4462/code0 producer→persisted per-member
+state flag1→actual subsequent/downstream production consumer,then composed
+scale1/2 contrast/connection-only ablation/in-session restoration and actual
+retry/refused-input recovery/rendered4512/continuity/movement/Quit. Missing
+companion LIFE/threshold/reference does not block this bounded subset;
+no full combat AI or nonzero/save/lookup prerequisite. C037 stays completed.
+Default owns factual STATE/status/revision application;only operator clears
+STOP. Standing authorization continues;whole project incomplete.
 
 Append canonical start/report markers below through tools/re_workflow.py
-after transition/reporting/live mode/STOP/one-primary/ownership gates.
+after revision/live mode/STOP/one-primary/ownership gates. Existing bodies
+are immutable,not reset or rewritten by this revision.
 
 <!-- re-start {"iteration": 1078, "iteration_id": "Iteration1078", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:16:16.265750+00:00"} -->
 

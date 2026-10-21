@@ -1,0 +1,151 @@
+<!-- re-reports {"cycle_id":"RE-C038","revision":1,"review_baseline":1077,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C038 r1/G2 selected,N4,baseline/review1077,0/4 interval,cycle0/10,
+firstunused1078. Pending default verify-transition/factual STATE alignment/
+activation and ONE closed-C037 reporter;no successor RE before those gates.
+
+RE-C037 CLOSED COMPLETED finalr2:original bounded stored-policy/readback
+acceptance_met:true;1074–1077,four completed starts/reports,no unfinished/
+failed/interrupted IDs;r1=3/4,r2=1/2,cycle4/10. Verbatim final plan and ALL
+four canonical report bodies were archived and verified BEFORE this reset:
+reviews/archive/RE-C037/task-plan-r2.md and iteration-reports.md.
+Review:reviews/review-RE-C037-r2.md. Closure:reviews/archive/RE-C037/closure.json.
+Ready genuine-cycle receipt:reviews/transitions/RE-C037-to-RE-C038.json.
+Closed-cycle reporter inputs:reviews/archive/RE-C037/reporter-inputs.json.
+
+1077's matched eight sessions at scales1/2 preserve failed/ablated phases,
+restore effect/inputs IN SESSION and ACTUALLY retry4391→4443 through the
+real reply controls;one new9741 delivery,code1/POLICY_SET,568 close,re-entry
+persistence,movement and callback-clean Quit.1075/1076 added consumed policy
+behavior;1077 adds acceptance evidence only. Earlier partial reviews remain.
+
+Native combat decision unsupported;by-name partner-group lookup is not generic
+hero-roster equivalence. Port refusals are strictness;unknown native policy→0
+differs from absent actor→uncheckedNULL. The unsupported-policy control removes
+a KNOWN literal from resolver map,not an actual unknown packaged spelling.
+4462 evaluates4512/568/code0→NO_POLICY but lacks own consumer acceptance;
+4502 unsupported. Native892/900 result/close/re-entry unobserved;no actor
+movement/AI;choices/marker/hit/dismiss calculated/PORT_ONLY;Kotar unchanged.
+39 exit-time pins are38 replay modules plus name capture,not all configured/
+local inputs or pre-run immutability. Positive/initial ablated9741 have
+scheduled pixel checks;restored9741 has actual controls/delivery/page/readback
+proof,not a separate restored-frame comparator or native pixel parity.
+
+C038's DISTINCT outcome:bounded native ally-state decision,actual required
+flag/LIFE/threshold/target input producers and consumed session transitions,
+then composed real-Tk scale1/2 contrast/ablation/restoration/input recovery/
+continuity/movement/Quit. Not a debug dict,full combat AI prerequisite,
+standalone4462 count,native892 retry or another provenance-only milestone.
+Whole project incomplete;standing authorization continues after required gates.
+Default owns STATE/status/activation/reporting;only operator clears STOP.
+
+Append canonical start/report markers below through tools/re_workflow.py
+after transition/reporting/live mode/STOP/one-primary/ownership gates.
+
+<!-- re-start {"iteration": 1078, "iteration_id": "Iteration1078", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:16:16.265750+00:00"} -->
+
+<!-- re-report {"iteration": 1078, "iteration_id": "Iteration1078", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "e4fbfa5739f5d90f2b1a1368eedbb070f752ccc5b9cea2a1cd12f5a3481dcd76"} -->
+# Iteration1078 — RE-C038 r1 (G2, 1/4) — the decision's required inputs traced
+
+**Outcome: completed.** The first step of RE-C038 is done: the decision's threshold has a real producer, and the state flag's writers and readers are enumerated. Two required producers and the state request's consumer stay open.
+
+**The threshold is a computed value, not a default (proven static, 0x14018713-0x14018749).** The actor's threshold field at `+0x6bc` is produced by loading the two saved actor fields `+0x6c4` and `+0x6c8` as integers, multiplying them with the float constant 0.01 at `0x1408e2fc` and storing the result as an int32 with `fistpl`. The decision's LIFE comparison therefore has a REAL producer for its threshold side, and the port must not invent one.
+
+**The threshold's source fields have native defaults and are persisted (proven static).** `+0x6c4` is set to 5 and `+0x6c8` to 20 (0x14) at `0x14018ff9` and `0x14019015`, and both are written from computed values in the save/restore region at `0x1401e0b0` and `0x1401e0c6`, so they are saved actor state rather than code constants.
+
+**The state flag's writers and readers are enumerated (proven static).** The flag at `+0x6d0` is read by the decision (`0x1401a24f`) and by one other consumer (`0x1401a335`, which scans the actor's list at `+0x6e4`/`+0x6e8` against `+0x1640` when the flag is zero), and it is written by the decision itself (0 or 1 at `0x1401a2a6` and `0x1401a2bf`) and by four other sites (`0x14018d3b`, `0x14019003`, `0x1401ec27`, `0x1401f3f9`) — it is a persistent actor state with several producers, not a local.
+
+**The decision's structure stands as recovered in Iteration1074 (proven static, `FUN_1401a24c`).** The state flag, the LIFE at `+0x14fc` against the threshold at `+0x6bc`, the nonzero test of the stored order at `+0x6cc` (`0x1401a26e`) and the current target at `+0x244` of the target object, with the two state requests `Изменим состояние на атаку` and `Изменим состояние на бегство` sent through `FUN_1405cd34` and the flag updated to 0 or 1 accordingly.
+
+**Two required producers are still open (honest limits).** The LIFE field at `+0x14fc` has about forty write sites in the covered disassembly and its ACTUAL producer for the admitted session is not yet identified, and the current target's producer is not identified either. The downstream consumer of the two state requests is the script notification path (`FUN_1405cd34`) and its session-level effect is not yet traced.
+
+**Nothing was fabricated.** No LIFE, threshold, target or flag value was invented, no state request was modelled and no port behaviour changed in this milestone — the port's decision stays unsupported and its readback stays the bounded one accepted by RE-C037.
+
+**Next.** Iteration1079 completes the input set: the admitted session's LIFE producer, the current target's producer and the state request's downstream consumer, so a bounded reachable subset of the native decision can be integrated as a consumed session transition rather than as a diagnostic field. Evidence: `evidence/product-iteration-1078.json`; runs: `runs/iteration1078-zemfira-ally-decision/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1079, "iteration_id": "Iteration1079", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:21:47.818+00:00"} -->
+
+<!-- re-report {"iteration": 1079, "iteration_id": "Iteration1079", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "86b3ab178e5200e0062b47215edb7099a970c125893b1ad66f39ebd1e983d311"} -->
+# Iteration1079 — RE-C038 r1 (G2, 2/4) — the decision's input set is closed on three of four inputs
+
+**Outcome: completed.** The threshold's factor, the initial LIFE, the LIFE's restore path and the state request's consumer are now recovered from the native. Two items stay open: the current target's producer and the damage path that lowers the LIFE.
+
+**The decision's branch semantics are now exact (proven static, `FUN_1401a24c` at `0x1401a24c-0x1401a2cd`).** The state flag at `+0x6d0` is read first; when it equals 1 the LIFE check is skipped, otherwise the LIFE at `+0x14fc` is compared with the threshold at `+0x6bc`. A LIFE below the threshold, or a stored order of zero at `+0x6cc`, takes the FLEE branch, which sends the literal at `0x1408E798` («Изменим состояние на бегство») through `FUN_1405cd34` and sets the flag to 1. Otherwise, with the flag zero, the LIFE at or above the threshold, a nonzero order and a current target whose `+0x244` is zero, the ATTACK branch sends the literal at `0x1408E7B8` («Изменим состояние на атаку») and sets the flag to 0. A valid current target returns without any message — the flag encodes the requested state, 1 = flee and 0 = attack.
+
+**The threshold's factor X is the actor's attack value (proven static, `FUN_1400c304` at `0x1400c304`, decompiled).** It takes the character class from the global `0x14088E00` and the actor's `+0x04`, combines three sub-results through `FUN_1400d678`, `FUN_1400d610` and `FUN_1400cbc0` into a float expression scaled by the constants at `0x1408DBD4` and `0x1408DBD8`, truncates it and clamps it to [2, 999]. The threshold is therefore the saved percentage field `+0x6c4` (native default 5) applied as a percentage of the attack value: `(int)([+0x6c4] * 0.01 * attack)`.
+
+**The actor's initial LIFE is attack + 999 (proven static, `0x14017528-0x14017547`).** The initialization calls the same `FUN_1400c304`, adds 0x3E7 (999) and stores the sum in the LIFE field, so the admitted LIFE and the threshold's factor share one producer.
+
+**The LIFE's restore path raises only under a max (proven static, `0x14019674-0x14019699`).** The setter reads the max at `+0xf58`; when it is zero the new value is written unconditionally, otherwise a value below the current LIFE is rejected — the raise/restore path, while the damage path that LOWERS the LIFE is a separate, not yet identified site.
+
+**The state request is a script-engine message (proven static, `FUN_1405cd34` at `0x1405cd34`, decompiled).** The sender returns immediately when the global `0x1407FC0C+0x8c` is nonzero, otherwise it calls the server API object at `0x140891BC+0xCC`, takes the script object at its `+0x18` and invokes the vtable slot at `+0x04` with the literal and the actor's `+0x04` — the two state requests are script-level notifications, not a direct client packet or an engine state write, and their consumer is the script.
+
+**The supersession of the Iteration1078 report body is stated here (the canonical body is immutable and retained as recorded).** That body stated the threshold as the two saved fields times 0.01. The stored value is `(int)([+0x6c4] * 0.01 * X)` with X = the attack value, and `+0x6c8` does not reach the stored value — the two-fields reading would have yielded 1 for the native defaults (5 and 20) and is wrong. The correction is carried in `evidence/product-iteration-1078.json` (supersessions) and in `AUTONOMOUS_RE_STATE.md`.
+
+**Two items remain open (honest limits).** The current target's producer is not identified — the decision only tests the referenced object's `+0x244` for zero — and the damage path that LOWERS the LIFE is not identified, so the admitted session's LIFE trajectory is not reproduced end to end.
+
+**Nothing was fabricated.** No LIFE, threshold, target, flag, attack value or policy was invented, no state request was modelled and no port behaviour changed — the port's decision stays unsupported and its readback stays the bounded one accepted by RE-C037.
+
+**Next.** Iteration1080 identifies the current target's producer and the damage path that lowers the LIFE, and traces the two state-request messages into the packaged CScript, so the reachable subset can be expressed as a supported session transition in the port rather than as a diagnostic field. Evidence: `evidence/product-iteration-1079.json`; runs: `runs/iteration1078-zemfira-ally-decision/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1080, "iteration_id": "Iteration1080", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:35:20.725+00:00"} -->
+
+<!-- re-report {"iteration": 1080, "iteration_id": "Iteration1080", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "e24a458ca2bb95ba5dd46dad426c0b2b654cbb4b701a4ae8d368d8c918b9c664"} -->
+# Iteration1080 — RE-C038 r1 (G2, 3/4) — the remaining producers located, the durable records corrected, the stale wording reconciled
+
+**Outcome: completed.** The two producers left open in Iteration1079 are located, the durable records that carried wrong or overstated claims are corrected with explicit supersessions, and the contract wording the RE-C037 r2 review asked the successor to reconcile is now reconciled in `replay/party.py`.
+
+**The referenced object's assignment is located (proven static, 0x14017a30-0x14017a49).** The actor's field `+0x5e0` — the reference the decision dereferences and tests at `+0x244` — is written from a virtual lookup: the code reads the world object at `DAT_140891BC+0x98`, calls its vtable slot at `+0x0C` and stores the returned pointer into `+0x5e0`. The other writers are the actor's own setup (`0x14018cf4`), the save restore (`0x1401e618`), the type-2 restore (`0x1401f391`), an initialization to zero (`0x14022431`) and a clear to -1 (`0x1401e83e`).
+
+**The LIFE's damage path is located (proven static, 0x1401cee1-0x1401cef1).** The damage site reads the LIFE at `+0x14fc`, subtracts the damage amount at `+0x0C` of the damage record and calls the clamped setter at `0x14019674`. The LIFE's writer set in the covered disassembly is now closed: the initialization (`0x14017547`), the zeroing (`0x14018558` and `0x14018564`), the setter (`0x1401968a` and `0x14019693`), the damage path and the two save restores (`0x1401e49c` and `0x1401eb11`).
+
+**The LIFE's save restore matches the port's existing root decoder (proven static + proven port).** The native restore at `0x1401e489` reads the 0x11C-byte block into `+0xFF0` and the next dword into the LIFE at `0x1401e49c`; `replay/save_reader.py` already decodes exactly that layout for the saved root object (`HERO_ROOT_LIFE_OFFSET = 3 * 4 + 0x11C`). The port therefore already holds a packaged-sourced LIFE for the ROOT actor.
+
+**The companion's actor state is not in the port's admitted inputs (proven port).** The configured slot1 save's per-level record for RL_5 is 144 bytes and carries only the level's BT_PNAME and BT_RGIN blocks and its variables — no actor block — and the port's reader documents the same limit. The decision runs for a companion, so its LIFE, threshold factor and referenced object are still unavailable from the packaged inputs; nothing may be invented for them.
+
+**The threshold's decompilation confirms the FPU trace (proven static, FUN_14018648).** The function writes the threshold as `(int)ROUND([+0x6c4] * 0.01 * iVar5)` and the sibling field `+0x6c0` as `(int)ROUND([+0x6c8] * 0.01 * iVar5)`, so `+0x6c8` feeds the sibling threshold and not the one the decision compares. The Iteration1078 decompilation log resolves the PRECEDING function and contains no threshold chain; the correct artifact is the Iteration1080 log.
+
+**The sibling branches' real port outcome is now measured (proven port).** The evaluator trace returns for 4502 a phrase of None with `close_requested` true and no command, for 4462 the policy `CMD_ALLY_DO_NOT_FIGHT` and for 4443 `CMD_ALLY_ALL_TARGET`.
+
+**The stale contract wording is reconciled (production change, no behaviour change).** `replay/party.py`'s policy-table comment now states the byte-for-byte lookup and the native's own fallback instead of claiming a case-insensitive comparison; the readback docstring now describes the native's branch structure as recovered in Iteration1079 and states that the port asserts no decision; the readback no longer emits the unsupported `FLEE` label — `decision` is None in every case and `decision_supported` stays False; and the command docstring and refusal message now say that the member is selected BY NAME instead of calling it "the interlocutor". No test asserted the removed label, and the suite is green at 437 tests.
+
+**Supersessions stated here (the canonical bodies are immutable and retained as recorded).**
+
+1. The Iteration1078 body stated the threshold as the two saved fields times 0.01, omitting the factor from `0x1400c304`; the stored value is `(int)([+0x6c4] * 0.01 * X)` and `+0x6c8` does not reach it.
+2. The Iteration1078 body and evidence described `FUN_1400c304`'s arguments as the actor fields `+0x5e4`, `+0x5e8` and `+0x04`; the call at `0x140186f6` passes `ecx = DAT_14088e00` and the actor's `+0x04`, and `+0x5e4`/`+0x5e8` are the arguments of the earlier `FUN_140061e4` call.
+3. The Iteration1078 evidence cited a decompilation log that resolves the preceding function rather than the threshold's producer.
+4. The Iteration1079 body and evidence called the threshold's factor the "attack value" and the `+0xf58` field "the max"; the binary proves a computed stat clamped into [1, 999] and an unnamed field, so no name is asserted.
+5. The Iteration1077 body and evidence and this STATE claimed the 4502 sibling "stays unsupported"; the port's own trace shows it evaluates to the authored close.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag, stat or policy was invented, the port's native decision stays unsupported and no default was added anywhere.
+
+**Next.** Iteration1081 is the last start of the r1 interval: name the virtual lookup that assigns the referenced object, determine whether the packaged CScript consumes the two state-request messages, and then request the r1 interval review. Evidence: `evidence/product-iteration-1080.json`; runs: `runs/iteration1080-zemfira-ally-producers/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1081, "iteration_id": "Iteration1081", "cycle_id": "RE-C038", "started_utc": "2026-10-21T12:39:42.305225+00:00"} -->
+
+<!-- re-report {"iteration": 1081, "iteration_id": "Iteration1081", "cycle_id": "RE-C038", "outcome": "completed", "body_sha256": "ea1d8ec169cb15f15a5aab6d4df09a2858509536c6cdaeb8ec58781ab4945bec"} -->
+# Iteration1081 — RE-C038 r1 (G2, 4/4) — the one provable case of the native's decision, integrated and accepted in the real consumer
+
+**Outcome: completed.** The r1 interval's fourth start delivers the bounded state-decision path the cycle asked for: the native's announcement channel is identified and shown to have no packaged-script consumer, and the ONE case of the native's decision that is proven without the LIFE, the threshold or the referenced object is integrated into the port and accepted in the real consumer.
+
+**The two announcements are the native's combat messages, not script commands (proven static).** `FUN_1405cd34` is the channel of the native's Russian combat announcements — «Рукопашный бой» (`0x14019faf`), «Идем искать врага» (`0x1401a4b4») and the two decision announcements at `0x1408E798` and `0x1408E7B8` — while the neighbouring English trace strings («calc damage» at `0x1401bd1f`) use a different channel (`0x140053f8`). The two decision announcements are therefore the native telling the script engine what it decided, and the native's effect is the state flag write at `+0x6d0`.
+
+**No packaged script consumes the two announcements (proven packaged).** All 4485 entries of the packaged `scripts.pak` were searched for the cp1251 bytes of «Изменим состояние на атаку» and «Изменим состояние на бегство»; neither literal occurs in any packaged script. The script side does not act on these announcements, so the native's decision has no script-side consumer to model.
+
+**The one provable case of the native's decision is integrated (proven static + proven runtime).** With a ZERO stored order the native reader takes the branch that sends the flee literal and sets the state flag to 1, and that branch does not depend on the LIFE, the threshold or the referenced object — the LIFE check can only divert into the same branch. The port now reports that decision for a member whose stored order is zero (no stored order, or the code 0 of `CMD_ALLY_DO_NOT_FIGHT`), with `decision` = the native's own word `FLEE` and `decision_supported` true. The case that also needs the LIFE threshold and the referenced object is still reported as unsupported: `decision` stays `None` and `decision_supported` stays `False`.
+
+**The consumed session transition is accepted in the real consumer (proven runtime, real Tk, scales 1 and 2).** The authored 4462 route — the initial page 886, the reply 4391 opening the page 4394, the reply 4462 issuing `RS_AllyCmd` with `CMD_ALLY_DO_NOT_FIGHT` and opening the authored page 4512 — stores the native code 0 on the admitted companion `L2_1.P143_Zemfira`, reads back `NO_POLICY` and reports the proven flee decision; the continuation 568 closes the dialogue, the re-entry keeps the zero stored order and the decision, the movement resumes and the Quit is clean. The 4443 route is the contrast in the same harness: a nonzero stored order reads back `POLICY_SET` with no decision and `decision_supported` false. All four sessions: 0 errors, 0 failures, 0 callback errors, 39 source-identity pins.
+
+**The referenced object's lookup is a name-based actor lookup (proven static, 0x14017a1c-0x14017a62).** The function reads the world object at `DAT_140891BC+0x98`, calls its vtable slot at `+0x0C` with the actor's `+0x08` reference and the actor's `+0x04` id, and stores the returned pointer into `+0x5e0`; the same slot and call shape are used a second time for the actor's `+0x6b0` reference. The slot's implementation is not named yet, so the referenced object is still not admitted by the port.
+
+**The port's remaining gap is exactly the decision's other case (honest limits).** The decision with a nonzero stored order needs the companion's LIFE, the threshold that is a percentage of the computed stat X, and the referenced object's `+0x244`. The port admits none of them: the packaged inputs carry the ROOT actor's LIFE, the companion's actor state is not decoded, and the referenced object is not modelled. The port therefore asserts no decision there, and the readback says so.
+
+**Nothing was fabricated.** No LIFE, threshold, referenced object, flag, stat or policy was invented; the port asserts a decision only where the binary proves it unconditionally, and the other case stays explicitly unsupported. The suite is 439 tests OK, including two new contract tests for the zero-order decision.
+
+**Next.** The r1 interval review is due after this fourth start. The successor direction is the remaining decision case: name the referenced object's lookup and admit the companion's saved actor state, so the nonzero-order branch can be expressed as a consumed session transition instead of staying unsupported. Evidence: `evidence/product-iteration-1081.json`; runs: `runs/iteration1081-zemfira-ally-decision/`.
+<!-- /re-report -->
