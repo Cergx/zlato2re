@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.admitted-capture.v1",
+  "capture_id": "rl5-hero-name",
+  "purpose": "The admitted value of the packaged '%%HeroName' token in the configured slot1 RL_5 session, used by the port's dialogue text expansion.",
+  "session": {
+    "source": "runs/iteration1068-zemfira-heroname-default-table/route-observation.json",
+    "evidence": "evidence/product-iteration-1068.json",
+    "area_key": "RL_5",
+    "slot": 1,
+    "read_only": true,
+    "note": "The memory reads were read-only. The base observer's normal flow ran in the same session and therefore recorded a gameplay click; that is not part of this capture."
+  },
+  "admitted_capture": {
+    "hero_name": "Cergx",
+    "server_runtime_default_table_pointer": "0x39b1800",
+    "server_runtime_default_table_plus_4_cp1251": "Cergx",
+    "client_hero_entity_id": 1,
+    "client_hero_entity_name_region_plus_0x44_cp1251": "Cergx",
+    "server_actor_key": 1,
+    "server_actor_name_record_plus_0x48_cp1251": "Hero",
+    "server_actor_name_record_note": "A different field: the Iteration921 initializer copies the literal 'Hero' into the actor's name record when the record is empty. It is NOT the token's value.",
+    "configured_cl_username": "Вертас",
+    "configured_cl_username_note": "The game's configured username. It is neither the token's value nor the client hero entity's name region."
+  },
+  "contract": {
+    "expander": "Server.dll FUN_14043638",
+    "name_stop_test": "Server.dll FUN_14043614 (space, carriage return, tab, line feed)",
+    "comparison": "Server.dll FUN_14074260, a case-insensitive string comparison against the literal 'HeroName'",
+    "value_source": "the runtime table at DAT_1407fcc8+4, read in the session above",
+    "unsupported_tokens": "The other packaged tokens (%%money, %%price, %%race_race) are native value tokens whose runtime values this port does not have; they fail closed."
+  }
+}

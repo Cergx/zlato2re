@@ -124,3 +124,23 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** The r1 interval review is due: it should consider the bounded presentation change — expand the `%%HeroName` token in the Земфира page text with the admitted session value under the recovered native formatting contract, keep the raw SDB text separately attributable, and prove it through the real dialogue presentation at scales 1 and 2. Evidence: `evidence/product-iteration-1068.json`; runs: `runs/iteration1068-zemfira-heroname-default-table/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1069, "iteration_id": "Iteration1069", "cycle_id": "RE-C036", "started_utc": "2026-10-21T09:40:00.000000+00:00"} -->
+
+<!-- re-report {"iteration": 1069, "iteration_id": "Iteration1069", "cycle_id": "RE-C036", "outcome": "completed", "body_sha256": "a925c72b6833cf40c61c639eb2389ef7da080d99b204af3aa46853da366201de"} -->
+# Iteration1069 — RE-C036 r2 (G2, 1/3) — the %%HeroName expansion integrated and accepted
+
+**Outcome: completed.** The recovered contract is now integrated into the real presentation and accepted at scales 1 and 2: the Земфира topic page presents `Cergx`, the raw packaged text stays separately attributable, and every unsupported input fails closed.
+
+**The real viewer now presents the expanded text (proven runtime, real Tk, scales 1 and 2).** The Земфира topic page 899/900 shows `Как скажешь, Cergx . Только возвращайся, ладно?` while the raw packaged line `Как скажешь, %%HeroName . Только возвращайся, ладно?` stays separately attributable in the page record, and the page records the hero name source `evidence/rl5-hero-name-capture.json#admitted_capture`. Both sessions ended with 0 errors, 0 failures and 0 callback exceptions, and the initial page 886 — which has no token — is unchanged.
+
+**The expansion follows the native contract, not a per-phrase rewrite (proven static + proven packaged).** The new `replay/dialogue_text.py` implements the marker `%%`, the name that ends at the first whitespace (`FUN_14043614`) and the case-insensitive comparison against `HeroName` (`FUN_14074260`), and the presented text keeps every character outside the token, including the space and the period that follow it. The existing Kotar captured-name adapter is untouched — it is the explicit captured playback of a different scene — and the new producer applies to the Земфира path only.
+
+**The admitted value is separated from the formatter (proven runtime).** The admitted session value `Cergx` is recorded with its capture in `evidence/rl5-hero-name-capture.json`: the Server's runtime default table at `0x39b1800` with the bytes `Cergx` at +4 and the client hero entity's name region at `pointer+0x44`, with the Server ACTOR name record `Hero` documented there as a different field and the configured `cl_username Вертас` as unrelated.
+
+**Unsupported input fails closed (proven runtime + unit tests).** The other packaged tokens (`%%money`, `%%price`, `%%race_race`) are native value tokens whose runtime values this port does not have, so they raise instead of being expanded; a missing or empty admitted value raises; a token without a name raises; and a punctuation suffix belongs to the token name, so `%%HeroName!` does not match — the native's boundary is whitespace and the port keeps it. Nine new tests cover these boundaries, and the suite is 424 tests OK.
+
+**Nothing was fabricated.** The presented name is the native session's own value, no token was guessed away, the raw SDB text is unchanged, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices.
+
+**Next.** Iteration1070 runs the r2 discrimination: a throwaway ablation of ONLY the token-expansion connection with the matched restoration, and the missing/wrong-context controls, at scales 1 and 2 — then the r2 interval review. Evidence: `evidence/product-iteration-1069.json`; runs: `runs/iteration1069-zemfira-heroname-expansion/`.
+<!-- /re-report -->

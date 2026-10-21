@@ -3232,9 +3232,41 @@ def apply_zemfira_branch(state, calculated):
     state['hero_party_members'] = roster.members
 
 
+def _expand_zemfira_lines(source_lines, hero_name=None):
+    """The presented Zemфира page text: the native token expansion.
+
+    The admitted session value is used when no value is supplied. A missing
+    value, an unsupported packaged token or a wrong-context value fails
+    closed: the page is not published with a guessed expansion.
+    """
+    from dialogue_text import (ADMITTED_RL5_HERO_NAME,
+                               ADMITTED_RL5_HERO_NAME_SOURCE,
+                               UnsupportedDialogueToken,
+                               expand_native_lines)
+    if hero_name is None:
+        hero_name = ADMITTED_RL5_HERO_NAME
+    if not isinstance(hero_name, str) or not hero_name:
+        raise ValueError('the admitted hero name is missing')
+    try:
+        return expand_native_lines(source_lines, hero_name)
+    except UnsupportedDialogueToken as error:
+        raise ValueError('the packaged dialogue text is not expandable: %s'
+                         % error) from error
+
+
+def _hero_name_source(hero_name=None):
+    """The attributable source of the presented hero name."""
+    from dialogue_text import (ADMITTED_RL5_HERO_NAME,
+                               ADMITTED_RL5_HERO_NAME_SOURCE)
+    if hero_name is None or hero_name == ADMITTED_RL5_HERO_NAME:
+        return ADMITTED_RL5_HERO_NAME_SOURCE
+    return 'supplied value (not the admitted capture)'
+
+
 def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
                              last_phrase=None, last_answer=None,
-                             state_overrides=None, party_members=()):
+                             state_overrides=None, party_members=(),
+                             hero_name=None):
     """Calculate a Земфира page from the authored graph.
 
     The page is produced by the strict evaluator from the exact packaged
@@ -3258,10 +3290,17 @@ def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
     rows = page_text(pak_sdb, keys[0], keys[1:]) if keys else []
     if len(rows) != len(keys) or any(text is None for _key, text in rows):
         raise ValueError('calculated Zemfira keys did not resolve to exact SDB text')
+    # The packaged SDB text keeps its '%%' tokens; the PRESENTED text is the
+    # native expansion of the admitted session value. The raw text stays
+    # separately attributable in the page record.
+    source_lines = [text for _key, text in rows]
+    lines = _expand_zemfira_lines(source_lines, hero_name)
     return {
         'title': 'calculated from compiled Zemfira CScript',
         'speaker': ZEMFIRA_DISPLAY_NAME,
-        'lines': [text for _key, text in rows],
+        'lines': lines,
+        'source_lines': source_lines,
+        'hero_name_source': _hero_name_source(hero_name),
         'keys': keys,
         'display_keys': keys,
         'selectable_keys': tuple(keys[1:]),

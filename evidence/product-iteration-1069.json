@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1069,
+  "cycle_id": "RE-C036",
+  "cycle_revision": 2,
+  "title": "The %%HeroName expansion is integrated and accepted: the Zemfira topic page presents 'Cergx' with the raw packaged text still attributable",
+  "status": "INTEGRATED_AND_ACCEPTED_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "Does the real Zemfira dialogue presentation show the expanded hero name, with the raw packaged text kept separately attributable and every unsupported input failing closed?",
+  "method": "A new native-backed token expander module, the admitted capture of the session's hero name, the integration into the calculated page producer, and fresh real-Tk RL_5 sessions at scales 1 and 2 that check the presented and the raw text in the running viewer.",
+  "uncertainty_reduced": [
+    "THE REAL VIEWER NOW PRESENTS THE EXPANDED TEXT (PROVEN_RUNTIME, real Tk, scales 1 and 2): the Земфира topic page 899/900 shows 'Как скажешь, Cergx . Только возвращайся, ладно?' while the raw packaged line 'Как скажешь, %%HeroName . Только возвращайся, ладно?' stays separately attributable in the page record, and the page records the hero name source 'evidence/rl5-hero-name-capture.json#admitted_capture'. Both sessions ended with 0 errors, 0 failures and 0 callback exceptions, and the initial page 886 - which has no token - is unchanged.",
+    "THE EXPANSION FOLLOWS THE NATIVE CONTRACT, NOT A PER-PHRASE REWRITE (PROVEN_STATIC + PROVEN_PACKAGED): the new module replay/dialogue_text.py implements the marker '%%', the name that ends at the first whitespace (FUN_14043614) and the case-insensitive comparison against 'HeroName' (FUN_14074260), and the presented text keeps every character outside the token, including the space and the period that follow it. The existing Kotar captured-name adapter is untouched: it is the explicit captured playback of a different scene, and the new producer applies to the Земфира path only.",
+    "THE ADMITTED VALUE IS SEPARATED FROM THE FORMATTER (PROVEN_RUNTIME): the admitted session value 'Cergx' is recorded with its capture in evidence/rl5-hero-name-capture.json - the Server's runtime default table at 0x39b1800 with the bytes 'Cergx' at +4 and the client hero entity's name region at pointer+0x44 - and the Server ACTOR name record 'Hero' is documented there as a different field, with the configured cl_username 'Вертас' documented as unrelated.",
+    "UNSUPPORTED INPUT FAILS CLOSED (PROVEN_RUNTIME + unit tests): the other packaged tokens ('%%money', '%%price', '%%race_race') are native value tokens whose runtime values this port does not have, so they raise instead of being expanded; a missing or empty admitted value raises; a token without a name raises; and a punctuation suffix belongs to the token name, so '%%HeroName!' does not match - the native's boundary is whitespace, and the port keeps it. Nine new tests cover these boundaries, and the suite is 424 tests OK.",
+    "NOTHING WAS FABRICATED: the presented name is the native session's own value, no token was guessed away, the raw SDB text is unchanged, the phrase and reply keys, the effects, the roster, the input eligibility and the movement are unchanged, and the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "new_executable_gameplay_behavior": [
+    "replay/dialogue_text.py (new): the native '%%' token expansion - the marker, the whitespace name boundary, the case-insensitive 'HeroName' comparison, the admitted session value and the fail-closed behaviour for every other packaged token.",
+    "replay/input_play.py: the calculated Земфира page now carries the PRESENTED lines (the native expansion), the separately attributable RAW source lines and the attributable hero name source; an unsupported packaged token or a missing admitted value fails the page closed instead of publishing a guessed expansion.",
+    "evidence/rl5-hero-name-capture.json (new): the admitted capture of the session's hero name with the two native sources, the two non-sources and the contract it belongs to."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "files": [
+      "replay/dialogue_text.py",
+      "replay/input_play.py",
+      "evidence/rl5-hero-name-capture.json",
+      "tests/test_dialogue_text.py",
+      "tests/run_all.py"
+    ]
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1069-zemfira-heroname-expansion/expansion-scale1", "result": "clean_exit true; 0 errors, 0 failures, 0 callback exceptions; the presented topic text is the expanded one and the raw packaged text is separately attributable"},
+      {"run": "runs/iteration1069-zemfira-heroname-expansion/expansion-scale2", "result": "the same accepted expansion at scale 2"}
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 424 tests OK (415 before, plus 9 new tests in tests/test_dialogue_text.py)",
+      "new_tests": "tests/test_dialogue_text.py covers the expansion, the whitespace name boundary, the case-insensitive comparison, the punctuation suffix, the value tokens, a missing value and a token without a name"
+    }
+  },
+  "remaining_limits": [
+    "The r2 acceptance still requires the connection-only ablation with its restoration and the missing/wrong-context controls; the integration milestone itself is done and accepted.",
+    "The engine's setter of the runtime default table is not located, so the value is admitted from the session rather than derived statically.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the 4443 branch stays unsupported; the party roster moves no actor; the reply rows remain calculated PORT_ONLY choices."
+  ],
+  "next_milestone": "Iteration1070 - the r2 discrimination: a throwaway ablation of ONLY the token-expansion connection (the same 900 input must then present the raw token) with the matched restoration, and the missing/wrong-context controls (a missing admitted value and a wrong-context value must fail closed instead of publishing a guessed expanded page), at scales 1 and 2.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1069
+  }
+}
