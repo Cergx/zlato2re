@@ -78,3 +78,21 @@ Append canonical start/report markers below through tools/re_workflow.py.
 
 **Next.** Iteration1064 takes the remaining RE-C035 acceptance items and the sibling branch the same graph already names — the 4443 `RS_AllyCmd` path, whose command and arguments are recovered but whose producer is not — and closes the r1 interval with the honest remaining limits. Evidence: `evidence/product-iteration-1063.json`; runs: `runs/iteration1063-zemfira-900-integration/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1064, "iteration_id": "Iteration1064", "cycle_id": "RE-C035", "started_utc": "2026-10-21T08:22:15.447058+00:00"} -->
+
+<!-- re-report {"iteration": 1064, "iteration_id": "Iteration1064", "cycle_id": "RE-C035", "outcome": "completed", "body_sha256": "dcef413da6f8518265cdbc58849d4f7e0eecee2ff657210728346fae42fea1ee"} -->
+# Iteration1064 — RE-C035 r1 (G2, 3/4) — the new effect path is discriminated
+
+**Outcome: completed.** The plan's fourth work item is done: the newly integrated effect connection is discriminated by a connection-only ablation, and the negative and duplicate controls of the new path fail closed through the real caller. Accepted at scales 1 and 2 with 0 errors, 0 failures and 0 callback exceptions.
+
+**The effect connection is load-bearing (proven runtime, real Tk, scales 1 and 2).** With ONLY the application of the branch's state writes and party commands disabled in the throwaway execution — the entry, the topic page, the controls, the presentation, the close and the movement all stay — the same 900 input applies NO effect: the party roster keeps Земфира and the session state stays empty, and the later entry falls back to the initial page 886 instead of the authored party page 15090.
+
+**The negative and duplicate controls fail closed through the real caller (proven runtime, real Tk, scales 1 and 2).** A key the current page does not offer (the retained 4391 command used on the topic page 899/900), the still-unsupported sibling branch (the 4443 reply of the authored page 4394, whose `RS_AllyCmd` effect is not modelled — a visible error, no page, no close, no state mutation), the actually retained old callback used after the page was replaced and the dialogue closed, and the repeated input after a successful application used against the LIVE party page 15090: none of them delivered a page, closed the dialogue, applied an effect or corrupted the session state or the party roster. A valid supported action (the authored 900 branch) and the normal movement followed and settled.
+
+**One structural production change was needed for the ablation.** The branch application moved from a nested viewer function to the module-level producer `input_play.apply_zemfira_branch(state, calculated)`, so a throwaway run can ablate ONLY that connection. The behaviour is unchanged: the Iteration1063 acceptance still passes at scale 1, and the suite is 415 tests OK. The production files were not edited by the harness — the ablation is a module-level patch inside the throwaway execution only.
+
+**Nothing was fabricated.** No native reply was observed or claimed, the reply rows remain calculated PORT_ONLY choices, the party roster still models neither the native party formation nor the companion's follow behaviour, and the ESC probe was not repeated.
+
+**Next.** The RE-C035 r1 outcome is achieved, so the r1 interval review is due: it decides whether RE-C035 closes honestly with the 4443 `RS_AllyCmd` branch as the recorded remaining limit, or continues the same cycle with a new finite budget for that branch's producer. Evidence: `evidence/product-iteration-1064.json`; runs: `runs/iteration1064-zemfira-effect-controls/`.
+<!-- /re-report -->

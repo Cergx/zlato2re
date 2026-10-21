@@ -2393,33 +2393,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_error'] = None
         # The page's own effects are part of the entry: the authored party
         # page adds Земфира back to the party and writes the native result.
-        apply_zemfira_branch(page)
+        apply_zemfira_branch(state, page)
         show_zemfira_dismiss_control()
         show_dialogue_choice_buttons(page)
         refresh()
 
-    def apply_zemfira_branch(calculated):
-        """Apply one calculated branch to the SESSION state.
-
-        The state writes and the party commands of the branch are the
-        authored effects. They are applied together, after the whole branch
-        was calculated, so an unsupported operation cannot leave a partial
-        mutation behind.
-        """
-        from party import HeroParty
-        writes = dict(calculated.get('state_writes', ()))
-        commands = tuple(calculated.get('party_commands', ()))
-        session = dict(state['zemfira_session_state'] or {})
-        session.update(writes)
-        roster = HeroParty(tuple(state['hero_party_members'] or ()))
-        for command in commands:
-            roster, _changed = roster.apply(command)
-        state['zemfira_session_state'] = session
-        state['hero_party_members'] = roster.members
-
     def receive_calculated_zemfira_page(page):
         """Deliver a calculated Zemfira page through the existing producers."""
-        apply_zemfira_branch(page)
+        apply_zemfira_branch(state, page)
         delivery = state['dialogue_delivery']
         if (delivery is None or delivery.generation != presentation.cached_id
                 or presentation.closed):
@@ -2484,7 +2465,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
             return
         try:
-            apply_zemfira_branch(calculated)
+            apply_zemfira_branch(state, calculated)
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
             refresh()
@@ -3229,6 +3210,28 @@ def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
         'current_person_owner': current_person_owner,
         'close_requested': result['close_requested'],
     }
+
+def apply_zemfira_branch(state, calculated):
+    """Apply one calculated Земфира branch to the SESSION state.
+
+    The state writes and the party commands of the branch are the authored
+    effects. They are applied together, after the whole branch was
+    calculated, so an unsupported operation cannot leave a partial mutation
+    behind. The function is module level so a throwaway run can ablate ONLY
+    this effect connection while the entry, the controls, the presentation
+    and the movement stay.
+    """
+    from party import HeroParty
+    writes = dict(calculated.get('state_writes', ()))
+    commands = tuple(calculated.get('party_commands', ()))
+    session = dict(state['zemfira_session_state'] or {})
+    session.update(writes)
+    roster = HeroParty(tuple(state['hero_party_members'] or ()))
+    for command in commands:
+        roster, _changed = roster.apply(command)
+    state['zemfira_session_state'] = session
+    state['hero_party_members'] = roster.members
+
 
 def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
                              last_phrase=None, last_answer=None,

@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1064,
+  "cycle_id": "RE-C035",
+  "cycle_revision": 1,
+  "title": "The new effect path is discriminated: the connection-only ablation and the negative and duplicate controls of the authored 900 branch",
+  "status": "ABLATION_AND_CONTROLS_ACCEPTED_AT_SCALES_1_AND_2",
+  "missing_gameplay_contract": "Is the newly integrated effect connection load-bearing, and do the negative and duplicate inputs fail closed through the real caller without a duplicate effect, delivery or state corruption?",
+  "method": "Two fresh real-Tk RL_5 sessions per scale in a throwaway harness: one with ONLY the newly integrated effect connection removed in that execution, and one with the negative and duplicate controls driven through the real reply control. The production files are not edited by the harness.",
+  "uncertainty_reduced": [
+    "THE EFFECT CONNECTION IS LOAD-BEARING (PROVEN_RUNTIME, real Tk, scales 1 and 2): with ONLY the application of the branch's state writes and party commands disabled in the throwaway execution - the entry, the topic page, the controls, the presentation, the close and the movement all stay - the same 900 input applies NO effect: the party roster keeps Земфира and the session state stays empty, and the later entry falls back to the initial page 886 instead of the authored party page 15090. Both scales: 0 errors, 0 failures, 0 callback exceptions.",
+    "THE NEGATIVE AND DUPLICATE CONTROLS FAIL CLOSED THROUGH THE REAL CALLER (PROVEN_RUNTIME, real Tk, scales 1 and 2): a key the current page does not offer (the retained 4391 command used on the topic page 899/900), the still-unsupported sibling branch (the 4443 reply of the authored page 4394, whose RS_AllyCmd effect is not modelled - it produces a visible error and no page, no close and no state mutation), the actually retained old callback used after the page was replaced and the dialogue closed, and the repeated input after a successful application used against the LIVE party page 15090 - none of them delivered a page, closed the dialogue, applied an effect or corrupted the session state or the party roster. A valid supported action (the authored 900 branch) and the normal movement followed and settled.",
+    "THE PRODUCTION FILES WERE NOT EDITED BY THE HARNESS: the ablation is a module-level patch of the newly integrated effect producer inside the throwaway execution only, and the controls drive the real reply control, the real dismiss control and the real target click. The retained acceptance JSONs record the ablation and the control outcomes.",
+    "ONE STRUCTURAL PRODUCTION CHANGE WAS NEEDED FOR THE ABLATION: the branch application moved from a nested viewer function to the module-level producer input_play.apply_zemfira_branch(state, calculated), so a throwaway run can ablate ONLY that connection. The behaviour is unchanged - the Iteration1063 acceptance still passes at scale 1 after the move.",
+    "NOTHING WAS FABRICATED: no native reply was observed or claimed, the reply rows remain calculated PORT_ONLY choices, the party roster still models neither the native party formation nor the companion's follow behaviour, and the ESC probe was not repeated."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "files": [
+      "replay/input_play.py"
+    ],
+    "reason": "The branch application became the module-level producer input_play.apply_zemfira_branch(state, calculated) so a throwaway run can ablate ONLY that connection. No behaviour changed: the Iteration1063 acceptance still passes at scale 1, and the new suite run is green."
+  },
+  "verification": {
+    "acceptance": [
+      {"run": "runs/iteration1064-zemfira-effect-controls/effect-ablation-scale1", "result": "clean_exit true; 0 errors, 0 failures; the ablated 900 input applied no effect and the later entry fell back to the initial page"},
+      {"run": "runs/iteration1064-zemfira-effect-controls/effect-ablation-scale2", "result": "the same accepted ablation at scale 2"},
+      {"run": "runs/iteration1064-zemfira-effect-controls/effect-controls-scale1", "result": "clean_exit true; 0 errors, 0 failures; the wrong-page key, the unsupported sibling branch, the retained old callback and the repeated input all failed closed and the supported action and the movement followed"},
+      {"run": "runs/iteration1064-zemfira-effect-controls/effect-controls-scale2", "result": "the same accepted controls at scale 2"}
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 415 tests OK after the module-level move"
+    }
+  },
+  "remaining_limits": [
+    "The RS_AllyCmd branch of the 4443 reply stays unsupported: the command is registered and its arguments are recovered, but its producer is not, and the control run proves that it fails closed instead of guessing.",
+    "The native 892 result, the native closure and the native re-entry stay unobserved; the reply rows remain calculated PORT_ONLY choices.",
+    "The party roster models neither the native party formation nor the companion's follow behaviour, and a membership change moves no actor.",
+    "The global-map dispatch, the live pose, the reply effects and the follow-on dialogue stay unimplemented."
+  ],
+  "next_milestone": "The RE-C035 r1 outcome is achieved: the authored 900 path is recovered, integrated, accepted at both scales and discriminated by the connection-only ablation and the negative and duplicate controls. The next bounded step is the r1 interval review, which should decide whether RE-C035 closes with the 4443 RS_AllyCmd branch as the honest remaining limit or continues with that branch's producer.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1064
+  }
+}
