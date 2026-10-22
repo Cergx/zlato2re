@@ -1,0 +1,90 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1115,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 1,
+  "title": "A checkpoint the port must not restore fails closed in a FRESH process and publishes nothing - and the valid checkpoint is NOT refused, so the refusals are not vacuous",
+  "status": "CHECKPOINT_REFUSALS_FAIL_CLOSED",
+  "missing_gameplay_contract": "None for this milestone: the checkpoint's refusal cases and the positive control are accepted. The native save, the native world restore and the native reply/close/re-entry results remain outside the port's scope.",
+  "method": "Three refusal cases were exercised, each in its own fresh OS process launched exactly as the resume is (--play rl_5 --resume-checkpoint ...): a missing file, a checkpoint whose scene value was changed, and a checkpoint of the OTHER (Kotar) profile. A positive control offered the valid checkpoint to the same kind of process.",
+  "uncertainty_reduced": [
+    "EVERY REFUSED CHECKPOINT FAILS CLOSED IN A FRESH PROCESS (PROVEN_RUNTIME): the missing file ends the process with FileNotFoundError, the tampered checkpoint with the port's own 'checkpoint is not an RL_5 checkpoint', and the foreign Kotar-profile checkpoint with the port's own 'checkpoint has unexpected keys [...]'. Every refusal happens INSIDE the checkpoint loader (the tracebacks are from replay/rl5_checkpoint.py), so the viewer never starts, no session is published and no state is restored. The refusals are the strict profile's own checks - the scene check and the exact key set - not invented errors.",
+    "THE POSITIVE CONTROL FIRES, SO THE REFUSALS ARE NOT VACUOUS (PROVEN_RUNTIME): the valid checkpoint, offered to the same kind of fresh process, is NOT refused - the process started the viewer and was still running when the timeout ended it. The same run records the valid checkpoint's digest, so the control and the refusals are the same artefact under test."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None: the refusals are the strict profile's existing checks, exercised as they are.",
+    "executable_behavior_added": "The refusal acceptance itself, with its positive control.",
+    "harness": "runs/iteration1115-rl5-checkpoint-refusals/refusal_check.py (the three refusals and the positive control, each in its own fresh OS process)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1115-rl5-checkpoint-refusals/refusal_check.py",
+      "runs/iteration1115-rl5-checkpoint-refusals/refusals.json",
+      "runs/iteration1114-rl5-checkpoint-cross/checkpoint.json"
+    ],
+    "acceptance": [
+      {
+        "refusal": "missing",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1115-rl5-checkpoint-refusals\\missing.json",
+        "returncode": 1,
+        "refused": true,
+        "names_the_checkpoint": true,
+        "published_a_session": false,
+        "tail": [
+          "    with open(path, 'rb') as stream:",
+          "         ~~~~^^^^^^^^^^^^",
+          "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1115-rl5-checkpoint-refusals\\\\missing.json'"
+        ]
+      },
+      {
+        "refusal": "tampered",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1115-rl5-checkpoint-refusals\\tampered.json",
+        "returncode": 1,
+        "refused": true,
+        "names_the_checkpoint": true,
+        "published_a_session": false,
+        "tail": [
+          "  File \"C:\\re\\zlato2re\\replay\\rl5_checkpoint.py\", line 219, in decode_checkpoint",
+          "    raise ValueError('checkpoint is not an RL_5 checkpoint')",
+          "ValueError: checkpoint is not an RL_5 checkpoint"
+        ]
+      },
+      {
+        "refusal": "foreign",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1115-rl5-checkpoint-refusals\\foreign.json",
+        "returncode": 1,
+        "refused": true,
+        "names_the_checkpoint": true,
+        "published_a_session": false,
+        "tail": [
+          "  File \"C:\\re\\zlato2re\\replay\\rl5_checkpoint.py\", line 79, in _keys",
+          "    raise ValueError('%s has unexpected keys %r' % (context, sorted(value)))",
+          "ValueError: checkpoint has unexpected keys ['format', 'profile', 'scene', 'schema']"
+        ]
+      },
+      {
+        "refusal": "control-valid-checkpoint",
+        "returncode": "timeout",
+        "refused": false,
+        "names_the_checkpoint": false,
+        "published_a_session": true,
+        "tail": []
+      }
+    ],
+    "valid_checkpoint_sha256": "7d5a61691323ae5bddee0735ed67179e3061a890515f827eb5a7d016607a66ba",
+    "failures": [],
+    "evidence_kind": "PROVEN_RUNTIME (fresh OS processes, the production viewer and the production checkpoint loader)"
+  },
+  "remaining_limits": [
+    "The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already models, and the save-side owner/items/quests/diary/RNG invariants are outside it.",
+    "The native reply, close and re-entry results and the nonzero-order ally decision remain unobserved and unsupported.",
+    "The whole project is NOT complete."
+  ],
+  "next_milestone": "The r1 interval continues: the next start (1116) must complete the cycle's coherent outcome as a whole - the restored state under an ordinary scene entry and the explicit PORT_ONLY labelling of the profile and of the restored state - or the r1 review must be requested on the achieved outcome.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1115
+  }
+}

@@ -153,3 +153,37 @@ The checkpoint is a PORT_ONLY profile, not a native save and not a world restore
 models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
 and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1115, "iteration_id": "Iteration1115", "cycle_id": "RE-C042", "started_utc": "2026-10-22T14:21:58.855481+00:00"} -->
+
+<!-- re-report {"iteration": 1115, "iteration_id": "Iteration1115", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "34563096def11103ee6c67349922b497d098ae925e162a82e3161e1c57dc8786"} -->
+# Iteration1115 - a checkpoint the port must not restore fails closed (RE-C042 r1)
+
+**Outcome: every refusal fails closed in a FRESH process, publishes no session and restores nothing - and the valid checkpoint
+is NOT refused.** The positive control is part of the result, so the refusals are not vacuous.
+
+## The refusals
+
+Each refusal runs in its own fresh OS process, launched exactly as the resume is (`--play rl_5 --resume-checkpoint ...`):
+
+| offered checkpoint | the process | the refusal |
+|---|---|---|
+| **missing** - the file does not exist | exit 1 | `FileNotFoundError: ... 'missing.json'` |
+| **tampered** - one value of the valid checkpoint changed (`"scene":"RL_5"` -> `"scene":"RL_6"`) | exit 1 | `ValueError: checkpoint is not an RL_5 checkpoint` |
+| **foreign** - a checkpoint of the OTHER (Kotar) profile | exit 1 | `ValueError: checkpoint has unexpected keys ['format', 'profile', 'scene', 'schema']` |
+
+Every refusal happens **inside the checkpoint loader**, before the viewer starts: the tracebacks are from
+`replay/rl5_checkpoint.py`, so no session was published and no state was restored. The refusals are the port's own - the
+strict profile's scene check and its exact key set - not invented errors.
+
+## The positive control
+
+The **valid** checkpoint, offered to the same fresh process, is **not** refused: the process started the viewer and was still
+running when the timeout ended it. Without that control the three refusals would prove nothing.
+
+## Limits
+
+The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already
+models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
+and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
+<!-- /re-report -->
