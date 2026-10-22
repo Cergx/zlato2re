@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_verification",
+  "cycle_id": "RE-C042",
+  "revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "byte_exact_archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C042/task-plan-r1.md",
+      "sha256": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C042/iteration-reports-before-r2.md",
+      "sha256": "a32c28d4b9d25923f7507f263be8ab436975f852884557be5536bc7d84527e9f"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C042/global-plan-before-r2.md",
+      "sha256": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C042/user-actions-before-r2.md",
+      "sha256": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769"
+    }
+  ],
+  "review_path": "reviews/review-RE-C042-r1.md",
+  "review_sha256": "707ebd459fe40874f037aa18fef888aea81eff40c4309958e151b625936a3a98",
+  "closure_path": "reviews/archive/RE-C042/revision1-closure.json",
+  "closure_sha256": "66cb441a197a7fef666e082fbcedd74b758300370ecc4f29bc60bbf13b7df2f3",
+  "recovery_path": "reviews/transitions/RE-C042-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "2aa01cea3770b64e726ff16ee3c0dd026a4b4e4bbe4db4cbcbb6307fb9b0aab7",
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "50e8fe156d745ea1fa5ee63e96b6bd81d5aafecc2d91cdd066a5735cc3402a1e",
+    "AUTONOMOUS_RE_REPORTS.md": "67fdd2df191f39b77fd6661f081f26d7c2de9b0ca1be9506165570f78f9c972e",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f749095fb762034ed1992a8b3dd8713f9dee6c237f5f09e1138bdb7e40f37bc2",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f65f4818c453c67d88262443a93836f2020ad025aa2dc5bb37f40562ac58aa39"
+  },
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "7695e7f02b84f8ec9c79559524f7140f34ded3c0d1a89565e994c9bf63e45807",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "71950af2e52fb5c547b65f8a6944bdb5600a5b72eeb897c1aa97693abeef7e22",
+    "reviews/workflow-status.json": "7b81bed68b682c3cfe058c793a5bbe6096a2b6de9b18f1cf97501ca8d6c7767e",
+    "replay/input_play.py": "e34c7fe4c3de3cea95ce3365f27a0faddec2bf32897b71cc3b74038c22b9ed6a",
+    "replay/ground_movement.py": "3fdbc4be733db206f6b3d1bc089bb7c4b8071edb8d0af5bdd7b944ebe0ea7547",
+    "replay/rl5_checkpoint.py": "9778f74b18d55f10f0b3aceacbf0dd56cdab3f1966be1de9bd285c3de12d36e1",
+    "tests/test_rl5_checkpoint.py": "f1378399518a644fb9ecb8b66d519f965de51294d636aa8f946334f75863dba3"
+  },
+  "preserved_iterations": [
+    1113,
+    1114,
+    1115,
+    1116
+  ],
+  "canonical_report_body_hashes_verified": true,
+  "canonical_report_suffix_unchanged": true,
+  "canonical_report_suffix_sha256": "0d0dc05de15f2601fc64aa83e471040d700aa929e75f4dda3a7b0253637c4813",
+  "original_completed_means_unchanged": true,
+  "original_completed_means_sha256": "0c9ff3a830c563db0888b2363c9014fcad4e621a3ba18804ce36180775752263",
+  "retained_acceptance_population": [
+    {
+      "path": "runs/iteration1114-rl5-checkpoint-cross/resume-scale1/acceptance.json",
+      "arm": "checkpoint-resume",
+      "scale": 1,
+      "clean_exit": true,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "harness_matches_current": true,
+      "source_pin_mismatches": [],
+      "phases": [
+        "stage",
+        "settle_probe",
+        "camera_change",
+        "stale_point",
+        "after_stale",
+        "target_click",
+        "after_target",
+        "select_4391",
+        "after_4391",
+        "select_4462",
+        "after_4462",
+        "dismiss",
+        "after_dismiss",
+        "resume_move",
+        "after_resume",
+        "quit_viewer"
+      ]
+    },
+    {
+      "path": "runs/iteration1114-rl5-checkpoint-cross/resume-scale2/acceptance.json",
+      "arm": "checkpoint-resume",
+      "scale": 2,
+      "clean_exit": true,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "harness_matches_current": true,
+      "source_pin_mismatches": [],
+      "phases": [
+        "stage",
+        "settle_probe",
+        "camera_change",
+        "stale_point",
+        "after_stale",
+        "target_click",
+        "after_target",
+        "select_4391",
+        "after_4391",
+        "select_4462",
+        "after_4462",
+        "dismiss",
+        "after_dismiss",
+        "resume_move",
+        "after_resume",
+        "quit_viewer"
+      ]
+    },
+    {
+      "path": "runs/iteration1114-rl5-checkpoint-cross/write-scale1/acceptance.json",
+      "arm": "checkpoint-write",
+      "scale": 1,
+      "clean_exit": true,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "harness_matches_current": false,
+      "source_pin_mismatches": [],
+      "phases": [
+        "stage",
+        "settle_probe",
+        "camera_change",
+        "stale_point",
+        "after_stale",
+        "target_click",
+        "after_target",
+        "select_4391",
+        "after_4391",
+        "select_4443",
+        "after_4443",
+        "select_568",
+        "after_568",
+        "save_checkpoint_control",
+        "after_checkpoint_control",
+        "quit_viewer"
+      ]
+    },
+    {
+      "path": "runs/iteration1114-rl5-checkpoint-cross/write-scale2/acceptance.json",
+      "arm": "checkpoint-write",
+      "scale": 2,
+      "clean_exit": true,
+      "errors": 0,
+      "failures": 0,
+      "callback_errors": 0,
+      "harness_matches_current": false,
+      "source_pin_mismatches": [],
+      "phases": [
+        "stage",
+        "settle_probe",
+        "camera_change",
+        "stale_point",
+        "after_stale",
+        "target_click",
+        "after_target",
+        "select_4391",
+        "after_4391",
+        "select_4443",
+        "after_4443",
+        "select_568",
+        "after_568",
+        "save_checkpoint_control",
+        "after_checkpoint_control",
+        "quit_viewer"
+      ]
+    }
+  ],
+  "retained_frame_sizes": {
+    "runs/iteration1114-rl5-checkpoint-cross/resume-scale1/acceptance.json": {
+      "play_start.png": [
+        1024,
+        768
+      ],
+      "play_last.png": [
+        1024,
+        768
+      ],
+      "page-open.png": [
+        1024,
+        768
+      ]
+    },
+    "runs/iteration1114-rl5-checkpoint-cross/resume-scale2/acceptance.json": {
+      "play_start.png": [
+        512,
+        384
+      ],
+      "play_last.png": [
+        512,
+        384
+      ],
+      "page-open.png": [
+        512,
+        384
+      ]
+    },
+    "runs/iteration1114-rl5-checkpoint-cross/write-scale1/acceptance.json": {
+      "play_start.png": [
+        1024,
+        768
+      ],
+      "play_last.png": [
+        1024,
+        768
+      ],
+      "page-open.png": [
+        1024,
+        768
+      ]
+    },
+    "runs/iteration1114-rl5-checkpoint-cross/write-scale2/acceptance.json": {
+      "play_start.png": [
+        512,
+        384
+      ],
+      "play_last.png": [
+        512,
+        384
+      ],
+      "page-open.png": [
+        512,
+        384
+      ]
+    }
+  },
+  "independent_checks": "Workflow status;read-only hash/accounting/schema/frame-dimension inspection. No game/debugger/research experiment,implementation,tests/builds,agents,git staging/commit or status application. Parent must run verify-revision and revise after specialist/provider completion checks.",
+  "next_interval": {
+    "N": 3,
+    "review_baseline": 1116,
+    "baseline_iteration": 1112,
+    "starts_consumed": 0,
+    "cycle_starts_preserved": 4,
+    "cycle_hard_max": 10,
+    "first_unused_iteration": 1117,
+    "review_by_iteration": 1119
+  }
+}

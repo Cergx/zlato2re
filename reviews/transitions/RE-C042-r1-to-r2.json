@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C042-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C042",
+  "next_cycle": "RE-C042",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1116,
+  "preserved_iterations": [
+    1113,
+    1114,
+    1115,
+    1116
+  ],
+  "review_path": "reviews/review-RE-C042-r1.md",
+  "review_sha256": "707ebd459fe40874f037aa18fef888aea81eff40c4309958e151b625936a3a98",
+  "next_plan_sha256": "50e8fe156d745ea1fa5ee63e96b6bd81d5aafecc2d91cdd066a5735cc3402a1e",
+  "global_plan_sha256": "f749095fb762034ed1992a8b3dd8713f9dee6c237f5f09e1138bdb7e40f37bc2",
+  "user_actions_sha256": "f65f4818c453c67d88262443a93836f2020ad025aa2dc5bb37f40562ac58aa39",
+  "reports_sha256": "67fdd2df191f39b77fd6661f081f26d7c2de9b0ca1be9506165570f78f9c972e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C042/task-plan-r1.md",
+      "sha256": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C042/iteration-reports-before-r2.md",
+      "sha256": "a32c28d4b9d25923f7507f263be8ab436975f852884557be5536bc7d84527e9f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C042/revision1-closure.json",
+      "sha256": "66cb441a197a7fef666e082fbcedd74b758300370ecc4f29bc60bbf13b7df2f3"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C042/global-plan-before-r2.md",
+      "sha256": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C042/user-actions-before-r2.md",
+      "sha256": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C042/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C042/revision2-verification.json",
+  "verification_sha256": "9bfa1360d3815c6f4f3679c9d2306e737aa62ccc7c6b7906b9a4d9de17a365b5",
+  "recovery_path": "reviews/transitions/RE-C042-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "2aa01cea3770b64e726ff16ee3c0dd026a4b4e4bbe4db4cbcbb6307fb9b0aab7",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1112,
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "old_interval_unused_starts": 0,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1117,
+  "review_by_iteration": 1119,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "0d0dc05de15f2601fc64aa83e471040d700aa929e75f4dda3a7b0253637c4813",
+  "original_completed_means_sha256": "0c9ff3a830c563db0888b2363c9014fcad4e621a3ba18804ce36180775752263",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C042-r1.md#owner-outputs-and-exact-statenext-alignment",
+  "state_alignment_instructions": [
+    "Keep Iteration:1116,all history/lessons/mode/authorization and all four completed canonical milestone records. Record r1 PARTIAL,acceptance_met:false,cycle OPEN4/10;SAME C042r2/G5/N3 NEW,original baseline1112/review1116,0/3 interval,firstunused1117,review by1119.",
+    "Qualify strictness/source-identity claims:only three PAKs are bound;selected save/snapshot/captures are not. Decode lacks duplicate-roster/exact-schema-type/spatial-cell admission;heading/follow need explicit finite-state handling. Structural review findings are not new runtime mutation evidence.",
+    "Retain ordered writer/resumer,live stored policy1-to0 update,movement and label observations;no restore-only ablation,no unconfigured or flag-bearing restart,no previous-good-file refusal proof,empty overrides only.",
+    "1115 missing/scene-changed/synthetic-four-key-profile failures are useful,but no real corrupt/wrong-source restore/retry. Positive control timed out/killed;its publication predicate is not a reliable session witness.",
+    "1116 overwrote1114 resume-scale results:four retained cross-run sessions,writer/current harness hashes differ,source pins exit-time,D362 pin unrelated,visible control/error/readback matrix missing. Do not repeat cycle fully accepted.",
+    "Replace the current pending/achieved NEXT rather than append another;prior C041/C040/C039/C038 and earlier closures/reporting unchanged. No closed-cycle reporter or successor activation for this revision.",
+    "After completed specialist/provider verification and verify-revision,align STATE/NEXT,then revise/status. No new RE before application/live gates;do not redispatch the completed review."
+  ],
+  "current_next_exact": "Verify completed specialist/provider metadata and reviews/transitions/RE-C042-r1-to-r2.json with verify-revision;align factual STATE/sole NEXT preserving1116/history/lessons and the r1 partial qualifications; apply revise/status,NOT activate. SAME RE-C042r2/G5,N3 NEW,baseline1112, review1116,0/3 interval,cycle4/10,firstunused1117,review by1119/standing early criteria. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;begin unused1117 ONCE. Repair the finite settled checkpoint's actual source/state admission,then finish the original ordered/unconfigured cross-process matrix, restore-only ablation/recovery,real corrupt/wrong-source restoration/retry and previous-good-file preservation through ordinary controls at scales1/2. No report reset,cycle rename,closed-cycle activation/reporter,C040 hunt,native AI/save claim,extra approval or project-done claim. Only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C042-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C042-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify completed specialist/provider metadata,verify-revision,align factual STATE/sole NEXT,revise/status,then live mode/STOP/ownership gates before begin1117. NOT activate. No report reset,cycle rename or reporter. Reviewer does not apply status or begin.",
+  "unresolved_blocker": null,
+  "owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "50e8fe156d745ea1fa5ee63e96b6bd81d5aafecc2d91cdd066a5735cc3402a1e",
+    "AUTONOMOUS_RE_REPORTS.md": "67fdd2df191f39b77fd6661f081f26d7c2de9b0ca1be9506165570f78f9c972e",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f749095fb762034ed1992a8b3dd8713f9dee6c237f5f09e1138bdb7e40f37bc2",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f65f4818c453c67d88262443a93836f2020ad025aa2dc5bb37f40562ac58aa39"
+  },
+  "reviewer_verification": "Preimages byte-verified before edits;all four canonical bodies/suffix and original Completed means preserved;metadata/accounting and unchanged nonowners checked;ready receipt written last."
+}

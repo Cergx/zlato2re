@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C042","revision":1,"status":"active","type":"bounded PORT_ONLY RL_5 checkpoint and cross-process consumer continuation","global_milestone":"G5","baseline_iteration":1112,"review_baseline":1112,"N":4,"latest_review":"reviews/review-RE-C041-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C042","revision":2,"status":"active","type":"bounded PORT_ONLY RL_5 checkpoint and cross-process consumer continuation","global_milestone":"G5","baseline_iteration":1112,"review_baseline":1116,"N":3,"latest_review":"reviews/review-RE-C042-r1.md"} -->
 
 # RE-C042 — Resume the settled RL_5 port session, not just its initial capture
 
@@ -13,10 +13,11 @@ state, opens the same actor normally and accepts a new world command. A new
 authored order after restore must update the restored policy rather than a
 diagnostic copy. This is cross-session continuity, not native save restoration.
 
-**RE-C042 r1/G5,N4,baseline/review1112,0/4 interval,0/10 cycle,
-firstunused1113,review by1116** or standing early criteria. N is a maximum,
-not four compulsory queries. Count every unique substantive start, including
-failed/research-only/interrupted work; hard cycle maximum10.
+**RE-C042 r2/G5,N3 NEW,original baseline1112,review1116,0/3 interval,
+cycle4/10,firstunused1117,review by1119** or standing early criteria.
+r1 SPENT1113–1116=4/4;four completed canonical milestone reports,no failed/
+interrupted/unfinished IDs. Review verdict PARTIAL,acceptance_met:false,
+cycle OPEN. Preserve all starts/reports;hard maximum10,remaining capacity6.
 
 **RE-C041 CLOSED PARTIAL finalr2/G2,1108–1112=5/10,acceptance_met:false.**
 Five completed canonical milestone reports,no failed/interrupted/unfinished IDs;
@@ -28,26 +29,28 @@ Do not repair or complete C041 under this cycle's name. All original gates and
 canonical bodies remain in its closure/archive. C038/C039/C040 and prior closures
 unchanged; C040 native output still unobserved/effective pair unpublished.
 
-Parent verifies completed specialist/provider metadata and verify-transition,
-aligns factual STATE/sole NEXT,then activate/status. Dispatch ONE closed-C041
-reporter AFTER activation; wait/verify/acknowledge before substantive1113.
-No review/accounting scheduler,new primary,extra user approval or project-done claim.
+Parent verifies completed specialist/provider metadata and verify-revision,
+aligns factual STATE/sole NEXT,then revise/status,NOT activate.
+SAME C042,no report reset,new cycle,closed-cycle reporter or extra approval.
+No review/accounting scheduler,new primary or project-done claim.
 
-## Why this distinct successor
+## Why continue the SAME outcome
 
-RL_5 currently reconstructs its initial captured movement state at launch;
-the existing checkpoint profile only supports the closed calculated Kotar l1_3
-session. Supported RL_5 movement and authored orders therefore lack an ordinary
-cross-process continuation path. A strictly labeled port profile can preserve
-that already modeled state without waiting for native saved-world decoding,
-natural actor admission,nonzero native AI inputs or C040 values.
+The ordered restart is useful and supported:ordinary4443 ->568 ->save,
+fresh-process policy1/position/camera publication,ordinary actor entry,
+new4462 changes live stored policy to0,and movement settles on[71,79].
+Both resumed results assert the PORT_ONLY/native-save-disclaimer label.
+But original Completed means below is NOT met. Missing restore-application
+ablation,recovery,unconfigured restart,required-source identity and frozen
+consumer proof are this SAME outcome,not a new checkpoint cycle.
 
-4502 composition remains useful but only partially accepted. Another renamed
-4502 matrix would continue the same outcome,not this task. C038/native892/900,
-appearance,rarity,travel and voice retain their parked campaign limits. Terrain
-extension requires a new native sample and is not a checkpoint prerequisite.
-Choose G5 continuity over speculative recovery; this does not reopen C015's
-completed Kotar checkpoint acceptance or claim a general save subsystem.
+Select checkpoint completion/polish within C042 over other open goals.
+Native892/900,appearance,rarity,travel,voice and C038 nonzero ally-state inputs
+retain exhausted/blocked limits without a demonstrated new route here.
+4502 original C041 acceptance stays partial. Terrain needs a new matched
+native command sample;not required for checkpoint continuation. C040's
+native-output arbitration is its OWN exhausted unmet goal,not selected.
+No successor cycle or reporter is due for this in-cycle revision.
 
 ## Required reuse and actual required-input producers
 
@@ -78,6 +81,44 @@ completed Kotar checkpoint acceptance or claim a general save subsystem.
   defaults. Follow which producers consume them; validate their real provenance
   against the profile. Read current module tests/launch docs before extending
   contracts. Existing evidence/runs are read-only; acquire new outputs separately.
+
+## R2 concrete remaining route — original acceptance, not narrower replacement
+
+1. **Repair the finite profile at actual producers/callers.** Bind the selected
+   occupancy snapshot,configured save and admitted actor/capture inputs actually
+   used by movement/entry,not only the three PAK digests. Trace supported settled
+   position/cell/camera,heading and camera-follow state;preserve what ordinary
+   consumers require or explicitly refuse an unrepresentable save state.
+   No in-flight path/native pointer/general world restore. Admit spatial/support
+   and cell consistency before publishing any session. Enforce unique roster
+   and exact schema type on DECODE as well as write;keep absent policy/flag
+   distinct from code0/flag1. Update ordinary launch/help/docs with actual RL_5
+   support;the existing docstring/CLI help still says Kotar only.
+2. **Make restoration causally observable.** Use the checkpoint's bytes as the
+   reference for live post-launch state BEFORE staging movement/follow toggles.
+   Exercise no-policy and ordered profiles plus meaningful supported override/
+   flag state through their actual producers/consumers. Do not fabricate state
+   from private viewer dictionaries or claim empty overrides prove consumption.
+   Remove ONLY restore-to-live-state application in throwaway execution,retain
+   parser/input/control paths,observe contrasting initial state/refusal;restore
+   the connection and actually retry SAME bytes through ordinary fresh startup.
+3. **Complete one bounded final matrix,not more inherited phase drift.**
+   Original dependent work and Completed means below remain authoritative.
+   Real truncated/corrupt file and wrong required-source project-local copy
+   must fail through real guards,then be restored and retried successfully.
+   Exercise disabled/refused moving/turning/dialogue saves against a preexisting
+   good file and assert its exact digest survives. All live arms end via normal
+   Quit,including positive controls;timeout/no ValueError alone proves nothing.
+   Freeze production AND harness before the final ordered/unconfigured/
+   connection-ablation-recovery/source-refusal-recovery scale1/2 matrix.
+   Pin actual checkpoint reads and required inputs before use,record realized
+   dimensions,settled state and visible checkpoint/error/readback controls.
+   New outputs per arm/scale/revision;never overwrite1114 or other historical runs.
+
+These are dependent milestones,not three mandatory starts. Implementation,
+targeted behavioral regressions and actual consumer smoke may share a start.
+Do not add a generic persistence/identity/provenance framework. A failed local
+query/harness can be repaired in-plan without a review per obstacle.
 
 ## Dependent work and intended-consumer acceptance
 
@@ -143,16 +184,19 @@ No serialization-only fixture or C041 acceptance rerun substitutes for this.
 
 ## Review, bottleneck and boundaries
 
-Review after4 NEW unique starts above1112 (by1116),or early on achieved original
+Review after3 NEW unique starts above1116 (by1119),or early on achieved ORIGINAL
 outcome,materially invalidated route/scope,necessary protected-file change or
 repeated equivalent failures with no useful in-plan alternative. Preserve every
-failed/interrupted start; hard ceiling10,never rename/reset to escape accounting.
+start;hard ceiling10. At this interval's end the cycle has at most7 starts,
+not a fresh0/10. An interval checkpoint is a decision,not a user-only blocker.
 
-C041 observed proxy:five starts,23 clean retained Tk sessions,one production
-parser-error repair,zero full final-revision matrices and zero ablated-ground-
-input phases. Time/usage/CPU speedup unmeasured. Avoid inherited phase drift:
-use a small finite harness around the actual checkpoint consumers. No new
-observer/cache/telemetry/provenance framework,loop/driver or broad binary scan.
+r1 measured proxy:four starts,one new profile/caller implementation,two production
+usability repairs,four retained clean cross-run sessions,three loader refusals,
+one timeout-killed control,zero restore-application ablation and zero no-policy
+restart arms.1116 overwrote1114 resume results;writer/current harness hashes
+differ. Production pins match but are exit-time;D362 member pin is unrelated.
+Time/usage/CPU speedup unmeasured. Use finite checkpoint-only acceptance and
+immutable per-phase outputs,no new loop/driver/cache/telemetry/provenance layer.
 
 Resolve roots via automation.host_paths before each mutation;project outputs
 inside project_root,game/runtime changes only runtime/disposable/work.
@@ -172,10 +216,12 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;project incomplete.
 
 ## Transition provenance
 
-Final review:reviews/review-RE-C041-r2.md. Verbatim C041r2 plan/ALL five start/
-report bodies and pre-close global/actions:reviews/archive/RE-C041/.
-Closure explicitly PARTIAL,acceptance_met:false. Earlier revision/closure history
-unchanged. Ready receipt LAST:reviews/transitions/RE-C041-to-RE-C042.json.
-Parent verifies/aligns STATE/activate/status;ONE closed-C041 reporter from
-reviews/archive/RE-C041/reporter-inputs.json,wait/verify/acknowledge before1113.
-No specialist implementation/tests,STATE/results/status/LOOP edits,agents or commit.
+Latest interval review:reviews/review-RE-C042-r1.md,PARTIAL,cycle_closed:false.
+Verbatim r1 plan/pre-r2 reports and global/actions:
+reviews/archive/RE-C042/. revision1-closure.json is REVISION closure only.
+Original Completed means remains verbatim;every1113–1116 canonical body retained.
+Ready receipt LAST:reviews/transitions/RE-C042-r1-to-r2.json.
+Parent verifies provider/completion and verify-revision,aligns STATE/sole NEXT,
+then revise/status. NO activate,report reset,cycle rename or reporter.
+Prior C041/prior closures/reporting stay unchanged. No specialist runtime,
+tests/builds,implementation/evidence/STATE/results/status/LOOP edits,agents or commit.

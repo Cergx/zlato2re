@@ -1,13 +1,13 @@
-<!-- re-reports {"cycle_id":"RE-C042","revision":1,"review_baseline":1112,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C042","revision":2,"review_baseline":1116,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C042r1/G5,N4,baseline/review1112,0/4 interval,cycle0/10,
-firstunused1113,review by1116/standing early criteria.
-Outcome:bounded PORT_ONLY settled/closed RL_5 checkpoint across real process
-restart;restored movement/camera,admitted roster,session overrides and stored
-authored policy feed ordinary actor entry,new movement and a subsequent order.
-Not native saves/world/AI,not C041 acceptance repair or C040 arbitration.
+RE-C042r2/G5,N3 NEW,original baseline1112,review1116,0/3 interval,
+cycle4/10,firstunused1117,review by1119/standing early criteria.
+r1 SPENT1113–1116=4/4;four completed canonical milestones,no failed/
+interrupted/unfinished IDs. Review PARTIAL,acceptance_met:false,cycle OPEN.
+Ordered PORT_ONLY restart works;original unconfigured/connection-ablation/
+source-recovery/previous-good-file/final-matrix gates remain unmet.
 
 RE-C041 CLOSED PARTIAL finalr2/G2,acceptance_met:false,1108–1112=5/10 starts.
 Five completed canonical milestone reports,no failed/interrupted/unfinished IDs;
@@ -30,18 +30,22 @@ Final review:reviews/review-RE-C041-r2.md qualifies historical all-gates-closed,
 modal-comparison,source-copy,acquisition-pin and preservation claims;
 canonical bodies are NOT rewritten. C038/C039/C040 and prior closures unchanged.
 
-Ready receipt:reviews/transitions/RE-C041-to-RE-C042.json.
-Default verifies completed specialist/provider metadata and verify-transition,
-aligns STATE/sole NEXT preserving1112/history/lessons,then activate/status.
-ONE closed-C041 @task reporter AFTER activation using
-reviews/archive/RE-C041/reporter-inputs.json;wait/verify unique complete result
-and acknowledge reported --cycle RE-C041 BEFORE substantive1113.
-Review/reporting/status remain default-owned until mechanically applied.
-
-Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1113
-ONCE. Only operator clears STOP. No new approval,primary/loop/watcher or
-model-role fallback;no C040 native-output/capacity or renamed4502 campaign.
-Append durable starts/reports through tools/re_workflow.py after these gates.
+Latest review:reviews/review-RE-C042-r1.md,decision:revise_approach.
+Ready revision receipt:reviews/transitions/RE-C042-r1-to-r2.json.
+Verbatim r1 plan and pre-r2 reports,with all four start/report bodies,archived
+and byte/hash/accounting-verified BEFORE metadata/header revision:
+reviews/archive/RE-C042/task-plan-r1.md
+reviews/archive/RE-C042/iteration-reports-before-r2.md
+reviews/archive/RE-C042/revision1-closure.json (cycle_closed:false).
+Default verifies specialist/provider metadata and verify-revision,aligns factual
+STATE/sole NEXT preserving1116/history/lessons and review qualifications,then
+revise/status,NOT activate. SAME cycle,no reset,rename or reporter.
+Prior C041 and earlier closed-cycle reporting remain unchanged.
+Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1117
+ONCE. Only operator clears STOP. No extra approval,new primary/loop/watcher,
+model fallback,C040 native-output hunt,native save/AI or project-done claim.
+Canonical report bodies below remain verbatim. The review qualifies historical
+strictness/all-acceptance/control-publication claims;it does not rewrite them.
 
 <!-- re-start {"iteration": 1113, "iteration_id": "Iteration1113", "cycle_id": "RE-C042", "started_utc": "2026-10-22T13:33:23.483117+00:00"} -->
 

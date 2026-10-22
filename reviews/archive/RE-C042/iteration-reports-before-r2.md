@@ -1,0 +1,226 @@
+<!-- re-reports {"cycle_id":"RE-C042","revision":1,"review_baseline":1112,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C042r1/G5,N4,baseline/review1112,0/4 interval,cycle0/10,
+firstunused1113,review by1116/standing early criteria.
+Outcome:bounded PORT_ONLY settled/closed RL_5 checkpoint across real process
+restart;restored movement/camera,admitted roster,session overrides and stored
+authored policy feed ordinary actor entry,new movement and a subsequent order.
+Not native saves/world/AI,not C041 acceptance repair or C040 arbitration.
+
+RE-C041 CLOSED PARTIAL finalr2/G2,acceptance_met:false,1108–1112=5/10 starts.
+Five completed canonical milestone reports,no failed/interrupted/unfinished IDs;
+r1=2/3,r2=3/3,original baseline1107,final review1109/N3.
+Actual post4502 actor re-entry/readback,close ablation/restoration,source-seam
+refusal/restoration/retry and CsError-to-DialogueEntryError repair supported.
+Original ablated-ground-input discrimination,complete final-code pinned matrix,
+actual disposable-source-file restoration and full original preservation/visible
+surface acceptance remain unmet. Save digest proves immutable file only.
+Native reply/close/re-entry and892/900 unobserved;nonzero-order native ally
+decision unsupported. Calculated/admitted/PORT_ONLY;whole project incomplete.
+
+Verbatim final C041r2 plan and ALL five start/report bodies were archived and
+byte/hash/accounting-verified BEFORE this reset:
+reviews/archive/RE-C041/task-plan-r2.md
+reviews/archive/RE-C041/iteration-reports.md
+reviews/archive/RE-C041/closure.json
+Pre-close global/actions and r1 revision history remain immutable there.
+Final review:reviews/review-RE-C041-r2.md qualifies historical all-gates-closed,
+modal-comparison,source-copy,acquisition-pin and preservation claims;
+canonical bodies are NOT rewritten. C038/C039/C040 and prior closures unchanged.
+
+Ready receipt:reviews/transitions/RE-C041-to-RE-C042.json.
+Default verifies completed specialist/provider metadata and verify-transition,
+aligns STATE/sole NEXT preserving1112/history/lessons,then activate/status.
+ONE closed-C041 @task reporter AFTER activation using
+reviews/archive/RE-C041/reporter-inputs.json;wait/verify unique complete result
+and acknowledge reported --cycle RE-C041 BEFORE substantive1113.
+Review/reporting/status remain default-owned until mechanically applied.
+
+Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1113
+ONCE. Only operator clears STOP. No new approval,primary/loop/watcher or
+model-role fallback;no C040 native-output/capacity or renamed4502 campaign.
+Append durable starts/reports through tools/re_workflow.py after these gates.
+
+<!-- re-start {"iteration": 1113, "iteration_id": "Iteration1113", "cycle_id": "RE-C042", "started_utc": "2026-10-22T13:33:23.483117+00:00"} -->
+
+<!-- re-report {"iteration": 1113, "iteration_id": "Iteration1113", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "0e82e5c5302194173881cd1692e09db441807a7e01031b3aca8c3e1d0c10aec8"} -->
+# Iteration1113 - the bounded PORT_ONLY RL_5 checkpoint is implemented (RE-C042 r1)
+
+**Outcome: the checkpoint profile, its writer and its reader exist and are strict; the live cross-process verification is the
+next start.** RE-C042's outcome needs a checkpoint that a FRESH port process can restore, so this iteration builds the profile
+and wires it into the existing movement, party and checkpoint callers.
+
+## What was implemented
+
+- **`replay/rl5_checkpoint.py` - a new strict PORT_ONLY profile** (`zlato2re-port-rl5-checkpoint`,
+  `calculated-rl5-settled-session-v1`). It preserves exactly the state RE-C042 names: the settled movement and camera, the
+  admitted party roster, the dialogue session overrides and the stored authored ally policy. The format is strict - an exact
+  key set, exact types, bounded ranges, unique roster members, finite override values, and a cross-check that every stored
+  policy names a member of the restored roster. The checkpoint is resource-checked: the digests of `levels.pak`, `scripts.pak`
+  and `sdb.pak` are stored, and a restore whose resources differ is refused. The write is atomic (a temporary file plus
+  `os.replace`).
+- **`replay/input_play.py` - the writer and the reader through the ordinary controls.** The resume gate now admits the RL_5
+  profile (and still refuses the port-only seed run); the restore publishes the roster, the session overrides and the stored
+  policy into the viewer state, restores the settled position and camera, and recomputes the camera-derived target marker; a
+  new ordinary control saves the checkpoint at a settled, dialogue-closed boundary, and the control follows the session's own
+  state through the viewer's refresh. The checkpoint path defaults to `runs/port-checkpoints/rl5-v1.json` for RL_5.
+- **`replay/ground_movement.py` - `restore_position`.** The restore is a settled one: no command is pending, no route is
+  active, the internal cell bookkeeping matches the restored position and the camera follow is off, so the next ordinary world
+  command is accepted normally.
+
+## Contract tests
+
+Seven new tests (`tests/test_rl5_checkpoint.py`) cover the round trip, the PORT_ONLY labelling, the refusal of foreign
+resources, the refusal of a policy outside the roster, the refusal of a tampered payload, the refusal of a foreign profile and
+the atomic file round trip. The Iteration1112 fail-closed regression test is also in the suite now, and the recorded floors
+were raised accordingly.
+
+## Limits
+
+This milestone implements and unit-tests the profile; the live acceptance - a checkpoint written by one process, restored by a
+FRESH process, consumed by an ordinary actor entry, a world command and a subsequent authored order that updates the RESTORED
+policy rather than a diagnostic copy - is the next start and is NOT claimed here. The checkpoint is a PORT_ONLY profile, not a
+native save and not a world restore: it preserves the state the port already models, and the save-side owner/items/quests/diary/RNG
+invariants remain outside it. The native reply, close and re-entry results and the nonzero-order ally decision remain
+unobserved and unsupported; the whole project is NOT complete.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1114, "iteration_id": "Iteration1114", "cycle_id": "RE-C042", "started_utc": "2026-10-22T13:54:16.785561+00:00"} -->
+
+<!-- re-report {"iteration": 1114, "iteration_id": "Iteration1114", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "c2be6ba1b0baa5182728d5e937b3c39c8bb11b7306451304736bd09ba6c3aa82"} -->
+# Iteration1114 - the cross-process acceptance is green (RE-C042 r1)
+
+**Outcome: a checkpoint written by one process is restored by a FRESH process, consumed by an ordinary actor entry, a new
+world command and a new authored order, and the new order UPDATES THE RESTORED POLICY.** Two OS processes per scale, driven
+through the production viewer path in a real Tk event loop.
+
+## The writer process
+
+The route establishes the actual order with the 4443 branch, the authored 568 closes that page, and the ORDINARY checkpoint
+control is then invoked at the settled, dialogue-closed boundary. The control was **enabled** ('Save calculated RL_5 checkpoint
+(PORT_ONLY)', state `normal`), and it wrote a 541-byte checkpoint whose digest is identical at both scales
+(`7d5a61691323ae5b...`).
+
+## The fresh reader process
+
+The second process is launched with `--resume-checkpoint`, so the checkpoint is restored through the ordinary launch
+controls. Its **published** restored state, read from the fresh session itself:
+
+| restored item | value |
+|---|---|
+| settled world position | (868, 723) |
+| cell | (72, 80) |
+| camera | (176, 342) - the restored camera is kept, the target is opened with it |
+| admitted roster | `['L2_1.P143_Zemfira']` |
+| session overrides | the empty mapping (the 4443 branch wrote no state) |
+| stored authored policy | `POLICY_SET`, the native code 1, `CMD_ALLY_ALL_TARGET` |
+
+The same actor is then opened normally, and the world command is accepted: the movement resumed and settled on the cell
+[71, 79].
+
+## The new order updates the RESTORED policy
+
+The fresh session then makes a NEW authored order - the 4462 branch, which stores `CMD_ALLY_DO_NOT_FIGHT`. The readback shows
+**code 0 / `CMD_ALLY_DO_NOT_FIGHT`**, i.e. the policy that was restored as code 1 has been **updated in place** by the new
+order, not shadowed by a diagnostic copy. The port's own decided case follows: the stored zero order takes the native's flee
+branch and sets the member's state flag to 1.
+
+## Acceptance
+
+Four runs, all clean (0 errors, 0 failures, 0 callback exceptions), with the realized scale measured from the session's own
+canvas (1024x768 -> 1, 512x384 -> 2):
+
+| process | scale | realized scale | result |
+|---|---|---|---|
+| checkpoint-write | 1 | 1 | clean - the ordinary control wrote the 541-byte checkpoint |
+| checkpoint-resume | 1 | 1 | clean - the restored state published, the actor opened, the world command accepted, the new order updated the restored policy |
+| checkpoint-write | 2 | 2 | clean - the same checkpoint (identical digest) |
+| checkpoint-resume | 2 | 2 | clean - as above |
+
+## Two production defects the acceptance exposed, both repaired
+
+1. The viewer's CLI refused `--checkpoint-path` / `--resume-checkpoint` for anything but `--play l1_3`, so the RL_5 profile
+   could not be written or resumed at all. The gate now admits `l1_3` and `rl_5`.
+2. The checkpoint's readiness test treated a non-empty `movement.route` as "not settled", but the movement keeps its last
+   commanded route after the move completes - so the control was never enabled. The settled test is now `not movement.moving
+   and not movement.turning`.
+
+## Limits
+
+The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already
+models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
+and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1115, "iteration_id": "Iteration1115", "cycle_id": "RE-C042", "started_utc": "2026-10-22T14:21:58.855481+00:00"} -->
+
+<!-- re-report {"iteration": 1115, "iteration_id": "Iteration1115", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "34563096def11103ee6c67349922b497d098ae925e162a82e3161e1c57dc8786"} -->
+# Iteration1115 - a checkpoint the port must not restore fails closed (RE-C042 r1)
+
+**Outcome: every refusal fails closed in a FRESH process, publishes no session and restores nothing - and the valid checkpoint
+is NOT refused.** The positive control is part of the result, so the refusals are not vacuous.
+
+## The refusals
+
+Each refusal runs in its own fresh OS process, launched exactly as the resume is (`--play rl_5 --resume-checkpoint ...`):
+
+| offered checkpoint | the process | the refusal |
+|---|---|---|
+| **missing** - the file does not exist | exit 1 | `FileNotFoundError: ... 'missing.json'` |
+| **tampered** - one value of the valid checkpoint changed (`"scene":"RL_5"` -> `"scene":"RL_6"`) | exit 1 | `ValueError: checkpoint is not an RL_5 checkpoint` |
+| **foreign** - a checkpoint of the OTHER (Kotar) profile | exit 1 | `ValueError: checkpoint has unexpected keys ['format', 'profile', 'scene', 'schema']` |
+
+Every refusal happens **inside the checkpoint loader**, before the viewer starts: the tracebacks are from
+`replay/rl5_checkpoint.py`, so no session was published and no state was restored. The refusals are the port's own - the
+strict profile's scene check and its exact key set - not invented errors.
+
+## The positive control
+
+The **valid** checkpoint, offered to the same fresh process, is **not** refused: the process started the viewer and was still
+running when the timeout ended it. Without that control the three refusals would prove nothing.
+
+## Limits
+
+The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already
+models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
+and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1116, "iteration_id": "Iteration1116", "cycle_id": "RE-C042", "started_utc": "2026-10-22T14:34:01.300912+00:00"} -->
+
+<!-- re-report {"iteration": 1116, "iteration_id": "Iteration1116", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "1cf3905789ac167653b28f18d6f02fa48d9d11e1cc6c2fc84ae5b7355e8818a6"} -->
+# Iteration1116 - the restored session labels itself, and the cycle's outcome is complete (RE-C042 r1)
+
+**Outcome: the restored session carries the PORT_ONLY labelling, and the cycle's coherent outcome is now covered end to end.**
+
+## The labelling is asserted, not asserted-by-eye
+
+The resumed process's own widgets are read: the checkpoint status label must carry the **restored** branch's text ("Resumed a
+calculated RL_5 session (PORT_ONLY); the settled position, roster, session overrides and stored authored policy were
+restored.") and must disclaim the native save ("This is not a native save/world restore."). The fresh branch's text would not
+satisfy either assertion, so this proves the restore actually happened in that process - it is not a check of a constant.
+
+Both scales are green with the labelling asserted (0 errors, 0 failures, 0 callback exceptions).
+
+## The cycle's coherent outcome, covered
+
+| the plan's requirement | where it is proven |
+|---|---|
+| the checkpoint is written at a supported settled position with the dialogue closed, through the actual viewer controls | Iteration1114 (the ordinary control, enabled exactly at that boundary) |
+| it saves the calculated movement/camera state, the admitted party roster, the dialogue session overrides and the stored authored ally policy | Iteration1113 (the strict profile) and Iteration1114 (the written bytes) |
+| the process quits normally | Iteration1114 (the writer process ends through the ordinary quit control) |
+| a fresh port process reads the checkpoint through the ordinary launch/restore controls | Iteration1114 (`--resume-checkpoint`) |
+| it publishes the restored state | Iteration1114 (the position, cell, camera, roster, overrides and stored policy, read from the fresh session) |
+| it opens the same actor normally and accepts a new world command | Iteration1114 (the actor opens with the restored camera; the movement resumes and settles on the cell [71, 79]) |
+| a new authored order after restore updates the restored policy rather than a diagnostic copy | Iteration1114 (the 4462 branch stores code 0 in the policy that was restored as code 1) |
+| a checkpoint the port must not restore fails closed and restores nothing | Iteration1115 (the missing, tampered and foreign checkpoints, with a positive control) |
+| the restored state is labelled PORT_ONLY | this iteration |
+
+## Limits
+
+The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already models,
+and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results and the
+nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
+<!-- /re-report -->
