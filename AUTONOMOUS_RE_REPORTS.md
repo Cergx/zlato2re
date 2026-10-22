@@ -179,3 +179,74 @@ whole project is NOT complete.
 The interval's third start (1110) is the last of RE-C041 r1: it must complete the interval's acceptance set and close the
 interval, or the r1 review must be requested.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1110, "iteration_id": "Iteration1110", "cycle_id": "RE-C041", "started_utc": "2026-10-22T07:48:46.567346+00:00"} -->
+
+<!-- re-report {"iteration": 1110, "iteration_id": "Iteration1110", "cycle_id": "RE-C041", "outcome": "completed", "body_sha256": "e44bbdc3e6a7045b499c17a1bbdcc7d32cabe97f775bd4032823a7a7a1f4a797"} -->
+# Iteration1110 - the r1 review's four gates are closed (RE-C041 r2)
+
+**Outcome: the r1 review's gates are closed by measurement, not by assertion.** The review found the original acceptance unmet
+on four counts; this iteration closes each of them in one real Tk session per arm, at the realized scales 1/2.
+
+## 1. The readback is observed in a POST-CANCEL ordinary actor re-entry
+
+The route is now: order (4443) -> the authored 568 close -> re-entry #1 (the cancel is taken from the page that re-entry
+actually showed, [886, 892, 6645, 4391]) -> the authored cancel 4502 -> the close -> **re-entry #2** (the marker click, the page
+it shows: [886, 892, 6645, 4391]) -> **the policy readback observed IN that re-entry** -> the dismissal -> the world movement,
+which resumes and settles on the cell [71, 79]. The readback taken in the session right after the close is no longer the
+observation; the post-cancel re-entry reads POLICY_SET with the native code 1 and the authored policy name.
+
+## 2. The cancel-to-close connection is ablated and restored in-session
+
+The port's close path ends in `interaction.DialoguePresentation.receive`, so the ablation removes the presentation's CLEAR
+for that execution. The close then cannot complete: the page stays open and the port shows its own visible error ("calculated
+Земфира close header did not clear the presentation"). The established order's readback is **UNCHANGED** - identical **BY
+CONSTRUCTION**, because the close touches neither the policy state nor the session state; this does **not** exclude a
+clear-on-close alternative. The connection is restored in-session and the **same route is retried** to its end, where the
+cancel closes the dialogue and the post-cancel re-entry reads the order back.
+
+## 3. The required PACKAGED SOURCE is refused after an order exists, and restored
+
+The packaged source is the configured RL_5 entry rows read through the port's own loader. It is broken for the post-cancel
+re-entry, so the re-entry fails closed with the port's own visible error ("saved variable 'L23_zevfira_povtor' is absent") and
+publishes no page, while the **established order survives**. The packaged source is restored in-session and the **same
+re-entry is retried**, opening the page and reading the order back. The authoritative saves are not touched.
+
+## 4. The phase frames, the preservation comparison and the acquisition-time pins
+
+Each arm retains the frames of the page 4394 with the 4502 row, the world after the cancel, the post-cancel re-entry, the
+refused re-entry and the ablated close. The session invariants are compared across the route, the input pins are recorded at
+acquisition time (both re-entries' marker coordinates and the page each showed), and the packaged dialogue member's digest
+**as read** (sha256 `1b3157142f5a0cf29f131853aaf83019f01a9c9b29847f9b1fe13a31cb98ace0`) is recorded next to the patched
+harness's hash and the retained base harness's hash
+(`c1936138253e4f21db0fa11af4c9bf00baef0cb55e1ab276f5ed55611ef4ae2a`).
+
+## Acceptance
+
+Six arms, all clean (0 errors, 0 failures, 0 callback exceptions), the realized scale measured from the session's own output
+(the composed canvas 1024x768 at scale 1, 512x384 at scale 2):
+
+| arm | scale | post-cancel re-entry | readback | ablation / refusal | resumed cell |
+|---|---|---|---|---|---|
+| ally-4502-post | 1 | [886, 892, 6645, 4391] | POLICY_SET (code 1) | - | [71, 79] |
+| ally-4502-post | 2 | [886, 892, 6645,  4391] | POLICY_SET (code 1) | - | [71, 79] |
+| ally-4502-close-ablation | 1 | [886, 892, 6645, 4391] | POLICY_SET (code 1) | the clear removed once; the order unchanged; the connection restored | [71, 79] |
+| ally-4502-close-ablation | 2 | [886, 892, 6645, 4391] | POLICY_SET (code 1) | as above | [71, 79] |
+| ally-4502-source-refusal | 1 | [886, 892, 6645, 4391] | POLICY_SET (code 1) | the packaged source refused ("L23_zevfira_povtor is absent"); the order survived; the source restored | [71, 79] |
+| ally-4502-source-refusal | 2 | [886, 892, 6645, 4391] | POLICY_SET (code 1) | as above | [71, 79] |
+
+## Limits
+
+The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were
+never observed, so this is a calculated composition and not native parity. The port's native ally DECISION stays unsupported.
+The order's survival across the cancel is a property of the port's code path, not a native observation, and the clear-on-close
+alternative is excluded structurally by the code rather than by the ablation. The native 892/900 results, the native closure and
+the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete.
+
+## Next
+
+The r2 interval continues: the next start (1111) closes the remaining review qualifications that are not per-run observations
+- the session-invariant comparison (the original owner/items/quests/diary/RNG invariants) and the explicit comparison of the
+presentation and the modal-input behaviour between the composed arm and the ablated arm - and the interval's third start (1112)
+closes it or the r2 review is requested.
+<!-- /re-report -->

@@ -1,0 +1,242 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1110,
+  "cycle_id": "RE-C041",
+  "cycle_revision": 2,
+  "title": "The r1 review's four gates are closed: the policy readback is observed in a POST-CANCEL ordinary actor re-entry, the cancel-to-close connection is ablated and restored in-session, the required PACKAGED SOURCE is refused after an order exists and restored, and the phase frames, the preservation comparison and the acquisition-time pins are recorded",
+  "status": "R1_REVIEW_GATES_CLOSED",
+  "missing_gameplay_contract": "None for the r1 review's gates: the post-cancel re-entry, the cancel-to-close ablation/restoration, the required packaged-source refusal/restoration and the phase frames/pins/provenance are all accepted. The native reply selection, the native close and the native re-entry stay unobserved, so the route remains a calculated PORT_ONLY composition.",
+  "method": "The retained RE-C037 ally harness and the Iteration1108/1109 composed harnesses were patched into runs/iteration1110-ally-cancel-post/viewer_verify.py (built by runs/iteration1110-ally-cancel-post/build_harness.py) with three arms, each driven through the production viewer path in a real Tk event loop: ally-4502-post (the composed route with the POST-cancel ordinary actor re-entry), ally-4502-close-ablation (the presentation's CLEAR - the port's close connection - removed, then restored in-session with the same route retried) and ally-4502-source-refusal (the required packaged source broken for the post-cancel re-entry, then restored in-session with the same re-entry retried).",
+  "uncertainty_reduced": [
+    "THE READBACK IS NOW OBSERVED IN A POST-CANCEL ORDINARY ACTOR RE-ENTRY (PROVEN_RUNTIME): the route is order (4443) -> the authored 568 close -> re-entry #1 (the cancel is taken from the page that re-entry actually showed, [886, 892, 6645, 4391]) -> the authored cancel 4502 -> the close -> re-entry #2 (the marker click, the page it shows: [886, 892, 6645, 4391]) -> THE POLICY READBACK OBSERVED IN THAT RE-ENTRY, which reads POLICY_SET with the native code 1 and the authored policy name -> the dismissal -> the world movement, which resumes and settles on the cell [71, 79]. The readback taken in the session right after the close is no longer the observation.",
+    "THE CANCEL-TO-CLOSE CONNECTION IS ABLATED AND RESTORED IN-SESSION (PROVEN_RUNTIME): the port's close path ends in interaction.DialoguePresentation.receive, so the ablation removes the presentation's CLEAR for that execution. The close then cannot complete - the page stays open and the port shows its visible error 'calculated Земфира close header did not clear the presentation' - the established order's readback is UNCHANGED (identical BY CONSTRUCTION, because the close touches neither the policy state nor the session state; this does NOT exclude a clear-on-close alternative), the connection is restored in-session and the SAME route is retried to its end, where the cancel closes the dialogue and the post-cancel re-entry reads the order back.",
+    "THE REQUIRED PACKAGED SOURCE IS REFUSED AFTER AN ORDER EXISTS AND RESTORED IN-SESSION (PROVEN_RUNTIME): the packaged source is the configured RL_5 entry rows read through the port's own loader, and it is broken for the post-cancel re-entry - the re-entry fails closed with the port's own visible error \"saved variable 'L23_zevfira_povtor' is absent\" and publishes no page, while the established order survives - the packaged source is restored in-session and the SAME re-entry is retried, opening the page and reading the order back. The authoritative saves are not touched.",
+    "THE PHASE-SPECIFIC FRAMES, THE PRESERVATION COMPARISON AND THE ACQUISITION-TIME PINS ARE RECORDED (PROVEN_RUNTIME): each arm retains the frames of the page 4394 with the 4502 row, the world after the cancel, the post-cancel re-entry, the refused re-entry and the ablated close; the session invariants (the party roster, the session state, the world position, the camera, the delivered-page count) are compared across the route; the input pins are recorded at acquisition time (the marker click coordinates of both re-entries and the page each one showed), and the packaged dialogue member's digest AS READ (sha256 1b3157142f5a0cf29f131853aaf83019f01a9c9b29847f9b1fe13a31cb98ace0) is recorded next to the patched harness's hash and the retained base harness's hash (c1936138253e4f21db0fa11af4c9bf00baef0cb55e1ab276f5ed55611ef4ae2a).",
+    "The realized scale is measured from the session's own output: the composed canvas is 1024x768 at the requested scale 1 and 512x384 at the requested scale 2."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None: the acceptance drives the EXISTING production path and adds no new production behaviour.",
+    "executable_behavior_added": "The consumer acceptance itself: the post-cancel re-entry observation, the cancel-to-close ablation with its in-session restoration, and the required packaged-source refusal with its in-session restoration.",
+    "harness": "runs/iteration1110-ally-cancel-post/viewer_verify.py (built by runs/iteration1110-ally-cancel-post/build_harness.py from the retained RE-C037 ally harness and the Iteration1108/1109 composed harnesses)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1110-ally-cancel-post/build_harness.py",
+      "runs/iteration1110-ally-cancel-post/viewer_verify.py",
+      "runs/iteration1110-ally-cancel-post/post-scale1/acceptance.json",
+      "runs/iteration1110-ally-cancel-post/post-scale2/acceptance.json",
+      "runs/iteration1110-ally-cancel-post/close-ablation-scale1/acceptance.json",
+      "runs/iteration1110-ally-cancel-post/close-ablation-scale2/acceptance.json",
+      "runs/iteration1110-ally-cancel-post/source-refusal-scale1/acceptance.json",
+      "runs/iteration1110-ally-cancel-post/source-refusal-scale2/acceptance.json"
+    ],
+    "acceptance": [
+      {
+        "arm": "ally-4502-post",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "policy_name_after_post_cancel_reentry": "CMD_ALLY_ALL_TARGET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "phase_frames": [
+          "phase-after-4391-cancel.png",
+          "phase-after-4502.png",
+          "phase-after-reopen2.png"
+        ]
+      },
+      {
+        "arm": "ally-4502-post",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "policy_name_after_post_cancel_reentry": "CMD_ALLY_ALL_TARGET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "phase_frames": [
+          "phase-after-4391-cancel.png",
+          "phase-after-4502.png",
+          "phase-after-reopen2.png"
+        ]
+      },
+      {
+        "arm": "ally-4502-close-ablation",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "policy_name_after_post_cancel_reentry": "CMD_ALLY_ALL_TARGET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "phase_frames": [
+          "phase-after-4391-cancel.png",
+          "phase-after-4502.png",
+          "phase-after-ablated-close.png",
+          "phase-after-reopen2.png"
+        ],
+        "ablated_close_hits": 1,
+        "ablated_close_error": "calculated Zemfira close header did not clear the presentation",
+        "ablated_close_left_page_open": true,
+        "order_unchanged_by_ablated_close": true,
+        "close_connection_restored": true
+      },
+      {
+        "arm": "ally-4502-close-ablation",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "policy_name_after_post_cancel_reentry": "CMD_ALLY_ALL_TARGET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "phase_frames": [
+          "phase-after-4391-cancel.png",
+          "phase-after-4502.png",
+          "phase-after-ablated-close.png",
+          "phase-after-reopen2.png"
+        ],
+        "ablated_close_hits": 1,
+        "ablated_close_error": "calculated Zemfira close header did not clear the presentation",
+        "ablated_close_left_page_open": true,
+        "order_unchanged_by_ablated_close": true,
+        "close_connection_restored": true
+      },
+      {
+        "arm": "ally-4502-source-refusal",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "policy_name_after_post_cancel_reentry": "CMD_ALLY_ALL_TARGET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "phase_frames": [
+          "phase-after-4391-cancel.png",
+          "phase-after-4502.png",
+          "phase-after-reopen2-refused.png",
+          "phase-after-reopen2.png"
+        ],
+        "refused_reentry_error": "saved variable 'L23_zevfira_povtor' is absent",
+        "refused_reentry_published_page": false,
+        "order_survived_the_refused_reentry": "POLICY_SET",
+        "packaged_source_restored": true,
+        "broken_packaged_source": "L23_zevfira_povtor removed"
+      },
+      {
+        "arm": "ally-4502-source-refusal",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "policy_name_after_post_cancel_reentry": "CMD_ALLY_ALL_TARGET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "phase_frames": [
+          "phase-after-4391-cancel.png",
+          "phase-after-4502.png",
+          "phase-after-reopen2-refused.png",
+          "phase-after-reopen2.png"
+        ],
+        "refused_reentry_error": "saved variable 'L23_zevfira_povtor' is absent",
+        "refused_reentry_published_page": false,
+        "order_survived_the_refused_reentry": "POLICY_SET",
+        "packaged_source_restored": true,
+        "broken_packaged_source": "L23_zevfira_povtor removed"
+      }
+    ],
+    "harness_sha256": "fff80a8c37e53c0d011a7704772ab2103dd49b0aef90f81d2fccbab347c22163",
+    "base_harness_sha256": "c1936138253e4f21db0fa11af4c9bf00baef0cb55e1ab276f5ed55611ef4ae2a",
+    "packaged_member_digest": {
+      "member": "scripts\\dialogs\\l2_1\\l2_1.p362_zaletny_leader.d362.age.cs",
+      "sha256": "1b3157142f5a0cf29f131853aaf83019f01a9c9b29847f9b1fe13a31cb98ace0"
+    },
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, real Tk event loop)"
+  },
+  "remaining_limits": [
+    "The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were never observed, so this is a calculated composition and not native parity.",
+    "The port's native ally DECISION stays unsupported (the readback reports POLICY_SET with decision None and the decision_limit).",
+    "The order's survival across the cancel is a property of the port's code path, not a native observation; the clear-on-close alternative is excluded structurally by the code, not by the ablation.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete."
+  ],
+  "next_milestone": "The r2 interval continues: the next start (1111) must close the remaining r1-review qualifications that are not per-run observations - the session-invariant comparison (the original owner/items/quests/diary/RNG invariants) and the explicit comparison of the presentation and the modal-input behaviour between the composed arm and the ablated arm - and then the interval's third start (1112) closes it or the r2 review is requested.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1110
+  }
+}
