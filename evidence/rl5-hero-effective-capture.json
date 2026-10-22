@@ -372,7 +372,9 @@
     "bonus_constitution": 0,
     "clamp_limit": 30,
     "native_values": null,
-    "native_values_note": "The native's own seven values live at the client global DAT_121109A8+0x08 and +0xC0, filled when the heads interface is drawn. They were NOT observed in the capture runs, so they are null and the port refuses to publish an effective pair until the model reproduces them."
+    "native_values_note": "The native's own seven values live at the client global DAT_121109A8+0x08 and +0xC0, filled when the heads interface is drawn. They were NOT observed in the capture runs, so they are null and the port refuses to publish an effective pair until the model reproduces them.",
+    "sample": "the post-load-30s sample of runs/iteration1102-receiver-capture/native-sheet-samples.json",
+    "sample_note": "The five-second sample of the same run read the level 20, the sub-level 51 and the condition 1.0; the samples are different moments of the live session and must not be mixed. A native's own value may only be admitted together with the inputs of the SAME moment."
   },
   "contract": {
     "strength_accessor": "Client.dll FUN_12020620 - the proxy+0x50 record, modifier type 6, the bonus at proxy+0x16C, the clamp at DAT_12106AC0+0x8C",

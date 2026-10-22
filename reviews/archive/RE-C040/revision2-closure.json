@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C040",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "partial",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "extend_budget",
+  "iteration_range": [
+    1098,
+    1104
+  ],
+  "iterations": [
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104
+  ],
+  "counted_starts": 7,
+  "completed_reports": 7,
+  "recorded_outcomes": {
+    "1098": "completed",
+    "1099": "completed",
+    "1100": "completed",
+    "1101": "completed",
+    "1102": "completed",
+    "1103": "completed",
+    "1104": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "baseline_iteration": 1097,
+  "review_baseline": 1101,
+  "N": 3,
+  "interval_iterations": [
+    1102,
+    1103,
+    1104
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "next_review_baseline": 1104,
+  "next_N": 3,
+  "first_unused_iteration": 1105,
+  "review_by_iteration": 1107,
+  "remaining_cycle_capacity": 3,
+  "cycle_hard_max": 10,
+  "outcome": "PARTIAL: proxy inputs captured and model computes8/15,not native output or published pair; native arbitration remains mandatory,real caller/admission/lifecycle defects and original composed attribute acceptance remain open. SAME cycle final interval,not capacity or C039 repair.",
+  "review_path": "reviews/review-RE-C040-r2.md",
+  "review_sha256": "1ae0bd3f30ec2936a4d76c98f41d4602cd6f826d204d87f5fd486cbc2f104acb",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C040/task-plan-r2.md",
+      "sha256": "375c6a6ef30d4fdcd07a36812da1fef3b69e109a695b6e4ad58bcd22f499c823"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C040/iteration-reports-before-r3.md",
+      "sha256": "1f97d947673500a7dce7fa954abe0fbe0df73702ae27bc4d26b574c5ec88e66f"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C040/global-plan-before-r3.md",
+      "sha256": "1e5b6a5348d3d069c29d6a1569ff83992fabc662a6c1ba524e62daa7ede4652a"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C040/user-actions-before-r3.md",
+      "sha256": "7c297706fa3b07252f622a6fd6442cdf835c2ee79f82dc5698af370de36f9e60"
+    }
+  ],
+  "canonical_report_suffix_sha256": "811a37127f37bef0108317d1a12744d207a965a3d274b00e686e944801d2690e",
+  "original_completed_means_sha256": "6c94c5dcd3de94e2c412c85966a6bd9c2ff9f79685731ceec964368b761c699e",
+  "report_reset": false,
+  "reporter_required": false
+}

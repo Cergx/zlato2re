@@ -1,16 +1,16 @@
-<!-- re-reports {"cycle_id":"RE-C040","revision":2,"review_baseline":1101,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C040","revision":3,"review_baseline":1104,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C040 r2/G3,N3 NEW,original baseline1097,review1101,0/3 interval,cycle4/10,
-firstunused1102,review by1104/standing early criteria. r1 consumes1098–1101=4/4;
-four completed canonical reports,no unfinished/failed/interrupted IDs,cycle OPEN.
-Interval acceptance PARTIAL:stored-sheet values/native instance supported,not
-effective values or the original full consumer matrix. The old second-accessor
-“Agility” name is corrected to Constitution;dexterity is field3,shown separately.
-SAME source-backed current-Hero attribute/read-only consumer outcome:actual
-effective-pair producers/admission and original composed lifecycle/rendered
-acceptance remain. No capacity denominator,C039 repair or whole-sheet prerequisite.
+RE-C040 r3/G3,N3 NEW,original baseline1097,review1104,0/3 interval,cycle7/10,
+firstunused1105,review by1107/standing early criteria. r1 consumes1098–1101=4/4;
+r2 consumes1102–1104=3/3;seven completed canonical reports,no unfinished/failed/
+interrupted IDs,cycle OPEN. Three starts remain before mandatory honest closure.
+Interval acceptance PARTIAL:stored sheet supported;proxy inputs captured/model
+computed8/15,NOT observed native output or published effective values.
+Native arbitration stays mandatory;real caller area-case,admission/lifecycle
+and original scheduled/realized-scale composed ATTRIBUTE acceptance remain open.
+No capacity denominator,C039 repair,whole-sheet prerequisite,reset or reporter.
 
 RE-C039 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1088–1097=10/10 unique
 starts and ten completed canonical reports;no unfinished/failed/interrupted IDs.
@@ -26,14 +26,15 @@ Closure:reviews/archive/RE-C039/closure.json;review:reviews/review-RE-C039-r3.md
 Earlier C039 revision archives and all prior closures/reporting remain immutable.
 Canonical completion assertions are retained as history,qualified by final review.
 
-The preceding C039 activation/reporting is historical. For this OPEN-cycle r2,
-default verifies completed specialist/provider metadata and
-reviews/transitions/RE-C040-r1-to-r2.json with verify-revision,aligns STATE/sole
-NEXT preserving1101 and the review qualifications,then revise,NOT activate.
-Review:reviews/review-RE-C040-r1.md;byte-exact pre-revision reports/plan and
-revision1-closure:reviews/archive/RE-C040/. Every start/report below stays verbatim.
-NO reset and NO closed-cycle reporter for a superseded plan revision.
-Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1102.
+The preceding genuine-cycle activation/reporting remains historical. For OPEN
+r3,default verifies completed specialist/provider metadata and
+reviews/transitions/RE-C040-r2-to-r3.json with verify-revision,aligns STATE/sole
+NEXT preserving1104 and review qualifications,then revise,NOT activate.
+Review:reviews/review-RE-C040-r2.md;byte-exact r2 preimages/revision2-closure:
+reviews/archive/RE-C040/. Every1098–1104 start/report below stays verbatim.
+Review qualifies prior “exact/admitted/all gaps closed” assertions;canonical
+bodies are immutable history,not silently corrected or upgraded acceptance.
+Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1105.
 Only operator clears STOP. No new approval,user-only blocker or project-done claim.
 
 Append durable starts/reports through tools/re_workflow.py after these gates.

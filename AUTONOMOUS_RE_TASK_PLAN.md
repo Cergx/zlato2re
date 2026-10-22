@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C040","revision":2,"status":"active","type":"source-backed current-Hero attributes with admitted effective Strength/Constitution and live read-only consumer acceptance","global_milestone":"G3","baseline_iteration":1097,"review_baseline":1101,"N":3,"latest_review":"reviews/review-RE-C040-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C040","revision":3,"status":"active","type":"source-backed current-Hero attributes with admitted effective Strength/Constitution and live read-only consumer acceptance","global_milestone":"G3","baseline_iteration":1097,"review_baseline":1104,"N":3,"latest_review":"reviews/review-RE-C040-r2.md"} -->
 
 # RE-C040 — Current Hero attributes become usable session values
 
@@ -14,12 +14,13 @@ The remaining effective Strength/Constitution pair needs actual admitted proxy
 inputs and an independent native panel comparison, not the client's stored sheet
 substituted for the server record. No whole sheet/editor/levelling prerequisite.
 
-**RE-C040 r2/G3,N3 NEW,original baseline1097,review baseline1101,0/3 interval,
-cycle4/10,firstunused1102,review by1104** or standing early criteria.
-r1 consumes1098–1101=4/4, four completed canonical reports, no unfinished/failed/
-interrupted IDs; interval acceptance PARTIAL, cycle OPEN. All starts/reports stay.
-Review early on achieved outcome or standing route/safety criteria; N is a finite
-maximum, not three query tasks or a quota. No reporter/reset/renamed cycle.
+**RE-C040 r3/G3,N3 NEW,original baseline1097,review baseline1104,0/3 interval,
+cycle7/10,firstunused1105,review by1107** or standing early criteria.
+r1 consumes1098–1101=4/4;r2 consumes1102–1104=3/3;seven completed canonical
+reports,no unfinished/failed/interrupted IDs;acceptance PARTIAL,cycle OPEN.
+All seven starts/reports stay. Three starts remain before the hard ceiling;
+at ten close honestly,no r4 extension or renamed missing-edge campaign.
+N is a finite maximum,not three query tasks or a quota. No reporter/reset.
 
 **C039 CLOSED PARTIAL finalr3/G3,1088–1097=10/10**, ten completed canonical
 reports, no unfinished/failed/interrupted IDs; original baseline1087,final
@@ -30,20 +31,22 @@ scheduled/frozen two-scale matrix remain unmet. Its maximum was outside acceptan
 not the reason for partial closure. No r4, renamed aggregate hunt or acceptance
 repair campaign. Preserve every old start/report and all prior revision archives.
 
-Apply r2 only after default verifies completed specialist/provider metadata and
-the ready in-cycle revision receipt with verify-revision, aligns factual STATE/
-sole NEXT and runs revise, NOT activate. No reporter for this open cycle.
-The prior C039 close/reporting remains historical. Whole project incomplete.
+Apply r3 only after default verifies completed specialist/provider metadata and
+the ready in-cycle revision receipt with verify-revision,aligns factual STATE/
+sole NEXT and runs revise,NOT activate. Correct NEXT cycle5/10 to7/10.
+No reporter for this open cycle;historical closures/reporting stay unchanged.
+Whole project incomplete.
 
 ## Why this distinct outcome
 
-The r1 interval delivered source-backed STORED saved-Hero values and useful
-live rendering;the effective pair and original consumer acceptance remain open.
-This bounded readout is independently useful for character/inventory/combat
-without reopening C039 or pretending its acceptance passed. Capacity is a
-separate parked outcome:even effective Strength/Constitution are not its only
-inputs;base source,type0x1E participation and conditional inputs remain unresolved.
-Do not publish a denominator by substituting20.1,5/5 or base1.
+The r2 interval captured the known proxy,implemented the effective-value model
+and improved real stored-sheet consumer refusal/restoration verification. The
+computed pair8/15 is NOT native observed output and is NOT published. Keep native
+arbitration mandatory;recover the concrete client window/producer route rather
+than repeat25 guessed mouse targets. This remains one independently useful
+bounded attribute outcome,not capacity. The retained experience/base calculation
+does not establish capacity operand widths,type0x1E participation or scaling.
+Do not publish a denominator by substituting20.1,5/5,base1 or computed8/15.
 
 4502 branch coverage, C038 ally-state/nonzero inputs, native892/900 interaction,
 appearance, rarity, travel, terrain, voice and checkpoint polish remain parked.
@@ -52,27 +55,27 @@ framework, new capture infrastructure or an entire character-sheet subsystem.
 
 ## Existing anchors and required reuse
 
-- Retained1099 hero-reader/panel-producer/proxy-refresh/server-person-loader reads
-  recover creation-template names, sheet field order, the selected panel receiver
-  DAT_12110EFC and the server-record copy. Reuse those exact retained bodies;
-  do not repeat broad vtable/global censuses. The first two accessors are
-  Strength/Constitution, NOT Strength/Agility. Actual dexterity is field3.
-- Product1095 and retained proxy assignment/constructor identify the global's
-  lifecycle/vptr. Product1101 v2/v3 confirms owner+0x5C0 is the saved root sheet,
-  NOT the proxy server record. Read the KNOWN receiver pointer DAT_12110EFC first,
-  validate vptr/current actor key/cache, then its required fields. The1101 script
-  read owner global0x12110F28, not that receiver. No native-code injection.
-- Product1101 modifier-lookup/strength-accessor/row-applicability/rows-producer
-  artifacts supply concrete semantic anchors, not actual admitted runtime inputs.
-  Empty owner rows alone do not prove an uncaptured proxy cache empty. Needed
-  nonempty/mixed-flag paths require retained raw closure, precedence and native
-  rounding/operand-width checks; Ghidra lookup has dataflow warnings and the
-  rows-producer query has NO FUNCTION. A proven empty-row subset may suffice.
-- If direct receiver capture fails, repair that concrete route or enumerate
-  committed readable regions with VirtualQueryEx and bounded/control coverage.
-  Do NOT repeat the1101 blind13MiB/64KiB-window scan (155/208 unreadable).
-  Party candidate0x1 is invalid. Native panel output is an independent arbiter;
-  screenshot numbers alone do not justify a computed effective model.
+- Product1102 and runs/iteration1102-receiver-capture/ capture DAT_12110EFC's
+  actual proxy,vptr0x12131340,key1,server record,30 slots/23 occupied rows,
+  bonuses0/0,flag1 and runtime clamp30. Reuse the known route,no heap census.
+  The captured flat type7 rows yield computed8/15;not native observed output.
+- evidence/rl5-hero-effective-capture.json identifies the30s sample with
+  level/sublevel21/16,condition0.7286111116409302. The5s values20/51/1.0 are a
+  different sample. Capture native output and required inputs contemporaneously;
+  actor key alone does not authorize a cross-time join. native_values is null.
+- Reuse retained1099/1101/1102 native producer/accessor bodies and1103's bounded
+  model. Code selects flat before percent before maximum;unneeded general
+  semantics/operand-width/float parity are not proven by invented test outputs.
+  No whole modifier engine or server-row producer census is a prerequisite.
+- Native UI route:retained FUN_120604B0 creation/update,FUN_1203C6A4 caller,
+  FUN_1205E0CC producer and FUN_1205E7EC copy. Trace actual window handle/state/
+  event and producer object/timing;per-frame604B0 call is not character-sheet
+  opening proof. +0x08 is reused;+0xC0 zero is not proof of nonexecution or a
+  validated durable output buffer. No font-as-interface-script hunt,another
+  undirected HUD sweep,broad globals/vtables or injected native call/forced values.
+- Twenty-five retained candidate attempts did not observe numeric panel output;
+  keyboard is unavailable in that harness,not globally disproven. Follow the
+  concrete client route under live runtime/ownership/cleanup gates.
 - Existing ScriptPersonOwnerBinding/CurrentInventory and production input_play
   own calculated fresh Hero identity, inventory and session transitions. Reuse
   existing resolver/host paths and current input/render controls; discover exact
@@ -134,27 +137,38 @@ Permanent tests only for plausible consumer-visible value/identity/error/transit
 bugs, not copied tag names, wiring, diagnostic echoes or wording. Parent owns runtime
 verification after owner planning; reviewer does not run implementation/tests.
 
-### r1 acceptance corrections — remaining work, not a new outcome
+### r2 acceptance corrections — remaining work, not a new outcome
 
-The1099/1100 matrix proves useful real rendered stored values, real absent/
-truncated-save refusals and ordinary same-session source restoration/re-read.
-It does NOT finish the original matrix: formatter restoration never reopens,
-same_owner:true is literal, foreign identity replaces the whole capture loader,
-and no owner invalidation/gameplay transition or invariant comparison is exercised.
-refresh_session_hero_attributes currently admits by area only, without current
-owner/scene_changed invalidation; connect the bounded record to the actual owner
-lifecycle rather than retaining stale values as current after a transition.
+1104 now enters the real Tk mainloop,reads an actual foreign name-capture file
+through the real loader,and restores/reopens both source and connection in the
+same session. Ten retained result rows have no captured errors/failures/callback
+errors and six production pins match. Preserve these useful stored-sheet results.
+But all cases run inside ONE callback using update/update_idletasks,not separately
+scheduled/settled gameplay states;realized_scale is null in all ten records.
+same_owner compares live area/provenance;RL_5 has no current_person_owner component.
+Fixed360x72 crops may move with the label and truncate semantic output;mean-gray
+change alone is not BOTH effective values rendered. Hashes are collected at exit,
+omit effective/doctored input identities,and reruns/path tags can overwrite output.
 
-Finish ordinary connection restore/reopen, actual capture-file/loader failures
-and same-owner retry, real selection, invalidation and a supported gameplay
-transition with owner/items/quests/diary/RNG continuity. Observe each state through
-scheduled callbacks on one pinned production/harness/input revision at scales1/2.
-Use fixed meaningful output regions/semantic expectations, not shrinking-label
-tobytes inequality. Record requested AND realized scale and identities at
-acquisition, with distinct immutable paths for each arm/restoration/scale.
-Stored-sheet and effective pair stay explicitly distinct in the same consumer.
-No tests that only echo labels/wiring. Combine implementation and consumer proof
-where possible, not three acceptance-only milestones.
+The actual effective consumer FAILS EARLIER than missing native arbitration:
+state area is rl_5,capture area is RL_5,and loader compares case-sensitively.
+All ten retained1104 labels show this mismatch. Repair the existing identity
+convention,not an input-specific bypass. Loader currently checks optional area/
+slot only;metadata digests/actor/vptr are stored,not enforced. Required row/flag/
+bonus/clamp fields can default silently. Before publication enforce the bounded
+existing source/save/actor contract and actual current-session lifecycle through
+real callers;foreign stored refusal must not leave an old effective pair beside it.
+Do not add generic schema/observer infrastructure.
+
+Finish actual selection,owner/scene invalidation and a supported gameplay
+transition with owner/items/quests/diary/RNG continuity. Use separately scheduled
+settled observations and actual requested/realized scale,source/harness/input
+identities at acquisition on one pinned revision;retain distinct immutable
+positive/refused/ablated/restored paths. Real effective-input failures must reach
+the production loader and restore/retry in-session with the same admitted owner.
+No invented native_values positive or one-line-after(0) acceptance substitute.
+This is C040 ATTRIBUTE acceptance;C039's carried-weight matrix remains historical,
+not a prerequisite or reopened repair campaign. Combine feature and consumer proof.
 
 
 ## Completed means
@@ -170,18 +184,18 @@ partial if it cannot deliver this outcome; native whole-sheet parity is not need
 
 ## Review, bottlenecks and boundaries
 
-Review after three NEW unique starts above1101 (by1104), on achieved outcome,
-materially invalidated route/scope, necessary protected-file change, or repeated
+Review after three NEW unique starts above1104 (by1107),on achieved outcome,
+materially invalidated route/scope,necessary protected-file change,or repeated
 equivalent failures with no useful in-plan alternative. Local query/harness
-repairs, following required producers and changed methods within target stay
-in-plan. Cycle hard ceiling10; four starts already consumed, six remain in total.
-No review per query, renamed outcome, erased start or weaker consumer acceptance.
+repairs,following required producers and changed methods within target stay
+in-plan. Cycle hard ceiling10;seven starts consumed,three remain in total.
+At the ceiling close honestly with unchanged unmet gates;no r4 extension,
+renamed outcome,erased start or weaker consumer/native-publication acceptance.
 
-r1 operational proxy:1098 template integration,1099 saved consumer/real exception
-fix,1100 identity arbitration/hardening,1101 static/runtime recovery with no new
-production behavior. Useful uncertainty reduction; blind-window scanning and
-overstated consumer acceptance are demonstrated bottlenecks. Reuse the known
-receiver and one ordinary scheduled matrix, not new cache/observer/provenance
+r2 operational proxy:1102 input capture/research,1103 model/refusal integration,
+1104 acceptance-only repair. Known-receiver reuse worked;guessed mouse sweeps and
+overstated acceptance remain demonstrated bottlenecks. Attack the concrete UI/
+producer route and real session defects,not new generic cache/observer/provenance
 frameworks. CPU/speedup/time/usage benefit unmeasured.
 
 Current owner remains calculated/admitted, not general native identity/save
@@ -201,13 +215,13 @@ model fallback. UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
 
 ## Transition provenance
 
-Interval review:reviews/review-RE-C040-r1.md,decision:extend_budget,
-acceptance_met:false,cycle_closed:false. Verbatim r1 plan/reports/global/actions
-preimages:reviews/archive/RE-C040/;revision1-closure.json records all four starts.
-Pre-revision recovery:reviews/transitions/RE-C040-r1-to-r2.pre-revision.json.
-Ready receipt:reviews/transitions/RE-C040-r1-to-r2.json,written LAST.
-REPORTS metadata changes only; every1098–1101 start/report remains byte-exact.
+Interval review:reviews/review-RE-C040-r2.md,decision:extend_budget,
+acceptance_met:false,cycle_closed:false. Verbatim r2 plan/reports/global/actions
+preimages:reviews/archive/RE-C040/;revision2-closure.json records all seven starts.
+Recovery:reviews/transitions/RE-C040-r2-to-r3.pre-revision.json.
+Ready receipt:reviews/transitions/RE-C040-r2-to-r3.json,written LAST.
+REPORTS metadata changes only;every1098–1104 start/report remains byte-exact.
 Default verifies provider metadata and verify-revision,aligns STATE/sole NEXT
-preserving Iteration1101/lessons/history and review qualifications,then revise
-(NOT activate),status/live gates and begin1102 ONCE. No reporter or report reset,
-no new approval gate, whole-project completion or change to historical closures.
+preserving Iteration1104/lessons/history and r2 review qualifications,then revise
+(NOT activate),status/live gates and begin1105 ONCE. No reporter or report reset,
+new approval gate,whole-project completion or change to historical closures.

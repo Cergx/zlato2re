@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "kind": "strategist_revision_verification",
+  "cycle_id": "RE-C040",
+  "revision": 3,
+  "status": "verified_before_ready_receipt",
+  "plan_and_reports_metadata": {
+    "cycle_id": "RE-C040",
+    "revision": 3,
+    "review_baseline": 1104,
+    "N": 3
+  },
+  "preserved_iterations": [
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104
+  ],
+  "canonical_report_suffix_byte_exact": true,
+  "canonical_report_suffix_sha256": "811a37127f37bef0108317d1a12744d207a965a3d274b00e686e944801d2690e",
+  "original_completed_means_byte_exact": true,
+  "original_completed_means_sha256": "6c94c5dcd3de94e2c412c85966a6bd9c2ff9f79685731ceec964368b761c699e",
+  "archives_byte_exact": true,
+  "modified_file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2ee9f7fa907424772b21a9e2521f1e2561289c17382dff9e0495486fc7771679",
+    "AUTONOMOUS_RE_REPORTS.md": "03b366b3cd9686ccb2bd6ba34708fe8823d94af774a22305f6a939216aae20a4",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "84b845dbcb224514a6fb92f2a6aa42834f881dfc9658a3cc3a9248ee9b01640a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "022567b8848e22f49540183730796e492941affba82c2ec29aca863f74978be6",
+    "reviews/review-RE-C040-r2.md": "1ae0bd3f30ec2936a4d76c98f41d4602cd6f826d204d87f5fd486cbc2f104acb"
+  },
+  "nonowner_snapshot_unchanged": true,
+  "nonowner_snapshot_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "7536415046e0e137bb8358e509cc450049f002b6411db4be31def3f6aa722d36",
+    "reviews/workflow-status.json": "b5375511f5250b426e8180c1974e20167ecbf97057835b6c5ac1105aed28c3ba",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "269c2335b2af20039681b630e86de24299afc25af078872af71c18173b0309a6",
+    "replay/hero_effective.py": "ca3436305c0b51ad7c24ec0983c1dbaa558af2593a948cc9b5de64df58e16e63",
+    "replay/hero_record.py": "65b1f5cc0dfdf1fd83c5f8b21b53e9d37a7b0f9bd504b2090fbb3bf32e91b5a8",
+    "replay/input_play.py": "e37ec425417af43edbf627a69b3af7d75d4a0aeee98faf7cc70c0e9fa412a426",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "tests/test_hero_effective.py": "222cd9201776578f31056907c4af8982c003f6e597a8afc2fce265ecc0e9da76",
+    "evidence/product-iteration-1102.json": "7f2992ca876d238faf2cb6a58e19486537f394d5241e88100d76cb5229e4f421",
+    "evidence/product-iteration-1103.json": "ad9c59f0f4425175c580eaacbd3e43e117740ee40e607ba39627a7aba165b51d",
+    "evidence/product-iteration-1104.json": "3874713b0cf78db452f8f1c5ed905ad62405b5178a5fb9c27781d5134c491ddf",
+    "evidence/rl5-hero-effective-capture.json": "d5f8f94fb08ae157213c90033aa9ba015622d4c1518f1b743b164453a1d5556b"
+  },
+  "retained_native_runs": [
+    {
+      "run": "iteration1102-receiver-capture",
+      "cleanup_ok": true,
+      "errors": [],
+      "sample_labels": [
+        "post-load-5s",
+        "post-load-15s",
+        "post-load-30s"
+      ],
+      "other_keys": [
+        "schema",
+        "iteration",
+        "written_utc",
+        "instrumentation",
+        "saved_blocks",
+        "sample_errors",
+        "verdicts"
+      ]
+    },
+    {
+      "run": "iteration1102-receiver-arbiter",
+      "cleanup_ok": true,
+      "errors": [],
+      "sample_labels": [
+        "post-load-5s",
+        "post-load-15s",
+        "post-load-30s"
+      ],
+      "other_keys": [
+        "schema",
+        "iteration",
+        "written_utc",
+        "instrumentation",
+        "saved_blocks",
+        "sample_errors",
+        "verdicts"
+      ]
+    },
+    {
+      "run": "iteration1102-panel-open",
+      "cleanup_ok": true,
+      "errors": [],
+      "sample_labels": [
+        "post-load-5s",
+        "post-load-15s",
+        "post-load-30s",
+        "panel-opened"
+      ],
+      "other_keys": [
+        "schema",
+        "iteration",
+        "written_utc",
+        "instrumentation",
+        "saved_blocks",
+        "sample_errors",
+        "verdicts",
+        "panel_open_results"
+      ]
+    },
+    {
+      "run": "iteration1102-hud-sweep",
+      "cleanup_ok": true,
+      "errors": [],
+      "sample_labels": [
+        "post-load-5s",
+        "post-load-15s",
+        "post-load-30s",
+        "panel-opened"
+      ],
+      "other_keys": [
+        "schema",
+        "iteration",
+        "written_utc",
+        "instrumentation",
+        "saved_blocks",
+        "sample_errors",
+        "verdicts",
+        "panel_open_results"
+      ]
+    },
+    {
+      "run": "iteration1103-portrait-variants",
+      "cleanup_ok": true,
+      "errors": [],
+      "sample_labels": [
+        "post-load-5s",
+        "post-load-15s",
+        "post-load-30s",
+        "panel-opened"
+      ],
+      "other_keys": [
+        "schema",
+        "iteration",
+        "written_utc",
+        "instrumentation",
+        "saved_blocks",
+        "sample_errors",
+        "verdicts",
+        "panel_open_results"
+      ]
+    },
+    {
+      "run": "iteration1103-world-clicks",
+      "cleanup_ok": true,
+      "errors": [],
+      "sample_labels": [
+        "post-load-5s",
+        "post-load-15s",
+        "post-load-30s",
+        "panel-opened"
+      ],
+      "other_keys": [
+        "schema",
+        "iteration",
+        "written_utc",
+        "instrumentation",
+        "saved_blocks",
+        "sample_errors",
+        "verdicts",
+        "panel_open_results"
+      ]
+    }
+  ],
+  "retained_consumer_results": [
+    {
+      "directory": "ablation-missing-scale1",
+      "requested_scale": 1,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "ablation-missing-scale2",
+      "requested_scale": 2,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "refusal-foreign-identity-scale1",
+      "requested_scale": 1,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "refusal-foreign-identity-scale2",
+      "requested_scale": 2,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "refusal-missing-scale1",
+      "requested_scale": 1,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "refusal-missing-scale2",
+      "requested_scale": 2,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "refusal-truncated-scale1",
+      "requested_scale": 1,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "refusal-truncated-scale2",
+      "requested_scale": 2,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "restored-missing-scale1",
+      "requested_scale": 1,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    },
+    {
+      "directory": "restored-missing-scale2",
+      "requested_scale": 2,
+      "realized_scale": null,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "current_source_pins_match": true,
+      "effective_refusal": " and Constitution are not available: the admitted capture is for area 'RL_5', not 'rl_5'"
+    }
+  ],
+  "retained_mouse_attempts": 25,
+  "all_attempts_copy_0xC0_zero": true,
+  "zero_observations_prove_producer_nonexecution": false,
+  "effective_capture_sample": "post-load-30s",
+  "sample_fields_match_capture": true,
+  "runtime_tests_builds_research_rerun": false,
+  "reviewer_actions": "Read-only workflow status and retained-data/accounting/hash/path verification; owner review/plan/report-metadata/user-actions/archives only. Parent verifies runtime changes after specialist completion.",
+  "closed_cycle_reporter_input_paths": []
+}

@@ -53,5 +53,6 @@
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
     "recorded_at_iteration": 1102
-  }
+  },
+  "correction_after_review_RE_C040_r2": "CORRECTION_AFTER_REVIEW_RE_C040_r2: the capture in evidence/rl5-hero-effective-capture.json was written from the LAST sample of the capture run - the post-load-30s one - so the admitted level, sub-level and condition are 21, 16 and 0.7286111116409302, NOT the 20, 51 and 1.0 of the five-second sample that the Iteration1102 and Iteration1103 evidence text quoted. The capture's own sample must be named in the evidence and the two samples must not be mixed: the native's own values must come from the SAME moment as the inputs, and a zero at +0xC0 or a reused +0x08 region must never be read as proof that the producer did not run."
 }
