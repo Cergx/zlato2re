@@ -614,3 +614,60 @@ matrix are not exercised.
 `evidence/product-iteration-1105.json`, `runs/iteration1105-receiver-fix/suite.log`, `replay/hero_effective.py`,
 `tests/test_hero_effective.py`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1106, "iteration_id": "Iteration1106", "cycle_id": "RE-C040", "started_utc": "2026-10-22T03:31:08.944112+00:00"} -->
+
+<!-- re-report {"iteration": 1106, "iteration_id": "Iteration1106", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "88f240ff1797351b3032aa8e0fae9cc39af970eb8258a0b59d85cb75ee680415"} -->
+# Iteration1106 — RE-C040 r3/G3 (2/3 starts) — the concrete heads-window route
+
+**Outcome**: the route the r2 and r3 reviews both demanded is recovered. The heads object is a **named UI object**, not a
+packaged interface and not a HUD button; the native's seven values are **produced per frame into a region the game itself
+overwrites**, so a zero at the durable copy is not evidence that no panel was drawn; and the gate is the **window's creation**,
+which fails while the interface's template is not loaded.
+
+## The heads object is a named UI object (PROVEN_STATIC)
+
+The client's UI accessor `FUN_1202FE38(ui, name)` compares the name stored at the object's `+0x20` with the requested name and,
+when they differ, loads the object through `FUN_1200454c(ui+4, name, 0)` and copies the name into `+0x20`. The client's string
+`heads_interface` is therefore a **lookup key in the UI's named-object table**.
+
+It is **not** the font the packaged scripts name: the scripts carry `button_heads_interface` (the game's own script font name
+for the menu buttons), while the client asks for `heads_interface` — a different name, so the earlier reading of it as the
+panel's font is wrong and the object it names is a window/interface template.
+
+## The values are produced per frame into a region the game overwrites
+
+The panel producer `FUN_1205E0CC` writes the seven accessors' values at the heads object's `+0x08`. The disposable run showed
+that region holding the game's own per-actor info **pointers** after a world click, while the durable `+0xC0` copy — the one the
+scene setup makes from `+0x08` — still read zero.
+
+Two consequences, and the second is the review's own finding: the values are observable either **at the moment of production**
+or in the **rendered panel text**, and a zero at `+0xC0` is **not** evidence that no panel was drawn.
+
+## The window's creation is the gate
+
+The per-frame UI update `FUN_1203C6A4` calls the heads draw `FUN_120604B0(DAT_121109A8, 1)`, which creates the window through
+the UI manager (`FUN_120223B8`) **before** it produces the content with `FUN_120661CC`. While that creation fails — the
+interface's template not being loaded — the panel producer never runs and there is no native value to read at all.
+
+## The route is now precise
+
+1. resolve the UI's named object `heads_interface` to its packaged resource through the object loader's name-to-resource
+   mapping (`FUN_1200454c`);
+2. find the action that loads it;
+3. load it in the disposable session, and read the native's own seven values **at the producer's write** or in the **rendered
+   panel**;
+4. admit that native value with the capture and publish the pair in the same read-only consumer.
+
+## Still open
+
+The native's own Strength and Constitution are still not observed, so the effective pair is still **not published** and the
+label still names that refusal. The r2 review's remaining acceptance items also stay open: the realized scale is not measured
+from the session's own output, the harness runs its cases inside one synchronous callback, and the item selection, the owner
+invalidation, the gameplay continuity and the scheduled/frozen two-scale composed matrix are not exercised.
+
+## Artifacts
+
+`evidence/product-iteration-1106.json`, `runs/iteration1106-interface-loader/query-console.log`,
+`runs/iteration1106-interface-loader/decompiled-1202fe38.c`.
+<!-- /re-report -->
