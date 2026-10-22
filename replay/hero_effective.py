@@ -172,12 +172,36 @@ def effective_attribute(capture, index, wanted_type, bonus_offset):
             'effective': clamped}
 
 
+#: The capture fields the model REQUIRES. A missing one is a refusal,
+#: never a silent default: the level, the sub-level and the condition
+#: decide which rows apply, the bonuses and the clamp decide the result,
+#: and the rows and the record are the lookup's input.
+REQUIRED_CAPTURE_FIELDS = (
+    'server_record', 'rows', 'flag', 'level', 'sublevel', 'condition',
+    'bonus_strength', 'bonus_constitution', 'clamp_limit', 'native_values',
+)
+
+
+def require_capture_fields(capture):
+    """Refuse a capture that does not carry every required input."""
+    missing = [name for name in REQUIRED_CAPTURE_FIELDS
+               if capture.get(name) is None]
+    if missing:
+        raise EffectiveAttributeError(
+            'the admitted capture has no %s' % ', '.join(missing))
+    if not capture.get('actor_key'):
+        raise EffectiveAttributeError(
+            'the admitted capture names no actor')
+    return True
+
+
 def effective_attributes(capture):
     """The effective Strength and Constitution of the captured actor.
 
     The model must reproduce the NATIVE'S OWN values, which the capture
     carries; when it does not, nothing is published.
     """
+    require_capture_fields(capture)
     strength = effective_attribute(capture, 0, STRENGTH_MODIFIER_TYPE,
                                    'bonus_strength')
     constitution = effective_attribute(capture, 1, CONSTITUTION_MODIFIER_TYPE,
@@ -207,6 +231,39 @@ def describe_effective_pair(values, provenance):
         % (values['strength'], values['constitution'], provenance))
 
 
+def _check_capture_digests(capture):
+    """The capture's own source digests must still hold.
+
+    The capture names the client and the save it was read from; if either
+    has changed, the captured values no longer describe the session's
+    bytes and the capture is refused rather than published.
+    """
+    import hashlib
+    from automation.host_paths import resolve_host_path
+
+    expected = {
+        'client_dll_sha256': resolve_host_path('authoritative_zlato2',
+                                               must_exist=True) / 'Client.dll',
+        'save_sha256': (resolve_host_path('authoritative_zlato2',
+                                          must_exist=True) / 'Saves'
+                        / ('slot%s.sav' % capture.get('slot'))),
+    }
+    for name, path in expected.items():
+        recorded = capture.get(name)
+        if not recorded:
+            continue
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError as exc:
+            raise EffectiveAttributeError(
+                'the admitted capture source %s is unreadable: %s'
+                % (path.name, exc)) from exc
+        if digest != recorded:
+            raise EffectiveAttributeError(
+                'the admitted capture was read from a different %s (%s now)'
+                % (path.name, digest[:16]))
+
+
 def load_admitted_effective_capture(area_key='RL_5', slot=1, repo_root=None):
     """The admitted effective-value capture of one session.
 
@@ -232,7 +289,11 @@ def load_admitted_effective_capture(area_key='RL_5', slot=1, repo_root=None):
         raise EffectiveAttributeError(
             'the admitted capture has no capture record')
     captured_area = capture.get('area_key') or payload.get('area_key')
-    if captured_area is not None and captured_area != area_key:
+    # The session's area key is the SCENE's own spelling (lower case, e.g.
+    # 'rl_5') and the capture's is the save's (upper case, 'RL_5'); the
+    # comparison is case-insensitive, exactly as the stored-record reader
+    # does, and the capture's own spelling stays canonical.
+    if captured_area is not None and str(captured_area).casefold() != str(area_key).casefold():
         raise EffectiveAttributeError(
             'the admitted capture is for area %r, not %r'
             % (captured_area, area_key))
@@ -242,14 +303,16 @@ def load_admitted_effective_capture(area_key='RL_5', slot=1, repo_root=None):
             'the admitted capture is for slot %r, not %r'
             % (captured_slot, slot))
     session = payload.get('session') or {}
-    if session.get('area_key') not in (None, area_key):
+    session_area = session.get('area_key')
+    if session_area is not None and str(session_area).casefold() != str(area_key).casefold():
         raise EffectiveAttributeError(
             'the admitted capture session is for area %r, not %r'
-            % (session.get('area_key'), area_key))
+            % (session_area, area_key))
     if session.get('slot') not in (None, slot):
         raise EffectiveAttributeError(
             'the admitted capture session is for slot %r, not %r'
             % (session.get('slot'), slot))
+    _check_capture_digests(capture)
     return capture
 
 

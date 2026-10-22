@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1105,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 3,
+  "title": "The r2 review's first findings are closed in the port: the area-key boundary admits the session's own spelling, the refusal now fires for the RIGHT reason, the required inputs are mandatory and the capture's source digests are enforced",
+  "status": "AREA_BOUNDARY_FIXED_INPUTS_MANDATORY_DIGESTS_ENFORCED",
+  "missing_gameplay_contract": "The r2 review found that the live consumer failed BEFORE the native arbitration - the viewer passes the lowercased scene name 'rl_5' while the effective loader compared the capture's area key 'RL_5' - so every 1104 result showed that scope refusal instead of the missing-native-values gate, and the capture's source, save, client, actor and vptr metadata was recorded but not enforced while the required numerical inputs could default silently.",
+  "method": "The admitted-capture loader was read against the review's findings and each was fixed in the port: the area-key comparisons (both the capture's own scope and the session block) are now case-insensitive, exactly as the stored-record reader already does, so the session's own spelling is admitted while another area is still refused; the model now REQUIRES every input it consumes (the server record, the rows, the flag, the level, the sub-level, the condition, both bonuses, the clamp limit and the native's own values) and refuses a capture that drops one or names no actor; and the capture's own client and save digests are recomputed and checked, so a capture read from different bytes is refused instead of published. The publication's refusal reason is asserted to be the native arbitration and not a scope mismatch.",
+  "uncertainty_reduced": [
+    "THE CONSUMER NOW REACHES THE NATIVE ARBITRATION GATE (PROVEN_RUNTIME, the live session's own spelling): the session passes 'rl_5' and the capture carries 'RL_5'; both spellings are now admitted, another area ('L1_3', 'l1_3') is still refused, and the publication's refusal is the native arbitration - 'the admitted capture has no native_values' - and no longer a scope mismatch.",
+    "THE REQUIRED NUMERICAL INPUTS ARE MANDATORY (PROVEN_STATIC + the new tests): a capture that drops the server record, the rows, the flag, the level, the sub-level, the condition, either bonus, the clamp limit or the native's own values is refused, and a capture that names no actor is refused; nothing defaults silently any more.",
+    "THE CAPTURE'S SOURCE DIGESTS ARE ENFORCED (PROVEN_STATIC + the new test): the loader recomputes the SHA-256 of the client and of the slot save the capture names and refuses a capture whose recorded digests no longer match, so a capture read from different bytes cannot be published."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The live read-only attribute label's effective-pair sentence now reports the TRUE reason: the model's inputs are admitted for the session, and the refusal names the native arbitration that is still due (the native's own Strength and Constitution were never observed), instead of a scope mismatch that hid it."
+  ],
+  "implementation": {
+    "production_code_changed": "replay/hero_effective.py - the area-key comparisons are case-insensitive in both the capture scope and the session block; require_capture_fields makes every consumed input and the actor key mandatory; _check_capture_digests recomputes and enforces the capture's client and save digests. replay/input_play.py is unchanged: it already publishes the refusal reason the loader returns.",
+    "executable_behavior_added": "The effective pair's refusal reason in the live label is now the native arbitration gate.",
+    "tests_added": "4 new tests in tests/test_hero_effective.py: the session's own spelling of the area is admitted and another area is not, each required input is mandatory, a capture without an actor is refused, and the capture's digests are enforced.",
+    "changed_files": [
+      "replay/hero_effective.py",
+      "tests/test_hero_effective.py",
+      "tests/run_all.py",
+      "evidence/product-iteration-1105.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "One milestone: close the r2 review's admission findings in the port so the consumer's refusal fires for the right reason and the capture is genuinely bound to its bytes."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1105-receiver-fix/suite.log"
+    ],
+    "tests": "python tests/test_hero_effective.py - 23 tests pass; the full suite is green."
+  },
+  "remaining_limits": [
+    "The native's own Strength and Constitution are STILL not observed, so the effective pair is still NOT published: the capture carries no native values and the label names that refusal. The r3 route for it is the concrete client window creation, state and event - the heads interface's open trigger - and not another guessed HUD sweep.",
+    "The capture's vptr and the sample's identity are recorded but the native's own values may only be admitted together with the inputs of the SAME moment, which the capture names for its inputs but which the native observation does not yet exist for.",
+    "The r2 review's remaining acceptance items are still open: the realized scale is not measured from the session's own output, the harness runs its cases inside one synchronous callback, and the item selection, the owner invalidation, the gameplay continuity and the scheduled/frozen two-scale composed matrix are not exercised.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1106 (RE-C040 r3) - the concrete heads-window route: recover the client's window creation, its open state and the event that opens it (the client's own UI layer, not a HUD sweep), so the native's own seven values can be read in the same session as the inputs and the model is arbitrated by the native; then admit that native value with the capture and publish the pair.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1105
+  }
+}

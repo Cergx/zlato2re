@@ -183,12 +183,46 @@ class TestTheAdmittedCapture(unittest.TestCase):
         with self.assertRaises(EffectiveAttributeError):
             load_admitted_effective_capture('RL_5', 2)
 
+    def test_the_sessions_own_spelling_of_the_area_is_admitted(self):
+        """The live session passes the SCENE's spelling ('rl_5') and the
+        capture carries the SAVE's ('RL_5'); the same area in another case
+        is the same area."""
+        capture = load_admitted_effective_capture('rl_5', 1)
+        self.assertEqual(capture['area_key'], 'RL_5')
+        with self.assertRaises(EffectiveAttributeError):
+            load_admitted_effective_capture('l1_3', 1)
+
+    def test_the_required_inputs_are_mandatory(self):
+        """A capture that drops a required input is refused, never
+        defaulted."""
+        for name in ('rows', 'level', 'sublevel', 'condition', 'clamp_limit',
+                     'flag', 'bonus_strength', 'bonus_constitution',
+                     'server_record', 'native_values'):
+            capture = _capture()
+            capture[name] = None
+            with self.assertRaises(EffectiveAttributeError):
+                effective_attributes(capture)
+
+    def test_a_capture_without_an_actor_is_refused(self):
+        """The capture must name the actor it was read from."""
+        with self.assertRaises(EffectiveAttributeError):
+            effective_attributes(_capture(actor_key=None))
+
     def test_the_captured_inputs_reproduce_the_recovered_values(self):
         """The captured rows give the strength 8 and the constitution 15."""
         capture = load_admitted_effective_capture('RL_5', 1)
         strength = effective_attributes(dict(capture, native_values=[8, 15]))
         self.assertEqual(strength['strength'], 8)
         self.assertEqual(strength['constitution'], 15)
+
+    def test_the_capture_digests_are_enforced(self):
+        """A capture read from different bytes is refused, not published."""
+        capture = load_admitted_effective_capture('rl_5', 1)
+        self.assertEqual(len(capture['client_dll_sha256']), 64)
+        self.assertEqual(len(capture['save_sha256']), 64)
+        from hero_effective import _check_capture_digests
+        with self.assertRaises(EffectiveAttributeError):
+            _check_capture_digests(dict(capture, save_sha256='0' * 64))
 
     def test_the_capture_pins_its_actor_and_its_source(self):
         """The capture names the actor, the receiver and the digests."""
@@ -206,7 +240,7 @@ class TestTheAdmittedCapture(unittest.TestCase):
         if capture.get('native_values') is None:
             self.assertIsNone(values)
             self.assertIsNone(provenance)
-            self.assertIn('native values', error)
+            self.assertIn('native_values', error)
         else:
             self.assertIsNone(error)
             self.assertEqual(values['strength'], capture['native_values'][0])
