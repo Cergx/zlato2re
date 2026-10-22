@@ -19,6 +19,9 @@ SESSION = {
     'camera': (176, 342),
     'world_position': (868, 723),
     'cell': (72, 80),
+    'float_world': (868.75, 723.5),
+    'heading': 4,
+    'camera_follow_enabled': True,
     'party_members': ['L2_1.P143_Zemfira'],
     'session_overrides': {'L23_zevfira_povtor': 4.0},
     'policies': {'L2_1.P143_Zemfira': 1},
@@ -33,7 +36,10 @@ class TestRl5Checkpoint(unittest.TestCase):
         restored = decode_checkpoint(payload, lambda: BLOBS)
         self.assertEqual(restored.camera, (176, 342))
         self.assertEqual(restored.world_position, (868, 723))
+        self.assertEqual(restored.float_world, (868.75, 723.5))
         self.assertEqual(restored.cell, (72, 80))
+        self.assertEqual(restored.heading, 4)
+        self.assertTrue(restored.camera_follow_enabled)
         self.assertEqual(restored.party_members, ('L2_1.P143_Zemfira',))
         self.assertEqual(restored.session_overrides, {'L23_zevfira_povtor': 4.0})
         self.assertEqual(restored.policies, {'L2_1.P143_Zemfira': 1})
@@ -108,7 +114,52 @@ class TestRl5Checkpoint(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'schema'):
                     decode_checkpoint(json.dumps(document).encode('utf-8'),
                                       lambda: BLOBS)
+    def test_heading_and_follow_are_strict_on_write(self):
+        for field, values in (
+                ('heading', (True, 8, 10, 1.0)),
+                ('camera_follow_enabled', (0, 1, 'true'))):
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    session = dict(SESSION)
+                    session[field] = value
+                    with self.assertRaises(ValueError):
+                        encode_checkpoint(session, BLOBS)
 
+    def test_heading_and_follow_are_strict_on_read(self):
+        import json
+        for field, value in (('heading', 8),
+                             ('heading', True),
+                             ('camera_follow_enabled', 1)):
+            with self.subTest(field=field, value=value):
+                document = json.loads(
+                    encode_checkpoint(SESSION, BLOBS).decode('utf-8'))
+                document[field] = value
+                with self.assertRaises(ValueError):
+                    decode_checkpoint(json.dumps(document).encode('utf-8'),
+                                      lambda: BLOBS)
+
+    def test_previous_checkpoint_schema_is_rejected(self):
+        import json
+        document = json.loads(encode_checkpoint(SESSION, BLOBS).decode('utf-8'))
+        document['schema'] = 1
+        document['profile'] = 'calculated-rl5-settled-session-v1'
+        with self.assertRaisesRegex(ValueError, 'schema'):
+            decode_checkpoint(json.dumps(document).encode('utf-8'), lambda: BLOBS)
+
+
+    def test_float_world_must_be_finite_and_match_world_position(self):
+        import json
+        for value in ((True, 723.5), (float('nan'), 723.5), (869.0, 723.5)):
+            with self.subTest(value=value):
+                session = dict(SESSION)
+                session['float_world'] = value
+                with self.assertRaises(ValueError):
+                    encode_checkpoint(session, BLOBS)
+
+        document = json.loads(encode_checkpoint(SESSION, BLOBS).decode('utf-8'))
+        document['float_world'][0] = 869.0
+        with self.assertRaisesRegex(ValueError, 'float world'):
+            decode_checkpoint(json.dumps(document).encode('utf-8'), lambda: BLOBS)
     def test_position_pairs_require_integer_coordinates_on_write(self):
         for field, value in (('camera', (True, 342)),
                              ('world_position', (868.5, 723)),

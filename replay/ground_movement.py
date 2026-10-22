@@ -129,19 +129,56 @@ class GroundMovement:
             min(max(self.camera[0] + dx, 0), width - view_width),
             min(max(self.camera[1] + dy, 0), height - view_height))
 
-    def restore_position(self, world_position, camera):
-        """Restore a settled position and camera from a PORT_ONLY checkpoint.
+    def restore_position(self, world_position, float_world, camera, heading,
+                         camera_follow_enabled):
+        """Restore one supported settled PORT_ONLY movement state.
 
-        The restored state is a settled one: no command is pending, no route
-        is active, the internal cell bookkeeping matches the restored
-        position and the camera follow is off, so the next ordinary world
-        command is accepted normally. This is a port restore, not a native
-        world restore.
+        Validation precedes mutation. Position, fractional accumulator,
+        admitted terrain and camera bounds must agree. Settled heading and
+        camera-follow mode are preserved; pending movement is cleared, so
+        ordinary commands resume normally.
         """
+        if (not isinstance(world_position, (list, tuple))
+                or len(world_position) != 2
+                or any(type(value) is not int for value in world_position)):
+            raise ValueError('restored world position must be an integer pair')
+        if (not isinstance(float_world, (list, tuple))
+                or len(float_world) != 2
+                or any(type(value) not in (int, float)
+                       or isinstance(value, float) and not math.isfinite(value)
+                       for value in float_world)):
+            raise ValueError('restored float world position must be a finite pair')
+        if (not isinstance(camera, (list, tuple)) or len(camera) != 2
+                or any(type(value) is not int for value in camera)):
+            raise ValueError('restored camera must be an integer pair')
+        if type(heading) is not int or not 0 <= heading <= 7:
+            raise ValueError('restored heading must be a supported idle direction')
+        if type(camera_follow_enabled) is not bool:
+            raise ValueError('restored camera-follow mode must be a boolean')
+
+        world_position = tuple(world_position)
+        float_world = tuple(float(value) for value in float_world)
+        camera = tuple(camera)
+        if tuple(int(value) for value in float_world) != world_position:
+            raise ValueError('restored float world position disagrees with world position')
+        x, y = world_position
+        scene_width, scene_height = self.scenario['scene_size']
+        if not (0 <= x < scene_width and 0 <= y < scene_height
+                and 0 <= float_world[0] < scene_width
+                and 0 <= float_world[1] < scene_height):
+            raise ValueError('restored world position is outside RL_5 scene bounds')
+        cell = tuple(v // size for v, size in zip(world_position, CELL_SIZE))
+        if cell not in self.supported_cells:
+            raise ValueError('restored world position is outside supported RL_5 terrain')
+        view_width, view_height = self.scenario['viewport_extent']
+        if not (0 <= camera[0] <= scene_width - view_width
+                and 0 <= camera[1] <= scene_height - view_height):
+            raise ValueError('restored camera is outside RL_5 scene bounds')
+
         entity = self.controlled
-        entity.float_world = (float(world_position[0]), float(world_position[1]))
-        self.camera = (int(camera[0]), int(camera[1]))
-        self.camera_follow_enabled = False
+        entity.float_world = float_world
+        self.camera = camera
+        self.camera_follow_enabled = camera_follow_enabled
         self.destination = None
         self.route = ()
         self.route_index = 0
@@ -152,13 +189,10 @@ class GroundMovement:
         self.turning = False
         self._turn_target = None
         self._turn_sign = 0
-        # The restored session is IDLE: the heading is the scenario's idle
-        # heading, so no pending turn survives the restore.
-        self.heading = self.scenario['command_timing']['initial_idle_heading']
+        self.heading = heading
         self._stop_world = entity.world_position
         self._next_world = entity.float_world
-        self.current_cell = tuple(v // s for v, s in zip(
-            entity.world_position, CELL_SIZE))
+        self.current_cell = cell
         self.next_cell = self.current_cell
         self._cell_pending = False
         return entity.world_position

@@ -730,30 +730,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('the RL_5 viewer needs the packaged levels')
         state['hero_party_members'] = admitted_hero_party(
             levels_pak, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
-    # RE-C042: the restored RL_5 session state. The restore publishes the
-    # settled movement and camera, the admitted roster, the dialogue
-    # session overrides and the stored authored ally policy, so a fresh
-    # process continues from the checkpoint instead of its initial capture.
+    # RE-C042: validate the entire restored movement state before publishing
+    # the admitted roster, overrides or stored ally policy into this session.
     if resumed_rl5_session is not None:
         from party import AllyPolicyState
         if movement is None:
             raise ValueError('the RL_5 checkpoint restore needs the movement')
-        state['hero_party_members'] = tuple(resumed_rl5_session.party_members)
-        # The state admission: the restored roster must be a subset of the
-        # scene's ADMITTED roster, so a checkpoint cannot introduce a member
-        # the scene does not admit.
         admitted = set(admitted_hero_party(
             levels_pak, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members)
         if not set(resumed_rl5_session.party_members) <= admitted:
             raise ValueError('the checkpoint names a party member outside '
                              'the admitted roster')
+        movement.restore_position(
+            resumed_rl5_session.world_position,
+            resumed_rl5_session.float_world,
+            resumed_rl5_session.camera,
+            resumed_rl5_session.heading,
+            resumed_rl5_session.camera_follow_enabled)
+        state['hero_party_members'] = tuple(resumed_rl5_session.party_members)
         state['zemfira_session_state'] = dict(
             resumed_rl5_session.session_overrides)
         state['zemfira_policies'] = AllyPolicyState(
             dict(resumed_rl5_session.policies),
             dict(resumed_rl5_session.policy_flags))
-        movement.restore_position(resumed_rl5_session.world_position,
-                                  resumed_rl5_session.camera)
         # The target marker is derived from the camera, so it is recomputed
         # after the restored camera.
         from dialogue_entry import zemfira_target_marker
@@ -2529,11 +2528,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                       'Checkpoint waits for a drained closed Kotar session'))
 
     def rl5_checkpoint_ready():
-        """The RL_5 checkpoint is written at a settled, dialogue-closed state.
+        """Write only a settled state that the RL_5 checkpoint can represent.
 
-        The state that is preserved is the calculated movement and camera,
-        the admitted party roster, the dialogue session overrides and the
-        stored authored ally policy of THIS session.
+        The calculated movement, camera, idle heading and camera-follow mode,
+        admitted roster, dialogue overrides and stored authored ally policy
+        are retained.
         """
         return (
             scene.name.casefold() == 'rl_5'
@@ -2565,7 +2564,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'camera': tuple(int(value) for value in movement.camera),
             'world_position': tuple(
                 int(value) for value in movement.controlled.world_position),
+            'float_world': tuple(movement.controlled.float_world),
             'cell': tuple(int(value) for value in movement.current_cell),
+            'heading': int(movement.heading),
+            'camera_follow_enabled': movement.camera_follow_enabled,
             'party_members': list(state['hero_party_members'] or ()),
             'session_overrides': dict(state['zemfira_session_state'] or {}),
             'policies': policies,
@@ -3180,11 +3182,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             viewport_controls, text=text,
             command=lambda dx=dx, dy=dy: pan_viewport(dx, dy)).pack(
                 side='left')
-    if movement is not None:
         follow_camera_button = tkinter.Button(
             viewport_controls, text='Enable camera follow (PORT_ONLY)',
             command=toggle_camera_follow)
         follow_camera_button.pack(side='left')
+        update_follow_button()
 
     travel_button = None
     kotar_button = None
@@ -3248,13 +3250,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             checkpoint_button.pack()
     elif movement is not None:
         # RE-C042: the calculated RL_5 session's own PORT_ONLY checkpoint.
-        # It preserves the settled movement and camera, the admitted party
-        # roster, the dialogue session overrides and the stored authored ally
-        # policy of THIS session. It is not a native save or world restore.
+        # It preserves settled position, camera, heading and follow mode plus
+        # the admitted party roster, dialogue overrides and stored policy.
+        # It is not a native save or world restore.
         checkpoint_status_label = tkinter.Label(
             root,
-            text=('Resumed a calculated RL_5 session (PORT_ONLY); the settled '
-                  'position, roster, session overrides and stored authored '
+            text=('Resumed a calculated RL_5 session (PORT_ONLY); position, '
+                  'camera, heading, follow mode, roster, overrides and stored '
                   'policy were restored. This is not a native save/world restore.'
                   if resumed_rl5_session is not None else
                   'PORT_ONLY RL_5 checkpoint: save is enabled at a settled '

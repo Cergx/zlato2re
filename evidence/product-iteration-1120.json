@@ -1,0 +1,174 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1120,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 3,
+  "title": "Settled RL_5 heading and camera-follow state survive the real checkpoint reader",
+  "status": "SETTLED_MOVEMENT_STATE_PRESERVED_THROUGH_FRESH_PROCESS_RESTORE",
+  "missing_gameplay_contract": "The RE-C042 original outcome remains incomplete: unconfigured restart, meaningful non-empty override/flag consumption, restore-only application ablation and recovery, corrupt/wrong-source refusal and retry, previous-good-file preservation, and the frozen realized-scale-1/2 visible matrix remain unmet.",
+  "method": "Traced GroundMovement state producers and the actual save/restore caller order. Added finite settled movement/follow state to the strict RL_5 checkpoint profile, validated it against the admitted scene before mutation, and checked pre-publication ordering. Built a unique retained real-Tk harness from the pinned Iteration1119 base; invoked ordinary save and fresh-process resume in separate Python processes, then inspected acceptance records and canvas captures.",
+  "uncertainty_reduced": [
+    "The restore contract now preserves exact float_world, settled heading and camera-follow mode instead of resetting supported heading/follow state. World/cell agreement alone is not treated as scene support.",
+    "The ordinary save at world [714,752], float_world [714.1369018554688,752.1071166992188], cell [59,83], camera [176,342], heading 4 and follow enabled wrote a 1021-byte schema-2 checkpoint.",
+    "A fresh process read the same 1021 bytes before launch; before any staging movement it published the exact saved world, float, cell, camera, heading, follow mode, admitted roster and code-1 stored policy. Its control label was Disable camera follow (PORT_ONLY).",
+    "The existing ordinary actor entry and reply path remained executable after restore; the subsequent authored order changed policy to code 0 and continued movement settled at cell [71,79], world [858,714]. This is calculated PORT_ONLY behavior, not a native AI result.",
+    "Writer and reader exited normally with zero errors, failures or callback exceptions. Requested scale 1 produced 1024x768 canvas captures; acquisition/exit source and harness pins matched."
+  ],
+  "new_executable_gameplay_behavior": [
+    "PORT_ONLY fresh-process checkpoint restore now retains the supported settled float position, heading and camera-follow mode in the actual GroundMovement consumer."
+  ],
+  "implementation": {
+    "production_files": [
+      "replay/rl5_checkpoint.py",
+      "replay/ground_movement.py",
+      "replay/input_play.py"
+    ],
+    "regression_files": [
+      "tests/test_rl5_checkpoint.py",
+      "tests/test_ground_movement.py",
+      "tests/run_all.py"
+    ],
+    "checkpoint_schema": 2,
+    "checkpoint_profile": "calculated-rl5-settled-session-v2",
+    "restore_contract": "Validate finite and integer-consistent position pairs, supported cell, scene bounds, viewport, exact idle heading and exact boolean follow mode before mutation; restore float accumulator, heading and follow state.",
+    "harness_builder": "runs/iteration1120-rl5-state-preservation/build_harness.py",
+    "built_harness": "runs/iteration1120-rl5-state-preservation/viewer_verify.py",
+    "harness_hashes": {
+      "base_harness_sha256": "166cde7b419cd1bcd2ee5c6442ae1a35f077e210b413c260697be02f00ba51df",
+      "builder_sha256": "00b07bea19284c88b245124bbf5180ba8ae991a020b1ff26394f9c47ae605748",
+      "built_harness_sha256": "94d424382dbaf7d170339d07b6843718b37a27125be486a787bfd8a15694872a"
+    },
+    "production_source_pins_at_start_and_exit": {
+      "replay/ground_movement.py": "e2b5dceef302131c05abddf020bab6788416f6a454c5fe9135889f6977ea51b0",
+      "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+      "replay/input_play.py": "710f74026c2ff02ea85526df1117f5131517f4d5763eb36a4399e8d3c95b7c53"
+    }
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1120-rl5-state-preservation/build_harness.py",
+      "runs/iteration1120-rl5-state-preservation/viewer_verify.py",
+      "runs/iteration1120-rl5-state-preservation/checkpoint.json",
+      "runs/iteration1120-rl5-state-preservation/ordered-write-scale1/acceptance.json",
+      "runs/iteration1120-rl5-state-preservation/ordered-write-scale1/checkpoint-pre-save-settled.png",
+      "runs/iteration1120-rl5-state-preservation/ordered-resume-scale1/acceptance.json",
+      "runs/iteration1120-rl5-state-preservation/ordered-resume-scale1/checkpoint-restored-before-stage.png",
+      "runs/iteration1120-rl5-state-preservation/iteration-report.md"
+    ],
+    "checkpoint": {
+      "bytes": 1021,
+      "sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+      "schema": 2,
+      "profile": "calculated-rl5-settled-session-v2",
+      "identity_members": [
+        "capture:evidence/rl5-hero-name-capture.json",
+        "levels.pak",
+        "save:slot1.sav",
+        "scripts.pak",
+        "sdb.pak",
+        "snapshot-id",
+        "snapshot:slot1-rl5-terrain-detours.json"
+      ]
+    },
+    "acceptance": [
+      {
+        "arm": "checkpoint-write",
+        "run_tag": "ordered-write-scale1",
+        "requested_scale": 1,
+        "realized_canvas": [
+          1024,
+          768
+        ],
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "settled_world": [
+          714,
+          752
+        ],
+        "float_world": [
+          714.1369018554688,
+          752.1071166992188
+        ],
+        "cell": [
+          59,
+          83
+        ],
+        "camera": [
+          176,
+          342
+        ],
+        "heading": 4,
+        "camera_follow_enabled": true
+      },
+      {
+        "arm": "checkpoint-resume",
+        "run_tag": "ordered-resume-scale1",
+        "requested_scale": 1,
+        "realized_canvas": [
+          1024,
+          768
+        ],
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "checkpoint_read_before_launch_bytes": 1021,
+        "checkpoint_read_before_launch_sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+        "restored_world": [
+          714,
+          752
+        ],
+        "restored_float_world": [
+          714.1369018554688,
+          752.1071166992188
+        ],
+        "restored_cell": [
+          59,
+          83
+        ],
+        "restored_camera": [
+          176,
+          342
+        ],
+        "restored_heading": 4,
+        "restored_camera_follow_enabled": true,
+        "restored_follow_button": "Disable camera follow (PORT_ONLY)",
+        "restored_roster": [
+          "L2_1.P143_Zemfira"
+        ],
+        "restored_session_overrides": {},
+        "restored_policy_code": 1,
+        "new_policy_code": 0,
+        "new_cell": [
+          71,
+          79
+        ],
+        "new_world": [
+          858,
+          714
+        ]
+      }
+    ],
+    "focused_tests": {
+      "tests/test_rl5_checkpoint.py": "17 tests OK",
+      "tests/test_ground_movement.py": "28 tests OK"
+    },
+    "full_suite": "python tests/run_all.py: TOTAL 508 tests OK; 221.58 seconds.",
+    "evidence_kind": "PROVEN_RUNTIME (real Tk viewer; writer and fresh reader invoked in separate Python processes)"
+  },
+  "remaining_limits": [
+    "The exercised session had empty session overrides and empty policy flags; no non-empty override/flag restore is claimed.",
+    "Only requested scale 1 is exercised here; the final frozen realized-scale-1/2 matrix remains unmet.",
+    "The unconfigured restart, restore-only application ablation/recovery, corrupt or wrong-source refusal/retry, and previous-good-file preservation remain untested in this iteration.",
+    "The screenshots are 1024x768 canvas captures; acceptance records programmatically confirm checkpoint/follow controls, but this is not the final whole-surface visible-control matrix.",
+    "This remains calculated PORT_ONLY state continuity, not a native save/world restore or native dialogue/AI result. The whole project is NOT complete."
+  ],
+  "next_milestone": "Continue RE-C042 r3 without repeating the positive-only control: use a fresh ordinary consumer process for restore-application ablation and same-byte recovery, or a meaningful unconfigured/override/flag route if supported by real producers. Preserve the cycle and every start; review by Iteration1122; the full corrupt/wrong-source, previous-good-file and frozen scale-1/2 visible matrix remains mandatory.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1120
+  }
+}

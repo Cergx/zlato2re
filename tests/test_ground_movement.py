@@ -131,6 +131,65 @@ class TestGroundMovement(unittest.TestCase):
         with self.assertRaises(ValueError):
             edge.update_camera_follow(721)
 
+    def test_checkpoint_restore_preserves_idle_heading_and_camera_follow(self):
+        snapshot = 'iteration1046-southwest-detour-command'
+        movement = GroundMovement(
+            use_native_occupancy=True, native_snapshot_id=snapshot)
+        self.assertTrue(movement.set_camera_follow(True, 630))
+        target = (59, 83)
+        world_x, world_y = target[0] * 12 + 6, target[1] * 9 + 4
+        self.assertTrue(movement.command_screen(
+            world_x - movement.camera[0], world_y - movement.camera[1], 0))
+        for now_ms in range(0, 8000, 16):
+            movement.advance(now_ms)
+            movement.update_camera_follow(630)
+            if now_ms and not movement.moving and not movement.turning:
+                break
+        self.assertEqual(movement.current_cell, target)
+        self.assertEqual(movement.heading, 4)
+        self.assertTrue(movement.camera_follow_enabled)
+        self.assertIn(movement.current_cell, movement.supported_cells)
+
+        restored = GroundMovement(
+            use_native_occupancy=True, native_snapshot_id=snapshot)
+        restored.restore_position(
+            movement.controlled.world_position, movement.controlled.float_world,
+            movement.camera, movement.heading, movement.camera_follow_enabled)
+        self.assertEqual(restored.controlled.world_position,
+                         movement.controlled.world_position)
+        self.assertEqual(restored.current_cell, target)
+        self.assertEqual(restored.camera, movement.camera)
+        self.assertEqual(restored.heading, 4)
+        self.assertTrue(restored.camera_follow_enabled)
+        self.assertFalse(restored.moving)
+        self.assertFalse(restored.turning)
+
+    def test_checkpoint_restore_rejects_unsupported_state_before_mutation(self):
+        movement = GroundMovement()
+
+        def live_state():
+            return (movement.controlled.float_world, movement.camera,
+                    movement.heading, movement.camera_follow_enabled,
+                    movement.current_cell, movement.destination, movement.route,
+                    movement.moving, movement.turning)
+
+        initial = live_state()
+        scene_width = movement.scenario['scene_size'][0]
+        invalid_states = (
+            ((0, 0), (0.0, 0.0), movement.camera, 1, False),
+            (movement.controlled.world_position,
+             movement.controlled.float_world, (scene_width, 0), 1, False),
+            (movement.controlled.world_position,
+             movement.controlled.float_world, movement.camera, 8, False),
+            (movement.controlled.world_position,
+             movement.controlled.float_world, movement.camera, 1, 1),
+        )
+        for args in invalid_states:
+            with self.subTest(args=args):
+                with self.assertRaises(ValueError):
+                    movement.restore_position(*args)
+                self.assertEqual(live_state(), initial)
+
     def test_unsupported_terrain_and_hud_do_not_issue_world_commands(self):
         world = GroundMovement()
         for x, y in ((0, 0), (1024, 331), (514, 720), (-1, 331)):

@@ -1,0 +1,517 @@
+{
+  "iteration": 1120,
+  "cycle_id": "RE-C042",
+  "revision": 3,
+  "arm": "checkpoint-resume",
+  "scale": 1,
+  "run_tag": "ordered-resume-scale1",
+  "source_identity_at_start": {
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/cs_reader.py": "636497a0125b680a4b7d1a929da888c78620d53de0867e16273e232666787bad",
+    "replay/csx.py": "b5e2eab17135d6222ce0a59c798ac9cdf3cfb92bdaba44d088c3fe4ca07fb984",
+    "replay/dare_audio.py": "a315d5ce640bcac3ec1e0eda9788935c415d6ee3b54a7997be070b56555544fb",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_key.py": "5abdff7f662b3b75a95495e1c92a93a62d809b04d53a310b0d06bd06319e0e81",
+    "replay/dialogue_render.py": "82f9bd2735fd345b01b13d2105885724b5c72ea6b3566f4e860d203e8d9889db",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/global_map.py": "0c02061b31042a0bdf6ecb583e2071f8234ea98dba1d336a4f2f5fe8d348b647",
+    "replay/ground_movement.py": "e2b5dceef302131c05abddf020bab6788416f6a454c5fe9135889f6977ea51b0",
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/hero_attributes.py": "23a7b9cda2c0de6da9f7366bf5a54056b9705fe961ebe10eaa09573828c2afb9",
+    "replay/hero_effective.py": "27c4693aff5e819bfa5864d70d7a5e105995f5788a26cdc9a4072b582c0013de",
+    "replay/hero_record.py": "9c34dbb3e9cc9972682e774fc9319cebb775851a47a25b1b66897051c6ac5370",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "710f74026c2ff02ea85526df1117f5131517f4d5763eb36a4399e8d3c95b7c53",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/inv_reader.py": "4f451e4f6dbba672c9aa9dfa1868b02f9ff72cd338b66c77fcee089bf3ec5126",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/lvl_reader.py": "aeaa9ac5997ce4e21180f13e3fb94e4f8df1abea128ce1415da960435ee01d16",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/render_exits.py": "525e9c735058d463cb408167b37c0d56fa5c53bb1b4a83e65c107448760a81c6",
+    "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+    "replay/save_browser.py": "5de7da0056a7731e36eb7316924562aa56af2c45cf0709308a7c6a60fc44abe9",
+    "replay/save_reader.py": "fcb71a313ac26245be026045504bf378188be0c5442f9864058e8c80b3643507",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/script_parser.py": "fc2bac068c599d641691d91023176152e4c15cc0e4c791b3386179d2e2cdf502",
+    "replay/sdb_text.py": "ffcaffe129c5202faafdf699a780d38b0e652220af74c4c6bcbfa52fd2fa197d",
+    "replay/sdsc_reader.py": "5d81296602eeb4c87d9eb2ac55abd1660cfa6fe6348a175effc14dba01d44c18",
+    "replay/sef_text.py": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807",
+    "replay/sound_map.py": "b4f1aa74efd05b70da180023943a42e35087db5fb7d7344eeaa0d65e19939440",
+    "replay/spell_fx.py": "e86a1b72b14dcafbfa946f92296c4325dbf738d3e10b32b90e8969bc22f489eb",
+    "replay/tdsc_reader.py": "cd47027cc0c0d36eafe876064696fa4fa68c6d0c789a211a1dcdbe141f9aab5e",
+    "replay/travel.py": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435"
+  },
+  "source_identity_at_exit": {
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/cs_reader.py": "636497a0125b680a4b7d1a929da888c78620d53de0867e16273e232666787bad",
+    "replay/csx.py": "b5e2eab17135d6222ce0a59c798ac9cdf3cfb92bdaba44d088c3fe4ca07fb984",
+    "replay/dare_audio.py": "a315d5ce640bcac3ec1e0eda9788935c415d6ee3b54a7997be070b56555544fb",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_key.py": "5abdff7f662b3b75a95495e1c92a93a62d809b04d53a310b0d06bd06319e0e81",
+    "replay/dialogue_render.py": "82f9bd2735fd345b01b13d2105885724b5c72ea6b3566f4e860d203e8d9889db",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/global_map.py": "0c02061b31042a0bdf6ecb583e2071f8234ea98dba1d336a4f2f5fe8d348b647",
+    "replay/ground_movement.py": "e2b5dceef302131c05abddf020bab6788416f6a454c5fe9135889f6977ea51b0",
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/hero_attributes.py": "23a7b9cda2c0de6da9f7366bf5a54056b9705fe961ebe10eaa09573828c2afb9",
+    "replay/hero_effective.py": "27c4693aff5e819bfa5864d70d7a5e105995f5788a26cdc9a4072b582c0013de",
+    "replay/hero_record.py": "9c34dbb3e9cc9972682e774fc9319cebb775851a47a25b1b66897051c6ac5370",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "710f74026c2ff02ea85526df1117f5131517f4d5763eb36a4399e8d3c95b7c53",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/inv_reader.py": "4f451e4f6dbba672c9aa9dfa1868b02f9ff72cd338b66c77fcee089bf3ec5126",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/lvl_reader.py": "aeaa9ac5997ce4e21180f13e3fb94e4f8df1abea128ce1415da960435ee01d16",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/render_exits.py": "525e9c735058d463cb408167b37c0d56fa5c53bb1b4a83e65c107448760a81c6",
+    "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+    "replay/save_browser.py": "5de7da0056a7731e36eb7316924562aa56af2c45cf0709308a7c6a60fc44abe9",
+    "replay/save_reader.py": "fcb71a313ac26245be026045504bf378188be0c5442f9864058e8c80b3643507",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/script_parser.py": "fc2bac068c599d641691d91023176152e4c15cc0e4c791b3386179d2e2cdf502",
+    "replay/sdb_text.py": "ffcaffe129c5202faafdf699a780d38b0e652220af74c4c6bcbfa52fd2fa197d",
+    "replay/sdsc_reader.py": "5d81296602eeb4c87d9eb2ac55abd1660cfa6fe6348a175effc14dba01d44c18",
+    "replay/sef_text.py": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807",
+    "replay/sound_map.py": "b4f1aa74efd05b70da180023943a42e35087db5fb7d7344eeaa0d65e19939440",
+    "replay/spell_fx.py": "e86a1b72b14dcafbfa946f92296c4325dbf738d3e10b32b90e8969bc22f489eb",
+    "replay/tdsc_reader.py": "cd47027cc0c0d36eafe876064696fa4fa68c6d0c789a211a1dcdbe141f9aab5e",
+    "replay/travel.py": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435"
+  },
+  "harness_sha256_at_start": "94d424382dbaf7d170339d07b6843718b37a27125be486a787bfd8a15694872a",
+  "harness_sha256_at_exit": "94d424382dbaf7d170339d07b6843718b37a27125be486a787bfd8a15694872a",
+  "base_harness_sha256": "166cde7b419cd1bcd2ee5c6442ae1a35f077e210b413c260697be02f00ba51df",
+  "checkpoint_read_before_launch": {
+    "bytes": 1021,
+    "sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6"
+  },
+  "packaged_member_digest": {
+    "member": "scripts\\dialogs\\l2_1\\l2_1.p362_zaletny_leader.d362.age.cs",
+    "sha256": "1b3157142f5a0cf29f131853aaf83019f01a9c9b29847f9b1fe13a31cb98ace0"
+  },
+  "counters": {
+    "phase": "teardown",
+    "callback_errors": [],
+    "arm": "checkpoint-resume",
+    "mainloop_calls": 1,
+    "phase_runs": {
+      "stage": 1,
+      "settle_probe": 20,
+      "camera_change": 1,
+      "stale_point": 1,
+      "after_stale": 1,
+      "target_click": 1,
+      "after_target": 1,
+      "select_4391": 1,
+      "after_4391": 1,
+      "select_4462": 1,
+      "after_4462": 1,
+      "dismiss": 1,
+      "after_dismiss": 1,
+      "resume_move": 1,
+      "after_resume": 1,
+      "quit_viewer": 1
+    },
+    "restored_state": {
+      "world": [
+        714,
+        752
+      ],
+      "float_world": [
+        714.1369018554688,
+        752.1071166992188
+      ],
+      "cell": [
+        59,
+        83
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "heading": 4,
+      "camera_follow_enabled": true,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ],
+      "session_overrides": {},
+      "policy_readback": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "state_flag": null,
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      }
+    },
+    "checkpoint_read_before_launch": {
+      "bytes": 1021,
+      "sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6"
+    },
+    "checkpoint_labelling": [
+      "Resumed a calculated RL_5 session (PORT_ONLY); position, camera, heading, follow mode, roster, overrides and stored policy were restored. This is not a native save/world restore."
+    ],
+    "before_stage": {
+      "world": [
+        714,
+        752
+      ],
+      "cell": [
+        59,
+        83
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": null,
+      "page_open": false,
+      "dialogue_index": null,
+      "dialogue_error": null,
+      "page_keys": null,
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "settle_budget_left": 43,
+    "camera_before": [
+      176,
+      342
+    ],
+    "restored_follow_button": "Disable camera follow (PORT_ONLY)",
+    "camera_after": [
+      176,
+      342
+    ],
+    "stale_point": [
+      598,
+      502
+    ],
+    "current_target_point": [
+      598,
+      454
+    ],
+    "before_stale": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": false,
+      "dialogue_index": null,
+      "dialogue_error": null,
+      "page_keys": null,
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "after_stale": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": false,
+      "dialogue_index": null,
+      "dialogue_error": null,
+      "page_keys": null,
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "target_point": [
+      598,
+      454
+    ],
+    "after_target": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": true,
+      "dialogue_index": "zemfira_initial",
+      "dialogue_error": null,
+      "page_keys": [
+        886,
+        892,
+        6645,
+        4391
+      ],
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "page_pixel_exact": true,
+    "reply4391_button_text": "Choose calculated PORT_ONLY (native reply not observed) 0x1127: Я хотел бы поговорить о твоей манере боя.",
+    "deliveries_before_4391": 1,
+    "after_4391": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": true,
+      "dialogue_index": "zemfira_initial",
+      "dialogue_error": null,
+      "page_keys": [
+        4394,
+        4443,
+        4462,
+        4502
+      ],
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "reply4462_button_text": "Choose calculated PORT_ONLY (native reply not observed) 0x116E: Я хочу, чтобы ты избегала драк.",
+    "deliveries_before_4462": 2,
+    "after_4462": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": true,
+      "dialogue_index": "zemfira_initial",
+      "dialogue_error": null,
+      "page_keys": [
+        4512,
+        568
+      ],
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "policy_after_new_order": {
+      "person": "L2_1.P143_Zemfira",
+      "policy_code": 0,
+      "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+      "readback": "NO_POLICY",
+      "state_flag": 1,
+      "decision": "FLEE",
+      "decision_supported": true,
+      "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object"
+    },
+    "after_dismiss": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": false,
+      "dialogue_index": null,
+      "dialogue_error": null,
+      "page_keys": null,
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "before_resume": {
+      "world": [
+        872,
+        724
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        72,
+        80
+      ],
+      "page_open": false,
+      "dialogue_index": null,
+      "dialogue_error": null,
+      "page_keys": null,
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "after_resume": {
+      "world": [
+        858,
+        714
+      ],
+      "cell": [
+        71,
+        79
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "destination": [
+        71,
+        79
+      ],
+      "page_open": false,
+      "dialogue_index": null,
+      "dialogue_error": null,
+      "page_keys": null,
+      "session_state": null,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ]
+    }
+  },
+  "delivered_pages": [
+    {
+      "result": "DISPLAYED",
+      "content": {
+        "keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ],
+        "speaker": "Земфира",
+        "source": "CSCRIPT_CALCULATED"
+      }
+    },
+    {
+      "result": "DISPLAYED",
+      "content": {
+        "keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "speaker": "Земфира",
+        "source": "CSCRIPT_CALCULATED"
+      }
+    },
+    {
+      "result": "DISPLAYED",
+      "content": {
+        "keys": [
+          4512,
+          568
+        ],
+        "lines": [
+          "Договорились, парень.",
+          "*уйти*"
+        ],
+        "speaker": "Земфира",
+        "source": "CSCRIPT_CALCULATED"
+      }
+    },
+    {
+      "result": "CLEARED",
+      "content": null
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "clean_exit": true
+}

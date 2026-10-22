@@ -2,10 +2,11 @@
 
 This is not a native save format and not a world restore. It preserves only
 the already modelled state of one calculated RL_5 port session at a settled
-position with the dialogue closed: the calculated movement and camera
-state, the admitted party roster, the dialogue session overrides and the
-stored authored ally policy. A fresh port process can restore that state
-through the ordinary launch controls and continue from it.
+position with the dialogue closed: world position and its fractional movement
+accumulator, camera state, idle heading and camera-follow mode, the admitted
+party roster, dialogue session overrides and stored authored ally policy. A
+fresh port process can restore that state through the ordinary launch controls
+and continue from it.
 
 The checkpoint is resource-checked: the digests of the resources the session
 was calculated from are stored, and a restore whose resources differ is
@@ -20,8 +21,8 @@ import os
 import tempfile
 
 FORMAT = 'zlato2re-port-rl5-checkpoint'
-SCHEMA = 1
-PROFILE = 'calculated-rl5-settled-session-v1'
+SCHEMA = 2
+PROFILE = 'calculated-rl5-settled-session-v2'
 SCENE = 'RL_5'
 MAX_CHECKPOINT_BYTES = 1_048_576
 MAX_PARTY_MEMBERS = 64
@@ -33,7 +34,10 @@ class Rl5SessionCheckpoint:
     """The restored state of one calculated RL_5 port session."""
     camera: tuple
     world_position: tuple
+    float_world: tuple
     cell: tuple
+    heading: int
+    camera_follow_enabled: bool
     party_members: tuple
     session_overrides: dict
     policies: dict
@@ -103,6 +107,13 @@ def _number(value, context):
     return value
 
 
+def _float_pair(value, context):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise ValueError('%s must be a pair' % context)
+    return (_number(value[0], context + ' x'),
+            _number(value[1], context + ' y'))
+
+
 def _string_map(value, context, limit):
     if not isinstance(value, dict) or len(value) > limit:
         raise ValueError('%s must be an object of at most %d entries'
@@ -128,12 +139,20 @@ def _int_map(value, context, limit):
 
 
 def _document(session, resource_blobs):
-    _keys(session, ('camera', 'world_position', 'cell', 'party_members',
+    _keys(session, ('camera', 'world_position', 'float_world', 'cell',
+                    'heading', 'camera_follow_enabled', 'party_members',
                     'session_overrides', 'policies', 'policy_flags'),
           'session')
     camera = _pair(session['camera'], 'camera')
     world = _pair(session['world_position'], 'world position')
+    float_world = _float_pair(session['float_world'], 'float world position')
+    if tuple(int(value) for value in float_world) != world:
+        raise ValueError('float world position disagrees with world position')
     cell = _pair(session['cell'], 'cell')
+    heading = _int(session['heading'], 0, 7, 'heading')
+    camera_follow_enabled = session['camera_follow_enabled']
+    if type(camera_follow_enabled) is not bool:
+        raise ValueError('camera follow enabled must be a boolean')
     from ground_movement import CELL_SIZE
     if cell != (world[0] // CELL_SIZE[0], world[1] // CELL_SIZE[1]):
         raise ValueError('the checkpoint cell disagrees with its world position')
@@ -158,6 +177,7 @@ def _document(session, resource_blobs):
         'scene': SCENE,
         'camera': list(camera),
         'world_position': list(world),
+        'float_world': list(float_world),
         'cell': list(cell),
         'party_members': list(members),
         'session_overrides': _string_map(session['session_overrides'],
@@ -165,6 +185,8 @@ def _document(session, resource_blobs):
                                          MAX_SESSION_OVERRIDES),
         'policies': policies,
         'policy_flags': flags,
+        'heading': heading,
+        'camera_follow_enabled': camera_follow_enabled,
         'resources': resource_fingerprints(resource_blobs),
     }
 
@@ -179,13 +201,21 @@ def encode_checkpoint(session, resource_blobs):
 
 
 def _session_from_json(value):
-    _keys(value, ('camera', 'world_position', 'cell', 'party_members',
+    _keys(value, ('camera', 'world_position', 'float_world', 'cell',
+                  'heading', 'camera_follow_enabled', 'party_members',
                   'session_overrides', 'policies', 'policy_flags'), 'session')
+    heading = _int(value['heading'], 0, 7, 'heading')
+    camera_follow_enabled = value['camera_follow_enabled']
+    if type(camera_follow_enabled) is not bool:
+        raise ValueError('camera follow enabled must be a boolean')
     world = _pair(value['world_position'], 'world position')
+    float_world = _float_pair(value['float_world'], 'float world position')
+    if tuple(int(coordinate) for coordinate in float_world) != world:
+        raise ValueError('float world position disagrees with world position')
     cell = _pair(value['cell'], 'cell')
-    # The spatial admission: the restored cell must be the cell of the
-    # restored world position, so a checkpoint cannot claim a cell that
-    # does not belong to its position.
+    # The wire decoder checks integer/fractional position and cell
+    # consistency only. Live scene bounds and terrain support are checked
+    # by GroundMovement.restore_position before session state is published.
     from ground_movement import CELL_SIZE
     if cell != (world[0] // CELL_SIZE[0], world[1] // CELL_SIZE[1]):
         raise ValueError('the restored cell disagrees with the restored '
@@ -206,8 +236,11 @@ def _session_from_json(value):
             raise ValueError('a stored policy names a member outside the roster')
     return Rl5SessionCheckpoint(
         camera=_pair(value['camera'], 'camera'),
-        world_position=_pair(value['world_position'], 'world position'),
-        cell=_pair(value['cell'], 'cell'),
+        world_position=world,
+        float_world=float_world,
+        cell=cell,
+        heading=heading,
+        camera_follow_enabled=camera_follow_enabled,
         party_members=tuple(members),
         session_overrides=_string_map(value['session_overrides'],
                                       'session overrides', MAX_SESSION_OVERRIDES),
@@ -223,7 +256,8 @@ def decode_checkpoint(payload, resource_blob_provider):
         raise ValueError('checkpoint exceeds the supported size limit')
     document = _json_loads(payload)
     _keys(document, ('format', 'schema', 'profile', 'scene', 'camera',
-                     'world_position', 'cell', 'party_members',
+                     'world_position', 'float_world', 'cell', 'heading',
+                     'camera_follow_enabled', 'party_members',
                      'session_overrides', 'policies', 'policy_flags',
                      'resources'), 'checkpoint')
     if document['format'] != FORMAT:
@@ -241,6 +275,9 @@ def decode_checkpoint(payload, resource_blob_provider):
         'camera': document['camera'],
         'world_position': document['world_position'],
         'cell': document['cell'],
+        'float_world': document['float_world'],
+        'heading': document['heading'],
+        'camera_follow_enabled': document['camera_follow_enabled'],
         'party_members': document['party_members'],
         'session_overrides': document['session_overrides'],
         'policies': document['policies'],
