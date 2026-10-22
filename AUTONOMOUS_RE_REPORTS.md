@@ -277,3 +277,15 @@ The checkpoint is a PORT_ONLY profile, not a native save and not a world restore
 models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
 and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1118, "iteration_id": "Iteration1118", "cycle_id": "RE-C042", "started_utc": "2026-10-22T15:43:36.930327+00:00"} -->
+
+<!-- re-report {"iteration": 1118, "iteration_id": "Iteration1118", "cycle_id": "RE-C042", "outcome": "partial", "body_sha256": "438a2ec979f37d477824eca0e9864589ab515ceeb315e553e3b552c31be7cb6c"} -->
+# Iteration 1118 — RL_5 checkpoint reader admission corrected (RE-C042 r2)
+
+**Outcome: partial.** The checkpoint reader now rejects duplicate roster members, Boolean/floating schema values, and non-integer camera/world/cell coordinates. The writer applies the same strict integer-pair validation before serialization. This corrects the Iteration 1117 admission summary: duplicate roster uniqueness had only been checked on write, not decode; schema equality had accepted `true` and `1.0` as schema 1.
+
+The viewer CLI help and `replay/README.md` now document Kotar and RL_5 checkpoint profiles and the PORT_ONLY/resource-bound limits. Thirteen focused checkpoint tests passed, including decoded duplicate-roster refusal, exact schema type, and writer/reader coordinate type boundaries. `python -m replay.input_play --help` exposes both profiles. The complete suite passed: 502 tests, `TOTAL OK`.
+
+The attempted retained-harness arms for an unconfigured writer/resume and restore ablation did not produce an accepted checkpoint or resume. Their outputs under the older Iteration 1114 run tree are failed harness diagnostics, not new acceptance evidence. This iteration does not claim the r2 matrix, restore ablation/recovery, source refusal/retry, or previous-good-file preservation. The original C042 acceptance remains open; continue the bounded matrix and review by Iteration 1119.
+<!-- /re-report -->

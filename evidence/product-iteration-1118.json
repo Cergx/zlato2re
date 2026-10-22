@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1118,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 2,
+  "title": "The RL_5 checkpoint reader now enforces unique restored roster members and exact integer types",
+  "status": "CHECKPOINT_DECODER_ADMISSION_REPAIRED",
+  "missing_gameplay_contract": "The original C042 outcome remains incomplete. The unconfigured fresh-process matrix, restore-only ablation and recovery, real corrupt/wrong-source refusal and retry, previous-good-file preservation, and final realized-scale matrix remain unmet.",
+  "method": "Inspected the actual encoder and decoder after the r1 review's admission findings. Added strict shared pair validation for writer inputs, duplicate-roster rejection on decode, and exact integer schema validation. Removed an incidental label/source-text test and replaced that coverage with consumer-relevant type and boundary regressions. Updated CLI help and replay documentation. The initial retained-harness expansion attempts were invalid and are recorded only as failed diagnostics, not acceptance.",
+  "uncertainty_reduced": [
+    "The decoder rejects a duplicate party member in a validly formed RL_5 checkpoint rather than converting the list to a set and publishing duplicate roster state. The regression mutates a valid encoded document and passes it through decode_checkpoint.",
+    "Schema 1 requires an exact integer; JSON true and 1.0 are refused instead of being accepted by Python's equality semantics.",
+    "Writer inputs for camera, world position and cell reject Boolean/floating coordinates before JSON serialization; decoded world-position coordinates reject floating values. Existing position/cell consistency admission remains applied on both paths.",
+    "The command-line help and README identify both supported checkpoint profiles and retain the PORT_ONLY/non-native-save limitation."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "replay/rl5_checkpoint.py: exact integer pair validation for writer inputs, decoder duplicate roster rejection, and exact integer schema validation.",
+    "executable_behavior_added": "Malformed or type-confused RL_5 checkpoints are rejected by the strict loader before restored state is constructed.",
+    "tests": "tests/test_rl5_checkpoint.py: replaced incidental profile/source-text assertion with four admission regressions; total 13 tests. tests/run_all.py checkpoint-file floor raised to 13.",
+    "documentation": "replay/input_play.py CLI help and replay/README.md describe RL_5 checkpoint support and its limits."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1118-rl5-checkpoint-admission/iteration-report.md",
+      "replay/rl5_checkpoint.py",
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_rl5_checkpoint.py",
+      "tests/run_all.py"
+    ],
+    "focused_tests": {
+      "command": "python -m py_compile replay/rl5_checkpoint.py tests/test_rl5_checkpoint.py tests/run_all.py && python tests/test_rl5_checkpoint.py",
+      "result": "13 tests passed"
+    },
+    "cli_help": {
+      "command": "python -m replay.input_play --help",
+      "result": "help output describes Kotar and RL_5 checkpoint/resume profiles"
+    },
+    "full_suite": {
+      "command": "python tests/run_all.py",
+      "result": "502 tests, TOTAL OK"
+    },
+    "evidence_kind": "PROVEN_UNIT (strict production decoder exercised by contract tests)"
+  },
+  "remaining_limits": [
+    "This iteration does not establish a new cross-process RL_5 writer/reader acceptance result; attempted retained-harness arms failed before producing a usable checkpoint.",
+    "The r2 review's unconfigured restart, restore-only ablation/recovery, corrupt/wrong-source restore/retry, previous-good-file preservation and final scale matrix remain open.",
+    "The checkpoint is calculated PORT_ONLY session continuity, not native save/world restoration. Native dialogue/AI behavior and unmodeled owner, items, quests, diary and RNG remain unsupported.",
+    "The whole project is NOT complete."
+  ],
+  "next_milestone": "Continue RE-C042 r2 with valid immutable fresh-process runs for the unconfigured profile, restore-application ablation/recovery, actual source/file refusal and retry, and previous-good-file preservation; review by Iteration 1119.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1118
+  }
+}

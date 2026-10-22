@@ -10,9 +10,8 @@ if ROOT not in sys.path:
 if os.path.join(ROOT, 'replay') not in sys.path:
     sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
-from rl5_checkpoint import (FORMAT, PROFILE, decode_checkpoint,
-                            encode_checkpoint, load_checkpoint,
-                            save_checkpoint)
+from rl5_checkpoint import (decode_checkpoint, encode_checkpoint,
+                            load_checkpoint, save_checkpoint)
 
 BLOBS = {'levels.pak': b'L' * 64, 'scripts.pak': b'S' * 64, 'sdb.pak': b'D' * 64}
 
@@ -40,11 +39,6 @@ class TestRl5Checkpoint(unittest.TestCase):
         self.assertEqual(restored.policies, {'L2_1.P143_Zemfira': 1})
         self.assertEqual(restored.policy_flags, {'L2_1.P143_Zemfira': 0})
 
-    def test_checkpoint_is_labelled_as_a_port_only_profile(self):
-        payload = encode_checkpoint(SESSION, BLOBS).decode('utf-8')
-        self.assertIn(FORMAT, payload)
-        self.assertIn(PROFILE, payload)
-        self.assertNotIn('save', payload.lower().split('"profile"')[0])
 
     def test_foreign_resources_are_refused(self):
         payload = encode_checkpoint(SESSION, BLOBS)
@@ -96,6 +90,42 @@ class TestRl5Checkpoint(unittest.TestCase):
         with self.assertRaises(ValueError):
             encode_checkpoint(session, BLOBS)
 
+
+    def test_duplicate_roster_in_checkpoint_is_refused(self):
+        import json
+        document = json.loads(encode_checkpoint(SESSION, BLOBS).decode('utf-8'))
+        document['party_members'] *= 2
+        with self.assertRaisesRegex(ValueError, 'duplicate member'):
+            decode_checkpoint(json.dumps(document).encode('utf-8'), lambda: BLOBS)
+
+    def test_schema_requires_an_exact_integer_type(self):
+        import json
+        for schema in (True, 1.0):
+            with self.subTest(schema=schema):
+                document = json.loads(
+                    encode_checkpoint(SESSION, BLOBS).decode('utf-8'))
+                document['schema'] = schema
+                with self.assertRaisesRegex(ValueError, 'schema'):
+                    decode_checkpoint(json.dumps(document).encode('utf-8'),
+                                      lambda: BLOBS)
+
+    def test_position_pairs_require_integer_coordinates_on_write(self):
+        for field, value in (('camera', (True, 342)),
+                             ('world_position', (868.5, 723)),
+                             ('cell', (72, 80.0))):
+            with self.subTest(field=field):
+                session = dict(SESSION)
+                session[field] = value
+                with self.assertRaisesRegex(ValueError, 'integer'):
+                    encode_checkpoint(session, BLOBS)
+
+    def test_position_pairs_require_integer_coordinates_on_read(self):
+        import json
+        document = json.loads(encode_checkpoint(SESSION, BLOBS).decode('utf-8'))
+        document['world_position'][0] = 868.5
+        with self.assertRaisesRegex(ValueError, 'integer'):
+            decode_checkpoint(json.dumps(document).encode('utf-8'),
+                              lambda: BLOBS)
     def test_the_identity_binds_the_session_inputs(self):
         # The identity is the digests of the archives AND of the session
         # inputs; a different identity is refused.

@@ -89,7 +89,7 @@ def _int(value, minimum, maximum, context):
 
 
 def _pair(value, context, minimum=-2147483648, maximum=2147483647):
-    if not isinstance(value, list) or len(value) != 2:
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
         raise ValueError('%s must be a pair' % context)
     return (_int(value[0], minimum, maximum, context + ' x'),
             _int(value[1], minimum, maximum, context + ' y'))
@@ -131,10 +131,9 @@ def _document(session, resource_blobs):
     _keys(session, ('camera', 'world_position', 'cell', 'party_members',
                     'session_overrides', 'policies', 'policy_flags'),
           'session')
-    world = tuple(session['world_position'])
-    cell = tuple(session['cell'])
-    if len(world) != 2 or len(cell) != 2:
-        raise ValueError('the checkpoint position and cell must be pairs')
+    camera = _pair(session['camera'], 'camera')
+    world = _pair(session['world_position'], 'world position')
+    cell = _pair(session['cell'], 'cell')
     from ground_movement import CELL_SIZE
     if cell != (world[0] // CELL_SIZE[0], world[1] // CELL_SIZE[1]):
         raise ValueError('the checkpoint cell disagrees with its world position')
@@ -157,9 +156,9 @@ def _document(session, resource_blobs):
         'schema': SCHEMA,
         'profile': PROFILE,
         'scene': SCENE,
-        'camera': list(session['camera']),
-        'world_position': list(session['world_position']),
-        'cell': list(session['cell']),
+        'camera': list(camera),
+        'world_position': list(world),
+        'cell': list(cell),
         'party_members': list(members),
         'session_overrides': _string_map(session['session_overrides'],
                                          'session overrides',
@@ -197,6 +196,8 @@ def _session_from_json(value):
     for member in members:
         if not isinstance(member, str) or not member or '\x00' in member:
             raise ValueError('party roster has an invalid member')
+    if len(set(members)) != len(members):
+        raise ValueError('party roster has a duplicate member')
     policies = _int_map(value['policies'], 'policy codes', MAX_PARTY_MEMBERS)
     flags = _int_map(value['policy_flags'], 'policy flags', MAX_PARTY_MEMBERS)
     roster = set(members)
@@ -227,7 +228,7 @@ def decode_checkpoint(payload, resource_blob_provider):
                      'resources'), 'checkpoint')
     if document['format'] != FORMAT:
         raise ValueError('checkpoint is not an RL_5 port checkpoint')
-    if document['schema'] != SCHEMA:
+    if type(document['schema']) is not int or document['schema'] != SCHEMA:
         raise ValueError('unsupported RL_5 checkpoint schema')
     if document['profile'] != PROFILE:
         raise ValueError('unsupported RL_5 checkpoint profile')

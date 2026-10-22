@@ -15,8 +15,9 @@ can load into the generic debug mover only after an explicit user-entered
 source-pixel start; it does not restore actor identity, position, or world
 state. The viewer never writes native saves.
 `--play --checkpoint-path PATH` saves and `--play --resume-checkpoint PATH`
-resumes only the calculated closed Kotar l1_3 session. The project-local JSON
-checkpoint is PORT_ONLY, resource-checked, and not a native save or world restore.
+supports the calculated closed Kotar l1_3 and settled RL_5 PORT_ONLY profiles.
+The project-local JSON checkpoints are resource-checked, not native saves or
+world restores.
 `--smoke` checks only the record-backed l1_3 checkpoints and exits without
 launching GoldenLand. `--play rl_5` runs the native-supported movement corridor
 at scale 1. Left clicks command entity1 through the captured native occupancy
@@ -4599,10 +4600,10 @@ def main(argv=None):
     parser.add_argument('--output', default=OUT_DIR)
     parser.add_argument(
         '--checkpoint-path',
-        help='project-local destination for a calculated l1_3 Kotar checkpoint')
+        help='project-local destination for a calculated l1_3 Kotar or RL_5 checkpoint')
     parser.add_argument(
         '--resume-checkpoint',
-        help='resume a validated PORT_ONLY calculated l1_3 Kotar checkpoint')
+        help='resume a validated PORT_ONLY l1_3 Kotar or RL_5 checkpoint')
     parser.add_argument(
         '--native-snapshot',
         help='admit a labelled captured RL_5 command-time occupancy snapshot '

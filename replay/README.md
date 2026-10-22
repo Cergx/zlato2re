@@ -123,6 +123,29 @@ closed-repeat terminal control remains disabled. C015's matched-Tk evidence is
 under `runs/iteration964-kotar-differential/verified/`; the prior fresh-process
 boundary/rejection checks are under `runs/iteration963-kotar-checkpoint/`.
 
+### Settled RL_5 checkpoint/resume (PORT_ONLY)
+
+The calculated RL_5 viewer can persist a settled session through its ordinary
+checkpoint control and restore it in a fresh process:
+
+```text
+python -m replay.input_play --play --checkpoint-path runs/port-checkpoints/rl5-v1.json --native-snapshot iteration1046-southwest-detour-command rl_5
+python -m replay.input_play --play --resume-checkpoint runs/port-checkpoints/rl5-v1.json --native-snapshot iteration1046-southwest-detour-command rl_5
+```
+
+The checkpoint accepts only a closed dialogue and settled movement. It stores
+the camera, world position/cell, admitted party roster, dialogue session
+overrides and authored ally policies/flags. Restore checks the exact profile
+and schema, duplicate keys, finite bounded values, roster membership,
+position/cell consistency and the identity of the packaged archives, selected
+RL_5 save, occupancy snapshot/id and admitted hero-name capture. Malformed or
+foreign checkpoints fail closed before the viewer publishes session state.
+Writes replace the project-local checkpoint atomically.
+
+This is calculated PORT_ONLY session continuity, not a native `.sav`, native
+world restore, or evidence of native dialogue/AI behavior. It does not preserve
+unmodeled owner, item, quest, diary or RNG state.
+
 
 Captured incoming pages pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
