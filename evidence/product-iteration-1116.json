@@ -1,0 +1,62 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1116,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 1,
+  "title": "The restored session carries the PORT_ONLY labelling and the native-save disclaimer, and the cycle's coherent outcome is now covered end to end",
+  "status": "CYCLE_OUTCOME_COMPLETE_LABELLED",
+  "missing_gameplay_contract": "None for the cycle's coherent outcome: every element of the plan is covered by a measurement - the ordinary write control at a settled boundary, the strict profile, the normal quit, the fresh-process restore through the ordinary launch controls, the published restored state, the ordinary actor entry with the restored camera, the accepted new world command, the new order updating the restored policy, the refusals with a positive control, and the PORT_ONLY labelling.",
+  "method": "The retained Iteration1114 harness was extended with the labelling assertions and the resume arms were re-run at both realized scales: the resumed process's own widgets are read and the checkpoint status label must carry the restored branch's text and the native-save disclaimer.",
+  "uncertainty_reduced": [
+    "THE RESTORED SESSION IS LABELLED PORT_ONLY AND DISCLAIMS THE NATIVE SAVE (PROVEN_RUNTIME): the resumed process's own status label carries the RESTORED branch's text ('Resumed a calculated RL_5 session (PORT_ONLY); the settled position, roster, session overrides and stored authored policy were restored. This is not a native save/world restore.'). The fresh branch's text would satisfy neither assertion, so this proves the restore happened in that process rather than checking a constant. Both scales are green with the labelling asserted (0 errors, 0 failures, 0 callback exceptions).",
+    "THE CYCLE'S COHERENT OUTCOME IS COVERED END TO END: the ordinary write control at a settled, dialogue-closed boundary and the normal quit (Iteration1114), the strict profile (Iteration1113), the fresh-process restore through the ordinary launch controls with the published restored state, the ordinary actor entry with the restored camera, the accepted new world command and the new authored order updating the restored policy (Iteration1114), the refusals with a positive control (Iteration1115), and the labelling (this iteration)."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None: the labelling was already published by the restored branch; this iteration asserts it.",
+    "executable_behavior_added": "The labelling acceptance itself.",
+    "harness": "runs/iteration1114-rl5-checkpoint-cross/viewer_verify.py (extended with the labelling assertions)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1116-rl5-checkpoint-label/report-body.md",
+      "runs/iteration1114-rl5-checkpoint-cross/resume-scale1/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/resume-scale2/acceptance.json"
+    ],
+    "labelling": [
+      "Resumed a calculated RL_5 session (PORT_ONLY); the settled position, roster, session overrides and stored authored policy were restored. This is not a native save/world restore."
+    ],
+    "acceptance": [
+      {
+        "arm": "checkpoint-resume",
+        "scale": 1,
+        "realized_scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "the restored state published, the labelling asserted, the actor opened, the world command accepted, the new order updated the restored policy"
+      },
+      {
+        "arm": "checkpoint-resume",
+        "scale": 2,
+        "realized_scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "as above"
+      }
+    ],
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, real Tk event loop)"
+  },
+  "remaining_limits": [
+    "The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already models, and the save-side owner/items/quests/diary/RNG invariants are outside it.",
+    "The native reply, close and re-entry results and the nonzero-order ally decision remain unobserved and unsupported.",
+    "The whole project is NOT complete."
+  ],
+  "next_milestone": "The r1 interval is spent (1113, 1114, 1115, 1116 - four of the four budgeted starts), so the r1 review is requested on the cycle's achieved outcome.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1116
+  }
+}
