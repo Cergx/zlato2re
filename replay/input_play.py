@@ -2501,7 +2501,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             scene.name.casefold() == 'rl_5'
             and movement is not None
             and not movement.moving
-            and not movement.route
+            and not movement.turning
             and state['zemfira_page'] is None
             and not state['scene_changed']
             and state['hero_party_members'] is not None)
@@ -4580,11 +4580,13 @@ def main(argv=None):
     if scale < 1:
         parser.error('--scale must be a positive integer')
     if args.resume_checkpoint is not None:
-        if not args.play or level.casefold() != 'l1_3':
-            parser.error('--resume-checkpoint requires --play l1_3')
+        # RE-C042: the calculated RL_5 session has its own strict PORT_ONLY
+        # checkpoint profile, so the resume is admitted for it as well.
+        if not args.play or level.casefold() not in ('l1_3', 'rl_5'):
+            parser.error('--resume-checkpoint requires --play l1_3 or rl_5')
     if args.checkpoint_path is not None:
-        if not args.play or level.casefold() != 'l1_3':
-            parser.error('--checkpoint-path requires --play l1_3')
+        if not args.play or level.casefold() not in ('l1_3', 'rl_5'):
+            parser.error('--checkpoint-path requires --play l1_3 or rl_5')
     if args.smoke and level.lower() != 'l1_3':
         parser.error('--smoke is pinned to the recovered l1_3 checkpoint')
     if args.native_snapshot is not None:

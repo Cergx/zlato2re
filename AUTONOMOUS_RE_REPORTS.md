@@ -86,3 +86,70 @@ native save and not a world restore: it preserves the state the port already mod
 invariants remain outside it. The native reply, close and re-entry results and the nonzero-order ally decision remain
 unobserved and unsupported; the whole project is NOT complete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1114, "iteration_id": "Iteration1114", "cycle_id": "RE-C042", "started_utc": "2026-10-22T13:54:16.785561+00:00"} -->
+
+<!-- re-report {"iteration": 1114, "iteration_id": "Iteration1114", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "c2be6ba1b0baa5182728d5e937b3c39c8bb11b7306451304736bd09ba6c3aa82"} -->
+# Iteration1114 - the cross-process acceptance is green (RE-C042 r1)
+
+**Outcome: a checkpoint written by one process is restored by a FRESH process, consumed by an ordinary actor entry, a new
+world command and a new authored order, and the new order UPDATES THE RESTORED POLICY.** Two OS processes per scale, driven
+through the production viewer path in a real Tk event loop.
+
+## The writer process
+
+The route establishes the actual order with the 4443 branch, the authored 568 closes that page, and the ORDINARY checkpoint
+control is then invoked at the settled, dialogue-closed boundary. The control was **enabled** ('Save calculated RL_5 checkpoint
+(PORT_ONLY)', state `normal`), and it wrote a 541-byte checkpoint whose digest is identical at both scales
+(`7d5a61691323ae5b...`).
+
+## The fresh reader process
+
+The second process is launched with `--resume-checkpoint`, so the checkpoint is restored through the ordinary launch
+controls. Its **published** restored state, read from the fresh session itself:
+
+| restored item | value |
+|---|---|
+| settled world position | (868, 723) |
+| cell | (72, 80) |
+| camera | (176, 342) - the restored camera is kept, the target is opened with it |
+| admitted roster | `['L2_1.P143_Zemfira']` |
+| session overrides | the empty mapping (the 4443 branch wrote no state) |
+| stored authored policy | `POLICY_SET`, the native code 1, `CMD_ALLY_ALL_TARGET` |
+
+The same actor is then opened normally, and the world command is accepted: the movement resumed and settled on the cell
+[71, 79].
+
+## The new order updates the RESTORED policy
+
+The fresh session then makes a NEW authored order - the 4462 branch, which stores `CMD_ALLY_DO_NOT_FIGHT`. The readback shows
+**code 0 / `CMD_ALLY_DO_NOT_FIGHT`**, i.e. the policy that was restored as code 1 has been **updated in place** by the new
+order, not shadowed by a diagnostic copy. The port's own decided case follows: the stored zero order takes the native's flee
+branch and sets the member's state flag to 1.
+
+## Acceptance
+
+Four runs, all clean (0 errors, 0 failures, 0 callback exceptions), with the realized scale measured from the session's own
+canvas (1024x768 -> 1, 512x384 -> 2):
+
+| process | scale | realized scale | result |
+|---|---|---|---|
+| checkpoint-write | 1 | 1 | clean - the ordinary control wrote the 541-byte checkpoint |
+| checkpoint-resume | 1 | 1 | clean - the restored state published, the actor opened, the world command accepted, the new order updated the restored policy |
+| checkpoint-write | 2 | 2 | clean - the same checkpoint (identical digest) |
+| checkpoint-resume | 2 | 2 | clean - as above |
+
+## Two production defects the acceptance exposed, both repaired
+
+1. The viewer's CLI refused `--checkpoint-path` / `--resume-checkpoint` for anything but `--play l1_3`, so the RL_5 profile
+   could not be written or resumed at all. The gate now admits `l1_3` and `rl_5`.
+2. The checkpoint's readiness test treated a non-empty `movement.route` as "not settled", but the movement keeps its last
+   commanded route after the move completes - so the control was never enabled. The settled test is now `not movement.moving
+   and not movement.turning`.
+
+## Limits
+
+The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already
+models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
+and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
+<!-- /re-report -->

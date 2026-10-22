@@ -1,0 +1,97 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1114,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 1,
+  "title": "The cross-process acceptance is green: a checkpoint written by one process is restored by a FRESH process, the restored state is published, the same actor is opened with the restored camera, a new world command is accepted, and a NEW authored order updates the RESTORED policy rather than shadowing it",
+  "status": "CROSS_PROCESS_ACCEPTANCE_GREEN",
+  "missing_gameplay_contract": "None for this milestone: the cycle's coherent outcome - a bounded PORT_ONLY RL_5 checkpoint written through the ordinary controls, restored by a fresh process and consumed by an ordinary actor entry, a world command and a subsequent authored order - is accepted. The native save, the native world restore and the native reply/close/re-entry results remain outside it.",
+  "method": "Two OS processes per scale, each driven through the production viewer path in a real Tk event loop. The writer process establishes the actual order with the 4443 branch, closes it with the authored 568 and invokes the ORDINARY checkpoint control at the settled, dialogue-closed boundary. The fresh reader process is launched with --resume-checkpoint, so the restore happens through the ordinary launch controls; it asserts the published restored state, opens the same actor normally, accepts a new world command and then makes a NEW authored order (the 4462 branch, which stores CMD_ALLY_DO_NOT_FIGHT).",
+  "uncertainty_reduced": [
+    "THE CHECKPOINT IS WRITTEN THROUGH THE ORDINARY CONTROL (PROVEN_RUNTIME): the control 'Save calculated RL_5 checkpoint (PORT_ONLY)' is enabled exactly at the settled, dialogue-closed boundary, and it wrote a 541-byte checkpoint whose digest is identical at both scales (7d5a61691323ae5b...).",
+    "A FRESH PROCESS RESTORES THE PUBLISHED STATE (PROVEN_RUNTIME): the second process is launched with --resume-checkpoint and its own session publishes the settled world position (868, 723), the cell (72, 80), the camera (176, 342) - the restored camera is kept and the target is opened with it - the admitted roster ['L2_1.P143_Zemfira'], the session overrides (the empty mapping, because the 4443 branch wrote no state) and the stored authored policy (POLICY_SET, the native code 1, CMD_ALLY_ALL_TARGET).",
+    "THE RESTORED SESSION CONTINUES (PROVEN_RUNTIME): the same actor is opened normally in the fresh process and a new world command is accepted - the movement resumed and settled on the cell [71, 79].",
+    "A NEW AUTHORED ORDER UPDATES THE RESTORED POLICY (PROVEN_RUNTIME): the fresh session's new order (the 4462 branch) stores CMD_ALLY_DO_NOT_FIGHT, and the readback shows code 0 - the policy that was restored as code 1 was UPDATED IN PLACE, not shadowed by a diagnostic copy. The port's own decided case follows: a stored zero order takes the native's flee branch and sets the member's state flag to 1.",
+    "THE ACCEPTANCE EXPOSED TWO PRODUCTION DEFECTS, BOTH REPAIRED (PROVEN_RUNTIME): the viewer's CLI refused --checkpoint-path and --resume-checkpoint for anything but --play l1_3, so the RL_5 profile could not be written or resumed at all; and the checkpoint's readiness test treated a non-empty movement.route as 'not settled', although the movement keeps its last commanded route after the move completes, so the control was never enabled. The gate now admits l1_3 and rl_5, and the settled test is 'not movement.moving and not movement.turning'."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The calculated RL_5 session can now be checkpointed through an ordinary control at a settled boundary and continued in a fresh port process: the position, camera, roster, session overrides and stored authored ally policy survive the process boundary, the world movement resumes, and a new authored order updates the restored policy."
+  ],
+  "implementation": {
+    "production_code_changed": "replay/input_play.py (the CLI admits the checkpoint flags for rl_5; the checkpoint's settled-readiness test was corrected), replay/rl5_checkpoint.py and replay/ground_movement.py (Iteration1113's implementation, unchanged here).",
+    "executable_behavior_added": "The cross-process continuation itself, proven by the two-process acceptance.",
+    "harness": "runs/iteration1114-rl5-checkpoint-cross/viewer_verify.py (built by runs/iteration1114-rl5-checkpoint-cross/build_harness.py from the retained Iteration1110 harness)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1114-rl5-checkpoint-cross/build_harness.py",
+      "runs/iteration1114-rl5-checkpoint-cross/viewer_verify.py",
+      "runs/iteration1114-rl5-checkpoint-cross/write-scale1/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/resume-scale1/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/write-scale2/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/resume-scale2/acceptance.json"
+    ],
+    "acceptance": [
+      {
+        "process": "checkpoint-write",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "the ordinary control was enabled and wrote the 541-byte checkpoint"
+      },
+      {
+        "process": "checkpoint-resume",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "the restored state was published, the actor opened, the world command was accepted (settled on the cell [71, 79]) and the new authored order updated the restored policy to code 0"
+      },
+      {
+        "process": "checkpoint-write",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "the same checkpoint (identical digest)"
+      },
+      {
+        "process": "checkpoint-resume",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "as above"
+      }
+    ],
+    "checkpoint": {
+      "bytes": 541,
+      "sha256_prefix": "7d5a61691323ae5b"
+    },
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, two separate OS processes, real Tk event loop)",
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 496 tests OK",
+      "log": "runs/iteration1114-rl5-checkpoint-cross/suite.log"
+    }
+  },
+  "remaining_limits": [
+    "The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already models, and the save-side owner/items/quests/diary/RNG invariants are outside it.",
+    "The native reply, close and re-entry results and the nonzero-order ally decision remain unobserved and unsupported; the port's native ally decision stays unsupported outside the decided zero-order case.",
+    "The whole project is NOT complete."
+  ],
+  "next_milestone": "The r1 interval continues: the next start (1115) must complete the cycle's coherent outcome as a whole - the checkpoint's refusal cases (an invalid, foreign or tampered checkpoint must fail closed in the fresh process), the restored state under an ordinary scene entry, and the explicit labelling that the profile is PORT_ONLY - or the r1 review must be requested on the achieved outcome.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1114
+  }
+}
