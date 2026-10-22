@@ -671,3 +671,47 @@ invalidation, the gameplay continuity and the scheduled/frozen two-scale compose
 `evidence/product-iteration-1106.json`, `runs/iteration1106-interface-loader/query-console.log`,
 `runs/iteration1106-interface-loader/decompiled-1202fe38.c`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1107, "iteration_id": "Iteration1107", "cycle_id": "RE-C040", "started_utc": "2026-10-22T03:34:10.397736+00:00"} -->
+
+<!-- re-report {"iteration": 1107, "iteration_id": "Iteration1107", "cycle_id": "RE-C040", "outcome": "partial", "body_sha256": "017b555bacb727fe0f56c3ee6e2b8524fa55d859fb90d3d327b0a372227ed242"} -->
+# Iteration1107 — RE-C040 r3/G3 (3/3 starts) — the observation route is pinned; the observation did not run
+
+**Outcome**: **partial**. The interval's last start pinned the observation route to the two pieces the repo already holds —
+the proven character-page harness and the live read side — but **the observation run itself was not executed**, so the
+native's own Strength and Constitution remain unobserved and the effective pair is still not published.
+
+## What is pinned
+
+- **The drive side** (retained, proven): `runs/20261009T052639Z-kotar-stage2-page-control/probe_type12.py` plays **(768,147)** on
+  the main menu, gates the character page against the retained `step-001-DRAG.png`, **settles 30 s** and accepts **(847,724)**.
+- **The read side** (retained): `runs/iteration1102-receiver-arbiter/capture_receiver.py` — the KNOWN RECEIVER
+  (`DAT_12110EFC`, the actor proxy), its 30 modifier rows with the occupancy bitmap, the flag, the level, sub-level and
+  condition, the bonus fields, the runtime clamp limit, and the heads object's `+0x08`/`+0xC0`.
+- **The gate** (Iteration1106): the heads object is a **named UI object**; the window's creation through the UI manager is
+  what fails while the interface's template is not loaded, and the producer's values land in a region the game itself
+  overwrites — so the observation is at the producer's write, at `+0xC0`, or in the rendered panel.
+
+**The join is the whole of what remains**: one disposable run that drives the character page and samples the native's own
+seven values together with that actor's proxy inputs **in the same session and the same moment**, so the model's prediction
+can be compared with the native's own numbers.
+
+## Still open
+
+The native's own Strength and Constitution are still not observed, so the effective pair is still **not published** and the
+label still names that refusal. The r2 review's remaining acceptance items also stay open: the realized scale is not measured
+from the session's own output, the harness runs its cases inside one synchronous callback, and the item selection, the owner
+invalidation, the gameplay continuity and the scheduled/frozen two-scale composed matrix are not exercised.
+
+Because the r3 interval's three starts are spent (1105, 1106, 1107) with one iteration unfinished at the close of this report,
+the counted starts are 1098-1107, so the cycle has REACHED its ten-start hard ceiling: **no further extension and no renamed
+continuation is possible**, and the **r3 interval review is due now** - it must close the cycle honestly, state the truthful
+outcome (the saved Hero's own record recovered, arbitrated against the live client and published with a hardened admission;
+the effective pair computed and captured but NOT published, because the native's own values were never observed) and select the
+successor task, whose concrete first step is the character-page observation run (the retained harness plus the retained
+sampler, joined).
+
+## Artifacts
+
+`evidence/product-iteration-1107.json`, `runs/iteration1107-character-page/report-body.md`.
+<!-- /re-report -->

@@ -1,0 +1,44 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1107,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 3,
+  "title": "The character-page observation route is pinned to the retained proven harness and the live read side, and the observation itself is NOT executed - the iteration's outcome is partial",
+  "status": "OBSERVATION_ROUTE_PINNED_OBSERVATION_NOT_EXECUTED",
+  "missing_gameplay_contract": "The native's own Strength and Constitution must be OBSERVED so the port's model can be arbitrated and the pair published; the r3 review required the concrete route rather than another guess.",
+  "method": "The retained character-page harness was read for its proven gesture sequence and the retained arbiter sampler for the read side, and both were pinned against Iteration1106's route recovery in the state. The observation run itself was not executed in this iteration.",
+  "uncertainty_reduced": [
+    "THE OBSERVATION SURFACE IS A RETAINED, PROVEN HARNESS (PROVEN_RUNTIME, retained): runs/20261009T052639Z-kotar-stage2-page-control/probe_type12.py plays (768,147), gates the character page against the retained step-001-DRAG.png, settles 30 s and accepts (847,724); runs/iteration1102-receiver-arbiter/capture_receiver.py is the read side (the KNOWN RECEIVER, the rows, the bonuses, the clamp limit and the heads object's +0x08/+0xC0).",
+    "THE JOIN IS THE WHOLE OF WHAT REMAINS: one disposable run that drives the character page and samples the native's own seven values together with that actor's proxy inputs in the SAME session and the SAME moment, so the model's prediction can be compared with the native's own numbers."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None: the effective pair stays unpublished until the native's own values are observed.",
+    "executable_behavior_added": "None.",
+    "tests_added": "None.",
+    "changed_files": [
+      "evidence/product-iteration-1107.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "The interval's last start was spent pinning the observation route; the observation itself did not run, so the outcome is partial and the review sees the honest state."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/20261009T052639Z-kotar-stage2-page-control/probe_type12.py",
+      "runs/iteration1102-receiver-arbiter/capture_receiver.py",
+      "runs/iteration1106-interface-loader/decompiled-1202fe38.c"
+    ],
+    "tests": "None: no port behaviour changed and no run was executed in this iteration."
+  },
+  "remaining_limits": [
+    "The native's own Strength and Constitution are STILL not observed, so the effective pair is still NOT published and the live label still names that refusal. The character-page observation run is the successor's first duty.",
+    "The r2 review's remaining acceptance items are still open: the realized scale is not measured from the session's own output, the harness runs its cases inside one synchronous callback, and the item selection, the owner invalidation, the gameplay continuity and the scheduled/frozen two-scale composed matrix are not exercised.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "The r3 interval's review: the interval spent 1105 on the admission findings, 1106 on the route recovery and 1107 on pinning the observation harness without executing it, so the effective pair is still unpublished. The cycle has REACHED its ten-start hard ceiling (the counted starts are 1098-1107), so no further extension and no renamed continuation is possible: the review must close the cycle HONESTLY, state the truthful outcome (the saved Hero's own record is recovered, arbitrated against the live client, and published with a hardened admission; the effective pair is computed and captured but NOT published, because the native's own values were never observed) and select the successor task - the character-page observation run (the retained harness plus the retained sampler, joined) is the concrete first step of that goal.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1107
+  }
+}
