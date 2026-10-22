@@ -1,4 +1,5 @@
 {
+  "qualification_after_review_RE_C040_r3": "QUALIFICATION_AFTER_REVIEW_RE_C040_r3: the claim that the window's creation is the GATE is a STATIC INFERENCE from the client's own UI layer (the heads draw creates the window through the UI manager before it produces the content), NOT an observed creation failure - the review records that Iteration1106 does not prove one. The Iteration1106 report body is immutable and is retained as recorded.",
   "schema": "zlato2re.product-iteration.v1",
   "iteration": 1106,
   "cycle_id": "RE-C040",

@@ -1,4 +1,5 @@
 {
+  "qualification_after_review_RE_C040_r3": "QUALIFICATION_AFTER_REVIEW_RE_C040_r3: the character page's actor is NOT the loaded RL_5 session's actor and NOT the sampler's loaded sample, so that route CANNOT supply the native's values for the RL_5 pair - the successor's observation must come from the LOADED session's own actor. The Iteration1107 report body is immutable and is retained as recorded.",
   "schema": "zlato2re.product-iteration.v1",
   "iteration": 1107,
   "cycle_id": "RE-C040",
