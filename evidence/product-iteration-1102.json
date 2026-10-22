@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1102,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 2,
+  "title": "The KNOWN RECEIVER is captured: the actor proxy with its server record, its 30 modifier rows, its bonuses and the runtime clamp limit, and the effective Strength and Constitution are computed from the captured inputs with the recovered formula",
+  "status": "RECEIVER_CAPTURED_EFFECTIVE_PAIR_COMPUTED",
+  "missing_gameplay_contract": "The r1 review required the effective Strength/Constitution pair to come from ADMITTED proxy inputs, not from the stored sheet, and required the native's own panel to be the independent arbiter. The r1 interval captured neither: the actor proxy was not found, so the server record, the modifier rows, the bonuses and the runtime clamp limit were all unread, and the effective pair was not computable.",
+  "method": "The KNOWN RECEIVER global DAT_12110EFC (identified in iteration1095 as the global that receives the object constructed by the proxy constructor FUN_120B3784) was read in the live disposable client, with the proxy's vtable validated before any field was used. The proxy's server record, its row container (the rows, their occupancy bitmap and their per-row fields), its bonus fields, its level, sub-level and condition float, and the runtime clamp limit behind DAT_12106AC0 were read read-only in the loaded RL_5 session. The recovered lookup and accessor semantics were implemented in the capture harness and applied to the captured inputs. The native's own panel values were located statically: the scene setup calls FUN_1205E7EC((int)DAT_121109A8), which calls the panel producer FUN_1205E0CC with the buffer at +0x08 and copies the 71 dwords to +0xC0, so the native's own seven computed attribute values live at the client global DAT_121109A8+0x08.",
+  "uncertainty_reduced": [
+    "THE KNOWN RECEIVER HOLDS THE ACTOR PROXY (PROVEN_RUNTIME): in the loaded RL_5 session the global DAT_12110EFC read 0x3f942b0, whose first dword is 0x12131340 - the vtable the proxy constructor FUN_120B3784 writes - so the receiver is the actor proxy the r1 review named, and the proxy's cached actor key at +0x14 is 1, the same entity id as the admitted hero-name capture.",
+    "THE PROXY'S SERVER RECORD IS CAPTURED (PROVEN_RUNTIME): the 0x47 dwords at proxy+0x50 are 8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91 - the same head as the client's own sheet, so in this session the server's record for the hero and the client's saved sheet agree, and they remain two different objects that may not be substituted for one another.",
+    "THE PROXY'S MODIFIER ROWS ARE CAPTURED (PROVEN_RUNTIME): the row container at proxy+0x40 holds 30 rows with 23 occupied and 7 unoccupied (the occupancy bitmap at proxy+0x4C excludes the last seven, whose fields are clearly garbage - a positive control that the bitmap is read correctly). The occupied rows are 0x14-byte records of [type, value, flags, packed level range, one dword]. For the two attributes the capacity formula consumes: NO row has type 6 (the strength's modifier type), and TWO rows have type 7 (the constitution's) with the value 2 and the flags 0x41 - the flat term (0x40). The other occupied rows carry the other modifier types, among them two with the flags 0x81 (the percent term 0x80) and two with the flags 0x44 (the flat term plus the applicability bit 0x04, which requires the proxy's float at +0x3C to be 0.0 while it is 1.0, so those rows do not apply to this actor).",
+    "THE RUNTIME CLAMP LIMIT IS CAPTURED (PROVEN_RUNTIME): the global DAT_12106AC0 read 0x32ab298 and the dword at +0x8C is 30 - the upper clamp of the native's attribute accessors, which no static read can supply.",
+    "THE EFFECTIVE PAIR IS COMPUTED FROM THE CAPTURED INPUTS (PROVEN_STATIC formula applied to PROVEN_RUNTIME inputs): the strength's lookup has no type-6 row, so it returns the stored value 8, the round is 8, the bonus at proxy+0x16C is 0 and the flag proxy+0x0C is 1, so the effective strength is 8 (the clamp limit 30 is not reached). The constitution's lookup has the two flat type-7 rows, so it returns 11 + 2 + 2 = 15, the round is 15, the bonus at proxy+0x170 is 0, so the effective constitution is 15.",
+    "THE ROUNDING IS EXACT (PROVEN_STATIC, the disassembly of FUN_12004794): the value is compared with 0.0 (the constant at 0x12123530), 0.5 is added above zero and -0.5 otherwise (the constants at 0x12123528 and 0x1212352c) and the result is truncated toward zero with the x87 control word 0x0C00 - the round half away from zero.",
+    "THE ACCESSORS ARE CALLED WITH THE RECEIVER AS `this` (PROVEN_STATIC, FUN_120661CC): the panel's draw calls FUN_12020620(DAT_12110efc, actor_id) for the strength and FUN_120205b8(DAT_12110efc, actor_id) for the constitution, with the actor id from FUN_120c54dc(DAT_12110f28) - so the receiver global is exactly the `this` of the accessors, and the second accessor is the CONSTITUTION slot (the game's own agility, Ловкость, is the third field).",
+    "THE NATIVE'S OWN VALUES HAVE AN EXACT LOCATION (PROVEN_STATIC): the panel producer FUN_1205E0CC writes the seven accessors' values into its buffer and nothing else, the scene setup calls FUN_1205E7EC((int)DAT_121109A8) which produces into the buffer at +0x08 and copies the 71 dwords to +0xC0, and the per-frame UI update FUN_1203C6A4 calls FUN_120604B0(DAT_121109A8, 1) - the heads interface's draw, which calls FUN_120661CC, the function that renders Сила, Телосложение, Ловкость, Внимание, Мудрость, Интеллект, Удача. So the native's own seven computed values live at DAT_121109A8+0x08 and +0xC0, and they are filled when the heads interface is drawn - which in the capture runs it was not, so both read zero.",
+    "THE BASE PRODUCER IS NOW EXACT (PROVEN_STATIC, the disassembly of FUN_1201FBD4 and FUN_1201FB10): the base source is the proxy's dword at +0x70, clamped to [0, 500000] (zero when not positive), and the base is the smallest n >= 1 with source < 50*n*(n+1), clamped to [1, 99]. For the captured actor the source is the record's dword 8, the experience 19389, so the base is 20. The base is the third numerical input of the capacity and is now READ, but the capacity itself is still not published: the r3 review's warning that the constant arrays do not establish the operand widths and the complete effective scaling stands, so no denominator is published and no capacity is claimed."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None in this iteration. The capture is the milestone's output; the port must not publish an effective value before the capture is admitted as evidence and the values reach the SAME live consumer through the ordinary controls. The port keeps publishing the Hero's own STORED sheet values and its live line keeps stating that no effective value is shown.",
+    "executable_behavior_added": "None; the recovered formula is applied inside the capture harness to the captured inputs, and the native's own panel values are the independent arbiter that the r1 review demands.",
+    "tests_added": "None; a port-side model without an admitted capture would be a stub.",
+    "changed_files": [
+      "evidence/product-iteration-1102.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "One milestone: capture the effective-value inputs through the KNOWN RECEIVER and compute the effective pair from them."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1102-receiver-capture/",
+      "runs/iteration1102-receiver-arbiter/",
+      "runs/iteration1102-panel-callers/",
+      "runs/iteration1102-carried-receiver/",
+      "runs/iteration1102-panel-copy-callers/",
+      "runs/iteration1102-panel-copy-caller/",
+      "runs/iteration1102-heads-panel-callers/"
+    ],
+    "tests": "The capture is a read-only observation of the owned disposable client in the loaded RL_5 session; the effective pair is computed from the captured inputs with the recovered formula; the native's own panel values are the independent arbiter."
+  },
+  "remaining_limits": [
+    "The native's own panel values were NOT observed: the client global DAT_121109A8+0x08 and +0xC0 read zero in every sample, because the heads interface is only drawn while it is OPEN and it was never opened. THIRTEEN candidate controls were tried in the disposable runtime with the ordinary mouse gesture - the two party portraits, the bottom-centre help circle and emblem, the four bottom-right buttons, the four bottom-left buttons and the two party portraits' follow-up - and none opened it; the values stayed zero after every one. The next concrete step is the packaged interface data: the 'heads interface' definition in the packaged sdb and the element or action that opens it.",
+    "The effective pair is computed by the port from the captured inputs with the recovered formula; the capture is not yet ADMITTED as evidence, so the port still publishes no effective value.",
+    "The server's per-actor property rows that fill the client owner's row table are still not traced; the captured rows are the client's own copy for this session.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1103 (RE-C040 r2) - observe the native's own Strength and Constitution on the panel (the independent arbiter), admit the captured proxy inputs as a digest- and context-pinned capture, implement the recovered lookup and accessor in the port and publish the effective pair in the SAME current-owner read-only attribute label, then run the composed scale 1/2 restoration, lifecycle and rendered acceptance with the real source resolver's refusals.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1102
+  }
+}
