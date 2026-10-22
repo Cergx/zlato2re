@@ -152,6 +152,9 @@ class GroundMovement:
         self.turning = False
         self._turn_target = None
         self._turn_sign = 0
+        # The restored session is IDLE: the heading is the scenario's idle
+        # heading, so no pending turn survives the restore.
+        self.heading = self.scenario['command_timing']['initial_idle_heading']
         self._stop_world = entity.world_position
         self._next_world = entity.float_world
         self.current_cell = tuple(v // s for v, s in zip(

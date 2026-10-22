@@ -1,0 +1,128 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1117,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 2,
+  "title": "The checkpoint's production identity now binds the ACTUAL session inputs (the selected save, the native occupancy snapshot and the admitted hero-name capture, not only the three archives) and the state is admitted: the cell must belong to its world position and the restored roster must be a subset of the scene's admitted roster",
+  "status": "SOURCE_AND_STATE_ADMISSION_REPAIRED",
+  "missing_gameplay_contract": "None for this milestone: the source and state admission are repaired and the cross-process write/restore still works end to end. The r2 review's remaining items - the ordered/unconfigured cross-process matrix, the restore-only ablation/recovery, the real corrupt/wrong-source restoration/retry and the previous-good-file preservation - are the next start.",
+  "method": "The checkpoint's identity provider was extended to the session's actual inputs and the profile's write and read sides gained the spatial and roster admission, while the movement's restore now leaves the session idle. The four cross-process runs (the writer process and the fresh reader process at the realized scales 1/2) were re-run against the repaired profile, and ten contract tests cover the profile.",
+  "uncertainty_reduced": [
+    "THE PRODUCTION IDENTITY NOW BINDS THE ACTUAL SESSION INPUTS (PROVEN_RUNTIME): besides the three archives, the checkpoint binds the SELECTED save of the session's area (its bytes, and an absent or ambiguous selection is refused), the NATIVE OCCUPANCY SNAPSHOT (the snapshot file's bytes AND the admitted snapshot id, so the selected snapshot is bound and not merely the file containing it) and the ADMITTED HERO-NAME CAPTURE (its bytes). The bound identity is [\"capture:evidence/rl5-hero-name-capture.json\", \"levels.pak\", \"save:slot1.sav\", \"scripts.pak\", \"sdb.pak\", \"snapshot-id\", \"snapshot:slot1-rl5-terrain-detours.json\"], and a restore whose inputs differ is refused.",
+    "THE STATE IS ADMITTED, NOT MERELY STORED (PROVEN_RUNTIME): the checkpoint's cell must be the cell of its world position on BOTH the write and the read side, so a checkpoint cannot claim a cell that does not belong to its position; and the restored roster must be a subset of the scene's ADMITTED roster, so a checkpoint cannot introduce a member the scene does not admit - the refusal is explicit and happens at the restore.",
+    "THE RESTORED SESSION IS IDLE (PROVEN_RUNTIME): the restore puts the heading back to the scenario's idle heading and clears the pending turn, so no pending turn survives a restore.",
+    "THE CROSS-PROCESS WRITE/RESTORE STILL WORKS WITH THE REPAIRED PROFILE (PROVEN_RUNTIME): the four runs - the writer process and the fresh reader process at the realized scales 1/2 - are green again: the ordinary control wrote the checkpoint and the fresh process restored it, published the restored state and continued. Ten contract tests cover the profile and the full suite is 499 tests OK."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "replay/input_play.py (the checkpoint's identity provider binds the selected save, the native occupancy snapshot file and id and the admitted capture; the restore admits only a roster that is a subset of the scene's admitted roster), replay/rl5_checkpoint.py (the spatial admission on both the write and the read side), replay/ground_movement.py (the restored session is idle).",
+    "executable_behavior_added": "The repaired admission itself, proven live by the four re-run cross-process sessions.",
+    "tests": "tests/test_rl5_checkpoint.py - three new tests (the disagreeing cell, the duplicate roster member and a different identity); the floor in tests/run_all.py was raised accordingly",
+    "harness": "runs/iteration1114-rl5-checkpoint-cross/viewer_verify.py (the retained writer and reader processes)"
+  },
+  "verification": {
+    "artifacts": [
+      "replay/rl5_checkpoint.py",
+      "replay/input_play.py",
+      "replay/ground_movement.py",
+      "tests/test_rl5_checkpoint.py",
+      "runs/iteration1114-rl5-checkpoint-cross/write-scale1/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/resume-scale1/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/write-scale2/acceptance.json",
+      "runs/iteration1114-rl5-checkpoint-cross/resume-scale2/acceptance.json"
+    ],
+    "acceptance": [
+      {
+        "process": "checkpoint-write",
+        "scale": 1,
+        "realized_scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0
+      },
+      {
+        "process": "checkpoint-resume",
+        "scale": 1,
+        "realized_scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0
+      },
+      {
+        "process": "checkpoint-write",
+        "scale": 2,
+        "realized_scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0
+      },
+      {
+        "process": "checkpoint-resume",
+        "scale": 2,
+        "realized_scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0
+      }
+    ],
+    "checkpoint": {
+      "bytes": 967,
+      "profile": "calculated-rl5-settled-session-v1",
+      "bound_inputs": [
+        "capture:evidence/rl5-hero-name-capture.json",
+        "levels.pak",
+        "save:slot1.sav",
+        "scripts.pak",
+        "sdb.pak",
+        "snapshot-id",
+        "snapshot:slot1-rl5-terrain-detours.json"
+      ]
+    },
+    "restored_state": {
+      "world": [
+        868,
+        723
+      ],
+      "cell": [
+        72,
+        80
+      ],
+      "camera": [
+        176,
+        342
+      ],
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ],
+      "session_overrides": {},
+      "policy_readback": {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": "POLICY_SET",
+        "state_flag": null,
+        "decision": null,
+        "decision_supported": false,
+        "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
+      }
+    },
+    "tests": {
+      "focused": "python -m unittest tests.test_rl5_checkpoint -> 10 tests OK",
+      "full_suite": "python tests/run_all.py -> TOTAL 499 tests OK",
+      "log": "runs/iteration1117-rl5-checkpoint-admission-suite.log"
+    },
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, two separate OS processes per scale) and PROVEN_UNIT"
+  },
+  "remaining_limits": [
+    "The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already models, and the save-side owner/items/quests/diary/RNG invariants are outside it.",
+    "The r1 review's remaining items are open: the ordered/unconfigured cross-process matrix, the restore-only ablation/recovery, the real corrupt/wrong-source restoration/retry and the previous-good-file preservation.",
+    "The native reply, close and re-entry results and the nonzero-order ally decision remain unobserved and unsupported.",
+    "The whole project is NOT complete."
+  ],
+  "next_milestone": "The r2 interval continues: the next start (1118) must finish the r1 review's remaining items - the ordered and UNCONFIGURED cross-process matrix, the restore-only ablation with its in-session recovery, the REAL corrupt/wrong-source restoration and retry and the previous-good-file preservation, through ordinary controls at the realized scales 1/2.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1117
+  }
+}

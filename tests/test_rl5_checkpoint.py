@@ -84,5 +84,24 @@ class TestRl5Checkpoint(unittest.TestCase):
                 sorted(os.listdir(directory)), ['checkpoint.json'])
 
 
+    def test_a_cell_that_disagrees_with_the_position_is_refused(self):
+        session = dict(SESSION)
+        session['cell'] = (71, 79)
+        with self.assertRaises(ValueError):
+            encode_checkpoint(session, BLOBS)
+
+    def test_a_duplicate_roster_member_is_refused(self):
+        session = dict(SESSION)
+        session['party_members'] = ['L2_1.P143_Zemfira', 'L2_1.P143_Zemfira']
+        with self.assertRaises(ValueError):
+            encode_checkpoint(session, BLOBS)
+
+    def test_the_identity_binds_the_session_inputs(self):
+        # The identity is the digests of the archives AND of the session
+        # inputs; a different identity is refused.
+        payload = encode_checkpoint(SESSION, BLOBS)
+        with self.assertRaises(ValueError):
+            decode_checkpoint(payload, lambda: dict(BLOBS, **{'save:slot1.sav': b'S'}))
+
 if __name__ == '__main__':
     unittest.main()

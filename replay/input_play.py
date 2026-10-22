@@ -508,12 +508,41 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     resumed_rl5_session = None
 
     def _rl5_checkpoint_resource_blobs():
-        """The resource identity of the calculated RL_5 session."""
+        """The identity of the inputs the RL_5 session was calculated from.
+
+        The identity binds the three archives AND the actual session inputs:
+        the selected save, the native occupancy snapshot (its file and the
+        admitted snapshot id) and the admitted hero-name capture. A restore
+        whose inputs differ is refused.
+        """
         blobs = {}
+        from automation.host_paths import resolve_host_path
         for name in ('levels.pak', 'scripts.pak', 'sdb.pak'):
             path = os.path.join(pak_data_dir(), name)
             with open(path, 'rb') as stream:
                 blobs[name] = stream.read()
+        project = resolve_host_path('project_root', must_exist=True)
+        # the SELECTED save of this session's area
+        from save_browser import configured_save_slots
+        slots = [slot for slot in configured_save_slots()
+                 if slot.saved_area_key == 'RL_5']
+        if len(slots) != 1:
+            raise ValueError('expected one configured RL_5 save, found %d'
+                             % len(slots))
+        save_path = (resolve_host_path('authoritative_zlato2', must_exist=True)
+                     / 'Saves' / slots[0].file_name)
+        blobs['save:' + slots[0].file_name] = save_path.read_bytes()
+        # the native occupancy snapshot: its file and the admitted id
+        snapshot_file = (project / 'evidence' / 'scenarios'
+                         / 'slot1-rl5-terrain-detours.json')
+        blobs['snapshot:slot1-rl5-terrain-detours.json'] = (
+            snapshot_file.read_bytes())
+        snapshot_id = native_snapshot_id or 'default'
+        blobs['snapshot-id'] = str(snapshot_id).encode('utf-8')
+        # the admitted hero-name capture
+        from dialogue_text import ADMITTED_CAPTURE_PATH
+        blobs['capture:' + ADMITTED_CAPTURE_PATH] = (
+            project / ADMITTED_CAPTURE_PATH).read_bytes()
         return blobs
 
     if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
@@ -709,6 +738,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if movement is None:
             raise ValueError('the RL_5 checkpoint restore needs the movement')
         state['hero_party_members'] = tuple(resumed_rl5_session.party_members)
+        # The state admission: the restored roster must be a subset of the
+        # scene's ADMITTED roster, so a checkpoint cannot introduce a member
+        # the scene does not admit.
+        admitted = set(admitted_hero_party(
+            levels_pak, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members)
+        if not set(resumed_rl5_session.party_members) <= admitted:
+            raise ValueError('the checkpoint names a party member outside '
+                             'the admitted roster')
         state['zemfira_session_state'] = dict(
             resumed_rl5_session.session_overrides)
         state['zemfira_policies'] = AllyPolicyState(

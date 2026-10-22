@@ -228,3 +228,52 @@ The checkpoint is a PORT_ONLY profile, not a native save and not a world restore
 and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results and the
 nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1117, "iteration_id": "Iteration1117", "cycle_id": "RE-C042", "started_utc": "2026-10-22T14:48:30.054887+00:00"} -->
+
+<!-- re-report {"iteration": 1117, "iteration_id": "Iteration1117", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "88f099402e6b384f842debc9c311b8c8e3b89a95c517731c3721443e2a78e2db"} -->
+# Iteration1117 - the checkpoint's source and state admission are repaired (RE-C042 r2)
+
+**Outcome: the checkpoint now binds the session's ACTUAL inputs and admits only a state that belongs to the scene, and the
+cross-process write/restore still works end to end.**
+
+## The source identity binds the actual inputs (the r1 review's first gap)
+
+The production identity previously bound only the three archives. It now binds the inputs the session was actually calculated
+from, so a restore whose inputs differ is refused:
+
+* the three archives (`levels.pak`, `scripts.pak`, `sdb.pak`);
+* **the selected save** of the session's area - the configured RL_5 save's bytes, and the refusal of an absent or ambiguous
+  selection;
+* **the native occupancy snapshot** - the snapshot file's bytes AND the admitted snapshot id, so the selected snapshot is
+  bound and not merely the file that contains it;
+* **the admitted hero-name capture** - the capture file's bytes.
+
+The bound identity in the checkpoint is: ``capture:evidence/rl5-hero-name-capture.json`, `levels.pak`, `save:slot1.sav`, `scripts.pak`, `sdb.pak`, `snapshot-id`, `snapshot:slot1-rl5-terrain-detours.json``.
+
+## The state admission (the r1 review's decoder gaps)
+
+* **The spatial admission:** the checkpoint's cell must be the cell of its world position, on BOTH the write and the read
+  side, so a checkpoint cannot claim a cell that does not belong to its position.
+* **The roster admission:** the restored roster must be a subset of the scene's ADMITTED roster, so a checkpoint cannot
+  introduce a member the scene does not admit. The refusal is explicit and happens at the restore.
+* **The duplicate roster and the exact key set** are already refused, and the roster's uniqueness is now covered by a test.
+* **The heading/follow finite state:** the restored session is IDLE - the restore puts the heading back to the scenario's
+  idle heading, so no pending turn survives a restore.
+
+## The live proof
+
+The four cross-process runs (the writer process and the fresh reader process, at the realized scales 1/2) are green again with
+the repaired identity and admission: the ordinary control wrote the checkpoint and the fresh process restored it, published
+the restored state and continued. The checkpoint is 1-schema `calculated-rl5-settled-session-v1` and 7 inputs are bound.
+
+Ten contract tests cover the profile (the round trip, the labelling, the refusals of foreign resources, a policy outside the
+roster, a tampered payload, a foreign profile, a disagreeing cell, a duplicate roster member and a different identity), and
+the full suite is 499 tests OK.
+
+## Limits
+
+The checkpoint is a PORT_ONLY profile, not a native save and not a world restore: it preserves the state the port already
+models, and the save-side owner/items/quests/diary/RNG invariants are outside it. The native reply, close and re-entry results
+and the nonzero-order ally decision remain unobserved and unsupported. The whole project is NOT complete.
+<!-- /re-report -->

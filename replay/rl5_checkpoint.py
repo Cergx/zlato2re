@@ -131,6 +131,13 @@ def _document(session, resource_blobs):
     _keys(session, ('camera', 'world_position', 'cell', 'party_members',
                     'session_overrides', 'policies', 'policy_flags'),
           'session')
+    world = tuple(session['world_position'])
+    cell = tuple(session['cell'])
+    if len(world) != 2 or len(cell) != 2:
+        raise ValueError('the checkpoint position and cell must be pairs')
+    from ground_movement import CELL_SIZE
+    if cell != (world[0] // CELL_SIZE[0], world[1] // CELL_SIZE[1]):
+        raise ValueError('the checkpoint cell disagrees with its world position')
     members = session['party_members']
     if not isinstance(members, list) or len(members) > MAX_PARTY_MEMBERS:
         raise ValueError('party roster is outside the supported limit')
@@ -175,6 +182,15 @@ def encode_checkpoint(session, resource_blobs):
 def _session_from_json(value):
     _keys(value, ('camera', 'world_position', 'cell', 'party_members',
                   'session_overrides', 'policies', 'policy_flags'), 'session')
+    world = _pair(value['world_position'], 'world position')
+    cell = _pair(value['cell'], 'cell')
+    # The spatial admission: the restored cell must be the cell of the
+    # restored world position, so a checkpoint cannot claim a cell that
+    # does not belong to its position.
+    from ground_movement import CELL_SIZE
+    if cell != (world[0] // CELL_SIZE[0], world[1] // CELL_SIZE[1]):
+        raise ValueError('the restored cell disagrees with the restored '
+                         'world position')
     members = value['party_members']
     if not isinstance(members, list) or len(members) > MAX_PARTY_MEMBERS:
         raise ValueError('party roster is outside the supported limit')
