@@ -5,14 +5,13 @@
     "id": "RE-C040-to-RE-C041",
     "receipt": "reviews/transitions/RE-C040-to-RE-C041.json"
   },
-  "review": null,
-  "reporting": {
+  "review": {
     "status": "pending",
-    "cycle_id": "RE-C040",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C040-to-RE-C041.json"
+    "cycle_id": "RE-C041",
+    "reason": "RE-C041 r1's coherent outcome is ACHIEVED after two starts (1108, 1109), so the review is requested early on the achieved outcome. 1108 gave the authored 4502 cancel its consumer acceptance - the branch the RE-C037/C038 history repeated through Iterations 1081-1084 as 'still evaluating to the authored close without a consumer acceptance of its own': the 4443 branch establishes the ACTUAL order (the policy command 0x0400000A CMD_ALLY_ALL_TARGET on L2_1.P143_Zemfira), the authored 568 closes that page, the ordinary re-entry shows the page it actually showed ([886, 892, 6645, 4391]) and the cancel is taken from THAT page, the authored 4502 closes the dialogue with an empty state and no party command, the readback from the STORED policy recomputed after the close still reads POLICY_SET with the native code 1, and the movement resumes and settles on the cell [71, 79]. The order preservation is STRUCTURAL, not observed (the close paths touch neither the policy state nor the session state), so a close-only ablation is identical by construction and is reported as such; the discriminating contrast is the unconfigured-order case, where the same cancel leaves no policy state at all. 1109 added the real required-input refusal, the in-session restoration and the actual same-session retry over the WHOLE composed route: the named actor outside the admitted roster and the policy name that is not a native literal are both refused, restored in-session and retried through the real reply controls, and the retried route ends with the order established, cancelled and read back in ONE session. Eight arms are clean across the two arms' realized scales 1/2, with the realized scale measured from the session's own output (the composed canvas 1024x768 and 512x384). The reply rows remain calculated PORT_ONLY choices, the native reply selection, the native close and the native re-entry stay unobserved, the port's native ally decision stays unsupported, and the whole project is NOT complete. Decide the interval's disposition and the successor: the C040 hunt's native-output arbitration (the native's own Strength/Constitution in the LOADED session's own actor, which the r3 review showed the character page cannot supply) is the named candidate, and it must be a genuinely different goal, not a renamed continuation of this cycle.",
+    "agent_id": null
   },
+  "reporting": null,
   "last_review": {
     "cycle_id": "RE-C040",
     "revision": 2,
