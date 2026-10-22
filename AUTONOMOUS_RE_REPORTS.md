@@ -252,3 +252,108 @@ identified in the save, so the native's **effective** strength, the modifier row
 `evidence/product-iteration-1100.json`, `evidence/product-iteration-1099.json` (the arbitration block),
 `evidence/save-format-baseline-20261003.json` (the in-place correction), `runs/iteration1100-arbitration/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1101, "iteration_id": "Iteration1101", "cycle_id": "RE-C040", "started_utc": "2026-10-22T01:48:20.707212+00:00"} -->
+
+<!-- re-report {"iteration": 1101, "iteration_id": "Iteration1101", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "85e8779f586cee178d706157fa57b620249ed49adf372d79ef8ac9519493d119"} -->
+# Iteration1101 — RE-C040 r1/G3 (4/4 starts) — the modifier rows, the effective-value formula, and the native confirmation of the published instance
+
+**Outcome**: the native's modifier-row semantics and the effective-value formula are recovered exactly, and the identity of the
+record the live consumer publishes is confirmed against the **live client** rather than argued statically: in the loaded RL_5
+session the client's own sheet is the save's root block, and the two other records of that chunk are another actor's rows.
+
+## The modifier lookup (PROVEN_STATIC)
+
+`FUN_1201B1C4` is a thiscall member whose `this` is the actor proxy. Its container is exact:
+
+| proxy offset | content |
+|---|---|
+| `+0x44` | the modifier-row array pointer |
+| `+0x48` | the row count |
+| `+0x4C` | the occupancy bitmap pointer (one bit per row) |
+
+The stride is **0x14 bytes**, proven by the index arithmetic `lea edx,[ebx+ebx*4]; lea ecx,[edx+edx]; add ecx,ecx`
+(= index × 0x14), and each row's first dword is compared with the requested modifier type.
+
+A row is: `+0x00` the **type**, `+0x04` the **value**, `+0x08` the **flags word**, `+0x0C` the **packed level range** (minimum
+level at bits 8-11, minimum sub-level at bits 0-3, maximum level at bits 24-27, maximum sub-level at bits 16-19), `+0x10` one
+dword the lookup never reads.
+
+## The terms (PROVEN_STATIC)
+
+For every row whose occupancy bit is set, whose type matches and which passes the applicability check, the flags word
+selects the term:
+
+- bit **0x40** — a **flat** term: `+ row value`;
+- bit **0x80** — a **percent** term: `+ row value × 0.01 × the input value` (the scale constant `_DAT_12123c84` reads 0.01);
+- bit **0x100** — the **maximum** rule: the whole result becomes the 0x100 row value with the largest magnitude (the seed
+  `_DAT_12123c88` is 0.0) and the flat and percent terms are **discarded**.
+
+Otherwise the result is the input plus the sum of the terms. When the row count is zero, or `proxy+0x18` is zero, the input
+is returned unchanged.
+
+## The applicability (PROVEN_STATIC, `FUN_12020E68`)
+
+The same flags word carries the applicability bits: **0x02** applies the row only when the proxy's float at `+0x3C` equals
+1.0, **0x04** only when it equals 0.0 (both constants read from the client image), **0x08** enables the packed level-range
+test against the proxy's level at `+0x2C` and sub-level at `+0x30`, and **0x200** makes the row never apply.
+
+## The effective strength (PROVEN_STATIC, `FUN_12020620`)
+
+```
+effective = clamp(round(lookup(proxy->record[0], type 6)) + (proxy+0x16C when proxy+0x0C != 0), 1, DAT_12106AC0+0x8C)
+```
+
+The second attribute's accessor `FUN_120205B8` is the same shape with `proxy+0x54`, modifier type 7 and the bonus at
+`proxy+0x170`. The upper clamp's limit is a **runtime** value (`DAT_12106AC0` is a pointer initialised at run time), so it is
+not readable from the image.
+
+## Where the rows come from (PROVEN_STATIC, the rows producer `0x120B0690`)
+
+The proxy refresh `FUN_1201B034` copies 0x47 dwords from the server-provided record into `proxy+0x50` and then calls the
+proxy's own vtable slot `+0x10` with the row container at `proxy+0x40`. That producer checks that the current actor matches
+the proxy's cached id at `proxy+0x14`, walks the **client owner's** row table — the array at `owner+0x6DC` and the count at
+`owner+0x6E0` — and copies each row into the proxy's container as `[type, value, flags, packed range, one dword]`; a row
+whose flags carry bit 0x20 and whose packed range has a non-zero low half is not copied.
+
+**Two different records, and neither may substitute for the other**: the proxy's `+0x50` block is the **server's** record
+(what the native's panel reads), while the proxy's vtable slot `+0x04` — the getter at `0x120B3990`, whose body returns
+`client owner + 0x5C0` — is the **client's own sheet**, inline, 71 dwords.
+
+## The native confirmation of the published instance (PROVEN_RUNTIME)
+
+The RL_5 save was loaded in the disposable runtime with the proven Iteration671 loader (the real slot1, the selection gate
+passed, the world loaded — the post-load frame shows the RL_5 party with two members), and the live client was read with
+`ReadProcessMemory` only. The 71 dwords **inline at `owner+0x5C0`** — the address the native's own sheet getter returns —
+are:
+
+`8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91, 1,1,1,1,1,1,1, 0,0, 15, 0,0,0,0,0, 2,5,1,1, 2,5,1,1,1,5, 1,1, 0,0,0,0, 8195, 3,
+36896840, 51577315, 2818200, 44, -1×9, 2, 3, -1, -1, …`
+
+That is the save's **root block**: **70 of the 71 dwords are identical**, and the single difference is dword 43 (3 live
+against 10247 saved) — the very dword on which the save and the client's own `.hero` file disagree in the slot0 save (38
+against 77), and the only dword the port does not publish. The two other records of the chunk match the live sheet in 18 and
+19 dwords only.
+
+**The published values are the client's own Hero sheet, confirmed on the live client.** The alternative reading — that the
+sheet is the sentinel-located record — is refuted by observation, not only by argument.
+
+## The rows of this session
+
+The client owner's modifier-row table is **empty** for the loaded session: the row array pointer at `owner+0x6DC` is null and
+the count at `owner+0x6E0` is zero. The native's lookup therefore returns its input unchanged for this actor, and the
+effective value reduces to the stored value plus the bonus field.
+
+## Still open
+
+The bonus fields, the server's own record for the hero and the runtime clamp limit are runtime values; they are not yet
+admitted as a capture, so the port still publishes **no effective value** and the live line still says so. The native's own
+effective value has not been observed on screen. The server's per-actor property rows that fill the client's owner table are
+not yet traced. The native 892/900 results, closure and re-entry stay unobserved.
+
+## Artifacts
+
+`evidence/product-iteration-1101.json`, `runs/iteration1101-modifier-lookup/`, `runs/iteration1101-strength-accessor/`,
+`runs/iteration1101-row-applicability/`, `runs/iteration1101-rows-producer/`,
+`runs/iteration1101-native-sheet-arbiter-v2/` (the live sheet), `runs/iteration1101-native-sheet-arbiter-v3/`.
+<!-- /re-report -->

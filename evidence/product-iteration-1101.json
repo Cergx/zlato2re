@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1101,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 1,
+  "title": "The native modifier-row semantics and the effective-value formula are recovered, and the saved Hero's own record instance is confirmed against the LIVE client",
+  "status": "MODIFIER_ROWS_RECOVERED_EFFECTIVE_FORMULA_RECOVERED",
+  "missing_gameplay_contract": "The r1 contract asks for source-backed current-Hero Strength/Agility values with a recovered producer and an identity admission, consumed by a live read-only attribute presentation. After Iteration1100 the port publishes the Hero's own STORED sheet values; the native's EFFECTIVE values were still unread because the modifier rows over the actor's property rows and the bonus fields proxy+0x16C/+0x170 had not been read, and the identity of the published record was argued statically only.",
+  "method": "The client's read-only project was read for the modifier lookup, the strength accessor, the proxy refresh, the row applicability check and the rows producer, and each claim was checked against the raw client bytes with a PE-derived disassembly where the project had no function defined. The constants the lookup uses were read from the client image. The RL_5 save was then loaded in the disposable runtime with the proven Iteration671 loader and the live client was read with ReadProcessMemory only, so the client's own sheet record - at the address the native's own sheet getter returns - could be compared with the three records the save holds.",
+  "uncertainty_reduced": [
+    "THE MODIFIER LOOKUP'S CONTAINER AND ROW LAYOUT ARE EXACT (PROVEN_STATIC, disassembly of 0x1201B1C4 and 0x120B0690): the lookup is a thiscall member whose `this` is the actor proxy; the row array is at proxy+0x44, the row COUNT at proxy+0x48 and the occupancy bitmap pointer at proxy+0x4C; the stride is 0x14 bytes, proven by `lea edx,[ebx+ebx*4]; lea ecx,[edx+edx]; add ecx,ecx` = index*0x14, and each row's first dword is compared byte for byte with the requested modifier type.",
+    "THE ROW'S FIELDS ARE (PROVEN_STATIC): row+0x00 the modifier TYPE (compared with the requested type), row+0x04 the modifier VALUE, row+0x08 the FLAGS word, row+0x0C the packed level range (four nibbles: minimum level at bits 8-11, minimum sub-level at bits 0-3, maximum level at bits 24-27, maximum sub-level at bits 16-19), row+0x10 one further dword the lookup never reads.",
+    "THE LOOKUP'S TERMS ARE EXACT (PROVEN_STATIC, disassembly plus the decompilation): for every row whose occupancy bit is set, whose type equals the requested type and which passes the applicability check, the FLAGS word selects the term: bit 0x40 a FLAT term (+ the row value), bit 0x80 a PERCENT term (+ the row value * 0.01 * the input value, the scale constant _DAT_12123c84 read as 0.01), bit 0x100 the MAXIMUM rule. With a 0x100 row the whole result is the 0x100 row value with the largest magnitude (the seed _DAT_12123c88 is 0.0) and the flat and percent terms are DISCARDED; otherwise the result is the input plus the sum of the terms. When the row count is zero or proxy+0x18 is zero the input is returned unchanged.",
+    "THE ROW'S APPLICABILITY IS EXACT (PROVEN_STATIC, FUN_12020E68): the flags word also carries the applicability bits - bit 0x02 applies the row only when the proxy's float at +0x3C equals 1.0, bit 0x04 only when it equals 0.0 (both constants read from the client image), bit 0x08 enables the packed level-range test against the proxy's level at +0x2C and sub-level at +0x30, and bit 0x200 makes the row never apply.",
+    "THE EFFECTIVE STRENGTH IS EXACT (PROVEN_STATIC, FUN_12020620): effective = clamp(round(lookup(proxy->record[0], type 6)) + (proxy+0x16C when proxy+0x0C is not zero), 1, DAT_12106AC0+0x8C). The second attribute's accessor FUN_120205B8 is the same shape with proxy+0x54, modifier type 7 and the bonus at proxy+0x170. The upper clamp's limit is a RUNTIME value (DAT_12106AC0 is a pointer initialised at run time), so it is not yet readable from the image.",
+    "THE PROXY'S RECORD IS THE SERVER'S, THE OWNER'S SHEET IS THE CLIENT'S (PROVEN_STATIC): the proxy refresh FUN_1201B034 copies 0x47 dwords from the server-provided record into proxy+0x50 and then calls the proxy's own vtable slot +0x10 with the row container at proxy+0x40, while the proxy's vtable slot +0x04 (0x120B3990) returns the client owner + 0x5C0 - the CLIENT's own sheet, inline, 71 dwords. The two records are therefore different objects and neither may be substituted for the other.",
+    "THE MODIFIER ROWS COME FROM THE CLIENT OWNER'S TABLE (PROVEN_STATIC, disassembly of the rows producer 0x120B0690): the producer checks that the current actor matches the proxy's cached id at proxy+0x14, then walks the owner's row table - the array at owner+0x6DC and the count at owner+0x6E0 - copying each row into the proxy's container as [type, value, flags, packed level range, one further dword]; a row whose flags carry bit 0x20 and whose packed range has a non-zero low half is not copied."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "THE_NATIVE_CONFIRMATION_OF_THE_INSTANCE": {
+    "what_was_observed": "The RL_5 save was loaded in the disposable runtime with the proven Iteration671 loader (real slot1, the selection gate passed, the world loaded - the post-load frame shows the RL_5 party with two members) and the live client was read with ReadProcessMemory only. The native's own sheet getter - the proxy vtable's +0x04 entry at 0x120B3990, whose body returns the client owner + 0x5C0 - therefore names the address of the CLIENT'S OWN SHEET, and the 71 dwords inline there are the client's live sheet for the loaded actor.",
+    "the_live_sheet": "8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91, 1, 1, 1, 1, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 0, 2, 5, 1, 1, 2, 5, 1, 1, 1, 5, 1, 1, 0, 0, 0, 0, 8195, 3, 36896840, 51577315, 2818200, 44, -1 x9, 2, 3, -1, -1, -2145091514, -803143567, -1558820383, 482345057, 346096985, 5782084, 1117012998, 1512244488, -1857511376, 1634032256, 37.",
+    "the_verdict": "The live client's own sheet IS the save's ROOT block: 70 of the 71 dwords are identical and the ONE difference is dword 43 (3 live against 10247 saved) - the same dword on which the save and the client's own .hero file disagree in the slot0 save (38 against 77), and the only dword the port does not publish. The two other records of the chunk match the live sheet in 18 and 19 dwords only. The published values are therefore the client's own Hero sheet and NOT another actor's record; the advisory's alternative is refuted by the live client, not only argued statically.",
+    "the_modifier_rows_of_this_session": "The client owner's modifier-row table is EMPTY for the loaded session: the row array pointer at owner+0x6DC is null and the count at owner+0x6E0 is zero. The native's lookup therefore returns its input unchanged for this actor, and the effective value reduces to the stored value plus the bonus field - the rows are a per-session input that this session does not have.",
+    "the_bounded_negative_on_the_proxy": "The proxy that holds the SERVER's record (proxy+0x50), the bonus fields (proxy+0x16C/+0x170), the level and sub-level (proxy+0x2C/+0x30) and the per-actor row container (proxy+0x40) was NOT captured in this iteration. A bounded scan of the client's heap window 0x00300000..0x01000000 (13 MB, read in 64 KB pages because a single wide read crosses unmapped pages) for the proxy's proven vtable 0x12131340 found NO hit, and 155 of the 208 pages of that window were unreadable, so the window's coverage is partial and the negative is bounded, not a proof that no proxy exists. The client's party table was also not decoded: the member pointer the proven observer reads at party+index*0x10C+0x108 read 0x1 for the selected member, so that member-pointer read is not usable. The proxy's fields therefore remain unread and the effective value is still not computable from admitted inputs."
+  },
+  "the_next_capture_route": "Two bounded routes remain for the proxy, both for the next iteration: (1) enumerate the client's committed regions with VirtualQueryEx and scan each readable region for the vtable 0x12131340, which removes the unreadable-page blind spot of the flat window; (2) read the effective strength the native's own panel shows - the panel producer FUN_1205E0CC reads the proxy's seven accessors - and use that native number as the arbiter of the port's model of the recovered formula.",
+  "implementation": {
+    "production_code_changed": "None. The native's modifier-row semantics and the effective-value formula are recovered facts; no port behaviour may publish an effective value before the rows, the bonus and the runtime clamp limit are captured and admitted, so the port keeps publishing the stored sheet values and the live line keeps saying that no effective value is shown.",
+    "executable_behavior_added": "None in this iteration; the live consumer is unchanged and still shows the stored sheet values.",
+    "tests_added": "None; the recovery is native evidence, and a port-side model without admitted input would be a stub.",
+    "changed_files": [
+      "evidence/product-iteration-1101.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "One milestone: recover the modifier rows and the effective-value formula from the native, and confirm the published record's instance against the live client."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1101-modifier-lookup/",
+      "runs/iteration1101-strength-accessor/",
+      "runs/iteration1101-row-applicability/",
+      "runs/iteration1101-rows-producer/",
+      "runs/iteration1101-native-sheet-arbiter-v2/"
+    ],
+    "tests": "The recovered claims are read from the client's read-only Ghidra project and from the raw client bytes (PE-derived disassembly where the project has no function defined); the native confirmation is the live read of the disposable client in runs/iteration1101-native-sheet-arbiter-v2."
+  },
+  "remaining_limits": [
+    "The modifier rows, the bonus fields proxy+0x16C/+0x170, the proxy's level and sub-level and the runtime clamp limit DAT_12106AC0+0x8C are RUNTIME values. They are read from the live client in this iteration's run, but they are not yet ADMITTED as a capture, so the port still publishes no effective value.",
+    "The native's own effective value is not observed on screen; the port's model of the recovered formula is not yet compared with a native number.",
+    "The client owner's row table is the source of the rows, but the server's per-actor property rows that fill it are not yet traced, so the values are only captured for the admitted session.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1102 - admit the captured current-actor rows, the bonus fields and the runtime clamp limit as a capture, implement the recovered lookup in the port and publish the EFFECTIVE strength and effective second attribute in the SAME live read-only attribute label, with the ablation and the real required-input refusals re-run at scales 1 and 2; then the r1 interval review.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1101
+  }
+}
