@@ -59,3 +59,96 @@ Append durable starts/reports through tools/re_workflow.py after these gates.
 
 **Next.** Iteration1099 is the r1 interval's second start: the sheet is integrated and accepted, so the next bounded step is the server-side actor record that carries the effective attributes — the only remaining input for a denominator the port could show without inventing one — and the reviewer must judge whether that join belongs to C040 or to a later cycle. Evidence: `evidence/product-iteration-1098.json`; runs: `runs/iteration1098-hero-attribute-sheet/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1099, "iteration_id": "Iteration1099", "cycle_id": "RE-C040", "started_utc": "2026-10-21T17:39:33.251851+00:00"} -->
+
+<!-- re-report {"iteration": 1099, "iteration_id": "Iteration1099", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "4c0a1b166b253059ed1ca137be3022de6e7a55b4f28d92de8eb95a1dc78ce9b1"} -->
+# Iteration1099 — RE-C040 r1/G3 (2/4 starts) — the saved session Hero's own attribute record
+
+**Outcome**: the per-actor Hero attribute record is recovered from the authoritative save's own bytes, admitted by the session's
+hero identity, published by the live RL_5 session in its own read-only label, and accepted at scales 1 and 2 with a
+connection-only ablation and three real required-input refusals, each restored in the same session with the same owner.
+
+## What the save actually carries
+
+The save's BT_HERO root body is `[3 dwords][71-dword Hero record][LIFE]`
+(`save_reader.HERO_ROOT_LIFE_OFFSET = 3*4 + 0x11c`). That 71-dword block is **byte-identical to the client's own
+`Saves\<user>.hero` file** (284 bytes = 0x11C) except dword 43, and the client writes that file from a 0x11c-byte pointer
+(`FUN_1209D5C8`). The save therefore carries the Hero's own sheet, not a server template.
+
+**The field order (PROVEN_STATIC, the client's own sheet writer `FUN_1209D794`)**: strength→object+0x04,
+constitution→+0x08, dexterity→+0x0c, perception→+0x10, intelligence→+0x14, wisdom→+0x18, luck→+0x1c, reputation→+0x20,
+experience→+0x24, skill_points→+0x28, person_points→+0x2c — so the record's dwords 0..10 are the eleven fields in that
+order. The packaged `Default` block's own value sequence `(5,5,5,5,5,5,5,0,0,10,300)` matches that order exactly as an
+independent check.
+
+## The retained "Agility" name is superseded
+
+The retained anchor named the second native accessor (`FUN_120205B8`, proxy+0x54) the **"Agility"** accessor. Its SLOT was
+never in question; the NAME was an inference from the retained panel's "Strength=5 and Agility=5" reading, in which every
+attribute of the default template is 5 and the reading cannot discriminate. Three independent native anchors show the second
+slot is the **constitution**:
+
+1. the client's own sheet writer orders constitution second;
+2. the server's own person-script loader `FUN_1401D99C` resolves `strength:`, `constitution:`, `dexterity:`, `perception:`,
+   `intelligence:`, `wisdom:`, `luck:`, `reputation:` to the **consecutive** actor-record dwords +0x0FF0…+0x100C, whose
+   first dword the client copies to its proxy at +0x50 (`FUN_1201B034` copies 0x47 dwords);
+3. the native's own Russian character-sheet labels read **Сила, Телосложение, Ловкость, Внимание, Мудрость, Интеллект,
+   Удача** — so the game's own "agility" (Ловкость) is the **third** attribute.
+
+The maximum is therefore 20·Strength + 20·Constitution + base; the formula's shape, the 0x14 factor, the type-0x1E modifier
+lookup, the clamp to [1, 9999] and the 0.1 kg unit stand unchanged. The correction is recorded in the retained evidence
+files (`correction_after_iteration_1099`), never by rewriting a canonical report.
+
+## The values are real and evolve
+
+The RL_5 session's own save (`slot1.sav`, BT_INFO area key RL_5) holds strength 8, constitution 11, dexterity 20,
+perception 13, intelligence 9, wisdom 7, luck 11, reputation 51, experience 19389, skill points 13, person points 91. The
+other configured saves of the same user evolve coherently along the same order (dexterity 15→18→19→20, experience
+740→2889→9315→19389), so the block is a per-actor sheet.
+
+## Production
+
+- `replay/hero_record.py` (new) — reads the record from the save's own bytes through the recovered layout; refuses a
+  short, over-long or non-block record and a truncated BT_HERO body; resolves the **one** configured save of the session's
+  area; and **admits the record by the session's own hero identity**, the save's BT_INFO user name having to equal the
+  admitted hero-name capture of the same area and slot (RL_5 → `Cergx`). L1_3 (three configured saves) is refused as
+  ambiguous, a `Вертас` save as foreign.
+- `replay/input_play.py` — publishes the record into `state['session_hero_attributes']` with its provenance and refusal
+  reason and presents it in its **own** read-only label behind its **own** ordinary control
+  (`Show saved Hero attributes (READ_ONLY)`), independent of the selected-item detail.
+- `replay/save_browser.py` — an unreadable save is now **named** in the error, so a refusal can say which file was bad.
+
+## Live acceptance (PROVEN_RUNTIME, real Tk, ten sessions)
+
+`runs/iteration1099-session-hero-record/run_matrix.py` — five arms × scales 1 and 2, all clean:
+
+| arm | what it proves |
+|---|---|
+| `restored` | the record is published, the label's own pixels are captured, the label is shared with **no** other live label, and the inventory-preview control leaves its text unchanged |
+| `ablation` | only the producer→label rendering connection is removed: the producer, the resolver and the owner stay live, and the pixels differ |
+| `refusal --kind missing` | the RL_5 save is **absent** → refused with `expected one configured rl_5 save, found 0` |
+| `refusal --kind truncated` | the RL_5 save is **genuinely truncated** → refused with `the configured saves are unreadable: slot1.sav is unreadable: …` |
+| `refusal --kind foreign-identity` | the admitted identity is **foreign** → refused with `the configured save holds 'Cergx', not the admitted hero 'Вертас'` |
+
+Each refusal restores **in the same session** with the **same owner** through the **same** ordinary control.
+
+## A real bug the acceptance found
+
+The truncated-save arm crashed the session: the save enumeration reads **every** configured save, so one unreadable file
+raised out of the reader instead of failing closed. The reader now converts an unreadable save into a refusal that names
+the offending file. Fixed before the milestone was accepted.
+
+## Still open
+
+The published values are the Hero's own **stored** sheet values. The native's effective values apply a modifier lookup over
+the actor's 0x14-byte property rows and a bonus field (proxy+0x16C / +0x170); the save carries no modifier rows, so **no
+effective value, no maximum carry and no denominator** are published. The record's tail beyond the eleven named fields is
+not published. The native 892/900 results, closure and re-entry stay unobserved.
+
+## Artifacts
+
+`evidence/product-iteration-1099.json`, `runs/iteration1099-session-hero-record/`, and the retained native reads
+`runs/iteration1099-hero-reader/` (`FUN_1209D794`), `runs/iteration1099-panel-producer/` (`FUN_1205E0CC`),
+`runs/iteration1099-proxy-refresh/` (`FUN_1201B034`) and `runs/iteration1099-server-person-loader/` (`FUN_1401D99C`).
+<!-- /re-report -->
