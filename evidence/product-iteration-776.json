@@ -1,0 +1,144 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 776,
+  "status": "THREE_CLIENT_COLLECTION_ROW_BUILDERS_CONFIRMED_STATIC_RUNTIME_DIALOGUE_UNOBSERVED",
+  "milestone": "Bound the Kotar interaction attempt and pivot to the Client item-row resource consumer, preserving exact field uses without inferring ownership or labels.",
+  "runtime_attempt": {
+    "run": "runs/20261012T041805.733103Z-input-591bdd9e",
+    "planned_steps": [
+      "DRAG@766:235",
+      "DRAG@620:694",
+      "HOVER@570:315",
+      "DOUBLE@570:315"
+    ],
+    "pre_action_observation": {
+      "screenshot": "runs/20261012T041805.733103Z-input-591bdd9e/screenshots/step-003-HOVER.png",
+      "cursor_target_status_text": "Верховный Жрец Котар",
+      "interpretation": "Fresh screenshot shows the hovered target's name; this identifies the pre-input hover target, not a dialogue branch execution."
+    },
+    "input_delivery": {
+      "focused": true,
+      "foreground_window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "game_pid": 23928,
+      "client_point": [
+        570,
+        315
+      ],
+      "double_click_time_ms": 500,
+      "click_down_interval_ms": 140,
+      "move_events": 6,
+      "button_events": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "post_action_observation": {
+      "screenshot": "runs/20261012T041805.733103Z-input-591bdd9e/screenshots/step-004-DOUBLE.png",
+      "frame_changed_ratio": 0.66569,
+      "visible_dialogue_panel": false,
+      "scope": "The room view and visible actor positions differ from the pre-action image. No causal actor-motion, target-response, dialogue-execution, or item-effect claim is made."
+    },
+    "cleanup": {
+      "manifest_status": "COMPLETED",
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": [],
+      "external_write_observation": "Not instrumented in this run; HKCU restoration and disposable reset were confirmed."
+    },
+    "conclusion": "The bounded double-click did not visibly open a dialogue panel. The target branch and item-grant execution remain unobserved; further equivalent Kotar clicks are not pursued in this milestone."
+  },
+  "client_static_contract": {
+    "module": "Client.dll",
+    "source": "configured authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "row_consumer": {
+      "function": "FUN_120513b0",
+      "entry": "0x120513b0",
+      "caller_setter": "FUN_12050e70",
+      "collection_walk": "FUN_120a5e90",
+      "record_lookup": "FUN_120a5f60",
+      "active_entry_condition": "The row walk tests the collection bitset before resolving its indexed key through FUN_120a5e90 and FUN_120a5f60.",
+      "quantity_display_condition": "At 0x12051536-0x1205156b the returned record's +0x34 is compared with 1; when greater, +0xb0 is formatted and passed to the row text builder.",
+      "resource_path_a": {
+        "field_read": "record+0x54 at 0x120516b8",
+        "format_string_va": "0x12128294",
+        "format_string": "items\\res\\%s",
+        "formatter": "0x120e692a",
+        "row_child_field": "+0x44"
+      },
+      "resource_path_b": {
+        "gate": "record+0x60 is nonzero and the first formatted row path exists",
+        "field_read": "record+0x5c at 0x120518a8",
+        "format_string_va": "0x12128294",
+        "format_string": "items\\res\\%s",
+        "formatter": "0x120e692a",
+        "row_child_field": "+0x48"
+      },
+      "row_callback": "The child vtable slot +0x04 is called at 0x12051976 after its path fields and counters are initialized.",
+      "classification": "PROVEN_STATIC for collection-bit testing, record lookup, exact field reads, fixed resource prefix, conditional numeric formatting, child-field stores, and callback. Field names and runtime values remain UNKNOWN."
+    },
+    "parallel_row_consumers": {
+      "FUN_120519b4": {
+        "receiver_collection_field": "+0x20c",
+        "row_builder_range": "0x120519b4-0x12051fb6",
+        "uses_same_record_fields": [
+          "+0x34",
+          "+0xb0",
+          "+0x54",
+          "+0x5c",
+          "+0x60"
+        ],
+        "classification": "PROVEN_STATIC instruction use; UI role and field names UNKNOWN."
+      },
+      "FUN_12051fb8": {
+        "receiver_collection_field": "+0x208",
+        "row_builder_range": "0x12051fb8-0x120525ba",
+        "uses_same_record_fields": [
+          "+0x34",
+          "+0xb0",
+          "+0x54",
+          "+0x5c",
+          "+0x60"
+        ],
+        "classification": "PROVEN_STATIC instruction use; UI role and field names UNKNOWN."
+      }
+    },
+    "independent_item_resource_join": {
+      "item_key": "QST_1_0_51",
+      "server_template_id": 1019,
+      "item_record": "items\\data\\1019.itm",
+      "record_icon_path": "T_QUEST_ITEM\\QST_1_0_51.bmp",
+      "resource_member": "items\\res\\t_quest_item\\qst_1_0_51.bmp",
+      "decoded_image": {
+        "size": [
+          30,
+          30
+        ],
+        "sha256": "726e7f5e77f3b83f2c3fabd038e8075bfa24a5b43c4d9151462442dd64ef76ce"
+      },
+      "relation": "The existing data-backed resource join uses the exact prefix in the Client row consumer, but no evidence maps this parsed .itm string directly onto Client record+0x54 or +0x5c."
+    }
+  },
+  "reproducibility": {
+    "disassembly_script": "runs/iteration776-client-row-disasm/reproduce.py",
+    "disassembly_command": "python runs/iteration776-client-row-disasm/reproduce.py",
+    "disassembly_result": "runs/iteration776-client-row-disasm/result.json",
+    "disassembly_result_status": "PASS; authoritative Client.dll SHA-256 and image base verified; all three row consumers decoded through RET, required field offsets/format/callback uses matched, and two setter callsite instruction sequences matched section-mapped bytes.",
+    "native_input_script": "tools/_native_menu_input.py",
+    "native_run_manifest": "runs/20261012T041805.733103Z-input-591bdd9e/manifest.json",
+    "resource_join_command": "python replay/item_catalog.py",
+    "resource_join_result": "PASS; template ID 1019 record and 30x30 resource image verified."
+  },
+  "unresolved": [
+    "Whether the input selected the Kotar reply branch or executed RS_PersonAddItem.",
+    "Any runtime-owned inventory entry or Client record value at +0x34, +0x54, +0x5c, +0x60, or +0xb0.",
+    "Semantic names and object ownership for the Client record fields.",
+    "Mapping between items\\data\\1019.itm icon path and Client record fields +0x54/+0x5c.",
+    "Native item-row placement, hit-test/click behavior, selection, equipping, and visual texture result."
+  ],
+  "next": "Iteration777 completed the caller-to-setter refresh path (see evidence/product-iteration-777.json). Iteration778: resolve the three Client collection-key fields against scripts\\\\ui\\\\inv_gui.scr and identify the concrete row input/callback path via focused xrefs, without reusing the Kotar interaction scenario."
+}

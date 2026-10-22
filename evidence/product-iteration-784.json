@@ -1,0 +1,33 @@
+{
+  "milestone": {
+    "iteration": 784,
+    "status": "RESEARCH_COMPLETE_PIVOT",
+    "authorization": "Continuous project-work authorization remains persisted in AUTONOMOUS_RE_STATE.md.",
+    "summary": "Recovered the static native dispatch bridge for Server WD_LoadArea: its queued `map <target>` string goes through the GoldenLand command manager to the separately registered `map` callback, which enters the map transition helper and passes the normalized target to the Server provider's path-loading transition. The WD_LoadArea entry key is independently retained in Server state; current evidence supports random-person candidate placement, not player landing. Travel remains disabled; no production code changed."
+  },
+  "host_command_manager": {
+    "api_field_identity": "Host initializer FUN_0042c350 writes DAT_00454800 to DAT_0046C294 (shared runtime +0x94). Server.dll GetServerAPI reads host+0x94 into DAT_14088e2c.",
+    "registration": "FUN_0041de24 registers command `map` with callback 0x0041d86c and `load_area` with callback 0x0041d828 through DAT_00454800 vtable +0x04. These are distinct registered callbacks.",
+    "send_slot": "Command-manager constructor FUN_0040a320 installs vtable 0x0047fb98. Vtable slot +0x10 resolves to FUN_0040a224. With flag 1, this method copies the command into the pending string array at object+8+index*0x80 and increments the queue index; with flag 0 it calls FUN_00409258 directly.",
+    "queue_consumer": "FUN_0040a308 drains queued strings through FUN_00409258; FUN_00409258 tokenizes the command, looks up the registered command, and invokes the callback pointer. Thus the Server `map <target>` request is routed through the same manager that registered `map`.",
+    "map_callback": "Callback 0x0041d86c passes its tagged argument through FUN_00402b0c and FUN_00402354 (state object DAT_00469b7c), sets [DAT_00469c38]+0x8c=0, then calls transition helper FUN_00418600 with argument 0. The separate `load_area` callback 0x0041d828 uses the same argument/state helpers but sets the corresponding flag to 1 before calling FUN_00418600(0)."
+  },
+  "server_transition": {
+    "source": "Server.dll WD_LoadArea handler FUN_1403ff1c formats `map %s` from argument 0, stores argument 1 as the current entry-key string, and calls the host-facing slot +0x10 with priority/flag 1.",
+    "server_provider": "Host transition helper FUN_00418600 calls Server provider vtable slot +0x28 with the normalized target string at DAT_00469b7c+4 and caller mode 0. Server.dll provider slot +0x28 is 0x14033214; its mode-zero path copies the string into provider transition state and calls the level-path consumer 0x140312c0.",
+    "level_path_consumer": "Existing static Server evidence for 0x140312c0 recovers `levels\\single\\%s\\%s.sef` or `levels\\multiplayer\\%s\\%s.sef`, selected by the provider's active mode. This is the native server-side level-load path contract; it does not establish the exact final filename for every target or the completed client/player handoff.",
+    "entry_key": "The WD_LoadArea second argument remains a distinct Server state string. Iteration 783 traced it through keyed lookup into candidate placement for random_good/random_evil person entities only. Player entry/landing semantics remain unresolved."
+  },
+  "verification": {
+    "static": "Cached Ghidra headless projects only; host_action_full was queried with DispatchDump.java, ListingAt.java, FindDataRefs.java, and InspectStatic.java. Reproducible scripts and logs are under runs/iteration784-wd-load-area-bridge/. Server.dll slot+0x28 and path-consumer findings are cross-referenced to evidence/native-lvl-binary-blocks.json entries native_provider_server_api_provenance_20260914, native_server_slot_28_transition_loader_20260914, and native_loader_426794_handoff_20260914.",
+    "runtime": "Not performed. No native game launch or input; no target level, entry point, player position, or completed transfer was observed.",
+    "production_code": "No production code changed. Existing replay/travel.py remains static graph only and travel stays disabled."
+  },
+  "claim_limits": [
+    "The Server request reaches the registered `map` callback, not the separate host `load_area` callback; do not conflate these registrations.",
+    "The map string initializes a native path-loading transition; this does not prove that the whole client world handoff completes.",
+    "Do not label the entry-keyed random-person candidates as player spawn/landing coordinates or claim the entry's exact units.",
+    "Do not hardcode capture paths or claim native parity for unobserved target filenames, player positioning, dynamic-entity persistence, or scripts that execute after destination load."
+  ],
+  "next": "Iteration 785 pivots to a different playable-spine contract: recover one bounded, consumer-visible inventory/equipment action from existing Client.dll and UI evidence, then implement it only if a deterministic native dataflow can be shown. Do not extend travel or repeat the prior native exit/minimap inputs."
+}

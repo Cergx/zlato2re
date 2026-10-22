@@ -1,0 +1,81 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 775,
+  "status": "STATIC_SCRIPT_CALLER_AND_ARGUMENTS_CONFIRMED_NATIVE_ITEM_INSTANCE_UNOBSERVED",
+  "milestone": "Census the exact CScript caller path for QST_1_0_51 / RS_PersonAddItem and connect its command arguments to the recovered Server handler contract.",
+  "archive_scope": {
+    "sources": [
+      {"pak": "scripts.pak", "entries": 4485, "scr_entries": 826, "cs_entries": 555},
+      {"pak": "scripts.update.3.pak", "entries": 560, "scr_entries": 12, "cs_entries": 542}
+    ],
+    "unique_resource_names_across_both": {"scr": 826, "cs": 556},
+    "method": "Used existing Pak.read/extract for every .scr and .cs entry in both archives. Searched exact ASCII bytes QST_1_0_51 and RS_PersonAddItem, little-endian DWORD 0x05000004; parsed compiled .cs nodes with replay.cs_reader.read_cs() and inspected tag-48 command arguments through resolved node links.",
+    "positive_controls": {
+      "compiled_script": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "compiled_script_sha256_both_archives": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "positive_hits": ["QST_1_0_51", "little-endian 0x05000004"],
+      "decoder": "read_cs() parsed the known 1,154-node Kotar graph; the tag-48 command and its three linked arguments were recovered.",
+      "scr_control": "scripts\\ui\\inv_gui.scr passed through replay.ui_panel.load_ui(); established object count is 167. OBJECT_START verified archive extraction and plaintext scanning.",
+      "update_overlay": "All five key-bearing .cs entries have identical SHA-256 values in scripts.pak and scripts.update.3.pak."
+    }
+  },
+  "corpus_findings": {
+    "scr_exact_byte_search": {
+      "archive_entries_searched": 838,
+      "qst_key_hits": 0,
+      "command_name_hits": 0,
+      "command_id_hits": 0,
+      "scope": "Direct byte occurrences in .scr resources only; this does not refute references encoded through other resources or runtime state."
+    },
+    "cs_key_occurrences": 9,
+    "cs_key_bearing_resource_names": [
+      "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "scripts\\dialogs\\l1_3.p2_kotar_ghost.d2.age.cs",
+      "scripts\\dialogs\\rouge_action.age.cs",
+      "scripts\\dialogs\\zlato_czen_1\\marvia_enter.age.cs",
+      "scripts\\dialogs\\zlato_scen2\\l3_3_1.p151_ra_town_governors_advisor.d151.age.cs"
+    ],
+    "semantic_additem_for_exact_key": {
+      "resource": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "command_nodes": [433, 462],
+      "command_id": "0x05000004",
+      "arguments_at_each_node": ["Hero", "QST_1_0_51", 1.0],
+      "parent_result_nodes": [431, 460],
+      "preceding_quest_assignment_nodes": [428, 457],
+      "preceding_assignment": "L1_Svetlograd_s1_MainQuest = 1.0",
+      "last_answer_tests": [
+        {"node": 422, "compared_value": 13699, "hex": "0x3583", "true_edge": 427, "false_edge": 425},
+        {"node": 451, "compared_value": 13699, "hex": "0x3583", "true_edge": 456, "false_edge": 454}
+      ],
+      "other_key_bearing_resources_with_same_command": [],
+      "archive_copy_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0"
+    },
+    "node_interpretation": "The two command nodes are compiled static data. The existing Kotar graph trace for LastPhrase=0x31CA, LastAnswer=0x3583 reaches node 428 then 431 and therefore the first command; no new native execution is claimed. The second command has the same argument tuple and LastAnswer equality pattern."
+  },
+  "connected_native_contract": {
+    "command_registry": "Server registry maps 0x05000004 to RS_PersonAddItem / handler 0x14041320 (evidence/product-iteration-767.json and corrected registry decode).",
+    "handler_effect": "Static handler dataflow passes person, item key and requested count into FUN_1404cd28. That routine compares existing object+0xA8 to the resolved template ID, merges quantity at +0xB0 up to object+0x34 capacity, and routes remainder to object creation/linking (central evidence key IMPL_ITERATION774_ITEM_KEY_METADATA_MATCH_CONTRACT).",
+    "item_key_resource_join": "QST_1_0_51 -> provider-map output/template ID 1019 -> items\\data\\1019.itm -> items\\res\\t_quest_item\\qst_1_0_51.bmp; replay.item_catalog.resolve_item_icon resolves the image bytes.",
+    "classification": "PROVEN_STATIC for compiled call arguments, registry mapping, handler dataflow and item-resource join; no item object is proven to have been created in a particular native runtime."
+  },
+  "unresolved": [
+    "Whether captured native selection 0x3583 executed the CScript command in that run.",
+    "Whether runtime name Hero denotes the visually controlled player actor in the target save.",
+    "Any resulting container entry, item object +0xA8, quantity +0xB0, or capacity +0x34 contents.",
+    "Native inventory icon placement/sizing/compositing for an owned item.",
+    "CScript interpreter reachability and state-write semantics beyond the captured static graph path."
+  ],
+  "reproducibility": {
+    "script": "runs/iteration775-item-grant-scan/scan.py",
+    "command": "python runs/iteration775-item-grant-scan/scan.py",
+    "result": "PASS; .scr=826 and .cs=556 unique resource names; five key-bearing .cs resources; two Kotar semantic target call nodes.",
+    "output": "runs/iteration775-item-grant-scan/scan-result.json"
+  },
+  "verification": {
+    "archive_positive_controls_passed": true,
+    "compiled_cscript_parser_positive_control_passed": true,
+    "tag48_link_and_argument_inspection_passed": true,
+    "evidence_validation": "PASS: 1113 evidence files, 0 failures"
+  },
+  "next": "Iteration 776: capture the actual Hero item-container entry and item-object fields only after executing the known native Kotar reply path in the disposable runtime. Start from the existing slot0/L1_3 fixture only if its screenshot verifies the target dialogue context. Gate each mouse action on exact-game foreground ownership. If the target scene/branch is unavailable without unbounded play, stop that experiment cleanly and pivot to a specific client inventory item-icon draw callsite; do not infer ownership from the script or asset alone."
+}

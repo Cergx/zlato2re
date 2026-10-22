@@ -1,0 +1,66 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 788,
+  "status": "CONCRETE_SCRIPT_USAGE_CONTRACT_EFFECT_UNKNOWN",
+  "milestone": "Replace the stale callback-only Current NEXT with a corpus-level, data-backed contract for compiled CScript RS_QuestComplete invocations and identify a bounded save/runtime candidate without claiming effect semantics.",
+  "contract": {
+    "archive": {
+      "resource": "runtime/disposable/pak/scripts.pak",
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "entries": 4485
+    },
+    "compiled_cs_corpus": {
+      "entries": 555,
+      "tier_a_closed": 549,
+      "tier_b": 6,
+      "parse_errors": 0,
+      "positive_control": "D_Say command ID 0x01000004 appears 7,976 times in the 549 parsed resources"
+    },
+    "quest_complete": {
+      "command_id": "0x07000000",
+      "occurrences": 219,
+      "resources": 100,
+      "argument_shape": "Each scanned occurrence has one tag-22 string argument; the corpus summary records the string-argument distribution.",
+      "specific_resource": "scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs",
+      "specific_resource_calls": 6,
+      "specific_argument": "armor",
+      "wrapper_shape": "All six target nodes are tag-48 calls wrapped by tag-50 assignment nodes whose left tag-23 value is 'result'; the wrapper's true and false continuations converge. This is serialized CScript structure, not proof of runtime result/effect."
+    },
+    "archive_index_negative": "Among 4,485 archive entry names, only scripts\\dialogs_special\\zlato_vars.scr matches the quest/variable filename filter; no general quest-named source resource was found by this scoped index query. This is not a global statement about where native quest data lives.",
+    "save_scenario_candidate": {
+      "source": "Read-only runtime/disposable/base/game/Saves/*.sav records",
+      "slots_with_l1_1_prefixed_level_records": [1, 2, 3, 4, 5, 6],
+      "save_browser_scene_candidate": "slot5.sav -> L1_1",
+      "slot5_l1_1_records": ["L1_1_4", "L1_1", "L1_1_1", "L1_1_3"],
+      "limitation": "The save_browser scene candidate is structural and only slot0 has an existing native post-load confirmation. Slot5's L1_1 mapping is a strong inference, not a proven native load. Save-record names do not contain the compiled resource name."
+    }
+  },
+  "interpretation": {
+    "proven_static": [
+      "The exact scripts.pak byte hash, archive entry count, Tier-A parser closure counts, numeric call ID, use count, resource count, one-string argument shape, and target-resource call graph wrappers are supported by the saved repeatable outputs.",
+      "The six target-resource invocations assign their call result to a CScript value named 'result' and converge to a subsequent node."
+    ],
+    "unknown": [
+      "What RS_QuestComplete changes in native quest state, whether it queries or mutates state, how the 'armor' key is interpreted, whether any call reaches a player-visible quest journal, and the runtime reachability of the selected target resource.",
+      "The prior Server.dll chain through callback 0x140403DC/helper 0x140591B8 and an eight-dword struct copy is already recorded in iterations 619/620; this milestone did not re-trace or extend that native chain."
+    ],
+    "scope_guard": "Do not infer quest semantics from the registered callback name, script argument string, local result assignment, or save-record presence. No native runtime action, input, debugger, or memory instrumentation was performed."
+  },
+  "reproducibility": {
+    "scripts": [
+      "runs/iteration788-quest-command/summarize_quest_calls.py",
+      "runs/iteration788-quest-command/inspect_quest_calls.py",
+      "runs/iteration788-quest-command/list_quest_resources.py",
+      "runs/iteration788-quest-command/locate_save_targets.py"
+    ],
+    "outputs": [
+      "runs/iteration788-quest-command/quest_usage_summary.json",
+      "runs/iteration788-quest-command/quest_call_context.json",
+      "runs/iteration788-quest-command/quest_command_scan.json",
+      "runs/iteration788-quest-command/save_target_inventory.json"
+    ],
+    "verification": "The corpus scan parsed the known D_Say positive control and all 549 Tier-A .cs entries closed with no parse errors. The exact six-call target resource parsed closed at 8,399 bytes with 523 nodes. All ten baseline saves decoded as BT_SCRN; slots 1-6 contain L1_1-prefixed per-level record names. The save directory was read only."
+  },
+  "production_code": "None. No runtime semantics were supported by this static contract, so no production command behavior was added.",
+  "next": "Iteration 789: screenshot-gated native runtime: load a disposable copy of read-only baseline slot5, the strongest save_browser candidate for L1_1, and confirm the actual scene from an independent frame. Do not make guessed interaction inputs. Proceed toward the target CScript only if independent visual evidence identifies the relevant context; otherwise pivot to another grounded gameplay contract."
+}

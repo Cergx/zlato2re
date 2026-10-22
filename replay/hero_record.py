@@ -47,7 +47,7 @@ population:
 
 The 13-dword 0xFFFFFFFF run is therefore NOT a signature of the Hero's
 sheet: it marks an EMPTY optional table. A developed Hero has that table
-filled - the RL_5 root record carries 44 at d47 and 2/3 at d57/d58 - so the
+filled - the RL_5 root record carries 44 at d47 and 2 at d56 and 3 at d57 - so the
 root record of that save carries no run at all. The record is located by
 its position in the BT_HERO ROOT object and by the client's own field
 order, never by the first 0xFFFFFFFF run; this module validates the

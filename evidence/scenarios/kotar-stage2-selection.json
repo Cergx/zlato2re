@@ -38,7 +38,23 @@
       "0x31b7",
       "0x3aad"
     ],
-    "selected_reply_key": null
+    "selected_reply_key": null,
+    "visible_reply_rows": [
+      {
+        "reply_key": "0x31b7",
+        "text": "Меня?! Но почему меня?"
+      },
+      {
+        "reply_key": "0x3aad",
+        "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+      }
+    ],
+    "visible_reply_evidence": {
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png",
+      "sha256": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+      "sdb_resource": "sdb\\dialogs\\dialogsphrases.sdb",
+      "sdb_payload_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+    }
   },
   "visible_reply_text": "И я - один из этих трех да?",
   "next_visible_phrase": "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт.",

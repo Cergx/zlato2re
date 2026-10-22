@@ -1,0 +1,40 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 774,
+  "status": "NATIVE_ITEM_KEY_TO_TEMPLATE_ICON_JOIN_RECOVERED_ASSET_RESOLVER_IMPLEMENTED",
+  "runtime_capture": {
+    "run": "runs/iteration774-provider-snapshot",
+    "method": "Read-only startup traversal of the exact provider maps installed at DAT14088DFC and DAT14088E0C. Owned disposable GoldenLand.exe and loaded Server.dll identities were verified; map head/node/key fields were read without input, screenshots, debugger, INT3, foreground acquisition, or process-memory writes.",
+    "purpose": "Establish the concrete item key -> native template ID -> resource art join used by the Server item-add routine, then implement a strict data-driven .itm-to-image resolver without inventing ownership or rendering semantics.",
+    "completion": "Completed in snapshot.json: the 1,848-entry DAT14088DFC map contains exactly one QST_1_0_51 -> 1019 match; the separately installed 555-entry DAT14088E0C map contains none. Both traversals visited their declared node counts with no cycles; cleanup and protected-input checks passed."
+  },
+  "static_contract": "runs/iteration774-provider-snapshot/static-item-contract.json",
+  "confirmed": {
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "item_lookup_function": {
+      "va": "0x1404cd28",
+      "size": 803,
+      "instruction_count": 248,
+      "end_exclusive": "0x1404d04b",
+      "terminal_ret": true
+    },
+    "lookup_output": "The read-only map walk found one QST_1_0_51 node in the DAT14088DFC provider map; its DWORD at node+4 is1019, and the live wrapper's return path copies node+4 into the caller's output.",
+    "installer_function": {
+      "va": "0x1405cbf0",
+      "end_exclusive": "0x1405cd2f",
+      "instruction_count": 81,
+      "terminal_ret": true,
+      "metadata_provider_from_arg0_plus_0x24": true,
+      "item_key_provider_from_arg0_plus_0x40": true
+    },
+    "known_resource": "QST_1_0_51 -> embedded .itm template ID1019 -> existing30x30 inventory icon member items\\res\\t_quest_item\\qst_1_0_51.bmp"
+  },
+  "unknown": {
+    "resolver_output_for_key": 1019,
+    "template_id_equals_resolver_output": true,
+    "item_object_a8_equals_template_id": null,
+    "native inventory ownership/outcome": "Not observed; iteration773 failed initial focus and sent no input or debugger attach."
+  },
+  "implementation": "Added replay/item_catalog.py: strict tag-4 path parser plus resolver that reads items\\\\data\\\\<id>.itm, validates the embedded ID, resolves its icon resource path through items.pak, and returns the actual image bytes. Self-check verified ID1019, exact member, 2012-byte BMP, 30x30 palette image, and malformed/truncated inputs. No inventory UI ownership, 30px placement, or scaling is claimed.",
+  "next": "Recover an actual player-owned item instance/state and the native icon placement rule before drawing QST_1_0_51 in a player inventory; otherwise pivot to a different grounded playable-spine slice. The icon resolver must remain behind explicit ownership data."
+}

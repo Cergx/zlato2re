@@ -1,0 +1,53 @@
+{
+  "milestone": {
+    "iteration": 782,
+    "status": "RESEARCH_COMPLETE_PIVOT",
+    "authorization": "Continuous project-work authorization remains persisted in AUTONOMOUS_RE_STATE.md.",
+    "summary": "Mapped a distinct native Client dialogue-voice consumer through the host type-12 record builder. The host copies a second serialized string to type-12 record +0x1B8, and Client FUN_120A0F9C formats sounds\\dialogs\\%s.wav and reaches DARE audio loading/playback. This does not connect Server D_PlaySound context+0x1BC to that field. A screenshot-gated runtime attempt failed before focus/input/target arming; cleanup and immutable-input checks passed. No production code or audio playback changed."
+  },
+  "native_client_voice_path": {
+    "client_binary": {
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "image_base": "0x12000000"
+    },
+    "host_binary": {
+      "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "image_base": "0x00400000"
+    },
+    "host_record_builder": {
+      "function": "GoldenLand.exe FUN_00411410",
+      "dispatcher": "0x004102B0",
+      "decompile_log": "runs/iteration782-client-voice-field-01/host-type12-decompile.log",
+      "observed_contract": "The function zeroes a 0x2BC-byte local type-12 record. It reads the phrase/reply fields, then a first length-prefixed byte string into record+0xB5, then a second length-prefixed byte string into auStack_110 at record+0x1B8. It passes the base record pointer to the Client vtable slot +0xB4. The second string is sourced from the serialized input stream at param_1+0x11C; no source-to-Server-field mapping is shown here."
+    },
+    "client_consumer": {
+      "wrapper": "0x120C706C",
+      "consumer": "0x120A0F9C",
+      "observed_contract": "The wrapper passes the same type-12 record to the consumer. The consumer uses the inline field at record+0x1B8 to format sounds\\dialogs\\%s.wav, resolves/loads the resulting resource through the Client audio path, and invokes the DARE playback functions. The consumer is gated by changed dialogue record ID; exact timing/handle behavior is bounded to this Client call path, not the Server VM."
+    },
+    "resource_mapping": "The Client's key format is a WAV path under sounds\\dialogs. Existing replay/sound_map.py resolves WAV/OGG archive keys and separately documents CScript .ogg VO references; no concrete WAV key from the type-12 voice field was captured in this iteration."
+  },
+  "d_play_sound_boundary": {
+    "server_side": "Iteration781 established Server handler 0x1403FCEC and helper 0x1404345C strip a final .ogg extension and copy the stem into Server context+0x1BC; the bounded Server disassembly has no direct read of that field.",
+    "separation": "The host type-12 voice field begins at record+0x1B8 and is populated from a second length-prefixed serialized string. The Server context field is at +0x1BC. Neither the equal/related offsets nor the similar Kotar asset stem proves a dataflow edge. The Client type-12 WAV consumer is a distinct playback path until a producer links it to D_PlaySound.",
+    "status": "UNKNOWN: no Server-context-to-host-stream serialization or runtime equality between the fields has been established; no D_PlaySound playback is implemented or claimed."
+  },
+  "runtime_attempt": {
+    "run": "runs/iteration782-client-voice-field-01/manifest.json",
+    "status": "FAILED_DRIVE_FOCUS_GATE",
+    "failure_point": "The disposable process and Client.dll identity were validated, but the GX-Class focus helper returned false before any screenshot gate, game input, or target INT3 was armed.",
+    "target_observations": "None. No zero-hit or target-reachability conclusion is claimed.",
+    "cleanup": "The owned GoldenLand/DXWnd processes were terminated, HKCU restored, disposable runtime reset to baseline, configured inputs unchanged, external_writes=false, and no disposable orphans remained."
+  },
+  "verification": {
+    "static": "Ghidra headless DispatchDump.java decompiled GoldenLand.exe FUN_00411410 from existing host_action_full project; configured authoritative GoldenLand.exe SHA-256 matched 7854019e6c0a6c2bfde6425c5799afca654d174a31dcaA7a624c3e17842109ff. Existing Client Ghidra/evidence trace supplies the consumer and API path; the current runtime client hash is pinned above.",
+    "production_code": "No production code changed; no native playback was exercised. Evidence validation is required after updating the product, ledger, state, and monotonic iteration mark."
+  },
+  "claim_limits": [
+    "Do not equate the host type-12 WAV voice field with the Server D_PlaySound OGG stem field.",
+    "Do not infer a specific voice key, WAV archive member, volume, loop, duration, or user-visible timing from the focus-failed run.",
+    "The static host-to-Client record path does not establish how the serialized voice string was produced.",
+    "A single focus-gate failure is a drive failure, not a negative target observation."
+  ],
+  "next": "Iteration783 pivots to the disabled travel spine: trace the native WD_LoadArea command registration/handler against the existing replay/travel.py source-to-target graph and recover one actual transition/entry contract if supported. Do not repeat the prior exit-click or minimap route."
+}

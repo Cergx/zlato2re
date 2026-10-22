@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 777,
+  "status": "PROVEN_STATIC_SELECTED_ENTRY_TO_COLLECTION_REFRESH_CHAIN; INPUT_CALLBACK_AND_UI_SCRIPT_BINDING_UNKNOWN",
+  "milestone": "Trace the selected registry entry's two keys through the Client row-setter and its refresh path; stop short of assigning UI semantics or input behavior.",
+  "source": {
+    "module": "Client.dll",
+    "source": "configured authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "ghidra_program": "Client.dll"
+  },
+  "selected_entry_callers": {
+    "setter": "FUN_12050e70",
+    "static_callers": [
+      {
+        "caller": "FUN_1203cfd0",
+        "site": "0x1203d68c",
+        "callsite_contract": "Selected entry pointer is read from the table at [ECX + EDI*4] after a validity check. The call sequence pushes entry+0x0c and entry+0x10, sets ECX to the owner at 0x1211099c, then calls FUN_12050e70.",
+        "post_setter_sequence": [
+          "write -1 to receiver+0x208 at 0x1203d697",
+          "call FUN_12050d68 at 0x1203d6a1",
+          "call FUN_120519b4 at 0x1203d6ac",
+          "caller decompilation continues with FUN_120513b0, FUN_12051fb8 and other refresh functions"
+        ],
+        "classification": "PROVEN_STATIC instruction/callsite order; semantic names of the selected entry keys and receiver UNKNOWN."
+      },
+      {
+        "caller": "FUN_12055c68",
+        "site": "0x12055dcb",
+        "callsite_contract": "The current indexed entry pointer is loaded from a collection and bitset-checked; the call sequence pushes entry+0x0c and entry+0x10, sets ECX from [EBP-8], then calls FUN_12050e70.",
+        "classification": "PROVEN_STATIC instruction/callsite order; caller's broader UI role and interaction trigger UNKNOWN."
+      }
+    ]
+  },
+  "setter": {
+    "function": "FUN_12050e70",
+    "signature": "__thiscall(this, param_1, param_2)",
+    "same_keys_fast_path": "Returns 1 immediately when param_1 equals receiver+0x20c and param_2 equals receiver+0x1a0.",
+    "param_2": "Checked using registry helpers FUN_120a4b24/FUN_120a481c; when found, stored at receiver+0x1a0. If not found, refresh-success state becomes zero.",
+    "param_1": "Checked using the same registry helpers; if found, stored at receiver+0x20c. If missing, returns 0.",
+    "refresh_condition": "When param_1 exists and param_2 was valid (or already accepted), calls FUN_12050d68, FUN_120513b0, FUN_120506e0 and FUN_120525bc, then returns 1. A missing param_2 can still leave param_1 stored but suppresses this refresh and yields 0.",
+    "classification": "PROVEN_STATIC Ghidra decompilation for comparison, helper calls, field stores, refresh calls and return paths; collection keys are unlabeled."
+  },
+  "reproducibility": {
+    "script": "runs/iteration776-client-row-disasm/reproduce.py",
+    "command": "python runs/iteration776-client-row-disasm/reproduce.py",
+    "result": "runs/iteration776-client-row-disasm/result.json",
+    "result_validation": "PASS; validates PE-mapped bytes for both setter callsites and all three row-building functions against the authoritative Client.dll SHA-256.",
+    "ghidra_xrefs": "mcp__ghidra_mcp_get_function_xrefs from 0x12050e70 reports the two call sources 0x1203d68c and 0x12055dcb."
+  },
+  "remaining_unknowns": [
+    "The semantic names or item-container ownership of keys at receiver+0x1a0, +0x20c, and +0x208.",
+    "Whether either caller is the player inventory, equipment, merchant, storage, or another list.",
+    "The direct input callback/hit-test that changes the current selected entry.",
+    "Binding between these Client collection keys and scripts\\ui\\inv_gui.scr objects.",
+    "Any live contents or visual result in the native panel."
+  ],
+  "next": "Iteration 778: resolve the three Client collection-key fields against scripts\\ui\\inv_gui.scr and identify the concrete row input/callback path via focused xrefs, without reusing the Kotar interaction scenario."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 786,
+  "status": "RESEARCH_COMPLETE_PIVOT",
+  "milestone": "Trace native Server trade command registrations into their state-changing callbacks and identify whether an observable consumer is known.",
+  "result": "TRADE_COMMAND_STATE_MUTATIONS_RECOVERED_UI_CONSUMER_AND_FIELD_SEMANTICS_UNKNOWN",
+  "native_source": {
+    "module": "Configured authoritative input Server.dll; analyzed through the existing headless Ghidra project srv_p3.",
+    "command_registry": {
+      "function": "FUN_14042464",
+      "registration": [
+        {"command": "RS_PersonAddItemToTrade", "command_id": "0x05000006", "callback": "0x140412A4"},
+        {"command": "RS_PersonRemoveItemToTrade", "command_id": "0x05000007", "callback": "0x14041400"},
+        {"command": "RS_PassToTradePanel", "command_id": "0x0700000D", "callback": "0x14041558"}
+      ]
+    },
+    "item_add_remove": {
+      "add_callback": "After FUN_14038C6C(3) succeeds, callback 0x140412A4 resolves the object selected by DAT_14089740, looks up a mapped item container using that object's +0x0C value, and invokes FUN_1404CD28(container, DAT_14089748, DAT_14089750). If the helper returns an item object, the callback changes its +0x18 dword from 0 to 1, or from nonzero to 2.",
+      "remove_callback": "Callback 0x14041400 uses the same three-argument gate, object resolution and +0x0C keyed container lookup; it calls FUN_1404CAE8(container, DAT_14089748, DAT_14089750), then applies the same returned-object +0x18 transition (0 to 1, otherwise to 2).",
+      "generic_item_helpers": "Existing native evidence establishes that FUN_1404CD28 merges an existing matching item object's quantity at +0xB0 up to its per-object limit at +0x34 and routes remaining quantity to item-object creation/linking; FUN_1404CAE8 subtracts or removes matching quantity. These command callbacks provide a new trade-specific caller path but do not identify what the +0x18 marker means.",
+      "caveat": "Decompiled callback structure reveals three parsed argument slots and the item/count globals, but the script-level lexical operand syntax and item field +0x18 semantics are not established here."
+    },
+    "pass_to_trade_panel": {
+      "callback": "At 0x14041558, FUN_14038C6C(-1) gates the path; on success it calls FUN_14028404 with the two dwords at DAT_14088DE8 + 0x2D4 and + 0x2D8, then stores 1 at DAT_14088DE8 + 0x5528.",
+      "caveat": "The value being switched and the consumer that interprets the +0x5528 state were not traced. The function name alone is not treated as proof of visible panel behavior."
+    }
+  },
+  "verification": {
+    "registry": "Headless decompilation of FUN_14042464; current string VAs have data xrefs to registration callsites in that function.",
+    "callbacks": "Registry callback entry addresses were used to create and decompile bounded Ghidra functions: 0x140412A4..0x1404131D, 0x14041400..0x14041477, and 0x14041558..0x1404159D. Logs and scripts: runs/iteration786-trade/ and runs/iteration785-points-entrance/.",
+    "boundary_check": "tools/fn_bounds.py was first given 0x140412A4 as a presumed standard prologue. Its nearest-prologue result snapped 388 bytes backward and was UNVALIDATED; that result was rejected. The registry's explicit callback pointer and Ghidra listing/decompiler provide the bounded function entry evidence instead.",
+    "runtime": "Not performed. No game launch, trade-panel input, purchase, sale, or visible UI transition was observed.",
+    "production_code": "None. Item +0x18 meaning and trade-panel state consumer remain unresolved, so no model was added."
+  },
+  "claim_limits": [
+    "Do not assign item object +0x18 a buy/sell/owner meaning without following its consumers.",
+    "Do not label DAT_14088DE8+0x5528 as a visible panel flag before tracing its consumer.",
+    "Do not claim a trade transaction or currency movement; these handlers only establish item-container mutations and a state write.",
+    "The callbacks' native return register is not assigned gameplay meaning from Ghidra's float10 rendering."
+  ],
+  "pivot": {
+    "reason": "The direct command callbacks give concrete state mutations but their item marker and panel-state consumers remain unknown; repeated static inference would not establish playable behavior.",
+    "next": "Iteration787 pivots to the integrated CScript dialogue path: inspect the existing bounded evaluator's next unsupported transition against its linked native dialogue resource and add a calculated, evidence-backed branch/choice behavior only if a reachable code path is proven."
+  }
+}

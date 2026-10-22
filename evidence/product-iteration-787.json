@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 787,
+  "status": "RESEARCH_COMPLETE_PIVOT",
+  "milestone": "Check the current dialogue evaluator plan against the live code and existing evidence, then clarify the known consumer boundary for the trade-panel state write.",
+  "dialogue_route": {
+    "inspection": "replay/cs_dialogue.py currently executes the already-supported bounded path: tag-49 continuation, tag-7 equality, convergent tag-50 wrappers, D_Say/D_Answer output, the locally calculated Kotar_povtor assignment, and reporting (not executing) D_PlaySound.",
+    "existing_coverage": "The recent evidence already records the evaluated Kotar branch and state write (Iteration780), compared supported values and traced the Server D_PlaySound setter (Iteration781), and separated Client Type12 voice handling from Server sound state (Iteration782). Adding these same branches again would repeat completed work.",
+    "outcome": "No dialogue code change or runtime rerun; Current NEXT was corrected to a distinct quest-command route."
+  },
+  "trade_state_crosscheck": {
+    "base_xrefs": "Headless Server.dll Ghidra query finds 36 direct references to DAT_14088DE8, contained in 18 functions.",
+    "targeted_constant_check": "Within those 18 containing functions, searching decoded instruction operands for scalar displacement 0x5528 finds exactly two instructions: writes of 1 at 0x1403FC84 and 0x14041593. No matching read appears in this bounded population.",
+    "second_writer": "FUN_1403FC60 is registered by FUN_14042464 as D_CloseDialog command ID 0x01000005. It passes a one-argument gate and, when DAT_14088DE8+0x2CC is nonzero, writes 1 to DAT_14088DE8+0x5528. RS_PassToTradePanel independently writes the same dword after its own command gate and FUN_14028404 call.",
+    "limit": "This establishes two command paths writing a shared context dword, not the dword's consumer or user-visible meaning. A consumer could use a pointer without a direct DAT_14088DE8 reference; the bounded instruction search is not a full module refutation."
+  },
+  "verification": {
+    "static": "Ghidra headless srv_p3 Server.dll scripts/logs under runs/iteration787-trade-consumer/ and runs/iteration785-points-entrance/; the D_CloseDialog registration and handler decomp are in server-query.log.",
+    "runtime": "Not performed. No dialogue execution, trade panel activation, or user-visible state transition observed.",
+    "production_code": "None. No inferred interpretation was added."
+  },
+  "pivot": {
+    "reason": "The planned dialogue branch work is already implemented or explicitly bounded in recent iterations; the shared state write still lacks a consumer and cannot responsibly be named as a panel result.",
+    "next": "Iteration788: trace registered RS_QuestComplete (command ID 0x07000000) through its native callback to a named persistent quest/state effect or UI consumer, reusing the existing save-variable and quest-progress contract. Implement only a connected behavior with a runnable/independent proof; otherwise pivot away from opaque command dispatch."
+  }
+}

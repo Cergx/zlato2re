@@ -61,13 +61,13 @@
   "verification": {
     "runtime": "Disposable game/process and loaded Server.dll identity checks passed. The Client type-12 positive control recorded the three expected records through phrase 0x31B3. No 0x1404040c, 0x14040484, 0x14059030, or 0x1405a21c hit was recorded.",
     "cleanup": "All static breakpoint bytes and thread contexts read back restored; debugger detached with no errors; HKCU restored; disposable reset passed; no disposable processes remained; configured authoritative, DXWnd, and legacy fingerprints were unchanged.",
-    "tests": "No production code changed; no gameplay tests run. Evidence validation pending after state/evidence update."
+    "tests": "No production code changed; no gameplay tests run. Evidence validation checked 1,140 files with zero failures."
   },
   "unresolved": [
-    "Whether the Kotar terminal continuation executes RS_StorylineQuestEnable or RS_StageEnable in the live native VM.",
+    "Whether the Kotar terminal continuation executes RS_StorylineQuestEnable or RS_StageEnable in the live native script engine.",
     "The meanings of the fields in the 0x58-byte pending records and their visible diary/quest projection.",
     "The next attempt must not repeat the same unreviewed UI path; recover the road/road_1 argument conversion or choose another concrete gameplay route."
   ],
-  "next_action": "Iteration803: pivot to the existing compiled-CScript argument/reference conversion path for the road and road_1 operands. Trace how the VM materializes arguments in DAT_14089740/DAT_14089748 and how the writers consume them, relating only byte-backed fields to the opaque 0x58-byte pending slots. Do not repeat the same native UI replay or create another request inspector. Implement a quest transition only if the exact conversion and consumer contract close; otherwise choose a different grounded gameplay subsystem.",
+  "next_action": "Iteration803: pivot to the existing compiled-CScript argument/reference conversion path for the road and road_1 operands. Trace how those operands are encoded/resolved into DAT_14089740/DAT_14089748 and how the command writers consume them, relating only byte-backed fields to the opaque 0x58-byte pending slots. Do not repeat the same native UI replay or create another request inspector. Implement a quest transition only if the exact conversion and consumer contract close; otherwise choose a different grounded gameplay subsystem.",
   "scope_guard": "This is a partial native experiment, not a negative result for quest-command execution. The target branch was not reached; no pending-queue semantics or player-visible quest behavior is inferred."
 }

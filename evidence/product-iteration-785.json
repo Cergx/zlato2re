@@ -1,0 +1,33 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 785,
+  "status": "RESEARCH_COMPLETE_PIVOT",
+  "milestone": "Check whether native points_entrance data provides the missing WD_LoadArea entry/player landing contract, then avoid duplicating an already recovered parser.",
+  "observable_gap": "The integrated travel model is a static transition graph; WD_LoadArea destination entry semantics and player landing remain unsupported.",
+  "findings": {
+    "points_entrance_parser": {
+      "native_handler": "The native .sef section dispatcher maps points_entrance: to Server handler FUN_140319A0 (existing dispatcher evidence). The headless Ghidra body query confirms the handler matches name:, parses a quoted name and {, recognizes a cell_ prefix, reads a pair of integers, and appends a stride-8 pair into an object allocated for 50 entries.",
+      "existing_port": "replay/script_parser.py already implements parse_points_entrance with named records, cell_ prefix matching, integer coordinate pairs, capacity 50 and overflow handling. This is not a new implementation opportunity and no code was changed.",
+      "limit": "The parser recovers a named pair in a points_entrance section. Neither its units nor use as player landing is established by this handler alone."
+    },
+    "entry_key_lookup": {
+      "callee": "FUN_14025CB0 looks up the current entry string at this+0x5F58 in a table rooted at this+0x1A74 and copies a two-DWORD record pair into its output; a missing key selects index 0.",
+      "direct_xrefs": "A cached Server.dll Ghidra reference query finds one direct call xref, 0x140381CD, to FUN_14025CB0. Existing Iteration783 analysis maps this caller into candidate placement for random_good/random_evil entities.",
+      "limit": "One direct xref for this helper is not a census of every possible read of the entry-key field, and does not prove the pair is a player location."
+    }
+  },
+  "verification": {
+    "static": "Headless Ghidra Server.dll project srv_p3: DispatchDump.java at 0x140319A0 and 0x14025CB0; FindRefs.java reference query for 0x14025CB0. Reproducible scripts and full logs are under runs/iteration785-points-entrance/.",
+    "runtime": "Not performed. No game launch or input; no destination handoff or player position observed.",
+    "production_code": "None. Existing points_entrance parser already implements the recovered static shape; travel remains disabled."
+  },
+  "claim_limits": [
+    "Do not equate points_entrance coordinate pairs or the keyed helper's output pair with player spawn/landing coordinates.",
+    "The single direct xref to FUN_14025CB0 is local to that helper and cannot establish absence of other entry-key consumers.",
+    "Do not claim a native player handoff, dynamic world persistence, or map transition completion from static path loading."
+  ],
+  "pivot": {
+    "reason": "The native section parser's bounded coordinate contract is already implemented in replay/script_parser.py, and the entry-key helper's known caller remains the previously recovered random-person candidate path. Further travel interpretation has no new consumer evidence and would repeat the same unresolved boundary.",
+    "next": "Iteration786 pivots to the separate loot/trade spine: trace one registered Server trade command (RS_PersonAddItemToTrade, RS_PersonRemoveItemToTrade, or RS_PassToTradePanel) through its handler and concrete item/container fields. Implement only if a supported state change and observing consumer can be grounded; do not relabel .inv columns or infer trade UI behavior from resource names."
+  }
+}

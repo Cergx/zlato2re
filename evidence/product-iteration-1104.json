@@ -31,8 +31,18 @@
   "verification": {
     "artifacts": [
       "runs/iteration1104-attribute-acceptance/matrix.json",
-      "runs/iteration1104-attribute-acceptance/"
+      "runs/iteration1104-attribute-acceptance/restored-missing-scale1/result.json",
+      "runs/iteration1104-attribute-acceptance/restored-missing-scale2/result.json",
+      "runs/iteration1104-attribute-acceptance/ablation-missing-scale1/result.json",
+      "runs/iteration1104-attribute-acceptance/ablation-missing-scale2/result.json",
+      "runs/iteration1104-attribute-acceptance/refusal-missing-scale1/result.json",
+      "runs/iteration1104-attribute-acceptance/refusal-missing-scale2/result.json",
+      "runs/iteration1104-attribute-acceptance/refusal-truncated-scale1/result.json",
+      "runs/iteration1104-attribute-acceptance/refusal-truncated-scale2/result.json",
+      "runs/iteration1104-attribute-acceptance/refusal-foreign-identity-scale1/result.json",
+      "runs/iteration1104-attribute-acceptance/refusal-foreign-identity-scale2/result.json"
     ],
+    "artifact_naming": "The harness names its own output directory by the arm AND the refusal kind it ran (the restored arm ran with the default kind, so its directory is 'restored-missing-scale1'), while the runner's per-arm directories hold only stdout.log. Every arm's own result.json and its PNGs are in the directories listed above, and no two arms or scales share one.",
     "tests": "python runs/iteration1104-attribute-acceptance/run_matrix.py - ten arms (the positive arm, the connection-only ablation and the three real required-input refusals, each at scales 1 and 2) pass with zero failures, zero callback errors and zero harness errors."
   },
   "remaining_limits": [

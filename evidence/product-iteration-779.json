@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 779,
+  "status": "PROVEN_STATIC_TYPE6_PROPERTY_ID_0X2A_USES_UNHANDLED_DEFAULT_ARM; SEMANTICS_UNKNOWN",
+  "milestone": "Resolve the vtable+0x6c property dispatch invoked by dynamic inventory rows for property ID 0x2a; determine whether the supplied values 1/99 map to a real row behavior.",
+  "source": {
+    "module": "Client.dll",
+    "source": "configured authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "ghidra_program": "Client.dll"
+  },
+  "chain": {
+    "type6_factory": {
+      "function": "FUN_12040cf4",
+      "case": 6,
+      "object_size": "0x110",
+      "initializer": "FUN_1204660c"
+    },
+    "type6_vtable": "0x12126d60",
+    "indirect_dispatch": {
+      "caller": "FUN_1203f6c8",
+      "vtable_slot_offset": "0x6c",
+      "method_va": "0x120456b0",
+      "method_dispatch": "The method loads its first explicit argument from [ESP+0x10] after the 3-register prologue, subtracts 1, bounds the index at 0x5c, and jumps through table 0x12126b5c. The next argument is loaded from [ESP+0x14].",
+      "classification": "PROVEN_STATIC from the parent decompilation, type-6 initializer/vtable, and method disassembly."
+    }
+  },
+  "property_0x2a": {
+    "row_builder_callers": [
+      {"function": "FUN_1205f74c", "value": 1},
+      {"function": "FUN_1205f148", "value": 1},
+      {"function": "FUN_1205eb44", "value": 99}
+    ],
+    "dispatch_index": "0x2a - 1 = 41",
+    "table_entry_va": "0x12126c00",
+    "table_target_va": "0x12045924",
+    "target_bytes": "b8ffffffff5b5e5fc20c00",
+    "target_contract": "Sets EAX to 0xffffffff, restores saved registers, and returns with ret 0x0c. This is the fallback/default dispatch target, not a dedicated state-changing table arm for ID 0x2a.",
+    "classification": "PROVEN_STATIC that type-6 property ID 0x2a reaches the default -1 handler in this exact Client.dll; the reason the row builders issue it and the meaning of their values 1/99 remain UNKNOWN. Do not label code 0x2a as an item/UI property or infer what those values mean."
+  },
+  "reproduction": {
+    "script": "runs/iteration779-property-2a/reproduce.py",
+    "command": "python runs/iteration779-property-2a/reproduce.py",
+    "result": "runs/iteration779-property-2a/result.json",
+    "status": "PASS; immutable module identity, vtable slot, jump-table dispatch instructions, computed entry, target address, handler bytes and terminating RET asserted."
+  },
+  "limits": [
+    "This does not map the three inventory row lists to specific inv_gui.scr object IDs or rectangles.",
+    "This does not reveal why property 0x2a is issued or what values 1/99 were intended to represent.",
+    "This does not establish native inventory contents/ownership, rendering, click handling, equipment behavior, or item activation.",
+    "No code behavior was changed; no native runtime experiment was run."
+  ],
+  "next": "Iteration780 pivots away from trying to name inventory property 0x2a: assess whether the already recovered exact Kotar script graph and registered Server commands can support a bounded calculated CScript command/event slice in the runnable replay, without pretending an event is a native item instance or injecting captured state. First inspect existing parser/runtime consumers and tests; implement only proven tag/link/command semantics with a concrete consumer and observing regression, otherwise choose another playable-spine blocker."
+}

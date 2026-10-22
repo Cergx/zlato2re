@@ -1,0 +1,99 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 778,
+  "status": "PROVEN_STATIC_INV_GUI_OWNER_AND_DYNAMIC_ITEM_ROW_POPULATION; CONTROL_BINDING_AND_LIVE_CONTENT_UNKNOWN",
+  "milestone": "Separate inv_gui's dynamic item-row population from gpanel_new's unrelated collection refresh, and recover the native inventory GUI owner fields and row construction contract from bounded Client.dll code.",
+  "source": {
+    "module": "Client.dll",
+    "source": "configured authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "ghidra_program": "Client.dll"
+  },
+  "owner_initialization": {
+    "initializer": "FUN_120c9cc0",
+    "gpanel_new": {
+      "global": "0x1211099c",
+      "load_helper": "FUN_1204e01c",
+      "script": "scripts\\UI\\gpanel_new.scr",
+      "root_field_offset": "0x190"
+    },
+    "inv_gui": {
+      "global": "0x121109a8",
+      "load_helper": "FUN_1205fe20",
+      "script": "scripts\\UI\\inv_gui.scr",
+      "root_field_offset": "0x1b4"
+    },
+    "classification": "PROVEN_STATIC; globals and script-load calls are distinct. This rejects treating the earlier gpanel_new collection-row path as the native inv_gui item-row owner."
+  },
+  "inventory_open_branch": {
+    "function": "FUN_1203cfd0",
+    "branch_parameter": "0x0e",
+    "basic_block_va": "0x1203d890",
+    "owner_global": "0x121109a8",
+    "selected_entry_field_stores": [
+      {
+        "site": "0x1203d917",
+        "destination": "owner+0x188",
+        "source": "selected_entry+0x10"
+      },
+      {
+        "site": "0x1203d923",
+        "destination": "owner+0x18c",
+        "source": "0x12110f28+0x66c"
+      },
+      {
+        "site": "0x1203d936",
+        "destination": "owner+0x184",
+        "source": "selected_entry+0x0c"
+      }
+    ],
+    "population_call_order": [
+      {"site": "0x1203d98d", "target": "FUN_1205f74c", "collection_key_field": "0x188"},
+      {"site": "0x1203d998", "target": "FUN_1205f148", "collection_key_field": "0x18c"},
+      {"site": "0x1203d9a3", "target": "FUN_1205eb44", "collection_key_field": "0x184"}
+    ],
+    "classification": "PROVEN_STATIC from the bounded branch bytes and Ghidra decompilation. Parameter/branch role is decompilation-supported; the reproducible Capstone check validates the branch block's owner references, three offsets and exact store sites, not the full function CFG or source predicate."
+  },
+  "dynamic_row_builders": {
+    "shared_behavior": [
+      "Enumerate active registry entries through FUN_120a5e90/FUN_120a5f60 and test membership before row construction.",
+      "Create a dynamic child with FUN_12040cf4(parent_script_root, type=6).",
+      "FUN_12047c4c stores the registry entry index in child+0x98; FUN_120037c0 participates in row initialization.",
+      "Read record fields +0x54 and +0x5c and format paths with the fixed items\\res\\%s prefix into row-child fields +0x44 and +0x48 under separate gates.",
+      "When record+0x34 is greater than one, format record+0xb0 into the dynamic row.",
+      "Apply row properties through FUN_1203f6c8. The function looks up a child by dynamic ID and dispatches through the object's vtable+0x6c; property IDs are not given semantic names here."
+    ],
+    "builders": [
+      {"function": "FUN_1205f74c", "entry": "0x1205f74c", "owner_collection_field": "0x188", "child_list_field": "0x178", "dynamic_property_code": "0x2a", "observed_value": 1},
+      {"function": "FUN_1205f148", "entry": "0x1205f148", "owner_collection_field": "0x18c", "child_list_field": "0x17c", "dynamic_property_code": "0x2a", "observed_value": 1},
+      {"function": "FUN_1205eb44", "entry": "0x1205eb44", "owner_collection_field": "0x184", "child_list_field": "0x180", "dynamic_property_code": "0x2a", "observed_value": 99}
+    ],
+    "factory": {"function": "FUN_12040cf4", "type_argument": 6, "initializer": "FUN_1204660c", "row_index_setter": "FUN_12047c4c", "classification": "PROVEN_STATIC row-object construction and field assignment; rendering/hit testing/semantic meaning of property 0x2a are UNKNOWN."},
+    "classification": "PROVEN_STATIC from Ghidra decompilation plus reproducible section-mapped Client.dll decoding of all three builder bodies through their terminal returns. This establishes native inventory GUI row population, not item ownership values, presentation parity, or user interaction behavior."
+  },
+  "resource_script_boundary": {
+    "existing_static_ui_reader": "replay/ui_panel.py",
+    "script": "scripts\\UI\\inv_gui.scr",
+    "observed": "The parser reads OBJECT_START/OBJECT_END script-defined UI controls and GUI_DD_CONTAINER rectangles; it computes 55-pixel candidate slots from rectangles.",
+    "unresolved": [
+      "No evidence maps the three native dynamic collection keys or child-list fields to specific inv_gui.scr object IDs or GUI_DD_CONTAINER slots.",
+      "No event/callback or hit-test path has been connected from those dynamic rows to a user action.",
+      "The semantics of dynamic property code 0x2a and its values 1/99 remain unnamed.",
+      "Live inventory entry identity, contents, row appearance, item activation/equipment, and native-vs-port presentation remain unobserved."
+    ],
+    "fidelity_guard": "Do not inject saved/captured item states into a static preview or treat the 55-pixel PORT_ONLY slot tessellation as proof of native dynamic-row placement."
+  },
+  "superseded_nearby_claim": {
+    "earlier_path": "FUN_120513b0/FUN_120519b4/FUN_12051fb8 and FUN_12050e70 use owner global 0x1211099c in the param_1==0xd gpanel path.",
+    "clarification": "Those row builders/setter belong to the separate gpanel_new owner, not inv_gui's dynamic inventory rows. Keep their previously recorded field facts but do not identify them as the inventory GUI path."
+  },
+  "reproducibility": {
+    "script": "runs/iteration778-inv-gui-rows/reproduce.py",
+    "command": "python runs/iteration778-inv-gui-rows/reproduce.py",
+    "result": "runs/iteration778-inv-gui-rows/result.json",
+    "result_validation": "PASS; verifies the immutable Client.dll SHA-256/image base, row-builder offsets and calls, resource format, plus branch block 0x1203d890's three owner-field store sites. The first probe decoded from the function entry and terminated at an earlier RET; the corrected reproduction starts at the proven inventory branch block.",
+    "ghidra_static_references": ["FUN_120c9cc0", "FUN_1203cfd0", "FUN_1205f74c", "FUN_1205f148", "FUN_1205eb44", "FUN_12040cf4", "FUN_12047c4c", "FUN_1203f6c8"]
+  },
+  "next": "Iteration779: trace inv_gui script-root dynamic child IDs and type-6 event dispatch to determine whether any native object-ID/callback binding reaches the three row lists; use focused static xrefs/basic blocks and preserve unknown property semantics. If no reachable mapping emerges, pivot to native save/inventory ownership representation rather than relabeling static panel slots."
+}

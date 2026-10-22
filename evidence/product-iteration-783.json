@@ -1,0 +1,41 @@
+{
+  "milestone": {
+    "iteration": 783,
+    "status": "RESEARCH_COMPLETE_PIVOT",
+    "authorization": "Continuous project-work authorization remains persisted in AUTONOMOUS_RE_STATE.md.",
+    "summary": "Static Server.dll tracing connects the WD_LoadArea command's second string to a keyed coordinate-candidate routine used while constructing random good/evil person entities. The first string is formatted as a `map %s` request. This is not proof of player landing or completed area handoff. Travel remains disabled; no production code changed."
+  },
+  "native_server": {
+    "module": "Server.dll",
+    "image_base": "0x14000000",
+    "analysis": "Existing Ghidra headless project runtime/ghidra_proj/srv_p3; DispatchDump.java with -noanalysis. Address arguments were independently dispatched for handler, candidate selection, candidate validation, keyed lookup and entity-construction routines.",
+    "command_registration": {
+      "command": "WD_LoadArea",
+      "registration_id": "0x03000000",
+      "handler": "FUN_1403ff1c",
+      "handler_behavior": "Checks command argument count; copies global string argument 1 into DAT_14088dc4+0x5f54; formats `map %s` using global string argument 0; submits that request through DAT_14088e2c vtable slot +0x10 with flag 1.",
+      "argument_order": "WD_LoadArea(target_map, entry_key), from the existing command decoder's validated string argument slots. The command handler itself does not establish runtime completion of the map request."
+    },
+    "entry_key_consumer": {
+      "lookup": "FUN_14025cb0",
+      "selected_by": "FUN_140381bc",
+      "behavior": "FUN_14025cb0 uses the current string at DAT_14088dc4+0x5f58 to search the keyed table rooted at +0x1a74. On a match it copies two DWORD fields from the matched stride-0x0c record at offsets +0x1a84 and +0x1a88 to the caller's output pair.",
+      "candidate_generation": "FUN_140381bc obtains the keyed pair, then repeatedly generates two candidate integers via FUN_140061e4 with lower offsets 4 and 6 and upper inputs derived from the pair minus 4. Each pair is passed to FUN_1403823c; only a nonzero result is returned.",
+      "candidate_validation": "FUN_1403823c returns nonzero only when DAT_14088e30 vtable slot +0x70 returns nonzero and slot +0x64 returns zero for the associated arguments, including constant 0x100. The semantic meaning of those interface calls is unresolved.",
+      "usage": "FUN_140382ac enumerates `random_good` and `random_evil` person resources, calls FUN_140381bc for candidate coordinates, and uses the results in a record passed to entity construction FUN_14036978. This supports an entry-keyed random-person candidate-placement role; it does not identify the player landing position."
+    },
+    "replay_join": "Existing replay/travel.py and evidence PORT__LEVEL_TRANSFER_CONTRACT__176_SCRIPTS_TO_TARGETS map source SEF exit triggers to tg_exit scripts and WD_LoadArea(target, entry) calls. The static graph includes 176 resolved scripts, 175 WD_LoadArea calls and one RS_GlobalMap call; graph reachability is not runtime behavior."
+  },
+  "claim_limits": [
+    "Do not call the keyed pair screen coordinates, player-spawn coordinates, room dimensions or world bounds; their exact units and semantics remain unresolved.",
+    "Do not equate the random-good/random-evil candidate placement helper with party/player landing.",
+    "Do not claim that formatting and submitting `map <target>` completes an area transition; no runtime handoff or target load was observed in this milestone.",
+    "Do not implement the unsupported candidate/validation math in replay/travel.py or re-enable travel."
+  ],
+  "verification": {
+    "static": "Ghidra headless DispatchDump.java decompiled functions FUN_1403ff1c (prior bounded trace), FUN_140381bc, FUN_1403823c, FUN_14025cb0, FUN_140382ac, and FUN_14036978 in the cached Server.dll analysis project. Output for the newly traced candidate routines is preserved in this run's tool transcript; runs/iteration783-wd-load-area-01 contains the query launcher and dispatch script. Existing source-to-target evidence is cited above.",
+    "runtime": "Not performed. No native runtime was launched and no scene transition, player position, or candidate placement was observed.",
+    "production_code": "No production code changed; no behavioral replay test was needed."
+  },
+  "next": "Iteration784 pivots away from repeating travel input routes. Select a concrete, implementation-enabling contract on the playable spine from live runnable code and evidence, prioritizing a supported integrated behavior rather than another broad inventory."
+}
