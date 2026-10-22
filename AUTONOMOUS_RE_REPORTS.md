@@ -510,3 +510,57 @@ the effective pair are never substituted for one another.
 `evidence/product-iteration-1103.json`, `evidence/rl5-hero-effective-capture.json`, `replay/hero_effective.py`,
 `tests/test_hero_effective.py`, `runs/iteration1103-portrait-variants/`, `runs/iteration1103-world-clicks/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1104, "iteration_id": "Iteration1104", "cycle_id": "RE-C040", "started_utc": "2026-10-22T03:08:41.611539+00:00"} -->
+
+<!-- re-report {"iteration": 1104, "iteration_id": "Iteration1104", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "6473851aecfff3c18206dec5f8ea94b1dbeb66e3a376c9a238d71292b29da8ec"} -->
+# Iteration1104 — RE-C040 r2/G3 (3/3 starts) — the attribute consumer's acceptance, rewritten to the review's requirements
+
+**Outcome**: the r1 review named the 1099 harness's acceptance gaps exactly, and this iteration closes the ones that are the
+harness's own: the cases now run inside the **real Tk event loop**, the foreign identity is a **wrong capture file read by
+the real loader** instead of a replaced loader function, `same_owner` is a **real identity comparison** read from the live
+state, the connection restoration **reopens** the label and is captured, the comparisons are made in a **fixed output region**
+with a meaningful difference, and every result records the **production and input identities** at acquisition. All ten arms
+pass at scales 1 and 2.
+
+## What changed in the production (and what did not)
+
+`replay/dialogue_text.py` and `replay/hero_effective.py` now resolve the admitted capture's root through
+`resolve_host_path('project_root')` instead of the module's own parent directory. That is the whole production change: the
+capture file's location becomes host-resolved like the other inputs, so the acceptance can point it at a doctored tree and
+read a **wrong capture file through the real loader**. No consumer behaviour changes.
+
+## What changed in the acceptance
+
+| the r1 review's item | the rewrite |
+|---|---|
+| the cases ran synchronously inside an overridden mainloop | the override only schedules the cases with `root.after(0, …)` and then enters the **real** mainloop, so Tk drives every case, the rendering and the callback-clean quit |
+| the foreign identity was a replaced `load_admitted_hero_name` | the doctored tree carries a doctored `evidence/rl5-hero-name-capture.json` whose hero name is `Вертас`, and the **real loader** reads it |
+| `same_owner: true` was a literal | the identity is read from the live state — the session's area key, the provenance of the published record (the save file and the admitted hero identity) and the current person owner — before the refusal and after the restoration, and the two must be equal; both are recorded |
+| the connection restoration never reopened and captured no image | the ablation arm restores the producer, presses the **same ordinary control** again in the same session, requires the values back and captures `attribute-connection-restored.png` |
+| the pixel comparisons accepted changed dimensions | every state is captured in the **same fixed 360×72 region** anchored at the label's top-left corner and a difference must be a **mean gray difference of at least 5** |
+| the results recorded the requested scale and the harness hash only | every result carries the SHA-256 of the production files the run exercised and of the inputs it read, beside the requested scale |
+
+## The matrix (ten arms, all green)
+
+`runs/iteration1104-attribute-acceptance/` — the positive arm, the connection-only ablation and the three real required-input
+refusals (the absent save, the genuinely truncated save and the wrong capture file), each at scales 1 and 2: zero failures,
+zero callback errors, zero harness errors.
+
+## Still open
+
+The **realized scale** is still not measured from the session's own output: the viewer's state carries no scale key and the run
+produces no frame image in the harness's output directory, so the results record the requested scale and the identities but not
+a measured realized scale. The review's remaining items — item selection, the owner invalidation, a gameplay transition, the
+owner/items/quest/diary/RNG continuity and the scheduled and frozen two-scale composed matrix of the carried-weight consumer —
+are still open.
+
+The effective pair is still **not published**: the native's own Strength and Constitution remain unobserved (twenty-five
+candidate controls in the disposable runtime), so the admitted capture carries no native values and the live label names the
+refusal instead of a plausible number.
+
+## Artifacts
+
+`evidence/product-iteration-1104.json`, `runs/iteration1104-attribute-acceptance/matrix.json`,
+`runs/iteration1104-attribute-acceptance/*/result.json`.
+<!-- /re-report -->
