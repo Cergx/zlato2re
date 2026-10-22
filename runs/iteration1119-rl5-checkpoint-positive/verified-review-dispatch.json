@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "parent_verified_specialist_execution",
+  "cycle_id": "RE-C042",
+  "reviewed_revision": 2,
+  "review_decision": "revise_approach",
+  "review_assignment": "runs/iteration1119-rl5-checkpoint-positive/verified-review-recovery-assignment.md",
+  "previous_unverified_child": "C042R2Review",
+  "previous_child_used_as_authoritative_review": false,
+  "agent": "re-strategist",
+  "run_id": "20261022T160722Z-dfe6d2af",
+  "omp_bridge_receipt": "runs/opencode-migration/20261022T160722Z-dfe6d2af.json",
+  "omp_bridge_receipt_sha256": "c97fe9bfc1ea396ddff621bf2676590552857cd1f9843f3d9986c38a4e8c1b5c",
+  "result_path": "runs/opencode-migration/20261022T160722Z-dfe6d2af-result.md",
+  "result_sha256": "7839eff88d777c06ddc262c6510198565577203161878ac6642fbb68d51a21a0",
+  "session_path": "runs/opencode-migration/omp-sessions/20261022T160722Z-dfe6d2af/2026-10-22T16-07-23-022Z_01a1645d-fa8e-747c-a3b4-f2d5959311ea.jsonl",
+  "session_sha256": "0e60642d8cc6123ad2c5689ccb08afc28848fc5741f493605f961ac962a41a80",
+  "session_bytes": 883423,
+  "status": "completed",
+  "returncode": 0,
+  "routing_verified": true,
+  "configured_route": "openai-codex/gpt-6.1-sol:high",
+  "observed_provider": "openai-codex",
+  "observed_model": "openai-codex/gpt-6.1-sol",
+  "observed_thinking_level": "high",
+  "assistant_usage_messages": 16,
+  "usage": {
+    "input_tokens": 99999,
+    "output_tokens": 6260,
+    "cache_read_tokens": 1077376,
+    "total_tokens_including_cache_read": 1183635,
+    "recorded_cost_usd": 0.3703356
+  },
+  "review_outcome": "bridge reviewer independently endorsed existing r2-to-r3 candidate unchanged; original acceptance remains partial; no review-owned file changed",
+  "review_artifacts_sha256_verified": {
+    "reviews/review-RE-C042-r2.md": "1046e9e4bc4241efa71262825d4de8c72ed0107b001086c4c1855eb7e6875dc2",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "80f09f0aee985529b747055ad61d52d4b60d466e015f87ad6bef336f071b58ef",
+    "AUTONOMOUS_RE_REPORTS.md": "23d70e812a1d1591b2787f012405dcdc7ef992b48af333f49273eee87c4d4002",
+    "reviews/transitions/RE-C042-r2-to-r3.json": "429f87450d21a4407137beeb81e0b4e48754ed2dfb1cd842e62932c09d71b4d3"
+  },
+  "diagnostics": {
+    "tool_errors": "Two verification-only eval assertions observed the parent-owned workflow-status agent_id changing during the bridge run; the first had already verified all 13 candidate hashes. The second explicitly recognized the expected parent status change and rechecked that review artifacts were unchanged.",
+    "auxiliary_model_error": "After the strategist final response, an auxiliary openrouter/typesafe/jev-1.14 unexpected-stop event returned HTTP 402 with zero usage. The requested openai-codex @slow strategist completed normally; bridge status is completed, routing_verified=true, bad_outcome=false.",
+    "candidate_files_changed": false
+  },
+  "old_task_child_receipt": "reviews/routing-receipt-RE-C042-r2.json",
+  "old_task_child_receipt_status": "unverified and superseded for lifecycle acceptance by this completed verified bridge review"
+}

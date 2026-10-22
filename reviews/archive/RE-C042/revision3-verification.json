@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "revision_artifact_preservation_verification",
+  "cycle_id": "RE-C042",
+  "revision": 3,
+  "status": "verified_by_selective_reading_and_hashing",
+  "tests_builds_runtime_rerun": false,
+  "verify_revision_run_by_reviewer": false,
+  "preimages_byte_identical": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C042/task-plan-r2.md",
+      "sha256": "50e8fe156d745ea1fa5ee63e96b6bd81d5aafecc2d91cdd066a5735cc3402a1e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C042/iteration-reports-before-r3.md",
+      "sha256": "966964e685726bc2831cf0735ada34764482b374dae01b318bf81da7edb7797d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C042/global-plan-before-r3.md",
+      "sha256": "f749095fb762034ed1992a8b3dd8713f9dee6c237f5f09e1138bdb7e40f37bc2"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C042/user-actions-before-r3.md",
+      "sha256": "f65f4818c453c67d88262443a93836f2020ad025aa2dc5bb37f40562ac58aa39"
+    }
+  ],
+  "original_completed_means_preserved": true,
+  "original_completed_means_sha256": "0c9ff3a830c563db0888b2363c9014fcad4e621a3ba18804ce36180775752263",
+  "reports_only_first_line_changed": true,
+  "reports_rest_sha256": "1d366ffc158b07019748a369cce28020323c11de8f8a1c2efad32b7ce908cba3",
+  "preserved_iterations": [
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119
+  ],
+  "outcomes": {
+    "1113": "completed",
+    "1114": "completed",
+    "1115": "completed",
+    "1116": "completed",
+    "1117": "completed",
+    "1118": "partial",
+    "1119": "completed"
+  },
+  "completed_count": 6,
+  "partial_count": 1,
+  "unfinished_iterations": [],
+  "cycle_started_iterations": 7,
+  "old_interval_spent": 3,
+  "new_interval_budget": 3,
+  "new_interval_consumed": 0,
+  "new_review_baseline": 1119,
+  "first_unused_iteration": 1120,
+  "review_by_iteration": 1122,
+  "owner_file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "80f09f0aee985529b747055ad61d52d4b60d466e015f87ad6bef336f071b58ef",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "aac772064d20a4daadcdeeac5a156b0c55b28871740df4282bf5c0f22273d174",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2e7da76e66be97e97813d107bd3ad74aa7da50a97df456bf92339ec0978ec9cb",
+    "AUTONOMOUS_RE_REPORTS.md": "23d70e812a1d1591b2787f012405dcdc7ef992b48af333f49273eee87c4d4002",
+    "reviews/review-RE-C042-r2.md": "1046e9e4bc4241efa71262825d4de8c72ed0107b001086c4c1855eb7e6875dc2",
+    "reviews/routing-receipt-RE-C042-r2.json": "03e284acffecfa8d436485aac38a05c1d939964b7eb78686187501f07c386817"
+  },
+  "nonowner_files_byte_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "aa625b0941ef31d10876bdfafb5780cb53e7e72f778ec110b17afca766e7b113",
+    "reviews/workflow-status.json": "d577fd41abaf3a3999c20908cf9f42ca6bddf0d13834d593d4d03784561e8968",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d"
+  },
+  "all_review_positive_control_table_hashes_match": true,
+  "reporter_required": false,
+  "report_reset": false,
+  "routing_verification": "unavailable in child; parent verifies completed task/bridge metadata before applying revision"
+}

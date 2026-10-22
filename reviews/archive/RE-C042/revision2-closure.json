@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C042",
+  "cycle_closed": false,
+  "status": "superseded-revision",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "interval_outcome": "partial",
+  "acceptance_met": false,
+  "baseline_iteration": 1112,
+  "old_review_baseline": 1116,
+  "old_interval_budget": 3,
+  "old_interval_iterations": [
+    1117,
+    1118,
+    1119
+  ],
+  "old_interval_starts_consumed": 3,
+  "cycle_iterations": [
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119
+  ],
+  "actual_iteration_range": [
+    1113,
+    1119
+  ],
+  "cycle_started_iterations": 7,
+  "completed_iterations": [
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1119
+  ],
+  "partial_iterations": [
+    1118
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts": "1118 unconfigured/ablation harness diagnostics remain failed attempts inside partial Iteration1118, not separate starts or acceptance.",
+  "next_review_baseline": 1119,
+  "next_interval_budget": 3,
+  "first_unused_iteration": 1120,
+  "review_by_iteration": 1122,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C042/task-plan-r2.md",
+      "sha256": "50e8fe156d745ea1fa5ee63e96b6bd81d5aafecc2d91cdd066a5735cc3402a1e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C042/iteration-reports-before-r3.md",
+      "sha256": "966964e685726bc2831cf0735ada34764482b374dae01b318bf81da7edb7797d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C042/global-plan-before-r3.md",
+      "sha256": "f749095fb762034ed1992a8b3dd8713f9dee6c237f5f09e1138bdb7e40f37bc2"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C042/user-actions-before-r3.md",
+      "sha256": "f65f4818c453c67d88262443a93836f2020ad025aa2dc5bb37f40562ac58aa39"
+    }
+  ]
+}
