@@ -424,13 +424,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         raise ValueError('no layer.jpg for %s' % scene.name)
     port_only_mode = port_only_seed is not None
     if resume_checkpoint_path is not None:
-        if (scene.name.casefold() != 'l1_3' or port_only_mode
+        if scene.name.casefold() == 'rl_5':
+            # RE-C042: the calculated RL_5 session has its own strict
+            # PORT_ONLY checkpoint profile (replay/rl5_checkpoint.py). The
+            # port-only seed run is a different bootstrap and is refused.
+            if port_only_mode:
+                raise ValueError('the RL_5 checkpoint resume is not a '
+                                 'port-only seed run')
+        elif (scene.name.casefold() != 'l1_3' or port_only_mode
                 or not dialogue_pages):
             raise ValueError('Kotar checkpoint resume is supported only on l1_3')
         resume_checkpoint_path = _project_output_dir(resume_checkpoint_path)
     if checkpoint_path is None:
         checkpoint_path = os.path.join(
-            _REPO, 'runs', 'port-checkpoints', 'kotar-l1_3-v1.json')
+            _REPO, 'runs', 'port-checkpoints',
+            'rl5-v1.json' if scene.name.casefold() == 'rl_5'
+            else 'kotar-l1_3-v1.json')
     if dialogue_pages and not port_only_mode:
         checkpoint_path = _project_output_dir(checkpoint_path)
     movement = None
@@ -496,6 +505,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     current_clock = None
     items_pak = None
     resumed_session = None
+    resumed_rl5_session = None
+
+    def _rl5_checkpoint_resource_blobs():
+        """The resource identity of the calculated RL_5 session."""
+        blobs = {}
+        for name in ('levels.pak', 'scripts.pak', 'sdb.pak'):
+            path = os.path.join(pak_data_dir(), name)
+            with open(path, 'rb') as stream:
+                blobs[name] = stream.read()
+        return blobs
+
+    if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
+        # RE-C042: the calculated RL_5 session's own strict PORT_ONLY
+        # checkpoint. The restore is applied to the viewer state once it
+        # exists; an invalid or foreign checkpoint fails closed here.
+        from rl5_checkpoint import load_checkpoint as _load_rl5_checkpoint
+
+        resumed_rl5_session = _load_rl5_checkpoint(
+            resume_checkpoint_path, _rl5_checkpoint_resource_blobs)
     if dialogue_pages and not port_only_mode:
         from inventory import (bind_fresh_hero_current_owner,
                                initialize_fresh_hero_inventory)
@@ -672,6 +700,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('the RL_5 viewer needs the packaged levels')
         state['hero_party_members'] = admitted_hero_party(
             levels_pak, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
+    # RE-C042: the restored RL_5 session state. The restore publishes the
+    # settled movement and camera, the admitted roster, the dialogue
+    # session overrides and the stored authored ally policy, so a fresh
+    # process continues from the checkpoint instead of its initial capture.
+    if resumed_rl5_session is not None:
+        from party import AllyPolicyState
+        if movement is None:
+            raise ValueError('the RL_5 checkpoint restore needs the movement')
+        state['hero_party_members'] = tuple(resumed_rl5_session.party_members)
+        state['zemfira_session_state'] = dict(
+            resumed_rl5_session.session_overrides)
+        state['zemfira_policies'] = AllyPolicyState(
+            dict(resumed_rl5_session.policies),
+            dict(resumed_rl5_session.policy_flags))
+        movement.restore_position(resumed_rl5_session.world_position,
+                                  resumed_rl5_session.camera)
+        # The target marker is derived from the camera, so it is recomputed
+        # after the restored camera.
+        from dialogue_entry import zemfira_target_marker
+        state['zemfira_target'] = zemfira_target_marker(movement.camera)
     # RE-C040: the saved session Hero's OWN attribute record. The
     # configured save of THIS session's area must be the unique configured
     # save of that area, and its BT_INFO user name must equal the admitted
@@ -1992,6 +2040,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if not root_alive():
             return
+        # The checkpoint control follows the session's own state: it is
+        # enabled exactly at a settled, dialogue-closed boundary.
+        refresh_checkpoint_button()
         index = state['dialogue_index']
         is_calculated_choice_page = (
             state['dialogue_page_kind'] == 'calculated'
@@ -2424,6 +2475,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def refresh_checkpoint_button():
         if checkpoint_button is not None:
+            if scene.name.casefold() == 'rl_5':
+                rl5_enabled = rl5_checkpoint_ready()
+                checkpoint_button.configure(
+                    state=('normal' if rl5_enabled else 'disabled'),
+                    text=('Save calculated RL_5 checkpoint (PORT_ONLY)'
+                          if rl5_enabled else
+                          'Checkpoint waits for a settled closed RL_5 session'))
+                return
             enabled = kotar_checkpoint_ready()
             checkpoint_button.configure(
                 state='normal' if enabled else 'disabled',
@@ -2431,6 +2490,60 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                       if enabled else
                       'Checkpoint waits for a drained closed Kotar session'))
 
+    def rl5_checkpoint_ready():
+        """The RL_5 checkpoint is written at a settled, dialogue-closed state.
+
+        The state that is preserved is the calculated movement and camera,
+        the admitted party roster, the dialogue session overrides and the
+        stored authored ally policy of THIS session.
+        """
+        return (
+            scene.name.casefold() == 'rl_5'
+            and movement is not None
+            and not movement.moving
+            and not movement.route
+            and state['zemfira_page'] is None
+            and not state['scene_changed']
+            and state['hero_party_members'] is not None)
+    def save_rl5_checkpoint():
+        if not rl5_checkpoint_ready():
+            checkpoint_status_label.configure(
+                text='Checkpoint refused: the session is not settled with the '
+                     'dialogue closed.')
+            return
+        from rl5_checkpoint import save_checkpoint as _save_rl5_checkpoint
+        stored = state.get('zemfira_policies')
+        policies = {}
+        flags = {}
+        if stored is not None:
+            for person in state['hero_party_members'] or ():
+                code = stored.policy_of(person)
+                flag = stored.flag_of(person)
+                if code is not None:
+                    policies[person] = int(code)
+                if flag is not None:
+                    flags[person] = int(flag)
+        session = {
+            'camera': tuple(int(value) for value in movement.camera),
+            'world_position': tuple(
+                int(value) for value in movement.controlled.world_position),
+            'cell': tuple(int(value) for value in movement.current_cell),
+            'party_members': list(state['hero_party_members'] or ()),
+            'session_overrides': dict(state['zemfira_session_state'] or {}),
+            'policies': policies,
+            'policy_flags': flags,
+        }
+        try:
+            blobs = _rl5_checkpoint_resource_blobs()
+            path = _project_output_dir(checkpoint_path)
+            length = _save_rl5_checkpoint(path, session, blobs)
+        except (OSError, ValueError, KeyError) as error:
+            checkpoint_status_label.configure(
+                text='Checkpoint refused: %s' % error)
+            return
+        checkpoint_status_label.configure(
+            text='Saved %d-byte calculated RL_5 session to %s (PORT_ONLY; not '
+                 'a native save).' % (length, path))
     def save_kotar_checkpoint():
         if not kotar_checkpoint_ready():
             checkpoint_status_label.configure(
@@ -3095,6 +3208,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 root, text='Checkpoint waits for a drained closed Kotar session',
                 command=save_kotar_checkpoint, state='disabled')
             checkpoint_button.pack()
+    elif movement is not None:
+        # RE-C042: the calculated RL_5 session's own PORT_ONLY checkpoint.
+        # It preserves the settled movement and camera, the admitted party
+        # roster, the dialogue session overrides and the stored authored ally
+        # policy of THIS session. It is not a native save or world restore.
+        checkpoint_status_label = tkinter.Label(
+            root,
+            text=('Resumed a calculated RL_5 session (PORT_ONLY); the settled '
+                  'position, roster, session overrides and stored authored '
+                  'policy were restored. This is not a native save/world restore.'
+                  if resumed_rl5_session is not None else
+                  'PORT_ONLY RL_5 checkpoint: save is enabled at a settled '
+                  'position with the dialogue closed.'),
+            wraplength=max(260, frame_width))
+        checkpoint_status_label.pack()
+        checkpoint_button = tkinter.Button(
+            root, text='Save calculated RL_5 checkpoint (PORT_ONLY)',
+            command=save_rl5_checkpoint, state='disabled')
+        checkpoint_button.pack()
     spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
         command=open_spell_effect_preview)

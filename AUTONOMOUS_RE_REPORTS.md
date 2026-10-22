@@ -42,3 +42,47 @@ Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1113
 ONCE. Only operator clears STOP. No new approval,primary/loop/watcher or
 model-role fallback;no C040 native-output/capacity or renamed4502 campaign.
 Append durable starts/reports through tools/re_workflow.py after these gates.
+
+<!-- re-start {"iteration": 1113, "iteration_id": "Iteration1113", "cycle_id": "RE-C042", "started_utc": "2026-10-22T13:33:23.483117+00:00"} -->
+
+<!-- re-report {"iteration": 1113, "iteration_id": "Iteration1113", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "0e82e5c5302194173881cd1692e09db441807a7e01031b3aca8c3e1d0c10aec8"} -->
+# Iteration1113 - the bounded PORT_ONLY RL_5 checkpoint is implemented (RE-C042 r1)
+
+**Outcome: the checkpoint profile, its writer and its reader exist and are strict; the live cross-process verification is the
+next start.** RE-C042's outcome needs a checkpoint that a FRESH port process can restore, so this iteration builds the profile
+and wires it into the existing movement, party and checkpoint callers.
+
+## What was implemented
+
+- **`replay/rl5_checkpoint.py` - a new strict PORT_ONLY profile** (`zlato2re-port-rl5-checkpoint`,
+  `calculated-rl5-settled-session-v1`). It preserves exactly the state RE-C042 names: the settled movement and camera, the
+  admitted party roster, the dialogue session overrides and the stored authored ally policy. The format is strict - an exact
+  key set, exact types, bounded ranges, unique roster members, finite override values, and a cross-check that every stored
+  policy names a member of the restored roster. The checkpoint is resource-checked: the digests of `levels.pak`, `scripts.pak`
+  and `sdb.pak` are stored, and a restore whose resources differ is refused. The write is atomic (a temporary file plus
+  `os.replace`).
+- **`replay/input_play.py` - the writer and the reader through the ordinary controls.** The resume gate now admits the RL_5
+  profile (and still refuses the port-only seed run); the restore publishes the roster, the session overrides and the stored
+  policy into the viewer state, restores the settled position and camera, and recomputes the camera-derived target marker; a
+  new ordinary control saves the checkpoint at a settled, dialogue-closed boundary, and the control follows the session's own
+  state through the viewer's refresh. The checkpoint path defaults to `runs/port-checkpoints/rl5-v1.json` for RL_5.
+- **`replay/ground_movement.py` - `restore_position`.** The restore is a settled one: no command is pending, no route is
+  active, the internal cell bookkeeping matches the restored position and the camera follow is off, so the next ordinary world
+  command is accepted normally.
+
+## Contract tests
+
+Seven new tests (`tests/test_rl5_checkpoint.py`) cover the round trip, the PORT_ONLY labelling, the refusal of foreign
+resources, the refusal of a policy outside the roster, the refusal of a tampered payload, the refusal of a foreign profile and
+the atomic file round trip. The Iteration1112 fail-closed regression test is also in the suite now, and the recorded floors
+were raised accordingly.
+
+## Limits
+
+This milestone implements and unit-tests the profile; the live acceptance - a checkpoint written by one process, restored by a
+FRESH process, consumed by an ordinary actor entry, a world command and a subsequent authored order that updates the RESTORED
+policy rather than a diagnostic copy - is the next start and is NOT claimed here. The checkpoint is a PORT_ONLY profile, not a
+native save and not a world restore: it preserves the state the port already models, and the save-side owner/items/quests/diary/RNG
+invariants remain outside it. The native reply, close and re-entry results and the nonzero-order ally decision remain
+unobserved and unsupported; the whole project is NOT complete.
+<!-- /re-report -->

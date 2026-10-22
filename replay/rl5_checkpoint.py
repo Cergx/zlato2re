@@ -1,0 +1,259 @@
+"""Strict PORT_ONLY checkpoint for the calculated RL_5 session.
+
+This is not a native save format and not a world restore. It preserves only
+the already modelled state of one calculated RL_5 port session at a settled
+position with the dialogue closed: the calculated movement and camera
+state, the admitted party roster, the dialogue session overrides and the
+stored authored ally policy. A fresh port process can restore that state
+through the ordinary launch controls and continue from it.
+
+The checkpoint is resource-checked: the digests of the resources the session
+was calculated from are stored, and a restore whose resources differ is
+refused. Every other input is validated strictly, and an invalid checkpoint
+fails closed instead of restoring a partial state.
+"""
+from dataclasses import dataclass
+import hashlib
+import json
+import math
+import os
+import tempfile
+
+FORMAT = 'zlato2re-port-rl5-checkpoint'
+SCHEMA = 1
+PROFILE = 'calculated-rl5-settled-session-v1'
+SCENE = 'RL_5'
+MAX_CHECKPOINT_BYTES = 1_048_576
+MAX_PARTY_MEMBERS = 64
+MAX_SESSION_OVERRIDES = 256
+
+
+@dataclass(frozen=True)
+class Rl5SessionCheckpoint:
+    """The restored state of one calculated RL_5 port session."""
+    camera: tuple
+    world_position: tuple
+    cell: tuple
+    party_members: tuple
+    session_overrides: dict
+    policies: dict
+    policy_flags: dict
+
+
+def resource_fingerprints(resource_blobs):
+    """The digests of the resources the session was calculated from."""
+    if not isinstance(resource_blobs, dict) or not resource_blobs:
+        raise ValueError('checkpoint resource identity must be non-empty')
+    result = {}
+    for name, payload in resource_blobs.items():
+        if (not isinstance(name, str) or not name or '\x00' in name
+                or not isinstance(payload, bytes)):
+            raise ValueError('invalid checkpoint resource identity entry')
+        result[name] = hashlib.sha256(payload).hexdigest()
+    return dict(sorted(result.items()))
+
+
+def _fail_constant(value):
+    raise ValueError('non-finite JSON constant %s' % value)
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate checkpoint key %r' % (key,))
+        result[key] = value
+    return result
+
+
+def _json_loads(payload):
+    return json.loads(payload.decode('utf-8'),
+                      object_pairs_hook=_unique_object,
+                      parse_constant=_fail_constant)
+
+
+def _keys(value, expected, context):
+    if not isinstance(value, dict):
+        raise ValueError('%s must be an object' % context)
+    if set(value) != set(expected):
+        raise ValueError('%s has unexpected keys %r' % (context, sorted(value)))
+    return value
+
+
+def _int(value, minimum, maximum, context):
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError('%s must be an integer' % context)
+    if not minimum <= value <= maximum:
+        raise ValueError('%s is outside the supported range' % context)
+    return value
+
+
+def _pair(value, context, minimum=-2147483648, maximum=2147483647):
+    if not isinstance(value, list) or len(value) != 2:
+        raise ValueError('%s must be a pair' % context)
+    return (_int(value[0], minimum, maximum, context + ' x'),
+            _int(value[1], minimum, maximum, context + ' y'))
+
+
+def _number(value, context):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError('%s must be numeric' % context)
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError('%s must be finite' % context)
+    return value
+
+
+def _string_map(value, context, limit):
+    if not isinstance(value, dict) or len(value) > limit:
+        raise ValueError('%s must be an object of at most %d entries'
+                         % (context, limit))
+    result = {}
+    for key, number in value.items():
+        if not isinstance(key, str) or not key or '\x00' in key:
+            raise ValueError('%s has an invalid key' % context)
+        result[key] = _number(number, context + ' ' + key)
+    return dict(sorted(result.items()))
+
+
+def _int_map(value, context, limit):
+    if not isinstance(value, dict) or len(value) > limit:
+        raise ValueError('%s must be an object of at most %d entries'
+                         % (context, limit))
+    result = {}
+    for key, number in value.items():
+        if not isinstance(key, str) or not key or '\x00' in key:
+            raise ValueError('%s has an invalid key' % context)
+        result[key] = _int(number, 0, 0xffffffff, context + ' ' + key)
+    return dict(sorted(result.items()))
+
+
+def _document(session, resource_blobs):
+    _keys(session, ('camera', 'world_position', 'cell', 'party_members',
+                    'session_overrides', 'policies', 'policy_flags'),
+          'session')
+    members = session['party_members']
+    if not isinstance(members, list) or len(members) > MAX_PARTY_MEMBERS:
+        raise ValueError('party roster is outside the supported limit')
+    for member in members:
+        if not isinstance(member, str) or not member or '\x00' in member:
+            raise ValueError('party roster has an invalid member')
+    if len(set(members)) != len(members):
+        raise ValueError('party roster has a duplicate member')
+    policies = _int_map(session['policies'], 'policy codes', MAX_PARTY_MEMBERS)
+    flags = _int_map(session['policy_flags'], 'policy flags', MAX_PARTY_MEMBERS)
+    roster = set(members)
+    for person in list(policies) + list(flags):
+        if person not in roster:
+            raise ValueError('a stored policy names a member outside the roster')
+    return {
+        'format': FORMAT,
+        'schema': SCHEMA,
+        'profile': PROFILE,
+        'scene': SCENE,
+        'camera': list(session['camera']),
+        'world_position': list(session['world_position']),
+        'cell': list(session['cell']),
+        'party_members': list(members),
+        'session_overrides': _string_map(session['session_overrides'],
+                                         'session overrides',
+                                         MAX_SESSION_OVERRIDES),
+        'policies': policies,
+        'policy_flags': flags,
+        'resources': resource_fingerprints(resource_blobs),
+    }
+
+
+def encode_checkpoint(session, resource_blobs):
+    document = _document(session, resource_blobs)
+    payload = (json.dumps(document, ensure_ascii=False, sort_keys=True,
+                          separators=(',', ':'), allow_nan=False) + '\n').encode('utf-8')
+    if len(payload) > MAX_CHECKPOINT_BYTES:
+        raise ValueError('checkpoint exceeds the supported size limit')
+    return payload
+
+
+def _session_from_json(value):
+    _keys(value, ('camera', 'world_position', 'cell', 'party_members',
+                  'session_overrides', 'policies', 'policy_flags'), 'session')
+    members = value['party_members']
+    if not isinstance(members, list) or len(members) > MAX_PARTY_MEMBERS:
+        raise ValueError('party roster is outside the supported limit')
+    for member in members:
+        if not isinstance(member, str) or not member or '\x00' in member:
+            raise ValueError('party roster has an invalid member')
+    policies = _int_map(value['policies'], 'policy codes', MAX_PARTY_MEMBERS)
+    flags = _int_map(value['policy_flags'], 'policy flags', MAX_PARTY_MEMBERS)
+    roster = set(members)
+    for person in list(policies) + list(flags):
+        if person not in roster:
+            raise ValueError('a stored policy names a member outside the roster')
+    return Rl5SessionCheckpoint(
+        camera=_pair(value['camera'], 'camera'),
+        world_position=_pair(value['world_position'], 'world position'),
+        cell=_pair(value['cell'], 'cell'),
+        party_members=tuple(members),
+        session_overrides=_string_map(value['session_overrides'],
+                                      'session overrides', MAX_SESSION_OVERRIDES),
+        policies=policies,
+        policy_flags=flags)
+
+
+def decode_checkpoint(payload, resource_blob_provider):
+    """Decode and validate a checkpoint, or fail closed."""
+    if not isinstance(payload, bytes):
+        raise ValueError('checkpoint payload must be bytes')
+    if len(payload) > MAX_CHECKPOINT_BYTES:
+        raise ValueError('checkpoint exceeds the supported size limit')
+    document = _json_loads(payload)
+    _keys(document, ('format', 'schema', 'profile', 'scene', 'camera',
+                     'world_position', 'cell', 'party_members',
+                     'session_overrides', 'policies', 'policy_flags',
+                     'resources'), 'checkpoint')
+    if document['format'] != FORMAT:
+        raise ValueError('checkpoint is not an RL_5 port checkpoint')
+    if document['schema'] != SCHEMA:
+        raise ValueError('unsupported RL_5 checkpoint schema')
+    if document['profile'] != PROFILE:
+        raise ValueError('unsupported RL_5 checkpoint profile')
+    if document['scene'] != SCENE:
+        raise ValueError('checkpoint is not an RL_5 checkpoint')
+    expected = resource_fingerprints(resource_blob_provider())
+    if document['resources'] != expected:
+        raise ValueError('checkpoint resources disagree with the current ones')
+    return _session_from_json({
+        'camera': document['camera'],
+        'world_position': document['world_position'],
+        'cell': document['cell'],
+        'party_members': document['party_members'],
+        'session_overrides': document['session_overrides'],
+        'policies': document['policies'],
+        'policy_flags': document['policy_flags'],
+    })
+
+
+def load_checkpoint(path, resource_blob_provider):
+    with open(path, 'rb') as stream:
+        payload = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    return decode_checkpoint(payload, resource_blob_provider)
+
+
+def save_checkpoint(path, session, resource_blobs):
+    payload = encode_checkpoint(session, resource_blobs)
+    directory = os.path.dirname(os.path.abspath(path))
+    if not os.path.isdir(directory):
+        os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.rl5-checkpoint-', suffix='.tmp',
+                                     dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)

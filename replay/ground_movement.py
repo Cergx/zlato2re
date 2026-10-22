@@ -129,6 +129,37 @@ class GroundMovement:
             min(max(self.camera[0] + dx, 0), width - view_width),
             min(max(self.camera[1] + dy, 0), height - view_height))
 
+    def restore_position(self, world_position, camera):
+        """Restore a settled position and camera from a PORT_ONLY checkpoint.
+
+        The restored state is a settled one: no command is pending, no route
+        is active, the internal cell bookkeeping matches the restored
+        position and the camera follow is off, so the next ordinary world
+        command is accepted normally. This is a port restore, not a native
+        world restore.
+        """
+        entity = self.controlled
+        entity.float_world = (float(world_position[0]), float(world_position[1]))
+        self.camera = (int(camera[0]), int(camera[1]))
+        self.camera_follow_enabled = False
+        self.destination = None
+        self.route = ()
+        self.route_index = 0
+        self.intermediate_target = None
+        self.route_retry = 0
+        self.route_error = None
+        self.moving = False
+        self.turning = False
+        self._turn_target = None
+        self._turn_sign = 0
+        self._stop_world = entity.world_position
+        self._next_world = entity.float_world
+        self.current_cell = tuple(v // s for v, s in zip(
+            entity.world_position, CELL_SIZE))
+        self.next_cell = self.current_cell
+        self._cell_pending = False
+        return entity.world_position
+
     def set_camera_follow(self, enabled, ground_band_height):
         """Opt into PORT_ONLY tracking within the unobscured viewport band."""
         self.camera_follow_enabled = bool(enabled)
