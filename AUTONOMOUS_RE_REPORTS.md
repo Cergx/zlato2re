@@ -289,3 +289,13 @@ The viewer CLI help and `replay/README.md` now document Kotar and RL_5 checkpoin
 
 The attempted retained-harness arms for an unconfigured writer/resume and restore ablation did not produce an accepted checkpoint or resume. Their outputs under the older Iteration 1114 run tree are failed harness diagnostics, not new acceptance evidence. This iteration does not claim the r2 matrix, restore ablation/recovery, source refusal/retry, or previous-good-file preservation. The original C042 acceptance remains open; continue the bounded matrix and review by Iteration 1119.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1119, "iteration_id": "Iteration1119", "cycle_id": "RE-C042", "started_utc": "2026-10-22T15:52:48.565731+00:00"} -->
+
+<!-- re-report {"iteration": 1119, "iteration_id": "Iteration1119", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "7d6518c88458f4a11dc8a9e442848e412d55dc7e3745438361ff27cc68564817"} -->
+# Iteration 1119 — fresh-process ordered checkpoint continuation (RE-C042 r2)
+
+**Outcome: completed for this positive-control milestone; the cycle outcome remains open.** The ordinary RL_5 writer control was enabled at the settled, dialogue-closed boundary and wrote a 928-byte checkpoint. Separate writer/reader processes at requested scales 1 and 2 produced the same checkpoint SHA-256 (`c3067a4c86ec72d0a2ab3ee7f7b3216e59a4982f4c620d3ceeed8e26235d5684`). Each fresh reader published world `(868,723)`, cell `(72,80)`, camera `(176,342)`, Zemfira's admitted roster and stored code-1 policy before the next interaction. The ordinary 4462 branch updated the live stored policy to code 0; a subsequent world command settled at cell `[71,79]`, world `(859,716)`. Four Tk sessions exited normally with zero errors, failures or callback exceptions. Restored frames are 1024x768 and 512x384.
+
+The new harness and all four outputs are isolated under `runs/iteration1119-rl5-checkpoint-positive/`; acquisition-time source and harness hashes are recorded. Full evidence and limits are in `evidence/product-iteration-1119.json`. This positive control does not close the unconfigured restart, restore-only ablation/recovery, corrupt/wrong-source refusal/retry, previous-good-file preservation or final matrix. N=3 is now spent; request the mandatory C042 review before another RE start.
+<!-- /re-report -->

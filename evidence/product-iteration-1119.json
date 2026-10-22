@@ -1,0 +1,71 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1119,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 2,
+  "title": "The ordered RL_5 checkpoint path remains a fresh-process continuation through the strict reader at both viewer scales",
+  "status": "ORDERED_FRESH_PROCESS_CONTINUATION_RECONFIRMED",
+  "missing_gameplay_contract": "This is the ordered positive-control milestone only. The C042 original outcome remains incomplete: unconfigured restart, restore-only ablation/recovery, real corrupt/wrong-source refusal and retry, previous-good-file preservation, and the final complete matrix remain unmet.",
+  "method": "Built a new isolated harness by asserted substitutions over the retained Tk consumer harness. The new builder pins the exact base harness hash and captures harness/source identities at acquisition and exit. Ran the ordinary checkpoint writer and a separately invoked fresh reader at requested scales 1 and 2, with new per-run output directories and a new project-local checkpoint. Inspected each acceptance record and resumed screenshot.",
+  "uncertainty_reduced": [
+    "The ordinary writer control was enabled at the closed, settled RL_5 boundary. Both scales wrote the same 928-byte checkpoint, SHA-256 c3067a4c86ec72d0a2ab3ee7f7b3216e59a4982f4c620d3ceeed8e26235d5684.",
+    "Each fresh reader published the saved position (868,723), cell (72,80), camera (176,342), admitted Zemfira roster, and stored CMD_ALLY_ALL_TARGET code 1 before staging the next world command.",
+    "After restore, the ordinary 4462 reply changed the restored live policy to CMD_ALLY_DO_NOT_FIGHT code 0; the subsequent ordinary world click settled at cell [71,79], world (859,716).",
+    "All four sessions ended through the ordinary viewer quit path with zero errors, failures or callback exceptions. Reader screenshots are 1024x768 and 512x384."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None in this iteration; this verifies the strict decoder and production viewer changed in Iteration 1118 through the intended consumer.",
+    "executable_behavior_added": "No new production behavior. The ordinary checkpoint writer and fresh-process restore continued to work against the exact-type/duplicate-roster strict reader.",
+    "harness": "runs/iteration1119-rl5-checkpoint-positive/build_harness.py builds runs/iteration1119-rl5-checkpoint-positive/viewer_verify.py from runs/iteration1114-rl5-checkpoint-cross/viewer_verify.py with asserted substitutions and a new output/checkpoint root."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1119-rl5-checkpoint-positive/build_harness.py",
+      "runs/iteration1119-rl5-checkpoint-positive/viewer_verify.py",
+      "runs/iteration1119-rl5-checkpoint-positive/checkpoint.json",
+      "runs/iteration1119-rl5-checkpoint-positive/write-scale1/acceptance.json",
+      "runs/iteration1119-rl5-checkpoint-positive/resume-scale1/acceptance.json",
+      "runs/iteration1119-rl5-checkpoint-positive/write-scale2/acceptance.json",
+      "runs/iteration1119-rl5-checkpoint-positive/resume-scale2/acceptance.json",
+      "runs/iteration1119-rl5-checkpoint-positive/resume-scale1/play_last.png",
+      "runs/iteration1119-rl5-checkpoint-positive/resume-scale2/play_last.png"
+    ],
+    "harness_hashes": {
+      "base_harness_sha256": "166cde7b419cd1bcd2ee5c6442ae1a35f077e210b413c260697be02f00ba51df",
+      "built_harness_sha256": "8970491e90ef103928cb3fab4ee078af5070e7862d0ab650e90c5e2e8608b3fd"
+    },
+    "checkpoint": {
+      "bytes": 928,
+      "sha256": "c3067a4c86ec72d0a2ab3ee7f7b3216e59a4982f4c620d3ceeed8e26235d5684",
+      "identity_members": [
+        "capture:evidence/rl5-hero-name-capture.json",
+        "levels.pak",
+        "save:slot1.sav",
+        "scripts.pak",
+        "sdb.pak",
+        "snapshot-id",
+        "snapshot:slot1-rl5-terrain-detours.json"
+      ]
+    },
+    "acceptance": [
+      {"arm": "checkpoint-write", "requested_scale": 1, "clean_exit": true, "errors": 0, "failures": 0, "callback_errors": 0},
+      {"arm": "checkpoint-resume", "requested_scale": 1, "clean_exit": true, "errors": 0, "failures": 0, "callback_errors": 0, "restored_world": [868, 723], "restored_cell": [72, 80], "restored_camera": [176, 342], "restored_policy_code": 1, "new_policy_code": 0, "new_cell": [71, 79], "new_world": [859, 716], "screenshot_size": [1024, 768]},
+      {"arm": "checkpoint-write", "requested_scale": 2, "clean_exit": true, "errors": 0, "failures": 0, "callback_errors": 0},
+      {"arm": "checkpoint-resume", "requested_scale": 2, "clean_exit": true, "errors": 0, "failures": 0, "callback_errors": 0, "restored_world": [868, 723], "restored_cell": [72, 80], "restored_camera": [176, 342], "restored_policy_code": 1, "new_policy_code": 0, "new_cell": [71, 79], "new_world": [859, 716], "screenshot_size": [512, 384]}
+    ],
+    "evidence_kind": "PROVEN_RUNTIME (real Tk viewer, writer/readers invoked in separate Python processes)"
+  },
+  "remaining_limits": [
+    "The unconfigured fresh-process restart and no-policy readback have not been accepted.",
+    "No restore-only application ablation with restored-connection retry, no real corrupt/wrong-source restore and retry, and no refused-save previous-good-file preservation have been measured.",
+    "The inherited harness still carries an unrelated packaged D362 member digest; this run does not use that digest as checkpoint identity evidence and is not the final pinned matrix.",
+    "This checkpoint remains calculated PORT_ONLY continuity, not a native save/world restore or native dialogue/AI result. The whole project is NOT complete."
+  ],
+  "next_milestone": "At this interval boundary, request the mandatory RE-C042 review after Iteration 1119. Continue only after applying its executable decision; preserve the same cycle and all starts if revised.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1119
+  }
+}
