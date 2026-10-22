@@ -1,0 +1,158 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1109,
+  "cycle_id": "RE-C041",
+  "cycle_revision": 1,
+  "title": "The composed cancel route now survives a REAL REQUIRED-INPUT REFUSAL: the refused input is RESTORED in-session and the SAME route is retried through the real reply controls, so the order is established, cancelled and read back in ONE session",
+  "status": "REFUSAL_RESTORATION_SAME_SESSION_RETRY_GREEN",
+  "missing_gameplay_contract": "None for this milestone: the required-input refusal, the in-session restoration and the actual same-session retry of the WHOLE composed route are accepted. The native reply selection, the native close and the native re-entry stay unobserved, so the route remains a calculated PORT_ONLY composition.",
+  "method": "The retained RE-C037 ally harness was patched (runs/iteration1109-ally-cancel-refusal/build_harness.py) so the two arms that refuse a REQUIRED INPUT finish the composed route after the restoration: the refused command, the in-session restoration, the retry of the same route through the real reply controls, the authored 568 close, the ordinary re-entry, the authored cancel 4502 and the post-cancel readback from the STORED policy. The runs drive the production viewer path in a real Tk event loop.",
+  "uncertainty_reduced": [
+    "A REFUSED REQUIRED INPUT DOES NOT COST THE ORDER (PROVEN_RUNTIME): with the named actor outside the admitted roster the 4443 command is refused - the visible error is \"the ally policy target 'L2_1.P143_Zemfira' is not in the party\", no order is stored and the roster is empty - and after the roster is RESTORED in-session the SAME route is retried through the real reply controls, the order is established (POLICY_SET, the native code 1, the authored policy name, the admitted companion), the authored 568 closes that page, the ordinary re-entry shows the initial page again, the authored cancel 4502 closes the dialogue, and the stored policy STILL reads POLICY_SET after the cancel. The world movement resumes and settles on the cell [71, 79].",
+    "THE SAME HOLDS FOR THE OTHER REFUSED INPUT (PROVEN_RUNTIME): with the policy name replaced by a value that is not a native literal the command is refused, and after the native policy table is RESTORED in-session the same route is retried and finishes the same way - the order is established, cancelled and read back in one session.",
+    "THE CLOSE-ONLY CONTRAST IS IDENTICAL BY CONSTRUCTION AND IS REPORTED AS SUCH: the close paths (close_calculated_zemfira_dialogue and dismiss_zemfira_dialogue) touch neither the policy state nor the session state, so a close-only ablation would be identical to the composed arm by construction and CANNOT be reported as excluding a clear-on-close alternative. The discriminating contrast is the unconfigured-order case (the green ally-4502-noorder arm of Iteration1108), where the same cancel leaves NO policy state at all - the order, not the close, is what the readback reports.",
+    "The realized scale is measured from the session's own output: the composed canvas is 1024x768 at the requested scale 1 and 512x384 at the requested scale 2.",
+    "The authored cancel branch 4502 remains EXACT: with the shown phrase 4394 it returns phrase_key None, close_requested True and NO state write, NO policy command, NO party command, NO item command and NO deferred command, and the close record carries selected_reply_key 4502 with empty state_writes and party_commands."
+  ],
+  "new_executable_gameplay_behavior": [
+    "A refused required input is now recoverable in the composed route: the input is restored in-session and the same route is retried through the real reply controls, so the ally order is established, the conversation is reopened, the authored cancel closes it, the order survives the cancel and is read back, and the movement resumes - in ONE session."
+  ],
+  "implementation": {
+    "production_code_changed": "None: the acceptance drives the EXISTING production path and adds no new production behaviour.",
+    "executable_behavior_added": "The consumer acceptance itself: the required-input refusal, the in-session restoration and the actual same-session retry over the whole composed cancel route.",
+    "harness": "runs/iteration1109-ally-cancel-refusal/viewer_verify.py (built from the retained RE-C037 ally harness and the Iteration1108 composed harness)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1109-ally-cancel-refusal/build_harness.py",
+      "runs/iteration1109-ally-cancel-refusal/viewer_verify.py",
+      "runs/iteration1109-ally-cancel-refusal/refused-wrong-actor-scale1/acceptance.json",
+      "runs/iteration1109-ally-cancel-refusal/refused-wrong-actor-scale2/acceptance.json",
+      "runs/iteration1109-ally-cancel-refusal/refused-unsupported-policy-scale1/acceptance.json",
+      "runs/iteration1109-ally-cancel-refusal/refused-unsupported-policy-scale2/acceptance.json"
+    ],
+    "acceptance": [
+      {
+        "arm": "ally-wrong-actor",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "refusal": "the named actor is not in the party",
+        "refusal_error": "the ally policy target 'L2_1.P143_Zemfira' is not in the party",
+        "restored_roster": [
+          "L2_1.P143_Zemfira"
+        ],
+        "policy_after_restore": "POLICY_SET",
+        "policy_after_cancel": "POLICY_SET",
+        "policy_code_after_cancel": 1,
+        "cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "closed_reply_key": 4502,
+        "resumed_cell": [
+          71,
+          79
+        ]
+      },
+      {
+        "arm": "ally-wrong-actor",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "refusal": "the named actor is not in the party",
+        "refusal_error": "the ally policy target 'L2_1.P143_Zemfira' is not in the party",
+        "restored_roster": [
+          "L2_1.P143_Zemfira"
+        ],
+        "policy_after_restore": "POLICY_SET",
+        "policy_after_cancel": "POLICY_SET",
+        "policy_code_after_cancel": 1,
+        "cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "closed_reply_key": 4502,
+        "resumed_cell": [
+          71,
+          79
+        ]
+      },
+      {
+        "arm": "ally-unsupported-policy",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "refusal": "the policy name is not a native literal",
+        "refusal_error": "unknown ally policy 'CMD_ALLY_ALL_TARGET'",
+        "restored_roster": null,
+        "policy_after_restore": "POLICY_SET",
+        "policy_after_cancel": "POLICY_SET",
+        "policy_code_after_cancel": 1,
+        "cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "closed_reply_key": 4502,
+        "resumed_cell": [
+          71,
+          79
+        ]
+      },
+      {
+        "arm": "ally-unsupported-policy",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "refusal": "the policy name is not a native literal",
+        "refusal_error": "unknown ally policy 'CMD_ALLY_ALL_TARGET'",
+        "restored_roster": null,
+        "policy_after_restore": "POLICY_SET",
+        "policy_after_cancel": "POLICY_SET",
+        "policy_code_after_cancel": 1,
+        "cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "closed_reply_key": 4502,
+        "resumed_cell": [
+          71,
+          79
+        ]
+      }
+    ],
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, real Tk event loop)"
+  },
+  "remaining_limits": [
+    "The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were never observed, so this is a calculated composition and not native parity.",
+    "The port's native ally DECISION stays unsupported (the readback reports POLICY_SET with decision None and the decision_limit).",
+    "The order preservation after the cancel is a property of the port's code path, not a native observation; the close-only alternative is excluded structurally by the code, not by an ablation.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete."
+  ],
+  "next_milestone": "The interval's third start (1110, the last of RE-C041 r1) must complete the interval's acceptance set, or the r1 review must be requested. The remaining items are the native-output arbitration of the C040 hunt (explicitly out of scope for this cycle) and a final check that the composed route's two scales and both refusal arms are reproducible from the retained harnesses.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1109
+  }
+}

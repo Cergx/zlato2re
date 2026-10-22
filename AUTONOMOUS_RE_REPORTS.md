@@ -113,3 +113,63 @@ The interval continues: the next start must add the real required-input refusal/
 to this composed cancel route, and the matched close-only ablation must be reported as identical by construction rather than
 as an exclusion.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1109, "iteration_id": "Iteration1109", "cycle_id": "RE-C041", "started_utc": "2026-10-22T07:32:34.795684+00:00"} -->
+
+<!-- re-report {"iteration": 1109, "iteration_id": "Iteration1109", "cycle_id": "RE-C041", "outcome": "completed", "body_sha256": "135165f6cbc8729f418272cb7a2a8f0a4c3a3c0d9342450cf1ec602e8b2360a6"} -->
+# Iteration1109 - a refused required input no longer costs the order (RE-C041 r1)
+
+**Outcome: the composed cancel route now survives a real required-input refusal.** The refused input is restored in-session
+and the SAME route is retried through the real reply controls, so the order is established, cancelled and read back in ONE
+session.
+
+## What was done
+
+The retained RE-C037 ally harness was patched so the two arms that refuse a REQUIRED INPUT finish the whole composed route
+after the restoration:
+
+* **ally-wrong-actor** - the named actor is outside the admitted roster, so the 4443 command is REFUSED: the visible error is
+  "the ally policy target 'L2_1.P143_Zemfira' is not in the party", no order is stored and the roster is empty. The roster is
+  then RESTORED in-session and the same route is retried through the real reply controls.
+* **ally-unsupported-policy** - the policy name is replaced by a value that is not a native literal, so the command is
+  REFUSED; the native policy table is RESTORED in-session and the same route is retried.
+
+In both arms the retried route runs to its end: the order is established (POLICY_SET, the native code 1, the authored policy
+name, the admitted companion), the authored 568 closes that page, the ordinary re-entry shows the page it actually showed
+([886, 892, 6645, 4391]), the authored cancel 4502 closes the dialogue with an empty state and no party command, and the
+readback taken from the STORED policy after the close STILL reads POLICY_SET with the code 1 - the order survives the cancel
+even in the restored-and-retried session. The world movement resumes and settles on the cell [71, 79].
+
+## The close-only contrast
+
+The close paths (`close_calculated_zemfira_dialogue`, `dismiss_zemfira_dialogue`) touch neither the policy state nor the
+session state, so a close-only ablation would be identical to the composed arm BY CONSTRUCTION and cannot be reported as
+excluding a clear-on-close alternative. The discriminating contrast is the unconfigured-order case (the green
+`ally-4502-noorder` arm of Iteration1108), where the same cancel leaves NO policy state at all: the order, not the close, is
+what the readback reports.
+
+## Acceptance
+
+Four arms, all clean (0 errors, 0 failures, 0 callback exceptions), with the realized scale measured from the session's own
+output (the composed canvas 1024x768 at the requested scale 1, 512x384 at the requested scale 2):
+
+| arm | scale | realized scale | canvas | refused | restored | after the cancel | resumed cell |
+|---|---|---|---|---|---|---|---|
+| ally-wrong-actor | 1 | 1 | 1024x768 | refused, no order | POLICY_SET | POLICY_SET (code 1) | [71, 79] |
+| ally-wrong-actor | 2 | 2 | 512x384 | refused, no order | POLICY_SET | POLICY_SET (code 1) | [71, 79] |
+| ally-unsupported-policy | 1 | 1 | 1024x768 | refused, no order | POLICY_SET | POLICY_SET (code 1) | [71, 79] |
+| ally-unsupported-policy | 2 | 2 | 512x384 | refused, no order | POLICY_SET | POLICY_SET (code 1) | [71, 79] |
+
+## Limits
+
+The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were
+never observed, so this is a calculated composition and not native parity. The port's native ally DECISION stays unsupported.
+The order preservation after the cancel is a property of the port's code path, not a native observation. The native 892/900
+results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the
+whole project is NOT complete.
+
+## Next
+
+The interval's third start (1110) is the last of RE-C041 r1: it must complete the interval's acceptance set and close the
+interval, or the r1 review must be requested.
+<!-- /re-report -->
