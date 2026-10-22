@@ -216,7 +216,11 @@ def load_admitted_effective_capture(area_key='RL_5', slot=1, repo_root=None):
     """
     import json
 
-    root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+    if repo_root is not None:
+        root = Path(repo_root)
+    else:
+        from automation.host_paths import resolve_host_path
+        root = Path(resolve_host_path('project_root', must_exist=True))
     path = root / ADMITTED_CAPTURE_PATH
     try:
         payload = json.loads(path.read_text(encoding='utf-8'))

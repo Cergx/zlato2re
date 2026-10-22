@@ -83,11 +83,19 @@ def load_admitted_hero_name(area_key, slot=1, repo_root=None):
     The capture is read from the repository's evidence file, so the value is
     never a hardcoded default. A missing file, a missing field, an ambiguous
     value or a capture of another area or slot fails closed.
+
+    The capture's location is resolved through the host path resolver, so
+    the acceptance can point it at a doctored tree with a WRONG capture file
+    and still read it through this real loader.
     """
     import json
     from pathlib import Path
 
-    root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+    if repo_root is not None:
+        root = Path(repo_root)
+    else:
+        from automation.host_paths import resolve_host_path
+        root = Path(resolve_host_path('project_root', must_exist=True))
     path = root / ADMITTED_CAPTURE_PATH
     try:
         payload = json.loads(path.read_text(encoding='utf-8'))

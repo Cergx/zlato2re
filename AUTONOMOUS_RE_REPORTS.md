@@ -440,3 +440,73 @@ per-actor property rows that fill the client owner's row table are still untrace
 `runs/iteration1102-hud-sweep/`, `runs/iteration1102-carried-receiver/`, `runs/iteration1102-panel-copy-caller/`,
 `runs/iteration1102-heads-dispatcher/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1103, "iteration_id": "Iteration1103", "cycle_id": "RE-C040", "started_utc": "2026-10-22T02:45:14.927628+00:00"} -->
+
+<!-- re-report {"iteration": 1103, "iteration_id": "Iteration1103", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "1acb0f2c26de82794bbb049313afe0a0d586adfb83be2bc4bfa9bbf2e2844284"} -->
+# Iteration1103 — RE-C040 r2/G3 (2/3 starts) — the effective-value model, the admitted capture, and the honest refusal
+
+**Outcome**: the recovered modifier lookup and attribute accessor are implemented in the port and fed by an **admitted capture**
+of the actor proxy behind the KNOWN RECEIVER; the live read-only attribute label publishes the effective Strength and
+Constitution **only when the model reproduces the native's own values** — and the native's own values could not be observed, so
+the label names the refusal instead of a plausible number.
+
+## The model (19 new tests)
+
+`replay/hero_effective.py` implements the native's semantics exactly:
+
+- the **flat term** (`0x40`) adds the row value, the **percent term** (`0x80`) adds the row value × 0.01 × the input, and the
+  **maximum rule** (`0x100`) replaces the result with the largest-magnitude row value and **discards** the other terms;
+- the **applicability** bits in the same flags word gate the row: `0x02` needs the proxy's float at `+0x3C` to be 1.0, `0x04`
+  needs 0.0, `0x08` enables the packed level-range test and `0x200` makes the row never apply;
+- the **level range** is four 4-bit fields (minimum level at bits 8-11, minimum sub-level at bits 0-3, maximum level at bits
+  24-27, maximum sub-level at bits 16-19), so an actor above level 15 is outside every possible range — the captured actor's
+  level is 20, so no captured row carrying `0x08` could apply to it;
+- the **rounding** is the native's own: 0.5 above zero, −0.5 otherwise, truncated toward zero;
+- the **bonus** applies only when the proxy's flag at `+0x0C` is not zero, and the **runtime upper clamp** bounds the result.
+
+## The admitted capture
+
+`evidence/rl5-hero-effective-capture.json` carries the captured actor with its context: the area key `RL_5`, the slot 1, the
+actor key 1, the receiver global `0x12110EFC`, the proxy pointer and its vtable `0x12131340`, the client's and the save's
+SHA-256 digests, the server's record, all thirty rows with their occupancy, the flag, the level, the sub-level, the condition
+float, both bonuses and the runtime clamp limit. A capture of another area or another slot is refused.
+
+The model reproduces the captured pair: the strength's lookup has no type-6 row, so it returns the stored 8; the constitution's
+lookup adds the two flat type-7 rows, 11 + 2 + 2 = 15; the bonuses are 0 and the clamp limit 30 is not reached — **effective
+strength 8, effective constitution 15**, the same values Iteration1102 computed from the same capture.
+
+## The publication gate
+
+The capture also carries the **native's own** seven values — the ones the native's own panel producer computed — and the module
+**refuses to publish** unless the model reproduces them exactly. A capture without them, or a model that disagrees with them,
+publishes nothing and the reason is named.
+
+## The bounded negative: the native's own values are still unobserved
+
+The heads interface is drawn only while it is open, and it was never opened. **Twenty-five** candidate controls were tried in the
+disposable runtime with the ordinary mouse gesture — the two party portraits (single, double and right click), the party frame
+bars, the four bottom-right and the four bottom-left HUD buttons, the bottom-centre help circle and emblem, and six points on
+the party members in the world — and after every one of them the native's seven values at `DAT_121109A8+0x08` and `+0xC0` were
+still not the attribute values. The `heads interface` string is the **font** the window draws with (the packaged scripts call it
+`button_heads_interface`), not a packaged interface script: the packaged interface scripts are `scripts\ui\*.scr` and they
+define the **menus**, while the heads window is client code created through the UI manager. The route to open it is therefore in
+the client's own UI layer, and the keyboard is not an available input surface in this harness. One more fact the world clicks
+brought: the `+0x08` region of that object is **reused** by the game's own per-actor info data (it held pointers after the
+clicks), so the durable place to read the native's own values is the `+0xC0` copy — which is zero because the panel producer
+never ran.
+
+**Because the native's values are absent, the model publishes NOTHING.** The live label names the refusal, and the r2 plan's
+acceptance — both source-backed values shown for the supported owner — is **not** met in this iteration.
+
+## The live consumer
+
+The effective pair is published in the **same** read-only label and through the **same** ordinary control as the stored sheet, so
+a selected item detail can never overwrite it, and the effective values are never presented as a capacity. The stored sheet and
+the effective pair are never substituted for one another.
+
+## Artifacts
+
+`evidence/product-iteration-1103.json`, `evidence/rl5-hero-effective-capture.json`, `replay/hero_effective.py`,
+`tests/test_hero_effective.py`, `runs/iteration1103-portrait-variants/`, `runs/iteration1103-world-clicks/`.
+<!-- /re-report -->

@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1104,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 2,
+  "title": "The attribute consumer's acceptance harness is rewritten to the r1 review's exact requirements and passes ten arms at scales 1 and 2 with the real event loop, a wrong capture file read by the real loader, a real same-owner identity check and fixed output regions",
+  "status": "ATTRIBUTE_CONSUMER_ACCEPTANCE_REWRITTEN_AND_PASSING",
+  "missing_gameplay_contract": "The r1 review named the 1099 harness's acceptance gaps exactly: the cases ran synchronously inside an overridden mainloop, the foreign identity was a replaced loader function instead of a wrong capture file, same_owner was a literal, the connection restoration never reopened and captured no restored image, the pixel comparisons accepted changed dimensions, and the results recorded the requested scale and the harness hash only. This iteration rewrites the harness to those requirements and re-runs the matrix.",
+  "method": "A new acceptance harness was written for the attribute consumer in the real viewer: the cases are scheduled into the REAL Tk event loop, the foreign-identity case writes a WRONG capture file into the doctored source tree and lets the REAL loader read it, the same-owner check compares the session's own identity read from the live state, the ablation's restoration reopens the label and captures a restored image, every comparison is made in a FIXED output region with a meaningful mean difference, and every result records the production and input identities at acquisition. The capture's location is now resolved through the host path resolver, so the doctored tree can carry the capture file.",
+  "uncertainty_reduced": [
+    "THE CASES NOW RUN INSIDE THE REAL TK EVENT LOOP (PROVEN_RUNTIME): the harness's mainloop override only schedules the cases with root.after(0, ...) and then enters the REAL mainloop, so Tk itself drives every case, the widget rendering and the callback-clean quit.",
+    "THE FOREIGN IDENTITY IS NOW A WRONG CAPTURE FILE READ BY THE REAL LOADER (PROVEN_RUNTIME): the doctored source tree carries a doctored evidence/rl5-hero-name-capture.json whose admitted hero name is 'Вертас', and the capture's location is resolved through the host path resolver, so the production's own loader reads the wrong file - no loader function is replaced. The production change is in replay/dialogue_text.py and replay/hero_effective.py: the capture's root is resolved through resolve_host_path('project_root') instead of the module's own parent directory.",
+    "THE SAME-OWNER CHECK IS NOW A REAL IDENTITY COMPARISON (PROVEN_RUNTIME): the identity is read from the live state - the session's area key, the provenance of the record it published (which names the save file and the admitted hero identity) and the current person owner when the session has one - before the refusal and after the restoration, and the two must be equal. The result records both identities.",
+    "THE CONNECTION RESTORATION NOW REOPENS AND IS CAPTURED (PROVEN_RUNTIME): the ablation arm restores the producer and presses the SAME ordinary control again in the SAME session; the label must show the values again and the restored region is captured as attribute-connection-restored.png.",
+    "THE PIXEL COMPARISONS ARE NOW IN A FIXED MEANINGFUL REGION (PROVEN_RUNTIME): every state is captured in the SAME 360x72 region anchored at the label's top-left corner, so a state that shrinks the label can no longer be accepted as different merely by changing the dimensions, and the comparison requires a mean gray difference of at least 5.",
+    "THE RESULTS RECORD THE PRODUCTION AND INPUT IDENTITIES AT ACQUISITION (PROVEN_RUNTIME): every result carries the SHA-256 of the production files the run exercised (input_play.py, hero_record.py, hero_effective.py, dialogue_text.py, save_browser.py, save_reader.py) and of the inputs it read (the slot saves and the admitted capture file), beside the requested scale."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "replay/dialogue_text.py and replay/hero_effective.py - the admitted capture's root is resolved through resolve_host_path('project_root'), so the capture file's location is host-resolved like the other inputs and the acceptance can read a WRONG capture file through the real loader. No behaviour of the consumers changes.",
+    "executable_behavior_added": "None in the consumers; the acceptance harness is the deliverable.",
+    "tests_added": "None; the deliverable is the acceptance matrix, whose ten arms are the verification.",
+    "changed_files": [
+      "replay/dialogue_text.py",
+      "replay/hero_effective.py",
+      "evidence/product-iteration-1104.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "One milestone: close the r1 review's named acceptance gaps for the attribute consumer and re-prove the matrix at scales 1 and 2."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1104-attribute-acceptance/matrix.json",
+      "runs/iteration1104-attribute-acceptance/"
+    ],
+    "tests": "python runs/iteration1104-attribute-acceptance/run_matrix.py - ten arms (the positive arm, the connection-only ablation and the three real required-input refusals, each at scales 1 and 2) pass with zero failures, zero callback errors and zero harness errors."
+  },
+  "remaining_limits": [
+    "The REALIZED scale is still not measured from the session's own output: the viewer's state carries no scale key and the run produces no frame image in the harness's output directory, so the results record the requested scale and the production and input identities but not a measured realized scale.",
+    "The r1 review's remaining items are still open: ITEM SELECTION, the OWNER INVALIDATION, a GAMEPLAY TRANSITION and the owner/items/quest/diary/RNG continuity are not exercised by this harness, and the SCHEDULED and FROZEN two-scale composed matrix of the carried-weight consumer is not part of it.",
+    "The native's own Strength and Constitution are still unobserved, so the effective pair is still NOT published: the model and the admitted capture are in place and the live label names the refusal.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "The r2 interval's review: the effective pair's arbiter (the native's own values) stays unreachable with the available input surface, so the interval's honest outcome is the captured inputs, the exact model, the admitted capture and the rewritten acceptance, with the effective pair computed but not published. The review decides whether the same cycle continues with a new interval that attacks the client's own UI layer for the heads window, or whether the cycle closes and a successor takes the open goal.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1104
+  }
+}
