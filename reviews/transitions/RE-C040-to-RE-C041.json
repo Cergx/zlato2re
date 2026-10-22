@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C040-to-RE-C041",
+  "closed_cycle": "RE-C040",
+  "next_cycle": "RE-C041",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C040-r3.md",
+  "review_sha256": "6adfcb5cf3da502ca8575c7bb84cd3a945686e4b7327c211b83785192b5e099d",
+  "next_plan_sha256": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057",
+  "global_plan_sha256": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838",
+  "user_actions_sha256": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514",
+  "reports_sha256": "84f92a13632d6ee8ea63d4f7c4354aef5abaa7b5bc7014137b1c0d4906b5bdba",
+  "closure_path": "reviews/archive/RE-C040/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C040/task-plan-r3.md",
+      "sha256": "2ee9f7fa907424772b21a9e2521f1e2561289c17382dff9e0495486fc7771679"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C040/iteration-reports.md",
+      "sha256": "a0ff86854f50d92f8ad62f1aab85ed24dce848c40dea61b144ffd5d47f10e4a0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C040/closure.json",
+      "sha256": "356d49e3d8bd5df969ae33fd5123cb858d2484a35f0b026c331cd53c6e15bff7"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C040/global-plan-before-close.md",
+      "sha256": "84b845dbcb224514a6fb92f2a6aa42834f881dfc9658a3cc3a9248ee9b01640a"
+    },
+    {
+      "path": "reviews/archive/RE-C040/user-actions-before-close.md",
+      "sha256": "022567b8848e22f49540183730796e492941affba82c2ec29aca863f74978be6"
+    },
+    {
+      "path": "reviews/archive/RE-C040/reporter-inputs.json",
+      "sha256": "7e6f054466cccb2f905e88f01560694310c90d631bf797b1940c7f5ddd12f7c1"
+    },
+    {
+      "path": "reviews/archive/RE-C040/transition-verification.json",
+      "sha256": "47c35a2f0a84b3c34e35a471653528f8d50a22aa4875839b3b1ac6629fa1ef04"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "iterations": [
+      1098,
+      1099,
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105,
+      1106,
+      1107
+    ],
+    "iteration_range": [
+      1098,
+      1107
+    ],
+    "counted_starts": 10,
+    "finalized_reports": 10,
+    "completed_reports": 9,
+    "partial_reports": 1,
+    "unfinished_iterations": [],
+    "failed_iteration_ids": [],
+    "interrupted_iteration_ids": [],
+    "recorded_outcomes": {
+      "1098": "completed",
+      "1099": "completed",
+      "1100": "completed",
+      "1101": "completed",
+      "1102": "completed",
+      "1103": "completed",
+      "1104": "completed",
+      "1105": "completed",
+      "1106": "completed",
+      "1107": "partial"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C041",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 1107,
+    "review_baseline": 1107,
+    "first_unused_iteration": 1108,
+    "review_by_iteration": 1110,
+    "outcome": "Composed authored4502 cancel preserves actual prior4443 order/session through ordinary close/re-entry/readback and actual resumed movement;calculated,not native AI/reply parity."
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C040/reporter-inputs.json",
+  "closed_cycle_reporter_inputs_sha256": "7e6f054466cccb2f905e88f01560694310c90d631bf797b1940c7f5ddd12f7c1",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C040-r3.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C040 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1098-1107=10/10 unique starts;ten finalized reports(nine completed,1107 partial),no unfinished/failed/interrupted IDs;r1=4/4,r2=3/3,r3=3/3,original baseline1097,final review1104/N3. Stored ROOT sheet independently live-arbitrated70/71 and published8/11/20,real-loader stored-sheet refusal/restoration supported with final review limits. Effective proxy inputs captured/model computes8/15,native_values:null,effective pair NOT PUBLISHED.1105 fixes case/top-level presence/present hashes,not complete row/source/actor/lifecycle admission;1106 named lookup does not prove observed failed window creation;1107 fresh-creation recipe and loaded-RL_5 sampler were not joined or identity-matched. Original scheduled realized-scale composed effective-consumer acceptance unmet. No capacity,20.1 inference,r4 or renamed C040 hunt. Native892/900 unobserved;reply rows/marker/hit/dismiss calculated/PORT_ONLY. Distinct C041r1/G2/N3,baseline/review1107,0/3,cycle0/10,firstunused1108 selected pending activation/one closed-C040 reporter. Prior closures unchanged;whole project incomplete.",
+  "current_next_exact": "Verify completed specialist/provider metadata and reviews/transitions/RE-C040-to-RE-C041.json with verify-transition;align factual STATE/sole Current NEXT preserving Iteration1107/all lessons/history and final review qualifications;activate C041/status;dispatch ONE fresh existing @task re-results-reporter using reviews/archive/RE-C040/reporter-inputs.json;wait/verify one complete unique closed-C040 cycle_result and acknowledge reported --cycle RE-C040. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;then begin unused1108 ONCE under RE-C041r1/G2/N3,baseline/review1107:trace authored4502 cancel through existing source/delivery callers and compose actual prior4443 order ->4391/4502 close ->ordinary re-entry/readback ->actual movement;repair only demonstrated in-scope defects and accept realized scales1/2 with matched close-only ablation/restoration and real required-input refusal/restoration/actual same-session retry. No C040 hunt/admission repair,capacity,AI/native-reply parity,new user approval or project-done claim. Only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C040-to-RE-C041.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C040-to-RE-C041.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C040"
+  ],
+  "default_command_order_note": "First verify completed specialist/provider metadata,then verify-transition,align factual STATE/NEXT without rewriting owner files,activate/status,dispatch ONE existing @task reporter with reporter-inputs and wait/verify its complete unique result BEFORE reported. Re-read live gates before begin1108. Reviewer applies none of activation/status/reporting/begin.",
+  "pending_review_resolution": "Default resolves by verified activation;workflow-status remains pending unchanged by this bounded specialist.",
+  "unresolved_blocker": null,
+  "verification_path": "reviews/archive/RE-C040/transition-verification.json",
+  "verification_sha256": "47c35a2f0a84b3c34e35a471653528f8d50a22aa4875839b3b1ac6629fa1ef04",
+  "owner_files": {
+    "reviews/review-RE-C040-r3.md": "6adfcb5cf3da502ca8575c7bb84cd3a945686e4b7327c211b83785192b5e099d",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514",
+    "AUTONOMOUS_RE_REPORTS.md": "84f92a13632d6ee8ea63d4f7c4354aef5abaa7b5bc7014137b1c0d4906b5bdba",
+    "reviews/archive/RE-C040/task-plan-r3.md": "2ee9f7fa907424772b21a9e2521f1e2561289c17382dff9e0495486fc7771679",
+    "reviews/archive/RE-C040/iteration-reports.md": "a0ff86854f50d92f8ad62f1aab85ed24dce848c40dea61b144ffd5d47f10e4a0",
+    "reviews/archive/RE-C040/global-plan-before-close.md": "84b845dbcb224514a6fb92f2a6aa42834f881dfc9658a3cc3a9248ee9b01640a",
+    "reviews/archive/RE-C040/user-actions-before-close.md": "022567b8848e22f49540183730796e492941affba82c2ec29aca863f74978be6",
+    "reviews/archive/RE-C040/closure.json": "356d49e3d8bd5df969ae33fd5123cb858d2484a35f0b026c331cd53c6e15bff7",
+    "reviews/archive/RE-C040/reporter-inputs.json": "7e6f054466cccb2f905e88f01560694310c90d631bf797b1940c7f5ddd12f7c1"
+  },
+  "reviewer_verification": "Final plan/reports byte-exact archives and ten-start/ten-final-report accounting verified BEFORE reset;closure/review/successor metadata and empty new reports verified;nonowner hashes unchanged;ready receipt written LAST. No runtime/tests/builds/agents/staging/commit. Parent owns application/reporting."
+}

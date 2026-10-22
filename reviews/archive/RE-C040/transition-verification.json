@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C040",
+  "successor_cycle": "RE-C041",
+  "status": "verified_before_ready_receipt",
+  "archive_before_reset_verified": true,
+  "verbatim_preimage_hashes": {
+    "reviews/archive/RE-C040/task-plan-r3.md": "2ee9f7fa907424772b21a9e2521f1e2561289c17382dff9e0495486fc7771679",
+    "reviews/archive/RE-C040/iteration-reports.md": "a0ff86854f50d92f8ad62f1aab85ed24dce848c40dea61b144ffd5d47f10e4a0",
+    "reviews/archive/RE-C040/global-plan-before-close.md": "84b845dbcb224514a6fb92f2a6aa42834f881dfc9658a3cc3a9248ee9b01640a",
+    "reviews/archive/RE-C040/user-actions-before-close.md": "022567b8848e22f49540183730796e492941affba82c2ec29aca863f74978be6"
+  },
+  "accounting": {
+    "unique_starts": [
+      1098,
+      1099,
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105,
+      1106,
+      1107
+    ],
+    "finalized_reports": 10,
+    "outcomes": {
+      "1098": "completed",
+      "1099": "completed",
+      "1100": "completed",
+      "1101": "completed",
+      "1102": "completed",
+      "1103": "completed",
+      "1104": "completed",
+      "1105": "completed",
+      "1106": "completed",
+      "1107": "partial"
+    },
+    "unfinished": [],
+    "new_cycle_starts": [],
+    "new_cycle_reports": []
+  },
+  "successor_metadata": {
+    "cycle_id": "RE-C041",
+    "revision": 1,
+    "status": "active",
+    "type": "composed authored cancel preserving party order through dialogue close/re-entry and resumed movement",
+    "global_milestone": "G2",
+    "baseline_iteration": 1107,
+    "review_baseline": 1107,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C040-r3.md"
+  },
+  "owner_file_hashes": {
+    "reviews/review-RE-C040-r3.md": "6adfcb5cf3da502ca8575c7bb84cd3a945686e4b7327c211b83785192b5e099d",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514",
+    "AUTONOMOUS_RE_REPORTS.md": "84f92a13632d6ee8ea63d4f7c4354aef5abaa7b5bc7014137b1c0d4906b5bdba",
+    "reviews/archive/RE-C040/task-plan-r3.md": "2ee9f7fa907424772b21a9e2521f1e2561289c17382dff9e0495486fc7771679",
+    "reviews/archive/RE-C040/iteration-reports.md": "a0ff86854f50d92f8ad62f1aab85ed24dce848c40dea61b144ffd5d47f10e4a0",
+    "reviews/archive/RE-C040/global-plan-before-close.md": "84b845dbcb224514a6fb92f2a6aa42834f881dfc9658a3cc3a9248ee9b01640a",
+    "reviews/archive/RE-C040/user-actions-before-close.md": "022567b8848e22f49540183730796e492941affba82c2ec29aca863f74978be6",
+    "reviews/archive/RE-C040/closure.json": "356d49e3d8bd5df969ae33fd5123cb858d2484a35f0b026c331cd53c6e15bff7",
+    "reviews/archive/RE-C040/reporter-inputs.json": "7e6f054466cccb2f905e88f01560694310c90d631bf797b1940c7f5ddd12f7c1"
+  },
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "f546e373fcae67c8a8ec6f3f41a1ecc1ff9316946b8685a3933aa7b87ba097e0",
+    "reviews/workflow-status.json": "31ef5c60018a506fd2b396fb85e0f99e4274eb31340b83906851b96e4b061cc9",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "269c2335b2af20039681b630e86de24299afc25af078872af71c18173b0309a6",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "replay/hero_effective.py": "27c4693aff5e819bfa5864d70d7a5e105995f5788a26cdc9a4072b582c0013de",
+    "replay/hero_record.py": "9c34dbb3e9cc9972682e774fc9319cebb775851a47a25b1b66897051c6ac5370",
+    "replay/input_play.py": "e37ec425417af43edbf627a69b3af7d75d4a0aeee98faf7cc70c0e9fa412a426",
+    "tests/test_hero_effective.py": "b37ca5ec33638d47bf544c065772358e3b04370fac5ffa411411287921551d57",
+    "tests/test_hero_record.py": "3137733f7967d99976c0ea569a17627ab37de4c5ec43afa64bada562a52fecc5",
+    "evidence/product-iteration-1105.json": "e797f034f98510f6cc4354635a0ea7f9854da0a27a3d41699bf13de1232bb33a",
+    "evidence/product-iteration-1106.json": "f4f2028753eb073f43532aa84bab0f13481ceb7ec7563ca1004556f085d41722",
+    "evidence/product-iteration-1107.json": "c3304ca16c172611d692f131f8b1b9698b8b10d2b5820439c34f0dc1e78f4594",
+    "evidence/rl5-hero-effective-capture.json": "136a48406790c64a2d51bb88d934c52e268214e31a009bc00cf20ef2ec7a579d"
+  },
+  "write_boundaries": "All owner/new destinations validated by automation.host_paths.assert_writable_target under resolved project_root;no runtime writes.",
+  "not_executed": [
+    "game",
+    "debugger",
+    "Ghidra research",
+    "implementation",
+    "tests",
+    "builds",
+    "agents",
+    "git staging/commit",
+    "activation",
+    "reporter",
+    "iteration1108"
+  ],
+  "parent_next": "Verify completed specialist/provider metadata and reviews/transitions/RE-C040-to-RE-C041.json with verify-transition;align factual STATE/sole Current NEXT preserving Iteration1107/all lessons/history and final review qualifications;activate C041/status;dispatch ONE fresh existing @task re-results-reporter using reviews/archive/RE-C040/reporter-inputs.json;wait/verify one complete unique closed-C040 cycle_result and acknowledge reported --cycle RE-C040. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;then begin unused1108 ONCE under RE-C041r1/G2/N3,baseline/review1107:trace authored4502 cancel through existing source/delivery callers and compose actual prior4443 order ->4391/4502 close ->ordinary re-entry/readback ->actual movement;repair only demonstrated in-scope defects and accept realized scales1/2 with matched close-only ablation/restoration and real required-input refusal/restoration/actual same-session retry. No C040 hunt/admission repair,capacity,AI/native-reply parity,new user approval or project-done claim. Only operator clears STOP."
+}

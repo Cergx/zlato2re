@@ -1,14 +1,18 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C040",
+  "active_cycle": "RE-C041",
   "last_transition": {
-    "id": "RE-C040-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C040-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C040-to-RE-C041",
+    "receipt": "reviews/transitions/RE-C040-to-RE-C041.json"
   },
   "review": null,
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C040",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C040-to-RE-C041.json"
+  },
   "last_review": {
     "cycle_id": "RE-C040",
     "revision": 2,

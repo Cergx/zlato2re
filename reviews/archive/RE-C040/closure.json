@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C040",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1098,
+    1107
+  ],
+  "iterations": [
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_reports": 9,
+  "partial_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1098": "completed",
+    "1099": "completed",
+    "1100": "completed",
+    "1101": "completed",
+    "1102": "completed",
+    "1103": "completed",
+    "1104": "completed",
+    "1105": "completed",
+    "1106": "completed",
+    "1107": "partial"
+  },
+  "baseline_iteration": 1097,
+  "review_baseline": 1104,
+  "N": 3,
+  "interval_iterations": [
+    1105,
+    1106,
+    1107
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "outcome": "PARTIAL original current-Hero attribute outcome at ten starts. Stored ROOT sheet independently live-arbitrated 70/71 dwords and published 8/11/20 with real-loader stored-sheet refusal/restoration. Effective proxy inputs captured; recovered model computes Strength8/Constitution15, but native_values is null and no effective pair is published. Native output, complete current actor/source/lifecycle admission and original scheduled realized-scale1/2 composed effective-consumer acceptance remain unmet. No denominator or inference from20.1. No r4 or renamed native-output hunt; whole project incomplete.",
+  "review_path": "reviews/review-RE-C040-r3.md",
+  "review_sha256": "6adfcb5cf3da502ca8575c7bb84cd3a945686e4b7327c211b83785192b5e099d",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C040/task-plan-r3.md",
+      "sha256": "2ee9f7fa907424772b21a9e2521f1e2561289c17382dff9e0495486fc7771679"
+    },
+    {
+      "path": "reviews/archive/RE-C040/iteration-reports.md",
+      "sha256": "a0ff86854f50d92f8ad62f1aab85ed24dce848c40dea61b144ffd5d47f10e4a0"
+    },
+    {
+      "path": "reviews/archive/RE-C040/global-plan-before-close.md",
+      "sha256": "84b845dbcb224514a6fb92f2a6aa42834f881dfc9658a3cc3a9248ee9b01640a"
+    },
+    {
+      "path": "reviews/archive/RE-C040/user-actions-before-close.md",
+      "sha256": "022567b8848e22f49540183730796e492941affba82c2ec29aca863f74978be6"
+    }
+  ],
+  "prior_revision_closures": [
+    {
+      "path": "reviews/archive/RE-C040/revision1-closure.json",
+      "sha256": "b9e3125e30e376e3907f9efb90210fbfd022046b996b45540ab8428a35cbe429"
+    },
+    {
+      "path": "reviews/archive/RE-C040/revision2-closure.json",
+      "sha256": "5605a48c132affb540d8cd0559ed88a27d8f43c6a718e393d32f959889c59b39"
+    }
+  ],
+  "remaining_limits": [
+    "Native output never observed; effective values unpublished; stored/effective records are not substitutes and no capacity denominator is supported.",
+    "Present digests checked but missing digests/scope optional; actor/vptr/current-owner/lifecycle admission not complete; row fields can default.",
+    "1104 ten retained results are stored-sheet evidence, not scheduled realized-scale effective-pair acceptance.",
+    "Fresh character-creation recipe is not a loaded-RL_5 same-actor/same-sample output capture.",
+    "Native892/900 interaction unobserved; reply rows and marker/hit/dismiss calculated/PORT_ONLY; whole project incomplete."
+  ],
+  "next_cycle": "RE-C041",
+  "next_task": "Composed authored4502 cancel preserves an actual existing4443 party order through ordinary close/re-entry/readback and movement; calculated, not native state/AI.",
+  "reporter_inputs_path": "reviews/archive/RE-C040/reporter-inputs.json",
+  "verification_path": "reviews/archive/RE-C040/transition-verification.json"
+}
