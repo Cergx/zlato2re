@@ -363,3 +363,80 @@ not yet traced. The native 892/900 results, closure and re-entry stay unobserved
 `runs/iteration1101-row-applicability/`, `runs/iteration1101-rows-producer/`,
 `runs/iteration1101-native-sheet-arbiter-v2/` (the live sheet), `runs/iteration1101-native-sheet-arbiter-v3/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1102, "iteration_id": "Iteration1102", "cycle_id": "RE-C040", "started_utc": "2026-10-22T02:16:59.747196+00:00"} -->
+
+<!-- re-report {"iteration": 1102, "iteration_id": "Iteration1102", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "bb7b7cd8ef0c0c2af46fc7caf7fac8da4455adcb774bf1709a76653b1c65498d"} -->
+# Iteration1102 — RE-C040 r2/G3 (1/3 starts) — the KNOWN RECEIVER is captured and the effective pair is computed from it
+
+**Outcome**: the r1 review's route is taken — the **KNOWN RECEIVER** global `DAT_12110EFC` is read in the live disposable client
+and it **is** the actor proxy, so the effective value's inputs are captured for the first time: the server's own record, the
+proxy's 30 modifier rows with their occupancy bitmap, the bonus fields, the level, sub-level and condition flag, the cached
+actor key and the **runtime** upper clamp. The native's modifier-row semantics and accessor formula recovered in 1101 are
+applied to those captured inputs, and the native's own values are located exactly, in the client global that holds the heads
+interface.
+
+## The receiver (PROVEN_RUNTIME)
+
+`DAT_12110EFC` read `0x3f942b0` in the loaded RL_5 session, and that object's first dword is `0x12131340` — the vtable the proxy
+constructor `FUN_120B3784` writes — so the receiver is the actor proxy the r1 review named, and the vtable is validated before
+any field is used. The proxy's cached actor key at `+0x14` is **1**, the same entity id as the admitted hero-name capture.
+
+## The captured inputs (PROVEN_RUNTIME)
+
+| input | address | value |
+|---|---|---|
+| the server's record (0x47 dwords) | proxy+0x50 | `8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91` |
+| the modifier rows | proxy+0x44 | 30 rows, **23 occupied** (the bitmap at proxy+0x4C excludes the last seven, whose fields are plainly garbage — a positive control that the bitmap is read correctly) |
+| the flag | proxy+0x0C | 1 (the bonus applies) |
+| the level / sub-level | proxy+0x2C / +0x30 | 20 / 51 |
+| the condition float | proxy+0x3C | 1.0 |
+| the bonuses | proxy+0x16C / +0x170 | 0 / 0 |
+| the runtime clamp limit | `DAT_12106AC0` → +0x8C | **30** |
+
+For the two attributes the capacity formula consumes: **no row has type 6** (the strength's modifier type), and **two rows
+have type 7** (the constitution's) with the value 2 and the flags `0x41` — the flat term. The other occupied rows carry the
+other modifier types, among them two with the flags `0x81` (the percent term `0x80`) and two with the flags `0x44` (the flat
+term plus the applicability bit `0x04`, which requires the proxy's float at `+0x3C` to be 0.0 while it is 1.0, so those rows do
+not apply to this actor).
+
+## The effective pair (the recovered formula on the captured inputs)
+
+- **Strength**: the lookup has no type-6 row, so it returns the stored 8; the round is 8; the bonus is 0; the clamp limit 30 is
+  not reached ⇒ **effective strength 8**.
+- **Constitution**: the lookup adds the two flat type-7 rows, 11 + 2 + 2 = 15; the round is 15; the bonus is 0 ⇒ **effective
+  constitution 15**.
+
+The rounding is exact (PROVEN_STATIC, `FUN_12004794`): the value is compared with 0.0, 0.5 is added above zero and −0.5
+otherwise (the constants at `0x12123528`, `0x1212352c` and `0x12123530` in the client image) and the result is truncated
+toward zero — the round half away from zero.
+
+## Where the native's own values live (PROVEN_STATIC)
+
+The panel producer `FUN_1205E0CC` writes the seven accessors' values into its buffer and nothing else, and the scene setup
+calls `FUN_1205E7EC((int)DAT_121109A8)`, which produces into the buffer at **+0x08** and copies the 71 dwords to **+0xC0**. The
+per-frame UI update `FUN_1203C6A4` calls `FUN_120604B0(DAT_121109A8, 1)`, the heads interface's draw, which calls
+`FUN_120661CC` — the function that renders Сила, Телосложение, Ловкость, Внимание, Мудрость, Интеллект, Удача and calls
+the seven accessors with `DAT_12110EFC` as `this` and the current actor id as the argument. So the native's own seven computed
+values live at **`DAT_121109A8+0x08`** and `+0xC0`, and they are filled when the heads interface is drawn.
+
+## Still open
+
+The heads interface is only drawn while it is **open**, and it was never opened: **thirteen** candidate controls were tried
+in the disposable runtime with the ordinary mouse gesture — the two party portraits, the bottom-centre help circle and
+emblem, the four bottom-right buttons and the four bottom-left buttons — and after every one of them the native's own seven
+values at `DAT_121109A8+0x08` and `+0xC0` still read zero, so the native's Strength and Constitution were **not** observed
+and the computed pair is **not** yet arbitrated by the native. The next concrete step is the packaged interface data: the
+`heads interface` definition in the packaged sdb and the element or action that opens it.
+
+Until the native's own values are observed, the port must keep publishing the Hero's own STORED sheet values and its live
+line must keep stating that no effective value is shown. The capture is not yet admitted as evidence, and the server's
+per-actor property rows that fill the client owner's row table are still untraced.
+
+## Artifacts
+
+`evidence/product-iteration-1102.json`, `runs/iteration1102-receiver-capture/` (the receiver, the rows, the clamp),
+`runs/iteration1102-receiver-arbiter/` (the native panel global), `runs/iteration1102-panel-open/`,
+`runs/iteration1102-hud-sweep/`, `runs/iteration1102-carried-receiver/`, `runs/iteration1102-panel-copy-caller/`,
+`runs/iteration1102-heads-dispatcher/`.
+<!-- /re-report -->
