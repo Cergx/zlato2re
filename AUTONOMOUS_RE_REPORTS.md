@@ -250,3 +250,64 @@ The r2 interval continues: the next start (1111) closes the remaining review qua
 presentation and the modal-input behaviour between the composed arm and the ablated arm - and the interval's third start (1112)
 closes it or the r2 review is requested.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1111, "iteration_id": "Iteration1111", "cycle_id": "RE-C041", "started_utc": "2026-10-22T08:30:25.012119+00:00"} -->
+
+<!-- re-report {"iteration": 1111, "iteration_id": "Iteration1111", "cycle_id": "RE-C041", "outcome": "completed", "body_sha256": "83cab997e2da3d02e23d3595a50ca2aa39e1f951f6b1ace462564e24f52fe64c"} -->
+# Iteration1111 - the r1 review's preservation item is closed by measurement (RE-C041 r2)
+
+**Outcome: the preservation item is closed, and the misattributed input pin is corrected.** Three corrections and one addition,
+all measured in the same production viewer path and the same real Tk event loop as Iteration1110.
+
+## 1. The input pin is the authored member of the dialogue the route reads
+
+The member digested **as read** is now the port's own constant `dialogue_entry.ZEMFIRA_DIALOGUE_MEMBER` -
+`scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs`, sha256
+`2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd` - the very bytes the cancel leg reads. The independent
+recomputation from the immutable `scripts.pak` confirms it. The Iteration1110 evidence's digest belonged to the **zaletny
+leader's** member; that evidence is corrected in place (the report body is frozen and retained as recorded) and the
+misattribution is stated there.
+
+## 2. An empty session state is no longer conflated with None
+
+`world_state` now tests the session state with `is not None` and records `session_state_is_empty`. The observed session state
+after the cancel is the **empty mapping `{}`** - previously it was reported as `None`, which made "no session state" and "an
+empty session state" indistinguishable.
+
+## 3. The configured save is unchanged across the session
+
+The configured RL_5 save (`Saves\slot1.sav`, 495544 bytes) has sha256
+`a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c` both **before** the session and **after** it, in all six
+arms. The save is a read-only authoritative input, so the unchanged digest is the preservation proof for the save-side state
+the session does not model.
+
+## 4. The composed and the ablated arms are compared, not inferred
+
+Both arms delivered nine records. The ablated arm's own observation is the presentation and the modal input: with the
+presentation's clear removed the close cannot complete, the page **stays open** with the port's visible error, and the ground
+input is then ordinary input again - while the order's readback is unchanged in both arms. The presentation and the
+modal-input behaviour are therefore **compared**, not inferred from policy equality.
+
+## Acceptance
+
+Six arms, all clean (0 errors, 0 failures, 0 callback exceptions): `ally-4502-post`, `ally-4502-close-ablation` and
+`ally-4502-source-refusal` at the realized scales 1/2. In every arm the post-cancel re-entry showed `[886, 892, 6645, 4391]`
+and the readback observed **in** that re-entry was `POLICY_SET` with the native code 1, and the movement resumed and settled on
+the cell `[71, 79]`.
+
+## Limits
+
+The port does not **model** the save-side owner/items/quests/diary/RNG invariants in its session state: their preservation is
+proven by the configured save's unchanged digest, not by a session-level comparison, because the session carries no such state
+to compare. The comparison that is performed covers the party roster, the session state, the world position, the camera and the
+delivery records. The reply rows remain calculated PORT_ONLY choices; the native reply selection, the native close and the native
+re-entry were never observed; the port's native ally DECISION stays unsupported; the order's survival across the cancel is a
+property of the port's code path, not a native observation; the native 892/900 results, the native closure and the native
+re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete.
+
+## Next
+
+The r2 interval's third start (1112) closes the interval honestly - the composed cancel route, the post-cancel re-entry, the
+cancel-to-close ablation with its in-session restoration, the required packaged-source refusal with its in-session restoration
+and the preservation proof are all accepted - or the r2 review is requested.
+<!-- /re-report -->

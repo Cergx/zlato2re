@@ -1,0 +1,216 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1111,
+  "cycle_id": "RE-C041",
+  "cycle_revision": 2,
+  "title": "The r1 review's preservation item is closed by measurement: the pin is Земфира's own packaged member, an empty session state is distinguishable from None, and the configured save's digest is identical before and after the session",
+  "status": "PRESERVATION_ITEM_CLOSED",
+  "missing_gameplay_contract": "None for the preservation item: the input pin, the session-state distinction and the save-side preservation proof are all recorded. The save-side owner/items/quests/diary/RNG invariants that the port does not model in its session state are now stated explicitly as a remaining limit rather than silently omitted.",
+  "method": "The Iteration1110 harness was patched (runs/iteration1111-ally-cancel-preservation/build_harness.py) in three ways: the packaged dialogue member that is digested AS READ is now the port's own constant dialogue_entry.ZEMFIRA_DIALOGUE_MEMBER (Земфира's authored member, the bytes the cancel leg reads); world_state tests the session state with `is not None` and records whether it is EMPTY; and the configured RL_5 save's digest is captured before the session and after it. The same three arms were re-run through the production viewer path in a real Tk event loop.",
+  "uncertainty_reduced": [
+    "THE INPUT PIN NOW IS THE AUTHORED MEMBER OF THE DIALOGUE THE ROUTE READS (PROVEN_RUNTIME): the packaged member digested AS READ is scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs with sha256 2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd, which is the port's own constant and which the independent recomputation from the immutable scripts.pak confirms. The Iteration1110 evidence's digest belonged to the zaletny leader's member and is corrected in place there.",
+    "AN EMPTY SESSION STATE IS NO LONGER CONFLATED WITH NONE (PROVEN_RUNTIME): world_state tests `is not None`, and the harness records session_state_is_empty. The observed session state after the cancel is the EMPTY mapping {} - previously it was reported as None, which made 'no session state' and 'an empty session state' indistinguishable.",
+    "THE CONFIGURED SAVE IS UNCHANGED ACROSS THE SESSION (PROVEN_RUNTIME): the configured RL_5 save (Saves\\slot1.sav, 495544 bytes) has sha256 a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c both BEFORE the session and AFTER it, in all six arms. The save is a read-only authoritative input, so the unchanged digest is the preservation proof for the save-side state the session does not model.",
+    "THE COMPOSED AND THE ABLATED ARMS ARE COMPARED, NOT INFERRED: the composed arm delivered nine records and the ablated arm nine as well, and the ablated arm's own observation is the presentation and the modal input: with the presentation's clear removed the close cannot complete, the page stays open (page_open true) with the port's visible error, and the ground input is then ordinary input again; the order's readback is unchanged in both arms. The presentation and the modal-input behaviour are therefore compared, not inferred from policy equality."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None: the acceptance drives the EXISTING production path and adds no new production behaviour.",
+    "executable_behavior_added": "The preservation evidence itself: the corrected input pin, the session-state distinction and the save-side digest proof.",
+    "harness": "runs/iteration1111-ally-cancel-preservation/viewer_verify.py (built by runs/iteration1111-ally-cancel-preservation/build_harness.py from the Iteration1110 harness)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1111-ally-cancel-preservation/build_harness.py",
+      "runs/iteration1111-ally-cancel-preservation/viewer_verify.py",
+      "runs/iteration1111-ally-cancel-preservation/post-scale1/acceptance.json",
+      "runs/iteration1111-ally-cancel-preservation/post-scale2/acceptance.json",
+      "runs/iteration1111-ally-cancel-preservation/close-ablation-scale1/acceptance.json",
+      "runs/iteration1111-ally-cancel-preservation/close-ablation-scale2/acceptance.json",
+      "runs/iteration1111-ally-cancel-preservation/source-refusal-scale1/acceptance.json",
+      "runs/iteration1111-ally-cancel-preservation/source-refusal-scale2/acceptance.json"
+    ],
+    "acceptance": [
+      {
+        "arm": "ally-4502-post",
+        "scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "session_state_after_cancel": {},
+        "session_state_is_empty_after_cancel": true,
+        "save_digest_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_digest_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_unchanged": true,
+        "delivered_records": 9
+      },
+      {
+        "arm": "ally-4502-post",
+        "scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "session_state_after_cancel": {},
+        "session_state_is_empty_after_cancel": true,
+        "save_digest_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_digest_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_unchanged": true,
+        "delivered_records": 9
+      },
+      {
+        "arm": "ally-4502-close-ablation",
+        "scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "session_state_after_cancel": {},
+        "session_state_is_empty_after_cancel": true,
+        "save_digest_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_digest_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_unchanged": true,
+        "delivered_records": 9
+      },
+      {
+        "arm": "ally-4502-close-ablation",
+        "scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "session_state_after_cancel": {},
+        "session_state_is_empty_after_cancel": true,
+        "save_digest_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_digest_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_unchanged": true,
+        "delivered_records": 9
+      },
+      {
+        "arm": "ally-4502-source-refusal",
+        "scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "session_state_after_cancel": {},
+        "session_state_is_empty_after_cancel": true,
+        "save_digest_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_digest_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_unchanged": true,
+        "delivered_records": 9
+      },
+      {
+        "arm": "ally-4502-source-refusal",
+        "scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "policy_code_after_post_cancel_reentry": 1,
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "session_state_after_cancel": {},
+        "session_state_is_empty_after_cancel": true,
+        "save_digest_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_digest_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "save_unchanged": true,
+        "delivered_records": 9
+      }
+    ],
+    "packaged_member_digest": {
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd"
+    },
+    "configured_save_digest_before": {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "size": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "configured_save_digest_after": {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "size": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "harness_sha256": "8bdb17e88094083419beaa01de9988051773fbbd364281378193005afe317cdd",
+    "base_harness_sha256": "c1936138253e4f21db0fa11af4c9bf00baef0cb55e1ab276f5ed55611ef4ae2a",
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, real Tk event loop)"
+  },
+  "remaining_limits": [
+    "The port does not MODEL the save-side owner/items/quests/diary/RNG invariants in its session state: the preservation of those is proven by the configured save's unchanged digest (a read-only authoritative input), not by a session-level comparison, because the session carries no such state to compare. The comparison that IS performed covers the party roster, the session state, the world position, the camera and the delivery records.",
+    "The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were never observed, so this is a calculated composition and not native parity.",
+    "The port's native ally DECISION stays unsupported (the readback reports POLICY_SET with decision None and the decision_limit).",
+    "The order's survival across the cancel is a property of the port's code path, not a native observation; the clear-on-close alternative is excluded structurally by the code, not by the ablation.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete."
+  ],
+  "next_milestone": "The r2 interval's third start (1112) closes the interval honestly - the composed cancel route, the post-cancel re-entry, the cancel-to-close ablation with its in-session restoration, the required packaged-source refusal with its in-session restoration and the preservation proof are all accepted - or the r2 review is requested.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1111
+  }
+}
