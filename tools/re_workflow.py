@@ -159,7 +159,7 @@ def begin(root, iteration):
     if iteration in s.get('unfinished', []):
         return {'decision': 'already_started', 'iteration': iteration,
                 'instruction': 'Recover accounting/cleanup; this does not authorize more RE under the old ID.'}
-    if s['decision'] not in ('execute', 'execute_reporting_pending'):
+    if s['decision'] != 'execute':
         raise WorkflowError('cannot begin: ' + s['decision'])
     if iteration != s['next_iteration']:
         raise WorkflowError('iteration must be next unused factual/accounting ID')

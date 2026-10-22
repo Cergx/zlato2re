@@ -1,20 +1,23 @@
 # Persistent autonomous RE cycle workflow
 
 Lifecycle dispatch is instruction-driven at each RE iteration boundary, not an RE
-scheduler, filesystem ACL or automatic model switch. A verified official native
-long-running driver may continue successive iterations/cycles under one assignment.
+scheduler, filesystem ACL or automatic model switch. Two existing native
+continuation mechanisms are peers: OMP's interactive `/loop` and isolated
+OpenCode's native `/ralph-loop`. The environment receiving the explicit continue
+instruction selects the single primary for that authorized run; neither choice
+changes STATE, plans, accounting, review/reporting, STOP or specialist routing.
 Each durable iteration remains one meaningful milestone with separate begin/finish,
 verification, cleanup, commit and report. Setup/reviews/reporting are not RE starts.
 STATE is factual authority and contains the only Current NEXT; plans define outcomes.
-OMP/native todo contains current-iteration execution work, never future reminders.
+The current session's execution todos contain current-iteration work only.
 
 ## Ownership after bootstrap
 
 | Surface | Writer |
 | --- | --- |
-| GLOBAL_PLAN, TASK_PLAN, LOOP, USER_ACTIONS; reviews, plan/report archives, transition receipts | `re-strategist`, through existing `slow` role only |
+| GLOBAL_PLAN, TASK_PLAN, LOOP, USER_ACTIONS; reviews, plan/report archives, transition receipts | `re-strategist`, through existing OMP `@slow` role only |
 | Factual STATE and its single NEXT; appended iteration start/report entries; workflow pending/ack status | default agent |
-| RESULTS_RU, including bootstrap status and incomplete-entry repair | `re-results-reporter`, through existing `task` role only |
+| RESULTS_RU, including bootstrap status and incomplete-entry repair | `re-results-reporter`, through existing OMP `@task` role only |
 
 Other agents cannot edit these surfaces. Default may propose changes and commit
 completed owner edits without rewriting them. Slow returns factual/NEXT alignment
@@ -22,6 +25,57 @@ to default rather than editing STATE. Ownership is a workflow rule, not technica
 filesystem enforcement. Do not change user model-role mappings. Missing/mismatched
 routing must remain pending, never silently fall back to default.
 
+## Native primary selection and handoff
+
+The explicit continue instruction received in OMP or OpenCode selects that
+environment as the single primary under standing authorization. No renewed RE
+permission is required. The selected primary must read the shared owner record
+(`runs/opencode-control/owner.json`), identify its native session and, when all
+gates pass, record the selected environment, native session ID, active status,
+available process identity and session-evidence path before work. The legacy path
+name does not make this OpenCode-only. After verified native stop/exit, process
+identity, request/child inactivity and accounting checks, record the evidence and
+mark the old owner `released`. A legacy `idle` value, missing session ID or stale
+PID alone does not prove release. This record is instruction-driven coordination,
+not a filesystem lock.
+
+Before any new primary or cross-environment handoff:
+
+1. Check `runs/opencode-control/STOP`; it blocks both drivers. A soft pause also
+   stops both and never triggers an automatic switch. Only the operator may clear
+   STOP; an explicit continue instruction does not remove it.
+2. Verify the previous primary's native loop state, current request, child tasks,
+   specialist tasks and owner/session/process identity. Confirm session-specific
+   stop/exit evidence and current `re_workflow.py status`. Process presence or
+   absence, a stale PID or an `idle` field alone is not proof.
+3. OMP `/loop` state is session-local. `Esc` may abort its current turn while the
+   loop remains enabled; toggle `/loop` off and verify its state. In the selected
+   OpenCode 1.19.3/OmO 4.14.1 profile use `/cancel-ralph` and verify Ralph state
+   is cleared. In either environment, confirm no request or child remains active.
+4. A stale owner record must not block forever: reconcile it only after the
+   session-specific native stop/exit, owner/process identity and child-task facts
+   prove inactivity; record that evidence and release the old owner before claim.
+   A live or ambiguous owner blocks a second primary.
+5. If status reports an unfinished iteration, resume its existing begin and
+   retained artifacts; do not create another begin or advance to a new ID. Pending
+   review, accounting, transition or required closed-cycle reporting blocks work
+   in both environments until resolved.
+
+Transfer does not consume an RE start, change cycle/reporting state, or alter
+model/role routing. If checks pass, the explicitly selected environment may take
+over without another user question. Do not add a loop, scheduler, watcher or
+adapter.
+
+| Handoff case | Required result |
+|---|---|
+| OMP `/loop` active, request active, or children active; target OpenCode | Stop/settle OMP natively and verify before OpenCode; otherwise block |
+| OpenCode `/ralph-loop` active, request active, or children active; target OMP | Cancel/settle OpenCode natively and verify before OMP; otherwise block |
+| Either direction, old owner record stale but native/session/process/child evidence proves inactivity | Reconcile and release that record, then transfer |
+| Either direction, owner live or evidence ambiguous | Block the second primary |
+| Either direction, one iteration has a durable begin but no finish | Transfer ownership only after old primary is inactive; recover that same ID/artifacts, never begin another |
+| Either direction, STOP, pending review/accounting, or required reporting | Keep both drivers stopped until the shared gate is resolved; never auto-switch |
+
+---
 ## Before substantive work
 
 1. Read LOOP, factual STATE/compact handoff, active TASK_PLAN, REPORTS and
@@ -127,23 +181,28 @@ verdict or a change of approach do not stop the run and do not complete the proj
 ## Fresh, compact OMP task dispatch
 
 Project definitions: `.omp/agents/re-strategist.md` (`model: "@slow"`) and
-`.omp/agents/re-results-reporter.md` (`model: "@task"`). No prewalk, advisor or child
-spawns. Verify effective `task.agentModelOverrides`, agent prewalk/advisor settings
-and resolved model metadata before trusting the route. Do not change role mappings.
-Current installed version/discovery evidence: `runs/workflow-bootstrap-946/`.
+`.omp/agents/re-results-reporter.md` (`model: "@task"`). The existing specialist
+bridge invokes these OMP roles directly. Their configured model routes are
+operator-owned and may change at any time; no provider, model or thinking-level
+allowlist or equality check applies. The bridge records the configured route only
+as a dispatch-time observation and verifies the role argument, definition identity,
+successful process, actual child usage and final result.
 
-Use `task` with the agent name, a fresh unique invocation name, shared compact
-context and one assignment. Supply repository path, cycle ID/reason and authoritative
-file paths, explicitly including `AGENTS.md` and this workflow document; require
-their reads before work. Do **not** attach the main conversation, all evidence or
-raw logs. OMP18.11.1's tested task child received normal system/skills/task context
-but no automatic repo-rules block: project instructions must be read explicitly.
-New top-level sessions discover the root AGENTS through the installed context
-loader; this does not imply that an already-running child reloads it. Tool lists
-may also receive additive MCP tools: ownership is not an access-control sandbox.
-Omit isolation (verified disabled at bootstrap); confirm edits appear in the actual checkout. Recheck if settings change. After dispatch persist returned
-agent ID in workflow status. Completion auto-delivers; use `wait` only when blocked,
-then inspect the completed handoff and files. No recursive reviews/advisor sessions.
+Use `tools/omp_specialist_bridge.py --agent <name> --assignment-file <path>` with
+one compact assignment inside the repository. Explicitly require `AGENTS.md` and
+this workflow document to be read; do not attach the main conversation, all
+evidence or raw logs. Check the existing definition's name, role, tool allowlist
+and no-prewalk/no-advisor/no-spawn settings. Do not change role mappings or use a
+default/main-agent substitute.
+
+Accept a completed dispatch only when the receipt has `role_verified`,
+`agent_identity_verified`, `execution_succeeded`, `usage_verified`,
+`result_verified` and `execution_verified` all true, with a readable final result.
+The observed provider/model values are factual usage metadata, not a gate. Missing
+role, identity, success, usage or result proof leaves the review/report pending.
+Persist the completed bridge run ID as `agent_id` in workflow status, then
+independently inspect the receipt and result before applying or acknowledging it.
+No recursive reviews/advisors or concurrent duplicate specialists.
 
 ## Strategic transition (slow only)
 
@@ -303,46 +362,36 @@ acceptance/regressions, benefit and limits. No speculative optimization, weaker 
 or repeated infrastructure polishing. Workflow operations do not consume RE N, but
 must not become the main workload. Optional user assistance never stops other work.
 
-## OpenCode transport without a new lifecycle
+## Native continuation drivers
 
-`docs/OPENCODE_AUTONOMOUS.md` defines the project-local OpenCode entry point.
-OpenCode's free DeepSeek primary uses its native tools/current-invocation todos;
-the same bounded Sol/Luna specialists are dispatched as OpenCode's native
-`re-strategist` / `re-results-reporter` subagents, with
-`tools/omp_specialist_bridge.py` kept only as the documented fallback when native
-subagents are unavailable. Whichever path is used must verify actual provider/model
-metadata and definition identity from the child session's recorded usage, not a
-model's self-label. Returned receipts/results live in the shared checkout; use
-their identities for the existing pending-review/reporting protocol.
-Archive/reset/activation and one-reporter-per-closed-cycle rules above are
-unchanged. Diagnostic checks write scratch artifacts only and do not request
-review, change plans, acknowledge reporting or append fabricated cycle results.
-The old project-specific loop/retry plugins, commands and headless RE runner are
-retired under `archive/opencode-v2-custom/`; do not load or execute them. The pinned
-official OmO plugin supplies tools and native agent integration, not an RE scheduler.
-The operator selected official4.14.1 native Ralph, now active in the isolated
-OpenCode1.19.3 profile. Canonical config is `.opencode/oh-my-openagent.json`;
-native ralph-loop/cancel-ralph are registered and competing continuation paths
-are disabled. Failed4.19.4 Goal stays archived, not active. See
-`docs/OPENCODE_OMO_ACTIVATION.md`; no package patch or new loop/adapter is allowed.
+`docs/OMP_AUTONOMOUS.md` documents the existing OMP `/loop`;
+`docs/OPENCODE_AUTONOMOUS.md` documents the isolated OpenCode native
+`/ralph-loop`. These are peer drivers for the same shared lifecycle, not
+environment-specific workflows. The current OpenCode profile remains
+OpenCode 1.19.3 with official OmO 4.14.1; this installation fact does not make it
+the exclusive driver. OMP model-role mappings remain operator-owned.
 
-Under a verified authorized official continuous driver, intermediate boundaries
-finish only the current iteration todos and do not terminate the whole run.
-Before every new begin, satisfy live status/NEXT, N/early-review and required
-reporter gates and await verified specialist results. `review_due` and
-`cycle_hard_max_reached` are strategist decision points that continue the run
-(extend, revise or close-and-reselect), not stops and not user-required blockers.
-Goal/Ralph itself does not
-implement those obligations. STOP, explicit native cancellation, user-required
-blockers or unrecoverable workflow/provider failures must stop/pause the run and
-preserve pending state without retry spin. Use the actual version's verified native
-cancel/pause; raw abort/Esc is not universally a loop stop. Only the operator clears
-STOP; it is a checkpoint policy, not a watcher. Future work stays in STATE/plan.
+Both environments use the existing OMP specialist definitions and bridge:
+`re-strategist` via `@slow`, `re-results-reporter` via `@task`. Never substitute
+the primary/default agent or native subagents for these owners. The bridge verifies
+the requested OMP role, definition identity, successful execution, actual child
+usage and non-empty result. Observed provider/model metadata is provenance only;
+no provider/model/thinking-level expectation gates dispatch. Independently inspect
+the receipt and result before applying a review or acknowledging reporting.
+Missing proof keeps the shared gate pending. Diagnostic checks do not start RE,
+request reviews, acknowledge reporting or append results.
 
-The accounting helper is harness-neutral and does not verify model routing. The
-parent verifies actual child-usage receipts, not declared aliases. The existing
-OMP specialist bridge remains the bounded fallback if isolated native subscription
-authentication is unavailable; it does not start another autonomous primary.
-There is no automatic RE trigger, hook-level ownership enforcement or replacement
-orchestration framework. Never run OMP and OpenCode primaries concurrently. Return
-to OMP only after explicit stop, process cleanup and accounting/ownership checks.
+At each iteration boundary, apply shared STATE/NEXT, begin/finish, accounting,
+review, reporting, ownership and STOP rules before continuing. `review_due` and
+`cycle_hard_max_reached` are strategist decision points—extend, revise or
+close-and-reselect—not stops or reasons to request new user permission. The native
+driver does not perform these lifecycle checks. A STOP, explicit soft pause,
+unresolved gate, user-only prerequisite or bounded unrecoverable infrastructure
+failure pauses both modes and preserves pending state without retry spin. Only
+the operator clears STOP. Switching drivers never resumes work automatically.
+
+The helper accounts for RE starts but never starts a primary or dispatches
+specialists. No automatic RE trigger, filesystem lock, hook-level ownership
+enforcement or replacement orchestration framework is introduced. Do not load
+retired project-specific loop/retry plugins, commands or headless RE runners from
+`archive/opencode-v2-custom/`. Never run OMP and OpenCode primaries concurrently.

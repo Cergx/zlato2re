@@ -13,13 +13,11 @@ No RE iteration is part of migration diagnostics.
 - Project config: `opencode.json`; canonical4.14.1 OmO config:
   `.opencode/oh-my-openagent.json`. The4.19.4 `.omo/omo.jsonc` is archived outside
   autoload at `archive/opencode-omo4.19.4/omo.jsonc` for rollback.
-- Primary: `opencode/deepseek-v4.1-flash-free`. Free availability is temporary.
-  All enabled OmO workers/categories use this exact model. Hephaestus is disabled:
-  it otherwise selected a GPT model despite the non-GPT override.
-- Native Ralph is the sole continuation driver. Todo-continuation-enforcer,
-  Atlas, start-work and ulw-loop are disabled; no competing driver or custom loop.
-  No paid fallback, API keys, auto-update, old retry plugin or custom RE loop.
-  Ordinary todo planning and the existing guarded Ghidra MCP remain available.
+- Primary and enabled OmO workers use the operator's current OpenCode configuration.
+  This workflow imposes no model, provider or thinking-level requirements; model
+  changes are not project-file changes. Hephaestus follows the same configuration.
+- Native `/ralph-loop` is the OpenCode driver only when the explicit continue instruction selects this environment; OMP's existing `/loop` is its peer. Neither is a lifecycle substitute, and only one may own the checkout. The disabled Goal/start-work/ulw-loop paths remain disabled.
+- No custom fallback, credential copying, auto-update, old retry plugin or custom RE loop. Ordinary todo planning and guarded Ghidra MCP remain available.
 - V2's original auth and history were not deleted. An initial diagnostic server
   received incorrectly shell-expanded XDG assignments and briefly opened the default
   profile before any API request. It was stopped immediately. The main DB/SHM times
@@ -34,7 +32,7 @@ From the repository root, use this PowerShell block in a dedicated terminal:
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-if (Get-Process -Name opencode -ErrorAction SilentlyContinue) { throw 'OpenCode is already running; reconcile ownership first.' }
+# Reconcile the shared owner/session and native continuation state; process presence or absence alone proves neither ownership nor safe handoff.
 $profileRoot = Join-Path (Get-Location) 'local\opencode-omo-v1'
 $env:XDG_DATA_HOME = Join-Path $profileRoot 'data'
 $env:XDG_CONFIG_HOME = Join-Path $profileRoot 'config'
@@ -48,8 +46,8 @@ $env:TMP = Join-Path $profileRoot 'tmp'
 $env:TEMP = $env:TMP
 $env:TMPDIR = $env:TMP
 New-Item -ItemType Directory -Force $env:TMP | Out-Null
-# Only when intentionally resuming RE, uncomment BEFORE opening the TUI:
-# Remove-Item .\runs\opencode-control\STOP
+# STOP is shared. Never clear it here; only the operator may remove it after an explicit decision to resume.
+# Open the native command only after the shared handoff, ownership and workflow gates pass.
 & .\.vendor\opencode-1.19.3\node_modules\opencode-ai\bin\opencode.exe
 ```
 
@@ -59,45 +57,42 @@ must show the project-local directories first. Do not use
 plugin remains preserved in the old user configuration, outside this isolated
 profile; it has not been claimed compatible or copied into V1.
 
-## Active official autonomous Ralph
+## OpenCode native driver (one supported environment)
 
-The operator selected official OmO4.14.1; it is now active in the existing isolated
-OpenCode1.19.3 profile. Actual config loading registers `/ralph-loop`,
-`/cancel-ralph` and `/stop-continuation`; Goal/start-work/ulw-loop/re-step are absent.
-A real harmless working-profile Ralph request read the preserved STOP and invoked
-native cancellation. MCP handshake confirms ghidra-mcp connected. Prior isolated
-two-continuation and193.07-second cancel proof remains valid, labelled as isolated
-rather than a new working-profile multi-iteration test.
+The operator selected official OmO4.14.1 in the isolated OpenCode1.19.3 profile.
+The active config registers `/ralph-loop`, `/cancel-ralph` and
+`/stop-continuation`; Goal/start-work/ulw-loop/re-step are absent. Prior harmless
+native cancellation, MCP and isolated continuation diagnostics are retained in
+`docs/OPENCODE_GOAL_VERIFICATION.md`; they are evidence about this installation,
+not a requirement to choose OpenCode. OMP's existing `/loop` is an equal driver.
 
-The failed4.19.4 Goal and its2016/2000 limit failure remain historical evidence,
-not the active driver or a pending version-choice prerequisite. No package patch,
-new adapter/loop, model-role change, credential transfer or DB downgrade occurred.
-See `docs/OPENCODE_OMO_ACTIVATION.md` for evidence and rollback.
+The failed4.19.4 Goal and its2016/2000 limit failure remain historical, not an
+active driver or version-choice prerequisite. Do not patch packages, add an
+adapter/loop, transfer credentials, alter model-role routing or downgrade a DB.
+See `docs/OPENCODE_OMO_ACTIVATION.md` for this profile's provenance.
 
-The retired one-shot command is archived outside autoload at
-`archive/opencode-one-shot-control/re-step.md`. No new manual command per ordinary
-RE milestone is required by the revised protocol. Setup leaves
-`runs/opencode-control/STOP` present and every owned executor stopped. Only the
-operator may remove it when actually intending RE; version selection is complete:
-
-```powershell
-Remove-Item .\runs\opencode-control\STOP
-```
+The retired one-shot command remains archived at
+`archive/opencode-one-shot-control/re-step.md`. No setup command may remove
+`runs/opencode-control/STOP`: the marker applies to both environments, only the
+operator clears it, and an explicit continue instruction does not clear it.
+Before opening the TUI, apply the shared owner handoff in
+`docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`; a live or ambiguous owner blocks launch.
+Use the dedicated profile block above, then continue only when all shared gates
+pass.
 
 ### One native autonomous launch
 
-With STOP intentionally removed by the operator, enter this ONE native command
-in a fresh project TUI session:
+In the selected OpenCode TUI, use the native command below. It reads the current
+repository context at runtime; it is not a second RE protocol.
 
 ```text
-/ralph-loop "Автономно продолжай RE и реализацию игры с актуального Current NEXT в AUTONOMOUS_RE_STATE.md по активному плану и docs/OPENCODE_AUTONOMOUS.md. Последовательно выполняй итерации и переходы циклов без ручного re-step и без промежуточных запросов разрешения. Каждая итерация имеет отдельные durable begin/finish, проверку реального потребителя, cleanup, commit и ровно один отчёт; перед каждым begin перечитывай re_workflow.py status и STATE/NEXT. N — обязательная контрольная точка review, а не предел работы над проектом: на ней дождись завершённого проверенного Sol/re-strategist review, примени его исполнимое решение — продление того же цикла с конечным бюджетом до следующего review (python tools/re_workflow.py revise --receipt <путь>), пересмотр подхода в том же цикле либо честное закрытие цикла с выбором следующей полезной задачи (verify-transition + activate) — и продолжай без нового запроса пользователя. Исчерпание N, неполная приёмка и смена подхода не являются блокерами и не завершают задание; при достижении жёсткого максимума10 использованных стартов цикла допустимо только честное закрытие и перевыбор задачи. Один review на конкретное состояние, без повторного review того же состояния. Дожидайся реального Luna reporting после настоящего закрытия цикла до соответствующего продолжения. Сохраняй accounting: не сбрасывай N и старты, не переименовывай задачу ради бюджета, не создавай неучтённых запусков и не ослабляй приёмку. Вызови native cancel-ralph, сохрани pending и остановись без повторов только при: явной остановке пользователя, включая мягкую паузу; наличии runs/opencode-control/STOP (сам его не удаляй); действительно необходимом действии пользователя; невосстановимой ошибке инфраструктуры/провайдера после ограниченной диагностики; либо подтверждённом выполнении всей цели проекта. FULL_GAME_COMPLETE допустим только при выполнении всех критериев GLOBAL_PLAN, не после промежуточной вехи." --max-iterations=1000 --completion-promise=FULL_GAME_COMPLETE --strategy=continue
+/ralph-loop "Continue the whole project from the authoritative AUTONOMOUS_RE_STATE.md Current NEXT and active AUTONOMOUS_RE_TASK_PLAN.md. Before substantive work, read AGENTS.md, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md, AUTONOMOUS_RE_USER_ACTIONS.md, AUTONOMOUS_RE_REPORTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md, docs/OMP_AUTONOMOUS.md, docs/OPENCODE_AUTONOMOUS.md, reviews/workflow-status.json, and run python tools/re_workflow.py status. Use the shared lifecycle: one meaningful milestone per durably begun iteration; verify the real intended consumer, clean up owned runtime, commit only owned changes, and finish/report before the next begin. Count every unique durable start including failed, research-only, partial and interrupted work. Before each begin, check shared STOP, pending review/reporting/accounting, unfinished IDs and sole-primary ownership. The explicit continue instruction selects its receiving environment as the sole primary; never run both native drivers concurrently. Verify old-driver native stop/exit, session/owner identity, active requests and children before handoff; process presence/absence or stale owner fields alone prove nothing. Reconcile stale ownership only with session-specific inactivity evidence. Resume an existing unfinished ID and its artifacts; never create a duplicate begin. Use only the named OMP specialist roles: re-strategist via @slow, re-results-reporter via @task. Wait for real completion; independently verify each receipt, role, agent identity, success, actual usage and result. Missing proof keeps the gate pending. Never substitute the primary/default agent, change model-role mappings, weaken acceptance, reset accounting, duplicate a specialist, or rewrite historical results. N and the hard cycle maximum are review/closure decision points, not stops or reasons to request new RE permission. Preserve standing authorization across iterations and cycle transitions. STOP and soft pause apply to both drivers; never switch automatically, never clear STOP yourself, and preserve pending state. Use only the selected session's documented native stop control at a stop. Stop only for the shared whole-task conditions in AUTONOMOUS_RE_LOOP.md and AGENTS.md; claim project completion only after all GLOBAL_PLAN acceptance is independently verified." --max-iterations=1000 --completion-promise=FULL_GAME_COMPLETE --strategy=continue
 ```
 
-This is the actual4.14.1 parser's syntax, not a new project command.
-`--max-iterations` caps native continuation turns, **not** RE starts or N.
-Keep the TUI alive; do not resume an unrelated latest session. Only one primary
-may own the checkout. Always re-read live STATE/`re_workflow.py status`; older
-setup baselines (e.g. RE-C027 r2/NEXT1010) are historical, not a launcher.
+This is the verified native OmO4.14.1 syntax. `--max-iterations` limits driver
+turns, not RE starts or review budgets. Keep this TUI alive; never resume an
+unrelated session. Re-read live files/status after each turn. STOP already present
+is a launch blocker; do not remove it from this command or this guide.
 
 ### Per-iteration and transition gates
 
@@ -108,10 +103,10 @@ one meaningful milestone with actual consumer verification, evidence, owned
 runtime cleanup, coherent commit and exactly one report/finish. Complete that
 iteration's todos; future iterations live in STATE/plan, never blocked reminders.
 
-Ordinary boundaries keep the authorized working native driver active: no
+Ordinary boundaries keep the selected authorized native driver active: no
 unconditional stop-continuation, new user command or full-project completion claim.
 Re-read live files/status. At N (the interval budget that ends in a mandatory review)
-or an early-review trigger, dispatch one real Sol/re-strategist and WAIT for the
+or an early-review trigger, dispatch one real `re-strategist` via OMP `@slow` and WAIT for the
 completed, verified review. The review must end in an executable decision —
 `extend_budget` or `revise_approach` for the same cycle, or an honest close with a
 successor task — and default then applies it (`python tools/re_workflow.py revise
@@ -121,7 +116,7 @@ points, not stops: exhausting N, an incomplete acceptance verdict or a needed ch
 of approach never ends the authorized run by itself, and at the10-start ceiling only
 honest closure and re-selection are allowed. Never re-dispatch a review for a state
 whose review already completed. After genuine
-cycle closure/archive and successor activation, dispatch real Luna once and WAIT
+cycle closure/archive and successor activation, dispatch `re-results-reporter` via OMP `@task` once and WAIT
 for required completed reporting before corresponding continuation. Failures stay
 pending and stop automation, not an endless retry. Never reset N/starts/accounting,
 drop a consumed start, rename the same task to gain budget, weaken acceptance,
@@ -167,54 +162,58 @@ No new plugin, watcher, daemon, scheduler, wrapper or filesystem ACL was added.
 See `docs/OPENCODE_OMO_ACTIVATION.md` for current readiness and rollback;
 `docs/OPENCODE_GOAL_VERIFICATION.md` preserves the earlier diagnostic proofs.
 
-## Specialists and authentication
+## OMP specialist roles and dispatch
 
-The native `re-strategist` / `re-results-reporter` definitions select discovered
-`openai/gpt-6.1-sol` high / `openai/gpt-6-luna` medium. The isolated profile starts
-without credentials; it does **not** inherit V2/OMP login. Do not copy credential
-files, extract tokens, supply API keys, or silently route these agents to DeepSeek.
-Native subscription access is not ready until the actual authentication/model
-checks described in the migration verification record pass.
+The existing `.omp/agents/` definitions route `re-strategist` through `@slow`
+and `re-results-reporter` through `@task`. OMP's current model assignments to
+those roles are operator-owned and may change at any time; the workflow imposes
+no model, provider or thinking-level allowlist and requires no project-file
+change when a role's model changes.
 
-Until then, the sole operational specialist transport is the **existing** bounded
-OMP bridge, not a new adapter. Supply a compact assignment file in the repository:
+The isolated OpenCode profile does not inherit OMP authentication. Do not copy
+credential files, extract tokens or supply credentials to bridge calls. Do not
+substitute OpenCode native subagents, the primary/default agent or another OMP
+role for lifecycle specialists.
+
+Use the existing bounded OMP bridge, not a new adapter. Supply a compact
+assignment file in the repository:
 
 ```powershell
 python tools/omp_specialist_bridge.py --agent re-strategist --assignment-file runs/<id>/assignment.md
 python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file runs/<id>/assignment.md
 ```
 
-Each invocation uses its existing `.omp/agents/` definition and @slow/@task role,
-fresh bounded session and shared checkout. Require `routing_verified: true` and
-completed status from the returned receipt; verify the actual child usage and output
-before acknowledging lifecycle work. No recursive or concurrent duplicate specialist.
-The reporter runs once per genuinely archived closed cycle, not per iteration.
-Ownership/archive/reset/recovery rules in `AGENTS.md` and the cycle protocol remain
-unchanged. A bounded requested specialist is not another autonomous primary.
+Each invocation uses the named `.omp/agents/` definition and its assigned OMP
+role, a fresh bounded session and the shared checkout. Accept lifecycle work
+only when the receipt verifies the actual invoked role, agent identity,
+successful execution, observed child usage and a non-empty final result.
+Provider/model usage is retained as factual provenance, never compared with a
+fixed expectation. Missing or unverifiable proof keeps the gate pending.
+Do not recursively or concurrently duplicate a specialist. Dispatch the
+reporter once per genuinely archived closed cycle, not per iteration.
+Ownership, archive/reset and recovery rules in `AGENTS.md` and the cycle
+protocol remain unchanged. A bounded requested specialist is not another
+autonomous primary.
 
-Optional native authentication, in the same isolated PowerShell environment:
-`& .\.vendor\opencode-1.19.3\node_modules\opencode-ai\bin\opencode.exe auth login --provider openai`.
-Choose the supported ChatGPT subscription
-browser method shown by the actual CLI; never choose API-key billing. This requires
-user interaction. Then verify both native child sessions' recorded model/provider
-and reasoning variant before switching transports. Do not run both dispatch paths.
 
-## Evidence, rollback and returning to OMP
+## Evidence and cross-environment handoff
 
-See `docs/OPENCODE_OMO_MIGRATION.md` for verified outcomes and limits. Complete
-migration diagnostics/config backups are under ignored `runs/omo-migration/`;
-`ROLLBACK.md` there includes exact restore steps and the saved offline V2 binary.
-No credentials are committed. The original V2 user configuration is preserved.
+See `docs/OPENCODE_OMO_MIGRATION.md` for migration provenance and
+`docs/OPENCODE_OMO_ACTIVATION.md` for this profile's activation evidence. These
+historical setup files do not select the future primary or authorize changing any
+OpenCode/OMP model or role configuration.
 
-Before rollback/OMP: cancel and quit OpenCode, leave STOP present, identify and stop
-only owned OpenCode/diagnostic children, run workflow status, and confirm no unfinished
-iteration or unresolved specialist lock. Restore global V2 only if desired:
-`npm uninstall -g opencode-ai`; `npm install -g @opencode/cli@2.0.32`.
-Restore backed-up project configs as one coherent unit, never the V2 database/auth.
-Do not start two primaries. Close the dedicated PowerShell terminal to discard its
-XDG overrides before using the original V2 profile. OMP configuration and role
-mappings were not changed. Always obtain cycle/budget/NEXT from current STATE and
-`re_workflow.py status`; historical migration baselines are not execution authority.
+To transfer from this OpenCode primary to OMP, use the shared handoff in
+`docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`: stop this native session with its verified
+`/cancel-ralph`/exit controls, confirm its loop/request/children and owner/session
+identity are inactive, run `python tools/re_workflow.py status`, and preserve
+STOP and every pending accounting/review/reporting gate. Process absence alone
+does not certify a handoff. A stale owner can be reconciled only with
+session-specific stop/exit and inactivity evidence. If an iteration is unfinished,
+resume the same begin and artifacts; never start a new ID until it is finished.
+An explicit OMP continue instruction selects OMP only after these checks pass.
+Do not restore/downgrade a database, change configuration, clear STOP or run both
+primaries.
 
 ### Roll back this activation to4.19.4
 

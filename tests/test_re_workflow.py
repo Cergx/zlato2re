@@ -149,11 +149,16 @@ class TestCycleWorkflow(unittest.TestCase):
         self.put(w.RESULTS, prefix + 'Незавершённая запись.')
         with self.assertRaises(w.WorkflowError): w.reported(self.root, 'C1')
         self.assertIsNotNone(w.read_status(self.root)['reporting'])
+        reports_before = self.get(w.REPORTS)
+        with self.assertRaisesRegex(w.WorkflowError, 'execute_reporting_pending'):
+            w.begin(self.root, 948)
+        self.assertEqual(self.get(w.REPORTS), reports_before)
         self.put(w.RESULTS, prefix + 'Результат учебной фикстуры, не игровое исследование.\n<!-- /re-result -->\n')
         self.assertEqual(w.reported(self.root, 'C1')['decision'], 'report_acknowledged')
         self.assertEqual(w.reported(self.root, 'C1')['decision'], 'already_acknowledged')
         self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'already_activated')
         self.assertIsNone(w.read_status(self.root)['reporting'])
+        self.assertEqual(w.begin(self.root, 948)['decision'], 'start_recorded')
 
     def test_default_accounting_does_not_rewrite_owner_plans_or_russian_results(self):
         self.put(w.RESULTS, 'Existing reporter-owned result.\n')
