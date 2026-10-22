@@ -39,3 +39,77 @@ No substantive1108 before all gates settle. Re-read live STATE/plan/status/mode/
 STOP/one-primary/ownership;only operator clears STOP. No new approval gate.
 
 Append durable starts/reports through tools/re_workflow.py after these gates.
+
+<!-- re-start {"iteration": 1108, "iteration_id": "Iteration1108", "cycle_id": "RE-C041", "started_utc": "2026-10-22T03:47:29.024264+00:00"} -->
+
+<!-- re-report {"iteration": 1108, "iteration_id": "Iteration1108", "cycle_id": "RE-C041", "outcome": "completed", "body_sha256": "f58af0b8d060597ca7de39742d2d68b1b61b916f0f77be43b4be3573f4e37b45"} -->
+# Iteration1108 - the authored 4502 cancel gets its consumer acceptance (RE-C041 r1)
+
+**Outcome: the 4502 sibling now has a consumer acceptance of its own.** The history of RE-C037/RE-C038 repeated that the
+4502 sibling "still evaluates to the authored close without a consumer acceptance of its own" (Iterations 1081-1084); that
+is closed here.
+
+## What was done
+
+The authored route was first traced through the port's own evaluator over the packaged D143 member and the configured RL_5
+save rows: 886 -> the reply 4391 -> the page 4394 with the replies 4443/4462/4502; the reply 4443 returns the page 9741 with
+the reply 568 AND the policy command 0x0400000A (`L2_1.P143_Zemfira`, `CMD_ALLY_ALL_TARGET`) - the actual order; the reply
+568 closes that page with no command at all; the reply 4502 returns `close_requested True` and nothing else - no state write,
+no policy, party, item or deferred command.
+
+A real Tk viewer harness (`runs/iteration1108-ally-cancel/viewer_verify.py`, built by patching the retained RE-C037 ally
+harness) then drove the COMPOSED route through the production viewer path - `open_zemfira_dialogue`,
+`select_calculated_zemfira_choice`, `close_calculated_zemfira_dialogue` - so the session state overrides carried:
+
+1. the order is established with the 4443 branch (POLICY_SET, the native code 1, the authored policy name, the admitted
+   companion);
+2. the authored 568 closes that page;
+3. the ORDINARY re-entry shows a page - the harness records the page it actually showed ([886, 892, 6645, 4391] in the
+   observed run) and takes the cancel from THAT page, because the D143 root selects its party page by `L23_zevfira_povtor`
+   and the 4443 branch writes no state;
+4. the reply 4502 (the authored cancel, row text "Ничего, я передумал.") closes the dialogue with an empty state and no
+   party command;
+5. the readback is taken from the STORED policy, recomputed after the close (`state['zemfira_policies'].readback(...)`) -
+   `state['zemfira_policy_result']` is refreshed only by a policy-carrying branch and still holds the 4443 result, so it is
+   recorded separately as the vacuity guard;
+6. the world movement resumes and settles on the cell [71, 79].
+
+**Result: the actual prior order survives the authored cancel** - the stored policy still reads POLICY_SET with the code 1,
+the authored policy name and the admitted companion after the close.
+
+## The discriminating contrast
+
+The initially unconfigured-order case is the contrast: the same cancel taken from the page 4394 without the 4443 order ever
+being applied leaves NO policy state at all (the readback is absent, because the cancel carries no policy command and
+`apply_zemfira_branch` therefore never creates one), while the composed arm reads POLICY_SET. The order, not the close, is
+what the readback reports. The close paths (`close_calculated_zemfira_dialogue`, `dismiss_zemfira_dialogue`) touch neither
+the policy state nor the session state, so a close-only ablation would be identical BY CONSTRUCTION and could not exclude a
+clear-on-close alternative - that alternative is excluded structurally by the code, not by an ablation, and is reported as
+such.
+
+## Acceptance
+
+Four arms, all clean (0 errors, 0 failures, 0 callback exceptions), and the realized scale is measured from the session's own
+output (the composed canvas 1024x768 at the requested scale 1, 512x384 at the requested scale 2):
+
+| arm | scale | realized scale | canvas | clean |
+|---|---|---|---|---|
+| ally-4502 (the composed route) | 1 | 1 | 1024x768 | yes |
+| ally-4502 | 2 | 2 | 512x384 | yes |
+| ally-4502-noorder (the contrast) | 1 | 1 | 1024x768 | yes |
+| ally-4502-noorder | 2 | 2 | 512x384 | yes |
+
+## Limits
+
+The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry
+were never observed, so this is a calculated composition and not native parity. The port's native ally DECISION stays
+unsupported (the readback reports POLICY_SET with decision None and the decision_limit). The order preservation is a property
+of the port's code path, not a native observation. The native 892/900 results, the native closure and the native re-entry stay
+unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete.
+
+## Next
+
+The interval continues: the next start must add the real required-input refusal/restoration with an actual same-session retry
+to this composed cancel route, and the matched close-only ablation must be reported as identical by construction rather than
+as an exclusion.
+<!-- /re-report -->

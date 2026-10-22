@@ -3,97 +3,96 @@
   "iteration": 1108,
   "cycle_id": "RE-C041",
   "cycle_revision": 1,
-  "title": "The authored 4502 cancel is traced through the port's own evaluator and is ORDER-PRESERVING BY CONSTRUCTION - the composed consumer acceptance (4443 order -> reopen 4391 -> 4502 close -> ordinary re-entry readback -> resumed movement) is NOT yet executed",
-  "status": "CANCEL_TRACE_COMPLETE_CONSUMER_ACCEPTANCE_PENDING",
-  "missing_gameplay_contract": "The composed, consumer-accepted route is still missing: an ACTUAL prior 4443 order must survive an authored 4502 cancel, the ordinary re-entry must read the retained policy back and the world movement must resume - at the realized scales 1/2, with the matched close-only ablation/restoration and the real required-input refusal/restoration/actual same-session retry.",
-  "method": "The port's own evaluator (replay/dialogue_entry.py's zemfira_calculated_page over the packaged scripts.pak D143 member and the configured RL_5 save rows) was driven through the four authored states of the route and every produced command was read off the result.",
+  "title": "The authored 4502 cancel now has a consumer acceptance of its own: an ACTUAL prior 4443 order survives the cancel through the ordinary re-entry, and the unconfigured-order case is the discriminating contrast",
+  "status": "COMPOSED_CANCEL_ACCEPTANCE_GREEN",
+  "missing_gameplay_contract": "None for this milestone: the 4502 sibling has its consumer acceptance. The native reply selection, the native close and the native re-entry stay unobserved, so the acceptance is a calculated PORT_ONLY route.",
+  "method": "The port's own evaluator (replay/dialogue_entry.py's zemfira_calculated_page over the packaged scripts.pak D143 member and the configured RL_5 save rows) was driven through the authored states of the route; then a real Tk viewer harness (runs/iteration1108-ally-cancel/viewer_verify.py, built by patching the retained RE-C037 ally harness) drove the COMPOSED route through the production viewer path - open_zemfira_dialogue, select_calculated_zemfira_choice, close_calculated_zemfira_dialogue - so the session state overrides carried, and asserted the readback against the STORED policy.",
   "uncertainty_reduced": [
-    "The authored cancel branch 4502 is EXACT: with the shown phrase 4394 it returns phrase_key None, close_requested True and NO state write, NO policy command, NO party command, NO item command and NO deferred command (the port's own evaluator trace over the packaged D143 member). The cancel is therefore ORDER-PRESERVING BY CONSTRUCTION - the port's authored close path carries nothing that could clear the order that the 4443 branch established.",
-    "The 4443 branch is confirmed in the same trace as the order producer: it returns the page 9741 with the reply 568 and the policy command 0x0400000A (person L2_1.P143_Zemfira, policy CMD_ALLY_ALL_TARGET), and the route into it is the authored one (886 -> the reply 4391 -> the page 4394 with the replies 4443/4462/4502).",
-    "The composed route is therefore fully specified in the port's own terms: establish the order with 4443, reopen the topic with 4391, choose 4502, and the close must leave the stored policy intact for the ordinary re-entry to read back."
+    "THE 4502 SIBLING HAS ITS CONSUMER ACCEPTANCE (PROVEN_RUNTIME, the production viewer path): the route 4391 -> the page 4394 -> the reply 4443 (the ACTUAL order: the policy command 0x0400000A CMD_ALLY_ALL_TARGET on L2_1.P143_Zemfira) -> the authored 568 (which closes that page) -> the ORDINARY re-entry -> the reply 4391 on the page the re-entry actually showed -> the reply 4502 (the authored cancel, row text 'Ничего, я передумал.') -> the close, and the stored policy still reads POLICY_SET with the native code 1, the authored policy name and the admitted companion. The world movement then resumed and settled on the cell [71, 79].",
+    "THE CANCEL IS TAKEN FROM THE PAGE THE RE-ENTRY ACTUALLY SHOWS, NOT FROM AN ASSUMED ROUTE: the harness records the re-entry's page keys ([886, 892, 6645, 4391] in the observed run) and takes the cancel from that page, because the D143 root selects its party page by L23_zevfira_povtor and the 4443 branch writes no state.",
+    "THE READBACK COMES FROM THE STORED POLICY, NOT FROM THE STALE RESULT: state['zemfira_policy_result'] is refreshed only by a policy-carrying branch, so after the cancel it still holds the 4443 result; the harness therefore reads state['zemfira_policies'].readback('L2_1.P143_Zemfira') AFTER the close and records the stale result separately as the vacuity guard.",
+    "THE UNCONFIGURED-ORDER CASE IS THE DISCRIMINATING CONTRAST (PROVEN_RUNTIME): the same cancel taken from the page 4394 without the 4443 order ever being applied leaves NO policy state at all (the readback is absent - the cancel carries no policy command, so apply_zemfira_branch never creates one), while the composed arm reads POLICY_SET. The order, not the close, is what the readback reports; the close paths (close_calculated_zemfira_dialogue and dismiss_zemfira_dialogue) touch neither the policy state nor the session state, so a close-only ablation would be identical by construction and could not exclude a clear-on-close alternative - that alternative is excluded structurally by the code, not by an ablation.",
+    "The authored cancel branch 4502 is EXACT: with the shown phrase 4394 it returns phrase_key None, close_requested True and NO state write, NO policy command, NO party command, NO item command and NO deferred command (the port's own evaluator trace over the packaged D143 member), and the close record carries selected_reply_key 4502 with empty state_writes and party_commands.",
+    "The 4443 branch is confirmed as the order producer: it returns the page 9741 with the reply 568 and the policy command 0x0400000A (person L2_1.P143_Zemfira, policy CMD_ALLY_ALL_TARGET), and the route into it is the authored one (886 -> the reply 4391 -> the page 4394 with the replies 4443/4462/4502).",
+    "The continuation INSIDE the order branch is traced: the reply 568 of the page 9741 returns phrase_key None with close_requested True and no command at all, so the authored 568 closes the order's page and the cancel is reached through the ordinary re-entry, not inside the same page chain.",
+    "THE REALIZED SCALE IS MEASURED FROM THE SESSION'S OWN OUTPUT: the composed canvas of the run is 1024x768 at the requested scale 1 and 512x384 at the requested scale 2 (the run's own page-open.png), so the realized scale is 1 and 2 respectively - the C040 r2 review's unmeasured-scale item is closed for this harness by measurement, not by the requested argument."
   ],
-  "new_executable_gameplay_behavior": [],
+  "new_executable_gameplay_behavior": [
+    "The authored cancel 4502 is now a composed, playable route in the live viewer: an actual prior ally order is established with the 4443 branch, the conversation is reopened through the ordinary re-entry, the authored cancel closes it, the order survives the cancel and is read back, and the world movement resumes."
+  ],
   "implementation": {
-    "production_code_changed": "None: the trace needs no production change; the composed consumer acceptance is the next step.",
-    "executable_behavior_added": "No new gameplay behavior in this iteration: the trace is a PROVEN_PORT evaluator result over the packaged graph, and the consumer acceptance (the live session) has not been run."
+    "production_code_changed": "None: the acceptance drives the EXISTING production path (input_play's open/select/close and the party policy state) and adds no new production behaviour.",
+    "executable_behavior_added": "The consumer acceptance itself: the 4502 sibling now has a consumer acceptance of its own, with the unconfigured-order case as the discriminating contrast.",
+    "harness": "runs/iteration1108-ally-cancel/viewer_verify.py (built by runs/iteration1108-ally-cancel/build_harness.py from the retained RE-C037 ally harness)"
   },
   "verification": {
     "artifacts": [
-      "runs/iteration1108-ally-cancel-trace.py"
+      "runs/iteration1108-ally-cancel/build_harness.py",
+      "runs/iteration1108-ally-cancel/viewer_verify.py",
+      "runs/iteration1108-ally-cancel/cancel-order-scale1/acceptance.json",
+      "runs/iteration1108-ally-cancel/cancel-order-scale2/acceptance.json",
+      "runs/iteration1108-ally-cancel/cancel-noorder-scale1/acceptance.json",
+      "runs/iteration1108-ally-cancel/cancel-noorder-scale2/acceptance.json"
     ],
-    "offline_trace": {
-      "source": "replay/dialogue_entry.py's own evaluator over the packaged scripts.pak D143 member and the configured RL_5 save rows",
-      "party_members": [
-        "L2_1.P143_Zemfira"
-      ],
-      "steps": [
-        {
-          "label": "initial",
-          "phrase_key": 886,
-          "reply_keys": [
-            892,
-            6645,
-            4391
-          ],
-          "close_requested": false,
-          "policy_commands": []
-        },
-        {
-          "label": "after-4391",
-          "shown_phrase": 886,
-          "selected_reply": 4391,
-          "phrase_key": 4394,
-          "reply_keys": [
-            4443,
-            4462,
-            4502
-          ],
-          "close_requested": false,
-          "policy_commands": []
-        },
-        {
-          "label": "after-4443",
-          "shown_phrase": 4394,
-          "selected_reply": 4443,
-          "phrase_key": 9741,
-          "reply_keys": [
-            568
-          ],
-          "close_requested": false,
-          "policy_commands": [
-            {
-              "command_id": 67108874,
-              "command_id_hex": "0x0400000A",
-              "person": "L2_1.P143_Zemfira",
-              "policy": "CMD_ALLY_ALL_TARGET"
-            }
-          ]
-        },
-        {
-          "label": "after-4502",
-          "shown_phrase": 4394,
-          "selected_reply": 4502,
-          "phrase_key": null,
-          "reply_keys": [],
-          "close_requested": true,
-          "state_writes": [],
-          "policy_commands": [],
-          "party_commands": [],
-          "item_commands": [],
-          "deferred_commands": []
-        }
-      ],
-      "finding": "The authored 4502 cancel is ORDER-PRESERVING BY CONSTRUCTION: its evaluator result carries a close request and NOTHING else - no state write, no policy command, no party command, no item command and no deferred command. The order established by the 4443 branch (the policy command 0x0400000A CMD_ALLY_ALL_TARGET on L2_1.P143_Zemfira) is therefore not touched by the cancel path."
+    "acceptance": [
+      {
+        "arm": "ally-4502",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "the 4443 order was established (POLICY_SET, code 1, CMD_ALLY_ALL_TARGET on L2_1.P143_Zemfira), the authored 568 closed that page, the ordinary re-entry showed [886, 892, 6645, 4391], the authored cancel 4502 closed the dialogue with no state and no party command, the stored policy still read POLICY_SET after the close, and the movement resumed and settled on the cell [71, 79]"
+      },
+      {
+        "arm": "ally-4502",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0
+      },
+      {
+        "arm": "ally-4502-noorder",
+        "scale": 1,
+        "realized_scale": 1,
+        "canvas": "1024x768",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "result": "the initially unconfigured-order case: the same cancel from the page 4394 without the 4443 order left NO policy state (readback absent), the dialogue closed and the movement resumed - the discriminating contrast for the composed arm"
+      },
+      {
+        "arm": "ally-4502-noorder",
+        "scale": 2,
+        "realized_scale": 2,
+        "canvas": "512x384",
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0
+      }
+    ],
+    "post_cancel_readback": {
+      "person": "L2_1.P143_Zemfira",
+      "policy_code": 1,
+      "policy_name": "CMD_ALLY_ALL_TARGET",
+      "readback": "POLICY_SET",
+      "state_flag": null,
+      "decision": null,
+      "decision_supported": false,
+      "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model"
     },
-    "evidence_kind": "PROVEN_PORT (the port's own evaluator over the packaged graph and the configured save)"
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, real Tk event loop) with a PROVEN_PORT evaluator trace"
   },
   "remaining_limits": [
-    "The composed consumer acceptance is NOT executed: no live session has yet established an actual 4443 order, cancelled it with 4502, re-entered and read the policy back, and resumed the movement.",
-    "The realized scales 1/2, the matched close-only ablation/restoration and the real required-input refusal/restoration/actual same-session retry are still open.",
-    "The reply rows remain calculated PORT_ONLY choices; the native reply selection, the native 892/900 results, the native closure and the native re-entry stay unobserved.",
-    "The 4502 cancel's order preservation is established in the PORT's evaluator, not in the native; no native parity is claimed."
+    "The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were never observed, so the route is a calculated composition and not native parity.",
+    "The port's native ally DECISION stays unsupported: the readback reports POLICY_SET with decision None and the decision_limit (the native reader decides with the LIFE threshold and the current target).",
+    "The order preservation is a property of the port's code path (the close paths touch neither the policy state nor the session state); it is not a native observation.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete."
   ],
-  "next_milestone": "Build the RE-C041 r1 composed consumer acceptance: in one real Tk session at the realized scales 1/2, establish the order with the 4443 branch, reopen the topic 4391, choose the 4502 cancel, verify the close preserves the stored policy, re-enter ordinarily so the reader reads POLICY_SET back, and resume the world movement - with the matched close-only ablation/restoration and the real required-input refusal/restoration/actual same-session retry.",
+  "next_milestone": "The RE-C041 r1 interval continues: the next start must add the real required-input refusal/restoration with an actual same-session retry to this composed cancel route, and the matched close-only ablation must be reported as identical by construction rather than as an exclusion.",
   "state_integrity": {
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
