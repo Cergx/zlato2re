@@ -1,11 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C041","revision":1,"review_baseline":1107,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C041","revision":2,"review_baseline":1109,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C041r1/G2,N3,baseline/review1107,0/3 interval,cycle0/10,firstunused1108,
-review by1110/standing early criteria. Selected outcome:composed authored4502
-cancel preserving an actual prior4443 party order/session through ordinary
-close/re-entry/readback and resumed movement,with initial NO_POLICY contrast.
+RE-C041r2/G2,N3 NEW,baseline1107,review1109,0/3 interval,cycle2/10,
+firstunused1110,review by1112/standing early criteria. SAME composed authored
+4502 cancel outcome; r1 PARTIAL,acceptance_met:false,cycle OPEN.
+Preserve both completed canonical starts/reports1108/1109 verbatim below.
+Real close/stored-policy/movement and eight clean Tk sessions supported;
+post4502 actor re-entry,close-connection ablation/restoration,real source
+refusal/restoration/retry and full retained consumer proof remain unmet.
 Calculated/admitted/PORT_ONLY,NOT native AI/reply parity or C040 continuation.
 
 RE-C040 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1098–1107=10/10 unique
@@ -30,14 +33,17 @@ Final review:reviews/review-RE-C040-r3.md qualifies canonical historical claims,
 including1105 full admission,1106 observed creation failure and1107 same-actor
 recipe/unfinished-count assertions. Canonical archived bodies are NOT rewritten.
 
+Review:reviews/review-RE-C041-r1.md. Verbatim r1 pre-revision plan/reports and
+pre-edit global/actions are preserved at reviews/archive/RE-C041/;revision
+closure declares cycle_closed:false. No report reset or closed-cycle reporter.
 Parent verifies completed specialist/provider metadata and ready receipt
-reviews/transitions/RE-C040-to-RE-C041.json via verify-transition,aligns factual
-STATE/sole NEXT preserving1107/lessons/history,then activate/status,ONE fresh
-existing @task re-results-reporter using
-reviews/archive/RE-C040/reporter-inputs.json;wait/verify/ack closed-C040 reporting.
-No substantive1108 before all gates settle. Re-read live STATE/plan/status/mode/
-STOP/one-primary/ownership;only operator clears STOP. No new approval gate.
-
+reviews/transitions/RE-C041-r1-to-r2.json via verify-revision,aligns factual
+STATE/sole NEXT preserving1109/history/lessons,then revise/status,NOT activate.
+C040 reporting already acknowledged;historical closures/receipts unchanged.
+No substantive1110 before application/live STATE/plan/status/mode/STOP/
+one-primary/ownership gates;only operator clears STOP. No new approval gate.
+Canonical bodies retain their historical claims;the review explicitly qualifies
+their full-acceptance,identical-close-ablation and required-source assertions.
 Append durable starts/reports through tools/re_workflow.py after these gates.
 
 <!-- re-start {"iteration": 1108, "iteration_id": "Iteration1108", "cycle_id": "RE-C041", "started_utc": "2026-10-22T03:47:29.024264+00:00"} -->

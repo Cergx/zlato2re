@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "status": "pre_revision_preserved",
+  "cycle_id": "RE-C041",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "iterations": [
+    1108,
+    1109
+  ],
+  "counted_starts": 2,
+  "recorded_outcomes": {
+    "1108": "completed",
+    "1109": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "old_review_baseline": 1107,
+  "old_N": 3,
+  "unused_old_interval_starts": 1,
+  "next_review_baseline": 1109,
+  "next_N": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C041/task-plan-r1.md",
+      "sha256": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C041/iteration-reports-before-r2.md",
+      "sha256": "53f3f563e63fe1155fe7bd74c284014e75b5213dcf56efa1c31ebaf4e395f570"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C041/global-plan-before-r2.md",
+      "sha256": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C041/user-actions-before-r2.md",
+      "sha256": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514"
+    }
+  ],
+  "canonical_report_suffix_sha256": "71ad3f92ca16e126b12ecaab71efad0d53aeb974727d2f23a72d13008e7e1ca8",
+  "original_completed_means_sha256": "a03e8b582572bd4f7bd39eba9539e2a4888a6ab1841a21b0d98a46265e3ff733",
+  "original_workflow_status_sha256": "46a01f4014ad29b80fcc93d5736c7749587731c33363ae68d376beced4c369c2",
+  "original_state_sha256": "4526a5b3fc2636e26db2d8c3d1badd2cec817d542b8ac7703026f7a24bdefd3a"
+}

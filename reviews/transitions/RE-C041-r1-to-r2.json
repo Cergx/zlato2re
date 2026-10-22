@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C041-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C041",
+  "next_cycle": "RE-C041",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1109,
+  "preserved_iterations": [
+    1108,
+    1109
+  ],
+  "review_path": "reviews/review-RE-C041-r1.md",
+  "next_plan_sha256": "3da34e3e6a2eaba22fec427c03b63b186c454b64b14ffcb9fd50aff8ca528383",
+  "global_plan_sha256": "5b1abc7a697718a7dff5920e21ef1a1d3e5a00aaf5daeeba6b2ac0851a23e743",
+  "user_actions_sha256": "7632670b2db36c8df2baa39f355ad4193d8f257722d20629dffd8e9b6e2f558d",
+  "reports_sha256": "7277219d7bfed99688e9a3c7edb3b26e44565c751e9fe7e1026ef94affb0a399",
+  "review_sha256": "1f34fa7031eeae3235b4d6d14ec8c8f4b883c3342c078811c6f513ed6912e9cf",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C041/task-plan-r1.md",
+      "sha256": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C041/iteration-reports-before-r2.md",
+      "sha256": "53f3f563e63fe1155fe7bd74c284014e75b5213dcf56efa1c31ebaf4e395f570"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C041/revision1-closure.json",
+      "sha256": "365f68161eadb623c04ca17f0384a6bdd136e83e496231a88e07ff3f9da31aec"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C041/global-plan-before-r2.md",
+      "sha256": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C041/user-actions-before-r2.md",
+      "sha256": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C041/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C041/revision2-verification.json",
+  "verification_sha256": "a676c3dcb817a8f9402ca9eb44c2654680c83a4434114ae310c796c745c51650",
+  "recovery_path": "reviews/transitions/RE-C041-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "7c941cc5d6114e7ab6a7da52266527b2c3f9593e7fa62ead0380146d70e0970a",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1107,
+  "cycle_started_iterations": 2,
+  "old_interval_starts_consumed": 2,
+  "old_interval_budget": 3,
+  "old_interval_unused_starts": 1,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1110,
+  "review_by_iteration": 1112,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 8,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "71ad3f92ca16e126b12ecaab71efad0d53aeb974727d2f23a72d13008e7e1ca8",
+  "original_completed_means_sha256": "a03e8b582572bd4f7bd39eba9539e2a4888a6ab1841a21b0d98a46265e3ff733",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Keep Iteration:1109 and both completed canonical milestones,all history/lessons/mode/authorization;record r1 PARTIAL,acceptance_met:false,cycle OPEN2/10 rather than achieved original acceptance.",
+    "Retain supported calculated4502 close,actual4443 stored policy after close,movement and eight clean frame-measured scale1/2 sessions;no production behavior was added.",
+    "policy_after_reentry/cancel_reentry_page_keys are BEFORE4502 after568,not post-cancel actor re-entry. Readback after4502 is fresh stored state,not stale policy result.",
+    "No cancel-to-close ablation ran. Policy invariance does not make presentation/modal movement identical;structural non-clearing plus no-order contrast cannot replace the original close-connection discrimination/restoration.",
+    "1109 mutates the in-memory roster and removes a known literal from POLICY_CODES,not the authored policy name or a packaged source;refusal occurs before any order exists. Retain as supplementary input guards,not proof an existing order survives a cancel-source refusal.",
+    "Initial-page/final-world images do not retain4394/4502,refusal/restoration/postcancel re-entry;world_state omits original owner/items/quests/diary/RNG invariants and conflates None/empty state.",
+    "All42 source pins per result match current files,but are exit-time/incomplete actual input pins;the1108 order arms do not match retained1108 harness hash. Do not reattribute old output or overwrite it.",
+    "Remove stale appended1108 activation/reporter NEXT instruction and mandatory third-r1-start wording;C040 reporting is already acknowledged. Native loaded-actor output arbitration is C040 same unmet goal,not selected;predecessor did not prove character-page universal impossibility.",
+    "Only after completed specialist/provider verification and verify-revision,align sole NEXT,apply revise/status;do not activate/reset/report/rename or redispatch this completed review. No new RE before application/live gates."
+  ],
+  "current_next_exact": "Verify completed specialist/provider metadata and reviews/transitions/RE-C041-r1-to-r2.json with verify-revision;align factual STATE/sole NEXT preserving1109/history/lessons and r1 review qualifications;apply revise/status,NOT activate. SAME RE-C041r2/G2,N3 NEW,baseline1107,review1109,0/3 interval,cycle2/10,firstunused1110,review by1112/standing early criteria. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;begin1110 ONCE and finish actual4502 -> POST-cancel ordinary actor re-entry/fresh stored-policy readback -> world movement,with cancel-to-close-only ablation/same-session restoration/retry,real required-source refusal/restoration/retry,phase-specific frames and original preservation on pinned realized-scale1/2 inputs. No C040 arbitration,capacity,native AI/reply parity,reporter/reset/rename,extra approval or project-done claim. Only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C041-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C041-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Reviewer verifies only;default owns STATE/NEXT,status and application after provider metadata verification. No closed cycle or reporter due.",
+  "unresolved_blocker": null
+}

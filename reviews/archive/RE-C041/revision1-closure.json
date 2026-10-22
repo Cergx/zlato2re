@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C041",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "partial",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "iteration_range": [
+    1108,
+    1109
+  ],
+  "iterations": [
+    1108,
+    1109
+  ],
+  "counted_starts": 2,
+  "completed_reports": 2,
+  "recorded_outcomes": {
+    "1108": "completed",
+    "1109": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "baseline_iteration": 1107,
+  "review_baseline": 1107,
+  "N": 3,
+  "interval_iterations": [
+    1108,
+    1109
+  ],
+  "interval_starts_consumed": 2,
+  "unused_interval_starts": 1,
+  "next_review_baseline": 1109,
+  "next_N": 3,
+  "first_unused_iteration": 1110,
+  "review_by_iteration": 1112,
+  "remaining_cycle_capacity": 8,
+  "cycle_hard_max": 10,
+  "outcome": "PARTIAL original acceptance: calculated4502 closes,stored actual4443 policy survives,movement resumes;post4502 actor re-entry,close-connection ablation/restore,real required-source refusal/restore/retry,phase frames and preservation/pins remain unmet. SAME cycle;C040 native-output hunt not selected.",
+  "review_path": "reviews/review-RE-C041-r1.md",
+  "review_sha256": "1f34fa7031eeae3235b4d6d14ec8c8f4b883c3342c078811c6f513ed6912e9cf",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C041/task-plan-r1.md",
+      "sha256": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C041/iteration-reports-before-r2.md",
+      "sha256": "53f3f563e63fe1155fe7bd74c284014e75b5213dcf56efa1c31ebaf4e395f570"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C041/global-plan-before-r2.md",
+      "sha256": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C041/user-actions-before-r2.md",
+      "sha256": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514"
+    }
+  ],
+  "canonical_report_suffix_sha256": "71ad3f92ca16e126b12ecaab71efad0d53aeb974727d2f23a72d13008e7e1ca8",
+  "original_completed_means_sha256": "a03e8b582572bd4f7bd39eba9539e2a4888a6ab1841a21b0d98a46265e3ff733",
+  "report_reset": false,
+  "reporter_required": false
+}

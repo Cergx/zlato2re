@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "kind": "strategist_read_only_revision_verification",
+  "cycle_id": "RE-C041",
+  "revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "accounting": {
+    "starts": [
+      1108,
+      1109
+    ],
+    "reports": [
+      1108,
+      1109
+    ],
+    "outcomes": {
+      "1108": "completed",
+      "1109": "completed"
+    },
+    "unfinished": [],
+    "failed": [],
+    "interrupted": [],
+    "r1_interval_consumed": 2,
+    "r1_interval_budget": 3,
+    "review_baseline": 1109,
+    "new_N": 3,
+    "cycle_count": 2,
+    "hard_max": 10,
+    "first_unused": 1110,
+    "review_by": 1112
+  },
+  "verbatim_preimages_verified": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C041/task-plan-r1.md",
+      "sha256": "62f54575b91cb04182d33e30f44002359a09bb0a7b11a86bd733d43bd4cf2057"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C041/iteration-reports-before-r2.md",
+      "sha256": "53f3f563e63fe1155fe7bd74c284014e75b5213dcf56efa1c31ebaf4e395f570"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C041/global-plan-before-r2.md",
+      "sha256": "da4571dd6771791e39250b542e3a9d209dbad6480253d7f4b977e28010bcc838"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C041/user-actions-before-r2.md",
+      "sha256": "662a7ce1905aad3b47b56c424ffc25b7ef5d823d8d88671fc612f82c44bbd514"
+    }
+  ],
+  "canonical_report_suffix_sha256": "71ad3f92ca16e126b12ecaab71efad0d53aeb974727d2f23a72d13008e7e1ca8",
+  "canonical_report_suffix_unchanged": true,
+  "original_completed_means_sha256": "a03e8b582572bd4f7bd39eba9539e2a4888a6ab1841a21b0d98a46265e3ff733",
+  "original_completed_means_unchanged": true,
+  "untouched_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "4526a5b3fc2636e26db2d8c3d1badd2cec817d542b8ac7703026f7a24bdefd3a",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "46a01f4014ad29b80fcc93d5736c7749587731c33363ae68d376beced4c369c2"
+  },
+  "retained_acquisition_population": [
+    {
+      "path": "runs/iteration1108-ally-cancel/cancel-noorder-scale1/acceptance.json",
+      "sha256": "debadf46cf5160c66e272a1f9ef8a540b11a9b4d8610faff85493bf855fd7e0b",
+      "arm": "ally-4502-noorder",
+      "requested_scale": 1,
+      "composed_frame_size": [
+        1024,
+        768
+      ],
+      "frame_measured_realized_scale": 1,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": true,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1108-ally-cancel/cancel-noorder-scale2/acceptance.json",
+      "sha256": "03b418b9f26a47fd3635b08f25b73737a67978e8f0c1e8ecb65d7eea0101e460",
+      "arm": "ally-4502-noorder",
+      "requested_scale": 2,
+      "composed_frame_size": [
+        512,
+        384
+      ],
+      "frame_measured_realized_scale": 2,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": true,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1108-ally-cancel/cancel-order-scale1/acceptance.json",
+      "sha256": "f8da28466b05cc3152b87e100c95a0bcda8dbc52f453465f15125e06a118cc54",
+      "arm": "ally-4502",
+      "requested_scale": 1,
+      "composed_frame_size": [
+        1024,
+        768
+      ],
+      "frame_measured_realized_scale": 1,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": false,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1108-ally-cancel/cancel-order-scale2/acceptance.json",
+      "sha256": "c141ec2f614d5c57d1351e1bb5c32190b585f1eaf01312878e94bd381204d474",
+      "arm": "ally-4502",
+      "requested_scale": 2,
+      "composed_frame_size": [
+        512,
+        384
+      ],
+      "frame_measured_realized_scale": 2,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": false,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1109-ally-cancel-refusal/refused-unsupported-policy-scale1/acceptance.json",
+      "sha256": "0a942121b10fc6fefdfe33ac9deefbfcd9c9c0217b888e0d0a4ac16a5e0add6a",
+      "arm": "ally-unsupported-policy",
+      "requested_scale": 1,
+      "composed_frame_size": [
+        1024,
+        768
+      ],
+      "frame_measured_realized_scale": 1,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": true,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1109-ally-cancel-refusal/refused-unsupported-policy-scale2/acceptance.json",
+      "sha256": "b18c7bb9785d4ce68d1611ab74b17cd9da48bf06c8a09670cf9bccb066540380",
+      "arm": "ally-unsupported-policy",
+      "requested_scale": 2,
+      "composed_frame_size": [
+        512,
+        384
+      ],
+      "frame_measured_realized_scale": 2,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": true,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1109-ally-cancel-refusal/refused-wrong-actor-scale1/acceptance.json",
+      "sha256": "09ec27f8f5da45ff379491b71cdf469709925213622f454d9beb6b1da8d092d7",
+      "arm": "ally-wrong-actor",
+      "requested_scale": 1,
+      "composed_frame_size": [
+        1024,
+        768
+      ],
+      "frame_measured_realized_scale": 1,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": true,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    },
+    {
+      "path": "runs/iteration1109-ally-cancel-refusal/refused-wrong-actor-scale2/acceptance.json",
+      "sha256": "6c4bd4bf1ad64ca3708a29388fb8c3bef6e282232d515b94be0a4a1474c348de",
+      "arm": "ally-wrong-actor",
+      "requested_scale": 2,
+      "composed_frame_size": [
+        512,
+        384
+      ],
+      "frame_measured_realized_scale": 2,
+      "clean_exit": true,
+      "error_count": 0,
+      "failure_count": 0,
+      "callback_error_count": 0,
+      "quit_phase_count": 1,
+      "resumed_cell": [
+        71,
+        79
+      ],
+      "source_pin_count": 42,
+      "recorded_source_pins_match_current": true,
+      "recorded_harness_hash_matches_current": true,
+      "post4502_actor_reentry_observed": false,
+      "cancel_close_connection_ablation": false,
+      "real_required_source_refusal": false,
+      "frame_files": [
+        "page-open.png",
+        "play_last.png",
+        "play_start.png"
+      ]
+    }
+  ],
+  "owner_hashes": {
+    "next_plan_sha256": "3da34e3e6a2eaba22fec427c03b63b186c454b64b14ffcb9fd50aff8ca528383",
+    "global_plan_sha256": "5b1abc7a697718a7dff5920e21ef1a1d3e5a00aaf5daeeba6b2ac0851a23e743",
+    "user_actions_sha256": "7632670b2db36c8df2baa39f355ad4193d8f257722d20629dffd8e9b6e2f558d",
+    "reports_sha256": "7277219d7bfed99688e9a3c7edb3b26e44565c751e9fe7e1026ef94affb0a399",
+    "review_sha256": "1f34fa7031eeae3235b4d6d14ec8c8f4b883c3342c078811c6f513ed6912e9cf"
+  },
+  "verification_limits": [
+    "Retained run inspection,not new runtime acceptance",
+    "Frame dimensions independently measured from retained composed image,not desktop readback",
+    "Source and harness digests collected by producer at exit;not all configured input/acquisition identity",
+    "No tests/builds/research/game/agents/staging/commit;no closed cycle or reporter"
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": []
+}

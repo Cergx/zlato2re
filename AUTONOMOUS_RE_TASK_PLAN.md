@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C041","revision":1,"status":"active","type":"composed authored cancel preserving party order through dialogue close/re-entry and resumed movement","global_milestone":"G2","baseline_iteration":1107,"review_baseline":1107,"N":3,"latest_review":"reviews/review-RE-C040-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C041","revision":2,"status":"active","type":"composed authored cancel preserving party order through dialogue close/re-entry and resumed movement","global_milestone":"G2","baseline_iteration":1107,"review_baseline":1109,"N":3,"latest_review":"reviews/review-RE-C041-r1.md"} -->
 
 # RE-C041 — Cancel an ally-order conversation without losing the existing order
 
@@ -12,9 +12,12 @@ consume the retained policy, and resume world movement. Compare the initially
 unconfigured-order case. This is a composed playable cancellation/continuation,
 not a standalone branch count, new AI decision or native reply-input campaign.
 
-**RE-C041 r1/G2,N3,baseline/review1107,0/3 interval,cycle0/10,
-firstunused1108,review by1110** or standing early criteria. N is a finite
-maximum, not three compulsory query tasks. Review on achieved outcome early.
+**RE-C041 r2/G2,N3 NEW,baseline1107,review1109,0/3 interval,cycle2/10,
+firstunused1110,review by1112** or standing early criteria. r1 used1108/1109,
+2/3 starts,two completed canonical reports,no failed/interrupted/unfinished IDs.
+Independent r1 review is PARTIAL,acceptance_met:false;cycle stays OPEN.
+One unused r1 start is not a quota or permission to skip revision application.
+N is a finite maximum; review early on actually achieved original acceptance.
 
 **RE-C040 CLOSED PARTIAL finalr3/G3,1098–1107=10/10:** ten finalized reports,
 nine completed and1107 partial; no unfinished/failed/interrupted IDs.
@@ -25,10 +28,10 @@ effective-consumer acceptance remain unmet. Preserve all starts/reports and
 original gates in closure/archive. No r4 or renamed native-output hunt.
 C038/C039 and prior closures stay unchanged. Whole project incomplete.
 
-Parent applies only after completed specialist/provider metadata verification,
-verify-transition and factual STATE/NEXT alignment, then activate/status and
-ONE verified closed-C040 reporter through existing @task. No substantive1108
-before that reporting settles. The plan selects the outcome, not a second primary.
+Parent verifies completed specialist/provider metadata and verify-revision,
+aligns factual STATE/sole NEXT,then applies revise/status,NOT activate.
+No reporter,report reset,cycle rename or substantive1110 before application.
+Closed-C040 reporting is already acknowledged; do not dispatch it again.
 
 ## Why this distinct outcome
 
@@ -40,12 +43,13 @@ Real prior4443 order distinguishes preservation from silently resetting to the
 initial NO_POLICY state; the initial case guards against inventing an order.
 No full party AI, nonzero LIFE/threshold admission or combat is required.
 
-The suggested character-page/native-output arbitration is exactly C040's unmet
-goal, not a distinct successor. Its fresh-creation recipe and slot1 loader do
-not yet share actor/sample identity. Park it with all retained clues and gates.
-C038 ally-state inputs, native892/900 interaction, appearance, rarity, travel,
-terrain, voice and checkpoint polish remain unselected, not completed. A bounded
-calculated cancel is useful independently; no native4502 selection/parity claim.
+The suggested loaded-actor native-output arbitration is exactly C040's unmet
+goal,not a distinct successor. Its fresh-creation recipe and slot1 loader do
+not yet share actor/sample identity; the prior review did NOT establish a
+universal character-page impossibility. Park it with all original gates.
+C038 ally-state inputs,native892/900,appearance,rarity,travel,terrain,voice and
+checkpoint polish remain unselected,not completed. Finish this supported
+composition before choosing another goal; no native4502 input/parity claim.
 
 ## Required reuse and source/caller dependencies
 
@@ -111,6 +115,55 @@ milestone does not complete this target. Tests only for plausible consumer-visib
 behavior/error/state-transition bugs; no copied keys, wiring or wording pins.
 Parent owns execution/verification; this reviewer runs no implementation/tests.
 
+## r2 method correction: finish the ORIGINAL outcome
+
+Retained1108/1109 already show the real4443 order,568 close,re-entry BEFORE4502,
+the calculated4502 close,fresh stored-policy readback and movement to[71,79].
+Eight real-Tk sessions return clean at frame-measured scales1/2;production is
+unchanged. Preserve these observations and all original gates below.
+
+- **Actually re-enter AFTER4502.** Existing after_4502 goes directly to movement/
+  Quit;policy_after_reentry is from the earlier568 close. Use the normal
+  current-camera actor control after cancel,observe the actual page and fresh
+  stored-policy readback,close normally and resume movement. Do not reapply4443
+  before checking or use the stale zemfira_policy_result as retained-order proof.
+  Keep the initially unconfigured contrast without manufacturing a policy.
+- **Ablate the close CONNECTION,not policy application.** Remove only4502's
+  calculated cancel-to-delivery/presentation-close call in throwaway execution;
+  keep authored result,apply_zemfira_branch,actual order,reply controls and world
+  input live. Presentation must remain open and block movement. Restore that
+  connection in the SAME session and actually retry4502;observe cleared choices/
+  presentation,post-cancel re-entry/readback and movement. Policy equality is
+  expected in both arms;it does not make presentation/modal behavior identical.
+  Structural non-clearing of policy and the no-order contrast do not replace
+  this original close discriminator. No permanent test hook/production bypass.
+- **Exercise a REAL required source through the real resolver/caller.** After
+  establishing the order,make the required D143 graph or actual entry source
+  unavailable/corrupt in a project-local disposable input copy consumed by the
+  production path;do not mutate protected inputs. Retain the visible refusal,
+  still-active page/order and no delivered result;restore the source and retry
+  the same cancel route in-session without private-cache reset. Trace which
+  producer actually rereads the source before selecting the intervention.
+  Existing empty-roster/POLICY_CODES-deletion arms are supplementary in-memory
+  guards BEFORE an order exists,not this source gate. Do not use an always-
+  raising whole-resolver replacement as sole source proof.
+- **Retain the actual missing phases on one pinned revision at scales1/2.**
+  Save full frames/fixed semantic regions for4394/4502,ablated close,source
+  refusal,each restoration/retry,cleared dialogue and post-cancel actor re-entry.
+  Existing page-open.png is886,not4394;play_last alone is insufficient.
+  Compare live presentation/choice state,roster/policy/session and the original
+  owner/items/quests/diary/RNG invariants,distinguishing None from empty state.
+  Pin production,harness,actual PAK/save/snapshot inputs and intervention
+  identities before/at acquisition;existing42 source hashes are exit-time.
+  Observe actual movement/settling and normal callback-clean Quit. Preserve old
+  outputs;use distinct immutable paths,not borrowed frames or a rerun overwrite.
+
+These are dependent gates of the existing cancellation outcome,not four new
+subsystems or compulsory starts. Reuse current production closures/callers and
+finite after/settle harness; default may repair demonstrated in-scope defects
+and follow local required producers without a new review. Do not add native AI,
+new policy UI,capacity or a general source/provenance framework as prerequisites.
+
 ## Completed means
 
 One retained composed scale1/2 consumer matrix demonstrates the authored4502
@@ -125,18 +178,19 @@ than calling a script trace, fixture or bare close flag completion.
 
 ## Review, bottlenecks and boundaries
 
-Review after3 new unique starts above1107 (by1110), or early on achieved outcome,
-materially invalidated route/scope, necessary protected-file change or repeated
-equivalent failures with no useful in-plan alternative. Local query/harness
-repairs and following dependencies stay in-plan; no review per local obstacle.
-Hard ceiling10 unique starts, including failed/interrupted work, remains.
-No renamed C040 hunt or C038 native-state repair under C041.
+Review after3 NEW unique starts above1109 (by1112),or early on achieved original
+acceptance,materially invalidated route/scope,necessary protected-file change or
+repeated equivalent failures with no useful in-plan alternative. Local query/
+harness repairs and required producers stay in-plan; no review per obstacle.
+Hard ceiling10 unique cycle starts including failed/interrupted work remains;
+1108/1109 stay counted. No renamed C040 hunt or C038 native-state repair.
 
-C040r3 start-count proxy: one admission repair, one static route investigation,
-one unexecuted route-pinning milestone; zero native-output/effective-positive
-acquisitions. Fragmented queries and overstated matrix acceptance did not finish
-the outcome. CPU/time/usage/speedup unmeasured. Prefer actual composed execution;
-no speculative optimization, new observer/cache/provenance framework or driver.
+r1 observed proxy:two acceptance-only starts,eight clean Tk sessions,zero
+production changes,cancel-close ablation sessions,post4502 re-entry observations
+or real required-source refusal sessions. The bottleneck is target/ordering
+drift and inherited harness assumptions,not measured CPU cost. Time/usage/
+speedup unmeasured. Reuse supported composition;no new observer/cache/telemetry/
+driver,query quota or broad scan. C040r3's partial closure stays unchanged.
 
 Resolve roots via automation.host_paths before each mutation; outputs inside
 project_root, game/runtime changes only runtime/disposable/work. Authoritative/
@@ -153,11 +207,12 @@ UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
 
 ## Transition provenance
 
-Final review: reviews/review-RE-C040-r3.md. Verbatim final C040r3 plan/reports,
-pre-close global/actions and closure: reviews/archive/RE-C040/.
-Ready closed-cycle receipt LAST: reviews/transitions/RE-C040-to-RE-C041.json.
-Reporter inputs: reviews/archive/RE-C040/reporter-inputs.json.
-Default verifies provider metadata/verify-transition, aligns STATE/sole NEXT
-preserving Iteration1107/lessons/history and review qualifications, then activate,
-status, ONE closed-C040 reporter/wait/verify/ack and live gates before begin1108.
-No changes to prior closures/reporting and no new approval or project-done claim.
+Interval review:reviews/review-RE-C041-r1.md. Verbatim r1 plan/reports and
+pre-edit global/actions:reviews/archive/RE-C041/. Revision closure explicitly
+declares cycle_closed:false;canonical report suffix and original Completed
+means stay unchanged. Pre-revision recovery precedes edits.
+Ready revision receipt LAST:reviews/transitions/RE-C041-r1-to-r2.json.
+Parent verifies provider metadata/verify-revision,aligns STATE/sole NEXT
+preserving1109/lessons/history and review qualifications,then revise/status.
+No activate,report reset or closed-cycle reporter;C040 historical transition/
+reporting and every prior closure stay unchanged. No extra approval/project done.
