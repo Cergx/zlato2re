@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C041-to-RE-C042",
+  "status": "verified_before_ready_receipt",
+  "reviewer_scope": "Owner documents/archives only;no runtime,tests,builds,implementation,evidence,STATE,status,LOOP,results,agents,staging or commit.",
+  "checks": {
+    "verbatim_archives_verified_before_owner_replacement": true,
+    "verbatim_archives_rechecked_before_report_reset": true,
+    "all_five_canonical_body_hashes_match": true,
+    "archive_unique_start_and_report_ids": [
+      1108,
+      1109,
+      1110,
+      1111,
+      1112
+    ],
+    "new_report_accounting_empty": true,
+    "next_plan_baseline_matches_state1112": true,
+    "new_budget": 4,
+    "nonowner_hashes_unchanged": true,
+    "all_output_paths_inside_resolved_project_outside_protected_roots": true,
+    "selective_final_owner_reads_completed": true,
+    "ready_receipt_written_after_this_artifact": true
+  },
+  "canonical_reports": [
+    {
+      "iteration": 1108,
+      "body_sha256": "f58af0b8d060597ca7de39742d2d68b1b61b916f0f77be43b4be3573f4e37b45"
+    },
+    {
+      "iteration": 1109,
+      "body_sha256": "135165f6cbc8729f418272cb7a2a8f0a4c3a3c0d9342450cf1ec602e8b2360a6"
+    },
+    {
+      "iteration": 1110,
+      "body_sha256": "e44bbdc3e6a7045b499c17a1bbdcc7d32cabe97f775bd4032823a7a7a1f4a797"
+    },
+    {
+      "iteration": 1111,
+      "body_sha256": "83cab997e2da3d02e23d3595a50ca2aa39e1f951f6b1ace462564e24f52fe64c"
+    },
+    {
+      "iteration": 1112,
+      "body_sha256": "5e0f708614588aa612619f4fe824083953fde23b07832976d87a0d41ee0bb2ea"
+    }
+  ],
+  "modified_paths_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769",
+    "AUTONOMOUS_RE_REPORTS.md": "3a7b732337c4212e93e5a08232f4d935a2635bbcefb48531e1d5df383174397c",
+    "reviews/review-RE-C041-r2.md": "8c74b8cbc6ded540981ac1ed5b9ea67a82ccfeb94b45ff0303de18c20ccda75c",
+    "reviews/archive/RE-C041/task-plan-r2.md": "3da34e3e6a2eaba22fec427c03b63b186c454b64b14ffcb9fd50aff8ca528383",
+    "reviews/archive/RE-C041/iteration-reports.md": "9357bd6a07ff40f5905e928c8c0dce8045eb9e9566edb230b7672e9fd5e399a4",
+    "reviews/archive/RE-C041/global-plan-before-close.md": "5b1abc7a697718a7dff5920e21ef1a1d3e5a00aaf5daeeba6b2ac0851a23e743",
+    "reviews/archive/RE-C041/user-actions-before-close.md": "7632670b2db36c8df2baa39f355ad4193d8f257722d20629dffd8e9b6e2f558d",
+    "reviews/archive/RE-C041/closure.json": "1705a8cf6337998f14f2efdafadf647317d266dfd9355bdf62f4d1db8b08ca7f",
+    "reviews/archive/RE-C041/reporter-inputs.json": "ea6ffb40ffd229658f1831778f6853cebbd7db039b879a09c91ba8b3d4e016f5",
+    "reviews/transitions/RE-C041-to-RE-C042.pre-transition.json": "c961103d3cf5cd0976000926fc9c0ee8af85f8a629dc624b52595453f8f996b4"
+  },
+  "nonowner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "26ed012210a3b6c47bb3d63ec254ebfd00a2570045f6df4341bb90ae8fc79f88",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "33c7023757546dbbdd4d7a1d678fafb9d71de4d7bc410d095a4cce4d5e108561",
+    "reviews/workflow-status.json": "c7c47eac5c38def53b02b16427ab75b41a1a22b2333cbb0c130245137d1e30aa",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/input_play.py": "e37ec425417af43edbf627a69b3af7d75d4a0aeee98faf7cc70c0e9fa412a426",
+    "tests/test_zemfira_entry.py": "5688641648ca13e69d5a35418f5044ae9270413d49f735e3ec54ce6e8258ed23",
+    "evidence/product-iteration-1110.json": "954603220c1cae60a4a567d2c261a39b27bddf64ed714d60f6fabf6bb4ea5ac9",
+    "evidence/product-iteration-1111.json": "b895fb2974097597a450a8788c9709a435364acae557eba926c161d48e6620b1",
+    "evidence/product-iteration-1112.json": "293725006967ed88809f3c5ccf158755dc8b46fa4f961a81d4acad594eb33207"
+  },
+  "retained_acceptance_population": [
+    {
+      "run": "runs\\iteration1108-ally-cancel\\cancel-noorder-scale1\\acceptance.json",
+      "arm": "ally-4502-noorder",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1108-ally-cancel\\cancel-noorder-scale2\\acceptance.json",
+      "arm": "ally-4502-noorder",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1108-ally-cancel\\cancel-order-scale1\\acceptance.json",
+      "arm": "ally-4502",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": false
+    },
+    {
+      "run": "runs\\iteration1108-ally-cancel\\cancel-order-scale2\\acceptance.json",
+      "arm": "ally-4502",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": false
+    },
+    {
+      "run": "runs\\iteration1109-ally-cancel-refusal\\refused-unsupported-policy-scale1\\acceptance.json",
+      "arm": "ally-unsupported-policy",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1109-ally-cancel-refusal\\refused-unsupported-policy-scale2\\acceptance.json",
+      "arm": "ally-unsupported-policy",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1109-ally-cancel-refusal\\refused-wrong-actor-scale1\\acceptance.json",
+      "arm": "ally-wrong-actor",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1109-ally-cancel-refusal\\refused-wrong-actor-scale2\\acceptance.json",
+      "arm": "ally-wrong-actor",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1110-ally-cancel-post\\close-ablation-scale1\\acceptance.json",
+      "arm": "ally-4502-close-ablation",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1110-ally-cancel-post\\close-ablation-scale2\\acceptance.json",
+      "arm": "ally-4502-close-ablation",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1110-ally-cancel-post\\post-scale1\\acceptance.json",
+      "arm": "ally-4502-post",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1110-ally-cancel-post\\post-scale2\\acceptance.json",
+      "arm": "ally-4502-post",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1110-ally-cancel-post\\source-refusal-scale1\\acceptance.json",
+      "arm": "ally-4502-source-refusal",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1110-ally-cancel-post\\source-refusal-scale2\\acceptance.json",
+      "arm": "ally-4502-source-refusal",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1111-ally-cancel-preservation\\close-ablation-scale1\\acceptance.json",
+      "arm": "ally-4502-close-ablation",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1111-ally-cancel-preservation\\close-ablation-scale2\\acceptance.json",
+      "arm": "ally-4502-close-ablation",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1111-ally-cancel-preservation\\post-scale1\\acceptance.json",
+      "arm": "ally-4502-post",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1111-ally-cancel-preservation\\post-scale2\\acceptance.json",
+      "arm": "ally-4502-post",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1111-ally-cancel-preservation\\source-refusal-scale1\\acceptance.json",
+      "arm": "ally-4502-source-refusal",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1111-ally-cancel-preservation\\source-refusal-scale2\\acceptance.json",
+      "arm": "ally-4502-source-refusal",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [
+        "replay/dialogue_entry.py"
+      ],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1112-ally-cancel-pak-refusal\\pak-refusal-scale1\\acceptance.json",
+      "arm": "ally-4502-pak-refusal",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1112-ally-cancel-pak-refusal\\pak-refusal-scale2\\acceptance.json",
+      "arm": "ally-4502-pak-refusal",
+      "scale": 2,
+      "dimensions": [
+        512,
+        384
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [],
+      "harness_matches": true
+    },
+    {
+      "run": "runs\\iteration1112-ally-cancel-pak-refusal\\post-scale1\\acceptance.json",
+      "arm": "ally-4502-post",
+      "scale": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "clean": true,
+      "errors": 0,
+      "failures": 0,
+      "callbacks": 0,
+      "source_mismatches": [],
+      "harness_matches": false
+    }
+  ],
+  "retained_data_qualifications": [
+    "23 clean sessions,15 in r2;not a frozen acceptance matrix.",
+    "Earlier current-source mismatch limited to dialogue_entry.py;1112 repairs that module.",
+    "1112 scale1 positive retained harness hash mismatch;package arms match.",
+    "Source/harness/member digests computed at exit.",
+    "No modal_click phase while close CLEAR is ablated."
+  ],
+  "next_required_read_only_command": "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C041-to-RE-C042.json",
+  "activation_and_reporting_owner": "default"
+}

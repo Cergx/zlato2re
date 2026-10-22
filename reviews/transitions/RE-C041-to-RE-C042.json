@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C041-to-RE-C042",
+  "closed_cycle": "RE-C041",
+  "next_cycle": "RE-C042",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C041-r2.md",
+  "review_sha256": "8c74b8cbc6ded540981ac1ed5b9ea67a82ccfeb94b45ff0303de18c20ccda75c",
+  "next_plan_sha256": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71",
+  "global_plan_sha256": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939",
+  "user_actions_sha256": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769",
+  "reports_sha256": "3a7b732337c4212e93e5a08232f4d935a2635bbcefb48531e1d5df383174397c",
+  "closure_path": "reviews/archive/RE-C041/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C041/task-plan-r2.md",
+      "sha256": "3da34e3e6a2eaba22fec427c03b63b186c454b64b14ffcb9fd50aff8ca528383"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C041/iteration-reports.md",
+      "sha256": "9357bd6a07ff40f5905e928c8c0dce8045eb9e9566edb230b7672e9fd5e399a4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C041/closure.json",
+      "sha256": "1705a8cf6337998f14f2efdafadf647317d266dfd9355bdf62f4d1db8b08ca7f"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C041/global-plan-before-close.md",
+      "sha256": "5b1abc7a697718a7dff5920e21ef1a1d3e5a00aaf5daeeba6b2ac0851a23e743"
+    },
+    {
+      "path": "reviews/archive/RE-C041/user-actions-before-close.md",
+      "sha256": "7632670b2db36c8df2baa39f355ad4193d8f257722d20629dffd8e9b6e2f558d"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "final_revision": 2,
+    "baseline_iteration": 1107,
+    "review_baseline": 1109,
+    "N": 3,
+    "starts": [
+      1108,
+      1109,
+      1110,
+      1111,
+      1112
+    ],
+    "finalized_reports": 5,
+    "completed_milestone_reports": 5,
+    "r1_starts": 2,
+    "r1_budget": 3,
+    "r2_starts": 3,
+    "r2_budget": 3,
+    "unfinished": [],
+    "failed": [],
+    "interrupted": [],
+    "cycle_hard_max": 10
+  },
+  "successor": {
+    "cycle_id": "RE-C042",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded PORT_ONLY RL_5 checkpoint and cross-process consumer continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1112,
+    "review_baseline": 1112,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C041-r2.md",
+    "first_unused_iteration": 1113,
+    "review_by_iteration": 1116,
+    "counted_starts": 0
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C041/reporter-inputs.json",
+  "closed_cycle_reporter_inputs_sha256": "ea6ffb40ffd229658f1831778f6853cebbd7db039b879a09c91ba8b3d4e016f5",
+  "activation_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C041-r2.md#owner-outputs-and-exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C041 CLOSED PARTIAL finalr2/G2,acceptance_met:false,1108-1112=5/10 unique starts;five completed canonical milestone reports,no unfinished/failed/interrupted IDs;r1=2/3,r2=3/3,baseline1107,final review1109/N3. Actual post4502 re-entry/fresh stored-policy/movement,close ablation/restoration,injected entry-row/byte refusal/restoration/retry and CsError-to-DialogueEntryError repair supported. Full original acceptance remains unmet:ablated-ground-input discrimination,one final acquisition-pinned scale matrix,actual disposable-source-file restore and complete original preservation/visible proof. Save digest proves file integrity,not unmodeled live-world continuity. Native reply/close/re-entry and892/900 unobserved;nonzero-order native ally decision unsupported. Reply/marker/hit/dismiss calculated/PORT_ONLY. C038/C039/C040/prior closures unchanged;whole project incomplete. Select distinct C042r1/G5/N4,baseline/review1112,0/4,cycle0/10,firstunused1113,review by1116,pending activation/one closed-C041 reporter.",
+  "current_next_exact": "Verify completed specialist/provider metadata and reviews/transitions/RE-C041-to-RE-C042.json with verify-transition;align factual STATE/sole NEXT preserving Iteration1112/history/lessons and C041 partial qualifications;activate C042/status;dispatch ONE existing @task re-results-reporter using reviews/archive/RE-C041/reporter-inputs.json;wait/verify unique complete C041 result and acknowledge reported --cycle RE-C041. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;then begin unused1113 ONCE under RE-C042r1/G5/N4,baseline/review1112,review by1116/standing early criteria:trace and implement bounded PORT_ONLY settled/closed RL_5 checkpoint through existing movement,party and checkpoint callers,then verify fresh-process restore and ordinary actor/world continuation. No C041 acceptance repair,C040 arbitration,native AI/save claims,extra approval or project-done claim. Only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C041-to-RE-C042.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C041-to-RE-C042.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C041"
+  ],
+  "default_command_order_note": "Verify completed specialist/provider metadata,verify-transition,align STATE/NEXT,activate/status,dispatch ONE existing @task reporter with reporter-inputs,wait/verify complete unique result BEFORE reported;then reread live gates before begin1113. Reviewer applies none of activation,status acknowledgement,reporting or begin.",
+  "pending_review_resolution": "Default resolves by verified activation;workflow-status remains pending unchanged by specialist.",
+  "unresolved_blocker": null,
+  "verification_path": "reviews/archive/RE-C041/transition-verification.json",
+  "verification_sha256": "218af5b144b76ab6e80a553e5e77cfaf3178f885f3a5f57383b5e9e8095cc259",
+  "recovery_path": "reviews/transitions/RE-C041-to-RE-C042.pre-transition.json",
+  "recovery_sha256": "c961103d3cf5cd0976000926fc9c0ee8af85f8a629dc624b52595453f8f996b4",
+  "owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769",
+    "AUTONOMOUS_RE_REPORTS.md": "3a7b732337c4212e93e5a08232f4d935a2635bbcefb48531e1d5df383174397c",
+    "reviews/review-RE-C041-r2.md": "8c74b8cbc6ded540981ac1ed5b9ea67a82ccfeb94b45ff0303de18c20ccda75c"
+  },
+  "reviewer_verification": "Verbatim final archives and five canonical report body hashes/accounting verified BEFORE reset;new empty report metadata,successor plan and nonowner hashes checked;ready receipt written LAST. No runtime/tests/builds/agents/staging/commit."
+}

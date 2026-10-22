@@ -41,21 +41,27 @@ lifecycle admission.1106 gives a named lookup,not observed live creation failure
 not a same-actor/same-sample join. Original consumer/native gates stay unmet.
 No r4 or renamed native-output/attribute-acceptance hunt;whole project incomplete.
 
-**RE-C041 r1 PARTIAL,acceptance_met:false,cycle OPEN,1108/1109=2/10**:
-two completed canonical reports,no failed/interrupted/unfinished IDs,r1 used2/3.
-Real calculated4502 close,fresh stored-policy preservation and movement supported;
-eight clean Tk sessions,frame-measured scales1/2,no production changes.
-Re-entry/readback is BEFORE4502;no cancel-close ablation or real required-source
-refusal ran. Roster/POLICY_CODES intervention is supplementary in-memory input
-recovery. Initial-page/final-world images and exit pins are not full phase proof.
-**Select SAME RE-C041r2/G2,N3 NEW,baseline1107,review1109,0/3,cycle2/10,
-firstunused1110,review by1112/early criteria.** Finish ORIGINAL4502 outcome:
-post-cancel ordinary actor re-entry/readback,cancel-to-close-only ablation with
-same-session restoration/retry,real required-source refusal/restoration/retry,
-phase frames/preservation and pinned realized-scale1/2 consumer acceptance.
-Review:reviews/review-RE-C041-r1.md;revision receipt:
-reviews/transitions/RE-C041-r1-to-r2.json. Default verifies/aligns STATE/revise/
-status,NOT activate. No report reset,reporter,new cycle or C040 hunt.
+**RE-C041 CLOSED PARTIAL finalr2/G2,acceptance_met:false,1108–1112=5/10**:
+five completed canonical milestone reports,no failed/interrupted/unfinished IDs;
+r1 used2/3,r2 used3/3,original baseline1107,final review1109/N3.
+Actual post4502 actor re-entry/fresh stored-policy readback,close-connection
+ablation/restoration,entry-row and byte-seam refusal/retry are supported.
+1112 repairs CsError-to-DialogueEntryError fail-closed behavior;retained suite489 OK.
+Original full acceptance remains unmet:zero ablated-ground-input phases,
+no complete final-code matrix,exit-time code/member pins,real disposable-input
+file restoration unobserved,save digests prove file integrity not unmodeled
+live-world invariants.23 clean retained Tk sessions are not a frozen matrix.
+Final review:reviews/review-RE-C041-r2.md;archive preserves ALL five bodies.
+No r3 or renamed4502 acceptance campaign;whole project incomplete.
+
+**Select RE-C042r1/G5,N4,baseline/review1112,0/4,cycle0/10,firstunused1113,
+review by1116/standing early criteria.** Bounded PORT_ONLY RL_5 checkpoint:
+settled/closed position,camera,admitted roster,session overrides and stored
+authored policy survive actual fresh-process restore and feed actor entry,
+new movement and a subsequent order. Not native saves/AI or C041 repair.
+Ready transition:reviews/transitions/RE-C041-to-RE-C042.json.
+Default verifies/aligns STATE/activate/status,then ONE closed-C041 reporter
+and verified acknowledgement BEFORE1113. No new approval or C040 arbitration.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -145,7 +151,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 completed974;C017 partial966–973. STATE retains sole NEXT/high-water1109.
+C018 completed974;C017 partial966–973. STATE retains sole NEXT/high-water1112.
 
 ## Objective and completion criteria
 
@@ -170,10 +176,10 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back and controls accepted. C036 COMPLETED finalr5,1065–1073,9/10: bounded native-backed/admitted Cergx-to-render/continuation acceptance. C037 COMPLETED finalr2,1074–1077,4/10: authored4443 stored-policy/readback and composed effect/input recovery accepted. C038 CLOSED PARTIAL finalr3,1078–1087,10/10: explicit4462/code0 session flag and production decision publication supported;no downstream native-state consequence,original acceptance unmet;ally-state work parked. C041 r1 PARTIAL1108/1109,2/10:4502 close/stored-policy/movement supported;original full acceptance unmet. SAME r2/N3,baseline1107,review1109,first1110 selects post4502 re-entry,close-connection ablation/restore,real-source retry and full consumer proof,not native AI/reply parity. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back and controls accepted. C036 COMPLETED finalr5,1065–1073,9/10: bounded native-backed/admitted Cergx-to-render/continuation acceptance. C037 COMPLETED finalr2,1074–1077,4/10: authored4443 stored-policy/readback and composed effect/input recovery accepted. C038 CLOSED PARTIAL finalr3,1078–1087,10/10: explicit4462/code0 session flag and production decision publication supported;no downstream native-state consequence,original acceptance unmet;ally-state work parked. C041 CLOSED PARTIAL finalr2,1108–1112,5/10:4502 close/post-cancel re-entry/readback/movement,close ablation/restore and injected-source retry supported;full original acceptance unmet. No renamed4502 matrix or native AI/reply upgrade. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10,rarity consumer UNKNOWN. C039 CLOSED PARTIAL1088–1097,10/10:native weight×amount implemented,original consumer gaps remain,maximum outside acceptance. C040 CLOSED PARTIAL finalr3,1098–1107=10/10:stored saved-Hero sheet supported/live-arbitrated;proxy inputs captured/model computes8/15,NOT native-arbitrated or published;full admission/lifecycle and original effective-consumer acceptance unmet. Native-output hunt parked;no capacity/C039 repair. C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
-| G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. Not native world/actor restoration; no further checkpoint polish selected. |
+| G5 | Save/load resumes integrated progression | C014 PORT_ONLY closed-Kotar checkpoint963; C015 acceptance completed964 with matched state, actual restored inventory/journal and launch docs. C042r1/N4 selected after1112: bounded settled/closed RL_5 PORT_ONLY checkpoint across actual restart,restoring calculated movement/camera,admitted roster,session overrides and stored authored policy into ordinary consumers. Not native world/actor restoration or a C015/C041 acceptance repair. |
 | G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked; bounded camera/locomotion/recovery from C025–C028 retained. C029 CLOSED PARTIAL at10/10 starts1015–1024: client chain/population/host provenance, validated observed-actor chain nonexecution, delivered SEF with no appearance field and exact hero audio/shader/resource family. Visual sprite/minimum components, selected-RL_5 visual join and party-spawn producer unrecovered; startup unobserved. RL_5 still uses explicit chain-resolved fail-closed PORT_ONLY Siger stand-in, NOT the controlled actor's native runtime appearance resource. No executable behavior added1016–1024. Appearance work parked, not continued under C030. |
 
 Current bounded play is explicitly admitted. Captured limited row/name bindings
@@ -700,22 +706,25 @@ Preserve every original gate;no r4 or renamed arbitration campaign.
 
 C040r3 start-count proxy:one admission repair,one static route investigation,
 one unexecuted route-pinning milestone,zero native-output/effective-positive
-acquisitions. C041r1 proxy:two acceptance-only starts,eight clean Tk sessions,
-zero production changes,cancel-close ablation sessions,post4502 re-entry
-observations or real required-source refusal sessions. Time/usage/speedup
-unmeasured. Reused harness exposes target/ordering drift,not measured CPU cost.
-Finish C041's original composition without manufacturing new subsystem work:
-actual prior4443 order,4502 close,POST-cancel actor re-entry/readback,movement,
-matched close-connection restoration and real-source retry. Policy equality
-does not make presentation/modal input identical under a close-call ablation.
-Keep canonical claims but qualify them in review/STATE;42 source pins at exit
-are not all configured inputs at acquisition. No new observer/cache/provenance
-framework,driver,query quota or whole-subsystem prerequisite.
-C038 AI,C039 aggregate,C040 native-output/effective/capacity,appearance,rarity,
-travel,terrain,voice,native892/900 and checkpoint polish remain unselected.
-Loaded-actor native Strength/Constitution arbitration is C040's SAME unmet gate,
-not a distinct successor. Prior review did not prove character-page impossibility.
+acquisitions. C041 final proxy:five starts,23 clean retained Tk sessions,
+one production parser-error repair,zero complete final-revision matrices and
+zero ablated-ground-input phases. Time/usage/CPU speedup unmeasured.
+Real post4502 re-entry and close ablation now exist;modal comparison does not.
+1110/1111 source pins predate1112's repair;1112 has only two package arms and
+one scale1 positive,the latter mismatching retained harness hash.
+Code/member/harness hashes are still exit-time;save before/after proves file
+integrity,not unmodeled live owner/items/quests/diary/RNG continuity.
+Row/Pak.read injections exercise real guards,not actual disposable-file restore.
+Keep original unmet gates and canonical historical bodies;close honestly PARTIAL.
+Repeated legacy harness splicing/proof fragmentation is the observed bottleneck,
+not measured CPU cost. No observer/cache/telemetry/provenance framework or quota.
 
+Choose G5 PORT_ONLY RL_5 checkpoint continuity through existing producers and
+fresh-process consumers. New persistent behavior,not a renamed4502 matrix.
+C038 AI,C039 aggregate,C040 native-output/effective/capacity,appearance,rarity,
+travel,terrain,voice and native892/900 remain parked/unselected,not complete.
+Loaded-actor native Strength/Constitution arbitration is C040's SAME unmet gate,
+not this successor. Prior review did not prove character-page impossibility.
 Optional unresolved `UA-C023-ATTACH` remains dormant, not a PID/launch request
 or blocker. UA-OMO-VERSION remains fulfilled. Native892 acceptance remains
 unmet in honestly partial C034, not a retroactive C033 requirement or a renamed
@@ -731,18 +740,19 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:reviews/review-RE-C041-r1.md,**revise_approach**,
-interval_outcome:partial,acceptance_met:false,cycle_closed:false.
-C0411108/1109=2/10 unique starts,two completed canonical reports,no unfinished/
-failed/interrupted IDs;r1 used2/3,one unused. Original baseline1107 retained.
-Verbatim r1 plan/reports and pre-edit global/actions:
-reviews/archive/RE-C041/. Revision closure declares cycle_closed:false.
-Ready revision receipt:reviews/transitions/RE-C041-r1-to-r2.json,LAST.
-SAME C041r2/G2,N3 NEW,review1109,0/3,cycle2/10,firstunused1110,review by1112.
-Default verifies completed specialist/provider metadata and verify-revision,
-aligns factual STATE/sole NEXT preserving1109/lessons/history and qualifications,
-then revise/status,NOT activate. No closed-cycle reporter inputs:[].
-C040 and every earlier closure/receipt/reporting remain unchanged.
+Latest review:reviews/review-RE-C041-r2.md,**close_partial**,
+interval_outcome:partial,acceptance_met:false,cycle_closed:true.
+C0411108–1112=5/10 unique starts,five completed canonical reports,no unfinished/
+failed/interrupted IDs;r1 used2/3,r2 used3/3. Finalr2 baseline1107/review1109/N3.
+Verbatim finalr2 plan/reports and pre-close global/actions:
+reviews/archive/RE-C041/. Closure PARTIAL retains all original gates.
+Ready transition receipt:reviews/transitions/RE-C041-to-RE-C042.json,LAST.
+C042r1/G5,N4,baseline/review1112,0/4,cycle0/10,firstunused1113,review by1116.
+Default verifies completed specialist/provider metadata and verify-transition,
+aligns factual STATE/sole NEXT preserving1112/lessons/history and qualifications,
+then activate/status. ONE closed-C041 reporter from
+reviews/archive/RE-C041/reporter-inputs.json AFTER activation;wait/verify/
+acknowledge before1113. C040/prior closures/reporting unchanged.
 Reviewer leaves STATE/results/evidence/code/workflow-status/LOOP untouched;
 no runtime/tests/builds/agents/staging/commit/model-map changes.
 Only operator clears STOP. No extra approval,renamed C040 hunt or project done.

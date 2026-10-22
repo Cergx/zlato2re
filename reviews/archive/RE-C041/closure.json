@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C041",
+  "final_revision": 2,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1108,
+    1112
+  ],
+  "iterations": [
+    1108,
+    1109,
+    1110,
+    1111,
+    1112
+  ],
+  "counted_starts": 5,
+  "finalized_reports": 5,
+  "completed_reports": 5,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "recorded_outcomes": {
+    "1108": "completed",
+    "1109": "completed",
+    "1110": "completed",
+    "1111": "completed",
+    "1112": "completed"
+  },
+  "baseline_iteration": 1107,
+  "review_baseline": 1109,
+  "N": 3,
+  "interval_iterations": [
+    1110,
+    1111,
+    1112
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "r1_starts": [
+    1108,
+    1109
+  ],
+  "r1_budget": 3,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "outcome": "PARTIAL original composed4502 cancellation outcome. Actual post-cancel ordinary re-entry/fresh stored-policy readback and movement,close-connection ablation/restoration,injected entry-row/packaged-byte refusal/restoration/retry supported. CsError translated to DialogueEntryError. Original modal-input discrimination,one final acquisition-pinned scale matrix,real disposable-file source restoration and complete original preservation/visible surface proof remain unmet. Milestone completed reports are preserved,not rewritten as full acceptance.",
+  "review_path": "reviews/review-RE-C041-r2.md",
+  "review_sha256": "8c74b8cbc6ded540981ac1ed5b9ea67a82ccfeb94b45ff0303de18c20ccda75c",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C041/task-plan-r2.md",
+      "sha256": "3da34e3e6a2eaba22fec427c03b63b186c454b64b14ffcb9fd50aff8ca528383"
+    },
+    {
+      "path": "reviews/archive/RE-C041/iteration-reports.md",
+      "sha256": "9357bd6a07ff40f5905e928c8c0dce8045eb9e9566edb230b7672e9fd5e399a4"
+    },
+    {
+      "path": "reviews/archive/RE-C041/global-plan-before-close.md",
+      "sha256": "5b1abc7a697718a7dff5920e21ef1a1d3e5a00aaf5daeeba6b2ac0851a23e743"
+    },
+    {
+      "path": "reviews/archive/RE-C041/user-actions-before-close.md",
+      "sha256": "7632670b2db36c8df2baa39f355ad4193d8f257722d20629dffd8e9b6e2f558d"
+    }
+  ],
+  "prior_revision_closures": [
+    {
+      "path": "reviews/archive/RE-C041/revision1-closure.json",
+      "sha256": "365f68161eadb623c04ca17f0384a6bdd136e83e496231a88e07ff3f9da31aec"
+    }
+  ],
+  "remaining_limits": [
+    "Ablated4394 page/error observed,but no ground input while CLEAR ablated.",
+    "1110/1111 code predates1112 repair;1112 has only two package arms and one scale1 positive;positive harness hash mismatches retained harness.",
+    "Code/harness/member pins acquired at exit;member digest is a fresh pristine read,not consumption-time faulted bytes.",
+    "Entry-row/Pak.read injections exercise real guards,not actual project-local disposable-source file restoration.",
+    "Save digest proves immutable native file,not unmodeled live owner/items/quests/diary/RNG continuity;phase frames omit external Tk refusal/readback controls.",
+    "Calculated PORT_ONLY reply/marker/hit/dismiss;native4502 and892/900 reply/close/re-entry unobserved;nonzero-order native ally decision unsupported.",
+    "No native save or whole-project completion."
+  ],
+  "next_cycle": "RE-C042",
+  "next_task": "G5 bounded PORT_ONLY settled/closed RL_5 checkpoint across fresh process,consumed by actual actor entry,movement and subsequent authored order;not C041 acceptance repair or C040 arbitration.",
+  "reporter_inputs_path": "reviews/archive/RE-C041/reporter-inputs.json",
+  "verification_path": "reviews/archive/RE-C041/transition-verification.json"
+}

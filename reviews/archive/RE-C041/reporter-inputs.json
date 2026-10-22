@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C041",
+  "dispatch_only_after_successor_activation": true,
+  "specialist": "re-results-reporter",
+  "role": "@task",
+  "required_explicit_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C041/task-plan-r2.md",
+  "archived_reports": "reviews/archive/RE-C041/iteration-reports.md",
+  "closure": "reviews/archive/RE-C041/closure.json",
+  "review": "reviews/review-RE-C041-r2.md",
+  "selective_evidence": [
+    "evidence/product-iteration-1110.json",
+    "evidence/product-iteration-1111.json",
+    "evidence/product-iteration-1112.json"
+  ],
+  "new_plan_direction_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "write_only": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "outcome": "partial",
+  "acceptance_met": false,
+  "iteration_range": [
+    1108,
+    1112
+  ],
+  "counted_starts": 5,
+  "finalized_reports": 5,
+  "summary_requirements": [
+    "Normally60-120 Russian words,one unique complete cycle_result for RE-C041;check existing cycle marker before append;repair incomplete tail instead of duplicate.",
+    "Actual post4502 re-entry/fresh stored-policy and movement,close ablation/restoration and byte-fault refusal/retry are useful;parser-error translation adds fail-closed behavior.",
+    "Original acceptance is NOT complete:missing ablated ground-input observation,one final pinned matrix,real disposable-file source restoration and full stated preservation/visible proof.",
+    "Native reply/close/re-entry and nonzero-order AI remain unsupported/unobserved;save hash proves file integrity only;calculated PORT_ONLY,not native parity or project completion.",
+    "Time/usage/speedup unmeasured;no new gameplay subsystem beyond fail-closed repair.",
+    "Review is authoritative qualifier of canonical historical completed reports;do not repeat all-gates-closed assertions.",
+    "No agents,RE,experiments,tests,commits or other owner edits;preserve existing RESULTS_RU prefix."
+  ],
+  "user_help": "Сейчас помощь пользователя не требуется.",
+  "acknowledgement_owner": "default",
+  "source_hashes": {
+    "reviews/archive/RE-C041/task-plan-r2.md": "3da34e3e6a2eaba22fec427c03b63b186c454b64b14ffcb9fd50aff8ca528383",
+    "reviews/archive/RE-C041/iteration-reports.md": "9357bd6a07ff40f5905e928c8c0dce8045eb9e9566edb230b7672e9fd5e399a4",
+    "reviews/archive/RE-C041/closure.json": "1705a8cf6337998f14f2efdafadf647317d266dfd9355bdf62f4d1db8b08ca7f",
+    "reviews/review-RE-C041-r2.md": "8c74b8cbc6ded540981ac1ed5b9ea67a82ccfeb94b45ff0303de18c20ccda75c"
+  }
+}
