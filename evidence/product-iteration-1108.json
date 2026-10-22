@@ -1,0 +1,102 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1108,
+  "cycle_id": "RE-C041",
+  "cycle_revision": 1,
+  "title": "The authored 4502 cancel is traced through the port's own evaluator and is ORDER-PRESERVING BY CONSTRUCTION - the composed consumer acceptance (4443 order -> reopen 4391 -> 4502 close -> ordinary re-entry readback -> resumed movement) is NOT yet executed",
+  "status": "CANCEL_TRACE_COMPLETE_CONSUMER_ACCEPTANCE_PENDING",
+  "missing_gameplay_contract": "The composed, consumer-accepted route is still missing: an ACTUAL prior 4443 order must survive an authored 4502 cancel, the ordinary re-entry must read the retained policy back and the world movement must resume - at the realized scales 1/2, with the matched close-only ablation/restoration and the real required-input refusal/restoration/actual same-session retry.",
+  "method": "The port's own evaluator (replay/dialogue_entry.py's zemfira_calculated_page over the packaged scripts.pak D143 member and the configured RL_5 save rows) was driven through the four authored states of the route and every produced command was read off the result.",
+  "uncertainty_reduced": [
+    "The authored cancel branch 4502 is EXACT: with the shown phrase 4394 it returns phrase_key None, close_requested True and NO state write, NO policy command, NO party command, NO item command and NO deferred command (the port's own evaluator trace over the packaged D143 member). The cancel is therefore ORDER-PRESERVING BY CONSTRUCTION - the port's authored close path carries nothing that could clear the order that the 4443 branch established.",
+    "The 4443 branch is confirmed in the same trace as the order producer: it returns the page 9741 with the reply 568 and the policy command 0x0400000A (person L2_1.P143_Zemfira, policy CMD_ALLY_ALL_TARGET), and the route into it is the authored one (886 -> the reply 4391 -> the page 4394 with the replies 4443/4462/4502).",
+    "The composed route is therefore fully specified in the port's own terms: establish the order with 4443, reopen the topic with 4391, choose 4502, and the close must leave the stored policy intact for the ordinary re-entry to read back."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None: the trace needs no production change; the composed consumer acceptance is the next step.",
+    "executable_behavior_added": "No new gameplay behavior in this iteration: the trace is a PROVEN_PORT evaluator result over the packaged graph, and the consumer acceptance (the live session) has not been run."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1108-ally-cancel-trace.py"
+    ],
+    "offline_trace": {
+      "source": "replay/dialogue_entry.py's own evaluator over the packaged scripts.pak D143 member and the configured RL_5 save rows",
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "phrase_key": 886,
+          "reply_keys": [
+            892,
+            6645,
+            4391
+          ],
+          "close_requested": false,
+          "policy_commands": []
+        },
+        {
+          "label": "after-4391",
+          "shown_phrase": 886,
+          "selected_reply": 4391,
+          "phrase_key": 4394,
+          "reply_keys": [
+            4443,
+            4462,
+            4502
+          ],
+          "close_requested": false,
+          "policy_commands": []
+        },
+        {
+          "label": "after-4443",
+          "shown_phrase": 4394,
+          "selected_reply": 4443,
+          "phrase_key": 9741,
+          "reply_keys": [
+            568
+          ],
+          "close_requested": false,
+          "policy_commands": [
+            {
+              "command_id": 67108874,
+              "command_id_hex": "0x0400000A",
+              "person": "L2_1.P143_Zemfira",
+              "policy": "CMD_ALLY_ALL_TARGET"
+            }
+          ]
+        },
+        {
+          "label": "after-4502",
+          "shown_phrase": 4394,
+          "selected_reply": 4502,
+          "phrase_key": null,
+          "reply_keys": [],
+          "close_requested": true,
+          "state_writes": [],
+          "policy_commands": [],
+          "party_commands": [],
+          "item_commands": [],
+          "deferred_commands": []
+        }
+      ],
+      "finding": "The authored 4502 cancel is ORDER-PRESERVING BY CONSTRUCTION: its evaluator result carries a close request and NOTHING else - no state write, no policy command, no party command, no item command and no deferred command. The order established by the 4443 branch (the policy command 0x0400000A CMD_ALLY_ALL_TARGET on L2_1.P143_Zemfira) is therefore not touched by the cancel path."
+    },
+    "evidence_kind": "PROVEN_PORT (the port's own evaluator over the packaged graph and the configured save)"
+  },
+  "remaining_limits": [
+    "The composed consumer acceptance is NOT executed: no live session has yet established an actual 4443 order, cancelled it with 4502, re-entered and read the policy back, and resumed the movement.",
+    "The realized scales 1/2, the matched close-only ablation/restoration and the real required-input refusal/restoration/actual same-session retry are still open.",
+    "The reply rows remain calculated PORT_ONLY choices; the native reply selection, the native 892/900 results, the native closure and the native re-entry stay unobserved.",
+    "The 4502 cancel's order preservation is established in the PORT's evaluator, not in the native; no native parity is claimed."
+  ],
+  "next_milestone": "Build the RE-C041 r1 composed consumer acceptance: in one real Tk session at the realized scales 1/2, establish the order with the 4443 branch, reopen the topic 4391, choose the 4502 cancel, verify the close preserves the stored policy, re-enter ordinarily so the reader reads POLICY_SET back, and resume the world movement - with the matched close-only ablation/restoration and the real required-input refusal/restoration/actual same-session retry.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1108
+  }
+}
