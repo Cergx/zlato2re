@@ -1221,3 +1221,40 @@ only the rendered connection, refuses a REAL absent source, a REAL
 truncated source and a foreign identity, and restores each in the same
 session with the same owner.
 Evidence: `evidence/product-iteration-1099.json`.
+
+## The EFFECTIVE Strength and Constitution (Iterations1101–1103)
+
+The native's attribute accessors do not read the sheet. `FUN_12020620`
+(the strength) and `FUN_120205B8` (the second attribute, the
+CONSTITUTION slot) read the actor proxy's SERVER record and then apply
+the modifier lookup `FUN_1201B1C4` over the proxy's 0x14-byte rows, the
+proxy's bonus field and the runtime upper clamp. The lookup's term
+rules are exact: flag `0x40` is a flat term (`+ the row value`), `0x80`
+is a percent term (`+ the row value * 0.01 * the input`) and `0x100`
+replaces the result with the largest-magnitude row value and discards
+the other terms; the same flags word carries the applicability bits
+`0x02`/`0x04` (the proxy's float at `+0x3C` must be 1.0 or 0.0), `0x08`
+(the packed four-bit level range) and `0x200` (never apply). The
+rounding is the native's own: 0.5 above zero, -0.5 otherwise,
+truncated toward zero.
+
+`replay/hero_effective.py` implements that model and reads its inputs
+from an ADMITTED capture (`evidence/rl5-hero-effective-capture.json`),
+which is pinned to its area, slot, actor, receiver global, client and
+save digests. The capture also carries the NATIVE'S OWN seven values -
+the ones the native's own panel producer computed - and the module
+REFUSES to publish an effective pair unless the model reproduces them
+exactly. While the capture carries no native values, the live label
+names the refusal instead of showing a plausible effective number.
+
+The inputs are RUNTIME values of the native's actor proxy, and the
+proxy is reached through the KNOWN RECEIVER global `DAT_12110EFC`
+(whose object is the proxy: its vtable is the one the proxy constructor
+writes). The native's own values live at the client global
+`DAT_121109A8+0x08`/`+0xC0` and are filled when the heads interface is
+drawn; that interface could not be opened with the available input
+surface, so the effective pair is computed but NOT yet published.
+The stored sheet values and the effective pair are never substituted
+for one another, and the sheet is not an evaluated capacity.
+Evidence: `evidence/product-iteration-1101.json`, `…-1102.json`,
+`…-1103.json`.

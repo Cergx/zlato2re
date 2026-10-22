@@ -637,6 +637,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'session_hero_attributes_provenance': None,
         'session_hero_attributes_error': None,
         'session_hero_attributes_visible': False,
+        # RE-C040: the EFFECTIVE Strength and Constitution of the session's
+        # current actor, computed by the recovered modifier lookup and
+        # accessor from the admitted capture of the actor proxy, and only
+        # published when the model reproduces the native's own values.
+        'session_hero_effective_attributes': None,
+        'session_hero_effective_attributes_provenance': None,
+        'session_hero_effective_attributes_error': None,
         # The area key of THIS session. The saved Hero record is resolved
         # for that area, so a session never shows another area's record.
         'session_area_key': (scene.name.casefold() if scene is not None
@@ -677,6 +684,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     state['session_hero_attributes'] = record
     state['session_hero_attributes_provenance'] = record_provenance
     state['session_hero_attributes_error'] = record_error
+    # RE-C040: the effective Strength and Constitution of the session's
+    # current actor, from the admitted capture of the actor proxy. The
+    # publication is unconditional, so a session never shows another
+    # session's effective values, and it refuses when the capture does
+    # not carry the native's own values.
+    try:
+        from hero_effective import publish_session_effective_attributes
+        (state['session_hero_effective_attributes'],
+         state['session_hero_effective_attributes_provenance'],
+         state['session_hero_effective_attributes_error']) = (
+            publish_session_effective_attributes(state['session_area_key']))
+    except Exception as exc:                # never break the session
+        state['session_hero_effective_attributes'] = None
+        state['session_hero_effective_attributes_provenance'] = None
+        state['session_hero_effective_attributes_error'] = (
+            'the effective values are unavailable: %s' % exc)
     clear_record = None
     if dialogue_pages:
         import json
@@ -961,6 +984,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         A missing, ambiguous or foreign source fails closed and the refusal
         is shown instead of any value.
+
+        The EFFECTIVE pair of the session's current actor is published in
+        this same label when the admitted capture of the actor proxy
+        carries the native's own values and the recovered model reproduces
+        them; otherwise the refusal is named and no effective value is
+        shown.
         """
         from hero_record import (
             describe_session_hero_record, publish_session_hero_record,
@@ -970,13 +999,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['session_hero_attributes'] = values
         state['session_hero_attributes_provenance'] = provenance
         state['session_hero_attributes_error'] = error
+        effective_values = effective_provenance = None
+        effective_error = None
+        try:
+            from hero_effective import (
+                describe_effective_pair, publish_session_effective_attributes,
+            )
+            effective_values, effective_provenance, effective_error = (
+                publish_session_effective_attributes(state['session_area_key']))
+        except Exception as exc:            # never break the session
+            effective_error = 'the effective values are unavailable: %s' % exc
+        state['session_hero_effective_attributes'] = effective_values
+        state['session_hero_effective_attributes_provenance'] = effective_provenance
+        state['session_hero_effective_attributes_error'] = effective_error
         if values is None:
-            session_hero_attribute_label.configure(
-                text=('Session Hero attributes unavailable: %s'
-                      % (error or 'unknown reason')))
+            line = ('Session Hero attributes unavailable: %s'
+                    % (error or 'unknown reason'))
         else:
-            session_hero_attribute_label.configure(
-                text=describe_session_hero_record(values, provenance))
+            line = describe_session_hero_record(values, provenance)
+        if effective_values is not None:
+            line = '%s. %s' % (
+                line, describe_effective_pair(effective_values,
+                                              effective_provenance))
+        elif effective_error:
+            line = '%s. The effective Strength and Constitution are not ' \
+                   'available: %s' % (line, effective_error)
+        session_hero_attribute_label.configure(text=line)
 
     def toggle_session_hero_attributes():
         """Show or hide the saved session Hero's own attribute record.

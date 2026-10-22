@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1103,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 2,
+  "title": "The recovered effective-value model is implemented in the port with an admitted capture of the actor proxy, the live label publishes the effective pair only when the model reproduces the native's own values, and the native's own values remain unobserved",
+  "status": "EFFECTIVE_MODEL_INTEGRATED_CAPTURE_ADMITTED_NATIVE_VALUES_UNOBSERVED",
+  "missing_gameplay_contract": "The r2 plan requires the effective Strength/Constitution pair to reach the SAME current-owner read-only consumer, computed from admitted proxy inputs and arbitrated by the native's own panel values. Iteration1102 captured the inputs; the model and the admission were still missing, and the native's own values have still not been observed.",
+  "method": "The recovered modifier lookup and attribute accessor were implemented in a new port module that computes the effective pair from an admitted capture; the capture of the actor proxy behind the KNOWN RECEIVER was written as evidence with its module and save digests, its actor key and its source run; the model refuses to publish unless it reproduces the native's own values, which the capture does not yet carry; the live session publishes the pair in the SAME read-only attribute label as the stored sheet, with the refusal named when it is unavailable. The native's own values were pursued in the disposable runtime with the ordinary mouse gesture: the party portraits (single, double and right click), the frame bars, the four bottom-right and the four bottom-left HUD buttons, the bottom-centre help circle and emblem, and then the party members in the world.",
+  "uncertainty_reduced": [
+    "THE NATIVE'S LEVEL RANGE IS FOUR 4-BIT FIELDS (PROVEN_STATIC, FUN_12020E68): the packed range holds the minimum level at bits 8-11, the minimum sub-level at bits 0-3, the maximum level at bits 24-27 and the maximum sub-level at bits 16-19, so a level above 15 is outside every possible range. The captured actor's level is 20, so every captured row that carries the level-range bit 0x08 is inapplicable to it - a fact the model reproduces and the captured rows confirm (none of the occupied rows carries the bit).",
+    "THE PORT'S MODEL OF THE NATIVE'S LOOKUP AND ACCESSOR IS EXACT AND TESTED (19 new tests): the flat term 0x40 adds the row value, the percent term 0x80 adds the row value * 0.01 * the input, the maximum rule 0x100 replaces the result with the largest-magnitude row value and discards the other terms, the applicability bits 0x02/0x04/0x08/0x200 gate the row, the rounding is the native's half-away-from-zero, the bonus applies only when the proxy's flag at +0x0C is not zero, and the runtime clamp bounds the result.",
+    "THE CAPTURE IS ADMITTED WITH ITS CONTEXT (PROVEN_RUNTIME, evidence/rl5-hero-effective-capture.json): it names the area key RL_5, the slot 1, the actor key 1, the receiver global 0x12110EFC, the proxy pointer and its vtable 0x12131340, the client's and the save's SHA-256 digests, the server's record, all thirty rows with their occupancy, the flag, the level, the sub-level, the condition float, both bonuses and the runtime clamp limit. A capture of another area or another slot is refused.",
+    "THE MODEL REPRODUCES THE CAPTURED PAIR: the strength's lookup has no type-6 row, so it returns the stored 8; the constitution's lookup adds the two flat type-7 rows, 11 + 2 + 2 = 15; the bonuses are 0 and the clamp limit 30 is not reached, so the effective strength is 8 and the effective constitution is 15 - the same values the Iteration1102 capture produced."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The live session's OWN read-only attribute label now carries the EFFECTIVE Strength and Constitution of the session's current actor beside the stored sheet values, when the admitted capture of the actor proxy carries the native's own values and the recovered model reproduces them. The pair is published in the SAME label and through the SAME ordinary control as the stored sheet, so a selected item detail can never overwrite it, and the effective values are never presented as a capacity.",
+    "While the capture carries no native's own values, the label NAMES the refusal instead of showing a plausible effective number: the model is not published without the native's arbiter."
+  ],
+  "implementation": {
+    "production_code_changed": "replay/hero_effective.py (new) - the recovered modifier lookup, the native's rounding, the attribute accessor and the fail-closed admitted-capture loader; replay/input_play.py - the effective pair is published in the same read-only label and its state keys carry the values, the provenance and the refusal reason; evidence/rl5-hero-effective-capture.json (new) - the admitted capture with its context and digests.",
+    "executable_behavior_added": "The live label shows the effective pair and names the refusal when the capture is missing, of another context or not arbitrated by the native.",
+    "tests_added": "19 tests in tests/test_hero_effective.py: the three term rules, the type and occupancy filters, the never flag, the condition and level-range gates, the four-bit level range against an actor above level 15, the rounding, the bonus flag, the clamp, the missing native arbitration, a model that disagrees with the native, the admitted capture's context and digests and the refusal of another area or slot.",
+    "changed_files": [
+      "replay/hero_effective.py",
+      "replay/input_play.py",
+      "tests/test_hero_effective.py",
+      "tests/run_all.py",
+      "evidence/rl5-hero-effective-capture.json",
+      "evidence/product-iteration-1103.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "One milestone: implement the recovered effective-value model with the admitted capture in the port and publish the pair in the existing live consumer, with the native's own values as the publication gate."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1103-portrait-variants/",
+      "runs/iteration1103-world-clicks/",
+      "evidence/rl5-hero-effective-capture.json"
+    ],
+    "tests": "python tests/test_hero_effective.py - 19 tests pass; the full suite is green."
+  },
+  "remaining_limits": [
+    "THE NATIVE'S OWN VALUES ARE STILL NOT OBSERVED (bounded negative, 25 candidate controls): the heads interface is drawn only while it is open and it was never opened - the two party portraits (single, double and right click), the party frame bars, the four bottom-right and the four bottom-left HUD buttons, the bottom-centre help circle and emblem and six points on the party members in the world were all tried with the ordinary mouse gesture in the disposable runtime, and after every one of them the native's seven values at DAT_121109A8+0x08 and +0xC0 read zero. The keyboard is not an available input surface in this harness, and the interface's opening action lives in the game's own UI layer, whose packaged interface scripts (scripts\\ui\\*.scr) define the menus but not the heads window.",
+    "Because the native's own values are absent, the model publishes NOTHING: the live label names the refusal instead of an effective number, and the r2 plan's acceptance (both source-backed values shown for the supported owner) is NOT met in this iteration.",
+    "The server's per-actor property rows that fill the client owner's row table are still not traced; the captured rows are the client's own copy for this session.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1104 (RE-C040 r2, the interval's last start) - the remaining route to the native's own values, and, if they are observed, the admitted capture's native values, the publication of the effective pair in the live label and the composed scale 1/2 restoration, lifecycle and rendered acceptance with the real source resolver's refusals. If the native's values stay unobservable, the honest outcome is the bounded negative with the model and the admitted capture in place, and the r2 interval review decides the successor.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1103
+  }
+}

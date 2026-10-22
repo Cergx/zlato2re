@@ -82,6 +82,7 @@ FLOORS = {
     'test_dialogue_text.py': 12,
     'test_ally_policy.py': 10,
     'test_hero_record.py': 16,
+    'test_hero_effective.py': 19,
 }
 
 
