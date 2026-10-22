@@ -192,5 +192,28 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
                 self.assertFalse(page['close_requested'])
 
 
+    def test_unreadable_packaged_member_fails_closed(self):
+        """An unreadable packaged member must fail closed, not abort.
+
+        The reader raises CsError, which is not a ValueError, so before the
+        repair the refusal escaped the callers' `except ValueError` and
+        aborted the session instead of producing the visible error.
+        """
+        class BrokenPak:
+            by_name = {}
+
+            def read(self, name):
+                return b'not a tier-A stream'
+
+        with self.assertRaises(DialogueEntryError):
+            zemfira_initial_page(BrokenPak(), slot1_rows())
+        try:
+            zemfira_initial_page(BrokenPak(), slot1_rows())
+        except ValueError as exc:
+            self.assertIn('could not be read', str(exc))
+        else:
+            self.fail('the unreadable packaged member did not fail closed')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -311,3 +311,61 @@ The r2 interval's third start (1112) closes the interval honestly - the composed
 cancel-to-close ablation with its in-session restoration, the required packaged-source refusal with its in-session restoration
 and the preservation proof are all accepted - or the r2 review is requested.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1112, "iteration_id": "Iteration1112", "cycle_id": "RE-C041", "started_utc": "2026-10-22T13:14:39.574940+00:00"} -->
+
+<!-- re-report {"iteration": 1112, "iteration_id": "Iteration1112", "cycle_id": "RE-C041", "outcome": "completed", "body_sha256": "5e0f708614588aa612619f4fe824083953fde23b07832976d87a0d41ee0bb2ea"} -->
+# Iteration1112 - the packaged bytes are refused, and the port's fail-closed contract is repaired (RE-C041 r2)
+
+**Outcome: the required packaged source is now refused at the package reader itself, and the refusal exposed a real defect in
+the port, which is repaired and covered by a regression test.**
+
+## The defect the refusal exposed
+
+`zemfira_graph`'s own docstring promises to "Parse the exact packaged dialogue graph, or fail closed" - but an unreadable
+member made `cs_reader.read_cs` raise **`CsError`**, which is **not** a `ValueError`. It therefore escaped the callers'
+`except ValueError` and aborted the session as a Tk callback error instead of producing the visible error. The repair
+translates the reader's `CsError` into the port's own `DialogueEntryError` ("the packaged dialogue graph could not be read:
+..."), which *is* a `ValueError`, so the existing handlers fail closed with the visible error and no mutation. A new regression
+test in `tests/test_zemfira_entry.py` asserts that an unreadable packaged member raises `DialogueEntryError` and that the
+refusal is catchable as a `ValueError`.
+
+## The refusal itself
+
+With the **package reader** (`pak_reader.Pak.read`) returning unreadable bytes for Земфира's authored member
+(`scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs`) for the post-cancel re-entry only, the port's own guard fires:
+the re-entry fails closed with the port's visible error ("the packaged dialogue graph could not be read: header_word_0
+544501614 != size 19"), publishes no page and mutates nothing. The refusal is the port's own refusal of bytes it cannot parse -
+not an invented error. The **established order survives** the refused re-entry (the stored policy still reads `POLICY_SET`), the
+reader is **restored in-session**, and the **same re-entry is retried**: it opens the page `[886, 892, 6645, 4391]`, reads the
+order back *in that re-entry*, and the world movement resumes and settles on the cell `[71, 79]`.
+
+## Acceptance
+
+| arm | scale | result |
+|---|---|---|
+| ally-4502-pak-refusal | 1 | clean - the bytes refused once, the order survived, the reader restored, the retry read the order back, the movement resumed |
+| ally-4502-pak-refusal | 2 | clean - as above |
+| ally-4502-post (control) | 1 | clean - the composed route is unaffected by the repair |
+
+All arms: 0 errors, 0 failures, 0 callback exceptions. The configured save's digest is identical before and after every session,
+and the packaged member's digest as read is Земфира's own member (sha256 `2e624fc8…`), with the retained base harness's hash
+recorded next to the patched harness's.
+
+## Limits
+
+The port does not **model** the save-side owner/items/quests/diary/RNG invariants in its session state: their preservation is
+proven by the configured save's unchanged digest, not by a session-level comparison. The reply rows remain calculated PORT_ONLY
+choices - the native reply selection, the native close and the native re-entry were never observed. The port's native ally
+DECISION stays unsupported. The order's survival across the cancel is a property of the port's code path, not a native
+observation, and the clear-on-close alternative is excluded structurally by the code rather than by the ablation. The native
+892/900 results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY;
+the whole project is NOT complete.
+
+## Next
+
+The r2 interval is spent (1110, 1111, 1112 - three of the three budgeted starts), so the r2 review is requested. The interval's
+delivered outcome: the composed cancel route, the post-cancel re-entry observation, the cancel-to-close ablation with its
+in-session restoration, the required packaged-source refusal at both the entry-rows and the package-reader level with their
+in-session restorations, the preservation proof, and the repaired fail-closed contract.
+<!-- /re-report -->

@@ -180,10 +180,19 @@ def zemfira_entry_state(save_rows):
 
 def zemfira_graph(pak_scripts, member=ZEMFIRA_DIALOGUE_MEMBER):
     """Parse the exact packaged dialogue graph, or fail closed."""
-    from cs_reader import read_cs
+    from cs_reader import CsError, read_cs
 
     raw = pak_scripts.read(member)
-    parsed = read_cs(raw)
+    try:
+        parsed = read_cs(raw)
+    except CsError as exc:
+        # An unreadable packaged member must fail closed like every other
+        # refused input: the reader raises CsError, which is not a
+        # ValueError, so without this translation the refusal would escape
+        # the callers' `except ValueError` and abort the session instead of
+        # producing the visible error.
+        raise DialogueEntryError(
+            'the packaged dialogue graph could not be read: %s' % (exc,))
     if parsed.get('tier') != 'A':
         raise DialogueEntryError('dialogue graph is not a Tier-A stream')
     if parsed.get('end') != len(raw):

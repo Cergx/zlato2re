@@ -1,0 +1,143 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1112,
+  "cycle_id": "RE-C041",
+  "cycle_revision": 2,
+  "title": "The required PACKAGED SOURCE is now refused at the PACKAGE READER itself, and the port's fail-closed contract is repaired: an unreadable packaged member raised CsError, which escaped the callers' `except ValueError` and aborted the session instead of producing the visible error",
+  "status": "PACKAGED_BYTE_REFUSAL_GREEN_FAIL_CLOSED_REPAIRED",
+  "missing_gameplay_contract": "None for this milestone: the packaged bytes are refused by the port's own guard, the established order survives the refusal, the reader is restored in-session and the same re-entry is retried to its end. The native reply selection, the native close and the native re-entry stay unobserved, so the route remains a calculated PORT_ONLY composition.",
+  "method": "The Iteration1111 harness was patched (runs/iteration1112-ally-cancel-pak-refusal/build_harness.py) with one more arm, ally-4502-pak-refusal, in which the PACKAGE READER (pak_reader.Pak.read, a class method) returns unreadable bytes for Земфира's authored member for the post-cancel re-entry only. The port's own guard then fires. The first run of the arm exposed a real defect in the port, which was repaired and covered by a regression test.",
+  "uncertainty_reduced": [
+    "THE PORT'S FAIL-CLOSED CONTRACT WAS DEFECTIVE AND IS NOW REPAIRED (PROVEN_RUNTIME + a regression test): zemfira_graph's own docstring promises to 'Parse the exact packaged dialogue graph, or fail closed', but an unreadable member made cs_reader.read_cs raise CsError, which is NOT a ValueError, so it escaped the callers' `except ValueError` and aborted the session as a Tk callback error instead of producing the visible error. The repair translates the reader's CsError into the port's own DialogueEntryError ('the packaged dialogue graph could not be read: ...'), which IS a ValueError, so the existing handlers fail closed with the visible error and no mutation. A new regression test (tests/test_zemfira_entry.py) asserts that an unreadable packaged member raises DialogueEntryError and that the refusal is catchable as a ValueError; the focused suite is green.",
+    "THE PACKAGED SOURCE IS NOW REFUSED AT THE PACKAGE READER ITSELF (PROVEN_RUNTIME): with the reader returning unreadable bytes for scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs, the post-cancel re-entry fails closed with the port's own visible error ('the packaged dialogue graph could not be read: header_word_0 544501614 != size 19'), publishes no page and mutates nothing - the refusal is the port's own refusal of bytes it cannot parse, not an invented error. The ESTABLISHED ORDER SURVIVES the refused re-entry (the stored policy still reads POLICY_SET), the reader is restored in-session and the SAME re-entry is retried, which opens the page [886, 892, 6645, 4391], reads the order back in that re-entry and lets the world movement resume and settle on the cell [71, 79].",
+    "The configured save is unchanged across the session in every arm (the same sha256 before and after), and the packaged member's digest as read is Земфира's own member (sha256 2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd), with the retained base harness's hash recorded next to the patched harness's."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "replay/dialogue_entry.py's zemfira_graph now translates the packaged reader's CsError into the port's own DialogueEntryError, so an unreadable packaged member fails closed with the visible error instead of aborting the session. No other production behaviour changed.",
+    "executable_behavior_added": "The refusal now works on the packaged bytes themselves: an unreadable authored member is refused by the port's own guard, the established order survives, the reader is restored in-session and the same route is retried to its end.",
+    "tests": "tests/test_zemfira_entry.py - the new regression test for the fail-closed contract",
+    "harness": "runs/iteration1112-ally-cancel-pak-refusal/viewer_verify.py (built by runs/iteration1112-ally-cancel-pak-refusal/build_harness.py from the Iteration1111 harness)"
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1112-ally-cancel-pak-refusal/build_harness.py",
+      "runs/iteration1112-ally-cancel-pak-refusal/viewer_verify.py",
+      "runs/iteration1112-ally-cancel-pak-refusal/pak-refusal-scale1/acceptance.json",
+      "runs/iteration1112-ally-cancel-pak-refusal/pak-refusal-scale2/acceptance.json",
+      "runs/iteration1112-ally-cancel-pak-refusal/post-scale1/acceptance.json"
+    ],
+    "acceptance": [
+      {
+        "arm": "ally-4502-pak-refusal",
+        "scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "refused_reentry_error": "the packaged dialogue graph could not be read: header_word_0 544501614 != size 19",
+        "refused_reentry_published_page": false,
+        "pak_bytes_broken": 1,
+        "package_reader_restored": true,
+        "order_survived_the_refused_reentry": "POLICY_SET",
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "save_unchanged": true
+      },
+      {
+        "arm": "ally-4502-pak-refusal",
+        "scale": 2,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "refused_reentry_error": "the packaged dialogue graph could not be read: header_word_0 544501614 != size 19",
+        "refused_reentry_published_page": false,
+        "pak_bytes_broken": 1,
+        "package_reader_restored": true,
+        "order_survived_the_refused_reentry": "POLICY_SET",
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "save_unchanged": true
+      },
+      {
+        "arm": "ally-4502-post",
+        "scale": 1,
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "refused_reentry_error": null,
+        "refused_reentry_published_page": null,
+        "pak_bytes_broken": null,
+        "package_reader_restored": null,
+        "order_survived_the_refused_reentry": null,
+        "post_cancel_reentry_page_keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "policy_after_post_cancel_reentry": "POLICY_SET",
+        "resumed_cell": [
+          71,
+          79
+        ],
+        "save_unchanged": true
+      }
+    ],
+    "packaged_member_digest": {
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd"
+    },
+    "configured_save_digest_before": {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "size": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "configured_save_digest_after": {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "size": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "harness_sha256": "ca547936db0575bd129d972416c1965747c2ad8fecb279be8d9721c2e2adb727",
+    "base_harness_sha256": "c1936138253e4f21db0fa11af4c9bf00baef0cb55e1ab276f5ed55611ef4ae2a",
+    "evidence_kind": "PROVEN_RUNTIME (the production viewer path, real Tk event loop)",
+    "tests": {
+      "focused": "python -m unittest tests.test_zemfira_entry -> 15 tests OK (the new fail-closed regression test included)",
+      "full_suite": "python tests/run_all.py -> TOTAL 489 tests OK",
+      "log": "runs/iteration1112-ally-cancel-pak-refusal/suite.log"
+    }
+  },
+  "remaining_limits": [
+    "The port does not MODEL the save-side owner/items/quests/diary/RNG invariants in its session state: their preservation is proven by the configured save's unchanged digest (a read-only authoritative input), not by a session-level comparison.",
+    "The reply rows remain calculated PORT_ONLY choices: the native reply selection, the native close and the native re-entry were never observed, so this is a calculated composition and not native parity.",
+    "The port's native ally DECISION stays unsupported (the readback reports POLICY_SET with decision None and the decision_limit).",
+    "The order's survival across the cancel is a property of the port's code path, not a native observation; the clear-on-close alternative is excluded structurally by the code, not by the ablation.",
+    "The native 892/900 results, the native closure and the native re-entry stay unobserved; the marker/hit/dismiss policy remains PORT_ONLY; the whole project is NOT complete."
+  ],
+  "next_milestone": "The r2 interval is spent (1110, 1111, 1112 - three of the three budgeted starts). The r2 review is requested; the composed cancel route, the post-cancel re-entry observation, the cancel-to-close ablation with its in-session restoration, the required packaged-source refusal at both the entry-rows and the package-reader level with their in-session restorations, the preservation proof and the repaired fail-closed contract are the interval's delivered outcome.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1112
+  }
+}
