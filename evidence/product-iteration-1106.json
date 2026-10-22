@@ -1,0 +1,45 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1106,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 3,
+  "title": "The concrete heads-window route is recovered: the native's seven values are produced per frame into a region the game overwrites, and the heads object is a NAMED UI object whose template the client's object loader resolves",
+  "status": "HEADS_WINDOW_ROUTE_RECOVERED",
+  "missing_gameplay_contract": "The r2 review required the native's own Strength and Constitution to be observed - not guessed at - so the port's model can be arbitrated, and it named the route: the concrete client window creation, state and event. The r3 review's own finding is that a zero at +0xC0 alone is not proof that no panel was drawn.",
+  "method": "The client UI's named-object accessor was read from the read-only project (FUN_1202FE38) and compared with the already-recovered chain: the per-frame UI update FUN_1203C6A4 calls the heads interface's draw FUN_120604B0(DAT_121109A8, 1), which creates the window through the UI manager (FUN_120223B8) and only then produces the panel's content with FUN_120661CC, whose first act is the panel producer FUN_1205E0CC.",
+  "uncertainty_reduced": [
+    "THE HEADS OBJECT IS A NAMED UI OBJECT (PROVEN_STATIC, FUN_1202FE38): the accessor compares the name stored at the object's +0x20 with the requested name and, when they differ, loads the object through FUN_1200454c(ui+4, name, 0) and copies the name into +0x20. The client's string 'heads_interface' is therefore a lookup key in the UI's named-object table - and it is NOT the font the packaged scripts name ('button_heads_interface'), so the earlier reading of it as a font was wrong and the object is a window/interface template.",
+    "THE NATIVE'S SEVEN VALUES ARE PRODUCED PER FRAME INTO A REGION THE GAME OVERWRITES (PROVEN_RUNTIME + PROVEN_STATIC): the panel producer writes them at the heads object's +0x08, and the disposable run showed that region holding the game's own per-actor info pointers after a world click, while the durable +0xC0 copy - the one the scene setup makes from +0x08 - still read zero. So the values are observable either AT the moment of production or in the rendered text, and a zero at +0xC0 is not evidence that no panel was drawn.",
+    "THE WINDOW'S CREATION IS THE GATE (PROVEN_STATIC): the heads draw creates the window through the UI manager (FUN_120223B8) before it produces the content, so while that creation fails - the interface's template not being loaded - the panel producer never runs and no native value exists to read. The route is therefore the named object 'heads_interface' in the UI's table: the packaged resource the object loader resolves for that name, and the action that loads it."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None in this iteration: the milestone is the route, and no port behaviour may publish an effective value before the native's own values are observed.",
+    "executable_behavior_added": "None.",
+    "tests_added": "None; the milestone is a static recovery.",
+    "changed_files": [
+      "evidence/product-iteration-1106.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "One milestone: recover the concrete route to the native's own values, as the r2 and r3 reviews both require."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1106-interface-loader/query-console.log",
+      "runs/iteration1106-interface-loader/decompiled-1202fe38.c",
+      "runs/iteration1102-receiver-capture/native-sheet-samples.json"
+    ],
+    "tests": "The route is read from the client's read-only Ghidra project and from the retained live samples; no port behaviour changed, so no suite claim is made for this iteration."
+  },
+  "remaining_limits": [
+    "The native's own Strength and Constitution are STILL not observed, so the effective pair is still not published. The route is now precise: the UI's named object 'heads_interface' must be resolved to its packaged resource (FUN_1200454c's name-to-resource mapping) and the action that loads it must be found; the observation itself is then either at the producer's write or in the rendered panel text.",
+    "The r2 review's remaining acceptance items are still open: the realized scale is not measured from the session's own output, the harness runs its cases inside one synchronous callback, and the item selection, the owner invalidation, the gameplay continuity and the scheduled/frozen two-scale composed matrix are not exercised.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY."
+  ],
+  "next_milestone": "Iteration1107 (RE-C040 r3, the interval's last start) - resolve the UI's named object 'heads_interface' to its packaged resource and the action that loads it, load it in the disposable session, and read the native's own seven values at the producer's write or in the rendered panel; then admit that native value with the capture, publish the effective pair in the same read-only consumer, and finish the r2 review's remaining acceptance items (the realized scale measured from the session's own output, separately scheduled cases, the scheduled/frozen two-scale composed matrix).",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1106
+  }
+}
