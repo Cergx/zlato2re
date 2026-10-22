@@ -629,6 +629,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Hero owner only. A missing or foreign source leaves it None with
         # the refusal reason, so no plausible default is ever shown.
         'hero_attributes': None, 'hero_attributes_error': None,
+        # RE-C040: the saved session Hero's OWN attribute record, read from
+        # the authoritative save of this session and admitted by the
+        # session's hero-name identity. None with the refusal reason when
+        # the source is missing, ambiguous or foreign.
+        'session_hero_attributes': None,
+        'session_hero_attributes_provenance': None,
+        'session_hero_attributes_error': None,
+        'session_hero_attributes_visible': False,
+        # The area key of THIS session. The saved Hero record is resolved
+        # for that area, so a session never shows another area's record.
+        'session_area_key': (scene.name.casefold() if scene is not None
+                             else ''),
         'movement_after_id': None,
     }
     from interaction import DialoguePresentation
@@ -653,6 +665,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('the RL_5 viewer needs the packaged levels')
         state['hero_party_members'] = admitted_hero_party(
             levels_pak, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
+    # RE-C040: the saved session Hero's OWN attribute record. The
+    # configured save of THIS session's area must be the unique configured
+    # save of that area, and its BT_INFO user name must equal the admitted
+    # hero-name capture of the same area and slot, so the record can only
+    # be the session Hero's own. A missing, ambiguous or foreign source
+    # fails closed and is shown as a refusal.
+    from hero_record import publish_session_hero_record
+    record, record_provenance, record_error = publish_session_hero_record(
+        state['session_area_key'])
+    state['session_hero_attributes'] = record
+    state['session_hero_attributes_provenance'] = record_provenance
+    state['session_hero_attributes_error'] = record_error
     clear_record = None
     if dialogue_pages:
         import json
@@ -770,6 +794,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     _viewport_status(viewport_size, viewport['offset'])),
         wraplength=max(260, frame_width))
     viewport_status_label.pack()
+    # RE-C040: the saved session Hero's own attribute record has its OWN
+    # read-only label, so it is independent of the selected-item detail and
+    # of the packaged template sheet below.
+    session_hero_attribute_label = tkinter.Label(
+        root, text='', wraplength=max(260, frame_width))
+    session_hero_attribute_label.pack_forget()
     # RE-C027: the presentation's own state is shown here so the admitted
     # exemplar, the selected direction row/frame and their PORT_ONLY provenance
     # are visible in the running window, not only inside the rendered image.
@@ -919,6 +949,59 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (detail.name.text, raw, weight_line, detail.description))
         show_inventory_detail(message)
 
+    def refresh_session_hero_attributes():
+        """Publish the saved session Hero's OWN attribute record.
+
+        RE-C040. The record is the client's own 71-dword Hero record, read
+        from the authoritative save of THIS session and admitted by the
+        session's hero-name identity. It is the Hero's own stored sheet
+        values; the native's effective values additionally apply a modifier
+        lookup and a bonus field the save does not carry, so no maximum
+        and no denominator are shown here.
+
+        A missing, ambiguous or foreign source fails closed and the refusal
+        is shown instead of any value.
+        """
+        from hero_record import (
+            describe_session_hero_record, publish_session_hero_record,
+        )
+        values, provenance, error = publish_session_hero_record(
+            state['session_area_key'])
+        state['session_hero_attributes'] = values
+        state['session_hero_attributes_provenance'] = provenance
+        state['session_hero_attributes_error'] = error
+        if values is None:
+            session_hero_attribute_label.configure(
+                text=('Session Hero attributes unavailable: %s'
+                      % (error or 'unknown reason')))
+        else:
+            session_hero_attribute_label.configure(
+                text=describe_session_hero_record(values, provenance))
+
+    def toggle_session_hero_attributes():
+        """Show or hide the saved session Hero's own attribute record.
+
+        The record has its OWN read-only label, so selecting an inventory
+        record can never overwrite it. Every show re-reads the source
+        through the real resolver, so a restored source is picked up by the
+        next ordinary press of this control.
+        """
+        if state['walking']:
+            return
+        show = not state['session_hero_attributes_visible']
+        if show:
+            state['session_hero_attributes_visible'] = True
+            refresh_session_hero_attributes()
+            session_hero_attribute_label.pack(before=label)
+            session_hero_attributes_button.configure(
+                text='Hide saved Hero attributes (READ_ONLY)')
+        else:
+            state['session_hero_attributes_visible'] = False
+            session_hero_attribute_label.pack_forget()
+            session_hero_attributes_button.configure(
+                text='Show saved Hero attributes (READ_ONLY)')
+        refresh()
+
     def refresh_hero_attribute_sheet():
         """Publish the packaged Hero attribute sheet, read-only.
 
@@ -1006,10 +1089,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 summary = (
                     'Carried weight: unavailable. A required per-item weight '
                     'source is missing or corrupt, so no total is shown. The '
-                    'maximum carry is unsupported: the native maximum is the '
-                    "actor's own formula (Strength x 20 + Agility x 20 + the "
-                    'derived base), and the port has no hero attribute sheet, '
-                    'so no denominator is modelled.\n'
+                    'maximum carry is unsupported: the native maximum uses the '
+                    "actor's own effective values (Strength x 20 + the "
+                    'second core attribute x 20 + the derived base), and '
+                    'those effective values are '
+                    'server-owned per-actor values the port does not read, so '
+                    'no denominator is modelled.\n'
                     'Select an exact bound current-owner record. This '
                     'PORT_ONLY control inspects packaged text only; it does '
                     'not use or equip.')
@@ -1020,10 +1105,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 summary = (
                     'Carried weight: %d native unit(s) (%.1f kg). The maximum '
-                    "carry is unsupported: the native maximum is the actor's own "
-                    "formula (Strength x 20 + Agility x 20 + the derived base), "
-                    'and the port has no hero attribute sheet, so no '
-                    'denominator is modelled.\n'
+                    'carry is unsupported: the native maximum uses the '
+                    "actor's own effective values (Strength x 20 + the "
+                    'second core attribute x 20 + the derived base), and '
+                    'those effective values are '
+                    'server-owned per-actor values the port does not read, so '
+                    'no denominator is modelled.\n'
                     'Select an exact bound current-owner record. This '
                     'PORT_ONLY control inspects packaged text only; it does '
                     'not use or equip.'
@@ -2964,6 +3051,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
         command=open_spell_effect_preview)
     spell_button.pack()
+    # RE-C040: the saved session Hero's own attribute record has its OWN
+    # ordinary control and its OWN read-only label, independent of the
+    # selected inventory record.
+    session_hero_attributes_button = tkinter.Button(
+        root, text='Show saved Hero attributes (READ_ONLY)',
+        command=toggle_session_hero_attributes)
+    session_hero_attributes_button.pack(before=label)
     inventory_button = tkinter.Button(
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)

@@ -1,0 +1,76 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1099,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 1,
+  "title": "The saved session Hero's own attribute record is recovered from the authoritative save, admitted by the session's hero identity, published by the live RL_5 session in its own read-only label, and accepted with a real required-input refusal and a same-owner restore at scales 1 and 2",
+  "status": "SESSION_HERO_RECORD_RECOVERED_AND_INTEGRATED",
+  "missing_gameplay_contract": "The r3 review selected a distinct successor outcome: source-backed Strength/Agility values for one correctly bound current Hero, consumed by a live read-only attribute presentation, with the required-input producer and the identity admission recovered - not a save's values, not a screenshot constant, and not a dump, fixture or tag name without a reader. The prior iteration published the native's PACKAGED template sheet, which is the character-creation default and not any actor's own values. This iteration recovers the per-actor record the save itself carries.",
+  "method": "The client's own Hero script reader and the server's person-script loader were read from the read-only projects to pin the record's field order; the save's BT_HERO root block was compared byte for byte with the client's Saves/<user>.hero file and its framing was pinned against the port's own save reader; the per-actor values were read from the authoritative save of the RL_5 session, admitted by the save's own BT_INFO user name against the admitted hero-name capture of the same area and slot; the record was published into the live RL_5 session and presented in its own read-only label with its own ordinary control; the live consumer was driven at scales 1 and 2 through the ordinary controls, with a connection-only ablation and three real required-input refusals.",
+  "uncertainty_reduced": [
+    "THE SAVE'S BT_HERO ROOT BLOCK IS THE CLIENT'S OWN 71-DWORD HERO RECORD, NOT A SERVER TEMPLATE (PROVEN_STATIC plus a byte comparison): the block is 0x47 dwords at body offset 3*4 of the BT_HERO root object, and the same bytes are written to the client's own Saves/<user>.hero file (284 bytes), so the save carries the Hero's own record. The port's own reader pins the framing: replay/save_reader.py:HERO_ROOT_LIFE_OFFSET = 3*4 + 0x11c, and the body is [3 dwords][71-dword Hero record][LIFE]. The client writes that file from a 0x11c-byte pointer (FUN_1209D5C8) and the save's block is byte-identical to it except dword 43.",
+    "THE RECORD'S FIELD ORDER IS PROVEN BY THE CLIENT'S OWN SHEET WRITER (PROVEN_STATIC, the decompilation of FUN_1209D794 in the client project): the reader writes strength to object+0x04, constitution to +0x08, dexterity to +0x0c, perception to +0x10, intelligence to +0x14, wisdom to +0x18, luck to +0x1c, reputation to +0x20 and experience to +0x24, then skill_points to +0x28 and person_points to +0x2c (the points_left section), and the perk bitmask to +0xac. With the record's base at +0x04 the record's dword 0 is the strength field, dword 1 the constitution, dword 2 the dexterity, dword 3 the perception, dword 4 the intelligence, dword 5 the wisdom, dword 6 the luck, dword 7 the reputation, dword 8 the experience, dword 9 the skill points and dword 10 the person points. The packaged 'Default' block's own value sequence (5,5,5,5,5,5,5,0,0,10,300) matches exactly that order, which is an independent check of the layout.",
+    "THE SECOND NATIVE ATTRIBUTE IS THE CONSTITUTION SLOT, AND THE RETAINED 'AGILITY' NAME FOR IT IS SUPERSEDED (PROVEN_STATIC, three independent native anchors): (1) the client's own sheet writer orders the fields strength, constitution, dexterity, perception, intelligence, wisdom, luck as above; (2) the server's own person-script loader FUN_1401D99C resolves the tags strength:, constitution:, dexterity:, perception:, intelligence:, wisdom:, luck: and reputation: to the CONSECUTIVE dwords +0x0FF0, +0x0FF4, +0x0FF8, +0x0FFC, +0x1000, +0x1004, +0x1008 and +0x100C of the actor record, whose first dword the client copies to its actor proxy at +0x50 (FUN_1201B034 copies 0x47 dwords); (3) the native's own Russian character-sheet labels, read from the packaged sdb, list the attributes as Сила, Телосложение, Ловкость, Внимание, Мудрость, Интеллект, Удача - so the game's own 'agility' (Ловкость) is the THIRD attribute, not the second. The retained anchor that named the second native accessor (FUN_120205B8, proxy+0x54) the 'Agility' accessor is therefore superseded by the recovered layout, and the published second value is named by its own proven record field. The bounded pair the native's maximum-carry formula consumes is the strength and the constitution of this record.",
+    "THE PER-ACTOR VALUES ARE REAL AND EVOLVE ACROSS THE CORGX SAVES (PROVEN_STATIC over the authoritative saves): the RL_5 session's own save (slot1.sav, BT_INFO area key RL_5) holds strength 8, constitution 11, dexterity 20, perception 13, intelligence 9, wisdom 7, luck 11, reputation 51, experience 19389, skill points 13 and person points 91. The other configured saves of the same user evolve coherently along the same field order (dexterity 15, 18, 19, 20 and experience 740, 2889, 9315, 19389 across the slots), so the block is a per-actor sheet, not a constant.",
+    "THE PORT READS THE RECORD FROM THE SAVE'S OWN BYTES THROUGH THE RECOVERED LAYOUT (production change, replay/hero_record.py): decode_hero_record requires exactly 0x47 dwords and refuses a short, over-long or non-block input; read_hero_record reads the BT_HERO root body at the proven framing and refuses a truncated record; configured_area_hero_record resolves the ONE configured save of the session's area and refuses an absent or ambiguous area.",
+    "THE RECORD IS ADMITTED BY THE SESSION'S OWN HERO IDENTITY, AND A FOREIGN OR MISSING SOURCE IS REFUSED (production change): the save's own BT_INFO user name must equal the admitted hero-name capture of the SAME area and slot, so the RL_5 session's record is 'Cergx' (the admitted capture) and no other character's values can be published for it. The L1_3 area holds three configured saves and is therefore refused as ambiguous; a save whose BT_INFO user name is 'Вертас' is refused as foreign.",
+    "THE RECORD HAS ITS OWN READ-ONLY LABEL AND ITS OWN ORDINARY CONTROL, INDEPENDENT OF THE SELECTED-ITEM DETAIL (production change, the r3 review's finding #3): the live viewer gained a session_hero_attribute_label and a 'Show saved Hero attributes (READ_ONLY)' button of its own. The live acceptance proves the label is not shared with any other live label and that the ordinary inventory-preview control does not change its text.",
+    "A CORRUPT REQUIRED INPUT NOW FAILS CLOSED INSTEAD OF TAKING THE SESSION DOWN (production fix, found by the live acceptance): the save enumeration reads every configured save, so one unreadable file raised out of the reader. The reader now converts an unreadable save into a refusal that NAMES the offending file, and save_browser names it too. Before the fix the truncated-save arm crashed the session with an unhandled exception.",
+    "THE PORT'S OWN READER AND THE PORT'S OWN SAVE ENUMERATION AGREE WITH THE NATIVE'S OWN WRITER (PROVEN_STATIC): the port's person_script.OFFSETS place strength at +0x0FF0 and constitution at +0x0FF4 of the server actor record, the same consecutive order the client's own sheet writer uses."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The live RL_5 session now publishes the saved session Hero's own attribute record into state['session_hero_attributes'] with its provenance and its refusal reason, and the ordinary 'Show saved Hero attributes (READ_ONLY)' control presents it in its own read-only label. The values are the Hero's own stored sheet values (strength 8, constitution 11, dexterity 20, perception 13, intelligence 9, wisdom 7, luck 11, reputation 51, experience 19389, skill points 13, person points 91), the line names the two fields the native's maximum-carry formula consumes, it names the game's own 'agility' (Ловкость) as the third field, and it states that no effective value and no maximum are shown because the modifier rows and the bonus field are not in the save."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": true,
+    "tests_added": true,
+    "changed_files": [
+      "replay/hero_record.py",
+      "replay/hero_attributes.py",
+      "replay/input_play.py",
+      "replay/save_browser.py",
+      "replay/save_reader.py",
+      "replay/README.md",
+      "tests/test_hero_record.py",
+      "tests/run_all.py"
+    ],
+    "reason": "The successor outcome requires the values in the actual current session and a live read-only consumer, so this iteration adds the save-side per-actor reader with its identity admission, the session publication and the separate label, and accepts them in the live consumer at scales 1 and 2."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1099-session-hero-record/viewer_verify.py - the live acceptance harness as ordinary Python",
+      "runs/iteration1099-session-hero-record/run_matrix.py - the ten-arm matrix runner",
+      "runs/iteration1099-session-hero-record/matrix.json - the matrix result",
+      "runs/iteration1099-session-hero-record/restored-scale1 and -scale2 - the positive arms with the attribute-positive.png of each",
+      "runs/iteration1099-session-hero-record/ablation-scale1 and -scale2 - the connection-only ablation with the ablated and positive pixels of each",
+      "runs/iteration1099-session-hero-record/refusal-missing-scale1 and -scale2 - the absent-source refusal and the same-owner restoration",
+      "runs/iteration1099-session-hero-record/refusal-truncated-scale1 and -scale2 - the corrupt-source refusal and the same-owner restoration",
+      "runs/iteration1099-session-hero-record/refusal-foreign-identity-scale1 and -scale2 - the foreign-identity refusal and the same-owner restoration",
+      "runs/iteration1099-hero-reader/ - the retained native read of FUN_1209D794, the client's own Hero sheet writer",
+      "runs/iteration1099-panel-producer/ - the retained native read of FUN_1205E0CC, the panel's attribute producer",
+      "runs/iteration1099-proxy-refresh/ - the retained native read of FUN_1201B034, the proxy's 71-dword record copy",
+      "runs/iteration1099-server-person-loader/ - the retained native read of FUN_1401D99C, the server's per-tag destinations",
+      "runs/iteration1099-session-hero-record/full-suite.log - the full suite run of this iteration",
+      "runs/iteration1099-session-hero-record/report-body.md - the canonical report body of this iteration",
+      "runs/iteration1099-session-hero-record/iteration-report.md - the iteration report"
+    ],
+    "tests": {
+      "full_suite": "python tests/run_all.py -> TOTAL 461 tests OK (exit 0, runs/iteration1099-session-hero-record/full-suite.log)",
+      "targeted": "python tests/test_hero_record.py -> 12 tests OK, covering the field order, the two bounded fields, the third field as the game's 'agility', the short/over-long/non-block refusals, the RL_5 positive case, the ambiguous-area refusal, the unknown-area refusal, the save framing and the foreign save"
+    }
+  },
+  "remaining_limits": [
+    "The values published are the Hero's own STORED sheet values. The native's effective values apply a modifier lookup over the actor's 0x14-byte property rows and a bonus field (proxy+0x16C for the strength, +0x170 for the second attribute) on top of the copied per-actor record; the save carries no modifier rows for the actor, so no effective value, no maximum carry and no denominator are published.",
+    "The modifier type numbering of the native's accessors is not the script-tag order (the panel producer reads the seven attributes with modifier types 6,7,9,8,10,11,12), so the type ids alone never named an attribute; the field names come from the client's own writer and the server's own per-tag destinations, and the naming is now bounded by those.",
+    "The record's tail beyond the eleven named fields (the skills array and the perk bitmask of the client's sheet) is not published.",
+    "The native 892/900 results, closure and re-entry stay unobserved; the reply rows and the marker/hit/dismiss policy remain calculated/PORT_ONLY.",
+    "The selection, the layout and the summary's placement remain PORT_ONLY; the nonzero-order ally decision stays unsupported."
+  ],
+  "next_milestone": "Iteration1100 - the r1 interval's third start: the per-actor record is recovered, admitted and accepted live, so the next bounded step is to close the remaining gap of the same contract: recover the modifier rows and the bonus field of the CURRENT actor so the native's EFFECTIVE strength and the effective second attribute can be published, and to read the client's own record copy for an ACTOR KEY rather than only the session Hero's save, so the same live consumer can show the values of a named actor.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1099
+  }
+}

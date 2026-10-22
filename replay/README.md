@@ -1117,7 +1117,7 @@ native party system, follower movement, the native reply result, the
 global-map dispatch, the live pose or native save/load.
 Evidence: `evidence/product-iteration-1063.json`.
 
-## Carried weight and the source-backed Hero attribute sheet (Iterations1088–1098)
+## Carried weight and the source-backed Hero attribute sheets (Iterations1088–1099)
 
 The current owner's carried weight is a native-backed aggregate. The
 client's actor proxy carries the carried weight in its own virtual slot
@@ -1167,3 +1167,40 @@ missing packaged source (the session's own archive rebuilt without the
 member) and recovers it with the SAME owner. The owner invalidation
 clears the sheet.
 Evidence: `evidence/product-iteration-1088.json` … `1098.json`.
+
+`replay/hero_record.py` publishes the saved session Hero's OWN per-actor
+attribute record - a different thing from the packaged template sheet
+above. The native client keeps the Hero's sheet in a 71-dword block and
+writes exactly those bytes to `Saves\<user>.hero`; the save's BT_HERO
+root object holds the same block (`[3 dwords][71-dword record][LIFE]`),
+so the SAVE carries the Hero's own record. The client's own sheet reader
+`FUN_1209d794` writes strength, constitution, dexterity, perception,
+intelligence, wisdom, luck, reputation, experience, skill_points and
+person_points into that order, and the server's own person-script loader
+resolves the same tags to consecutive actor-record dwords, so the
+record's dwords 0..10 are the eleven fields in that order. The native's
+own Russian panel labels read Сила, Телосложение, Ловкость, Внимание,
+Мудрость, Интеллект, Удача - the game's "agility" (Ловкость) is the
+THIRD field, and the second native attribute accessor reads the
+constitution.
+
+The record is admitted by the SESSION's own hero identity: the save's
+BT_INFO user name must equal the admitted hero-name capture of the same
+area and slot, so the RL_5 session's record is the admitted hero's and
+no other character's values can be published for it. An absent or
+ambiguous area and a foreign identity are refused with the reason, and a
+missing or corrupt source fails closed instead of raising.
+
+The live viewer publishes the record in its OWN read-only label behind
+its OWN ordinary control (`Show saved Hero attributes (READ_ONLY)`), so
+a selected current-owner record cannot overwrite it. The published
+values are the Hero's own STORED sheet values; the native's effective
+values additionally apply a modifier lookup over the actor's property
+rows and a bonus field that the save does not carry, so no effective
+value and no maximum carry are shown.
+
+Actual Tk acceptance at scales 1 and 2 shows the record live, ablates
+only the rendered connection, refuses a REAL absent source, a REAL
+truncated source and a foreign identity, and restores each in the same
+session with the same owner.
+Evidence: `evidence/product-iteration-1099.json`.

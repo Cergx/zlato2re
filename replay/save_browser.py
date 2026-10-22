@@ -79,7 +79,12 @@ def configured_save_slots():
 
     summaries = []
     for number, path in sorted(paths, key=lambda item: (item[0], item[1].name)):
-        (world_tag, world), records = load(path.read_bytes())
+        try:
+            (world_tag, world), records = load(path.read_bytes())
+        except (OSError, SavError) as exc:
+            # The unreadable save is NAMED: a caller that refuses on a bad
+            # source must be able to say which file was bad.
+            raise SavError('%s is unreadable: %s' % (path.name, exc)) from exc
         if world_tag != b'BT_SCRN':
             raise SavError('%s has unexpected world tag %r'
                            % (path.name, world_tag))

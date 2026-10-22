@@ -44,5 +44,10 @@
     "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
     "recorded_at_iteration": 1090
+  },
+  "correction_after_iteration_1099": {
+    "corrected_at_iteration": 1099,
+    "what_is_withdrawn": "The NAME 'Agility' for the second native attribute accessor (FUN_120205B8, proxy+0x54, modifier type 7) is WITHDRAWN. The accessor's SLOT is not in question; its NAME was an inference from the retained panel's 'Strength=5 and Agility=5' reading, in which every attribute of the default template is 5 and the reading cannot discriminate. Three independent native anchors show the second slot is the CONSTITUTION slot of the 71-dword Hero record: the client's own sheet writer FUN_1209D794 writes strength, constitution, dexterity, perception, intelligence, wisdom, luck in that order; the server's own person-script loader FUN_1401D99C resolves the tags strength:, constitution:, dexterity:, perception:, intelligence:, wisdom:, luck: to the CONSECUTIVE actor-record dwords +0x0FF0..+0x1004, whose first dword the client copies to its proxy at +0x50 (FUN_1201B034 copies 0x47 dwords); and the native's own Russian character-sheet labels read Сила, Телосложение, Ловкость, Внимание, Мудрость, Интеллект, Удача, so the game's own 'agility' (Ловкость) is the THIRD attribute. The maximum is therefore 20*Strength + 20*Constitution + base. The formula's SHAPE, the 0x14 factor, the modifier lookup of type 0x1E, the clamp to [1, 9999] and the 0.1 kg unit all stand unchanged.",
+    "why_it_matters": "The plan's RE-C040 r1 outcome named 'Strength and Agility'. With the name withdrawn, the bounded pair the native's maximum-carry formula consumes is the record's strength and constitution, and the port publishes those two by their PROVEN record names. The game's 'agility' (Ловкость) is the third field, so it is published under its own proven name."
   }
 }

@@ -81,6 +81,7 @@ FLOORS = {
     'test_zemfira_party.py': 9,
     'test_dialogue_text.py': 12,
     'test_ally_policy.py': 10,
+    'test_hero_record.py': 12,
 }
 
 

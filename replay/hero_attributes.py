@@ -15,12 +15,33 @@ into the port.
 
 WHAT THIS IS NOT
 ----------------
-The maximum carry stays unsupported. The native's maximum also uses the
-actor's derived base and its modifier rows, and neither is recovered, so
-this module publishes the raw attribute values only and computes no
-denominator. The values of a SAVED actor come from the save's own
-per-actor property stream, which the port does not parse, so a resumed
-session's actor may differ from this template.
+The maximum carry stays unsupported, and the reason is now precise. The
+native's EFFECTIVE Strength and Agility are per-actor, server-owned values,
+not the client's template sheet: the client copies 71 dwords of the
+received per-actor record into its actor proxy at ``+0x50`` and then
+computes
+
+* the effective Strength from the copied ``+0x50`` value through the
+  modifier lookup of type 6, rounded, plus a bonus field at ``+0x16C``
+  when the proxy flag at ``+0x0C`` is set, clamped to
+  ``[1, DAT_12106AC0+0x8C]`` (the client's ``FUN_12020620``);
+* the effective second core attribute - the CONSTITUTION slot of the
+  record, not an "agility" slot - the same way from the copied ``+0x54``
+  value through the modifier lookup of type 7, with the bonus at
+  ``+0x170`` (the client's ``FUN_120205B8``);
+* the derived base from the copied ``+0x70`` value, clamped to
+  ``[0, 500000]`` and reduced to ``1..99`` (the client's ``FUN_1201FB10``).
+
+The modifier lookup returns its input unchanged when the actor carries no
+modifier row of that type, so the effective value equals the received
+per-actor value in the common case. The received per-actor values are
+server-owned, and this port's session owner is a calculated fresh-Hero
+bootstrap, so it has no such record: this module therefore publishes the
+raw template values only and computes no denominator.
+
+The sheet itself is the client's own default hero template block - the
+block the client's reader asks for by name - and not a claim about the
+values of one particular saved actor.
 """
 from __future__ import annotations
 
@@ -119,7 +140,10 @@ def describe(values):
             % (HERO_SCRIPT, values['block'])
             + ', '.join('%s %d' % (tag, values[tag])
                         for tag in ATTRIBUTE_TAGS)
-            + '.')
+            + '. The effective values the native maximum uses (Strength x 20 '
+            '+ the second core attribute x 20 + the derived base) are '
+            'server-owned per-actor values the port does not read, so no '
+            'denominator is shown.')
 
 
 def sheet_for_owner(scripts_pak, owner_name):
