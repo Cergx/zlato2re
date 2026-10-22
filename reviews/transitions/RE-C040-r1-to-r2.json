@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C040-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C040",
+  "next_cycle": "RE-C040",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 1101,
+  "preserved_iterations": [
+    1098,
+    1099,
+    1100,
+    1101
+  ],
+  "review_path": "reviews/review-RE-C040-r1.md",
+  "review_sha256": "a1f9c6b902b3c653c48bd9ce5402c29e4c40dfceae9f94a5c446c61f525b39ff",
+  "next_plan_sha256": "375c6a6ef30d4fdcd07a36812da1fef3b69e109a695b6e4ad58bcd22f499c823",
+  "global_plan_sha256": "1e5b6a5348d3d069c29d6a1569ff83992fabc662a6c1ba524e62daa7ede4652a",
+  "user_actions_sha256": "7c297706fa3b07252f622a6fd6442cdf835c2ee79f82dc5698af370de36f9e60",
+  "reports_sha256": "37437f957fcd6b08758453f4b5d8b781a27f5fa1a7cbf4f32af6bb0ecc190aa7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C040/task-plan-r1.md",
+      "sha256": "c364e1d869e5c6c592a4169039e5483a6740b3c5b12d80086d61f8b4a33361e9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C040/iteration-reports-before-r2.md",
+      "sha256": "6f5fe11985c7250669018f6b9cb4800d4299a2e222b5faa4628223cedd3240df"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C040/revision1-closure.json",
+      "sha256": "b9e3125e30e376e3907f9efb90210fbfd022046b996b45540ab8428a35cbe429"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C040/global-plan-before-r2.md",
+      "sha256": "e85bf71e84554debd124fcf38c9eeef8ffa1f2a95a046a4722cd017946c8b8ee"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C040/user-actions-before-r2.md",
+      "sha256": "52d56a53a2aa79aed637497fe2186e29c02af667257d5c6150117badbf9fb0a0"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C040/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C040/revision2-verification.json",
+  "verification_sha256": "5f916663ca96cabcf1adb691980b80e104effdc3d4e32d9456fa1010f2da1517",
+  "recovery_path": "reviews/transitions/RE-C040-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "f8dbe25ed9725971c3724b7c74d1f1203a98c147a1d0e517f0b7c382d6007126",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "partial",
+  "baseline_iteration": 1097,
+  "cycle_started_iterations": 4,
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "old_interval_unused_starts": 0,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1102,
+  "review_by_iteration": 1104,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_suffix_sha256": "b21aa122711f45616d256d5b1d91a6d12bdeb4c0c6a533204d91686ac2a055de",
+  "original_completed_means_sha256": "fdb1054dd28a5ae15eb77d2819611b40a69b3671b11235324f6809bad6517219",
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "activation_owner": "default",
+  "state_alignment_instructions": [
+    "Preserve factual high-water1101,all four starts/reports,lessons/history;mark r1 PARTIAL,acceptance_met:false,cycle OPEN;correct Current NEXT cycle0/10 to4/10.",
+    "Keep stored8/11/20 consumer/native memory confirmation;effective proxy inputs remain NOT CAPTURED. Supersede1101 remaining_limits[0] and next_milestone on uncaptured-versus-unadmitted;do not rewrite canonical reports.",
+    "Correct second-accessor Agility to Constitution;actual dexterity is field3. All unnamed tail dwords remain unpublished,not only d43.",
+    "Do not claim empty owner rows prove an uncaptured proxy state;use known DAT_12110EFC receiver first,readable-region scan fallback and native panel independent arbiter.",
+    "Original scheduled/frozen realized-scale,lifecycle/invariants,connection restoration/reopen and real identity-source failure acceptance remains unmet.",
+    "Verify completed provider metadata and verify-revision;align sole NEXT;apply revise,NOT activate;no report reset,reporter or cycle rename."
+  ],
+  "current_next_exact": "Verify completed specialist/provider metadata and reviews/transitions/RE-C040-r1-to-r2.json with verify-revision; align factual STATE/sole NEXT preserving Iteration1101,all four starts/reports,lessons/history and review qualifications. Apply revise,NOT activate. SAME RE-C040r2/G3,N3 NEW,original baseline1097,review1101,0/3 interval,cycle4/10,firstunused1102,review by1104/standing early criteria. Re-read live STATE/plan/status/mode/STOP/one-primary/ownership;begin1102 ONCE to capture and validate DAT_12110EFC selected actor receiver and actual effective Strength/Constitution inputs,independently arbitrate against the native panel,integrate only admitted values in the SAME current-owner read-only consumer and finish original composed scale1/2 restoration/lifecycle/rendered acceptance. No capacity,C039 repair,reporter,cycle rename,fabricated defaults or project-complete claim.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C040-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C040-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Reviewer verifies only;default aligns STATE/NEXT and applies after completed specialist/provider verification. Pending status remains default-owned. No new RE until application/live gates.",
+  "unresolved_blocker": null
+}

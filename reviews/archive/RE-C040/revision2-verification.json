@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "strategic_revision_owner_verification",
+  "cycle_id": "RE-C040",
+  "revision": 2,
+  "checks": {
+    "preimages_byte_exact": true,
+    "canonical_start_report_suffix_byte_exact": true,
+    "original_completed_means_byte_exact": true,
+    "four_starts_four_completed_reports_no_unfinished": true,
+    "original_baseline_preserved": true,
+    "finite_new_interval": true,
+    "nonowner_hashes_unchanged": true,
+    "path_guards_passed": true
+  },
+  "preserved_iterations": [
+    1098,
+    1099,
+    1100,
+    1101
+  ],
+  "owner_files_sha256": {
+    "reviews/review-RE-C040-r1.md": "a1f9c6b902b3c653c48bd9ce5402c29e4c40dfceae9f94a5c446c61f525b39ff",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "375c6a6ef30d4fdcd07a36812da1fef3b69e109a695b6e4ad58bcd22f499c823",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1e5b6a5348d3d069c29d6a1569ff83992fabc662a6c1ba524e62daa7ede4652a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "7c297706fa3b07252f622a6fd6442cdf835c2ee79f82dc5698af370de36f9e60",
+    "AUTONOMOUS_RE_REPORTS.md": "37437f957fcd6b08758453f4b5d8b781a27f5fa1a7cbf4f32af6bb0ecc190aa7"
+  },
+  "nonowner_before_after_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9ed2546f9f5c21bf02518ef4f36155168ac37e20e1137a309555a7528638c9e5",
+    "reviews/workflow-status.json": "fdda3d171fee05323d2f787c37b6024b1132f17c2dfbb62bd1a24e9a793f6cee",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "269c2335b2af20039681b630e86de24299afc25af078872af71c18173b0309a6",
+    "replay/hero_record.py": "65b1f5cc0dfdf1fd83c5f8b21b53e9d37a7b0f9bd504b2090fbb3bf32e91b5a8",
+    "replay/input_play.py": "aa283b9bdd3711941336b27f1eb6b1c0cea32ab3da86e03e827c9c3182ddc613",
+    "evidence/product-iteration-1098.json": "0e0a06ddc22ac255fd923839a3b92ef13b2a03bf5b73553ef158ca7dd4f315d8",
+    "evidence/product-iteration-1099.json": "4131855cafcce5c8d290618647ca18b45f2e75168d75906f3bd53fbfc96830c6",
+    "evidence/product-iteration-1100.json": "8f76b5fc698af5cfc38e667785f0399d607276a2bd08a25f3939fa89778b844e",
+    "evidence/product-iteration-1101.json": "9e8082e5f098d30cb08f7cd7f67661ce253749b2e4fbc0c74249db460c41be7c"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "limits": "Hash/accounting/path verification only; no runtime, research, tests/builds, agents, git staging/commit, STATE/status/evidence/code/RESULTS/LOOP mutation. Default owns revise application and runtime verification."
+}

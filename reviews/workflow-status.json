@@ -2,39 +2,33 @@
   "schema": 1,
   "active_cycle": "RE-C040",
   "last_transition": {
-    "id": "RE-C039-to-RE-C040",
-    "receipt": "reviews/transitions/RE-C039-to-RE-C040.json"
+    "id": "RE-C040-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C040-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C040",
-    "reason": "RE-C040 r1 interval spent (4/4 starts: 1098, 1099, 1100, 1101). The interval recovered the saved session Hero's own 71-dword record, admitted it by the session hero identity, published it in the live session's own read-only label with a connection-only ablation and three real refusals at scales 1/2 (1099), arbitrated WHICH 71-dword record is the Hero's own and hardened the port against publishing another actor's record (1100), and confirmed that instance against the LIVE client plus recovered the native's modifier-row semantics and the effective-value formula (1101). The effective value still needs the actor proxy's server record, bonus fields, level and the runtime clamp limit, which were NOT captured (bounded negative). Review the interval and decide: extend the same cycle with a finite new interval, or close it honestly and select the successor.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C039",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C039-r2.md",
-    "receipt": "reviews/transitions/RE-C039-r2-to-r3.json",
+    "cycle_id": "RE-C040",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C040-r1.md",
+    "receipt": "reviews/transitions/RE-C040-r1-to-r2.json",
     "disposition": null,
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
-    "decision": "revise_approach",
+    "decision": "extend_budget",
     "authorized": {
-      "revision": 3,
+      "revision": 2,
       "review_budget": 3,
-      "review_baseline": 1094,
+      "review_baseline": 1101,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1088,
-        1089,
-        1090,
-        1091,
-        1092,
-        1093,
-        1094
+        1098,
+        1099,
+        1100,
+        1101
       ]
     }
   }

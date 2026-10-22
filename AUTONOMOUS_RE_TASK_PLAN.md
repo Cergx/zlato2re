@@ -1,21 +1,25 @@
-<!-- re-plan {"cycle_id":"RE-C040","revision":1,"status":"active","type":"source-backed current-Hero Strength and Agility through a live read-only attribute consumer","global_milestone":"G3","baseline_iteration":1097,"review_baseline":1097,"N":4,"latest_review":"reviews/review-RE-C039-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C040","revision":2,"status":"active","type":"source-backed current-Hero attributes with admitted effective Strength/Constitution and live read-only consumer acceptance","global_milestone":"G3","baseline_iteration":1097,"review_baseline":1101,"N":3,"latest_review":"reviews/review-RE-C040-r1.md"} -->
 
 # RE-C040 — Current Hero attributes become usable session values
 
 ## Coherent outcome and accounting
 
-Recover the native value producers and actual required inputs for Strength and
-Agility of ONE independently supported current Hero; bind that bounded subset to
-the existing session/owner lifecycle, then present those values through a live
-read-only attribute consumer in the runnable viewer. A function dump, tag list,
-fixture or unconsumed diagnostic dictionary is intermediate, not this outcome.
-No whole hero sheet, editor, levelling system or capacity simulation prerequisite.
+Recover the native value producers and actual required inputs for the bounded
+current Hero, bind them to the existing session/owner lifecycle and present them
+through the existing live read-only attribute consumer. SAME outcome, not capacity.
+The r1 second-accessor name “Agility” is corrected to Constitution; actual
+Ловкость/dexterity is field3, already shown separately as a STORED value.
+Original Completed means below stays verbatim; no one-value substitution.
+The remaining effective Strength/Constitution pair needs actual admitted proxy
+inputs and an independent native panel comparison, not the client's stored sheet
+substituted for the server record. No whole sheet/editor/levelling prerequisite.
 
-**RE-C040 r1/G3,N4,baseline/review1097,0/4 interval,cycle0/10,
-firstunused1098,review by1101** or standing early criteria. Four is a finite
-review interval, not four query tasks or a quota. Count failed/research-only/
-interrupted starts. Review early on achieved outcome or standing route/safety
-criteria; do not fill a spare start with wording/close-out work.
+**RE-C040 r2/G3,N3 NEW,original baseline1097,review baseline1101,0/3 interval,
+cycle4/10,firstunused1102,review by1104** or standing early criteria.
+r1 consumes1098–1101=4/4, four completed canonical reports, no unfinished/failed/
+interrupted IDs; interval acceptance PARTIAL, cycle OPEN. All starts/reports stay.
+Review early on achieved outcome or standing route/safety criteria; N is a finite
+maximum, not three query tasks or a quota. No reporter/reset/renamed cycle.
 
 **C039 CLOSED PARTIAL finalr3/G3,1088–1097=10/10**, ten completed canonical
 reports, no unfinished/failed/interrupted IDs; original baseline1087,final
@@ -26,18 +30,19 @@ scheduled/frozen two-scale matrix remain unmet. Its maximum was outside acceptan
 not the reason for partial closure. No r4, renamed aggregate hunt or acceptance
 repair campaign. Preserve every old start/report and all prior revision archives.
 
-Successor is selected pending default's verify-transition/STATE alignment/activate
-and ONE closed-C039 reporter. Do not start1098 until reporting completion is verified
-and acknowledged. No new user approval; whole project incomplete.
+Apply r2 only after default verifies completed specialist/provider metadata and
+the ready in-cycle revision receipt with verify-revision, aligns factual STATE/
+sole NEXT and runs revise, NOT activate. No reporter for this open cycle.
+The prior C039 close/reporting remains historical. Whole project incomplete.
 
 ## Why this distinct outcome
 
-Current-owner inventory has source-backed per-item values but no supported Hero
-Strength/Agility values. A bounded attribute readout is independently useful for
-the character/inventory/combat model and follows concrete existing native readers.
-It does NOT require reopening C039 or pretending its consumer acceptance passed.
-Capacity is a separate parked outcome: Strength/Agility are not its only unknown
-inputs; base source, modifier type0x1E participation and conditional inputs remain.
+The r1 interval delivered source-backed STORED saved-Hero values and useful
+live rendering;the effective pair and original consumer acceptance remain open.
+This bounded readout is independently useful for character/inventory/combat
+without reopening C039 or pretending its acceptance passed. Capacity is a
+separate parked outcome:even effective Strength/Constitution are not its only
+inputs;base source,type0x1E participation and conditional inputs remain unresolved.
 Do not publish a denominator by substituting20.1,5/5 or base1.
 
 4502 branch coverage, C038 ally-state/nonzero inputs, native892/900 interaction,
@@ -47,16 +52,27 @@ framework, new capture infrastructure or an entire character-sheet subsystem.
 
 ## Existing anchors and required reuse
 
-- Retained product1090 and its Client panel producer FUN_1201E92C name
-  FUN_12020620 as Strength reader and FUN_120205B8 as Agility reader. They are
-  entry anchors, NOT recovered values or an initializer contract. Read existing
-  retained bodies/callers before new targeted queries; trace only required value
-  producers and actor identity. Reuse analysed Ghidra projects and existing tools.
-- Product1095 and runs/iteration1095-proxy-assignment/,proxy-constructor/,
-  carried-weight-accessor/ concretize DAT_12110EFC's proxy lifecycle/key context.
-  Do not repeat broad vtable/global censuses or accessor recovery. Client records,
-  server actor fields, base/effective attributes and port owner identities must
-  not be conflated merely because a numeric offset or name matches.
+- Retained1099 hero-reader/panel-producer/proxy-refresh/server-person-loader reads
+  recover creation-template names, sheet field order, the selected panel receiver
+  DAT_12110EFC and the server-record copy. Reuse those exact retained bodies;
+  do not repeat broad vtable/global censuses. The first two accessors are
+  Strength/Constitution, NOT Strength/Agility. Actual dexterity is field3.
+- Product1095 and retained proxy assignment/constructor identify the global's
+  lifecycle/vptr. Product1101 v2/v3 confirms owner+0x5C0 is the saved root sheet,
+  NOT the proxy server record. Read the KNOWN receiver pointer DAT_12110EFC first,
+  validate vptr/current actor key/cache, then its required fields. The1101 script
+  read owner global0x12110F28, not that receiver. No native-code injection.
+- Product1101 modifier-lookup/strength-accessor/row-applicability/rows-producer
+  artifacts supply concrete semantic anchors, not actual admitted runtime inputs.
+  Empty owner rows alone do not prove an uncaptured proxy cache empty. Needed
+  nonempty/mixed-flag paths require retained raw closure, precedence and native
+  rounding/operand-width checks; Ghidra lookup has dataflow warnings and the
+  rows-producer query has NO FUNCTION. A proven empty-row subset may suffice.
+- If direct receiver capture fails, repair that concrete route or enumerate
+  committed readable regions with VirtualQueryEx and bounded/control coverage.
+  Do NOT repeat the1101 blind13MiB/64KiB-window scan (155/208 unreadable).
+  Party candidate0x1 is invalid. Native panel output is an independent arbiter;
+  screenshot numbers alone do not justify a computed effective model.
 - Existing ScriptPersonOwnerBinding/CurrentInventory and production input_play
   own calculated fresh Hero identity, inventory and session transitions. Reuse
   existing resolver/host paths and current input/render controls; discover exact
@@ -74,17 +90,16 @@ framework, new capture infrastructure or an entire character-sheet subsystem.
 
 ## Dependent work and observable acceptance
 
-1. **Recover values AND their actual producer inputs for the bounded owner.**
-   Follow both concrete attribute reader anchors through real value sources,
-   initialization/restore and any applicable effective-value modifiers. Establish
-   field meaning, units, base-versus-effective contract and current actor join.
-   Select a useful independently supported subset, not the entire native stat
-   subsystem. Resolve only its required producers/inputs. Retain complete relevant
-   branches, identities and an independent value/control that discriminates the
-   proposed interpretation; no semantic claim from a tag or one capacity equation.
-   If one source is unresolved, keep that value unavailable; do not weaken the
-   two-value Completed means or invent defaults. Combine source/integration work
-   when evidence permits; local query repairs need no strategic review.
+1. **Finish actual effective-pair producers/inputs for the bounded owner.**
+   Preserve1099/1100's useful stored-sheet reader and1101's live identity proof.
+   Capture the selected proxy server record, actor/cache identity, conditional
+   flag/bonuses, row container/enable and applicable level/sub-level/mode inputs,
+   plus the runtime upper clamp. Pin module/save/actor/capture context and observe
+   native panel Strength AND Constitution as the independent output arbiter.
+   Do not substitute stored sheet values, template5s or20.1 for absent inputs.
+   Admit only closed inputs; if unavailable, effective stays explicitly unavailable.
+   Implement only needed recovered branches in the existing reader/session/label;
+   no general stat engine or named-actor inspector. Local repairs stay in-plan.
 2. **Integrate source-backed values into the actual current session and UI.**
    Use the existing owner lifecycle and a small read-only attribute presentation
    accessible by ordinary current controls, independent of selected-item detail.
@@ -119,6 +134,29 @@ Permanent tests only for plausible consumer-visible value/identity/error/transit
 bugs, not copied tag names, wiring, diagnostic echoes or wording. Parent owns runtime
 verification after owner planning; reviewer does not run implementation/tests.
 
+### r1 acceptance corrections — remaining work, not a new outcome
+
+The1099/1100 matrix proves useful real rendered stored values, real absent/
+truncated-save refusals and ordinary same-session source restoration/re-read.
+It does NOT finish the original matrix: formatter restoration never reopens,
+same_owner:true is literal, foreign identity replaces the whole capture loader,
+and no owner invalidation/gameplay transition or invariant comparison is exercised.
+refresh_session_hero_attributes currently admits by area only, without current
+owner/scene_changed invalidation; connect the bounded record to the actual owner
+lifecycle rather than retaining stale values as current after a transition.
+
+Finish ordinary connection restore/reopen, actual capture-file/loader failures
+and same-owner retry, real selection, invalidation and a supported gameplay
+transition with owner/items/quests/diary/RNG continuity. Observe each state through
+scheduled callbacks on one pinned production/harness/input revision at scales1/2.
+Use fixed meaningful output regions/semantic expectations, not shrinking-label
+tobytes inequality. Record requested AND realized scale and identities at
+acquisition, with distinct immutable paths for each arm/restoration/scale.
+Stored-sheet and effective pair stay explicitly distinct in the same consumer.
+No tests that only echo labels/wiring. Combine implementation and consumer proof
+where possible, not three acceptance-only milestones.
+
+
 ## Completed means
 
 Both bounded current-Hero Strength/Agility values and required identity/source
@@ -132,25 +170,27 @@ partial if it cannot deliver this outcome; native whole-sheet parity is not need
 
 ## Review, bottlenecks and boundaries
 
-Review after four NEW unique starts above1097 (by1101), on achieved outcome,
+Review after three NEW unique starts above1101 (by1104), on achieved outcome,
 materially invalidated route/scope, necessary protected-file change, or repeated
-equivalent failures with no useful in-plan alternative. Local query/harness repairs,
-following a required producer or changing methods within this target are in-plan.
-Hard cycle ceiling10; retain every failed/research-only/interrupted start/report.
-No automatic review per query or cycle rename per unresolved edge.
+equivalent failures with no useful in-plan alternative. Local query/harness
+repairs, following required producers and changed methods within target stay
+in-plan. Cycle hard ceiling10; four starts already consumed, six remain in total.
+No review per query, renamed outcome, erased start or weaker consumer acceptance.
 
-C039's r3 proxy:one aggregation change1095,one acceptance-only1096,one
-base/modifier investigation plus wording-only1097. Useful Tk pixels did not close
-ordinary source retry or visible selection independence; no more prose acceptance
-substitution. Existing ordinary callback/module patterns suffice; no new cache,
-observer/provenance/telemetry framework. Optimization/CPU/time benefit unmeasured.
+r1 operational proxy:1098 template integration,1099 saved consumer/real exception
+fix,1100 identity arbitration/hardening,1101 static/runtime recovery with no new
+production behavior. Useful uncertainty reduction; blind-window scanning and
+overstated consumer acceptance are demonstrated bottlenecks. Reuse the known
+receiver and one ordinary scheduled matrix, not new cache/observer/provenance
+frameworks. CPU/speedup/time/usage benefit unmeasured.
 
-Current live owner remains calculated/admitted, not general native identity/save
-restoration. Item/equipment support cap-one grant;4502 own consumer acceptance and
-native892/900 result/close/re-entry unobserved; reply rows and marker/hit/dismiss
-calculated/PORT_ONLY. Kotar captured playback unchanged; C038 CLOSED PARTIAL and
-all prior closures/reporting remain historical. No C039 acceptance-only work hidden
-inside C040; capacity/modifiers/encumbrance are explicitly not this outcome.
+Current owner remains calculated/admitted, not general native identity/save
+restoration. Stored sheet is confirmed by native memory, NOT native effective
+panel values. Item/equipment support remains cap-one grant;4502 own consumer
+acceptance and native892/900 result/close/re-entry unobserved. Reply rows and
+marker/hit/dismiss calculated/PORT_ONLY; selection/layout/viewer pixels PORT_ONLY.
+C038/C039 stay CLOSED PARTIAL; Kotar captured playback unchanged. Capacity/base/
+type0x1E/encumbrance remain outside acceptance; never infer a denominator from20.1.
 
 Resolve roots through automation.host_paths before each mutation; intentional
 outputs inside project_root, runtime changes only runtime/disposable/work.
@@ -161,12 +201,13 @@ model fallback. UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
 
 ## Transition provenance
 
-Closing review:reviews/review-RE-C039-r3.md.
-Verbatim final r3 plan,all ten active reports,global/actions preimages and closure:
-reviews/archive/RE-C039/. All earlier C039 revision archives remain immutable.
-Ready close receipt:reviews/transitions/RE-C039-to-RE-C040.json,written LAST.
-Default verifies provider metadata and receipt,aligns STATE/sole NEXT preserving
-Iteration1097/lessons/corrections,activates and dispatches one closed-C039 reporter
-with reviews/archive/RE-C039/reporter-inputs.json; verifies and acknowledges results
-before live gates and begin1098. This is a genuine cycle close,NOT revise/r4.
-No new approval gate or whole-project completion claim.
+Interval review:reviews/review-RE-C040-r1.md,decision:extend_budget,
+acceptance_met:false,cycle_closed:false. Verbatim r1 plan/reports/global/actions
+preimages:reviews/archive/RE-C040/;revision1-closure.json records all four starts.
+Pre-revision recovery:reviews/transitions/RE-C040-r1-to-r2.pre-revision.json.
+Ready receipt:reviews/transitions/RE-C040-r1-to-r2.json,written LAST.
+REPORTS metadata changes only; every1098–1101 start/report remains byte-exact.
+Default verifies provider metadata and verify-revision,aligns STATE/sole NEXT
+preserving Iteration1101/lessons/history and review qualifications,then revise
+(NOT activate),status/live gates and begin1102 ONCE. No reporter or report reset,
+no new approval gate, whole-project completion or change to historical closures.

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C040",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "partial",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "extend_budget",
+  "iteration_range": [
+    1098,
+    1101
+  ],
+  "iterations": [
+    1098,
+    1099,
+    1100,
+    1101
+  ],
+  "counted_starts": 4,
+  "completed_reports": 4,
+  "recorded_outcomes": {
+    "1098": "completed",
+    "1099": "completed",
+    "1100": "completed",
+    "1101": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "baseline_iteration": 1097,
+  "review_baseline": 1097,
+  "N": 4,
+  "interval_iterations": [
+    1098,
+    1099,
+    1100,
+    1101
+  ],
+  "interval_starts_consumed": 4,
+  "unused_interval_starts": 0,
+  "next_review_baseline": 1101,
+  "next_N": 3,
+  "first_unused_iteration": 1102,
+  "review_by_iteration": 1104,
+  "remaining_cycle_capacity": 6,
+  "cycle_hard_max": 10,
+  "outcome": "PARTIAL: useful live stored-sheet consumer, root-instance arbitration and native memory confirmation; effective pair inputs NOT CAPTURED and original composed consumer acceptance unmet. SAME cycle continues, not capacity or C039 repair.",
+  "review_path": "reviews/review-RE-C040-r1.md",
+  "review_sha256": "a1f9c6b902b3c653c48bd9ce5402c29e4c40dfceae9f94a5c446c61f525b39ff",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C040/task-plan-r1.md",
+      "sha256": "c364e1d869e5c6c592a4169039e5483a6740b3c5b12d80086d61f8b4a33361e9"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C040/iteration-reports-before-r2.md",
+      "sha256": "6f5fe11985c7250669018f6b9cb4800d4299a2e222b5faa4628223cedd3240df"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C040/global-plan-before-r2.md",
+      "sha256": "e85bf71e84554debd124fcf38c9eeef8ffa1f2a95a046a4722cd017946c8b8ee"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C040/user-actions-before-r2.md",
+      "sha256": "52d56a53a2aa79aed637497fe2186e29c02af667257d5c6150117badbf9fb0a0"
+    }
+  ],
+  "canonical_report_suffix_sha256": "b21aa122711f45616d256d5b1d91a6d12bdeb4c0c6a533204d91686ac2a055de",
+  "original_completed_means_sha256": "fdb1054dd28a5ae15eb77d2819611b40a69b3671b11235324f6809bad6517219",
+  "report_reset": false,
+  "reporter_required": false
+}

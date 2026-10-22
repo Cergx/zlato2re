@@ -1,11 +1,16 @@
-<!-- re-reports {"cycle_id":"RE-C040","revision":1,"review_baseline":1097,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C040","revision":2,"review_baseline":1101,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C040 r1/G3,N4,baseline/review1097,0/4 interval,cycle0/10,firstunused1098.
-Distinct outcome:source-backed current-Hero Strength/Agility values through the
-existing owner/session and live read-only attribute consumer. No whole sheet,
-capacity denominator,C039 hunt or C039 acceptance-repair campaign.
+RE-C040 r2/G3,N3 NEW,original baseline1097,review1101,0/3 interval,cycle4/10,
+firstunused1102,review by1104/standing early criteria. r1 consumes1098–1101=4/4;
+four completed canonical reports,no unfinished/failed/interrupted IDs,cycle OPEN.
+Interval acceptance PARTIAL:stored-sheet values/native instance supported,not
+effective values or the original full consumer matrix. The old second-accessor
+“Agility” name is corrected to Constitution;dexterity is field3,shown separately.
+SAME source-backed current-Hero attribute/read-only consumer outcome:actual
+effective-pair producers/admission and original composed lifecycle/rendered
+acceptance remain. No capacity denominator,C039 repair or whole-sheet prerequisite.
 
 RE-C039 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1088–1097=10/10 unique
 starts and ten completed canonical reports;no unfinished/failed/interrupted IDs.
@@ -21,13 +26,14 @@ Closure:reviews/archive/RE-C039/closure.json;review:reviews/review-RE-C039-r3.md
 Earlier C039 revision archives and all prior closures/reporting remain immutable.
 Canonical completion assertions are retained as history,qualified by final review.
 
-Default verifies completed specialist/provider metadata and the ready close receipt
-reviews/transitions/RE-C039-to-RE-C040.json,aligns factual STATE/sole NEXT preserving
-1097/lessons/corrections,and activates. Then dispatches ONE fresh closed-C039
-re-results-reporter via existing @task with
-reviews/archive/RE-C039/reporter-inputs.json;waits/verifies one complete unique
-Russian cycle_result and acknowledges reported --cycle RE-C039 before next RE.
-Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1098.
+The preceding C039 activation/reporting is historical. For this OPEN-cycle r2,
+default verifies completed specialist/provider metadata and
+reviews/transitions/RE-C040-r1-to-r2.json with verify-revision,aligns STATE/sole
+NEXT preserving1101 and the review qualifications,then revise,NOT activate.
+Review:reviews/review-RE-C040-r1.md;byte-exact pre-revision reports/plan and
+revision1-closure:reviews/archive/RE-C040/. Every start/report below stays verbatim.
+NO reset and NO closed-cycle reporter for a superseded plan revision.
+Re-read live STATE/plan/status/mode/STOP/one-primary/ownership before begin1102.
 Only operator clears STOP. No new approval,user-only blocker or project-done claim.
 
 Append durable starts/reports through tools/re_workflow.py after these gates.
