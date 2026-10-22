@@ -8,8 +8,13 @@ constitution - the two the native's maximum-carry formula consumes.
 
 These tests pin the framing (a short or over-long block must be refused),
 the field order (a mis-ordered decode would silently publish wrong values),
-and the identity admission (a save whose BT_INFO user name is not the
-admitted hero of that session must be refused, never published).
+the identity admission (a save whose BT_INFO user name is not the
+admitted hero of that session must be refused, never published) and the
+INSTANCE ARBITRATION: a BT_HERO chunk can hold several 71-dword records,
+so the Hero's own record is the one in the chunk's root object - the two
+other records of the RL_5 save are the server's records of the session's
+other actors - and a chunk whose records cannot be told apart must fail
+closed instead of publishing another actor's values.
 """
 import os
 import struct
@@ -25,10 +30,14 @@ if _ROOT not in sys.path:
 import hero_record  # noqa: E402
 from hero_record import (  # noqa: E402
     AGILITY_FIELD, ATTRIBUTE_DWORDS, BOUND_ATTRIBUTES, HERO_RECORD_DWORDS,
-    HeroRecordError, decode_hero_record, describe_session_hero_record,
-    publish_session_hero_record, read_hero_record,
+    HeroRecordError, check_against_hero_file, decode_hero_record,
+    describe_session_hero_record, hero_sheet_candidates,
+    publish_session_hero_record, read_hero_record, read_hero_sheet,
+    validate_hero_sheet,
 )
-from save_reader import SavError, load_info_fields, load_world  # noqa: E402
+from save_reader import (  # noqa: E402
+    SavError, load_hero, load_info_fields, load_world,
+)
 from automation.host_paths import resolve_host_path  # noqa: E402
 
 SAVES = resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
@@ -89,6 +98,78 @@ class TestHeroRecordSource(unittest.TestCase):
         # the record is a real sheet, not a template of zeros
         self.assertGreater(values['strength'], 0)
         self.assertGreater(values['constitution'], 0)
+
+    def test_the_published_record_is_the_root_object_not_another_actor(self):
+        """The RL_5 chunk holds three 71-dword records; the Hero's is the
+        one in the chunk's ROOT object, and the other two are the SERVER's
+        records of the session's other actors."""
+        path = SAVES / 'slot1.sav'
+        _tag, world = load_world(path.read_bytes())
+        _length, body = load_hero(world)
+        candidates = hero_sheet_candidates(body)
+        self.assertEqual(len(candidates), 3)
+        root = [dwords for offset, dwords in candidates
+                if offset == hero_record.HERO_RECORD_BODY_OFFSET]
+        self.assertEqual(len(root), 1)
+        values = read_hero_record(world)
+        self.assertEqual(values['strength'], root[0][0])
+        self.assertEqual(values['constitution'], root[0][1])
+        # the root record is the Hero's own sheet: the values the Cergx
+        # saves share, and NOT the other actors' heads
+        self.assertEqual((values['strength'], values['constitution'],
+                          values['dexterity'], values['perception'],
+                          values['intelligence'], values['wisdom'],
+                          values['luck']), (8, 11, 20, 13, 9, 7, 11))
+        for offset, dwords in candidates:
+            if offset == hero_record.HERO_RECORD_BODY_OFFSET:
+                continue
+            self.assertNotEqual(dwords[0], values['strength'])
+            # the other records are the SERVER's actor records: they carry
+            # the server layout's radius pair at dwords 39 and 40, the
+            # Hero's own sheet carries no radius fields at all
+            self.assertEqual((dwords[39], dwords[40]), (50, 40))
+            self.assertEqual((root[0][39], root[0][40]), (0, 0))
+
+    def test_a_record_outside_the_native_attribute_range_is_refused(self):
+        """A record that is not a client sheet must never be published."""
+        dwords = [0] * HERO_RECORD_DWORDS
+        for name, index in ATTRIBUTE_DWORDS.items():
+            dwords[index] = 10
+        dwords[ATTRIBUTE_DWORDS['strength']] = 0
+        with self.assertRaises(HeroRecordError):
+            validate_hero_sheet(dwords)
+        dwords[ATTRIBUTE_DWORDS['strength']] = 150
+        with self.assertRaises(HeroRecordError):
+            validate_hero_sheet(dwords)
+        dwords[ATTRIBUTE_DWORDS['strength']] = 99
+        self.assertTrue(validate_hero_sheet(dwords))
+
+    def test_two_records_with_the_same_head_are_refused(self):
+        """An ambiguous chunk must fail closed, not publish a guess."""
+        dwords = [0] * HERO_RECORD_DWORDS
+        for name, index in ATTRIBUTE_DWORDS.items():
+            dwords[index] = 12
+        dwords[ATTRIBUTE_DWORDS['reputation']] = 3
+        root = struct.pack('<%di' % HERO_RECORD_DWORDS, *dwords)
+        twin = list(dwords)
+        twin[47:60] = [-1] * 13
+        twin_bytes = struct.pack('<%di' % HERO_RECORD_DWORDS, *twin)
+        body = (struct.pack('<3i', 1, 2, 3) + root + b'\0' * 16
+                + twin_bytes)
+        world = b'BT_HERO ' + struct.pack('<I', len(body)) + body
+        with self.assertRaises(HeroRecordError):
+            read_hero_record(world)
+
+    def test_the_client_sheet_file_arbiter_agrees_and_can_refuse(self):
+        """The client's own .hero file is an independent arbiter."""
+        path = SAVES / 'slot0.sav'
+        _tag, world = load_world(path.read_bytes())
+        sheet = read_hero_sheet(world)
+        hero_file = SAVES / '\u0412\u0435\u0440\u0442\u0430\u0441.hero'
+        self.assertTrue(hero_file.is_file())
+        self.assertTrue(check_against_hero_file(sheet, hero_file))
+        with self.assertRaises(HeroRecordError):
+            check_against_hero_file(sheet, SAVES / 'slot0.sav')
 
     def test_an_ambiguous_area_is_refused(self):
         """L1_3 has three configured saves, so no single Hero is admitted."""

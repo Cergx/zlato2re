@@ -1191,6 +1191,23 @@ no other character's values can be published for it. An absent or
 ambiguous area and a foreign identity are refused with the reason, and a
 missing or corrupt source fails closed instead of raising.
 
+WHICH 71-dword record is the Hero's (iteration 1100 arbitration): a
+BT_HERO chunk can hold more than one. The RL_5 save holds three - the
+root object's block at body offset 3*4 and two more at body offsets
+29529 and 32095. The root block is the Hero's own sheet: in the slot
+that owns the client's own `Saves\<user>.hero` file it is byte for
+byte that file except dword 43, and the other two are the SERVER's
+records of the session's other actors (they carry 50/40 at d39/d40, the
+server layout's radius_see/radius_hear, while the root record carries
+0/0 in all ten slots). The 0xFFFFFFFF run marks an EMPTY optional
+table, not a sheet - the RL_5 root record fills that table and carries
+no run - so the record is never located by that run. The port locates
+it in the root object, validates the client's sheet shape (the seven
+attributes inside the native's 1..99 range), refuses a chunk whose
+records cannot be told apart, and uses the client's own `.hero` file as
+an independent arbiter when the tree holds one.
+Evidence: `evidence/product-iteration-1100.json`.
+
 The live viewer publishes the record in its OWN read-only label behind
 its OWN ordinary control (`Show saved Hero attributes (READ_ONLY)`), so
 a selected current-owner record cannot overwrite it. The published

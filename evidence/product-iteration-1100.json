@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1100,
+  "cycle_id": "RE-C040",
+  "cycle_revision": 1,
+  "title": "The saved Hero's own 71-dword record instance is arbitrated against the client's own sheet file, the port stops reading it from a bare fixed offset, and the retained baseline's slot1 row is corrected in place",
+  "status": "SLOT1_INSTANCE_ARBITRATED_AND_PORT_HARDENED",
+  "missing_gameplay_contract": "Iteration1099 published the saved session Hero's own attribute record, but two unreconciled PROVEN_STATIC claims about the SAME save were left in the archive: the published slot1 vector (8,11,20,13,9,7,11 with experience 19389) and the retained baseline's slot1 vector (13,8,16,12,16,16,9 with experience 3016 and d39/d40 = 50/40). A BT_HERO chunk can hold more than one 71-dword record, so the identity of the record the live consumer publishes had to be ARBITRATED before any further iteration may rely on it, and the port had to stop publishing from an unverified offset.",
+  "method": "Every configured save was read through the port's own save reader and its BT_HERO chunk was enumerated: the root object block and every 13-dword 0xFFFFFFFF-anchored 71-dword record, with their physical offsets in the chunk body. The client's own sheet file (Saves\\<user>.hero) of the slot that owns one was compared byte for byte with that slot's root block. The record's own field population was compared across all ten slots and against the server's own person-script destinations. The port was then hardened (location in the root object, sheet-shape validation, ambiguity refusal, sheet-file cross-check), the live consumer was re-driven through the ordinary controls at scales 1 and 2 with the connection-only ablation and the three real required-input refusals, and the retained baseline evidence was corrected in place.",
+  "uncertainty_reduced": [
+    "THE HERO'S OWN RECORD IS THE BT_HERO ROOT OBJECT'S BLOCK (PROVEN_STATIC, byte comparison): in slot0 - the save that owns the client's own sheet file Saves\\Вертас.hero - the root block at body offset 3*4 equals that file byte for byte except dword 43 (38 in the save, 77 in the file), 70 of 71 dwords identical, and the file is 284 bytes = 0x11C = the 71 dwords. The configured tree holds exactly ONE sheet file, so the retained comparison is restated as slot0/Вертас-specific.",
+    "A BT_HERO CHUNK CAN HOLD MORE THAN ONE 71-DWORD RECORD (PROVEN_STATIC): the RL_5 save's chunk is 51359 bytes (12839 dwords) and holds THREE records - the root block at body offset 12 (dword 3), immediately before the saved LIFE, and two more at body offsets 29529 (dword 7382) and 32095 (dword 8023), each anchored by a 13-dword 0xFFFFFFFF run. The other nine slots hold ONE such record, at body offset 12, and their sentinel-located block is that same root record byte for byte.",
+    "THE TWO OTHER RECORDS ARE THE SERVER'S ACTOR RECORDS OF THE SESSION'S OTHER ACTORS, NOT THE HERO'S SHEET (PROVEN_STATIC): they populate a different field set (dwords 38, 39 and 40; no perk bitmask at d42, no d44..46, no d60..69) and carry 50/40 at d39/d40, which is the SERVER actor layout's radius_see and radius_hear - the server's own person-script loader FUN_1401D99C resolves radius_see to dword 39 and radius_hear to dword 40 of the actor record, the same 0x47-dword block the client's proxy refresh FUN_1201B034 copies into the proxy. The root record carries 0/0 at d39/d40 in EVERY one of the ten slots, exactly as a client sheet does.",
+    "THE 0xFFFFFFFF RUN IS NOT A SIGNATURE OF THE HERO'S SHEET (PROVEN_STATIC): it marks an EMPTY optional table. The RL_5 root record FILLS that table (44 at d47, 2 and 3 at d57 and d58, ten of the thirteen slots still empty) and therefore carries no run at all, while the two server records do. The baseline's locator - back 47*4 bytes from the first run in the decompressed world - found the root record in nine slots only by coincidence of ordering and found a server record in slot1.",
+    "THE PUBLISHED VALUES STAND AND THE BASELINE'S SLOT1 ROW IS WITHDRAWN (PROVEN_STATIC): the ROOT records of the six saves of the same user Cergx (slots 1, 2, 3, 4, 5 and 6) form one character progression - strength 8 throughout, perception 13, intelligence 9, wisdom 7, luck 11 throughout, dexterity 15 (slots 4 and 5), 18 (slot 3), 19 (slot 2) and 20 (slot 1), constitution 7, 8, 8 and 11, experience 740, 2889, 9315 and 19389 - while the two other records of slot1 have unrelated heads (perception 12 and 18, intelligence 16 and 14). The baseline's slot1 vector (13,8,16,12,16,16,9 / d8=3016 / d39,d40=50,40) and its radius reading are therefore WITHDRAWN in place; the earlier statement that the Cergx saves evolve as 15, 18, 19, 20 is re-derived from the root record of every slot.",
+    "THE PORT NO LONGER PUBLISHES FROM A BARE FIXED OFFSET (production): the record is located in the BT_HERO root object, validated against the client's own sheet shape (the seven attributes inside the native's own 1..99 range - the base producer FUN_1201FBD4 derives 1..99 - and the four counters non-negative), and the chunk's other 71-dword records are enumerated; when another record of the same chunk carries the same attribute head the save is REFUSED as ambiguous instead of publishing another actor's values. The client's own Saves\\<user>.hero file, when the tree holds one, is used as an INDEPENDENT arbiter of the located record (dwords 0..42 must be identical; dword 43 is excluded because the save and the file are proven to differ there)."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The live RL_5 session's read-only attribute label still publishes the saved session Hero's own sheet values (strength 8, constitution 11, dexterity 20, perception 13, intelligence 9, wisdom 7, luck 11, reputation 51, experience 19389, skill points 13, person points 91) through its own ordinary control, and the values are now read through a validated, ambiguity-refusing locator instead of a bare offset, so a save whose root record is malformed or whose chunk cannot be told apart fails closed with a refusal naming the reason.",
+    "A configured save whose own client sheet file disagrees with the record the save carries is now refused, so a save that was edited or a tree that mixes users can no longer publish a sheet the client did not write."
+  ],
+  "implementation": {
+    "production_code_changed": "replay/hero_record.py - the record is located in the BT_HERO root object and validated (validate_hero_sheet), the chunk's other records are enumerated (hero_sheet_candidates) and an ambiguous chunk is refused, the client's own sheet file is used as an independent arbiter (check_against_hero_file), and the module docstring records the arbitration and the instance rule.",
+    "executable_behavior_added": "The live consumer now publishes the Hero's record only after that validation, and refuses a malformed or ambiguous save with a visible reason instead of publishing unverified bytes.",
+    "tests_added": "4 new tests in tests/test_hero_record.py: the published record is the root object and not one of the two other actors' records (with the server radius pair as the discriminator), a record outside the native's attribute range is refused, two records with the same head make the save ambiguous and refused, and the client sheet file agrees and can refuse.",
+    "changed_files": [
+      "replay/hero_record.py",
+      "tests/test_hero_record.py",
+      "tests/run_all.py",
+      "evidence/product-iteration-1099.json",
+      "evidence/save-format-baseline-20261003.json",
+      "evidence/product-iteration-1100.json",
+      "AUTONOMOUS_RE_STATE.md"
+    ],
+    "reason": "The archive carried two unreconciled claims about one save; the identity of the record the live consumer publishes had to be arbitrated, the port hardened against the same class of error, and the retained baseline corrected in place. The canonical Iteration1099 report body is immutable and was NOT rewritten."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1100-arbitration/full-suite.log",
+      "runs/iteration1099-session-hero-record/matrix.json"
+    ],
+    "tests": "python tests/run_all.py - the full suite passes; the live matrix of the RL_5 consumer (positive arm, connection-only ablation, and the missing, truncated and foreign-identity refusals, each at scales 1 and 2) was re-run against the hardened module and all ten arms exit 0."
+  },
+  "remaining_limits": [
+    "The NATIVE confirmation of the instance is still due: loading the RL_5 save in the game and reading the character sheet would show the Hero's own numbers on screen. The arbitration above is static and rests on the client's own sheet file of another slot, on the field population and on the server's own record layout.",
+    "The SERVER's own per-actor record for the HERO - the block the client's actor proxy copies and the one the native's effective strength is computed from - is still not identified inside the save, so the native's EFFECTIVE strength and the maximum carry stay unsupported.",
+    "The values published remain the Hero's own STORED sheet values: no modifier row, no bonus field (proxy+0x16C and +0x170) and no denominator is read, and the sheet is still not an evaluated capacity."
+  ],
+  "next_milestone": "Iteration1101 - the r1 interval's fourth and last start. Two bounded steps, in this order: (1) the NATIVE confirmation of the instance - load the RL_5 save in the disposable runtime and read the character sheet, so the identity of the published record is observed on screen rather than only argued statically; (2) the remaining gap of the same contract - recover the modifier rows and the bonus fields (proxy+0x16C and +0x170) of the CURRENT actor so the native's EFFECTIVE strength and effective second attribute can reach the SAME live read-only consumer, or record the bounded negative with the exact native frames that hold them.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1100
+  }
+}
