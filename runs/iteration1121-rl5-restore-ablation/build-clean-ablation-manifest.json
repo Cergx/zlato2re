@@ -1,0 +1,15 @@
+{
+  "iteration": 1121,
+  "cycle_id": "RE-C042",
+  "revision": 3,
+  "base_harness": "runs/iteration1121-rl5-restore-ablation/viewer_verify.py",
+  "base_harness_sha256": "c2ffb015763d363071d056a3d67d16b22e12e66899e7dc7be0c27f9ee0815f55",
+  "variant_builder": "runs/iteration1121-rl5-restore-ablation/build_clean_ablation.py",
+  "variant_builder_sha256": "5fa6ca6cde5998f6980fd70ae22b6924caeba3d567e0cbbe31354342e2fe8057",
+  "variant_harness": "runs/iteration1121-rl5-restore-ablation/viewer_verify_clean_exit.py",
+  "variant_harness_sha256": "3cf60c1c99fd4b637f5291bdbc8de032fad38b4ab7ff50807198282005a32665",
+  "checkpoint_bytes": 1021,
+  "checkpoint_sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+  "change": "After recording six distinct saved-versus-live movement fields and capturing the initial canvas, invoke the ordinary Quit viewer control and return before unrelated stage/dialogue/movement probes.",
+  "reason": "The initial ablation correctly removed restore application, but downstream movement assertions became inapplicable when the resumed dialogue remained open. The first failed run is preserved; this variant isolates the pre-stage causal observation and normal Quit path."
+}

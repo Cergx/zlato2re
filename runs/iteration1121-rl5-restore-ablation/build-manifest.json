@@ -1,0 +1,17 @@
+{
+  "iteration": 1121,
+  "cycle_id": "RE-C042",
+  "revision": 3,
+  "base_harness": "runs/iteration1120-rl5-state-preservation/viewer_verify.py",
+  "base_harness_sha256": "94d424382dbaf7d170339d07b6843718b37a27125be486a787bfd8a15694872a",
+  "builder_sha256": "6a11c89a916264a884ef8fd850631e2a0144aa96961984f725ef2821cd47b3fc",
+  "built_harness": "runs/iteration1121-rl5-restore-ablation/viewer_verify.py",
+  "built_harness_sha256": "c2ffb015763d363071d056a3d67d16b22e12e66899e7dc7be0c27f9ee0815f55",
+  "checkpoint_source": "runs/iteration1120-rl5-state-preservation/checkpoint.json",
+  "checkpoint_copy": "runs/iteration1121-rl5-restore-ablation/checkpoint.json",
+  "checkpoint_bytes": 1021,
+  "checkpoint_sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+  "ablation": "Replace only GroundMovement.restore_position with a no-op in the disposable reader process; keep JSON parsing, --resume-checkpoint, session publication and Tk controls live.",
+  "ablation_observation": "Before any staging action, assert all six saved movement fields differ from live initial state and retain a canvas capture; then continue through the normal viewer flow.",
+  "recovery": "A separate fresh normal reader process loads the byte-identical project-local checkpoint with the unmodified production restore method."
+}

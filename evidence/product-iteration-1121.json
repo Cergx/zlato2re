@@ -1,0 +1,229 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1121,
+  "cycle_id": "RE-C042",
+  "cycle_revision": 3,
+  "title": "RL_5 restore application is discriminated and same-byte recovery is accepted through the ordinary Tk consumer",
+  "status": "RESTORE_ABLATION_AND_SAME_BYTE_RECOVERY_ACCEPTED_WITH_MATRIX_OPEN",
+  "missing_gameplay_contract": "RE-C042 remains incomplete: producer-backed non-empty session override/flag consumption, unconfigured restart, actual corrupt/wrong-source loader refusal and retry, previous-good-file preservation, and the frozen realized-scale-1/2 visible matrix remain unmet.",
+  "method": "Built isolated retained real-Tk harness variants from pinned Iteration1120/Iteration1121 harnesses. The ablated reader parsed and pinned the real checkpoint before launch and monkeypatched only GroundMovement.restore_position to leave the mover at its initial state; it retained normal checkpoint launch, session publication, UI controls and normal Quit. A separate fresh ordinary reader then consumed the identical checkpoint bytes with the production restore method enabled.",
+  "uncertainty_reduced": [
+    "The checkpoint was 1021 bytes with SHA-256 10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6; both reader processes independently recorded that same byte count and digest before launch.",
+    "With only restore_position application removed, the pre-stage state stayed at initial world [882,733], float [882.0,733.0], cell [73,81], camera [176,294], heading 1 and follow false. The saved world [714,752], float [714.1369018554688,752.1071166992188], cell [59,83], camera [176,342], heading 4 and follow true differed in all six asserted fields. Parser, policy publication and ordinary viewer Quit remained live.",
+    "The fresh normal reader restored all six saved movement fields exactly before staging, with the admitted Zemfira roster and stored policy code 1. The ordinary dialogue path displayed three calculated pages, cleared normally, then continued movement to cell [71,79], world [858,714].",
+    "Both accepted real-Tk runs exited through the ordinary UI with zero errors, failures and callback exceptions. The recovery's 1024x768 page capture shows the live dialogue surface. Harness and production-source identities matched at acquisition and exit."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_files": [],
+    "regression_files": [],
+    "checkpoint_schema": 2,
+    "checkpoint_profile": "calculated-rl5-settled-session-v2",
+    "harness_builder": "runs/iteration1121-rl5-restore-ablation/build_harness.py",
+    "built_harness": "runs/iteration1121-rl5-restore-ablation/viewer_verify.py",
+    "harness_variant_builder": "runs/iteration1121-rl5-restore-ablation/build_clean_ablation.py",
+    "built_harness_variant": "runs/iteration1121-rl5-restore-ablation/viewer_verify_clean_exit.py",
+    "harness_hashes": {
+      "base_iteration1120_harness_sha256": "94d424382dbaf7d170339d07b6843718b37a27125be486a787bfd8a15694872a",
+      "built_ablation_harness_sha256": "c2ffb015763d363071d056a3d67d16b22e12e66899e7dc7be0c27f9ee0815f55",
+      "clean_exit_variant_base_sha256": "c2ffb015763d363071d056a3d67d16b22e12e66899e7dc7be0c27f9ee0815f55",
+      "clean_exit_variant_sha256": "3cf60c1c99fd4b637f5291bdbc8de032fad38b4ab7ff50807198282005a32665",
+      "ablation_harness_sha256_at_start_and_exit": "3cf60c1c99fd4b637f5291bdbc8de032fad38b4ab7ff50807198282005a32665",
+      "recovery_harness_sha256_at_start_and_exit": "3cf60c1c99fd4b637f5291bdbc8de032fad38b4ab7ff50807198282005a32665"
+    },
+    "production_source_pins_at_start_and_exit": {
+      "stable": true,
+      "replay/ground_movement.py": "e2b5dceef302131c05abddf020bab6788416f6a454c5fe9135889f6977ea51b0",
+      "replay/input_play.py": "710f74026c2ff02ea85526df1117f5131517f4d5763eb36a4399e8d3c95b7c53",
+      "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99"
+    }
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1121-rl5-restore-ablation/build_harness.py",
+      "runs/iteration1121-rl5-restore-ablation/build-manifest.json",
+      "runs/iteration1121-rl5-restore-ablation/viewer_verify.py",
+      "runs/iteration1121-rl5-restore-ablation/checkpoint.json",
+      "runs/iteration1121-rl5-restore-ablation/build_clean_ablation.py",
+      "runs/iteration1121-rl5-restore-ablation/build-clean-ablation-manifest.json",
+      "runs/iteration1121-rl5-restore-ablation/viewer_verify_clean_exit.py",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-ablated-clean-scale1/acceptance.json",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-ablated-clean-scale1/checkpoint-read-before-launch.json",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-ablated-clean-scale1/checkpoint-ablation-before-stage.png",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-recovered-scale1/acceptance.json",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-recovered-scale1/checkpoint-read-before-launch.json",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-recovered-scale1/page-open.png",
+      "runs/iteration1121-rl5-restore-ablation/restore-application-ablated-scale1/acceptance.json"
+    ],
+    "checkpoint": {
+      "bytes": 1021,
+      "sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+      "schema": 2,
+      "profile": "calculated-rl5-settled-session-v2",
+      "source": "runs/iteration1120-rl5-state-preservation/checkpoint.json",
+      "copied_to": "runs/iteration1121-rl5-restore-ablation/checkpoint.json",
+      "writer_build_asserted_byte_identity": true
+    },
+    "acceptance": [
+      {
+        "arm": "checkpoint-resume-ablated",
+        "run_tag": "restore-application-ablated-clean-scale1",
+        "requested_scale": 1,
+        "realized_canvas": [
+          1024,
+          768
+        ],
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "restore_application_removed": true,
+        "checkpoint_read_before_launch_bytes": 1021,
+        "checkpoint_read_before_launch_sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+        "saved_vs_initial": {
+          "world": {
+            "saved": [
+              714,
+              752
+            ],
+            "live": [
+              882,
+              733
+            ],
+            "different": true
+          },
+          "float_world": {
+            "saved": [
+              714.1369018554688,
+              752.1071166992188
+            ],
+            "live": [
+              882.0,
+              733.0
+            ],
+            "different": true
+          },
+          "cell": {
+            "saved": [
+              59,
+              83
+            ],
+            "live": [
+              73,
+              81
+            ],
+            "different": true
+          },
+          "camera": {
+            "saved": [
+              176,
+              342
+            ],
+            "live": [
+              176,
+              294
+            ],
+            "different": true
+          },
+          "heading": {
+            "saved": 4,
+            "live": 1,
+            "different": true
+          },
+          "camera_follow_enabled": {
+            "saved": true,
+            "live": false,
+            "different": true
+          }
+        },
+        "harness_sha256_at_start_and_exit": "3cf60c1c99fd4b637f5291bdbc8de032fad38b4ab7ff50807198282005a32665",
+        "production_source_pins_stable": true,
+        "captured_initial_canvas": "runs/iteration1121-rl5-restore-ablation/restore-application-ablated-clean-scale1/checkpoint-ablation-before-stage.png"
+      },
+      {
+        "arm": "checkpoint-resume",
+        "run_tag": "restore-application-recovered-scale1",
+        "requested_scale": 1,
+        "realized_canvas": [
+          1024,
+          768
+        ],
+        "clean_exit": true,
+        "errors": 0,
+        "failures": 0,
+        "callback_errors": 0,
+        "checkpoint_read_before_launch_bytes": 1021,
+        "checkpoint_read_before_launch_sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6",
+        "restored_world": [
+          714,
+          752
+        ],
+        "restored_float_world": [
+          714.1369018554688,
+          752.1071166992188
+        ],
+        "restored_cell": [
+          59,
+          83
+        ],
+        "restored_camera": [
+          176,
+          342
+        ],
+        "restored_heading": 4,
+        "restored_camera_follow_enabled": true,
+        "restored_roster": [
+          "L2_1.P143_Zemfira"
+        ],
+        "restored_session_overrides": {},
+        "restored_policy_code": 1,
+        "displayed_pages": 3,
+        "dialogue_clear": true,
+        "new_policy_code": 0,
+        "continued_cell": [
+          71,
+          79
+        ],
+        "continued_world": [
+          858,
+          714
+        ],
+        "harness_sha256_at_start_and_exit": "3cf60c1c99fd4b637f5291bdbc8de032fad38b4ab7ff50807198282005a32665",
+        "production_source_pins_stable": true,
+        "visible_capture": "runs/iteration1121-rl5-restore-ablation/restore-application-recovered-scale1/page-open.png"
+      }
+    ],
+    "diagnostic_runs": [
+      {
+        "run_tag": "restore-application-ablated-scale1",
+        "exit_code": 1,
+        "errors": 0,
+        "failures": 2,
+        "callback_errors": 0,
+        "finding": "The restore-only ablation and all six pre-stage state differences were observed, but this first harness continued unrelated dialogue/movement probes; the page remained open, so two downstream movement assertions were inapplicable. The run is retained as a failed diagnostic, not accepted. The clean-exit variant stops after the causal observation and normal Quit."
+      }
+    ],
+    "runtime_invocation_seconds": {
+      "failed_diagnostic": 8.68,
+      "accepted_ablation": 2.27,
+      "accepted_recovery": 8.60,
+      "sum": 19.55
+    },
+    "tests": "No unit/full suite run this iteration; no production code changed. The two accepted actual-Tk consumer runs are the direct behavioral verification.",
+    "usage": "unavailable",
+    "evidence_kind": "PROVEN_RUNTIME (real Tk viewer; separate Python process invocations; ablation and same-byte fresh normal reader; PORT_ONLY)"
+  },
+  "remaining_limits": [
+    "The checkpoint contained empty session overrides and empty policy_flags. Stored policy code 1 was restored, but meaningful non-empty override/flag consumption remains unproven.",
+    "Only requested scale 1 is accepted here; the frozen realized-scale-1/2 visible matrix remains unmet.",
+    "Unconfigured restart, actual corrupt/wrong-source refusal and same-byte retry, and previous-good-file preservation remain untested in this iteration and open for RE-C042.",
+    "The first ablation continuation variant is a preserved failed diagnostic with two downstream movement failures; only the clean-exit pre-stage ablation and ordinary recovery are accepted.",
+    "This verifies calculated PORT_ONLY state continuity, not a native save/world restore, native dialogue response or native AI decision. The whole project is NOT complete."
+  ],
+  "next_milestone": "Continue RE-C042 r3 for its third new start: use the actual checkpoint loader to exercise a real corrupt or wrong-required-source copy, restore the original bytes/source, and successfully retry; where supported, also prove a refused save preserves the good checkpoint digest. Do not claim completion of non-empty override/flag, unconfigured or frozen realized-scale-1/2 visible coverage. Request the mandatory review after Iteration1122; the cycle hard ceiling is 10 starts.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1121
+  }
+}

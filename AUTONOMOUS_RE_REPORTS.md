@@ -311,3 +311,13 @@ Two separate real-Tk scale-1 processes exercised the ordinary save control and f
 
 The session had empty overrides/flags; this does not prove non-empty override/flag restoration. The unconfigured restart, restore-only ablation/recovery, corrupt/wrong-source retry, previous-good-file preservation and frozen scale-1/2 visible matrix remain open. No native save or AI result is claimed. Usage unavailable; the two Tk runs took 18.14 seconds combined.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1121, "iteration_id": "Iteration1121", "cycle_id": "RE-C042", "started_utc": "2026-10-22T16:44:18.544641+00:00"} -->
+
+<!-- re-report {"iteration": 1121, "iteration_id": "Iteration1121", "cycle_id": "RE-C042", "outcome": "completed", "body_sha256": "5fd511fde1f9fcb544f0c4123863ab4c35753e767af36f35cf836e3352724af9"} -->
+**Outcome: completed for this causal/recovery milestone; RE-C042 remains open.**
+
+A disposable real-Tk reader parsed the pinned 1,021-byte checkpoint, then removed only `GroundMovement.restore_position` application. Before staging, all six saved movement values differed from initial live state; parser, session publication and normal Quit remained active. A fresh normal reader read identical bytes and restored world, fractional position, cell, camera, heading and follow mode exactly before staging. The ordinary calculated dialogue displayed three pages, cleared, changed policy code 1 to 0, and continued movement to cell [71,79], world [858,714]. Both accepted sessions had zero errors, failures or callback exceptions; harness and production-source pins matched start/exit.
+
+The first broader ablation continuation is preserved as a failed diagnostic: its causal contrast passed, but two later movement assertions failed with dialogue still open. The clean-exit variant isolates the pre-stage causal observation and uses normal Quit. No production code or permanent tests changed; no unit/full suite was run. Evidence: `evidence/product-iteration-1121.json`; artifacts: `runs/iteration1121-rl5-restore-ablation/`. Unconfigured restart, meaningful non-empty overrides/flags, corrupt/wrong-source retry, good-file preservation and the realized-scale-1/2 matrix remain open; no native save/AI claim. Three runtime invocations took 19.55 seconds total; model usage unavailable. Next: actual loader refusal/retry and good-checkpoint digest, then mandatory review after1122 at the 10-start ceiling.
+<!-- /re-report -->
