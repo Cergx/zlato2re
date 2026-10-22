@@ -565,3 +565,52 @@ refusal instead of a plausible number.
 `evidence/product-iteration-1104.json`, `runs/iteration1104-attribute-acceptance/matrix.json`,
 `runs/iteration1104-attribute-acceptance/*/result.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1105, "iteration_id": "Iteration1105", "cycle_id": "RE-C040", "started_utc": "2026-10-22T03:21:56.546852+00:00"} -->
+
+<!-- re-report {"iteration": 1105, "iteration_id": "Iteration1105", "cycle_id": "RE-C040", "outcome": "completed", "body_sha256": "6db7e0795ffd5f41c1b37fba73b3856739f7f58d6ea8b2aadb61fed391f563d2"} -->
+# Iteration1105 — RE-C040 r3/G3 (1/3 starts) — the admission findings are closed in the port
+
+**Outcome**: the r2 review's first findings are fixed in the port, so the live consumer now reaches the **native arbitration
+gate** instead of failing on a scope mismatch, the model's inputs are mandatory, and the capture is genuinely bound to the
+bytes it was read from.
+
+## The scope mismatch is closed
+
+The session passes its **own** spelling of the area key — the scene's `rl_5` — while the capture carries the **save's**
+spelling, `RL_5`. The loader compared them case-sensitively in two places (the capture's own scope and the session block), so
+every 1104 result showed "the admitted capture session is for area 'RL_5', not 'rl_5'" instead of the real reason. Both
+comparisons are now case-insensitive, exactly as the stored-record reader already does, and the capture's own spelling stays
+canonical. Another area is still refused (`L1_3` and `l1_3`).
+
+The live refusal is now the right one:
+
+> the admitted capture has no native_values
+
+— the native arbitration the r2 plan demands, which is still due.
+
+## The required inputs are mandatory
+
+The model consumes the server record, the rows, the flag, the level, the sub-level, the condition, both bonuses, the clamp limit
+and the native's own values; each of them is now **required**, and a capture that names no actor is refused. Nothing defaults
+silently any more: a missing level or a missing clamp limit used to slip through the model as a zero.
+
+## The capture is bound to its bytes
+
+The capture records the SHA-256 of the client and of the slot save it was read from. The loader now **recomputes** both and
+refuses a capture whose recorded digests no longer match, so a capture read from different bytes cannot be published.
+
+## Still open
+
+The native's own Strength and Constitution are still not observed, so the effective pair is still not published and the label
+names that refusal. The r3 route for it is the **concrete client window creation, state and event** — the heads interface's
+open trigger in the client's own UI layer — and not another guessed HUD sweep. The r2 review's remaining acceptance items also
+stay open: the realized scale is not measured from the session's own output, the harness runs its cases inside one synchronous
+callback, and the item selection, the owner invalidation, the gameplay continuity and the scheduled/frozen two-scale composed
+matrix are not exercised.
+
+## Artifacts
+
+`evidence/product-iteration-1105.json`, `runs/iteration1105-receiver-fix/suite.log`, `replay/hero_effective.py`,
+`tests/test_hero_effective.py`.
+<!-- /re-report -->
