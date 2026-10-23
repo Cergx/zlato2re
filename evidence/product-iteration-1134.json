@@ -3,7 +3,7 @@
   "iteration": 1134,
   "cycle": "RE-C044 r3/G2",
   "outcome": "partial",
-  "finding": "The exact native pre-command pose, clocks and represented route-buffer state were seeded into GroundMovement. command_screen still refuses the four-slice route at bounded planner admission before segment selection. Native path_count/path_cells have no GroundMovement counterpart. The unrepresented native path queue is not established as the cause of admission refusal.",
+  "finding": "The exact native pre-command pose, clocks and represented route-buffer state were seeded into GroundMovement. command_screen still refuses the four-slice route at bounded planner admission before segment selection. SUPERSEDED BY Iteration1135 for field interpretation: path_count/path_cells are capture aliases, not a distinct unmatched queue. Iteration757 established path_count as actor+0x550 route-active/initialized flag and path_cells as that many leading cells from the inline actor+0x17c route buffer; path_remaining aliases cursor actor+0x554. The refusal remains unexplained; no route-state or collision causality is established.",
   "native_precommand": {
     "source": "runs/iteration1131-four-slice-stage-attempt16/samples.json; normalized in evidence/scenarios/slot1-rl5-terrain-detours.json route observation iteration1131-four-slice-crossing-down",
     "capture_t": 79431.5394563,
@@ -67,9 +67,9 @@
     "test": "tests/test_ground_movement.py::test_native_four_slice_route_is_observed_but_port_rejects_it seeds the exact captured integer/fractional pose, heading, tick duration/clock, destination, velocity, next float, route buffer/index/retry and transition-pending state; it calls command_screen at the captured global clock and asserts refusal with represented movement state unchanged.",
     "consumer_check": "python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py from an empty temporary cwd",
     "result": "31 tests passed",
-    "limits": "The native path_count/path_cells queue is retained as evidence but has no GroundMovement counterpart; the test maps the represented route buffer/index/retry and cell-transition-pending fields. Since planner admission refuses before segment selection, neither the post-command sample nor arrival proves first-segment movement parity or queued-path causality. No native game/runtime was launched."
+    "limits": "SUPERSEDED BY Iteration1135 for field interpretation: path_count/path_cells do not represent a separate unmatched queue. path_count reads actor+0x550 (route-active/initialized flag); path_cells reads that many leading cells from actor+0x17c; path_remaining reads the route cursor at actor+0x554. The actual route buffer/index are captured as route.cells through last_index+0x5d8, with remaining_index+0x554 mapped into the test's represented route state. Planner admission still refuses before segment selection, so no route-state causality or first-segment movement parity is established. No native game/runtime was launched."
   },
-  "decision": "Keep the existing four-slice refusal. Do not infer native collision or route-queue semantics and do not implement a speculative route change.",
+  "decision": "Keep the existing four-slice refusal. Do not infer a route-state cause or collision behavior; do not implement a speculative route change.",
   "accounting": {
     "cycle_starts_after_finish": 8,
     "cycle_hard_max": 10,

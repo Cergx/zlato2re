@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "iteration": 1135,
+  "cycle": "RE-C044 r3/G2",
+  "outcome": "partial",
+  "finding": "Iteration1135 corrects the Iteration1134 interpretation of native path_count/path_cells as a separate unmatched queue. Iteration757 had already established the route-field contract; retained samples and Server.dll disassembly confirm that the observer aliases are not a distinct queue. The bounded four-slice refusal remains unexplained.",
+  "prior_contract": {
+    "evidence": "evidence/product-iteration-757.json contract.route_state; evidence/scenarios/slot1-rl5-movement.json movement.route_field_correction",
+    "fields": "actor+0x550 is the route-active/initialized flag, not a buffer count; actor+0x554 is the route remaining/cursor index; actor+0x5D8 is the last route-buffer index; the inline route-cell buffer begins at actor+0x17C."
+  },
+  "capture_aliases": {
+    "observer": "runs/movement756-ground-only/observe.py:22-27 reads path_count=u(actor+0x550), path_remaining=u(actor+0x554), and path_cells=[actor+0x17C+8*i for i in range(path_count)]. runs/movement757-route/observe.py:19-24 reads initialized=u(actor+0x550), remaining_index=i(actor+0x554), last_index=i(actor+0x5D8), and route.cells for n in 0..last_index inclusive.",
+    "semantics": "path_count aliases the route-active/initialized flag; path_cells is only that many leading cells from the actual inline route buffer; path_remaining aliases the route cursor. The raw capture names are preserved, not treated as separate state fields.",
+    "sample": "Iteration1131 pre-command sample: path_count=1, path_cells=[[70,80]], initialized=1, remaining_index=0, last_index=2, route.cells=[[70,80],[67,80],[67,80]]. The alias list is one cell while the actual captured route buffer has three cells."
+  },
+  "native_static": {
+    "buffer_binding": "FUN_14021658 at 0x140216B5-0x140216BB stores actor+0x17C into actor+0x5D4, the route request output pointer.",
+    "pathfinder_call": "FUN_14021754 at 0x14021856-0x1402185D forms the request at actor+0x5B0 and calls FUN_14010D38; Ghidra decompilation shows the pathfinder writes point pairs through the request output pointer and updates the request index at actor+0x5D8.",
+    "route_consumer": "FUN_14021754 reads actor+0x5D8 at 0x1402186A and reads route coordinates from actor+0x17C plus an index-scaled 8-byte stride at 0x14021899 and 0x140218B7. FUN_14020444 writes 1 to actor+0x550, initializes actor+0x554 from actor+0x5D8, decrements the cursor, and reads route coordinates from actor+0x17C using the last-index/cursor difference.",
+    "disassembly": "evidence/native-server-full-disassembly-20260916.txt lines 40479-40494, 41820-41920, 41774-41792; existing Ghidra headless decompilation of Server.dll in runtime/ghidra_proj/srv_p3."
+  },
+  "consumer_check": {
+    "test": "tests/test_ground_movement.py::test_native_four_slice_route_is_observed_but_port_rejects_it",
+    "command": "python -m unittest discover -s <project_root>/tests -p test_ground_movement.py from runs/iteration1135-c044-path-state/empty-cwd",
+    "result": "31 tests passed; the external working directory remained empty.",
+    "observed_behavior": "The regression seeds the actual captured route buffer/index/retry and movement fields. command_screen refuses before segment selection and preserves the represented movement state. The existing four-slice gate remains unchanged."
+  },
+  "supersession": {
+    "entry": "Iteration1134 product finding and C044_ITERATION_1134_NATIVE_PRECOMMAND_BOUNDARY.LIMITS",
+    "scope": "Only the interpretation of path_count/path_cells as a separate unmatched queue is withdrawn. Iteration1134's partial outcome, exact pre-command state, fail-closed refusal, and absence of route-state causality remain valid.",
+    "replacement": "The path_count/path_cells names are observer aliases for actor+0x550 and a prefix of the actor+0x17C route buffer. The route cells and cursor are captured separately as route.cells/last_index/remaining_index and are represented in GroundMovement."
+  },
+  "decision": "No production or test behavior change. Preserve the four-slice refusal; no route-state cause, collision semantics, or movement-parity claim is established. No native game/runtime was launched.",
+  "accounting": {
+    "cycle_starts_after_finish": 9,
+    "cycle_hard_max": 10,
+    "starts_since_review": 2,
+    "remaining_review_interval_starts": 1,
+    "review_due_by_iteration": 1136,
+    "next_iteration": 1136
+  },
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1135,
+    "note": "STATE header advances 1134 to 1135; no lessons were added or removed."
+  }
+}

@@ -131,3 +131,17 @@ Verification: `python -m unittest discover -s C:/re/zlato2re/tests -p test_groun
 
 Evidence: `evidence/product-iteration-1134.json`, `evidence/scenarios/slot1-rl5-terrain-detours.json`, and central ledger entry `C044_ITERATION_1134_NATIVE_PRECOMMAND_BOUNDARY`. Next iteration1135; C044r3 is at 8/10 starts and 1/3 since review1133, with review due by1136.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1135, "iteration_id": "Iteration1135", "cycle_id": "RE-C044", "started_utc": "2026-10-23T08:35:52.120915+00:00"} -->
+
+<!-- re-report {"iteration": 1135, "iteration_id": "Iteration1135", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "4693c0608131b43da47f5e49f5029125bebe90d21ce0ee76bea1af9c2ef450c6"} -->
+Iteration1135 (RE-C044 r3/G2) is partial.
+
+Corrected Iteration1134's interpretation of `path_count/path_cells` as a separate unmatched native queue. Iteration757 had already established actor+0x550 as the route-active flag, +0x554 as cursor, +0x5d8 as last buffer index, and +0x17c as the inline route buffer; the current retained sample and Server.dll disassembly corroborate it. `path_count` aliases +0x550, and `path_cells` is only that many leading cells. The route buffer/cursor already map to the `GroundMovement` fields seeded in the refusal regression.
+
+The bounded planner still refuses before segment selection; no route-state cause, collision behavior, or movement parity is established. Kept the four-slice gate. No production/test behavior change and no native runtime launched.
+
+Verification: `python -m unittest discover -s <project_root>/tests -p test_ground_movement.py` from the empty run-local cwd: 31 tests passed; cwd remained empty. Evidence: `evidence/product-iteration-1135.json`, `evidence/scenarios/slot1-rl5-terrain-detours.json`, `C044_ITERATION_1135_NATIVE_ROUTE_FIELD_SEMANTICS`.
+
+Next: Iteration1136 compares retained native route-search/compression/segment transitions with the existing producer/consumer; review due at1136. Usage/time unavailable.
+<!-- /re-report -->

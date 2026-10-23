@@ -3,6 +3,7 @@
   "status": "PROVEN_RUNTIME",
   "cleanup_verified": true,
   "protected_input_signatures_unchanged": true,
+  "route_field_correction": "Iteration757 established actor+0x550 as the route-active/initialized flag, not a buffer count; +0x5D8 is the last route-buffer index and +0x554 is the remaining route index. The Iteration1131 observer's path_count aliases +0x550, path_cells reads only that many leading cells from the inline +0x17C buffer, and path_remaining aliases +0x554. Raw observer names remain unchanged; route cells are captured separately through +0x5D8 inclusive.",
   "controlled_entity_id": 1,
   "native_dimensions": [
     100,
