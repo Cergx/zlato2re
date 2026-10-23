@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "iteration": 1142,
+  "cycle": "RE-C045 r2/G3",
+  "outcome": "partial",
+  "finding": "The accepted generic Server.dll dialogue-open path resets its page inputs: the per-entity opener passes entity+0x2680 to FUN_140441d8; after successful parsing, that function zeroes generation/context and starts FUN_14043a74(this,0), which publishes LastAnswer=0 and LastPhrase=0 (generation 0->1). Iteration1141's exact P387 post-action candidate at (LastPhrase,LastAnswer)=(0,0), L1=10, plotnik_povtor=3 does not reach QST_1_0_4 nodes350/402 and count0/1 produces the same phrase2192/reply672. Fresh accepted-open re-entry therefore cannot carry the authored pre-action LastPhrase2214/LastAnswer2215 and is not the causal route under test. The P387 actor/key binding and same-instance continuation remain unproven; this does not refute every possible route.",
+  "native_open_contract": {
+    "program": "Server.dll in the retained srv_p3 Ghidra project; queries were made from disposable read-only project copies",
+    "per_entity_entry": {
+      "function": "FUN_1404410C",
+      "address": "0x1404410C",
+      "guard": "entity slot valid and (entity+0x14 & 0x3e)==2",
+      "dialogue_key": "entity+0x2680",
+      "callee": "FUN_140441D8"
+    },
+    "accepted_open": {
+      "function": "FUN_140441D8",
+      "address": "0x140441D8",
+      "successful_parse_effects": {
+        "active_field": "+0x2cc = 1",
+        "generation_field": "+0x2c0 = 0",
+        "reset_field": "+0x5528 = 0",
+        "zeroed_context": "+0x4 through +0x2bc inclusive (0xaf dwords)",
+        "next_call": "FUN_14043A74(this,0)"
+      }
+    },
+    "initial_page_publication": {
+      "function": "FUN_14043A74",
+      "address": "0x14043A74",
+      "LastAnswer": 0,
+      "next_call": "FUN_14043220"
+    },
+    "LastPhrase_publication": {
+      "function": "FUN_14043220",
+      "address": "0x14043220",
+      "guard": "context +0x2cc is nonzero",
+      "LastPhrase_source": "context +0x8 (cleared by FUN_140441D8)",
+      "generation": "context +0x2c0 increments from 0 to 1"
+    },
+    "initial_path_cleanup_not_close": {
+      "function": "FUN_140431D4",
+      "address": "0x140431D4",
+      "behavior": "walks/frees linked-list nodes rooted at context +0x2c4 and clears that root; does not clear active/page input fields",
+      "limit": "reached from FUN_14043A74 during initial-open setup; no ordinary dialogue-close contract is claimed"
+    },
+    "prior_runtime_crosscheck": "evidence/product-iteration-933.json records native LastAnswer0, LastPhrase0, generation0->1 for the reset contract"
+  },
+  "p387_comparison": {
+    "source_evidence": "evidence/product-iteration-1141.json",
+    "exact_member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "member_sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+    "post_action_values": {
+      "L1_Svetlograd_n3_GetElexir": 10,
+      "plotnik_povtor": 3,
+      "QST_1_0_5_add": "preserved as authored",
+      "potion_and_StageEnable_effects": "unresolved; not simulated as success or failure"
+    },
+    "LastPhrase_LastAnswer_pairs": [[0, 0], [0, 2215], [2214, 0], [2214, 2215]],
+    "all_four_pairs": "Neither QST_1_0_4 presence node350 nor node402 is reached; QST_1_0_4 count0/1 ablation changes no authored output.",
+    "fresh_open_pair_0_0": {
+      "count0": {"phrase": 2192, "replies": [672], "queries": []},
+      "count1": {"phrase": 2192, "replies": [672], "queries": []}
+    },
+    "positive_controls": "Pre-action controls reach nodes402 and350; at node350 count0 replies [1368], while count1 replies [10792,1368].",
+    "scope": "Fresh accepted-open re-entry is invalidated as the candidate causal route; same-instance continuation and actual P387 native entry are not established."
+  },
+  "query_runs": [
+    {"run_id": "iteration1142-c045-dialog-open", "address": "0x140441D8", "manifest": "runs/iteration1142-c045-dialog-open/run-manifest.json", "log": "runs/iteration1142-c045-dialog-open/query-console.log", "status": "passed", "headless_return_code": 0, "query_verifier_success": true, "positive_control_found": true, "content_unchanged": true, "cleanup_verified": true},
+    {"run_id": "iteration1142-c045-dialog-entity", "address": "0x1404410C", "manifest": "runs/iteration1142-c045-dialog-entity/run-manifest.json", "log": "runs/iteration1142-c045-dialog-entity/query-console.log", "status": "passed", "headless_return_code": 0, "query_verifier_success": true, "positive_control_found": true, "content_unchanged": true, "cleanup_verified": true},
+    {"run_id": "iteration1142-c045-dialog-reset", "address": "0x14043A74", "manifest": "runs/iteration1142-c045-dialog-reset/run-manifest.json", "log": "runs/iteration1142-c045-dialog-reset/query-console.log", "status": "passed", "headless_return_code": 0, "query_verifier_success": true, "positive_control_found": true, "content_unchanged": true, "cleanup_verified": true},
+    {"run_id": "iteration1142-c045-dialog-phrase", "address": "0x14043220", "manifest": "runs/iteration1142-c045-dialog-phrase/run-manifest.json", "log": "runs/iteration1142-c045-dialog-phrase/query-console.log", "status": "passed", "headless_return_code": 0, "query_verifier_success": true, "positive_control_found": true, "content_unchanged": true, "cleanup_verified": true},
+    {"run_id": "iteration1142-c045-dialog-boundary", "address": "0x140431D4", "manifest": "runs/iteration1142-c045-dialog-boundary/run-manifest.json", "log": "runs/iteration1142-c045-dialog-boundary/query-console.log", "status": "passed", "headless_return_code": 0, "query_verifier_success": true, "positive_control_found": true, "content_unchanged": true, "cleanup_verified": true}
+  ],
+  "limits": [
+    "No actual P387 actor identity, entity+0x2680 dialogue key association, or native selection/entry was observed. Existing RS_StartDialog handler evidence does not prove P387 source execution.",
+    "No ordinary dialogue-close handler or same-instance continuation was established; FUN_140431D4 is only the list-cleanup helper reached during initial-open setup.",
+    "The potion command, RS_StageEnable effects, six Tier-B .cs streams, and non-CScript/native QST_1_0_4 consumers remain outside this result.",
+    "No game/runtime launch, input, production-code change, port change, or native mutation."
+  ],
+  "artifacts": {
+    "report": "runs/iteration1142-c045-dialog-open/iteration-report.md",
+    "prior_branch_trace": "runs/iteration1141-c045-reentry/trace_sensitivity.json",
+    "prior_product": "evidence/product-iteration-1141.json",
+    "state_integrity_mark": "evidence/host-reassembly-buffer-20261003.json:state_integrity"
+  },
+  "verification": "Five read-only Server.dll Ghidra queries used tools/ghidra/run_readonly_project_copy.py. Each returned status passed, exit code 0, query verifier and positive control true, disposable-project hashes unchanged, and cleanup verified. Relevant decompilation is retained in the corresponding query-console.log. No game/runtime experiment or permanent test was required.",
+  "accounting": {
+    "cycle": "RE-C045 r2/G3",
+    "start_timestamp": "2026-10-23T12:26:55.932925+00:00",
+    "review_baseline": 1140,
+    "iteration_starts_preserved": [1137, 1138, 1139, 1140, 1141, 1142],
+    "starts_since_review": "2/3",
+    "unique_cycle_starts": "6/10",
+    "next_iteration": 1143,
+    "review_due_by": 1143,
+    "cycle_closed": false
+  }
+}

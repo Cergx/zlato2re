@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C045",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142
+  ],
+  "review_baseline": 1142,
+  "review_budget": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C045/task-plan-r2.md",
+      "sha256": "84b8dacd235e295054cd4ec06496bf68bbb4bfb509c8fc5c99a53b8fdd45e699"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C045/iteration-reports-before-r3.md",
+      "sha256": "ccfb09ce2f30c2ba3369fc5632c54c9d62093063cd1b3b347e89036a09f72fee"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C045/global-plan-before-r3.md",
+      "sha256": "81c2906e100f1e8186c101d775941430cb0bbc1821554dd0aa8bb68482a9dfdb"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C045/user-actions-before-r3.md",
+      "sha256": "2992918956b2d94eb71d609612b9ebed556f77bfded6f3ec8f14e2d11dcb6783"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C045/revision2-closure.json",
+      "sha256": "ec98459bf6a46624754296b11935f40d3a3a3f7908ccf5ae6fdad0f1c09f8cc0"
+    }
+  ],
+  "nonowner_pins": {
+    "AUTONOMOUS_RE_STATE.md": "4283a7da0229a04c11b13774b440be11bbca74c8ee74f37950695888023430ac",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b966fdac48dd362669149140496ae5571814f59edf7b70d7c3b5b275be0adcd8",
+    "reviews/workflow-status.json": "ef4da89ffa8d05f99653b6f226676a4f72f6745629bc1d52c8abd9b1ac49e01a",
+    "evidence/product-iteration-1137.json": "0df51fd2b816b0fea0b7ecb68ad4834a07dd7ac4204723dd0e737fdaa7468082",
+    "evidence/product-iteration-1138.json": "67fe51fb1c2021b78be293d1d92125874fe997243f7673e63f9a94ebc51d0538",
+    "evidence/product-iteration-1139.json": "7c5544df94f5ef2992f5e7e63d112d118d5ce33a63d268f361f13310a32b760a",
+    "evidence/product-iteration-1140.json": "e79e88b4f89d8686c1a23e1a7ca05559532fe91a9b44ce5018a4fb7ced8591f2",
+    "evidence/product-iteration-1141.json": "83b2683e21a5ed68d5c94b2806e85975fd15ce09a3b866ddff7b21c794c6e01b",
+    "evidence/product-iteration-1142.json": "39b3ca94436912a7e82942d3ce7ba455af196d3fac1f35a29f9832af2124ab27",
+    "runs/iteration1141-c045-reentry/trace_reentry.py": "87405eae20e3a92f81af6f5ad22b9e100969b547a26566627c15462c889ca65d",
+    "runs/iteration1141-c045-reentry/trace_sensitivity.json": "c7a0bbd3fdbc29d0a660b1b6510473b7851724d8f216a3d8b325079752953502",
+    "runs/iteration1139-c045-item-removal/consumer-trace.json": "de9f6931a22da8f6aac0e6210582b3b52c549c531db24c385c43b8fcd0d59abd"
+  },
+  "retained_query_checks": [
+    {
+      "manifest": "runs/iteration1142-c045-dialog-open/run-manifest.json",
+      "manifest_sha256": "59571126fc0564c660e5f7bbf3e34dbe328d18148944608651018e22ac05f199",
+      "log": "runs/iteration1142-c045-dialog-open/query-console.log",
+      "log_sha256": "0a32ab429ca4daed510371a6b90ecfc075cbcac837c829e98d5cbe8cf7c68c72"
+    },
+    {
+      "manifest": "runs/iteration1142-c045-dialog-entity/run-manifest.json",
+      "manifest_sha256": "69aeaf79cab6e245627ee6f89f5ab7a190d42695f5fca9dd99272b0c400496be",
+      "log": "runs/iteration1142-c045-dialog-entity/query-console.log",
+      "log_sha256": "5fd4b1370b82986d93b71f69a1f91230e9a23301b4cb15f6890df381c3c77338"
+    },
+    {
+      "manifest": "runs/iteration1142-c045-dialog-reset/run-manifest.json",
+      "manifest_sha256": "1663e213f68f591fb00cc9a4904ecd1b4355200ce9d299719aff573c6655869e",
+      "log": "runs/iteration1142-c045-dialog-reset/query-console.log",
+      "log_sha256": "b619620b557d1f1ae465f89504f46aabcba447cb18229da95baf8700ae83e0a2"
+    },
+    {
+      "manifest": "runs/iteration1142-c045-dialog-phrase/run-manifest.json",
+      "manifest_sha256": "cc6d6cc3611926cb47ece5d776589d247eb2bc4d7628b31124891883799eeca3",
+      "log": "runs/iteration1142-c045-dialog-phrase/query-console.log",
+      "log_sha256": "97d3a57095d9b4a31054e13997c2a85a45900dad27691899717215eb1f4765df"
+    },
+    {
+      "manifest": "runs/iteration1142-c045-dialog-boundary/run-manifest.json",
+      "manifest_sha256": "f713a95266e74b2991c5ed61d9e4a8fa95ba48118da45dd7735617daa9ccddf9",
+      "log": "runs/iteration1142-c045-dialog-boundary/query-console.log",
+      "log_sha256": "d6c05f95a6acbd3a8e98fc9d623fb179afe488f664e3f264badbcd39fca194f3"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "ready_receipt": "reviews/transitions/RE-C045-r2-to-r3.json",
+  "recovery_instruction": "Finish this same revision; preserve all six starts/canonical reports. Default pending status stays pending until bridge/result and revision verification/application. No new begin, activation, report reset or reporter."
+}

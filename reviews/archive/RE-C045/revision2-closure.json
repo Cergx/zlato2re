@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C045",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1136,
+  "review_baseline": 1140,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 2,
+  "iteration_range": [
+    1137,
+    1142
+  ],
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142
+  ],
+  "cycle_started_iterations": 6,
+  "partial_iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1142,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1143,
+  "review_by_iteration": 1145,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Post-answer2215 fresh re-entry is invalidated for modeled L1=10/plotnik=3. Resolve the finite committed-action/page2214 boundary and only supported ordinary close or same-instance reevaluation before integration; no injected early close, state reset or replacement caller."
+}

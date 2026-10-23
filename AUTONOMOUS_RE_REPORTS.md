@@ -1,15 +1,16 @@
-<!-- re-reports {"cycle_id":"RE-C045","revision":2,"review_baseline":1140,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C045","revision":3,"review_baseline":1142,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C045r2/G3,N3,original baseline1136,review1140,new0/3,cycle4/10,
-firstunused1141,reviewby1143 or standing early criteria. Starts1137–1140 and
-their four PARTIAL canonical bodies below are preserved. Pending review must
-be resolved via verified r1 review/ready revision and default revise before RE.
-Same authored P387 QST_1_0_4 removal/live-owner/count-continuation outcome;
-causality-first ordinary re-entry feasibility,then required producers/integration.
-No report reset,cycle closure,activation or reporter for this revision.
-Current review:reviews/review-RE-C045-r1.md;receipt:reviews/transitions/RE-C045-r1-to-r2.json.
+RE-C045r3/G3,N3,original baseline1136,review1142,new0/3,cycle6/10,
+firstunused1143,reviewby1145 or standing early criteria. Starts1137–1142 and
+all six PARTIAL canonical bodies below remain verbatim. Pending review resolves
+only via verified r2 review/ready revision and default revise before RE.
+Same authored P387 QST_1_0_4 removal/live-owner/count-continuation outcome.
+Post2215 fresh re-entry is invalidated for L1=10/plotnik=3;resolve the finite
+committed-action/page2214 ordinary lifecycle,then supported producers/integration.
+No invented close/reset,report reset,cycle closure,activation or reporter.
+Current review:reviews/review-RE-C045-r2.md;receipt:reviews/transitions/RE-C045-r2-to-r3.json.
 C044 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1127–1136=10/10.
 All ten PARTIAL canonical reports,no unfinished/failed/interrupted IDs;
 r1=4/4,r2=3/3,r3=3/3. Native exact-frame route/settled arrival and1132 loader
@@ -69,4 +70,32 @@ Iteration1140 (RE-C045 r1/G3, fourth start) PARTIAL. The configured reader and p
 
 <!-- re-report {"iteration": 1141, "iteration_id": "Iteration1141", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "fcaa32b541dad666ece1f8d198c833e738b580df644dbb486e98898b57cea4b0"} -->
 Iteration1141 (RE-C045 r2/G3, first start after review1140) PARTIAL. The configured resolver pinned scripts.pak SHA256 25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46 and exact P387 member SHA256 39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809; exact parse closure is 7462/7462 bytes, 458 nodes, no out-of-range links. Branch-walk controls reached pre-action presence nodes402 (L1=5, plotnik=0) and350 (L1=6, plotnik=3); at node350, count0 versus1 changes replies from1368 to10792+1368. With authored post-action L1=10 and plotnik=3 held fixed, count0/1 ablations across four LastPhrase/LastAnswer candidates (0/0, 0/2215, 2214/0, 2214/2215) reached neither query. Fresh LastPhrase states emit phrase2192/reply672; retained 2214/2215 closes. This is a source-conditional calculation, not ordinary/native reopen execution: actual LastPhrase/LastAnswer initialization or preservation remains unknown. The causal continuation is unproven; no runtime, production behavior or tests changed. Details and limits: evidence/product-iteration-1141.json; runs/iteration1141-c045-reentry/trace_sensitivity.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1142, "iteration_id": "Iteration1142", "cycle_id": "RE-C045", "started_utc": "2026-10-23T12:26:55.932925+00:00"} -->
+
+<!-- re-report {"iteration": 1142, "iteration_id": "Iteration1142", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "351f2b57196e6872eeca7e3e3c9a320a982015ff621cb659ac47ec44c618bf9b"} -->
+# Iteration1142 — RE-C045 r2/G3
+
+**Outcome: PARTIAL.**
+
+## Finding
+
+The accepted generic dialogue-open path initializes rather than preserves the dialogue-page inputs. `FUN_1404410C` validates the selected entity and forwards its `+0x2680` key to `FUN_140441D8`. After a successful parse, `FUN_140441D8` sets context `+0x2cc` active, resets generation `+0x2c0` to zero, clears `+0x5528` and the 0xaf dwords from context `+0x4` through `+0x2bc`, then calls `FUN_14043A74(this, 0)`. That call publishes `LastAnswer=0` and calls `FUN_14043220`; with the active flag set, `FUN_14043220` publishes `LastPhrase` from the cleared context `+0x8` and increments generation from 0 to 1. Iteration933's retained native sample independently recorded LastAnswer0, LastPhrase0, and generation0→1 for this reset contract.
+
+The helper `FUN_140431D4`, reached in the initial-open path, only releases the linked list at context `+0x2c4`; it does not establish ordinary dialogue close semantics. No native P387 actor/key-to-open binding or same-instance continuation was proven.
+
+## P387 route comparison
+
+The exact P387 member and post-action candidate state are the ones recorded in `evidence/product-iteration-1141.json`: L1_Svetlograd_n3_GetElexir=10, `plotnik_povtor=3`, with the authored QST_1_0_5 addition and unresolved potion/StageEnable effects preserved as unknowns. Iteration1141's `LastPhrase/LastAnswer=(0,0)` case returns phrase2192/reply672 without either QST_1_0_4 query; count0 and count1 produce the same output. Its other three sensitivity pairs likewise reach neither node350 nor node402 and show no count-dependent output. Positive controls do reach node350/402; the pre-action node350 count0/1 pair changes replies.
+
+Thus a fresh accepted open cannot carry the prior LastPhrase2214/LastAnswer2215 into the P387 candidate: its generic context starts at 0/0, where the post-action graph does not query QST_1_0_4. This invalidates fresh-open re-entry as the causal route under test, not every possible P387 route. The P387 source-to-native entity binding, actual ordinary close/selection, and same-dialogue continuation remain unobserved; the opaque potion commands and other non-CScript consumers remain outside this result. Early strategic review is required before Iteration1143.
+
+## Verification and limits
+
+Five disposable read-only Ghidra project-copy queries (Server.dll addresses 0x140441D8, 0x1404410C, 0x14043A74, 0x14043220, 0x140431D4) passed: headless return code 0, query verifier and positive control true, disposable project hashes unchanged, and cleanup verified. Function bodies are retained in each run's `query-console.log`; manifests are retained alongside them. No game/runtime launch, input, production-code change, or native mutation occurred.
+
+## Accounting
+
+Iteration1142 began once at 2026-10-23T12:26:55.932925+00:00 and is recorded PARTIAL. C045 r2/G3 preserves starts 1137–1142 (6/10); two starts have occurred since review baseline1140 (2/3); the cycle remains open. Request the planned early review for the invalidated fresh-open route; do not begin 1143 while review is pending.
 <!-- /re-report -->
