@@ -1,0 +1,201 @@
+{
+  "schema": "zlato2.c046.active-retarget-cell-join.v1",
+  "status": "STRONG_INFERENCE",
+  "iteration": 1151,
+  "cycle": "RE-C046 r2/G2",
+  "native_capture": {
+    "path": "runs/movement756-ground-only/commands.json",
+    "event": "mid-retarget",
+    "pre_down_time": 214885.3026498,
+    "post_up_time": 214885.6665064,
+    "pre_down_phase": "mid-retarget-down",
+    "selected_entity_id": 1,
+    "selected_party_slot": 0,
+    "pending_command": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cursor_world": [
+      882,
+      733
+    ],
+    "camera_fields_9590": [
+      176,
+      265,
+      44,
+      66
+    ],
+    "viewport_95bc": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "actors_by_native_cell": {
+      "1": [
+        70,
+        78
+      ],
+      "2": [
+        77,
+        85
+      ],
+      "3": [
+        83,
+        82
+      ]
+    },
+    "pre_down_movement": {
+      "action": 4,
+      "destination": [
+        57,
+        69
+      ],
+      "path_count": 1,
+      "path_remaining": 0,
+      "path_cells": [
+        [
+          57,
+          69
+        ]
+      ],
+      "current_cell": [
+        70,
+        78
+      ],
+      "previous_float": [
+        842.72314453125,
+        710.90673828125
+      ],
+      "next_float": [
+        837.8135375976562,
+        708.1450805664062
+      ],
+      "velocity": [
+        -4.909616947174072,
+        -2.761659622192383
+      ],
+      "heading": 13,
+      "tick_ms": 53,
+      "tick_clock": 88614,
+      "global_clock": 88643,
+      "turn_sign": 0,
+      "turn_target": 13,
+      "turn_complete": 1
+    },
+    "post_up_movement": {
+      "destination": [
+        73,
+        81
+      ],
+      "path_count": 1,
+      "path_remaining": 0,
+      "path_cells": [
+        [
+          73,
+          81
+        ]
+      ],
+      "current_cell": [
+        69,
+        78
+      ],
+      "previous_float": [
+        837.8135375976562,
+        708.1450805664062
+      ],
+      "next_float": [
+        842.740966796875,
+        710.882568359375
+      ],
+      "tick_ms": 53,
+      "tick_clock": 88973,
+      "turn_target": 21
+    }
+  },
+  "cell_observation": {
+    "native_committed_cell": [
+      70,
+      78
+    ],
+    "port_cell_at_same_published_float": [
+      69,
+      78
+    ],
+    "native_cell_matches_previous_float_grid": true,
+    "native_cell_differs_from_next_float_grid": true,
+    "later_native_cell_matches_previous_float_grid": true,
+    "static_dataflow_reference": "evidence/native-server-full-disassembly-20260916.txt:140202F8-140203C1",
+    "static_dataflow_summary": "The sampled movement sequence commits +0x4f4/+0x4f8 to +0x604/+0x608 when +0x560 is set, then derives a candidate grid from the movement float and marks a changed candidate pending. The sampled current_cell therefore tracks the preceding published position in this sequence; the independent pending fields were not captured.",
+    "port_source": "replay/ground_movement.py:226-301,315-359,394-404"
+  },
+  "bounded_direct_route": {
+    "target": [
+      73,
+      81
+    ],
+    "native_start_cell": [
+      70,
+      78
+    ],
+    "port_start_cell": [
+      69,
+      78
+    ],
+    "same_frame_actor_cells": {
+      "1": [
+        70,
+        78
+      ],
+      "2": [
+        77,
+        85
+      ],
+      "3": [
+        83,
+        82
+      ]
+    },
+    "actor_occupancy_reconstruction": "Exact pre_down actor cells plus the recovered 3x3 controlled footprint from evidence/scenarios/slot1-rl5-terrain-detours.json; terrain loaded by NativeRouteWorld._load_terrain_data().",
+    "raw_native_occupancy_grid_captured": false,
+    "native_start_direct_route": [
+      [
+        73,
+        81
+      ],
+      [
+        73,
+        81
+      ]
+    ],
+    "port_start_direct_route": [
+      [
+        73,
+        81
+      ],
+      [
+        73,
+        81
+      ]
+    ],
+    "native_observed_post_command_destination": [
+      73,
+      81
+    ],
+    "native_observed_post_command_path_cells": [
+      [
+        73,
+        81
+      ]
+    ],
+    "meaning": "For this accepted direct replacement [73,81], changing only the route start from the native committed cell to the port cell does not change the calculated direct-route result under same-frame actor-derived occupancy and static terrain. The native post-command sample confirms destination [73,81]; it does not establish route-index or raw-occupancy equivalence."
+  },
+  "limits": [
+    "The native raw occupancy grid was not sampled in the movement756 frame; actor-derived occupancy is a bounded reconstruction, not a raw native occupancy capture.",
+    "Native +0x560 and pending +0x4f4/+0x4f8 were not sampled, and native route_index-to-port route_index mapping remains unknown.",
+    "No global current_cell equivalence, obstacle-adjacent route equivalence, or new native capture is claimed."
+  ],
+  "smallest_observation_if_raw_input_join_is_required": "One gated same-entity ordinary active second-click capture on one exact raw frame, sampling +0x560, +0x4f4/+0x4f8, +0x604/+0x608, route buffer/count/remaining, float/tick/heading, selected entity, camera/cursor, and the native occupancy grid; replay those captured route inputs through the port without coercing either cell."
+}

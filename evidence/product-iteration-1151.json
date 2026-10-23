@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "iteration": 1151,
+  "cycle": "RE-C046 r2/G2",
+  "outcome": "partial",
+  "started_utc": "2026-10-23T17:43:50.370122+00:00",
+  "finding": "The retained native active-retarget frame explains the bounded current_cell discrepancy as a committed-cell versus next-float timing difference. For the accepted direct replacement [73,81], a deterministic route check from both native [70,78] and port [69,78] starts, using same-frame actor cells and static terrain, returns the same direct route. This does not establish raw-occupancy or general cell equivalence.",
+  "native_input_frame": {
+    "source": "runs/movement756-ground-only/commands.json#mid-retarget.pre_down",
+    "phase": "mid-retarget-down",
+    "selected_entity_id": 1,
+    "selected_party_slot": 0,
+    "active_action": 4,
+    "old_destination": [57, 69],
+    "old_path_cells": [[57, 69]],
+    "path_count": 1,
+    "path_remaining": 0,
+    "cursor_world": [882, 733],
+    "target_cell": [73, 81],
+    "camera_fields_9590": [176, 265, 44, 66],
+    "viewport_95bc": [0, 0, 1024, 720],
+    "pending_command": [0, 0, 0, 0],
+    "actors": {
+      "1": [70, 78],
+      "2": [77, 85],
+      "3": [83, 82]
+    },
+    "movement": {
+      "native_current_cell": [70, 78],
+      "previous_float": [842.72314453125, 710.90673828125],
+      "next_float": [837.8135375976562, 708.1450805664062],
+      "velocity": [-4.909616947174072, -2.761659622192383],
+      "heading": 13,
+      "tick_ms": 53,
+      "tick_clock": 88614,
+      "global_clock": 88643,
+      "turn_sign": 0,
+      "turn_target": 13,
+      "turn_complete": 1
+    },
+    "later_native_sample": {
+      "source": "runs/movement756-ground-only/commands.json#mid-retarget.post_up",
+      "current_cell": [69, 78],
+      "previous_float": [837.8135375976562, 708.1450805664062],
+      "destination": [73, 81],
+      "path_cells": [[73, 81]]
+    }
+  },
+  "cell_update_semantics": {
+    "classification": "STRONG_INFERENCE",
+    "disassembly": "evidence/native-server-full-disassembly-20260916.txt:140202F8-140203C1",
+    "summary": "In the bounded movement-step sequence, flag +0x560 gates copying candidate grid values +0x4f4/+0x4f8 into committed cell fields +0x604/+0x608. The sequence later derives candidate values from the movement float and sets +0x560 when they differ. Both retained native samples have current_cell equal to the positive-coordinate grid of previous_float; the first current_cell differs from the grid of next_float. The port sample's [69,78] equals that next-float grid.",
+    "not_sampled": ["native +0x560", "native +0x4f4/+0x4f8", "native route-index mapping"]
+  },
+  "bounded_route_check": {
+    "artifact": "runs/iteration1151-c046-native-cell-join/route-cell-comparison.json",
+    "resolver": "replay/ground_routes.py:NativeRouteWorld.direct_route",
+    "same_frame_actor_cells": {
+      "1": [70, 78],
+      "2": [77, 85],
+      "3": [83, 82]
+    },
+    "actor_occupancy_basis": "Same-frame actor cells from the native pre_down row plus the recovered 3x3 controlled footprint from evidence/scenarios/slot1-rl5-terrain-detours.json; static terrain loaded through NativeRouteWorld._load_terrain_data().",
+    "raw_native_occupancy_grid_captured": false,
+    "native_start": [70, 78],
+    "port_start": [69, 78],
+    "target": [73, 81],
+    "native_start_direct_route": [[73, 81], [73, 81]],
+    "port_start_direct_route": [[73, 81], [73, 81]],
+    "native_post_command_destination": [73, 81],
+    "native_post_command_path_cells": [[73, 81]],
+    "conclusion": "The one-cell start difference does not change this bounded calculated direct-route outcome with the same-frame actor-derived occupancy and terrain. The native sample independently records the replacement destination. No route-buffer/index equality or raw occupancy equality is claimed."
+  },
+  "limits": [
+    "The native movement756 raw occupancy grid was not captured; actor-derived occupancy is a reconstruction using a footprint established in a different raw frame.",
+    "The sampled native current_cell and port current_cell are not equivalent; only their bounded direct-route effect for target [73,81] was checked.",
+    "The post_up native path buffer is sampled after command processing; native route_index-to-port route_index mapping remains unknown.",
+    "No obstacle-adjacent route equivalence, native runtime recapture, production behavior change, or permanent test change is claimed."
+  ],
+  "smallest_observation_if_full_raw_input_join_is_required": "One gated same-entity ordinary active second-click capture on a single raw frame, including native +0x560, +0x4f4/+0x4f8, +0x604/+0x608, route buffer/count/remaining, float/tick/heading, selected entity, camera/cursor, and the raw native occupancy grid; replay the captured route inputs through the port without coercing either cell.",
+  "verification": {
+    "command": "python .tmp/iteration1151_cell_join.py",
+    "result": "passed from C:\\Windows\\Temp; routes_equal=true; raw_occupancy_captured=false; no output was written in the foreign cwd",
+    "production_or_test_changes": false,
+    "native_game_runtime": "not launched or attached"
+  },
+  "workflow": {
+    "cycle_starts_after_this_iteration": 5,
+    "starts_since_review_after_this_iteration": 1,
+    "review_due_by": 1153,
+    "cycle_acceptance_met": false,
+    "whole_project_complete": false,
+    "next_iteration": 1152
+  }
+}

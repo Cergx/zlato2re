@@ -20927,5 +20927,18 @@
     "failed_gate_result": "runs/iteration1149-c046-direct-snapshot/viewer-scale1/viewer-result.json",
     "scale1_result": "runs/iteration1149-c046-direct-snapshot-v2/viewer-scale1-attempt02/viewer-result.json",
     "scale2_result": "runs/iteration1149-c046-direct-snapshot-v2/viewer-scale2-attempt02/viewer-result.json"
+  },
+  "C046_ITER1151_CELL_JOIN": {
+    "schema": 1,
+    "iteration": 1151,
+    "cycle": "RE-C046 r2/G2",
+    "classification": "STRONG_INFERENCE",
+    "finding": "The retained native current_cell tracks the grid of previous_float in two samples; bounded step disassembly supports deferred cell commit. The native [70,78] and port [69,78] starts yield the same calculated direct route to [73,81] using same-frame actor cells, a recovered footprint model, and static terrain.",
+    "product_evidence": "evidence/product-iteration-1151.json",
+    "run_artifact": "runs/iteration1151-c046-native-cell-join/route-cell-comparison.json",
+    "raw_native_occupancy_grid_captured": false,
+    "native_pending_fields_sampled": false,
+    "route_index_mapping_proven": false,
+    "cycle_acceptance_met": false
   }
 }
