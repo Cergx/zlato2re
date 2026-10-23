@@ -1,0 +1,78 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1123,
+  "cycle_id": "RE-C043",
+  "cycle_revision": 2,
+  "title": "One native RL_5 southeast-indirect command produced a matched route and settled arrival",
+  "status": "NATIVE_SE_INDIRECT_ROUTE_AND_ARRIVAL_CAPTURED",
+  "method": "One screenshot-gated disposable slot1 RL_5 run, with exact command-frame/actor/cursor gates and a single ordinary mouse down/up. Read-only native memory sampling captured the command route and traversal. A separate post-run NativeRouteWorld reconstruction used the captured terrain/occupancy and footprint.",
+  "uncertainty_reduced": [
+    "Client entity ID1, selected party slot0, began at cell [73,81]. On command frame SHA-256 8cce6887ddb37eadaef9fb922e817a63e181d00072041432983699a27c0f892c, strict southeast target [76,84] was selected; pre-down frame hash was identical and the cursor world sample [918,760] mapped to that target cell.",
+    "One mouse down and one mouse up produced the native route [[75,84],[76,84],[76,84]]. NativeRouteWorld reconstructed from the captured frame/occupancy selected the same route; its direct_route(start,target) result was None. The exact observation gate reported native_route_match=true.",
+    "Read-only traversal samples show movement through intermediate cells and arrival at [76,84]; terminal sample has world position [918,760], action0, zero velocity, path_remaining0, and destination/current_cell [76,84]. The post-arrival gameplay capture is runs/iteration1123-se-indirect/detour-arrival.png."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": "None. The run-local observer was derived from a retained observer; only its target predicate was changed to require strict southeast coordinates and its owner gate was adapted to the currently selected OMP session. No retained/historical harness or product caller was changed.",
+    "executable_behavior_added": "None. This is native runtime evidence only; bounded movement integration and ordinary viewer continuation remain open."
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1123-se-indirect/observe_se.py",
+      "runs/iteration1123-se-indirect/commands.json",
+      "runs/iteration1123-se-indirect/samples.json",
+      "runs/iteration1123-se-indirect/arrivals.json",
+      "runs/iteration1123-se-indirect/input_frame.png",
+      "runs/iteration1123-se-indirect/detour-arrival.png",
+      "runs/iteration1123-se-indirect/runtime-observation.json"
+    ],
+    "route": {
+      "entity_id": 1,
+      "party_slot": 0,
+      "start_cell": [73, 81],
+      "target_cell": [76, 84],
+      "strict_southeast": true,
+      "direct_route": null,
+      "native_route": [[75, 84], [76, 84], [76, 84]],
+      "reconstructed_route": [[75, 84], [76, 84], [76, 84]],
+      "native_route_match": true,
+      "mouse_down_count": 1,
+      "mouse_up_count": 1,
+      "command_frame_sha256": "8cce6887ddb37eadaef9fb922e817a63e181d00072041432983699a27c0f892c",
+      "pre_down_frame_matches_command_frame": true
+    },
+    "traversal": {
+      "sample_count": 3514,
+      "errors": [],
+      "terminal_cell": [76, 84],
+      "terminal_world_position": [918, 760],
+      "terminal_action": 0,
+      "terminal_velocity": [0.0, 0.0],
+      "terminal_path_remaining": 0
+    },
+    "cleanup": {
+      "run_status": "COMPLETED_SLOT1MOVE",
+      "game_terminated_owned": true,
+      "dxwnd_terminated_owned": true,
+      "hkcu_restored": true,
+      "disposable_reset": true,
+      "baseline_hashes_match": true,
+      "owned_orphans_absent": true,
+      "protected_input_integrity": true,
+      "external_writes": "UNKNOWN_NOT_CAPTURED_WITH_PROCMON"
+    },
+    "evidence_kind": "PROVEN_RUNTIME"
+  },
+  "metadata_caveat": "runtime-observation.json has run_id iteration1123-se-indirect and matching 2026-10-23 run timestamps, but also retains iteration=759 from the reused observer template. That legacy field is not treated as this iteration's accounting ID. The active workflow begin/report records establish Iteration1123.",
+  "remaining_limits": [
+    "One target/frame only; this does not prove general route selection, arbitrary obstacles, or parity across other terrain/footprints.",
+    "No production movement integration, Tk consumer run, or realized-scale1/2 acceptance occurred. The active RE-C043 outcome is not complete and the whole project is NOT complete.",
+    "No Procmon capture was used; external writes are unobserved, not asserted absent."
+  ],
+  "next_milestone": "Compare this native transition/route evidence with existing movement producers and integrate only supported bounded southeast movement through existing callers; preserve existing route regressions, then verify ordinary Tk continuation at realized scales1 and 2.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1123
+  }
+}

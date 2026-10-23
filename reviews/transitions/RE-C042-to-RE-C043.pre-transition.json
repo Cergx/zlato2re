@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "archives_preserved_pending_ready_receipt",
+  "transition_id": "RE-C042-to-RE-C043",
+  "closed_cycle": "RE-C042",
+  "next_cycle": "RE-C043",
+  "review_path": "reviews/review-RE-C042-r3.md",
+  "archived_final_plan": "reviews/archive/RE-C042/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C042/iteration-reports.md",
+  "plan_sha256": "80f09f0aee985529b747055ad61d52d4b60d466e015f87ad6bef336f071b58ef",
+  "reports_sha256": "75dbdfb087d2d864a2cf6bdd1f8341ec4730b1eec3c154f311006dd2c69d90ba",
+  "preserved_iterations": [1113,1114,1115,1116,1117,1118,1119,1120,1121,1122],
+  "interrupted_iteration_ids": [1122],
+  "partial_iteration_ids": [1118],
+  "activation_owner": "default",
+  "pending_status_untouched": true,
+  "primary_handoff": "No OMP substantive RE or alternate continuation driver; selected isolated native Ralph only after live gates and verified transition/reporting. Reviewer starts neither primary nor iteration."
+}

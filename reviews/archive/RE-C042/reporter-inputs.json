@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C042",
+  "final_revision": 3,
+  "status": "partial",
+  "acceptance_met": false,
+  "iteration_range": [1113,1122],
+  "counted_starts": 10,
+  "completed_milestone_reports": 8,
+  "partial_iteration_ids": [1118],
+  "interrupted_iteration_ids": [1122],
+  "unfinished_iteration_ids": [],
+  "dispatch_after": "Successful verified RE-C043 activation, once only; existing re-results-reporter through @task. Verify actual bridge/provider metadata; no role substitution. Wait/verify unique complete result before reported acknowledgement and successor RE.",
+  "required_first_reads": ["AGENTS.md","docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"],
+  "archived_task_plan": "reviews/archive/RE-C042/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C042/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C042/closure.json",
+  "review_path": "reviews/review-RE-C042-r3.md",
+  "transition_receipt": "reviews/transitions/RE-C042-to-RE-C043.json",
+  "selected_evidence": [
+    "runs/iteration1122-rl5-checkpoint-edges/iteration-report.md",
+    "runs/iteration1122-rl5-checkpoint-edges/reader-refusal-and-recovery.json",
+    "runs/iteration1122-rl5-checkpoint-edges/recovery-after-refusal-scale1/acceptance.json",
+    "runs/iteration1122-rl5-checkpoint-edges/recovery-after-refusal-scale2/acceptance.json"
+  ],
+  "successor_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "output_contract": "Only RESULTS_RU and own scratch artifacts; one cycle_result marker block for RE-C042, normally60-120 Russian words. Check duplicate before append; repair incomplete tail without another block. No STATE/plans/status/code/evidence/runtime/tests/agents/staging/commit. Default owns acknowledgement.",
+  "required_facts": [
+    "RE-C042 closed PARTIAL at ten starts1113-1122; eight completed milestones,1118 partial,1122 interrupted. Never convert1122 to completed from runner outcome.",
+    "New port behavior: ordinary ordered RL_5 PORT_ONLY checkpoint/fresh resume, finite fractional position/heading/follow restoration and continued policy/movement; strict source/type guards.",
+    "Movement-only restore ablation/recovery at scale1 and real corrupt/wrong-source loader refusal with exact source restoration and clean recovery at realized scales1/2 supported.",
+    "Original unconfigured/nonempty-state/refused-save preservation/complete frozen visible matrix acceptance unmet; no native save/world/AI or natural admission.",
+    "Measured times are unlike workloads,not optimization speedup; CPU/token/cost benefit unmeasured.",
+    "Primary handoff persists: only selected isolated native Ralph resumes RE after live STOP/ownership plus transition/reporting gates. This OMP specialist does not start it or continue RE.",
+    "Whole project incomplete; cite the final strategic review. No new user-only blocker or action required."
+  ]
+}

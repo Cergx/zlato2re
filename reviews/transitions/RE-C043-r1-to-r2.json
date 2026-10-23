@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C043-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C043",
+  "next_cycle": "RE-C043",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 1122,
+  "preserved_iterations": [],
+  "review_path": "reviews/review-RE-C043-r1.md",
+  "review_sha256": "ac00ce25c2c11c45a73f5e579cd645b022cdabd71356bd8abf6f81c96ecda7c0",
+  "next_plan_sha256": "644bd52220ee4706036714a4068fba2c53af89cb9a1fc87dad4c3c1d8e72e0a4",
+  "global_plan_sha256": "672c8f6a7029720ec87e9de5ec338b4aa18fb7538eb9cebd231d1e673c686130",
+  "user_actions_sha256": "7853e230e50313af6053aeed447fc646a3ea546dd5f6909e075eed3ea03adc3a",
+  "reports_sha256": "30d63ce9b27990b55c629fa1b6c7de6cc367a9fd82d589ae5fb7d1f56ffd12e0",
+  "loop_sha256": "18e97c8df9dbecfde793fe6160d5b18fb1cf01140e07b57b12978cea4219911c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C043/task-plan-r1.md",
+      "sha256": "8accaf84f1c0652c0eaef1521b65da1ee624b340cad8d5b0fa0e668e9bab1549"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r2.md",
+      "sha256": "8d8fd3a35b6b13d08b0f8353eefdc6f741c19084d552fe21f9503989fb26666e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C043/revision1-closure.json",
+      "sha256": "f96d52693f1e84c0b684379f1ff0af6844251b562efc2749ee1696f38b7456d3"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C043/global-plan-before-r2.md",
+      "sha256": "b61e6643ca6abde852392b79b53e989987aa996b8e597b4b3a8578b53bda7ab1"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C043/user-actions-before-r2.md",
+      "sha256": "d2f4f4889e51cbd3c0121091d128790c392cc9a266e8288d07697e3bb32a9c68"
+    },
+    {
+      "source": "AUTONOMOUS_RE_LOOP.md",
+      "path": "reviews/archive/RE-C043/loop-before-r2.md",
+      "sha256": "8fbff899991c71caaab14fbd1311a625fe8d748a1b687ece98f1fbdc936ee95c"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C043/revision1-closure.json",
+  "verification_path": "reviews/archive/RE-C043/revision2-verification.json",
+  "verification_sha256": "3bce40923da12a829f4c0c54a8c033aa195b63aa50ec06e07725429c6ce5afc3",
+  "recovery_path": "reviews/transitions/RE-C043-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "0196465b77654096169c863ea32f1cce929f22a71d7091fe9dbd6d830362ede3",
+  "routing_usage_verification": "Unavailable to child; parent must independently verify completed bridge role,definition identity,success,actual usage and nonempty result before applying. No model/provider/thinking-level gate.",
+  "acceptance_met": false,
+  "reviewed_interval_outcome": "superseded-before-iteration",
+  "baseline_iteration": 1122,
+  "cycle_started_iterations": 0,
+  "completed_iterations": [],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": null,
+  "old_interval_starts_consumed": 0,
+  "old_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1123,
+  "review_by_iteration": 1126,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 10,
+  "original_completed_means_sha256": "fd5330df26e4f758897b1ab802fd050e09c19e770dfb368b7235d942632d6325",
+  "reports_only_control_revision_metadata_changed": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "requires_activation": false,
+  "closed_cycle_reporter_input_paths": [],
+  "application_owner": "default",
+  "owner_files": {
+    "AUTONOMOUS_RE_LOOP.md": "18e97c8df9dbecfde793fe6160d5b18fb1cf01140e07b57b12978cea4219911c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "672c8f6a7029720ec87e9de5ec338b4aa18fb7538eb9cebd231d1e673c686130",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "644bd52220ee4706036714a4068fba2c53af89cb9a1fc87dad4c3c1d8e72e0a4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "7853e230e50313af6053aeed447fc646a3ea546dd5f6909e075eed3ea03adc3a",
+    "AUTONOMOUS_RE_REPORTS.md": "30d63ce9b27990b55c629fa1b6c7de6cc367a9fd82d589ae5fb7d1f56ffd12e0"
+  },
+  "state_alignment_path": "reviews/review-RE-C043-r1.md#owner-artifacts-and-default-statenext-alignment",
+  "state_alignment_instructions": [
+    "Keep Iteration:1122 and every historical outcome/lesson/mode/standing authorization;1122 remains finalized interrupted,not unfinished or available for reuse.",
+    "Record C043r1 superseded-before-iteration and r2/G2 OPEN,N4,baseline/review1122,0/4 interval,0/10 cycle,firstunused1123,review by1126/standing early criteria;scope,dependencies and original Completed means unchanged.",
+    "Replace the sole stale Current NEXT and active OpenCode-only hold with dual selection:explicit continue selects its receiving environment as ONE primary;no renewed RE permission. Keep historical1122 handoff observations historical.",
+    "Before execution reconcile session-native stop/exit/inactivity,requests/children,owner/session/process identity/liveness,STOP and all workflow/accounting gates;process absence alone is insufficient;stale PID/status alone neither permits takeover nor blocks forever.",
+    "Resume any future interrupted unfinished iteration from its existing begin/artifacts/status,not another begin;environment switch consumes no start/report/reporter/cycle close. Pause does not switch environments;continue does not clear STOP;only operator clears STOP.",
+    "Retain acknowledged C042 reporting and original C042 partial closure/history. No activate,report reset,new reporter,config/model/role change,driver launch or RE start in this bounded invocation."
+  ],
+  "current_next_exact": "Verify the completed re-strategist bridge role/identity/success/usage/result evidence and reviews/transitions/RE-C043-r1-to-r2.json with verify-revision; align factual STATE and its sole Current NEXT, then apply revise/status, NOT activate. RE-C043 r2/G2 remains OPEN, N=4, baseline/review1122, 0/4 interval, 0/10 cycle, first unused1123, review by1126 or standing early criteria. C042 reporting stays acknowledged;1122 stays interrupted; preserve history/lessons/mode/standing authorization. An explicit continue instruction selects its receiving environment as the ONE primary, with no renewed RE permission. Before any handoff/begin reconcile prior session-native stop/exit and inactive state, active requests/children, owner/session/process identity/liveness, shared STOP and every workflow/accounting gate; process absence alone is insufficient, stale PID/status alone neither authorizes takeover nor blocks forever. Resume any interrupted iteration from its existing begin/artifacts, never another begin; environment switch consumes no start/report/reporter. Pause does not switch environments;continue does not clear STOP;only operator clears STOP. Once live gates permit, begin unused1123 once for the unchanged matched native SE indirect RL_5 command/route/settled-arrival -> supported movement integration -> frozen realized-scale1/2 ordinary viewer continuation/refusal/recovery acceptance. This bounded policy invocation launches no driver and begins no RE.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C043-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C043-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Parent verifies completed bridge receipt/result;verify-revision;aligns STATE/sole NEXT;revise/status. No begin or driver launch in this protocol-only invocation. Future explicit continue uses live common gates,without renewed RE permission.",
+  "unresolved_blocker": "No user-only RE prerequisite identified. Completed bridge proof/revision application and session-specific native/request/child/owner reconciliation remain parent gates before execution; process absence is not handoff certification.",
+  "reviewer_verification": "Required instructions/live owner inputs explicitly read;preimages byte-verified and recovery/zero-start revision closure written before replacement;final hashes/accounting/acceptance invariants passed;LOOP original1-320,STATE/status/RESULTS_RU/shared docs/config/C042 archive+activation unchanged;STOP absent and untouched;no runtime/RE/tests/builds/agents/staging/commit;ready receipt written last."
+}

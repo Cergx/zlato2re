@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C043",
+  "revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "baseline_iteration": 1122,
+  "review_baseline": 1122,
+  "N": 4,
+  "counted_iterations": 0,
+  "preserved_iterations": [],
+  "iteration_range": null,
+  "first_unused_iteration": 1123,
+  "review_by_iteration": 1126,
+  "cycle_hard_max": 10,
+  "original_completed_means_sha256": "fd5330df26e4f758897b1ab802fd050e09c19e770dfb368b7235d942632d6325",
+  "substantive_plan_dependencies_acceptance_boundaries_byte_unchanged": true,
+  "loop_original_lines_1_through_320_byte_unchanged": true,
+  "reports_existing_entries_byte_unchanged": true,
+  "reports_predecessor_facts_byte_unchanged": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "owner_hashes": {
+    "AUTONOMOUS_RE_LOOP.md": "18e97c8df9dbecfde793fe6160d5b18fb1cf01140e07b57b12978cea4219911c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "672c8f6a7029720ec87e9de5ec338b4aa18fb7538eb9cebd231d1e673c686130",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "644bd52220ee4706036714a4068fba2c53af89cb9a1fc87dad4c3c1d8e72e0a4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "7853e230e50313af6053aeed447fc646a3ea546dd5f6909e075eed3ea03adc3a",
+    "AUTONOMOUS_RE_REPORTS.md": "30d63ce9b27990b55c629fa1b6c7de6cc367a9fd82d589ae5fb7d1f56ffd12e0"
+  },
+  "review_path": "reviews/review-RE-C043-r1.md",
+  "review_sha256": "ac00ce25c2c11c45a73f5e579cd645b022cdabd71356bd8abf6f81c96ecda7c0",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C043/task-plan-r1.md",
+      "sha256": "8accaf84f1c0652c0eaef1521b65da1ee624b340cad8d5b0fa0e668e9bab1549"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r2.md",
+      "sha256": "8d8fd3a35b6b13d08b0f8353eefdc6f741c19084d552fe21f9503989fb26666e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C043/global-plan-before-r2.md",
+      "sha256": "b61e6643ca6abde852392b79b53e989987aa996b8e597b4b3a8578b53bda7ab1"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C043/user-actions-before-r2.md",
+      "sha256": "d2f4f4889e51cbd3c0121091d128790c392cc9a266e8288d07697e3bb32a9c68"
+    },
+    {
+      "source": "AUTONOMOUS_RE_LOOP.md",
+      "path": "reviews/archive/RE-C043/loop-before-r2.md",
+      "sha256": "8fbff899991c71caaab14fbd1311a625fe8d748a1b687ece98f1fbdc936ee95c"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C043/revision1-closure.json",
+  "closure_sha256": "f96d52693f1e84c0b684379f1ff0af6844251b562efc2749ee1696f38b7456d3",
+  "recovery_path": "reviews/transitions/RE-C043-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "0196465b77654096169c863ea32f1cce929f22a71d7091fe9dbd6d830362ede3",
+  "changed_line_spans": {
+    "AUTONOMOUS_RE_LOOP.md": [
+      {
+        "old_lines": [
+          321,
+          336
+        ],
+        "new_lines": [
+          321,
+          330
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          338,
+          344
+        ],
+        "new_lines": [
+          332,
+          376
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          347,
+          353
+        ],
+        "new_lines": [
+          379,
+          381
+        ],
+        "operation": "replace"
+      }
+    ],
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": [
+      {
+        "old_lines": [
+          67,
+          67
+        ],
+        "new_lines": [
+          67,
+          67
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          71,
+          74
+        ],
+        "new_lines": [
+          71,
+          74
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          743,
+          743
+        ],
+        "new_lines": [
+          743,
+          743
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          753,
+          753
+        ],
+        "new_lines": [
+          753,
+          759
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          769,
+          769
+        ],
+        "new_lines": [
+          775,
+          775
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          775,
+          784
+        ],
+        "new_lines": [
+          781,
+          795
+        ],
+        "operation": "replace"
+      }
+    ],
+    "AUTONOMOUS_RE_TASK_PLAN.md": [
+      {
+        "old_lines": [
+          1,
+          1
+        ],
+        "new_lines": [
+          1,
+          1
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          14,
+          14
+        ],
+        "new_lines": [
+          14,
+          14
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          26,
+          26
+        ],
+        "new_lines": [
+          26,
+          26
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          28,
+          36
+        ],
+        "new_lines": [
+          28,
+          58
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          157,
+          157
+        ],
+        "new_lines": [
+          179,
+          179
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          159,
+          165
+        ],
+        "new_lines": [
+          181,
+          191
+        ],
+        "operation": "replace"
+      }
+    ],
+    "AUTONOMOUS_RE_USER_ACTIONS.md": [
+      {
+        "old_lines": [
+          9,
+          14
+        ],
+        "new_lines": [
+          9,
+          19
+        ],
+        "operation": "replace"
+      }
+    ],
+    "AUTONOMOUS_RE_REPORTS.md": [
+      {
+        "old_lines": [
+          1,
+          1
+        ],
+        "new_lines": [
+          1,
+          1
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          5,
+          5
+        ],
+        "new_lines": [
+          5,
+          5
+        ],
+        "operation": "replace"
+      },
+      {
+        "old_lines": [
+          30,
+          38
+        ],
+        "new_lines": [
+          30,
+          42
+        ],
+        "operation": "replace"
+      }
+    ]
+  },
+  "unchanged_verified_hashes": {
+    "AGENTS.md": "ab68cb3fd65cb0c8f29356378ce3f2c67d491f4fb1a86ac47abdc87792189bb8",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "3684f201e009251dfa99d22cdbfadac2a0aa67942a690508ad99caf6d2db469e",
+    "docs/OPENCODE_AUTONOMOUS.md": "60912265b59d6221985e32c5f9070ca1ec9a738b9d3ebd37ba8d5234335fdaf6",
+    "AUTONOMOUS_RE_STATE.md": "1e0315c3ec8899613616e1e9c8f0cfc29118b4d3da2092e348f763c1568b4997",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "dfbb41c1862e9072d5f3e4558cc752f9660aa48f38a899b95234e5fa83214b4e",
+    "reviews/workflow-status.json": "143fefbf4f70b01941039d4389b566f06c5201c1b7dcd1ecb1f9b5f57d166d93",
+    "reviews/transitions/RE-C042-to-RE-C043.json": "6800c0a1a34a8c223130e896fbede8ab4bc4d6ae3e8a551903ecd9a0b0d445da",
+    "runs/opencode-control/owner.json": "e8fb57d674623489b1be5db26c0059ded872301422f9c50494b036569b87263b",
+    "opencode.json": "d45658bbda7677a9ea7402846dd96baad0227322d9a4f07aa4e1387bb2edd037",
+    ".opencode/oh-my-openagent.json": "1b216ae8b1d5455d1a3b62499fcdb32f3ff8b868f168e548bcdcf64f6419008f",
+    "reviews/archive/RE-C042/closure.json": "a018741a08c78e637a4160b13bd4c026fbeb749fa095a225888f7927d5e0e3c0",
+    "reviews/archive/RE-C042/global-plan-before-close.md": "aac772064d20a4daadcdeeac5a156b0c55b28871740df4282bf5c0f22273d174",
+    "reviews/archive/RE-C042/global-plan-before-r2.md": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939",
+    "reviews/archive/RE-C042/global-plan-before-r3.md": "f749095fb762034ed1992a8b3dd8713f9dee6c237f5f09e1138bdb7e40f37bc2",
+    "reviews/archive/RE-C042/iteration-reports-before-r2.md": "a32c28d4b9d25923f7507f263be8ab436975f852884557be5536bc7d84527e9f",
+    "reviews/archive/RE-C042/iteration-reports-before-r3.md": "966964e685726bc2831cf0735ada34764482b374dae01b318bf81da7edb7797d",
+    "reviews/archive/RE-C042/iteration-reports.md": "75dbdfb087d2d864a2cf6bdd1f8341ec4730b1eec3c154f311006dd2c69d90ba",
+    "reviews/archive/RE-C042/reporter-inputs.json": "8f031c4815cebfdd64489d22d8f039de309c435ac9e0d73bd0ff04515b964617",
+    "reviews/archive/RE-C042/revision1-closure.json": "66cb441a197a7fef666e082fbcedd74b758300370ecc4f29bc60bbf13b7df2f3",
+    "reviews/archive/RE-C042/revision2-closure.json": "cadc9063956d3f9e407e4b04a1ba66d617c8fc3181b46d6427d34d6e5d64b3a4",
+    "reviews/archive/RE-C042/revision2-verification.json": "9bfa1360d3815c6f4f3679c9d2306e737aa62ccc7c6b7906b9a4d9de17a365b5",
+    "reviews/archive/RE-C042/revision3-verification.json": "d58baae9c46b32a0e1e5ba687eb08540c6c7fce37b0264bc79496cd393695bf0",
+    "reviews/archive/RE-C042/task-plan-r1.md": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71",
+    "reviews/archive/RE-C042/task-plan-r2.md": "50e8fe156d745ea1fa5ee63e96b6bd81d5aafecc2d91cdd066a5735cc3402a1e",
+    "reviews/archive/RE-C042/task-plan-r3.md": "80f09f0aee985529b747055ad61d52d4b60d466e015f87ad6bef336f071b58ef",
+    "reviews/archive/RE-C042/transition-verification.json": "e24db1e8423b4a81e8007301f9866fe9ec87983e660d63b410a08b4fe80c4bd7",
+    "reviews/archive/RE-C042/user-actions-before-close.md": "2e7da76e66be97e97813d107bd3ad74aa7da50a97df456bf92339ec0978ec9cb",
+    "reviews/archive/RE-C042/user-actions-before-r2.md": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769",
+    "reviews/archive/RE-C042/user-actions-before-r3.md": "f65f4818c453c67d88262443a93836f2020ad025aa2dc5bb37f40562ac58aa39"
+  },
+  "STOP_present_before_and_after": false,
+  "workflow_status_observed": "review_pending;reporting:null",
+  "process_observation": "Read-only Win32_Process query Name=opencode.exe OR ProcessId=23360 returned no rows; not complete handoff proof.",
+  "native_stop_evidence_limit": "Historical Ralph cancellation ses_eab2408b6ffepmfrq9oBxEp5Fw does not match stale owner session ses_eb375c8ceffeB1v1DUQlG2b4Lg; current request/child/native-state reconciliation remains parent duty before execution.",
+  "verification": "Selective reads plus byte/hash/accounting invariants; no tests/builds/runtime/RE/driver launch. Parent verifies completed bridge and applies revision after all owners finish."
+}

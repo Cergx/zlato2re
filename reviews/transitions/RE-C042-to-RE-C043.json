@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C042-to-RE-C043",
+  "closed_cycle": "RE-C042",
+  "next_cycle": "RE-C043",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C042-r3.md",
+  "review_sha256": "e9f3a48994184e476f9dadc58fceba9ea042ae0b26268e4466d322d6bbe12cc5",
+  "next_plan_sha256": "8accaf84f1c0652c0eaef1521b65da1ee624b340cad8d5b0fa0e668e9bab1549",
+  "global_plan_sha256": "b61e6643ca6abde852392b79b53e989987aa996b8e597b4b3a8578b53bda7ab1",
+  "user_actions_sha256": "d2f4f4889e51cbd3c0121091d128790c392cc9a266e8288d07697e3bb32a9c68",
+  "reports_sha256": "8d8fd3a35b6b13d08b0f8353eefdc6f741c19084d552fe21f9503989fb26666e",
+  "closure_path": "reviews/archive/RE-C042/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C042/task-plan-r3.md",
+      "sha256": "80f09f0aee985529b747055ad61d52d4b60d466e015f87ad6bef336f071b58ef"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C042/iteration-reports.md",
+      "sha256": "75dbdfb087d2d864a2cf6bdd1f8341ec4730b1eec3c154f311006dd2c69d90ba"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C042/closure.json",
+      "sha256": "a018741a08c78e637a4160b13bd4c026fbeb749fa095a225888f7927d5e0e3c0"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C042/global-plan-before-close.md",
+      "sha256": "aac772064d20a4daadcdeeac5a156b0c55b28871740df4282bf5c0f22273d174"
+    },
+    {
+      "path": "reviews/archive/RE-C042/user-actions-before-close.md",
+      "sha256": "2e7da76e66be97e97813d107bd3ad74aa7da50a97df456bf92339ec0978ec9cb"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "final_revision": 3,
+    "baseline_iteration": 1112,
+    "review_baseline": 1119,
+    "N": 3,
+    "starts": [
+      1113,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1119,
+      1120,
+      1121,
+      1122
+    ],
+    "finalized_reports": 10,
+    "completed_milestone_reports": 8,
+    "partial": [
+      1118
+    ],
+    "interrupted": [
+      1122
+    ],
+    "unfinished": [],
+    "failed": [],
+    "r1_starts": 4,
+    "r1_budget": 4,
+    "r2_starts": 3,
+    "r2_budget": 3,
+    "r3_starts": 3,
+    "r3_budget": 3,
+    "cycle_hard_max": 10,
+    "hard_max_reached": true
+  },
+  "successor": {
+    "cycle_id": "RE-C043",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded native-backed RL_5 southeast indirect movement and viewer continuation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1122,
+    "review_baseline": 1122,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C042-r3.md",
+    "first_unused_iteration": 1123,
+    "review_by_iteration": 1126,
+    "counted_starts": 0
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C042/reporter-inputs.json",
+  "closed_cycle_reporter_inputs_sha256": "8f031c4815cebfdd64489d22d8f039de309c435ac9e0d73bd0ff04515b964617",
+  "activation_owner": "default",
+  "pending_review_resolution": "Default verifies completed specialist metadata and activates;workflow-status left pending unchanged by reviewer.",
+  "state_alignment_path": "reviews/review-RE-C042-r3.md#exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C042 CLOSED PARTIAL finalr3/G5,acceptance_met:false,1113-1122=10/10;ten finalized reports:eight completed milestones,1118 partial,1122 interrupted,no unfinished IDs;r1=4/4,r2=3/3,r3=3/3. Ordered PORT_ONLY checkpoint continuation,schema2 finite movement state,movement-only restore ablation/recovery at scale1 and actual corrupt/wrong-source loader refusal with exact-source restoration/clean realized-scale1/2 recovery supported. Original unconfigured/nonempty-state/refused-save preservation/full frozen visible matrix acceptance remains unmet. Native save/world/AI/natural admission unsupported;whole project incomplete. C043r1/G2/N4 selects NEW matched native SE indirect route/arrival and ordinary viewer continuation;baseline/review1122,firstunused1123,review by1126. Preserve operator-selected-primary HOLD and interrupted1122.",
+  "current_next_exact": "HOLD FOR SELECTED PRIMARY for substantive RE. Verify completed specialist actual provider/bridge metadata and reviews/transitions/RE-C042-to-RE-C043.json with verify-transition;align factual STATE/sole NEXT preserving1122/history/lessons and interrupted outcome;activate C043/status. Dispatch ONE existing @task re-results-reporter from reviews/archive/RE-C042/reporter-inputs.json;wait/verify unique complete C042 result,then reported --cycle RE-C042. No OMP RE,reconfiguration,alternate driver or second primary. Only selected isolated native Ralph primary after live STATE/plan/status/mode/STOP/ownership plus transition/reporting gates may begin unused1123 ONCE under C043r1/G2/N4:obtain one matched native SE indirect command/route/settled-arrival sample,integrate only supported domain and verify ordinary realized-scale1/2 viewer continuation. Review by1126 or standing early criteria. No renamed checkpoint/SW acceptance,native-save/AI or project-done claim;only operator clears STOP.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C042-to-RE-C043.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C042-to-RE-C043.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C042"
+  ],
+  "default_command_order_note": "Verify actual specialist/provider completion,verify-transition,align STATE,activate/status;then dispatch/wait/verify the single reporter before reported. No successor RE in this OMP invocation;selected native Ralph primary only after live gates. Reviewer performs no activation,acknowledgement,reporting or begin.",
+  "unresolved_acceptance_limits": [
+    "Unconfigured ordinary producer/fresh resume not accepted; absent policy is not code0 and absent flag is not flag1.",
+    "Meaningful nonempty overrides/flags not produced and consumed across restart; empty mappings do not discriminate these paths.",
+    "Moving/turning/dialogue save refusal with exact previous-good-file digest preservation untested.",
+    "No complete frozen original realized-scale1/2 matrix or full visible checkpoint/error/policy controls proof.",
+    "1121 ablates movement application only, not every party/session/policy restore connection; one broader attempt remains a failed diagnostic.",
+    "Calculated/admitted/PORT_ONLY checkpoint, not native save/world/owner/items/quests/diary/RNG restore, natural admission or nonzero-order native AI.",
+    "Iteration1122 remains interrupted at selected-primary handoff. No OMP RE continuation, reconfiguration, alternate driver or second primary authorized.",
+    "Whole project incomplete; no genuine user-only blocker invented."
+  ],
+  "unresolved_blocker": null,
+  "primary_handoff_constraint": "Substantive RE only under selected isolated OpenCode native Ralph primary after live STOP/ownership checks;review does not start it or authorize OMP reconfiguration/alternate continuation.",
+  "verification_path": "reviews/archive/RE-C042/transition-verification.json",
+  "verification_sha256": "e24db1e8423b4a81e8007301f9866fe9ec87983e660d63b410a08b4fe80c4bd7",
+  "recovery_path": "reviews/transitions/RE-C042-to-RE-C043.pre-transition.json",
+  "recovery_sha256": "93b880d32c6ae07eff7c8745ff741f601d46584c9672a6339669a2abe08ea776",
+  "owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8accaf84f1c0652c0eaef1521b65da1ee624b340cad8d5b0fa0e668e9bab1549",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b61e6643ca6abde852392b79b53e989987aa996b8e597b4b3a8578b53bda7ab1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d2f4f4889e51cbd3c0121091d128790c392cc9a266e8288d07697e3bb32a9c68",
+    "AUTONOMOUS_RE_REPORTS.md": "8d8fd3a35b6b13d08b0f8353eefdc6f741c19084d552fe21f9503989fb26666e",
+    "reviews/review-RE-C042-r3.md": "e9f3a48994184e476f9dadc58fceba9ea042ae0b26268e4466d322d6bbe12cc5"
+  },
+  "reviewer_verification": "Final archives/ten canonical body hashes/accounting and genuine closure verified BEFORE reset;successor headers,budget and nonowner pins checked;ready receipt written LAST. No runtime/tests/builds/agents/staging/commit;provider routing awaits parent metadata."
+}

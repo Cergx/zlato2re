@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C043",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-before-iteration",
+  "cycle_closed": false,
+  "outcome": "Operator-authorized dual-environment continuation/ownership policy; RE outcome and acceptance unchanged.",
+  "baseline_iteration": 1122,
+  "review_baseline": 1122,
+  "N": 4,
+  "iteration_ids": [],
+  "iteration_range": null,
+  "counted_iterations": 0,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1123,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C043/task-plan-r1.md",
+      "sha256": "8accaf84f1c0652c0eaef1521b65da1ee624b340cad8d5b0fa0e668e9bab1549"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r2.md",
+      "sha256": "8d8fd3a35b6b13d08b0f8353eefdc6f741c19084d552fe21f9503989fb26666e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C043/global-plan-before-r2.md",
+      "sha256": "b61e6643ca6abde852392b79b53e989987aa996b8e597b4b3a8578b53bda7ab1"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C043/user-actions-before-r2.md",
+      "sha256": "d2f4f4889e51cbd3c0121091d128790c392cc9a266e8288d07697e3bb32a9c68"
+    },
+    {
+      "source": "AUTONOMOUS_RE_LOOP.md",
+      "path": "reviews/archive/RE-C043/loop-before-r2.md",
+      "sha256": "8fbff899991c71caaab14fbd1311a625fe8d748a1b687ece98f1fbdc936ee95c"
+    }
+  ]
+}

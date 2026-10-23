@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C042-to-RE-C043",
+  "status": "verified_before_ready_receipt",
+  "checks": {
+    "final_plan_reports_archived_before_replacement": true,
+    "archives_byte_identical_before_report_reset": true,
+    "closure_verified_before_report_reset": true,
+    "all_ten_start_and_final_ids_preserved": true,
+    "all_canonical_body_hashes_verified": true,
+    "interrupted1122_preserved": true,
+    "prior_revision_closures_preserved": true,
+    "successor_header_and_budget_consistent": true,
+    "no_successor_starts": true,
+    "nonowner_hashes_unchanged": true
+  },
+  "recorded_outcomes": {
+    "1113": "completed",
+    "1114": "completed",
+    "1115": "completed",
+    "1116": "completed",
+    "1117": "completed",
+    "1118": "partial",
+    "1119": "completed",
+    "1120": "completed",
+    "1121": "completed",
+    "1122": "interrupted"
+  },
+  "owner_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8accaf84f1c0652c0eaef1521b65da1ee624b340cad8d5b0fa0e668e9bab1549",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b61e6643ca6abde852392b79b53e989987aa996b8e597b4b3a8578b53bda7ab1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d2f4f4889e51cbd3c0121091d128790c392cc9a266e8288d07697e3bb32a9c68",
+    "AUTONOMOUS_RE_REPORTS.md": "8d8fd3a35b6b13d08b0f8353eefdc6f741c19084d552fe21f9503989fb26666e",
+    "reviews/review-RE-C042-r3.md": "e9f3a48994184e476f9dadc58fceba9ea042ae0b26268e4466d322d6bbe12cc5"
+  },
+  "nonowner_files": {
+    "AUTONOMOUS_RE_STATE.md": "0c1c5d5bdc3b40db2673aa966a58001e7e9989beb776e3b51d2b16f0a543b791",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "80cd346a5cf316c8dd69a51939083a6ab6fc3cf60abe5971089eb198f6a7b03d",
+    "replay/input_play.py": "710f74026c2ff02ea85526df1117f5131517f4d5763eb36a4399e8d3c95b7c53",
+    "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+    "replay/ground_routes.py": "cd7dc2daef384b04fb65f4bb74a61c38c6445f366cc9f47b9ecb03c32e902992",
+    "replay/ground_movement.py": "e2b5dceef302131c05abddf020bab6788416f6a454c5fe9135889f6977ea51b0"
+  },
+  "selected_evidence": [
+    {
+      "path": "runs/iteration1122-rl5-checkpoint-edges/reader-refusal-and-recovery.json",
+      "sha256": "5d38464415cc89f303e294b0166a99a14a5b34cbc79935c5f51181df1249ecae"
+    },
+    {
+      "scale_requested": 1,
+      "run_tag": "recovery-after-refusal-scale1",
+      "exit_code": 0,
+      "acceptance_path": "runs/iteration1122-rl5-checkpoint-edges/recovery-after-refusal-scale1/acceptance.json",
+      "acceptance_sha256": "36290d041f7fe46185cdb25a40fbbb5596c1bb19c856c99b0c58460db526499b",
+      "checkpoint_read_before_launch": {
+        "bytes": 1021,
+        "sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6"
+      },
+      "clean_exit": true,
+      "source_identity_stable": true,
+      "harness_identity_stable": true,
+      "phase": "teardown"
+    },
+    {
+      "scale_requested": 2,
+      "run_tag": "recovery-after-refusal-scale2",
+      "exit_code": 0,
+      "acceptance_path": "runs/iteration1122-rl5-checkpoint-edges/recovery-after-refusal-scale2/acceptance.json",
+      "acceptance_sha256": "a521c19f7479ec1b799e277fea58e9bae24a65b54e0e4b2dd35af59d11c46af3",
+      "checkpoint_read_before_launch": {
+        "bytes": 1021,
+        "sha256": "10878c8e01b600038e772450e9417bc17e1a86fc12da44c9be97997ad87aeae6"
+      },
+      "clean_exit": true,
+      "source_identity_stable": true,
+      "harness_identity_stable": true,
+      "phase": "teardown"
+    }
+  ],
+  "closure_sha256": "a018741a08c78e637a4160b13bd4c026fbeb749fa095a225888f7927d5e0e3c0",
+  "reporter_inputs_sha256": "8f031c4815cebfdd64489d22d8f039de309c435ac9e0d73bd0ff04515b964617",
+  "verification_scope": "Read-only parse/hash/accounting/image-dimension checks of retained outputs and owner metadata; no RE iteration,runtime,tests,builds,agents,staging or commit. Parent verifies route and applies activation/reporting. Selected-primary handoff remains."
+}
