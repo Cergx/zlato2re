@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "iteration": 1137,
+  "cycle": "RE-C045 r1/G3",
+  "outcome": "partial",
+  "finding": "A packaged CScript census found a source-authored Hero removal caller for QST_1_0_4, count 1, in the placed L1_1.P387_Poison_Plotnik dialogue. The same exact caller has authored add calls for QST_1_0_5. A placed L1_2.P388_Kojemyaka dialogue adds QST_1_0_4; a placed L1_1.P385_Snake_Summoner dialogue removes QST_1_0_5. Exact level scr_dialog keys resolve to those package members. This is a strong source/placement candidate, not a proven reachable reply/state route or a runtime owner mutation.",
+  "source_census": {
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "entries": 4485,
+    "cs_members": 555,
+    "tier_a_exact_second_pass_closure": 549,
+    "tier_b_not_walked": 6,
+    "closure_mismatches": 0,
+    "parse_failures": 0,
+    "out_of_range_link_members": 0,
+    "tag50_calls": {
+      "RS_PersonAddItem_0x05000004": 278,
+      "RS_PersonRemoveItem_0x05000005": 239
+    },
+    "positive_control": {
+      "member": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "expected": ["Hero", "QST_1_0_51", 1],
+      "independent_extraction": "corpus/dialogs-base/l1_1/l1_3.p1_kotar.d1.age.cs",
+      "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "bytes_equal": true
+    }
+  },
+  "selected_source_calls": [
+    {
+      "member": "scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs",
+      "sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019",
+      "operation_node": 242,
+      "command": "RS_PersonAddItem_0x05000004",
+      "arguments": ["Hero", "QST_1_0_4", 1]
+    },
+    {
+      "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+      "sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+      "calls": [
+        {"operation_node": 133, "command": "RS_PersonRemoveItem_0x05000005", "arguments": ["Hero", "QST_1_0_4", 1]},
+        {"operation_node": 139, "command": "RS_PersonAddItem_0x05000004", "arguments": ["Hero", "QST_1_0_5", 1]},
+        {"operation_node": 170, "command": "RS_PersonRemoveItem_0x05000005", "arguments": ["Hero", "QST_1_0_4", 1]},
+        {"operation_node": 176, "command": "RS_PersonAddItem_0x05000004", "arguments": ["Hero", "QST_1_0_5", 1]}
+      ]
+    },
+    {
+      "member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs",
+      "sha256": "6d369c8a2f2e8790115d872a331c42e472db2893b15d3b62d98c920c36b6e685",
+      "calls": [
+        {"operation_node": 553, "command": "RS_PersonRemoveItem_0x05000005", "arguments": ["Hero", "QST_1_0_5", 1]},
+        {"operation_node": 594, "command": "RS_PersonRemoveItem_0x05000005", "arguments": ["Hero", "QST_1_0_5", 1]}
+      ]
+    }
+  ],
+  "level_placement_joins": {
+    "levels_pak_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "level_keys_scanned": 247,
+    "person_record_parse_failures": 0,
+    "selected": [
+      {
+        "level": "l1_2",
+        "person_id": "L1_2.P388_Kojemyaka",
+        "display_name": "Кузнец Грын",
+        "position": [238, 266],
+        "scr_dialog": "l1_1\\l1_2.p388_kojemyaka.d388.age",
+        "resolved_member": "scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs",
+        "person_script": "scripts\\persons\\l1_2.p388_kojemyaka.scr"
+      },
+      {
+        "level": "l1_1",
+        "person_id": "L1_1.P387_Poison_Plotnik",
+        "display_name": "Плотник Вратко",
+        "position": [133, 12],
+        "scr_dialog": "l1_1\\l1_1.p387_poison_plotnik.d387.age",
+        "resolved_member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+        "person_script": "scripts\\persons\\l1_1.p387_poison_plotnik.scr"
+      },
+      {
+        "level": "l1_1_3",
+        "person_id": "L1_1.P385_Snake_Summoner",
+        "display_name": "Хотен",
+        "position": [37, 46],
+        "is_mover": true,
+        "scr_dialog": "l1_1\\l1_1.p385_snake_summoner.d385.age",
+        "resolved_member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs",
+        "person_script": "scripts\\persons\\l1_1.p385_snake_summoner.scr"
+      }
+    ],
+    "alternate_same_id_placements_not_joined": [
+      "L1_2.P388_Kojemyaka at l14_2 uses l0_universal_traider.age, not the selected QST_1_0_4 grant resource.",
+      "L1_1.P387_Poison_Plotnik at l1_2_2 uses l1_1_nap\\l1_svet_malepeasant2.age, not the selected removal resource."
+    ]
+  },
+  "technical_item_records": {
+    "sdb_pak_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items_pak_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "QST_1_0_4": {"reference": 974, "template_id": 974, "unresolved_header": [25, 40, 1]},
+    "QST_1_0_5": {"reference": 975, "template_id": 975, "unresolved_header": [25, 1073741864, 1]}
+  },
+  "artifacts": {
+    "runs/iteration1137-c045-item-removal/tag48-command-census.json": "sha256 358a51d512c79f228d2a2199f6500c6f451284057d43a5f63bbbd0f7757dcd2a",
+    "runs/iteration1137-c045-item-removal/source-joins.json": "sha256 b96afc77f86f8f521c16afbe78671275b4c01f9d0932de09e79686b1a6e55c3c"
+  },
+  "limits": [
+    "No reachable LastPhrase/LastAnswer or state-variable path is yet established; the level scr_dialog join is not itself proof of runtime reachability or a physical level transition.",
+    "No native RemoveItem handler semantics, missing/insufficient-item result, owner identity binding, runtime count change, visible row/detail refresh, or later count-dependent consumer is proven.",
+    "The p387 RS_PersonAddItem QST_1_0_5 has template header flags 0x40000028, outside the current supported add-one flags 0x28 subset; do not treat that later transaction as currently supported.",
+    "Six Tier-B .cs resources were not walked; the reported counts cover the 549 exactly closed Tier-A members only."
+  ],
+  "accounting": {
+    "cycle": "RE-C045 r1/G3",
+    "iteration": 1137,
+    "outcome": "partial",
+    "starts_after_finish": "1/4 interval, 1/10 cycle",
+    "next_review_due_by": 1140,
+    "production_code_changed": false,
+    "tests_added_or_changed": false,
+    "native_runtime_or_input": false
+  }
+}

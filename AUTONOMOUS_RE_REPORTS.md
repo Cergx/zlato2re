@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C045r1/G3,N4,baseline/review1136,new0/4,cycle0/10,firstunused1137,
+RE-C045r1/G3,N4,baseline/review1136,new1/4,cycle1/10,firstunused1138,
 reviewby1140 or standing early criteria. Every failed/research-only/interrupted
 unique start counts. No begin until verified transition/activation AND C044
 closed-cycle reporting. New target:one authored item-removal transaction changes
@@ -38,3 +38,11 @@ STATE high-water1136 remains factual;no C045 substantive start is recorded here.
 Historical C0421122 stays interrupted;older partial/blocked closures unchanged.
 UA-C023-ATTACH remains optional/dormant;UA-OMO-VERSION fulfilled.
 Shared STOP,sole-primary ownership,standing authorization and model routes unchanged.
+
+<!-- re-start {"iteration": 1137, "iteration_id": "Iteration1137", "cycle_id": "RE-C045", "started_utc": "2026-10-23T09:42:45.056385+00:00"} -->
+
+<!-- re-report {"iteration": 1137, "iteration_id": "Iteration1137", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "60ea099922a24abd18e57c1b048846eff07d9d6febc58fce8654a129d6caeab3"} -->
+Iteration1137 (RE-C045 r1/G3) PARTIAL. A configured-resolver, archive-wide Tag50 census used an exact Kotar AddItem positive control and byte-equal independent extraction. Of 555 packaged .cs members, 549 Tier-A members had exact second-pass closure; six Tier-B members were not walked. Tier-A had 278 AddItem and 239 RemoveItem calls, with no closure mismatch, parse failure or out-of-range link. Exact level scr_dialog joins identify a placed L1_2.P388_Kojemyaka resource that adds Hero/QST_1_0_4/1; a placed L1_1.P387_Poison_Plotnik resource that removes Hero/QST_1_0_4/1 and adds Hero/QST_1_0_5/1 on two authored nodes; and a placed L1_1.P385_Snake_Summoner resource that removes Hero/QST_1_0_5/1. Item metadata records for QST_1_0_4 and QST_1_0_5 are captured in the product evidence.
+
+This does not establish reachable dialogue entry/reply/state paths or physical travel between placements, native RemoveItem behavior, the live calculated Hero owner/count/UI mutation, or a later count-dependent consumer. QST_1_0_5's header flags are outside the current supported Add-one subset. No runtime, input, production-code or test change this iteration. Evidence and exact limitations: evidence/product-iteration-1137.json; source outputs and archive hashes: runs/iteration1137-c045-item-removal/. Continue at Iteration1138 with exact caller/reply reachability and removal-handler semantics; do not claim the C045 consumer acceptance complete. C045 accounting after this start: 1/4 interval, 1/10 cycle; review due by1140 absent an early trigger.
+<!-- /re-report -->

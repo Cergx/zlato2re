@@ -20783,5 +20783,64 @@
     "CONSUMER_TEST": "tests/test_ground_movement.py::test_native_four_slice_route_is_observed_but_port_rejects_it; PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py -k native_four_slice_route_is_observed_but_port_rejects_it from runs/iteration1136-c044-route-transition/empty-cwd: one test passed. The exact route reproduces, the bounded planner rejects it, and command_screen refuses before segment selection without changing represented movement state; the working directory remained empty.",
     "DECISION": "Keep the four-slice refusal. No general route equivalence, movement parity, collision semantics, or refusal cause is established. No production or test behavior change; no native runtime/input.",
     "ACCOUNTING": "After finish: 10/10 cycle starts, 3/3 since review baseline1133, hard maximum reached, review due at1136; no Iteration1137 begin."
+  },
+  "PRODUCT_ITERATION_1137_C045_ITEM_REMOVAL_CENSUS": {
+    "iteration": 1137,
+    "cycle": "RE-C045 r1/G3",
+    "outcome": "partial",
+    "source_census": {
+      "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "entries": 4485,
+      "cs_members": 555,
+      "tier_a_exact_second_pass_closure": 549,
+      "tier_b_not_walked": 6,
+      "closure_mismatches": 0,
+      "parse_failures": 0,
+      "out_of_range_link_members": 0,
+      "add_item_calls": 278,
+      "remove_item_calls": 239,
+      "positive_control_member": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "positive_control_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "independent_extraction_byte_equal": true
+    },
+    "source_join": {
+      "level_keys_scanned": 247,
+      "parse_failures": 0,
+      "item_grant": "L1_2.P388_Kojemyaka / l1_2 -> QST_1_0_4 x1",
+      "item_removal_and_replacement": "L1_1.P387_Poison_Plotnik / l1_1 -> remove QST_1_0_4 x1; add QST_1_0_5 x1",
+      "later_removal_candidate": "L1_1.P385_Snake_Summoner / l1_1_3 -> remove QST_1_0_5 x1",
+      "source_join_sha256": "b96afc77f86f8f521c16afbe78671275b4c01f9d0932de09e79686b1a6e55c3c"
+    },
+    "item_records": {
+      "QST_1_0_4": {
+        "reference": 974,
+        "template_id": 974,
+        "header": [
+          25,
+          40,
+          1
+        ]
+      },
+      "QST_1_0_5": {
+        "reference": 975,
+        "template_id": 975,
+        "header": [
+          25,
+          1073741864,
+          1
+        ]
+      }
+    },
+    "artifact_paths": [
+      "evidence/product-iteration-1137.json",
+      "runs/iteration1137-c045-item-removal/tag48-command-census.json",
+      "runs/iteration1137-c045-item-removal/source-joins.json"
+    ],
+    "limitations": [
+      "Level scr_dialog joins do not prove dialogue entry/reply reachability, a physical route, or runtime execution.",
+      "Native RemoveItem semantics, live owner/count/UI effects and a later count-dependent branch remain unproven.",
+      "Six Tier-B members were not walked; census totals cover only the 549 closed Tier-A members.",
+      "No production code, tests, native runtime or input changed/ran in this iteration."
+    ]
   }
 }
