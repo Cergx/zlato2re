@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C045-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C045",
+  "next_cycle": "RE-C045",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1140,
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140
+  ],
+  "review_path": "reviews/review-RE-C045-r1.md",
+  "review_sha256": "be4b1ca34fec0fee0a58fe460488f79b9197997e183b973c0a75de1039904ae7",
+  "next_plan_sha256": "84b8dacd235e295054cd4ec06496bf68bbb4bfb509c8fc5c99a53b8fdd45e699",
+  "global_plan_sha256": "81c2906e100f1e8186c101d775941430cb0bbc1821554dd0aa8bb68482a9dfdb",
+  "user_actions_sha256": "2992918956b2d94eb71d609612b9ebed556f77bfded6f3ec8f14e2d11dcb6783",
+  "reports_sha256": "3fede8f2dc1a22033471dd7fafac82cbf05eaa05d4184dc6aaeb99fdbb044f00",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C045/task-plan-r1.md",
+      "sha256": "17c34d0a00848ba84e1c0bb8ab674815e68ca7aa0491f49d93f8c6f22c129048"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C045/iteration-reports-before-r2.md",
+      "sha256": "a2937dd4608c62d14e2aa2758ec6094a3ddadb5a07e250708e8d821fbc76ea2b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C045/revision1-closure.json",
+      "sha256": "fefbe0ffd07bde30d365779d5f467540865eeac375a9566fef396f8e71922e27"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C045/global-plan-before-r2.md",
+      "sha256": "be38c8d1b2578facf6d5c0cce7083cdf3d0a516709ed138944c5d109391ecbf9"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C045/user-actions-before-r2.md",
+      "sha256": "cf7348a562b3f13922aff0ceb61ef1b7e2d71429e3693831de3d14dbb1216746"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C045/revision1-closure.json",
+  "disposition_path": "reviews/archive/RE-C045/revision1-closure.json",
+  "disposition_sha256": "fefbe0ffd07bde30d365779d5f467540865eeac375a9566fef396f8e71922e27",
+  "verification_path": "reviews/archive/RE-C045/revision2-verification.json",
+  "verification_sha256": "5a9bfd81fc0dcb9689d588179a15516ff45b0985e2e89d3cb66a5221a99345f1",
+  "recovery_path": "reviews/transitions/RE-C045-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "0acf868c69ee5532cb886acda591b091c169dea187447c2c406d9f2b3d6df7b9",
+  "acceptance_met": false,
+  "baseline_iteration": 1136,
+  "cycle_started_iterations": 4,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1137,
+    1138,
+    1139,
+    1140
+  ],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1137,
+    1140
+  ],
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1141,
+  "review_by_iteration": 1143,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "remaining_after_full_successor_interval": 3,
+  "report_reset": false,
+  "reports_only_control_revision_metadata_changed": true,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "requires_activation": false,
+  "application_owner": "default",
+  "routing_usage_verification": "Parent independently verifies completed bridge role/definition identity/success/actual usage/nonempty result. This review does not self-certify role execution.",
+  "state_alignment_path": "reviews/review-RE-C045-r1.md#owner-artifacts-and-default-statenext-alignment",
+  "state_alignment_instructions": [
+    "Keep factual high-water1140 and all four PARTIAL canonical reports;no new begin.",
+    "Align sole NEXT to C045r2/G3,N3,review1140,new0/3,cycle4/10,next1141,reviewby1143;first decide exact P387 ordinary later re-entry causality at QST_1_0_4 nodes350/402 after node133 while preserving non-removal effects and accounting for L1=10 lifecycle. Re-entry is HYPOTHESIS.",
+    "If supported,produce real required item/currency/state/owner inputs and integrate/verify original both-scale consumer acceptance;otherwise record precise material route invalidation for early review. No item/caller substitution or repeated opaque-format literal scan.",
+    "Verify/apply revision without report reset,cycle activation or reporter;C044 reporting is not replayed."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C045-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C045-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "First verify specialist bridge result/receipt independently;verify-revision;align factual STATE/sole NEXT;revise/status. Reviewer leaves pending workflow status unchanged.",
+  "unresolved_blocker": "No supported causal removal-only authored continuation or executable required-input/owner chain. No user-only prerequisite. Parent bridge verification/revision application and shared live safety gates remain.",
+  "reviewer_verification": "Verbatim archives/recovery precede owner replacement;canonical bodies/start markers and original Completed means/exclusions preserved;12 nonowner pins unchanged;ready revision receipt written LAST. No research/runtime/tests/builds/agents/staging/commit."
+}

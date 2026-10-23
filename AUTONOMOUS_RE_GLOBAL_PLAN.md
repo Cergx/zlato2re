@@ -84,12 +84,13 @@ interpretation.1136's retained sample is already in-flight;segment-entry float/
 tick and intermediate transitions are absent. No movement parity/collision
 semantics or original both-scale consumer matrix;production gate remains.
 Hard ceiling reached:park crossing integration,not extend or rename it.
-**RE-C045r1/G3,N4**,baseline/review1136,new0/4,cycle0/10,firstunused1137,
-reviewby1140 selects one authored item-removal/live-owner/count-continuation
-transaction. Existing native remove sibling trace is a positive lead;the exact
-reachable caller/owner/item inputs must be produced,not manually seeded.
-C044 transition/activation and one verified @task report precede successor RE.
-Whole project incomplete;see reviews/review-RE-C044-r3.md.
+**RE-C045r2/G3,N3**,original baseline1136,review1140,new0/3,cycle4/10,
+firstunused1141,reviewby1143. Starts1137–1140 are all PARTIAL,static-only;
+no executable removal/live-owner/UI or causal count-continuation delivered.
+P387 removes QST_1_0_4 and separately adds QST_1_0_5;P385's latter-item query
+is not removal-only causality. Revise in place to exact P387 ordinary re-entry
+feasibility before required-input producers/integration;acceptance unchanged.
+Whole project incomplete;see reviews/review-RE-C045-r1.md. No cycle closure/reporter.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -179,7 +180,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 partial966–973. STATE retains sole NEXT/high-water1136.
+C018 partial966–973. STATE retains sole NEXT/high-water1140.
 
 ## Objective and completion criteria
 
@@ -205,7 +206,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back and controls accepted. C036 COMPLETED finalr5,1065–1073,9/10: bounded native-backed/admitted Cergx-to-render/continuation acceptance. C037 COMPLETED finalr2,1074–1077,4/10: authored4443 stored-policy/readback and composed effect/input recovery accepted. C038 CLOSED PARTIAL finalr3,1078–1087,10/10: explicit4462/code0 session flag and production decision publication supported;no downstream native-state consequence,original acceptance unmet;ally-state work parked. C041 CLOSED PARTIAL finalr2,1108–1112,5/10:4502 close/post-cancel re-entry/readback/movement,close ablation/restore and injected-source retry supported;full original acceptance unmet. No renamed4502 matrix or native AI/reply upgrade. C043 CLOSED COMPLETED finalr4,1123–1126=4/10:original bounded native-backed SE route/integration and frozen scale1/2 actual-input recovery/visible refusal/restored arrival/follow/current-camera continuation/normal clean Quit accepted. Scale1 Quit pointer accessibility unproven;not general navigation. C044 CLOSED PARTIAL finalr3,1127–1136=10/10,all PARTIAL:one native nonquadrant route/settled arrival and snapshot-loader correction;no structural route admission or original consumer matrix. Segment-entry inputs absent;gate retained,crossing work parked. |
-| G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10,rarity consumer UNKNOWN. C039 CLOSED PARTIAL1088–1097,10/10:native weight×amount implemented,original consumer gaps remain,maximum outside acceptance. C040 CLOSED PARTIAL finalr3,1098–1107=10/10:stored saved-Hero sheet supported/live-arbitrated;proxy inputs captured/model computes8/15,NOT native-arbitrated or published;full admission/lifecycle and original effective-consumer acceptance unmet. Native-output hunt parked;no capacity/C039 repair. C012/C013/P382 paused. C045r1/N4 selects a distinct authored item-removal transaction consumed by live owner rows and a later authored count-dependent branch;exact reachable caller and bounded semantics remain required inputs,not completed behavior. |
+| G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10,rarity consumer UNKNOWN. C039 CLOSED PARTIAL1088–1097,10/10:native weight×amount implemented,original consumer gaps remain,maximum outside acceptance. C040 CLOSED PARTIAL finalr3,1098–1107=10/10:stored saved-Hero sheet supported/live-arbitrated;proxy inputs captured/model computes8/15,NOT native-arbitrated or published;full admission/lifecycle and original effective-consumer acceptance unmet. Native-output hunt parked;no capacity/C039 repair. C012/C013/P382 paused. C045r2/N3 preserves four PARTIAL starts1137–1140;static removal contract/source routes recovered,not gameplay. Exact P387 QST_1_0_4 removal-only continuation and reachable producers remain open;check ordinary re-entry causality before integration. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014/C015 bounded Kotar checkpoint retained. C042 CLOSED PARTIAL finalr3,1113–1122=10/10:eight completed milestones,1118 partial,1122 interrupted. Schema2 ordered RL_5 PORT_ONLY resume,movement-only ablation/recovery and actual corrupt/wrong-source refusal/recovery supported;original unconfigured/nonempty-state/refused-save/final-matrix gates unmet. Park checkpoint acceptance;not native world restoration. C043's completed G2 route,C044's partial route-domain outcome and C045's new G3 item-removal task do not repair checkpoint acceptance. |
 | G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked; bounded camera/locomotion/recovery from C025–C028 retained. C029 CLOSED PARTIAL at10/10 starts1015–1024: client chain/population/host provenance, validated observed-actor chain nonexecution, delivered SEF with no appearance field and exact hero audio/shader/resource family. Visual sprite/minimum components, selected-RL_5 visual join and party-spawn producer unrecovered; startup unobserved. RL_5 still uses explicit chain-resolved fail-closed PORT_ONLY Siger stand-in, NOT the controlled actor's native runtime appearance resource. No executable behavior added1016–1024. Appearance work parked, not continued under C030. |
@@ -790,18 +791,23 @@ Retain all raw captures,canonical bodies and revision closures unchanged.
 
 C045 is a DISTINCT G3 authored item-removal/live-owner/count-continuation
 outcome,not C039 aggregate,C040 attributes,C0414502,C042 checkpoint or C044 repair.
-Product767's registered remove sibling and retained primitive/handler traces
-give a positive bounded lead. Inventory's existing add-only command path,live
-owner and ordinary row/detail consumer can host one independently supported
-removal transaction. The exact reachable resource-authored caller,owner/item/
-variable preconditions and removal edge semantics are UNKNOWN required inputs.
-Produce them before integrating;no manual Remove button,orphan fixture,synthetic
-grant or full VM/equipment prerequisite. A later authored count branch must
-consume the changed owner,not just a label/dictionary readback. Complete one
-frozen both-scale ordinary transaction/causal recovery/actual-file restoration/
-continuation/clean-Quit matrix. Default may follow concrete dependencies and
-repair local harnesses in-plan. N4 above1136,reviewby1140;hard cycle maximum10.
-No new frameworks,drivers,schedulers,watchers or mandatory one-query iterations.
+1137–1140 recover a static removal contract and P388/P387/P385 source routes,
+not live Hero identity,ordinary execution or visible mutation. P387's separate
+QST_1_0_5 add confounds P385's presence query;do not count it as removal causality.
+Tier-A has only P387 pre-action QST_1_0_4 presence queries350/402 and no graph
+path from removal133 back to them in one invocation. Ordinary later re-entry
+remains a finite HYPOTHESIS,not ruled out by that graph-path result.
+Decide its exact lifecycle/gates first,including answer2215's L1=10 write,
+without skipping side effects,synthetic repeat/reset or seeding quest inputs.
+If materially invalidated,request early review with the exact blocking edge;
+do not broaden into opaque Tier-B decoding or substitute another item/caller.
+If supported,produce actual P388/P387 owner/item/currency/state inputs,implement
+only proven finite semantics,and deliver the unchanged frozen both-scale
+ordinary transaction/causal recovery/actual-file restoration/continuation/
+clean-Quit matrix. Captured/admitted and PORT_ONLY remain explicit.
+r2 N3 above review1140,reviewby1143,cycle4/10;all starts/reports persist.
+Four static-only starts and no consumer arm are a workload/scope proxy,not
+comparative CPU/token/cost or measured speedup. No new framework/driver/scanner.
 C038 AI,C039 aggregate,C040 native-output/capacity,appearance,rarity,voice,travel,
 native892/900,C020 L1_3 terrain and C044 crossing work stay parked.
 Either operator-selected native environment may continue after verified handoff;
@@ -835,13 +841,16 @@ Prior revision closures remain cycle_closed:false;closure.json closes C044.
 Recovery:reviews/transitions/RE-C044-to-RE-C045.pre-transition.json.
 Ready receipt LAST:reviews/transitions/RE-C044-to-RE-C045.json.
 Reporter assignment:reviews/archive/RE-C044/reporter-inputs.json.
-C045r1/G3,N4,baseline/review1136,new0/4,cycle0/10,firstunused1137,
-reviewby1140. Exact authored item-removal caller/inputs precede implementation
-and intended-consumer acceptance. C044 route continuation stays parked.
+Latest in-cycle review:reviews/review-RE-C045-r1.md,revise_approach,
+acceptance_met:false,cycle_closed:false. C045r2/G3,N3,baseline1136,review1140,
+new0/3,cycle4/10,firstunused1141,reviewby1143. All1137–1140 starts/reports
+remain;verbatim pre-revision inputs:reviews/archive/RE-C045/.
+Recovery:reviews/transitions/RE-C045-r1-to-r2.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C045-r1-to-r2.json.
 Default verifies completed bridge role/identity/success/actual usage/result,
-verify-transition,aligns factual STATE/sole NEXT,then activate/status. ONE fresh
-@task reporter,verified unique complete C044 result and reported acknowledgement
-precede successor RE. Pending status remains default-owned. No new begin here.
+verify-revision,aligns factual STATE/sole NEXT,then revise/status. No cycle
+close,report reset,activation or reporter. Pending workflow status stays
+default-owned. C044 transition/reporting are historical,not replayed.
 C043 reporting is complete;C042 reporting acknowledged and1122 stays interrupted.
 Whole project incomplete;no new user-only blocker or approval gate.
 Common lifecycle/STOP/one-primary gates apply in both environments;driver-

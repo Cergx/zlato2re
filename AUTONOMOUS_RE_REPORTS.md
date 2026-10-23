@@ -1,15 +1,15 @@
-<!-- re-reports {"cycle_id":"RE-C045","revision":1,"review_baseline":1136,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C045","revision":2,"review_baseline":1140,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C045r1/G3,N4,baseline/review1136,new2/4,cycle2/10,firstunused1139,
-reviewby1140 or standing early criteria. Every failed/research-only/interrupted
-unique start counts. No begin until verified transition/activation AND C044
-closed-cycle reporting. New target:one authored item-removal transaction changes
-the live calculated Hero owner and a later authored count-dependent continuation.
-Exact caller/item/owner/state inputs must be produced;no manual Remove button,
-orphan command fixture or fabricated item/progression.
-
+RE-C045r2/G3,N3,original baseline1136,review1140,new0/3,cycle4/10,
+firstunused1141,reviewby1143 or standing early criteria. Starts1137–1140 and
+their four PARTIAL canonical bodies below are preserved. Pending review must
+be resolved via verified r1 review/ready revision and default revise before RE.
+Same authored P387 QST_1_0_4 removal/live-owner/count-continuation outcome;
+causality-first ordinary re-entry feasibility,then required producers/integration.
+No report reset,cycle closure,activation or reporter for this revision.
+Current review:reviews/review-RE-C045-r1.md;receipt:reviews/transitions/RE-C045-r1-to-r2.json.
 C044 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1127–1136=10/10.
 All ten PARTIAL canonical reports,no unfinished/failed/interrupted IDs;
 r1=4/4,r2=3/3,r3=3/3. Native exact-frame route/settled arrival and1132 loader

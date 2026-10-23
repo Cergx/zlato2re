@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C045",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1136,
+  "review_baseline": 1140,
+  "review_budget": 3,
+  "iteration_range": [
+    1137,
+    1140
+  ],
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140
+  ],
+  "partial_iterations": [
+    1137,
+    1138,
+    1139,
+    1140
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "cycle_started_iterations": 4,
+  "old_interval_iterations": [
+    1137,
+    1138,
+    1139,
+    1140
+  ],
+  "old_interval_budget": 4,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C045/task-plan-r1.md",
+      "sha256": "17c34d0a00848ba84e1c0bb8ab674815e68ca7aa0491f49d93f8c6f22c129048"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C045/global-plan-before-r2.md",
+      "sha256": "be38c8d1b2578facf6d5c0cce7083cdf3d0a516709ed138944c5d109391ecbf9"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C045/user-actions-before-r2.md",
+      "sha256": "cf7348a562b3f13922aff0ceb61ef1b7e2d71429e3693831de3d14dbb1216746"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C045/iteration-reports-before-r2.md",
+      "sha256": "a2937dd4608c62d14e2aa2758ec6094a3ddadb5a07e250708e8d821fbc76ea2b"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C045-r1.md",
+  "outcome": "Static removal contract and selected authored routes recovered; no port/gameplay change or causal removal-only consumer. Revise to causality-first P387 ordinary re-entry feasibility, then required-input producers and integration under unchanged acceptance."
+}

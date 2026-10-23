@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C045","revision":1,"status":"active","type":"bounded authored item-removal transaction and live-owner continuation","global_milestone":"G3","baseline_iteration":1136,"review_baseline":1136,"N":4,"latest_review":"reviews/review-RE-C044-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C045","revision":2,"status":"active","type":"bounded authored item-removal transaction and live-owner continuation","global_milestone":"G3","baseline_iteration":1136,"review_baseline":1140,"N":3,"latest_review":"reviews/review-RE-C045-r1.md"} -->
 
 # RE-C045 — One authored item hand-in changes the live owner
 
@@ -10,10 +10,13 @@ render the changed owned-item row/amount, and let a later authored count-depende
 branch consume that change. This is a new inventory mutation, not a new control
 for subtracting an arbitrary item or a standalone command fixture.
 
-C045r1/G3,N4,baseline/review1136,new0/4,cycle0/10,firstunused1137,
-reviewby1140 or standing early criteria. Every failed/research-only/interrupted
-unique start counts; hard maximum10. No begin before verified C044 transition,
-activation AND completed/verified one-time C044 reporting. Do not begin1137 here.
+C045r2/G3,N3,original baseline1136,review1140,new0/3,cycle4/10,
+preserved starts1137–1140 (all PARTIAL),firstunused1141,reviewby1143 or standing
+early criteria. Six cycle starts remain; a full interval leaves three. Every
+failed/research-only/interrupted unique start counts;hard maximum10.
+Decision:revise_approach,not cycle close. Pending review must be resolved through
+verified specialist result and verify-revision/revise before any1141 begin.
+No report reset,activation or closed-cycle reporter. C044 reporting is historical.
 
 C044 CLOSED PARTIAL finalr3/G2,1127–1136=10/10; ten PARTIAL canonical reports,
 no unfinished/failed/interrupted IDs;r1=4/4,r2=3/3,r3=3/3. Native route/arrival
@@ -22,24 +25,41 @@ original both-scale consumer matrix were not delivered. Segment-entry inputs
 are absent; keep the four-slice guard. Crossing integration/parity is PARKED,
 not renamed to C045. C043 remains COMPLETED; older closures remain unchanged.
 
+### r1 review: causality before further integration
+
+1137–1140 produced a static removal contract and structural P388/P387/P385
+routes,not executable port behavior. P387 removes QST_1_0_4 and separately adds
+QST_1_0_5; P385 tests the latter. That branch is NOT a removal-only consumer.
+The verified Tier-A trace finds QST_1_0_4 presence queries only at P387 pre-action
+nodes350/402,with no same-invocation path from node133 back to them.
+This does not settle ordinary later re-entry. That finite lifecycle question,
+including the quest-state change to10 after answer2215,is the next dependency.
+Re-entry is a HYPOTHESIS,not a recovered route or permission to reset quest state.
+Six Tier-B resources remain opaque;size-header equality and raw-literal absence
+do not provide semantic closure. Do not spend another start repeating that scan.
+
+
 ## Necessary reuse and actual required-input producers
 
-- evidence/product-iteration-767.json and its retained
-  runs/iteration767-cscript-item-command/{person_remove_item_handler,
-  inventory_remove_primitive,person_inventory_lookup}.txt: existing positive
-  sibling-handler/primitive lead. Its historical open runtime statements are
-  not current proof that removal has been executed. Read applicable PE skills
-  before new binary claims; reuse analysed Ghidra inputs, not a broad census.
+- evidence/product-iteration-1137.json through product-iteration-1140.json;
+  runs/iteration1139-c045-item-removal/{consumer-trace.json,inspect_consumers.py};
+  runs/iteration1140-c045-tierb-scan/{tierb-literal-census.json,scan_tierb.py}.
+  Reuse pinned source identities and positive controls,not another whole-corpus
+  census. For native semantics reuse1138's retained handler/primitive traces;
+  static subtraction/exhaustion/drain behavior is recovered,not live owner/UI
+  identity or integer-conversion/notification semantics. Read applicable skills
+  before new binary/content/runtime claims.
 - replay/inventory.py:CurrentItem,CurrentInventory,ScriptPersonOwnerBinding,
   technical_item_references,apply_person_item_commands. Present command
   consumer accepts ONLY add-one kind25/flags0x28/cap1. Do not infer inverse
   removal, ordering, insufficient-count policy or negative-count behavior.
 - replay/cs_dialogue.py and replay/dialogue_entry.py: source graph evaluation,
   ordered effects, count predicates, actual caller/owner binding and refusal.
-  Produce ONE exact packaged caller, its reachable entry/reply sequence,
-  technical item reference/count, owner identity and required variable/item
-  preconditions. Caller availability in the currently representable session
-  is UNKNOWN. Follow targeted dependencies; do not invent an authored route.
+  Keep the exact P387 caller:LastPhrase1055/LastAnswer10792,node133,
+  RemoveItem(Hero,QST_1_0_4,1),followed by the separate QST_1_0_5 add.
+  P388's authored producer includes a100 MON_1_0_1 transfer and L1=6;
+  P387 answer2212 writes plotnik_povtor=3. Their reachable entry/current inputs
+  and Hero owner binding remain required producers,not values to inject.
 - replay/input_play.py, replay/ui_panel.py and replay/README.md: ordinary
   dialogue/action and live-owner item-row/detail refresh. Existing calculated
   grant/name/detail surfaces are consumers, not native inventory admission.
@@ -52,18 +72,30 @@ not renamed to C045. C043 remains COMPLETED; older closures remain unchanged.
 
 ## Dependent work and checkpoints
 
-1. **Produce the real caller and bounded contract.** Read the retained removal
-   trace and registration evidence, then follow one actual authored command
-   to the supported caller. Establish exact argument conversion, technical-name
-   lookup, target owner/container, record-selection/order, amount decrement/
-   record deletion, insufficient/missing-item result and relevant notification/
-   count readback. Cover only reachable edges needed for this transaction;
-   leave other item classes, equipment and transfer refused. A positive add
-   sibling is a control, not proof of removal semantics. Existing source/static
-   evidence may suffice for a clearly CALCULATED subset; obtain a bounded
-   ordinary native before/after comparison only when needed to arbitrate a
-   material unresolved behavior. No mandatory capture for its own sake.
-2. **Integrate through the actual session.** Extend the existing command and
+1. **Decide the finite causal route first.** Inspect the exact P387 graph and
+   existing ordinary close/re-entry lifecycle. Can an authored later invocation
+   reach node350 or402 after node133 with all non-removal effects unchanged?
+   Account for LastPhrase/LastAnswer,plotnik_povtor,the QST_1_0_5 add,potion
+   commands and answer2215's L1=10 write. Compare the ordinary continuation
+   with removal alone disconnected. Require a different authored answer/output,
+   not just different stored count or another pre-action page asserted by a
+   helper. Do not manufacture a back/repeat control,skip a source effect,reset
+   state or treat PORT_ONLY dismiss as native reachability. A supported admitted
+   session is allowed only with explicit provenance and ordinary source-backed
+   progression; no natural-world/physical-travel claim is required.
+   If re-entry cannot provide a causal route under the exact authored effects,
+   record the blocking predicate/lifecycle edge and request early review for
+   material route invalidation. Do not silently substitute P385,another item/
+   caller,an opaque Tier-B hunt or an entire VM. C045 acceptance stays unchanged.
+2. **Produce required inputs and integrate the same transaction.** Once the
+   causal route is supported,follow P388/P387's actual state/item/currency
+   producers and join Hero to the calculated live owner. Resolve only reachable
+   amount conversion,slot selection/order,missing/insufficient behavior and
+   required add/potion effects. QST_1_0_5 flags0x40000028 remain outside today's
+   add-one support; do not silently accept them by masking the header. Static-
+   backed finite calculation is allowed; native capture is needed only to
+   arbitrate a material ambiguity. No mandatory capture for its own sake.
+   **Continue through the actual session.** Extend the existing command and
    owner path only for the proven finite subset. The authored reply/action,
    not a dev Remove button or direct helper call, must reach it. Preserve
    owner identity, unrelated items, money and RNG unless the recovered command
@@ -100,8 +132,8 @@ new necessary dependencies and change methods in-plan without another review.
 If the exact caller cannot execute within supported admission, record what input/
 branch prevents it; do not substitute a command fixture, arbitrary quest hand-in,
 new grant, manufactured success or an entire VM/equipment subsystem requirement.
-Review on material route invalidation or repeated equivalent failures with no
-useful alternative, otherwise by1140. Incomplete acceptance is not a user blocker.
+Review on the precise causal-route invalidation above or other standing early
+criteria;otherwise by1143. Incomplete acceptance is not a user blocker.
 
 ## Completed means
 
@@ -133,20 +165,21 @@ and cleanup gates. Read applicable runtime skills. No unsafe1061 join, stale
 PID/actor reuse, protected input mutation, privilege/security bypass, persistent
 global changes, new driver/scheduler/watcher or model-role substitution.
 
-C044's ten PARTIAL starts, three pre-input launches in1130 and three retained
-diagnostic starts in r3 are workload proxies, not comparative CPU/token/cost
-measurements. Prefer the existing sibling trace and a focused actual consumer
-flow. No optimization claim or infrastructure project is authorized by this plan.
+C045r1 consumed four PARTIAL static-only starts:caller census,handler trace,
+consumer/state trace,then an opaque-format literal scan. No executable removal
+or intended-consumer arm was delivered. This is a scope-selection/workload proxy,
+not measured CPU/token/cost. Causality-first reuse avoids planning integration
+around P385's confounded branch; no speedup claim or infrastructure project.
 
-Latest review:reviews/review-RE-C044-r3.md;close_partial,acceptance_met:false.
-Verbatim finalr3 plan/reports and closure:reviews/archive/RE-C044/.
-Recovery:reviews/transitions/RE-C044-to-RE-C045.pre-transition.json.
-Ready transition LAST:reviews/transitions/RE-C044-to-RE-C045.json.
+Latest review:reviews/review-RE-C045-r1.md;revise_approach,acceptance_met:false.
+Verbatim r1 plan/pre-revision reports/global/actions and revision disposition:
+reviews/archive/RE-C045/. Recovery:
+reviews/transitions/RE-C045-r1-to-r2.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C045-r1-to-r2.json.
 Default verifies completed bridge role/identity/success/actual usage/result,
-verify-transition,aligns factual STATE/sole NEXT,then activate/status. Dispatch
-ONE fresh existing @task re-results-reporter from
-reviews/archive/RE-C044/reporter-inputs.json;wait/verify unique complete result
-before reported --cycle RE-C044 and any C045 begin. Reviewer does not activate,
+verify-revision,aligns factual STATE/sole NEXT,then revise/status.
+All four starts/canonical reports persist;REPORTS metadata only changes.
+No activate/verify-transition,reporter or new cycle. Reviewer does not apply,
 acknowledge,begin,run RE/runtime/tests/builds,delegate,stage or commit.
 
 Explicit continuation selects its receiving existing native environment as the

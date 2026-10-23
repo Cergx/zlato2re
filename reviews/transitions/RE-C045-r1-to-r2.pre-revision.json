@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C045",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140
+  ],
+  "review_baseline": 1140,
+  "review_budget": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C045/task-plan-r1.md",
+      "sha256": "17c34d0a00848ba84e1c0bb8ab674815e68ca7aa0491f49d93f8c6f22c129048"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C045/global-plan-before-r2.md",
+      "sha256": "be38c8d1b2578facf6d5c0cce7083cdf3d0a516709ed138944c5d109391ecbf9"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C045/user-actions-before-r2.md",
+      "sha256": "cf7348a562b3f13922aff0ceb61ef1b7e2d71429e3693831de3d14dbb1216746"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C045/iteration-reports-before-r2.md",
+      "sha256": "a2937dd4608c62d14e2aa2758ec6094a3ddadb5a07e250708e8d821fbc76ea2b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C045/revision1-closure.json",
+      "sha256": "fefbe0ffd07bde30d365779d5f467540865eeac375a9566fef396f8e71922e27"
+    }
+  ],
+  "nonowner_pins": {
+    "AUTONOMOUS_RE_STATE.md": "b121647d2a8ef95152b915dd38f7b52eca20c1ccec8d5557dc748b6c166e6668",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b966fdac48dd362669149140496ae5571814f59edf7b70d7c3b5b275be0adcd8",
+    "reviews/workflow-status.json": "6c2c92c12bd5d2d53ad7e2cdf7c3d11ea71f87b62671cbe2295ad385cbc658b0",
+    "evidence/product-iteration-1137.json": "0df51fd2b816b0fea0b7ecb68ad4834a07dd7ac4204723dd0e737fdaa7468082",
+    "evidence/product-iteration-1138.json": "67fe51fb1c2021b78be293d1d92125874fe997243f7673e63f9a94ebc51d0538",
+    "evidence/product-iteration-1139.json": "7c5544df94f5ef2992f5e7e63d112d118d5ce33a63d268f361f13310a32b760a",
+    "evidence/product-iteration-1140.json": "e79e88b4f89d8686c1a23e1a7ca05559532fe91a9b44ce5018a4fb7ced8591f2",
+    "runs/iteration1139-c045-item-removal/consumer-trace.json": "de9f6931a22da8f6aac0e6210582b3b52c549c531db24c385c43b8fcd0d59abd",
+    "runs/iteration1139-c045-item-removal/inspect_consumers.py": "b1c4c4ddcdae691ff4c1d8596027164be7267e4dbcc7f82e1b6129192bb977c9",
+    "runs/iteration1140-c045-tierb-scan/tierb-literal-census.json": "feace19dd29121064acd6687676be58b6d94e45b8d3bb0af86c322cd607458ef",
+    "runs/iteration1140-c045-tierb-scan/scan_tierb.py": "7aa23221985d724915ce2a2dd4ae1b8ece13a58dafdfca2a407871b610dd2e65"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "ready_receipt": "reviews/transitions/RE-C045-r1-to-r2.json",
+  "recovery_instruction": "Pending review remains default-owned. Reuse these exact archives; never reset REPORTS or add a begin. Finish the same r2 revision and verify its receipt before default applies revise."
+}
