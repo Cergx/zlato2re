@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C046","revision":1,"review_baseline":1146,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C046","revision":2,"review_baseline":1150,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -115,4 +115,34 @@ A separate corrected harness was built in `runs/iteration1149-c046-direct-snapsh
 This proves the port consumer's direct active-replacement-and-arrival behavior for the selected snapshot at both scales. It does **not** establish equivalence of native and port `current_cell`, identity of the separate occupancy snapshot with the native retarget frame, or native runtime behavior. C046 acceptance remains unmet: active refusal/continuity/retry, replacement ablation/restoration, required-input refusal/restoration/retry and subsequent current-camera input remain open.
 
 Before finish, workflow status showed RE-C046 r1/G2, baseline1146, N=4, three unique starts (`3/4` since review; `3/10` cycle), Iteration1149 unfinished and next1150, with no pending review/reporting. Finish Iteration1149 PARTIAL; keep the cycle open, acceptance false, and review due by1150. No cycle transition or reporting dispatch is warranted.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1150, "iteration_id": "Iteration1150", "cycle_id": "RE-C046", "started_utc": "2026-10-23T17:12:06.244826+00:00"} -->
+
+<!-- re-report {"iteration": 1150, "iteration_id": "Iteration1150", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "f79b92fa554d96d8fce75a19394f4505ae8401c2a658fa1ccb44ed8cd956c698"} -->
+# Iteration1150 — RE-C046 r1/G2 — PARTIAL
+
+The existing begin was recovered; no duplicate start was recorded. Start timestamp: `2026-10-23T17:12:06.244826+00:00`. The iteration is the fourth start after review1146 and the fourth unique start in C046. No native game was launched; production movement code was unchanged.
+
+## Active refusal, continuity, and valid retry in the real Tk consumer
+
+Built the scale-selectable consumer harness from `runs/iteration1149-c046-direct-snapshot-v2/viewer_verify.py`, pinned its inputs and output root in `build-manifest.json`, and ran the actual `replay.input_play --play rl_5` Tk consumer at realized scales 1 and 2. Commands used `Tk Label.event_generate` through the ordinary RL_5 ground-click binding. Both runs completed with `errors=[]`, no callback tracebacks, clean Quit, unchanged source identity, and unchanged harness identity.
+
+At both scales, the initial direct command to `[57,69]` was accepted. At the retained exact native mid-retarget float/velocity/heading/tick, native `current_cell=[70,78]` and port `current_cell=[69,78]`; this discrepancy is preserved and not explained. The port remained actively moving on destination `[57,69]` and route `[[57,69],[57,69]]`.
+
+The refusal target was `[76,76]`: the pinned `movement759-original-raw-command` occupancy snapshot assigns that cell to entity2, and `direct_route` returns `None`. The ordinary click was refused at both scales. All recorded mover state remained unchanged at the command boundary, including destination, route/index/retry, float, velocity, tick clock, heading, movement/turn state, cell fields, camera, and world position; `tick_calls` also remained unchanged at the click. Only the refusal error changed. The actual Tk surface showed the unsupported-target status. After the refusal, the old route continued: the actor's float/world and processed clock advanced while destination and route remained `[57,69]`.
+
+A same-session direct retry to `[73,81]` was accepted while the old route was still active at both scales. At input, published world/float and tick clock remained unchanged; the route/destination changed, turning and movement continued, and the actor arrived at `[73,81]`. Pixel reconstruction reported 24 checked samples and 0 mismatches at scale1, and 27 checked samples and 0 mismatches at scale2. Arrival floats were `[881.902587890625,733.131591796875]` and `[881.574462890625,733.566162109375]`, respectively.
+
+Target choice is evidence-based: the tempting `[58,68]` entry in `slot1-rl5-terrain-detours.json` is explicitly an `accepted_native_command=true` from start cell `[73,81]`; it is not an unsupported-target refusal. The selected `[76,76]` target is an occupied-cell refusal in the exact pinned occupancy snapshot. The harness and manifest therefore retain `[76,76]` rather than relabeling an accepted native route as unsupported.
+
+## Verification, limits, and accounting
+
+- `python tests/test_ground_movement.py TestGroundMovement.test_native_occupied_retarget_refusal_preserves_active_route_and_allows_direct_retry` — **1 test passed**. The regression verifies active occupied-target refusal preserves mover state, old motion continues, and a valid direct retry arrives.
+- Scale1 result: `runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/viewer-result.json`; screenshots include `02-c046-refusal-command.png`, `03-c046-refusal-continuity.png`, `04-c046-valid-retry-command.png`, and `05-c046-valid-retry-arrival.png`.
+- Scale2 result and corresponding screenshots: `runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/`.
+- Harness/build identity and pinned inputs: `runs/iteration1150-c046-active-refusal-retry/build-manifest.json`, `build_harness.py`, and `viewer_verify.py`.
+- Related evidence: `evidence/scenarios/slot1-rl5-repeated-movement.json#mid-retarget` and `evidence/scenarios/slot1-rl5-terrain-detours.json` (the admitted raw occupancy snapshot and accepted `[58,68]` native command).
+
+This closes the selected real-Tk active-refusal/continuity/retry case at two scales only. It does not establish native/port `current_cell` equivalence or that the occupancy snapshot is the exact raw frame of the native mid-retarget observation. Replacement-connection ablation/restoration, required-input refusal/restoration/retry, and subsequent current-camera input remain open. C046 acceptance remains unmet; the cycle is not closed and no reporting is due. Outcome PARTIAL; review is due at the four-start interval boundary after this iteration is finished.
 <!-- /re-report -->

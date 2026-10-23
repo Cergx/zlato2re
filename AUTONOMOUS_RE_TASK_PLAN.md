@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C046","revision":1,"status":"active","type":"native-backed active movement-command replacement and refusal continuity","global_milestone":"G2","baseline_iteration":1146,"review_baseline":1146,"N":4,"latest_review":"reviews/review-RE-C045-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C046","revision":2,"status":"active","type":"native-backed active movement-command replacement and refusal continuity","global_milestone":"G2","baseline_iteration":1146,"review_baseline":1150,"N":3,"latest_review":"reviews/review-RE-C046-r1.md"} -->
 
 # RE-C046 — Replace a live destination without losing movement
 
@@ -11,11 +11,13 @@ visibly reach the replacement rather than first completing/resetting the old
 route, and accept subsequent input. A refused in-flight target must leave the
 original accepted movement intact and allow a later valid replacement.
 
-C046r1/G2,N4,baseline/review1146,new0/4,cycle0/10,firstunused1147,
-reviewby1150 or standing early criteria. Count every unique substantive start,
-including failed/research-only/interrupted work;hard cycle maximum10.
-Transition/reporting consume no start. Do not begin until default verifies and
-activates the C045 close and acknowledges its required closed-cycle reporter.
+C046r2/G2,N3,original baseline1146,review1150,new0/3,cycle4/10,
+firstunused1151,reviewby1153 or standing early criteria. Preserve exactly the
+four PARTIAL starts/reports1147–1150;no unfinished/failed/interrupted IDs.
+Six cycle starts remain;after a full new interval,seven are consumed and three
+remain. Hard maximum10. Transition/review/reporting consume no start.
+Parent verifies specialist execution and applies the ready in-cycle revision
+before1151. C045 transition/reporting are historical,not repeated gates.
 
 C045 CLOSED PARTIAL finalr4/G3,1137–1146=10/10;ten PARTIAL canonical reports,
 no unfinished/failed/interrupted IDs;original baseline1136,final review1143/N3,
@@ -57,6 +59,48 @@ C045 input-trigger hunt,appearance/rarity/voice/native-attribute/travel work.
 - Resolve all configured roots through automation.host_paths. Read applicable
   native-memory/runtime,frame comparator,input and Tk skills before that work.
   Native gameplay changes only in runtime/disposable/work; outputs in runs/.
+
+## Review1150: demonstrated behavior and remaining execution
+
+Decision:revise_approach inside the SAME outcome,not close/reselect.1147 joined
+retained native ordinary retarget evidence;1148 used an indirect viewer frame;
+1149's initial gate required native current_cell and timed out. Corrected1149
+and1150 use movement759-original-raw-command with direct old[57,69] and
+replacement[73,81].1149 proves both-scale port replacement/arrival;1150 proves
+occupied[76,76]/entity2 refusal with boundary state preserved,old motion
+continuing,then active direct retry/arrival. Both1150 exits are clean;24/27
+reconstruction samples have zero mismatches. Existing production code sufficed;
+no new native/production movement behavior was added.
+
+Native current_cell[70,78] versus port[69,78] at identical float/velocity/
+heading/tick remains UNRESOLVED. The occupancy frame is separately captured.
+Do not call these fully matched native command-time inputs or coerce a cell.
+Resolve only their load-bearing relationship using retained command/route/tick
+producers and exact frame provenance. If necessary use ONE gated same-entity
+ordinary active direct-command capture including the actual required occupancy
+inputs. A structural argument that a differing field is irrelevant must prove
+that fact for this bounded transition;float equality alone is insufficient.
+No general collision/crossing campaign,whole census or new capture framework.
+
+Continue the joined contract into supported production gaps,if any,and the
+ORIGINAL final matrix below. Extend the retained1150 harness rather than another
+standalone UI. Finish connection-only ablation/restoration,actual required-file
+loader refusal/exact same-path restoration/ordinary retry,and subsequent
+current-camera movement. Re-run positive/refusal arms on that SAME final pin;
+historical1149 and1150 runs on different harness revisions are intermediate.
+
+Scale1 visual gap:1150's refusal desktop image has root bottom1104 beyond the
+1080 desktop;the refusal text is clipped at the lower edge and its recorded
+status widget bounds are null. Scale2 refusal is readable. Preserve full
+1024×768/512×384 scenes;use existing layout/capture conventions to expose
+refusal/status and required controls,with attributable actual desktop evidence.
+Mapped widgets,model errors and exact renderer reconstruction do not by
+themselves prove readable desktop refusal or native pixel parity.
+
+These dependencies may share starts. No one-query quota or review per helper.
+If the bounded native contract remains unsupported,record the exact missing
+edge and honest acceptance:false;do not silently substitute the port-only case.
+Review by1153,earlier only under the standing criteria.
 
 ## Dependent work and checkpoints
 
@@ -141,9 +185,10 @@ acceptance remain false;this task does not repair their closures.
 
 ## Review, safety and lifecycle
 
-N4 is an interval maximum,not a quota;review by1150 at four starts above1146,
-or early only on achieved outcome,materially invalidated route/scope,necessary
-protected-file change or repeated equivalent failures with no useful in-plan
+N3 is an interval maximum,not a quota;review by1153 at three starts above1150,
+with all four earlier starts retained,or early only on achieved outcome,
+materially invalidated route/scope,necessary protected-file change or repeated
+equivalent failures with no useful in-plan
 alternative. Missing data/one failed local query is not automatically early
 review. The cycle hard ceiling is10 unique starts;at the ceiling close honestly
 and select a distinct outcome,never rename an unresolved transition for budget.
@@ -159,15 +204,16 @@ and cleanup gates before native work. No stale-PID actions,unsafe actor join,
 protected-data write,privilege/security bypass,global persistence,new driver,
 scheduler/watcher or specialist model-route change.
 
-Close review:reviews/review-RE-C045-r4.md. Immutable C045 inputs/closure and
-reporter assignment:reviews/archive/RE-C045/. Recovery:
-reviews/transitions/RE-C045-to-RE-C046.pre-transition.json.
-Ready receipt LAST:reviews/transitions/RE-C045-to-RE-C046.json.
-Default verifies specialist bridge role/identity/success/usage/result and
-verify-transition,aligns STATE/sole NEXT,then activate/status;dispatches ONE
-existing OMP @task re-results-reporter for C045 and verifies/acknowledges before
-any1147 begin. Reviewer never activates,acknowledges,begins,launches runtime/
-tests/builds/agents,stages or commits. LOOP unchanged.
+Current review:reviews/review-RE-C046-r1.md.
+Verbatim r1 plan/pre-revision reports/global/actions:reviews/archive/RE-C046/.
+Revision disposition:reviews/archive/RE-C046/revision1-closure.json,
+cycle_closed:false. Recovery:
+reviews/transitions/RE-C046-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C046-r1-to-r2.json.
+Default verifies specialist bridge role/identity/success/actual usage/result,
+runs verify-revision,aligns STATE/sole NEXT,then revise/status. No closed-cycle
+activation,report reset or reporter. Reviewer does not begin,launch runtime/
+tests/builds/agents,stage or commit. LOOP unchanged.
 
 Explicit continue selects ONE existing native primary:OMP /loop or isolated
 OpenCode1.19.3/OmO4.14.1 /ralph-loop. Shared standing authorization does not

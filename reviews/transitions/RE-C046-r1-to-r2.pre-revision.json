@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "preimages_verified_before_replacement",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C046",
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "baseline_iteration": 1146,
+  "factual_high_water": 1150,
+  "preserved_iterations": [1147, 1148, 1149, 1150],
+  "partial_iterations": [1147, 1148, 1149, 1150],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "review_budget": 3,
+  "review_baseline": 1150,
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C046/task-plan-r1.md", "sha256": "976cb1be140c85bdf381c4eb240dc3da76cdc03f3b9bddb331ace845eb64b81f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C046/iteration-reports-before-r2.md", "sha256": "6b0ffd70b4131047bcf5e7f2710b6c3ea9832e053668f9031f59c5bef1018d26"},
+    {"kind": "global_plan", "path": "reviews/archive/RE-C046/global-plan-before-r2.md", "sha256": "e085e6ce1684e24789dd2b9073e919ea96425873a402927ff4b005d6d735bc71"},
+    {"kind": "user_actions", "path": "reviews/archive/RE-C046/user-actions-before-r2.md", "sha256": "7d56fbb6744ca0f47687d05771355c93b9719ade400e0c64d8a39ab9f58b85ed"}
+  ],
+  "archive_bytes_equal": true,
+  "active_reports_reset": false,
+  "reporter_required": false,
+  "pending_review_retained": true,
+  "recovery": "Keep all four starts and canonical report bodies. Resume this r1-to-r2 revision if interrupted; do not activate a new cycle, reset reports, dispatch another running reviewer, or begin RE until parent verifies specialist execution and applies the ready revision."
+}

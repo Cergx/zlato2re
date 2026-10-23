@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "iteration": 1150,
+  "cycle": "RE-C046 r1/G2",
+  "outcome": "partial",
+  "finding": "The actual RL_5 Tk consumer at realized scales 1 and 2 refused the active occupied target [76,76] without changing mover state, continued the original [57,69] route, then accepted direct retry [73,81] and arrived. Native/port current_cell remains [70,78] vs [69,78] at the exact published float; equivalence is unresolved.",
+  "native_port_boundary": {
+    "native_observation": "evidence/scenarios/slot1-rl5-repeated-movement.json#mid-retarget",
+    "snapshot_id": "movement759-original-raw-command",
+    "snapshot_source_run": "runs/movement759-original-raw-route",
+    "native_current_cell": [70, 78],
+    "port_current_cell": [69, 78],
+    "float_world": [837.8135375976562, 708.1450805664062],
+    "velocity": [-4.909616947174072, -2.761659622192383],
+    "heading": 13,
+    "tick_ms": 53,
+    "current_cell_matches": false,
+    "same_raw_frame_as_native_mid_retarget": false
+  },
+  "active_refusal": {
+    "target_cell": [76, 76],
+    "occupancy_entity_id": 2,
+    "direct_route": null,
+    "occupancy_snapshot_id": "movement759-original-raw-command",
+    "mover_state_unchanged_at_command_boundary": true,
+    "tick_calls_unchanged_at_command_boundary": true,
+    "destination_after_refusal": [57, 69],
+    "route_after_refusal": [[57, 69], [57, 69]],
+    "route_error_before": null,
+    "route_error_after": "Captured native terrain and occupancy reject this destination",
+    "scales": [1, 2]
+  },
+  "continuity_and_retry": {
+    "old_route_preserved_after_refusal": true,
+    "position_and_tick_advanced_after_refusal": true,
+    "retry_target_cell": [73, 81],
+    "retry_route_class": "direct",
+    "retry_accepted_while_moving": true,
+    "published_world_unchanged_at_retry_input": true,
+    "published_float_unchanged_at_retry_input": true,
+    "route_replaced": true,
+    "arrived": true,
+    "arrival_world": [881, 733],
+    "arrival_float_by_scale": {
+      "1": [881.902587890625, 733.131591796875],
+      "2": [881.574462890625, 733.566162109375]
+    }
+  },
+  "target_selection": {
+    "refused_target": [76, 76],
+    "refusal_basis": "Entity2 occupies the target in the pinned raw occupancy snapshot; the runtime resolver returns no direct route.",
+    "not_used_target": [58, 68],
+    "not_used_basis": "The exact terrain-detours record marks [58,68] as accepted_native_command=true from [73,81]; it is not a refusal control."
+  },
+  "real_tk_consumer_runs": {
+    "input": "Tk Label.event_generate through the actual RL_5 ground bind",
+    "scale1": {
+      "result": "runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/viewer-result.json",
+      "clean_exit": true,
+      "errors": [],
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "refusal_status": {"readable": false, "root_bottom": 1104, "desktop_bottom": 1080, "reason": "Text is clipped below the desktop edge; status_bounds is null and status_mapped is false."},
+      "pixel_samples_checked": 24,
+      "pixel_reconstruction_mismatches": 0
+    },
+    "scale2": {
+      "result": "runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/viewer-result.json",
+      "clean_exit": true,
+      "errors": [],
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "refusal_status": {"readable": true, "basis": "The scale-2 refusal desktop screenshot visibly shows the unsupported-target status and scene."},
+      "pixel_samples_checked": 27,
+      "pixel_reconstruction_mismatches": 0
+    }
+  },
+  "test": {
+    "path": "tests/test_ground_movement.py",
+    "name": "test_native_occupied_retarget_refusal_preserves_active_route_and_allows_direct_retry",
+    "command": "python tests/test_ground_movement.py TestGroundMovement.test_native_occupied_retarget_refusal_preserves_active_route_and_allows_direct_retry",
+    "result": "1 test passed"
+  },
+  "scope_limits": [
+    "The occupancy snapshot is not the same raw frame as the native mid-retarget observation; the exact relationship is not established.",
+    "Native/port current_cell equivalence is unresolved and neither value is coerced.",
+    "No native game was launched; runs exercise the port's real Tk consumer only.",
+    "Replacement-connection ablation/restoration, required-input refusal/restoration/retry, and subsequent current-camera input remain untested.",
+    "The scale1 refusal text is clipped below the desktop boundary (root bottom1104 vs desktop1080); scale2 is readable. The visible-refusal criterion remains unmet at scale1.",
+    "C046 acceptance remains unmet; this is not a cycle close or reporting event."
+  ],
+  "artifacts": [
+    "runs/iteration1150-c046-active-refusal-retry/iteration-report.md",
+    "runs/iteration1150-c046-active-refusal-retry/build-manifest.json",
+    "runs/iteration1150-c046-active-refusal-retry/build_harness.py",
+    "runs/iteration1150-c046-active-refusal-retry/viewer_verify.py",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/viewer-result.json",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/02-c046-refusal-command.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/03-c046-refusal-continuity.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/04-c046-valid-retry-command.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale1-attempt01/05-c046-valid-retry-arrival.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/viewer-result.json",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/02-c046-refusal-command.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/03-c046-refusal-continuity.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/04-c046-valid-retry-command.png",
+    "runs/iteration1150-c046-active-refusal-retry/viewer-scale2-attempt01/05-c046-valid-retry-arrival.png",
+    "evidence/scenarios/slot1-rl5-repeated-movement.json#mid-retarget",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json"
+  ],
+  "accounting": {
+    "cycle": "RE-C046 r1/G2",
+    "start_timestamp": "2026-10-23T17:12:06.244826+00:00",
+    "review_baseline": 1146,
+    "interval_budget_N": 4,
+    "starts_since_review": "4/4",
+    "unique_cycle_starts": "4/10",
+    "unfinished_before_finish": 1150,
+    "workflow_decision_before_finish": "recover_interrupted_iteration",
+    "cycle_closed": false,
+    "acceptance_met": false,
+    "next_iteration": 1151,
+    "production_code_changed": false,
+    "test_code_changed": true,
+    "native_runtime_launched": false,
+    "new_lesson_added": false
+  }
+}

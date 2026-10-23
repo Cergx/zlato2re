@@ -1050,5 +1050,80 @@ class TestGroundMovement(unittest.TestCase):
         self.assertIsNotNone(movement.route_error)
 
 
+    def test_native_occupied_retarget_refusal_preserves_active_route_and_allows_direct_retry(self):
+        movement = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id='movement759-original-raw-command')
+
+        def command(cell, now_ms):
+            return movement.command_screen(
+                cell[0] * 12 + 6 - movement.camera[0],
+                cell[1] * 9 + 4 - movement.camera[1], now_ms)
+
+        old_target = (57, 69)
+        blocked_target = (76, 76)
+        retry_target = (73, 81)
+        self.assertEqual(movement.route_world.obstacle(blocked_target), 2)
+        self.assertIsNone(movement.route_world.direct_route(
+            movement.current_cell, blocked_target))
+
+        self.assertTrue(command(old_target, 0))
+        movement.advance(300)
+        self.assertTrue(movement.moving)
+        self.assertEqual(movement.destination, old_target)
+        self.assertIsNone(movement.route_error)
+        before = (
+            movement.destination, movement.route, movement.route_index,
+            movement.route_retry, movement.controlled.float_world,
+            movement.velocity, movement.tick_clock, movement.heading,
+            movement.moving, movement.turning, movement.intermediate_target,
+            movement._turn_target, movement._turn_sign, movement.current_cell,
+            movement.next_cell, movement._cell_pending, movement.tick_ms,
+            movement.camera, movement.camera_follow_enabled,
+            movement.controlled.world_position,
+        )
+
+        self.assertFalse(command(blocked_target, 300))
+        after = (
+            movement.destination, movement.route, movement.route_index,
+            movement.route_retry, movement.controlled.float_world,
+            movement.velocity, movement.tick_clock, movement.heading,
+            movement.moving, movement.turning, movement.intermediate_target,
+            movement._turn_target, movement._turn_sign, movement.current_cell,
+            movement.next_cell, movement._cell_pending, movement.tick_ms,
+            movement.camera, movement.camera_follow_enabled,
+            movement.controlled.world_position,
+        )
+        self.assertEqual(after, before)
+        self.assertIsNotNone(movement.route_error)
+
+        movement.advance(353)
+        self.assertTrue(movement.moving)
+        self.assertEqual(movement.destination, old_target)
+        self.assertEqual(movement.route, before[1])
+        self.assertNotEqual(movement.controlled.float_world, before[4])
+        retry_route = movement.route_world.direct_route(
+            movement.current_cell, retry_target)
+        self.assertIsNotNone(retry_route)
+        before_retry = (
+            movement.route, movement.controlled.float_world,
+            movement.tick_clock)
+        self.assertTrue(command(retry_target, 353))
+        self.assertEqual(movement.destination, retry_target)
+        self.assertNotEqual(movement.route, before_retry[0])
+        self.assertEqual(movement.controlled.float_world, before_retry[1])
+        self.assertEqual(movement.tick_clock, before_retry[2])
+        self.assertIsNone(movement.route_error)
+
+        now = 353
+        for _ in range(3000):
+            now += movement.tick_ms + 1
+            movement.advance(now)
+            if not movement.moving:
+                break
+        self.assertFalse(movement.moving)
+        self.assertEqual(movement.destination, retry_target)
+        self.assertEqual(movement.current_cell, retry_target)
+
 if __name__ == '__main__':
     unittest.main()

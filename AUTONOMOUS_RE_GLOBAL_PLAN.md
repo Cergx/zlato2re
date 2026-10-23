@@ -92,10 +92,13 @@ Static source/removal/reset/evaluator/host-caller contracts,not executable
 removal/live-owner/UI or causal continuation. Candidate0x00417FB8 reaches the
 dispatcher,not an identified ordinary event. P387 lifecycle/consumer UNKNOWN.
 Park original outcome at hard ceiling;no r5 or renamed dispatcher/removal hunt.
-**RE-C046r1/G2,N4**,baseline/review1146,new0/4,cycle0/10,next1147,
-reviewby1150:one native-backed active DIRECT-route command replacement and
-rejected-command continuity through the existing ordinary RL_5 consumer.
-No route-domain widening or C044/C045 repair;whole project incomplete.
+**RE-C046r2/G2,N3**,original baseline1146,review1150,new0/3,cycle4/10,
+next1151,reviewby1153.1147–1150 all PARTIAL;no unfinished IDs. Both-scale port
+active DIRECT replacement and occupied[76,76] refusal/continuity/retry arrived
+cleanly. Native/port cell[70,78]/[69,78] and separate raw frames remain unresolved.
+Original acceptance:false. Join load-bearing command-time inputs,then one
+frozen two-scale replacement/connection/file-recovery/current-camera matrix;
+scale1 refusal readability remains open. No C044/C045 repair;project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -185,7 +188,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 partial966–973. STATE retains sole NEXT/high-water1146.
+C018 partial966–973. STATE retains sole NEXT/high-water1150.
 
 ## Objective and completion criteria
 
@@ -222,11 +225,12 @@ camera switches, inventory seed1/reset0 and checkpoint admission/pause policy ar
 PORT_ONLY. RL_5 is a measured movement scenario, not general saved-world restore.
 No unrestricted VM, natural equipment/combat/trade, general travel or native save.
 
-Active G2 successor is C046r1/N4: ordinary in-flight destination replacement
-and refused-second-command continuity in the EXISTING direct-route domain.
-Existing command_screen replacement logic is reuse,not proof or new gameplay.
-Require matched native command-time inputs and the live both-scale consumer;
-do not reopen C044 crossing/segment-collision capture or C032/C043 acceptance.
+Active G2 C046r2/N3 retains the original active-command outcome and four starts.
+Existing command_screen logic delivers selected both-scale port replacement
+and occupied-refusal continuity/retry;not new production movement or native parity.
+Resolve the bounded command-time cell/frame join,then complete the original
+frozen matrix with readable status,connection/file restoration and later input.
+No C044 crossing/segment-collision capture or C032/C043 acceptance reopening.
 
 ## Strategy and major blockers
 
@@ -832,8 +836,13 @@ Unmatched later in-flight states and sequential settled commands are not proof.
 Deliver one frozen realized-scale1/2 real-Tk ordinary replacement/refusal-
 continuity/connection-only ablation-restoration/real-file refusal-exact-
 restoration/ordinary retry/current-camera continuation/clean-Quit matrix.
-Detailed acceptance in TASK_PLAN;N4 above1146,next1147,reviewby1150,cycle0/10.
-No substantive start before verified activation and C045 reporter acknowledgement.
+Detailed acceptance unchanged in TASK_PLAN;C046r2 N3 above1150,next1151,
+reviewby1153,cycle4/10. All four PARTIAL starts and reports remain immutable.
+1149/1150 prove port behavior using a separately captured occupancy frame,
+not native/port current_cell equivalence. Resolve the load-bearing input join;
+finish one final pinned matrix,not a collage of historical harness revisions.
+1150 scale1 refusal status is clipped below the desktop;keep full scene sizes
+and make status/controls readable. Renderer reconstruction is not native parity.
 C038 AI,C039 aggregate,C040 native-output/capacity,appearance,rarity,voice,travel,
 native892/900,C020 L1_3 terrain,C042 checkpoint,C044 crossing and C045 removal
 remain parked. C046 does not retroactively repair any prior partial closure.
@@ -869,13 +878,17 @@ Pre-reset byte/accounting proof:reviews/archive/RE-C045/pre-reset-verification.j
 Recovery:reviews/transitions/RE-C045-to-RE-C046.pre-transition.json.
 Ready receipt LAST:reviews/transitions/RE-C045-to-RE-C046.json.
 Reporter assignment:reviews/archive/RE-C045/reporter-inputs.json.
-C046r1/G2,N4,baseline/review1146,new0/4,cycle0/10,next1147,reviewby1150.
+Current in-cycle review:reviews/review-RE-C046-r1.md,revise_approach,
+cycle_closed:false,acceptance_met:false. C046r2/G2,N3,baseline1146,
+review1150,new0/3,cycle4/10,next1151,reviewby1153. Six starts remain.
+Verbatim r1 preimages and revision1-closure.json:reviews/archive/RE-C046/.
+Recovery:reviews/transitions/RE-C046-r1-to-r2.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C046-r1-to-r2.json.
 Default verifies completed bridge role/identity/success/actual usage/result,
-verify-transition,aligns factual STATE/sole NEXT,then activate/status. Dispatch
-ONE fresh existing OMP @task re-results-reporter for C045;wait/verify unique
-complete result and acknowledge before next-cycle RE. No reporter for earlier
-C045 revisions,no repeat of historical C044 reporting. Pending status remains
-default-owned. C043 stays completed;C0421122 stays interrupted;older closures stand.
+verify-revision,aligns factual STATE/sole NEXT,then revise/status. No activation,
+report reset or reporter for this open-cycle revision;do not repeat C045 reporting.
+Pending status remains default-owned. C043 stays completed;C0421122 stays
+interrupted;older closures stand.
 Whole project incomplete;no new user-only blocker or approval gate.
 Common lifecycle/STOP/one-primary gates apply in both environments;driver-
 specific guidance is in LOOP and active TASK_PLAN. Specialists remain OMP
