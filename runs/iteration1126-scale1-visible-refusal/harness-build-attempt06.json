@@ -1,0 +1,144 @@
+{
+  "iteration": "Iteration1126",
+  "cycle_id": "RE-C043",
+  "base_run": "runs/iteration1125-required-snapshot-matrix",
+  "base_sha256": {
+    "viewer_verify.py": "61aca5aa2da9d30e0bd32a5efef72fefca5c2aaee56e3bebf550f79d9daed28d",
+    "run_matrix.py": "c1eeed3c4d42a99fc763587d299177c65e48518d1e779199f71f598891c42afd",
+    "snapshot_refusal.py": "f1b5a10aa1979e135508a98d17e12fe3ef99409c4f12a9bf57409367bf4df9e6"
+  },
+  "generated_sha256": {
+    "viewer_verify.py": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf",
+    "snapshot_refusal.py": "c7844a08f010c031b12d62255488dee92c5bdfa773f9a0d6017acc22e6ef4fef",
+    "run_matrix.py": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551"
+  },
+  "patches": [
+    {
+      "file": "viewer_verify.py",
+      "anchor": "run paths",
+      "count": 2,
+      "old_sha256": "7e76d4c05e49834112f89664ebce808a99bc2a155feaf70e594167ff9e4fd01c",
+      "new_sha256": "f1835dc4c3472214c7fe5fbcc1d9199ffb40113309fc45c90982a5a64c07a536"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "non-overwriting viewer attempt06",
+      "count": 1,
+      "old_sha256": "5b55103635ee4eca2de3a00b03eac1700b90571e7a0c7160d6517d704a3aebdb",
+      "new_sha256": "76415951dc2a2141234ee3fed25c9bf4ee9276feca428184cb321eae291bec57"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "iteration identity",
+      "count": 3,
+      "old_sha256": "abc96b2dba547c197b85e93f09a1d3abd700dd8be3b760fd88ee10b534cb3648",
+      "new_sha256": "18cbe6af21c24bb6317e20b66f409657f5a93504e82059ebf30957b277116f7c"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "timeout diagnostic",
+      "count": 1,
+      "old_sha256": "8d9238f4f71fa5e4a45e431bdb05d5199d5b8e20af8b7da7daee802ec6ba3724",
+      "new_sha256": "196bc6b8736910d41918fec3294fd53263723d822b48d74bee8329c3d277f304"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "realized scene dimensions",
+      "count": 1,
+      "old_sha256": "6115da050ebf0c45b85a450abcab1ca49d21d6abdab4f1589ab989f2d1f30a7a",
+      "new_sha256": "f6c9a2e67aeac5f1087505b50814f9db0ff546570bb567c79ab4024751a29bed"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "full desktop capture",
+      "count": 1,
+      "old_sha256": "0442bfc305456afdc5ab3543ec6faa603a63c982c2b68e2e327e07ecc74d3eb0",
+      "new_sha256": "c7890f42c0dd2d13ab8c4565c2d79fb8b85f5963f64880794f839354489a73e8"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "capture status widget identity",
+      "count": 1,
+      "old_sha256": "668c2382e33ce7b17b205d8700c9d87c89093d1841113f18b576efeab96cc4eb",
+      "new_sha256": "da159e7e6b5f4e20574895073781c0c8b8e917adfcfd3a183370829300b1c038"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "retain actual status widget",
+      "count": 1,
+      "old_sha256": "ea890997f60e735b65fd38828744c78d824be8067bd238980fce262552611077",
+      "new_sha256": "6e75cd3eb8b1312de3bb4949afe784f9f5d4ed6a7db88a66ba59edca1305e6a0"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "capture refusal scene",
+      "count": 1,
+      "old_sha256": "4c406b88d1acc49761575d131eedda531c0dbc317ecbda34c482e8ece86ca725",
+      "new_sha256": "34a9a076988c489e236ea165c3ecb07ce47af0e91cd8572eb99c00f4c5f6c313"
+    },
+    {
+      "file": "viewer_verify.py",
+      "anchor": "asynchronous visible-control capture",
+      "count": 1,
+      "old_sha256": "505fff1840706d07f27a776947e5503bca760cd8e0c6a7b09b7e8d1225fb00d0",
+      "new_sha256": "359075c21af918fc453561859e9c050a560dde289009e9004e2ffc4bd2b77d81"
+    },
+    {
+      "file": "snapshot_refusal.py",
+      "anchor": "harness paths",
+      "count": 4,
+      "old_sha256": "7e76d4c05e49834112f89664ebce808a99bc2a155feaf70e594167ff9e4fd01c",
+      "new_sha256": "f1835dc4c3472214c7fe5fbcc1d9199ffb40113309fc45c90982a5a64c07a536"
+    },
+    {
+      "file": "snapshot_refusal.py",
+      "anchor": "iteration identity",
+      "count": 1,
+      "old_sha256": "abc96b2dba547c197b85e93f09a1d3abd700dd8be3b760fd88ee10b534cb3648",
+      "new_sha256": "18cbe6af21c24bb6317e20b66f409657f5a93504e82059ebf30957b277116f7c"
+    },
+    {
+      "file": "run_matrix.py",
+      "anchor": "run directory",
+      "count": 1,
+      "old_sha256": "7e76d4c05e49834112f89664ebce808a99bc2a155feaf70e594167ff9e4fd01c",
+      "new_sha256": "f1835dc4c3472214c7fe5fbcc1d9199ffb40113309fc45c90982a5a64c07a536"
+    },
+    {
+      "file": "run_matrix.py",
+      "anchor": "iteration identity",
+      "count": 3,
+      "old_sha256": "abc96b2dba547c197b85e93f09a1d3abd700dd8be3b760fd88ee10b534cb3648",
+      "new_sha256": "18cbe6af21c24bb6317e20b66f409657f5a93504e82059ebf30957b277116f7c"
+    },
+    {
+      "file": "run_matrix.py",
+      "anchor": "non-overwriting attempt06",
+      "count": 2,
+      "old_sha256": "5b55103635ee4eca2de3a00b03eac1700b90571e7a0c7160d6517d704a3aebdb",
+      "new_sha256": "76415951dc2a2141234ee3fed25c9bf4ee9276feca428184cb321eae291bec57"
+    },
+    {
+      "file": "run_matrix.py",
+      "anchor": "Pillow verification import",
+      "count": 1,
+      "old_sha256": "3cb9ffccba5146b2dd177a30c3057a4395ebd5c745d0789d2ed95d0cf4afe271",
+      "new_sha256": "1fd8b7b5b703cc9997b9a1d79cc2752270b4066c026b4cf8a80c196ce3f99706"
+    },
+    {
+      "file": "run_matrix.py",
+      "anchor": "visible refusal event required",
+      "count": 1,
+      "old_sha256": "265bf5a7ca32107d2bbc61218baf86b3ed658c1a58b78637c740068f46f27b7d",
+      "new_sha256": "703819c6086cd7c9715a93013813a230157d0f0ac3bbf54e22190af0a65cbb47"
+    },
+    {
+      "file": "run_matrix.py",
+      "anchor": "independent desktop and image checks",
+      "count": 1,
+      "old_sha256": "25e9240b1d69674ebe3759f1876c53275a13f1f9196d5f117970d5b069367ed0",
+      "new_sha256": "2a15ea95de52dc6c02f1bdf1951346b2ddfeceeedd6c7932eee6fbbbd8377629"
+    }
+  ],
+  "intent": "Capture the actual full desktop and expose existing scale1 refusal controls without resizing the scene."
+}

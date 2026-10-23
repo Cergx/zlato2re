@@ -1,0 +1,80 @@
+{
+  "iteration": "Iteration1126",
+  "cycle_id": "RE-C043",
+  "scale": 2,
+  "snapshot_id": "iteration1123-southeast-detour-command",
+  "invocation": [
+    "--play",
+    "rl_5",
+    "--scale",
+    "2",
+    "--native-snapshot",
+    "iteration1123-southeast-detour-command"
+  ],
+  "loader_input": "C:\\re\\zlato2re\\runs\\iteration1126-scale1-visible-refusal\\attempt06\\inputs\\scale2\\slot1-rl5-terrain-detours.json",
+  "expected_failure": "native viewer occupancy snapshot is not unique",
+  "actual_failure": "native viewer occupancy snapshot is not unique",
+  "failure_traceback": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1126-scale1-visible-refusal\\snapshot_refusal.py\", line 113, in main\n    input_play.main(['--play', 'rl_5', '--scale', str(args.scale),\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--native-snapshot', SNAPSHOT_ID,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     '--output', str(output / 'viewer-output')])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 4659, in main\n    play(scene, scale, args.output, dialogue_pages=pages,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         levels_pak=levels, scripts_pak=scripts,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n         resume_checkpoint_path=args.resume_checkpoint,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         native_snapshot_id=args.native_snapshot)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 450, in play\n    movement = GroundMovement(use_native_occupancy=True,\n                              native_snapshot_id=native_snapshot_id)\n  File \"C:\\re\\zlato2re\\runs\\iteration1126-scale1-visible-refusal\\snapshot_refusal.py\", line 95, in observed_movement_init\n    original_movement_init(self, *positional, **keywords)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\ground_movement.py\", line 69, in __init__\n    NativeRouteWorld.load_native_occupancy(native_snapshot_id)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\ground_routes.py\", line 137, in load_native_occupancy\n    raise ValueError('native viewer occupancy snapshot is not unique')\nValueError: native viewer occupancy snapshot is not unique\n",
+  "missing_snapshot_confirmed_before_call": true,
+  "native_game_launched": false,
+  "tk_root_count": 0,
+  "movement_constructor": {
+    "tk_roots": 0,
+    "movement_constructor_entered": true,
+    "movement_constructor_completed": false,
+    "route_world_published_on_failure": false
+  },
+  "source_identity_before": {
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "f186cbdda4422da682912757c44c6d9a668123ae50bc9f24f65d37e9c405cdb1",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "configured-scenario/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "scenario-copy/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "scenario-copy/slot1-rl5-terrain-detours.json": "b91cd07c944fa349ff97111b36c8a439eb030f0948c680d83b18bac95df61aef",
+    "configured-pak/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "configured-pak/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "configured-pak/persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "configured-pak/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "configured-pak/engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+  },
+  "source_identity_after": {
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "f186cbdda4422da682912757c44c6d9a668123ae50bc9f24f65d37e9c405cdb1",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "configured-scenario/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "scenario-copy/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "scenario-copy/slot1-rl5-terrain-detours.json": "b91cd07c944fa349ff97111b36c8a439eb030f0948c680d83b18bac95df61aef",
+    "configured-pak/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "configured-pak/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "configured-pak/persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "configured-pak/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "configured-pak/engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+  },
+  "source_identity_unchanged": true,
+  "harness_sha256_before": {
+    "runs/iteration1126-scale1-visible-refusal/build_harness.py": "db1279fd74c17ab6dcf639e41c8d443712ac3ea9e5b27d47f250f1041b85d636",
+    "runs/iteration1126-scale1-visible-refusal/run_matrix.py": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551",
+    "runs/iteration1126-scale1-visible-refusal/snapshot_refusal.py": "c7844a08f010c031b12d62255488dee92c5bdfa773f9a0d6017acc22e6ef4fef",
+    "runs/iteration1126-scale1-visible-refusal/viewer_verify.py": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf"
+  },
+  "harness_sha256_after": {
+    "runs/iteration1126-scale1-visible-refusal/build_harness.py": "db1279fd74c17ab6dcf639e41c8d443712ac3ea9e5b27d47f250f1041b85d636",
+    "runs/iteration1126-scale1-visible-refusal/run_matrix.py": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551",
+    "runs/iteration1126-scale1-visible-refusal/snapshot_refusal.py": "c7844a08f010c031b12d62255488dee92c5bdfa773f9a0d6017acc22e6ef4fef",
+    "runs/iteration1126-scale1-visible-refusal/viewer_verify.py": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf"
+  },
+  "harnesses_unchanged": true,
+  "missing_copy_sha256": "b91cd07c944fa349ff97111b36c8a439eb030f0948c680d83b18bac95df61aef",
+  "viewer_output_created": false,
+  "refusal_verified": true
+}

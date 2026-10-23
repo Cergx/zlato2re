@@ -1,0 +1,6 @@
+{
+  "refusal_verified": true,
+  "scale": 2,
+  "failure": "native viewer occupancy snapshot is not unique",
+  "tk_root_count": 0
+}

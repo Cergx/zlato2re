@@ -1,0 +1,1940 @@
+{
+  "iteration": "Iteration1126",
+  "cycle_id": "RE-C043",
+  "scale": 1,
+  "snapshot_id": "iteration1123-southeast-detour-command",
+  "input": "Tk Label.event_generate through the actual RL_5 ground bind",
+  "native_game_launched": false,
+  "production_code_changed": false,
+  "native_route_observation": "evidence/scenarios/slot1-rl5-terrain-detours.json#iteration1123-southeast-indirect-detour",
+  "input_root": "C:\\re\\zlato2re\\runs\\iteration1126-scale1-visible-refusal\\attempt06\\inputs\\scale1",
+  "source_identity_before": {
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "f186cbdda4422da682912757c44c6d9a668123ae50bc9f24f65d37e9c405cdb1",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "configured-scenario/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "scenario-copy/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "scenario-copy/slot1-rl5-terrain-detours.json": "7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299",
+    "configured-pak/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "configured-pak/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "configured-pak/persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "configured-pak/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "configured-pak/engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+    "harness/build_harness.py": "db1279fd74c17ab6dcf639e41c8d443712ac3ea9e5b27d47f250f1041b85d636",
+    "harness/run_matrix.py": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551",
+    "harness/snapshot_refusal.py": "c7844a08f010c031b12d62255488dee92c5bdfa773f9a0d6017acc22e6ef4fef",
+    "harness/viewer_verify.py": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf"
+  },
+  "source_identity_after": {
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "f186cbdda4422da682912757c44c6d9a668123ae50bc9f24f65d37e9c405cdb1",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "configured-scenario/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "scenario-copy/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "scenario-copy/slot1-rl5-terrain-detours.json": "7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299",
+    "configured-pak/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "configured-pak/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "configured-pak/persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "configured-pak/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "configured-pak/engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+    "harness/build_harness.py": "db1279fd74c17ab6dcf639e41c8d443712ac3ea9e5b27d47f250f1041b85d636",
+    "harness/run_matrix.py": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551",
+    "harness/snapshot_refusal.py": "c7844a08f010c031b12d62255488dee92c5bdfa773f9a0d6017acc22e6ef4fef",
+    "harness/viewer_verify.py": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf"
+  },
+  "source_identity_unchanged": true,
+  "harness_sha256_before": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf",
+  "harness_sha256_after": "15d2a7f7748be0e44a9c72c923b2f02f45771afeb8745ea90a1080e2f12b6ecf",
+  "harness_unchanged": true,
+  "restored_snapshot_sha256": "7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299",
+  "events": [
+    {
+      "name": "idle-start",
+      "scale": 1,
+      "fresh": true,
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 3,
+        "cell": 3,
+        "heading": 1
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 60359432,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 8
+      }
+    },
+    {
+      "name": "01-idle-start",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/01-idle-start.png",
+      "sha256": "4636c47621d8a3ee79be0999c39c9a7a91b6fbb4b9ac2c60bbacca1207f8a4cf",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1154,
+        1104
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 60359432,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 8
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 3,
+        "cell": 3,
+        "heading": 1
+      }
+    },
+    {
+      "name": "se-route-ablation-refusal",
+      "scale": 1,
+      "fresh": true,
+      "target": [
+        76,
+        84
+      ],
+      "route_error": "Iteration1126 southeast direction connection ablated",
+      "visible_status_texts": [
+        "Unsupported target: no command sent. RL_5 entity 1: world (882, 733); destination None; intermediate None; idle; camera (176, 294) (PORT_ONLY follow disabled; native camera policy unsupported). Captured native occupancy snapshot (iteration1123-southeast-detour-command); NPCs do not move; indirect routes are limited to recovered north/west, north/east, south/west and south/east monotonic slices. Iteration1126 southeast direction connection ablated"
+      ],
+      "click": {
+        "heading_before": 1,
+        "clock_before": 60359432,
+        "clock_after": 60359432,
+        "heading_after": 1,
+        "turning_after": false,
+        "moving_after": false,
+        "destination_after": null,
+        "error_after": "Iteration1126 southeast direction connection ablated",
+        "expect_in_band": false
+      },
+      "mover_state_before": {
+        "destination": null,
+        "float_world": [
+          882.0,
+          733.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "tick_clock": 60359432,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "intermediate_target": null,
+        "_turn_target": null,
+        "_turn_sign": 0,
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "_cell_pending": false,
+        "tick_ms": 71,
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "world_position": [
+          882,
+          733
+        ]
+      },
+      "mover_state_after": {
+        "destination": null,
+        "float_world": [
+          882.0,
+          733.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "tick_clock": 60359432,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "intermediate_target": null,
+        "_turn_target": null,
+        "_turn_sign": 0,
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "_cell_pending": false,
+        "tick_ms": 71,
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "world_position": [
+          882,
+          733
+        ]
+      }
+    },
+    {
+      "name": "02-se-ablation-scene",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-scene.png",
+      "sha256": "c905bc1233f740e081af53f3bceb213c605246ed69e35c262b38e3680f3b141b",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1154,
+        1104
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": [
+        78,
+        1021,
+        1096,
+        1072
+      ],
+      "status_text": "Unsupported target: no command sent. RL_5 entity 1: world (882, 733); destination None; intermediate None; idle; camera (176, 294) (PORT_ONLY follow disabled; native camera policy unsupported). Captured native occupancy snapshot (iteration1123-southeast-detour-command); NPCs do not move; indirect routes are limited to recovered north/west, north/east, south/west and south/east monotonic slices. Iteration1126 southeast direction connection ablated",
+      "status_requested_size": [
+        1018,
+        51
+      ],
+      "status_mapped": true,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 60359432,
+        "error": "Iteration1126 southeast direction connection ablated",
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 8
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 3,
+        "cell": 3,
+        "heading": 1
+      }
+    },
+    {
+      "name": "se-route-gate-restored",
+      "scale": 1,
+      "method_restored": true
+    },
+    {
+      "name": "02-se-ablation-controls",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-controls.png",
+      "sha256": "e0b65d6acc1dc2766822bdfa2bec399ea343dbc750c73f360f12f0e27d8d97e5",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        -301,
+        1154,
+        760
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        -223,
+        1099,
+        545
+      ],
+      "top_control_bounds": [
+        20,
+        -301,
+        98,
+        -275
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": [
+        95,
+        677,
+        1078,
+        728
+      ],
+      "status_text": "RL_5 entity 1: world (882, 733); destination None; intermediate None; idle; camera (176, 294) (PORT_ONLY follow disabled; native camera policy unsupported). Captured native occupancy snapshot (iteration1123-southeast-detour-command); NPCs do not move; indirect routes are limited to recovered north/west, north/east, south/west and south/east monotonic slices. Iteration1126 southeast direction connection ablated",
+      "status_requested_size": [
+        983,
+        51
+      ],
+      "status_mapped": true,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 60359858,
+        "error": "Iteration1126 southeast direction connection ablated",
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 15
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 8,
+        "cell": 8,
+        "heading": 1
+      }
+    },
+    {
+      "name": "se-refusal-visible-surface-pair",
+      "scale": 1,
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "scene_capture": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-scene.png",
+      "status_capture": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-controls.png",
+      "scene_capture_dimensions": [
+        1920,
+        1080
+      ],
+      "status_capture_dimensions": [
+        1920,
+        1080
+      ],
+      "scene_bounds_initial": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "scene_size": [
+        1024,
+        768
+      ],
+      "top_control_bounds_initial": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_fully_visible_initial": true,
+      "control_root_bounds": [
+        20,
+        -301,
+        1154,
+        760
+      ],
+      "status_bounds": [
+        95,
+        677,
+        1078,
+        728
+      ],
+      "quit_button_bounds": null,
+      "status_text": "RL_5 entity 1: world (882, 733); destination None; intermediate None; idle; camera (176, 294) (PORT_ONLY follow disabled; native camera policy unsupported). Captured native occupancy snapshot (iteration1123-southeast-detour-command); NPCs do not move; indirect routes are limited to recovered north/west, north/east, south/west and south/east monotonic slices. Iteration1126 southeast direction connection ablated",
+      "window_repositioned": true,
+      "status_fully_visible": true,
+      "quit_fully_visible": false,
+      "mover_state_unchanged": true,
+      "scene_size_unchanged": true,
+      "capture_scope": "primary-display-full-desktop",
+      "root_bounds_after_restore": [
+        20,
+        43,
+        1154,
+        1104
+      ]
+    },
+    {
+      "name": "se-route-same-click-retry-accepted",
+      "scale": 1,
+      "fresh": true,
+      "target": [
+        76,
+        84
+      ],
+      "route": [
+        [
+          75,
+          84
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          76,
+          84
+        ]
+      ],
+      "click": {
+        "heading_before": 1,
+        "clock_before": 60360639,
+        "clock_after": 60360707,
+        "heading_after": 10,
+        "turning_after": true,
+        "moving_after": true,
+        "destination_after": [
+          76,
+          84
+        ],
+        "error_after": null,
+        "expect_in_band": false
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "heading": 10,
+        "moving": true,
+        "turning": true,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 60360707,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 32
+      }
+    },
+    {
+      "name": "03-se-retry-start",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/03-se-retry-start.png",
+      "sha256": "bc78fe836b3eecbcaa8c0e62f79853205d12df53a686ec4c39fb45ec6542a37b",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1154,
+        1104
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "heading": 10,
+        "moving": true,
+        "turning": true,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 60360707,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 32
+      },
+      "presentation": {
+        "anim": "tb_go",
+        "row": 0,
+        "col": 0,
+        "cell": 0,
+        "heading": 10
+      }
+    },
+    {
+      "name": "walk-window-trace",
+      "scale": 1,
+      "samples": 19,
+      "trace": [
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 2,
+          "cell": 62,
+          "heading": 20,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 33
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 2,
+          "cell": 62,
+          "heading": 20,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 33
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 2,
+          "cell": 62,
+          "heading": 20,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 34
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 2,
+          "cell": 62,
+          "heading": 20,
+          "world": [
+            882,
+            733
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 34
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 4,
+          "cell": 64,
+          "heading": 20,
+          "world": [
+            889,
+            741
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 35
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 4,
+          "cell": 64,
+          "heading": 20,
+          "world": [
+            889,
+            741
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 35
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 4,
+          "cell": 64,
+          "heading": 20,
+          "world": [
+            892,
+            745
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 36
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 4,
+          "cell": 64,
+          "heading": 20,
+          "world": [
+            892,
+            745
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 36
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 5,
+          "cell": 65,
+          "heading": 20,
+          "world": [
+            896,
+            749
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 37
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 5,
+          "cell": 65,
+          "heading": 20,
+          "world": [
+            896,
+            749
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 37
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 5,
+          "cell": 65,
+          "heading": 20,
+          "world": [
+            899,
+            753
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 38
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 5,
+          "cell": 65,
+          "heading": 20,
+          "world": [
+            899,
+            753
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 38
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 6,
+          "cell": 66,
+          "heading": 20,
+          "world": [
+            903,
+            757
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 39
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 6,
+          "cell": 66,
+          "heading": 20,
+          "world": [
+            903,
+            757
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 39
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 7,
+          "cell": 67,
+          "heading": 20,
+          "world": [
+            906,
+            761
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 40
+        },
+        {
+          "anim": "tb_go",
+          "row": 5,
+          "col": 7,
+          "cell": 67,
+          "heading": 20,
+          "world": [
+            906,
+            761
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 40
+        },
+        {
+          "anim": "tb_go",
+          "row": 6,
+          "col": 8,
+          "cell": 80,
+          "heading": 22,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 41
+        },
+        {
+          "anim": "tb_go",
+          "row": 6,
+          "col": 8,
+          "cell": 80,
+          "heading": 22,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 41
+        },
+        {
+          "anim": "tb_stay",
+          "row": 3,
+          "col": 0,
+          "cell": 36,
+          "heading": 6,
+          "world": [
+            918,
+            760
+          ],
+          "moving": false,
+          "turning": false,
+          "ticks": 42
+        }
+      ]
+    },
+    {
+      "name": "se-detour-native-oracle",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "Iteration1123 captured southeast native arrival",
+      "turn_samples": 2,
+      "walking_samples": 16,
+      "rows_with_multiple_frames": {
+        "5": [
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          918,
+          760
+        ],
+        "float": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "current_cell": [
+          76,
+          84
+        ],
+        "next_cell": [
+          77,
+          84
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "route_index": 2,
+        "tick_clock": 60361475,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 42
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 0,
+        "cell": 36,
+        "heading": 6
+      }
+    },
+    {
+      "name": "04-se-arrival",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/04-se-arrival.png",
+      "sha256": "35bd0cf32c112803fd6c01ff7148dd45c654061530d052967160c0e4e88a6ada",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1154,
+        1104
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          918,
+          760
+        ],
+        "float": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "current_cell": [
+          76,
+          84
+        ],
+        "next_cell": [
+          77,
+          84
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "route_index": 2,
+        "tick_clock": 60361475,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 42
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 0,
+        "cell": 36,
+        "heading": 6
+      }
+    },
+    {
+      "name": "follow-camera-enabled",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "the real follow button moves the camera and the moved camera maps screen input to the intended cell",
+      "camera_before": [
+        176,
+        294
+      ],
+      "camera_after": [
+        176,
+        342
+      ],
+      "camera_follow_enabled": true,
+      "screen_point": [
+        730,
+        418
+      ],
+      "resolved_cell_with_current_camera": [
+        75,
+        84
+      ],
+      "resolved_cell_with_stale_camera": [
+        75,
+        79
+      ],
+      "stale_camera_discriminator_rows": 5,
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          918,
+          760
+        ],
+        "float": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "current_cell": [
+          76,
+          84
+        ],
+        "next_cell": [
+          77,
+          84
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "route_index": 2,
+        "tick_clock": 60362256,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 47
+      }
+    },
+    {
+      "name": "05-follow-camera",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/05-follow-camera.png",
+      "sha256": "95b466b69ac4bdc0cbc32fbaeea5762c1854c30041d2b4c642f00c7e86b0293e",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1157,
+        1104
+      ],
+      "root_size": [
+        1137,
+        1061
+      ],
+      "scene_bounds": [
+        76,
+        121,
+        1100,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          918,
+          760
+        ],
+        "float": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "current_cell": [
+          76,
+          84
+        ],
+        "next_cell": [
+          77,
+          84
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "heading": 6,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "route_index": 2,
+        "tick_clock": 60362256,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 47
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 3,
+        "col": 8,
+        "cell": 44,
+        "heading": 6
+      }
+    },
+    {
+      "name": "post-follow-window-trace",
+      "scale": 1,
+      "samples": 12,
+      "trace": [
+        {
+          "anim": "tb_go",
+          "row": 8,
+          "col": 0,
+          "cell": 96,
+          "heading": 25,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 65
+        },
+        {
+          "anim": "tb_go",
+          "row": 0,
+          "col": 0,
+          "cell": 0,
+          "heading": 11,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 66
+        },
+        {
+          "anim": "tb_go",
+          "row": 0,
+          "col": 0,
+          "cell": 0,
+          "heading": 11,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 66
+        },
+        {
+          "anim": "tb_go",
+          "row": 1,
+          "col": 1,
+          "cell": 13,
+          "heading": 12,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 67
+        },
+        {
+          "anim": "tb_go",
+          "row": 1,
+          "col": 1,
+          "cell": 13,
+          "heading": 12,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 67
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 68
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 2,
+          "cell": 26,
+          "heading": 14,
+          "world": [
+            918,
+            760
+          ],
+          "moving": true,
+          "turning": true,
+          "ticks": 68
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            912,
+            760
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 69
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            912,
+            760
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 69
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            906,
+            760
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 70
+        },
+        {
+          "anim": "tb_go",
+          "row": 2,
+          "col": 3,
+          "cell": 27,
+          "heading": 14,
+          "world": [
+            906,
+            760
+          ],
+          "moving": true,
+          "turning": false,
+          "ticks": 70
+        },
+        {
+          "anim": "tb_stay",
+          "row": 1,
+          "col": 0,
+          "cell": 12,
+          "heading": 2,
+          "world": [
+            906,
+            760
+          ],
+          "moving": false,
+          "turning": false,
+          "ticks": 71
+        }
+      ],
+      "click_diagnostics": [
+        {
+          "heading_before": 6,
+          "clock_before": 60363108,
+          "clock_after": 60363210,
+          "heading_after": 25,
+          "turning_after": true,
+          "moving_after": true,
+          "destination_after": [
+            75,
+            84
+          ],
+          "error_after": null,
+          "expect_in_band": false
+        }
+      ]
+    },
+    {
+      "name": "post-follow-command",
+      "scale": 1,
+      "fresh": true,
+      "criterion": "a command issued from the moved camera reaches the intended cell and animates on the scheduled display",
+      "destination": [
+        75,
+        84
+      ],
+      "arrival_float": [
+        906.911376953125,
+        760.1158447265625
+      ],
+      "arrival_world": [
+        906,
+        760
+      ],
+      "arrival_float_basis": "PORT_ONLY calculated from this post-follow command; the native oracle covers the preceding SE arrival.",
+      "arrival_cell": [
+        75,
+        84
+      ],
+      "display_pixel_link": {
+        "label": "post-follow",
+        "samples_pixel_checked": 12,
+        "exact_reconstruction_mismatches": 0,
+        "captured_before_forced_refresh": true,
+        "checked_after_window": true
+      },
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          906,
+          760
+        ],
+        "float": [
+          906.911376953125,
+          760.1158447265625
+        ],
+        "current_cell": [
+          75,
+          84
+        ],
+        "next_cell": [
+          75,
+          84
+        ],
+        "destination": [
+          75,
+          84
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            75,
+            84
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 60363573,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 71
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 0,
+        "cell": 12,
+        "heading": 2
+      }
+    },
+    {
+      "name": "06-post-follow-arrival",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/06-post-follow-arrival.png",
+      "sha256": "d3562b94ac2f1ffe91b3d63b05daa75a93a9fcca362cc2ba5796f34f15064d23",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1157,
+        1104
+      ],
+      "root_size": [
+        1137,
+        1061
+      ],
+      "scene_bounds": [
+        76,
+        121,
+        1100,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          906,
+          760
+        ],
+        "float": [
+          906.911376953125,
+          760.1158447265625
+        ],
+        "current_cell": [
+          75,
+          84
+        ],
+        "next_cell": [
+          75,
+          84
+        ],
+        "destination": [
+          75,
+          84
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            75,
+            84
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 60363573,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 71
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 0,
+        "cell": 12,
+        "heading": 2
+      }
+    },
+    {
+      "name": "final",
+      "scale": 1,
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          906,
+          760
+        ],
+        "float": [
+          906.911376953125,
+          760.1158447265625
+        ],
+        "current_cell": [
+          75,
+          84
+        ],
+        "next_cell": [
+          75,
+          84
+        ],
+        "destination": [
+          75,
+          84
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            75,
+            84
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 60364141,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 73
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 6,
+        "cell": 18,
+        "heading": 2
+      },
+      "tick_calls": 73,
+      "captured_callback_tracebacks": [],
+      "callback_error_capture": "root.report_callback_exception"
+    },
+    {
+      "name": "07-final",
+      "scale": 1,
+      "screenshot": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/07-final.png",
+      "sha256": "7e550d7948f16148fb079179046db6ebacb3c39952889576c3659d33b6c2bcc2",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1157,
+        1104
+      ],
+      "root_size": [
+        1137,
+        1061
+      ],
+      "scene_bounds": [
+        76,
+        121,
+        1100,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          342
+        ],
+        "world": [
+          906,
+          760
+        ],
+        "float": [
+          906.911376953125,
+          760.1158447265625
+        ],
+        "current_cell": [
+          75,
+          84
+        ],
+        "next_cell": [
+          75,
+          84
+        ],
+        "destination": [
+          75,
+          84
+        ],
+        "heading": 2,
+        "moving": false,
+        "turning": false,
+        "route": [
+          [
+            75,
+            84
+          ],
+          [
+            75,
+            84
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 60364141,
+        "error": null,
+        "snapshot_id": "iteration1123-southeast-detour-command",
+        "tick_calls": 73
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 1,
+        "col": 6,
+        "cell": 18,
+        "heading": 2
+      }
+    }
+  ],
+  "errors": [],
+  "clean_exit": true,
+  "captured_callback_tracebacks": [],
+  "callback_error_capture": "root.report_callback_exception",
+  "callback_hook_self_check": {
+    "deliberate_error": "RuntimeError: deliberate callback failure for hook self-check",
+    "captured": [
+      "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1126-scale1-visible-refusal\\viewer_verify.py\", line 201, in _deliberate_failure\n    raise RuntimeError('deliberate callback failure for hook self-check')\nRuntimeError: deliberate callback failure for hook self-check\n"
+    ]
+  }
+}

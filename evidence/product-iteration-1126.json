@@ -1,0 +1,317 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1126,
+  "cycle_id": "RE-C043",
+  "cycle_revision": 4,
+  "title": "Visible scale1 refusal and final pinned real-Tk acceptance matrix",
+  "status": "FINAL_PINNED_REAL_TK_ACCEPTANCE_PASSED",
+  "method": "No production code changed. The retained real-Tk acceptance harness was updated for a separate full-desktop scale1 status capture paired with the unchanged-size scene capture, then the final missing-snapshot refusal, exact restoration, normal retry and movement matrix ran at scales 1 and 2. The accepted unique-output run is attempt06; attempts01-05 remain preserved as earlier diagnostics.",
+  "uncertainty_reduced": [
+    "At scales 1 and 2, the ordinary RL_5 loader refused the missing Iteration1123 occupancy snapshot with native viewer occupancy snapshot is not unique before Tk creation. Each refusal had tk_root_count 0, movement_constructor_completed false, no route_world publication and no viewer output.",
+    "Both same-path disposable scenario copies were restored byte-for-byte to canonical SHA-256 7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299 before ordinary real-Tk retry.",
+    "The scale1 full-desktop status/control capture makes the complete refusal text readable while its paired scene capture retains the 1024x768 scene and visible top control. Scale2 captures the 512x384 scene, full refusal text and Quit control. Neither scene was resized.",
+    "At both scales the southeast-only ablation refused without mover-state mutation; the same click after restoration traversed the captured route and reached the native arrival. PORT_ONLY follow and the post-follow current-camera command then settled with exact sampled pixel reconstruction.",
+    "Each real-Tk arm retained 20 pre/post source identity entries with source and harness identities unchanged. Both viewers exited cleanly with no errors or callback tracebacks."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. This milestone verifies existing refusal, restored retry and viewer behavior; it adds no production behavior.",
+    "tests_changed": [],
+    "documentation_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1126-scale1-visible-refusal/build_harness.py",
+      "runs/iteration1126-scale1-visible-refusal/run_matrix.py",
+      "runs/iteration1126-scale1-visible-refusal/snapshot_refusal.py",
+      "runs/iteration1126-scale1-visible-refusal/viewer_verify.py",
+      "runs/iteration1126-scale1-visible-refusal/harness-build-attempt06.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/matrix-result.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/matrix-progress.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/refusal-scale1/refusal-result.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/refusal-scale2/refusal-result.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/viewer-result.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale2/viewer-result.json",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-scene.png",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-controls.png",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale2/02-se-ablation-scene.png",
+      "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale2/02-se-ablation-controls.png",
+      "runs/iteration1126-scale1-visible-refusal/iteration1126-report-body.md"
+    ],
+    "native_snapshot": {
+      "snapshot_id": "iteration1123-southeast-detour-command",
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        76,
+        84
+      ],
+      "route": [
+        [
+          75,
+          84
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          76,
+          84
+        ]
+      ],
+      "settled_position": [
+        918,
+        760
+      ],
+      "settled_float": [
+        918.5780029296875,
+        760.1158447265625
+      ],
+      "heading": 6
+    },
+    "required_input_refusal": {
+      "ordinary_invocation": "input_play.main with the selected Iteration1123 native snapshot removed from a project-local scenario copy",
+      "actual_failure": "native viewer occupancy snapshot is not unique",
+      "scales": [
+        1,
+        2
+      ],
+      "tk_root_count": 0,
+      "movement_constructor_completed": false,
+      "route_world_published_on_failure": false,
+      "viewer_output_created": false,
+      "missing_snapshot_copy_sha256": "b91cd07c944fa349ff97111b36c8a439eb030f0948c680d83b18bac95df61aef",
+      "restored_canonical_sha256": "7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299",
+      "restored_bytes_match_canonical": true
+    },
+    "visual_capture": {
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_dimensions": [
+        1920,
+        1080
+      ],
+      "scale1": {
+        "scene_size": [
+          1024,
+          768
+        ],
+        "scene_capture": {
+          "path": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-scene.png",
+          "sha256": "c905bc1233f740e081af53f3bceb213c605246ed69e35c262b38e3680f3b141b"
+        },
+        "status_capture": {
+          "path": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale1/02-se-ablation-controls.png",
+          "sha256": "e0b65d6acc1dc2766822bdfa2bec399ea343dbc750c73f360f12f0e27d8d97e5",
+          "status_bounds": [
+            95,
+            677,
+            1078,
+            728
+          ],
+          "status_fully_visible": true,
+          "top_control_bounds_initial": [
+            20,
+            43,
+            98,
+            69
+          ],
+          "quit_button_bounds": null,
+          "quit_fully_visible": false,
+          "scene_size_unchanged": true
+        }
+      },
+      "scale2": {
+        "scene_size": [
+          512,
+          384
+        ],
+        "scene_capture": {
+          "path": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale2/02-se-ablation-scene.png",
+          "sha256": "6b84cd2922dd9a9ccc6c2ed75dc6805bbd060ea4b0b9f8d8caa3b6c6f7fcbaaf"
+        },
+        "status_capture": {
+          "path": "runs/iteration1126-scale1-visible-refusal/attempt06/accepted-scale2/02-se-ablation-controls.png",
+          "sha256": "70179aa579d19e4534d89fcba36682226146bd55ea9b30f738206761ef7de59c",
+          "status_bounds": [
+            337,
+            632,
+            837,
+            713
+          ],
+          "status_fully_visible": true,
+          "top_control_bounds_initial": [
+            20,
+            43,
+            98,
+            69
+          ],
+          "quit_button_bounds": [
+            551,
+            926,
+            622,
+            952
+          ],
+          "quit_fully_visible": true,
+          "scene_size_unchanged": true
+        }
+      }
+    },
+    "pre_post_pins": {
+      "hash": "SHA-256 streamed before and after each refusal and real-Tk arm",
+      "identity_entries_per_tk_arm": 20,
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "run_matrix_sha256_before": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551",
+      "run_matrix_sha256_after": "4f237731717476b53cda6208de9fd8e9bc5cdf1ef86b94094bf8e146ed12e551",
+      "included": [
+        "eight relevant production modules",
+        "configured movement scenario and two disposable scenario copies",
+        "five configured PAK inputs",
+        "all four harness scripts"
+      ]
+    },
+    "tk_consumer": {
+      "native_game_launched": false,
+      "normal_quit_button_command_invoked": true,
+      "scale1": {
+        "clean_exit": true,
+        "errors": 0,
+        "callback_tracebacks": 0,
+        "se_ablation": "visible refusal with unchanged mover state",
+        "same_click_restored_route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "native_arrival_cell": [
+          76,
+          84
+        ],
+        "native_arrival_world": [
+          918,
+          760
+        ],
+        "native_arrival_float": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "native_arrival_heading": 6,
+        "follow_camera": [
+          [
+            176,
+            294
+          ],
+          [
+            176,
+            342
+          ]
+        ],
+        "post_follow_command": {
+          "arrival_cell": [
+            75,
+            84
+          ],
+          "arrival_world": [
+            906,
+            760
+          ],
+          "arrival_float": [
+            906.911376953125,
+            760.1158447265625
+          ],
+          "pixel_samples": 12,
+          "pixel_mismatches": 0,
+          "basis": "PORT_ONLY calculated"
+        }
+      },
+      "scale2": {
+        "clean_exit": true,
+        "errors": 0,
+        "callback_tracebacks": 0,
+        "se_ablation": "visible refusal with unchanged mover state",
+        "same_click_restored_route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "native_arrival_cell": [
+          76,
+          84
+        ],
+        "native_arrival_world": [
+          918,
+          760
+        ],
+        "native_arrival_float": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "native_arrival_heading": 6,
+        "follow_camera": [
+          [
+            176,
+            294
+          ],
+          [
+            176,
+            342
+          ]
+        ],
+        "post_follow_command": {
+          "arrival_cell": [
+            75,
+            84
+          ],
+          "arrival_world": [
+            906,
+            760
+          ],
+          "arrival_float": [
+            906.911376953125,
+            760.1158447265625
+          ],
+          "pixel_samples": 14,
+          "pixel_mismatches": 0,
+          "basis": "PORT_ONLY calculated"
+        }
+      }
+    },
+    "bounded_matrix_command": "python runs/iteration1126-scale1-visible-refusal/run_matrix.py",
+    "bounded_matrix_status": "passed",
+    "bounded_matrix_attempt": "attempt06",
+    "evidence_kind": "PROVEN_RUNTIME"
+  },
+  "remaining_limits": [
+    "This is one native-backed southeast route and required-input recovery contract, not arbitrary navigation, dynamic NPC or formation behavior, or a general planner.",
+    "The viewer remains a calculated PORT_ONLY consumer. The native game was not launched, and the post-follow command remains PORT_ONLY calculated rather than native-gamed proof.",
+    "The scale1 Quit widget was not fully visible in the desktop capture, although the normal Tk Quit button command was invoked and exited cleanly. The whole project remains incomplete; RE-C043 remains open pending independent review."
+  ],
+  "next_milestone": "Request a fresh independent re-strategist early achieved-outcome review before beginning unused Iteration1127; preserve the C043 accounting and do not close or reset the cycle before that decision.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1126
+  }
+}

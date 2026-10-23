@@ -1,0 +1,1535 @@
+{
+  "schema": "zlato2.rl5-terrain-detours.v1",
+  "status": "PROVEN_RUNTIME",
+  "cleanup_verified": true,
+  "protected_input_signatures_unchanged": true,
+  "controlled_entity_id": 1,
+  "native_dimensions": [
+    100,
+    118
+  ],
+  "terrain_patch": {
+    "bounds": [
+      54,
+      64,
+      80,
+      90
+    ],
+    "tile_word_sha256": "65bee97e071cd4a0f946b2c4500dcd1ec42b6b916520a2016f29c867e70da324"
+  },
+  "controlled_footprint": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "occupancy_snapshots": [
+    {
+      "id": "movement758-detour-command",
+      "source_run": "runs/movement758-terrain-detour",
+      "source_world_frame": "ce3d7981a843ff602bc0d565a6c811573b0353594a10fa20daba44efe0074077",
+      "source_phase": "terrain-blocked-ray-detour-down",
+      "capture_kind": "registered native actor cells and independently captured 3x3 native footprints; original occupancy array bytes were not persisted",
+      "confidence": "STRONG_INFERENCE",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            68,
+            88
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            68,
+            79
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          67,
+          87,
+          2
+        ],
+        [
+          68,
+          87,
+          2
+        ],
+        [
+          69,
+          87,
+          2
+        ],
+        [
+          67,
+          88,
+          2
+        ],
+        [
+          68,
+          88,
+          2
+        ],
+        [
+          69,
+          88,
+          2
+        ],
+        [
+          67,
+          89,
+          2
+        ],
+        [
+          68,
+          89,
+          2
+        ],
+        [
+          69,
+          89,
+          2
+        ],
+        [
+          67,
+          78,
+          3
+        ],
+        [
+          68,
+          78,
+          3
+        ],
+        [
+          69,
+          78,
+          3
+        ],
+        [
+          67,
+          79,
+          3
+        ],
+        [
+          68,
+          79,
+          3
+        ],
+        [
+          69,
+          79,
+          3
+        ],
+        [
+          67,
+          80,
+          3
+        ],
+        [
+          68,
+          80,
+          3
+        ],
+        [
+          69,
+          80,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "movement759-distinct-detour-command",
+      "source_run": "runs/movement759-terrain-detour-distinct",
+      "source_world_frame": "7aad785b204cd6c9b7491a183951e0729cf1ad4e1e53dbc3bb0f3d0e79e7fb06",
+      "source_phase": "terrain-detour-distinct-down",
+      "capture_kind": "raw native 26x26 navigation occupancy array, with registered actor IDs and footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            76,
+            69
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            65,
+            74
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          75,
+          68,
+          2
+        ],
+        [
+          76,
+          68,
+          2
+        ],
+        [
+          77,
+          68,
+          2
+        ],
+        [
+          75,
+          69,
+          2
+        ],
+        [
+          76,
+          69,
+          2
+        ],
+        [
+          77,
+          69,
+          2
+        ],
+        [
+          75,
+          70,
+          2
+        ],
+        [
+          76,
+          70,
+          2
+        ],
+        [
+          77,
+          70,
+          2
+        ],
+        [
+          64,
+          73,
+          3
+        ],
+        [
+          65,
+          73,
+          3
+        ],
+        [
+          66,
+          73,
+          3
+        ],
+        [
+          64,
+          74,
+          3
+        ],
+        [
+          65,
+          74,
+          3
+        ],
+        [
+          66,
+          74,
+          3
+        ],
+        [
+          64,
+          75,
+          3
+        ],
+        [
+          65,
+          75,
+          3
+        ],
+        [
+          66,
+          75,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "movement759-original-raw-command",
+      "source_run": "runs/movement759-original-raw-route",
+      "source_world_frame": "984fecf1110a7a420fcddac18a7febb5568f907109f0f0206eaebe71181472b4",
+      "source_phase": "pre-down native frame immediately before the single ground click",
+      "capture_kind": "raw native 26x26 navigation occupancy array with entity IDs; ID3 footprint clipped by the sampled right edge",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            76,
+            76
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            80,
+            78
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          75,
+          75,
+          2
+        ],
+        [
+          76,
+          75,
+          2
+        ],
+        [
+          77,
+          75,
+          2
+        ],
+        [
+          75,
+          76,
+          2
+        ],
+        [
+          76,
+          76,
+          2
+        ],
+        [
+          77,
+          76,
+          2
+        ],
+        [
+          75,
+          77,
+          2
+        ],
+        [
+          76,
+          77,
+          2
+        ],
+        [
+          77,
+          77,
+          2
+        ],
+        [
+          79,
+          77,
+          3
+        ],
+        [
+          79,
+          78,
+          3
+        ],
+        [
+          79,
+          79,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "iteration1006-northeast-detour-command",
+      "source_run": "runs/iteration1006-nonsouthwest-arrival",
+      "source_world_frame": "6b6a7f7859fa22a0a43e764138e3f8d2e3bb6b607f3b645636a7dbd2224da5a4",
+      "source_phase": "exact command-time frame of the single north/east ground command",
+      "capture_kind": "raw native 26x26 navigation occupancy array, with the two registered actor footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            77,
+            80
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          76,
+          79,
+          2
+        ],
+        [
+          77,
+          79,
+          2
+        ],
+        [
+          78,
+          79,
+          2
+        ],
+        [
+          76,
+          80,
+          2
+        ],
+        [
+          77,
+          80,
+          2
+        ],
+        [
+          78,
+          80,
+          2
+        ],
+        [
+          76,
+          81,
+          2
+        ],
+        [
+          77,
+          81,
+          2
+        ],
+        [
+          78,
+          81,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "iteration1046-southwest-detour-command",
+      "source_run": "runs/iteration1046-southward-correction-native2",
+      "source_world_frame": "8b1e29bfc3fb2f66697af7fa7a830b7e6a3cd597d16e49bd2081c8fcb6cdd8f2",
+      "source_phase": "exact command-time frame selected at final pre-down gate",
+      "capture_kind": "raw native 26x26 navigation occupancy array with registered actor IDs and 3x3 footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            62,
+            84
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          61,
+          83,
+          2
+        ],
+        [
+          62,
+          83,
+          2
+        ],
+        [
+          63,
+          83,
+          2
+        ],
+        [
+          61,
+          84,
+          2
+        ],
+        [
+          62,
+          84,
+          2
+        ],
+        [
+          63,
+          84,
+          2
+        ],
+        [
+          61,
+          85,
+          2
+        ],
+        [
+          62,
+          85,
+          2
+        ],
+        [
+          63,
+          85,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "iteration1123-southeast-detour-command",
+      "source_run": "runs/iteration1123-se-indirect",
+      "source_world_frame": "8cce6887ddb37eadaef9fb922e817a63e181d00072041432983699a27c0f892c",
+      "source_phase": "pre-down capture (legacy phase label iteration1043-southward-down; run_id iteration1123-se-indirect)",
+      "capture_kind": "raw native 26x26 navigation occupancy array, with registered actor IDs and 3x3 native footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {
+          "entity_id": 1,
+          "cell": [
+            73,
+            81
+          ]
+        },
+        {
+          "entity_id": 2,
+          "cell": [
+            80,
+            91
+          ]
+        },
+        {
+          "entity_id": 3,
+          "cell": [
+            77,
+            81
+          ]
+        }
+      ],
+      "occupancy_cells": [
+        [
+          72,
+          80,
+          1
+        ],
+        [
+          72,
+          81,
+          1
+        ],
+        [
+          72,
+          82,
+          1
+        ],
+        [
+          73,
+          80,
+          1
+        ],
+        [
+          73,
+          81,
+          1
+        ],
+        [
+          73,
+          82,
+          1
+        ],
+        [
+          74,
+          80,
+          1
+        ],
+        [
+          74,
+          81,
+          1
+        ],
+        [
+          74,
+          82,
+          1
+        ],
+        [
+          76,
+          80,
+          3
+        ],
+        [
+          76,
+          81,
+          3
+        ],
+        [
+          76,
+          82,
+          3
+        ],
+        [
+          77,
+          80,
+          3
+        ],
+        [
+          77,
+          81,
+          3
+        ],
+        [
+          77,
+          82,
+          3
+        ],
+        [
+          78,
+          80,
+          3
+        ],
+        [
+          78,
+          81,
+          3
+        ],
+        [
+          78,
+          82,
+          3
+        ]
+      ]
+    }
+  ],
+  "viewer_occupancy_snapshot_id": "movement759-distinct-detour-command",
+  "route_observations": [
+    {
+      "label": "iteration758-terrain-blocked-ray",
+      "source_run": "runs/movement758-terrain-detour",
+      "capture_manifest_status": "NOT_RUN / PREREQUISITE_FAILED: script compared against a terrain-only candidate after the route had already been captured",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        58,
+        68
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": false,
+      "terrain_only_prior_candidate_route": [
+        [
+          60,
+          70
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
+      "occupancy_snapshot_id": "movement758-detour-command",
+      "native_route_buffer": [
+        [
+          70,
+          76
+        ],
+        [
+          62,
+          72
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
+      "native_post_command": {
+        "position": [
+          858,
+          703
+        ],
+        "previous_float": [
+          858.7138061523438,
+          703.8921508789062
+        ],
+        "current_cell": [
+          71,
+          78
+        ],
+        "destination": [
+          58,
+          68
+        ],
+        "route_remaining_index": 2,
+        "route_next_cell": [
+          71,
+          77
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 77885
+      },
+      "occupancy_limit": "The raw occupancy array for this run was not persisted. The recorded entity cells plus the independently captured native 3x3 footprint reconstruct a candidate occupancy map; it reproduces the native route but is STRONG_INFERENCE, not a raw-grid proof."
+    },
+    {
+      "label": "iteration759-occupancy-driven-detour",
+      "source_run": "runs/movement759-terrain-detour-distinct",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        55,
+        70
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "movement759-distinct-detour-command",
+      "native_route_buffer": [
+        [
+          61,
+          76
+        ],
+        [
+          55,
+          70
+        ],
+        [
+          55,
+          70
+        ]
+      ],
+      "native_post_command": {
+        "position": [
+          854,
+          724
+        ],
+        "previous_float": [
+          854.5149536132812,
+          724.4108276367188
+        ],
+        "current_cell": [
+          71,
+          80
+        ],
+        "destination": [
+          55,
+          70
+        ],
+        "route_remaining_index": 1,
+        "route_next_cell": [
+          70,
+          80
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 105814
+      },
+      "native_arrival": {
+        "position": [
+          667,
+          635
+        ],
+        "float_world": [
+          667.8336181640625,
+          635.6351318359375
+        ],
+        "current_cell": [
+          55,
+          70
+        ],
+        "destination": [
+          55,
+          70
+        ],
+        "action": 0,
+        "route_buffer": [
+          [
+            61,
+            76
+          ],
+          [
+            55,
+            70
+          ],
+          [
+            55,
+            70
+          ]
+        ],
+        "camera_fields": [
+          176,
+          277,
+          44,
+          69
+        ]
+      },
+      "route_cause": "The terrain-only direct ray is clear; the captured ID2/ID3 occupancy makes the native planner choose an indirect route."
+    },
+    {
+      "label": "iteration759-original-target-raw-occupancy",
+      "source_run": "runs/movement759-original-raw-route",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        58,
+        68
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": false,
+      "terrain_only_prior_candidate_route": [
+        [
+          60,
+          70
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
+      "occupancy_snapshot_id": "movement759-original-raw-command",
+      "native_route_buffer": [
+        [
+          60,
+          70
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          58,
+          68
+        ]
+      ],
+      "native_post_command": {
+        "position": [
+          853,
+          715
+        ],
+        "previous_float": [
+          853.660400390625,
+          715.015380859375
+        ],
+        "current_cell": [
+          71,
+          79
+        ],
+        "destination": [
+          58,
+          68
+        ],
+        "route_remaining_index": 1,
+        "route_next_cell": [
+          70,
+          79
+        ],
+        "active_path_cells": [
+          [
+            60,
+            70
+          ]
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 81631
+      },
+      "native_arrival": {
+        "position": [
+          703,
+          617
+        ],
+        "float_world": [
+          703.9987182617188,
+          617.4845581054688
+        ],
+        "current_cell": [
+          58,
+          68
+        ],
+        "destination": [
+          58,
+          68
+        ],
+        "action": 0,
+        "route_buffer": [
+          [
+            60,
+            70
+          ],
+          [
+            58,
+            68
+          ],
+          [
+            58,
+            68
+          ]
+        ],
+        "camera_fields": [
+          176,
+          278,
+          44,
+          69
+        ]
+      },
+      "route_comparison": "The port planner given this run's raw occupancy frame calculates the native route. The earlier iteration758 native buffer was captured with different actor positions; its raw occupancy grid was not persisted, so reconstructing its obstacle map remains STRONG_INFERENCE rather than exact-input parity."
+    },
+    {
+      "label": "iteration1006-northeast-indirect-detour",
+      "source_run": "runs/iteration1006-nonsouthwest-arrival",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        76,
+        77
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "iteration1006-northeast-detour-command",
+      "native_route_buffer": [
+        [
+          74,
+          78
+        ],
+        [
+          75,
+          77
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          76,
+          77
+        ]
+      ],
+      "native_post_command": {
+        "position": [
+          892,
+          709
+        ],
+        "previous_float": [
+          892.4327392578125,
+          709.5267944335938
+        ],
+        "current_cell": [
+          74,
+          78
+        ],
+        "destination": [
+          76,
+          77
+        ],
+        "route_remaining_index": 2,
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 97531
+      },
+      "native_arrival": {
+        "position": [
+          915,
+          697
+        ],
+        "float_world": [
+          915.74755859375,
+          697.521728515625
+        ],
+        "current_cell": [
+          76,
+          77
+        ],
+        "destination": [
+          76,
+          77
+        ],
+        "action": 0,
+        "route_buffer": [
+          [
+            74,
+            78
+          ],
+          [
+            75,
+            77
+          ],
+          [
+            76,
+            77
+          ],
+          [
+            76,
+            77
+          ]
+        ],
+        "heading": 6,
+        "camera_fields": [
+          176,
+          294,
+          44,
+          73
+        ]
+      },
+      "route_cause": "The terrain-only direct ray is clear; the captured ID2 occupancy at (77,80) makes the native planner choose a north/east indirect route."
+    },
+    {
+      "label": "iteration1046-southwest-indirect-detour",
+      "source_run": "runs/iteration1046-southward-correction-native2",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        59,
+        83
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "iteration1046-southwest-detour-command",
+      "native_route_buffer": [
+        [
+          60,
+          81
+        ],
+        [
+          59,
+          82
+        ],
+        [
+          59,
+          83
+        ],
+        [
+          59,
+          83
+        ]
+      ],
+      "native_arrival": {
+        "position": [
+          714,
+          750
+        ],
+        "float_world": [
+          714.5847778320312,
+          750.19677734375
+        ],
+        "current_cell": [
+          59,
+          83
+        ],
+        "destination": [
+          59,
+          83
+        ],
+        "action": 0,
+        "route_buffer": [
+          [
+            60,
+            81
+          ],
+          [
+            59,
+            82
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            59,
+            83
+          ]
+        ],
+        "heading": 4,
+        "camera_fields": [
+          176,
+          294
+        ],
+        "tick_ms": 71,
+        "path_remaining": 0
+      },
+      "route_cause": "The terrain-only direct ray is clear; captured ID3 occupancy at (77,81) blocks that route under its native 3x3 footprint, and the native planner records this southeast indirect route."
+    },
+    {
+      "label": "iteration1123-southeast-indirect-detour",
+      "source_run": "runs/iteration1123-se-indirect",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        76,
+        84
+      ],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "iteration1123-southeast-detour-command",
+      "input_gate": {
+        "selected_entity_id": 1,
+        "selected_party_slot": 0,
+        "source_world_frame": "8cce6887ddb37eadaef9fb922e817a63e181d00072041432983699a27c0f892c",
+        "viewport": [
+          0,
+          0,
+          1024,
+          720
+        ],
+        "camera_fields": [
+          176,
+          294,
+          44,
+          73
+        ],
+        "client_cursor": [
+          742,
+          466
+        ],
+        "cursor_world": [
+          918,
+          760
+        ],
+        "mouse_down_count": 1,
+        "mouse_up_count": 1
+      },
+      "native_route_buffer": [
+        [
+          75,
+          84
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          76,
+          84
+        ]
+      ],
+      "native_post_command": {
+        "position": [
+          882,
+          733
+        ],
+        "previous_float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "route_remaining_index": 1,
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 117788,
+        "path_remaining": 1,
+        "path_cells": [
+          [
+            75,
+            84
+          ]
+        ]
+      },
+      "native_arrival": {
+        "position": [
+          918,
+          760
+        ],
+        "float_world": [
+          918.5780029296875,
+          760.1158447265625
+        ],
+        "current_cell": [
+          76,
+          84
+        ],
+        "destination": [
+          76,
+          84
+        ],
+        "action": 0,
+        "route_buffer": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "heading": 6,
+        "camera_fields": [
+          176,
+          294,
+          44,
+          73
+        ],
+        "tick_ms": 71,
+        "path_remaining": 0
+      },
+      "route_cause": "The terrain-only direct ray is clear; captured ID3 occupancy at (77,81) blocks it, and the native planner records the southeast indirect route."
+    }
+  ],
+  "limits": [
+    "The runnable viewer uses the immutable complete native occupancy snapshot movement759-distinct-detour-command by default; it may admit another raw captured command-time frame by explicit snapshot id (Iteration1006's north/east frame is admitted as iteration1006-northeast-detour-command). It never simulates or refreshes NPC movement.",
+    "Only the captured 26x26 terrain patch and its one-cell endpoint safety border are supported. A partial actor footprint at the patch edge is recorded for evidence, but route checks that require cells outside the patch fail closed.",
+    "Iteration758's route buffer is a valid native observation, but that run's occupancy grid was not persisted; its 3x3 occupancy reconstruction remains STRONG_INFERENCE, not exact-input parity.",
+    "The two Iteration759 raw occupancy captures and the Iteration1006 north/east, Iteration1046 south/west, and Iteration1123 southeast captures have independent native route buffers and arrivals that the recovered calculation reproduces. No general NPC AI, formation behavior, collision recovery, or unrestricted pathfinding is claimed. Iteration1006 advertised only entity2 and omitted entity3; occupancy admission requires the controlled actor plus the supported ternary ID domain, not a fixed actor set.",
+    "Iteration1123 supplies one matched raw southeast indirect command and arrival. The new direction gate admits only compressed routes whose waypoints stay southeast of the start within captured terrain and occupancy bounds; this is not unrestricted navigation."
+  ],
+  "derived_from": [
+    "evidence/scenarios/slot1-rl5-terrain-routing.json",
+    "evidence/scenarios/slot1-rl5-route-world.json",
+    "runs/movement758-terrain-detour/commands.json",
+    "runs/movement758-terrain-detour/samples.json",
+    "runs/movement758-terrain-detour/runtime-observation.json",
+    "runs/movement759-terrain-detour-distinct/commands.json",
+    "runs/movement759-terrain-detour-distinct/world-frames.json",
+    "runs/movement759-terrain-detour-distinct/arrivals.json",
+    "runs/movement759-terrain-detour-distinct/samples.json",
+    "runs/movement759-terrain-detour-distinct/runtime-observation.json",
+    "runs/movement759-original-raw-route/commands.json",
+    "runs/movement759-original-raw-route/world-frames.json",
+    "runs/movement759-original-raw-route/arrivals.json",
+    "runs/movement759-original-raw-route/samples.json",
+    "runs/movement759-original-raw-route/runtime-observation.json",
+    "runs/iteration1006-nonsouthwest-arrival/commands.json",
+    "runs/iteration1006-nonsouthwest-arrival/arrivals.json",
+    "runs/iteration1006-nonsouthwest-arrival/adaptive-selections.json",
+    "runs/iteration1006-nonsouthwest-arrival/runtime-observation.json",
+    "runs/iteration1007-northeast-detour/derive_snapshot.py",
+    "runs/iteration1123-se-indirect/commands.json",
+    "runs/iteration1123-se-indirect/world-frames.json",
+    "runs/iteration1123-se-indirect/arrivals.json",
+    "runs/iteration1123-se-indirect/samples.json",
+    "runs/iteration1123-se-indirect/runtime-observation.json",
+    "runs/iteration1123-se-indirect/iteration-report.md"
+  ]
+}
