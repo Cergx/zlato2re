@@ -57,3 +57,15 @@ No production behavior changed. The repaired run-local observer passed its no-ga
 
 Owned-process cleanup and disposable reset/hash checks passed; protected-input fingerprints were stable. No Procmon capture: external writes are unknown. Next: diagnose this exact native refusal and pivot only to another exact-frame-supported candidate; no global negative claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1129, "iteration_id": "Iteration1129", "cycle_id": "RE-C044", "started_utc": "2026-10-23T04:29:43.994254+00:00"} -->
+
+<!-- re-report {"iteration": 1129, "iteration_id": "Iteration1129", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "9949ab7469f2df9aa762ce0fdd9f4ac138d15bdaaa89bd5cdfc53e660f33562f"} -->
+Iteration1129 — RE-C044 r1/G2 — PARTIAL.
+
+The retained attempt04 pre-down frame was independently reconstructed from its raw occupancy bytes (SHA-256 `1c2d1a430daa7da78dc7e7db49577a46a0dfa6130242933c6b571bb12083885b`). Target [71,73] has a clear captured 3×3 footprint and clear captured terrain. The current `NativeRouteWorld.plan` reproduces [[68,78],[68,74],[69,73],[71,73],[71,73]], `direct_route` is null, and `plan_bounded` returns the exact four-slice refusal. This supports a port-calculation refusal, not a native route.
+
+The retained sender source confirms the click projection formula matches the selector; target [71,73] projects to client [682,367]. After the attempted input, cursor world [858,661] maps to [71,73], but Client entity1 remained selected and the native actor stayed at [70,80], action 0, destination [70,80], with the prior staging route. No requested route, traversal, or arrival was observed. The retained staging screenshot appears to place a character-sprite cluster near the projected click point; this is only a hit-test hypothesis because it is not the exact pre-down frame and does not establish what the click hit.
+
+No production behavior changed. Native refusal cause remains unknown; no global negative claim follows. Next: use a fresh exact-frame candidate only if all existing gates hold, avoid repeating [71,73], and distinguish hit-testing from other admission causes.
+<!-- /re-report -->

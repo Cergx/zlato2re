@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1129,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 1,
+  "title": "Exact-frame reconstruction and native-input refusal diagnosis",
+  "status": "PARTIAL_NATIVE_REFUSAL_UNRESOLVED",
+  "method": "Reconstructed the retained attempt04 command-time occupancy from its raw bytes, reloaded the current route implementation, and compared the selector's target projection with the reused native sender source and retained post-input samples. No new native input was sent and no production code changed.",
+  "uncertainty_reduced": [
+    "The attempt04 raw occupancy bytes reproduce frame SHA-256 1c2d1a430daa7da78dc7e7db49577a46a0dfa6130242933c6b571bb12083885b. In the current port model, target [71,73] has nine clear cells in its captured 3x3 footprint and clear captured terrain.",
+    "The current NativeRouteWorld.plan reproduces [[68,78],[68,74],[69,73],[71,73],[71,73]]; direct_route((70,80),(71,73)) is null and plan_bounded refuses with 'native route leaves the four recovered monotonic diagonal slices'. These remain port-calculation results, not native route evidence.",
+    "The reused sender computes client coordinates with the same center projection as the exact-frame selector; [71,73] maps to [682,367]. The retained post-input sample has cursor_world [858,661], which maps by integer cell division to [71,73], but Client entity1 remained selected and the native actor remained at [70,80], action 0, destination [70,80], with its prior route. No target route, traversal, or arrival was observed.",
+    "The retained stage-arrival screenshot visually places a character-sprite cluster at or near the projected click point. This is a hit-test hypothesis only: the image is not the exact pre-down frame and does not prove what the click hit. The native refusal cause remains unknown."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None.",
+    "tests_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1128-four-slice-stage-attempt04/world-frames.json",
+      "runs/iteration1128-four-slice-stage-attempt04/samples.json",
+      "runs/iteration1128-four-slice-stage-attempt04/adaptive-selections.json",
+      "runs/iteration1128-four-slice-stage-attempt04/commands.json",
+      "runs/iteration1128-four-slice-stage-attempt04/screenshots/stage-arrival-west-south.png",
+      "runs/movement756-ground-only/observe.py",
+      "runs/iteration1129-four-slice-diagnosis/iteration-report.md"
+    ],
+    "exact_frame_reconstruction": "PASS; raw occupancy digest matches the recorded world-frame key",
+    "target_footprint_and_terrain": "CLEAR_IN_CAPTURED_PORT_MODEL",
+    "calculated_route": [[68,78],[68,74],[69,73],[71,73],[71,73]],
+    "direct_route": null,
+    "bounded_refusal": "native route leaves the four recovered monotonic diagonal slices",
+    "native_outcome": {
+      "cursor_world": [858,661],
+      "cursor_cell": [71,73],
+      "selected_entity_id": 1,
+      "actor_cell": [70,80],
+      "action": 0,
+      "destination": [70,80],
+      "route": [[73,79],[70,80],[70,80]],
+      "requested_target_route_accepted": false,
+      "traversal_or_arrival": false
+    },
+    "sprite_overlap": "HYPOTHESIS_ONLY; retained screenshot is not exact pre-down frame"
+  },
+  "remaining_limits": [
+    "Native input refusal cause remains unknown; clear target footprint and terrain in the captured port model do not establish native hit-testing or command admission.",
+    "No new native runtime attempt, supported route integration, traversal, arrival, or intended-consumer acceptance was achieved.",
+    "The apparent sprite overlap is not proven causal. This is a bounded result for the retained attempt04 frame, not a global negative. The whole project remains incomplete."
+  ],
+  "next_milestone": "Begin Iteration1130 exactly once under RE-C044 r1/G2. Continue the four-slice route investigation using a fresh exact-frame candidate only when current native gates support it; do not repeat [71,73]. If a target is near the observed sprite cluster, choose an alternative only when fresh frame evidence permits and record the unconfirmed hit-test hypothesis separately from native observation.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1129
+  }
+}
