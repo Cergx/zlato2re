@@ -350,9 +350,9 @@ class TestGroundMovement(unittest.TestCase):
 
         native_world = NativeRouteWorld.load_native_occupancy()
         with self.assertRaises(UnsupportedRoute):
-            native_world.plan_bounded((73, 81), (74, 82))
+            native_world.plan_bounded((73, 81), (53, 81))
 
-    def test_native_northeast_indirect_detour_is_supported_and_south_stays_rejected(self):
+    def test_native_northeast_indirect_detour_and_occupied_destination_control(self):
         with open(os.path.join(_ROOT, 'evidence', 'scenarios',
                                'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
             evidence = json.load(stream)
@@ -388,10 +388,6 @@ class TestGroundMovement(unittest.TestCase):
                          sample['native_arrival']['float_world'])
         self.assertEqual(movement.heading, sample['native_arrival']['heading'])
 
-        # The southward family remains unrecovered and fails closed.
-        for south in ((74, 82), (76, 84)):
-            with self.assertRaises(UnsupportedRoute):
-                world.plan_bounded(start, south)
         # A still-unknown occupied destination is rejected without moving.
         occupied = GroundMovement(
             use_native_occupancy=True,
@@ -444,8 +440,6 @@ class TestGroundMovement(unittest.TestCase):
                          arrival['float_world'])
         self.assertEqual(movement.heading, arrival['heading'])
 
-        with self.assertRaises(UnsupportedRoute):
-            world.plan_bounded(start, (75, 83))
 
         rejected = GroundMovement(use_native_occupancy=True,
                                   native_snapshot_id=snapshot_id)
@@ -470,6 +464,76 @@ class TestGroundMovement(unittest.TestCase):
             rejected.current_cell, rejected.next_cell, rejected._cell_pending,
             rejected.tick_ms, rejected.camera,
         ), before)
+
+    def test_native_southeast_indirect_route_uses_exact_admitted_snapshot(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
+            evidence = json.load(stream)
+        sample = next(item for item in evidence['route_observations']
+                      if item['label'] == 'iteration1123-southeast-indirect-detour')
+        snapshot_id = sample['occupancy_snapshot_id']
+        start, target = tuple(sample['start_cell']), tuple(sample['target_cell'])
+        self.assertGreater(target[0], start[0])
+        self.assertGreater(target[1], start[1])
+
+        with self.assertRaisesRegex(ValueError, 'not unique'):
+            NativeRouteWorld.load_native_occupancy(snapshot_id + '-missing')
+
+        world = NativeRouteWorld.load_native_occupancy(snapshot_id)
+        self.assertTrue(world.native_occupancy_enabled)
+        self.assertEqual(world.control_cell, start)
+        self.assertIsNone(world.direct_route(start, target))
+        self.assertEqual([list(cell) for cell in world.plan_bounded(start, target)],
+                         sample['native_route_buffer'])
+
+        movement = GroundMovement(use_native_occupancy=True,
+                                  native_snapshot_id=snapshot_id)
+        self.assertEqual(movement.route_world.control_cell, start)
+        self.assertIsNone(movement.route_world.direct_route(start, target))
+        wx, wy = target[0] * 12 + 6, target[1] * 9 + 4
+        self.assertTrue(movement.command_screen(
+            wx - movement.camera[0], wy - movement.camera[1], 0))
+        self.assertIsNone(movement.route_error)
+        self.assertEqual([list(cell) for cell in movement.route],
+                         sample['native_route_buffer'])
+        intermediate_targets = [movement.intermediate_target]
+        now = 0
+        for _ in range(3000):
+            now += movement.tick_ms + 1
+            movement.advance(now)
+            if movement.intermediate_target != intermediate_targets[-1]:
+                intermediate_targets.append(movement.intermediate_target)
+            if not movement.moving:
+                break
+        self.assertFalse(movement.moving)
+        self.assertIsNone(movement.route_error)
+        self.assertEqual(intermediate_targets,
+                         [tuple(cell) for cell in sample['native_route_buffer'][:-1]])
+        arrival = sample['native_arrival']
+        self.assertEqual(list(movement.controlled.world_position),
+                         arrival['position'])
+        self.assertEqual(list(movement.controlled.float_world),
+                         arrival['float_world'])
+        self.assertEqual(movement.destination, tuple(sample['target_cell']))
+        self.assertEqual(movement.heading, arrival['heading'])
+
+    def test_native_bounded_planner_rejects_nonmonotonic_route(self):
+        data = {
+            'terrain_patch': {
+                'bounds': [0, 0, 30, 30],
+                'blocked_cells': [[12, y] for y in range(4, 30)],
+            },
+            'native_dimensions': [40, 40],
+            'controlled_entity_id': 1,
+        }
+        world = NativeRouteWorld(data)
+        start, target = (11, 10), (13, 11)
+        route = world.plan(start, target)
+        self.assertIsNotNone(route)
+        self.assertTrue(any(y < start[1] for _, y in route))
+        self.assertTrue(any(y > start[1] for _, y in route))
+        with self.assertRaises(UnsupportedRoute):
+            world.plan_bounded(start, target)
 
     def test_admitted_native_snapshot_default_is_the_retained_viewer_frame(self):
         default = GroundMovement(use_native_occupancy=True)

@@ -1,0 +1,231 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1124,
+  "cycle_id": "RE-C043",
+  "cycle_revision": 2,
+  "title": "Native-backed southeast indirect RL_5 movement integrated and accepted in Tk at scales 1 and 2",
+  "status": "NATIVE_BACKED_SE_INDIRECT_PORT_ACCEPTED",
+  "method": "Compared the exact Iteration1123 native route and settled arrival with the existing bounded planner and movement consumer. Extended only the existing monotonic diagonal admission. Verified the exact captured occupancy snapshot, missing-snapshot refusal and valid retry through the actual loader, then exercised the ordinary RL_5 Tk viewer with a southeast-only connection ablation, restoration, same-click retry, current-camera follow and subsequent command.",
+  "uncertainty_reduced": [
+    "The captured occupancy snapshot iteration1123-southeast-detour-command has start [73,81], target [76,84], no direct route, and route [[75,84],[76,84],[76,84]]. The existing NativeRouteWorld loader and GroundMovement reproduce that route and the captured settled position [918,760], float [918.5780029296875,760.1158447265625], heading 6.",
+    "NativeRouteWorld.plan_bounded now admits this supported southeast monotonic slice alongside the existing northwest, northeast and southwest slices; a separate forced nonmonotonic route remains rejected. The missing snapshot ID fails through the actual loader with 'native viewer occupancy snapshot is not unique', then the exact valid snapshot loads and the real movement command completes.",
+    "At realized Tk scales 1 and 2, ablation of only the southeast connection produced visible refusal text and an exactly unchanged mover state. The original planner method was restored and the same ordinary click was accepted, traversed the exact native route and settled at the captured position/float/heading with tb_stay presentation.",
+    "The real PORT_ONLY follow button moved the camera from [176,294] to [176,342]. The same screen point resolved to [75,84] with the current camera and [75,79] with the stale camera; the subsequent ordinary command reached [75,84]. Display reconstruction checked 14 post-follow samples with zero pixel mismatches at each scale."
+  ],
+  "new_executable_gameplay_behavior": [
+    "The existing RL_5 bounded route/movement path now executes a native-backed southeast indirect route when the exact admitted occupancy snapshot supports it. This adds one captured spatial case, not general southeast navigation."
+  ],
+  "implementation": {
+    "production_code_changed": [
+      "replay/ground_routes.py",
+      "replay/ground_movement.py",
+      "replay/input_play.py"
+    ],
+    "executable_behavior_added": "NativeRouteWorld.plan_bounded accepts all four corroborated monotonic diagonal slices while retaining explicit rejection for nonmonotonic routes. Existing callers and the route queue are reused; no second planner or per-target route was added.",
+    "tests_changed": [
+      "tests/test_ground_movement.py",
+      "tests/test_omp_specialist_bridge.py",
+      "tests/run_all.py"
+    ],
+    "documentation_changed": [
+      "replay/README.md"
+    ]
+  },
+  "verification": {
+    "artifacts": [
+      "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "runs/iteration1124-se-movement-integration/build_harness.py",
+      "runs/iteration1124-se-movement-integration/viewer_verify.py",
+      "runs/iteration1124-se-movement-integration/harness-build.json",
+      "runs/iteration1124-se-movement-integration/restored-scale1/viewer-result.json",
+      "runs/iteration1124-se-movement-integration/restored-scale1/02-se-ablation-rejected.png",
+      "runs/iteration1124-se-movement-integration/restored-scale1/04-se-arrival.png",
+      "runs/iteration1124-se-movement-integration/restored-scale1/05-follow-camera.png",
+      "runs/iteration1124-se-movement-integration/restored-scale1/06-post-follow-arrival.png",
+      "runs/iteration1124-se-movement-integration/restored-scale1/07-final.png",
+      "runs/iteration1124-se-movement-integration/restored-scale2/viewer-result.json",
+      "runs/iteration1124-se-movement-integration/restored-scale2/02-se-ablation-rejected.png",
+      "runs/iteration1124-se-movement-integration/restored-scale2/04-se-arrival.png",
+      "runs/iteration1124-se-movement-integration/restored-scale2/05-follow-camera.png",
+      "runs/iteration1124-se-movement-integration/restored-scale2/06-post-follow-arrival.png",
+      "runs/iteration1124-se-movement-integration/restored-scale2/07-final.png"
+    ],
+    "native_snapshot": {
+      "snapshot_id": "iteration1123-southeast-detour-command",
+      "start_cell": [
+        73,
+        81
+      ],
+      "target_cell": [
+        76,
+        84
+      ],
+      "direct_route": null,
+      "route": [
+        [
+          75,
+          84
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          76,
+          84
+        ]
+      ],
+      "settled_position": [
+        918,
+        760
+      ],
+      "settled_float": [
+        918.5780029296875,
+        760.1158447265625
+      ],
+      "heading": 6
+    },
+    "snapshot_loader": {
+      "missing_id": "iteration1123-southeast-detour-command-missing",
+      "failure": "ValueError: native viewer occupancy snapshot is not unique",
+      "valid_retry": "iteration1123-southeast-detour-command",
+      "valid_retry_route": [
+        [
+          75,
+          84
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          76,
+          84
+        ]
+      ],
+      "test": "tests/test_ground_movement.py::test_native_southeast_indirect_route_uses_exact_admitted_snapshot"
+    },
+    "tests": {
+      "ground_movement": {
+        "command": "python tests/test_ground_movement.py",
+        "result": "30 tests passed"
+      },
+      "specialist_bridge": {
+        "command": "python tests/test_omp_specialist_bridge.py",
+        "result": "6 tests passed"
+      },
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "result": "516 tests passed"
+      }
+    },
+    "tk_consumer": {
+      "scale1": {
+        "result": "clean_exit true; errors 0; callback tracebacks 0",
+        "ablation": "visible refusal; mover state before/after identical",
+        "restored_retry_route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "native_arrival": [
+          918,
+          760
+        ],
+        "follow_camera": [
+          [
+            176,
+            294
+          ],
+          [
+            176,
+            342
+          ]
+        ],
+        "current_camera_cell": [
+          75,
+          84
+        ],
+        "stale_camera_cell": [
+          75,
+          79
+        ],
+        "post_follow_arrival_cell": [
+          75,
+          84
+        ],
+        "post_follow_pixel_samples": 14,
+        "pixel_mismatches": 0
+      },
+      "scale2": {
+        "result": "clean_exit true; errors 0; callback tracebacks 0",
+        "ablation": "visible refusal; mover state before/after identical",
+        "restored_retry_route": [
+          [
+            75,
+            84
+          ],
+          [
+            76,
+            84
+          ],
+          [
+            76,
+            84
+          ]
+        ],
+        "native_arrival": [
+          918,
+          760
+        ],
+        "follow_camera": [
+          [
+            176,
+            294
+          ],
+          [
+            176,
+            342
+          ]
+        ],
+        "current_camera_cell": [
+          75,
+          84
+        ],
+        "stale_camera_cell": [
+          75,
+          79
+        ],
+        "post_follow_arrival_cell": [
+          75,
+          84
+        ],
+        "post_follow_pixel_samples": 14,
+        "pixel_mismatches": 0
+      },
+      "native_game_launched": false,
+      "normal_quit": true
+    },
+    "evidence_kind": "PROVEN_UNIT + PROVEN_TK_CONSUMER"
+  },
+  "remaining_limits": [
+    "This verifies one matched native-backed southeast route and its current-camera continuation, not arbitrary southeast paths, dynamic NPC/formation behavior or a general planner.",
+    "Follow camera and presentation remain PORT_ONLY; the native game was not launched for this integration/consumer acceptance run.",
+    "The whole project is NOT complete; RE-C043 still requires its independent review and the workflow's remaining transition/reporting gates."
+  ],
+  "next_milestone": "Submit the achieved RE-C043 r2 outcome to the required independent re-strategist review before any new iteration begin; preserve the two consumed starts and all accounting. The whole project remains incomplete.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1124
+  }
+}

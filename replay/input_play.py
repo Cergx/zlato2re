@@ -21,8 +21,9 @@ world restores.
 `--smoke` checks only the record-backed l1_3 checkpoints and exits without
 launching GoldenLand. `--play rl_5` runs the native-supported movement corridor
 at scale 1. Left clicks command entity1 through the captured native occupancy
-snapshot: direct routes plus recovered north/west, north/east and south/west
-indirect slices, while the separate frozen synthetic control remains synthetic.
+snapshot: direct routes plus monotonic recovered north/west, north/east,
+south/west and south/east indirect slices. The frozen synthetic control remains
+separate and synthetic.
 H/J/K/L change only its independent camera.
 """
 import os
@@ -842,7 +843,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click outlined, passable cells '
                   'inside the sampled 26×26 terrain patch. Direct routes are checked '
                   'against terrain and one immutable native occupancy snapshot; '
-                  'indirect routing is limited to recovered north/west, north/east and south/west slices. '
+                  'indirect routing is limited to recovered monotonic north/west, north/east, south/west and south/east slices. '
                   'Commands retarget while moving and may return after arrival. Entity 1 '
                   'turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. '
                   'PORT_ONLY follow is opt-in, centers the actor in the unobscured '

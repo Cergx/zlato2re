@@ -343,9 +343,9 @@ class NativeRouteWorld:
         """Use the native planner only within independently backed slices.
 
         14010D38's ordered search and 14D70 compression are direction-agnostic.
-        Raw route/arrival evidence currently supports north/west, north/east,
-        and south/west indirect paths. Require every compressed waypoint to
-        remain in one such slice; the other southward directions stay rejected.
+        Matched raw route/arrival evidence supports monotonic indirect paths in
+        all four diagonal quadrants. Keep each compressed waypoint within one
+        of those slices; nonmonotonic paths remain outside this contract.
         """
         route = self.plan(start, destination)
         if route is None:
@@ -353,8 +353,8 @@ class NativeRouteWorld:
         northwest = all(x <= start[0] and y <= start[1] for x, y in route)
         northeast = all(x >= start[0] and y <= start[1] for x, y in route)
         southwest = all(x <= start[0] and y >= start[1] for x, y in route)
-        if not (northwest or northeast or southwest):
+        southeast = all(x >= start[0] and y >= start[1] for x, y in route)
+        if not (northwest or northeast or southwest or southeast):
             raise UnsupportedRoute(
-                'native route leaves the recovered north/west, north/east, '
-                'and south/west slices')
+                'native route leaves the four recovered monotonic diagonal slices')
         return route

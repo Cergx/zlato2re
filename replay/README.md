@@ -240,16 +240,18 @@ Terrain comes from the verified 26×26 tile patch `[54,64,80,90]`. By default th
 `movement759-distinct-detour-command` occupancy snapshot supplies the native
 actor IDs and their clipped 3×3 footprints; an explicit `--native-snapshot
 <id>` admits another raw captured command-time frame from the same evidence
-file (e.g. `iteration1006-northeast-detour-command` or
-`iteration1046-southwest-detour-command`), labelled as an admitted capture.
-Normal play checks both terrain and that fixed occupancy map. Direct
-clear rays remain supported in all four diagonal quadrants. If an otherwise
-direct ray is blocked, the mapped native ordered-queue route search and
-waypoint compression are used only while the compressed route stays inside a
-directionally corroborated slice relative to the start cell: west/north
-(`x <= start`, `y <= start`), east/north (`x >= start`, `y <= start`), and
-west/south (`x <= start`, `y >= start`). The fixed route buffer and duplicate
-terminal destination follow the observed native layout.
+file (e.g. `iteration1006-northeast-detour-command`,
+`iteration1046-southwest-detour-command`, or
+`iteration1123-southeast-detour-command`), labelled as an admitted capture.
+Normal play checks both terrain and that fixed occupancy map. Direct clear rays
+remain supported in all four diagonal quadrants. If an otherwise direct ray is
+blocked, the mapped native ordered-queue route search and waypoint compression
+are used only while the compressed route stays inside a directionally
+corroborated slice relative to the start cell: west/north (`x <= start`,
+`y <= start`), east/north (`x >= start`, `y <= start`), west/south
+(`x <= start`, `y >= start`), or east/south (`x >= start`, `y >= start`).
+The fixed route buffer and duplicate terminal destination follow the observed
+native layout.
 
 The snapshot-backed indirect command `(73,81)->(55,70)` calculates
 `[(61,76),(55,70),(55,70)]`, matching its independent raw native route and
@@ -266,11 +268,17 @@ from terrain, occupancy and the requested destination. Camera origin remains
 separate from entity position for screen-to-world commands. The viewer highlights
 the terrain patch and shows the route to the controlled entity's actual world cell.
 
-This is a bounded, static-world route contract, not general pathfinding.
-South/east indirect routes and compressed paths that leave the three
-corroborated slices remain rejected. The west/south slice is supported only
-inside its bounded direction checks; it does not imply unrestricted southward
-support. The old `(73,81)->(58,68)` iteration758 route remains an inference
+The Iteration1123 raw command-time frame records one ordinary mouse down/up
+with entity 1 selected at `[73,81]`; world cursor `[918,760]` targets `[76,84]`
+through the captured 3×3 footprint of entity 3 at `[77,81]`. The native
+indirect route `[[75,84],[76,84],[76,84]]` matches the calculated route and
+settled arrival `[918,760]`, float `[918.5780029296875,760.1158447265625]`,
+heading 6. This is one matched southeast path, not broad southward coverage.
+
+The four corroborated monotonic diagonal slices are limited to their direction
+checks; compressed paths that leave those slices remain rejected. The
+Iteration1123 southeast frame establishes one matched route, not arbitrary
+southeast navigation. The old `(73,81)->(58,68)` iteration758 route remains an inference
 under reconstructed occupancy: its raw occupancy frame was not retained. A
 later raw native capture for the same target has different actor positions and
 matches the calculated route for that captured state; it does not retroactively

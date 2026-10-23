@@ -1,0 +1,204 @@
+{
+  "base": "runs/iteration1014-acceptance-composition/viewer_verify.py",
+  "base_sha256": "53dca3086ca6dfd275b5071dce007e7debbf88621ec40ec13b6d611d9ababf9d",
+  "generated": "runs/iteration1124-se-movement-integration/viewer_verify.py",
+  "generated_sha256": "6510d8fef3fe5e648008db325c86149acb1b391e77ce41c28d1e2dbd3bdf433a",
+  "patches": [
+    {
+      "old": "\"\"\"Iteration1013 actual-Tk acceptance of the RE-C028 movement-robustness repair.\n\nThe retained C028 failure (runs/iteration1009-presentation/observed-mover-assertion.txt)\nwas a frozen RL_5 viewer: the south return (76,68)->(76,77) reached world (918,697)\n= cell (76,77), whose prospective neighbour (76,78) is occupied by another actor.\nThe occupancy replan then asked the planner for a route from the destination cell to\nITSELF, the planner answered with a one-cell route whose waypoint was the actor's\nown cell, and the segment selector raised a bare AssertionError out of the Tk\nmovement tick. The tick stopped rescheduling, so the world froze with moving=True\nand every later click was ignored.\n\nThis harness drives the REAL viewer through its REAL Label <Button-1> ground bind\nwith the retained admitted1006 world input and checks the C028 contract:\n\n  1. NE DETOUR (76,77): the already-supported indirect route still arrives at the\n     retained Iteration1006 native oracle (cell, float, heading).\n  2. NORTH EXTENSION (76,68): the already-supported direct route still arrives at\n     the retained native oracle float.\n  3. THE RETURN (76,77): the retained failing command must NOT freeze the viewer.\n     The Tk movement tick must keep rescheduling, no unhandled traceback may\n     escape into the consumer, the mover must settle (moving=False) instead of\n     freezing at moving=True, and the status must be honest.\n  4. SUBSEQUENT VALID COMMAND: the viewer must still move, animate and settle.\n     A frozen viewer would fail here, so this is the discriminating check.\n  5. REJECTION DURING ACTIVE MOVEMENT: an unsupported target clicked while the\n     mover is active must be rejected without disturbing the active destination,\n     published float or processed clock.\n  6. HUD BAND: a click in the declared-art HUD band still issues no command.\n\nRun once per scale:\n  python runs/iteration1013-return-recovery/viewer_verify.py --scale 1\n  python runs/iteration1013-return-recovery/viewer_verify.py --scale 2\n\"\"\"",
+      "new": "\"\"\"Iteration1124 actual-Tk acceptance of the captured RL_5 southeast route.\n\nThe real viewer receives one deliberately ablated southeast command, must refuse\nit without changing mover state, then restores the production route method and\naccepts the same ordinary click. The harness verifies the captured native route\nand exact settled cell/float/heading, rendered movement, the real PORT_ONLY follow\nbutton, and a subsequent command resolved through the moved camera. Normal Quit\nmust leave no callback traceback, including during teardown.\n\nRun once at each realized scale:\n  python runs/iteration1124-se-movement-integration/viewer_verify.py --scale 1 --run-tag restored-scale1\n  python runs/iteration1124-se-movement-integration/viewer_verify.py --scale 2 --run-tag restored-scale2\n\"\"\"",
+      "count": 1
+    },
+    {
+      "old": "SNAPSHOT_ID = 'iteration1006-northeast-detour-command'",
+      "new": "SNAPSHOT_ID = 'iteration1123-southeast-detour-command'",
+      "count": 1
+    },
+    {
+      "old": "NE_CELL = [76, 77]",
+      "new": "NE_CELL = [76, 84]",
+      "count": 1
+    },
+    {
+      "old": "NE_POSITION = [915, 697]",
+      "new": "NE_POSITION = [918, 760]",
+      "count": 1
+    },
+    {
+      "old": "NE_FLOAT = [915.74755859375, 697.521728515625]",
+      "new": "NE_FLOAT = [918.5780029296875, 760.1158447265625]",
+      "count": 1
+    },
+    {
+      "old": "FOLLOW_TARGET = [78, 68]",
+      "new": "FOLLOW_TARGET = [75, 84]",
+      "count": 1
+    },
+    {
+      "old": "# The retained Iteration1008 follow-camera target. Issued from the camera the\n# REAL follow button produced after the repaired return, it resolves to the\n# intended world cell, while the stale pre-follow camera resolves the identical\n# screen point to a different cell.",
+      "new": "# A west-adjacent cell tests a subsequent command through current-camera mapping.",
+      "count": 1
+    },
+    {
+      "old": "# The cell the rejection phase walks to so the mover is genuinely ACTIVE. It is\n# a supported direct ray from the post-follow position (78,68) and is NOT the\n# cell the actor already occupies, so the command is not a no-op.",
+      "new": "# The copied rejection and return phases are not scheduled by Iteration1124.",
+      "count": 1
+    },
+    {
+      "old": "# The retained C028 return target. The arrival float of this PORT_ONLY recovery\n# is calculated, not native-corroborated: the retained native capture only\n# covers the NE detour and the north extension.",
+      "new": "# Base-phase values are retained only for unscheduled callback definitions.",
+      "count": 1
+    },
+    {
+      "old": "The RE-C028 review found that a run's JSON did not pin which module\n    version produced it, so a deliberate old-code ablation could overwrite the\n    acceptance artifact without that being visible in the file. Recording the\n    hashes of the ACTUAL modules under test makes every run attributable to the\n    code that produced it.",
+      "new": "Recording the actual module and evidence hashes makes each run\n    attributable to the code that produced it.",
+      "count": 1
+    },
+    {
+      "old": "out = ROOT / 'runs' / 'iteration1014-acceptance-composition' / tag",
+      "new": "out = ROOT / 'runs' / 'iteration1124-se-movement-integration' / tag",
+      "count": 1
+    },
+    {
+      "old": "        def start():\n            assert movement.native_snapshot_id == SNAPSHOT_ID, movement_state()\n            assert list(movement.controlled.world_position) == START_WORLD, movement_state()\n            assert list(movement.camera) == CAMERA_PRE_FOLLOW, movement_state()\n            idle = presentation_state()\n            assert idle['anim'] == 'tb_stay', idle\n            events.append({'name': 'idle-start', 'scale': scale, 'fresh': True,\n                           'presentation': idle, 'movement': movement_state()})\n            snapshot('01-idle-start')\n            issue(NE_CELL, 10, 1600, lambda series: guarded(lambda: walk_done(series)),\n                  'ne-detour')",
+      "new": "        def start():\n            assert movement.native_snapshot_id == SNAPSHOT_ID, movement_state()\n            assert list(movement.controlled.world_position) == START_WORLD, movement_state()\n            assert list(movement.camera) == CAMERA_PRE_FOLLOW, movement_state()\n            idle = presentation_state()\n            assert idle['anim'] == 'tb_stay', idle\n            events.append({'name': 'idle-start', 'scale': scale, 'fresh': True,\n                           'presentation': idle, 'movement': movement_state()})\n            snapshot('01-idle-start')\n\n            before_ablation = active_state()\n            production_plan_bounded = NativeRouteWorld.plan_bounded\n            NativeRouteWorld.plan_bounded = _without_southeast\n            try:\n                rejected_click = click_cell(NE_CELL)\n                after_ablation = active_state()\n                assert movement.route_error == SE_ABLATION_ERROR, movement_state()\n                assert not movement.moving, movement_state()\n                assert after_ablation == before_ablation, (\n                    before_ablation, after_ablation)\n                visible_status = []\n                for label in labels:\n                    try:\n                        if label.winfo_exists():\n                            text = str(label.cget('text'))\n                            if SE_ABLATION_ERROR in text:\n                                visible_status.append(text)\n                    except tkinter.TclError:\n                        pass\n                assert visible_status, movement.route_error\n                events.append({'name': 'se-route-ablation-refusal',\n                               'scale': scale, 'fresh': True,\n                               'target': list(NE_CELL),\n                               'route_error': movement.route_error,\n                               'visible_status_texts': visible_status,\n                               'click': rejected_click,\n                               'mover_state_before': jsonable(before_ablation),\n                               'mover_state_after': jsonable(after_ablation)})\n                snapshot('02-se-ablation-rejected')\n            finally:\n                NativeRouteWorld.plan_bounded = production_plan_bounded\n            assert NativeRouteWorld.plan_bounded is production_plan_bounded\n            events.append({'name': 'se-route-gate-restored', 'scale': scale,\n                           'method_restored': True})\n\n            def retry_same_command():\n                accepted_click = click_cell(NE_CELL)\n                assert movement.destination == tuple(NE_CELL), movement_state()\n                assert [list(cell) for cell in movement.route] == SE_ROUTE, movement_state()\n                assert movement.route_error is None, movement_state()\n                assert list(movement.controlled.world_position) == START_WORLD, movement_state()\n                events.append({'name': 'se-route-same-click-retry-accepted',\n                               'scale': scale, 'fresh': True,\n                               'target': list(NE_CELL),\n                               'route': [list(cell) for cell in movement.route],\n                               'click': accepted_click,\n                               'movement': movement_state()})\n                snapshot('03-se-retry-start')\n                sample_series(10, 1600,\n                              lambda series: guarded(lambda: walk_done(series)),\n                              'se-detour')\n\n            settle_clock(lambda: guarded(retry_same_command))",
+      "count": 1
+    },
+    {
+      "old": "            assert turning, ('no turning:true sample was observed', trace(series)[:6])\n            turn_positions = {tuple(s['world']) for s in turning}\n            assert len(turn_positions) == 1, ('the turn held position?', turn_positions)",
+      "new": "            turn_positions = {tuple(s['world']) for s in turning}\n            if turning:\n                assert len(turn_positions) == 1, ('the turn held position?', turn_positions)",
+      "count": 1
+    },
+    {
+      "old": "'ne-detour-native-oracle'",
+      "new": "'se-detour-native-oracle'",
+      "count": 1
+    },
+    {
+      "old": "'criterion': 'retained Iteration1006 native arrival'",
+      "new": "'criterion': 'Iteration1123 captured southeast native arrival'",
+      "count": 1
+    },
+    {
+      "old": "snapshot('02-ne-arrival')",
+      "new": "snapshot('04-se-arrival')",
+      "count": 1
+    },
+    {
+      "old": "            root.after(120, lambda: guarded(north_phase))",
+      "new": "            root.after(120, lambda: guarded(follow_phase))",
+      "count": 1
+    },
+    {
+      "old": "            root.after(120, lambda: guarded(idle_window))",
+      "new": "            root.after(120, lambda: guarded(finish))",
+      "count": 1
+    },
+    {
+      "old": "            # The honest final status: the last command the viewer actually\n            # ACCEPTED was the rejection phase's move to (76,68), and the\n            # bounded error from its deliberate unsupported click is still the\n            # displayed status. The modal-excluded click that followed did not\n            # change it (asserted in the modal phase against the pre-modal\n            # value), so the status is exactly what the viewer last reported.",
+      "new": "            # Final state after the restored southeast route and current-camera command.",
+      "count": 1
+    },
+    {
+      "old": "            assert movement.route_error == (\n                'Target lies outside the captured terrain patch'), movement_state()",
+      "new": "            assert movement.route_error is None, movement_state()",
+      "count": 1
+    },
+    {
+      "old": "            assert movement.destination == tuple(REJECTION_MOVE_CELL), movement_state()",
+      "new": "            assert movement.destination == tuple(FOLLOW_TARGET), movement_state()\n            assert movement.current_cell == tuple(FOLLOW_TARGET), movement_state()",
+      "count": 1
+    },
+    {
+      "old": "snapshot('11-final')",
+      "new": "snapshot('07-final')",
+      "count": 1
+    },
+    {
+      "old": "            # From here on the viewer is shutting down. The retained C027 run\n            # log shows the same pre-existing Tk teardown race (a queued\n            # movement_tick calling focus_force() on a destroyed root), so\n            # teardown-phase callback errors are recorded separately from the\n            # acceptance phase instead of being silently mixed in.",
+      "new": "            # Normal Quit must cancel the viewer's owned callbacks before Tk is destroyed.",
+      "count": 1
+    },
+    {
+      "old": "            \"\"\"(4) The REAL follow button, composed with the recovery.\n\n            The RE-C028 r1 review found that both Iteration1013 runs used the\n            fixed camera (176,294) and never invoked the real follow control.\n            This phase runs it right after the repaired return, where the\n            actor's float is (918.709...,697.558...) in cell (76,77): the\n            follow policy then moves the camera to (176,342), the SAME camera\n            the retained Iteration1008 capture reached. A command issued from\n            that actual camera must resolve to the intended world cell, while\n            the stale pre-follow camera resolves the identical screen point to\n            a different cell.\n            \"\"\"",
+      "new": "            \"\"\"Use the real follow button, then prove current-camera input.\"\"\"",
+      "count": 1
+    },
+    {
+      "old": "# The screen point of the retained Iteration1008 target (78,68).",
+      "new": "# The screen point of the adjacent current-camera target.",
+      "count": 1
+    },
+    {
+      "old": "                           'arrival_float_basis': ('PORT_ONLY calculated: the '\n                                                   'post-recovery leg starts '\n                                                   'from the repaired south '\n                                                   'return at (918.709...,'\n                                                   '697.558...), so it is a '\n                                                   'different leg from the '\n                                                   'retained Iteration1008 one '\n                                                   'that started at (76,68). '\n                                                   'The retained 1008 arrival '\n                                                   'world (942,616) therefore '\n                                                   'does NOT apply here; the '\n                                                   'arrival CELL is the '\n                                                   'retained target, the '\n                                                   'exact float is calculated.'),\n                           'retained_iteration1008_arrival_world': [942, 616],",
+      "new": "                           'arrival_float_basis': ('PORT_ONLY calculated from '\n                                                   'this post-follow command; '\n                                                   'the native oracle covers '\n                                                   'the preceding SE arrival.'),",
+      "count": 1
+    },
+    {
+      "old": "root.after(120000, lambda: guarded(lambda: (_ for _ in ()).throw(\n            TimeoutError('bounded iteration1013 viewer run timed out'))))",
+      "new": "root.after(120000, lambda: guarded(lambda: (_ for _ in ()).throw(\n            TimeoutError('bounded iteration1124 viewer run timed out'))))",
+      "count": 1
+    },
+    {
+      "old": "'iteration': 'Iteration1014', 'cycle_id': 'RE-C028'",
+      "new": "'iteration': 'Iteration1124', 'cycle_id': 'RE-C043'",
+      "count": 1
+    },
+    {
+      "old": "'retained_failure': 'runs/iteration1009-presentation/observed-mover-assertion.txt',",
+      "new": "'native_route_observation': 'evidence/scenarios/slot1-rl5-terrain-detours.json#iteration1123-southeast-indirect-detour',",
+      "count": 1
+    },
+    {
+      "old": "'events': events, 'errors': errors, 'clean_exit': not errors,",
+      "new": "'events': events, 'errors': errors,\n              'clean_exit': not errors and not counters['tracebacks'],",
+      "count": 1
+    },
+    {
+      "old": "    return 0 if not errors else 1",
+      "new": "    return 0 if result['clean_exit'] else 1",
+      "count": 1
+    },
+    {
+      "old": "NE_CELL",
+      "new": "SE_CELL",
+      "count": 6
+    },
+    {
+      "old": "NE_POSITION",
+      "new": "SE_POSITION",
+      "count": 2
+    },
+    {
+      "old": "NE_FLOAT",
+      "new": "SE_FLOAT",
+      "count": 2
+    },
+    {
+      "old": "NE_HEADING",
+      "new": "SE_HEADING",
+      "count": 2
+    },
+    {
+      "old": "# (1) The already-supported NE detour keeps its native oracle.",
+      "new": "# The captured southeast detour must match its native oracle.",
+      "count": 1
+    },
+    {
+      "old": "SE_CELL = [76, 84]\n",
+      "new": "SE_CELL = [76, 84]\nSE_ROUTE = [[75, 84], [76, 84], [76, 84]]\nSE_ABLATION_ERROR = 'Iteration1124 southeast direction connection ablated'\n",
+      "count": 1
+    },
+    {
+      "old": "            assert movement.heading == SE_HEADING, movement_state()\n",
+      "new": "            assert movement.heading == SE_HEADING, movement_state()\n            assert movement.current_cell == tuple(SE_CELL), movement_state()\n            assert movement.destination == tuple(SE_CELL), movement_state()\n            assert [list(cell) for cell in movement.route] == SE_ROUTE, movement_state()\n",
+      "count": 1
+    },
+    {
+      "old": "from replay import input_play  # noqa: E402\n",
+      "new": "from replay import input_play  # noqa: E402\nfrom ground_routes import NativeRouteWorld, UnsupportedRoute  # noqa: E402\n\ndef _without_southeast(self, start, destination):\n    route = self.plan(start, destination)\n    if route is None:\n        return None\n    northwest = all(x <= start[0] and y <= start[1] for x, y in route)\n    northeast = all(x >= start[0] and y <= start[1] for x, y in route)\n    southwest = all(x <= start[0] and y >= start[1] for x, y in route)\n    if not (northwest or northeast or southwest):\n        raise UnsupportedRoute(SE_ABLATION_ERROR)\n    return route\n",
+      "count": 1
+    }
+  ],
+  "syntax_checked": true
+}

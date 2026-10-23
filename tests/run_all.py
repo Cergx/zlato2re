@@ -53,7 +53,7 @@ FLOORS = {
     'test_travel.py': 8,
     'test_progress.py': 6,
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,
-    'test_ground_movement.py': 28,
+    'test_ground_movement.py': 30,
     'test_tdsc.py': 6,
     'test_sdsc.py': 3,
     'test_render_exits.py': 6,
