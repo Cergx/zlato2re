@@ -322,8 +322,10 @@ class TestGroundMovement(unittest.TestCase):
             all(x <= start[0] and y >= start[1] for x, y in native_route),
             all(x >= start[0] and y >= start[1] for x, y in native_route),
         )
-        # The compressed centerline ray samples [66,80], but the calculated
-        # float consumer crosses occupied [66,79] before its first waypoint.
+        self.assertFalse(any(quadrants))
+        # Iteration1133's diagnostic consumer trace entered captured-occupied
+        # [66,79] after the clear compression sample [66,80]. It is not native
+        # collision evidence; this ordinary path must remain bounded below.
         self.assertTrue(world.visible(start, tuple(native_route[0]), conservative=False))
         self.assertEqual(world.obstacle((66, 80)), -1)
         self.assertEqual(world.obstacle((66, 79)), 2)
@@ -333,16 +335,45 @@ class TestGroundMovement(unittest.TestCase):
         movement = GroundMovement(
             use_native_occupancy=True,
             native_snapshot_id=sample['occupancy_snapshot_id'])
-        start_world = (start[0] * 12 + 6, start[1] * 9 + 4)
+        # Restore the captured pose/timing and route buffer into represented fields.
+        # Native path_count/path_cells has no GroundMovement counterpart.
+        native_before = sample['native_precommand']
+        start_world = tuple(native_before['position'])
+        start_float = tuple(native_before['float_world'])
         movement.restore_position(
-            start_world, tuple(map(float, start_world)),
-            movement.camera, movement.heading, False)
+            start_world, start_float, movement.camera,
+            native_before['heading'], False)
+        movement.tick_ms = native_before['tick_ms']
+        movement._last_tick = native_before['tick_clock']
+        movement.destination = tuple(native_before['destination'])
+        movement.velocity = tuple(native_before['velocity'])
+        movement._next_world = tuple(native_before['next_float'])
+        movement.route = tuple(tuple(cell) for cell in native_before['route_cells'])
+        movement.route_index = native_before['route_remaining_index']
+        movement.route_retry = native_before['route_retry']
+        movement._cell_pending = bool(native_before['route_cell_transition_pending'])
+        before = (
+            movement.controlled.float_world, movement.controlled.world_position,
+            movement.current_cell, movement.next_cell, movement.destination,
+            movement.velocity, movement.tick_ms, movement.tick_clock,
+            movement.heading, movement.moving, movement.turning,
+            movement._turn_target, movement._turn_sign, movement._stop_world,
+            movement._next_world, movement.route, movement.route_index,
+            movement.intermediate_target, movement.route_retry,
+            movement._cell_pending)
         self.assertFalse(movement.command_screen(
             target[0] * 12 + 6 - movement.camera[0],
-            target[1] * 9 + 4 - movement.camera[1], 0))
-        self.assertIsNone(movement.destination)
-        self.assertFalse(movement.moving)
-        self.assertEqual(movement.current_cell, start)
+            target[1] * 9 + 4 - movement.camera[1],
+            native_before['global_clock']))
+        self.assertEqual(before, (
+            movement.controlled.float_world, movement.controlled.world_position,
+            movement.current_cell, movement.next_cell, movement.destination,
+            movement.velocity, movement.tick_ms, movement.tick_clock,
+            movement.heading, movement.moving, movement.turning,
+            movement._turn_target, movement._turn_sign, movement._stop_world,
+            movement._next_world, movement.route, movement.route_index,
+            movement.intermediate_target, movement.route_retry,
+            movement._cell_pending))
         self.assertEqual(movement.controlled.world_position, start_world)
 
     def test_native_indirect_routes_use_captured_occupancy_and_calculate_arrivals(self):

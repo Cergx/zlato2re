@@ -20753,5 +20753,15 @@
     "run": "runs/iteration1131-four-slice-stage-attempt16/",
     "outcome": "partial",
     "limits": "No gameplay behavior, new native observation or runtime. Diagnostic injection is not native behavior. Native movement/collision semantics and intended-consumer acceptance remain unresolved; whole project incomplete."
+  },
+  "C044_ITERATION_1134_NATIVE_PRECOMMAND_BOUNDARY": {
+    "CYCLE_ITERATION": "RE-C044 r3/G2, Iteration1134, partial",
+    "PROVEN_RUNTIME": "Retained Iteration1131 sample iteration1131-four-slice-crossing-down records entity1 at world [810,724], float [810.6200561523438,724.0514526367188], current/next/destination cell [67,80], heading2, tick_ms71, tick_clock121122, global_clock121149, velocity [0,0], next_float [810.6200561523438,724.0514526367188], path_count1/path_remaining0/path_cells [[70,80]], and route buffer [[70,80],[67,80],[67,80]] with remaining_index0/retry1. The retained post-command sample has current cell [65,78], destination [70,68], next_float [788.6450805664062,705.9264526367188], velocity [-0.27749231457710266,-4.994861602783203], segment_stop_world [786,660], path cell [65,79], and route [[65,79],[65,73],[70,68],[70,68]]; later arrival is at [70,68].",
+    "PROVEN_STATIC": "tests/test_ground_movement.py::test_native_four_slice_route_is_observed_but_port_rejects_it seeds the captured pose, clocks, route buffer/index/retry and transition-pending state into represented GroundMovement fields. The command at captured global_clock is rejected before segment selection and the represented movement state is unchanged. replay/ground_movement.py command_screen catches UnsupportedRoute from bounded planning before command setup.",
+    "LIMITS": "Native path_count/path_cells have no GroundMovement counterpart. This mismatch is recorded, not established as the cause of bounded route refusal. The one post-command sample and later arrival do not prove first-segment port parity or native collision semantics; no native runtime was launched.",
+    "PRODUCT_EVIDENCE": "evidence/product-iteration-1134.json",
+    "SCENARIO_EVIDENCE": "evidence/scenarios/slot1-rl5-terrain-detours.json route_observations[iteration1131-four-slice-crossing-down].native_precommand",
+    "TEST": "python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py from an empty temporary cwd: 31 tests passed",
+    "DECISION": "Preserve the existing four-slice refusal; no speculative route, collision, or movement behavior change."
   }
 }

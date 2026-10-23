@@ -117,3 +117,17 @@ Resumed the existing begin and reused Iteration1131's exact raw occupancy, route
 
 Focused movement suite: 31 passed. Exact diagnostic details and regression assertion are in `evidence/product-iteration-1133.json`; raw native artifacts remain in `runs/iteration1131-four-slice-stage-attempt16/`. The two-scale intended-consumer matrix and callback-clean Quit remain outstanding. Request the required independent interval review before Iteration1134. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1134, "iteration_id": "Iteration1134", "cycle_id": "RE-C044", "started_utc": "2026-10-23T08:13:50.728996+00:00"} -->
+
+<!-- re-report {"iteration": 1134, "iteration_id": "Iteration1134", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "60095fdc41894b77a950663af903c98d35b8d042c5fcede5cafbedeec0b0d892"} -->
+Iteration1134 (RE-C044 r3/G2) is partial.
+
+Reused the retained Iteration1131 native samples; no new game/runtime launch or input. The exact pre-command integer and fractional position, clocks, velocity, next float, destination, route buffer/index/retry and transition-pending fields are now represented in the movement-consumer test. The captured command still fails closed at bounded route admission, before segment selection, and leaves represented movement state unchanged. The native `path_count/path_cells` queue has no separate `GroundMovement` representation; this difference is recorded but not established as the cause of refusal.
+
+The retained native post-command sample records current cell [65,78], goal [70,68], next float [788.6450805664062,705.9264526367188], velocity [-0.27749231457710266,-4.994861602783203], segment stop [786,660], path cell [65,79], and route [[65,79],[65,73],[70,68],[70,68]]. The later arrival at [70,68] does not provide a first-segment timeline. No port movement parity, route-queue causality or native collision semantics are claimed. The production four-slice refusal remains unchanged.
+
+Verification: `python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py` passed 31 tests from an empty external working directory. The temporary directory remained empty and was removed. No native runtime was started.
+
+Evidence: `evidence/product-iteration-1134.json`, `evidence/scenarios/slot1-rl5-terrain-detours.json`, and central ledger entry `C044_ITERATION_1134_NATIVE_PRECOMMAND_BOUNDARY`. Next iteration1135; C044r3 is at 8/10 starts and 1/3 since review1133, with review due by1136.
+<!-- /re-report -->
