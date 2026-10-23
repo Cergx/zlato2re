@@ -69,3 +69,17 @@ The retained sender source confirms the click projection formula matches the sel
 
 No production behavior changed. Native refusal cause remains unknown; no global negative claim follows. Next: use a fresh exact-frame candidate only if all existing gates hold, avoid repeating [71,73], and distinguish hit-testing from other admission causes.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1130, "iteration_id": "Iteration1130", "cycle_id": "RE-C044", "started_utc": "2026-10-23T04:39:18.287427+00:00"} -->
+
+<!-- re-report {"iteration": 1130, "iteration_id": "Iteration1130", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "4deb98b4b01dc43fb45dd41b9228507e7c25c712dba8b1463c9d06df90d50eee"} -->
+Iteration1130 — RE-C044 r1/G2 — PARTIAL.
+
+No native route attempt or product behavior was produced. Three disposable runtime launches (attempt01–03) reached a visible slot1 gameplay frame, then stopped before ground movement with `RuntimeError: fresh visual gate timed out`. Source inspection identifies that check as waiting for the external `allow-ground-input` file, not a fresh visual/game-state condition. Each run records `reply_selection=NOT_RUN`; no target/candidate command was sent.
+
+The attempted run-local bypass did not reach the generated observer: `prepare_alt_observer.py` defines the source injection but never applies `injection` to `text` before `exec`; the generated attempt03 observer has neither the injected candidate-ranking nor approval-gate replacement markers. This is a harness construction error, not evidence about native route admission. Do not infer any route outcome or rejection from these attempts.
+
+All three runs report owned game/DXWnd termination, restored HKCU, no owned orphans, successful disposable reset with baseline hashes matching and `external_writes=false`; protected authoritative/legacy fingerprints remained stable. No Procmon capture was made, so external writes beyond the recorded disposable-reset boundary are unknown. Production code and tests were unchanged.
+
+The C044 interval has reached its fourth unique start. Next: request the required independent `re-strategist` review via `@slow`, disclose the ineffective injection and repeated pre-input gate failure, and apply its executable decision before any further RE start. No fifth start is recorded here.
+<!-- /re-report -->

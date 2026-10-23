@@ -1,0 +1,70 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1130,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 1,
+  "title": "Four-slice candidate attempt blocked before ground input",
+  "status": "PARTIAL_NO_NATIVE_ROUTE_ATTEMPT",
+  "method": "Resumed the existing Iteration1130 begin without a duplicate start. Prepared a run-local alternative-candidate observer and launched three bounded disposable slot1 runtime attempts. No ground-movement command was issued.",
+  "uncertainty_reduced": [
+    "Attempts01–03 reached a visible slot1 gameplay frame and each ended before ground movement with RuntimeError: fresh visual gate timed out; reply_selection is NOT_RUN in all three runtime observations.",
+    "Source inspection of runs/movement759-terrain-detour-distinct/observe.py:61-82 identifies the timed-out gate as waiting for an external allow-ground-input file, not as a game-state or screenshot condition.",
+    "The attempted run-local gate bypass was not applied: runs/iteration1130-four-slice-stage/prepare_alt_observer.py defines the injection but omits text = text.replace(anchor, anchor + injection, 1) before exec. The generated attempt03 observer has no candidate-ranking or approval-gate replacement markers. This is a harness-construction error, not evidence about native route admission.",
+    "No candidate selection, ground input, native route, traversal, arrival, or native refusal was observed. No conclusion about the four-slice route or native admission follows."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. Only an ignored run-local observer preparation script was created.",
+    "tests_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1130-four-slice-stage/iteration-report.md",
+      "runs/iteration1130-four-slice-stage/prepare_alt_observer.py",
+      "runs/iteration1130-four-slice-stage/native-launch-manifest-attempt03.json",
+      "runs/iteration1130-four-slice-stage/prepared-iteration1005-observer-native-attempt03.py",
+      "runs/iteration1130-four-slice-stage-attempt01/runtime-observation.json",
+      "runs/iteration1130-four-slice-stage-attempt01/runner-console.log",
+      "runs/iteration1130-four-slice-stage-attempt02/runtime-observation.json",
+      "runs/iteration1130-four-slice-stage-attempt02/runner-console.log",
+      "runs/iteration1130-four-slice-stage-attempt03/runtime-observation.json",
+      "runs/iteration1130-four-slice-stage-attempt03/runner-console.log",
+      "runs/iteration1130-four-slice-stage-attempt03/screenshots/before-command.png"
+    ],
+    "attempts": {
+      "count": 3,
+      "status_each": "NOT_RUN / PREREQUISITE_FAILED",
+      "failure_each": "RuntimeError: fresh visual gate timed out before ground movement",
+      "reply_selection_each": "NOT_RUN",
+      "native_candidate_command_sent": false
+    },
+    "cleanup": {
+      "owned_game_and_dxwnd_termination_verified_each_run": true,
+      "hkcu_restored_each_run": true,
+      "disposable_reset_and_baseline_hashes_verified_each_run": true,
+      "reset_external_writes_flag_each_run": false,
+      "owned_orphans_absent_each_run": true,
+      "protected_inputs_stable": true,
+      "procmon_capture": false,
+      "external_writes_beyond_recorded_reset_boundary": "UNKNOWN_NOT_CAPTURED_WITH_PROCMON"
+    },
+    "protected_input_fingerprints": {
+      "authoritative_zlato2": {"file_count": 68, "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"},
+      "authoritative_dxwnd": {"file_count": 2612, "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"},
+      "legacy_zlato2": {"file_count": 76078, "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"}
+    },
+    "evidence_kind": "PROVEN_RUNTIME for the pre-input failures, reported cleanup/reset, and recorded protected-input fingerprints; no native route behavior was exercised."
+  },
+  "remaining_limits": [
+    "The proposed alternative candidate and native route remain untested because the run-local approval-gate replacement was not injected into the generated observer.",
+    "The specific gate failure is not evidence that candidate selection or native routing fails.",
+    "No Procmon capture was used, so external writes beyond the recorded reset boundary are unobserved. The whole project remains incomplete."
+  ],
+  "next_milestone": "C044 r1/G2 has reached its fourth unique start. Request the mandatory independent re-strategist review through @slow, disclose the failed observer injection and pre-input gate failure, and apply the executable review decision before any further RE start.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1130
+  }
+}
