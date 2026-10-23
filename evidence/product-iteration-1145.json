@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "iteration": 1145,
+  "cycle": "RE-C045 r4/G3",
+  "outcome": "partial",
+  "finding": "The Server API answer boundary is now grounded, but it is not joined to ordinary user input. GetServerAPI constructs an object whose vtable base 0x14092ea0 contains +0xb8 -> FUN_1402c5ac and +0xbc -> FUN_1402c6a4. Host opcode dispatcher FUN_00415e88 case 6 calls +0xb8 then conditionally +0xbc; the full host instruction scan found two +0xbc sites, of which only 0x416723 uses DAT_0046d830 (0x40edae uses the distinct DAT_0046d858 object). FUN_1402c5ac guards active-dialogue selector membership and copies a 0xaf-dword context snapshot, or zeroes it on failed guards. FUN_1402c6a4 validates the answer selector and calls FUN_14043a74 with the supplied answer. Reused Iteration1144 evidence traces FUN_14043a74 into same-context synchronous script evaluation and post-return page-list construction. This is a supported API callback/re-evaluation candidate, not proof that ordinary input selects offered reply 2215.",
+  "p387_source": {
+    "source_evidence": [
+      "evidence/product-iteration-1139.json",
+      "evidence/product-iteration-1143.json",
+      "evidence/product-iteration-1144.json"
+    ],
+    "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "branch": "LastPhrase=1055, LastAnswer=10792",
+    "ordered_commands": [
+      "D_Say(2214)",
+      "RS_PersonRemoveItem(Hero,QST_1_0_4,1)",
+      "RS_PersonAddItem(Hero,QST_1_0_5,1)",
+      "unresolved 0x07000003(potion,potion_6)",
+      "RS_StageEnable(potion,potion_7)",
+      "D_Answer(2215)"
+    ],
+    "limit": "The source branch remains exact, but P387 actor/key identity, visible page, successful delivery and selection of 2215 are not established."
+  },
+  "server_api_boundary": {
+    "api_factory": "GetServerAPI allocates 0x6060 bytes, calls FUN_1405cd78, stores the object in DAT_14088dc4 and returns it through param2[4].",
+    "vtable": {
+      "base": "0x14092ea0",
+      "slot_b8_entry": "0x14092f58 -> FUN_1402c5ac",
+      "slot_bc_entry": "0x14092f5c -> FUN_1402c6a4"
+    },
+    "slot_b8": "FUN_1402c5ac checks a non-null output buffer. With active dialogue, it validates selector range/bitmap and selected-pointer identity; failed guards zero 0xaf dwords. Otherwise it calls FUN_1404476c, which copies 0xaf dwords from the dialogue context starting at +4 into the supplied buffer.",
+    "slot_bc": "FUN_1402c6a4 checks the selector against context count/bitmap and the allowed-answer pointer table, then passes the supplied answer value to FUN_14043a74(DAT_14088de8, value) on its accepted branch.",
+    "host_dispatcher": "FUN_00415e88 is a host fixed-opcode dispatcher. In case 6 it calls DAT_0046d830 vtable +0xb8 and, when its existing stack guard is zero, +0xbc. The raw callsite at 0x00416723 uses this API object; a second +0xbc site at 0x0040edae uses a distinct object at DAT_0046d858.",
+    "reevaluation": "The API call reaches FUN_14043a74 with the existing Server dialogue context. Reused evidence/product-iteration-1144.json shows FUN_14043a74 -> FUN_14043220 -> synchronous script adapter/evaluation -> post-return page-list construction. This proves a native candidate answer-to-reevaluation chain, not the ordinary UI event that would invoke it."
+  },
+  "ordinary_input_limit": {
+    "direct_reference_census": "GlobalDataRefs(0x00415e88) returned one direct reference: CALL 0x00415e88 at 0x00418131, with function=UNKNOWN. Same-script positive control GlobalDataRefs(0x0046d830) returned 65 references.",
+    "caller_boundary_negative_control": "FuncAt(0x00418131) reported no containing function. fn_bounds.py at that target reported a mid-instruction target, 16 RETs and UNVALIDATED; do not treat 0x00418131 as a valid caller entry. This bounded result does not establish that no indirect or alternate caller exists.",
+    "unresolved": [
+      "the validated outer caller/event source that invokes FUN_00415e88 and whether it represents ordinary user input",
+      "ordinary page departure/leave policy before selecting 2215 and same-instance re-evaluation from that event",
+      "P387 actor/key identity, visible page and successful input-delivery control",
+      "client-visible publication timing and native completion/effect semantics of unresolved command 0x07000003 and RS_StageEnable",
+      "live Hero inventory mutation and a causal later QST_1_0_4 count query"
+    ],
+    "runtime": "No runtime, input, or P387 interaction was performed; the required exact actor/page/input-delivery gates remain unavailable. No route-impossibility claim is made."
+  },
+  "queries": [
+    {
+      "run_id": "iteration1145-c045-getserverapi",
+      "script": "DispatchDump.java",
+      "address": "0x1405cbf0",
+      "manifest": "runs/iteration1145-c045-getserverapi/run-manifest.json",
+      "log": "runs/iteration1145-c045-getserverapi/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-api-object-constructor",
+      "script": "DispatchDump.java",
+      "address": "0x1405cd78",
+      "manifest": "runs/iteration1145-c045-api-object-constructor/run-manifest.json",
+      "log": "runs/iteration1145-c045-api-object-constructor/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-server-slot-b8-query",
+      "script": "DispatchDump.java",
+      "address": "0x1402c5ac",
+      "manifest": "runs/iteration1145-c045-server-slot-b8-query/run-manifest.json",
+      "log": "runs/iteration1145-c045-server-slot-b8-query/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-dialogue-buffer-builder",
+      "script": "DispatchDump.java",
+      "address": "0x1404476c",
+      "manifest": "runs/iteration1145-c045-dialogue-buffer-builder/run-manifest.json",
+      "log": "runs/iteration1145-c045-dialogue-buffer-builder/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-host-vtable-callsite-416723",
+      "script": "DispatchDump.java",
+      "address": "0x00415e88",
+      "manifest": "runs/iteration1145-c045-host-vtable-callsite-416723/run-manifest.json",
+      "log": "runs/iteration1145-c045-host-vtable-callsite-416723/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-host-dispatch-caller",
+      "script": "FuncAt.java",
+      "address": "0x00418131",
+      "manifest": "runs/iteration1145-c045-host-dispatch-caller/run-manifest.json",
+      "log": "runs/iteration1145-c045-host-dispatch-caller/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-host-dispatch-ref-census",
+      "script": "GlobalDataRefs.java",
+      "address": "0x00415e88",
+      "manifest": "runs/iteration1145-c045-host-dispatch-ref-census/run-manifest.json",
+      "log": "runs/iteration1145-c045-host-dispatch-ref-census/query-console.log"
+    },
+    {
+      "run_id": "iteration1145-c045-host-slot-bc-scan",
+      "script": "MaskSlotCallers.java",
+      "address": "0x00415e88",
+      "manifest": "runs/iteration1145-c045-host-slot-bc-scan/run-manifest.json",
+      "log": "runs/iteration1145-c045-host-slot-bc-scan/query-console.log"
+    }
+  ],
+  "verification": {
+    "read_only_queries": "All listed read-only disposable Ghidra queries completed with headless exit code 0, positive-control/query-verifier success, unchanged project content and verified cleanup, as recorded in their run manifests.",
+    "host_instruction_census": "The executable instruction scan covered 75,024 instructions, fired its known +0x70-call positive control and found two +0xbc call sites; only 0x00416723 used DAT_0046d830. The 0x0040edae site used DAT_0046d858.",
+    "source_table": "evidence/native-server-14071c21-rdata-20260916.txt:33710-33722 places the vtable base at 0x14092ea0 and the two entries at 0x14092f58/0x14092f5c.",
+    "code_or_runtime_changes": "No production code, permanent test, game runtime, input or native mutation."
+  },
+  "accounting": {
+    "cycle": "RE-C045 r4/G3",
+    "start_timestamp": "2026-10-23T14:02:02.944647+00:00",
+    "review_baseline": 1143,
+    "iteration_starts_preserved": [
+      1137,
+      1138,
+      1139,
+      1140,
+      1141,
+      1142,
+      1143,
+      1144,
+      1145
+    ],
+    "starts_since_review": "2/3",
+    "unique_cycle_starts": "9/10",
+    "next_iteration": 1146,
+    "review_due_by": 1146,
+    "cycle_closed": false,
+    "plan_accounting_discrepancy": "AUTONOMOUS_RE_TASK_PLAN.md header still says 7/10 and first unused 1144. STATE/AUTONOMOUS_RE_REPORTS.md and python tools/re_workflow.py status account 1144 closed and 1145 unfinished, with 9 unique starts and next 1146. Leave owner-controlled plan reconciliation to re-strategist at the required review; do not reset or drop starts."
+  }
+}

@@ -134,3 +134,15 @@ The actual ordinary-input caller remains unresolved. `FUN_1402c6a4` has no direc
 
 All twelve disposable read-only Ghidra queries passed headless, positive-control, unchanged-copy and cleanup checks. No runtime, input, production-code or permanent-test change. C045 r4 remains open: 8/10 starts, 1/3 since review baseline1143; next1145, review due by1146.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1145, "iteration_id": "Iteration1145", "cycle_id": "RE-C045", "started_utc": "2026-10-23T14:02:02.944647+00:00"} -->
+
+<!-- re-report {"iteration": 1145, "iteration_id": "Iteration1145", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "53e3b97ffcf85750d1b20894dc8094652283113cbcf3dada98ab96cdc4f62479"} -->
+# Iteration1145 — RE-C045 r4/G3 — PARTIAL
+
+The candidate native API answer path is now grounded, but it is not joined to ordinary user input. Server API vtable slots +0xb8/+0xbc map to `FUN_1402c5ac`/`FUN_1402c6a4`; host opcode dispatcher `FUN_00415e88` case 6 calls them in sequence under its existing guard. The +0xbc method reaches the same-context `FUN_14043a74` → `FUN_14043220` script/page reevaluation path already established in Iteration1144. The +0xb8 method guards active-dialogue selector state and copies a 0xaf-dword context snapshot (or zeroes it on failed guards).
+
+A bounded direct-reference census found one call to `FUN_00415e88`, at `0x00418131`, with no containing function. `fn_bounds.py` reports a mid-instruction target, 16 RETs and `UNVALIDATED`; this is a negative control, not a valid caller start. The same reference script's positive control found 65 references to `DAT_0046d830`. Thus ordinary input delivery, P387 actor/key/page identity, selection of offered 2215, legal pre-answer departure, and same-instance re-entry from an ordinary event remain unresolved; no route-impossibility claim is made. No runtime, input, production code or permanent test.
+
+All selected read-only disposable Ghidra queries passed headless, positive-control/verifier, unchanged-content and cleanup checks. Next: trace the real dispatcher caller only from a structurally validated boundary; then mandatory `@slow` review by 1146. Workflow/STATE accounts 9/10 starts including this unfinished start; the task-plan header still says 7/10/first-unused 1144 and needs owner reconciliation. Usage/time unavailable. See `evidence/product-iteration-1145.json` and the linked `runs/iteration1145-c045-*` manifests.
+<!-- /re-report -->
