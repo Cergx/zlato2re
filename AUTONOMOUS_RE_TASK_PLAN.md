@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C045","revision":3,"status":"active","type":"bounded authored item-removal transaction and live-owner continuation","global_milestone":"G3","baseline_iteration":1136,"review_baseline":1142,"N":3,"latest_review":"reviews/review-RE-C045-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C045","revision":4,"status":"active","type":"bounded authored item-removal transaction and live-owner continuation","global_milestone":"G3","baseline_iteration":1136,"review_baseline":1143,"N":3,"latest_review":"reviews/review-RE-C045-r3.md"} -->
 
 # RE-C045 — One authored item hand-in changes the live owner
 
@@ -10,12 +10,12 @@ render the changed owned-item row/amount, and let a later authored count-depende
 branch consume that change. This is a new inventory mutation, not a new control
 for subtracting an arbitrary item or a standalone command fixture.
 
-C045r3/G3,N3,original baseline1136,review1142,new0/3,cycle6/10,
-preserved starts1137–1142 (all PARTIAL),firstunused1143,reviewby1145 or standing
-early criteria. Four cycle starts remain; a full interval leaves one. Every
-failed/research-only/interrupted unique start counts;hard maximum10.
-Decision:revise_approach,not cycle close. Pending review must be resolved through
-verified specialist result and verify-revision/revise before any1143 begin.
+C045r4/G3,N3,original baseline1136,review1143,new0/3,cycle7/10,
+preserved starts1137–1143 (all PARTIAL),firstunused1144,reviewby1146 or standing
+early criteria. Three cycle starts remain;this is the FINAL possible interval.
+Every failed/research-only/interrupted unique start counts;hard maximum10.
+Decision:revise_approach,not cycle close. Pending review resolves only through
+verified specialist result and verify-revision/revise before any1144 begin.
 No report reset,activation or closed-cycle reporter. C044 reporting is historical.
 
 C044 CLOSED PARTIAL finalr3/G2,1127–1136=10/10; ten PARTIAL canonical reports,
@@ -25,7 +25,7 @@ original both-scale consumer matrix were not delivered. Segment-entry inputs
 are absent; keep the four-slice guard. Crossing integration/parity is PARKED,
 not renamed to C045. C043 remains COMPLETED; older closures remain unchanged.
 
-### r2 review: resolve the committed-action/page boundary
+### r3 review: decide execution and ordinary input as one boundary
 
 1137–1142 produced static source/native contracts,not executable removal or
 consumer behavior. At post-answer2215 L1=10/plotnik_povtor=3,1141's four
@@ -46,6 +46,14 @@ a PORT_ONLY dismiss,synthetic reevaluation or unselected2215 shortcut.
 Six Tier-B streams and non-CScript consumers remain outside the result;
 their mere uncertainty is not another census/opaque-format work package.
 
+1143 restates these source limits and queries a serialized-node parser at
+0x1403E020,not an execution interpreter. It does NOT settle the temporal
+hypothesis or prove ordinary departure absent. The early-review request is
+accepted as an operational correction to fragmented work,NOT a new route
+refutation. Retain the original outcome and stop treating missing support as
+permission for one more immediate review. r4 joins the actual evaluation,
+page-publication and ordinary-input path before choosing implementation.
+
 
 ## Necessary reuse and actual required-input producers
 
@@ -55,6 +63,11 @@ their mere uncertainty is not another census/opaque-format work package.
   For the remaining page-boundary dependency,reuse product1141/1142,
   runs/iteration1141-c045-reentry/{trace_reentry.py,trace_sensitivity.json},
   and1142's retained dialogue-open/entity/reset/phrase/boundary query logs.
+  Product1143 and runs/iteration1143-c045-cscript-eval/{query-console.log,
+  run-manifest.json} identify the parser detour,not execution timing.
+  Start from1142's retained FUN_14043A74/FUN_14043220 bodies:
+  FUN_14043220 calls FUN_14038904 with context[0xb4] and the script interface;
+  this is an observed call edge,a candidate to follow,NOT a proven evaluator.
   FUN_140431D4 frees a page-linked list;it is NOT an ordinary close contract.
   Reuse pinned source identities and positive controls,not another whole-corpus
   census. For native semantics reuse1138's retained handler/primitive traces;
@@ -83,32 +96,38 @@ their mere uncertainty is not another census/opaque-format work package.
   substituted production fixtures. Read applicable content/runtime/Tk skills.
 
 ## Dependent work and checkpoints
-1. **Decide the finite committed-action lifecycle first.** Follow the exact
-   P387 answer10792 evaluation through page2214,removal133,add139,the potion/
-   StageEnable effects and offered answer2215. Determine when effects commit,
-   when the page is interactive,and whether ordinary native input can leave
-   that page before2215 or cause a supported same-instance reevaluation.
-   Recover the actual close/answer dispatch and its caller/guards only as
-   needed for this boundary;do not launch an actor-key or UI-internals campaign.
-   A graph with no133→350/402 edge does not settle a subsequent evaluation.
-   Conversely,an uncalled close helper or a speculative LastPhrase pair is
-   not an input route. The generic fresh-open reset is already recovered.
-   If ordinary departure is supported,derive its persisted quest/page/item
-   state without manual writes,then compare removal present versus removal
-   alone disconnected through the SAME input sequence. Hold all other executed
-   effects identical,including QST_1_0_5 and potion/StageEnable. Require a later
-   authored answer/output difference at a real query,not a stored-count check.
-   Unselected2215 may be absent ONLY because a proven ordinary lifecycle
-   actually permits leaving before selecting it;never suppress its effects
-   after selection or force L1 back to6. Do not assume generic UI cancel exists.
-   Same-instance continuation must likewise have a recovered ordinary caller.
-   If no supported boundary survives,record the exact blocking edge and request
-   early review for material route invalidation. Do not spend the remaining
-   starts proving every possible native consumer absent. No substitute P385,
-   other caller/item,opaque Tier-B hunt,back/repeat control or entire VM.
-   A supported admitted session is allowed with explicit provenance and actual
-   source-backed progression;natural-world/physical travel is not required.
-   C045 outcome and Completed means below remain unchanged.
+1. **Decide the joined execution/ordinary-input boundary.** First reuse the
+   retained1142 answer/page caller bodies and follow their real call edges
+   into execution/dispatch;do not select another parser by address proximity.
+   Join D_Say2214,removal133,add139,potion/StageEnable and D_Answer2215 to
+   the actual evaluation return and page publication. Establish whether effects
+   run synchronously,are deferred,or can yield;resolve only material ambiguity.
+   Trace the actual ordinary answer/leave/re-evaluation dispatch and its guards
+   for an active page with offered2215. Script D_CloseDialog and list cleanup
+   are not generic cancel contracts;other-dialog right-click/Escape samples
+   do not answer P387 input consumption. Recover the caller AND state changes,
+   not an isolated helper. Static closure is allowed;runtime is needed only
+   for a remaining material ambiguity and requires exact P387 actor/source/key
+   identity,an observed page and successful input-delivery control. No blind
+   click/probe hunt or broad actor/UI-internals campaign.
+   If ordinary departure before2215 or same-instance re-evaluation is supported,
+   derive persisted quest/page/item state through that lifecycle,including
+   the unresolved potion/StageEnable effects. Compare removal present versus
+   removal ALONE disconnected through the SAME ordinary input sequence;
+   keep all other effects identical. Require a later authored answer/output
+   difference at350/402 or another actually supported same-item query.
+   The pre-action L1=6/plotnik=3 control is NOT a reachable post-action state.
+   Do not inject L1,skip selected2215,manufacture dismiss/back/repeat/reset,
+   substitute P385/another item/caller,or build a VM/Tier-B absence census.
+   A joined contract showing no legal departure/re-evaluation,or a supported
+   lifecycle whose persisted state cannot reach a causal query,is material
+   invalidation:record the exact edge and request early review for honest
+   partial closure. Missing support,a failed local query or one more helper
+   alone is not that finding;continue useful in-plan methods within the interval.
+   If the route survives,continue directly into producers/integration below,
+   not a review at the dependency milestone. Supported admitted sessions with
+   provenance/source-backed progression are allowed;natural travel is not needed.
+   All three checkpoints below remain required;none is a one-start quota.
 2. **Produce required inputs and integrate the same transaction.** Once the
    causal route is supported,follow P388/P387's actual state/item/currency
    producers and join Hero to the calculated live owner. Resolve only reachable
@@ -154,8 +173,8 @@ new necessary dependencies and change methods in-plan without another review.
 If the exact caller cannot execute within supported admission, record what input/
 branch prevents it; do not substitute a command fixture, arbitrary quest hand-in,
 new grant, manufactured success or an entire VM/equipment subsystem requirement.
-Review on the precise remaining lifecycle-route invalidation above or other
-standing early criteria;otherwise by1145. Incomplete acceptance is not a user blocker.
+Review only on standing early criteria with a concrete changed premise,otherwise
+by1146 at10/10. Incomplete acceptance is not a user blocker;no further extension.
 
 ## Completed means
 
@@ -187,21 +206,22 @@ and cleanup gates. Read applicable runtime skills. No unsafe1061 join, stale
 PID/actor reuse, protected input mutation, privilege/security bypass, persistent
 global changes, new driver/scheduler/watcher or model-role substitution.
 
-C045 has consumed six PARTIAL static-only starts and delivered no executable
-removal or intended-consumer arm.1141/1142 are useful dependency elimination,
-not gameplay. The observed bottleneck is route selection before integration;
-this is a start/output proxy,not measured CPU/token/cost or a speedup claim.
-Resolve the finite page2214 boundary as a joined question,not one review/start
-per decompiled helper. Reuse existing artifacts;no new framework or census.
+C045 has consumed seven PARTIAL static-only starts and delivered no executable
+removal or intended-consumer arm.1143 adds no execution-boundary result.
+Seven starts/zero consumer arms and reviews after1142 then1143 are observed
+dependency-selection/fragmentation proxies,not measured CPU/token/cost or speedup.
+Use one joined boundary decision,then integrate and verify the existing outcome.
+No review/start per helper,new framework or census. At10/10 close honestly and
+select a DISTINCT useful outcome;never rename this remaining edge to gain starts.
 
-Latest review:reviews/review-RE-C045-r2.md;revise_approach,acceptance_met:false.
-Verbatim r2 plan/pre-revision reports/global/actions and revision disposition:
+Latest review:reviews/review-RE-C045-r3.md;revise_approach,acceptance_met:false.
+Verbatim r3 plan/pre-revision reports/global/actions and revision disposition:
 reviews/archive/RE-C045/. Recovery:
-reviews/transitions/RE-C045-r2-to-r3.pre-revision.json.
-Ready revision LAST:reviews/transitions/RE-C045-r2-to-r3.json.
+reviews/transitions/RE-C045-r3-to-r4.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C045-r3-to-r4.json.
 Default verifies completed bridge role/identity/success/actual usage/result,
 verify-revision,aligns factual STATE/sole NEXT,then revise/status.
-All six starts/canonical reports persist;REPORTS control metadata only changes.
+All seven starts/canonical reports persist;REPORTS control metadata only changes.
 No activate/verify-transition,reporter or new cycle. Reviewer does not apply,
 acknowledge,begin,run RE/runtime/tests/builds,delegate,stage or commit.
 

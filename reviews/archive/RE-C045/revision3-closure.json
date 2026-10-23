@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C045",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1136,
+  "review_baseline": 1142,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 1,
+  "iteration_range": [
+    1137,
+    1143
+  ],
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143
+  ],
+  "cycle_started_iterations": 7,
+  "partial_iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1143,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1144,
+  "review_by_iteration": 1146,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "1143 does not refute the r3 temporal hypothesis: its only new native query is a parser. Retain exact outcome; replace helper-by-helper review churn with a joined execution/ordinary-input boundary decision, then supported producers/integration and original consumer acceptance. Missing support alone is not another early-review trigger."
+}

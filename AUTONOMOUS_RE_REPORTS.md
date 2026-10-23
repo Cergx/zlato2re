@@ -1,16 +1,17 @@
-<!-- re-reports {"cycle_id":"RE-C045","revision":3,"review_baseline":1142,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C045","revision":4,"review_baseline":1143,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C045r3/G3,N3,original baseline1136,review1142,new0/3,cycle6/10,
-firstunused1143,reviewby1145 or standing early criteria. Starts1137–1142 and
-all six PARTIAL canonical bodies below remain verbatim. Pending review resolves
-only via verified r2 review/ready revision and default revise before RE.
+RE-C045r4/G3,N3,original baseline1136,review1143,new0/3,cycle7/10,
+firstunused1144,reviewby1146 or standing early criteria;FINAL possible interval.
+Starts1137–1143 and all seven PARTIAL canonical bodies below remain verbatim.
+Pending review resolves via verified r3 review/ready revision and default revise.
 Same authored P387 QST_1_0_4 removal/live-owner/count-continuation outcome.
-Post2215 fresh re-entry is invalidated for L1=10/plotnik=3;resolve the finite
-committed-action/page2214 ordinary lifecycle,then supported producers/integration.
-No invented close/reset,report reset,cycle closure,activation or reporter.
-Current review:reviews/review-RE-C045-r2.md;receipt:reviews/transitions/RE-C045-r2-to-r3.json.
+1143's parser query does not refute the temporal hypothesis. Join actual
+execution/page publication/ordinary-input dispatch,then supported producers
+and unchanged consumer acceptance;missing support alone is not early review.
+No report reset,cycle closure,activation or reporter.
+Current review:reviews/review-RE-C045-r3.md;receipt:reviews/transitions/RE-C045-r3-to-r4.json.
 C044 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1127–1136=10/10.
 All ten PARTIAL canonical reports,no unfinished/failed/interrupted IDs;
 r1=4/4,r2=3/3,r3=3/3. Native exact-frame route/settled arrival and1132 loader
@@ -98,4 +99,26 @@ Five disposable read-only Ghidra project-copy queries (Server.dll addresses 0x14
 ## Accounting
 
 Iteration1142 began once at 2026-10-23T12:26:55.932925+00:00 and is recorded PARTIAL. C045 r2/G3 preserves starts 1137–1142 (6/10); two starts have occurred since review baseline1140 (2/3); the cycle remains open. Request the planned early review for the invalidated fresh-open route; do not begin 1143 while review is pending.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1143, "iteration_id": "Iteration1143", "cycle_id": "RE-C045", "started_utc": "2026-10-23T13:00:20.067129+00:00"} -->
+
+<!-- re-report {"iteration": 1143, "iteration_id": "Iteration1143", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "1d6ac57276b39bb3ca823f5349e1055942c159e0080a47c948ef1c7b6442bb63"} -->
+# Iteration1143 — RE-C045 r3/G3
+
+**Outcome: PARTIAL.**
+
+## Finding
+
+The exact P387 source branch includes D_Say(2214), RemoveItem(Hero,QST_1_0_4,1), AddItem(Hero,QST_1_0_5,1), an unresolved potion command, RS_StageEnable, then D_Answer(2215). It has no same-invocation return to QST_1_0_4 presence nodes350/402. The later 2215 branch writes `L1_Svetlograd_n3_GetElexir=10`. Generic accepted-open resets LastPhrase/LastAnswer to 0/0; the post-action 0/0 candidate returns phrase2192/reply672 without those queries.
+
+Neither source nor bounded other-dialog right-click/Escape captures establish P387 actor/key identity, effect timing relative to display, ordinary pre-answer departure, or same-instance reevaluation. The planned page-boundary route has no support; request early review, not a claim of impossibility. D_CloseDialog is a gated script command, not a generic cancel contract.
+
+## Verification
+
+One disposable read-only Ghidra query at 0x1403E020 passed its positive control, verifier, unchanged-hash and cleanup checks. It parses serialized node records; it is not execution-timing evidence. No runtime, input, production or test change. Log: `runs/iteration1143-c045-cscript-eval/query-console.log`.
+
+## Accounting
+
+Started once at 2026-10-23T13:00:20.067129+00:00; PARTIAL. C045 r3/G3 has 7 starts (7/10), one since review baseline1142 (1/3). Request early review; do not begin1144 until the verified decision is applied. See `evidence/product-iteration-1143.json`.
 <!-- /re-report -->

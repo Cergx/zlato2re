@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "iteration": 1143,
+  "cycle": "RE-C045 r3/G3",
+  "outcome": "partial",
+  "finding": "The bounded review found no supported P387 page-boundary route for testing the r3 pre-answer-departure/same-instance-re-evaluation hypothesis. Source and prior native evidence do not establish P387 actor/key identity, ordinary departure before answer2215, same-instance re-evaluation, or when authored effects commit relative to page display. This is a missing supported route, not proof that such a route is impossible.",
+  "p387_source_graph": {
+    "source_evidence": [
+      "runs/iteration1139-c045-item-removal/consumer-trace.json:P387_route",
+      "evidence/product-iteration-1141.json",
+      "evidence/product-iteration-1142.json"
+    ],
+    "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "member_sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+    "conditional_entry": "LastPhrase=1055, LastAnswer=10792; branch walk preserves authored values L1_Svetlograd_n3_GetElexir=10 and plotnik_povtor=3",
+    "source_order": [
+      {"node": 129, "command": "D_Say(2214)"},
+      {"node": 133, "command": "RS_PersonRemoveItem(Hero,QST_1_0_4,1)"},
+      {"node": 139, "command": "RS_PersonAddItem(Hero,QST_1_0_5,1)"},
+      {"node": 145, "command": "0x07000003(potion,potion_6)", "status": "unresolved"},
+      {"node": 150, "command": "RS_StageEnable(potion,potion_7)"},
+      {"node": 155, "command": "D_Answer(2215)"}
+    ],
+    "same_invocation_queries": {"QST_1_0_4_presence_node350": false, "QST_1_0_4_presence_node402": false},
+    "later_answer_state_write": {"guard": "LastPhrase=2214 and LastAnswer=2215", "node": 115, "name": "L1_Svetlograd_n3_GetElexir", "value": 10},
+    "scope": "Authored branch structure only; does not establish native P387 execution, item-owner mutation, action timing, or display/commit order."
+  },
+  "reentry_comparison": {
+    "fresh_open": "Iteration1142 evidence: generic accepted-open path clears page context and publishes LastAnswer=0/LastPhrase=0, generation 0->1. The exact P387 post-action (0,0) candidate reaches phrase2192/reply672 and neither QST_1_0_4 query; count0/1 yields the same output.",
+    "same_instance": "Iteration1141 evidence: four LastPhrase/LastAnswer candidate pairs in the source-derived post-action state reach neither QST_1_0_4 presence node350 nor node402. No actual P387 same-instance continuation was observed.",
+    "conclusion": "Fresh-open is not the causal route under test; a different supported native page boundary was not found in this bounded milestone. This does not refute every possible route."
+  },
+  "native_boundary_evidence": {
+    "scripted_handlers": "Iteration613 maps D_CloseDialog id 0x01000005 to 0x1403FC60 and D_Answer id 0x01000006 to 0x1403FC9C. Iteration931 shows D_CloseDialog sets its close flag only through its gated script handler with an active context; this is not a generic user-cancel contract.",
+    "bounded_controls": [
+      "Iteration648: a delivered right-click at (255,600) left the sampled non-P387 panel bit-identical for 30 seconds.",
+      "Iteration1051: an ESC injection was not followed by a visible close in a different sampled dialogue; the helper verified event insertion, not game consumption, and no positive keyboard-delivery control was run."
+    ],
+    "scope": "These controls are not P387-specific and do not prove universal absence of ordinary close/re-entry."
+  },
+  "exploratory_query": {
+    "run_id": "iteration1143-c045-cscript-eval",
+    "program": "Server.dll",
+    "address": "0x1403E020",
+    "manifest": "runs/iteration1143-c045-cscript-eval/run-manifest.json",
+    "log": "runs/iteration1143-c045-cscript-eval/query-console.log",
+    "status": "passed",
+    "headless_return_code": 0,
+    "query_verifier_success": true,
+    "positive_control_found": true,
+    "disposable_project_content_unchanged": true,
+    "cleanup_verified": true,
+    "interpretation": "The decompiled routine iterates a serialized input stream, sizes records by node opcode, allocates and populates node records; it is a node-table parser, not an execution-time branch evaluator. This exploratory query provides no P387 timing or close-path evidence."
+  },
+  "limits": [
+    "No P387 page, actor identity, entity+0x2680 dialogue-key binding, or P387 source execution was observed in a native runtime.",
+    "No effect-commit timing relative to rendering, item-owner delta, ordinary pre-answer departure, or same-instance re-evaluation was captured.",
+    "The 0x07000003 potion command remains unresolved; the static RS_StageEnable node does not prove native success.",
+    "Bounded right-click/Escape results concern other dialogues and are not universal close-policy evidence.",
+    "No game/runtime launch, input, production-code change, port change, or native mutation."
+  ],
+  "artifacts": {
+    "report": "runs/iteration1143-c045-dialogue-boundary/iteration-report.md",
+    "review_assignment": "runs/iteration1143-c045-dialogue-boundary/strategist-assignment.md",
+    "prior_exact_p387_trace": "runs/iteration1139-c045-item-removal/consumer-trace.json",
+    "prior_reentry_evidence": "evidence/product-iteration-1141.json",
+    "prior_open_evidence": "evidence/product-iteration-1142.json",
+    "state_integrity_mark": "evidence/host-reassembly-buffer-20261003.json:state_integrity"
+  },
+  "verification": "The disposable read-only Server.dll Ghidra query passed with headless return code 0, verifier and positive control true, disposable-project content unchanged, and cleanup verified. The examined parser structure does not evaluate P387 execution timing. No runtime experiment or permanent test was indicated for this investigation-only iteration.",
+  "accounting": {
+    "cycle": "RE-C045 r3/G3",
+    "start_timestamp": "2026-10-23T13:00:20.067129+00:00",
+    "review_baseline": 1142,
+    "iteration_starts_preserved": [1137, 1138, 1139, 1140, 1141, 1142, 1143],
+    "starts_since_review": "1/3",
+    "unique_cycle_starts": "7/10",
+    "next_iteration_after_review": 1144,
+    "review_due_by": 1145,
+    "early_review_reason": "No supported page-boundary route for the r3 hypothesis; requested after Iteration1143 is finished.",
+    "cycle_closed": false
+  }
+}

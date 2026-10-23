@@ -20855,5 +20855,28 @@
     "native": "0x05000005 -> RS_PersonRemoveItem -> 0x14041478 -> FUN_1404cae8; script-person +0x10 is used as a key into DAT_14088df8. FUN_1404cae8 decrements a larger stack, deletes an exhausted stack, and iterates across stacks for a larger requested amount. The primitive is void; handler event dispatch is not proof of successful removal.",
     "artifacts": "runs/iteration1138-c045-item-removal/ (source trace, handler, wrapper/map lookups, primitive and branch logs; hashes in product evidence)",
     "limits": "No runtime or input; no reachable dialogue path, save/session state values, live calculated-Hero owner, visible item mutation, later count-dependent branch, or acceptance. No code, tests, or lesson changes."
+  },
+  "PRODUCT_ITERATION_1143_C045_PAGE_BOUNDARY": {
+    "iteration": 1143,
+    "cycle": "RE-C045 r3/G3",
+    "outcome": "partial",
+    "product_evidence": "evidence/product-iteration-1143.json",
+    "report": "runs/iteration1143-c045-dialogue-boundary/iteration-report.md",
+    "review_status": "completed: revise_approach; RE-C045 r4 applied",
+    "summary": "The exact P387 source branch has no same-invocation return to QST_1_0_4 presence nodes350/402; generic accepted-open resets to 0/0 and the post-action candidate returns phrase2192/reply672. No P387 native actor/key, effect/display timing, ordinary pre-answer departure or same-instance re-evaluation was established. This is a missing supported route, not proof of impossibility.",
+    "bridge_receipt": "runs/opencode-migration/20261023T131458Z-0a904fca.json",
+    "review_result": "runs/opencode-migration/20261023T131458Z-0a904fca-result.md",
+    "review_receipt": "reviews/transitions/RE-C045-r3-to-r4.json",
+    "review_document": "reviews/review-RE-C045-r3.md",
+    "bridge_verification": {
+      "agent": "re-strategist",
+      "role": "@slow",
+      "role_verified": true,
+      "agent_identity_verified": true,
+      "execution_succeeded": true,
+      "usage_verified": true,
+      "nonempty_result_verified": true,
+      "tool_error_review": "One failed read used the absent USER_ACTIONS.md path; the correct AUTONOMOUS_RE_USER_ACTIONS.md was subsequently read successfully before the decision."
+    }
   }
 }

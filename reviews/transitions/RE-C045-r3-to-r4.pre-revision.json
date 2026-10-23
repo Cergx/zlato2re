@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "transition_id": "RE-C045-r3-to-r4",
+  "cycle_id": "RE-C045",
+  "cycle_closed": false,
+  "preimages": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "path": "reviews/archive/RE-C045/task-plan-r3.md",
+      "sha256": "c405bbfd582e3a0b815cc172337ebd27f20f288dda439a617d3a4a0277ca2809"
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "path": "reviews/archive/RE-C045/iteration-reports-before-r4.md",
+      "sha256": "8df43af703c0ec009ae63817670592a8d944ea206794f244d5aa1df90f0b8214"
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "path": "reviews/archive/RE-C045/global-plan-before-r4.md",
+      "sha256": "bd4a7914f98ff4c97395fe628b4edfa2127c1afc55ffb10ada74ee35137bec8e"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "path": "reviews/archive/RE-C045/user-actions-before-r4.md",
+      "sha256": "df2da07a41e9db9ddeb928e9b46df7760f9d01e772a0430d449be3121ea100a1"
+    }
+  },
+  "nonowner_pins": {
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "daf4fc6085569b9623c9ba4ef0c0970f43ca671efe0ab2d1eecfae7a78f32c58",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_STATE.md": "dcebbed785b67065670f364ed9bc93d75b31df2095dac205ab78f9af509993fc",
+    "reviews/workflow-status.json": "15c07288958695641745298d2688f06eeb2a9f4bd422c6916cd176df52396a55",
+    "evidence/product-iteration-1143.json": "61d93cff49a4f065da55a18b4c5ac0174830524c725ba50a5078a6d745b64485",
+    "evidence/product-iteration-1142.json": "39b3ca94436912a7e82942d3ce7ba455af196d3fac1f35a29f9832af2124ab27",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "replay/README.md": "5c04f7f7e13862ed82dd77e30f027f1d38c3908843845d08331377baab42e942"
+  },
+  "state_highwater": 1143,
+  "preserved_iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143
+  ],
+  "old_revision": 3,
+  "new_revision": 4,
+  "decision": "revise_approach",
+  "review_baseline": 1143,
+  "N": 3,
+  "first_unused_iteration": 1144,
+  "review_by_iteration": 1146,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives_verified_before_replacement": true,
+  "disposition_path": "reviews/archive/RE-C045/revision3-closure.json"
+}
