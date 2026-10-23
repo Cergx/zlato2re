@@ -20878,5 +20878,21 @@
       "nonempty_result_verified": true,
       "tool_error_review": "One failed read used the absent USER_ACTIONS.md path; the correct AUTONOMOUS_RE_USER_ACTIONS.md was subsequently read successfully before the decision."
     }
+  },
+  "iteration_1146_c045_host_caller": {
+    "iteration": 1146,
+    "cycle": "RE-C045 r4/G3",
+    "outcome": "partial",
+    "product_evidence": "evidence/product-iteration-1146.json",
+    "run_notes": "runs/iteration1146-host-func-417fb8/analysis-notes.txt",
+    "finding": "Structurally supported GoldenLand.exe caller-entry candidate 0x00417FB8 reaches CALL 0x00418131 -> FUN_00415e88; ordinary-input trigger and P387 gates remain unresolved.",
+    "module_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "lesson_highwater": {
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    },
+    "review_baseline": 1143,
+    "cycle_starts": "10/10",
+    "starts_since_review": "3/3"
   }
 }

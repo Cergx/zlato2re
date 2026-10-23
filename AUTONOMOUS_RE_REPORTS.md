@@ -146,3 +146,15 @@ A bounded direct-reference census found one call to `FUN_00415e88`, at `0x004181
 
 All selected read-only disposable Ghidra queries passed headless, positive-control/verifier, unchanged-content and cleanup checks. Next: trace the real dispatcher caller only from a structurally validated boundary; then mandatory `@slow` review by 1146. Workflow/STATE accounts 9/10 starts including this unfinished start; the task-plan header still says 7/10/first-unused 1144 and needs owner reconciliation. Usage/time unavailable. See `evidence/product-iteration-1145.json` and the linked `runs/iteration1145-c045-*` manifests.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1146, "iteration_id": "Iteration1146", "cycle_id": "RE-C045", "started_utc": "2026-10-23T14:50:50.493367+00:00"} -->
+
+<!-- re-report {"iteration": 1146, "iteration_id": "Iteration1146", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "9381e65eec890bd98361e34c08a9decf3df1e7c6e56349ba3f781ecce1148348"} -->
+# Iteration1146 — RE-C045 r4/G3 — PARTIAL
+
+A structurally supported caller-entry candidate for host dispatcher `FUN_00415e88` is `0x00417FB8` in `GoldenLand.exe`. The authoritative-input PE census placed `0x00415E88` and `0x00418131` in `GoldenLand.exe` (base `0x00400000`, `SizeOfImage=0x8E000`); the Server handlers remain in `Server.dll` at `0x14000000`. Raw dword `0x00482074` is `0x00417FB8`, and Ghidra reports a DATA reference from that table slot. The candidate follows `RET 0x00417FB7`; Capstone decodes the span to the adjacent code pointer `0x00418154` as 109 contiguous instructions / `0x19C` bytes, zero bad opcodes. A CFG walk reaches all 109 instructions and `RET 0x004180DC`; all direct branch targets remain in-range. The reachable direct call at `0x00418131` has bytes `e8 52 dd ff ff` and resolves to `FUN_00415E88`. Ghidra's FunctionManager does not assign a function at the candidate; entry status is a structural inference from the data reference, preceding RET, and coherent bounded decode, not a recovered event name or table type.
+
+This recovers a caller path to the API dispatcher, not its ordinary-input trigger. The candidate's gating calls/fields and the user event that reaches them remain semantically unresolved. P387 actor/key/page identity, delivery and selection of reply 2215, legal pre-answer departure, and same-instance re-entry remain unproven; no route-impossibility claim follows. No runtime, input, production code, or permanent test change.
+
+All 11 disposable Ghidra queries passed with positive control, verifier, unchanged-copy and cleanup checks. Detailed values and the exact query manifests/logs are in `runs/iteration1146-host-func-417fb8/analysis-notes.txt` and the linked `runs/iteration1146-host-*/` artifacts. Iteration1146 began once at 2026-10-23T14:50:50.493367Z; it is the 10th C045 start and the 3rd since review baseline 1143. No next iteration may begin before the mandatory @slow review and executable decision.
+<!-- /re-report -->

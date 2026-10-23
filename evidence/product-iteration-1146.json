@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "iteration": 1146,
+  "cycle": "RE-C045 r4/G3",
+  "outcome": "partial",
+  "finding": "A structurally supported caller-entry candidate for host dispatcher FUN_00415e88 is 0x00417FB8 in GoldenLand.exe. The configured authoritative PE census places 0x00415E88 and 0x00418131 in GoldenLand.exe (base 0x00400000, SizeOfImage 0x8E000; SHA256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff). Raw dword 0x00482074 is 0x00417FB8 and Ghidra reports a DATA reference from that slot. The candidate follows RET 0x00417FB7. Capstone decodes 109 contiguous instructions covering 0x19C bytes through the adjacent code pointer 0x00418154, with zero bad opcodes; CFG reaches all 109, reaches RET 0x004180DC, keeps direct branch targets in-range, and reaches CALL 0x00418131 -> FUN_00415e88. Address 0x00418154 is not reachable from 0x00417FB8. Ghidra does not define a function at 0x00417FB8; function-entry status is a structural inference, not a named event source or proven table type.",
+  "p387_source": {
+    "source_evidence": [
+      "evidence/product-iteration-1139.json",
+      "evidence/product-iteration-1143.json",
+      "evidence/product-iteration-1144.json",
+      "evidence/product-iteration-1145.json"
+    ],
+    "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "branch": "LastPhrase=1055, LastAnswer=10792",
+    "ordered_commands": [
+      "D_Say(2214)",
+      "RS_PersonRemoveItem(Hero,QST_1_0_4,1)",
+      "RS_PersonAddItem(Hero,QST_1_0_5,1)",
+      "unresolved 0x07000003(potion,potion_6)",
+      "RS_StageEnable(potion,potion_7)",
+      "D_Answer(2215)"
+    ],
+    "limit": "P387 actor/key identity, visible page, successful delivery and selection of reply 2215 are not established; this iteration does not prove those gates."
+  },
+  "caller_boundary": {
+    "module": "GoldenLand.exe",
+    "entry_candidate": "0x00417FB8",
+    "candidate_basis": [
+      "Raw dword at 0x00482074 equals 0x00417FB8; Ghidra CallersOf reports a DATA reference from that slot.",
+      "The candidate immediately follows RET 0x00417FB7.",
+      "Correct-VMA Capstone decode and CFG are contiguous, zero-bad, bounded to 0x00418154, reach a single RET at 0x004180DC, and contain the reachable call site at 0x00418131.",
+      "Ghidra FuncAt does not define a function at 0x00417FB8; classification remains a structurally supported candidate rather than an observed runtime entry."
+    ],
+    "call_site": "0x00418131",
+    "call_target": "0x00415E88",
+    "call_bytes": "e8 52 dd ff ff",
+    "reachable_from_candidate": true,
+    "adjacent_0x00418154_reachable": false,
+    "cfg_instructions": 109,
+    "cfg_byte_span": "0x19C",
+    "cfg_bad_opcodes": 0,
+    "cfg_reachable_ret": "0x004180DC",
+    "table_type_and_consumer": "UNKNOWN"
+  },
+  "ordinary_input_limit": {
+    "unresolved": [
+      "the event or ordinary-input path that reaches the candidate caller",
+      "the semantics of its gating calls and fields",
+      "P387 actor/key identity, visible page and successful input-delivery control",
+      "whether reply 2215 is selected",
+      "legal pre-answer departure and same-instance re-entry",
+      "native completion/effect semantics of P387 commands and resulting inventory consumer"
+    ],
+    "runtime": "Read-only static analysis only. No runtime, input, P387 interaction, production code or permanent test change. No route-impossibility claim is made."
+  },
+  "queries": [
+    {"run_id":"iteration1146-host-func-4180a7","query":"FuncAt","address":"0x004180A7","manifest":"runs/iteration1146-host-func-4180a7/run-manifest.json","log":"runs/iteration1146-host-func-4180a7/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-func-418154","query":"FuncAt","address":"0x00418154","manifest":"runs/iteration1146-host-func-418154/run-manifest.json","log":"runs/iteration1146-host-func-418154/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-func-418048","query":"FuncAt","address":"0x00418048","manifest":"runs/iteration1146-host-func-418048/run-manifest.json","log":"runs/iteration1146-host-func-418048/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-func-417fe2","query":"FuncAt","address":"0x00417FE2","manifest":"runs/iteration1146-host-func-417fe2/run-manifest.json","log":"runs/iteration1146-host-func-417fe2/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-func-417fb8","query":"FuncAt","address":"0x00417FB8","manifest":"runs/iteration1146-host-func-417fb8/run-manifest.json","log":"runs/iteration1146-host-func-417fb8/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-xref-control","query":"CallersOf","address":"0x00415E88","manifest":"runs/iteration1146-host-xref-control/run-manifest.json","log":"runs/iteration1146-host-xref-control/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-xref-180a7","query":"CallersOf","address":"0x004180A7","manifest":"runs/iteration1146-host-xref-180a7/run-manifest.json","log":"runs/iteration1146-host-xref-180a7/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-xref-18131","query":"CallersOf","address":"0x00418131","manifest":"runs/iteration1146-host-xref-18131/run-manifest.json","log":"runs/iteration1146-host-xref-18131/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-xref-18048","query":"CallersOf","address":"0x00418048","manifest":"runs/iteration1146-host-xref-18048/run-manifest.json","log":"runs/iteration1146-host-xref-18048/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-xref-417fe2","query":"CallersOf","address":"0x00417FE2","manifest":"runs/iteration1146-host-xref-417fe2/run-manifest.json","log":"runs/iteration1146-host-xref-417fe2/query-script.log","status":"passed"},
+    {"run_id":"iteration1146-host-xref-417fb8","query":"CallersOf","address":"0x00417FB8","manifest":"runs/iteration1146-host-xref-417fb8/run-manifest.json","log":"runs/iteration1146-host-xref-417fb8/query-script.log","status":"passed"}
+  ],
+  "verification": {
+    "module_census": "Read-only census covered GoldenLand.exe, Client.dll, dare.dll, Server.dll, version.dll and protect.dll; only GoldenLand.exe contains the host addresses 0x00415E88/0x00418131, while Server.dll contains 0x1402C5AC/0x1402C6A4. protect.dll is zero bytes and is not a PE image. Full sizes/bases and the pinned GoldenLand.exe hash are in runs/iteration1146-host-func-417fb8/analysis-notes.txt.",
+    "read_only_queries": "All 11 disposable Ghidra queries passed with headless_return_code=0, positive_control_found=true, query_verifier_success=true, content_unchanged=true and cleanup_verified=true; exact manifests and logs are listed above.",
+    "capstone_and_cfg": "Correct PE VMA; 109 contiguous instructions, complete 0x19C-byte coverage, zero bad opcodes, 109 reachable, reachable CALL at 0x00418131 and RET at 0x004180DC, 0x00418154 unreachable.",
+    "artifacts": [
+      "runs/iteration1146-host-func-417fb8/analysis-notes.txt",
+      "runs/iteration1146-host-func-417fb8/iteration-report.md"
+    ],
+    "code_or_runtime_changes": "No production code, permanent test, game runtime, input, native mutation or configured-input write."
+  },
+  "accounting": {
+    "cycle": "RE-C045 r4/G3",
+    "start_timestamp": "2026-10-23T14:50:50.493367+00:00",
+    "review_baseline": 1143,
+    "iteration_starts_preserved": [1137, 1138, 1139, 1140, 1141, 1142, 1143, 1144, 1145, 1146],
+    "starts_since_review": "3/3",
+    "unique_cycle_starts": "10/10",
+    "unfinished_before_finish": 1146,
+    "workflow_decision_before_finish": "recover_interrupted_iteration",
+    "next_iteration": "not authorized until the mandatory review decision is verified and applied",
+    "cycle_closed": false,
+    "plan_accounting_discrepancy": "AUTONOMOUS_RE_TASK_PLAN.md still reports its earlier 7/10 snapshot and first unused 1144; STATE, REPORTS and re_workflow.status carry the durable starts. Leave the owner-controlled plan for re-strategist reconciliation; preserve every start and the hard maximum."
+  }
+}
