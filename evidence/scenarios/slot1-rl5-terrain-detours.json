@@ -890,6 +890,31 @@
           3
         ]
       ]
+    },
+    {
+      "id": "iteration1131-four-slice-crossover",
+      "source_run": "runs/iteration1131-four-slice-stage-attempt16",
+      "source_world_frame": "ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2",
+      "source_phase": "iteration1131-four-slice-crossing-down",
+      "capture_kind": "raw native 26x26 navigation occupancy array, with registered actor IDs and 3x3 native footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {"entity_id": 1, "cell": [67, 80]},
+        {"entity_id": 2, "cell": [68, 77]},
+        {"entity_id": 3, "cell": [60, 79]}
+      ],
+      "occupancy_cells": [
+        [66, 79, 1], [67, 79, 1], [68, 79, 1],
+        [66, 80, 1], [67, 80, 1], [68, 80, 1],
+        [66, 81, 1], [67, 81, 1], [68, 81, 1],
+        [67, 76, 2], [68, 76, 2], [69, 76, 2],
+        [67, 77, 2], [68, 77, 2], [69, 77, 2],
+        [67, 78, 2], [68, 78, 2], [69, 78, 2],
+        [59, 78, 3], [60, 78, 3], [61, 78, 3],
+        [59, 79, 3], [60, 79, 3], [61, 79, 3],
+        [59, 80, 3], [60, 80, 3], [61, 80, 3]
+      ]
     }
   ],
   "viewer_occupancy_snapshot_id": "movement759-distinct-detour-command",
@@ -1495,6 +1520,56 @@
         "path_remaining": 0
       },
       "route_cause": "The terrain-only direct ray is clear; captured ID3 occupancy at (77,81) blocks it, and the native planner records the southeast indirect route."
+    },
+    {
+      "label": "iteration1131-north-monotone-single-axis-reversal",
+      "source_run": "runs/iteration1131-four-slice-stage-attempt16",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "port_support": "UNSUPPORTED_BOUNDED_ROUTE_CLASS",
+      "start_cell": [67, 80],
+      "target_cell": [70, 68],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "iteration1131-four-slice-crossover",
+      "input_gate": {
+        "selected_entity_id": 1,
+        "selected_party_slot": 0,
+        "source_world_frame": "ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2",
+        "viewport": [0, 0, 1024, 720],
+        "camera_fields": [176, 294, 44, 73],
+        "client_cursor": [670, 322],
+        "cursor_world": [846, 616],
+        "mouse_down_count": 1,
+        "mouse_up_count": 1
+      },
+      "native_route_buffer": [
+        [65, 79], [65, 73], [70, 68], [70, 68]
+      ],
+      "native_post_command": {
+        "position": [788, 710],
+        "previous_float": [788.9225463867188, 710.9213256835938],
+        "current_cell": [65, 78],
+        "destination": [70, 68],
+        "route_remaining_index": 1,
+        "action": 4,
+        "tick_ms": 53,
+        "path_remaining": 1,
+        "path_cells": [[65, 79]]
+      },
+      "native_arrival": {
+        "position": [844, 618],
+        "float_world": [844.2448120117188, 618.367919921875],
+        "current_cell": [70, 68],
+        "destination": [70, 68],
+        "action": 0,
+        "route_buffer": [[65, 79], [65, 73], [70, 68], [70, 68]],
+        "heading": 7,
+        "camera_fields": [176, 294, 44, 73],
+        "tick_ms": 71,
+        "path_remaining": 0
+      },
+      "route_cause": "The exact-frame captured native occupancy blocks the direct route, and the native accepted and completed this west-to-east horizontal reversal while moving north. The port's bounded planner does not currently admit this route class."
     }
   ],
   "limits": [
@@ -1502,7 +1577,7 @@
     "Only the captured 26x26 terrain patch and its one-cell endpoint safety border are supported. A partial actor footprint at the patch edge is recorded for evidence, but route checks that require cells outside the patch fail closed.",
     "Iteration758's route buffer is a valid native observation, but that run's occupancy grid was not persisted; its 3x3 occupancy reconstruction remains STRONG_INFERENCE, not exact-input parity.",
     "The two Iteration759 raw occupancy captures and the Iteration1006 north/east, Iteration1046 south/west, and Iteration1123 southeast captures have independent native route buffers and arrivals that the recovered calculation reproduces. No general NPC AI, formation behavior, collision recovery, or unrestricted pathfinding is claimed. Iteration1006 advertised only entity2 and omitted entity3; occupancy admission requires the controlled actor plus the supported ternary ID domain, not a fixed actor set.",
-    "Iteration1123 supplies one matched raw southeast indirect command and arrival. The new direction gate admits only compressed routes whose waypoints stay southeast of the start within captured terrain and occupancy bounds; this is not unrestricted navigation."
+    "The port admits indirect routes only when every compressed waypoint stays within one of the four recovered monotonic diagonal slices. Iteration1131 proves a separate native northbound west-to-east crossover, but that route remains outside the port movement contract."
   ],
   "derived_from": [
     "evidence/scenarios/slot1-rl5-terrain-routing.json",

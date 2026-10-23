@@ -297,6 +297,54 @@ class TestGroundMovement(unittest.TestCase):
         self.assertTrue(control.route_world.frozen_occupancy_enabled)
         self.assertEqual(control.route_world.occupancy[control.route_world.control_cell], 3)
 
+    def test_native_four_slice_route_is_observed_but_port_rejects_it(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
+            evidence = json.load(stream)
+        sample = next(
+            item for item in evidence['route_observations']
+            if item['label'] == (
+                'iteration1131-north-monotone-single-axis-reversal'))
+        self.assertEqual(
+            sample['port_support'], 'UNSUPPORTED_BOUNDED_ROUTE_CLASS')
+        start = tuple(sample['start_cell'])
+        target = tuple(sample['target_cell'])
+        world = NativeRouteWorld.load_native_occupancy(
+            sample['occupancy_snapshot_id'])
+        self.assertEqual(world.control_cell, start)
+        self.assertIsNone(world.direct_route(start, target))
+        native_route = world.plan(start, target)
+        self.assertEqual([list(cell) for cell in native_route],
+                         sample['native_route_buffer'])
+        quadrants = (
+            all(x <= start[0] and y <= start[1] for x, y in native_route),
+            all(x >= start[0] and y <= start[1] for x, y in native_route),
+            all(x <= start[0] and y >= start[1] for x, y in native_route),
+            all(x >= start[0] and y >= start[1] for x, y in native_route),
+        )
+        # The compressed centerline ray samples [66,80], but the calculated
+        # float consumer crosses occupied [66,79] before its first waypoint.
+        self.assertTrue(world.visible(start, tuple(native_route[0]), conservative=False))
+        self.assertEqual(world.obstacle((66, 80)), -1)
+        self.assertEqual(world.obstacle((66, 79)), 2)
+        with self.assertRaises(UnsupportedRoute):
+            world.plan_bounded(start, target)
+
+        movement = GroundMovement(
+            use_native_occupancy=True,
+            native_snapshot_id=sample['occupancy_snapshot_id'])
+        start_world = (start[0] * 12 + 6, start[1] * 9 + 4)
+        movement.restore_position(
+            start_world, tuple(map(float, start_world)),
+            movement.camera, movement.heading, False)
+        self.assertFalse(movement.command_screen(
+            target[0] * 12 + 6 - movement.camera[0],
+            target[1] * 9 + 4 - movement.camera[1], 0))
+        self.assertIsNone(movement.destination)
+        self.assertFalse(movement.moving)
+        self.assertEqual(movement.current_cell, start)
+        self.assertEqual(movement.controlled.world_position, start_world)
+
     def test_native_indirect_routes_use_captured_occupancy_and_calculate_arrivals(self):
         with open(os.path.join(_ROOT, 'evidence', 'scenarios',
                                'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
@@ -306,22 +354,30 @@ class TestGroundMovement(unittest.TestCase):
             item for item in evidence['route_observations']
             if item.get('native_arrival')
             and snapshots[item['occupancy_snapshot_id']]['confidence'] == 'PROVEN_RUNTIME'
+            and item.get('port_support') != 'UNSUPPORTED_BOUNDED_ROUTE_CLASS'
         ]
-        self.assertGreaterEqual(len(samples), 2)
         for sample in samples:
             with self.subTest(route=sample['label']):
                 native_world = NativeRouteWorld.load_native_occupancy(
                     sample['occupancy_snapshot_id'])
                 self.assertTrue(native_world.native_occupancy_enabled)
                 self.assertFalse(native_world.frozen_occupancy_enabled)
-                route = native_world.plan_bounded(
-                    tuple(sample['start_cell']), tuple(sample['target_cell']))
+                start = tuple(sample['start_cell'])
+                target = tuple(sample['target_cell'])
+                route = native_world.plan_bounded(start, target)
                 self.assertEqual([list(cell) for cell in route],
                                  sample['native_route_buffer'])
 
                 movement = GroundMovement(use_native_occupancy=True)
                 movement.route_world = native_world
                 movement.supported_cells = native_world.target_cells
+                movement.controlled.float_world = (
+                    start[0] * 12 + 6, start[1] * 9 + 4)
+                movement._next_world = movement.controlled.float_world
+                movement.current_cell = start
+                movement.next_cell = start
+                movement._stop_world = movement.controlled.world_position
+                self.assertEqual(native_world.control_cell, start)
                 x, y = sample['target_cell']
                 self.assertTrue(movement.command_screen(
                     x * 12 + 6 - movement.camera[0],

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C044","revision":2,"review_baseline":1130,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C044","revision":3,"review_baseline":1133,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -82,4 +82,38 @@ The attempted run-local bypass did not reach the generated observer: `prepare_al
 All three runs report owned game/DXWnd termination, restored HKCU, no owned orphans, successful disposable reset with baseline hashes matching and `external_writes=false`; protected authoritative/legacy fingerprints remained stable. No Procmon capture was made, so external writes beyond the recorded disposable-reset boundary are unknown. Production code and tests were unchanged.
 
 The C044 interval has reached its fourth unique start. Next: request the required independent `re-strategist` review via `@slow`, disclose the ineffective injection and repeated pre-input gate failure, and apply its executable decision before any further RE start. No fifth start is recorded here.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1131, "iteration_id": "Iteration1131", "cycle_id": "RE-C044", "started_utc": "2026-10-23T05:23:39.658347+00:00"} -->
+
+<!-- re-report {"iteration": 1131, "iteration_id": "Iteration1131", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "787df1822d47b0362d5eb342a76e1ee80c9c570a8cb0cd7e5fa4f51e0446dd1b"} -->
+Iteration1131 — RE-C044 r2/G2 — PARTIAL.
+
+A matched native route outside all four current start-relative quadrant slices was produced and traversed by ordinary RL_5 input in disposable slot1. From selected Client entity1/party slot0 at [67,80], the exact final-pre-down frame `ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2` yielded six calculated-port candidates. The selector chose [70,68]; its port route `[[65,79],[65,73],[70,68],[70,68]]` has no direct route, satisfies none of the four single-quadrant predicates, and is refused by `plan_bounded` for the expected four-slice reason. These are exact-frame port calculations, not native observations.
+
+The sampled native route exactly matched that route. Read-only samples captured traversal and a settled arrival at [70,68], with route current cell and destination both [70,68], idle movement and zero velocity. Two exact-frame-supported staging commands also matched and settled at [73,79] and [67,80]. Screenshots show the native displacement. Attempt18's exact final frame had zero candidates; the selector reproduced that scoped result offline, prompting a changed stage sequence rather than a repeated equivalent attempt.
+
+The actual generated runner passed no-game validation: missing approval blocked, present approval reached the guarded sender, and pre-down controls refused changed target, stale frame, changed actor start and missing candidate. No production code or tests changed. Iteration1131 is partial because the planner/integrator contract is not yet recovered or implemented, and the intended-consumer both-scale matrix, ablation/restore and callback-clean Quit remain outstanding. See `evidence/product-iteration-1131.json`.
+
+Owned game/DXWnd termination, HKCU restoration, disposable reset to baseline, no-orphan check and protected-input fingerprints passed. No Procmon capture was used; external writes beyond the recorded reset boundary remain unknown.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1132, "iteration_id": "Iteration1132", "cycle_id": "RE-C044", "started_utc": "2026-10-23T07:24:00.489232+00:00"} -->
+
+<!-- re-report {"iteration": 1132, "iteration_id": "Iteration1132", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "75a53316f1d663895e0a260ea98694a94b803e9ce1bb35bb804321eb9aed3ebc"} -->
+Iteration1132 (RE-C044 r2/G2) is partial.
+
+Resumed the existing begin. The retained Iteration1131 raw frame now has an exact, provenance-linked occupancy snapshot for controlled cell [67,80]. On it, the unbounded port calculation reproduces native route [[65,79],[65,73],[70,68],[70,68]], while direct routing is blocked and all four quadrant predicates are false. The bounded port gate still rejects it; the ordinary PORT_ONLY command remains fail-closed without movement-state mutation. The loader now validates each snapshot's own controlled-cell record. A temporary, reverted admission experiment stopped the calculated mover at [66,80]; its cause is unresolved. No gameplay behavior was added and no runtime was launched.
+
+Focused route-consumer tests: 31 passed. Evidence validation: 1471 files, zero failures. Product: `evidence/product-iteration-1132.json`; exact native capture remains in `runs/iteration1131-four-slice-stage-attempt16/`. Continue the producer/consumer discrepancy investigation; do not widen the gate until end-to-end support is established. The both-scale consumer matrix and review remain outstanding.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1133, "iteration_id": "Iteration1133", "cycle_id": "RE-C044", "started_utc": "2026-10-23T07:44:09.234063+00:00"} -->
+
+<!-- re-report {"iteration": 1133, "iteration_id": "Iteration1133", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "401008cdaca74119b4e452d901089643e0d06428b433925b55080596feaf4d9c"} -->
+Iteration1133 (RE-C044 r2/G2) is partial.
+
+Resumed the existing begin and reused Iteration1131's exact raw occupancy, route and arrival evidence; no new runtime or native action. The unbounded route is still [[65,79],[65,73],[70,68],[70,68]]. Its first compressed ray is clear at [66,80], but the calculated movement consumer crosses occupied [66,79] (entity2). Under diagnostic-only in-memory route injection, movement reaches [66,80], replans to the unchanged route from unchanged current cell [67,80], then fails closed on the second occupied-cell recovery. This does not establish native collision semantics or native failure. The production four-slice gate remains unchanged; the ordinary command rejects before movement-state mutation. No gameplay behavior was added.
+
+Focused movement suite: 31 passed. Exact diagnostic details and regression assertion are in `evidence/product-iteration-1133.json`; raw native artifacts remain in `runs/iteration1131-four-slice-stage-attempt16/`. The two-scale intended-consumer matrix and callback-clean Quit remain outstanding. Request the required independent interval review before Iteration1134. Usage/time unavailable.
 <!-- /re-report -->

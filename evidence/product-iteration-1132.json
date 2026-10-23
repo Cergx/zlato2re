@@ -1,0 +1,59 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1132,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 2,
+  "title": "Retained four-slice route and port-boundary separation",
+  "status": "PARTIAL_NATIVE_ROUTE_PROVEN_PORT_INTEGRATION_PENDING",
+  "method": "Resumed the single existing Iteration1132 begin. Reconstructed the Iteration1131 exact-frame occupancy snapshot from its retained raw frame and route/arrival captures, then tested the existing route calculation and PORT_ONLY movement boundary; no new native runtime was launched.",
+  "uncertainty_reduced": [
+    "The retained raw frame ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2 contains registered actors at [67,80], [68,77] and [60,79], with 27 exact 3x3 occupancy cells inside the verified terrain patch. The new scenario snapshot is keyed to that frame and retains source run/phase provenance.",
+    "On that snapshot, the calculated unbounded route from [67,80] to [70,68] exactly matches the previously captured native route [[65,79],[65,73],[70,68],[70,68]]. The captured occupancy blocks the direct route, and the calculated route satisfies none of the four quadrant predicates. This confirms the retained native case is genuinely outside the current port gate; it does not widen the gate.",
+    "NativeRouteWorld.load_native_occupancy now validates the controlled actor against the selected raw snapshot itself instead of comparing all captures with the unrelated first baseline route start. The new behavioral test verifies exact route calculation, bounded refusal and unchanged movement state when the ordinary command is rejected.",
+    "A temporary, reverted route-admission experiment stopped the calculated mover at [66,80] before the native route's first waypoint. The reason and exact producer/consumer contract remain unresolved; no admission change was retained."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": true,
+    "executable_behavior_added": "No gameplay route behavior. The captured-occupancy loader now binds control_cell to the controlled actor in the selected raw frame, allowing evidence-backed snapshots whose start differs from the baseline sample.",
+    "tests_changed": ["tests/test_ground_movement.py"]
+  },
+  "verification": {
+    "artifacts": [
+      "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "runs/iteration1131-four-slice-stage-attempt16/commands.json",
+      "runs/iteration1131-four-slice-stage-attempt16/world-frames.json",
+      "runs/iteration1131-four-slice-stage-attempt16/samples.json",
+      "runs/iteration1131-four-slice-stage-attempt16/arrivals.json",
+      "runs/iteration1131-four-slice-stage-attempt16/runtime-observation.json",
+      "runs/iteration1131-four-slice-stage-attempt16/screenshots/pre-down-candidate.png",
+      "runs/iteration1131-four-slice-stage-attempt16/screenshots/detour-arrival.png"
+    ],
+    "checks": [
+      "python -m unittest discover -s tests -p test_ground_movement.py: 31 tests passed, including captured route boundary and nonmonotonic rejection.",
+      "python tools/validate_evidence.py: evidence files 1471; failures 0."
+    ],
+    "native_capture_in_this_iteration": false,
+    "native_result_reused": "Iteration1131's ordinary mouse command, exact sampled route traversal and settled arrival at [70,68]; no new native action or observation in Iteration1132.",
+    "port_boundary": {
+      "direct_route": null,
+      "native_route_reproduced_by_unbounded_calculation": true,
+      "all_four_quadrant_predicates_false": true,
+      "bounded_planner": "refuses the route with the four-slice guard",
+      "ordinary_command": "fails closed before movement-state mutation"
+    },
+    "cleanup": "No runtime was launched in Iteration1132; Iteration1131 cleanup is recorded in its product/run evidence and is not re-asserted as a new cleanup event."
+  },
+  "remaining_limits": [
+    "The native route-generation/compression and port movement-consumer discrepancy is unresolved; no new route class is implemented.",
+    "The temporary mover experiment did not reach the captured native arrival and is not a supported result.",
+    "The intended-consumer two-scale matrix, same-click ablation/restoration, required-file failure/restoration/retry, rendered arrival/current-camera continuation and callback-clean Quit remain outstanding.",
+    "RE-C044 and the whole project remain incomplete."
+  ],
+  "next_milestone": "Continue the existing RE-C044 target: resolve the concrete route-generation/compression and movement-consumer divergence for the retained [67,80] to [70,68] native route. Do not weaken the four-slice gate until a finite structural class is supported end-to-end and preserved-boundary regressions pass. Then perform the planned realized-scale intended-consumer acceptance; request the interval review by Iteration1133.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1132
+  }
+}

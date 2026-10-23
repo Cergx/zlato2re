@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C044",
+  "revision": 3,
+  "decision": "revise_approach",
+  "status": "owner_files_hashes_and_accounting_verified",
+  "review_baseline": 1133,
+  "N": 3,
+  "baseline_iteration": 1126,
+  "preserved_iterations": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133
+  ],
+  "cycle_started_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "review_by_iteration": 1136,
+  "report_bodies_and_starts_byte_preserved": true,
+  "reports_only_control_metadata_changed": true,
+  "completed_means_byte_preserved": true,
+  "all_archives_byte_hash_verified": true,
+  "pending_status_unchanged": true,
+  "nonowner_pins_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "ecc3a6c52902a8d31711996f491295504a06600089a4530e1dfb20b8d0178f88",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6f4500233e8760a059bae598a2d985a053280eda49a96f806b002b68385cd6fd",
+    "reviews/workflow-status.json": "069d2f7bf9dd15f3d6ddb78cb3bd3c2cf047e9a184d0e8c4bfb52f4f4b69ca2d",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "tests/test_ground_movement.py": "03d25ef7cfbf19e056609c00e3c6b98296e0dfc4ce6d6cf78556badf872e3ecc",
+    "evidence/product-iteration-1131.json": "0e25b32fa2cf4a18f270b8d9e38c2b7669216d7de2c1d1d69a1233125a313a9f",
+    "evidence/product-iteration-1132.json": "7d7503e3e3a307a6282b60e0237d5076ddf4fc1e24d7accd2028e8159b3dbaf0",
+    "evidence/product-iteration-1133.json": "b882e5cc263b654b26d789bf7530507db9b863919b2ee6322e630e6083368381",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "6e055a7ddfe7d7ed710a3cac4c6747e2a84d34eb36b11ed356520264ead3d896"
+  },
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "747089307c524fff75f179c0ad196afed535ecc1da2b6eadd98cce055f403e2d",
+    "AUTONOMOUS_RE_REPORTS.md": "6e00e3308ca8cb0b555e25b19b2a8f2b28c831d3dde5044077cdc209676eac07",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ff681652deee5ba2809683c371e2596d9885a3ef60ac82c2cbbbc618e49eae14",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "35b4d2983e13e2f7b44e71a954a0cdb747265559dc6e3b95ce63b6adb2d8319c"
+  },
+  "review_path": "reviews/review-RE-C044-r2.md",
+  "review_sha256": "1dab4a8758a1c95dfeea5032abccbacaac06d94c5d903ef710676240ab25b179",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C044/task-plan-r2.md",
+      "sha256": "a468acf56c40d22ecfcf88b4af2ef2c01aa34e6997f34bcebd0cad8153e19fd3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C044/iteration-reports-before-r3.md",
+      "sha256": "c0e4aee0e70359a1e40cdf2a48155886bf17a4f7a982b300a20246fc4bc695f1"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C044/global-plan-before-r3.md",
+      "sha256": "8163fd5fc91f10242bc39831ee1cc481d4b904f6c05c24b1c610ae001496a3a8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C044/user-actions-before-r3.md",
+      "sha256": "97f2a617d46706d12f121d11bad82ba0ec079ed745120a368c095a6a932638cc"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C044/revision2-closure.json",
+      "sha256": "a851761c4bc5ac04214389916a1dd0f3147d9452bb524ac2139a2fa88f25c9f2"
+    }
+  ],
+  "reviewer_executed": "Workflow status and document/accounting/hash verification only; no RE/runtime/tests/builds/agents/staging/commit. Parent must independently verify bridge role/identity/success/actual usage/nonempty result and run verify-revision/revise/status.",
+  "report_reset": false,
+  "reporter_required": false
+}

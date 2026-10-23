@@ -147,12 +147,13 @@ class NativeRouteWorld:
             for dx, dy in footprint
             if left <= center[0] + dx < right and top <= center[1] + dy < bottom
         }
-        native_start = tuple(terrain_data['direct_route_samples'][0]['start_cell'])
         controlled_entity_id = evidence['controlled_entity_id']
         # The snapshot declares the actors that were registered in its raw
         # command-time frame. Entity 2/3 may be absent or edge-clipped in a
         # given frame; only the controlled actor and the ternary registered-ID
         # domain are invariant.
+        # Registered actor cells and their footprints come from this exact
+        # frame; they need not match the unrelated baseline route sample.
         if (evidence['schema'] != 'zlato2.rl5-terrain-detours.v1'
                 or evidence['status'] != 'PROVEN_RUNTIME'
                 or not evidence['cleanup_verified']
@@ -175,7 +176,6 @@ class NativeRouteWorld:
                 or any(not (0 <= x < terrain_data['native_dimensions'][0]
                             and 0 <= y < terrain_data['native_dimensions'][1])
                        for x, y in actors.values())
-                or actors[controlled_entity_id] != native_start
                 or len(cells) != len(expected_cells) or len(set(cells)) != len(cells)
                 or set(cells) != expected_cells
                 or set(map(tuple, terrain['blocked_cells'])) & {

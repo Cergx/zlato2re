@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C044",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1126,
+  "review_baseline": 1133,
+  "review_budget": 3,
+  "iteration_range": [
+    1127,
+    1133
+  ],
+  "preserved_iterations": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133
+  ],
+  "partial_iterations": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "cycle_started_iterations": 7,
+  "old_interval_iterations": [
+    1131,
+    1132,
+    1133
+  ],
+  "old_interval_budget": 3,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C044/task-plan-r2.md",
+      "sha256": "a468acf56c40d22ecfcf88b4af2ef2c01aa34e6997f34bcebd0cad8153e19fd3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C044/iteration-reports-before-r3.md",
+      "sha256": "c0e4aee0e70359a1e40cdf2a48155886bf17a4f7a982b300a20246fc4bc695f1"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C044/global-plan-before-r3.md",
+      "sha256": "8163fd5fc91f10242bc39831ee1cc481d4b904f6c05c24b1c610ae001496a3a8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C044/user-actions-before-r3.md",
+      "sha256": "97f2a617d46706d12f121d11bad82ba0ec079ed745120a368c095a6a932638cc"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C044-r2.md",
+  "outcome": "Native matched nonquadrant route and settled arrival captured; snapshot loader binding corrected; calculated movement remains unsupported and original consumer acceptance unmet."
+}

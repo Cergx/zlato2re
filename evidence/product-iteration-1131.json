@@ -1,0 +1,83 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1131,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 2,
+  "title": "Matched native four-slice-refused RL_5 route and settled arrival",
+  "status": "PARTIAL_NATIVE_ROUTE_PROVEN_INTEGRATION_PENDING",
+  "method": "Resumed the single existing Iteration1131 begin. Repaired and exercised the generated observer's no-game approval/fresh-frame guards, then drove only ordinary mouse commands in the disposable slot1 runtime with exact-frame native read-only route sampling.",
+  "uncertainty_reduced": [
+    "Attempt18's actual post-stage frame 8c608699188ee2790be39382b54faf4c2a1022ba6652dd1aaa4c10ace3eba61d at [77,85] yielded zero qualifying selector candidates; an offline re-selection on that exact frame reproduced the zero. A hypothetical relocation sweep within that same captured occupancy domain also yielded zero, so the route was changed rather than repeating the selector there.",
+    "On attempt16, ordinary staging commands [73,81] to [73,79] and then [73,79] to [67,80] each matched the exact-frame calculated route and passed the runner's settled-arrival gates.",
+    "From selected Client entity1/party slot0 at [67,80], the exact final-pre-down native frame ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2 yielded six port-calculated candidates; selected [70,68]. Its calculated route [[65,79],[65,73],[70,68],[70,68]] has no direct route and all four current start-relative quadrant predicates are false; the bounded planner refused it with the expected four-slice refusal. Candidate enumeration and refusal are port calculations, not native observations.",
+    "The ordinary input's sampled native route exactly matched that same-frame calculated route. Native sampling then recorded intermediate traversal and a settled arrival at [70,68]; final server route current_cell and destination both equal [70,68], movement action is idle, and velocity is zero. The actual gameplay screenshots show the displacement.",
+    "The no-game generated-runner control passed. A direct no-game execution of its actual approval loop showed absent approval blocks and present approval reaches the guarded sender path; pre-down controls rejected target change, frame mismatch, actor-start mismatch and missing candidate."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. The evidence demonstrates a native route outside the current four single-quadrant slices; the port remains unchanged.",
+    "tests_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1131-four-slice-stage/prepare_observer.py",
+      "runs/iteration1131-four-slice-stage/direct-preflight-manifest-attempt19.json",
+      "runs/iteration1131-four-slice-stage/native-launch-manifest-attempt19.json",
+      "runs/iteration1131-four-slice-stage-preflight19/runner-console.log",
+      "runs/iteration1131-four-slice-stage-attempt16/runner-console.log",
+      "runs/iteration1131-four-slice-stage-attempt16/commands.json",
+      "runs/iteration1131-four-slice-stage-attempt16/adaptive-selections.json",
+      "runs/iteration1131-four-slice-stage-attempt16/arrivals.json",
+      "runs/iteration1131-four-slice-stage-attempt16/samples.json",
+      "runs/iteration1131-four-slice-stage-attempt16/world-frames.json",
+      "runs/iteration1131-four-slice-stage-attempt16/runtime-observation.json",
+      "runs/iteration1131-four-slice-stage-attempt16/screenshots/pre-down-candidate.png",
+      "runs/iteration1131-four-slice-stage-attempt16/screenshots/detour-arrival.png"
+    ],
+    "final_native_command": {
+      "actor_entity_id": 1,
+      "party_slot": 0,
+      "start_cell": [67, 80],
+      "target": [70, 68],
+      "exact_pre_down_frame_sha256": "ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2",
+      "candidate_count_port_calculated": 6,
+      "port_calculated_route": [[65, 79], [65, 73], [70, 68], [70, 68]],
+      "direct_route_blocked_port_calculated": true,
+      "all_four_quadrant_predicates_false_port_calculated": true,
+      "plan_bounded_refusal_port_calculated": "native route leaves the four recovered monotonic diagonal slices",
+      "native_route_match": true,
+      "native_arrival_cell": [70, 68],
+      "native_route_current_and_destination_at_arrival": [70, 68],
+      "native_movement_idle_at_arrival": true
+    },
+    "cleanup": {
+      "owned_game_and_dxwnd_termination_verified": true,
+      "hkcu_restored": true,
+      "disposable_reset_and_baseline_hashes_verified": true,
+      "external_writes": false,
+      "owned_orphans_absent": true,
+      "protected_inputs_stable": true,
+      "procmon_capture": false,
+      "external_writes_beyond_recorded_reset_boundary": "UNKNOWN_NOT_CAPTURED_WITH_PROCMON"
+    },
+    "protected_input_fingerprints": {
+      "authoritative_zlato2": {"file_count": 68, "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"},
+      "authoritative_dxwnd": {"file_count": 2612, "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"},
+      "legacy_zlato2": {"file_count": 76078, "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"}
+    },
+    "evidence_kind": "PROVEN_RUNTIME for ordinary command, matched sampled native route, route traversal/settled arrival, cleanup and recorded fingerprints. Candidate count, direct-route condition, four quadrant predicates and plan_bounded refusal are exact-frame port calculations. The run-local helper's predicted later-selector results were not observed after native movement."
+  },
+  "remaining_limits": [
+    "No production movement planner/integrator behavior or tests changed.",
+    "The route is one native-backed case; no generalized structural route contract or prior-boundary regression is established.",
+    "The intended consumer's unchanged two-scale acceptance, causal ablation/restore matrix and callback-clean normal Quit remain outstanding.",
+    "No Procmon capture was used; external writes beyond the recorded disposable-reset boundary are unobserved. The whole project and RE-C044 remain incomplete."
+  ],
+  "next_milestone": "Begin Iteration1132 exactly once under RE-C044 r2. Trace the matched native raw route and intermediate transitions against the route planner/compressor and movement consumer; implement only the independently supported bounded structural route subset, preserving refusals, then run focused behavioral checks before the unchanged both-scale intended-consumer matrix. Keep native observations and port calculations distinct.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1132
+  }
+}

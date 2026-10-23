@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C044","revision":2,"status":"active","type":"bounded native-backed RL_5 four-slice-crossing indirect movement and viewer continuation","global_milestone":"G2","baseline_iteration":1126,"review_baseline":1130,"N":3,"latest_review":"reviews/review-RE-C044-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C044","revision":3,"status":"active","type":"bounded native-backed RL_5 four-slice-crossing indirect movement and viewer continuation","global_milestone":"G2","baseline_iteration":1126,"review_baseline":1133,"N":3,"latest_review":"reviews/review-RE-C044-r2.md"} -->
 
 # RE-C044 — One native-backed route outside the four quadrant slices
 
@@ -12,12 +12,12 @@ and settled traversal;recover necessary decisions,integrate only the supported
 structural subset,then continue through the ordinary viewer at scales1/2.
 This is new route-domain behavior,not another completed C043 acceptance pass.
 
-C044r2/G2,N3,original baseline1126,review1130,new0/3,cycle4/10.
-Preserve1127–1130:four canonical PARTIAL reports,no unfinished IDs.
-First unused1131;review by1133 or standing early criteria. This interval can
-reach7/10 cycle starts,leaving3;hard maximum10. N is not a task quota.
+C044r3/G2,N3,original baseline1126,review1133,new0/3,cycle7/10.
+Preserve1127–1133:seven canonical PARTIAL reports,no unfinished IDs.
+First unused1134;review by1136 or standing early criteria. These are the FINAL
+three available cycle starts:hard maximum10,no r4 extension at the ceiling.
 Every unique failed/research-only/interrupted start counts. No begin until
-the verified r1→r2 revision is applied;no cycle close or reporter is created.
+the verified r2→r3 revision is applied;no cycle close or reporter is created.
 
 C043 CLOSED COMPLETED finalr4/G2,acceptance_met:true,1123–1126=4/10.
 Four completed reports,no unfinished IDs;r2=2/4,r3=1/3,r4=1/3.
@@ -57,68 +57,75 @@ and other historical closures are unchanged. No renamed acceptance repair.
   Prefer its focused executed flow,not copying unrelated dead inherited phases.
   Read applicable native/capture/Tk skills before launch/attach/UI experiments.
 
-## r1 checkpoint and revised capture method
+## r2 checkpoint and revised consumer method
 
-Review:reviews/review-RE-C044-r1.md;decision:revise_approach,acceptance_met:false.
-1127's post-input zero is frame-scoped.1128 observed supported staging arrivals
-and a calculated all-four-false candidate [71,73],but no accepted native target
-route.1129 reconstructed that port result;native refusal cause remains UNKNOWN.
-The apparent sprite overlap is a hypothesis,not native hit-test recovery.
-1130's three launches stopped BEFORE ground input on the external
-allow-ground-input wait;its unused injection never changed that gate or ranking.
-No native candidate result or production behavior was added by1130.
+Review:reviews/review-RE-C044-r2.md;decision:revise_approach,acceptance_met:false.
+1131 DID produce the native case:ordinary input from[67,80] to[70,68],
+exact frame ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2,
+raw route [[65,79],[65,73],[70,68],[70,68]],traversal and settled arrival.
+Reuse runs/iteration1131-four-slice-stage-attempt16/{commands,samples,
+world-frames,arrivals}.json and its pre-down/arrival images. Native existence
+is no longer unknown. No equivalent target hunt or approval-timeout campaign.
+1132 admitted that exact occupancy snapshot and fixed its controlled-cell
+binding,not gameplay. Unbounded calculation matches the native raw route;
+production plan_bounded and ordinary command_screen still refuse.
+1133's DIAGNOSTIC-ONLY in-memory admission enters captured-occupied[66,79]
+after clear[66,80],repeats the unchanged route and stops at unsupported second
+recovery. This is NOT native collision semantics or accepted product behavior.
 
-Use the existing readiness/approval protocol as an INTERNAL primary-controlled
-visual checkpoint,not a user permission request and not another blind bypass.
-The primary waits for this attempt's before-command.ready,opens its actual
-before-command screenshot,checks gameplay/no overlay/expected actor context,
-then writes ONLY that fresh attempt's allow-ground-input under project runs.
-Do not precreate/reuse the approval file or approve from an old image. A delayed
-approval does not validate a later command:retain final-pre-down current world,
-actor/party identity,viewport/cursor and route gates for EVERY actual input.
-Keep bounded waits and owned cleanup. The same authorized primary can service
-the existing file during a bounded asynchronous run;no new driver or watcher.
+1. **Compare equal states before changing semantics.** Read the retained native
+   final-pre-down and first segment transitions against GroundMovement's actual
+   initialization,command timing,segment target/stop,velocity,prefetch/publication,
+   cell transition and occupancy/retry state. The retained pre-down accumulator
+   is [810.6200561523438,724.0514526367188],integer position[810,724],heading2;
+   tests/test_ground_movement.py's boundary case instead initializes the exact
+   cell centre[810,724]. This is a concrete comparison gap,NOT a diagnosed cause.
+   Preserve the native fractional start and clock/route state in the diagnostic
+   comparison;do not infer equal movement from equal grid cells or raw waypoints.
+   Distinguish movement.current_cell,route.current_cell and next/published float.
+   The captured post-up state already proceeds beyond the first waypoint;compare
+   existing samples first,not another broad native launch.
+2. **Recover only the first material dependency.** If matched initialization
+   still diverges,follow that concrete consumer/caller branch with existing
+   targeted static evidence and retained samples. Determine which native state
+   or occupancy-time input is actually missing before a new bounded capture.
+   A command-time frozen snapshot does not prove unchanged native occupancy at
+   every later tick. Do not guess collision bypass,clear entity2,change footprint,
+   snap to waypoints or swallow the second-recovery refusal. Restore any
+   diagnostic admission injection;it never establishes shipped support.
+   Applicable PE/native/runtime skills and existing frame/visual/ownership/
+   cleanup gates precede any genuinely necessary fresh observation. The primary
+   services fresh screenshot approval internally;no user permission gate,
+   stale file release,unsafe1061 join or new driver/observer framework.
+3. **Integrate and consume,not another standalone reconstruction.** Only after
+   the intended mover safely reproduces the captured route transitions/arrival,
+   justify a finite structural class independent of this target. North-monotone
+   travel with a horizontal reversal is a candidate for analysis,not an admitted
+   general rule. Preserve unsupported boundaries and prior directions;do not
+   delete the four-slice guard wholesale or hardcode this route. Exercise the
+   real movement path in observing regressions and an executable smoke;the
+   present visibility/occupied-cell assertions and ordinary refusal do NOT prove
+   that hypothetical admission traverses safely. Then complete the unchanged
+   frozen both-scale ordinary-viewer/recovery/continuation matrix below.
 
-Before another game launch,repair the run-local builder's unused insertion or
-remove that dead proposed bypass in its successor. Exercise the FINAL generated
-runner/sender in no-game validation,not merely the wrapper's compile or manifest:
-unapproved readiness cannot reach input,approved execution reaches the guarded
-sender,and missing/stale frame,cursor mismatch or no candidate still refuses.
-Use existing validation seams;no new harness framework. Pin final generated
-sources and run IDs;do not trust inherited iteration759/1005 prose as actual
-phase evidence. A repeated launch requires a demonstrated change to its cause.
-
-Reuse1128's proven staging route only when the FRESH frame supports each step;
-fixed [78,72]/[70,80] coordinates are not guaranteed clear. Exclude the already
-rejected final [71,73] candidate;select a different current all-four-false case.
-Inspect a current candidate preview for obvious sprite/UI overlap,then resample
-and gate immediately before down. Occupancy separation may guide experimental
-ranking,but60px is NOT a recovered hitbox and must not alter product semantics
-or justify a global negative. If the candidate set empties,record the scoped
-result and stage/reselect through supported commands rather than clicking blind.
-If fresh native input again leaves destination/route unchanged,retain exact
-pre/post image and state;follow the concrete input-dispatch/hit-test/admission
-dependency before equivalent retries. No speculative debugger campaign.
-
-The next useful result is an ACTUAL native target route/traversal/settled arrival,
-not a fourth approval timeout or another offline reconstruction. Once obtained,
-continue producer/caller recovery,integration and the unchanged consumer matrix
-below within this interval;these are dependent work,not separate mandatory starts.
+These are dependent work within the remaining interval,not one mandatory start
+each. A useful implementation can proceed directly to acceptance in the same
+iteration. Repeated offline confirmation of the same route or the same diagnostic
+collision is not new progress. Review early only under standing criteria;at10
+unique starts honestly close/reselect even if consumer acceptance remains unmet.
 
 ## Dependent work and checkpoints
 
-1. **Find and produce the actual required native case.** First inspect a
-   captured command-time world with the existing planner;prove the destination
-   is clear,the direct route blocked,and the candidate is refused by all four
-   current quadrant slices. Candidate existence in the present patch is UNKNOWN.
-   If needed,stage the controlled actor through already supported ordinary
-   commands,then reselect against the ACTUAL current frame. No invented
-   occupancy/terrain,offline candidate passed off as observation or blind input.
-   Before the new click pin selected Client entity/party slot,world/occupancy,
-   viewport/cursor cell and exact final-pre-down frame. Capture native raw route,
-   intermediate segment transitions and settled cell/world/float/heading/action/
-   velocity/path state. No position/route memory writes. Retain failed gates and
-   verified owned cleanup. A route without arrival is an intermediate result.
+1. **Required native case PRODUCED in1131;retain its actual inputs.** Reuse
+   attempt16's exact command-time world/occupancy,selected Client entity1/slot0,
+   viewport/cursor,raw route,traversal and settled arrival. Destination clear,
+   direct blocked,all four quadrant predicates false and bounded refusal are
+   calculated on that captured frame;the matched route/arrival are native.
+   Do not spend another start re-finding this case. If the concrete differential
+   reveals a missing native input,make only that necessary bounded observation,
+   with fresh exact final-pre-down identity/frame/visual gates and owned cleanup.
+   No invented occupancy/terrain,blind input or position/route memory writes.
+   A raw route without matched state transitions is not consumer acceptance.
 2. **Recover and integrate the bounded native contract.** Compare actual native
    search/compression/segment transitions to the existing producer and consumer.
    Follow divergences to concrete required decisions before changing them.
@@ -154,10 +161,9 @@ below within this interval;these are dependent work,not separate mandatory start
 These checkpoints may share starts. Producer/integration/acceptance are one
 outcome,not one-query tasks. Default may repair local queries/harnesses and follow
 required dependencies within this target without review after each obstacle.
-If current captured patch has no qualifying candidate,that is a scoped selection
-result,not global native nonexistence. Change method/staging within boundaries;
-review early only if route/scope is materially invalidated or equivalent failures
-leave no useful in-plan alternative. Never substitute another monotonic SE route.
+The native case is retained;do not replace the consumer dependency with another
+candidate search or monotonic SE rerun. Review early only if route/scope is
+materially invalidated or equivalent failures leave no useful in-plan alternative.
 
 ## Completed means
 
@@ -178,11 +184,11 @@ checkpoint acceptance or any historical partial-cycle repair.
 
 ## Review,safety and operational constraints
 
-Review after3 new starts above1130 (by1133),or early on achieved outcome,
+Review after3 new starts above1133 (by1136),or early on achieved outcome,
 materially invalidated route/scope,necessary protected-file change,or repeated
-equivalent failures with no useful in-plan alternative. Preserve all4 prior
-starts;hard ceiling10 requires honest closure/reselection,not a new name for
-the same unfinished edge. No new user-approval gate;whole project incomplete.
+equivalent failures with no useful in-plan alternative. Preserve all7 prior
+starts;hard ceiling10 requires honest closure/reselection,not another extension
+or new name for this unfinished edge. No new user-approval gate;project incomplete.
 
 Resolve roots via automation.host_paths;verify EACH mutation target inside
 project_root,outside authoritative/legacy roots. Runtime changes only disposable/
@@ -190,22 +196,24 @@ work;authoritative,legacy and disposable/base immutable. Before runtime re-read
 live mode/STOP/selected-primary identity,foreground permission,ownership and
 cleanup strategy. Only operator clears STOP. No unsafe join,UAC/security bypass,
 guessed process termination,persistent global change or model-role substitution.
-No comparative optimization claimed:r1 used4 unique starts with no production
-behavior;1130 spent3 launches before input. These are failure/workload counts,
-not measured CPU/token/cost speedup. Focus generated-code validation and actual
-capture/acceptance;no new cache,observer,telemetry framework,driver or scheduler.
+No comparative optimization claimed:seven PARTIAL starts have produced a matched
+native route and snapshot-loader correction,but no new executable route behavior.
+1130's3 pre-input launches were a demonstrated harness bottleneck;1132/1133 now
+locate a concrete consumer gap. These are workload/progress proxies,not measured
+CPU/token/cost speedup. Prefer the retained exact-state differential and focused
+consumer flow;no new cache,telemetry framework,driver,scheduler or watcher.
 
 ## Lifecycle and continuation
 
-Latest interval review:reviews/review-RE-C044-r1.md;revise_approach.
-Verbatim r1 plan and pre-r2 reports/global/actions are under reviews/archive/RE-C044/.
-revision1-closure.json supersedes the REVISION with cycle_closed:false.
-Recovery:reviews/transitions/RE-C044-r1-to-r2.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C044-r1-to-r2.json.
+Latest interval review:reviews/review-RE-C044-r2.md;revise_approach.
+Verbatim r2 plan and pre-r3 reports/global/actions are under reviews/archive/RE-C044/.
+revision2-closure.json supersedes the REVISION with cycle_closed:false.
+Recovery:reviews/transitions/RE-C044-r2-to-r3.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C044-r2-to-r3.json.
 Default verifies completed bridge role/identity/success/usage/result;then
 verify-revision,aligns factual STATE/sole NEXT,and revise/status. NO activate,
-report reset,new reporter or cycle ID. C043 transition/reporting are complete;
-their original archives/receipt remain historical. Reviewer performs no
+report reset,new reporter or cycle ID. Prior revision receipts and C043's
+completed transition/reporting remain historical. Reviewer performs no
 activation,start,runtime,tests,staging or commit.
 
 Explicit continuation selects its receiving existing native environment as the

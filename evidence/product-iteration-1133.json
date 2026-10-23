@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1133,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 2,
+  "title": "Native route compression versus movement occupancy boundary",
+  "status": "PARTIAL_ROUTE_CONSUMER_BOUNDARY_IDENTIFIED",
+  "method": "Resumed the single existing Iteration1133 begin. Reused the exact Iteration1131 raw occupancy frame and native route; compared the route compressor's clear samples with per-cell movement occupancy and instrumented the PORT_ONLY movement consumer under diagnostic-only in-memory route injection. No new native runtime was launched.",
+  "uncertainty_reduced": [
+    "The retained unbounded calculation reproduces native route [[65,79],[65,73],[70,68],[70,68]]. Its first compressed centerline segment from [67,80] to [65,79] is visible and samples clear [66,80], but the movement consumer's calculated float sequence enters [66,79], whose captured 3x3 footprint is occupied by entity 2.",
+    "With only an in-memory diagnostic bypass of plan_bounded (not a product change), the movement consumer reaches current cell [66,80], detects occupied next cell [66,79], retries the same route from the unchanged [67,80] cell, then halts on the second occupied-cell recovery as unsupported. It does not reach the first waypoint or captured native arrival. Exact native collision/waypoint semantics are not established by this port-only reproduction.",
+    "The actual bounded production path remains unchanged: plan_bounded raises the recovered four-slice refusal, and ordinary command_screen rejects before movement-state mutation. No finite end-to-end route class is justified; no gameplay behavior was added."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. Added regression assertions exposing the first-segment compressor/movement occupancy mismatch in the existing unsupported-route test; the ordinary command refusal remains required.",
+    "tests_changed": ["tests/test_ground_movement.py"]
+  },
+  "verification": {
+    "artifacts": [
+      "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "runs/iteration1131-four-slice-stage-attempt16/world-frames.json",
+      "runs/iteration1131-four-slice-stage-attempt16/samples.json",
+      "runs/iteration1131-four-slice-stage-attempt16/arrivals.json",
+      "runs/iteration1131-four-slice-stage-attempt16/runtime-observation.json",
+      "runs/iteration1131-four-slice-stage-attempt16/screenshots/pre-down-candidate.png",
+      "runs/iteration1131-four-slice-stage-attempt16/screenshots/detour-arrival.png"
+    ],
+    "checks": [
+      "python -m unittest discover -s tests -p test_ground_movement.py: 31 tests passed, including exact sampled-cell versus occupied movement-cell assertions and unchanged ordinary-command refusal.",
+      "Fresh-process source probe: unbounded route matched the retained native route; plan_bounded raised UnsupportedRoute; ordinary command returned False with the four-slice refusal.",
+      "Diagnostic-only in-memory admission trace: first occupied-cell collision was [66,79] after crossing [66,80]; the unchanged second-occupied-cell recovery refusal stopped movement at [66,80]. This is not shipped or native behavior."
+    ],
+    "native_capture_in_this_iteration": false,
+    "native_result_reused": "Iteration1131's exact-frame raw occupancy, route buffer, sampled movement, settled arrival and associated screenshots; no new native action or observation in Iteration1133.",
+    "port_boundary": {
+      "unbounded_route_matches_retained_native_route": true,
+      "first_compressed_segment_visible": true,
+      "compressor_clear_sample": [66, 80],
+      "next_calculated_movement_cell": [66, 79],
+      "captured_occupant_at_movement_cell": 2,
+      "bounded_planner": "refuses with the four recovered monotonic diagonal slices guard",
+      "ordinary_command": "fails closed before movement-state mutation",
+      "diagnostic_consumer_injection": "retries the same route once and stops at second occupied-cell recovery; diagnostic-only, not native or production behavior"
+    },
+    "cleanup": "No runtime was launched in Iteration1133; Iteration1131 cleanup evidence is retained and is not claimed as a new cleanup event. The temporary probe script was removed."
+  },
+  "remaining_limits": [
+    "Native route compression and native movement occupancy/collision semantics remain unresolved; no nonquadrant route is admitted.",
+    "The planned intended-consumer two-scale matrix, same-click ablation/restoration, required-file failure/restoration/retry, rendered arrival/current-camera continuation and callback-clean Quit remain outstanding.",
+    "RE-C044 and the whole project remain incomplete."
+  ],
+  "next_milestone": "At the required Iteration1133 interval checkpoint, obtain the independent re-strategist decision via @slow. Continue the retained native route target only with evidence that the intended PORT_ONLY consumer reaches the captured route state safely while existing refusals remain intact; do not weaken the gate based on the diagnostic injection.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1133
+  }
+}

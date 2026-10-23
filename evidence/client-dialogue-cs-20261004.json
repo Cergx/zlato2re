@@ -20731,5 +20731,27 @@
     "run": "runs/iteration1123-se-indirect/",
     "outcome": "completed",
     "limits": "No production integration or Tk scale acceptance; external writes not monitored; whole project incomplete."
+  },
+  "PRODUCT_ITERATION_1132_C044_NATIVE_ROUTE_BOUNDARY": {
+    "iteration": 1132,
+    "cycle_id": "RE-C044",
+    "cycle_revision": 2,
+    "result": "Retained Iteration1131 native route/outside-quadrant case reproduced exactly from its raw occupancy snapshot; the bounded PORT_ONLY planner still rejects it, and the ordinary command fails closed.",
+    "evidence": "evidence/product-iteration-1132.json",
+    "scenario": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+    "run": "runs/iteration1131-four-slice-stage-attempt16/",
+    "outcome": "partial",
+    "limits": "No new native runtime or gameplay route behavior. Route-generation/movement-consumer discrepancy, planned two-scale acceptance and review remain outstanding; whole project incomplete."
+  },
+  "PRODUCT_ITERATION_1133_C044_ROUTE_CONSUMER_BOUNDARY": {
+    "iteration": 1133,
+    "cycle_id": "RE-C044",
+    "cycle_revision": 2,
+    "result": "Retained native route matches the unbounded calculation, but its visible compressed segment samples [66,80] while calculated movement enters occupied [66,79]; diagnostic-only consumer injection retries the same route and stops at unsupported second occupied-cell recovery. Bounded production admission and ordinary-command refusal remain unchanged.",
+    "evidence": "evidence/product-iteration-1133.json",
+    "scenario": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+    "run": "runs/iteration1131-four-slice-stage-attempt16/",
+    "outcome": "partial",
+    "limits": "No gameplay behavior, new native observation or runtime. Diagnostic injection is not native behavior. Native movement/collision semantics and intended-consumer acceptance remain unresolved; whole project incomplete."
   }
 }
