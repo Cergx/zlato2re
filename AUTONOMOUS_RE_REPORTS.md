@@ -166,3 +166,13 @@ The first scale-1 harness stopped at an unrelated Quit-visibility assertion (`[0
 
 C046 starts: 6/10; starts since review1150: 2/3; review due by1153; next iteration1153. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1153, "iteration_id": "Iteration1153", "cycle_id": "RE-C046", "started_utc": "2026-10-23T18:42:53.295249+00:00"} -->
+
+<!-- re-report {"iteration": 1153, "iteration_id": "Iteration1153", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "c61ddfc3cdc322d9a304801a86c1caa6d1757689a711218c83686972967180ea"} -->
+Started exactly once at `2026-10-23T18:42:53.295249+00:00`; outcome PARTIAL. The retained real-Tk RL_5 harness used `movement759-original-raw-command` at 1024×768 and 512×384. Both runs reproduced occupied-target refusal `[76,76]`, continuation of the original `[57,69]` route, and valid retry/arrival at `[73,81]`.
+
+The real `Pan view down` control changed the PORT_ONLY camera `[176,294]`→`[176,310]`. An actual ground-bind click at full-resolution point `[730,450]` resolved to `[75,84]` with the changed camera; the pre-pan camera would map it to `[75,82]`. Both scales accepted and arrived at `[75,84]`; display-pixel reconstruction had zero mismatches (6/10 post-pan samples). Clean exits, unchanged source/harness identities, and empty temporary working directories were recorded.
+
+The first scale-2 harness attempt failed only because it assumed world position could not advance during Tk idle processing; the actual scheduled tick advanced after the accepted click. The corrected harness removed that invalid no-op assumption and passed both scales. No production movement code or native game changed; no native camera parity is claimed. Replacement-connection ablation/restoration and required-file refusal/byte-exact restoration/ordinary retry remain open; C046 acceptance remains false. Next: obtain the due `@slow` review decision before starting 1154. Tool wall time 7.27s/7.15s; model usage unavailable.
+<!-- /re-report -->

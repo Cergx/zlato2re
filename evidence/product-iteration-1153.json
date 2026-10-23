@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "iteration": 1153,
+  "cycle": "RE-C046 r2/G2",
+  "outcome": "partial",
+  "started_utc": "2026-10-23T18:42:53.295249+00:00",
+  "finding": "The same pinned real-Tk RL_5 consumer reran active refusal/continuity/retry and proved a post-pan current-camera input at scales 1 and 2. The real PORT_ONLY camera moved from [176,294] to [176,310]; full-resolution click point [730,450] maps to [75,84] under the changed camera and [75,82] under the stale camera. Both runs accepted and arrived at [75,84]. C046 acceptance remains unmet.",
+  "harness": {
+    "path": "runs/iteration1153-c046-current-camera-r2/viewer_verify.py",
+    "sha256": "6f49a0be79d085c6dfb3f7db0a64c69f47fed65ab11a2978c5d18f2b5d3673b1",
+    "build_manifest": "runs/iteration1153-c046-current-camera-r2/build-manifest.json",
+    "base_harness": "runs/iteration1153-c046-current-camera/viewer_verify.py",
+    "base_harness_sha256": "f0cd54f81210109b66267294f2d79d4981f93cd1f797964fe274f300bad49bc2",
+    "source_identity_unchanged_before_after": {
+      "scale1": true,
+      "scale2": true
+    },
+    "configured_scenario_sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "native_retarget_observation_sha256": "c95d678c653cecbd2efd8141add65724c33b08f34b1173a8653bb2a89f8540e7",
+    "input_snapshot_id": "movement759-original-raw-command",
+    "production_code_changed": false,
+    "native_game_launched": false
+  },
+  "superseded_harness_attempt": {
+    "harness": "runs/iteration1153-c046-current-camera/viewer_verify.py",
+    "harness_sha256": "f0cd54f81210109b66267294f2d79d4981f93cd1f797964fe274f300bad49bc2",
+    "scale1_result": "runs/iteration1153-c046-current-camera/viewer-scale1-attempt01/viewer-result.json",
+    "scale1_clean_exit": true,
+    "scale2_result": "runs/iteration1153-c046-current-camera/viewer-scale2-attempt01/viewer-result.json",
+    "scale2_clean_exit": false,
+    "scale2_failure": "The harness asserted unchanged world_position and float_world after the actual Tk input. At scale 2, Tk idle processing advanced a scheduled tick: world_position changed from [881,733] to [885,737], while destination became [75,84] and moving=true. Camera/current-versus-stale mapping checks had already passed. The corrected harness removed this invalid no-op assumption and reran both scales."
+  },
+  "scales": {
+    "1": {
+      "realized_viewport": [1024, 768],
+      "run_tag": "viewer-scale1-attempt01",
+      "result": "runs/iteration1153-c046-current-camera-r2/viewer-scale1-attempt01/viewer-result.json",
+      "launcher_log": "runs/iteration1153-c046-current-camera-r2/launcher-viewer-scale1-attempt01.json",
+      "clean_exit": true,
+      "errors": [],
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "event_sequence": ["original-destination-command", "active-unsupported-target-refusal", "02-c046-refusal-command", "02b-c046-refusal-status-controls", "original-route-continues-after-refusal", "03-c046-refusal-continuity", "active-valid-retry-after-refusal", "04-c046-valid-retry-command", "replacement-arrival", "05-c046-valid-retry-arrival", "c046-replacement-settled-before-camera-change", "post-pan-current-camera-input", "06-current-camera-input", "post-pan-current-camera-arrival", "07-current-camera-arrival", "final", "07-final"],
+      "refusal_target": [76, 76],
+      "original_route": [57, 69],
+      "retry_target_and_arrival": [73, 81],
+      "replacement_pixel_reconstruction": {"samples": 28, "exact_mismatches": 0},
+      "camera_before_pan": [176, 294],
+      "camera_after_pan": [176, 310],
+      "screen_point_full_resolution": [730, 450],
+      "current_camera_cell": [75, 84],
+      "pre_pan_camera_cell": [75, 82],
+      "accepted_destination": [75, 84],
+      "arrival_cell": [75, 84],
+      "post_pan_pixel_reconstruction": {"samples": 6, "exact_mismatches": 0},
+      "input_capture": "runs/iteration1153-c046-current-camera-r2/viewer-scale1-attempt01/06-current-camera-input.png",
+      "arrival_capture": "runs/iteration1153-c046-current-camera-r2/viewer-scale1-attempt01/07-current-camera-arrival.png"
+    },
+    "2": {
+      "realized_viewport": [512, 384],
+      "run_tag": "viewer-scale2-attempt01",
+      "result": "runs/iteration1153-c046-current-camera-r2/viewer-scale2-attempt01/viewer-result.json",
+      "launcher_log": "runs/iteration1153-c046-current-camera-r2/launcher-viewer-scale2-attempt01.json",
+      "clean_exit": true,
+      "errors": [],
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "event_sequence": ["original-destination-command", "active-unsupported-target-refusal", "02-c046-refusal-command", "02b-c046-refusal-status-controls", "original-route-continues-after-refusal", "03-c046-refusal-continuity", "active-valid-retry-after-refusal", "04-c046-valid-retry-command", "replacement-arrival", "05-c046-valid-retry-arrival", "c046-replacement-settled-before-camera-change", "post-pan-current-camera-input", "06-current-camera-input", "post-pan-current-camera-arrival", "07-current-camera-arrival", "final", "07-final"],
+      "refusal_target": [76, 76],
+      "original_route": [57, 69],
+      "retry_target_and_arrival": [73, 81],
+      "replacement_pixel_reconstruction": {"samples": 34, "exact_mismatches": 0},
+      "camera_before_pan": [176, 294],
+      "camera_after_pan": [176, 310],
+      "screen_point_full_resolution": [730, 450],
+      "current_camera_cell": [75, 84],
+      "pre_pan_camera_cell": [75, 82],
+      "accepted_destination": [75, 84],
+      "arrival_cell": [75, 84],
+      "post_pan_pixel_reconstruction": {"samples": 10, "exact_mismatches": 0},
+      "input_capture": "runs/iteration1153-c046-current-camera-r2/viewer-scale2-attempt01/06-current-camera-input.png",
+      "arrival_capture": "runs/iteration1153-c046-current-camera-r2/viewer-scale2-attempt01/07-current-camera-arrival.png"
+    }
+  },
+  "refusal_and_retry": {
+    "occupancy_snapshot_id": "movement759-original-raw-command",
+    "refused_target": [76, 76],
+    "direct_route_for_refused_target": null,
+    "command_boundary_mover_state_unchanged": {"scale1": true, "scale2": true},
+    "old_route_preserved_and_position_advanced": {"scale1": true, "scale2": true},
+    "retry_target": [73, 81],
+    "retry_accepted_and_arrived": {"scale1": true, "scale2": true}
+  },
+  "camera": {
+    "control": "real Tk Pan view down button",
+    "camera_before": [176, 294],
+    "camera_after": [176, 310],
+    "full_resolution_screen_point": [730, 450],
+    "target_cell": [75, 84],
+    "world_with_current_camera": [906, 760],
+    "cell_with_current_camera": [75, 84],
+    "world_with_pre_pan_camera": [906, 744],
+    "cell_with_pre_pan_camera": [75, 82],
+    "scope": "PORT_ONLY camera transform; no native camera parity claim"
+  },
+  "limits": [
+    "Replacement-connection ablation/restoration was not tested.",
+    "Required-file refusal, byte-exact restoration and ordinary retry were not tested.",
+    "No native camera parity is established; native/port current_cell [70,78]/[69,78] and raw occupancy/pending-field limits remain unresolved.",
+    "No production movement code, permanent test code or native game runtime changed; RE-C046 acceptance remains false."
+  ],
+  "verification": {
+    "commands": [
+      "python runs/iteration1153-c046-current-camera-r2/run_viewer.py --scale 1 --run-tag viewer-scale1-attempt01",
+      "python runs/iteration1153-c046-current-camera-r2/run_viewer.py --scale 2 --run-tag viewer-scale2-attempt01"
+    ],
+    "result": "Both actual-Tk runs returned 0 with clean_exit=true, errors=[], unchanged source identity and harness SHA, and empty unique C:\\Windows\\Temp working directories.",
+    "native_game_launched": false,
+    "production_code_changed": false,
+    "permanent_tests_changed": false,
+    "tool_wall_seconds": {"scale1": 7.27, "scale2": 7.15},
+    "model_usage": "unavailable"
+  },
+  "workflow": {
+    "cycle_starts_after_iteration": 7,
+    "starts_since_review_after_iteration": 3,
+    "review_baseline": 1150,
+    "review_due_by": 1153,
+    "cycle_hard_max": 10,
+    "cycle_acceptance_met": false,
+    "whole_project_complete": false,
+    "next_iteration": 1154
+  }
+}
