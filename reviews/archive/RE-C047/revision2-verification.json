@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_verification",
+  "cycle_id": "RE-C047",
+  "cycle_closed": false,
+  "superseded_revision": 1,
+  "revision": 2,
+  "decision": "revise_approach",
+  "archives_byte_exact": true,
+  "canonical_start_and_report_suffix_byte_exact": true,
+  "canonical_report_body_sha256_verified": "cc2a1461074325defba55d2af0815452b32cdd5ae3da1f1d894e6d5ef526c9be",
+  "preserved_iterations": [
+    1157
+  ],
+  "outcomes": {
+    "1157": "completed"
+  },
+  "unfinished_iterations": [],
+  "baseline_iteration": 1156,
+  "review_baseline": 1157,
+  "N": 3,
+  "next_iteration": 1158,
+  "cycle_starts": 1,
+  "hard_cycle_max": 10,
+  "metadata_consistent": true,
+  "nonowner_sha256_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "961b91afd9f0e1172a34256a9ee34a57c56f2d19cdddf7c06285c2d0eb32c2eb",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "a1145c2680b70a15bff43f6a34a28f883d617fe564297f198ae3872725d96c0e",
+    "reviews/workflow-status.json": "4ff4830141d98570b5661a46fb37b57271d2221a1279f8e844e3931aeec134a4",
+    "replay/input_play.py": "185418458c0a3f2224dfb67a64ad11bf6dd1c0653aef51e74cfc0a4fd57edcf7",
+    "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+    "evidence/product-iteration-1157.json": "3969dde52e38d2c5a7e719eb92f3c91872eee53004296b068dfaaac810e3641c"
+  },
+  "final_artifact_identity_checks": "Final RL_5 scale1/2 result,initial/refusal captures and L1_3 result/dialogue hashes match1157 evidence. Baseline JSON versus named PNG digest mismatch explicitly qualified in review;not rewritten.",
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C047-r1.md",
+  "review_sha256": "9544e473caa2870f2a7df0913daa6f1ea465f64b8a0acd8cc0a753ea29aa2b93",
+  "verification_executed": "Metadata/accounting parse,canonical suffix byte comparison,normalized canonical body digest,archive byte equality and nonowner digest comparison. No tests/builds/runtime/agents/commit."
+}

@@ -808,6 +808,49 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if movement is not None:
         label.configure(borderwidth=0, highlightthickness=0)
     label.pack()
+    details_parent = root
+    if movement is not None:
+        root.state('zoomed')
+        details_outer = tkinter.Frame(root)
+        details_canvas = tkinter.Canvas(details_outer, highlightthickness=0)
+        details_scrollbar = tkinter.Scrollbar(
+            details_outer, orient='vertical', command=details_canvas.yview)
+        details_canvas.configure(yscrollcommand=details_scrollbar.set)
+        details_parent = tkinter.Frame(details_canvas)
+        details_window = details_canvas.create_window(
+            (0, 0), window=details_parent, anchor='nw')
+
+        def update_details_region(_event=None):
+            details_canvas.configure(scrollregion=details_canvas.bbox('all'))
+
+        def resize_details_content(event):
+            details_canvas.itemconfigure(details_window, width=event.width)
+
+        details_parent.bind('<Configure>', update_details_region)
+        details_canvas.bind('<Configure>', resize_details_content)
+        details_canvas.pack(side='left', fill='both', expand=True)
+        details_scrollbar.pack(side='right', fill='y')
+        details_outer.pack(fill='both', expand=True)
+
+        def scroll_details(event):
+            widget = root.winfo_containing(*root.winfo_pointerxy())
+            while widget is not None:
+                if widget is details_parent or widget is details_canvas:
+                    details_canvas.yview_scroll(-int(event.delta / 120), 'units')
+                    return 'break'
+                widget = getattr(widget, 'master', None)
+            return None
+
+        root.bind_all('<MouseWheel>', scroll_details)
+
+    def pack_content(widget, **kwargs):
+        if movement is None:
+            widget.pack(before=label, **kwargs)
+        else:
+            widget.pack(**kwargs)
+
+    if movement is not None:
+        root.update_idletasks()
     holder = {}
     dialogue_max_height = 330 if dialogue_pages else 235
     dialogue_box = (
@@ -839,7 +882,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     zemfira_dismiss_frame = tkinter.Frame(root)
     if movement is not None:
         tkinter.Label(
-            root,
+            details_parent,
             text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click outlined, passable cells '
                   'inside the sampled 26×26 terrain patch. Direct routes are checked '
                   'against terrain and one immutable native occupancy snapshot; '
@@ -888,7 +931,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     static_hud_notice = None
     if static_hud_layer is not None:
         static_hud_notice = tkinter.Label(
-            root,
+            details_parent,
             text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry '
                   '(object top >= 630) and first exact-size declared bitmap '
                   'per visible object. This is an asset preview, not an active '
@@ -902,12 +945,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root, text=(movement.status() if movement is not None else
                     _viewport_status(viewport_size, viewport['offset'])),
         wraplength=max(260, frame_width))
-    viewport_status_label.pack()
+    viewport_status_label.pack(before=label)
+    viewport_command_notice_label = None
+    if movement is not None:
+        viewport_command_notice_label = tkinter.Label(
+            root, text='', wraplength=max(260, frame_width))
+        viewport_command_notice_label.pack_forget()
     # RE-C040: the saved session Hero's own attribute record has its OWN
     # read-only label, so it is independent of the selected-item detail and
     # of the packaged template sheet below.
     session_hero_attribute_label = tkinter.Label(
-        root, text='', wraplength=max(260, frame_width))
+        details_parent, text='', wraplength=max(260, frame_width))
     session_hero_attribute_label.pack_forget()
     # RE-C027: the presentation's own state is shown here so the admitted
     # exemplar, the selected direction row/frame and their PORT_ONLY provenance
@@ -915,7 +963,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     presentation_status_label = None
     if entity_presentation is not None:
         presentation_status_label = tkinter.Label(
-            root, text=entity_presentation.describe(),
+            details_parent, text=entity_presentation.describe(),
             wraplength=max(260, frame_width))
         presentation_status_label.pack()
     viewport_controls = tkinter.Frame(root)
@@ -924,15 +972,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     viewport_controls.pack(before=label)
 
     inventory_status_label = tkinter.Label(
-        root, text='', wraplength=max(260, frame_width))
+        details_parent, text='', wraplength=max(260, frame_width))
     inventory_status_label.pack_forget()
     # The source-backed Hero attribute sheet has its OWN read-only label, so
     # it is not overwritten by the selected-item detail the way a shared
     # label would be.
     hero_attribute_label = tkinter.Label(
-        root, text='', wraplength=max(260, frame_width))
+        details_parent, text='', wraplength=max(260, frame_width))
     hero_attribute_label.pack_forget()
-    inventory_detail_frame = tkinter.Frame(root)
+    inventory_detail_frame = tkinter.Frame(details_parent)
     inventory_detail_heading = tkinter.Label(
         inventory_detail_frame,
         text='Calculated live-owner record inspection (PORT_ONLY)',
@@ -1126,7 +1174,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if show:
             state['session_hero_attributes_visible'] = True
             refresh_session_hero_attributes()
-            session_hero_attribute_label.pack(before=label)
+            if movement is None:
+                pack_content(session_hero_attribute_label)
+            else:
+                pack_content(session_hero_attribute_label,
+                             after=session_hero_attributes_button)
             session_hero_attributes_button.configure(
                 text='Hide saved Hero attributes (READ_ONLY)')
         else:
@@ -1263,7 +1315,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'the same record object.')
         if state['inventory_visible']:
             if not inventory_detail_frame.winfo_manager():
-                inventory_detail_frame.pack(before=label, fill='x')
+                pack_content(inventory_detail_frame, fill='x')
         else:
             inventory_detail_frame.pack_forget()
     sef_inventory_records = [
@@ -2182,10 +2234,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def update_follow_button():
         if follow_camera_button is not None:
-            follow_camera_button.configure(text=(
-                'Disable camera follow (PORT_ONLY)'
-                if movement.camera_follow_enabled else
-                'Enable camera follow (PORT_ONLY)'))
+            if movement is None:
+                follow_camera_button.configure(
+                    text='Camera follow (RL_5 only)', state='disabled')
+            else:
+                follow_camera_button.configure(text=(
+                    'Disable camera follow (PORT_ONLY)'
+                    if movement.camera_follow_enabled else
+                    'Enable camera follow (PORT_ONLY)'), state='normal')
 
     def toggle_camera_follow():
         enabled = not movement.camera_follow_enabled
@@ -2931,12 +2987,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['inventory_visible'] = True
             inventory_preview_image()
             inventory_status_label.configure(text=inventory_caption())
-            inventory_status_label.pack(before=label)
+            pack_content(inventory_status_label)
             # The read-only Hero attribute sheet is shown by the SAME
             # ordinary control as the current owner's records, in its own
             # label, so selecting a record cannot overwrite it.
             refresh_hero_attribute_sheet()
-            hero_attribute_label.pack(before=label)
+            pack_content(hero_attribute_label)
             inventory_button.configure(
                 text='Hide inventory preview (PORT_ONLY)')
         else:
@@ -3128,11 +3184,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
         if movement.command_screen(screen_x, screen_y,
                                    int(time.monotonic() * 1000)):
+            viewport_command_notice_label.pack_forget()
             refresh()
         else:
-            viewport_status_label.configure(
-                text='Unsupported target: no command sent. ' + movement.status())
-
+            detail = (movement.route_error
+                      or 'Target is outside the supported movement viewport')
+            viewport_command_notice_label.configure(
+                text='Unsupported target: no command sent. ' + detail)
+            viewport_command_notice_label.pack(before=viewport_controls)
     def toggle_route_control():
         enabled = not movement.route_world.frozen_occupancy_enabled
         if not movement.set_route_control(enabled):
@@ -3183,11 +3242,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             viewport_controls, text=text,
             command=lambda dx=dx, dy=dy: pan_viewport(dx, dy)).pack(
                 side='left')
-        follow_camera_button = tkinter.Button(
-            viewport_controls, text='Enable camera follow (PORT_ONLY)',
-            command=toggle_camera_follow)
-        follow_camera_button.pack(side='left')
-        update_follow_button()
+    follow_camera_button = tkinter.Button(
+        viewport_controls, text='Enable camera follow (PORT_ONLY)',
+        command=toggle_camera_follow)
+    follow_camera_button.pack(side='left')
+    update_follow_button()
 
     travel_button = None
     kotar_button = None
@@ -3214,21 +3273,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         travel_button.pack()
     if movement is not None:
         route_control_button = tkinter.Button(
-            root, text='Enable frozen synthetic occupancy control (SW routes only)',
+            details_parent, text='Enable frozen synthetic occupancy control (SW routes only)',
             command=toggle_route_control)
-        route_control_button.pack(before=label)
+        pack_content(route_control_button)
     if port_only_mode:
         tkinter.Button(
-            root, text='Run PORT_ONLY approach path',
+            details_parent, text='Run PORT_ONLY approach path',
             command=run_port_only_approach).pack()
     elif movement is None:
         kotar_button = tkinter.Button(
-            root, text='Start admitted Kotar (packaged initial world state)',
+            details_parent, text='Start admitted Kotar (packaged initial world state)',
             command=start_kotar_dialogue)
-        kotar_button.pack(before=label)
+        pack_content(kotar_button)
         if dialogue_pages:
             kotar_notice_label = tkinter.Label(
-                root,
+                details_parent,
                 text='Kotar state writes and the selected Hero item grant are '
                 'calculated. Quest registration is consumed on the next port '
                 'event turn with enqueue-time dates; close clears the presentation '
@@ -3237,7 +3296,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 wraplength=max(260, frame_width))
             kotar_notice_label.pack()
             checkpoint_status_label = tkinter.Label(
-                root,
+                details_parent,
                 text=('Resumed a calculated closed Kotar session (PORT_ONLY); '
                       'clock baseline rebased. This is not a native save/world restore.'
                       if resumed_session is not None else
@@ -3246,7 +3305,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 wraplength=max(260, frame_width))
             checkpoint_status_label.pack()
             checkpoint_button = tkinter.Button(
-                root, text='Checkpoint waits for a drained closed Kotar session',
+                details_parent, text='Checkpoint waits for a drained closed Kotar session',
                 command=save_kotar_checkpoint, state='disabled')
             checkpoint_button.pack()
     elif movement is not None:
@@ -3255,7 +3314,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # the admitted party roster, dialogue overrides and stored policy.
         # It is not a native save or world restore.
         checkpoint_status_label = tkinter.Label(
-            root,
+            details_parent,
             text=('Resumed a calculated RL_5 session (PORT_ONLY); position, '
                   'camera, heading, follow mode, roster, overrides and stored '
                   'policy were restored. This is not a native save/world restore.'
@@ -3265,48 +3324,51 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wraplength=max(260, frame_width))
         checkpoint_status_label.pack()
         checkpoint_button = tkinter.Button(
-            root, text='Save calculated RL_5 checkpoint (PORT_ONLY)',
+            details_parent, text='Save calculated RL_5 checkpoint (PORT_ONLY)',
             command=save_rl5_checkpoint, state='disabled')
         checkpoint_button.pack()
     spell_button = tkinter.Button(
-        root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
+        details_parent,
+        text='Preview BoilingBlood effect frames (PORT_ONLY)',
         command=open_spell_effect_preview)
     spell_button.pack()
     # RE-C040: the saved session Hero's own attribute record has its OWN
     # ordinary control and its OWN read-only label, independent of the
     # selected inventory record.
     session_hero_attributes_button = tkinter.Button(
-        root, text='Show saved Hero attributes (READ_ONLY)',
+        details_parent, text='Show saved Hero attributes (READ_ONLY)',
         command=toggle_session_hero_attributes)
-    session_hero_attributes_button.pack(before=label)
+    pack_content(session_hero_attributes_button)
     inventory_button = tkinter.Button(
-        root, text='Show inventory preview (PORT_ONLY)',
+        details_parent, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
     if dialogue_pages:
-        inventory_button.pack(before=label)
+        pack_content(inventory_button)
     else:
         inventory_button.pack()
     quest_button = None
     if current_quests is not None:
         quest_button = tkinter.Button(
-            root, text='Open storyline journal (calculated registrations)',
+            details_parent, text='Open storyline journal (calculated registrations)',
             command=open_quest_journal)
-        quest_button.pack(before=label)
+        pack_content(quest_button)
     saved_owner_items_button = tkinter.Button(
-        root, text='Show saved owner-item records (READ_ONLY)',
+        details_parent, text='Show saved owner-item records (READ_ONLY)',
         command=open_saved_owner_items, state='disabled')
     saved_owner_items_button.pack()
     tkinter.Button(
-        root, text='Browse save slots (READ_ONLY / PORT_ONLY)',
+        details_parent, text='Browse save slots (READ_ONLY / PORT_ONLY)',
         command=open_save_browser).pack()
     if sef_inventory_records:
         tkinter.Button(
-            root, text='Show SEF inventory preview (PORT_ONLY)',
+            details_parent, text='Show SEF inventory preview (PORT_ONLY)',
             command=open_trade_preview).pack()
     tkinter.Button(
-        root, text='Open global-map preview (PORT_ONLY)',
+        details_parent, text='Open global-map preview (PORT_ONLY)',
         command=open_global_map_preview).pack()
-    tkinter.Button(root, text='Quit viewer', command=quit_viewer).pack()
+    tkinter.Button(
+        viewport_controls, text='Quit viewer', command=quit_viewer).pack(
+            side='right')
 
     root.focus_force()
     output_dir = _project_output_dir(out_dir)

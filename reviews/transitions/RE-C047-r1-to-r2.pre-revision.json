@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "status": "pre_revision_archives_verified",
+  "created_utc": "2026-10-23T20:51:50.725155+00:00",
+  "transition_id": "RE-C047-r1-to-r2",
+  "cycle_id": "RE-C047",
+  "cycle_closed": false,
+  "original_plan_sha256": "ce1364c768d46fff767d373a635741e0bc5f4b0e83ba24299888354084bc2e06",
+  "original_reports_sha256": "af123ebc53c625b76a6585d4fc53fc14e9c2cc31f1ae4ee441328a85135a20bd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C047/task-plan-r1.md",
+      "sha256": "ce1364c768d46fff767d373a635741e0bc5f4b0e83ba24299888354084bc2e06"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C047/iteration-reports-before-r2.md",
+      "sha256": "af123ebc53c625b76a6585d4fc53fc14e9c2cc31f1ae4ee441328a85135a20bd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C047/revision1-closure.json",
+      "sha256": "59b153880234e5eeb71ae2e5f4674aa00a87c20592716fd0095e5c7db16a816c"
+    }
+  ],
+  "preserved_iterations": [
+    1157
+  ],
+  "factual_high_water": 1157,
+  "nonowner_preimage_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "961b91afd9f0e1172a34256a9ee34a57c56f2d19cdddf7c06285c2d0eb32c2eb",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "a1145c2680b70a15bff43f6a34a28f883d617fe564297f198ae3872725d96c0e",
+    "reviews/workflow-status.json": "4ff4830141d98570b5661a46fb37b57271d2221a1279f8e844e3931aeec134a4",
+    "replay/input_play.py": "185418458c0a3f2224dfb67a64ad11bf6dd1c0653aef51e74cfc0a4fd57edcf7",
+    "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+    "evidence/product-iteration-1157.json": "3969dde52e38d2c5a7e719eb92f3c91872eee53004296b068dfaaac810e3641c"
+  },
+  "pending_review_remains_default_owned": true,
+  "report_reset": false,
+  "reporter_required": false
+}

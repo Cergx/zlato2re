@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "iteration": 1158,
+  "cycle": "RE-C047 r2/G6",
+  "outcome": "completed",
+  "started_utc": "2026-10-23T20:57:45.066410+00:00",
+  "finding": "The missing existing BoilingBlood preview label is restored. Ordinary real-Tk RL_5 scale-1/2 runs pass the revised desktop acceptance; L1_3 initial dialogue/reply-pointer/Quit remains reachable without selecting the reply. No native game or native behavior change.",
+  "baseline_hash_mismatch": {
+    "run": "runs/iteration1157-c047-layout/baseline-scale1.json",
+    "run_json_sha256": "463b5dee2c7f56a98644db938306dd11ae9be749c1e77eae2c797359a8e970fa",
+    "run_json_desktop_sha256": "dfcc48c2eb09f35a846e6fffd1ff39430924238be5a7b5632f258c1e1bd98819",
+    "named_desktop_image": "runs/iteration1157-c047-layout/baseline-scale1-desktop.png",
+    "named_desktop_image_actual_sha256": "947ace2cd8c6a8dab4e9a48f5d52f09b04044f3bbff88ad33748ff8712977d22",
+    "existing_1157_evidence_named_image_sha256": "947ace2cd8c6a8dab4e9a48f5d52f09b04044f3bbff88ad33748ff8712977d22",
+    "interpretation": "The JSON-claimed capture hash and actual named PNG hash differ. Preserve them as separate observations; do not assert they are a matched capture or rewrite Iteration1157 history."
+  },
+  "final_consumer_runs": {
+    "scale1": {
+      "result": "runs/iteration1158-c047-final/scale1-attempt02/after-scale1-pointer-smoke.json",
+      "sha256": "f5ad339c3e6e173afc39ec0b2e75dc8039db16dfde99f0463c4ec1e743cbc5ed",
+      "initial_capture": "runs/iteration1158-c047-final/scale1-attempt02/after-scale1-initial.png",
+      "initial_capture_sha256": "59e53d9284ba72571a13ecdfdda97919182f9752617ddcb1e5790b0320aaecb1",
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "scene_image_geometry": [
+        448,
+        100,
+        1024,
+        768
+      ],
+      "ordinary_tk_mainloop": true,
+      "wheel_controls_reached": true,
+      "hero_show_hide_pointer": true,
+      "pan_camera_changed_to": [
+        160,
+        294
+      ],
+      "supported_destination": [
+        74,
+        81
+      ],
+      "settled_before_refusal": true,
+      "occupied_cell": [
+        65,
+        74
+      ],
+      "refusal_preserved_settled_mover_and_destination": true,
+      "preview_button_text": "Preview BoilingBlood effect frames (PORT_ONLY)",
+      "preview_button_visible_geometry": [
+        815,
+        897,
+        272,
+        26
+      ],
+      "preview_pointer_release": true,
+      "preview_open_capture": "runs/iteration1158-c047-final/scale1-attempt02/after-scale1-spell-preview-open.png",
+      "preview_open_capture_sha256": "4ead131519fcb9c8580a4f550530dfd8079f3b77258fefbe2ec59f139896eda6",
+      "preview_closed_capture": "runs/iteration1158-c047-final/scale1-attempt02/after-scale1-spell-preview-closed.png",
+      "preview_closed_capture_sha256": "a8321316baf66c9bd6d9f90b71072089e294268821106b6cab878eed5469244b",
+      "preview_closed_by_titlebar_pointer": true,
+      "quit_pointer_release": true,
+      "main_returned_normally": true,
+      "root_destroyed_after_mainloop": true,
+      "failsafe_destroyed_root": false,
+      "callback_exception_count": 0,
+      "source_hashes": {
+        "replay/input_play.py": "2cf134d29066072d6c0f42b317f98821d2609aeb846f1f694eb385d574810255",
+        "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+        "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+        "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+        "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+        "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+      },
+      "source_and_selected_input_identity_unchanged_before_after": true,
+      "wall_seconds": 19.89
+    },
+    "scale2": {
+      "result": "runs/iteration1158-c047-final/scale2/after-scale2-pointer-smoke.json",
+      "sha256": "6dee2a304517badc6917bab71330278fab6dea9035d67338010ec06544c14200",
+      "initial_capture": "runs/iteration1158-c047-final/scale2/after-scale2-initial.png",
+      "initial_capture_sha256": "d6e43d48b717dbe4945a1b43fa28f6877fce2af39e56b68671529eb0bca5c3ce",
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "scene_image_geometry": [
+        704,
+        145,
+        512,
+        384
+      ],
+      "ordinary_tk_mainloop": true,
+      "wheel_controls_reached": true,
+      "hero_show_hide_pointer": true,
+      "pan_camera_changed_to": [
+        160,
+        294
+      ],
+      "supported_destination": [
+        74,
+        81
+      ],
+      "settled_before_refusal": true,
+      "occupied_cell": [
+        65,
+        74
+      ],
+      "refusal_preserved_settled_mover_and_destination": true,
+      "preview_button_text": "Preview BoilingBlood effect frames (PORT_ONLY)",
+      "preview_button_visible_geometry": [
+        815,
+        896,
+        272,
+        26
+      ],
+      "preview_pointer_release": true,
+      "preview_open_capture": "runs/iteration1158-c047-final/scale2/after-scale2-spell-preview-open.png",
+      "preview_open_capture_sha256": "fa80e46bbf759403f3ee5fbf9ee819e289725fc7f4c13a7cb632e35a8b2552fa",
+      "preview_closed_capture": "runs/iteration1158-c047-final/scale2/after-scale2-spell-preview-closed.png",
+      "preview_closed_capture_sha256": "385d167b3b6dd1576eadcb5dc75643f64b44799669cb151ee28d970bb7f54b83",
+      "preview_closed_by_titlebar_pointer": true,
+      "quit_pointer_release": true,
+      "main_returned_normally": true,
+      "root_destroyed_after_mainloop": true,
+      "failsafe_destroyed_root": false,
+      "callback_exception_count": 0,
+      "source_hashes": {
+        "replay/input_play.py": "2cf134d29066072d6c0f42b317f98821d2609aeb846f1f694eb385d574810255",
+        "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+        "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+        "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+        "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+        "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+      },
+      "source_and_selected_input_identity_unchanged_before_after": true,
+      "wall_seconds": 19.49
+    }
+  },
+  "shared_mode_regression": {
+    "scenario": "l1_3",
+    "result": "runs/iteration1158-c047-final/l1_3/after-l1_3-pointer-smoke.json",
+    "sha256": "009efc9584297de03b7670d2081cf6423dbf333cd90f93bb5ea7d4b5e0f6a691",
+    "initial_capture": "runs/iteration1158-c047-final/l1_3/after-l1_3-initial.png",
+    "dialogue_capture": "runs/iteration1158-c047-final/l1_3/after-l1_3-dialogue.png",
+    "dialogue_capture_sha256": "04f8971d49b295e908f63e70e7d615069fe51064e12bb67551e1f7baa481335f",
+    "ordinary_initial_start_and_quit_reachable": true,
+    "dialogue_reply_text": "Choose 0x3551: Я слушаю.",
+    "reply_pointer_center": [
+      970,
+      195
+    ],
+    "reply_center_inside_work_area_and_hits_reply_widget": true,
+    "reply_clicked": false,
+    "quit_visible_and_pointer_release_seen": true,
+    "main_returned_normally": true,
+    "root_destroyed_after_mainloop": true,
+    "failsafe_destroyed_root": false,
+    "callback_exception_count": 0,
+    "source_and_selected_input_identity_unchanged_before_after": true,
+    "wall_seconds": 8.93
+  },
+  "attempt_history": [
+    "Two diagnostic RL_5 probes timed out because the scratch harness had lost its json import. The first callback failed before the test's pointer/wheel actions; callback/failsafe cleanup also could not write its result. The corrected harness then ran to completion. These were observer errors, not production behavior.",
+    "The first complete scale-1 smoke sent all gameplay-independent UI controls but its test-only upward wheel move displaced the preview button before the visibility assertion. The captured refusal screenshot was taken before that move and showed the existing button. The wheel placement was corrected; the independent full scale-1 run above then clicked, opened and closed the preview successfully without a production change."
+  ],
+  "scope": {
+    "production_files_changed_this_iteration": [
+      "replay/input_play.py"
+    ],
+    "change": "Restore the existing Preview BoilingBlood effect frames (PORT_ONLY) button label; callback and behavior retained.",
+    "native_game_launched": false,
+    "native_behavior_changed": false,
+    "movement_contract_changed": false,
+    "port_only_boundary_preserved": true,
+    "ordinary_real_tk_mainloop": true,
+    "all_final_run_identities_unchanged_before_after": true,
+    "early_review_requested_on_achieved_r2_outcome": true
+  },
+  "workflow": {
+    "cycle_id": "RE-C047",
+    "revision": 2,
+    "review_baseline": 1157,
+    "N": 3,
+    "iteration_ids": [
+      1157,
+      1158
+    ],
+    "starts_since_review": 1,
+    "next_iteration": 1159,
+    "review_due_by": 1160,
+    "original_r1_acceptance_rejected_in_review": true,
+    "r2_acceptance_observed": true,
+    "review_status": "pending independent strategist review"
+  }
+}

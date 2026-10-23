@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C047-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C047",
+  "next_cycle": "RE-C047",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1157,
+  "preserved_iterations": [
+    1157
+  ],
+  "review_path": "reviews/review-RE-C047-r1.md",
+  "review_sha256": "9544e473caa2870f2a7df0913daa6f1ea465f64b8a0acd8cc0a753ea29aa2b93",
+  "next_plan_sha256": "f823911e9485de4d9aa42968f0fb1c3c79f7557f79ebe1fd3296ffcd6366d281",
+  "global_plan_sha256": "60676868c59999f6712ccecebc5767110e8027216dd055e1f4b4a683c4ab71d6",
+  "user_actions_sha256": "2d619f9bd7f4dabf23c3b7fec2e6960256b3f59a453b6e6482ea74deb1eacb4e",
+  "reports_sha256": "1e0c7a233a6e11a9fc00f2cf6a870a78492c76a6fc67e6fe5e3cf0548195cbe0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C047/task-plan-r1.md",
+      "sha256": "ce1364c768d46fff767d373a635741e0bc5f4b0e83ba24299888354084bc2e06"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C047/iteration-reports-before-r2.md",
+      "sha256": "af123ebc53c625b76a6585d4fc53fc14e9c2cc31f1ae4ee441328a85135a20bd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C047/revision1-closure.json",
+      "sha256": "59b153880234e5eeb71ae2e5f4674aa00a87c20592716fd0095e5c7db16a816c"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C047/revision1-closure.json",
+  "disposition_path": "reviews/archive/RE-C047/revision1-closure.json",
+  "disposition_sha256": "59b153880234e5eeb71ae2e5f4674aa00a87c20592716fd0095e5c7db16a816c",
+  "verification_path": "reviews/archive/RE-C047/revision2-verification.json",
+  "verification_sha256": "40e4231792ef825aed4c17db878455f0a9c81bbfbe513424c4662361ee59dced",
+  "recovery_path": "reviews/transitions/RE-C047-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "10e23b24e464e339a6e7d5f1c135d7b6a0b64039c0054a0546ef1d88abbdb653",
+  "acceptance_met": false,
+  "baseline_iteration": 1156,
+  "cycle_started_iterations": 1,
+  "completed_iterations": [
+    1157
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1157,
+    1157
+  ],
+  "old_interval_starts_consumed": 1,
+  "old_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1158,
+  "review_by_iteration": 1160,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "requires_activation": false,
+  "application_owner": "default",
+  "state_alignment_path": "reviews/review-RE-C047-r1.md#owner-artifacts-and-default-statenext-alignment",
+  "state_alignment_instructions": [
+    "Keep high-water1157 and its one completed canonical report,all bounded passing observations and failed preliminary attempts.",
+    "Cycle acceptance false:restore existing spell-preview label lost in production diff;qualify baseline geometry/image mismatch and reported versus durable historical run pins. Do not rewrite1157 canonical report.",
+    "Sole NEXT:C047r2/G6/N3,baseline1156,review1157,new0/3,cycle1/10,next1158,reviewby1160 or achieved outcome.",
+    "Repair labelled ordinary preview control,one pointer preview open/close,then original both-scale ordinary consumer acceptance and shared L1_3 no-reply-selection smoke on final recorded code/inputs with durable exit/Quit observation.",
+    "Remove stale gates-clear prose while review is pending;apply revision after bridge verification. No activate/report reset/reporter;C046 reporting already acknowledged and its partial closure unchanged."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C047-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C047-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify bridge role/definition/execution/actual usage/nonempty result;verify-revision;align factual STATE/sole NEXT;revise/status. No new approval gate.",
+  "routing_usage_verification": "Parent-owned bridge verification required;this owner receipt cannot certify specialist execution.",
+  "unresolved_blocker": "No user-only blocker. Bounded production control-label correction and final consumer binding remain actionable in the same cycle.",
+  "reviewer_verification": "Verbatim archives and recovery preceded owner edits;canonical1157 suffix remains byte-exact;seven nonowner hashes unchanged;ready receipt written last. No runtime/tests/builds/agents/staging/commit."
+}

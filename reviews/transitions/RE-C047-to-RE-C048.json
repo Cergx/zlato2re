@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "closed_cycle_transition",
+  "transition_id": "RE-C047-to-RE-C048",
+  "closed_cycle": "RE-C047",
+  "next_cycle": "RE-C048",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C047-r2.md",
+  "review_sha256": "3967887e128937e54ee57eca08b94f3291c503f2cf9494a767b8d4af43465b8c",
+  "next_plan_sha256": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861",
+  "global_plan_sha256": "7f16dd9990223bf16d1a6f1ea9da7876e938f4f2efda1d6da1009c099db9d854",
+  "user_actions_sha256": "28a1c1e58fb1152fb243bfc1e7668965b6fef2dc9875b50dc2e2dd8df28171a6",
+  "reports_sha256": "41451b4a6e6c22b6510af14db8211f380b81214b24d2500e3ddc6000e9e17b62",
+  "closure_path": "reviews/archive/RE-C047/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C047/task-plan-r2.md",
+      "sha256": "f823911e9485de4d9aa42968f0fb1c3c79f7557f79ebe1fd3296ffcd6366d281"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C047/iteration-reports.md",
+      "sha256": "924cdac39e55496fc11e7af01fab42902304c3928eb132217904c64791d11560"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C047/closure.json",
+      "sha256": "c4555408fbadc0fc21162815934ed2bcf7eeb441897593621642b2b1164c9eb7"
+    }
+  ],
+  "final_revision": 2,
+  "baseline_iteration": 1156,
+  "review_baseline": 1157,
+  "N": 3,
+  "iteration_range": [
+    1157,
+    1158
+  ],
+  "preserved_iterations": [
+    1157,
+    1158
+  ],
+  "completed_iterations": [
+    1157,
+    1158
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "cycle_started_iterations": 2,
+  "final_interval_starts_consumed": 1,
+  "final_interval_unused_starts": 2,
+  "new_cycle_revision": 1,
+  "new_cycle_global_milestone": "G6",
+  "new_cycle_type": "native-backed single HUD Journal action to calculated live diary",
+  "new_cycle_baseline_iteration": 1158,
+  "new_cycle_review_baseline": 1158,
+  "new_cycle_N": 4,
+  "new_cycle_started_iterations": 0,
+  "first_unused_iteration": 1159,
+  "review_by_iteration": 1162,
+  "cycle_hard_max": 10,
+  "report_reset": true,
+  "report_reset_after_verified_archives": true,
+  "reporter_required": true,
+  "closed_cycle_reporter_input_paths": [
+    "reviews/archive/RE-C047/reporter-inputs.json"
+  ],
+  "reporter_inputs_sha256": "9251c2d3e2dd067fce0f236af5d81b0c16d8b86d37cc9cd9c5e589279831a43f",
+  "requires_activation": true,
+  "application_owner": "default",
+  "recovery_path": "reviews/transitions/RE-C047-to-RE-C048.pre-transition.json",
+  "recovery_sha256": "be039dbef3b4d4f829fe9bf0cdfc4b41e56ef6e423eb4232135e048ea4b63728",
+  "pre_reset_verification_path": "reviews/archive/RE-C047/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "dc665745a525f8e299eb38bba0aa847d36b9e31b4de1e1b738852f57b2114a72",
+  "verification_path": "reviews/archive/RE-C047/transition-verification.json",
+  "verification_sha256": "da65c0f245d32e6cec96834faf03baf93e3a68e34298826f03d11312ae406afb",
+  "state_alignment_path": "reviews/review-RE-C047-r2.md#archives-transition-and-default-alignment",
+  "state_alignment_instructions": [
+    "Keep factual high-water1158;C047 CLOSED COMPLETED finalr2/G6,acceptance_met:true,two completed starts/reports1157-1158,r1=1/3,r2=1/3,baseline1156,final review1157/N3;no erased attempts or newly invented starts.",
+    "Preserve qualified1157 baseline JSON/PNG mismatch,finite source/member hashes versus archive size/mtime identities,and exact PORT_ONLY/captured/admitted/native boundaries. C046 stays partial,C043 completed,1156/1122 interrupted;older closures unchanged.",
+    "Replace sole Current NEXT with:C048r1/G6/N4,baseline/review1158,new0/4,cycle0/10,next1159,reviewby1162;recover native identity/action/required gates of one Journal HUD control and connect its ordinary screen-space pointer hit to the existing live calculated diary. Follow full successor acceptance;no manual hotspot or reopened parked campaign.",
+    "Remove stale pending-review/gates-clear contradictions;do not edit strategist owner plans or archives. Pending review remains pending until parent independently verifies current bridge role/definition/success/actual usage/nonempty result,records actual bridge run ID and applies transition. Do not redispatch this completed review.",
+    "After verify-transition and factual STATE alignment,activate receipt;this clears pending review,sets active_cycle RE-C048 and creates pending reporting for closed RE-C047. Dispatch one fresh re-results-reporter via existing OMP @task using reporter-inputs.json;verify bridge/result and acknowledge via reported before1159. No repeated C046 reporter.",
+    "Re-read live STOP/mode/ownership/accounting gates after reporting;continue through only the selected existing native driver. No new user approval gate;operator alone clears STOP. Whole project incomplete."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C047-to-RE-C048.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C047-to-RE-C048.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C047",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify current specialist bridge execution and persist real agent_id;verify-transition;align factual STATE/sole NEXT;activate/status;dispatch ONE existing closed-C047 reporter,wait/verify its receipt and unique completed RESULTS_RU entry;only then reported/status and possible1159 after common gates. Reviewer does not run activation/reporting or parent final checks.",
+  "routing_usage_verification": "Parent-owned bridge verification required;this owner receipt does not certify specialist execution.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Final archives byte-exact,canonical bodies/accounting verified,closure and successor validated before REPORTS reset,eight nonowner and seven prior r1 artifacts hash-unchanged.18 image digests and finite source pins verified;archive sizes/mtime match configured inputs. No runtime/tests/builds/agents/RE starts/staging/commit. Ready receipt written last."
+}

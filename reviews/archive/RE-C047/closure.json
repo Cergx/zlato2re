@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C047",
+  "final_revision": 2,
+  "status": "completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "decision": "close_completed",
+  "iteration_range": [
+    1157,
+    1158
+  ],
+  "iterations": [
+    1157,
+    1158
+  ],
+  "counted_starts": 2,
+  "finalized_reports": 2,
+  "completed_iteration_ids": [
+    1157,
+    1158
+  ],
+  "partial_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1157": "completed",
+    "1158": "completed"
+  },
+  "baseline_iteration": 1156,
+  "review_baseline": 1157,
+  "N": 3,
+  "interval_iterations": [
+    1158
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "revision_starts": {
+    "r1": [
+      1157
+    ],
+    "r2": [
+      1158
+    ]
+  },
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "early_review_reason": "Achieved original bounded ordinary desktop acceptance on corrected r2 production revision; no need to consume unused starts.",
+  "outcome": "COMPLETED original PORT_ONLY ordinary RL_5 desktop accessibility on measured1920x1032 work area: full1024x768/512x384 scenes, readable live status/refusal, reachable scrolling/details/Hero/pan/follow/Quit, restored labelled preview pointer open/close, settled current-camera destination/refusal continuity and clean visible pointer exit. Shared L1_3 initial/reply-center/Quit smoke without reply selection. Not native UI/gameplay fidelity or C046 acceptance.",
+  "stale_snapshot_reconciliation": "Final r2 plan and reports archived verbatim, including pre1158 new0/3/cycle1/10 text. Actual two starts1157-1158/two canonical completed bodies govern; r1=1/3,r2=1/3; no extra starts for harness attempts.",
+  "review_path": "reviews/review-RE-C047-r2.md",
+  "review_sha256": "3967887e128937e54ee57eca08b94f3291c503f2cf9494a767b8d4af43465b8c",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C047/task-plan-r2.md",
+      "sha256": "f823911e9485de4d9aa42968f0fb1c3c79f7557f79ebe1fd3296ffcd6366d281"
+    },
+    {
+      "path": "reviews/archive/RE-C047/iteration-reports.md",
+      "sha256": "924cdac39e55496fc11e7af01fab42902304c3928eb132217904c64791d11560"
+    },
+    {
+      "path": "reviews/archive/RE-C047/global-plan-before-close.md",
+      "sha256": "60676868c59999f6712ccecebc5767110e8027216dd055e1f4b4a683c4ab71d6"
+    },
+    {
+      "path": "reviews/archive/RE-C047/user-actions-before-close.md",
+      "sha256": "2d619f9bd7f4dabf23c3b7fec2e6960256b3f59a453b6e6482ea74deb1eacb4e"
+    }
+  ],
+  "canonical_iteration_body_sha256": {
+    "1157": "cc2a1461074325defba55d2af0815452b32cdd5ae3da1f1d894e6d5ef526c9be",
+    "1158": "41a87112a10a1f412a96808f43b8346c871bfbba491574020d83aa2b3371f362"
+  },
+  "canonical_body_hashing_rule": "re_workflow.finish universal-newline text, body.strip(), UTF-8 SHA256; whole archives byte-exact.",
+  "prior_revision_closures": [
+    "reviews/archive/RE-C047/revision1-closure.json"
+  ],
+  "prior_revision_artifacts": {
+    "reviews/review-RE-C047-r1.md": "9544e473caa2870f2a7df0913daa6f1ea465f64b8a0acd8cc0a753ea29aa2b93",
+    "reviews/transitions/RE-C047-r1-to-r2.json": "26a73ac1913898ec1efa68da3f927ee656c242493f606003a6c595188e449a12",
+    "reviews/transitions/RE-C047-r1-to-r2.pre-revision.json": "10e23b24e464e339a6e7d5f1c135d7b6a0b64039c0054a0546ef1d88abbdb653",
+    "reviews/archive/RE-C047/task-plan-r1.md": "ce1364c768d46fff767d373a635741e0bc5f4b0e83ba24299888354084bc2e06",
+    "reviews/archive/RE-C047/iteration-reports-before-r2.md": "af123ebc53c625b76a6585d4fc53fc14e9c2cc31f1ae4ee441328a85135a20bd",
+    "reviews/archive/RE-C047/revision1-closure.json": "59b153880234e5eeb71ae2e5f4674aa00a87c20592716fd0095e5c7db16a816c",
+    "reviews/archive/RE-C047/revision2-verification.json": "40e4231792ef825aed4c17db878455f0a9c81bbfbe513424c4662361ee59dced"
+  },
+  "attempt_history": [
+    "Two diagnostic RL_5 probes timed out because the scratch harness had lost its json import. The first callback failed before the test's pointer/wheel actions; callback/failsafe cleanup also could not write its result. The corrected harness then ran to completion. These were observer errors, not production behavior.",
+    "The first complete scale-1 smoke sent all gameplay-independent UI controls but its test-only upward wheel move displaced the preview button before the visibility assertion. The captured refusal screenshot was taken before that move and showed the existing button. The wheel placement was corrected; the independent full scale-1 run above then clicked, opened and closed the preview successfully without a production change."
+  ],
+  "baseline_qualification": {
+    "run": "runs/iteration1157-c047-layout/baseline-scale1.json",
+    "run_json_sha256": "463b5dee2c7f56a98644db938306dd11ae9be749c1e77eae2c797359a8e970fa",
+    "run_json_desktop_sha256": "dfcc48c2eb09f35a846e6fffd1ff39430924238be5a7b5632f258c1e1bd98819",
+    "named_desktop_image": "runs/iteration1157-c047-layout/baseline-scale1-desktop.png",
+    "named_desktop_image_actual_sha256": "947ace2cd8c6a8dab4e9a48f5d52f09b04044f3bbff88ad33748ff8712977d22",
+    "existing_1157_evidence_named_image_sha256": "947ace2cd8c6a8dab4e9a48f5d52f09b04044f3bbff88ad33748ff8712977d22",
+    "interpretation": "The JSON-claimed capture hash and actual named PNG hash differ. Preserve them as separate observations; do not assert they are a matched capture or rewrite Iteration1157 history."
+  },
+  "identity_limits": "Finite recorded source/member hashes and configured archive size/mtime_ns identities match before/after and current checkout/inputs. Not exhaustive transitive-input content immutability or native capture admission.",
+  "actual_result_verification": [
+    {
+      "path": "runs/iteration1158-c047-final/scale1-attempt02/after-scale1-pointer-smoke.json",
+      "sha256": "f5ad339c3e6e173afc39ec0b2e75dc8039db16dfde99f0463c4ec1e743cbc5ed",
+      "verified_image_count": 8,
+      "source_hashes": {
+        "replay/input_play.py": "2cf134d29066072d6c0f42b317f98821d2609aeb846f1f694eb385d574810255",
+        "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+        "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+        "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+        "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+        "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+      },
+      "archive_identity_kind": "size/mtime_ns, not content hashes",
+      "quit_release_seen": true,
+      "main_returned_normally": true,
+      "root_alive_after_main_return": false,
+      "callback_exception_count": 0,
+      "failsafe_destroyed_root": false
+    },
+    {
+      "path": "runs/iteration1158-c047-final/scale2/after-scale2-pointer-smoke.json",
+      "sha256": "6dee2a304517badc6917bab71330278fab6dea9035d67338010ec06544c14200",
+      "verified_image_count": 8,
+      "source_hashes": {
+        "replay/input_play.py": "2cf134d29066072d6c0f42b317f98821d2609aeb846f1f694eb385d574810255",
+        "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+        "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+        "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+        "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+        "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+      },
+      "archive_identity_kind": "size/mtime_ns, not content hashes",
+      "quit_release_seen": true,
+      "main_returned_normally": true,
+      "root_alive_after_main_return": false,
+      "callback_exception_count": 0,
+      "failsafe_destroyed_root": false
+    },
+    {
+      "path": "runs/iteration1158-c047-final/l1_3/after-l1_3-pointer-smoke.json",
+      "sha256": "009efc9584297de03b7670d2081cf6423dbf333cd90f93bb5ea7d4b5e0f6a691",
+      "verified_image_count": 2,
+      "source_hashes": {
+        "replay/input_play.py": "2cf134d29066072d6c0f42b317f98821d2609aeb846f1f694eb385d574810255",
+        "replay/README.md": "fe5d8ca088ef55a2636e4d60d05eb8956e26c63055c87c0934dfb786fc944848",
+        "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c"
+      },
+      "archive_identity_kind": "size/mtime_ns, not content hashes",
+      "quit_release_seen": true,
+      "main_returned_normally": true,
+      "root_alive_after_main_return": false,
+      "callback_exception_count": 0,
+      "failsafe_destroyed_root": false
+    }
+  ],
+  "optimization": "Unmeasured comparative optimization;19.89s/19.49s/8.93s are unlike-session durations,not speedup.",
+  "next_cycle": "RE-C048",
+  "next_task": "One recovered native HUD Journal control/action/input gates reaches the existing L1_3 live calculated diary via ordinary screen-space pointer input. Not a new layout campaign or reopened parked gameplay outcome.",
+  "next_cycle_N": 4,
+  "next_baseline_iteration": 1158,
+  "next_review_baseline": 1158,
+  "next_first_iteration": 1159,
+  "next_review_by_iteration": 1162,
+  "reporter_inputs_path": "reviews/archive/RE-C047/reporter-inputs.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C047/pre-reset-verification.json",
+  "verification_path": "reviews/archive/RE-C047/transition-verification.json",
+  "remaining_limits": [
+    "PORT_ONLY usability only on measured host work area; no universal desktop support/native UI parity.",
+    "Captured/admitted occupancy and calculated bounded movement,PORT_ONLY sprite/camera/HUD semantics unchanged.",
+    "L1_3 reply not selected;shared smoke does not establish full L1_3 layout acceptance.",
+    "C046 partial,C043 completed,all older closures and interrupted IDs unchanged;whole project incomplete.",
+    "1157 baseline JSON and named PNG are separate/unpaired observations."
+  ],
+  "verification_limits": "Strategic file/metadata/hash/desktop-image review only; no runtime,RE,tests/builds,agents,staging or commit. Parent verifies specialist execution and applies transition/reporting."
+}

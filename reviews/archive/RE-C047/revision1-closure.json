@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C047",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1156,
+  "review_baseline": 1156,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 1,
+  "iteration_range": [
+    1157,
+    1157
+  ],
+  "preserved_iterations": [
+    1157
+  ],
+  "cycle_started_iterations": 1,
+  "completed_iterations": [
+    1157
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1157,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1158,
+  "review_by_iteration": 1160,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C047-r1.md",
+  "review_sha256": "9544e473caa2870f2a7df0913daa6f1ea465f64b8a0acd8cc0a753ea29aa2b93",
+  "reason": "Retain original ordinary layout outcome and passing1157 observations. Restore existing spell-preview control label lost in production diff, qualify overwritten baseline image/geometry association, and retain final corrected code/input identities and post-mainloop exit observations. No outcome replacement or native RE."
+}

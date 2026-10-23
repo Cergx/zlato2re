@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "iteration": 1157,
+  "cycle": "RE-C047 r1/G6",
+  "outcome": "completed",
+  "started_utc": "2026-10-23T20:06:03.746393+00:00",
+  "finding": "The fresh pre-fix scale-1 ordinary Tk capture reproduced vertical overflow on the 1920x1032 work area: the unchanged 1024x768 scene plus the former stacked details extended below the work area. Production layout now keeps status, pan/follow controls and Quit above the unchanged scene; optional controls, notices and long records are in a scrollable details pane. Mouse-wheel scrolling is scoped to that pane. A persistent separate unsupported-target notice no longer overwrites live mover status. The shared follow button is disabled and labelled RL_5-only when movement is absent; this corrected an L1_3 initial smoke exception caused by dereferencing movement=None.",
+  "baseline": {
+    "run": "runs/iteration1157-c047-layout/baseline-scale1.json",
+    "desktop_capture": "runs/iteration1157-c047-layout/baseline-scale1-desktop.png",
+    "work_area": [
+      0,
+      0,
+      1920,
+      1032
+    ],
+    "window_bounds": [
+      216,
+      31,
+      1350,
+      1092
+    ],
+    "window_exceeded_work_area_bottom": true,
+    "desktop_sha256": "947ace2cd8c6a8dab4e9a48f5d52f09b04044f3bbff88ad33748ff8712977d22"
+  },
+  "final_consumer_runs": {
+    "scale1": {
+      "result": "runs/iteration1157-c047-layout/after-scale1-pointer-smoke.json",
+      "sha256": "bf6497454a081c3b02cce761a23a5fc3a8b974ccb84d461fd1496ec3ca2a6c98",
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "scene_geometry": [
+        448,
+        100,
+        1024,
+        768
+      ],
+      "initial_capture": "runs/iteration1157-c047-layout/after-scale1-initial.png",
+      "initial_capture_sha256": "04643045714d24eb6d1048e249f5929dff980397465b1c216d608569c6ec9027",
+      "refusal_capture": "runs/iteration1157-c047-layout/after-scale1-ground-refusal.png",
+      "refusal_capture_sha256": "2d6c1709a75d8374420e345b174e929e2c21e39609b2d9fc59c8770c7934f5ef",
+      "pan_reached": true,
+      "hero_show_hide_actual_pointer": true,
+      "supported_click_cell": [
+        74,
+        81
+      ],
+      "settled_world": [
+        893,
+        733
+      ],
+      "occupied_click_cell": [
+        65,
+        74
+      ],
+      "occupied_refusal_visible_and_state_preserved": true,
+      "actual_quit_pointer_release": true,
+      "wall_seconds": 15.15
+    },
+    "scale2": {
+      "result": "runs/iteration1157-c047-layout/after-scale2-pointer-smoke.json",
+      "sha256": "51a70d28b0150d183cdb170ba1f616753c0e8b242f01f20f4b191cf959692d9d",
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "scene_geometry": [
+        704,
+        145,
+        512,
+        384
+      ],
+      "initial_capture": "runs/iteration1157-c047-layout/after-scale2-initial.png",
+      "initial_capture_sha256": "e6bc3862fe8b13d63fabc15a6c2b219623312281f00ed73a9c31ae8921894b86",
+      "refusal_capture": "runs/iteration1157-c047-layout/after-scale2-ground-refusal.png",
+      "refusal_capture_sha256": "a5c7b9345db0e0559f1aaa39b6d2dc47fc7e9c52e9b2f57992a3912c6b8a95c4",
+      "pan_reached": true,
+      "hero_show_hide_actual_pointer": true,
+      "supported_click_cell": [
+        74,
+        81
+      ],
+      "settled_world": [
+        893,
+        733
+      ],
+      "occupied_click_cell": [
+        65,
+        74
+      ],
+      "occupied_refusal_visible_and_state_preserved": true,
+      "actual_quit_pointer_release": true,
+      "wall_seconds": 14.87
+    }
+  },
+  "shared_mode_regression": {
+    "scenario": "l1_3",
+    "result": "runs/iteration1157-c047-layout/after-l1_3-pointer-smoke.json",
+    "sha256": "dea4d21bb330861b5dd2311119603fbe7aeb4ff8ffa82f4f39037d3c4c7374c1",
+    "initial_capture": "runs/iteration1157-c047-layout/after-l1_3-initial.png",
+    "dialogue_capture": "runs/iteration1157-c047-layout/after-l1_3-dialogue.png",
+    "dialogue_capture_sha256": "2c597c174ae21f073e27b247703dc24b86fc373663f69d8229611a54c7f39e41",
+    "initial_start_and_quit_reachable": true,
+    "dialogue_reply_text": "Choose 0x3551: Я слушаю.",
+    "reply_pointer_center": [
+      970,
+      195
+    ],
+    "reply_center_inside_work_area_and_hits_reply_widget": true,
+    "reply_clicked": false,
+    "quit_visible_and_clicked": true,
+    "wall_seconds": 8.68
+  },
+  "attempt_history": [
+    "The initial L1_3 run exposed AttributeError: movement is None in update_follow_button; fixed by disabling the control outside RL_5, then the final ordinary L1_3 dialogue/reply/Quit smoke passed.",
+    "An early scale-2 smoke exceeded its 90-second harness deadline. Added bounded test-only root cleanup; the final same-revision scale-2 run completed normally in 14.87 seconds, recorded the actual Quit button release, and did not require forced cleanup."
+  ],
+  "scope": {
+    "production_files": [
+      "replay/input_play.py",
+      "replay/README.md"
+    ],
+    "native_game_launched": false,
+    "native_behavior_changed": false,
+    "movement_contract_changed": false,
+    "port_only_boundary_preserved": true,
+    "ordinary_real_tk_mainloop": true
+  },
+  "workflow": {
+    "cycle_starts": "1/10",
+    "starts_since_review": "1/3",
+    "unfinished": [],
+    "reporting": null,
+    "desktop_acceptance_observed": true,
+    "early_review_reason": "The C047 plan's complete ordinary desktop consumer acceptance was observed at both scales, including shared L1_3 reply pointer access; independent review is required before closing.",
+    "next_iteration": 1158,
+    "early_review_requested": true,
+    "review_pending": true,
+    "review_agent_id": null
+  }
+}
