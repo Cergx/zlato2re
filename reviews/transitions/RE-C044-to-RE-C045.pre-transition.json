@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "pending_cycle_close_recovery",
+  "closed_cycle": "RE-C044",
+  "next_cycle": "RE-C045",
+  "status": "archives_verified_before_replacement",
+  "final_revision": 3,
+  "preserved_iterations": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136
+  ],
+  "recorded_outcomes": {
+    "1127": "partial",
+    "1128": "partial",
+    "1129": "partial",
+    "1130": "partial",
+    "1131": "partial",
+    "1132": "partial",
+    "1133": "partial",
+    "1134": "partial",
+    "1135": "partial",
+    "1136": "partial"
+  },
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C044/task-plan-r3.md",
+      "sha256": "747089307c524fff75f179c0ad196afed535ecc1da2b6eadd98cce055f403e2d"
+    },
+    {
+      "path": "reviews/archive/RE-C044/iteration-reports.md",
+      "sha256": "e725fc50471deef83ca5f9590440424ea19ad8dab78b79099703c3f1de0e5219"
+    },
+    {
+      "path": "reviews/archive/RE-C044/global-plan-before-close.md",
+      "sha256": "ff681652deee5ba2809683c371e2596d9885a3ef60ac82c2cbbbc618e49eae14"
+    },
+    {
+      "path": "reviews/archive/RE-C044/user-actions-before-close.md",
+      "sha256": "35b4d2983e13e2f7b44e71a954a0cdb747265559dc6e3b95ce63b6adb2d8319c"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "747089307c524fff75f179c0ad196afed535ecc1da2b6eadd98cce055f403e2d",
+    "AUTONOMOUS_RE_REPORTS.md": "e725fc50471deef83ca5f9590440424ea19ad8dab78b79099703c3f1de0e5219",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ff681652deee5ba2809683c371e2596d9885a3ef60ac82c2cbbbc618e49eae14",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "35b4d2983e13e2f7b44e71a954a0cdb747265559dc6e3b95ce63b6adb2d8319c"
+  },
+  "nonowner_hashes": {
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "daf4fc6085569b9623c9ba4ef0c0970f43ca671efe0ab2d1eecfae7a78f32c58",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_STATE.md": "12a6c4a1ad4cb486fece399149a8d7309f254fde536210342f235273bb949c62",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6f4500233e8760a059bae598a2d985a053280eda49a96f806b002b68385cd6fd",
+    "reviews/workflow-status.json": "b28aadd51a683f7618ca6d7c73e139172868d03e4b0633e689734ce9241143cb",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "tests/test_ground_movement.py": "17398a302918202ce238d5304e0e06cda81f787931755803fecfb09ae9449b25",
+    "evidence/product-iteration-1135.json": "25e3056030f4970df0758fde9b8368c355ddc1cdb5953c5d567427b844114d99",
+    "evidence/product-iteration-1136.json": "ec5ea9bd6310509d195c039bead544952afef947a4683ac64fc15ed7a58c9734"
+  },
+  "pending_review_preserved": true,
+  "note": "No ready receipt or lifecycle application yet. Restore only from verified verbatim archives if interrupted; do not create another start, discard reports or fabricate reporting completion."
+}

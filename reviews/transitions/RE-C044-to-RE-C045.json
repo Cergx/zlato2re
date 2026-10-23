@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C044-to-RE-C045",
+  "closed_cycle": "RE-C044",
+  "next_cycle": "RE-C045",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C044-r3.md",
+  "review_sha256": "c528b2c09e1565572dddce7bda2c37317dcf13da226f3af00c95e8ee4afc4319",
+  "next_plan_sha256": "17c34d0a00848ba84e1c0bb8ab674815e68ca7aa0491f49d93f8c6f22c129048",
+  "global_plan_sha256": "be38c8d1b2578facf6d5c0cce7083cdf3d0a516709ed138944c5d109391ecbf9",
+  "user_actions_sha256": "cf7348a562b3f13922aff0ceb61ef1b7e2d71429e3693831de3d14dbb1216746",
+  "reports_sha256": "f162d01a88287851e6a4aa9b9dd138a42a4ac4fd7b7db3f5e4d3cefe54552d82",
+  "closure_path": "reviews/archive/RE-C044/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C044/task-plan-r3.md",
+      "sha256": "747089307c524fff75f179c0ad196afed535ecc1da2b6eadd98cce055f403e2d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C044/iteration-reports.md",
+      "sha256": "e725fc50471deef83ca5f9590440424ea19ad8dab78b79099703c3f1de0e5219"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C044/closure.json",
+      "sha256": "47df5fc53e4efdce3cba0742bb8de26b5edfe952f8ce1c5f2735f78e3a2ccb1d"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C044/global-plan-before-close.md",
+      "sha256": "ff681652deee5ba2809683c371e2596d9885a3ef60ac82c2cbbbc618e49eae14"
+    },
+    {
+      "path": "reviews/archive/RE-C044/user-actions-before-close.md",
+      "sha256": "35b4d2983e13e2f7b44e71a954a0cdb747265559dc6e3b95ce63b6adb2d8319c"
+    }
+  ],
+  "closed_cycle_accounting": {
+    "unique_starts": [
+      1127,
+      1128,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136
+    ],
+    "canonical_reports": [
+      1127,
+      1128,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136
+    ],
+    "canonical_body_sha256_verified": true,
+    "outcomes": {
+      "1127": "partial",
+      "1128": "partial",
+      "1129": "partial",
+      "1130": "partial",
+      "1131": "partial",
+      "1132": "partial",
+      "1133": "partial",
+      "1134": "partial",
+      "1135": "partial",
+      "1136": "partial"
+    },
+    "unfinished": [],
+    "hard_max_reached": true,
+    "r1": {
+      "starts": 4,
+      "N": 4
+    },
+    "r2": {
+      "starts": 3,
+      "N": 3
+    },
+    "r3": {
+      "starts": 3,
+      "N": 3
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C045",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded authored item-removal transaction and live-owner continuation",
+    "global_milestone": "G3",
+    "baseline_iteration": 1136,
+    "review_baseline": 1136,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C044-r3.md",
+    "counted_starts": 0,
+    "first_unused_iteration": 1137,
+    "review_by_iteration": 1140
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C044/reporter-inputs.json",
+  "closed_cycle_reporter_inputs_sha256": "5a57cd8f264936a802894d70ef38f49595f1a8bae305b541ec2b20c8d5b677ab",
+  "activation_owner": "default",
+  "pending_review_resolution": "Parent verifies bridge exact role/definition identity/success/actual usage/nonempty result,then verifies/applies transition. Reviewer leaves workflow-status pending and unchanged.",
+  "state_alignment_path": "reviews/review-RE-C044-r3.md#owner-artifacts-and-exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C044 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1127-1136=10/10;ten PARTIAL reports,no unfinished/failed/interrupted IDs;r1=4/4,r2=3/3,r3=3/3. Native exact-frame route/settled arrival and1132 loader correction retained;no structural route admission or original consumer acceptance.1134 queue interpretation superseded by1135;segment-entry/intermediate-transition inputs absent in1136. Keep production four-slice guard;park crossing work. High-water1136/history/lessons unchanged. RE-C045r1/G3/N4 baseline/review1136,new0/4,cycle0/10,firstunused1137,reviewby1140 selects distinct authored item-removal/live-owner/count-continuation outcome;exact reachable caller and required owner/item inputs remain UNKNOWN.",
+  "current_next_exact": "Verify completed specialist bridge role/definition identity/success/actual usage/nonempty result;verify-transition reviews/transitions/RE-C044-to-RE-C045.json;align factual STATE/sole NEXT preserving1136/history/lessons;activate/status. Dispatch ONE fresh existing @task re-results-reporter using reviews/archive/RE-C044/reporter-inputs.json;wait/verify unique complete C044 result,then reported --cycle RE-C044. Only after live STOP/mode/sole-primary/STATE/plan/status/accounting/review/reporting gates pass,begin unused1137 ONCE under C045r1/G3/N4,baseline/review1136,new0/4,cycle0/10,reviewby1140:produce the exact source-authored removal caller and required owner/item/state inputs,recover its bounded contract,integrate real owner/consumer,and verify ordinary both-scale transaction/count-continuation/recovery/clean-Quit acceptance. Do not resume C044 route work or invent a manual removal control.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C044-to-RE-C045.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C044-to-RE-C045.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C044"
+  ],
+  "default_command_order_note": "Bridge verification first;verify-transition;STATE/NEXT alignment;activate/status;ONE fresh @task reporter and verified unique complete result;only then reported and successor RE. Reviewer performs none of those mutations.",
+  "verification_path": "reviews/archive/RE-C044/transition-verification.json",
+  "verification_sha256": "d86be35b31e57088f1fd527e574a55397734137fb2b3ac29f7bd63ebb8fc4157",
+  "recovery_path": "reviews/transitions/RE-C044-to-RE-C045.pre-transition.json",
+  "recovery_sha256": "009539892ed5bb07673f3d9a972eb3172a97e122ab95fbf53135ab38c0f58614",
+  "unresolved_blocker": null,
+  "remaining_limits": [
+    "No movement-consumer parity, native collision semantics or general pathfinder proof.",
+    "No C044 both-scale viewer/ablation/actual-file restoration/continuation/clean-Quit matrix.",
+    "1134 unmatched-queue interpretation superseded by1135; captured alias names remain raw.",
+    "World/occupancy captured/admitted; existing movement calculated and presentation/follow PORT_ONLY.",
+    "No comparative optimization demonstrated; older partial cycles unchanged; whole project incomplete."
+  ],
+  "reviewer_verification": "Four byte-exact final archives and all10 canonical bodies/accounting verified BEFORE reset. Successor metadata and13 nonowner pins verified unchanged after reset. Ready receipt written LAST. No gameplay/runtime/tests/builds/agents/begin/activation/reporting/staging/commit."
+}

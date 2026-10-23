@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C044",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1127,
+    1136
+  ],
+  "iterations": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_reports": 0,
+  "partial_iteration_ids": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1127": "partial",
+    "1128": "partial",
+    "1129": "partial",
+    "1130": "partial",
+    "1131": "partial",
+    "1132": "partial",
+    "1133": "partial",
+    "1134": "partial",
+    "1135": "partial",
+    "1136": "partial"
+  },
+  "baseline_iteration": 1126,
+  "review_baseline": 1133,
+  "N": 3,
+  "interval_iterations": [
+    1134,
+    1135,
+    1136
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "r1_starts": [
+    1127,
+    1128,
+    1129,
+    1130
+  ],
+  "r1_budget": 4,
+  "r2_starts": [
+    1131,
+    1132,
+    1133
+  ],
+  "r2_budget": 3,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "outcome": "PARTIAL original four-slice-crossing movement outcome. One exact-frame ordinary native route/output and settled arrival retained, plus per-snapshot controlled-cell loader correction. No structural route-domain production behavior or original intended-consumer matrix. Retained crossing sample already in-flight; segment-entry/intermediate-transition evidence absent. Keep production refusal; park the unresolved route extension, not rename it.",
+  "review_path": "reviews/review-RE-C044-r3.md",
+  "review_sha256": "c528b2c09e1565572dddce7bda2c37317dcf13da226f3af00c95e8ee4afc4319",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C044/task-plan-r3.md",
+      "sha256": "747089307c524fff75f179c0ad196afed535ecc1da2b6eadd98cce055f403e2d"
+    },
+    {
+      "path": "reviews/archive/RE-C044/iteration-reports.md",
+      "sha256": "e725fc50471deef83ca5f9590440424ea19ad8dab78b79099703c3f1de0e5219"
+    },
+    {
+      "path": "reviews/archive/RE-C044/global-plan-before-close.md",
+      "sha256": "ff681652deee5ba2809683c371e2596d9885a3ef60ac82c2cbbbc618e49eae14"
+    },
+    {
+      "path": "reviews/archive/RE-C044/user-actions-before-close.md",
+      "sha256": "35b4d2983e13e2f7b44e71a954a0cdb747265559dc6e3b95ce63b6adb2d8319c"
+    }
+  ],
+  "prior_revision_closures": [
+    "reviews/archive/RE-C044/revision1-closure.json",
+    "reviews/archive/RE-C044/revision2-closure.json"
+  ],
+  "next_cycle": "RE-C045",
+  "next_task": "One authored item-removal transaction consumed by the live calculated Hero inventory and a later authored count-dependent continuation.",
+  "reporter_inputs_path": "reviews/archive/RE-C044/reporter-inputs.json",
+  "verification_path": "reviews/archive/RE-C044/transition-verification.json",
+  "remaining_limits": [
+    "No movement-consumer parity, native collision semantics or general pathfinder proof.",
+    "No C044 both-scale viewer/ablation/actual-file restoration/continuation/clean-Quit matrix.",
+    "1134 unmatched-queue interpretation superseded by1135; captured alias names remain raw.",
+    "World/occupancy captured/admitted; existing movement calculated and presentation/follow PORT_ONLY.",
+    "No comparative optimization demonstrated; older partial cycles unchanged; whole project incomplete."
+  ]
+}
