@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C043",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded-after-review",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "Actual loader refusal/exact restoration, real-Tk recovery and pre/post pins supported; original scale1 visible-refusal semantic image gate remains unmet because diagnostic/control is clipped by the desktop.",
+  "baseline_iteration": 1122,
+  "review_baseline": 1124,
+  "N": 3,
+  "iteration_ids": [
+    1123,
+    1124,
+    1125
+  ],
+  "iteration_range": [
+    1123,
+    1125
+  ],
+  "counted_iterations": 3,
+  "completed_iterations": [
+    1123,
+    1124,
+    1125
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "old_interval_iterations": [
+    1125
+  ],
+  "old_interval_starts_consumed": 1,
+  "old_interval_budget": 3,
+  "prior_r2_interval_starts_consumed": 2,
+  "prior_r2_interval_budget": 4,
+  "cycle_starts_consumed": 3,
+  "cycle_hard_max": 10,
+  "first_unused_iteration": 1126,
+  "successor_review_baseline": 1125,
+  "successor_N": 3,
+  "review_by_iteration": 1128,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C043-r3.md",
+  "review_sha256": "6d757d571c6003bc9acc9af1b54d4300f707c6c035c71e512fa81ef0c8c796c0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C043/task-plan-r3.md",
+      "sha256": "41f4ae5e9144315311772c5e6efdf4663c7f03e1311efa1441579608733aa3f8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r4.md",
+      "sha256": "d8680bf76f222d340b2581b9d56cf9ca021cdb8e4cfd68fe6afcf228782e3ad9"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C043/global-plan-before-r4.md",
+      "sha256": "92f81ee781b39aec17c5131c8beaa3aa5893f0e2540f57c718a3756cdf6be714"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C043/user-actions-before-r4.md",
+      "sha256": "82e8e4ae1aa8ffe5813842b2bc5e8a1b8d23f1090d60caa8d5dd41748891bf44"
+    }
+  ]
+}

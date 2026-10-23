@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C043-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C043",
+  "next_cycle": "RE-C043",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1125,
+  "preserved_iterations": [
+    1123,
+    1124,
+    1125
+  ],
+  "review_path": "reviews/review-RE-C043-r3.md",
+  "review_sha256": "6d757d571c6003bc9acc9af1b54d4300f707c6c035c71e512fa81ef0c8c796c0",
+  "next_plan_sha256": "4b3ce002ce74b9cf89246b90abc5ee22515f24a0083d26516ec91901db4c42d9",
+  "global_plan_sha256": "a0d0d380a8a76a575472ddc28fa07fce5d15116136cfd27bdc7a5f7bf4034196",
+  "user_actions_sha256": "2780b2138d18900c5ce602d23f15300e90d1a9e934b0d2cc2291b671be137e80",
+  "reports_sha256": "2c884b5bc8f218b866aaa08ab200775537c67a7a28d2e19277d5ac2484d39341",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C043/task-plan-r3.md",
+      "sha256": "41f4ae5e9144315311772c5e6efdf4663c7f03e1311efa1441579608733aa3f8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r4.md",
+      "sha256": "d8680bf76f222d340b2581b9d56cf9ca021cdb8e4cfd68fe6afcf228782e3ad9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C043/revision3-closure.json",
+      "sha256": "1c989f0ca5577708d442883e4e71e4e6ec1a091606704bc3ff59e3490f928163"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C043/global-plan-before-r4.md",
+      "sha256": "92f81ee781b39aec17c5131c8beaa3aa5893f0e2540f57c718a3756cdf6be714"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C043/user-actions-before-r4.md",
+      "sha256": "82e8e4ae1aa8ffe5813842b2bc5e8a1b8d23f1090d60caa8d5dd41748891bf44"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C043/revision3-closure.json",
+  "disposition_path": "reviews/archive/RE-C043/revision3-closure.json",
+  "disposition_sha256": "1c989f0ca5577708d442883e4e71e4e6ec1a091606704bc3ff59e3490f928163",
+  "verification_path": "reviews/archive/RE-C043/revision4-verification.json",
+  "verification_sha256": "cb807c178cbe9f48c24f0f37f996ec558cc22c56dd9ff72122e8dc66709a7764",
+  "recovery_path": "reviews/transitions/RE-C043-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "55531dcd7d4fc7160310d2a8f780660b7a708adeccdeaeef1468337177f7898f",
+  "acceptance_met": false,
+  "baseline_iteration": 1122,
+  "cycle_started_iterations": 3,
+  "completed_iterations": [
+    1123,
+    1124,
+    1125
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1123,
+    1125
+  ],
+  "old_interval_starts_consumed": 1,
+  "old_interval_budget": 3,
+  "prior_r2_interval_starts_consumed": 2,
+  "prior_r2_interval_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1126,
+  "review_by_iteration": 1128,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "report_reset": false,
+  "reports_only_control_revision_metadata_changed": true,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "requires_activation": false,
+  "application_owner": "default",
+  "routing_usage_verification": "Parent must verify completed bridge role/definition identity/success/actual usage/nonempty result. This child does not self-certify role execution.",
+  "state_alignment_path": "reviews/review-RE-C043-r3.md#owner-artifacts-and-default-statenext-alignment",
+  "state_alignment_instructions": [
+    "Keep Iteration1125 completed exactly once, all1123/1124/1125 starts and canonical reports,1122 historical interrupted C042, mode/standing authorization/history/lessons.",
+    "Qualify1125 full acceptance: actual missing-snapshot loader refusal,byte-exact same-path restoration,real-Tk retry and pre/post pins supported at both scales;scale1 visible refusal reason/control is clipped off desktop,so original full visible matrix remains unmet.",
+    "Set sole NEXT after verified revision application: expose/capture existing scale1 refusal/status without shrinking scene,then one final pinned BOTH-scale actual-loader+SE recovery/current-camera continuation matrix with semantic image inspection and clean Quit. C043r4/G2/N3,baseline1122,review1125,cycle3/10,new0/3,firstunused1126,reviewby1128/standing early criteria.",
+    "Before any begin pass live STOP/mode/ownership/STATE/plan/status and all review/reporting/accounting gates; no native recapture absent contradiction, no cycle close/reporting/driver change."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C043-r3-to-r4.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C043-r3-to-r4.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify completed bridge receipt/result first;verify-revision;align STATE/sole NEXT;revise/status. NOT activate,no reporter. Reviewer begins no iteration or continuation.",
+  "unresolved_blocker": "No user-only prerequisite. Original scale1 visible-refusal proof remains unmet;parent bridge verification/revision application and live safety/ownership gates remain.",
+  "reviewer_verification": "Verbatim r3 archives/recovery precede owner edits;canonical start/report tail and original Completed means byte-identical;nonowner pins unchanged;retained current module/input/harness and14 image pins verified. No runtime/tests/builds/agents/staging/commit. Ready receipt written LAST."
+}

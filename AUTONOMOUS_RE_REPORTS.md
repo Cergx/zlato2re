@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C043","revision":3,"review_baseline":1124,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C043","revision":4,"review_baseline":1125,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C043r3/G2,N3,original baseline1122,review baseline1124.
-Reviewed r2 consumed2/4;cycle retains1123/1124=2/10. New interval0/3,
-firstunused1125;review by1127 or standing early criteria.
+RE-C043r4/G2,N3,original baseline1122,review baseline1125.
+Preserve completed1123/1124/1125=3/10;reviewed r2 used2/4,r3 used1/3.
+New interval0/3,firstunused1126;review by1128 or standing early criteria.
 Target:one NEW matched native RL_5 southeast indirect command/route/settled
 arrival,bounded movement integration and ordinary realized-scale1/2 viewer
 continuation. Not checkpoint,SW-route or L1_3 terrain acceptance repair.
@@ -28,23 +28,24 @@ Prior revisions and pre-close global/actions remain immutable in that archive.
 Final review:reviews/review-RE-C042-r3.md.
 Ready transition:reviews/transitions/RE-C042-to-RE-C043.json.
 
-Current review:reviews/review-RE-C043-r2.md;decision revise_approach.
-Native-backed SE integration and scale1/2 continuation are supported;original
-scoped acceptance is NOT met. Required-input refusal/restoration/retry appears
-only in a unit test,not the actual Tk matrix;recorded pins are post-use.
-The SAME outcome remains open. Finish the actual-loader input recovery and
-one final pinned scale1/2 consumer matrix;no new native capture by default.
-Verbatim r2/pre-revision REPORTS archived BEFORE owner replacement:
-reviews/archive/RE-C043/task-plan-r2.md and iteration-reports-before-r3.md.
-Revision closure:reviews/archive/RE-C043/revision2-closure.json.
-Ready revision:reviews/transitions/RE-C043-r2-to-r3.json.
+Current review:reviews/review-RE-C043-r3.md;decision revise_approach.
+1125 closes actual missing-snapshot loader refusal/byte-exact restoration and
+ordinary real-Tk retry at both scales,with before/after identity pins.
+Original full acceptance is NOT met:scale1's refusal diagnostic is clipped
+below the desktop/taskbar. Configured label text is not visible-image proof.
+The SAME outcome remains open:expose/capture the actual controls without
+shrinking scene,then one final pinned BOTH-scale recovery/continuation matrix.
+Verbatim r3/pre-revision REPORTS archived BEFORE owner replacement:
+reviews/archive/RE-C043/task-plan-r3.md and iteration-reports-before-r4.md.
+Revision closure:reviews/archive/RE-C043/revision3-closure.json.
+Ready revision:reviews/transitions/RE-C043-r3-to-r4.json.
 Default verifies bridge role/identity/success/usage/result and verify-revision,
 aligns STATE/sole NEXT,then revise/status;NOT closed-cycle activate.
 No cycle close,report reset or reporter. C042 reporting remains acknowledged.
 Shared STOP,one-primary ownership and ordinary safety gates remain unchanged.
-Canonical1123/1124 starts and report bodies below are preserved verbatim.
-1124's achieved-acceptance claim is not the independent acceptance verdict;
-the completed review above records the remaining original gate.
+Canonical1123/1124/1125 starts and report bodies below remain VERBATIM.
+1124/1125 full-acceptance claims are qualified by the independent r2/r3 reviews,
+not rewritten.1125 remains completed;1122 remains historical interrupted C042.
 
 <!-- re-start {"iteration": 1123, "iteration_id": "Iteration1123", "cycle_id": "RE-C043", "started_utc": "2026-10-23T00:00:33.166971+00:00"} -->
 

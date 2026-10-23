@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_verification",
+  "cycle_id": "RE-C043",
+  "revision": 4,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "verbatim_archives_verified_before_replacement": true,
+  "canonical_start_and_report_tail_byte_identical": true,
+  "original_completed_means_byte_identical": true,
+  "preserved_iterations": [
+    1123,
+    1124,
+    1125
+  ],
+  "completed_report_body_sha256": {
+    "1123": "482477af968969a010d04a3acd34715f8dc5f063b691faf4e382bc1b966bcb74",
+    "1124": "b08675e5ec1e635a87d3d66e6ff8dba27beb3777538383ce09167b77d66c0fd4",
+    "1125": "a063c7c57612cd703fef6ed72577f29a3fb0dcee2d73424aaaf67c21fed2159e"
+  },
+  "r2_interval": "2/4 above1122",
+  "r3_interval": "1/3 above1124",
+  "new_interval": "0/3 above1125",
+  "cycle_starts": 3,
+  "cycle_hard_max": 10,
+  "first_unused_iteration": 1126,
+  "review_by_iteration": 1128,
+  "matrix_attribution_checks": [
+    {
+      "scale": 1,
+      "source_pins": 20,
+      "harness_pins": 4,
+      "image_hashes": 7,
+      "copy_byte_exact": true,
+      "refusal_no_tk": true
+    },
+    {
+      "scale": 2,
+      "source_pins": 20,
+      "harness_pins": 4,
+      "image_hashes": 7,
+      "copy_byte_exact": true,
+      "refusal_no_tk": true
+    }
+  ],
+  "current_pin_checks": "20 source/input/harness identities per Tk arm and4 separately recorded refusal harness identities match current files;pre/post identity maps match;14 screenshot digests match;restored copies equal canonical bytes. Refusal detours hash intentionally differs by declared selected-snapshot removal.",
+  "visual_inspection": [
+    "scale1/02-se-ablation-rejected: SE-specific reason off desktop below taskbar",
+    "scale1/04-se-arrival: scene/actor visible; lower status clipped",
+    "scale1/07-final: follow enabled and moved scene; lower controls clipped",
+    "scale2/02-se-ablation-rejected: complete refusal/reason readable",
+    "scale2/06-post-follow-arrival: active follow, moved scene and settled status visible"
+  ],
+  "remaining_acceptance_gap": "Original scale1 visible SE-refusal/control proof clipped; cget/winfo_exists is not a visibility assertion.",
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "0b2b6b8365e3e6efc9d52b780dc6da2ef2ea4fdbd66db4f2d27c2880ca7eef10",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "reviews/workflow-status.json": "56fa151db48e99340a5b7cb6184a7b954f6698578c7c86dcb6e1497799af58cc",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "daf4fc6085569b9623c9ba4ef0c0970f43ca671efe0ab2d1eecfae7a78f32c58",
+    "evidence/product-iteration-1123.json": "1ecc671c8356a2746094340eb02bb66b66467131feed42b63fa3878405438c27",
+    "evidence/product-iteration-1124.json": "bbd9c6d3ae5f0bdc5f511c26d3c6cfa11e97563f614f39e2105c7a19d69f04d2",
+    "evidence/product-iteration-1125.json": "de74c3012e57c809264a7b72ea4f021c9412d0cdf863f2cf0307b8a94fdc37b8"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "runtime_tests_builds_agents_staging_commit_performed": false,
+  "ready_receipt_written_after_verification": true
+}
