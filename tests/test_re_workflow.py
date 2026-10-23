@@ -145,6 +145,10 @@ class TestCycleWorkflow(unittest.TestCase):
 
     def test_incomplete_reporting_is_retained_and_ack_retry_does_not_reopen_it(self):
         self.transition(); w.activate(self.root, 'receipt.json')
+        # A pending record created before timestamp enforcement has no requirement flag.
+        legacy_status = w.read_status(self.root)
+        legacy_status['reporting'].pop('recorded_utc_required')
+        w.write_status(self.root, legacy_status)
         prefix = '<!-- re-result {"kind":"cycle_result","cycle_id":"C1"} -->\n'
         self.put(w.RESULTS, prefix + 'Незавершённая запись.')
         with self.assertRaises(w.WorkflowError): w.reported(self.root, 'C1')
@@ -160,6 +164,19 @@ class TestCycleWorkflow(unittest.TestCase):
         self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'already_activated')
         self.assertIsNone(w.read_status(self.root)['reporting'])
         self.assertEqual(w.begin(self.root, 948)['decision'], 'start_recorded')
+
+    def test_new_reporting_requires_recorded_utc(self):
+        self.transition(); w.activate(self.root, 'receipt.json')
+        pending = w.read_status(self.root)['reporting']
+        self.assertTrue(pending['recorded_utc_required'])
+        metadata = {'kind': 'cycle_result', 'cycle_id': 'C1'}
+        source = ('<!-- re-result ' + json.dumps(metadata, separators=(',', ':'))
+                  + ' -->\nРезультат учебной фикстуры.\n<!-- /re-result -->\n')
+        self.put(w.RESULTS, source)
+        with self.assertRaisesRegex(w.WorkflowError, 'requires recorded_utc'):
+            w.reported(self.root, 'C1')
+        self.assertEqual(self.get(w.RESULTS), source)
+        self.assertIsNotNone(w.read_status(self.root)['reporting'])
 
     def test_recorded_utc_is_accepted_and_preserved_on_ack_retry(self):
         self.transition(); w.activate(self.root, 'receipt.json')

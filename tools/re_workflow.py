@@ -379,7 +379,8 @@ def activate(root, receipt_path):
              last_transition={'id': r['transition_id'], 'receipt': receipt_path},
              reporting={'status': 'pending', 'cycle_id': expected,
                         'kind': 'cycle_result' if r['closed_cycle'] else 'bootstrap_status',
-                        'agent_id': None, 'input_receipt': receipt_path})
+                        'agent_id': None, 'input_receipt': receipt_path,
+                        'recorded_utc_required': True})
     write_status(root, w)
     return {'decision': 'activated_reporting_pending', 'active_cycle': w['active_cycle'], 'reporting': w['reporting']}
 
@@ -399,6 +400,9 @@ def reported(root, cycle):
         return {'decision': 'already_acknowledged', 'cycle_id': cycle}
     if pending['cycle_id'] != cycle or matches[0][0]['kind'] != pending['kind']:
         raise WorkflowError('reporter entry does not match pending source cycle/kind')
+    # Older pending records lack this flag; their timestamp-less markers remain valid.
+    if pending.get('recorded_utc_required') and 'recorded_utc' not in matches[0][0]:
+        raise WorkflowError('new result requires recorded_utc; retain pending marker')
     w['reporting'] = None
     write_status(root, w)
     return {'decision': 'report_acknowledged', 'cycle_id': cycle}
