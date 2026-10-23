@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "pre_transition_recovery",
+  "closed_cycle": "RE-C045",
+  "final_revision": 4,
+  "next_cycle": "RE-C046",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "recorded_outcomes": {
+    "1137": "partial",
+    "1138": "partial",
+    "1139": "partial",
+    "1140": "partial",
+    "1141": "partial",
+    "1142": "partial",
+    "1143": "partial",
+    "1144": "partial",
+    "1145": "partial",
+    "1146": "partial"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C045/task-plan-r4.md",
+      "sha256": "8fb24b797d3f0d1c21700a8c9fcfc3d96d5e56eca873eb93c2cd75224abb127b",
+      "byte_equal_to_source": true
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C045/iteration-reports.md",
+      "sha256": "1615022db36e8abcedf9014b346785c7ae1082f604d9c8fa6a8d4c5c75c3318d",
+      "byte_equal_to_source": true
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C045/global-plan-before-close.md",
+      "sha256": "583cfde27bda75a0a8c88dc2a42b0a2e69cd44da642d23a6865472ba653e21c2",
+      "byte_equal_to_source": true
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C045/user-actions-before-close.md",
+      "sha256": "befb4d3cb4595e46e44920553f9e787410b0cc69a54db266b3dc9bd402f14d5b",
+      "byte_equal_to_source": true
+    }
+  ],
+  "stale_snapshot_disposition": "Final r4 plan and report preamble are archived verbatim, including stale 7/10/first-unused1144 prose; actual starts1137-1146 and all ten PARTIAL reports govern closure. No starts dropped; no r5.",
+  "untouched_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9b5bef5f0ed7a20ecb35bfa5df282121a6e487f546dfb77a873e151c9d520bc7",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "reviews/workflow-status.json": "08814da96dd25963d81c0563776da2f3131987b1f7de4c0202666f338d8143a1",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b966fdac48dd362669149140496ae5571814f59edf7b70d7c3b5b275be0adcd8",
+    "evidence/product-iteration-1146.json": "00e8f310ccdfc8af8635764ca83a59d34c6b9c47f1ee6f1a1deab5802cba77b9"
+  }
+}

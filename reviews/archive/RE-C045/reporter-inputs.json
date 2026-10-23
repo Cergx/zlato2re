@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C045",
+  "final_revision": 4,
+  "status": "partial",
+  "acceptance_met": false,
+  "iteration_range": [
+    1137,
+    1146
+  ],
+  "counted_starts": 10,
+  "partial_iteration_ids": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "required_first_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "dispatch_after": "Only after parent independently verifies bridge execution, verify-transition and activates C046. ONE fresh existing re-results-reporter via OMP @task; parent waits/verifies unique completed C045 result before reported acknowledgement and any1147 RE.",
+  "archived_task_plan": "reviews/archive/RE-C045/task-plan-r4.md",
+  "archived_reports": "reviews/archive/RE-C045/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C045/closure.json",
+  "review_path": "reviews/review-RE-C045-r4.md",
+  "transition_receipt": "reviews/transitions/RE-C045-to-RE-C046.json",
+  "selected_evidence": [
+    "evidence/product-iteration-1138.json",
+    "evidence/product-iteration-1142.json",
+    "evidence/product-iteration-1144.json",
+    "evidence/product-iteration-1145.json",
+    "evidence/product-iteration-1146.json"
+  ],
+  "selected_notes": "runs/iteration1146-host-func-417fb8/analysis-notes.txt",
+  "successor_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "output_contract": "Only AUTONOMOUS_RE_RESULTS_RU.md and own temporary artifacts. One cycle_result marker for RE-C045, normally60-120 Russian words. Check duplicates/repair incomplete tail, never append duplicate. No STATE/plans/status/evidence/implementation/runtime/tests/agents/staging/commit. Parent owns acknowledgement.",
+  "required_facts": [
+    "C045 CLOSED PARTIAL finalr4/G3 at ten unique starts1137-1146, all ten PARTIAL, no unfinished/failed/interrupted IDs; final interval1144-1146=3/3 above1143; acceptance_met:false.",
+    "Useful static removal/source/open-reset/evaluation/caller contracts, not gameplay. GoldenLand.exe0x00417FB8 structural candidate reaches dispatcher through CALL0x00418131; event/table semantics unresolved.",
+    "No executable removal, live-Hero inventory/UI mutation or later authored removal-dependent consumer. P387 actor/key/page/delivery/selection2215, legal departure and same-instance reevaluation unknown, not impossible.",
+    "Ten static-only starts/zero consumer arms are workload proxies, not comparative CPU/token/cost or speedup evidence. Original acceptance remains unmet and parked, not renamed.",
+    "C046r1/G2/N4 chooses distinct active direct-route replacement/refusal continuity, not C044 route expansion or P387 trigger continuation. Old captured/admitted/PORT_ONLY limits and partial closures stand. Whole project incomplete; no user-only prerequisite. Cite final review."
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C045",
+  "final_revision": 4,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1137,
+    1146
+  ],
+  "iterations": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_reports": 0,
+  "partial_iteration_ids": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146
+  ],
+  "failed_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1137": "partial",
+    "1138": "partial",
+    "1139": "partial",
+    "1140": "partial",
+    "1141": "partial",
+    "1142": "partial",
+    "1143": "partial",
+    "1144": "partial",
+    "1145": "partial",
+    "1146": "partial"
+  },
+  "baseline_iteration": 1136,
+  "review_baseline": 1143,
+  "N": 3,
+  "interval_iterations": [
+    1144,
+    1145,
+    1146
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "revision_starts": {
+    "r1": [
+      1137,
+      1138,
+      1139,
+      1140
+    ],
+    "r2": [
+      1141,
+      1142
+    ],
+    "r3": [
+      1143
+    ],
+    "r4": [
+      1144,
+      1145,
+      1146
+    ]
+  },
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "outcome": "PARTIAL original authored P387 removal/live-Hero inventory/later count-dependent continuation. Static source/removal/reset/evaluation/host-caller contracts retained; no executable removal, live-owner/UI mutation or consumer arm. Ordinary P387 trigger, identity/page/delivery/selection2215, legal departure and same-instance reevaluation remain UNKNOWN, not impossible. Park this outcome and its trigger dependency at the ceiling.",
+  "stale_snapshot_reconciliation": "Final r4 plan and report preamble are archived verbatim, including stale 7/10/first-unused1144 prose; actual starts1137-1146 and all ten PARTIAL reports govern closure. No starts dropped; no r5.",
+  "review_path": "reviews/review-RE-C045-r4.md",
+  "review_sha256": "4030adc080d47b97ebdedae59e68e5a64908deecf3cea0ce833914d5f3c9a66b",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C045/task-plan-r4.md",
+      "sha256": "8fb24b797d3f0d1c21700a8c9fcfc3d96d5e56eca873eb93c2cd75224abb127b"
+    },
+    {
+      "path": "reviews/archive/RE-C045/iteration-reports.md",
+      "sha256": "1615022db36e8abcedf9014b346785c7ae1082f604d9c8fa6a8d4c5c75c3318d"
+    },
+    {
+      "path": "reviews/archive/RE-C045/global-plan-before-close.md",
+      "sha256": "583cfde27bda75a0a8c88dc2a42b0a2e69cd44da642d23a6865472ba653e21c2"
+    },
+    {
+      "path": "reviews/archive/RE-C045/user-actions-before-close.md",
+      "sha256": "befb4d3cb4595e46e44920553f9e787410b0cc69a54db266b3dc9bd402f14d5b"
+    }
+  ],
+  "canonical_body_verification": [
+    {
+      "iteration": 1137,
+      "outcome": "partial",
+      "body_sha256": "60ea099922a24abd18e57c1b048846eff07d9d6febc58fce8654a129d6caeab3",
+      "verified": true
+    },
+    {
+      "iteration": 1138,
+      "outcome": "partial",
+      "body_sha256": "7969ec5acf741ce21b423819219c21773cbeb77c479302ab9ae129ea97a1a1f3",
+      "verified": true
+    },
+    {
+      "iteration": 1139,
+      "outcome": "partial",
+      "body_sha256": "1165cc4e275baaca0a4dd48d80ef771be259b8e0f4193f5e0dbef48138b18468",
+      "verified": true
+    },
+    {
+      "iteration": 1140,
+      "outcome": "partial",
+      "body_sha256": "6311881b6d3ed422bcae72ea447041f32010817baef080a509482982d9319fc5",
+      "verified": true
+    },
+    {
+      "iteration": 1141,
+      "outcome": "partial",
+      "body_sha256": "fcaa32b541dad666ece1f8d198c833e738b580df644dbb486e98898b57cea4b0",
+      "verified": true
+    },
+    {
+      "iteration": 1142,
+      "outcome": "partial",
+      "body_sha256": "351f2b57196e6872eeca7e3e3c9a320a982015ff621cb659ac47ec44c618bf9b",
+      "verified": true
+    },
+    {
+      "iteration": 1143,
+      "outcome": "partial",
+      "body_sha256": "1d6ac57276b39bb3ca823f5349e1055942c159e0080a47c948ef1c7b6442bb63",
+      "verified": true
+    },
+    {
+      "iteration": 1144,
+      "outcome": "partial",
+      "body_sha256": "572a261d1cfc03435d68a7de70a83786585a0436e80d58f4e365cb496f79002e",
+      "verified": true
+    },
+    {
+      "iteration": 1145,
+      "outcome": "partial",
+      "body_sha256": "53e3b97ffcf85750d1b20894dc8094652283113cbcf3dada98ab96cdc4f62479",
+      "verified": true
+    },
+    {
+      "iteration": 1146,
+      "outcome": "partial",
+      "body_sha256": "9381e65eec890bd98361e34c08a9decf3df1e7c6e56349ba3f781ecce1148348",
+      "verified": true
+    }
+  ],
+  "canonical_body_hashing_rule": "re_workflow.finish universal-newline text, body.strip(), UTF-8 SHA256; archive itself byte-exact",
+  "prior_revision_closures": [
+    "reviews/archive/RE-C045/revision1-closure.json",
+    "reviews/archive/RE-C045/revision2-closure.json",
+    "reviews/archive/RE-C045/revision3-closure.json"
+  ],
+  "next_cycle": "RE-C046",
+  "next_task": "One native-backed ordinary in-flight DIRECT-route destination replacement and rejected-second-command continuity for the same selected RL_5 Hero. Not route-domain widening, crossing capture or P387 removal continuation.",
+  "reporter_inputs_path": "reviews/archive/RE-C045/reporter-inputs.json",
+  "verification_path": "reviews/archive/RE-C045/transition-verification.json",
+  "remaining_limits": [
+    "No executable P387 removal or intended-consumer acceptance.",
+    "Ordinary native input/event binding and P387 lifecycle unknown; no route-impossibility claim.",
+    "Post2215 fresh-open negative is limited to retained tested source state; P385 is a separate-add confound.",
+    "Captured/admitted and PORT_ONLY limits unchanged; no natural world, inventory/UI or whole-game parity.",
+    "No measured optimization or speedup; prior closures unchanged."
+  ]
+}

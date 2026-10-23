@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "pre_reset_verification",
+  "cycle_id": "RE-C045",
+  "next_cycle": "RE-C046",
+  "status": "verified",
+  "archives_byte_equal_to_live_pretransition_inputs": true,
+  "active_reports_still_original": true,
+  "archive_sha256": {
+    "reviews/archive/RE-C045/task-plan-r4.md": "8fb24b797d3f0d1c21700a8c9fcfc3d96d5e56eca873eb93c2cd75224abb127b",
+    "reviews/archive/RE-C045/iteration-reports.md": "1615022db36e8abcedf9014b346785c7ae1082f604d9c8fa6a8d4c5c75c3318d",
+    "reviews/archive/RE-C045/global-plan-before-close.md": "583cfde27bda75a0a8c88dc2a42b0a2e69cd44da642d23a6865472ba653e21c2",
+    "reviews/archive/RE-C045/user-actions-before-close.md": "befb4d3cb4595e46e44920553f9e787410b0cc69a54db266b3dc9bd402f14d5b"
+  },
+  "canonical_bodies": [
+    {
+      "iteration": 1137,
+      "outcome": "partial",
+      "body_sha256": "60ea099922a24abd18e57c1b048846eff07d9d6febc58fce8654a129d6caeab3",
+      "verified": true
+    },
+    {
+      "iteration": 1138,
+      "outcome": "partial",
+      "body_sha256": "7969ec5acf741ce21b423819219c21773cbeb77c479302ab9ae129ea97a1a1f3",
+      "verified": true
+    },
+    {
+      "iteration": 1139,
+      "outcome": "partial",
+      "body_sha256": "1165cc4e275baaca0a4dd48d80ef771be259b8e0f4193f5e0dbef48138b18468",
+      "verified": true
+    },
+    {
+      "iteration": 1140,
+      "outcome": "partial",
+      "body_sha256": "6311881b6d3ed422bcae72ea447041f32010817baef080a509482982d9319fc5",
+      "verified": true
+    },
+    {
+      "iteration": 1141,
+      "outcome": "partial",
+      "body_sha256": "fcaa32b541dad666ece1f8d198c833e738b580df644dbb486e98898b57cea4b0",
+      "verified": true
+    },
+    {
+      "iteration": 1142,
+      "outcome": "partial",
+      "body_sha256": "351f2b57196e6872eeca7e3e3c9a320a982015ff621cb659ac47ec44c618bf9b",
+      "verified": true
+    },
+    {
+      "iteration": 1143,
+      "outcome": "partial",
+      "body_sha256": "1d6ac57276b39bb3ca823f5349e1055942c159e0080a47c948ef1c7b6442bb63",
+      "verified": true
+    },
+    {
+      "iteration": 1144,
+      "outcome": "partial",
+      "body_sha256": "572a261d1cfc03435d68a7de70a83786585a0436e80d58f4e365cb496f79002e",
+      "verified": true
+    },
+    {
+      "iteration": 1145,
+      "outcome": "partial",
+      "body_sha256": "53e3b97ffcf85750d1b20894dc8094652283113cbcf3dada98ab96cdc4f62479",
+      "verified": true
+    },
+    {
+      "iteration": 1146,
+      "outcome": "partial",
+      "body_sha256": "9381e65eec890bd98361e34c08a9decf3df1e7c6e56349ba3f781ecce1148348",
+      "verified": true
+    }
+  ],
+  "starts": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146
+  ],
+  "reports": [
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146
+  ],
+  "all_ten_finalized": true,
+  "outcomes": "all partial",
+  "closure_status": "partial",
+  "acceptance_met": false,
+  "review_sha256": "4030adc080d47b97ebdedae59e68e5a64908deecf3cea0ce833914d5f3c9a66b",
+  "closure_sha256": "72e526c0955d973cf3b8374da77a46cfa507bfc7000b018e6b748de6bce380ee",
+  "next_plan": {
+    "cycle_id": "RE-C046",
+    "revision": 1,
+    "status": "active",
+    "type": "native-backed active movement-command replacement and refusal continuity",
+    "global_milestone": "G2",
+    "baseline_iteration": 1146,
+    "review_baseline": 1146,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C045-r4.md"
+  },
+  "next_plan_sha256": "80987d92cab48e3e4d9839062a18ff4abadd3e9426379ff5d32e01f226a71b2f",
+  "global_plan_sha256": "e085e6ce1684e24789dd2b9073e919ea96425873a402927ff4b005d6d735bc71",
+  "user_actions_sha256": "7d56fbb6744ca0f47687d05771355c93b9719ade400e0c64d8a39ab9f58b85ed",
+  "untouched_verified": {
+    "AUTONOMOUS_RE_STATE.md": "9b5bef5f0ed7a20ecb35bfa5df282121a6e487f546dfb77a873e151c9d520bc7",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "reviews/workflow-status.json": "08814da96dd25963d81c0563776da2f3131987b1f7de4c0202666f338d8143a1",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b966fdac48dd362669149140496ae5571814f59edf7b70d7c3b5b275be0adcd8",
+    "evidence/product-iteration-1146.json": "00e8f310ccdfc8af8635764ca83a59d34c6b9c47f1ee6f1a1deab5802cba77b9"
+  },
+  "reports_reset_allowed_only_after_this_record": true
+}

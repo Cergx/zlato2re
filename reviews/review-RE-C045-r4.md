@@ -1,0 +1,44 @@
+# RE-C045 r4 / G3 — hard-maximum closure
+
+## Verdict and accounting
+
+**close_partial; cycle_closed:true; acceptance_met:false.** Close RE-C045 at its hard maximum: ten unique starts1137–1146, ten canonical PARTIAL reports, no unfinished/failed/interrupted IDs. Original baseline1136; final review baseline1143; final N=3; interval1144–1146 consumed3/3. Earlier intervals used4 starts in r1,2 in r2,1 in r3. No r5, same-task rename, reused ID or dropped start. Whole project remains incomplete.
+
+The r4 plan and REPORTS preamble still describe their earlier7/10/first-unused1144 snapshot. Preserve these files VERBATIM as historical inputs; reconcile in this closure, closure.json, GLOBAL_PLAN and the successor rather than rewriting canonical history. Starts/reports, factual STATE high-water1146 and pending-review status govern accounting. First unused project ID1147 is NOT a further C045 allowance.
+
+## Independent inspection and actual result
+
+Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; active STATE/sole NEXT, LOOP, plans, REPORTS, USER_ACTIONS and workflow status; assignment; prior r3 review; product1146 and retained analysis notes. Inspected all eleven cited query manifests and script-log findings. `python tools/re_workflow.py status` returned review_pending/reporting:null. Parsed active accounting independently: exactly the ten matching starts/reports, all partial. No new binary analysis, runtime, implementation, test/build or agent dispatch was performed.
+
+- Retained source/native work identifies the P387 remove-QST_1_0_4/add-QST_1_0_5 branch, generic accepted-open reset, a guarded answer-to-synchronous-evaluation/page-list call chain and host dispatcher case6. These are useful bounded static contracts, not a delivered transaction.
+- Product1146 and its retained notes support a structurally coherent **caller-entry candidate** at GoldenLand.exe:0x00417FB8, through CALL0x00418131 to FUN_00415e88. The retained DATA reference is from0x00482074; the queried program has no containing function there. Do not promote the candidate to an identified ordinary-input event or a typed table. The eleven manifests record return0, positive control/verifier success, unchanged disposable content and cleanup; query success is not input semantics.
+- P387 actor/key/page identity, successful delivery and selection2215, legal pre-answer departure, same-instance reevaluation, potion/StageEnable completion and removal-dependent reachable continuation remain UNKNOWN. No route-impossibility claim. Keep the bounded post2215 fresh-open result: the tested L1=10/plotnik=3 reset0/0 case does not query QST_1_0_4. P385 reads the separately added replacement item, not removal-only causality. Tier-B literal scans are not semantic closure.
+- **No executable removal, live-Hero inventory mutation, row/detail refresh or intended-consumer acceptance arm was added in1137–1146.** Existing calculated add-only behavior remains. Captured/admitted sessions and PORT_ONLY controls are not natural admission, native inventory/UI parity or a finished game. All original C045 acceptance remains unmet and parked, not reduced to the static findings.
+
+Ten static-only starts/zero C045 consumer arms, parser detour1143 and subsequent helper-boundary queries are demonstrated dependency/fragmentation proxies. There is no measured CPU/token/cost baseline or speedup. More workflow infrastructure, a VM/corpus census or another isolated dispatcher function would not constitute gameplay. Stop this campaign at the ceiling without claiming impossibility. Existing partial cycles and completed C043 are not retroactively upgraded.
+
+## Distinct successor: RE-C046 r1 / G2 / N=4
+
+**One live RL_5 movement-command replacement, with rejected-command continuity.** Within the ALREADY supported direct-route domain, an ordinary second ground click issued while the same selected Hero is moving must replace the active destination according to a native-backed command-time contract, visibly reach the second target without an old-target arrival/reset, survive a refused in-flight target without losing its original motion, and accept a later ordinary command. Produce the exact command-time selected-entity/float/cell/heading/clock/route inputs before comparison; reuse existing retarget evidence where it actually covers them. Integrate only a demonstrated gap and verify the production consumer, not a new movement demo.
+
+This is a distinct **active-input state transition**, not C044 nonmonotonic route admission, missing crossing segment-entry capture, collision recovery, C032 teardown repair, C043 SE acceptance or C045 dialogue dispatch. No widening of plan_bounded, no crossing target, no new NPC/collision campaign and no reopening parked outcomes. The production GroundMovement.command_screen already has active-route replacement code and command-before-tick comments; that is reuse, NOT proof of the whole new ordinary-consumer outcome or an excuse to rewrite working code. Actual native command-time correspondence and the final live consumer matrix are required. Do not count existing support as newly implemented behavior.
+
+N=4 from baseline/review1146; zero starts; first unused1147; interval review by1150 or standing early criteria; hard cycle maximum10. Dependent work joins existing contract/input producers, one matched native active-command case if retained evidence lacks it, supported implementation and both-scale ordinary-consumer proof. Do not allocate a start per field/query. Supported admission is sufficient; whole-world/appearance recovery is unnecessary. Detailed boundaries/acceptance are in the successor TASK_PLAN.
+
+No user-only prerequisite. USER_ACTIONS stays advisory; UA-C023-ATTACH optional/dormant and UA-OMO-VERSION fulfilled. LOOP is a stable charter with unrelated user work and no stale policy requiring an edit; leave it untouched. Standing authorization, STOP, sole-primary ownership and existing OMP specialist routing are unchanged.
+
+## Artifacts and parent application
+
+Active owner changes: AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md, AUTONOMOUS_RE_USER_ACTIONS.md and the next-cycle reset of AUTONOMOUS_RE_REPORTS.md. This review is reviews/review-RE-C045-r4.md.
+
+Verbatim final inputs: reviews/archive/RE-C045/task-plan-r4.md, iteration-reports.md, global-plan-before-close.md and user-actions-before-close.md. closure.json records all ten starts/outcomes and unresolved original acceptance. Earlier revision closures remain cycle_closed:false. pre-reset-verification.json records byte equality/accounting before reset; transition-verification.json records final checks. Recovery receipt: reviews/transitions/RE-C045-to-RE-C046.pre-transition.json. Ready receipt is written LAST: **reviews/transitions/RE-C045-to-RE-C046.json**. Reporter assignment: **reviews/archive/RE-C045/reporter-inputs.json**.
+
+After independent bridge role/definition identity/success/actual-usage/nonempty-result verification, default:
+
+1. `python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C045-to-RE-C046.json`
+2. Preserve factual Iteration:1146 and all ten PARTIAL findings; record C045 CLOSED PARTIAL/acceptance_met:false, unresolved ordinary P387 trigger and consumer, not route impossibility. Replace the stale owner-plan discrepancy in the sole NEXT with C046r1/G2,N4,baseline/review1146,zero starts,next1147,reviewby1150: first verify/activate this close and complete C045 reporting; then join the existing direct-route active-retarget contract and exact command-time inputs, integrate only demonstrated gaps and exercise live replacement/refusal continuity at both scales. Keep parked crossing/removal outcomes and prior limits explicit. Do not rewrite historical report bodies or consume1147 during transition/reporting.
+3. `python tools/re_workflow.py activate --receipt reviews/transitions/RE-C045-to-RE-C046.json`
+4. `python tools/re_workflow.py status`; dispatch ONE fresh existing re-results-reporter through OMP @task with reporter-inputs.json, wait for independently verified execution and unique complete C045 Russian result, then `python tools/re_workflow.py reported --cycle RE-C045`. No reporter for superseded r1/r2/r3 revisions; no repeated C044 reporting.
+5. Re-read live STATE/NEXT, mode, STOP, ownership, accounting and reporting gates before beginning1147 under the already selected authorized native driver. No new permission or driver.
+
+STATE, LOOP, RESULTS_RU, workflow status, implementation and evidence are not reviewer-owned changes. No activation/acknowledgement, substantive begin, game/debugger launch, tests/builds, agents/advisors, staging or commit by this reviewer. Parent verification/application and required closed-cycle reporting are the remaining workflow gates, not a new user blocker.
