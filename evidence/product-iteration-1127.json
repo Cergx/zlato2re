@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1127,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 1,
+  "title": "Exact-frame candidate scan and rejected native staging input",
+  "status": "PARTIAL_NO_NATIVE_ROUTE_ACCEPTED",
+  "method": "Two bounded disposable RL_5 attempts. Attempt01 reached gameplay but the fresh visual input gate expired before any input. Attempt02 used exact-frame target selection, verified Client entity ID1/party slot0, sampled native actor/route/terrain/occupancy read-only, and sent one ordinary mouse down/up to the selected staging cell. A post-input exact-frame scan then applied the current NativeRouteWorld predicates with positive controls.",
+  "uncertainty_reduced": [
+    "Attempt02 command frame a4bd80b11ef3a6cc71e8baa4f89384256b5800358713b8d0b06711302b97b5c5 selected [75,78] from start [73,81]. The input's cursor-world sample was [906,706], consistent with that cell. The native did not accept the request: actor remained at [73,81], movement and route destinations were [0,0], route initialization and path count were zero. No new native route, traversal or arrival was observed; the reason for refusal is UNKNOWN.",
+    "The exact post-input frame 4c11bcc4a4f2494fc182d40e57b92525984dced30883669e1294d7a771c65f5b yielded zero candidates satisfying clear destination, blocked direct route, and all four quadrant predicates false. This is a selection result for that frame only, not a global absence claim.",
+    "Selector controls passed: [76,84] returned a direct route [(76,84),(76,84)]; clear cell [58,68] had no direct route and the calculated path [(60,70),(58,68),(58,68)] belonged to NW, so the all-four-false predicate rejected it."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. No production movement behavior changed.",
+    "tests_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1127-four-slice-attempt01/runtime-observation.json",
+      "runs/iteration1127-four-slice-attempt02/runtime-observation.json",
+      "runs/iteration1127-four-slice-attempt02/samples.json",
+      "runs/iteration1127-four-slice-attempt02/world-frames.json",
+      "runs/iteration1127-four-slice-attempt02/adaptive-selections.json",
+      "runs/iteration1127-four-slice-attempt02/screenshots/slot1-ground-pre.png",
+      "runs/iteration1127-route-domain-candidates/candidate_scan.py",
+      "runs/iteration1127-route-domain-candidates/staging-scan.json",
+      "runs/iteration1127-route-domain-candidates/iteration-report.md"
+    ],
+    "command_frame_sha256": "a4bd80b11ef3a6cc71e8baa4f89384256b5800358713b8d0b06711302b97b5c5",
+    "post_input_frame_sha256": "4c11bcc4a4f2494fc182d40e57b92525984dced30883669e1294d7a771c65f5b",
+    "input_outcome": "One mouse down/up attempted; native destination unchanged, no initialized route, no movement or arrival.",
+    "candidate_scan": {
+      "exact_frame_target_count": 676,
+      "qualifying_candidate_count": 0,
+      "positive_controls": {
+        "direct_route": [76, 84],
+        "blocked_direct_nw_only": [58, 68]
+      },
+      "scope": "Only the captured post-input frame."
+    },
+    "cleanup": {
+      "attempt01_input_sent": false,
+      "attempt01_cleanup_verified": true,
+      "attempt02_game_and_dxwnd_owned_termination_verified": true,
+      "hkcu_restored": true,
+      "disposable_reset_and_baseline_hashes_verified": true,
+      "protected_inputs_unchanged": true,
+      "owned_orphans_absent": true,
+      "external_writes": "UNKNOWN_NOT_CAPTURED_WITH_PROCMON"
+    },
+    "transform_preflight": "A subsequent no-game transform attempt toward a previously supported staging route failed at the retained sender compile-anchor check; no native launch followed.",
+    "evidence_kind": "PROVEN_RUNTIME for the captured native refusal and sampled state; exact-frame route selection is calculated-port evidence."
+  },
+  "remaining_limits": [
+    "No four-slice-refused native route, accepted input, traversal, arrival, integration, or intended-consumer acceptance was produced.",
+    "The current-frame zero is not a whole-scene or whole-game negative. The native reason for rejecting [75,78] remains UNKNOWN.",
+    "No Procmon capture was used; external writes are unobserved, not asserted absent. The whole project remains incomplete."
+  ],
+  "next_milestone": "Repair the run-local sender transform, use only an already native-supported ordinary command for staging, and reselect against its exact post-arrival frame before any target click. Preserve the exact-frame no-candidate result and do not promote the reference staging scan to native evidence.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1127
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C043",
+  "final_revision": 4,
+  "status": "completed",
+  "acceptance_met": true,
+  "iteration_range": [1123,1126],
+  "counted_starts": 4,
+  "completed_milestone_reports": 4,
+  "partial_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "dispatch_after": "Successful verified C043-to-C044 transition/activation,once only. Existing re-results-reporter through OMP @task;parent verifies role/definition identity/success/actual usage/nonempty result. Wait and verify a unique complete C043 result before reported acknowledgement and C044 RE.",
+  "required_first_reads": ["AGENTS.md","docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"],
+  "archived_task_plan": "reviews/archive/RE-C043/task-plan-r4.md",
+  "archived_reports": "reviews/archive/RE-C043/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C043/closure.json",
+  "review_path": "reviews/review-RE-C043-r4.md",
+  "transition_receipt": "reviews/transitions/RE-C043-to-RE-C044.json",
+  "selected_evidence": [
+    "evidence/product-iteration-1123.json",
+    "evidence/product-iteration-1124.json",
+    "evidence/product-iteration-1126.json",
+    "runs/iteration1126-scale1-visible-refusal/attempt06/matrix-result.json"
+  ],
+  "successor_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "output_contract": "Only RESULTS_RU and own scratch artifacts;one cycle_result marker block for RE-C043,normally60-120 Russian words. Check duplicates before append;repair incomplete tail without another block. No STATE/plans/status/implementation/evidence/runtime/tests/agents/staging/commit. Default owns acknowledgement.",
+  "required_facts": [
+    "C043 closed COMPLETED finalr4,acceptance_met:true,1123-1126=four unique starts/four completed reports,no unfinished IDs;r2=2/4,r3=1/3,r4=1/3. Earlier incomplete reviews remain historical;older partial cycles are unchanged.",
+    "New port behavior1124:existing bounded planner/caller admits the southeast indirect route alongside the previously supported quadrants. Native1123 route[[75,84],[76,84],[76,84]] reaches[76,84];one matched case,not arbitrary southeast or general navigation.",
+    "Final1126 frozen real-Tk matrix at realized1024x768/512x384 proves actual missing-snapshot loader refusal,byte-exact same-path restoration/ordinary retry,SE-only ablation/no mover mutation,restored same-click arrival,follow/current-camera continuation and clean normal Quit.",
+    "Scale1 paired real desktop images close the clipped-refusal gap without scene shrinking. Its Quit widget is offscreen;actual normal button command/clean exit is verified,physical pointer accessibility is not. Scale2 pair shows refusal reason and Quit.",
+    "World/occupancy captured/admitted;movement calculated from recovered rules;presentation/follow/post-follow continuation oracle PORT_ONLY. No dynamic NPC/AI/native camera/sprite/native save upgrade.1126 adds no production behavior.",
+    "Four-start workload proxy and17-second final matrix are not comparative CPU/token/cost/speedup evidence;optimization unmeasured.",
+    "C044r1/G2/N4 selects a distinct currently refused four-slice-crossing native route;candidate availability unknown. No successor execution before required gates;no new user-only action. Whole project incomplete. Cite final strategic review."
+  ]
+}

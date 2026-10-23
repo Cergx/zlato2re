@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "pre_transition_recovery",
+  "transition_id": "RE-C043-to-RE-C044",
+  "closed_cycle": "RE-C043",
+  "next_cycle": "RE-C044",
+  "stage": "final_preimages_verified_before_owner_replacement",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C043/task-plan-r4.md","sha256":"4b3ce002ce74b9cf89246b90abc5ee22515f24a0083d26516ec91901db4c42d9"},
+    {"kind":"reports","path":"reviews/archive/RE-C043/iteration-reports.md","sha256":"cee457f0cadc4e288cf8ee0c684bf81e3754718e43fbfafb541c856aff1b1e2e"},
+    {"kind":"global_plan","path":"reviews/archive/RE-C043/global-plan-before-close.md","sha256":"a0d0d380a8a76a575472ddc28fa07fce5d15116136cfd27bdc7a5f7bf4034196"},
+    {"kind":"user_actions","path":"reviews/archive/RE-C043/user-actions-before-close.md","sha256":"2780b2138d18900c5ce602d23f15300e90d1a9e934b0d2cc2291b671be137e80"}
+  ],
+  "preserved_starts": [1123,1124,1125,1126],
+  "finalized_reports": 4,
+  "recorded_outcomes": {"1123":"completed","1124":"completed","1125":"completed","1126":"completed"},
+  "canonical_body_digest_verification": "All four recorded body_sha256 values match archived bodies under the workflow's universal-newline/strip convention. The REPORTS archive itself preserves original mixed line endings byte-exact.",
+  "old_plan": {"revision":4,"baseline_iteration":1122,"review_baseline":1125,"N":3,"interval_consumed":1,"cycle_consumed":4,"cycle_hard_max":10},
+  "review_status_owner": "default; remains pending until verified bridge and transition application",
+  "report_reset_permitted_only_after": "Final review/closure and archive hashes plus successor plan verified; ready receipt last."
+}

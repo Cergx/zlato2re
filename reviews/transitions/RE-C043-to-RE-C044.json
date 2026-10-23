@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C043-to-RE-C044",
+  "closed_cycle": "RE-C043",
+  "next_cycle": "RE-C044",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "requires_activation": true,
+  "review_path": "reviews/review-RE-C043-r4.md",
+  "review_sha256": "f398db7d7d8f1f5fd6d37af96871648caafcf4ae34eba26b1a68bc9a6e3f57ea",
+  "next_plan_sha256": "eae66755de3b565d03cdc5e07f72c3000bbc9aa16a238929fb9abb7c71bbd40c",
+  "global_plan_sha256": "19a93bb534ade7ef61c57dec7eff901509535e1848fc531c8eaa8682588859a6",
+  "user_actions_sha256": "6b41dd1e273a8918686b25391292116f651ac8a8297f241e647d16a42ef5650d",
+  "reports_sha256": "79dcb0f553c7a916b5f76d1c851bc7579c80c58d568a292d8b22184d13943c5f",
+  "closure_path": "reviews/archive/RE-C043/closure.json",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C043/task-plan-r4.md","sha256":"4b3ce002ce74b9cf89246b90abc5ee22515f24a0083d26516ec91901db4c42d9"},
+    {"kind":"reports","path":"reviews/archive/RE-C043/iteration-reports.md","sha256":"cee457f0cadc4e288cf8ee0c684bf81e3754718e43fbfafb541c856aff1b1e2e"},
+    {"kind":"closure","path":"reviews/archive/RE-C043/closure.json","sha256":"1aadc469322385cbf4137058eec15a042be4ba2ab3124a2e262c1fc0e80db6ba"}
+  ],
+  "supplemental_archives": [
+    {"path":"reviews/archive/RE-C043/global-plan-before-close.md","sha256":"a0d0d380a8a76a575472ddc28fa07fce5d15116136cfd27bdc7a5f7bf4034196"},
+    {"path":"reviews/archive/RE-C043/user-actions-before-close.md","sha256":"2780b2138d18900c5ce602d23f15300e90d1a9e934b0d2cc2291b671be137e80"}
+  ],
+  "closed_cycle_accounting": {
+    "final_revision":4,"baseline_iteration":1122,"review_baseline":1125,"N":3,
+    "starts":[1123,1124,1125,1126],"finalized_reports":4,"completed_milestone_reports":4,
+    "partial":[],"interrupted":[],"failed":[],"unfinished":[],
+    "r2_starts":2,"r2_budget":4,"r3_starts":1,"r3_budget":3,"r4_starts":1,"r4_budget":3,
+    "unused_final_interval_starts":2,"cycle_hard_max":10,"hard_max_reached":false
+  },
+  "successor": {
+    "cycle_id":"RE-C044","revision":1,"status":"active",
+    "type":"bounded native-backed RL_5 four-slice-crossing indirect movement and viewer continuation",
+    "global_milestone":"G2","baseline_iteration":1126,"review_baseline":1126,"N":4,
+    "latest_review":"reviews/review-RE-C043-r4.md","counted_starts":0,
+    "first_unused_iteration":1127,"review_by_iteration":1130,
+    "candidate_availability":"UNKNOWN;prove current four-quadrant guard refuses selected captured candidate before live input"
+  },
+  "reporter_required_after_activation": true,
+  "reporter": "re-results-reporter",
+  "reporter_role": "@task",
+  "closed_cycle_reporter_inputs_path": "reviews/archive/RE-C043/reporter-inputs.json",
+  "closed_cycle_reporter_inputs_sha256": "ea570a1fe9bebdbb1414c809e8247347c7c68eb3679956753ddfa0536bbcef3a",
+  "activation_owner": "default",
+  "pending_review_resolution": "Parent verifies completed specialist bridge role/definition identity/success/actual usage/nonempty result,then applies transition;workflow-status remains pending unchanged by reviewer.",
+  "state_alignment_path": "reviews/review-RE-C043-r4.md#owner-artifacts-and-exact-factual-statenext-alignment-for-default",
+  "state_summary_exact": "RE-C043 CLOSED COMPLETED finalr4/G2,acceptance_met:true,1123-1126=4/10;four completed canonical reports,no unfinished/failed/partial/interrupted IDs;r2=2/4,r3=1/3,r4=1/3,original baseline1122,final review1125/N3. Original native-backed SE producer/integration and final frozen scale1/2 actual-file recovery/visible refusal/restored same-click arrival/follow/current-camera continuation/normal clean Quit accepted. Scale1 Quit pointer accessibility unproven;captured/admitted/calculated/PORT_ONLY limits remain.1126 stays completed exactly once;1122 stays historical interrupted C042;whole project incomplete. C044r1/G2/N4 baseline/review1126,new0/4,cycle0/10,firstunused1127,reviewby1130 selects a distinct currently refused route domain.",
+  "current_next_exact": "Verify completed bridge role/identity/success/actual usage/nonempty result;verify-transition for C043-to-C044;align factual STATE/sole NEXT preserving1123-1126 and historical1122/history/lessons;activate/status. Dispatch ONE existing @task re-results-reporter from reviews/archive/RE-C043/reporter-inputs.json;wait/verify unique complete C043 result,then reported --cycle RE-C043. Only after live mode/STOP/sole-primary/STATE/plan/status and all accounting/review/reporting gates may begin unused1127 ONCE under C044r1/G2/N4,baseline/review1126,new0/4,cycle0/10,reviewby1130:prove a captured indirect candidate is refused by all four start-relative quadrant slices,obtain matched native command-time world/occupancy/actor frame/raw route/settled arrival,and integrate only a supported structural subset through ordinary viewer continuation. No blanket guard deletion,old-cycle repair,new driver or whole-project completion claim.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C043-to-RE-C044.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C043-to-RE-C044.json",
+    "python tools/re_workflow.py status",
+    "python tools/re_workflow.py reported --cycle RE-C043"
+  ],
+  "default_command_order_note": "Completed bridge verification first;verify-transition;STATE alignment;activate/status;ONE fresh @task reporter and verified unique result;only then reported and successor RE. Reviewer performs no activation,acknowledgement,reporting or begin.",
+  "unresolved_blocker": null,
+  "remaining_limits": [
+    "One native SE case,not arbitrary navigation;new C044 candidate availability unknown.",
+    "Captured/admitted occupancy;calculated movement;PORT_ONLY presentation/follow/post-follow oracle;no dynamic NPC/AI/native camera/sprite/world-save upgrade.",
+    "Scale1 Quit widget not visible;normal production button command exits cleanly,not physical-pointer accessibility proof.",
+    "Relevant20-entry per-arm pins and16 screenshot digests,not exhaustive transitive-import/filesystem or native pixel audit.",
+    "CPU/token/cost/speedup benefit unmeasured;whole project incomplete;older partial cycles unchanged."
+  ],
+  "verification_path": "reviews/archive/RE-C043/transition-verification.json",
+  "verification_sha256": "5225d01c1c453a12372524780dceeb801987d426d80bddfedca2068a34e358de",
+  "recovery_path": "reviews/transitions/RE-C043-to-RE-C044.pre-transition.json",
+  "recovery_sha256": "3e8c1db8c799c4434d84ef36dcbe3504dafd0c21b84ae2d708f29367df67dd88",
+  "reviewer_verification": "Verbatim final plan/reports/global/actions archived and hashes/accounting/four canonical bodies verified before replacement/reset. Successor plan/report metadata and11 nonowner pins verified unchanged. Ready receipt written LAST. No runtime/tests/builds/agents/STATE/status/results/implementation/evidence/LOOP edits/staging/commit. Parent owns bridge execution verification and lifecycle application."
+}
