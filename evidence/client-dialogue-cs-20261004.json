@@ -20842,5 +20842,18 @@
       "Six Tier-B members were not walked; census totals cover only the 549 closed Tier-A members.",
       "No production code, tests, native runtime or input changed/ran in this iteration."
     ]
+  },
+  "PRODUCT_ITERATION_1138_C045_REMOVE_ITEM_STATIC": {
+    "iteration": 1138,
+    "status": "PARTIAL",
+    "cycle": "RE-C045 r1/G3",
+    "evidence": "evidence/product-iteration-1138.json",
+    "summary": "Exact P387 source graph contains a structural LastPhrase 1055 / LastAnswer 10792 route to RS_PersonRemoveItem(Hero,QST_1_0_4,1), but entry evaluation stops at unsupported L1_Svetlograd_n3_GetElexir and node129 is unresolved. Static Server.dll tracing recovers owner-keyed container lookup, quantity decrement/exhaustion behavior, and the no-success-result boundary; live Hero identity/count/UI and the later authored consumer remain open.",
+    "source_member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "source_member_sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+    "server_dll_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "native": "0x05000005 -> RS_PersonRemoveItem -> 0x14041478 -> FUN_1404cae8; script-person +0x10 is used as a key into DAT_14088df8. FUN_1404cae8 decrements a larger stack, deletes an exhausted stack, and iterates across stacks for a larger requested amount. The primitive is void; handler event dispatch is not proof of successful removal.",
+    "artifacts": "runs/iteration1138-c045-item-removal/ (source trace, handler, wrapper/map lookups, primitive and branch logs; hashes in product evidence)",
+    "limits": "No runtime or input; no reachable dialogue path, save/session state values, live calculated-Hero owner, visible item mutation, later count-dependent branch, or acceptance. No code, tests, or lesson changes."
   }
 }

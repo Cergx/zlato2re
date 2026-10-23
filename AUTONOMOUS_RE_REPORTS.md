@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C045r1/G3,N4,baseline/review1136,new1/4,cycle1/10,firstunused1138,
+RE-C045r1/G3,N4,baseline/review1136,new2/4,cycle2/10,firstunused1139,
 reviewby1140 or standing early criteria. Every failed/research-only/interrupted
 unique start counts. No begin until verified transition/activation AND C044
 closed-cycle reporting. New target:one authored item-removal transaction changes
@@ -34,7 +34,7 @@ result,verify-transition,aligns factual STATE/sole NEXT,then activate/status.
 Dispatch ONE existing @task re-results-reporter;wait/verify the unique complete
 C044 result before reported --cycle RE-C044 and successor RE. Reviewer does
 not activate,acknowledge,begin,run runtime/tests/builds,delegate,stage or commit.
-STATE high-water1136 remains factual;no C045 substantive start is recorded here.
+At the C044-to-C045 transition, STATE high-water1136 remained factual and no C045 substantive start had yet been recorded. Iteration1137's durable start marker is now below.
 Historical C0421122 stays interrupted;older partial/blocked closures unchanged.
 UA-C023-ATTACH remains optional/dormant;UA-OMO-VERSION fulfilled.
 Shared STOP,sole-primary ownership,standing authorization and model routes unchanged.
@@ -45,4 +45,10 @@ Shared STOP,sole-primary ownership,standing authorization and model routes uncha
 Iteration1137 (RE-C045 r1/G3) PARTIAL. A configured-resolver, archive-wide Tag50 census used an exact Kotar AddItem positive control and byte-equal independent extraction. Of 555 packaged .cs members, 549 Tier-A members had exact second-pass closure; six Tier-B members were not walked. Tier-A had 278 AddItem and 239 RemoveItem calls, with no closure mismatch, parse failure or out-of-range link. Exact level scr_dialog joins identify a placed L1_2.P388_Kojemyaka resource that adds Hero/QST_1_0_4/1; a placed L1_1.P387_Poison_Plotnik resource that removes Hero/QST_1_0_4/1 and adds Hero/QST_1_0_5/1 on two authored nodes; and a placed L1_1.P385_Snake_Summoner resource that removes Hero/QST_1_0_5/1. Item metadata records for QST_1_0_4 and QST_1_0_5 are captured in the product evidence.
 
 This does not establish reachable dialogue entry/reply/state paths or physical travel between placements, native RemoveItem behavior, the live calculated Hero owner/count/UI mutation, or a later count-dependent consumer. QST_1_0_5's header flags are outside the current supported Add-one subset. No runtime, input, production-code or test change this iteration. Evidence and exact limitations: evidence/product-iteration-1137.json; source outputs and archive hashes: runs/iteration1137-c045-item-removal/. Continue at Iteration1138 with exact caller/reply reachability and removal-handler semantics; do not claim the C045 consumer acceptance complete. C045 accounting after this start: 1/4 interval, 1/10 cycle; review due by1140 absent an early trigger.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1138, "iteration_id": "Iteration1138", "cycle_id": "RE-C045", "started_utc": "2026-10-23T10:14:24.955465+00:00"} -->
+
+<!-- re-report {"iteration": 1138, "iteration_id": "Iteration1138", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "7969ec5acf741ce21b423819219c21773cbeb77c479302ab9ae129ea97a1a1f3"} -->
+Iteration1138 (RE-C045 r1/G3) PARTIAL. Resumed the single 2026-10-23 begin; no duplicate begin. The exact packaged P387 resource resolves through `l1_1\l1_1.p387_poison_plotnik.d387.age` and parses completely (458 nodes, 7462 bytes, no out-of-range links). Its structural candidate route selects LastPhrase 1055 and LastAnswer 10792, passes unresolved Tag50 node129, then calls RS_PersonRemoveItem(Hero,QST_1_0_4,1) at node133; the entry evaluator is unsupported at missing `L1_Svetlograd_n3_GetElexir`, so dialogue reachability and state values remain unknown. Static Server.dll tracing confirms the native handler resolves the person/key to an inventory container and invokes FUN_1404cae8: it subtracts a smaller requested amount, deletes an exhausted stack, or consumes across matching stacks for a larger request. Missing name, no match, and any unfulfilled remainder expose no per-operation success result. The handler sets container+0x18 (meaning unknown) and calls FUN_140482e8 after name resolution, not proof of removal. Live calculated-Hero identity/count/UI, a later authored count-dependent consumer, and the real dialogue route remain open. No runtime, input, production-code or test change. Evidence: `evidence/product-iteration-1138.json`; static outputs: `runs/iteration1138-c045-item-removal/`. Usage/time unavailable. C045 accounting: 2/4 interval, 2/10 cycle; review due by1140.
 <!-- /re-report -->

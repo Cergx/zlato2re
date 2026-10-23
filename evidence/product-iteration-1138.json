@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "iteration": 1138,
+  "cycle": "RE-C045 r1/G3",
+  "outcome": "partial",
+  "finding": "Static tracing recovered the native RS_PersonRemoveItem handler and its bounded inventory-quantity semantics for the placed P387 dialogue candidate. The candidate's entry/reply path is only structural: LastPhrase 1055 and LastAnswer 10792 select a graph route through unresolved node129 to RemoveItem(Hero,QST_1_0_4,1) at node133, but the supported entry evaluator stops at missing state variable L1_Svetlograd_n3_GetElexir. No real dialogue reachability or live calculated-Hero mutation is established.",
+  "source_route": {
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "resource_key": "l1_1\\l1_1.p387_poison_plotnik.d387.age",
+    "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "member_sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+    "resolver_result": "path",
+    "parse": {"tier": "A", "size": 7462, "parsed_end": 7462, "nodes": 458, "out_of_range_links": []},
+    "candidate_conditions": [
+      {"node": 36, "test": "LastPhrase == 1055", "edge": "+0x0c", "target": 122},
+      {"node": 123, "test": "LastAnswer == 10792", "edge": "+0x0c", "target": 128},
+      {"node": 129, "tag": 50, "edge": "+0x0c", "target": 133, "meaning": "not decoded by this probe"},
+      {"node": 133, "command_id": "0x05000005", "arguments": ["Hero", "QST_1_0_4", 1.0]}
+    ],
+    "entry_evaluation": {
+      "inputs": {"LastPhrase": 0.0, "LastAnswer": 0.0},
+      "status": "unsupported",
+      "reason": "unsupported or absent state variable 'L1_Svetlograd_n3_GetElexir'"
+    },
+    "interpretation": "The graph links and branch predicates are structural evidence only. Node129's action, state values from a real save/session, and a reachable dialogue progression are not established."
+  },
+  "native_static": {
+    "module": "runtime/disposable/base/game/Server.dll",
+    "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "registration_source": "evidence/product-iteration-767.json",
+    "command_id": "0x05000005",
+    "command_name": "RS_PersonRemoveItem",
+    "handler_entry": "0x14041478",
+    "handler": {
+      "gate": "FUN_14038c6c(3); a zero result returns the same global float10 value as the normal exit",
+      "person_lookup": "FUN_1402914c(DAT_14088dc4, parsed_person_argument), then FUN_14029270 with the same arguments if the first lookup returns zero",
+      "container_lookup": "FUN_1404bf8c(DAT_14088df8, person_object+0x10); the raw wrapper returns the output map value when FUN_14004f14 reports a hit, and zero on a miss",
+      "primitive_call": "FUN_1404cae8(container, parsed_item_name, parsed_amount)",
+      "container_field": "After the primitive call, container+0x18 is set to 1 when previously zero, otherwise 2; this field's semantic name is unknown.",
+      "post_call_event": "If the item-name lookup succeeds, FUN_140482e8 is called with (person_object+0x10, -1, item-name pointer, original amount), without checking a removal-success result. Its visible/UI semantics are unknown.",
+      "return_contract": "FUN_1404cae8 is void; the command handler returns the same global float10 value on its early and normal exits. No per-operation success result is exposed."
+    },
+    "primitive_contract": {
+      "function": "FUN_1404cae8",
+      "function_body_from_ghidra": "[0x1404cae8,0x1404cd24]",
+      "layout_observed": "The primitive reads a slot count at container+0x10, item-reference entries from container+0x0c, and occupancy bits at container+0x14. It resolves the requested technical name through the item-provider vtable slot+0x2c, then compares the resolved template ID with item-object+0xa8 and uses item-object+0xb0 as the current quantity.",
+      "quantity_behavior": [
+        "Requested amount < matching stack quantity: subtract requested amount from item-object+0xb0 and return.",
+        "Requested amount == matching stack quantity: call FUN_1404dd6c to remove the exhausted slot and return.",
+        "Requested amount > matching stack quantity: subtract the stack quantity from the remaining request, call FUN_1404dd6c, and continue scanning later slots.",
+        "Item-name resolution failure returns without mutation. A completed scan with no matching item returns without a success/failure value; if the request exceeds all matching quantities, available matches may be drained and the leftover amount is ignored."
+      ],
+      "decompiler_caveat": "FUN_1404bf8c's Ghidra C output says zero on both arms, but the section-mapped machine code shows the success arm returning the stack output value from FUN_14004f14 and the miss arm returning zero. The raw conditional arms were retained separately."
+    },
+    "entry_validation": {
+      "0x14041478": {"previous_ret_or_padding": true, "linear_decode_reaches_ret": true, "note": "Ghidra registration/handler reference and PE-mapped instructions corroborate the callback entry."},
+      "0x1404bf8c": {"previous_ret_or_padding": true, "linear_decode_reaches_ret": true, "note": "Ghidra direct call reference and raw wrapper instructions corroborate the map-lookup entry."},
+      "0x1404cae8": {"previous_ret_or_padding": false, "linear_decode_reaches_ret": true, "note": "The previous-ret heuristic is not used as proof; the existing Ghidra function body and direct handler call/xref anchor this routine."},
+      "0x1404dd6c": {"previous_ret_or_padding": true, "linear_decode_reaches_ret": true, "note": "The slot deletion helper is reached by direct calls from the removal primitive."}
+    },
+    "live_identity": "UNKNOWN: static name resolution and the actor+0x10 keyed map do not join the script string Hero to the currently calculated/save-side Hero owner or visible client row."
+  },
+  "artifacts": {
+    "runs/iteration1138-c045-item-removal/inspect_p387.py": "sha256 dcfadeb48e916dc42c0a4c2ec0d7981a63f9568d0a2a82a27d8b4e5f624fd2b8",
+    "runs/iteration1138-c045-item-removal/p387_source_trace.json": "sha256 efa2fe98043fd2a63dcc79f703f35cb7df78c0236bd241b82b805428b3d77a3c",
+    "runs/iteration1138-c045-item-removal/handler.txt": "sha256 ee8c6dea7c84473eed356199763ceb9c85dacc47f744420279b7526cf167693d",
+    "runs/iteration1138-c045-item-removal/owner_lookup.txt": "sha256 2610d08e805b22e99ed98f65615d453c69cf12f41a669b3ea9eb6c57d31a7d67",
+    "runs/iteration1138-c045-item-removal/owner_lookup_miss.txt": "sha256 b0761ce07420d1b09cf37d505317973171307d2fcc760e6c678fdee6db9c5fe8",
+    "runs/iteration1138-c045-item-removal/map_lookup.txt": "sha256 f6725bf4d518b06a51a3727cf322cb405df78284e69e32d1ad1347b2c033500a",
+    "runs/iteration1138-c045-item-removal/remove_primitive.txt": "sha256 7dea0e816d995d95690f9156f8b129c09cd57bcdb87b321865467eaf1f329570",
+    "runs/iteration1138-c045-item-removal/remove_exact_path.txt": "sha256 a810353e1733cc6f9f34dadfcf2ee15d6f433e3376b5072471cbac08c035966a",
+    "runs/iteration1138-c045-item-removal/remove_partial_stack.txt": "sha256 344201fff2e5e881292c49d337a876e5223fe98e082ef009dbdc583d25262cfc",
+    "runs/iteration1138-c045-item-removal/remove_equal_stack.txt": "sha256 8ab8f76cebcfc84f4d7084c2511fd917282d53f8037518291374bc953d8b0ee2",
+    "runs/iteration1138-c045-item-removal/remove_item_name_miss.txt": "sha256 f404d95ff98846d655b773b199dcaf5ce72082fda4090d237fde8be9705bae89",
+    "runs/iteration1138-c045-item-removal/remove_scan_end.txt": "sha256 d8802125651bb7340f033f1003e26bd8f9448a4e7625a1a3ce6e5ace209e6b05",
+    "runs/iteration1138-c045-item-removal/removal_entry_helper.txt": "sha256 eb0c4361ab39701e320b5225e784b6c1ec2c2957dc708e033b57d3cf0208e8ea"
+  },
+  "limits": [
+    "P387 entry evaluation with LastPhrase=0/LastAnswer=0 is unsupported at L1_Svetlograd_n3_GetElexir; no real save/session value was supplied. The structural route to node133 is not proof of reachable dialogue.",
+    "Node129's Tag50 effect and the source-authored state-variable producers remain unresolved.",
+    "No live calculated Hero owner/container identity, item count change, inventory row/detail refresh, or visible event effect was observed.",
+    "No later authored count-dependent consumer/branch was identified or verified; the C045 target acceptance remains open.",
+    "QST_1_0_5 retains source header flags [25,1073741864,1], outside the existing supported Add-one evaluator subset; no behavior was added."
+  ],
+  "accounting": {
+    "cycle": "RE-C045 r1/G3",
+    "iteration": 1138,
+    "outcome": "partial",
+    "starts_after_finish": "2/4 interval, 2/10 cycle",
+    "next_review_due_by": 1140,
+    "production_code_changed": false,
+    "tests_added_or_changed": false,
+    "native_runtime_or_input": false,
+    "usage_or_elapsed_time": "unavailable; static-only analysis"
+  }
+}
