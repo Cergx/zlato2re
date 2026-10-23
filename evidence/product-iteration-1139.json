@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "iteration": 1139,
+  "cycle": "RE-C045 r1/G3",
+  "outcome": "partial",
+  "finding": "Exact Tier-A CScript paths now connect P388's authored QST_1_0_4 grant, P387's authored QST_1_0_4 removal/QST_1_0_5 addition, and a structurally reachable P385 QST_1_0_5 presence branch. The P385 branch is not evidence that removing QST_1_0_4 changes its output: it tests QST_1_0_5, whose separate add is a preceding P387 command. No Tier-A post-action QST_1_0_4 presence/count consumer was found. Current dialogue reachability and the required P385 Snake_summoner_povtor<3 value remain unobserved; no runtime or port mutation was performed.",
+  "source_census": {
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "scripts_update_3_pak_sha256": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+    "levels_pak_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea2893b8c08770560f1b0e240767614",
+    "cs_members": [555, 542],
+    "tier_a_exact_closure": [549, 542],
+    "tier_b_not_walked": [6, 0],
+    "parse_failures": 0,
+    "closure_mismatches": 0,
+    "positive_controls": {
+      "P387_node350_RS_TestPersonHasItem": true,
+      "P551_node590_RS_GetItemCountI": true,
+      "P1_node428_literal_state_assignment": true
+    },
+    "target_calls_across_both_archives": {
+      "RS_PersonAddItem_QST_1_0_4": 2,
+      "RS_PersonAddItem_QST_1_0_5": 4,
+      "RS_PersonRemoveItem_QST_1_0_4": 4,
+      "RS_PersonRemoveItem_QST_1_0_5": 4,
+      "RS_TestPersonHasItem_QST_1_0_4": 4,
+      "RS_TestPersonHasItem_QST_1_0_5": 4,
+      "RS_GetItemCountI_QST_1_0_4_or_5": 0
+    },
+    "QST_1_0_4_presence_calls": "All four records are the two P387 pre-action nodes350/402 duplicated in scripts.pak and scripts.update.3.pak. Six base Tier-B .cs members and non-CScript/native/runtime resources remain outside this Tag50 scan."
+  },
+  "authored_routes": {
+    "P388": {
+      "member": "scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs",
+      "sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019",
+      "LastPhrase_5696_LastAnswer_5684": "writes L1_Svetlograd_n3_GetElexir=6; adds MON_1_0_1 x100 to P388; removes MON_1_0_1 x100 from Hero; adds QST_1_0_4 x1 to Hero. These authored side effects are preserved in the trace."
+    },
+    "P387": {
+      "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+      "sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+      "reply_preconditions": "L1_Svetlograd_n3_GetElexir==6, plotnik_povtor==3, and QST_1_0_4 present. Source route through LastPhrase1055/LastAnswer10792 reaches D_Say key2214 at node129, RemoveItem(Hero,QST_1_0_4,1) at node133, then AddItem(Hero,QST_1_0_5,1) at node139.",
+      "post_action": "After unresolved command 0x07000003 [potion,potion_6] and RS_StageEnable [potion,potion_7], LastPhrase2214/LastAnswer2215 writes L1_Svetlograd_n3_GetElexir=10. Node129 is D_Say, not an unresolved state action.",
+      "limit": "Source graph only; no ordinary dialogue execution, live owner identity/count, item-row update, or action-ablation result."
+    },
+    "P385": {
+      "member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs",
+      "sha256": "6d369c8a2f2e8790115d872a331c42e472db2893b15d3b62d98c920c36b6e685",
+      "candidate_gate": "node787: L1_Svetlograd_n3_GetElexir>3 AND L1_Svetlograd_n3_GetElexir<11 AND Snake_summoner_povtor<3; true edge to D_Say key2120/node990 then RS_TestPersonHasItem(Hero,QST_1_0_5) at node994.",
+      "branch": "item present -> answer1002; the follow-up adds QST_1_0_155, removes QST_1_0_5, performs two potion commands and command 0x04000005 [60], then answer2124 writes L1_Svetlograd_n3_GetElexir=11. Item absent -> answer5149 writes Snake_summoner_povtor=3.",
+      "causal_limit": "This is a replacement-item presence branch, not an isolated effect of removing QST_1_0_4. The P387 QST_1_0_5 add is separate; the scanned Tier-A corpus has no post-action QST_1_0_4 query. P385 current-state value and ordinary execution are unknown."
+    },
+    "placements_and_transitions": {
+      "levels_pak_source": "P388 is placed in L1_2, P387 in L1_1, and P385 in L1_1_3; exact scr_dialog keys resolve to these members.",
+      "WD_LoadArea": ["L1_2 -> L1_1 via L1_1_e_L1_2", "L1_1 -> L1_1_3 via L1_1_3_e_L1_1", "L1_1_3 -> L1_1 via L1_1_e_L1_1_3"],
+      "limit": "Authored placement and trigger connectivity only; no ordinary player movement or live scene admission observed."
+    }
+  },
+  "evidence_and_artifacts": {
+    "prior_native_handler_contract": "evidence/product-iteration-1138.json; this iteration adds no native handler claim.",
+    "trace_script": "runs/iteration1139-c045-item-removal/inspect_consumers.py",
+    "trace_script_sha256": "b1c4c4ddcdae691ff4c1d8596027164be7267e4dbcc7f82e1b6129192bb977c9",
+    "trace_output": "runs/iteration1139-c045-item-removal/consumer-trace.json",
+    "trace_output_sha256": "de9f6931a22da8f6aac0e6210582b3b52c549c531db24c385c43b8fcd0d59abd",
+    "verification": "python runs/iteration1139-c045-item-removal/inspect_consumers.py passed; exact archive hashes, closure totals, positive controls, selected graph edges, item-call counts and candidate gates were asserted."
+  },
+  "limits": [
+    "No runtime/game launch/input, live Hero-owner mutation, inventory row/detail refresh, or production behavior change.",
+    "The P385 candidate requires Snake_summoner_povtor<3; Tier-A writes of 0,1,2 exist, but no executed producer or current session value is established.",
+    "The P385 QST_1_0_5 branch does not prove downstream dependence on P387's QST_1_0_4 removal. Six base Tier-B .cs streams and non-CScript/native/runtime resources were not scanned for a later QST_1_0_4 consumer.",
+    "P387 post-action command 0x07000003 and P385 command 0x04000005 remain undecoded; no command failure/sequence behavior is inferred."
+  ],
+  "accounting": {
+    "cycle": "RE-C045 r1/G3",
+    "iteration": 1139,
+    "outcome": "partial",
+    "starts_after_finish": "3/4 interval, 3/10 cycle",
+    "next_review_due_by": 1140,
+    "production_code_changed": false,
+    "tests_added_or_changed": false,
+    "native_runtime_or_input": false,
+    "usage_or_elapsed_time": "unavailable; static source analysis"
+  }
+}
