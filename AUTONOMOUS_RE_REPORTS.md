@@ -145,3 +145,19 @@ Verification: `python -m unittest discover -s <project_root>/tests -p test_groun
 
 Next: Iteration1136 compares retained native route-search/compression/segment transitions with the existing producer/consumer; review due at1136. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1136, "iteration_id": "Iteration1136", "cycle_id": "RE-C044", "started_utc": "2026-10-23T09:03:37.484144+00:00"} -->
+
+<!-- re-report {"iteration": 1136, "iteration_id": "Iteration1136", "cycle_id": "RE-C044", "outcome": "partial", "body_sha256": "2a0d3e427033860c63bd71334be0d7637eb91105880ae178f3f573dab34d66bc"} -->
+Iteration1136 (RE-C044 r3/G2) is partial.
+
+Reused the exact attempt16 route, post-command sample, and settled-arrival artifacts from Iteration1131; no native runtime or input. The calculated route equals the retained native route buffer for the exact pre-down frame and occupancy snapshot. This is one route-output match, not a general route-search/compression proof.
+
+The only retained post-command sample is already in-flight: route remaining index1, current cell [65,78], velocity [-0.27749231457710266,-4.994861602783203], and segment stop [786,660]. The segment-entry float/tick and intermediate transitions are absent. Feeding the captured in-flight `previous_float` into the port segment-selection formula produces different velocity/stop values, but that is not a comparable input and does not establish a defect or parity result. The later native sample confirms settled arrival at [70,68] only. Kept the four-slice refusal; no collision or movement-causality claim.
+
+Verification: `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py -k native_four_slice_route_is_observed_but_port_rejects_it` from `runs/iteration1136-c044-route-transition/empty-cwd`: 1 test passed; working directory remained empty. No production or test code changed.
+
+Evidence: `evidence/product-iteration-1136.json` and `C044_ITERATION_1136_NATIVE_ROUTE_CONSUMER_BOUNDARY` in `evidence/client-dialogue-cs-20261004.json`.
+
+At finish C044 reaches 10/10 starts and 3/3 since review baseline1133; mandatory review is due at the hard ceiling. Dispatch one fresh `re-strategist` through `@slow`, verify the receipt and decision, and do not start Iteration1137 before the review and any required close/reporting gates. Usage/time unavailable.
+<!-- /re-report -->

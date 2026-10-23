@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "iteration": 1136,
+  "cycle": "RE-C044 r3/G2",
+  "outcome": "partial",
+  "finding": "The retained attempt16 native route output matches the calculated route for this exact occupancy snapshot, but the retained post-command movement sample is already in-flight and does not contain the segment-entry float/tick needed to compare segment selection. No general route-search/compression equivalence or movement-consumer parity is established; the four-slice refusal cause remains unknown.",
+  "route_output": {
+    "source_run": "runs/iteration1131-four-slice-stage-attempt16",
+    "world_frame": "ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2",
+    "start_cell": [67, 80],
+    "destination": [70, 68],
+    "native_route_buffer": [[65, 79], [65, 73], [70, 68], [70, 68]],
+    "calculated_route": [[65, 79], [65, 73], [70, 68], [70, 68]],
+    "scope": "One exact-frame output match against the retained native route; not a general pathfinder or compression proof."
+  },
+  "movement_sample": {
+    "source": "runs/iteration1131-four-slice-stage-attempt16/samples.json, iteration1131-four-slice-crossing-after",
+    "t": 79432.096969,
+    "current_cell": [65, 78],
+    "destination": [70, 68],
+    "route_last_index": 3,
+    "route_remaining_index": 1,
+    "route_buffer": [[65, 79], [65, 73], [70, 68], [70, 68]],
+    "segment_stop_world": [786, 660],
+    "previous_float": [788.9225463867188, 710.9213256835938],
+    "next_float": [788.6450805664062, 705.9264526367188],
+    "velocity": [-0.27749231457710266, -4.994861602783203],
+    "profile_xy_step": [5.833333492279053, 5.0],
+    "segment_target": "[65,73] is consistent with the observed route cursor and native last-index-minus-cursor consumer; not directly recorded as a target field in this sample.",
+    "limit": "The one retained post-command sample is already moving. Segment-entry float/tick and intermediate transitions are absent; the later arrival sample is settled at [70,68] and does not fill that gap."
+  },
+  "invalid_inflight_recalculation": {
+    "input_float": [788.9225463867188, 710.9213256835938],
+    "candidate_target_world": [786, 661],
+    "port_formula_velocity": [-0.29238125681877136, -4.994295120239258],
+    "port_formula_stop": [785, 660],
+    "captured_native_velocity": [-0.27749231457710266, -4.994861602783203],
+    "captured_native_stop": [786, 660],
+    "interpretation": "This deliberately uses the captured in-flight previous_float as if it were the segment-entry position. That input is already after segment selection/movement, so the difference is not a valid parity result or defect claim."
+  },
+  "arrival": {
+    "source": "runs/iteration1131-four-slice-stage-attempt16/arrivals.json",
+    "t": 79433.639422,
+    "cell": [70, 68],
+    "action": 0,
+    "scope": "Confirms the settled destination cell only; no intermediate segment trace."
+  },
+  "consumer_check": {
+    "test": "tests/test_ground_movement.py::test_native_four_slice_route_is_observed_but_port_rejects_it",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py -k native_four_slice_route_is_observed_but_port_rejects_it",
+    "working_directory": "runs/iteration1136-c044-route-transition/empty-cwd",
+    "result": "Ran 1 test in 0.007s; OK. The external working directory remained empty.",
+    "behavior": "The regression reproduces the exact captured route from its occupancy snapshot, confirms the bounded planner rejects it, and confirms command_screen refuses before segment selection without changing represented movement state."
+  },
+  "decision": "No production or test code change. Preserve the four-slice refusal. This single route-output match and final arrival do not establish segment parity, native collision semantics, or a cause for the refusal. No native runtime or input was used in Iteration1136.",
+  "accounting": {
+    "cycle_starts_after_finish": 10,
+    "cycle_hard_max": 10,
+    "starts_since_review": 3,
+    "review_interval_remaining_starts": 0,
+    "review_due_by_iteration": 1136,
+    "next_iteration": 1137
+  },
+  "state_integrity": {
+    "state_max_lesson": 133,
+    "state_lesson_count": 132,
+    "recorded_at_iteration": 1136,
+    "note": "STATE header advances 1135 to 1136; no lessons were added or removed."
+  }
+}

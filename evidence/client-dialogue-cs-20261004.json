@@ -20774,5 +20774,14 @@
     "TEST": "python -m unittest discover -s <project_root>/tests -p test_ground_movement.py from runs/iteration1135-c044-path-state/empty-cwd: 31 tests passed; external cwd remained empty.",
     "DECISION": "Keep the existing four-slice refusal. Do not infer route-state causality, collision semantics, or movement parity; no production or test behavior change.",
     "ACCOUNTING": "After finish: 9/10 cycle starts, 2/3 since review baseline1133, one interval start remains, review due by1136; next iteration1136."
+  },
+  "C044_ITERATION_1136_NATIVE_ROUTE_CONSUMER_BOUNDARY": {
+    "CYCLE_ITERATION": "RE-C044 r3/G2, Iteration1136, partial",
+    "ROUTE_OUTPUT": "For the exact Iteration1131 pre-down world frame ed5971fcf215f1edeba53385b924014f238cb6571bf1349e7b352bd02f6308a2 and its captured occupancy snapshot, the retained accepted native route buffer and the calculated route are both [[65,79],[65,73],[70,68],[70,68]]. This is one output match, not a general pathfinder/compression proof.",
+    "MOVEMENT_LIMIT": "The sole retained post-command sample at t=79432.096969 is already in-flight at [65,78], route last_index=3/remaining_index=1, with velocity [-0.27749231457710266,-4.994861602783203] and stop [786,660]. Segment-entry float/tick and intermediate transitions are absent. Recomputing from this in-flight previous_float is an invalid comparison, not evidence of a movement defect or parity.",
+    "ARRIVAL_LIMIT": "The later retained sample settles at [70,68], action0; it does not supply intermediate segment transitions.",
+    "CONSUMER_TEST": "tests/test_ground_movement.py::test_native_four_slice_route_is_observed_but_port_rejects_it; PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s C:/re/zlato2re/tests -p test_ground_movement.py -k native_four_slice_route_is_observed_but_port_rejects_it from runs/iteration1136-c044-route-transition/empty-cwd: one test passed. The exact route reproduces, the bounded planner rejects it, and command_screen refuses before segment selection without changing represented movement state; the working directory remained empty.",
+    "DECISION": "Keep the four-slice refusal. No general route equivalence, movement parity, collision semantics, or refusal cause is established. No production or test behavior change; no native runtime/input.",
+    "ACCOUNTING": "After finish: 10/10 cycle starts, 3/3 since review baseline1133, hard maximum reached, review due at1136; no Iteration1137 begin."
   }
 }
