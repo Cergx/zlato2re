@@ -1,0 +1,95 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1128,
+  "cycle_id": "RE-C044",
+  "cycle_revision": 1,
+  "title": "Exact-frame staging and native refusal of four-slice candidate",
+  "status": "PARTIAL_NO_NATIVE_ROUTE_ACCEPTED",
+  "method": "Resumed the existing Iteration1128 begin without a duplicate start. Repaired the run-local dynamic occupancy-frame observer, passed its no-game preflight, then used only exact-frame-checked ordinary mouse staging commands in disposable slot1 runtime. No production implementation changed.",
+  "uncertainty_reduced": [
+    "Attempt01 emitted one stage input to [76,84]; commands.json reports native_route_match=true and samples include settled actor cell [76,84]. Exact-frame selector records then reported zero qualifying candidates. The following cursor-world gate failed; no later accepted input is recorded.",
+    "Attempt02 failed closed before input because [76,84] was not clear in that exact fresh frame.",
+    "Attempt03 stage [78,72] matched the native route and settled. The exact-frame selector reported zero candidates on frame 3193d1d1088736bbb5e05f44749f204811806f3748e57da147d18ed296babcf0.",
+    "Attempt04 stages [78,72] and [70,80] each matched the native route; the actor settled at [70,80]. On exact pre-down frame 1c2d1a430daa7da78dc7e7db49577a46a0dfa6130242933c6b571bb12083885b, the port selector produced 14 candidates and selected [71,73] from [70,80]. Its calculated path [[68,78],[68,74],[69,73],[71,73],[71,73]] is refused by the four-slice planner. The subsequent native sample remained at [70,80], action 0, destination [70,80], with the prior staging route; no native route, traversal, or arrival to [71,73] was observed. Native rejection reason is unknown.",
+    "The run-local direct observer's no-game preflight passed with the dynamic 26x26 occupancy capture and exact-frame final-route gates enabled."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. Only a run-local observer was repaired; no product movement behavior was changed.",
+    "tests_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1128-four-slice-stage/prepare_direct_observer.py",
+      "runs/iteration1128-four-slice-stage/direct-preflight-manifest-attempt09.json",
+      "runs/iteration1128-four-slice-stage/iteration-report.md",
+      "runs/iteration1128-four-slice-stage-attempt01/commands.json",
+      "runs/iteration1128-four-slice-stage-attempt01/samples.json",
+      "runs/iteration1128-four-slice-stage-attempt01/adaptive-selections.json",
+      "runs/iteration1128-four-slice-stage-attempt01/runner-console.log",
+      "runs/iteration1128-four-slice-stage-attempt02/runner-console.log",
+      "runs/iteration1128-four-slice-stage-attempt03/commands.json",
+      "runs/iteration1128-four-slice-stage-attempt03/adaptive-selections.json",
+      "runs/iteration1128-four-slice-stage-attempt03/runner-console.log",
+      "runs/iteration1128-four-slice-stage-attempt04/commands.json",
+      "runs/iteration1128-four-slice-stage-attempt04/adaptive-selections.json",
+      "runs/iteration1128-four-slice-stage-attempt04/samples.json",
+      "runs/iteration1128-four-slice-stage-attempt04/world-frames.json",
+      "runs/iteration1128-four-slice-stage-attempt04/runner-console.log",
+      "runs/iteration1128-four-slice-stage-attempt04/screenshots/stage-arrival-west-south.png"
+    ],
+    "attempt01_stage": {
+      "target": [76, 84],
+      "native_route_match": true,
+      "settled_cell": [76, 84],
+      "exact_frame_qualifying_candidates": 0,
+      "later_cursor_world_gate": "FAILED_CLOSED"
+    },
+    "attempt02": "No input; fixed staging destination [76,84] was obstructed in the fresh frame; cleanup_ok=true.",
+    "attempt03_stage": {
+      "target": [78, 72],
+      "native_route_match": true,
+      "settled_cell": [78, 72],
+      "exact_frame_sha256": "3193d1d1088736bbb5e05f44749f204811806f3748e57da147d18ed296babcf0",
+      "qualifying_candidates": 0
+    },
+    "attempt04_candidate": {
+      "exact_pre_down_frame_sha256": "1c2d1a430daa7da78dc7e7db49577a46a0dfa6130242933c6b571bb12083885b",
+      "start": [70, 80],
+      "target": [71, 73],
+      "qualifying_candidates": 14,
+      "calculated_port_path": [[68, 78], [68, 74], [69, 73], [71, 73], [71, 73]],
+      "classification": "PORT_CALCULATED_EXPECTATION_NOT_NATIVE_OBSERVATION"
+    },
+    "attempt04_native_outcome": {
+      "final_sample_phase": "iteration1005-nonsouthwest-after",
+      "cursor_world": [858, 661],
+      "actor_cell_after": [70, 80],
+      "action_after": 0,
+      "destination_after": [70, 80],
+      "route_after": [[73, 79], [70, 80], [70, 80]],
+      "accepted_native_target_route": false,
+      "reason": "UNKNOWN"
+    },
+    "cleanup": {
+      "owned_game_and_dxwnd_termination_verified": true,
+      "disposable_reset_and_baseline_hashes_verified": true,
+      "protected_input_fingerprints_stable": true,
+      "owned_orphans_absent": true,
+      "external_writes": "UNKNOWN_NOT_CAPTURED_WITH_PROCMON"
+    },
+    "evidence_kind": "PROVEN_RUNTIME for the recorded staging-route matches, settled staging arrivals, and unchanged native state after the final target attempt; candidate enumeration and four-slice refusal are calculated-port evidence only."
+  },
+  "remaining_limits": [
+    "No four-slice-refused native target route, traversal, arrival, production integration, or intended-consumer acceptance was achieved.",
+    "The final refusal is bounded to this captured slot1 runtime state. The native rejection reason remains unknown; no global nonexistence claim follows.",
+    "No Procmon capture was used, so external writes are unobserved rather than asserted absent. The whole project remains incomplete."
+  ],
+  "next_milestone": "Begin Iteration1129 exactly once under RE-C044 r1/G2. Diagnose the native refusal of [71,73] from [70,80] using the retained exact-frame samples and route evidence; distinguish target terrain/occupancy from input admission. Do not repeat the identical target. Attempt another ordinary target only when current exact-frame gates support it, and require native route, traversal, and settled arrival before counting acceptance.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1128
+  }
+}
