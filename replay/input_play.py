@@ -292,6 +292,25 @@ def _overlay_static_hud(frame, hud_layer):
     return result.convert(frame.mode)
 
 
+def _journal_hud_action_allowed(scene_name, state, presentation_closed,
+                                secondary_window_open):
+    """Fail closed outside the one supported calculated Journal context."""
+    return (
+        scene_name.casefold() == 'l1_3'
+        and state.get('current_quests') is not None
+        and state.get('current_diary') is not None
+        and state.get('done') is False
+        and state.get('scene_changed') is False
+        and state.get('walking') is False
+        and state.get('inventory_visible') is False
+        and state.get('dialogue_page') is None
+        and state.get('dialogue_page_kind') is None
+        and state.get('dialogue_index') is None
+        and presentation_closed is True
+        and secondary_window_open is False
+    )
+
+
 def _ui_font(size=18):
     """A font that actually has Cyrillic, pinned so the frame is reproducible.
 
@@ -709,6 +728,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                              else ''),
         'movement_after_id': None,
     }
+    journal_hud_rect = None
+    scaled_point_in_rect = None
+    if (static_hud_layer is not None
+            and scene.name.casefold() == 'l1_3'
+            and current_quests is not None
+            and current_diary is not None):
+        from ui_panel import (gpanel_journal_control, rect_of,
+                              scaled_point_in_rect)
+        journal_control = gpanel_journal_control(scripts_pak)
+        if journal_control is not None:
+            journal_hud_rect = rect_of(journal_control)
+
     from interaction import DialoguePresentation
     from dialogue_delivery import DialogueDelivery
     presentation = DialoguePresentation(
@@ -805,7 +836,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
               ' [CSCRIPT SLICE / CAPTURED CHECKPOINTS]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
     label = tkinter.Label(root)
-    if movement is not None:
+    if movement is not None or journal_hud_rect is not None:
+        # The native script rect is in the rendered image's source pixels.
         label.configure(borderwidth=0, highlightthickness=0)
     label.pack()
     details_parent = root
@@ -932,12 +964,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if static_hud_layer is not None:
         static_hud_notice = tkinter.Label(
             details_parent,
-            text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry '
-                  '(object top >= 630) and first exact-size declared bitmap '
-                  'per visible object. This is an asset preview, not an active '
-                  'native state. Dynamic values/slider positions, button hit '
-                  'tests/actions, and native transparency/stacking are '
-                  'unsupported; no saved-state parity is claimed.'),
+            text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry and '
+                  'first exact-size declared bitmap are an asset preview. '
+                  + ('Object 5 has a guarded action path, but no calculated '
+                     'Journal open was observed in this iteration. The current '
+                     'screen transform uses label dimensions and is invalid '
+                     'when the PhotoImage is clipped; pointer acceptance is '
+                     'pending. This is not the native Journal panel. '
+                     if journal_hud_rect is not None else
+                     'No calculated L1_3 Journal action is active in this '
+                     'viewer mode. ')
+                  + 'Other HUD controls, native dynamic values, transparency, '
+                    'stacking and saved-state parity remain unsupported.'),
             wraplength=max(260, frame_width))
         static_hud_notice.pack()
 
@@ -3172,8 +3210,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'save_scene_window', 'spell_window',
                 'saved_owner_items_window')):
             return
-        # The declared-art HUD is a preview, not recovered native hit testing.
-        # Keep all of its bottom-band input out of ground-command dispatch.
+        # Other HUD art remains a preview. Keep it out of ground dispatch;
+        # the one supported Journal target is routed before this handler.
         if event.y * scale >= 630:
             return
         screen_x, screen_y = event.x * scale, event.y * scale
@@ -3192,6 +3230,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             viewport_command_notice_label.configure(
                 text='Unsupported target: no command sent. ' + detail)
             viewport_command_notice_label.pack(before=viewport_controls)
+    def on_image_click(event):
+        if (journal_hud_rect is not None
+                and static_hud_layer is not None
+                and scaled_point_in_rect(
+                    journal_hud_rect, event.x, event.y,
+                    (label.winfo_width(), label.winfo_height()),
+                    static_hud_layer.size)):
+
+
+            secondary_window_open = any(state[name] is not None for name in (
+                'global_map_window', 'trade_window', 'save_window',
+                'save_scene_window', 'spell_window',
+                'saved_owner_items_window'))
+            if _journal_hud_action_allowed(
+                    scene.name, state, presentation.closed,
+                    secondary_window_open):
+                open_quest_journal()
+            # A blocked Journal hit must never fall through to another surface.
+            return 'break'
+        if movement is not None:
+            return on_ground_click(event)
+        return None
+
     def toggle_route_control():
         enabled = not movement.route_world.frozen_occupancy_enabled
         if not movement.set_route_control(enabled):
@@ -3230,8 +3291,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['movement_after_id'] = None
 
     root.bind_all('<Key>', on_key)
+    if movement is not None or journal_hud_rect is not None:
+        label.bind('<Button-1>', on_image_click)
     if movement is not None:
-        label.bind('<Button-1>', on_ground_click)
         state['movement_after_id'] = root.after(16, movement_tick)
     for text, dx, dy in (
             ('Pan view left', -VIEWPORT_STEP, 0),

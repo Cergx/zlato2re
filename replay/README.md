@@ -419,16 +419,29 @@ control does not claim native camera parity or prove the port sprite is the
 native controlled actor.
 
 
-The `l1_3` and movement `rl_5` viewers also show a static `PORT_ONLY` HUD layer from
+The `l1_3` and movement `rl_5` viewers render a static `PORT_ONLY` HUD layer from
 `scripts\\ui\\gpanel_new.scr`: visible bottom-band objects with script top
-coordinates `>= 630`, their recovered rectangles, and the first exact-size
-declared bitmap as an asset sample. Image-state selection and mismatched
-dynamic control art (including slider position/value) are omitted. The
-viewer’s opaque bitmap placement and rectangle outlines are not native
-transparency, stacking, hit-test, or action semantics. The native slot0
-post-load capture is a visual reference only; this is not saved-state parity
-and does not conflate slot0/L1_3 with slot1/RL_5. `l93_4` remains
-`PORT_ONLY` and does not receive this HUD layer.
+coordinates `>= 630`, their rectangles, and the first exact-size declared bitmap
+as an asset sample. Iteration874's native runtime capture identified GPanel
+object 5 at `(869,637,66,23)` by its `Журнал [J]` hover tooltip and confirmed
+that a held pointer action opens the native Journal after dialogue is closed
+(`evidence/product-iteration-874.json`).
+
+The Tk consumer has a guarded action path for this exact control in a live
+calculated `l1_3` session, with dialogue closed and no walk/scene transition,
+inventory, or competing window. The path targets the existing calculated
+session Journal without creating or consuming registrations; the labelled
+Journal control remains available. This action is **not consumer-accepted**.
+The real-Tk scale-1 check measured a 4176x3132 `PhotoImage` clipped by a
+1924x910 label on a 1920x1080 desktop; no pointer input occurred. The current
+handler maps through label dimensions and is not a valid transform when the
+photo is clipped. Do not claim screen-space behavior until production fitting
+and actual-image mapping pass both requested scales. Native Journal-panel
+parity is not claimed. The native capture did not establish behavior under
+active dialogue/modal states or native disabled-state rules. Every other HUD
+control remains inert; native dynamic art, transparency, stacking, and
+saved-state parity remain unsupported. `rl_5` remains asset-only, and `l93_4`
+does not receive this HUD layer.
 
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In all viewer modes,

@@ -39,6 +39,48 @@ def rect_of(rec):
     """(left, top, width, height) ints; missing geometry -> zeros."""
     return (_int(rec, 'OBJECT_LEFT'), _int(rec, 'OBJECT_TOP'),
             _int(rec, 'OBJECT_WIDTH'), _int(rec, 'OBJECT_HEIGHT'))
+
+
+def gpanel_journal_control(scripts_pak):
+    """Return the runtime-confirmed GPanel Journal control, or fail closed."""
+    matches = [obj for obj in load_ui(scripts_pak, 'gpanel_new.scr')
+               if obj.get('OBJECT_ID') == '5']
+    if len(matches) != 1:
+        return None
+    control = matches[0]
+    if (control.get('OBJECT_TYPE') != 'GUI_SIMPLE_BUTTON'
+            or control.get('OBJECT_VISIBLE') != 'TRUE'
+            or control.get('OBJECT_ENABLED') != 'TRUE'
+            or rect_of(control) != (869, 637, 66, 23)
+            or control.get('IMAGE_PRESSED')
+            != 'engineres\\gpanel\\newbut1'
+            or control.get('PLAY_ON_CLICK')
+            != 'sounds\\ui\\panel\\journal'):
+        return None
+    return control
+
+
+def scaled_point_in_rect(rect, image_x, image_y, frame_size,
+                         base_size=(1024, 768)):
+    """Map a rendered-image point into the static HUD's source coordinates."""
+    def valid_size(size):
+        return (isinstance(size, (tuple, list)) and len(size) == 2
+                and all(isinstance(value, int) and not isinstance(value, bool)
+                        and value > 0 for value in size))
+
+    if not valid_size(frame_size) or not valid_size(base_size):
+        raise ValueError('frame and base sizes must be positive integer pairs')
+    left, top, width, height = rect
+    if width <= 0 or height <= 0:
+        return False
+    frame_width, frame_height = frame_size
+    base_width, base_height = base_size
+    x = image_x * base_width // frame_width
+    y = image_y * base_height // frame_height
+    return left <= x < left + width and top <= y < top + height
+
+
+
 # Native item-icon slot unit (STRONG_INFERENCE: 932/1938 item icons are
 # exactly 55x55; belt 730x66 ~ 13 slots, grid 270x320 ~ 4x5, drop 81x75
 # fits one). No script declares slots; the engine sizes them from rects.
@@ -376,6 +418,10 @@ def self_check():
     assert b1['OBJECT_TYPE'] == 'GUI_SIMPLE_BUTTON', b1['OBJECT_TYPE']
     assert b1['IMAGE_PRESSED'] == 'engineres\\gpanel\\but1', b1['IMAGE_PRESSED']
     assert b1['PLAY_ON_CLICK'] == 'sounds\\ui\\panel\\inventory', b1.get('PLAY_ON_CLICK')
+    journal = gpanel_journal_control(sp)
+    assert journal is not None, 'runtime-confirmed Journal object drifted'
+    assert rect_of(journal) == (869, 637, 66, 23), rect_of(journal)
+    assert journal['PLAY_ON_CLICK'] == 'sounds\\ui\\panel\\journal'
     # every object has a type and numeric geometry
     for o in objs:
         assert o.get('OBJECT_TYPE'), ('missing type', o.get('OBJECT_ID'))

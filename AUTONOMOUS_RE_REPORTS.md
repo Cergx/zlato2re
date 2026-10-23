@@ -41,3 +41,15 @@ No user-only blocker. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 Shared STOP,sole-primary ownership,standing authorization and role routes stand.
 Reviewer starts no RE,edits no STATE/status/results/evidence/implementation/LOOP,
 and launches no runtime,tests/builds,agents,driver or git staging/commit.
+
+<!-- re-start {"iteration": 1159, "iteration_id": "Iteration1159", "cycle_id": "RE-C048", "started_utc": "2026-10-23T21:53:06.971656+00:00"} -->
+
+<!-- re-report {"iteration": 1159, "iteration_id": "Iteration1159", "cycle_id": "RE-C048", "outcome": "partial", "body_sha256": "216e61e98e1c4f2f12d9dc5f1a1b65b6bfb90d4810bc2efe4d15408bb06a60f6"} -->
+Iteration1159 — PARTIAL (RE-C048 r1/G6; one start; early review requested).
+
+Recovered the runtime-confirmed GPanel Journal object5 contract from the pinned packaged `gpanel_new.scr` and retained the conservative live calculated L1_3 / closed-dialogue gate. Added a screen-to-HUD geometry helper, fail-closed resource/session tests, and documentation. `python tests/test_journal_hud.py` passed 4 tests; `python tests/test_ui_panel.py` passed 25 tests.
+
+The required actual Tk consumer acceptance did not run to input. Three scale-1 harness attempts failed closed before pointer input. The final diagnostic run measured the Tk `PhotoImage` at 4176x3132 while its label was clipped to 1924x910 on the 1920x1080 desktop. The Journal control therefore lies outside the visible frame at scale1; code-derived scale2 output is 2088x1566 and its Journal target is below this desktop. The current handler’s use of label dimensions is not valid for a clipped photo and must not be accepted as a correct hit map. No physical click, dialogue reply, gameplay mutation, or Journal open occurred. `clean_exit=false`, `quit_clicked=false`; the harness destroyed the root after its assertion. `runs/iteration1159-journal-scale1/`, `...-v2/`, and `...-v3/` retain the diagnostic outputs; the `play_start.png`/`play_last.png` files are renderer frames, not desktop captures. No scale2 acceptance or final consumer matrix was run. No GoldenLand/DXWnd runtime was launched.
+
+The early review was requested for the materially invalidated scale1/2 visibility route. The re-strategist selected a same-cycle approach revision: preserve scales1/2 and all acceptance, add bounded production display fitting, and issue the ready revision receipt after this iteration is factually finished. Until `verify-revision` passes, do not begin 1160 or run continuation. C048 original acceptance remains unmet; project completion is not claimed.
+<!-- /re-report -->

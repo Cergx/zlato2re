@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "iteration": 1159,
+  "cycle": "RE-C048 r1/G6",
+  "outcome": "partial",
+  "started_utc": "2026-10-23T21:53:06.971656+00:00",
+  "finding": "The runtime-confirmed GPanel Journal object contract and conservative calculated-session gate were implemented, but required actual Tk acceptance is not achieved. At --scale1 the PhotoImage is 4176x3132 while the label is clipped to 1924x910 on a 1920x1080 desktop; the Journal control is offscreen. The handler currently maps using label dimensions, so its hit path is not validated and must be corrected before acceptance. No pointer input was sent.",
+  "harness": {
+    "path": ".tmp/iteration1159_journal_consumer.py",
+    "sha256": "47f9b1921b28e8c2025b62a3b357d772d060e13d50573bc9c5912b0f32aa0b54",
+    "run": "runs/iteration1159-journal-scale1-v3/acceptance.json",
+    "source_identity": {
+      "replay/input_play.py": "0f9f2b5348671b22c142fa88ede68337df8c31df2ff646381c6914a3f02fe770",
+      "replay/ui_panel.py": "fd401e616951baecfb3e2d910852afe46df8a3fe9fe92073753dad61fd05dc65",
+      "evidence/product-iteration-874.json": "a424cf8579c2bb9f7847956ea8a5c8250e563a5346c805db12b79335350d9b53",
+      "AUTONOMOUS_RE_TASK_PLAN.md": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "gpanel_new.scr_member_sha256": "f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d",
+      "native_journal_capture": "e72ead6300cc5ea591ecc7514a85df7d53d0ad65fb80ceb149d73f6423d53279"
+    }
+  },
+  "diagnostic_attempts": [
+    "runs/iteration1159-journal-scale1/acceptance.json",
+    "runs/iteration1159-journal-scale1-v2/acceptance.json",
+    "runs/iteration1159-journal-scale1-v3/acceptance.json"
+  ],
+  "verification": {
+    "tests": {
+      "command": "python tests/test_journal_hud.py && python tests/test_ui_panel.py",
+      "result": "passed",
+      "counts": {
+        "test_journal_hud": 4,
+        "test_ui_panel": 25
+      },
+      "limit": "The geometry assertions did not validate the clipped production PhotoImage/label distinction."
+    },
+    "actual_tk": {
+      "requested_scale": 1,
+      "desktop_size": [
+        1920,
+        1080
+      ],
+      "photo_image_size": [
+        4176,
+        3132
+      ],
+      "label_size": [
+        1924,
+        910
+      ],
+      "result": "failed_before_input_or_desktop_capture",
+      "physical_pointer_events": 0,
+      "journal_opened": false,
+      "ordinary_quit_clicked": false,
+      "mainloop_returned": true,
+      "root_destroyed_by_harness_abort": true,
+      "clean_exit": false
+    },
+    "scale2": {
+      "run": false,
+      "frame_size_derived_from_source": [
+        2088,
+        1566
+      ],
+      "target_center_derived_from_layer_resize": [
+        1839,
+        1321
+      ],
+      "limit": "Derived from the existing integer downscale/composition path; not a scale2 runtime observation."
+    },
+    "native_runtime": "not launched"
+  },
+  "review": {
+    "status": "pending_owner_revision_receipt",
+    "decision_received": "same-cycle revise_approach; preserve scales1/2 and acceptance; authorize bounded production display fitting",
+    "request_reason": "The required actual pointer target is offscreen at both planned scales on the measured host display."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Correct production hit mapping to use the actual rendered photo frame, not a clipped label's widget size.",
+      "Implement owner-authorized bounded display fitting without widget repacking or offscreen input.",
+      "Complete the full actual Tk scale1 and scale2 consumer matrix, including ablation, restore/retry, pan invariance, and visible ordinary Quit."
+    ]
+  }
+}
