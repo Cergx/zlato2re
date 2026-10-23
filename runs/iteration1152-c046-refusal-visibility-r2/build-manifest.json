@@ -1,0 +1,20 @@
+{
+  "iteration": 1152,
+  "cycle_id": "RE-C046 r2/G2",
+  "purpose": "Keep the active-refusal scene/status capture and movement invariants; record the unmapped Quit widget as a separate unresolved accessibility limitation rather than aborting refusal visibility verification.",
+  "base_harness": "runs/iteration1152-c046-refusal-visibility/viewer_verify.py",
+  "base_harness_sha256": "66fb35c958d9c69867ba5043e6d431f058f9c06a762ef75bc8c5796bbfd34233",
+  "built_harness": "runs/iteration1152-c046-refusal-visibility-r2/viewer_verify.py",
+  "built_harness_sha256": "47ac61c1c442100c0340bcb81be43aeabb93dc86ccb391a641240c0578e958f4",
+  "input_snapshot_id": "movement759-original-raw-command",
+  "production_code_changed": false,
+  "quit_button_accessibility": "recorded, not asserted as part of active refusal visibility; no visibility claim if unmapped",
+  "patches": [
+    "harness revision purpose",
+    "isolated harness identity root",
+    "isolated viewer output root",
+    "remove unrelated Quit visibility gate",
+    "record Quit limitation without conflating gates"
+  ],
+  "compiled_with_ast_parse": true
+}

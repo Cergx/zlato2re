@@ -1,0 +1,7 @@
+Started exactly once at `2026-10-23T18:08:15.145186+00:00`; outcome PARTIAL.
+
+The pinned real-Tk RL_5 harness (`47ac61c1…958f4`) used `movement759-original-raw-command` at scales 1 (`1024×768`) and 2 (`512×384`). Both runs had `clean_exit=true`, `errors=[]`, unchanged source identity and empty temporary working directories. At both scales, the active occupied-target refusal `[76,76]` showed the refusal status in a paired scene/status capture; refusal-boundary mover state was unchanged and the original route `[57,69]` continued. A same-session retry `[73,81]` was accepted while moving, replaced the route without a published-world/float jump, and arrived. Pixel reconstruction checked 30/33 samples with zero mismatches. The window was restored before route continuation.
+
+The first scale-1 harness stopped at an unrelated Quit-visibility assertion (`[0,0,1,1]`); the corrected harness records visibility separately. Scale-1 Quit visibility remains unproven in the status frame; scale 2 showed it, and both ordinary Quit callbacks completed without traceback. Camera stayed `[176,294]`; no post-camera-change input, replacement ablation, or required-file refusal/restoration was tested. No production/test code or native game runtime changed. C046 acceptance remains false. See `evidence/product-iteration-1152.json` and `runs/iteration1152-c046-refusal-visibility-r2/`.
+
+C046 starts: 6/10; starts since review1150: 2/3; review due by1153; next iteration1153. Usage/time unavailable.

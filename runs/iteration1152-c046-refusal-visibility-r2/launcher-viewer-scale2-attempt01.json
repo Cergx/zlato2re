@@ -1,0 +1,21 @@
+{
+  "iteration": 1152,
+  "cycle_id": "RE-C046",
+  "scale": 2,
+  "run_tag": "viewer-scale2-attempt01",
+  "command": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "C:\\re\\zlato2re\\runs\\iteration1152-c046-refusal-visibility-r2\\viewer_verify.py",
+    "--scale",
+    "2",
+    "--run-tag",
+    "viewer-scale2-attempt01",
+    "--input-root",
+    "C:\\re\\zlato2re\\evidence\\scenarios"
+  ],
+  "child_cwd": "C:\\Windows\\Temp\\zlato2re-iteration1152-r2-9nxls_nd",
+  "foreign_cwd_entries_after_run": [],
+  "returncode": 0,
+  "stdout": "{\n  \"scale\": 2,\n  \"clean_exit\": true,\n  \"errors\": 0,\n  \"events\": [\n    \"initial-controlled-state\",\n    \"01-c046-initial\",\n    \"original-destination-command\",\n    \"active-unsupported-target-refusal\",\n    \"02-c046-refusal-command\",\n    \"02b-c046-refusal-status-controls\",\n    \"original-route-continues-after-refusal\",\n    \"03-c046-refusal-continuity\",\n    \"active-valid-retry-after-refusal\",\n    \"04-c046-valid-retry-command\",\n    \"replacement-arrival\",\n    \"05-c046-valid-retry-arrival\",\n    \"clean-arrival-and-quit\"\n  ]\n}\n",
+  "stderr": ""
+}

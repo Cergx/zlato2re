@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "iteration": 1152,
+  "cycle": "RE-C046 r2/G2",
+  "outcome": "partial",
+  "started_utc": "2026-10-23T18:08:15.145186+00:00",
+  "finding": "The actual RL_5 Tk consumer visibly presents the active unsupported-target refusal at both realized scales in a paired scene/status capture. The original route continues after refusal; a valid same-session retry replaces it and arrives at [73,81]. This closes only the bounded refusal/readability/continuity/retry gate.",
+  "harness": {
+    "path": "runs/iteration1152-c046-refusal-visibility-r2/viewer_verify.py",
+    "sha256": "47ac61c1c442100c0340bcb81be43aeabb93dc86ccb391a641240c0578e958f4",
+    "build_manifest": "runs/iteration1152-c046-refusal-visibility-r2/build-manifest.json",
+    "source_identity_unchanged_before_after": true,
+    "configured_scenario_sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "native_retarget_observation_sha256": "c95d678c653cecbd2efd8141add65724c33b08f34b1173a8653bb2a89f8540e7",
+    "input_snapshot_id": "movement759-original-raw-command"
+  },
+  "superseded_harness_attempt": {
+    "harness": "runs/iteration1152-c046-refusal-visibility/viewer_verify.py",
+    "result": "runs/iteration1152-c046-refusal-visibility/viewer-scale1-attempt01/viewer-result.json",
+    "clean_exit": false,
+    "error": "Harness-only assertion required the Quit viewer widget to be visible; the actual bounds were [0,0,1,1]. The refusal status snapshot had already been captured. This gate stopped before restoration, route-continuity and retry assertions.",
+    "correction": "The retained r2 harness records Quit visibility separately and does not treat it as a refusal-status gate."
+  },
+  "scales": {
+    "1": {
+      "realized_viewport": [1024, 768],
+      "run_tag": "viewer-scale1-attempt01",
+      "result": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale1-attempt01/viewer-result.json",
+      "launcher_log": "runs/iteration1152-c046-refusal-visibility-r2/launcher-viewer-scale1-attempt01.json",
+      "clean_exit": true,
+      "errors": [],
+      "event_sequence": ["original-destination-command", "active-unsupported-target-refusal", "02-c046-refusal-command", "02b-c046-refusal-status-controls", "original-route-continues-after-refusal", "03-c046-refusal-continuity", "active-valid-retry-after-refusal", "04-c046-valid-retry-command", "replacement-arrival", "05-c046-valid-retry-arrival", "clean-arrival-and-quit"],
+      "scene_capture": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale1-attempt01/02-c046-refusal-command.png",
+      "status_capture": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale1-attempt01/02b-c046-refusal-status-controls.png",
+      "status_prefix": "Unsupported target: no command sent.",
+      "status_mapped": true,
+      "status_bounds": [76, 677, 1098, 728],
+      "root_bounds_before": [20, 43, 1154, 1104],
+      "root_bounds_during_status_capture": [20, -301, 1154, 760],
+      "root_bounds_after_restore": [20, 43, 1154, 1104],
+      "top_control_visible_in_scene_capture": true,
+      "mover_state_unchanged_during_status_capture": true,
+      "window_restored_before_route_continuation": true,
+      "old_route_preserved_and_advanced": true,
+      "retry_target": [73, 81],
+      "replacement_arrival": true,
+      "pixel_reconstruction": {"samples": 30, "exact_mismatches": 0},
+      "quit_button_visible_in_status_capture": false,
+      "quit_button_raw_bounds": [0, 0, 1, 1],
+      "quit_accessibility_claim": "unproven: widget not mapped or clipped",
+      "ordinary_quit_callback_tracebacks": []
+    },
+    "2": {
+      "realized_viewport": [512, 384],
+      "run_tag": "viewer-scale2-attempt01",
+      "result": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale2-attempt01/viewer-result.json",
+      "launcher_log": "runs/iteration1152-c046-refusal-visibility-r2/launcher-viewer-scale2-attempt01.json",
+      "clean_exit": true,
+      "errors": [],
+      "event_sequence": ["original-destination-command", "active-unsupported-target-refusal", "02-c046-refusal-command", "02b-c046-refusal-status-controls", "original-route-continues-after-refusal", "03-c046-refusal-continuity", "active-valid-retry-after-refusal", "04-c046-valid-retry-command", "replacement-arrival", "05-c046-valid-retry-arrival", "clean-arrival-and-quit"],
+      "scene_capture": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale2-attempt01/02-c046-refusal-command.png",
+      "status_capture": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale2-attempt01/02b-c046-refusal-status-controls.png",
+      "status_prefix": "Unsupported target: no command sent.",
+      "status_mapped": true,
+      "status_bounds": [332, 617, 842, 713],
+      "root_bounds_before": [20, 43, 1154, 1077],
+      "root_bounds_during_status_capture": [20, -82, 1154, 952],
+      "root_bounds_after_restore": [20, 43, 1154, 1077],
+      "top_control_visible_in_scene_capture": true,
+      "mover_state_unchanged_during_status_capture": true,
+      "window_restored_before_route_continuation": true,
+      "old_route_preserved_and_advanced": true,
+      "retry_target": [73, 81],
+      "replacement_arrival": true,
+      "pixel_reconstruction": {"samples": 33, "exact_mismatches": 0},
+      "quit_button_visible_in_status_capture": true,
+      "quit_accessibility_claim": "visible",
+      "ordinary_quit_callback_tracebacks": []
+    }
+  },
+  "refusal_and_retry": {
+    "original_target": [57, 69],
+    "refused_target": [76, 76],
+    "retry_target": [73, 81],
+    "refusal_command_boundary_preserved_mover_state": true,
+    "old_route_preserved_and_position_advanced_during_scheduled_ticks": true,
+    "retry_accepted_while_original_route_active": true,
+    "published_world_and_float_unchanged_at_retry_input": true,
+    "route_replaced_and_arrived": true,
+    "pixel_reconstruction_exact_mismatches": {"scale1": 0, "scale2": 0}
+  },
+  "camera": {
+    "observed_before_and_after": [176, 294],
+    "changed_during_this_milestone": false,
+    "post-pan_or-follow_input_tested": false,
+    "limit": "The retry used screen coordinates derived from the current captured camera; no camera-change/current-camera transition is claimed."
+  },
+  "limits": [
+    "The scale-1 refusal message requires the separate position-assisted status capture; the root is partly above the desktop during that frame, the full scene/top controls are shown in the paired normal-position capture, and the window is restored before route continuation.",
+    "Scale-1 Quit widget visibility is unproven in the status capture; the ordinary Quit invocation completed without callback traceback. Scale 2 showed the control visibly.",
+    "Replacement-connection ablation/restoration is not tested.",
+    "Required-file refusal, byte-exact restoration and ordinary relaunch/retry are not tested.",
+    "A post-camera-change input is not tested. The native/port current_cell discrepancy and raw occupancy/frame-identity limits remain unresolved.",
+    "No production/test code or native game runtime changed; no native/port global equivalence or C046 acceptance is claimed."
+  ],
+  "verification": {
+    "command": "python .tmp/run_iteration1152_r2_harness.py --scale 1 --run-tag viewer-scale1-attempt01; python .tmp/run_iteration1152_r2_harness.py --scale 2 --run-tag viewer-scale2-attempt01",
+    "result": "Both actual Tk runs returned 0 with clean_exit=true, errors=[], identical before/after source identity and harness SHA256, and no files left in their unique temporary working directories under C:\\Windows\\Temp.",
+    "native_game_launched": false,
+    "production_or_test_changes": false
+  },
+  "workflow": {
+    "cycle_starts_after_iteration": 6,
+    "starts_since_review_after_iteration": 2,
+    "review_baseline": 1150,
+    "review_due_by": 1153,
+    "cycle_hard_max": 10,
+    "cycle_acceptance_met": false,
+    "whole_project_complete": false,
+    "next_iteration": 1153
+  }
+}

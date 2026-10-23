@@ -154,3 +154,15 @@ Started exactly once at `2026-10-23T17:43:50.370122+00:00`; outcome PARTIAL. Reu
 
 A reproducible offline `NativeRouteWorld` check used the exact native-frame actor cells plus the recovered 3x3 footprint and static terrain. Both start cells `[70,78]` and `[69,78]` returned the same direct route to `[73,81]`; the native post-command sample also records destination `[73,81]`. Raw native occupancy, pending fields, and route-index mapping remain uncaptured; no obstacle-adjacent equivalence is claimed. The probe passed from `C:\Windows\Temp` and wrote only under `runs/` after correcting an initial list/tuple assertion mismatch. No production/test change or native game runtime. C046 acceptance remains false. Next: original single-pin two-scale Tk matrix, beginning with readable scale-1 refusal, then replacement ablation/restoration, required-file refusal/restore/retry, and current-camera input. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1152, "iteration_id": "Iteration1152", "cycle_id": "RE-C046", "started_utc": "2026-10-23T18:08:15.145186+00:00"} -->
+
+<!-- re-report {"iteration": 1152, "iteration_id": "Iteration1152", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "ed332fefc4184f54606af42be598b6691da759bd2db47cdfd6a43e08d1008f2e"} -->
+Started exactly once at `2026-10-23T18:08:15.145186+00:00`; outcome PARTIAL.
+
+The pinned real-Tk RL_5 harness (`47ac61c1…958f4`) used `movement759-original-raw-command` at scales 1 (`1024×768`) and 2 (`512×384`). Both runs had `clean_exit=true`, `errors=[]`, unchanged source identity and empty temporary working directories. At both scales, the active occupied-target refusal `[76,76]` showed the refusal status in a paired scene/status capture; refusal-boundary mover state was unchanged and the original route `[57,69]` continued. A same-session retry `[73,81]` was accepted while moving, replaced the route without a published-world/float jump, and arrived. Pixel reconstruction checked 30/33 samples with zero mismatches. The window was restored before route continuation.
+
+The first scale-1 harness stopped at an unrelated Quit-visibility assertion (`[0,0,1,1]`); the corrected harness records visibility separately. Scale-1 Quit visibility remains unproven in the status frame; scale 2 showed it, and both ordinary Quit callbacks completed without traceback. Camera stayed `[176,294]`; no post-camera-change input, replacement ablation, or required-file refusal/restoration was tested. No production/test code or native game runtime changed. C046 acceptance remains false. See `evidence/product-iteration-1152.json` and `runs/iteration1152-c046-refusal-visibility-r2/`.
+
+C046 starts: 6/10; starts since review1150: 2/3; review due by1153; next iteration1153. Usage/time unavailable.
+<!-- /re-report -->

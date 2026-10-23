@@ -1,0 +1,23 @@
+{
+  "iteration": 1152,
+  "cycle_id": "RE-C046 r2/G2",
+  "purpose": "Expose the actual active-target refusal status and Quit control on a full desktop capture, then restore the original window position before continuity/retry.",
+  "base_harness": "runs/iteration1150-c046-active-refusal-retry/viewer_verify.py",
+  "base_harness_sha256": "ae2a5ed073a679f9ebcb30898e346ecd6064eec44e03877a7b36c1cb5394a5bd",
+  "built_harness": "runs/iteration1152-c046-refusal-visibility/viewer_verify.py",
+  "built_harness_sha256": "66fb35c958d9c69867ba5043e6d431f058f9c06a762ef75bc8c5796bbfd34233",
+  "input_snapshot_id": "movement759-original-raw-command",
+  "status_selector": "viewport label containing Unsupported target: no command sent.",
+  "capture_contract": "Initial refusal scene snapshot plus full-desktop refusal/status/controls snapshot; mover fields and movement tick count must remain unchanged during reposition and capture, then the normal window position is restored before old-route continuation.",
+  "production_code_changed": false,
+  "patches": [
+    "iteration purpose",
+    "isolated harness identity root",
+    "isolated viewer output root",
+    "active refusal status discovery",
+    "active refusal visible-status capture",
+    "iteration and run-kind attribution",
+    "bounded run timeout attribution"
+  ],
+  "compiled_with_ast_parse": true
+}

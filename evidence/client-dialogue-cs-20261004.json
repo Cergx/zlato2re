@@ -20940,5 +20940,28 @@
     "native_pending_fields_sampled": false,
     "route_index_mapping_proven": false,
     "cycle_acceptance_met": false
+  },
+  "C046_ITER1152_REFUSAL_RETRY": {
+    "schema": 1,
+    "iteration": 1152,
+    "cycle": "RE-C046 r2/G2",
+    "classification": "PROVEN_RUNTIME",
+    "finding": "At both realized scales, the actual RL_5 Tk consumer visibly refused occupied target [76,76] during motion on [57,69], preserved the refusal-boundary mover state, continued the old route, then accepted retry [73,81] and arrived with zero pixel-reconstruction mismatches.",
+    "product_evidence": "evidence/product-iteration-1152.json",
+    "scale1_run_artifact": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale1-attempt01/viewer-result.json",
+    "scale2_run_artifact": "runs/iteration1152-c046-refusal-visibility-r2/viewer-scale2-attempt01/viewer-result.json",
+    "pinned_harness": "runs/iteration1152-c046-refusal-visibility-r2/viewer_verify.py",
+    "pinned_harness_sha256": "47ac61c1c442100c0340bcb81be43aeabb93dc86ccb391a641240c0578e958f4",
+    "clean_exit_both_scales": true,
+    "source_identity_unchanged_both_scales": true,
+    "refusal_status_visible_both_scales": true,
+    "window_restored_before_continuation_both_scales": true,
+    "quit_visible_scale1": false,
+    "quit_accessibility_scale1": "unproven in the status capture; ordinary Quit callback completed without traceback",
+    "quit_visible_scale2": true,
+    "camera_change_input_tested": false,
+    "replacement_ablation_restoration_tested": false,
+    "required_file_refusal_restoration_tested": false,
+    "cycle_acceptance_met": false
   }
 }

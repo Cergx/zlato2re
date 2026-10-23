@@ -1,0 +1,690 @@
+{
+  "iteration": "Iteration1152",
+  "cycle_id": "RE-C046",
+  "run_kind": "active-refusal-visible-status-and-controls",
+  "scale": 1,
+  "snapshot_id": "movement759-original-raw-command",
+  "input": "Tk Label.event_generate through the actual RL_5 ground bind",
+  "native_game_launched": false,
+  "production_code_changed": false,
+  "native_route_observation": "evidence/scenarios/slot1-rl5-repeated-movement.json#mid-retarget",
+  "input_root": "C:\\re\\zlato2re\\evidence\\scenarios",
+  "source_identity_before": {
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "configured-scenario/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "native-retarget-observation": "c95d678c653cecbd2efd8141add65724c33b08f34b1173a8653bb2a89f8540e7",
+    "scenario-copy/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "scenario-copy/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+    "configured-pak/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "configured-pak/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "configured-pak/persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "configured-pak/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "configured-pak/engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+    "harness/build_harness.py": "26e38e6a18f1cbfab47fd9463692f8f5b9acb584831957046cdc162a1d008109",
+    "harness/viewer_verify.py": "66fb35c958d9c69867ba5043e6d431f058f9c06a762ef75bc8c5796bbfd34233"
+  },
+  "source_identity_after": {
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "replay/entity_presentation.py": "9752ced188797a65157488f59d844ac901ed791de29ac1dab0b40ee836f9bb53",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/ui_panel.py": "170a9fdd7505ddcf0476a707f3237807fd4a394b615ee21dafad28bac6681435",
+    "configured-scenario/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "native-retarget-observation": "c95d678c653cecbd2efd8141add65724c33b08f34b1173a8653bb2a89f8540e7",
+    "scenario-copy/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "scenario-copy/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+    "configured-pak/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "configured-pak/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "configured-pak/persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "configured-pak/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "configured-pak/engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+    "harness/build_harness.py": "26e38e6a18f1cbfab47fd9463692f8f5b9acb584831957046cdc162a1d008109",
+    "harness/viewer_verify.py": "66fb35c958d9c69867ba5043e6d431f058f9c06a762ef75bc8c5796bbfd34233"
+  },
+  "source_identity_unchanged": true,
+  "harness_sha256_before": "66fb35c958d9c69867ba5043e6d431f058f9c06a762ef75bc8c5796bbfd34233",
+  "harness_sha256_after": "66fb35c958d9c69867ba5043e6d431f058f9c06a762ef75bc8c5796bbfd34233",
+  "harness_unchanged": true,
+  "input_occupancy_sha256": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+  "events": [
+    {
+      "name": "initial-controlled-state",
+      "scale": 1,
+      "scenario": "slot1-rl5-movement.json",
+      "native_snapshot_id": "movement759-original-raw-command",
+      "world": [
+        882,
+        733
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 119010021,
+        "error": null,
+        "snapshot_id": "movement759-original-raw-command",
+        "tick_calls": 8
+      }
+    },
+    {
+      "name": "01-c046-initial",
+      "scale": 1,
+      "screenshot": "runs/iteration1152-c046-refusal-visibility/viewer-scale1-attempt01/01-c046-initial.png",
+      "sha256": "31d583f08e2103a5a7f231b151110e1e907587f6cca8a647e4896f47c7594c64",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1154,
+        1104
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": null,
+      "status_text": null,
+      "status_requested_size": null,
+      "status_mapped": false,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": null,
+        "heading": 1,
+        "moving": false,
+        "turning": false,
+        "route": [],
+        "route_index": 0,
+        "tick_clock": 119010021,
+        "error": null,
+        "snapshot_id": "movement759-original-raw-command",
+        "tick_calls": 8
+      },
+      "presentation": {
+        "anim": "tb_stay",
+        "row": 0,
+        "col": 7,
+        "cell": 7,
+        "heading": 1
+      }
+    },
+    {
+      "name": "original-destination-command",
+      "scale": 1,
+      "target": [
+        57,
+        69
+      ],
+      "screen_xy_full_resolution": [
+        514,
+        331
+      ],
+      "tk_event_xy": [
+        514,
+        331
+      ],
+      "click": {
+        "heading_before": 1,
+        "clock_before": 119010731,
+        "clock_after": 119010731,
+        "heading_after": 12,
+        "turning_after": true,
+        "moving_after": true,
+        "destination_after": [
+          57,
+          69
+        ],
+        "error_after": null,
+        "expect_in_band": false
+      },
+      "movement_after": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "float": [
+          882.0,
+          733.0
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "destination": [
+          57,
+          69
+        ],
+        "heading": 12,
+        "moving": true,
+        "turning": true,
+        "route": [
+          [
+            57,
+            69
+          ],
+          [
+            57,
+            69
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 119010731,
+        "error": null,
+        "snapshot_id": "movement759-original-raw-command",
+        "tick_calls": 20
+      }
+    },
+    {
+      "name": "active-unsupported-target-refusal",
+      "scale": 1,
+      "target": [
+        76,
+        76
+      ],
+      "occupancy_snapshot_id": "movement759-original-raw-command",
+      "occupancy_obstacle_entity_id": 2,
+      "direct_route": null,
+      "screen_xy_full_resolution": [
+        742,
+        394
+      ],
+      "tk_event_xy": [
+        742,
+        394
+      ],
+      "native_port_midretarget_comparison": {
+        "native_current_cell": [
+          70,
+          78
+        ],
+        "port_current_cell": [
+          69,
+          78
+        ],
+        "current_cell_matches": false,
+        "native_float_world": [
+          837.8135375976562,
+          708.1450805664062
+        ],
+        "port_float_world": [
+          837.8135375976562,
+          708.1450805664062
+        ],
+        "float_matches": true,
+        "native_velocity": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "port_velocity": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "velocity_matches": true,
+        "native_heading": 13,
+        "port_heading": 13,
+        "native_tick_ms": 53,
+        "port_tick_ms": 53
+      },
+      "click": {
+        "heading_before": 13,
+        "clock_before": 119011276,
+        "clock_after": 119011276,
+        "heading_after": 13,
+        "turning_after": false,
+        "moving_after": true,
+        "destination_after": [
+          57,
+          69
+        ],
+        "error_after": "Captured native terrain and occupancy reject this destination",
+        "expect_in_band": false
+      },
+      "command_boundary": {
+        "before": {
+          "destination": [
+            57,
+            69
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "velocity": [
+            -4.909616947174072,
+            -2.761659622192383
+          ],
+          "tick_clock": 119011276,
+          "heading": 13,
+          "moving": true,
+          "turning": false,
+          "route": [
+            [
+              57,
+              69
+            ],
+            [
+              57,
+              69
+            ]
+          ],
+          "route_index": 1,
+          "route_retry": 0,
+          "intermediate_target": [
+            57,
+            69
+          ],
+          "_turn_target": 13,
+          "_turn_sign": 1,
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "_cell_pending": false,
+          "tick_ms": 53,
+          "camera": [
+            176,
+            294
+          ],
+          "camera_follow_enabled": false,
+          "world_position": [
+            837,
+            708
+          ]
+        },
+        "after": {
+          "destination": [
+            57,
+            69
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "velocity": [
+            -4.909616947174072,
+            -2.761659622192383
+          ],
+          "tick_clock": 119011276,
+          "heading": 13,
+          "moving": true,
+          "turning": false,
+          "route": [
+            [
+              57,
+              69
+            ],
+            [
+              57,
+              69
+            ]
+          ],
+          "route_index": 1,
+          "route_retry": 0,
+          "intermediate_target": [
+            57,
+            69
+          ],
+          "_turn_target": 13,
+          "_turn_sign": 1,
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "_cell_pending": false,
+          "tick_ms": 53,
+          "camera": [
+            176,
+            294
+          ],
+          "camera_follow_enabled": false,
+          "world_position": [
+            837,
+            708
+          ]
+        },
+        "all_mover_state_unchanged": true,
+        "route_error_before": null,
+        "route_error_after": "Captured native terrain and occupancy reject this destination",
+        "tick_calls_before": 28,
+        "tick_calls_after": 28
+      },
+      "visual_check": "separate desktop snapshots capture the refused command and continuing original route"
+    },
+    {
+      "name": "02-c046-refusal-command",
+      "scale": 1,
+      "screenshot": "runs/iteration1152-c046-refusal-visibility/viewer-scale1-attempt01/02-c046-refusal-command.png",
+      "sha256": "21ebbcb2e79d2204546b21f7647f84723938050d0c7caa8993dd66d810d89f1d",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        43,
+        1154,
+        1104
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        121,
+        1099,
+        889
+      ],
+      "top_control_bounds": [
+        20,
+        43,
+        98,
+        69
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": [
+        76,
+        1021,
+        1098,
+        1072
+      ],
+      "status_text": "Unsupported target: no command sent. RL_5 entity 1: world (837, 708); destination (57, 69); intermediate (57, 69); moving; camera (176, 294) (PORT_ONLY follow disabled; native camera policy unsupported). Captured native occupancy snapshot (movement759-original-raw-command); NPCs do not move; indirect routes are limited to recovered north/west, north/east, south/west and south/east monotonic slices. Captured native terrain and occupancy reject this destination",
+      "status_requested_size": [
+        1022,
+        51
+      ],
+      "status_mapped": true,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          837,
+          708
+        ],
+        "float": [
+          837.8135375976562,
+          708.1450805664062
+        ],
+        "current_cell": [
+          69,
+          78
+        ],
+        "next_cell": [
+          69,
+          78
+        ],
+        "destination": [
+          57,
+          69
+        ],
+        "heading": 13,
+        "moving": true,
+        "turning": false,
+        "route": [
+          [
+            57,
+            69
+          ],
+          [
+            57,
+            69
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 119011276,
+        "error": "Captured native terrain and occupancy reject this destination",
+        "snapshot_id": "movement759-original-raw-command",
+        "tick_calls": 28
+      },
+      "presentation": {
+        "anim": "tb_go",
+        "row": 1,
+        "col": 4,
+        "cell": 16,
+        "heading": 13
+      }
+    },
+    {
+      "name": "02b-c046-refusal-status-controls",
+      "scale": 1,
+      "screenshot": "runs/iteration1152-c046-refusal-visibility/viewer-scale1-attempt01/02b-c046-refusal-status-controls.png",
+      "sha256": "035b42041e970961e13aaa0b8eb1ed52df0dcc1ef2c5c5e7dba37e8b6c7991ca",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capture_scope": "primary-display-full-desktop",
+      "desktop_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "root_bounds": [
+        20,
+        -301,
+        1154,
+        760
+      ],
+      "root_size": [
+        1134,
+        1061
+      ],
+      "scene_bounds": [
+        75,
+        -223,
+        1099,
+        545
+      ],
+      "top_control_bounds": [
+        20,
+        -301,
+        98,
+        -275
+      ],
+      "top_control_size": [
+        78,
+        26
+      ],
+      "top_control_mapped": true,
+      "scene_size": [
+        1024,
+        768
+      ],
+      "status_bounds": [
+        76,
+        677,
+        1098,
+        728
+      ],
+      "status_text": "Unsupported target: no command sent. RL_5 entity 1: world (837, 708); destination (57, 69); intermediate (57, 69); moving; camera (176, 294) (PORT_ONLY follow disabled; native camera policy unsupported). Captured native occupancy snapshot (movement759-original-raw-command); NPCs do not move; indirect routes are limited to recovered north/west, north/east, south/west and south/east monotonic slices. Captured native terrain and occupancy reject this destination",
+      "status_requested_size": [
+        1022,
+        51
+      ],
+      "status_mapped": true,
+      "movement": {
+        "camera": [
+          176,
+          294
+        ],
+        "world": [
+          837,
+          708
+        ],
+        "float": [
+          837.8135375976562,
+          708.1450805664062
+        ],
+        "current_cell": [
+          69,
+          78
+        ],
+        "next_cell": [
+          69,
+          78
+        ],
+        "destination": [
+          57,
+          69
+        ],
+        "heading": 13,
+        "moving": true,
+        "turning": false,
+        "route": [
+          [
+            57,
+            69
+          ],
+          [
+            57,
+            69
+          ]
+        ],
+        "route_index": 1,
+        "tick_clock": 119011276,
+        "error": "Captured native terrain and occupancy reject this destination",
+        "snapshot_id": "movement759-original-raw-command",
+        "tick_calls": 28
+      },
+      "presentation": {
+        "anim": "tb_go",
+        "row": 1,
+        "col": 4,
+        "cell": 16,
+        "heading": 13
+      }
+    }
+  ],
+  "errors": [
+    "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1152-c046-refusal-visibility\\viewer_verify.py\", line 302, in guarded\n    fn()\n    ~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1152-c046-refusal-visibility\\viewer_verify.py\", line 703, in <lambda>\n    lambda: retarget_while_active(result)),\n            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1152-c046-refusal-visibility\\viewer_verify.py\", line 828, in retarget_while_active\n    assert quit_visible, (surface_screen, quit_bounds)\n           ^^^^^^^^^^^^\nAssertionError: ([0, 0, 1920, 1080], [0, 0, 1, 1])\n"
+  ],
+  "clean_exit": false,
+  "captured_callback_tracebacks": [],
+  "callback_error_capture": "root.report_callback_exception",
+  "callback_hook_self_check": {
+    "deliberate_error": "RuntimeError: deliberate callback failure for hook self-check",
+    "captured": [
+      "Traceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 862, in callit\n    func(*args)\n    ~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1152-c046-refusal-visibility\\viewer_verify.py\", line 202, in _deliberate_failure\n    raise RuntimeError('deliberate callback failure for hook self-check')\nRuntimeError: deliberate callback failure for hook self-check\n"
+    ]
+  }
+}
