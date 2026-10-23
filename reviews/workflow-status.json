@@ -2,38 +2,36 @@
   "schema": 1,
   "active_cycle": "RE-C046",
   "last_transition": {
-    "id": "RE-C046-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C046-r1-to-r2.json",
+    "id": "RE-C046-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C046-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C046",
-    "reason": "RE-C046 r2 review due by 1153: Iteration1153 PARTIAL; current-camera input verified at both scales with refusal/continuity/retry reproduced. Remaining open gates: replacement-connection ablation/restoration and required-file refusal/byte-exact restoration/ordinary retry.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C046",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C046-r1.md",
-    "receipt": "reviews/transitions/RE-C046-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C046/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C046-r2.md",
+    "receipt": "reviews/transitions/RE-C046-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C046/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261023T173024Z-2c428a37",
-    "decision": "revise_approach",
+    "agent_id": "20261023T190452Z-86872788",
+    "decision": "extend_budget",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1150,
+      "review_baseline": 1153,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1147,
         1148,
         1149,
-        1150
+        1150,
+        1151,
+        1152,
+        1153
       ]
     }
   }

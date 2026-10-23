@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C046","revision":2,"review_baseline":1150,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C046","revision":3,"review_baseline":1153,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -175,4 +175,10 @@ Started exactly once at `2026-10-23T18:42:53.295249+00:00`; outcome PARTIAL. The
 The real `Pan view down` control changed the PORT_ONLY camera `[176,294]`→`[176,310]`. An actual ground-bind click at full-resolution point `[730,450]` resolved to `[75,84]` with the changed camera; the pre-pan camera would map it to `[75,82]`. Both scales accepted and arrived at `[75,84]`; display-pixel reconstruction had zero mismatches (6/10 post-pan samples). Clean exits, unchanged source/harness identities, and empty temporary working directories were recorded.
 
 The first scale-2 harness attempt failed only because it assumed world position could not advance during Tk idle processing; the actual scheduled tick advanced after the accepted click. The corrected harness removed that invalid no-op assumption and passed both scales. No production movement code or native game changed; no native camera parity is claimed. Replacement-connection ablation/restoration and required-file refusal/byte-exact restoration/ordinary retry remain open; C046 acceptance remains false. Next: obtain the due `@slow` review decision before starting 1154. Tool wall time 7.27s/7.15s; model usage unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1154, "iteration_id": "Iteration1154", "cycle_id": "RE-C046", "started_utc": "2026-10-23T19:12:57.402569+00:00"} -->
+
+<!-- re-report {"iteration": 1154, "iteration_id": "Iteration1154", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "6d93311970953af601782b750c09647a503ad1f68154b3458695e0b32473606e"} -->
+Iteration1154 (RE-C046 r3/G2) PARTIAL. The actual Tk ground bind exercised a connection-only active-command ablation at scales1/2. While the original [57,69] route was moving, the ablated second input did not publish replacement [73,81] and the old route remained active. After restoration, scale1's ordinary same-session retry replaced the destination with [73,81]; its run then failed before arrival verification because the harness read `tick_calls` from `active_state`, where it is not stored. On scale2, the restored generated click left destination [57,69]; cause unknown and no retry success is claimed. Initial corrected-wait runs also exposed a tuple/list comparison error. A corrected harness records both defects and was not rerun; no production behavior changed. No native game, required-file refusal/restoration, or final full two-scale matrix. C046 acceptance remains false. See `evidence/product-iteration-1154.json`, `runs/iteration1154-c046-replacement-ablation/`, and commit evidence after close. Usage/time unavailable.
 <!-- /re-report -->
