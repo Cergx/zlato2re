@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "iteration": 1144,
+  "cycle": "RE-C045 r4/G3",
+  "outcome": "partial",
+  "finding": "The retained Server call chain joins a candidate answer callback to synchronous script evaluation and post-return page-data construction. It does not establish the actual ordinary-input caller, client-visible publication, P387 runtime admission, or a legal ordinary leave/same-instance re-entry path. The route remains unsupported, not refuted.",
+  "p387_source": {
+    "source_evidence": [
+      "evidence/product-iteration-1139.json",
+      "evidence/product-iteration-1143.json"
+    ],
+    "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "member_sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+    "branch": "LastPhrase=1055, LastAnswer=10792",
+    "ordered_commands": [
+      "node129 D_Say(2214)",
+      "node133 RS_PersonRemoveItem(Hero,QST_1_0_4,1)",
+      "node139 RS_PersonAddItem(Hero,QST_1_0_5,1)",
+      "node145 unresolved 0x07000003(potion,potion_6)",
+      "node150 RS_StageEnable(potion,potion_7)",
+      "node155 D_Answer(2215)"
+    ],
+    "same_invocation_presence_queries": {
+      "QST_1_0_4_node350": false,
+      "QST_1_0_4_node402": false
+    }
+  },
+  "server_execution": {
+    "candidate_input": "FUN_1402c6a4 checks its supplied selector against context fields +0x1cf8/+0x1cfc and the allowed-answer table at +0x1cf4. On the accepted branch it calls FUN_14043a74(DAT_14088de8,param_2); FUN_14043a74 writes LastAnswer from that value and calls FUN_14043220.",
+    "call_chain": "FUN_14043220 updates LastPhrase and generation, synchronously calls script adapter FUN_14038904, which dispatches through FUN_1403d944 to node evaluator FUN_1403a010. The evaluator's opcode-0x30 arm calls FUN_14039888 for registered command dispatch. FUN_14043220 calls FUN_14043e8c only after FUN_14038904 returns; that routine builds the offered phrase/reply list. D_Say handler 0x1403FC10 resets/queues phrase output and D_Answer handler 0x1403FC9C appends replies (reused evidence/product-iteration-932.json).",
+    "stop_flag": "FUN_1403d944 reads and clears DAT_14088dd8 after each node. The full Server disassembly contains one nonzero direct store at 0x1403fd51; its registered handler entry 0x1403fd38 is paired with command ID 0x01000000 and name pointer 0x14091668, whose RDATA string is Exit. P387's recorded branch has no explicit Exit command. The unresolved 0x07000003 handler and indirect side effects remain unknown; therefore the complete P387 node sequence before output construction is not asserted.",
+    "rejection_path": "On a failed selector/allowed-answer guard, FUN_1402c6a4 calls FUN_14044000 and returns 0. FUN_14044000 clears active-context dwords +0x4..+0x2bc, releases the linked list via FUN_140431d4, releases the current node via FUN_140447a8 when present, clears active flag +0x2cc, resets fields +0x2d4/+0x2d8 to -1, and makes an additional state-gated call to FUN_140173ec. This is guard-failure cleanup, not evidence of an ordinary user cancel/leave contract.",
+    "publication_limit": "The static call sequence establishes server-side page-list construction after interpreter return. It does not identify the network/client consumer or prove when the page is visibly rendered."
+  },
+  "ordinary_input_limit": {
+    "function_entry_refs": "FuncAt(0x1402c6a4) reports no direct code callers and one DATA entry reference from 0x14092f5c. The RDATA dump places 0x1402c6a4 at 0x14092f5c within a sequence of function pointers; the table type/owner is unresolved.",
+    "bounded_direct_reference_checks": "GlobalDataRefs(0x14092f5c) and GlobalDataRefs(0x14092f40) each returned zero direct references. A whole-artifact exact-address search in native-server-full-disassembly-20260916.txt found the D_Say registration positive control but no literal use of 0x14092f40. These scoped results do not exclude computed, indirect or cross-module dispatch.",
+    "unresolved": [
+      "actual ordinary-input caller and ownership of the 0x14092f40 pointer-table candidate",
+      "ordinary pre-answer departure, leave/cancel policy and same-instance re-evaluation",
+      "P387 actor/key identity, visible page and successful input-delivery control",
+      "native completion/effect semantics of command 0x07000003 and RS_StageEnable",
+      "live Hero inventory mutation and causal later QST_1_0_4 query"
+    ],
+    "runtime": "No game runtime, input or P387 interaction was performed; the required actor/page/input-delivery gates were unavailable."
+  },
+  "queries": [
+    {"run_id":"iteration1144-c045-script-exec-entry","script":"FuncAt.java","address":"0x14038904","manifest":"runs/iteration1144-c045-script-exec-entry/run-manifest.json","log":"runs/iteration1144-c045-script-exec-entry/query-console.log"},
+    {"run_id":"iteration1144-c045-dialog-input-callers","script":"FuncAt.java","address":"0x14043a74","manifest":"runs/iteration1144-c045-dialog-input-callers/run-manifest.json","log":"runs/iteration1144-c045-dialog-input-callers/query-console.log"},
+    {"run_id":"iteration1144-c045-script-method","script":"FuncAt.java","address":"0x1403d944","manifest":"runs/iteration1144-c045-script-method/run-manifest.json","log":"runs/iteration1144-c045-script-method/query-console.log"},
+    {"run_id":"iteration1144-c045-script-method-body","script":"DispatchDump.java","address":"0x1403d944","manifest":"runs/iteration1144-c045-script-method-body/run-manifest.json","log":"runs/iteration1144-c045-script-method-body/query-console.log"},
+    {"run_id":"iteration1144-c045-dialog-dispatch-body","script":"DispatchDump.java","address":"0x1402c6a4","manifest":"runs/iteration1144-c045-dialog-dispatch-body/run-manifest.json","log":"runs/iteration1144-c045-dialog-dispatch-body/query-console.log"},
+    {"run_id":"iteration1144-c045-dialog-input-origin","script":"FuncAt.java","address":"0x1402c6a4","manifest":"runs/iteration1144-c045-dialog-input-origin/run-manifest.json","log":"runs/iteration1144-c045-dialog-input-origin/query-console.log"},
+    {"run_id":"iteration1144-c045-node-exec","script":"DispatchDump.java","address":"0x1403a010","manifest":"runs/iteration1144-c045-node-exec/run-manifest.json","log":"runs/iteration1144-c045-node-exec/query-console.log"},
+    {"run_id":"iteration1144-c045-evaluator-setup","script":"DispatchDump.java","address":"0x1403facc","manifest":"runs/iteration1144-c045-evaluator-setup/run-manifest.json","log":"runs/iteration1144-c045-evaluator-setup/query-console.log"},
+    {"run_id":"iteration1144-c045-stopflag-writer-20261023","script":"FuncAt.java","address":"0x1403fd51","manifest":"runs/iteration1144-c045-stopflag-writer-20261023/run-manifest.json","log":"runs/iteration1144-c045-stopflag-writer-20261023/query-console.log"},
+    {"run_id":"iteration1144-c045-input-slot-refs-20261023","script":"GlobalDataRefs.java","address":"0x14092f5c","manifest":"runs/iteration1144-c045-input-slot-refs-20261023/run-manifest.json","log":"runs/iteration1144-c045-input-slot-refs-20261023/query-console.log"},
+    {"run_id":"iteration1144-c045-reject-path-20261023","script":"DispatchDump.java","address":"0x14044000","manifest":"runs/iteration1144-c045-reject-path-20261023/run-manifest.json","log":"runs/iteration1144-c045-reject-path-20261023/query-console.log"},
+    {"run_id":"iteration1144-c045-input-table-owner-20261023","script":"GlobalDataRefs.java","address":"0x14092f40","manifest":"runs/iteration1144-c045-input-table-owner-20261023/run-manifest.json","log":"runs/iteration1144-c045-input-table-owner-20261023/query-console.log"}
+  ],
+  "verification": {
+    "runner_results": "All twelve read-only disposable-project queries returned status passed, headless return code 0, positive-control/verifier success, unchanged project content and verified cleanup.",
+    "source_disassembly": "evidence/native-server-full-disassembly-20260916.txt exact-address scan used the known D_Say registration at 0x14042514 as a positive control; direct stop-flag references are at 0x1403d977, reset at 0x1403d980 and nonzero store at 0x1403fd51.",
+    "data_table": "evidence/native-server-14071c21-rdata-20260916.txt:33720-33724 records the pointer sequence containing 0x1402c6a4 at 0x14092f5c; registration lines 82690-82705 identify the Exit handler address and ID.",
+    "code_or_runtime_changes": "No production code, permanent test, game runtime, input or native mutation."
+  },
+  "accounting": {
+    "cycle": "RE-C045 r4/G3",
+    "start_timestamp": "2026-10-23T13:29:14.691173+00:00",
+    "review_baseline": 1143,
+    "iteration_starts_preserved": [1137, 1138, 1139, 1140, 1141, 1142, 1143, 1144],
+    "starts_since_review": "1/3",
+    "unique_cycle_starts": "8/10",
+    "next_iteration": 1145,
+    "review_due_by": 1146,
+    "cycle_closed": false
+  }
+}

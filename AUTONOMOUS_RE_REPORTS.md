@@ -122,3 +122,15 @@ One disposable read-only Ghidra query at 0x1403E020 passed its positive control,
 
 Started once at 2026-10-23T13:00:20.067129+00:00; PARTIAL. C045 r3/G3 has 7 starts (7/10), one since review baseline1142 (1/3). Request early review; do not begin1144 until the verified decision is applied. See `evidence/product-iteration-1143.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1144, "iteration_id": "Iteration1144", "cycle_id": "RE-C045", "started_utc": "2026-10-23T13:29:14.691173+00:00"} -->
+
+<!-- re-report {"iteration": 1144, "iteration_id": "Iteration1144", "cycle_id": "RE-C045", "outcome": "partial", "body_sha256": "572a261d1cfc03435d68a7de70a83786585a0436e80d58f4e365cb496f79002e"} -->
+Iteration1144 (RE-C045 r4/G3, first start after review baseline1143) PARTIAL. The retained Server call chain joins a candidate answer callback to synchronous script evaluation and post-return page-list construction. `FUN_1402c6a4` applies selector/allowed-answer guards and forwards the accepted value through `FUN_14043a74` to `FUN_14043220`; that routine synchronously invokes `FUN_14038904` -> `FUN_1403d944` -> `FUN_1403a010`, with opcode0x30 dispatch through `FUN_14039888`. `FUN_14043e8c` builds the offered phrase/reply list only after the interpreter returns. This establishes a server-side call order, not client-visible publication or P387 execution.
+
+The VM checks `DAT_14088dd8` after each node. The full Server disassembly and registration block identify its nonzero direct setter at `0x1403fd51` in handler address `0x1403fd38`, registered as command `Exit` (`0x01000000`); the exact P387 branch contains no explicit Exit. The unresolved potion command `0x07000003` and any indirect effect remain unknown, so completion of every P387 action before output construction is not claimed. On a failed callback guard, `FUN_14044000` clears active context; this is not a generic user-cancel contract.
+
+The actual ordinary-input caller remains unresolved. `FUN_1402c6a4` has no direct code callers in the bounded Ghidra result and one data entry reference at `0x14092f5c`; direct-reference queries to that slot and the candidate pointer-table base `0x14092f40` returned zero. These scoped results do not rule out indirect dispatch. No P387 actor/key identity, visible page, successful input-delivery control, legal pre-answer departure, or same-instance re-evaluation was established. No route-impossibility claim or early review is warranted. Integration and acceptance remain unsupported; continue bounded discovery in Iteration1145.
+
+All twelve disposable read-only Ghidra queries passed headless, positive-control, unchanged-copy and cleanup checks. No runtime, input, production-code or permanent-test change. C045 r4 remains open: 8/10 starts, 1/3 since review baseline1143; next1145, review due by1146.
+<!-- /re-report -->
