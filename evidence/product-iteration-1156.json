@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "iteration": 1156,
+  "cycle": "RE-C046 r3/G2",
+  "outcome": "interrupted",
+  "started_utc": "2026-10-23T19:31:53.175361+00:00",
+  "finding": "One scale-1 actual-viewer CLI probe removed slot1-rl5-terrain-detours.json from a disposable project-local scenario copy. The ordinary replay.input_play.main --play rl_5 path raised FileNotFoundError in NativeRouteWorld.load_native_occupancy called by GroundMovement.__init__, before any Tk root construction. The required file was restored to the same path and its bytes/SHA-256 matched the immutable source (483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca). The probe itself confirmed the exact exception filename; the parent runner then failed its own escaped-string path assertion before saving the refusal record. No scale-2 refusal probe or real-Tk matrix phases ran. At 10/10 cycle starts and 3/3 since review1153, stop for mandatory review and honest cycle disposition; C046 acceptance remains unmet.",
+  "required_input": {
+    "path": "runs/iteration1156-c046-final-matrix/scenario-copy-scale1-attempt02/slot1-rl5-terrain-detours.json",
+    "source_path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+    "source_sha256": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+    "restored_at_same_path": true,
+    "restored_byte_exact": true,
+    "native_input_roots_modified": false
+  },
+  "refusal": {
+    "actual_entry": "replay.input_play.main --play rl_5",
+    "error": "FileNotFoundError",
+    "loader": "replay/ground_routes.py:NativeRouteWorld.load_native_occupancy",
+    "caller": "replay/ground_movement.py:GroundMovement.__init__",
+    "tk_root_constructions": 0,
+    "probe_exception_filename_exact": true,
+    "parent_runner_assertion_failed": true
+  },
+  "harness": {
+    "base": "runs/iteration1155-c046-retry-observer/viewer_verify.py",
+    "base_sha256": "64997ea0ea20fdf3676c5a8fde063bb738fdcdc828552f356a4bb10540df2384",
+    "built": "runs/iteration1156-c046-final-matrix/viewer_verify.py",
+    "built_sha256": "b4e6e80ec4638f1dade3c2d526a4e19ff1e67960584387633d7bf6d13bb4318e",
+    "production_code_changed": false,
+    "native_game_launched": false,
+    "real_tk_matrix_started": false
+  },
+  "limits": [
+    "Only the scale-1 missing-file load refusal was observed; scale 2 was not run.",
+    "The same-path byte-exact restoration was verified, but the runner assertion prevented saving its refusal JSON record.",
+    "No ordinary viewer retry, active movement phases, current-camera continuation, or one-pin two-scale matrix was run.",
+    "C046 original acceptance remains false; the cycle reached its hard maximum and requires independent review/closure."
+  ],
+  "workflow": {
+    "cycle_starts": "10/10",
+    "r3_starts_since_review": "3/3",
+    "unfinished": [],
+    "reporting": null,
+    "cycle_acceptance_met": false,
+    "review_due": true,
+    "next_iteration": null
+  }
+}
