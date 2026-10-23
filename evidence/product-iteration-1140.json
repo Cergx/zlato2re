@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "iteration": 1140,
+  "cycle": "RE-C045 r1/G3",
+  "outcome": "partial",
+  "finding": "The six base-archive Tier-B .cs members have matching declared-size/byte-length headers and zero direct ASCII occurrences of QST_1_0_4, QST_1_0_5, Snake_summoner_povtor, and L1_Svetlograd_n3_GetElexir. Tier-B remains opaque and was not semantically decoded. The exact Tier-A census remains the only structured source result: direct Snake_summoner_povtor assignments occur in P385 only, with values 3,2,3,0,1,4,3 at nodes 158,172,186,200,487,501,515 in each archive copy. No current variable value or executed producer is established.",
+  "archive_scan": {
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "scripts_update_3_pak_sha256": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+    "levels_pak_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea2893b8c08770560f1b0e240767614",
+    "base_cs_members": 555,
+    "base_tier_a_exact_end_size_byte_closure": 549,
+    "base_tier_b_size_header_matches": 6,
+    "update_cs_members": 542,
+    "update_tier_a_exact_end_size_byte_closure": 542,
+    "update_tier_b_size_header_matches": 0,
+    "tier_b_members": [
+      {"member": "scripts\\dialogs\\l2_1\\l2.p588_kor_aferist.d588.age.cs", "size": 17576, "sha256": "a7ed3a4d0fe8ac3b0669d6f9d4380059725bff26d593618cf4f7adf0fe6fa2eb"},
+      {"member": "scripts\\dialogs\\l6_1\\l29_1.p478_escort_leader.d478.age.cs", "size": 5510, "sha256": "cd105c92391829857a190b95917a5c65cfd423a4222fd772c1fe2bc7396f4ce6"},
+      {"member": "scripts\\dialogs\\l6_1\\l6_1.p461_sfinks.d461.age.cs", "size": 12448, "sha256": "34f3f8a906a618fa7ba6b0ab00e22990300b7128ec4260c8daba337b6505bdc6"},
+      {"member": "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs", "size": 2138, "sha256": "20e1132657d596e1b403f46350a8ec739899924210791890ae17485d7e0590a3"},
+      {"member": "scripts\\dialogs\\l9_1\\l9_3.p433_docks_ghost.d433.age.cs", "size": 9305, "sha256": "c23b80d04be6fadcdbd93901cc0a5aaa7f51dfd29d759637454a1261e6f79c74"},
+      {"member": "scripts\\dialogs\\zlato_czen_1\\l50.p166_varuh.d166.age.cs", "size": 13166, "sha256": "63c61ae614a805bac80135672c9762ebbff04b0378685790035ef1fb19767280"}
+    ],
+    "tier_b_direct_ascii_occurrences": {
+      "QST_1_0_4": 0,
+      "QST_1_0_5": 0,
+      "Snake_summoner_povtor": 0,
+      "L1_Svetlograd_n3_GetElexir": 0
+    },
+    "tier_a_direct_ascii_occurrences_base_and_update": {
+      "QST_1_0_4": 80,
+      "QST_1_0_5": 68,
+      "Snake_summoner_povtor": 15,
+      "L1_Svetlograd_n3_GetElexir": 67
+    }
+  },
+  "positive_controls": {
+    "P387_QST_1_0_4_literal": true,
+    "P388_QST_1_0_4_literal": true,
+    "P385_QST_1_0_5_and_Snake_state_literals": true,
+    "archive_hashes_pinned": true,
+    "all_tier_a_exact_closure_assertions_passed": true,
+    "all_six_tier_b_size_header_checks_passed": true
+  },
+  "tier_a_findings_reused_from_iteration1139": {
+    "trace_output_sha256": "de9f6931a22da8f6aac0e6210582b3b52c549c531db24c385c43b8fcd0d59abd",
+    "trace_script_sha256": "b1c4c4ddcdae691ff4c1d8596027164be7267e4dbcc7f82e1b6129192bb977c9",
+    "snake_summoner_povtor_direct_tag50_writes_per_archive": [
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 158, "value": 3},
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 172, "value": 2},
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 186, "value": 3},
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 200, "value": 0},
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 487, "value": 1},
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 501, "value": 4},
+      {"member": "scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs", "node": 515, "value": 3}
+    ],
+    "QST_1_0_4_presence_calls": "Only P387 pre-action nodes 350 and 402 in each archive copy; no Tier-A post-action QST_1_0_4 presence/count consumer was found. The separate P387 QST_1_0_5 addition and P385 QST_1_0_5 query do not establish causal dependence on removing QST_1_0_4.",
+    "current_snake_gate_value": "unknown"
+  },
+  "artifacts": {
+    "scan_script": "runs/iteration1140-c045-tierb-scan/scan_tierb.py",
+    "scan_script_sha256": "7aa23221985d724915ce2a2dd4ae1b8ece13a58dafdfca2a407871b610dd2e65",
+    "scan_output": "runs/iteration1140-c045-tierb-scan/tierb-literal-census.json",
+    "scan_output_sha256": "feace19dd29121064acd6687676be58b6d94e45b8d3bb0af86c322cd607458ef",
+    "tier_a_trace_script": "runs/iteration1139-c045-item-removal/inspect_consumers.py",
+    "tier_a_trace_output": "runs/iteration1139-c045-item-removal/consumer-trace.json"
+  },
+  "limits": [
+    "Tier-B read_cs intentionally returns no nodes; declared-size equality and direct-literal absence are not a semantic decode or an exact format closure.",
+    "A zero raw-literal result excludes only those exact ASCII spellings in decompressed Tier-B bytes; it does not exclude encoded/indexed references or prove those resources are consumers.",
+    "Tier-A direct writes do not prove execution, initialization, or current session value; the Snake_summoner_povtor<3 gate remains unevaluated.",
+    "Other resource types, native consumers, saved state, ordinary dialogue/travel, live Hero identity/count/UI, and causal removal-only ablation remain unresolved.",
+    "No runtime/game launch/input, production code, or tests changed."
+  ],
+  "accounting": {
+    "cycle": "RE-C045 r1/G3",
+    "iteration": 1140,
+    "outcome": "partial",
+    "starts_after_finish": "4/4 interval, 4/10 cycle",
+    "review_due": true,
+    "production_code_changed": false,
+    "tests_added_or_changed": false,
+    "native_runtime_or_input": false,
+    "usage_or_elapsed_time": "unavailable; static source analysis"
+  }
+}
