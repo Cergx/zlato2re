@@ -37,3 +37,37 @@ delegate,stage or commit. Factual STATE high-water1146 stays unchanged.
 Historical C0421122 stays interrupted;C043 completed;older closures unchanged.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled. No user-only blocker.
 Shared STOP,sole-primary ownership,standing authorization and role routes stand.
+
+<!-- re-start {"iteration": 1147, "iteration_id": "Iteration1147", "cycle_id": "RE-C046", "started_utc": "2026-10-23T15:42:38.842909+00:00"} -->
+
+<!-- re-report {"iteration": 1147, "iteration_id": "Iteration1147", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "d23a359f75489a8e943b3f4e2e382e5e72aa5cd0d0f9879def622cca74ffcf9e"} -->
+# Iteration1147 — RE-C046 r1/G2 — PARTIAL
+
+Start recorded once at `2026-10-23T15:42:38.842909+00:00`. This is a retained-evidence contract audit; no native game was launched and no production/runtime input was changed.
+
+## Finding: retained ordinary active replacement is a complete direct-route native case
+
+`runs/movement756-ground-only/observe.py:32-73` implements the captured input gate: `require_moving` checks native server `action == 4` before mouse-down; the cursor-world gate confirms the selected target; one mouse-down and mouse-up are sent with a 0.35-second hold; the post-capture requires the requested destination and exactly one direct path cell.
+
+For the retained `mid-retarget` target `[73,81]`:
+
+- The selected client entity is ID1. Camera fields are `[176,265,44,66]`; target world pixel `[882,733]` maps to client `[706,468]`. The client pending-command packet changes from `[0,0,0,0]` to `[1,882,733,0]` during the down phase. This is positive input-delivery evidence, not merely a destination setter call.
+- The native pre-down state is active (`action=4`), with old destination `[57,69]`, current cell `[70,78]`, one path cell `[[57,69]]`, `path_count=1`, `path_remaining=0`, tick/global clocks `88614/88643`, tick interval 53 ms, heading 13, `turn_sign=0`, `turn_target=13`, `turn_complete=1`, and captured previous/next floats. The old route is still in flight, far from its target.
+- In `evidence/scenarios/slot1-rl5-repeated-movement.json`, the pre-command sample at tick/global clocks `88667/88676` still has action 4, destination `[57,69]`, world `[837,708]`, and float `[837.8135375976562,708.1450805664062]`. The replacement target is `[73,81]`; the first post-command sample at `88701/88709` retains the same published world/float while the ongoing clock advances through the 34-ms turn interval, changes the destination/path to `[73,81]`, reverses velocity to `[4.927443504333496,2.7374684810638428]`, and starts the turn (`heading=12`, `animation=255`, tick interval 34 ms). This distinguishes a pre-arrival replacement from a later command after the old route settled.
+- The captured direct trajectory ends at tick/global clocks `89503/89527`, world `[882,732]`, float `[882.160400390625,732.782470703125]`, zero velocity, idle action 0, and destination `[73,81]`. The retained port comparison reports all 19/19 position, velocity, heading, clock, phase, and arrival states exact.
+- The retained real RL_5 viewer run records a moving retarget holding the current float while turning, then arrival. Its `retarget-arrived` observation identifies entity1, destination `[73,81]`, and `moving=false`.
+
+The production path is `replay/input_play.py::on_ground_click` → `GroundMovement.command_screen`; `movement_tick` advances the same model and refreshes the viewer. The existing exact test `test_native_retarget_and_post_arrival_return_match_complete_direct_windows` replays the captured direct windows from one sampled checkpoint, and `test_rejected_retarget_preserves_active_destination_and_motion` covers a bounded rejected command. Both were run against current code: **2 tests passed**.
+
+## Boundaries and remaining C046 acceptance
+
+The native record exposes `current_cell`, `path_count`, `path_remaining`, `path_cells`, previous/next floats, heading/turn fields, and processed clocks. It does not expose a separate native `route_index` or the port-only `_cell_pending` flag; do not equate `path_remaining` with `route_index` or invent a mapping. The existing `Iteration1013` rejection harness compares all 20 mover fields at scales 1 and 2 through the actual Tk ground-click binding, but that rejection is PORT_ONLY and is not followed by a same-session valid active retry. Neither that result nor the retained accepted native case closes the C046 consumer matrix.
+
+Still required on one pinned final revision: actual Tk acceptance at both realized scales for active replacement and arrival, active unsupported-target refusal with full-state preservation and a valid same-session retry, a replacement-connection ablation/restoration, required-input-file loader refusal and byte-exact restoration/retry, and subsequent current-camera input with attributable captures. No route-domain expansion.
+
+## Verification and accounting
+
+- `python tests/test_ground_movement.py TestGroundMovement.test_native_retarget_and_post_arrival_return_match_complete_direct_windows TestGroundMovement.test_rejected_retarget_preserves_active_destination_and_motion` — **2 tests passed**.
+- Reused native and Tk evidence: `runs/movement756-ground-only/`, `evidence/scenarios/slot1-rl5-repeated-movement.json`, `runs/movement756-viewer/`, and `runs/iteration1013-return-recovery/`. This iteration did not recapture or rerun those historical sessions.
+- No production/test code or game runtime changed. C046 remains open; acceptance is unmet. Iteration1147 is start 1/4 since review1146 and 1/10 in C046. Continue with the existing next iteration only after this start is durably finished; review remains due by1150.
+<!-- /re-report -->

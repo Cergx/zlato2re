@@ -20894,5 +20894,18 @@
     "review_baseline": 1143,
     "cycle_starts": "10/10",
     "starts_since_review": "3/3"
+  },
+  "ITERATION1147_C046DirectRetarget": {
+    "status": "PROVEN_RUNTIME",
+    "iteration": 1147,
+    "cycle": "RE-C046 r1/G2",
+    "finding": "Retained Iteration756 evidence confirms one gated ordinary native direct-route active replacement for selected entity ID1: the old destination remains active before input, mouse delivery queues target cell 73,81, native destination/path and velocity change without a published-position jump, and the direct trajectory settles at the replacement. The 19-state port comparison is exact.",
+    "product_record": "evidence/product-iteration-1147.json",
+    "run_audit": "runs/iteration1147-c046-contract-audit.md",
+    "limits": [
+      "This is an audit of retained Iteration756 artifacts, not a new native run.",
+      "No separate native route_index or port-only _cell_pending value is captured; no mapping is inferred.",
+      "The final C046 two-scale real-Tk refusal/retry, replacement ablation, required-file restoration, and current-camera matrix remains open."
+    ]
   }
 }
