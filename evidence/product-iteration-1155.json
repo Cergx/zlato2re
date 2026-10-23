@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "iteration": 1155,
+  "cycle": "RE-C046 r3/G2",
+  "outcome": "partial",
+  "started_utc": "2026-10-23T19:25:37.034005+00:00",
+  "finding": "The repaired retained real-Tk harness completed the active replacement connection-only ablation, same-session restoration, tracked dispatch, retry and arrival at scales1/2. While moving toward [57,69], the ablated [73,81] click left the old destination/route active. After restoration, the actual ground bind invoked the original command_screen method (accepted=true), replaced the route with [73,81], and arrived there at both scales. Both ordinary Tk runs exited cleanly with no callback errors and zero pixel-reconstruction mismatches in the sampled arrival window. This closes the connection-only retry/arrival arm, not the required-file recovery or final full matrix; C046 acceptance remains false.",
+  "harness": {
+    "base": "runs/iteration1154-c046-replacement-ablation/viewer_verify.py",
+    "base_sha256": "a5627cad413d9267b0bc51a3e52334ee534caca1e58a72095668eac5eec6b24e",
+    "path": "runs/iteration1155-c046-retry-observer/viewer_verify.py",
+    "sha256": "64997ea0ea20fdf3676c5a8fde063bb738fdcdc828552f356a4bb10540df2384",
+    "build_script": "runs/iteration1155-c046-retry-observer/build_harness.py",
+    "build_manifest": "runs/iteration1155-c046-retry-observer/build-manifest.json",
+    "input_snapshot_id": "movement759-original-raw-command",
+    "production_code_changed": false,
+    "native_game_launched": false
+  },
+  "scales": {
+    "1": {
+      "viewport": [1024, 768],
+      "launcher": "runs/iteration1155-c046-retry-observer/launcher-retry-scale1.json",
+      "result": "runs/iteration1155-c046-retry-observer/retry-scale1/viewer-result.json",
+      "ablated_target": [73, 81],
+      "old_destination_retained": [57, 69],
+      "restored_dispatch": {"invoked": true, "accepted": true},
+      "replacement_arrival": [73, 81],
+      "pixel_reconstruction_mismatches": 0,
+      "clean_exit": true,
+      "callback_tracebacks": []
+    },
+    "2": {
+      "viewport": [512, 384],
+      "launcher": "runs/iteration1155-c046-retry-observer/launcher-retry-scale2.json",
+      "result": "runs/iteration1155-c046-retry-observer/retry-scale2/viewer-result.json",
+      "ablated_target": [73, 81],
+      "old_destination_retained": [57, 69],
+      "restored_dispatch": {"invoked": true, "accepted": true},
+      "replacement_arrival": [73, 81],
+      "pixel_reconstruction_mismatches": 0,
+      "clean_exit": true,
+      "callback_tracebacks": []
+    }
+  },
+  "visuals": {
+    "scale1_ablation": "runs/iteration1155-c046-retry-observer/retry-scale1/01-active-replacement-ablated.png",
+    "scale1_arrival": "runs/iteration1155-c046-retry-observer/retry-scale1/03-restored-retry-arrival.png",
+    "scale2_ablation": "runs/iteration1155-c046-retry-observer/retry-scale2/01-active-replacement-ablated.png",
+    "scale2_arrival": "runs/iteration1155-c046-retry-observer/retry-scale2/03-restored-retry-arrival.png"
+  },
+  "limits": [
+    "The ablation held the command_screen method return false only while movement.moving; it did not remove initial movement or input.",
+    "The camera, route planning and presentation remain PORT_ONLY; no native-camera or generalized navigation parity is claimed.",
+    "No actual required-file refusal, byte-exact same-path restoration, or ordinary retry was run.",
+    "The complete final one-pin two-scale matrix remains outstanding."
+  ],
+  "workflow": {
+    "cycle_starts": "9/10",
+    "r3_starts_since_review": "2/3",
+    "unfinished": [],
+    "reporting": null,
+    "cycle_acceptance_met": false,
+    "next_iteration": 1156
+  }
+}
