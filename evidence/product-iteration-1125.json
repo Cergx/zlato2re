@@ -1,0 +1,137 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 1125,
+  "cycle_id": "RE-C043",
+  "cycle_revision": 3,
+  "title": "Actual required-snapshot refusal, exact restoration, and Tk retry accepted at scales 1 and 2",
+  "status": "REQUIRED_INPUT_REFUSAL_AND_RETRY_ACCEPTED",
+  "method": "No production code changed. At each realized scale, ordinary input_play.main launched RL_5 against a project-local copy whose selected Iteration1123 occupancy snapshot was removed. The actual NativeRouteWorld.load_native_occupancy guard refused before Tk creation. The same copy was restored byte-for-byte and consumed by the ordinary real-Tk viewer harness, which exercised the southeast-only route ablation, same-click retry, captured arrival, follow camera, and post-follow command.",
+  "uncertainty_reduced": [
+    "At scales 1 and 2, the actual occupancy loader raised ValueError: native viewer occupancy snapshot is not unique from the missing-snapshot disposable input. The traceback reaches replay/ground_routes.py:137; Tk root count was zero and GroundMovement.__init__ failed before route_world publication.",
+    "For each scale, the same disposable terrain-detours file was restored byte-for-byte to canonical SHA-256 7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299 before the ordinary viewer retry.",
+    "At both scales the restored viewer rejected the southeast-only ablation without mover-state mutation, accepted the same click after restoration, traversed the exact captured route and settled at the native position/float/heading; PORT_ONLY follow and current-camera continuation then completed with clean teardown.",
+    "Pre-use and post-use SHA-256 identities matched for relevant production modules, the selected scenario copy, configured movement scenario, five configured PAK inputs, and all four harness files in every refusal and Tk arm."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": "None. This milestone verifies the existing fail-closed loader and restored real-Tk consumer path; it adds no production behavior.",
+    "tests_changed": [],
+    "documentation_changed": []
+  },
+  "verification": {
+    "artifacts": [
+      "runs/iteration1125-required-snapshot-matrix/build_harness.py",
+      "runs/iteration1125-required-snapshot-matrix/snapshot_refusal.py",
+      "runs/iteration1125-required-snapshot-matrix/run_matrix.py",
+      "runs/iteration1125-required-snapshot-matrix/viewer_verify.py",
+      "runs/iteration1125-required-snapshot-matrix/harness-build.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/matrix-result.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/refusal-scale1/refusal-result.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/refusal-scale2/refusal-result.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/inputs/scale1/slot1-rl5-terrain-detours.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/inputs/scale2/slot1-rl5-terrain-detours.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale1/viewer-result.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale1/02-se-ablation-rejected.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale1/04-se-arrival.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale1/05-follow-camera.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale1/06-post-follow-arrival.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale1/07-final.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale2/viewer-result.json",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale2/02-se-ablation-rejected.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale2/04-se-arrival.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale2/05-follow-camera.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale2/06-post-follow-arrival.png",
+      "runs/iteration1125-required-snapshot-matrix/attempt01/accepted-scale2/07-final.png"
+    ],
+    "native_snapshot": {
+      "snapshot_id": "iteration1123-southeast-detour-command",
+      "start_cell": [73, 81],
+      "target_cell": [76, 84],
+      "direct_route": null,
+      "route": [[75, 84], [76, 84], [76, 84]],
+      "settled_position": [918, 760],
+      "settled_float": [918.5780029296875, 760.1158447265625],
+      "heading": 6
+    },
+    "required_input_refusal": {
+      "ordinary_invocation": "input_play.main(['--play','rl_5','--scale',N,'--native-snapshot','iteration1123-southeast-detour-command',...])",
+      "actual_loader": "NativeRouteWorld.load_native_occupancy",
+      "failure": "ValueError: native viewer occupancy snapshot is not unique",
+      "scales": [1, 2],
+      "tk_root_count": 0,
+      "movement_constructor_completed": false,
+      "route_world_published_on_failure": false,
+      "viewer_output_created": false,
+      "missing_snapshot_copy_sha256": "b91cd07c944fa349ff97111b36c8a439eb030f0948c680d83b18bac95df61aef",
+      "restored_canonical_sha256": "7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299",
+      "restored_bytes_match_canonical": true
+    },
+    "pre_post_pins": {
+      "hash": "SHA-256 streamed before and after each arm",
+      "identity_entries_per_tk_arm": 20,
+      "included": [
+        "eight relevant production modules",
+        "canonical configured movement scenario",
+        "copied terrain-routing and terrain-detours scenarios actually read by the native occupancy loader",
+        "levels.pak, scripts.pak, persons.pak, sdb.pak, engineres.pak from configured pak_data_dir",
+        "build_harness.py, run_matrix.py, snapshot_refusal.py, viewer_verify.py"
+      ],
+      "all_refusal_and_tk_arm_identities_unchanged": true,
+      "run_matrix_sha256_before": "c1eeed3c4d42a99fc763587d299177c65e48518d1e779199f71f598891c42afd",
+      "run_matrix_sha256_after": "c1eeed3c4d42a99fc763587d299177c65e48518d1e779199f71f598891c42afd",
+      "canonical_terrain_routing_sha256": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "canonical_terrain_detours_sha256": "7857d6f85e10c4828b8f2ba68a6ee86227ba05fecd9cdfc439de26bcec6c9299"
+    },
+    "tk_consumer": {
+      "native_game_launched": false,
+      "normal_quit": true,
+      "scale1": {
+        "clean_exit": true,
+        "errors": 0,
+        "callback_tracebacks": 0,
+        "se_ablation": "visible refusal with unchanged mover state",
+        "restored_same_click_route": [[75, 84], [76, 84], [76, 84]],
+        "native_arrival": [918, 760],
+        "native_float": [918.5780029296875, 760.1158447265625],
+        "heading": 6,
+        "follow_camera": [[176, 294], [176, 342]],
+        "post_follow_arrival_world": [906, 760],
+        "post_follow_arrival_float": [906.911376953125, 760.1158447265625],
+        "post_follow_arrival_cell": [75, 84],
+        "post_follow_pixel_samples": 12,
+        "pixel_mismatches": 0
+      },
+      "scale2": {
+        "clean_exit": true,
+        "errors": 0,
+        "callback_tracebacks": 0,
+        "se_ablation": "visible refusal with unchanged mover state",
+        "restored_same_click_route": [[75, 84], [76, 84], [76, 84]],
+        "native_arrival": [918, 760],
+        "native_float": [918.5780029296875, 760.1158447265625],
+        "heading": 6,
+        "follow_camera": [[176, 294], [176, 342]],
+        "post_follow_arrival_world": [906, 760],
+        "post_follow_arrival_float": [906.911376953125, 760.1158447265625],
+        "post_follow_arrival_cell": [75, 84],
+        "post_follow_pixel_samples": 14,
+        "pixel_mismatches": 0
+      }
+    },
+    "bounded_matrix_command": "python runs/iteration1125-required-snapshot-matrix/run_matrix.py",
+    "bounded_matrix_runtime_seconds": 17.54,
+    "evidence_kind": "PROVEN_RUNTIME"
+  },
+  "remaining_limits": [
+    "This is one native-backed southeast route and the required-input recovery contract, not arbitrary southeast navigation, dynamic NPC or formation behavior, or a general planner.",
+    "The viewer remains a calculated PORT_ONLY consumer and the native game was not launched.",
+    "The whole project is NOT complete; the achieved RE-C043 outcome still requires its independent early review and any resulting lifecycle transition."
+  ],
+  "next_milestone": "Request the standing early achieved-outcome review from re-strategist before starting unused Iteration1126; preserve Iteration1125 as completed, interval 1/3, cycle 3/10, review baseline 1124, first unused 1126, review by 1127. The whole project remains incomplete.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 1125
+  }
+}

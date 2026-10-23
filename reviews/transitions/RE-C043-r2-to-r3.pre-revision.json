@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "pre-revision-preserved",
+  "kind": "in_cycle_revision_recovery",
+  "transition_id": "RE-C043-r2-to-r3",
+  "cycle_id": "RE-C043",
+  "cycle_closed": false,
+  "review_pending": true,
+  "old_revision": 2,
+  "next_revision": 3,
+  "preserved_iterations": [
+    1123,
+    1124
+  ],
+  "old_interval": "2/4 above1122",
+  "cycle_accounting": "2/10",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C043/task-plan-r2.md",
+      "sha256": "8bef70270f7003823932ff7e9fa47c580cb7a54f1dfcb36bf155919cbfdb4be2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r3.md",
+      "sha256": "934384e7683419da572d3d6e18af5aefc18a52a6488cf8ee1bfdf975c8972f2a"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C043/global-plan-before-r3.md",
+      "sha256": "672c8f6a7029720ec87e9de5ec338b4aa18fb7538eb9cebd231d1e673c686130"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C043/user-actions-before-r3.md",
+      "sha256": "7853e230e50313af6053aeed447fc646a3ea546dd5f6909e075eed3ea03adc3a"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C043/revision2-closure.json",
+  "closure_sha256": "4523238c4a27311ccfc14d7ef8c2a0b0aefe8200464110722b9e20e25c13f47e",
+  "unchanged_owner_inputs": {
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_STATE.md": "91cff9bdb4043f009ffe613c41fd8cdfd721ce2c7c3286e629c61f20db64013b",
+    "reviews/workflow-status.json": "0668f4162555b67e041b779f6a0497f8e8055566808b15cbe3a75b99df8de409"
+  },
+  "recovery_rule": "Use these verbatim preimages and finish this same revision; no begin,report reset,cycle close,reporter or status mutation by reviewer."
+}

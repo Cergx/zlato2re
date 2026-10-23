@@ -1,0 +1,24 @@
+{
+  "scale": 2,
+  "clean_exit": true,
+  "errors": 0,
+  "events": [
+    "idle-start",
+    "01-idle-start",
+    "se-route-ablation-refusal",
+    "02-se-ablation-rejected",
+    "se-route-gate-restored",
+    "se-route-same-click-retry-accepted",
+    "03-se-retry-start",
+    "walk-window-trace",
+    "se-detour-native-oracle",
+    "04-se-arrival",
+    "follow-camera-enabled",
+    "05-follow-camera",
+    "post-follow-window-trace",
+    "post-follow-command",
+    "06-post-follow-arrival",
+    "final",
+    "07-final"
+  ]
+}

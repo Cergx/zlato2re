@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "strategist_revision_verification",
+  "cycle_id": "RE-C043",
+  "revision": 3,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "checks": {
+    "verbatim_preimages": true,
+    "completed_means_unchanged": true,
+    "all_start_and_report_bytes_unchanged": true,
+    "preserved_iterations": [
+      1123,
+      1124
+    ],
+    "old_interval_consumed": 2,
+    "old_interval_N": 4,
+    "cycle_consumed": 2,
+    "cycle_hard_max": 10,
+    "new_interval_consumed": 0,
+    "new_interval_N": 3,
+    "review_baseline": 1124,
+    "original_baseline": 1122,
+    "loop_state_status_unchanged": true,
+    "both_recorded_scale_pins_and_harness_match_current_bytes": true,
+    "all_recorded_screenshot_hashes_match": true
+  },
+  "evidence_limit": "Recorded results inspected only; no game/Tk/tests/builds/research executed. Required-input arm is unit-only; hashes recorded after use.",
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "41f4ae5e9144315311772c5e6efdf4663c7f03e1311efa1441579608733aa3f8",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "92f81ee781b39aec17c5131c8beaa3aa5893f0e2540f57c718a3756cdf6be714",
+    "AUTONOMOUS_RE_REPORTS.md": "ec2f28938af46ffb3df39e6817840d78ddef220fbfe748046354866e352be67a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "82e8e4ae1aa8ffe5813842b2bc5e8a1b8d23f1090d60caa8d5dd41748891bf44",
+    "reviews/review-RE-C043-r2.md": "a8c884033e38e7eaac5cdd56cfc46b44eef4483e08a59e8b2a6963a9264e7e9d"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "implementation_evidence_edited": false,
+  "state_status_edited": false,
+  "runtime_tests_builds_agents_git": false
+}

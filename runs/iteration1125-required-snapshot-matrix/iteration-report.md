@@ -1,0 +1,7 @@
+RE-C043 r3/G2; Iteration1125 is the first new start in this interval (1/3) and third accounted cycle start (3/10). No production code changed.
+
+At realized scales 1 and 2, the ordinary RL_5 viewer launcher consumed a project-local scenario copy with the selected Iteration1123 occupancy snapshot removed. `NativeRouteWorld.load_native_occupancy` refused with `ValueError: native viewer occupancy snapshot is not unique` before Tk creation; no `GroundMovement` constructor completed or published `route_world`. The same copy was restored byte-for-byte to the canonical SHA-256 and retried through the ordinary viewer.
+
+Both real-Tk runs visibly refused the southeast-only ablation without mover mutation, accepted the same click after restoration, traversed the captured route, settled at the native position/float/heading, followed the camera and completed the current-camera command. Both exited cleanly with zero errors/tracebacks; post-follow display checks found 0 pixel mismatches (12/14 samples). Pre/post module, scenario, configured-PAK and harness identities matched in every arm. Native game not launched. Evidence: `evidence/product-iteration-1125.json`, `runs/iteration1125-required-snapshot-matrix/attempt01/matrix-result.json`. Matrix runtime 17.54 s; total iteration usage unavailable.
+
+The planned r3 acceptance matrix is achieved; request the standing early independent re-strategist review before unused Iteration1126. The whole project remains incomplete.

@@ -1,0 +1,109 @@
+{
+  "schema": "zlato2.rl5-terrain-routing.v1",
+  "status": "PROVEN_RUNTIME",
+  "cleanup_verified": true,
+  "protected_input_signatures_unchanged": true,
+  "controlled_entity_id": 1,
+  "native_dimensions": [100, 118],
+  "terrain_patch": {
+    "bounds": [54, 64, 80, 90],
+    "cell_count": 676,
+    "tile_word_sha256": "65bee97e071cd4a0f946b2c4500dcd1ec42b6b916520a2016f29c867e70da324",
+    "native_blocked_bit": "0x100 << ((x & 1) + 2 * (y & 1))",
+    "blocked_cells": [
+      [54, 67], [54, 68], [54, 69], [54, 70],
+      [55, 67], [55, 68], [55, 69],
+      [60, 68], [60, 69],
+      [61, 67], [61, 68], [61, 69], [61, 70],
+      [62, 67], [62, 68], [62, 69], [62, 70], [62, 71],
+      [63, 68], [63, 69], [63, 70], [63, 71], [63, 72],
+      [64, 69], [64, 70], [64, 71], [64, 72],
+      [65, 71]
+    ],
+    "native_query": "GoldenLand.exe world API object +0x328/+0x32C dimensions, +0x330 tile columns; native field bits are queried by route code at +0x64."
+  },
+  "direct_route_samples": [
+    {
+      "label": "southeast initial command",
+      "start_cell": [73, 81],
+      "target_cell": [76, 84],
+      "accepted": true,
+      "route_buffer": [[76, 84], [76, 84]],
+      "start_float": [882.0, 733.0],
+      "retargeted_before_arrival": true
+    },
+    {
+      "label": "northwest retarget while moving",
+      "start_cell": [74, 82],
+      "target_cell": [70, 74],
+      "accepted": true,
+      "route_buffer": [[70, 74], [70, 74]],
+      "start_float": [899.706787109375, 746.280029296875],
+      "arrived_float": [844.6297607421875, 668.552001953125],
+      "arrived_position": [844, 668],
+      "retargeted_while_moving": true
+    },
+    {
+      "label": "northeast after arrival",
+      "start_cell": [70, 74],
+      "target_cell": [76, 69],
+      "accepted": true,
+      "route_buffer": [[76, 69], [76, 69]],
+      "start_float": [844.6297607421875, 668.552001953125],
+      "arrived_float": [917.5560913085938, 626.1759033203125],
+      "arrived_position": [917, 626]
+    },
+    {
+      "label": "southwest after arrival",
+      "start_cell": [76, 69],
+      "target_cell": [70, 85],
+      "accepted": true,
+      "route_buffer": [[70, 85], [70, 85]],
+      "start_float": [917.5560913085938, 626.1759033203125],
+      "arrived_float": [846.3548583984375, 769.5811767578125],
+      "arrived_position": [846, 769]
+    }
+  ],
+  "camera_origin_and_entity_arrivals": {
+    "camera_fields_at_all_three_settled_positions": [176, 294, 44, 73],
+    "camera_origin": [176, 294],
+    "interpretation": "Entity world position changed while the observed camera origin remained fixed."
+  },
+  "blocked_destination_control": {
+    "start_or_previous_destination": [70, 85],
+    "target_cell": [63, 71],
+    "terrain_blocked": true,
+    "accepted": false,
+    "destination_preserved": [70, 85],
+    "action_after_click": 0,
+    "route_buffer_unchanged": true
+  },
+  "observed_but_unsupported_detour": {
+    "start_cell": [73, 81],
+    "target_cell": [58, 68],
+    "target_terrain_passable": true,
+    "direct_ray_blocked": true,
+    "native_command_accepted": true,
+    "native_route_buffer": [[70, 76], [62, 72], [58, 68], [58, 68]],
+    "prior_port_candidate_route": [[60, 70], [58, 68], [58, 68]],
+    "limit": "The native detour differs from the port candidate. Normal gameplay rejects indirect routes until the route planner/compression contract is reconciled; this sample is not a route input."
+  },
+  "frozen_occupancy_control": {
+    "scenario": "evidence/scenarios/slot1-rl5-route-world.json",
+    "synthetic_control_cell": [73, 79],
+    "normal_gameplay_uses_frozen_occupancy": false
+  },
+  "source_runs": [
+    "runs/movement758-terrain/terrain-frames.json",
+    "runs/movement758-terrain/commands.json",
+    "runs/movement758-terrain/arrivals.json",
+    "runs/movement758-terrain/runtime-observation.json",
+    "runs/movement758-terrain-detour/commands.json",
+    "runs/movement758-terrain-detour/runtime-observation.json"
+  ],
+  "limits": [
+    "Input area is only the captured 26-by-26-cell patch, with a one-cell safety border excluded from target cells.",
+    "Normal movement accepts only clear direct terrain rays in any of the four runtime-observed quadrants; indirect terrain detours and unknown terrain are rejected.",
+    "Dynamic entity occupancy, NPC movement, collision simulation, formation, full-map terrain and general native pathfinding are unsupported."
+  ]
+}

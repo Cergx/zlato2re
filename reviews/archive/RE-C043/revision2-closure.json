@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C043",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-after-review",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "Native-backed SE integration/continuation supported; original real required-input Tk refusal/restoration/retry matrix remains unmet.",
+  "baseline_iteration": 1122,
+  "review_baseline": 1122,
+  "N": 4,
+  "iteration_ids": [
+    1123,
+    1124
+  ],
+  "iteration_range": [
+    1123,
+    1124
+  ],
+  "counted_iterations": 2,
+  "completed_iterations": [
+    1123,
+    1124
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "old_interval_starts_consumed": 2,
+  "old_interval_budget": 4,
+  "cycle_starts_consumed": 2,
+  "cycle_hard_max": 10,
+  "first_unused_iteration": 1125,
+  "successor_review_baseline": 1124,
+  "successor_N": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C043/task-plan-r2.md",
+      "sha256": "8bef70270f7003823932ff7e9fa47c580cb7a54f1dfcb36bf155919cbfdb4be2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C043/iteration-reports-before-r3.md",
+      "sha256": "934384e7683419da572d3d6e18af5aefc18a52a6488cf8ee1bfdf975c8972f2a"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C043/global-plan-before-r3.md",
+      "sha256": "672c8f6a7029720ec87e9de5ec338b4aa18fb7538eb9cebd231d1e673c686130"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C043/user-actions-before-r3.md",
+      "sha256": "7853e230e50313af6053aeed447fc646a3ea546dd5f6909e075eed3ea03adc3a"
+    }
+  ]
+}

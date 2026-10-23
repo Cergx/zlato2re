@@ -2,34 +2,32 @@
   "schema": 1,
   "active_cycle": "RE-C043",
   "last_transition": {
-    "id": "RE-C043-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C043-r1-to-r2.json",
+    "id": "RE-C043-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C043-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C043",
-    "reason": "RE-C043 r2 bounded acceptance outcome achieved in completed Iteration1124: Iteration1123's exact native-backed SE route is integrated, missing-snapshot refusal/valid retry pass, southeast-only ablation visibly refuses without mutation and same-click restoration passes, and actual RL_5 Tk consumer acceptance passes at realized scales 1 and 2. Require the independent strategist decision (close/reselect or same-cycle revise/extend) before any next begin; preserve starts 1123/1124 and all accounting; whole project remains incomplete.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C043",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C043-r1.md",
-    "receipt": "reviews/transitions/RE-C043-r1-to-r2.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C043-r2.md",
+    "receipt": "reviews/transitions/RE-C043-r2-to-r3.json",
     "disposition": null,
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261022T222307Z-2a9a0c91",
+    "agent_id": "20261023T010352Z-31bbd0d1",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
-      "review_budget": 4,
-      "review_baseline": 1122,
+      "revision": 3,
+      "review_budget": 3,
+      "review_baseline": 1124,
       "cycle_hard_max": 10,
-      "starts_preserved": []
+      "starts_preserved": [
+        1123,
+        1124
+      ]
     }
   }
 }

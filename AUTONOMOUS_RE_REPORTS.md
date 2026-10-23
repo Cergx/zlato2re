@@ -1,9 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C043","revision":2,"review_baseline":1122,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C043","revision":3,"review_baseline":1124,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C043r2/G2,N4,baseline/review1122,2/4 interval,2/10 cycle.
-Firstunused1125; achieved-outcome review pending via `re-strategist` / `@slow`.
+RE-C043r3/G2,N3,original baseline1122,review baseline1124.
+Reviewed r2 consumed2/4;cycle retains1123/1124=2/10. New interval0/3,
+firstunused1125;review by1127 or standing early criteria.
 Target:one NEW matched native RL_5 southeast indirect command/route/settled
 arrival,bounded movement integration and ordinary realized-scale1/2 viewer
 continuation. Not checkpoint,SW-route or L1_3 terrain acceptance repair.
@@ -27,21 +28,23 @@ Prior revisions and pre-close global/actions remain immutable in that archive.
 Final review:reviews/review-RE-C042-r3.md.
 Ready transition:reviews/transitions/RE-C042-to-RE-C043.json.
 
-Current metadata:policy-only revise_approach,review reviews/review-RE-C043-r1.md.
-Default verifies completed bridge role/identity/success/usage/result receipt,
-verify-revision,aligns factual STATE/sole NEXT,then revise/status;NOT activate.
-Ready revision:reviews/transitions/RE-C043-r1-to-r2.json. C042 activation and
-acknowledged reporting are historical/unchanged;no new reporter or report reset.
-An explicit continue selects its receiving environment as ONE primary after live
-STATE/plan/status/mode/STOP and prior native stop/request/child/owner/session/
-process reconciliation. Process absence alone is insufficient;stale PID/status
-alone neither permits takeover nor blocks forever. No OpenCode-only HOLD.
-Resume interrupted work from its existing begin/artifacts;switch consumes no
-start or report. Pause does not switch environments;continue does not clear STOP.
-Only operator clears STOP;it applies to both. Driver-specific guidance:LOOP/plan.
-No driver/config/model change or extra approval. Prior closures/reporting intact.
-
-Iterations1123 and1124 completed and were reported below; the achieved-outcome review is pending.
+Current review:reviews/review-RE-C043-r2.md;decision revise_approach.
+Native-backed SE integration and scale1/2 continuation are supported;original
+scoped acceptance is NOT met. Required-input refusal/restoration/retry appears
+only in a unit test,not the actual Tk matrix;recorded pins are post-use.
+The SAME outcome remains open. Finish the actual-loader input recovery and
+one final pinned scale1/2 consumer matrix;no new native capture by default.
+Verbatim r2/pre-revision REPORTS archived BEFORE owner replacement:
+reviews/archive/RE-C043/task-plan-r2.md and iteration-reports-before-r3.md.
+Revision closure:reviews/archive/RE-C043/revision2-closure.json.
+Ready revision:reviews/transitions/RE-C043-r2-to-r3.json.
+Default verifies bridge role/identity/success/usage/result and verify-revision,
+aligns STATE/sole NEXT,then revise/status;NOT closed-cycle activate.
+No cycle close,report reset or reporter. C042 reporting remains acknowledged.
+Shared STOP,one-primary ownership and ordinary safety gates remain unchanged.
+Canonical1123/1124 starts and report bodies below are preserved verbatim.
+1124's achieved-acceptance claim is not the independent acceptance verdict;
+the completed review above records the remaining original gate.
 
 <!-- re-start {"iteration": 1123, "iteration_id": "Iteration1123", "cycle_id": "RE-C043", "started_utc": "2026-10-23T00:00:33.166971+00:00"} -->
 
@@ -67,4 +70,16 @@ At realized Tk scales 1 and 2, the harness ablated only the southeast direction 
 `python tests/test_omp_specialist_bridge.py`: 6 passed. The first full-suite attempt exposed that this test could not import `tools` when run as a script and lacked a recorded count floor; the test now inserts the repository root and the suite pins its six tests. The corrected `python tests/run_all.py` completed with 516 tests OK.
 
 Remaining limits: one matched native-backed route, not arbitrary southeast navigation or a general planner; follow-camera and presentation remain PORT_ONLY; no native game was launched for this port integration. Evidence: `evidence/product-iteration-1124.json`. The acceptance outcome is achieved; submit it for the required independent re-strategist review before any new begin. RE-C043 and the whole project remain open/incomplete pending the review and subsequent lifecycle gates.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1125, "iteration_id": "Iteration1125", "cycle_id": "RE-C043", "started_utc": "2026-10-23T01:14:27.326231+00:00"} -->
+
+<!-- re-report {"iteration": 1125, "iteration_id": "Iteration1125", "cycle_id": "RE-C043", "outcome": "completed", "body_sha256": "a063c7c57612cd703fef6ed72577f29a3fb0dcee2d73424aaaf67c21fed2159e"} -->
+RE-C043 r3/G2; Iteration1125 is the first new start in this interval (1/3) and third accounted cycle start (3/10). No production code changed.
+
+At realized scales 1 and 2, the ordinary RL_5 viewer launcher consumed a project-local scenario copy with the selected Iteration1123 occupancy snapshot removed. `NativeRouteWorld.load_native_occupancy` refused with `ValueError: native viewer occupancy snapshot is not unique` before Tk creation; no `GroundMovement` constructor completed or published `route_world`. The same copy was restored byte-for-byte to the canonical SHA-256 and retried through the ordinary viewer.
+
+Both real-Tk runs visibly refused the southeast-only ablation without mover mutation, accepted the same click after restoration, traversed the captured route, settled at the native position/float/heading, followed the camera and completed the current-camera command. Both exited cleanly with zero errors/tracebacks; post-follow display checks found 0 pixel mismatches (12/14 samples). Pre/post module, scenario, configured-PAK and harness identities matched in every arm. Native game not launched. Evidence: `evidence/product-iteration-1125.json`, `runs/iteration1125-required-snapshot-matrix/attempt01/matrix-result.json`. Matrix runtime 17.54 s; total iteration usage unavailable.
+
+The planned r3 acceptance matrix is achieved; request the standing early independent re-strategist review before unused Iteration1126. The whole project remains incomplete.
 <!-- /re-report -->
