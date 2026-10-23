@@ -20907,5 +20907,14 @@
       "No separate native route_index or port-only _cell_pending value is captured; no mapping is inferred.",
       "The final C046 two-scale real-Tk refusal/retry, replacement ablation, required-file restoration, and current-camera matrix remains open."
     ]
+  },
+  "ITERATION1148_C046ViewerFixtureMismatch": {
+    "status": "PARTIAL",
+    "iteration": 1148,
+    "cycle": "RE-C046 r1/G2",
+    "finding": "The scale-1 real-Tk RL_5 input accepted the first click but used route [[63,77],[57,69],[57,69]], not the native-backed direct route. The [70,78] in-flight gate timed out after 8000ms; the consumer was settled at [57,69]. No replacement command was sent.",
+    "product_evidence": "evidence/product-iteration-1148.json",
+    "report": "runs/iteration1148-c046-active-replacement/iteration-report.md",
+    "viewer_result": "runs/iteration1148-c046-active-replacement/viewer-scale1/viewer-result.json"
   }
 }

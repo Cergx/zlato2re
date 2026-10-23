@@ -71,3 +71,26 @@ Still required on one pinned final revision: actual Tk acceptance at both realiz
 - Reused native and Tk evidence: `runs/movement756-ground-only/`, `evidence/scenarios/slot1-rl5-repeated-movement.json`, `runs/movement756-viewer/`, and `runs/iteration1013-return-recovery/`. This iteration did not recapture or rerun those historical sessions.
 - No production/test code or game runtime changed. C046 remains open; acceptance is unmet. Iteration1147 is start 1/4 since review1146 and 1/10 in C046. Continue with the existing next iteration only after this start is durably finished; review remains due by1150.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1148, "iteration_id": "Iteration1148", "cycle_id": "RE-C046", "started_utc": "2026-10-23T16:08:57.527318+00:00"} -->
+
+<!-- re-report {"iteration": 1148, "iteration_id": "Iteration1148", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "755dc0c792e06e0360a118a5ab2b69b87699e9b3fe099677385a77fd194ef160"} -->
+# Iteration1148 — RE-C046 r1/G2 — PARTIAL
+
+The existing Iteration1148 begin was resumed; no duplicate begin was created. Start recorded once at `2026-10-23T16:08:57.527318+00:00`.
+
+## Bounded real-Tk attempt
+
+Built a scale-selectable harness from `runs/iteration1126-scale1-visible-refusal/viewer_verify.py`, pinned the configured modules, scenario/occupancy files, pak inputs, native retarget observation and harness hashes, and compile-checked it with `ast.parse`. The actual `replay.input_play --play rl_5` Tk consumer ran at realized scale 1, viewport `1024×768`, using `Tk Label.event_generate` through the viewer's ordinary ground-click binding. The initial desktop capture shows the RL_5 scene and controls. No native game was launched; no production or test code changed.
+
+The first ordinary click to `[57,69]` was accepted. The consumer chose route `[[63,77],[57,69],[57,69]]`, not the native-backed direct route needed for this milestone. The harness waited 8 seconds for the expected in-flight cell `[70,78]`; the actor instead reached `[57,69]` and settled (`moving=false`, `turning=false`, `route_index=2`, no route error). No second click was sent, so no active replacement was observed. Scale 2 was not run against this mismatched input. The failure is scoped to this viewer snapshot/input; it does not refute the retained native direct-route case or C046 behavior generally.
+
+The run recorded `clean_exit=false` with one harness assertion and captured the final state in `viewer-scale1/viewer-result.json`. The callback-hook self-check passed, per-phase callback tracebacks were empty, and source/harness identities remained unchanged. The harness destroyed Tk on the assertion path; ordinary Quit was not reached. C046 acceptance remains unmet.
+
+## Verification and accounting
+
+- Scale 1 result: `runs/iteration1148-c046-active-replacement/viewer-scale1/viewer-result.json`; initial desktop capture and renderer outputs are retained in the same directory.
+- Harness lineage/build: `runs/iteration1148-c046-active-replacement/build_harness.py`, `viewer_verify.py`, and `build-manifest.json`.
+- Before finish: C046 starts `2/4` since review1146 and `2/10` in-cycle; Iteration1148 was the sole unfinished start. Reporting/review are not pending.
+- Outcome PARTIAL; cycle remains open, acceptance remains false. Next start is1149; first task is to identify the exact existing viewer input/snapshot that reproduces the native-backed direct route, without expanding route scope. Review remains due by1150.
+<!-- /re-report -->
