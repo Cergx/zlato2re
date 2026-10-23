@@ -94,3 +94,25 @@ The run recorded `clean_exit=false` with one harness assertion and captured the 
 - Before finish: C046 starts `2/4` since review1146 and `2/10` in-cycle; Iteration1148 was the sole unfinished start. Reporting/review are not pending.
 - Outcome PARTIAL; cycle remains open, acceptance remains false. Next start is1149; first task is to identify the exact existing viewer input/snapshot that reproduces the native-backed direct route, without expanding route scope. Review remains due by1150.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1149, "iteration_id": "Iteration1149", "cycle_id": "RE-C046", "started_utc": "2026-10-23T16:39:11.066126+00:00"} -->
+
+<!-- re-report {"iteration": 1149, "iteration_id": "Iteration1149", "cycle_id": "RE-C046", "outcome": "partial", "body_sha256": "4d22072372da1e1900056890a9a09995b093d7862c0ee3e74677971c95284de5"} -->
+# Iteration1149 — RE-C046 r1/G2 — PARTIAL
+
+Start recorded exactly once at `2026-10-23T16:39:11.066126+00:00`; Iteration1149 was recovered from its existing begin. No native game was launched and no production or test code changed.
+
+## Corrected real-Tk active-replacement attempt
+
+The first real-Tk scale-1 run used the explicit complete occupancy snapshot `movement759-original-raw-command` and accepted the ordinary click to `[57,69]`; its old route was direct `[[57,69],[57,69]]`. It timed out at the 8-second pre-replacement gate and settled at `[57,69]` without sending a replacement click. The failure was the gate's requirement that the **port** `current_cell` equal the native-reported `[70,78]`, not a route mismatch: the first run ended `clean_exit=false` with one harness assertion and is retained at `runs/iteration1149-c046-direct-snapshot/viewer-scale1/viewer-result.json`.
+
+A deterministic step-through of the same movement code/snapshot reached the retained native float `[837.8135375976562,708.1450805664062]`, velocity `[-4.909616947174072,-2.761659622192383]`, heading `13`, tick `53`, active old destination `[57,69]`, and the direct old route, while the port reported `current_cell=[69,78]`. The native `mid-retarget` record reports `[70,78]`. The cause/equivalence of this current-cell difference remains unresolved; neither value was coerced. The selected occupancy snapshot is from `runs/movement759-original-raw-route`, not the same captured raw frame as the retained native mid-retarget observation. Its direct route from port cell `[69,78]` to replacement `[73,81]` was independently checked.
+
+A separate corrected harness was built in `runs/iteration1149-c046-direct-snapshot-v2/`; its gate preserves both cell values and requires the exact published float/velocity/heading/tick, active old destination and direct old route. The corrected harness drove the actual RL_5 Tk consumer at scales 1 and 2 through the ordinary ground-click binding. Both runs exited cleanly with zero errors and unchanged source/harness identities. Each accepted the first click to `[57,69]`, then sent the replacement click to `[73,81]` while moving. The replacement changed destination/route and reversed velocity to `[4.927443504333496,2.7374684810638428]` while published world and float remained unchanged; the actor turned, resumed movement and arrived at world `[882,732]`, float `[882.160400390625,732.782470703125]`, destination/current cell `[73,81]`, `moving=false`. Scale 1 recorded 3 turn-hold samples, 8 distinct moving-world samples and 20 pixel-reconstruction samples with 0 mismatches. Scale 2 recorded 5, 10 and 26 respectively, also with 0 mismatches. Result JSON and screenshots are retained under each `viewer-scale*-attempt02/` directory.
+
+## Limits and accounting
+
+This proves the port consumer's direct active-replacement-and-arrival behavior for the selected snapshot at both scales. It does **not** establish equivalence of native and port `current_cell`, identity of the separate occupancy snapshot with the native retarget frame, or native runtime behavior. C046 acceptance remains unmet: active refusal/continuity/retry, replacement ablation/restoration, required-input refusal/restoration/retry and subsequent current-camera input remain open.
+
+Before finish, workflow status showed RE-C046 r1/G2, baseline1146, N=4, three unique starts (`3/4` since review; `3/10` cycle), Iteration1149 unfinished and next1150, with no pending review/reporting. Finish Iteration1149 PARTIAL; keep the cycle open, acceptance false, and review due by1150. No cycle transition or reporting dispatch is warranted.
+<!-- /re-report -->

@@ -20916,5 +20916,16 @@
     "product_evidence": "evidence/product-iteration-1148.json",
     "report": "runs/iteration1148-c046-active-replacement/iteration-report.md",
     "viewer_result": "runs/iteration1148-c046-active-replacement/viewer-scale1/viewer-result.json"
+  },
+  "ITERATION1149_C046ActiveReplacementNativePortCellMismatch": {
+    "status": "PARTIAL",
+    "iteration": 1149,
+    "cycle": "RE-C046 r1/G2",
+    "finding": "Corrected real-Tk RL_5 scale-1 and scale-2 runs accepted an in-flight direct-route replacement [57,69] -> [73,81] and arrival. At the exact retained native float/velocity/heading/tick, native current_cell is [70,78] while port current_cell is [69,78]; equivalence is unresolved. The occupancy snapshot is from a separate raw frame. C046 acceptance remains unmet.",
+    "product_evidence": "evidence/product-iteration-1149.json",
+    "report": "runs/iteration1149-c046-direct-snapshot/iteration-report.md",
+    "failed_gate_result": "runs/iteration1149-c046-direct-snapshot/viewer-scale1/viewer-result.json",
+    "scale1_result": "runs/iteration1149-c046-direct-snapshot-v2/viewer-scale1-attempt02/viewer-result.json",
+    "scale2_result": "runs/iteration1149-c046-direct-snapshot-v2/viewer-scale2-attempt02/viewer-result.json"
   }
 }
