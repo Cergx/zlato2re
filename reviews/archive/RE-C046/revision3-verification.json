@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C046",
+  "from_revision": 2,
+  "to_revision": 3,
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "preimages_archived_before_replacement": true,
+  "preimages": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C046/task-plan-r2.md",
+      "sha256": "023476ba5864b733826c38af9da5522db99977286316f2132edc8efbbcdf98f9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C046/iteration-reports-before-r3.md",
+      "sha256": "f497d118b9715b421c6880b9c03c3cceff9e1b8a4786ef8a0244371c0b4b3025"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C046/global-plan-before-r3.md",
+      "sha256": "48cbda615215c0d8eaac503711193a82f59661e843cc245ca0ebd859682cc8d2"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C046/user-actions-before-r3.md",
+      "sha256": "511df511ab7a803377979f04eeb99619c698ae42421382097c9751b4a1bf2e64"
+    }
+  ],
+  "disposition": {
+    "kind": "closure",
+    "path": "reviews/archive/RE-C046/revision2-closure.json",
+    "sha256": "454d1edc0cdfd31ef7398e6e0b70e75ebc49193da6a08cb46baeab9b4aa09dcd"
+  },
+  "reports_only_first_control_line_changed": true,
+  "reports_tail_byte_exact": true,
+  "start_ids": [
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+  ],
+  "report_ids": [
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+  ],
+  "outcomes": {
+    "partial": [
+      1147,
+      1148,
+      1149,
+      1150,
+      1151,
+      1152,
+      1153
+    ]
+  },
+  "unfinished_iterations": [],
+  "coherent_outcome_unchanged": true,
+  "dependent_checkpoints_and_completed_means_unchanged": true,
+  "baseline_iteration": 1146,
+  "review_baseline": 1153,
+  "N": 3,
+  "counted_cycle_starts": 7,
+  "hard_cycle_max": 10,
+  "remaining_cycle_starts": 3,
+  "remaining_after_full_successor_interval": 0,
+  "nonowner_pins_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "bf9411f0ab82c5047a446cbad52e45c6b6ac30e2acc558665ad2f12128b555e0",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7f16e3252fc25da44490281de7f350ff0042731e39ec5c9de647c85bc832df54",
+    "reviews/workflow-status.json": "7f892fdd80c9616f15f3696c695b509b7033636bfda40511d5439e77527fefc9",
+    "evidence/product-iteration-1151.json": "af8f37a36dcc83beb86b1e19bf11ce78822d29bf784ca34f4affafedced7e693",
+    "evidence/product-iteration-1152.json": "801bd92ae3ea086ec6d51fbf62d7137d901c342275bf12921329d24e5b5ccc25",
+    "evidence/product-iteration-1153.json": "7e5b3eaa21540fc445033e7aeead1a40324a664f77468a87c1720377318d0a32",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/input_play.py": "2a74e4b24b9b2b93ec393f9b9f201e97fb128a2403127248e9e696da8cd007b7",
+    "runs/iteration1153-c046-current-camera-r2/viewer_verify.py": "6f49a0be79d085c6dfb3f7db0a64c69f47fed65ab11a2978c5d18f2b5d3673b1",
+    "runs/iteration1153-c046-current-camera-r2/viewer-scale1-attempt01/viewer-result.json": "50b5c899bbff2f08a1924888c388e2f3c6b3ae06ed2ad12b5a921f048e2dd67e",
+    "runs/iteration1153-c046-current-camera-r2/viewer-scale2-attempt01/viewer-result.json": "e97c65f15e43680608170638c596cfe4f1b99213c688cd3233ca406b6e025063"
+  },
+  "inspected_retained_results": {
+    "1": {
+      "result_path": "runs/iteration1153-c046-current-camera-r2/viewer-scale1-attempt01/viewer-result.json",
+      "sha256": "50b5c899bbff2f08a1924888c388e2f3c6b3ae06ed2ad12b5a921f048e2dd67e",
+      "clean_exit": true,
+      "errors": [],
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "executed_events": [
+        "initial-controlled-state",
+        "01-c046-initial",
+        "original-destination-command",
+        "active-unsupported-target-refusal",
+        "02-c046-refusal-command",
+        "02b-c046-refusal-status-controls",
+        "original-route-continues-after-refusal",
+        "03-c046-refusal-continuity",
+        "active-valid-retry-after-refusal",
+        "04-c046-valid-retry-command",
+        "replacement-arrival",
+        "05-c046-valid-retry-arrival",
+        "c046-replacement-settled-before-camera-change",
+        "post-pan-current-camera-input",
+        "06-current-camera-input",
+        "post-pan-current-camera-arrival",
+        "07-current-camera-arrival",
+        "final",
+        "07-final"
+      ]
+    },
+    "2": {
+      "result_path": "runs/iteration1153-c046-current-camera-r2/viewer-scale2-attempt01/viewer-result.json",
+      "sha256": "e97c65f15e43680608170638c596cfe4f1b99213c688cd3233ca406b6e025063",
+      "clean_exit": true,
+      "errors": [],
+      "source_identity_unchanged": true,
+      "harness_unchanged": true,
+      "executed_events": [
+        "initial-controlled-state",
+        "01-c046-initial",
+        "original-destination-command",
+        "active-unsupported-target-refusal",
+        "02-c046-refusal-command",
+        "02b-c046-refusal-status-controls",
+        "original-route-continues-after-refusal",
+        "03-c046-refusal-continuity",
+        "active-valid-retry-after-refusal",
+        "04-c046-valid-retry-command",
+        "replacement-arrival",
+        "05-c046-valid-retry-arrival",
+        "c046-replacement-settled-before-camera-change",
+        "post-pan-current-camera-input",
+        "06-current-camera-input",
+        "post-pan-current-camera-arrival",
+        "07-current-camera-arrival",
+        "final",
+        "07-final"
+      ]
+    }
+  },
+  "reviewer_runtime_tests_builds_agents_git_operations": "none",
+  "workflow_status_not_applied": true,
+  "report_reset": false,
+  "reporter_required": false
+}

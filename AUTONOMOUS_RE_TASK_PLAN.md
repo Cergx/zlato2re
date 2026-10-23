@@ -1,225 +1,141 @@
-<!-- re-plan {"cycle_id":"RE-C046","revision":2,"status":"active","type":"native-backed active movement-command replacement and refusal continuity","global_milestone":"G2","baseline_iteration":1146,"review_baseline":1150,"N":3,"latest_review":"reviews/review-RE-C046-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C047","revision":1,"status":"active","type":"PORT_ONLY ordinary RL_5 viewer layout and pointer accessibility","global_milestone":"G6","baseline_iteration":1156,"review_baseline":1156,"N":3,"latest_review":"reviews/review-RE-C046-r3.md"} -->
 
-# RE-C046 — Replace a live destination without losing movement
+# RE-C047 — Usable full-scene RL_5 controls on the ordinary desktop
 
 ## Coherent outcome and accounting
 
-In the admitted RL_5 session, issue an ordinary second ground command while
-the SAME selected Hero is still moving. Within already supported DIRECT routes,
-replace the active destination according to the native command-time contract,
-visibly reach the replacement rather than first completing/resetting the old
-route, and accept subsequent input. A refused in-flight target must leave the
-original accepted movement intact and allow a later valid replacement.
+The ordinary production `python -m replay.input_play --play --scale 1 rl_5`
+and scale2 viewer must show its full 1024×768/512×384 scene and let a user
+read current status, reach existing controls and Quit with the pointer inside
+the desktop work area. Long notices and dynamically shown read-only information
+must remain accessible without pushing exit or command controls off-screen.
+This is explicitly PORT_ONLY usability, not native UI parity.
 
-C046r2/G2,N3,original baseline1146,review1150,new0/3,cycle4/10,
-firstunused1151,reviewby1153 or standing early criteria. Preserve exactly the
-four PARTIAL starts/reports1147–1150;no unfinished/failed/interrupted IDs.
-Six cycle starts remain;after a full new interval,seven are consumed and three
-remain. Hard maximum10. Transition/review/reporting consume no start.
-Parent verifies specialist execution and applies the ready in-cycle revision
-before1151. C045 transition/reporting are historical,not repeated gates.
+C047r1/G6,N3,baseline/review1156,new0/3,cycle0/10,firstunused1157,
+reviewby1159 or standing early criteria. N is an interval maximum,not a quota;
+dependencies may share starts. Parent must verify/apply the close transition
+and verify/acknowledge ONE C046 results report before1157 substantive work.
 
-C045 CLOSED PARTIAL finalr4/G3,1137–1146=10/10;ten PARTIAL canonical reports,
-no unfinished/failed/interrupted IDs;original baseline1136,final review1143/N3,
-final interval1144–1146=3/3. Its archived r4 plan/report preamble retains the
-stale7/10/firstunused1144 snapshot VERBATIM;closure.json and actual markers
-reconcile all ten starts. No r5 or renamed P387 dispatch/removal campaign.
-Static source/removal/open-reset/evaluator/caller work delivered no executable
-removal/live-owner/UI/causal branch. Candidate0x00417FB8 has no identified
-ordinary-input trigger. All original P387 acceptance and its unknowns remain parked.
+C046 CLOSED PARTIAL finalr3/G2,1147–1156=10/10: nine PARTIAL and1156
+INTERRUPTED,no unfinished/failed IDs;intervals4+3+3. Original active-command
+acceptance remains false. Native direct retarget,both-scale replacement/
+refusal/continuity/retry,post-pan continuation and separate connection-only
+restoration/arrival are supported.1156 observed scale1 missing-file refusal
+before Tk and same-path byte restoration,not ordinary retry,scale2 recovery,
+final joined matrix or completed native-input assessment. All ten starts and
+canonical reports are archived verbatim. No r4 or renamed replacement/loader/
+final-matrix campaign. This successor cannot retroactively complete C046.
 
-## Distinct boundary and necessary reuse
+## Demonstrated problem and distinct boundary
 
-This outcome is an ACTIVE COMMAND TRANSITION, not a route-domain extension.
-C044's nonmonotonic/cross-quadrant route integration,segment-entry/collision
-campaign and original matrix remain parked. Keep plan_bounded's existing guard.
-No C032 teardown repair,C043 SE acceptance rerun,C0414502/C042 checkpoint repair,
-C045 input-trigger hunt,appearance/rarity/voice/native-attribute/travel work.
+The retained1155 scale1 desktop image clips lower UI at the taskbar; result
+root bounds[20,43,1154,1104] exceed a1920×1080 desktop while the scene remains
+1024×768.1152/1153 needed harness-side status/scene rearrangement. Ordinary Quit
+callbacks completed,but scale1 pointer visibility/access was never established.
+Production `input_play.py` stacks full scene,long notices,status and many
+controls vertically,with Quit packed last. Fix that ordinary surface,not its
+observer. Do not claim a reproduced new-code pass from historical captures.
 
-- replay/ground_movement.py:GroundMovement.command_screen,advance and the SAME
-  selected party/entity. Existing code already plans from current_cell, keeps
-  the published float/processed clock on acceptance, replaces route/destination
-  and has rejection paths. Reuse these; do not claim their existence proves a
-  native active-command contract or manufacture changes if they already suffice.
-- evidence/scenarios/slot1-rl5-movement.json and its cited native retarget/
-  command-timing evidence; replay/native_movement.py and existing movement
-  contract documentation/tests. Read the evidence's actual coverage before
-  deciding a fresh capture is necessary. Reuse established entity/module
-  validation, tick/heading/float semantics and retained input controls.
-- replay/ground_routes.py and the configured occupancy/terrain resolver:
-  use already supported DIRECT commands on one identified native frame. No
-  new pathfinder, crossed route, synthetic occupancy success or actor bypass.
-- replay/input_play.py:on_ground_click,movement_tick,refresh and current camera;
-  replay/ui_panel.py and replay/README.md. Drive the real canvas and the
-  existing follow/pan controls only as needed for world-correct continuation.
-  Presentation/sprite/follow and explicit session admission remain PORT_ONLY.
-- Existing movement tests and retained real-Tk harness conventions: follow the
-  current files/patterns after locating them. Test behavior/boundaries,not source
-  text,wiring,forwarding or mock echoes. Reuse a harness rather than a second UI.
-- Resolve all configured roots through automation.host_paths. Read applicable
-  native-memory/runtime,frame comparator,input and Tk skills before that work.
-  Native gameplay changes only in runtime/disposable/work; outputs in runs/.
+No movement/route/input-contract extension,native capture,physics change,
+natural actor admission,native UI reconstruction,C044 crossing,C045 removal,
+C042 checkpoint,C039 aggregate,C040 attributes,C029 appearance or audio work.
+No required-file ablation/recovery matrix or active replacement acceptance in
+this task. A settled supported command and one occupied refusal are sufficient
+to observe layout/state/input continuity;they do not reopen C046.
 
-## Review1150: demonstrated behavior and remaining execution
+## Required reuse and implementation boundary
 
-Decision:revise_approach inside the SAME outcome,not close/reselect.1147 joined
-retained native ordinary retarget evidence;1148 used an indirect viewer frame;
-1149's initial gate required native current_cell and timed out. Corrected1149
-and1150 use movement759-original-raw-command with direct old[57,69] and
-replacement[73,81].1149 proves both-scale port replacement/arrival;1150 proves
-occupied[76,76]/entity2 refusal with boundary state preserved,old motion
-continuing,then active direct retry/arrival. Both1150 exits are clean;24/27
-reconstruction samples have zero mismatches. Existing production code sufficed;
-no new native/production movement behavior was added.
+- `replay/input_play.py`: root/scene label,viewport_controls,pan/follow buttons,
+  viewport_status_label,presentation notices,session Hero read-only toggle,
+  dynamically packed choice/detail frames and `quit_viewer`. Read all affected
+  pack/refresh/close callers before changing widget parenting or layout.
+- Existing Tk frames/scrollbars in this module establish the toolkit convention.
+  Prefer a bounded control/status pane or ordinary scrolling over a new UI
+  framework. The exact boring layout is default's decision after reproduction.
+  Keep full scene size and complete provenance/unsupported notices accessible.
+  Do not create a duplicate viewer or delete functionality to make it fit.
+- Preserve existing ground label bindings and widget-local coordinate transforms,
+  scene composition,viewport camera,scheduled ticks and mover/session identity.
+  Screen relocation must not become a world/camera offset. Shared L1_3 callers
+  must still display their ordinary controls if the common root layout changes.
+- Retained1153/1155 desktop/state observers and existing Tk capture/input helpers
+  may be reused selectively. Do not inherit unrelated phases as requirements or
+  treat a109KB multi-campaign harness as production code. No framework rewrite.
+- `replay/README.md`: document changed ordinary layout and access/scroll behavior,
+  with PORT_ONLY labelling and no native/gameplay upgrades. Follow existing tests
+  only for real consumer-visible boundary defects;no widget-name/source-text tests.
+- Resolve project/input roots through `automation.host_paths`;guard every write.
+  Outputs under `runs/`;authoritative/legacy inputs immutable. Native runtime
+  is unnecessary and must not be launched for this UI-only task.
 
-Native current_cell[70,78] versus port[69,78] at identical float/velocity/
-heading/tick remains UNRESOLVED. The occupancy frame is separately captured.
-Do not call these fully matched native command-time inputs or coerce a cell.
-Resolve only their load-bearing relationship using retained command/route/tick
-producers and exact frame provenance. If necessary use ONE gated same-entity
-ordinary active direct-command capture including the actual required occupancy
-inputs. A structural argument that a differing field is irrelevant must prove
-that fact for this bounded transition;float equality alone is insufficient.
-No general collision/crossing campaign,whole census or new capture framework.
+## Dependent work and acceptance
 
-Continue the joined contract into supported production gaps,if any,and the
-ORIGINAL final matrix below. Extend the retained1150 harness rather than another
-standalone UI. Finish connection-only ablation/restoration,actual required-file
-loader refusal/exact same-path restoration/ordinary retry,and subsequent
-current-camera movement. Re-run positive/refusal arms on that SAME final pin;
-historical1149 and1150 runs on different harness revisions are intermediate.
+1. **Reproduce the ordinary surface and choose a bounded production repair.**
+   Record actual desktop WORK AREA (not only total display),window/client bounds,
+   realized scene size,and the status/control/Quit clipping or reachability.
+   Launch through the ordinary CLI;the observer must not rearrange,hide,reparent,
+   resize individual widgets,replace the mainloop or invoke private callbacks
+   to simulate a usable layout. Keep the existing scenario admission/identity.
+   Implement the minimal common-layout repair and preserve readable disclaimers.
+2. **Exercise actual controls and correct command coordinates.**
+   At scales1/2,ordinary pointer input must reach pan/follow and the saved Hero
+   read-only toggle as applicable. Show/hide that dynamic content,make the status
+   and its longer unsupported-target text accessible,and return to a full scene.
+   If scrolling is needed,use its real visible controls/wheel path,not direct
+   yview mutation. A supported settled ground click after pan must resolve from
+   the current camera/widget-local coordinates and reach its expected cell.
+   One occupied-cell refusal must be readable and preserve the settled mover
+   and accepted destination at the synchronous command boundary. No active
+   retarget,exact native timing or expanded navigation claim.
+3. **Prove ordinary usability on one final production revision.**
+   Both scales use one pinned module/input revision,distinct artifacts,real Tk
+   mainloop and actual desktop captures with scene/status/control geometry.
+   Show full scene dimensions;pointer reachability is not `winfo_ismapped`,
+   a Button.invoke call or an event sent to off-screen coordinates. Observe the
+   changed UI and movement result,then click the visible Quit control through
+   the ordinary pointer path and verify clean exit/no callback exception.
+   Reproduce clipping on retained pre-fix code or preserve the fresh baseline
+   run;show corrected surface on the same desktop work area. No source-text
+   ablation is needed for a visually reproduced layout defect. If shared
+   L1_3 layout changes,smoke its ordinary initial dialogue/visible reply/Quit
+   without reopening branch or checkpoint acceptance.
 
-Scale1 visual gap:1150's refusal desktop image has root bottom1104 beyond the
-1080 desktop;the refusal text is clipped at the lower edge and its recorded
-status widget bounds are null. Scale2 refusal is readable. Preserve full
-1024×768/512×384 scenes;use existing layout/capture conventions to expose
-refusal/status and required controls,with attributable actual desktop evidence.
-Mapped widgets,model errors and exact renderer reconstruction do not by
-themselves prove readable desktop refusal or native pixel parity.
+Completed means the ordinary CLI surface,not a harness-repacked surface,is usable
+at both realized scales on the measured desktop work area. Scene pixels stay at
+their requested size;status/provenance and existing controls remain accessible;
+layout changes preserve correct current-camera ground input and live state;
+visible ordinary pointer Quit exits cleanly. Supported calculated movement,
+captured/admitted inputs and PORT_ONLY UI remain separately labelled.
 
-These dependencies may share starts. No one-query quota or review per helper.
-If the bounded native contract remains unsupported,record the exact missing
-edge and honest acceptance:false;do not silently substitute the port-only case.
-Review by1153,earlier only under the standing criteria.
+If the full scene cannot physically fit a smaller work area,do not silently
+shrink it or assert universal desktop support. Name the measured limit and
+provide ordinary access/scrolling while retaining scene dimensions. This plan
+requires proof on the configured host's measured work area,not every resolution.
+No performance claim without a comparison;geometry/reachability is the outcome.
 
-## Dependent work and checkpoints
+## Review, continuation and boundaries
 
-1. **Join the active-input contract and actual input producers.** Read the
-   existing scenario and its exact native retarget evidence,then the production
-   command/tick callers. Name what is already supported and the missing causal
-   edge. Produce one command-time same-entity snapshot: active old destination,
-   route/index, published float/current/pending cell, heading/turn state,
-   processed clock/tick phase,selected entity and camera/input coordinates.
-   Determine which fields are actual contract inputs rather than requiring a
-   broad dump. Reuse a complete retained case; otherwise capture ONE gated
-   disposable ordinary second click while motion is demonstrably active.
-   Successful delivery control and before/after samples must distinguish
-   replacement from an input that arrived only after the old arrival.
-   Compare from identical command-time inputs,not the initial spawn or an
-   arbitrary later in-flight sample. Observe a downstream changed trajectory
-   and settled replacement arrival,not only a stored destination.
-   Target choice is bounded to existing direct routes and known cells; use
-   existing selected-entity identity and snapshots,not new natural admission.
-   Static semantics may settle a remaining field;runtime only where material.
-   Do not impose INT3 if read-only sampling and ordinary input can resolve it.
-2. **Integrate only demonstrated transition gaps.** Continue directly into
-   the existing command/route/tick consumer. Native-backed replacement must
-   preserve or change timing,turning,float/velocity and route state as actually
-   recovered; no teleport,snap-to-cell,restart-from-spawn or invented pause.
-   Reject unsupported new targets without discarding the previously accepted
-   active route. Keep owner/party/dialogue/items/policy unchanged. If current
-   code already implements the proven case,retain it and state no new behavior;
-   do not refactor to manufacture implementation. A local sampling/query issue
-   is repairable in-plan,not a review after one helper. Add a permanent regression
-   only for an uncertain/demonstrated consumer-visible boundary,not copied data.
-3. **Exercise the intended consumer on ONE final revision.** In real Tk at
-   realized1024×768 and512×384,drive ordinary canvas input: start a direct
-   movement,issue the supported replacement BEFORE old arrival,observe a
-   visible changed course/continued motion and settle at the new target.
-   Then issue a subsequent valid current-camera command and observe arrival.
-   Read live mover identity/state and actual rendered scene,not a helper return.
-   Separately issue an actually unsupported target while motion is active:
-   visible refusal,no accepted-destination/clock/float reset at that input,
-   original motion continues;then a valid ordinary click is accepted. Scheduled
-   elapsed movement is not itself forbidden mutation;sample command boundary
-   separately from later ticks. Do not invent frozen time to make equality pass.
-4. **Prove the replacement connection and required input load-bearing.**
-   Ablate ONLY active-command replacement,not all initial motion/input,then
-   attempt the same second click while the first movement is active. The old
-   destination continues and the new target is not falsely published. Restore
-   that connection in-session and retry a supported second command while motion
-   is active;observe replacement and arrival. Keep all other behavior identical.
-   Separately remove or corrupt ONE actually required scenario/occupancy input
-   FILE in a project-local/disposable input copy,drive the REAL loader,observe
-   refusal before an unsupported session/mover is published,restore that SAME
-   path byte-exact and ordinarily relaunch/retry. No synthetic resolver exception,
-   private-cache reset,alternate-path success or fake missing-file report.
-   The restored ordinary session must exercise the same active transition.
+Review by1159 after three starts above1156,or early only on achieved outcome,
+materially invalidated route/scope,necessary protected-file change,or repeated
+equivalent failures with no useful in-plan alternative. Local Tk/query/capture
+issues are repairable in-plan;do not split this into one-query cycles or review
+after every helper. Every failed/interrupted start counts;hard max10.
 
-These checkpoints are dependent work,not one-start quotas. Implementation and
-acceptance may share a start. Do not turn this into a new capture framework,
-whole-module census,full VM,arbitrary route exploration or general collision
-work. If the retained direct-route subset cannot provide a genuine in-flight
-ordinary replacement,record the exact input/guard/lifecycle limitation;never
-substitute two sequential settled commands or widen into parked C044.
+Before each start reread live STATE/sole NEXT,plan/status and STOP/primary gates.
+Use only the operator-selected existing OMP /loop or isolated official OpenCode
+/ralph-loop. No second primary,new driver,scheduler,watcher or model-role change.
+Only operator clears STOP;continue does not clear pause/STOP. Prior native
+stop/exit,requests/children and owner/session/process facts are required before
+handoff. This bounded specialist is not a primary and starts no RE.
 
-## Completed means
-
-One native-backed SAME-entity active-command case and actual required inputs
-feed the existing production consumer. Both realized scales demonstrate an
-ordinary pre-arrival second click,observable replaced motion/new arrival,
-rejected-command continuity,restored connection and same-session active retry,
-real required-file refusal/exact restoration/ordinary retry,and subsequent
-current-camera input. All arms use one pinned final module/harness/scenario/
-configured-input revision with distinct artifacts and before/after pins.
-Run the real mainloop with separately scheduled phases;inspect actual desktop
-captures with scene/controls readable;normal Quit with no callback exception.
-Keep native/static-backed calculation,captured/admitted inputs and PORT_ONLY
-presentation separate. Claim only the demonstrated direct-route transition.
-
-A stored destination assertion,two commands separated by old-target arrival,
-unit-only replay,unmatched in-flight samples or screenshots without observing
-the trajectory are not consumer acceptance. No whole navigation/native-save/
-natural-world/appearance parity claim. Existing C045 removal and C044 route
-acceptance remain false;this task does not repair their closures.
-
-## Review, safety and lifecycle
-
-N3 is an interval maximum,not a quota;review by1153 at three starts above1150,
-with all four earlier starts retained,or early only on achieved outcome,
-materially invalidated route/scope,necessary protected-file change or repeated
-equivalent failures with no useful in-plan
-alternative. Missing data/one failed local query is not automatically early
-review. The cycle hard ceiling is10 unique starts;at the ceiling close honestly
-and select a distinct outcome,never rename an unresolved transition for budget.
-
-No measured optimization promised. C045's ten static-only starts/zero consumer
-arms are a workload proxy,not speedup evidence. Prefer existing inputs/callers,
-one matched contract and direct consumer integration over per-helper reviews.
-
-Before EACH mutation verify destination within resolved project_root and
-outside all authoritative/legacy roots;runtime changes only under work,not
-disposable/base. Fresh live mode,STOP,sole-primary/session/foreground ownership
-and cleanup gates before native work. No stale-PID actions,unsafe actor join,
-protected-data write,privilege/security bypass,global persistence,new driver,
-scheduler/watcher or specialist model-route change.
-
-Current review:reviews/review-RE-C046-r1.md.
-Verbatim r1 plan/pre-revision reports/global/actions:reviews/archive/RE-C046/.
-Revision disposition:reviews/archive/RE-C046/revision1-closure.json,
-cycle_closed:false. Recovery:
-reviews/transitions/RE-C046-r1-to-r2.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C046-r1-to-r2.json.
-Default verifies specialist bridge role/identity/success/actual usage/result,
-runs verify-revision,aligns STATE/sole NEXT,then revise/status. No closed-cycle
-activation,report reset or reporter. Reviewer does not begin,launch runtime/
-tests/builds/agents,stage or commit. LOOP unchanged.
-
-Explicit continue selects ONE existing native primary:OMP /loop or isolated
-OpenCode1.19.3/OmO4.14.1 /ralph-loop. Shared standing authorization does not
-clear STOP/pause,review/reporting or handoff gates. Verify prior native stop/
-exit,requests/children/specialists and owner/session/process facts before
-transfer;process absence/stale PID alone is insufficient. Resume existing
-unfinished accounting,never duplicate a begin. Re-read live STATE/plan/status
-before substantive work;no new user approval. UA-C023-ATTACH optional/dormant;
-UA-OMO-VERSION fulfilled. Whole project incomplete.
+Latest review:`reviews/review-RE-C046-r3.md`.
+Final C046 archives/closure/proof:`reviews/archive/RE-C046/`.
+Recovery:`reviews/transitions/RE-C046-to-RE-C047.pre-transition.json`.
+Ready transition LAST:`reviews/transitions/RE-C046-to-RE-C047.json`.
+Reporter inputs:`reviews/archive/RE-C046/reporter-inputs.json`.
+Parent verifies bridge role/definition/execution/actual usage/result and hashes,
+runs verify-transition,aligns factual STATE,activates,and dispatches/waits for
+one verified OMP @task C046 result before1157. No C045 reporter repetition.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only blocker.
+Whole project incomplete. Reviewer leaves STATE,LOOP,status,RESULTS_RU,evidence
+and implementation untouched;no runtime/tests/builds/agents/staging/commit.

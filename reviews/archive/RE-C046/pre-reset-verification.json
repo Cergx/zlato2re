@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C046",
+  "final_revision": 3,
+  "verified_before_owner_replacement": true,
+  "archives_byte_exact": true,
+  "counted_starts": [1147,1148,1149,1150,1151,1152,1153,1154,1155,1156],
+  "finalized_reports": [1147,1148,1149,1150,1151,1152,1153,1154,1155,1156],
+  "unfinished": [],
+  "canonical_body_verification": [
+    {"iteration":1147,"outcome":"partial","body_sha256":"d23a359f75489a8e943b3f4e2e382e5e72aa5cd0d0f9879def622cca74ffcf9e","verified":true},
+    {"iteration":1148,"outcome":"partial","body_sha256":"755dc0c792e06e0360a118a5ab2b69b87699e9b3fe099677385a77fd194ef160","verified":true},
+    {"iteration":1149,"outcome":"partial","body_sha256":"4d22072372da1e1900056890a9a09995b093d7862c0ee3e74677971c95284de5","verified":true},
+    {"iteration":1150,"outcome":"partial","body_sha256":"f79b92fa554d96d8fce75a19394f4505ae8401c2a658fa1ccb44ed8cd956c698","verified":true},
+    {"iteration":1151,"outcome":"partial","body_sha256":"057b1295ffa3be8e3ca1c3a3693cff070797c9189b223854904dc16fd66cd837","verified":true},
+    {"iteration":1152,"outcome":"partial","body_sha256":"ed332fefc4184f54606af42be598b6691da759bd2db47cdfd6a43e08d1008f2e","verified":true},
+    {"iteration":1153,"outcome":"partial","body_sha256":"c61ddfc3cdc322d9a304801a86c1caa6d1757689a711218c83686972967180ea","verified":true},
+    {"iteration":1154,"outcome":"partial","body_sha256":"6d93311970953af601782b750c09647a503ad1f68154b3458695e0b32473606e","verified":true},
+    {"iteration":1155,"outcome":"partial","body_sha256":"c8b94c78336a959ae0fd0f36d75beeba3332fdd51774a8a8cba0ba518a8e16c6","verified":true},
+    {"iteration":1156,"outcome":"interrupted","body_sha256":"a5cacaad8d52ca7bb166d2ae72c75c8a89b67b4420834e9747c93270bb5203c6","verified":true}
+  ],
+  "archive_hashes": {
+    "task-plan-r3.md":"e0a308dd78a352ba003f103927569253735fa4a0883ed1d4843c2aaa4987667f",
+    "iteration-reports.md":"b11fb950b0326a59b54f80cb8b1be391388e38a01ea6d5597f74242b4cebd123",
+    "global-plan-before-close.md":"2de2dcc60969cff0179b28f213011af12307fe74a98f403028104d12f78fec06",
+    "user-actions-before-close.md":"345134c1a1bf6963ff48bc5f88b0749bc7a3b438fb73637c37f9280d7d42c7a1"
+  },
+  "restored_required_file": {
+    "path":"runs/iteration1156-c046-final-matrix/scenario-copy-scale1-attempt02/slot1-rl5-terrain-detours.json",
+    "source":"evidence/scenarios/slot1-rl5-terrain-detours.json",
+    "present_sha256_equal":"483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+    "ordinary_retry_verified":false
+  },
+  "scope":"Read/hash/accounting checks only; no rerun of failed experiment or native/Tk launch."
+}

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C046-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C046",
+  "next_cycle": "RE-C046",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 1153,
+  "preserved_iterations": [
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+  ],
+  "review_path": "reviews/review-RE-C046-r2.md",
+  "review_sha256": "23abfef1f31aa47838c34e0b217c21e1ab3daa67c20faea1e6d6c197f3606de2",
+  "next_plan_sha256": "e0a308dd78a352ba003f103927569253735fa4a0883ed1d4843c2aaa4987667f",
+  "global_plan_sha256": "2de2dcc60969cff0179b28f213011af12307fe74a98f403028104d12f78fec06",
+  "user_actions_sha256": "345134c1a1bf6963ff48bc5f88b0749bc7a3b438fb73637c37f9280d7d42c7a1",
+  "reports_sha256": "3c410b20abd3ccf1fe5503c83a1e34bf0e768ff2021d656a78c51c31a010b894",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C046/task-plan-r2.md",
+      "sha256": "023476ba5864b733826c38af9da5522db99977286316f2132edc8efbbcdf98f9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C046/iteration-reports-before-r3.md",
+      "sha256": "f497d118b9715b421c6880b9c03c3cceff9e1b8a4786ef8a0244371c0b4b3025"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C046/revision2-closure.json",
+      "sha256": "454d1edc0cdfd31ef7398e6e0b70e75ebc49193da6a08cb46baeab9b4aa09dcd"
+    }
+  ],
+  "additional_preimage_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C046/global-plan-before-r3.md",
+      "sha256": "48cbda615215c0d8eaac503711193a82f59661e843cc245ca0ebd859682cc8d2"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C046/user-actions-before-r3.md",
+      "sha256": "511df511ab7a803377979f04eeb99619c698ae42421382097c9751b4a1bf2e64"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C046/revision2-closure.json",
+  "disposition_path": "reviews/archive/RE-C046/revision2-closure.json",
+  "disposition_sha256": "454d1edc0cdfd31ef7398e6e0b70e75ebc49193da6a08cb46baeab9b4aa09dcd",
+  "verification_path": "reviews/archive/RE-C046/revision3-verification.json",
+  "verification_sha256": "307e8378d38777fd7c0999223e9f10fd6878aff870b94e64ecb62762640ddba2",
+  "recovery_path": "reviews/transitions/RE-C046-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "4d0e9fcf458f88fcadeb7c7d987c4d4e008fec00103ad616cf583157d584a27b",
+  "acceptance_met": false,
+  "baseline_iteration": 1146,
+  "cycle_started_iterations": 7,
+  "partial_iterations": [
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1147,
+    1153
+  ],
+  "old_interval_starts_consumed": 3,
+  "old_interval_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "first_unused_iteration": 1154,
+  "review_by_iteration": 1156,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "remaining_after_full_successor_interval": 0,
+  "report_reset": false,
+  "reports_only_control_revision_metadata_changed": true,
+  "reporter_required": false,
+  "closed_cycle_reporter_input_paths": [],
+  "requires_activation": false,
+  "application_owner": "default",
+  "routing_usage_verification": "Parent independently verifies completed bridge role/definition identity/success/actual usage/nonempty result. This owner receipt does not certify specialist execution.",
+  "state_alignment_path": "reviews/review-RE-C046-r2.md#owner-artifacts-and-default-statenext-alignment",
+  "state_alignment_instructions": [
+    "Keep factual high-water1153 and all seven PARTIAL findings, failed harness attempts and original acceptance:false.",
+    "Preserve1151 bounded STRONG_INFERENCE and reconstructed occupancy basis; do not claim raw native grid/pending/index equality or coerce either cell.",
+    "Record1152/1153 readable paired refusal and both-scale current-camera arrival; camera/presentation PORT_ONLY, scale1 Quit pointer visibility unproven.",
+    "Replace sole NEXT pending-review dispatch with RE-C046r3/G2,N3,baseline1146,review1153,new0/3,cycle7/10,next1154,reviewby1156.",
+    "Complete replacement-only connection ablation/restoration and real required-file refusal/byte-exact same-path restoration/ordinary retry, then the original full two-scale matrix on one final pin.",
+    "At10 starts close honestly; no r4 extension, same-outcome rename, activation, report reset, or reporter for this revision."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C046-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C046-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify specialist execution/result;verify-revision;align factual STATE/sole NEXT;revise/status. Pending review remains default-owned until applied.",
+  "unresolved_blocker": "No user-only blocker. Original acceptance remains false: unexecuted replacement-only connection and actual-file recovery controls; final one-pin full matrix and honest bounded native-input assessment still required.",
+  "reviewer_verification": "Preimages/disposition/recovery preceded replacement; seven starts/reports preserved byte-exact after control line; original outcome/checkpoints/completed-means unchanged;13 nonowner pins unchanged; ready receipt written last. No substantive RE/runtime/tests/builds/agents/staging/commit."
+}

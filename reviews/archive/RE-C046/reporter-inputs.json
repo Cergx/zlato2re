@@ -1,0 +1,33 @@
+{
+  "schema":1,
+  "kind":"closed_cycle_reporter_inputs",
+  "cycle_id":"RE-C046",
+  "final_revision":3,
+  "status":"partial",
+  "acceptance_met":false,
+  "iteration_range":[1147,1156],
+  "counted_starts":10,
+  "partial_iteration_ids":[1147,1148,1149,1150,1151,1152,1153,1154,1155],
+  "interrupted_iteration_ids":[1156],
+  "failed_iteration_ids":[],
+  "unfinished_iteration_ids":[],
+  "required_first_reads":["AGENTS.md","docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"],
+  "dispatch_after":"Only after parent independently verifies strategist bridge execution,verify-transition,STATE alignment and successor C047 activation. ONE fresh existing re-results-reporter via OMP @task;wait/verify/acknowledge unique completed C046 result before1157. Do not dispatch from strategist.",
+  "archived_task_plan":"reviews/archive/RE-C046/task-plan-r3.md",
+  "archived_reports":"reviews/archive/RE-C046/iteration-reports.md",
+  "closure_path":"reviews/archive/RE-C046/closure.json",
+  "review_path":"reviews/review-RE-C046-r3.md",
+  "transition_receipt":"reviews/transitions/RE-C046-to-RE-C047.json",
+  "selected_evidence":["evidence/product-iteration-1151.json","evidence/product-iteration-1153.json","evidence/product-iteration-1154.json","evidence/product-iteration-1155.json","evidence/product-iteration-1156.json"],
+  "selected_actual_results":["runs/iteration1155-c046-retry-observer/retry-scale1/viewer-result.json","runs/iteration1155-c046-retry-observer/retry-scale2/viewer-result.json"],
+  "successor_context_only":"AUTONOMOUS_RE_TASK_PLAN.md",
+  "output_contract":"Only AUTONOMOUS_RE_RESULTS_RU.md and own temporary artifacts. One cycle_result marker for RE-C046,normally60-120 Russian words. Check duplicates/repair incomplete tail;never append duplicate. No STATE/plans/status/evidence/implementation/runtime/tests/agents/staging/commit. Parent owns acknowledgement.",
+  "required_facts":[
+    "C046 CLOSED PARTIAL finalr3/G2,1147-1156=10/10:nine PARTIAL reports,1156 INTERRUPTED,no unfinished/failed IDs;intervals4+3+3. Original acceptance false;all starts and bodies preserved.",
+    "Retained native direct retarget and both-scale port replacement/refusal/continuity/retry,post-pan continuation and separate connection-only ablation/restoration/arrival supported;no new production movement behavior or native-game run.",
+    "1156 actual scale1 missing-file load refusal happened before Tk and same-path bytes were restored. Parent path-string assertion prevented refusal JSON and all Tk phases;no ordinary retry,scale2 recovery,final common-pin matrix or completed native-input assessment. Do not upgrade interrupted to completed.",
+    "Native cell-timing explanation remains STRONG_INFERENCE;raw grid/pending/index equality unproven. Captured/admitted inputs and PORT_ONLY sprite/camera/presentation remain;pixel reconstruction not native parity.",
+    "Original replacement/loader/matrix outcome parked at ceiling,not renamed. Successor C047r1/G6/N3 repairs independent ordinary full-scene layout and pointer-accessible status/controls/Quit,not C046 acceptance. Scale1 clipped root measured bottom1104 on1080 desktop;ordinary Quit callback is not pointer-access proof.",
+    "No comparative optimization/speedup measurement or new user-only prerequisite. C043 stays completed,earlier partial closures unchanged,whole project incomplete. Cite final review."
+  ]
+}

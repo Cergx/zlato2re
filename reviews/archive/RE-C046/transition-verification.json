@@ -1,0 +1,40 @@
+{
+  "schema":1,
+  "transition_id":"RE-C046-to-RE-C047",
+  "kind":"strategist_pre_ready_transition_verification",
+  "closed_cycle":"RE-C046",
+  "next_cycle":"RE-C047",
+  "checks":{
+    "resolved_project_and_protected_destination_guards_passed":true,
+    "final_plan_and_reports_archived_before_replacement":true,
+    "all_four_preimages_byte_exact_and_hash_stable":true,
+    "canonical_report_body_hashes_verified":10,
+    "counted_starts":10,
+    "finalized_reports":10,
+    "partial_iteration_ids":[1147,1148,1149,1150,1151,1152,1153,1154,1155],
+    "interrupted_iteration_ids":[1156],
+    "unfinished_iteration_ids":[],
+    "closure_matches_actual_markers":true,
+    "review_hash_matches_closure":true,
+    "new_plan_baseline_matches_factual_state_high_water":1156,
+    "new_plan_revision":1,
+    "new_plan_N":3,
+    "new_report_header_empty_for_C047":true,
+    "review_remains_pending_for_parent":true,
+    "successor_is_distinct_production_ui_outcome_not_C046_rebudget":true,
+    "C046_acceptance_met":false,
+    "whole_project_complete":false
+  },
+  "final_owner_sha256":{
+    "review":"f684dbc6b3efde2ccbf573cf7196dbe9a0cc40377a40ea8e0a6322e05a414048",
+    "task_plan":"ce1364c768d46fff767d373a635741e0bc5f4b0e83ba24299888354084bc2e06",
+    "global_plan":"2c1078acd25b95359324c204da2d71a5d267ca1445024f8cb698337be0d8877d",
+    "user_actions":"0b597eff7247b5646885a3c7dc02b9ce066ad01aa3dbc778deed0372bd1f42fa",
+    "new_reports":"ddda9c5dae3c120493cebf64aee033cada191edcc835e3272be0e498fa4134a7",
+    "closure":"f1b5ebb7f9082f9c76725fc9353c394f0ac690fc4c68e9d32dab1f326fa41462"
+  },
+  "ready_receipt_written_after_this_record":"reviews/transitions/RE-C046-to-RE-C047.json",
+  "post_ready_check":"python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C046-to-RE-C047.json",
+  "parent_required":"Independently verify specialist bridge receipt/result,verify-transition,align factual STATE/NEXT,activate,dispatch ONE C046 reporter,verify its unique complete result and acknowledge before1157. No activation/reporting performed by strategist.",
+  "scope":"Only reviewer-owned plans/actions/review/archives/report-reset/transition files;no RE start,runtime,tests,builds,agents,git staging or commit. Existing STATE/status/LOOP/RESULTS_RU/evidence/implementation left untouched."
+}

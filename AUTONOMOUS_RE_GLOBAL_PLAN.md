@@ -92,13 +92,19 @@ Static source/removal/reset/evaluator/host-caller contracts,not executable
 removal/live-owner/UI or causal continuation. Candidate0x00417FB8 reaches the
 dispatcher,not an identified ordinary event. P387 lifecycle/consumer UNKNOWN.
 Park original outcome at hard ceiling;no r5 or renamed dispatcher/removal hunt.
-**RE-C046r2/G2,N3**,original baseline1146,review1150,new0/3,cycle4/10,
-next1151,reviewby1153.1147–1150 all PARTIAL;no unfinished IDs. Both-scale port
-active DIRECT replacement and occupied[76,76] refusal/continuity/retry arrived
-cleanly. Native/port cell[70,78]/[69,78] and separate raw frames remain unresolved.
-Original acceptance:false. Join load-bearing command-time inputs,then one
-frozen two-scale replacement/connection/file-recovery/current-camera matrix;
-scale1 refusal readability remains open. No C044/C045 repair;project incomplete.
+**RE-C046 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1147–1156=10/10.**
+Nine PARTIAL canonical reports and1156 INTERRUPTED,no unfinished/failed IDs;
+r1=4,r2=3,r3=3,original baseline1146,final review1153/N3. Bounded native direct
+retarget,both-scale calculated replacement/refusal/continuity/retry,post-pan
+continuation and separate connection-only restoration/arrival supported.
+1156 observes scale1 required-file refusal and exact same-path restoration,
+not ordinary retry,scale2 recovery,final joined matrix or finished native-input
+assessment. No new production movement behavior. Park original acceptance,
+not r4 or renamed loader/matrix continuation;native cell/grid limits remain.
+**RE-C047r1/G6,N3**,baseline/review1156,new0/3,cycle0/10,next1157,
+reviewby1159:ordinary RL_5 production layout with full scene,readable status
+and pointer-accessible controls/Quit within measured desktop work area.
+Explicitly PORT_ONLY usability,not native UI or C046 acceptance repair.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -188,7 +194,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 partial966–973. STATE retains sole NEXT/high-water1150.
+C018 partial966–973. STATE retains sole NEXT/high-water1156;parent aligns NEXT after review.
 
 ## Objective and completion criteria
 
@@ -225,12 +231,13 @@ camera switches, inventory seed1/reset0 and checkpoint admission/pause policy ar
 PORT_ONLY. RL_5 is a measured movement scenario, not general saved-world restore.
 No unrestricted VM, natural equipment/combat/trade, general travel or native save.
 
-Active G2 C046r2/N3 retains the original active-command outcome and four starts.
-Existing command_screen logic delivers selected both-scale port replacement
-and occupied-refusal continuity/retry;not new production movement or native parity.
-Resolve the bounded command-time cell/frame join,then complete the original
-frozen matrix with readable status,connection/file restoration and later input.
-No C044 crossing/segment-collision capture or C032/C043 acceptance reopening.
+Active G6 C047r1/N3 targets an independently useful production UI defect:
+full-size scene plus long vertically packed notices/controls exceed the desktop.
+1155 scale1 root bottom1104 exceeds1080 display;historical harness reflow and
+ordinary Quit callbacks do not prove pointer accessibility. Preserve scene
+dimensions/provenance and correct widget-local ground input;make status and
+existing controls ordinarily reachable. No native capture,physics/route change,
+C046 final-matrix completion or earlier partial-closure repair under this ID.
 
 ## Strategy and major blockers
 
@@ -823,29 +830,38 @@ observed workload proxies,not measured CPU/token/cost comparisons or speedup.
 At the hard ceiling park original removal and its dispatcher-trigger dependency.
 No r5 or same-task rename;no VM/corpus census or substitute success fixture.
 
-C046 is DISTINCT G2 active-input behavior: replace a live selected-Hero
-destination with an ordinary second command before old arrival,and preserve
-the original motion under a refused second command. Use already supported
-DIRECT routes only;no plan_bounded expansion,crossing or collision campaign.
-Reuse GroundMovement.command_screen/advance,existing command-timing/retarget
-scenario and actual input producers. Existing replacement code may already
-suffice;change only demonstrated gaps and report no new behavior where true.
-Join exact same-entity command-time float/cell/heading/clock/route and ordinary
-input,then compare the downstream trajectory/settled replacement arrival.
-Unmatched later in-flight states and sequential settled commands are not proof.
-Deliver one frozen realized-scale1/2 real-Tk ordinary replacement/refusal-
-continuity/connection-only ablation-restoration/real-file refusal-exact-
-restoration/ordinary retry/current-camera continuation/clean-Quit matrix.
-Detailed acceptance unchanged in TASK_PLAN;C046r2 N3 above1150,next1151,
-reviewby1153,cycle4/10. All four PARTIAL starts and reports remain immutable.
-1149/1150 prove port behavior using a separately captured occupancy frame,
-not native/port current_cell equivalence. Resolve the load-bearing input join;
-finish one final pinned matrix,not a collage of historical harness revisions.
-1150 scale1 refusal status is clipped below the desktop;keep full scene sizes
-and make status/controls readable. Renderer reconstruction is not native parity.
+C046 closes PARTIAL finalr3 at1147–1156=10/10,nine PARTIAL plus1156
+INTERRUPTED;all finalized,no unfinished/failed IDs,intervals4+3+3.
+Existing command_screen behavior delivered bounded active replacement and
+refusal/continuity/retry at both scales;1153 added post-pan continuation and
+1155 separate command-only ablation/restoration/arrival. These are retained
+consumer observations,not newly implemented production movement.
+1151's cell timing remains STRONG_INFERENCE,reconstructed same-frame actor
+occupancy supports the bounded direct route,not raw native grid/pending/index
+equality. Renderer reconstruction is not independent/native pixel parity.
+1156 scale1 missing-file probe refused before Tk and same-path bytes match
+source,but parent path-string assertion failed before recording/running matrix.
+Required ordinary retry,scale2 recovery,final one-pin full matrix and final
+native-input assessment remain incomplete. Original acceptance false;park it.
+No r4 or renamed replacement/loader/final-matrix campaign at the hard ceiling.
+
+C047 is a DISTINCT G6 ordinary-production usability repair,not movement RE.
+Measured1155 scale1 root[20,43,1154,1104] on1920×1080 and visibly clipped
+desktop output identify a recurring bottleneck. Production vertically stacks
+full scene,notices/status and controls;Quit is packed last.1152/1153 observer
+repacking did not repair the user surface or prove pointer-accessible Quit.
+Use the existing Tk stack and ordinary CLI;default chooses a minimal bounded
+control/status layout or scrolling after reproduction. Preserve full requested
+scene dimensions,accessible complete notices,existing control functions and
+widget-local world/camera mapping. Verify dynamic read-only content,long refusal
+status,current-camera settled input and actual visible pointer Quit at both
+scales on one final revision. No callback-only/off-screen-input substitute,
+harness layout mutation,scene shrink,new framework or native UI parity claim.
+Shared L1_3 layout callers need smoke only if affected;do not reopen their RE.
+N3 above1156,next1157,reviewby1159. No measured optimization promised.
 C038 AI,C039 aggregate,C040 native-output/capacity,appearance,rarity,voice,travel,
-native892/900,C020 L1_3 terrain,C042 checkpoint,C044 crossing and C045 removal
-remain parked. C046 does not retroactively repair any prior partial closure.
+native892/900,C020 L1_3 terrain,C042 checkpoint,C044 crossing,C045 removal and
+C046 active replacement acceptance remain parked;prior closures unchanged.
 Either operator-selected native environment may continue after verified handoff;
 an explicit continue selects its receiving environment,never two primaries.
 Prior native stop/exit,request/child inactivity,owner/session/process reconciliation
@@ -868,32 +884,28 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest genuine-cycle review:reviews/review-RE-C045-r4.md,**close_partial**,
-acceptance_met:false,cycle_closed:true. C0451137–1146=10/10 unique starts;
-ten PARTIAL canonical reports,no unfinished/failed/interrupted IDs.
-Original baseline1136;final review1143/N3,final interval1144–1146=3/3.
-Verbatim finalr4 plan/reports/global/actions:reviews/archive/RE-C045/.
-Prior revision closures remain cycle_closed:false;closure.json closes C045.
-Pre-reset byte/accounting proof:reviews/archive/RE-C045/pre-reset-verification.json.
-Recovery:reviews/transitions/RE-C045-to-RE-C046.pre-transition.json.
-Ready receipt LAST:reviews/transitions/RE-C045-to-RE-C046.json.
-Reporter assignment:reviews/archive/RE-C045/reporter-inputs.json.
-Current in-cycle review:reviews/review-RE-C046-r1.md,revise_approach,
-cycle_closed:false,acceptance_met:false. C046r2/G2,N3,baseline1146,
-review1150,new0/3,cycle4/10,next1151,reviewby1153. Six starts remain.
-Verbatim r1 preimages and revision1-closure.json:reviews/archive/RE-C046/.
-Recovery:reviews/transitions/RE-C046-r1-to-r2.pre-revision.json.
-Ready revision LAST:reviews/transitions/RE-C046-r1-to-r2.json.
-Default verifies completed bridge role/identity/success/actual usage/result,
-verify-revision,aligns factual STATE/sole NEXT,then revise/status. No activation,
-report reset or reporter for this open-cycle revision;do not repeat C045 reporting.
-Pending status remains default-owned. C043 stays completed;C0421122 stays
-interrupted;older closures stand.
-Whole project incomplete;no new user-only blocker or approval gate.
-Common lifecycle/STOP/one-primary gates apply in both environments;driver-
-specific guidance is in LOOP and active TASK_PLAN. Specialists remain OMP
-@slow/@task via existing bridge;model routes are user-owned,no provider/model/
-thinking-level gate or configuration change. STATE/status/results/evidence/
-code/LOOP/history untouched by reviewer. No runtime/tests/builds/agents/staging/
-commit/driver launch. Only operator clears STOP.
-No extra approval,new driver,scheduler,watcher,adapter or project-done claim.
+Latest genuine-cycle review:`reviews/review-RE-C046-r3.md`,**close_partial**,
+acceptance_met:false,cycle_closed:true. C0461147–1156=10/10 unique starts:
+nine PARTIAL and1156 INTERRUPTED,no unfinished/failed IDs;intervals4+3+3.
+Original baseline1146;final review1153/N3,final interval1154–1156=3/3.
+Verbatim finalr3 plan/reports/global/actions:`reviews/archive/RE-C046/`.
+Archived historical7/10 prose is reconciled by actual markers/closure,not edited.
+Prior revision closures stay cycle_closed:false;closure.json closes C046.
+Pre-reset byte/accounting proof:`reviews/archive/RE-C046/pre-reset-verification.json`.
+Recovery:`reviews/transitions/RE-C046-to-RE-C047.pre-transition.json`.
+Ready receipt LAST:`reviews/transitions/RE-C046-to-RE-C047.json`.
+Reporter inputs:`reviews/archive/RE-C046/reporter-inputs.json`.
+Successor C047r1/G6/N3,baseline/review1156,new0/3,cycle0/10,next1157,
+reviewby1159. Parent verifies bridge role/identity/success/actual usage/result,
+verify-transition,aligns factual STATE/sole NEXT,then activate/status. Dispatch
+ONE fresh existing OMP @task C046 reporter after activation;wait/verify unique
+complete result and acknowledge before1157. No repeated C045 reporting.
+Pending/ack status stays default-owned. C043 stays completed;C0421122 and
+C0461156 remain interrupted;older closures stand. Whole project incomplete.
+No new user-only blocker/approval gate;UA-C023-ATTACH optional/dormant and
+UA-OMO-VERSION fulfilled. Common lifecycle/STOP/one-primary gates apply in both
+environments;driver guidance in LOOP/active TASK_PLAN. Specialists remain OMP
+@slow/@task through existing bridge;operator owns model routes.
+STATE/status/results/evidence/code/LOOP/history untouched by reviewer.
+No runtime/tests/builds/agents/staging/commit/driver launch. Only operator clears
+STOP. No extra approval,new driver,scheduler,watcher,adapter or project-done claim.

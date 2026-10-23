@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C046",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 1146,
+  "review_baseline": 1150,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "iteration_range": [
+    1147,
+    1153
+  ],
+  "interval_iteration_range": [
+    1151,
+    1153
+  ],
+  "preserved_iterations": [
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+  ],
+  "cycle_started_iterations": 7,
+  "partial_iterations": [
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1153,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1154,
+  "review_by_iteration": 1156,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "remaining_after_full_successor_interval": 0,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Useful bounded progress:1151 inferred cell timing and checked the direct route under reconstructed same-frame actor occupancy;1152 made refusal readable;1153 proved current-camera continuation. Finish replacement-only ablation/restoration and actual required-file recovery plus the original one-final-pin both-scale matrix. Native raw occupancy/pending/index equivalence remains unproven. No outcome replacement or weaker acceptance."
+}
