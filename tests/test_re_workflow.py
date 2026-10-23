@@ -155,10 +155,54 @@ class TestCycleWorkflow(unittest.TestCase):
         self.assertEqual(self.get(w.REPORTS), reports_before)
         self.put(w.RESULTS, prefix + 'Результат учебной фикстуры, не игровое исследование.\n<!-- /re-result -->\n')
         self.assertEqual(w.reported(self.root, 'C1')['decision'], 'report_acknowledged')
+        self.assertNotIn('"recorded_utc"', self.get(w.RESULTS))
         self.assertEqual(w.reported(self.root, 'C1')['decision'], 'already_acknowledged')
         self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'already_activated')
         self.assertIsNone(w.read_status(self.root)['reporting'])
         self.assertEqual(w.begin(self.root, 948)['decision'], 'start_recorded')
+
+    def test_recorded_utc_is_accepted_and_preserved_on_ack_retry(self):
+        self.transition(); w.activate(self.root, 'receipt.json')
+        self.assertEqual(
+            w.validate_recorded_utc('2025-01-02T03:04:05Z').utcoffset().total_seconds(),
+            0)
+        recorded_utc = '2025-01-02T03:04:05.678901+00:00'
+        metadata = {'kind': 'cycle_result', 'cycle_id': 'C1',
+                    'recorded_utc': recorded_utc}
+        source = ('<!-- re-result ' + json.dumps(metadata, separators=(',', ':'))
+                  + ' -->\nРезультат учебной фикстуры.\n<!-- /re-result -->\n')
+        self.put(w.RESULTS, source)
+        self.assertEqual(w.reported(self.root, 'C1')['decision'], 'report_acknowledged')
+        self.assertEqual(self.get(w.RESULTS), source)
+        self.assertEqual(w.reported(self.root, 'C1')['decision'], 'already_acknowledged')
+        self.assertEqual(self.get(w.RESULTS), source)
+        self.assertEqual(json.loads(re.search(
+            r'<!-- re-result (\{[^\n]*\}) -->', self.get(w.RESULTS)).group(1))[
+                'recorded_utc'], recorded_utc)
+
+    def test_invalid_recorded_utc_keeps_reporting_pending(self):
+        self.transition(); w.activate(self.root, 'receipt.json')
+        invalid_values = (
+            '2026-02-30T12:00:00+00:00',
+            '2026-10-23T21:00:00',
+            '2026-10-23T21:00:00+02:00',
+            'not-a-timestamp',
+            123,
+        )
+        for value in invalid_values:
+            with self.subTest(recorded_utc=value):
+                metadata = {'kind': 'cycle_result', 'cycle_id': 'C1',
+                            'recorded_utc': value}
+                source = ('<!-- re-result '
+                          + json.dumps(metadata, separators=(',', ':'))
+                          + ' -->\nРезультат учебной фикстуры.\n'
+                          + '<!-- /re-result -->\n')
+                self.put(w.RESULTS, source)
+                with self.assertRaisesRegex(w.WorkflowError, 'recorded_utc'):
+                    w.reported(self.root, 'C1')
+                self.assertEqual(self.get(w.RESULTS), source)
+                self.assertIsNotNone(w.read_status(self.root)['reporting'])
+
 
     def test_default_accounting_does_not_rewrite_owner_plans_or_russian_results(self):
         self.put(w.RESULTS, 'Existing reporter-owned result.\n')

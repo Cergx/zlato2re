@@ -320,15 +320,24 @@ main limitation and detailed review reference. Say explicitly if no gameplay was
 added. Optimization results require measured comparison or honest `unmeasured`.
 
 Use one block per cycle:
-`<!-- re-result {"kind":"cycle_result","cycle_id":"..."} -->` ...
+`<!-- re-result {"kind":"cycle_result","cycle_id":"...","recorded_utc":"<system-generated UTC ISO 8601 timestamp>"} -->` ...
 `<!-- /re-result -->`. Before append, check cycle ID. Completed duplicate is a no-op;
 repair incomplete tail on retry, never append another copy. Initial bootstrap uses
-`kind:"bootstrap_status",cycle_id:"BOOTSTRAP-946"` and explicitly says it is excluded
+`kind:"bootstrap_status",cycle_id:"BOOTSTRAP-946",recorded_utc:"<system-generated UTC ISO 8601 timestamp>"` and explicitly says it is excluded
 from closed-cycle results. After verifying the completed block, default runs
 `python tools/re_workflow.py reported --cycle <id>`. On failure keep pending marker
 and immutable source archives; retry reporter, not review. Read the new plan and
 slow handoff, update OMP iteration plan, and continue on the next permitted external
 invocation. Setup must end without Iteration947 or `/loop`.
+Every newly added `re-result` block (`cycle_result` and `bootstrap_status`) must
+include `recorded_utc` in its opening JSON marker: UTC ISO 8601 with an explicit
+timezone, obtained from the system clock at first insertion, not cycle finish.
+The reporter has no clock tool: default parent must supply a fresh system-clock
+value immediately before the reporter's single write operation; reporter uses it
+verbatim. On retry, repair or re-confirmation, preserve the existing value
+byte-for-byte; never regenerate it. Historical blocks without the field remain
+valid and must not be backfilled.
+
 
 Reporter preservation guard: use explicit ranged reads and fresh hash-anchored gap
 edits, never a whole-file overwrite of existing results. The reporter definition

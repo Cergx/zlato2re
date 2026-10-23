@@ -52,6 +52,24 @@ def metadata(source, tag):
 def entries(source, tag):
     return [json.loads(s) for s in re.findall(r'<!-- ' + re.escape(tag) + r' (\{[^\n]*\}) -->', source)]
 
+def validate_recorded_utc(value):
+    """Validate an optional legacy-compatible UTC result timestamp."""
+    if (not isinstance(value, str) or not value or value.strip() != value
+            or len(value) <= 10 or value[10] != 'T'):
+        raise WorkflowError(
+            'recorded_utc must be a timezone-aware UTC ISO 8601 date-time')
+    normalized = value[:-1] + '+00:00' if value.endswith('Z') else value
+    try:
+        recorded = datetime.datetime.fromisoformat(normalized)
+    except ValueError as exc:
+        raise WorkflowError(
+            'recorded_utc must be a timezone-aware UTC ISO 8601 date-time') from exc
+    if (recorded.tzinfo is None
+            or recorded.utcoffset() != datetime.timedelta(0)):
+        raise WorkflowError(
+            'recorded_utc must be a timezone-aware UTC ISO 8601 date-time')
+    return recorded
+
 
 def digest(root, name):
     return hashlib.sha256(inside(root, name).read_bytes()).hexdigest()
@@ -375,6 +393,8 @@ def reported(root, cycle):
     if (len(matches) != 1 or len(all_matches) != 1 or not matches[0][1].strip()
             or '<!-- re-result ' in matches[0][1]):
         raise WorkflowError('missing, incomplete or duplicate result: retain pending marker')
+    if 'recorded_utc' in matches[0][0]:
+        validate_recorded_utc(matches[0][0]['recorded_utc'])
     if not pending:
         return {'decision': 'already_acknowledged', 'cycle_id': cycle}
     if pending['cycle_id'] != cycle or matches[0][0]['kind'] != pending['kind']:
