@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_closure",
+  "cycle_id": "RE-C044",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-after-review",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "Four partial starts; supported native staging and calculated four-slice refusal, but no native target route/arrival or production behavior. Iteration1130 is pre-input construction/control failure, not native rejection.",
+  "baseline_iteration": 1126,
+  "review_baseline": 1126,
+  "N": 4,
+  "iteration_ids": [
+    1127,
+    1128,
+    1129,
+    1130
+  ],
+  "iteration_range": [
+    1127,
+    1130
+  ],
+  "counted_iterations": 4,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1127,
+    1128,
+    1129,
+    1130
+  ],
+  "failed_iterations": [],
+  "research_only_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "old_interval_iterations": [
+    1127,
+    1128,
+    1129,
+    1130
+  ],
+  "old_interval_starts_consumed": 4,
+  "old_interval_budget": 4,
+  "cycle_starts_consumed": 4,
+  "cycle_hard_max": 10,
+  "first_unused_iteration": 1131,
+  "successor_review_baseline": 1130,
+  "successor_N": 3,
+  "review_by_iteration": 1133,
+  "remaining_cycle_starts": 6,
+  "remaining_after_full_successor_interval": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C044-r1.md",
+  "review_sha256": "a2d89b2b02b2b27b168b07e5f79616808483e443263c5f3aa55d0ffb7a78c9c9",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C044/task-plan-r1.md",
+      "sha256": "eae66755de3b565d03cdc5e07f72c3000bbc9aa16a238929fb9abb7c71bbd40c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C044/iteration-reports-before-r2.md",
+      "sha256": "3ea6882df48646cca3e61b89fe9ca4732fc6c3634ef117f58667bd6fa2305d68"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C044/global-plan-before-r2.md",
+      "sha256": "19a93bb534ade7ef61c57dec7eff901509535e1848fc531c8eaa8682588859a6"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C044/user-actions-before-r2.md",
+      "sha256": "6b41dd1e273a8918686b25391292116f651ac8a8297f241e647d16a42ef5650d"
+    }
+  ]
+}

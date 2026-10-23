@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C044","revision":1,"status":"active","type":"bounded native-backed RL_5 four-slice-crossing indirect movement and viewer continuation","global_milestone":"G2","baseline_iteration":1126,"review_baseline":1126,"N":4,"latest_review":"reviews/review-RE-C043-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C044","revision":2,"status":"active","type":"bounded native-backed RL_5 four-slice-crossing indirect movement and viewer continuation","global_milestone":"G2","baseline_iteration":1126,"review_baseline":1130,"N":3,"latest_review":"reviews/review-RE-C044-r1.md"} -->
 
 # RE-C044 — One native-backed route outside the four quadrant slices
 
@@ -12,10 +12,12 @@ and settled traversal;recover necessary decisions,integrate only the supported
 structural subset,then continue through the ordinary viewer at scales1/2.
 This is new route-domain behavior,not another completed C043 acceptance pass.
 
-C044r1/G2,N4,baseline/review1126,new0/4,cycle0/10,first unused1127.
-Review by1130 or standing early criteria. N is a maximum,not four tasks to fill.
-Every unique failed/research-only/interrupted start counts;hard maximum10.
-No begin until verified C043 transition/activation AND required C043 reporting.
+C044r2/G2,N3,original baseline1126,review1130,new0/3,cycle4/10.
+Preserve1127–1130:four canonical PARTIAL reports,no unfinished IDs.
+First unused1131;review by1133 or standing early criteria. This interval can
+reach7/10 cycle starts,leaving3;hard maximum10. N is not a task quota.
+Every unique failed/research-only/interrupted start counts. No begin until
+the verified r1→r2 revision is applied;no cycle close or reporter is created.
 
 C043 CLOSED COMPLETED finalr4/G2,acceptance_met:true,1123–1126=4/10.
 Four completed reports,no unfinished IDs;r2=2/4,r3=1/3,r4=1/3.
@@ -54,6 +56,54 @@ and other historical closures are unchanged. No renamed acceptance repair.
   byte-exact restoration,pre/post pins and paired actual desktop captures.
   Prefer its focused executed flow,not copying unrelated dead inherited phases.
   Read applicable native/capture/Tk skills before launch/attach/UI experiments.
+
+## r1 checkpoint and revised capture method
+
+Review:reviews/review-RE-C044-r1.md;decision:revise_approach,acceptance_met:false.
+1127's post-input zero is frame-scoped.1128 observed supported staging arrivals
+and a calculated all-four-false candidate [71,73],but no accepted native target
+route.1129 reconstructed that port result;native refusal cause remains UNKNOWN.
+The apparent sprite overlap is a hypothesis,not native hit-test recovery.
+1130's three launches stopped BEFORE ground input on the external
+allow-ground-input wait;its unused injection never changed that gate or ranking.
+No native candidate result or production behavior was added by1130.
+
+Use the existing readiness/approval protocol as an INTERNAL primary-controlled
+visual checkpoint,not a user permission request and not another blind bypass.
+The primary waits for this attempt's before-command.ready,opens its actual
+before-command screenshot,checks gameplay/no overlay/expected actor context,
+then writes ONLY that fresh attempt's allow-ground-input under project runs.
+Do not precreate/reuse the approval file or approve from an old image. A delayed
+approval does not validate a later command:retain final-pre-down current world,
+actor/party identity,viewport/cursor and route gates for EVERY actual input.
+Keep bounded waits and owned cleanup. The same authorized primary can service
+the existing file during a bounded asynchronous run;no new driver or watcher.
+
+Before another game launch,repair the run-local builder's unused insertion or
+remove that dead proposed bypass in its successor. Exercise the FINAL generated
+runner/sender in no-game validation,not merely the wrapper's compile or manifest:
+unapproved readiness cannot reach input,approved execution reaches the guarded
+sender,and missing/stale frame,cursor mismatch or no candidate still refuses.
+Use existing validation seams;no new harness framework. Pin final generated
+sources and run IDs;do not trust inherited iteration759/1005 prose as actual
+phase evidence. A repeated launch requires a demonstrated change to its cause.
+
+Reuse1128's proven staging route only when the FRESH frame supports each step;
+fixed [78,72]/[70,80] coordinates are not guaranteed clear. Exclude the already
+rejected final [71,73] candidate;select a different current all-four-false case.
+Inspect a current candidate preview for obvious sprite/UI overlap,then resample
+and gate immediately before down. Occupancy separation may guide experimental
+ranking,but60px is NOT a recovered hitbox and must not alter product semantics
+or justify a global negative. If the candidate set empties,record the scoped
+result and stage/reselect through supported commands rather than clicking blind.
+If fresh native input again leaves destination/route unchanged,retain exact
+pre/post image and state;follow the concrete input-dispatch/hit-test/admission
+dependency before equivalent retries. No speculative debugger campaign.
+
+The next useful result is an ACTUAL native target route/traversal/settled arrival,
+not a fourth approval timeout or another offline reconstruction. Once obtained,
+continue producer/caller recovery,integration and the unchanged consumer matrix
+below within this interval;these are dependent work,not separate mandatory starts.
 
 ## Dependent work and checkpoints
 
@@ -128,11 +178,11 @@ checkpoint acceptance or any historical partial-cycle repair.
 
 ## Review,safety and operational constraints
 
-Review after4 new starts above1126 (by1130),or early on achieved outcome,
+Review after3 new starts above1130 (by1133),or early on achieved outcome,
 materially invalidated route/scope,necessary protected-file change,or repeated
-equivalent failures with no useful in-plan alternative. Hard ceiling10 requires
-honest closure/reselection,not another cycle name for the same unfinished edge.
-No new user-approval gate;whole project incomplete.
+equivalent failures with no useful in-plan alternative. Preserve all4 prior
+starts;hard ceiling10 requires honest closure/reselection,not a new name for
+the same unfinished edge. No new user-approval gate;whole project incomplete.
 
 Resolve roots via automation.host_paths;verify EACH mutation target inside
 project_root,outside authoritative/legacy roots. Runtime changes only disposable/
@@ -140,21 +190,23 @@ work;authoritative,legacy and disposable/base immutable. Before runtime re-read
 live mode/STOP/selected-primary identity,foreground permission,ownership and
 cleanup strategy. Only operator clears STOP. No unsafe join,UAC/security bypass,
 guessed process termination,persistent global change or model-role substitution.
-No comparative optimization claimed:C043's4-start proxy and17-second final
-matrix are workload facts,not CPU/token/cost speedup. Focus capture/acceptance
-locally;no new cache,observer,telemetry framework,driver,loop or scheduler.
+No comparative optimization claimed:r1 used4 unique starts with no production
+behavior;1130 spent3 launches before input. These are failure/workload counts,
+not measured CPU/token/cost speedup. Focus generated-code validation and actual
+capture/acceptance;no new cache,observer,telemetry framework,driver or scheduler.
 
 ## Lifecycle and continuation
 
-Latest review:reviews/review-RE-C043-r4.md;close_completed.
-Final C043r4 plan and all four reports archived VERBATIM before reset under
-reviews/archive/RE-C043/;closure.json genuinely closes C043,not its prior revisions.
-Ready transition:reviews/transitions/RE-C043-to-RE-C044.json,written LAST.
-Default verifies completed specialist bridge role/identity/success/usage/result;
-verify-transition;aligns factual STATE/sole NEXT;activate/status. Then ONE fresh
-re-results-reporter through existing @task from
-reviews/archive/RE-C043/reporter-inputs.json;wait/verify before reported and RE.
-Reviewer performs no activation,reporting,start,runtime,tests,staging or commit.
+Latest interval review:reviews/review-RE-C044-r1.md;revise_approach.
+Verbatim r1 plan and pre-r2 reports/global/actions are under reviews/archive/RE-C044/.
+revision1-closure.json supersedes the REVISION with cycle_closed:false.
+Recovery:reviews/transitions/RE-C044-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C044-r1-to-r2.json.
+Default verifies completed bridge role/identity/success/usage/result;then
+verify-revision,aligns factual STATE/sole NEXT,and revise/status. NO activate,
+report reset,new reporter or cycle ID. C043 transition/reporting are complete;
+their original archives/receipt remain historical. Reviewer performs no
+activation,start,runtime,tests,staging or commit.
 
 Explicit continuation selects its receiving existing native environment as the
 ONE primary:OMP /loop or isolated OpenCode1.19.3/OmO4.14.1 /ralph-loop.

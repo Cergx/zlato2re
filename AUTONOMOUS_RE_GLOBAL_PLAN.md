@@ -74,13 +74,20 @@ continuation. Paired actual desktop images close scale1's clipped-refusal gap
 without shrinking1024×768/512×384 scenes. Normal Quit commands exit cleanly;
 scale1 Quit pointer accessibility remains unproven. One native case,not general
 navigation;captured/admitted occupancy and PORT_ONLY presentation/follow remain.
-**Select RE-C044r1/G2,N4,baseline/review1126,new0/4,cycle0/10,firstunused1127.**
-One NEW matched native indirect route outside ALL four current start-relative
-quadrant slices,supported structural movement integration and ordinary scale1/2
-viewer continuation. Review by1130/standing early criteria;candidate availability
-UNKNOWN. No blanket guard deletion or renamed historical acceptance repair.
-Transition:reviews/transitions/RE-C043-to-RE-C044.json. Verify/activate,then ONE
-required C043 @task reporter before successor RE. Whole project incomplete.
+**RE-C044r1 reviewed PARTIAL;revise_approach to r2/G2,N3.**
+Preserve1127–1130:4/10 cycle starts,all four canonical reports PARTIAL,no
+unfinished IDs. Original baseline1126,new review1130,new0/3,firstunused1131,
+reviewby1133/standing early criteria. Target unchanged:one NEW native route
+outside ALL four current quadrant slices,structural integration and scale1/2
+ordinary viewer continuation. Native candidate availability remains UNKNOWN.
+1128's calculated candidate did not produce a native route;1130's3 launches
+stopped before input on an unserviced file wait,not native rejection.
+Use the existing primary-serviced visual approval checkpoint and validate the
+final generated sender before launch;fresh exact-frame gates remain mandatory.
+No blanket guard deletion or renamed historical acceptance repair.
+Revision:reviews/transitions/RE-C044-r1-to-r2.json;verify-revision/revise,
+not activate. No reporter/report reset. C043 transition/reporting are complete.
+Whole project incomplete;see reviews/review-RE-C044-r1.md.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -170,7 +177,7 @@ RE-C024 closed blocked999–1002,4/4 research-only, with no connected voice
 contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
-C018 partial966–973. STATE retains sole NEXT/high-water1126.
+C018 partial966–973. STATE retains sole NEXT/high-water1130.
 
 ## Objective and completion criteria
 
@@ -195,7 +202,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | ID | Integrated outcome | Supported baseline / remaining frontier |
 | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | Calculated admitted Kotar initial/farewell, Hero-named current-owner grant, dated road registration and one retained repeat/close. C018 integrated both calculated early0x3AAD choices. C021 completed984–986,3/4: ordinary native0x52/0x3AAD→0x3583 selected-state/item/close contract and visible dated Journal match existing consumers. No code/gameplay added; Journal-row causality, alternate0x31B3 native result, admission/wire/general parity remain open. G1 as a whole is incomplete. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back and controls accepted. C036 COMPLETED finalr5,1065–1073,9/10: bounded native-backed/admitted Cergx-to-render/continuation acceptance. C037 COMPLETED finalr2,1074–1077,4/10: authored4443 stored-policy/readback and composed effect/input recovery accepted. C038 CLOSED PARTIAL finalr3,1078–1087,10/10: explicit4462/code0 session flag and production decision publication supported;no downstream native-state consequence,original acceptance unmet;ally-state work parked. C041 CLOSED PARTIAL finalr2,1108–1112,5/10:4502 close/post-cancel re-entry/readback/movement,close ablation/restore and injected-source retry supported;full original acceptance unmet. No renamed4502 matrix or native AI/reply upgrade. C043 CLOSED COMPLETED finalr4,1123–1126=4/10:original bounded native-backed SE route/integration and frozen scale1/2 actual-input recovery/visible refusal/restored arrival/follow/current-camera continuation/normal clean Quit accepted. Scale1 Quit pointer accessibility unproven;not general navigation. C044r1/N4 selects a new native route outside all four current start-relative quadrant slices;candidate availability unknown. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back and controls accepted. C036 COMPLETED finalr5,1065–1073,9/10: bounded native-backed/admitted Cergx-to-render/continuation acceptance. C037 COMPLETED finalr2,1074–1077,4/10: authored4443 stored-policy/readback and composed effect/input recovery accepted. C038 CLOSED PARTIAL finalr3,1078–1087,10/10: explicit4462/code0 session flag and production decision publication supported;no downstream native-state consequence,original acceptance unmet;ally-state work parked. C041 CLOSED PARTIAL finalr2,1108–1112,5/10:4502 close/post-cancel re-entry/readback/movement,close ablation/restore and injected-source retry supported;full original acceptance unmet. No renamed4502 matrix or native AI/reply upgrade. C043 CLOSED COMPLETED finalr4,1123–1126=4/10:original bounded native-backed SE route/integration and frozen scale1/2 actual-input recovery/visible refusal/restored arrival/follow/current-camera continuation/normal clean Quit accepted. Scale1 Quit pointer accessibility unproven;not general navigation. C044r2/N3 preserves1127–1130=4/10 partial starts;new native route outside all four current quadrant slices remains unobserved. Repair the demonstrated pre-input execution path,then capture/integrate/accept without weakening the boundary. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10,rarity consumer UNKNOWN. C039 CLOSED PARTIAL1088–1097,10/10:native weight×amount implemented,original consumer gaps remain,maximum outside acceptance. C040 CLOSED PARTIAL finalr3,1098–1107=10/10:stored saved-Hero sheet supported/live-arbitrated;proxy inputs captured/model computes8/15,NOT native-arbitrated or published;full admission/lifecycle and original effective-consumer acceptance unmet. Native-output hunt parked;no capacity/C039 repair. C012/C013/P382 paused. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014/C015 bounded Kotar checkpoint retained. C042 CLOSED PARTIAL finalr3,1113–1122=10/10:eight completed milestones,1118 partial,1122 interrupted. Schema2 ordered RL_5 PORT_ONLY resume,movement-only ablation/recovery and actual corrupt/wrong-source refusal/recovery supported;original unconfigured/nonempty-state/refused-save/final-matrix gates unmet. Park checkpoint acceptance;not native world restoration. C043 completed a distinct G2 SE route;C044 selects a new route-domain boundary,not checkpoint repair. |
@@ -762,19 +769,30 @@ Preserve1123–1126 and earlier incomplete reviews verbatim.
 C044 targets a DISTINCT unsupported route class:compressed waypoints leave every
 single start-relative quadrant. The present guard can accept multi-bend routes,
 so prove all four predicates false and actual current refusal before native
-input. Candidate availability in current patch is UNKNOWN. Stage/reselect only
-through supported input and exact current world/actor/frame gates. Produce native
-route AND settled arrival,follow concrete producer/consumer divergences,then
-integrate a finite justified structural subset and accept the ordinary viewer.
+input. Candidate availability in current patch is UNKNOWN.1128's exact-frame
+calculated candidate is NOT native support;1129's screenshot-overlap explanation
+is only a hypothesis.1127–1130 are four PARTIAL starts with no production change.
+1130's three runs never reached input:unused injection left the existing
+allow-ground-input file wait intact. This is a construction/control failure,
+not three native rejections. R2 services that existing checkpoint internally:
+primary inspects the current ready screenshot before releasing that attempt,
+then EVERY input still passes final-pre-down world/actor/cursor/route gates.
+Validate the generated runner/sender's executed path before another launch;
+do not add another wrapper splice and infer its effectiveness from compilation.
+Stage/reselect only through supported input and exact current gates;do not
+repeat [71,73] or promote experimental pixel separation to a native hitbox.
+Produce native route AND settled arrival,follow concrete producer/consumer or
+input-admission divergences,then integrate a finite justified structural subset.
 No per-target hardcode,synthetic occupancy,generic A* or wholesale guard deletion.
 No full navigation/AI subsystem prerequisite. Required-file refusal/restoration,
 same-click new-connection recovery and final scale1/2 continuation stay one
-consumer outcome,not fragmentary fixture campaigns. N4 above1126,reviewby1130.
+consumer outcome,not fragmentary fixture campaigns. R2:N3 above1130,by1133,
+cycle4/10 preserved;this interval can reach7/10,leaving3 before hard closure.
 C043's four starts and17-second final matrix are workload proxies;1125's17.54s
-is not a controlled comparison. CPU/token/cost/speedup benefit unmeasured.
-Oversized inherited harness splicing and visibility assertions stronger than
-screenshots are the observed bottleneck;keep local capture/acceptance focused,
-not new cache,observer,telemetry/provenance framework,driver or quota.
+is not a controlled comparison. C044's four partial starts and1130's three
+pre-input launches measure observed work/failure,not CPU/token/cost speedup.
+Oversized inherited source splicing and unserviced readiness are demonstrated
+bottlenecks;keep capture/acceptance focused,not new frameworks,drivers or quota.
 C038 AI,C039 aggregate,C040 native-output/capacity,appearance,rarity,voice,travel,
 native892/900 and C020 L1_3 terrain stay parked without new supported routes.
 Either operator-selected native environment may continue after verified handoff;
@@ -807,14 +825,17 @@ Verbatim final r4 plan/reports/global/actions:reviews/archive/RE-C043/.
 Prior revision closures remain historical;closure.json genuinely closes C043.
 Recovery:reviews/transitions/RE-C043-to-RE-C044.pre-transition.json.
 Ready receipt LAST:reviews/transitions/RE-C043-to-RE-C044.json.
-C044r1/G2,N4,baseline/review1126,new0/4,cycle0/10,firstunused1127,reviewby1130.
+Latest interval review:reviews/review-RE-C044-r1.md,revise_approach,
+acceptance_met:false,cycle_closed:false. C044r2/G2,N3,baseline1126,
+review1130,new0/3,cycle4/10,firstunused1131,reviewby1133.
+Verbatim r1 plan/pre-r2 reports/global/actions and revision disposition:
+reviews/archive/RE-C044/. Recovery/ready receipt:
+reviews/transitions/RE-C044-r1-to-r2.pre-revision.json and RE-C044-r1-to-r2.json.
 Default verifies completed bridge role/identity/success/usage/result evidence,
-verify-transition,aligns factual STATE/sole NEXT,then activate/status.
-ONE required fresh C043 @task reporter uses
-reviews/archive/RE-C043/reporter-inputs.json;wait/verify unique complete result,
-then reported before successor RE. Prior C042 reporting remains acknowledged;
-1122 stays interrupted. Current scale1 visible-refusal gap is closed;Quit
-pointer accessibility and captured/admitted/PORT_ONLY limits remain explicit.
+verify-revision,aligns factual STATE/sole NEXT,then revise/status. No activate,
+new reporter or report reset. C043 reporting is complete;C042 reporting remains
+acknowledged and1122 stays interrupted. Original C043 scale1 visible-refusal gap
+is closed;Quit pointer accessibility and captured/admitted/PORT_ONLY limits remain.
 Whole project incomplete;no new user-only blocker or approval gate.
 Common lifecycle/STOP/one-primary gates apply in both environments;driver-
 specific guidance is in LOOP and active TASK_PLAN. Specialists remain OMP

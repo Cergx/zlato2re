@@ -1,0 +1,47 @@
+# RE-C044 r1 interval review — revise approach, keep cycle open
+
+## Verdict and accounting
+
+**PARTIAL; original acceptance unmet. Decision: `revise_approach` to RE-C044 r2/G2, N=3, review baseline1130.** Original cycle baseline1126 stays fixed. Preserve all four unique starts1127–1130 and all four canonical PARTIAL reports. No unfinished, failed-outcome or interrupted iteration IDs; unsuccessful attempts remain inside their recorded partial iterations. Cycle use4/10; next interval1131–1133 can reach7/10, leaving3. Review by1133 or the standing early-review criteria, not after every local repair. No cycle close, report reset, new cycle ID, activation or reporter.
+
+Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md, live STATE/sole NEXT, LOOP, plans, USER_ACTIONS, REPORTS and workflow status. `python tools/re_workflow.py status` returned `review_pending`, reporting:null. Independently read evidence/product-iteration-1127.json through1130.json, their canonical reports, the1130 builder,1128 generated-source builder, inherited approval wait,1130 attempt03 manifest/observation, and visually inspected its actual before-command.png. No new research, game launch, implementation, tests/builds, delegation, staging or commit.
+
+## Actual behavior and limits
+
+- C043's bounded native-backed SE movement remains the accepted product baseline. Its captured/admitted world, calculated movement and PORT_ONLY presentation/follow are not native general navigation. Scale1 Quit pointer accessibility remains unproven. No C044 production behavior exists.
+- 1127 attempted one native input without a target route/arrival. Its post-input zero qualifying candidates belongs only to that frame; direct/NW controls are recorded. It is not a scene-wide negative.
+- 1128 observed ordinary supported staging routes and settled arrivals. Its final exact-frame calculation from[70,80] to[71,73] produced a route outside all four current quadrant predicates; the native retained its prior stage destination/route. No accepted native target route, traversal or arrival.
+- 1129 independently reconstructed that port calculation. Cursor-cell agreement is not proof of ground-command admission. Apparent sprite overlap is only a hypothesis; no native hit-test cause is established.
+- 1130 launched three disposable attempts, all stopped BEFORE ground input with NOT_RUN. The inherited gate waits for `allow-ground-input`; its timeout is not a fresh-image/game-state failure or native route rejection. The builder defines `injection`, checks its anchor, but never inserts that block before exec. Thus its proposed ranking/gate change did not run. The retained image visibly shows gameplay, not proof that any candidate command was sent. Inherited iteration759/1005 metadata and debugger/reply prose must not be treated as this experiment's behavior.
+- Recorded owned cleanup, HKCU restoration, disposable reset/baseline checks and protected-input fingerprints passed. Reset's `external_writes:false` is scoped to that reset, not the whole host. No Procmon capture: external writes beyond that boundary remain unknown.
+
+## Executable revision and dependencies
+
+The target is NOT invalidated:1128 proves supported staging is operational and calculated four-slice-refused candidates can occur. Native acceptance remains unknown. Closing after an unserviced local wait would abandon a useful in-plan alternative. Another identical launch or offline reconstruction would not reduce the native uncertainty.
+
+1. Before another launch, repair/simplify the run-local generator, then exercise its FINAL generated runner/sender in existing no-game validation. Compile/manifest success alone did not catch1130. Verify unapproved readiness cannot reach input, approved flow reaches the guarded sender, and stale/missing frame, cursor mismatch and no candidate still refuse. Keep this local; no new observer framework or driver.
+2. Keep and SERVICE the existing readiness/approval protocol internally. The authorized primary uses a bounded asynchronous run, waits for that attempt's `before-command.ready`, opens the actual current screenshot and checks gameplay/no overlay/expected context, then writes only that attempt's `allow-ground-input`. This is not a user permission gate. Do not precreate/reuse it or release from an old image. Every later input still needs fresh final-pre-down identity/world/occupancy/viewport/cursor/route checks; approval is not a stale-state exemption. No watcher or second primary.
+3. Stage only when the fresh frame supports the ordinary commands, then select another exact-frame all-four-false target, excluding[71,73]. Retain a current target preview; avoid obvious sprite/UI overlap without claiming a recovered hitbox. Optional occupancy-distance ranking is experimental, not a mandatory60px native exclusion or new product boundary. A zero is frame/selector-scoped; stage/reselect rather than click blind. Retain raw native route, intermediate transitions and settled state/arrival. If native destination/route again stay unchanged, pursue that concrete input-dispatch/hit-test/admission dependency before equivalent retries; do not guess a cause or launch a broad debugger campaign.
+4. Once a native case exists, follow producer/caller divergences, integrate only an independently supported finite structural class, and execute the ORIGINAL frozen ordinary-viewer scale1/2 acceptance/recovery/current-camera continuation matrix. The original Completed means section and consumer gates are unchanged. Guard deletion, another monotonic route, target hardcoding, generic A*, synthetic world state and fixture-only completion remain disallowed.
+
+These are dependent work in one outcome, not one mandatory iteration each. Local repairs and useful in-plan pivots remain default-owned; a repeated launch needs a demonstrated change to its previous failure cause. At N or valid early-review grounds, make an executable decision. At10 unique starts close honestly and reselect, never rename this unresolved edge.
+
+## Operational assessment and assistance
+
+Observed proxy:four partial starts, zero production changes;1130 alone used three launches without input. Source-construction/control is a demonstrated bottleneck distinct from native admission. Validate the final execution path and service the existing checkpoint rather than add nested patches or repeat launches. No controlled CPU/time/token/cost comparison or speedup is established. C043 timing is a different workload, not an optimization baseline.
+
+No user-only prerequisite or renewed permission. USER_ACTIONS stays Russian and advisory; UA-C023-ATTACH remains dormant/optional, UA-OMO-VERSION fulfilled. LOOP is unchanged: its charter does not need an ordinary plan update. Shared STOP, selected-primary ownership, safety/mode and operator-owned model routes remain unchanged.
+
+## Owner artifacts and default STATE/NEXT alignment
+
+Modified owner surfaces: TASK_PLAN r2, GLOBAL_PLAN, USER_ACTIONS, REPORTS metadata ONLY. REPORTS prose below the first line is retained verbatim, including historical r1 setup text; current control metadata and plan define r2. Archives under reviews/archive/RE-C044 preserve r1 plan, pre-r2 reports/global/actions verbatim. revision1-closure.json closes only the revision (`cycle_closed:false`). Recovery: reviews/transitions/RE-C044-r1-to-r2.pre-revision.json. Ready revision receipt, written last: reviews/transitions/RE-C044-r1-to-r2.json. No closed-cycle reporter inputs.
+
+Default must first verify the completed specialist bridge role/definition identity/success/actual usage/nonempty result, then `verify-revision --receipt reviews/transitions/RE-C044-r1-to-r2.json`; align STATE; `revise --receipt` the same path; run status. Do NOT activate or dispatch a reporter. Reviewer leaves pending/ack status default-owned.
+
+Factual alignment: retain Iteration1130 and all1127–1130 partial outcomes/evidence, no new native route/product behavior,1130's no-input gate/construction failure, unknown native refusal cause and unknown external writes. Correct the stale STATE active-cycle sentence saying1128 is unfinished/2 starts to the finalized4/10 accounting without deleting historical evidence or lessons. Preserve C043 completed/reporting acknowledged and all prior partial/blocked closures.
+
+Replace the sole Current NEXT, after verified revision application, with:
+
+> RE-C044 r2/G2,N3,original baseline1126,review1130,new0/3,cycle4/10,firstunused1131,reviewby1133/standing early criteria. Repair and execute no-game validation of the FINAL run-local observer;service its existing fresh-screenshot approval internally under the same authorized primary. Then use supported exact-frame staging to select a NEW all-four-slice-refused candidate other than[71,73],capture native command-time inputs/raw route/traversal/settled arrival,integrate only the justified structural subset and complete the unchanged both-scale ordinary-viewer recovery/continuation matrix. Do not delete the guard,repeat the failed unmodified launch or claim native admission from a port calculation. Before any begin pass live STOP/mode/ownership/STATE/plan/status and accounting/review/reporting gates.
+
+Remaining technical blocker: no admitted native four-slice-crossing route or consumer implementation/acceptance yet. It is not a user blocker. Parent bridge verification/revision application and live runtime gates still precede substantive work.
