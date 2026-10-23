@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "iteration": 1141,
+  "cycle": "RE-C045 r2/G3",
+  "outcome": "partial",
+  "finding": "The exact P387 source graph was branch-walked at bounded post-action entry states. After preserving the authored L1=10 and plotnik_povtor=3 values, count0 versus count1 for QST_1_0_4 reached neither presence query node350 nor node402 in four LastPhrase/LastAnswer candidate pairs. The actual ordinary reopen initialization/preservation of LastPhrase/LastAnswer is not established, so this does not prove native re-entry behavior or invalidate every possible route.",
+  "source": {
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "resource_key": "l1_1\\l1_1.p387_poison_plotnik.d387.age",
+    "member": "scripts\\dialogs\\l1_1\\l1_1.p387_poison_plotnik.d387.age.cs",
+    "member_sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809",
+    "resolver_result": "path",
+    "member_size": 7462,
+    "parsed_end": 7462,
+    "node_count": 458,
+    "out_of_range_links": [],
+    "QST_1_0_4_presence_nodes": [350, 402],
+    "prior_exact_query_census": "evidence/product-iteration-1139.json: all Tier-A QST_1_0_4 presence-call records across base/update archives are the duplicated P387 nodes350/402; this does not cover six opaque base Tier-B members or non-CScript/native consumers."
+  },
+  "authored_action_context": {
+    "source_evidence": "evidence/product-iteration-1139.json",
+    "selected_pre_action_state": {
+      "L1_Svetlograd_n3_GetElexir": 6,
+      "plotnik_povtor": 3,
+      "QST_1_0_4": "present"
+    },
+    "route": "LastPhrase=1055 / LastAnswer=10792 reaches D_Say 2214 at node129, RemoveItem(Hero,QST_1_0_4,1) at node133, then AddItem(Hero,QST_1_0_5,1) at node139. The following potion command and RS_StageEnable are preserved as unresolved source effects; answer2215 writes L1_Svetlograd_n3_GetElexir=10. No effect was skipped or reset in the modeled candidate state.",
+    "post_action_values_used": {
+      "L1_Svetlograd_n3_GetElexir": 10,
+      "plotnik_povtor": 3,
+      "QST_1_0_5_add": "unchanged from authored path",
+      "potion_commands": "unresolved; not simulated as success or failure"
+    }
+  },
+  "positive_controls": [
+    {
+      "state": {
+        "LastPhrase": 0,
+        "LastAnswer": 0,
+        "L1_Svetlograd_n3_GetElexir": 5,
+        "plotnik_povtor": 0
+      },
+      "QST_1_0_4_count": 0,
+      "reached_node": 402,
+      "page": 2211,
+      "replies": [2212]
+    },
+    {
+      "state": {
+        "LastPhrase": 0,
+        "LastAnswer": 0,
+        "L1_Svetlograd_n3_GetElexir": 6,
+        "plotnik_povtor": 3
+      },
+      "QST_1_0_4_count": 0,
+      "reached_node": 350,
+      "page": 1055,
+      "replies": [1368]
+    },
+    {
+      "state": {
+        "LastPhrase": 0,
+        "LastAnswer": 0,
+        "L1_Svetlograd_n3_GetElexir": 6,
+        "plotnik_povtor": 3
+      },
+      "QST_1_0_4_count": 1,
+      "reached_node": 350,
+      "page": 1055,
+      "replies": [10792, 1368],
+      "significance": "This positive control demonstrates that the modeled presence result changes authored replies at node350."
+    }
+  ],
+  "post_action_sensitivity": {
+    "held_values": {
+      "L1_Svetlograd_n3_GetElexir": 10,
+      "plotnik_povtor": 3
+    },
+    "count_ablation": [0, 1],
+    "LastPhrase_LastAnswer_candidates": [
+      {
+        "values": [0, 0],
+        "count0_output": {"phrase": 2192, "replies": [672], "queries": []},
+        "count1_output": {"phrase": 2192, "replies": [672], "queries": []}
+      },
+      {
+        "values": [0, 2215],
+        "count0_output": {"phrase": 2192, "replies": [672], "queries": []},
+        "count1_output": {"phrase": 2192, "replies": [672], "queries": []}
+      },
+      {
+        "values": [2214, 0],
+        "count0_output": {"stop": "end", "phrase": null, "replies": [], "queries": []},
+        "count1_output": {"stop": "end", "phrase": null, "replies": [], "queries": []}
+      },
+      {
+        "values": [2214, 2215],
+        "count0_output": {"stop": "close", "phrase": null, "replies": [], "queries": []},
+        "count1_output": {"stop": "close", "phrase": null, "replies": [], "queries": []}
+      }
+    ],
+    "interpretation": "None of the four source-conditional entry states reaches P387 query nodes350/402; count ablation changes no authored output in these traversals. Actual ordinary reopen state is unknown."
+  },
+  "method": {
+    "description": "A bounded branch walker over the exact parsed P387 member; tag49 continuation, tag0 OR, tag2 AND, finite tag7/10/11 comparisons, literal state writes, D_Say/D_Answer/D_Close and the target Hero/QST_1_0_4 presence query. Unknown command results fork divergent continuations rather than assuming success/failure; unsupported item queries stop the path.",
+    "positive_controls_required": true,
+    "query_nodes_detected_from_call_arguments": true,
+    "qst_count_isolated_variable": true
+  },
+  "limits": [
+    "Source-conditional branch calculation only; no native, port, or ordinary close/reopen execution was observed.",
+    "The native lifecycle that initializes or preserves LastPhrase and LastAnswer for ordinary P387 re-entry is unknown; the tested pairs are sensitivity candidates, not assertions of runtime values.",
+    "Only this exact P387 member and its QST_1_0_4 presence queries were interpreted. Tier-B .cs, other dialogues, non-CScript/native consumers and live owner/count/UI are outside this trace.",
+    "The QST_1_0_5 add and potion/quest side effects were not removed or modeled as successful; no unrelated authored effect was ablated."
+  ],
+  "artifacts": {
+    "script": "runs/iteration1141-c045-reentry/trace_reentry.py",
+    "script_sha256": "87405eae20e3a92f81af6f5ad22b9e100969b547a26566627c15462c889ca65d",
+    "trace": "runs/iteration1141-c045-reentry/trace_sensitivity.json",
+    "trace_sha256": "c7a0bbd3fdbc29d0a660b1b6510473b7851724d8f216a3d8b325079752953502",
+    "report_body": "runs/iteration1141-c045-reentry/report.md"
+  },
+  "verification": "python -m py_compile runs/iteration1141-c045-reentry/trace_reentry.py && python runs/iteration1141-c045-reentry/trace_reentry.py; exact archive/member hashes, exact parse closure/node count, and positive controls for both nodes350 and402 passed. No game, runtime, input, production-code change or permanent test.",
+  "accounting": {
+    "cycle": "RE-C045 r2/G3",
+    "review_baseline": 1140,
+    "iteration_starts_preserved": [1137, 1138, 1139, 1140, 1141],
+    "starts_since_review": "1/3",
+    "unique_cycle_starts": "5/10",
+    "next_iteration": 1142,
+    "review_due_by": 1143,
+    "cycle_closed": false
+  }
+}
