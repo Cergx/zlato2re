@@ -1,0 +1,26 @@
+{
+  "save_path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+  "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+  "user_name": "Cergx",
+  "area_key": "L106",
+  "bt_hero_declared_length": 19788,
+  "bt_hero_body_length": 19788,
+  "bt_vars_count": 927,
+  "entry_variables": {
+    "LastPhrase": 3791.0,
+    "LastAnswer": 568.0,
+    "L23_IvlisHome_HelpIvlis": 1.0,
+    "L23_zevfira_povtor": 1.0
+  },
+  "source_entry_candidate": {
+    "phrase_key": 14316,
+    "reply_keys": [
+      13015
+    ],
+    "money_node": 1260,
+    "arguments": [
+      "Hero",
+      "MON_1_0_1"
+    ]
+  }
+}

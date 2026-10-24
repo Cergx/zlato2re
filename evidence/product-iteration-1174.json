@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "iteration": 1174,
+  "cycle": "RE-C050 r1/G2",
+  "outcome": "partial",
+  "status": "STATIC_SLOT2_CANDIDATE_ONLY; NATIVE_OWNER_CAPTURE_CANCELLED_BEFORE_LAUNCH",
+  "started_utc": "2026-10-24T06:26:27.537258+00:00",
+  "title": "Inspect slot2 saved area and attempt a bounded Hero current-owner capture",
+  "static_evidence": {
+    "file": "runs/iteration1174-c050-slot2-owner-snapshot/static-slot2-input.json",
+    "save_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "user_name": "Cergx",
+    "bt_info_area_key": "L106",
+    "bt_hero_declared_and_observed_body_length": 19788,
+    "bt_vars_count": 927,
+    "entry_variables": {
+      "LastPhrase": 3791.0,
+      "LastAnswer": 568.0,
+      "L23_IvlisHome_HelpIvlis": 1.0,
+      "L23_zevfira_povtor": 1.0
+    },
+    "source_candidate": {
+      "phrase_key": 14316,
+      "reply_keys": [13015],
+      "money_node": 1260,
+      "arguments": ["Hero", "MON_1_0_1"]
+    },
+    "area_key_to_D143_scene_join": "UNKNOWN"
+  },
+  "runtime_attempt": {
+    "summary": "runs/iteration1174-c050-slot2-owner-snapshot/capture-attempt-summary.json",
+    "harness": "runs/iteration1174-c050-slot2-owner-snapshot/capture.py",
+    "retained_loader": "runs/iteration703-slot2b/slot2b.py",
+    "retained_read_only_owner_reader": "runs/iteration885-kotar-owner-bracket/observe.py:memory_snapshot",
+    "result": "CANCELLED_BEFORE_RUNTIME_LAUNCH",
+    "attempts": [
+      "Initial invocation failed before runner import: ModuleNotFoundError: No module named 'automation'.",
+      "Second invocation failed during JSON serialization before runtime: TypeError: Object of type bytes is not JSON serializable.",
+      "Third invocation wrote the static slot2 input record but did not produce input-before.json, runtime-observation.json, or identity-sample.json. The background job bg_441 was cancelled before slot2b.main could be called; the exact prelaunch bottleneck was not observed."
+    ],
+    "post_cancel_owned_game_dxwnd_processes": [],
+    "identity_sample_obtained": false,
+    "hero_actor_current_owner_obtained": false,
+    "reference_812_live_amount_obtained": false,
+    "native_D143_money_call_or_page_observed": false,
+    "runtime_or_production_behavior_changed": false,
+    "tests_changed": false
+  },
+  "interpretation": "The immutable slot2 save statically contains the D143-related variables and source candidate, but its BT_INFO area key is L106 and no resource/scene join was established here. The native slot2 runtime never launched in this iteration, so there is no same-session actor, Hero current-owner, reference812 value, or D143 call/page observation. No binding or acceptance is claimed.",
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C050",
+    "revision": 1,
+    "N": 4,
+    "review_baseline": 1170,
+    "counted_iterations": 4,
+    "iteration_ids": [1171, 1172, 1173, 1174],
+    "starts_since_review": 4,
+    "remaining_in_cycle": 6,
+    "unfinished": [1174],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1175
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1174,
+    "note": "No STATE lesson added or removed; high-water counters preserved."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "same_session_actor_current_owner_join": false,
+    "native_D143_money_execution": false,
+    "consumer_integration": false,
+    "remaining": [
+      "Map slot2 BT_INFO area key L106 to the exact packaged scene and D143 actor/entry path, or select another coherent session.",
+      "Capture unique live Server Hero identity and actor+0x10 current-owner container in that same session.",
+      "Resolve current reference812 item record and amount; prove the D143 money command actually executes and selects the source page.",
+      "Integrate the supported read-only value and complete the consumer, ablation, refusal, exact restoration, retry, non-mutation, and both-scale acceptance."
+    ]
+  }
+}

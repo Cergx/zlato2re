@@ -1,0 +1,69 @@
+{
+  "schema": "zlato2re.iteration1174.slot2-owner-attempt.v1",
+  "iteration": 1174,
+  "cycle": "RE-C050 r1/G2",
+  "status": "CANCELLED_BEFORE_RUNTIME_LAUNCH",
+  "static_input_record": "runs/iteration1174-c050-slot2-owner-snapshot/static-slot2-input.json",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "FAILED_BEFORE_RUNNER_IMPORT",
+      "error": "ModuleNotFoundError: No module named 'automation'",
+      "runtime_launched": false
+    },
+    {
+      "attempt": 2,
+      "result": "FAILED_DURING_STATIC_METADATA_SERIALIZATION",
+      "error": "TypeError: Object of type bytes is not JSON serializable",
+      "runtime_launched": false
+    },
+    {
+      "attempt": 3,
+      "result": "CANCELLED_BEFORE_INPUT_SNAPSHOT_COMPLETED",
+      "job": "bg_441",
+      "observed_run_directory_contents_before_cancel": [
+        "capture.py",
+        "static-slot2-input.json"
+      ],
+      "expected_but_absent": [
+        "input-before.json",
+        "runtime-observation.json",
+        "identity-sample.json"
+      ],
+      "reason": "The bounded output check showed no runner input snapshot or runtime manifest. The background job was cancelled before slot2b.main could be called; the exact prelaunch bottleneck was not observed.",
+      "runtime_launched": false
+    }
+  ],
+  "static_slot2_input": {
+    "save_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "area_key": "L106",
+    "entry_variables": {
+      "LastPhrase": 3791.0,
+      "LastAnswer": 568.0,
+      "L23_IvlisHome_HelpIvlis": 1.0,
+      "L23_zevfira_povtor": 1.0
+    },
+    "source_candidate": {
+      "phrase_key": 14316,
+      "reply_keys": [13015],
+      "money_node": 1260,
+      "arguments": ["Hero", "MON_1_0_1"]
+    },
+    "area_to_D143_scene_join": "UNKNOWN"
+  },
+  "post_cancel_process_check": {
+    "owned_disposable_GoldenLand_or_DXWnd_processes": [],
+    "identity_sample_obtained": false,
+    "current_Hero_owner_obtained": false,
+    "reference_812_current_amount_obtained": false,
+    "native_D143_money_call_or_page_observed": false
+  },
+  "interpretation": "The configured slot2 save's BT_INFO area key and entry variables were read from the immutable save. They do not establish live actor admission, a current-Hero-owner link, or execution of the D143 money command. No runtime result or consumer acceptance is claimed.",
+  "acceptance": {
+    "same_session_native_join": false,
+    "native_money_value": false,
+    "D143_page_observed": false,
+    "consumer_integration": false,
+    "project_complete": false
+  }
+}
