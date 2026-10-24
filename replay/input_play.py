@@ -730,16 +730,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     }
     journal_hud_rect = None
     scaled_point_in_rect = None
+    image_point_to_frame = None
     if (static_hud_layer is not None
             and scene.name.casefold() == 'l1_3'
             and current_quests is not None
             and current_diary is not None):
-        from ui_panel import (gpanel_journal_control, rect_of,
-                              scaled_point_in_rect)
+        from ui_panel import (gpanel_journal_control, image_point_to_frame,
+                              rect_of, scaled_point_in_rect)
         journal_control = gpanel_journal_control(scripts_pak)
         if journal_control is not None:
             journal_hud_rect = rect_of(journal_control)
-
+    display_fit_mode = (
+        movement is None and scene.name.casefold() == 'l1_3')
+    if display_fit_mode:
+        from ui_panel import fit_render_size
     from interaction import DialoguePresentation
     from dialogue_delivery import DialogueDelivery
     presentation = DialoguePresentation(
@@ -836,12 +840,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
               ' [CSCRIPT SLICE / CAPTURED CHECKPOINTS]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
     label = tkinter.Label(root)
-    if movement is not None or journal_hud_rect is not None:
+    if movement is not None or display_fit_mode or journal_hud_rect is not None:
         # The native script rect is in the rendered image's source pixels.
         label.configure(borderwidth=0, highlightthickness=0)
+    if display_fit_mode:
+        label.configure(padx=0, pady=0, anchor='nw')
     label.pack()
     details_parent = root
-    if movement is not None:
+    scroll_secondary_details = movement is not None or display_fit_mode
+    if scroll_secondary_details:
         root.state('zoomed')
         details_outer = tkinter.Frame(root)
         details_canvas = tkinter.Canvas(details_outer, highlightthickness=0)
@@ -863,6 +870,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_canvas.pack(side='left', fill='both', expand=True)
         details_scrollbar.pack(side='right', fill='y')
         details_outer.pack(fill='both', expand=True)
+        if display_fit_mode:
+            # A fixed viewport keeps the complete details tree scrollable
+            # without letting its natural height displace the fitted scene.
+            details_outer.configure(height=120)
+            details_outer.pack_propagate(False)
 
         def scroll_details(event):
             widget = root.winfo_containing(*root.winfo_pointerxy())
@@ -876,14 +888,35 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root.bind_all('<MouseWheel>', scroll_details)
 
     def pack_content(widget, **kwargs):
-        if movement is None:
+        if movement is None and not display_fit_mode:
             widget.pack(before=label, **kwargs)
         else:
             widget.pack(**kwargs)
 
-    if movement is not None:
+    def pack_dialogue_control(widget, **kwargs):
+        if display_fit_mode:
+            widget.pack(**kwargs)
+        else:
+            widget.pack(before=label, **kwargs)
+
+    if scroll_secondary_details:
         root.update_idletasks()
+
+    primary_controls_frame = None
+    primary_action_buttons = None
+    if display_fit_mode:
+        # Keep required session actions visible; explanatory details remain
+        # available in the scrollable pane below the rendered scene.
+        primary_controls_frame = tkinter.Frame(root)
+        primary_action_buttons = tkinter.Frame(primary_controls_frame)
+        primary_action_buttons.pack(fill='x')
+
     holder = {}
+    holder['text_wraplength'] = None
+    initial_choice_wraplength = (
+        min(frame_width - 24, root.winfo_screenwidth() - 56)
+        if display_fit_mode else frame_width - 24)
+    holder['choice_wraplength'] = max(240, initial_choice_wraplength)
     dialogue_max_height = 330 if dialogue_pages else 235
     dialogue_box = (
         12, 12, max(24, min(1010, frame_width - 12)),
@@ -891,7 +924,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     status_label = None
     audio_status_label = (
         tkinter.Label(
-            root,
+            details_parent if display_fit_mode else root,
             text=('PORT_ONLY DARE audio ready; native command handoff, '
                   'mixing, and spatial parameters remain unresolved.'
                   if audio_backend is not None else
@@ -900,18 +933,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wraplength=max(260, frame_width))
         if dialogue_pages else None)
     deferred_command_label = (
-        tkinter.Label(root, wraplength=max(260, frame_width))
+        tkinter.Label(
+            details_parent if display_fit_mode else root,
+            wraplength=max(260, frame_width))
         if dialogue_pages else None)
     if audio_status_label is not None:
         audio_status_label.pack()
     # The choice frame also carries the calculated Zemfira reply rows, so
     # it exists in every viewer mode; it is packed only when a page has
     # selectable rows.
-    dialogue_choice_frame = tkinter.Frame(root)
+    dialogue_choice_frame = tkinter.Frame(
+        primary_controls_frame if display_fit_mode else root)
+
     # PORT_ONLY dismiss control for the calculated Zemfira page. The native
     # close policy of that dialogue was not recovered, so the control is
     # labelled and explicit instead of implying a native dismissal.
-    zemfira_dismiss_frame = tkinter.Frame(root)
+    zemfira_dismiss_frame = tkinter.Frame(
+        details_parent if display_fit_mode else root)
     if movement is not None:
         tkinter.Label(
             details_parent,
@@ -934,7 +972,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     dialogue_notice_label = None
     if port_only_mode:
         status_label = tkinter.Label(
-            root,
+            details_parent if display_fit_mode else root,
             text=('PORT_ONLY/UNSUPPORTED: arrow movement, the 96px proximity '
                   'trigger, placement-to-text join, and nearest-person '
                   'speaker label are heuristics; native dialogue display and '
@@ -943,7 +981,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         status_label.pack()
     elif dialogue_pages:
         dialogue_notice_label = tkinter.Label(
-            root,
+            details_parent if display_fit_mode else root,
             text=('Port choice buttons pass generated reply IDs directly as '
                   'LastAnswer; native callback/outgoing requests are not '
                   'reconstructed. The calculated 0x31B4 -> 0x52, '
@@ -966,11 +1004,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             details_parent,
             text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry and '
                   'first exact-size declared bitmap are an asset preview. '
-                  + ('Object 5 has a guarded action path, but no calculated '
-                     'Journal open was observed in this iteration. The current '
-                     'screen transform uses label dimensions and is invalid '
-                     'when the PhotoImage is clipped; pointer acceptance is '
-                     'pending. This is not the native Journal panel. '
+                  + ('Object 5 has a guarded action path; hit testing uses '
+                     'the fitted photo rectangle, not clipped widget size. '
+                     'This remains an asset preview, not the native Journal '
+                     'panel. '
                      if journal_hud_rect is not None else
                      'No calculated L1_3 Journal action is active in this '
                      'viewer mode. ')
@@ -1008,6 +1045,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # The render label is already packed; insert the toolbar above it so it
     # stays visible with the RL_5 viewport on screen.
     viewport_controls.pack(before=label)
+
+    if display_fit_mode:
+        primary_controls_frame.pack(before=label, fill='x')
 
     inventory_status_label = tkinter.Label(
         details_parent, text='', wraplength=max(260, frame_width))
@@ -2145,10 +2185,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     (select_calculated_zemfira_choice(selected_key)
                      if state['dialogue_index'] == 'zemfira_initial'
                      else select_calculated_choice(selected_key)))
+            button.configure(wraplength=holder['choice_wraplength'])
             button.pack(fill='x')
             state['dialogue_choice_buttons'].append(button)
         if state['dialogue_choice_buttons']:
-            dialogue_choice_frame.pack(before=label, fill='x')
+            pack_dialogue_control(dialogue_choice_frame, fill='x')
 
     def root_alive():
         """Whether the viewer root still exists.
@@ -2160,6 +2201,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return bool(root.winfo_exists())
         except tkinter.TclError:
             return False
+    def apply_display_text_wraplength(client_width):
+        if not display_fit_mode:
+            return False
+        text_width = max(260, min(frame_width, client_width - 32))
+        if holder.get('text_wraplength') == text_width:
+            return False
+        choice_width = max(240, text_width - 24)
+
+        def update_wrapped_children(parent):
+            for child in parent.winfo_children():
+                widget_class = child.winfo_class()
+                if widget_class == 'Label':
+                    if int(child.cget('wraplength')) > text_width:
+                        child.configure(wraplength=text_width)
+                elif widget_class == 'Button':
+                    if int(child.cget('wraplength')) > choice_width:
+                        child.configure(wraplength=choice_width)
+                update_wrapped_children(child)
+
+        update_wrapped_children(details_parent)
+        update_wrapped_children(primary_controls_frame)
+        viewport_status_label.configure(wraplength=text_width)
+        holder['text_wraplength'] = text_width
+        holder['choice_wraplength'] = choice_width
+        return True
+
 
     def refresh():
         if state['done']:
@@ -2184,7 +2251,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if (dialogue_choice_frame is not None
                     and state['dialogue_choice_buttons']
                     and not dialogue_choice_frame.winfo_manager()):
-                dialogue_choice_frame.pack(before=label, fill='x')
+                pack_dialogue_control(dialogue_choice_frame, fill='x')
         else:
             if dialogue_choice_frame is not None:
                 dialogue_choice_frame.pack_forget()
@@ -2255,9 +2322,45 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if presentation_status_label is not None:
             presentation_status_label.configure(
                 text=entity_presentation.describe())
-        holder['img'] = ImageTk.PhotoImage(img)
+        source_frame_size = img.size
+        reference_size = None
+        client_size = None
+        display_size = source_frame_size
+        fit_scale = (1.0, 1.0)
+        if display_fit_mode:
+            root.update_idletasks()
+            if not root.winfo_ismapped():
+                root.update()
+                if not root_alive():
+                    return
+                root.update_idletasks()
+            # Settle active control rows first. Scale 1 and 2 share this
+            # reference; fit_render_size applies the scale-2 half-size rule.
+            client_size = (max(1, root.winfo_width()),
+                           max(1, root.winfo_height()))
+            if apply_display_text_wraplength(client_size[0]):
+                root.update_idletasks()
+            available_height = max(
+                1, client_size[1] - label.winfo_y()
+                - details_outer.winfo_reqheight())
+            reference_size = (
+                min(1024, client_size[0]), min(768, available_height))
+            display_size = fit_render_size(
+                source_frame_size, reference_size, render_scale=scale)
+            fit_scale = (display_size[0] / source_frame_size[0],
+                         display_size[1] / source_frame_size[1])
+            if display_size != source_frame_size:
+                img = img.resize(display_size, Image.Resampling.NEAREST)
+        photo = ImageTk.PhotoImage(img)
+        holder['img'] = photo
         holder['frame'] = img
-        label.configure(image=holder['img'])
+        holder['pre_fit_size'] = source_frame_size
+        holder['reference_size'] = reference_size
+        holder['client_size'] = client_size
+        holder['fit_scale'] = fit_scale
+        holder['display_size'] = (photo.width(), photo.height())
+        holder['image_rect'] = (0, 0, *holder['display_size'])
+        label.configure(image=photo)
         root.update_idletasks()
         root.update()
         # The root can be destroyed by a re-entrant update inside refresh(),
@@ -2419,7 +2522,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'enabled only because its full resource route calculates the '
                 'supported Kotar_povtor increment and close; that reply has not '
                 'been selected in native play. Audio remains PORT_ONLY.'))
-            deferred_command_label.pack(before=label)
+            pack_dialogue_control(deferred_command_label)
         elif (deferred_command_label is not None
               and page.get('calculated_only_early_farewell_context') is not None):
             deferred_command_label.configure(text=(
@@ -2429,7 +2532,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'the common 0x3B2F farewell page. The later 0x3583 item/quest '
                 'effects remain separately resource-gated.'
                 % page['calculated_only_early_farewell_context']))
-            deferred_command_label.pack(before=label)
+            pack_dialogue_control(deferred_command_label)
         elif (deferred_command_label is not None
               and page.get('calculated_only_selectable_keys')):
             deferred_command_label.configure(text=(
@@ -2437,7 +2540,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'PORT_ONLY action because its complete supported route grants '
                 'reference1019, queues the known road/road_1 requests and closes. '
                 'Native selection of this reply is not claimed.'))
-            deferred_command_label.pack(before=label)
+            pack_dialogue_control(deferred_command_label)
         elif deferred_command_label is not None and deferred_commands:
             references = ', '.join(
                 command['reference'] for command in deferred_commands)
@@ -2779,7 +2882,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'full Type12 payload and host/event-turn timing remain unsupported.'
                     % (state['script_state']['L1_Svetlograd_s1_MainQuest'],
                        queued_quests.notification_count)))
-            deferred_command_label.pack(before=label)
+            pack_dialogue_control(deferred_command_label)
         if state['inventory_visible']:
             inventory_status_label.configure(text=inventory_caption())
         refresh_kotar_admission_button()
@@ -2798,7 +2901,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         button.pack(side='left')
         state['zemfira_dismiss_button'] = [button]
         if not zemfira_dismiss_frame.winfo_manager():
-            zemfira_dismiss_frame.pack(before=label, fill='x')
+            pack_dialogue_control(zemfira_dismiss_frame, fill='x')
 
     def hide_zemfira_dismiss_control():
         for button in state['zemfira_dismiss_button'] or ():
@@ -3231,12 +3334,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Unsupported target: no command sent. ' + detail)
             viewport_command_notice_label.pack(before=viewport_controls)
     def on_image_click(event):
+        frame_size = holder.get('display_size')
+        image_point = None
+        # Use the actual PhotoImage rectangle; the label may be clipped.
+        if journal_hud_rect is not None and frame_size is not None:
+            image_point = image_point_to_frame(
+                holder['image_rect'], event.x, event.y)
         if (journal_hud_rect is not None
                 and static_hud_layer is not None
+                and image_point is not None
                 and scaled_point_in_rect(
-                    journal_hud_rect, event.x, event.y,
-                    (label.winfo_width(), label.winfo_height()),
-                    static_hud_layer.size)):
+                    journal_hud_rect, image_point[0], image_point[1],
+                    frame_size, static_hud_layer.size)):
 
 
             secondary_window_open = any(state[name] is not None for name in (
@@ -3318,7 +3427,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     travel_notice_label = None
     if travel_edge is not None:
         travel_notice_label = tkinter.Label(
-            root,
+            details_parent if display_fit_mode else root,
             text=('PORT_ONLY explicit scene switch: loads packaged %s through '
                   '%s and resolves its named points_entrance record. It does '
                   'not require mover proximity, execute native trigger/map '
@@ -3328,7 +3437,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wraplength=max(260, frame_width))
         travel_notice_label.pack()
         travel_button = tkinter.Button(
-            root,
+            details_parent if display_fit_mode else root,
             text=('PORT_ONLY: load %s scene via %s'
                   % (travel_edge.target_level, travel_edge.script_name)),
             command=run_port_only_scene_switch)
@@ -3344,9 +3453,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=run_port_only_approach).pack()
     elif movement is None:
         kotar_button = tkinter.Button(
-            details_parent, text='Start admitted Kotar (packaged initial world state)',
+            primary_action_buttons if display_fit_mode else details_parent,
+            text='Start admitted Kotar (packaged initial world state)',
             command=start_kotar_dialogue)
-        pack_content(kotar_button)
+        pack_content(kotar_button,
+                     side='left' if display_fit_mode else 'top')
+
         if dialogue_pages:
             kotar_notice_label = tkinter.Label(
                 details_parent,
@@ -3411,9 +3523,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     quest_button = None
     if current_quests is not None:
         quest_button = tkinter.Button(
-            details_parent, text='Open storyline journal (calculated registrations)',
+            primary_action_buttons if display_fit_mode else details_parent,
+            text='Open storyline journal (calculated registrations)',
             command=open_quest_journal)
-        pack_content(quest_button)
+        pack_content(quest_button,
+                     side='left' if display_fit_mode else 'top')
     saved_owner_items_button = tkinter.Button(
         details_parent, text='Show saved owner-item records (READ_ONLY)',
         command=open_saved_owner_items, state='disabled')

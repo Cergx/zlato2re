@@ -53,3 +53,30 @@ The required actual Tk consumer acceptance did not run to input. Three scale-1 h
 
 The early review was requested for the materially invalidated scale1/2 visibility route. The re-strategist selected a same-cycle approach revision: preserve scales1/2 and all acceptance, add bounded production display fitting, and issue the ready revision receipt after this iteration is factually finished. Until `verify-revision` passes, do not begin 1160 or run continuation. C048 original acceptance remains unmet; project completion is not claimed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1160, "iteration_id": "Iteration1160", "cycle_id": "RE-C048", "started_utc": "2026-10-23T23:49:48.920972+00:00"} -->
+
+<!-- re-report {"iteration": 1160, "iteration_id": "Iteration1160", "cycle_id": "RE-C048", "outcome": "completed", "body_sha256": "c110f66daf52f76a9619fa22984c5db9e58abfc3f0ebcc6d1f206b6da4358d51"} -->
+# Iteration1160 — COMPLETED (RE-C048 r2/G6)
+
+The ordinary L1_3 viewer now uniformly fits scale1 output to the measured client area and uses the actual displayed image rectangle for Journal HUD input mapping. Scale1 and scale2 share a 1024x768 reference; scale2 is half-size. Secondary details wrap to the measured client width inside the scroll pane while primary actions remain visible. The fit branch is limited to ordinary L1_3; RL_5 retains its existing layout and scale behavior. `fit_render_size` and `image_point_to_frame` are covered by the Journal HUD regressions.
+
+## Consumer acceptance
+
+The final real-Tk runs used actual pointer actions and retained distinct manifests and screenshots:
+
+- Scale1: `runs/iteration1160-journal-fit-scale1-v6/acceptance.json` and screenshots. On a 1920x1009 Tk client / 1920x1032 work area, source 4176x3132 fitted to 1024x768 at uniform factor 0.24521072796934865. The HUD target mapped to local `(902,648)` and actual screen `(1350,744)`.
+- Scale2: `runs/iteration1160-journal-fit-scale2-v2/acceptance.json` and screenshots. Source 2088x1566 fitted to 512x384 using the same factor and shared reference. The HUD target mapped to local `(451,324)` and actual screen `(1155,420)`.
+
+At both scales, actual pointer input opened and closed the initially empty current-session Journal without state mutation. The admitted Kotar dialogue progressed through visible replies; the `0x3AAD` farewell is a calculated PORT_ONLY branch, not an observed native reply. After the dialogue drained, the Journal showed `11.05.1124 Дорога в Марвию` and its description. Close/reopen retained the exact row, registration, and owner-item state. The HUD screen rectangle stayed fixed across ordinary panning and the same screen-space hit reopened the Journal without changing world state. The active-dialogue HUD hit was refused without click-through or mutation. Dispatch-only ablation refused; the existing labelled Journal control still worked; restoring the HUD connection allowed the same hit to succeed. Both runs ended through visible Quit with normal return, root destruction, zero callback errors, and zero harness errors. Screenshot visual checks include each run's `initial-empty-before-open.png` and `dated-road-journal-open.png`.
+
+The earlier Iteration1159 failure remains historical; it is not used as acceptance evidence. No native Journal-panel or native active-dialogue parity is claimed. The cycle remains open; this report does not close C048 or declare whole-project completion.
+
+## Verification
+
+- `python -m py_compile replay/input_play.py replay/ui_panel.py tests/test_journal_hud.py .tmp/iteration1159_journal_consumer.py` — passed.
+- `python tests/test_journal_hud.py` — 4 passed.
+- `python tests/test_ui_panel.py` — 25 passed.
+- `python tests/test_cscript_dialogue_subset.py` — 24 passed.
+- Full real-Tk L1_3 Journal consumer acceptance — passed at scales 1 and 2, with clean exits as recorded above.
+<!-- /re-report -->

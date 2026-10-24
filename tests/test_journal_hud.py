@@ -14,7 +14,8 @@ if REPLAY not in sys.path:
 from automation.host_paths import resolve_host_path  # noqa: E402
 from input_play import _journal_hud_action_allowed  # noqa: E402
 from pak_reader import Pak  # noqa: E402
-from ui_panel import (gpanel_journal_control, rect_of,
+from ui_panel import (fit_render_size, gpanel_journal_control,
+                      image_point_to_frame, rect_of,
                       scaled_point_in_rect)
 
 
@@ -55,24 +56,34 @@ class JournalHudContract(unittest.TestCase):
         self.assertIsNone(gpanel_journal_control(DriftedScripts()))
 
 
-    def test_pointer_hit_maps_rendered_frame_at_both_display_scales(self):
+    def test_journal_hit_uses_fitted_photo_rect_at_both_display_scales(self):
         rect = (869, 637, 66, 23)
+        scale1_size = fit_render_size(
+            (4176, 3132), (1024, 768), render_scale=1)
+        scale2_size = fit_render_size(
+            (2088, 1566), (1024, 768), render_scale=2)
+        self.assertEqual(scale1_size, (1024, 768))
+        self.assertEqual(scale2_size, (512, 384))
         self.assertTrue(scaled_point_in_rect(
-            rect, 902, 648, (1024, 768)))
-        self.assertFalse(scaled_point_in_rect(
-            rect, 868, 648, (1024, 768)))
-        self.assertFalse(scaled_point_in_rect(
-            rect, 935, 648, (1024, 768)))
-        # The actual L1_3 render is 1924x910 before display scaling.
+            rect, 902, 648, scale1_size))
         self.assertTrue(scaled_point_in_rect(
-            rect, 1694, 768, (1924, 910)))
-        self.assertFalse(scaled_point_in_rect(
-            rect, 1630, 768, (1924, 910)))
-        self.assertFalse(scaled_point_in_rect(
-            rect, 1757, 768, (1924, 910)))
-        # Scale 2 displays the same frame as 962x455.
+            rect, 451, 324, scale2_size))
+
+        # The hit map uses the actual photo rectangle inside the widget.
+        image_rect = (13, 17, *scale2_size)
+        point = image_point_to_frame(image_rect, 464, 341)
+        self.assertEqual(point, (451, 324))
         self.assertTrue(scaled_point_in_rect(
-            rect, 847, 384, (962, 455)))
+            rect, point[0], point[1], scale2_size))
+        self.assertFalse(scaled_point_in_rect(
+            rect, 434, 324, scale2_size))
+        self.assertIsNone(image_point_to_frame(image_rect, 12, 341))
+        self.assertIsNone(image_point_to_frame(image_rect, 464, 16))
+
+        self.assertEqual(
+            fit_render_size((4176, 3132), (800, 600)), (800, 600))
+        with self.assertRaises(ValueError):
+            fit_render_size((4176, 3132), (0, 0))
         with self.assertRaises(ValueError):
             scaled_point_in_rect(rect, 451, 324, (0, 0))
 

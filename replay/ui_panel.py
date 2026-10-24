@@ -60,6 +60,42 @@ def gpanel_journal_control(scripts_pak):
     return control
 
 
+def fit_render_size(frame_size, max_display_size, render_scale=1):
+    """Fit one rendered frame to a shared scale-1 reference without upscaling."""
+    def valid_size(size):
+        return (isinstance(size, (tuple, list)) and len(size) == 2
+                and all(isinstance(value, int) and not isinstance(value, bool)
+                        and value > 0 for value in size))
+
+    if (not valid_size(frame_size) or not valid_size(max_display_size)
+            or not isinstance(render_scale, int)
+            or isinstance(render_scale, bool) or render_scale < 1):
+        raise ValueError('frame, bounds, and render scale must be positive')
+    width, height = frame_size
+    max_width, max_height = max_display_size
+    factor = min(1.0, max_width / (width * render_scale),
+                 max_height / (height * render_scale))
+    return max(1, int(width * factor)), max(1, int(height * factor))
+
+
+def image_point_to_frame(image_rect, widget_x, widget_y):
+    """Map a widget point to the actual image rectangle, or return None."""
+    if (not isinstance(image_rect, (tuple, list)) or len(image_rect) != 4
+            or any(not isinstance(value, int) or isinstance(value, bool)
+                   for value in image_rect)):
+        raise ValueError('image rectangle must be four integers')
+    left, top, width, height = image_rect
+    if width <= 0 or height <= 0:
+        raise ValueError('image rectangle must have positive dimensions')
+    if (not isinstance(widget_x, int) or isinstance(widget_x, bool)
+            or not isinstance(widget_y, int) or isinstance(widget_y, bool)):
+        raise ValueError('widget point must be two integers')
+    if not (left <= widget_x < left + width
+            and top <= widget_y < top + height):
+        return None
+    return widget_x - left, widget_y - top
+
+
 def scaled_point_in_rect(rect, image_x, image_y, frame_size,
                          base_size=(1024, 768)):
     """Map a rendered-image point into the static HUD's source coordinates."""

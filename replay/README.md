@@ -431,17 +431,37 @@ The Tk consumer has a guarded action path for this exact control in a live
 calculated `l1_3` session, with dialogue closed and no walk/scene transition,
 inventory, or competing window. The path targets the existing calculated
 session Journal without creating or consuming registrations; the labelled
-Journal control remains available. This action is **not consumer-accepted**.
-The real-Tk scale-1 check measured a 4176x3132 `PhotoImage` clipped by a
-1924x910 label on a 1920x1080 desktop; no pointer input occurred. The current
-handler maps through label dimensions and is not a valid transform when the
-photo is clipped. Do not claim screen-space behavior until production fitting
-and actual-image mapping pass both requested scales. Native Journal-panel
-parity is not claimed. The native capture did not establish behavior under
-active dialogue/modal states or native disabled-state rules. Every other HUD
-control remains inert; native dynamic art, transparency, stacking, and
-saved-state parity remain unsupported. `rl_5` remains asset-only, and `l93_4`
-does not receive this HUD layer.
+Journal control remains available. Screen-space hits map through the actual
+fitted image rectangle, not the clipped widget dimensions.
+
+Iteration1159's real-Tk scale-1 attempt is retained as a historical failure:
+the 4176x3132 `PhotoImage` was clipped by the 1924x910 label and no pointer
+input occurred. Iteration1160's ordinary real-Tk acceptance is captured in
+`runs/iteration1160-journal-fit-scale1-v6/` and
+`runs/iteration1160-journal-fit-scale2-v2/`. On the same 1920x1009 Tk client,
+the uniform fit factor is 0.24521072796934865: scale1 maps source 4176x3132
+to 1024x768, while scale2 maps 2088x1566 to half-size 512x384. Both outputs
+fit inside the measured 1920x1032 work area.
+
+Actual pointer input opened the initially empty current-session Journal,
+closed it without changing state, drove the admitted Kotar dialogue through
+its visible reply controls (the 0x3AAD farewell is a calculated PORT_ONLY
+branch), and opened the dated row `11.05.1124 Дорога в Марвию` through the HUD.
+The diary registration and owner-item state were preserved on close/reopen.
+Panning left the HUD screen rectangle unchanged and the same screen-space hit
+opened the Journal without changing the world. Dispatch-only ablation refused
+without mutation; the existing labelled Journal control still worked; the
+restored HUD action succeeded on retry. Both runs ended through visible Quit
+with normal return, root destruction, and zero callback or harness errors.
+Each run retains its acceptance manifest and distinct screenshots.
+
+For ordinary `l1_3`, secondary text now wraps to the measured client width in
+the scrollable details pane; primary actions remain visible. The fit path is
+gated to ordinary `l1_3`, leaving the existing `rl_5` layout unchanged. Native
+Journal-panel parity is not claimed, and native active-dialogue/modal behavior
+remains unverified. Every other HUD control remains inert; native dynamic art,
+transparency, stacking, and saved-state parity remain unsupported. `rl_5`
+remains asset-only for this HUD action, and `l93_4` does not receive this layer.
 
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In all viewer modes,
