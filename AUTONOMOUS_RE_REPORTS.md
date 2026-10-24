@@ -2,8 +2,8 @@
 
 # Active autonomous RE iteration reports
 
-RE-C049r1/G3,N4,baseline1160,review1160,new0/4,cycle0/10,
-firstunused1161,reviewby1164 or standing early criteria. No C049 starts yet.
+RE-C049r1/G3,N4,baseline1160,review1160,new2/4,cycle2/10,
+firstunused1163,reviewby1164 or standing early criteria. 1161 PARTIAL,1162 PARTIAL.
 Outcome:ONE native-backed one-unit merchant purchase changes the SAME admitted
 buyer's wallet/owned record and real seller stock. Required producers and
 ordinary native scenario first;SEF scr_inv/trade.scr preview is not a shop.
@@ -46,3 +46,35 @@ No user-only blocker. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 Common STOP,sole-primary ownership,standing authorization and role routes stand.
 Reviewer edits no STATE/status/results/evidence/implementation/LOOP and launches
 no runtime,tests/builds,agents,driver,git staging/commit or substantive start.
+
+<!-- re-start {"iteration": 1161, "iteration_id": "Iteration1161", "cycle_id": "RE-C049", "started_utc": "2026-10-24T00:59:38.093635+00:00"} -->
+
+<!-- re-report {"iteration": 1161, "iteration_id": "Iteration1161", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "532d05a11a658b14c88a3386e6c0a2371614e3196759eaa80e57081dc4f638fc"} -->
+# Iteration 1161 — RE-C049 r1/G3
+
+Outcome: PARTIAL. Static investigation selected one concrete candidate, but milestone 1 remains unmet because no live disposable merchant purchase was observed.
+
+The configured archive resolver joins the L1_2 placement `L1_2.P388_Kojemyaka` at [238,266] to `scr_inv=inv008_weapon_trader` and `scr_dialog=l1_1\\l1_2.p388_kojemyaka.d388.age`. The exact dialogue member is Tier-A and fully closed (12,189 bytes, 766 nodes, SHA-256 `e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019`), and byte-matches the independent extracted corpus. Its serialized graph contains one `RS_PassToTradePanel` reference (ID `0x0700000D`, node 320, parent wrapper 318, no argument links). The scan positive control found 7,976 `D_Say` occurrences; the six Tier-B members were not parsed.
+
+This is only a static candidate. The placed resource and the person script's `res_name=L0.P1192_Smiths_Male02` are not joined to a live actor. The 582 inventory rows are raw source rows, not live stock or price. The command node is not proof of execution or a visible trade panel.
+
+No runtime was launched and no input was sent in Iteration 1161. The existing slot-8 merchant run is not a usable Buy admission: its prior direct click at [735,210] was recorded as move-only, with no trade UI, dialogue, or tooltip (`evidence/product-iteration-696.json`). Repeating that input would reproduce a known boundary, not test a Buy. No current-session buyer/seller identity, displayed price, wallet or item record, or seller stock before/after was captured. Therefore no native transaction, payer, recipient, price arithmetic, or stock mutation is claimed.
+
+Next: continue RE-C049 step 1 with a different supported route or an already verified screenshot-gated Buy path; preserve the exact limits above and do not treat static `scr_inv` or `RS_PassToTradePanel` data as native admission.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1162, "iteration_id": "Iteration1162", "cycle_id": "RE-C049", "started_utc": "2026-10-24T01:31:16.992055+00:00"} -->
+
+<!-- re-report {"iteration": 1162, "iteration_id": "Iteration1162", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "6095c10f5f2805c96fadfaf8a7941ba24ed8c53d290f1594ba37ad359804e445"} -->
+# Iteration 1162 — RE-C049 r1/G3
+
+Outcome: PARTIAL. A different disposable scenario reached live gameplay, and one visible-NPC candidate click was attempted, but no native merchant admission or Buy was observed. Milestone 1 remains open.
+
+A fresh disposable run loaded save slot5 (`L1_1`) and reached the town-entry scene. Its manifest reports `COMPLETED`, gameplay-frame `distinct_colors=1781`, content ratio 1.0, baseline hashes matching, reset true, and no external writes. The frame shows a stage/tent and several characters; it does not identify a merchant. Evidence: `runs/iteration1162-slot5-l1_1/runs/20261024T013515.557993Z-input-5ef4adea/manifest.json` and `screenshots/step-003-DRAG.png` (SHA-256 `50c849cbafb8164a08b08622ac9758dd0743800362c899db24e48064b124bbf4`).
+
+A second fresh run loaded the same save and sent one ordinary mouse hold at client coordinate `[660,368]` toward a visible-NPC candidate. The harness completed and reset the disposable runtime; it restored HKCU, matched baseline hashes, reported no external writes, cleanup errors, or game artifacts. Same-session pre/post screenshots are available (`step-003-DRAG.png`, SHA-256 `66d3ccc78096de94482e0aa1c8ad21a19a9103680bb4feb6829d5ab5b0f236ea`; `step-004-DRAG.png`, SHA-256 `c94d6a6e63ad03d9b69f6ffa159d5c84d95d8a48957699075a25b2f902c0ff25`). The post frame has no dialogue or trade panel; the world view changed, but whether the click selected the NPC or caused movement is unresolved. The click was not operator-gated before input.
+
+No buyer or seller identity, displayed price, wallet/item/stock state, or ordinary Buy was captured. No native transaction is claimed. No production or test code changed; tests were not run. See `evidence/product-iteration-1162.json` and both harness manifests.
+
+Next: continue C049 step 1 with a distinct, supported screenshot-gated live merchant route. Require same-session buyer/seller identity, displayed price, and wallet/item plus seller-stock before/after one ordinary Buy. Do not treat this NPC click, the L1_1 scene, or static resources as merchant admission.
+<!-- /re-report -->

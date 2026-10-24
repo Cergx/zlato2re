@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "iteration": 1162,
+  "cycle": "RE-C049 r1/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T01:31:16.992055+00:00",
+  "finding": "A different disposable scenario loaded save slot5 in L1_1 and reached native gameplay. One click at a visible-NPC candidate coordinate changed the screen, but the final frame showed no dialogue or trade panel. No merchant identity or Buy transaction was verified; milestone 1 remains open.",
+  "evidence": {
+    "save": {
+      "slot": 5,
+      "world": "L1_1",
+      "source": "runtime/disposable/base/game/Saves/slot5.sav",
+      "identity_claim": "not made from save metadata alone"
+    },
+    "load_run": {
+      "id": "20261024T013515.557993Z-input-5ef4adea",
+      "manifest": "runs/iteration1162-slot5-l1_1/runs/20261024T013515.557993Z-input-5ef4adea/manifest.json",
+      "loaded_gameplay_screenshot": "runs/iteration1162-slot5-l1_1/runs/20261024T013515.557993Z-input-5ef4adea/screenshots/step-003-DRAG.png",
+      "loaded_gameplay_screenshot_sha256": "50c849cbafb8164a08b08622ac9758dd0743800362c899db24e48064b124bbf4",
+      "observed": "Native L1_1 scene after selecting slot5; visible stage/tent and several characters, not evidence that any character is a merchant.",
+      "distinct_colors": 1781,
+      "content_ratio": 1.0
+    },
+    "npc_probe_run": {
+      "id": "20261024T013903.201326Z-input-8603f80e",
+      "manifest": "runs/iteration1162-slot5-l1_1/runs/20261024T013903.201326Z-input-8603f80e/manifest.json",
+      "candidate_click": {
+        "input": "DRAG",
+        "client_point": [660, 368],
+        "screen_point": [668, 399],
+        "hold_seconds": 0.35,
+        "count": 1,
+        "candidate_identity": "unknown"
+      },
+      "pre_click_screenshot": "runs/iteration1162-slot5-l1_1/runs/20261024T013903.201326Z-input-8603f80e/screenshots/step-003-DRAG.png",
+      "pre_click_screenshot_sha256": "66d3ccc78096de94482e0aa1c8ad21a19a9103680bb4feb6829d5ab5b0f236ea",
+      "post_click_screenshot": "runs/iteration1162-slot5-l1_1/runs/20261024T013903.201326Z-input-8603f80e/screenshots/step-004-DRAG.png",
+      "post_click_screenshot_sha256": "c94d6a6e63ad03d9b69f6ffa159d5c84d95d8a48957699075a25b2f902c0ff25",
+      "changed_ratio_from_previous_step": 0.907227,
+      "observed": "Same-session pre/post frames are available. The post frame shows no dialogue or trade panel; the world view changed, but whether the click selected the NPC or caused movement is unresolved.",
+      "operator_gated_before_input": false
+    }
+  },
+  "verification": {
+    "load_harness_status": "COMPLETED",
+    "npc_probe_harness_status": "COMPLETED",
+    "native_runtime_launched": true,
+    "native_input_sent": true,
+    "disposable_reset_after_both_runs": true,
+    "baseline_hashes_match_after_both_runs": true,
+    "hkcu_restored_after_probe_run": true,
+    "external_writes": false,
+    "cleanup_errors": [],
+    "game_artifacts": [],
+    "trade_panel_or_dialogue_observed": false,
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "displayed_price": "unknown",
+    "wallet_mutation": "unknown; not sampled",
+    "owned_item_mutation": "unknown; not sampled",
+    "seller_stock_mutation": "unknown; not sampled",
+    "ordinary_buy_observed": false,
+    "tests": "not run; no production or test code changed"
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "milestone_1_open": true,
+    "required_remaining": [
+      "Admit a supported live native merchant scenario and identify the buyer and seller in the same session.",
+      "Record the displayed price and same-session wallet, owned-item, and seller-stock state before and after one ordinary Buy.",
+      "Recover and implement only the supported transaction producer/consumer contract, then verify the planned consumer acceptance."
+    ]
+  }
+}
