@@ -137,3 +137,23 @@ Initial harness attempts exposed observation/assertion mistakes; diagnosis is re
 
 No production source or permanent tests changed. This verifies only the calculated PORT_ONLY resource scene and fresh-session behavior, not native world travel, player identity/placement, persistence, or native clock/pause parity. The final dependent composed acceptance matrix remains for Iteration1209; review is due by that start. Whole RE project and C053 acceptance remain incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1209, "iteration_id": "Iteration1209", "cycle_id": "RE-C053", "started_utc": "2026-10-24T22:04:26.666725+00:00"} -->
+
+<!-- re-report {"iteration": 1209, "iteration_id": "Iteration1209", "cycle_id": "RE-C053", "outcome": "completed", "body_sha256": "fe7b4565490b61b0f1541f9129c1c62b71ac1550e87f68aad14bc47755432988"} -->
+# Iteration1209 — RE-C053 r3/G1
+
+Outcome: **COMPLETED**. The final pinned real-Tk acceptance matrix passed at fitted scales1 and2; the required C053 calculated-clock acceptance is now supported by the retained composed consumer evidence. The cycle remains open until its required independent boundary review and executable decision. The whole RE project is not complete.
+
+Each scale used the saved original Tk mainloop, actual pointer input on the visible clock control, ordinary admitted Kotar dialogue, and the actual resource-scene handoff/recovery route. The same-session control-edge ablation left the visible clock active while the normal timer poll continued and live calendar words advanced. Restoring the exact `hold_at` edge and retrying the same visible control stopped the clock; ordinary polls continued at held boundaries (3 restored-hold plus 6 later held receipts per scale). Resume and a second hold/resume cycle also passed. These actions did not mutate the separately compared script/owner/items/RNG/quest/diary/delivery/presentation/camera fields.
+
+The independent native-clock comparator executed the original `Server.dll` clock instructions from the retained Unicorn oracle (Server SHA256 `418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837`). Measured live intervals predicted exact eight-word snapshots at both visible hold boundaries: scale1, 1101 and 450 ticks; scale2, 1092 and 467 ticks. These are measured calculated-clock comparisons, not native-game execution or timer-cadence parity.
+
+At both scales the ordinary held Kotar path delivered the earned root482/child483 dated 1124/5/11. Resume advanced the live clock without changing the earned date. The Journal opened and reopened through J with the referenced text/date. Actual PORT_ONLY travel to l1_2 invalidated the old session clock and diary registry, stopped the old timer, disabled and refused stale clock input, and preserved the old earned record and clock snapshot. Separate supported fresh L1_3 initialization created a distinct active clock, empty diary/Journal, and continued supported dialogue; no persistence was asserted.
+
+All four real-Tk sessions exited through visible Quit: each original mainloop returned, root was destroyed, callback/error list was empty, and cursor and foreground were restored. The complete manifest, native comparison, route receipts and screenshots are in `runs/iteration1209-c053-final-matrix-retry/`.
+
+The first full UI attempt in `runs/iteration1209-c053-final-matrix/` passed route-level assertions but its finalizer failed to find the expected `build_harness.py`; its per-session evidence and the exact failure note are retained. A corrected, isolated full rerun passed and produced the complete aggregate manifest. No production source or permanent tests changed.
+
+Limit: this verifies the calculated PORT_ONLY clock control and supported viewer routes only. It does not establish native whole-game pause, native timer cadence, native scene travel/player placement, cross-session persistence, or full-project completion. Workflow accounting remains at ten of ten C053 starts; request and complete the required independent @slow review before applying its decision or continuing.
+<!-- /re-report -->
