@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "iteration": 1193,
+  "cycle": "RE-C052 r1/G6",
+  "outcome": "partial",
+  "status": "PORT_ONLY_REAL_TK_PRIMARY_EDITABLE_FOCUS_REFUSAL_AND_RECOVERY_VERIFIED_BOTH_SCALES; C052_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-24T16:57:48.809197+00:00",
+  "title": "Verify primary editable-focus refusal and same-session Journal recovery across fitted scales",
+  "uncertainty_reduced": [
+    "At both fitted l1_3 PORT_ONLY scales, an artificial Tk Entry was placed in the actual primary viewer Toplevel and focused by an actual Win32 mouse click. A subsequent actual VK_J down/up reached the viewer's global Tk handler with the Entry focused; the gate allowed context but rejected editable focus, the handler returned break, the Entry received the j character, no Journal opened, no pan ran, and the captured gameplay/session snapshot was unchanged.",
+    "Restoring the primary Tk root focus in each same session admitted a fresh actual VK_J down/up and opened exactly one live Journal Toplevel. Its body was exactly 'No registered storyline quests in this session.' The visible Close control closed it, a fresh J reopened it, and the visible Quit control exited the actual Tk mainloop.",
+    "Both scale-specific runs passed with zero callback errors, zero harness errors, cursor restored, Tk root destroyed, and no nested update depth. Scale 1 retained player (2088,1566) and viewport (418,313); scale 2 retained player (2088,1566) and viewport (209,157). Initial and final registered quest/diary, script, scene, movement, dialogue, inventory, quest-window, player and viewport snapshots matched."
+  ],
+  "implementation": "No production code or permanent tests changed. A temporary external-focus Tk harness instrumented, without altering behavior, the live on_key and _journal_keyboard_action_allowed callbacks. The temporary harness was removed after these runtime checks.",
+  "source_identity": {
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "tests/test_journal_hud.py": "78a09f8a6e6855d6459fa134b5c134cd4ee240b6baa46d814da552ce05d2e35d",
+    "temporary_harness_sha256": "cf0cdf07c25601a730daf8e6ec939fdac1cf00a660199c53c6994255c35be893"
+  },
+  "static_anchors": {
+    "native_key_action": "Iteration1190 established native GoldenLand.ini DIK_J -> vk_diary_show and the bounded native open/close/reopen sequence; evidence/product-iteration-1190.json.",
+    "consumer": "Iteration1191 integrated the action into the existing calculated Journal consumer and its live-session/primary-noneditable-focus gate; evidence/product-iteration-1191.json.",
+    "scope": "This is PORT_ONLY real-Tk focus-consumer evidence. The Entry was an artificial harness widget in the real primary Toplevel; it does not establish a user-facing Entry or native game focus behavior."
+  },
+  "runtime_observation": {
+    "runtime": "PORT_ONLY replay.input_play Tk viewer, ordinary l1_3, actual Tk mainloop; no GoldenLand or DXWnd process was launched.",
+    "test_commands": [
+      "python C:/re/zlato2re/.tmp/iteration1193_journal_focus_harness.py 1",
+      "python C:/re/zlato2re/.tmp/iteration1193_journal_focus_harness.py 2"
+    ],
+    "working_directory": "C:/Windows/Temp/zlato2re-iteration1193-focus-cwd",
+    "working_directory_empty_after_runs": true,
+    "test_result": "Both scale runs passed all harness assertions and exited 0. The harness used actual Win32 VK_J down/up and mouse input; the full run evidence is in the two manifests and pinned screenshots below.",
+    "runs": [
+      {
+        "scale": 1,
+        "manifest": "runs/iteration1193-c052-journal-focus-scale1-attempt6/manifest.json",
+        "manifest_sha256": "016d3bec0e5f996f450a076a0608149d391ca07b5086017762fc535ecbf4baba",
+        "initial_viewport_offset": [
+          418,
+          313
+        ],
+        "editable_focus_refusal": {
+          "widget_class": "Entry",
+          "same_primary_toplevel": true,
+          "context_allowed": true,
+          "allowed": false,
+          "handler_result": "break",
+          "entry_text_after_j": "focus-probej",
+          "journal_absent": true,
+          "pan_calls": [],
+          "snapshot_unchanged": true
+        },
+        "same_session_recovery": {
+          "root_focus_gate_allowed": true,
+          "journal_body": "No registered storyline quests in this session.",
+          "visible_close": true,
+          "fresh_j_reopen": true,
+          "visible_close_after_reopen": true
+        },
+        "visible_captures": {
+          "entry_focus_before_dispatch": {
+            "path": "runs/iteration1193-c052-journal-focus-scale1-attempt6/01-editable-focus-entry.png",
+            "sha256": "0d8085a1979cdf0a71fabe92b460a8dada81f47edabe030926d7bde023912e98"
+          },
+          "editable_focus_j_refused": {
+            "path": "runs/iteration1193-c052-journal-focus-scale1-attempt6/02-editable-focus-j-refused.png",
+            "sha256": "c28e6af442ea37818a238228c289e807b5f77b087d0e7c512bec1f606704805e"
+          },
+          "journal_open_after_focus_restore": {
+            "path": "runs/iteration1193-c052-journal-focus-scale1-attempt6/03-journal-open-after-focus-restore.png",
+            "sha256": "853a920e0bf56e684bb6dcc2f54697e181dd745b37013d3cd51ef54b56fa31b0"
+          },
+          "journal_reopened_after_close": {
+            "path": "runs/iteration1193-c052-journal-focus-scale1-attempt6/04-journal-reopened-after-close.png",
+            "sha256": "2e67dd00396374921688708796978b2b4bbb367c9fefbc23c96ae919c495c9c7"
+          },
+          "visible_quit_target": {
+            "path": "runs/iteration1193-c052-journal-focus-scale1-attempt6/05-visible-quit-target.png",
+            "sha256": "f4f65e53c2da58d95f08369efe71f477c0948974e9cf828aa4436b236db6e286"
+          }
+        },
+        "cleanup": {
+          "visible_quit_control_used": true,
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "callback_errors": 0,
+          "harness_errors": 0,
+          "cursor_restored": true,
+          "update_depth_max": 0
+        }
+      },
+      {
+        "scale": 2,
+        "manifest": "runs/iteration1193-c052-journal-focus-scale2-attempt6/manifest.json",
+        "manifest_sha256": "7dcfa0342590c9d89eeca5fed51c7b6814ba8ec13eaeb2c77aa18eb264c483a9",
+        "initial_viewport_offset": [
+          209,
+          157
+        ],
+        "editable_focus_refusal": {
+          "widget_class": "Entry",
+          "same_primary_toplevel": true,
+          "context_allowed": true,
+          "allowed": false,
+          "handler_result": "break",
+          "entry_text_after_j": "focus-probej",
+          "journal_absent": true,
+          "pan_calls": [],
+          "snapshot_unchanged": true
+        },
+        "same_session_recovery": {
+          "root_focus_gate_allowed": true,
+          "journal_body": "No registered storyline quests in this session.",
+          "visible_close": true,
+          "fresh_j_reopen": true,
+          "visible_close_after_reopen": true
+        },
+        "visible_captures": {
+          "entry_focus_before_dispatch": {
+            "path": "runs/iteration1193-c052-journal-focus-scale2-attempt6/01-editable-focus-entry.png",
+            "sha256": "a4fe2978fe04ad5991a1bd62e7fcb3aee318e8d91ee2ada94907a664682e1990"
+          },
+          "editable_focus_j_refused": {
+            "path": "runs/iteration1193-c052-journal-focus-scale2-attempt6/02-editable-focus-j-refused.png",
+            "sha256": "480453826365676e233290d332b108f02441ceac4ecb382d9d5f1a56f10698d4"
+          },
+          "journal_open_after_focus_restore": {
+            "path": "runs/iteration1193-c052-journal-focus-scale2-attempt6/03-journal-open-after-focus-restore.png",
+            "sha256": "1a86e56874910b9ec37853e55ee92b95ba9d1ee871c9a9d0bf7fb90207a5799f"
+          },
+          "journal_reopened_after_close": {
+            "path": "runs/iteration1193-c052-journal-focus-scale2-attempt6/04-journal-reopened-after-close.png",
+            "sha256": "589b71bfd77e6f2553e9793d83f41e6d1b5f97e8838277caa27d9935034a4a8b"
+          },
+          "visible_quit_target": {
+            "path": "runs/iteration1193-c052-journal-focus-scale2-attempt6/05-visible-quit-target.png",
+            "sha256": "12d167e4d91295c4c63eb27534c19098bd0b3aeb9561c001e751faa53b5c0e0e"
+          }
+        },
+        "cleanup": {
+          "visible_quit_control_used": true,
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "callback_errors": 0,
+          "harness_errors": 0,
+          "cursor_restored": true,
+          "update_depth_max": 0
+        }
+      }
+    ],
+    "instrumentation_probe_history": [
+      {
+        "run": "runs/iteration1193-c052-journal-focus-scale1-attempt1/manifest.json",
+        "classification": "harness failure after one VK_J injection: unsupported Entry.winfo_has_focus call raised AttributeError before gate/key logging; no product claim is drawn from it."
+      },
+      {
+        "run": "runs/iteration1193-c052-journal-focus-scale1-attempt2/manifest.json",
+        "classification": "focus precondition not established; no input was sent."
+      },
+      {
+        "run": "runs/iteration1193-c052-journal-focus-scale1-attempt3/manifest.json",
+        "classification": "real click focused the Entry, but the harness compared the Tk client HWND with the Windows foreground top-level HWND and aborted before J; no keyboard input was sent."
+      },
+      {
+        "run": "runs/iteration1193-c052-journal-focus-scale1-attempt4/manifest.json",
+        "classification": "top-level HWND check was corrected and J was injected, but the temporary observed-handler wrapper recursively called itself; the original on_key handler did not run and Tk reported RecursionError."
+      },
+      {
+        "run": "runs/iteration1193-c052-journal-focus-scale1-attempt5/manifest.json",
+        "classification": "a harness edit omitted capture of the original on_key handler; it aborted before focus or keyboard input."
+      },
+      {
+        "runs": [
+          "runs/iteration1193-c052-journal-focus-scale1-attempt6/manifest.json",
+          "runs/iteration1193-c052-journal-focus-scale2-attempt6/manifest.json"
+        ],
+        "classification": "after correcting handler capture and closing over the original callback, both scale runs passed all consumer and cleanup assertions."
+      }
+    ]
+  },
+  "limits": [
+    "The artificial Entry verifies the editable-focus gate in the actual primary Tk Toplevel but is not a user-facing widget; native GoldenLand focus and other editable widget/modal classes are not established.",
+    "Only this editable-focus refusal and same-session recovery arm was added. Keyboard-connection ablation/restoration, the remaining required-input producer cases, other focus/context paths, ordinary supported dialogue continuation, earned nonempty dated diary comparison and full C052 acceptance remain open.",
+    "This is PORT_ONLY Win32 virtual-key/Tk keysym evidence, not native scan-code parity, alternate keyboard-layout parity, held-key repeat semantics or native diary/content parity. C052 acceptance and whole-project completion are not claimed."
+  ],
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "editable_primary_focus_refusal_without_pan_fallthrough_both_scales": true,
+    "same_session_primary_focus_recovery_both_scales": true,
+    "visible_close_reopen_and_quit_both_scales": true,
+    "gameplay_snapshot_unchanged_on_refusal_both_scales": true,
+    "earned_dated_diary_comparison": false,
+    "keyboard_connection_ablation_and_restore": false,
+    "remaining_required_input_producer_refusal_and_restore": false,
+    "ordinary_supported_dialogue_continuation": false,
+    "whole_cycle_acceptance": false
+  },
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 1,
+    "N": 4,
+    "review_baseline": 1189,
+    "cycle_hard_max": 10,
+    "counted_iterations": 4,
+    "iteration_ids": [
+      1190,
+      1191,
+      1192,
+      1193
+    ],
+    "starts_since_review": 4,
+    "remaining_in_cycle": 6,
+    "unreported_highwater": [],
+    "unfinished": [
+      1193
+    ],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1194
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1193,
+    "note": "No STATE lessons were added or removed. Four unique starts are accounted since C052 review baseline1189; this partial iteration closes with the mandatory interval review due."
+  }
+}

@@ -5,7 +5,12 @@
     "id": "RE-C051-to-RE-C052",
     "receipt": "reviews/transitions/RE-C051-to-RE-C052.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C052",
+    "reason": "RE-C052 r1/G6 reached planned N4 after Iteration1193; all four unique starts 1190-1193 are reported partial and acceptance remains open. Request the mandatory executable strategic decision before starting 1194.",
+    "agent_id": null
+  },
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C051",
