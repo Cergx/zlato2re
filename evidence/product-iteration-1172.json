@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "iteration": 1172,
+  "cycle": "RE-C050 r1/G2",
+  "outcome": "partial",
+  "status": "STATIC_CANDIDATE_ONLY",
+  "started_utc": "2026-10-24T05:49:18.836676+00:00",
+  "title": "Recover the existing provider mapping and inspect one configured D143 candidate without native admission",
+  "finding": "The prior Iteration1171 synthesis incorrectly said the MON_1_0_1 provider reference was unknown: existing Iteration866 evidence already proves exact equality of all 1848 decoded metadata entries with the native provider table and maps MON_1_0_1 to reference 812 (positive control QST_1_0_51 -> 1019). The configured slot2 save contains 19,964 items at reference 812 and saved variables L23_IvlisHome_HelpIvlis=1 and L23_zevfira_povtor=1. The retained slot2 fresh-dialogue source walk reaches D_Say 14316, then a tag-50 RS_GetItemCountI(Hero,MON_1_0_1) at node1260, then D_Answer13015. This is only a static candidate: Iteration866 explicitly did not execute the native D143 branch, and no live D143-session actor/current-owner/save join was captured. No runtime, input, integration, or native value is claimed.",
+  "correction": {
+    "supersedes_iteration": 1171,
+    "incorrect_prior_claim": "MON_1_0_1 reference mapping unknown",
+    "correction_basis": "evidence/product-iteration-866.json and runs/iteration866-currency-provider/verification.json (PASS; full_mapping_equal=true; reference 812; QST_1_0_51 positive control 1019)",
+    "historical_iteration1171_report_modified": false
+  },
+  "evidence": {
+    "provider_mapping": {
+      "status": "PROVEN_STATIC_REUSED",
+      "full_1848_entry_mapping_equal": true,
+      "currency_key": "MON_1_0_1",
+      "currency_reference": 812,
+      "positive_control_key": "QST_1_0_51",
+      "positive_control_reference": 1019,
+      "source_evidence": "evidence/product-iteration-866.json",
+      "source_verification": "runs/iteration866-currency-provider/verification.json",
+      "native_dialogue_branch_executed_in_iteration866": false
+    },
+    "configured_slot2_candidate": {
+      "source": "configured authoritative slot2.sav; read-only",
+      "save_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "bt_vars_count": 927,
+      "saved_variables": {
+        "LastPhrase": 3791.0,
+        "L23_IvlisHome_HelpIvlis": 1.0,
+        "L23_zevfira_povtor": 1.0
+      },
+      "saved_hero_wallet_reference_812_count": 19964,
+      "source_scenario": {
+        "file": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+        "slot": "slot2.sav",
+        "entry": "fresh-dialogue-entry",
+        "status": "graph-end",
+        "phrase_key": 14316,
+        "reply_keys": [
+          13015
+        ],
+        "money_query_node": 1260,
+        "money_query": "RS_GetItemCountI(Hero,MON_1_0_1)"
+      },
+      "interpretation_limit": "Static graph and save inputs do not prove that this live D143 actor, source state, native call, and Hero owner occur together in one session."
+    }
+  },
+  "verification": {
+    "workflow_begin_recorded": true,
+    "preflight": {
+      "workflow_status_after_begin": "recover_interrupted_iteration",
+      "unfinished_iteration": 1172,
+      "cycle_starts_since_review": 2,
+      "review_due_by": 1174
+    },
+    "probe": "runs/iteration1172-c050-provider-slot-candidate/verify_candidate.py",
+    "probe_output": "runs/iteration1172-c050-provider-slot-candidate/candidate-analysis.json",
+    "probe_result": "PASS: existing full provider map and positive control asserted; configured slot2 save parsed read-only; saved variables and reference-812 count checked; exact slot2 D143 graph/page/call/reply checked.",
+    "runtime_started": false,
+    "input_sent": false,
+    "production_code_changed": false,
+    "tests_changed": false
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1172,
+    "note": "No STATE lesson added or removed; lesson high-water unchanged."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Same-session native D143 entry, actor identity, live current Hero owner, and reference-812 value joined coherently.",
+      "Actual native selected page compared to the exact source path; no reply effect is required.",
+      "Supported read-only integration with visible refusal for unknown owner/source and no modeled-state mutation.",
+      "Ordinary consumer acceptance at scales 1 and 2, money-connection ablation/restoration/retry, required-input refusal/recovery, and continuation.",
+      "Independent final review and cycle closure/reporting under the lifecycle workflow."
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "iteration": 1172,
+  "cycle": "RE-C050 r1/G2",
+  "outcome": "partial",
+  "status": "STATIC_CANDIDATE_ONLY",
+  "started_utc": "2026-10-24T05:49:18.836676+00:00",
+  "correction": {
+    "supersedes_iteration": 1171,
+    "superseded_claim": "The synthesis that MON_1_0_1 had no provider-reference mapping.",
+    "reason": "Existing Iteration866 verification already proves exact full-map equality and MON_1_0_1 -> reference 812; this was omitted from Iteration1171.",
+    "historical_report_modified": false
+  },
+  "provider_mapping": {
+    "status": "PROVEN_STATIC_REUSED",
+    "source_evidence": "evidence/product-iteration-866.json",
+    "source_verification": "runs/iteration866-currency-provider/verification.json",
+    "verification_status": "PASS",
+    "all_1848_entries_equal": true,
+    "currency_reference": {
+      "key": "MON_1_0_1",
+      "id": 812,
+      "slot0_saved_count": 1000
+    },
+    "independent_positive_control": {
+      "key": "QST_1_0_51",
+      "id": 1019
+    },
+    "historical_native_dialogue_branch_executed": false
+  },
+  "static_slot2_candidate": {
+    "source": "configured authoritative slot2.sav; read-only",
+    "save_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "bt_vars_count": 927,
+    "saved_entry_variables": {
+      "LastPhrase": 3791.0,
+      "L23_IvlisHome_HelpIvlis": 1.0,
+      "L23_zevfira_povtor": 1.0
+    },
+    "saved_hero_wallet_reference_812_count": 19964,
+    "source_scenario": {
+      "file": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+      "slot": "slot2.sav",
+      "entry": "fresh-dialogue-entry",
+      "status": "graph-end",
+      "phrase_key": 14316,
+      "reply_keys": [
+        13015
+      ],
+      "money_call": {
+        "node": 1260,
+        "command": "0x5000002",
+        "id": 83886082,
+        "arguments": [
+          "Hero",
+          "MON_1_0_1"
+        ]
+      }
+    }
+  },
+  "unresolved": {
+    "same_session_native_d143_observation": true,
+    "same_session_hero_actor_current_owner_join": true,
+    "native_execution_of_d143_money_call": true,
+    "consumer_integration": true
+  },
+  "interpretation": "Reference 812 is known and slot2 is a static candidate only. Offline save/source artifacts do not join the live D143 actor to the current Hero owner, nor prove the call executed in that session. No native value, admission, or integration is claimed."
+}
