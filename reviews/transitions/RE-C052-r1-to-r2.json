@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C052-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C052",
+  "next_cycle": "RE-C052",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1193,
+  "preserved_iterations": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "review_path": "reviews/review-RE-C052-r1.md",
+  "review_sha256": "439d0d3c34cb6bfeb640ac915f30ff96fe17c5158cd94ff6c459fadc9cd7978c",
+  "next_plan_sha256": "8ba1e4a0c66cb2e42d4bf41fc0b40a1193d9adf42ec0285abec9e5cd1a3f371c",
+  "global_plan_sha256": "a43b760a2a4afba99c164101f4d77cd1ddd14437159b4d9dec0e443e43c46698",
+  "user_actions_sha256": "540ded100f0235f3246d04c32a8b41a141fb2ec4e5e4e45d3a507fe5853f5d11",
+  "reports_sha256": "4c7d4f22a42bc8487a2bdb675a12afeeeda8ce67cd3e2cbe58506034a56b9541",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C052/task-plan-r1.md",
+      "sha256": "024b4fc539cb21644e8a32833acb7709022367f99801038d28cd690f55c9a261"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C052/iteration-reports-through-r1.md",
+      "sha256": "5de8f891f913928c8b0c010b935fe51198778240e6110af9388604ed7c61e6f2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C052/revision1-closure.json",
+      "sha256": "b634154d60dafb22d2ab1b9aa306edb17ca9a7a89e3f72d0aee935f6609340ce"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C052/revision1-closure.json",
+  "disposition_sha256": "b634154d60dafb22d2ab1b9aa306edb17ca9a7a89e3f72d0aee935f6609340ce",
+  "verification_path": "reviews/archive/RE-C052/revision2-verification.json",
+  "verification_sha256": "1c695c95535d098cc7c9822201e6f272795ae9cf5336f608591690558ced9f56",
+  "recovery_path": "reviews/transitions/RE-C052-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "6015369df6935a55cf26bdd7f6701ddae541914665d8490360e5f4b4ecc1ba81",
+  "baseline_iteration": 1189,
+  "old_revision": 1,
+  "next_revision": 2,
+  "old_review_budget": 4,
+  "old_interval_starts_consumed": 4,
+  "cycle_started_iterations": 4,
+  "partial_iterations": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1190,
+    1193
+  ],
+  "first_unused_iteration": 1194,
+  "review_by_iteration": 1196,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C051-to-RE-C052.json",
+  "prior_activation_receipt_sha256": "94b6bcae81ba46efd6b5e6232f93bdb9bf0907b307ef65329cb33abb53190b90",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original native-backed Journal keyboard outcome and unchanged acceptance. N3 interval replaces fragmented one-arm focus instrumentation with composed ordinary earned-diary content/reference, separate keyboard-connection and real-context refusal/restoration, actual HUD/dialogue/pan continuation and BOTH-scale final causal matrix.",
+  "state_alignment": [
+    "Keep factual Iteration1193 high-water, original baseline1189 and all four PARTIAL starts/reports1190-1193; no failed/interrupted/unfinished accounting. C051 closed reporting remains acknowledged, not restarted.",
+    "After verifying actual specialist bridge role/identity/success/usage/result and recording the real agent_id, align active summary to RE-C052 r2/G6,N3,review1193,4/10 used,first1194/reviewby1196,six starts remain before hard maximum10.",
+    "Replace sole Current NEXT with: pass live STOP/mode/sole-primary/accounting gates, then compose ordinary empty-to-Kotar-earned dated diary and independent content/date reference, separate keyboard-connection-only ablation/exact restoration/repress while mouse works, separate actual context/focus refusal/ordinary restoration/retry, supported dialogue/HUD/pan continuation and clean BOTH-scale final acceptance on finite pre/post-pinned code/input revision. No root seeding, invented binding file, whole-dispatcher replacement, manual cache repair or repeated native slot hunt.",
+    "1193 artificial Entry remains supplemental PORT_ONLY focus evidence, not a user-facing widget or native focus contract. Native scan-code/layout/held-repeat/modal parity, player identity and whole-project completion remain unestablished.",
+    "Remove stale instruction to dispatch this completed mandatory review. Apply revise, not activate; no reporter, closed-cycle inputs or report reset. Review at1196 or valid early criterion; at10 total starts close honestly and select genuinely distinct work."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C052-r1-to-r2.json",
+    "After bridge verification, real agent_id recording and factual STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C052-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned: file labels and reviewer statements do not prove exact role invocation, specialist definition identity, execution success, actual usage or non-empty final result.",
+  "unresolved_blocker": null,
+  "remaining_acceptance": "Earned dated diary/independent comparison; separate keyboard-connection ablation/restoration; remaining actual context/focus/refusal/recovery; ordinary dialogue and HUD continuation; final joined both-scale causal matrix.",
+  "reports_edit_scope": "Required first metadata line only; all bytes after its newline, all four starts, canonical report bodies and historical prose are unchanged. This is the narrow protocol-required exception to the assignment no-REPORTS-edit restriction."
+}

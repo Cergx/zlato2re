@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C052",
+  "cycle_closed": false,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "baseline_iteration": 1189,
+  "superseded_review_baseline": 1189,
+  "superseded_review_budget": 4,
+  "superseded_interval_iterations": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "review_baseline": 1193,
+  "review_budget": 3,
+  "iteration_range": [
+    1190,
+    1193
+  ],
+  "started_iterations": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "preserved_iterations": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "counted_iterations": 4,
+  "partial_iterations": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "first_unused_iteration": 1194,
+  "review_by_iteration": 1196,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C052-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C052/task-plan-r1.md",
+      "sha256": "024b4fc539cb21644e8a32833acb7709022367f99801038d28cd690f55c9a261"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C052/iteration-reports-through-r1.md",
+      "sha256": "5de8f891f913928c8b0c010b935fe51198778240e6110af9388604ed7c61e6f2"
+    }
+  ],
+  "canonical_report_body_sha256": {
+    "1190": "2f719fc597f59d2e7acbd7806f63307c336268a3b051eb201cd429c461e771b2",
+    "1191": "1f5dec10e1990228f5a1e31accf6673299e7f180e44492f559f8921ae0a96f72",
+    "1192": "4cb1279344b03b7d624f5f064cfa77b365ebda7bcd0e1873df241ebc4e095874",
+    "1193": "f5271d4d1a6864c534236653bc9333e19b44a239ba11c91e61b8f72ecdeda0af"
+  },
+  "reason": "Native action and shared consumer exist. Replace fragmented focus-only acceptance work with a composed earned-diary and independent keyboard-connection/context recovery matrix at both fitted scales; retain original outcome and acceptance."
+}

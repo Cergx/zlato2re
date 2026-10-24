@@ -1,0 +1,89 @@
+<!-- re-reports {"cycle_id":"RE-C052","revision":1,"review_baseline":1189,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C052r1/G6,N4,baseline/review1189,zero starts,first unused1190,
+reviewby1193 or standing early criteria. Distinct native-backed Journal
+keyboard command→existing calculated live diary in ordinary fitted L1_3.
+Recover actual key/action/context producer;[J] is only an anchor,not native
+execution proof. Shared existing consumer→actual-key BOTH-scale recovery/
+focus-refusal/non-mutation/empty-earned diary/continuation/clean Quit.
+Not C051 hover re-acceptance,a tooltip framework or a general key system.
+
+C051 CLOSED COMPLETED finalr4/G6,acceptance_met:true,1180–1189=10/10;
+1180–1187 PARTIAL,1188/1189 completed;no unfinished/failed/interrupted/
+research-only IDs. Original baseline1179,final review1188/N1,interval1/1.
+Source/native bounded object5→text join and final BOTH-scale31-phase matrix
+meet unchanged acceptance:independent connection-only restore/rehover,
+SEPARATE required-key refusal/exact same-path restore/rehover,19 actual
+supported-state comparisons per scale,correct scale2 in-image adjacent
+control,ordinary Journal/pan/admitted Kotar entry and clean visible Quit.
+Timing/art/placement/modal policy PORT_ONLY;player identity UNKNOWN.
+1187 wrapper JSON failure and all earlier attempts remain preserved.
+No new production/native/static behavior in1189;1188 supplied integration.
+
+Final C051r4 plan and ALL ten starts/reports preserved VERBATIM:
+reviews/archive/RE-C051/task-plan-r4.md
+reviews/archive/RE-C051/iteration-reports.md
+reviews/archive/RE-C051/closure.json
+Byte equality,ten canonical body hashes,accounting,successor plan and unchanged
+nonowner/prior-revision hashes verified BEFORE this genuine-cycle reset:
+reviews/archive/RE-C051/pre-reset-verification.json.
+Final plan's nine-start snapshot remains historical;closure reconciles markers.
+No r5,renamed hover campaign,dropped start or prior-revision/report rewrite.
+
+Review:reviews/review-RE-C051-r4.md;decision:close_completed.
+Recovery:reviews/transitions/RE-C051-to-RE-C052.pre-transition.json.
+Ready transition LAST:reviews/transitions/RE-C051-to-RE-C052.json.
+REQUIRED closed-C051 reporter inputs:reviews/archive/RE-C051/reporter-inputs.json.
+Parent verifies actual bridge role/identity/execution/usage/nonempty result,
+records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activates.
+Then ONE existing @task closed-C051 reporter with fresh parent-clock recorded_utc;
+verify unique complete result and bridge,acknowledge BEFORE1190.
+Pending review/transition/reporting blocks RE;reviewer does not activate or ack.
+
+C050/C049 and older partial outcomes stay partial;C048/C047/C043 stay completed
+within their original limits. Whole project remains incomplete. Prior reporting
+not repeated;no user-only blocker or new permission gate. UA-C023-ATTACH
+optional/dormant,UA-OMO-VERSION fulfilled. STOP,mode,sole-primary ownership,
+standing authorization and role routes unchanged;only operator clears STOP.
+STATE/status/RESULTS_RU/evidence/implementation/LOOP untouched by reviewer.
+No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
+
+<!-- re-start {"iteration": 1190, "iteration_id": "Iteration1190", "cycle_id": "RE-C052", "started_utc": "2026-10-24T15:06:19.230242+00:00"} -->
+
+<!-- re-report {"iteration": 1190, "iteration_id": "Iteration1190", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "2f719fc597f59d2e7acbd7806f63307c336268a3b051eb201cd429c461e771b2"} -->
+Iteration1190 completed one bounded native contract milestone for RE-C052 r1/G6. The disposable saved slot0 fixture matched the retained L1_3 save hash. Its runtime `GoldenLand.ini` maps `DIK_J` to `vk_diary_show`; the base and work configuration hashes matched.
+
+With a screenshot-gated 1024x768 L1_3 gameplay window foreground, one 150ms DIK_J scan-code down/up opened the native Journal. The resulting screenshot visually matched the retained Journal reference (64x48 grayscale MAD 0.0). A screenshot-targeted click on the visible bottom-right X returned to the gameplay HUD, and a second independent J down/up after release reopened the Journal (MAD 0.1). Both key events inserted one down and one up into the same owned foreground window. This establishes the bounded open/ordinary-close/reopen path, not a toggle or held-key autorepeat contract.
+
+No production consumer was changed. Held repeat, other focus/modal contexts, the Client's numeric input slot attribution, real-Tk integration, both-scale acceptance and full C052 acceptance remain open; the whole project remains incomplete. Runtime cleanup restored HKCU and the disposable baseline, reported no external writes or cleanup errors, and left no owned game/DXWnd process. Evidence: `evidence/product-iteration-1190.json`; run: `runs/iteration1190-c052-journal-key-native/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1191, "iteration_id": "Iteration1191", "cycle_id": "RE-C052", "started_utc": "2026-10-24T15:46:26.501890+00:00"} -->
+
+<!-- re-report {"iteration": 1191, "iteration_id": "Iteration1191", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "1f5dec10e1990228f5a1e31accf6673299e7f180e44492f559f8921ae0a96f72"} -->
+Iteration1191 completed one bounded RE-C052 r1/G6 integration milestone; outcome PARTIAL. The proven native DIK_J -> vk_diary_show action now routes through the existing calculated Journal consumer in the fitted l1_3 PORT_ONLY viewer. Keyboard admission uses the existing live-session gate and primary, noneditable focus; it no longer requires the static native HUD layer that PORT_ONLY does not load. Mouse Journal hits still require their source-backed hit rectangle and HUD layer. Refused J-like input is consumed before the former pan route. The temporary event trace used to identify Windows Tk lock-state bits was removed.
+
+`python -m unittest tests.test_journal_hud -v` passed all 6 tests. In the real Tk mainloop at scale 1, actual Win32 VK_J down/up with NumLock on opened one Journal Toplevel. The visible Journal Close button closed it; J reopened it. Repeated J keydowns reused one Toplevel. Shift+J was refused without pan fallthrough; the visible status remained at offset `(418,313)`. The viewer exited through its visible Quit control with process return code 0, no remaining viewer windows, and an empty log. The run manifest and captures are in `runs/iteration1191-c052-journal-key-final/`; evidence is `evidence/product-iteration-1191.json`.
+
+This is not C052 acceptance. Only scale 1 was exercised; both-scale acceptance, earned nonempty dated diary comparison, remaining supported focus/context/recovery cases, and full cycle acceptance remain open. Native scan-code, alternate-layout, modal, and held-key repeat semantics are not claimed. The whole project remains incomplete.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1192, "iteration_id": "Iteration1192", "cycle_id": "RE-C052", "started_utc": "2026-10-24T16:37:48.628652+00:00"} -->
+
+<!-- re-report {"iteration": 1192, "iteration_id": "Iteration1192", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "4cb1279344b03b7d624f5f064cfa77b365ebda7bcd0e1873df241ebc4e095874"} -->
+Iteration1192 completed one bounded RE-C052 r1/G6 consumer-acceptance milestone (3/4 starts); outcome PARTIAL. Two separate ordinary l1_3 PORT_ONLY sessions ran the actual Tk mainloop at fitted scales 1 and 2. The visible calculated Journal rendered the live empty diary text at 1024x768 and 512x384. Real Win32 VK_J down/up opened it at both scales; visible Close and J reopened it; repeat J reused the same Toplevel.
+
+At both scales the actual inventory-preview control set the live context flag. J was refused while that context was active, with no Journal, player movement, viewport movement or rendered-scene change. Hiding the preview in the same session restored eligibility; J then opened the Journal. Shift+J was observed by Tk with state 0x09 and refused without Journal or pan fallthrough. Visible Pan view down/up changed and restored the viewport and rendered frame. Both sessions exited through the visible Quit control; mainloop returned, no Journal windows remained and no callback exceptions were recorded. The focused Journal contract suite passed all 6 tests.
+
+The live GameClock advanced during the Tk sessions; equality was not asserted for that continuously ticking field. The diary and quest registrations, script state, player position, viewport, dialogue and inventory context were checked separately. A first harness run stopped before any input or capture because the harness assumed viewport was a direct key-handler closure variable; the harness was corrected to obtain it through the live pan command, then both scale-specific acceptance runs passed. This was an instrumentation failure, not a product failure.
+
+No roots or diary entries were seeded. Earned nonempty dated diary content and an independent content reference, keyboard-connection ablation/restoration, the remaining required-input/focus/context refusal-recovery cases, ordinary supported dialogue continuation and full C052 acceptance remain open. This is PORT_ONLY Tk consumer evidence, not native-runtime or whole-project completion. Evidence: `evidence/product-iteration-1192.json`; manifests and captures: `runs/iteration1192-c052-journal-scale1-retry1/` and `runs/iteration1192-c052-journal-scale2-retry1/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1193, "iteration_id": "Iteration1193", "cycle_id": "RE-C052", "started_utc": "2026-10-24T16:57:48.809197+00:00"} -->
+
+<!-- re-report {"iteration": 1193, "iteration_id": "Iteration1193", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "f5271d4d1a6864c534236653bc9333e19b44a239ba11c91e61b8f72ecdeda0af"} -->
+Iteration1193 completed one bounded RE-C052 r1/G6 focus-gate consumer milestone (4/4 starts); outcome PARTIAL. At fitted l1_3 scales 1 and 2, an actual Win32 mouse click focused an artificial Tk Entry in the real primary Toplevel; an actual VK_J down/up reached the global handler. Context was allowed but editable focus was refused; the handler returned break, J entered the Entry, no Journal opened, no pan ran, and the captured gameplay/session snapshot stayed unchanged. Restoring primary-root focus in each same session admitted J and opened exactly one Journal with the exact empty-diary text. Visible Close then J reopened it; visible Quit returned from each actual mainloop. Both runs passed with zero callback/harness errors and cursor restoration. First five runs were preserved as instrumentation failures; they are not product failures or acceptance evidence. No production code or permanent tests changed. Evidence: evidence/product-iteration-1193.json; passing manifests/captures: runs/iteration1193-c052-journal-focus-scale1-attempt6/ and runs/iteration1193-c052-journal-focus-scale2-attempt6/. This is artificial-Entry PORT_ONLY evidence; earned diary comparison, keyboard-connection ablation, other required-input/context paths, supported dialogue continuation, C052 acceptance and whole-project completion remain open.
+<!-- /re-report -->

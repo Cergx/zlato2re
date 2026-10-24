@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C052","revision":1,"status":"active","type":"native-backed Journal keyboard command to existing live diary","global_milestone":"G6","baseline_iteration":1189,"review_baseline":1189,"N":4,"latest_review":"reviews/review-RE-C051-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C052","revision":2,"status":"active","type":"native-backed Journal keyboard command to existing live diary","global_milestone":"G6","baseline_iteration":1189,"review_baseline":1193,"N":3,"latest_review":"reviews/review-RE-C052-r1.md"} -->
 
 # RE-C052 — Journal keyboard command in the ordinary L1_3 player
 
@@ -10,11 +10,13 @@ key input, shared mouse/keyboard action, supported focus/context refusal and
 ordinary continuation at scales1/2. This is a new input capability, NOT C051
 hover re-acceptance, another hint, native Journal art, or a general key system.
 
-C052r1/G6,N4,baseline/review1189,zero starts;first unused1190,reviewby1193.
-Budget is an interval maximum,not a quota;cycle hard maximum10 unique starts,
-including failed/interrupted/research-only work. Dependent stages below need
-not consume separate starts. No substantive1190 until closed-C051 reporting
-and common STOP/mode/sole-primary/accounting gates are verified.
+C052r2/G6,N3,original baseline1189,review baseline1193. Preserve all four
+PARTIAL starts/reports1190–1193;4/10 used,no failed/interrupted/research-only/
+unfinished IDs. First unused1194,reviewby1196 or standing early criterion.
+This interval permits at most three more starts;not a quota. Six cycle starts
+remain before the hard maximum10. Same outcome and ORIGINAL acceptance below.
+Do not start1194 until verified r1→r2 revision is applied and live common
+STOP/mode/sole-primary/accounting gates pass. No cycle close/reset/reporter.
 
 C051 CLOSED COMPLETED finalr4/G6,1180–1189=10/10;1180–1187 PARTIAL,
 1188/1189 completed;no unfinished/failed/interrupted/research-only IDs.
@@ -30,37 +32,40 @@ Whole project remains incomplete.
 
 ## Concrete anchors and necessary reuse
 
-Packaged sdb\hints.sdb key0x0d says Журнал [J];retained native874 PNG and1187
-same-receiver event/text-key observations support the visible hint,NOT execution
-of J,its native toggle/repeat semantics or keyboard/modal parity.
-1183's retained keyboard-state queue inspection is a starting clue,not a
-Journal-key mapping. Recover the actual binding/dispatch and required context;
-do not turn the label into a hardcoded claim.
+1190 established native GoldenLand.ini DIK_J→vk_diary_show using actual
+foreground scan-code down/up in saved L1_3:open→ordinary X close→released/
+repressed reopen. Native toggle,held repeat,layout and modal/focus behavior
+remain UNKNOWN. Numeric Client slot0x2B attribution is not a prerequisite for
+this already supported bounded action. Source label Журнал [J] is corroboration,
+not the action's execution proof.
 
-replay/input_play.py:on_key currently handles Q,D,V,pan and debug movement,
-with no Journal branch;root.bind_all('<Key>',on_key) makes focus/secondary-window
-arbitration an immediate required dependency. Reuse the existing guarded
-Journal HUD action,open_quest_journal/close_quest_journal,current_quests,
-current_diary and presentation/state. Reuse current resource resolution,
-configured-source identity,ordinary primary controls and fitted scales.
-Do not add a second diary model,panel,loader,independent key event loop or
-generic command/tooltip framework.
+1191 connects j/J through replay/input_play.py:on_key to the existing
+open_quest_journal/close_quest_journal,current_quests,current_diary and shared
+live-session gate. Keyboard needs no static native HUD art;mouse retains its
+hit-rectangle/art requirements. Primary-noneditable/modifier/repeat policy is
+PORT_ONLY. 1192 proves BOTH-scale empty diary,key reopen/repeat,inventory-preview
+refusal/recovery,Shift+J no-pan and pan restoration. 1193 adds BOTH-scale
+artificial-primary-Entry refusal/root-focus recovery,not a product Entry or
+native-focus result. Only empty content has been observed in C052 so far.
+
+Reuse ordinary admitted Kotar progression and quest notification processing,
+existing Journal HUD action,presentation/state,resource resolution,configured-
+source identity,primary controls and fitted scales. Do not add a second diary,
+panel,loader,key event loop,generic command framework or invented binding file.
 
 ## Dependent work and checkpoints
 
-1. **Establish the actual key-to-action contract and input producer.**
-   Selectively inspect retained evidence/current consumer and existing native
-   key dispatch/configuration anchors. Identify the exact native key identity,
-   press/release/repeat handling and Journal action recipient,with positive
-   controls. A source label alone is intermediate. Use a bounded screenshot-
-   gated disposable native observation when needed to establish actual ordinary
-   key execution and visible panel response;no blind keys or fresh character.
-   Pin session/focus/context and input delivery so a failed synthetic keyboard
-   event is not misreported as native refusal. Reuse retained menu/gameplay
-   entry and cleanup,not another harness infrastructure campaign.
-   Do not assume J toggles the native panel or that case,modifiers,layout or
-   arbitrary modal windows share behavior. A supported open action followed by
-   the existing ordinary close is a sufficient useful bounded subset.
+1. **Reuse the established bounded native contract and real producers.**
+   1190 supplies DIK_J→vk_diary_show and ordinary release/repress reopening;
+   do not repeat native mapping/slot searches without a newly required
+   uncertainty. Identify remaining actual state-backed context producers from
+   existing consumer gates. Earn the nonempty dated diary through ordinary
+   supported Kotar progression and existing event-turn notification delivery;
+   never seed roots,drain pending work through Journal opening or freeze time
+   to manufacture acceptance. Pin independent source/native/retained text and
+   enqueue-time date references,not a copy of the Journal formatter's output.
+   Conservative focus/repeat rules remain PORT_ONLY;native open plus ordinary
+   close is sufficient,not a native toggle or general modal claim.
 2. **Integrate that supported action into the real player.**
    Route the proven bounded keyboard action through the existing Journal
    consumer and necessary shared gate,not a new side channel. Preserve ordinary
@@ -94,6 +99,43 @@ generic command/tooltip framework.
    visible ordinary Quit,normal mainloop return,destroyed root,zero callback
    exceptions and verified owned-input/cursor cleanup are required.
 
+### r2 method: one composed intended-consumer matrix
+
+The r1 review found instrumentation churn and fragmented one-arm proof,not a
+missing general subsystem. Stop spending starts re-proving the empty Journal.
+Reuse retained1192/1193 observations honestly,but final acceptance still needs
+the joined matrix on one finite final code revision at BOTH fitted scales.
+Dependent work is not one-start-per-arm and may finish before N is spent:
+
+- Establish ordinary empty→admitted Kotar→earned dated diary with independent
+  content/date comparison and ordinary supported dialogue continuation.
+- In the same composed recipe exercise actual-key open/close/reopen/repeat,
+  actual mouse HUD access,pan and supported context/focus refusal/recovery.
+  Use actual active dialogue,inventory preview and existing secondary Journal
+  Text/controls where applicable;do not present artificial Entry as product UI.
+- Separately disconnect ONLY the new keyboard→Journal connection,leaving the
+  ordinary handler/refusal protection and mouse action functional. Observe
+  actual J failing to open while mouse works;restore the exact connection,
+  release/repress and actually reopen in that SAME session.
+- Independently refuse one real required live-context producer and restore it
+  through the existing ordinary control in that SAME session,then retry J.
+  Existing inventory-preview control is a demonstrated producer;another input
+  need not be fabricated. This is separate from connection ablation. If a real
+  file-backed producer becomes necessary,restore its exact bytes at the same
+  path and retry without manual cache repair;do not add a binding configuration.
+- Capture original callbacks before observing/wrapping them;validate real Tk
+  focus and Win32 top-level HWND before input. Retain failed attempts as such.
+  Distinct scale/arm outputs,finite relevant pre/post code/input pins and live
+  state comparisons are required. Compare action-relevant fields while
+  recording naturally advancing GameClock,not asserting it is frozen. Finish
+  with visible Quit,normal mainloop return,destroyed root,zero callback errors
+  and verified owned-input/cursor cleanup.
+
+Retain a composed recipe through final verification rather than repeatedly
+reconstructing/deleting introspection harnesses. Default may repair probes or
+supported-path defects locally;no review per obstacle and no new framework.
+
+
 ## Observable acceptance and limits
 
 Completed requires native-supported key/action and actual required-input
@@ -119,12 +161,12 @@ C042 checkpoint,C044/C046 movement,C045 removal,C023 travel,C024 voice,
 C020 terrain or C029 appearance campaign. C012/C013/P382 remain paused.
 No natural start/full world restore/full VM/full-game completion claim.
 
-Review by1193/4 starts,or early ONLY on achieved outcome,materially invalidated
-route/scope,necessary protected-file change or repeated equivalent failures
-without useful in-plan alternative. Default may repair local probes/harnesses,
-follow required producers and change methods within this outcome without
-reviewing every obstacle. At10 unique starts close honestly and reselect;
-never rename the same unresolved shortcut edge to escape accounting.
+Review by1196/three new starts,or early ONLY on achieved outcome,materially
+invalidated route/scope,necessary protected-file change or repeated equivalent
+failures without useful in-plan alternative. Default may repair local probes/
+harnesses,follow required producers and change methods within this outcome.
+At10 total unique starts close honestly and reselect;never rename the same
+unresolved shortcut edge,drop starts or weaken original consumer acceptance.
 
 Resolve paths through automation.host_paths;guard every write. Inputs immutable,
 runtime changes only disposable/work;controlled artifacts under project runs/.
@@ -135,18 +177,20 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 
 ## Transition and parent handoff
 
-Review:reviews/review-RE-C051-r4.md;decision:close_completed.
-Closed inputs:reviews/archive/RE-C051/task-plan-r4.md,iteration-reports.md,
-closure.json;reporter inputs:reviews/archive/RE-C051/reporter-inputs.json.
-Recovery:reviews/transitions/RE-C051-to-RE-C052.pre-transition.json.
-Ready genuine-cycle receipt LAST:reviews/transitions/RE-C051-to-RE-C052.json.
+Review:reviews/review-RE-C052-r1.md;decision:revise_approach,r1→r2.
+Verbatim prior inputs:reviews/archive/RE-C052/task-plan-r1.md and
+iteration-reports-through-r1.md;revision1-closure.json declares cycle_closed:false.
+Recovery:reviews/transitions/RE-C052-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C052-r1-to-r2.json.
+Only REPORTS' required metadata changes;all subsequent bytes/start/report bodies
+remain verbatim. No reset,no reporter inputs,no verify-transition/activate.
 
-Default verifies actual specialist bridge role/identity/execution/usage/result,
-records the real agent_id,verify-transition,aligns factual STATE/sole NEXT and
-activates. Then ONE existing @task closed-C051 reporter with fresh parent-clock
-recorded_utc;verify unique complete result/bridge and acknowledge BEFORE1190.
-Preserve Iteration1189 high-water and all factual history/lessons. Re-read live
-gates after reporting;continue only the selected existing native driver under
-standing authorization. Reviewer does not edit STATE/status/RESULTS_RU,
-implementation/evidence,activate,start RE,run runtime/tests/builds,spawn agents,
-stage or commit. No new primary or user prompt.
+Default verifies actual bridge role/identity/execution/usage/nonempty result,
+records the real agent_id,verify-revision,aligns factual STATE/sole NEXT and
+applies revise. Preserve Iteration1193 high-water,original1189,all four PARTIAL
+starts/reports and factual history/lessons. NEXT targets composed earned diary,
+separate connection/context recovery and ordinary continuation at BOTH scales.
+Re-read live gates before1194;continue only the selected existing native driver.
+Reviewer does not edit STATE/status/RESULTS_RU,implementation/evidence or stable
+LOOP;does not start RE,run runtime/tests/builds,spawn agents,stage or commit.
+No new primary,user approval gate or closed-cycle reporting.
