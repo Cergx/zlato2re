@@ -146,3 +146,25 @@ Evidence: `evidence/product-iteration-1166.json`; `runs/iteration1166-c049-p388-
 
 Next: derive a current-camera screen-target association for Client entity34 with an independent screenshot/identity gate before any NPC input. Then test only the source-supported dialogue path and capture same-session buyer/seller, offer/price and wallet/item/stock before and after one ordinary Buy. Do not infer target pixels from authored coordinates or treat the serialized command as a visible shop.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1167, "iteration_id": "Iteration1167", "cycle_id": "RE-C049", "started_utc": "2026-10-24T03:24:00.321825+00:00"} -->
+
+<!-- re-report {"iteration": 1167, "iteration_id": "Iteration1167", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "22cc1a5640405e23c6eec1ffa74f3233477d9f9f32fbf31ddd21d6afffc71f21"} -->
+# Iteration 1167 — RE-C049 r2/G3 — PARTIAL
+
+## Milestone
+Bounded current-camera association for P388 / Client entity34. No interaction beyond cursor-only hover sampling.
+
+## Evidence
+- Preflight: workflow status counted Iteration1167 as start 7/10 and third start since review baseline1164; STOP absent and no game processes. The disposable slot8 load passed all 9 screenshot gates and reached the L1_2 market scene.
+- Same-session read-only snapshot: one Client type2 entity34, `Кузнец Грын`, pointer `0x1a02ef20`, and one Server type2 key34, pointer `0x19957528`. Client raw grid+0x3C0 `[238,266]` remains world-grid data only.
+- Cursor-only fresh-frame 12px lattice sampled all 4,253 candidates in the bounded 1024x640 playfield region, excluding the minimap and HUD. Owner-hit IDs were 13, 25, 22, 17, 11, 20, 23, 76, 28, 29 and 32; no sample returned entity34. The exact gate is `NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID`; `target_identity_gate` is null.
+- The lattice is explicitly non-exhaustive. It neither establishes target absence nor maps the authored world-grid coordinate to screen pixels. No identity was inferred from appearance.
+- No entity34-target click, dialogue input, serialized command, trade action, or Buy occurred.
+
+## Cleanup and limits
+Outer run completed with return code 0; helper status `COMPLETED`. HKCU restoration and disposable reset passed, cleanup errors were empty, and no game process remained. Outer run output reported `external_writes=false`; nested helper manifest's `external_writes` field is null. No production code or permanent tests changed. Acceptance remains false; target-to-screen association, dialogue/trade observations, and transaction verification remain open.
+
+## Next
+Iteration1167 reaches the N=3 review boundary (three starts since baseline1164). Finish this partial result, mark the review pending, and dispatch one fresh `re-strategist` through `@slow`. Wait for the review decision before any next iteration. Do not interact with the NPC until a supported, independently verifiable entity34-to-screen association is established.
+<!-- /re-report -->

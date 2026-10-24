@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C049",
+    "reason": "RE-C049 r2/G3 interval boundary: N=3 is spent by starts 1165-1167. Iteration1167 completed PARTIAL with NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID; entity34 screen mapping, dialogue and Buy remain unproven. Require a fresh re-strategist decision before any next iteration or interaction.",
+    "agent_id": null
+  },
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C049",
