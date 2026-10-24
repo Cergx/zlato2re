@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "iteration": 1195,
+  "cycle": "RE-C052 r2/G6",
+  "outcome": "partial",
+  "status": "PORT_ONLY_BOTH_SCALE_JOURNAL_CONNECTION_ABLATION_AND_CALLBACK_RESTORE_VERIFIED; C052_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-24T18:14:35.922029+00:00",
+  "harness_started_utc": "2026-10-24T18:26:14.704859+00:00",
+  "harness_ended_utc": "2026-10-24T18:26:37.103075+00:00",
+  "title": "Isolate and restore the keyboard-to-Journal connection in the real Tk consumer",
+  "uncertainty_reduced": [
+    "At fitted PORT_ONLY l1_3 scales 1 and 2, the actual VK_J SendInput down/up was delivered while only the open_quest_journal closure cell in the real on_key handler was replaced. Tk <Key> observed one KeyPress (event type 2); Journal stayed closed and the ordinary handler returned break.",
+    "In each same session, the existing mouse HUD action opened the earned diary while the keyboard connection was ablated. The settled state fields checked by the harness remained unchanged across the refused J action.",
+    "The original on_key callable object and its code object were restored in each session; after a fresh J down/up, the same session visibly reopened the earned Journal. The Tk binding script hash changed on callback re-registration, so byte-identical Tcl script restoration is not claimed.",
+    "Both routes passed visible Quit, normal mainloop return, destroyed-root, zero-error, cursor restoration, and pre-run foreground restoration. The first attempt failed only because the harness incorrectly expected a Tk <Key> callback for both keydown and keyup; it is preserved with its original source/build metadata and manifest."
+  ],
+  "implementation": "No production code or permanent tests changed. The retained real-Tk harness and its builder were extended for this bounded connection-only ablation/restoration arm; all attempt sources, manifests, screenshots, and logs are under runs/iteration1195-c052-journal-connection/.",
+  "source_identity": {
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "base_harness": "83bc74e1e26f0e41a1aca9364ed2713d08cd4b17f16148e092582182e360fff6",
+    "generated_harness": "4dffa67aa0f184ecb8e7858030812a35b8ed97b851542c3b3c4a02e0d832ac23",
+    "builder": "6f9992d8ebb9e2a2b7e0d18ea68adbce9783d32bd82b31ea51d11940b15dc66c",
+    "manifest": "4bf7050a820c8078793fa39982126f163010fee52baaea883c2e7708e64635df",
+    "native_journal_reference": "02cd9f9e0b34e05bb8f0ce89da05d9c4516465ccc91dffaa926d79fa9a1ceb3d",
+    "independent_date_reference": "f4f003841783049a3796c37917e11df0d764730540207e43214f8769e66b2cc1"
+  },
+  "runtime_observation": {
+    "runtime": "PORT_ONLY replay.input_play Tk viewer, ordinary l1_3, real Tk mainloop and actual Win32 VK_J/mouse input; no GoldenLand or DXWnd process launched.",
+    "test_commands": [
+      "python runs/iteration1195-c052-journal-connection/build_harness.py",
+      "python runs/iteration1195-c052-journal-connection/viewer_verify.py"
+    ],
+    "working_directory": "C:/re/zlato2re",
+    "run_manifest": "runs/iteration1195-c052-journal-connection/manifest.json",
+    "attempt": 2,
+    "status": "pass",
+    "routes": [
+      {
+        "route": "attempt2-key-connection-ablation-scale1",
+        "scale": 1,
+        "realized_canvas_size": [1024, 768],
+        "actual_j_vk": 74,
+        "actual_j_down_up_count": 2,
+        "tk_key_event_types": ["2"],
+        "ordinary_handler_return_values": ["break"],
+        "journal_stayed_closed_during_key_ablation": true,
+        "only_open_quest_journal_closure_cell_replaced": true,
+        "mouse_hud_opened_journal_during_ablation": true,
+        "original_on_key_callable_restored": true,
+        "same_session_j_reopened_journal": true,
+        "settled_state_fields_unchanged_after_ablation": true,
+        "journal_screenshots": [
+          {
+            "path": "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale1/journal-earned-opened-by-hud-during-key-ablation.png",
+            "sha256": "b633774f063184d74f211e7b95d8b0d5d393f3d4a263702605f213bfd37dbe2d"
+          },
+          {
+            "path": "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale1/journal-earned-reopened-by-j-after-restoration.png",
+            "sha256": "6ff210863bd069eb291f23fdc8e7e34a384cb0f43b6c90b9a78764a8b45ff4d1"
+          }
+        ],
+        "errors": [],
+        "cursor_restored": true,
+        "foreground_restored": true
+      },
+      {
+        "route": "attempt2-key-connection-ablation-scale2",
+        "scale": 2,
+        "realized_canvas_size": [512, 384],
+        "actual_j_vk": 74,
+        "actual_j_down_up_count": 2,
+        "tk_key_event_types": ["2"],
+        "ordinary_handler_return_values": ["break"],
+        "journal_stayed_closed_during_key_ablation": true,
+        "only_open_quest_journal_closure_cell_replaced": true,
+        "mouse_hud_opened_journal_during_ablation": true,
+        "original_on_key_callable_restored": true,
+        "same_session_j_reopened_journal": true,
+        "settled_state_fields_unchanged_after_ablation": true,
+        "journal_screenshots": [
+          {
+            "path": "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale2/journal-earned-opened-by-hud-during-key-ablation.png",
+            "sha256": "c70264086f629008847ec086da25ceb75ea8b21fca7115a4b6448ee5f728b4f5"
+          },
+          {
+            "path": "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale2/journal-earned-reopened-by-j-after-restoration.png",
+            "sha256": "6a9a666508defce4de0cc7d08687c30944ed87585ee5f3b4e576641aa3a676ea"
+          }
+        ],
+        "errors": [],
+        "cursor_restored": true,
+        "foreground_restored": true
+      }
+    ],
+    "failed_attempt": {
+      "attempt": 1,
+      "route": "key-connection-ablation-scale1",
+      "manifest": "runs/iteration1195-c052-journal-connection/key-connection-ablation-scale1-manifest.json",
+      "source_copy": "runs/iteration1195-c052-journal-connection/attempt1-viewer_verify.py",
+      "build_metadata_copy": "runs/iteration1195-c052-journal-connection/attempt1-harness-build.json",
+      "reason": "The harness incorrectly expected the Tk <Key> binding to invoke on both keydown and keyup; actual SendInput delivered both, while Tk <Key> observed one KeyPress. The assertion stopped the route before mouse or restoration proof."
+    }
+  },
+  "independent_oracle": {
+    "native_reference_path": "evidence/product-iteration-986.json",
+    "native_reference_sha256": "02cd9f9e0b34e05bb8f0ce89da05d9c4516465ccc91dffaa926d79fa9a1ceb3d",
+    "date_reference_path": "evidence/product-iteration-926.json",
+    "date_reference_sha256": "f4f003841783049a3796c37917e11df0d764730540207e43214f8769e66b2cc1",
+    "visible_entry": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+    "claim_limit": "Content/date comparison only; the dialogue choices 0x3AAD and 0x3583 remain calculated-only PORT_ONLY and do not establish native reply behavior."
+  },
+  "limits": [
+    "No native GoldenLand/DXWnd runtime or native game behavior was exercised.",
+    "The 0x3AAD and 0x3583 dialogue path is calculated-only; native dialogue/world parity and the required independent context-producer refusal arm remain open.",
+    "C052 original acceptance and whole-project completion remain unachieved; iteration outcome is PARTIAL."
+  ],
+  "acceptance": {
+    "connection_ablation_and_mouse_independence_both_scales": true,
+    "same_session_original_callback_restore_and_j_reopen_both_scales": true,
+    "visible_journal_matches_expected_entry_both_scales": true,
+    "clean_visible_quit_and_input_cleanup_both_scales": true,
+    "full_c052_original_acceptance": false,
+    "native_behavior_claimed": false
+  },
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1193,
+    "cycle_hard_max": 10,
+    "counted_iterations": 6,
+    "iteration_ids": [1190, 1191, 1192, 1193, 1194, 1195],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 4,
+    "unreported_highwater": [],
+    "unfinished": [1195],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1196
+  },
+  "workflow_status_after_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1193,
+    "cycle_hard_max": 10,
+    "counted_iterations": 6,
+    "iteration_ids": [1190, 1191, 1192, 1193, 1194, 1195],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 4,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 1196
+  },
+  "report_record": {
+    "path": "AUTONOMOUS_RE_REPORTS.md",
+    "iteration": 1195,
+    "cycle_id": "RE-C052",
+    "outcome": "partial",
+    "body_sha256": "80cd569e2cc71f87bd6df04aab4ade7061828e9e51ce5f43b0f599dcfa65b9f5",
+    "word_count": 185
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1195,
+    "note": "No STATE lessons were added or removed. Iteration header advanced 1194 to 1195. C052 has six unique starts since baseline1189 and two of three starts since review baseline1193; review is due by1196."
+  }
+}
