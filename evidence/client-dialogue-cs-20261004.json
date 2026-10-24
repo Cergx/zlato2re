@@ -22148,5 +22148,115 @@
       "The viewer-designated player sprite identity remains UNKNOWN."
     ],
     "next": "Submit the achieved bounded C051 acceptance for fresh independent review through re-strategist @slow; do not claim whole-project completion."
+  },
+  "PRODUCT_ITERATION_1189_C051_JOURNAL_HOVER": {
+    "iteration": 1189,
+    "cycle": "RE-C051",
+    "revision": "r4/G6",
+    "outcome": "COMPLETED",
+    "question": "Does the fitted L1_3 Journal hint pass the revised, same-session real-Tk consumer matrix at scales 1 and 2, including publication-connection ablation, supported-state non-mutation, and an actual scale-2 adjacent in-image control?",
+    "implementation": {
+      "files": [
+        "runs/iteration1189-c051-journal-hover/build_harness.py",
+        "runs/iteration1189-c051-journal-hover/acceptance.py"
+      ],
+      "production_code_changed": false,
+      "method": "Extended the retained consumer harness only. A temporary harness-level replacement of input_play._draw_journal_hint isolates the final render-publication connection while preserving the configured source resolver, hover binding, Journal action, and viewer session.",
+      "native_basis": "Reuses the already retained Iterations1180-1188 source/native evidence and implementation; no new native runtime or static analysis was performed."
+    },
+    "acceptance": {
+      "runs": [
+        "runs/iteration1189-c051-journal-hover/attempt5/scale1/acceptance.json",
+        "runs/iteration1189-c051-journal-hover/attempt5/scale2/acceptance.json"
+      ],
+      "scales": {
+        "1": "passed",
+        "2": "passed"
+      },
+      "phases_per_scale": 31,
+      "runtime_source_reads_per_scale": 7,
+      "configured_sdb_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "hint_member_sha256": "93300d57795ddf3a88443fb5f4f579cffd4030733d09e7864c7681dd3ee518db",
+      "positive_text": "Журнал [J]",
+      "positive_pixel_match_per_scale": 1.0,
+      "publication_connection_only_ablation": {
+        "seam": "input_play._draw_journal_hint",
+        "source_remained_pristine_and_resolved": true,
+        "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "resolved_text_while_disconnected": "Журнал [J]",
+        "source_and_hover_state_remained_live": true,
+        "visible_hint_suppressed": true,
+        "ordinary_journal_action_usable": true,
+        "scene_pan_usable": true,
+        "exact_callable_restored": true,
+        "same_session_leave_and_rehover_visible": true
+      },
+      "separate_missing_key_refusal_and_exact_same_path_restore": {
+        "refused_text": null,
+        "missing_source_sha256": "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+        "journal_action_remained_usable": true,
+        "source_restored_and_same_session_rehovered": true
+      },
+      "supported_session_state": {
+        "snapshots_per_scale": 19,
+        "all_comparisons_unchanged": true,
+        "covered": [
+          "script state",
+          "quest registrations and pending count",
+          "diary registrations",
+          "dialogue page and presentation",
+          "current owner and items",
+          "actual player scene/coordinates",
+          "walking, port-only session and scene/done flags"
+        ],
+        "phases": "pure hover, leave, adjacent/outside rejection, re-entry, pan-follow-up hover, source refusal, publication ablation, source restoration and rehover; deliberate Journal, pan, and dialogue actions are excluded from cross-action comparisons."
+      },
+      "scale2_adjacent_in_image": {
+        "display_size": [
+          512,
+          384
+        ],
+        "fitted_rect": [
+          435,
+          319,
+          468,
+          330
+        ],
+        "image_point": [
+          434,
+          324
+        ],
+        "source_coordinate": [
+          868,
+          648
+        ],
+        "inside_image": true,
+        "inside_hud_rect": false,
+        "actual_pointer_at_image_label": [
+          1138,
+          420
+        ],
+        "motion_event_received_by_image_label": true,
+        "separate_outside_image_and_widget_exit_controls": true
+      },
+      "visible_source_text_and_recovery_screenshots": true,
+      "ordinary_journal_and_supported_kotar_dialogue_usable": true,
+      "visible_quit_mainloop_return_and_destroyed_root": true,
+      "callback_exceptions": 0,
+      "configured_source_unchanged": true,
+      "cursor_restored": true
+    },
+    "verification": {
+      "focused_tests": "python -m unittest tests.test_journal_hud -v: 5 passed",
+      "full_suite": "python -m unittest discover -s tests -v: 493 passed",
+      "compile": "python -m py_compile runs/iteration1189-c051-journal-hover/build_harness.py runs/iteration1189-c051-journal-hover/acceptance.py: passed",
+      "real_tk_matrix": "python runs/iteration1189-c051-journal-hover/acceptance.py: both scales passed; 31 phases each; 48.4 seconds"
+    },
+    "limits": [
+      "No new native runtime/static evidence. Timing, placement, font, and modal parity remain PORT_ONLY.",
+      "The viewer-designated player identity remains UNKNOWN.",
+      "This records C051 acceptance pending the mandatory fresh independent @slow review; the project is not complete."
+    ],
+    "next": "Request the mandatory fresh re-strategist review through OMP @slow at the C051 hard maximum; close only against the unchanged acceptance, then follow the verified strategic transition and reporting protocol."
   }
 }

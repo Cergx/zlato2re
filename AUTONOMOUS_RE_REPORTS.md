@@ -106,3 +106,13 @@ The real-Tk consumer matrix passed at scales 1 and 2 in `runs/iteration1188-c051
 
 Verification: focused tests `python -m unittest tests.test_journal_hud -v` passed (5 tests); full suite `python -m unittest discover -s tests -v` passed (493 tests); `py_compile` passed for the harness and changed Python files. The bounded C051 acceptance is submitted for fresh independent review; this does not establish whole-project completion. The viewer-designated player identity remains UNKNOWN.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1189, "iteration_id": "Iteration1189", "cycle_id": "RE-C051", "started_utc": "2026-10-24T14:10:47.810554+00:00"} -->
+
+<!-- re-report {"iteration": 1189, "iteration_id": "Iteration1189", "cycle_id": "RE-C051", "outcome": "completed", "body_sha256": "076a6e12b36faf237d0d774355b2142980a11cf8cc8f15ec0b6e0ca479a4ceea"} -->
+Iteration1189 completed the final C051 r4/G6 acceptance matrix. The retained real-Tk consumer passed 31 phases at both fitted scales in `attempt5/scale1/acceptance.json` and `attempt5/scale2/acceptance.json`. The configured source resolved `Журнал [J]` with 1.0 pixel match; both runs completed with seven source reads, zero callback exceptions, visible Quit, returned mainloop, destroyed root, restored cursor and unchanged configured source.
+
+A separate publication-connection ablation disabled only `input_play._draw_journal_hint`: the pristine archive still resolved `Журнал [J]`, the input/state path published the hint while no bubble appeared, and the ordinary Journal and pan remained usable. The exact renderer callable was restored, followed by same-session leave/rehover. The distinct real-loader missing-key refusal, exact same-path restoration and rehover also passed. Nineteen per-scale snapshots of supported script, quest/pending, diary, dialogue, owner/item and player/movement state remained unchanged around pure hover, leave/re-entry, refusal, ablation and recovery. At scale2, in-image point `(434,324)` mapped to source `(868,648)`, outside the HUD rect, and was delivered to the image label; separate outside-image and widget-exit controls rejected input.
+
+Focused Journal tests: 5 passed; full suite: 493 passed; harness builder and acceptance `py_compile` passed. No production code or new native/static evidence. This establishes C051's revised acceptance pending the mandatory fresh `@slow` review; the project remains incomplete. Matrix wall time 48.4s; full verification command 51.0s; model usage unavailable.
+<!-- /re-report -->

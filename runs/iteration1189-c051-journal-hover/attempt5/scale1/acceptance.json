@@ -1,0 +1,3912 @@
+{
+  "scale": 1,
+  "status": "passed",
+  "phases": [
+    {
+      "phase": "baseline_no_hint",
+      "result": {
+        "image_size": [
+          1024,
+          768
+        ]
+      }
+    },
+    {
+      "phase": "source_hint_visible",
+      "result": {
+        "pixel_match": 1.0,
+        "bbox_in_image": [
+          869,
+          612,
+          949,
+          634
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            902,
+            648
+          ],
+          "mapped_frame_point": [
+            902,
+            648
+          ],
+          "source_coordinate": [
+            902,
+            648
+          ],
+          "inside_hud_hit_rect": true,
+          "actual_cursor": [
+            1350,
+            744
+          ],
+          "widget": ".!label",
+          "widget_class": "Label",
+          "motion_event": {
+            "kind": "motion",
+            "x": 902,
+            "y": 648,
+            "journal_hint_hovered": null
+          }
+        },
+        "published_hint_state": true,
+        "resolved_text": "Журнал [J]",
+        "source_reads": 1,
+        "image_origin": [
+          448,
+          96
+        ],
+        "motion_binding": "if {\"[2042422004480on_image_motion %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n\nif {\"[2042423553472<lambda> %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n",
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 0
+      }
+    },
+    {
+      "phase": "off_target_leave_clears",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "source_reads": 1,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 1
+      }
+    },
+    {
+      "phase": "adjacent_pixel_rejected",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            868,
+            648
+          ],
+          "mapped_frame_point": [
+            868,
+            648
+          ],
+          "source_coordinate": [
+            868,
+            648
+          ],
+          "inside_hud_hit_rect": false,
+          "actual_cursor": [
+            1316,
+            744
+          ],
+          "widget": ".!label",
+          "widget_class": "Label",
+          "motion_event": {
+            "kind": "motion",
+            "x": 868,
+            "y": 648,
+            "journal_hint_hovered": null
+          }
+        },
+        "source_reads": 1,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 2
+      }
+    },
+    {
+      "phase": "reentry_reloads_source",
+      "result": {
+        "pixel_match": 1.0,
+        "bbox_in_image": [
+          869,
+          612,
+          949,
+          634
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            902,
+            648
+          ],
+          "mapped_frame_point": [
+            902,
+            648
+          ],
+          "source_coordinate": [
+            902,
+            648
+          ],
+          "inside_hud_hit_rect": true,
+          "actual_cursor": [
+            1350,
+            744
+          ],
+          "widget": ".!label",
+          "widget_class": "Label",
+          "motion_event": {
+            "kind": "motion",
+            "x": 902,
+            "y": 648,
+            "journal_hint_hovered": null
+          }
+        },
+        "published_hint_state": true,
+        "resolved_text": "Журнал [J]",
+        "source_reads": 2,
+        "image_origin": [
+          448,
+          96
+        ],
+        "motion_binding": "if {\"[2042422004480on_image_motion %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n\nif {\"[2042423553472<lambda> %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n",
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 3
+      }
+    },
+    {
+      "phase": "outside_image_rejected",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            1025,
+            648
+          ],
+          "mapped_frame_point": null,
+          "source_coordinate": null,
+          "inside_hud_hit_rect": false,
+          "actual_cursor": [
+            1473,
+            744
+          ],
+          "widget": ".",
+          "widget_class": "Tk",
+          "motion_event": null
+        },
+        "source_reads": 2,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 4
+      }
+    },
+    {
+      "phase": "widget_exit_clears",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "source_reads": 2,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 5
+      }
+    },
+    {
+      "phase": "pan_preserves_fitted_hud_target",
+      "result": {
+        "status_before": "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(418,313), bounds=(0..836,0..627). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "status_after": "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(434,313), bounds=(0..836,0..627). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "image_size_unchanged": true,
+        "image_origin": [
+          448,
+          96
+        ]
+      }
+    },
+    {
+      "phase": "post_pan_hover_visible",
+      "result": {
+        "pixel_match": 1.0,
+        "bbox_in_image": [
+          869,
+          612,
+          949,
+          634
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            902,
+            648
+          ],
+          "mapped_frame_point": [
+            902,
+            648
+          ],
+          "source_coordinate": [
+            902,
+            648
+          ],
+          "inside_hud_hit_rect": true,
+          "actual_cursor": [
+            1350,
+            744
+          ],
+          "widget": ".!label",
+          "widget_class": "Label",
+          "motion_event": {
+            "kind": "motion",
+            "x": 902,
+            "y": 648,
+            "journal_hint_hovered": null
+          }
+        },
+        "published_hint_state": true,
+        "resolved_text": "Журнал [J]",
+        "source_reads": 3,
+        "image_origin": [
+          448,
+          96
+        ],
+        "motion_binding": "if {\"[2042422004480on_image_motion %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n\nif {\"[2042423553472<lambda> %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n",
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 6
+      }
+    },
+    {
+      "phase": "ordinary_hud_journal_open",
+      "result": {
+        "body": "No registered storyline quests in this session.",
+        "source_reads": 3
+      }
+    },
+    {
+      "phase": "ordinary_journal_close",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ]
+      }
+    },
+    {
+      "phase": "leave_before_publication_ablation",
+      "result": {
+        "captured": true,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 7
+      }
+    },
+    {
+      "phase": "publication_source_valid",
+      "result": {
+        "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "resolved_text": "Журнал [J]",
+        "source_valid": true,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 8
+      }
+    },
+    {
+      "phase": "publication_connection_disabled",
+      "result": {
+        "seam": "input_play._draw_journal_hint",
+        "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "resolved_text": "Журнал [J]",
+        "source_still_valid": true,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 9
+      }
+    },
+    {
+      "phase": "publication_ablation_no_hint",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "resolved_text": "Журнал [J]",
+        "real_loader_resolved_valid_source": true,
+        "hint_state_published": true,
+        "render_connection_suppressed": true,
+        "suppressed_draw_calls": 1,
+        "source_reads": 4,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 10
+      }
+    },
+    {
+      "phase": "publication_ablation_journal_open",
+      "result": {
+        "body": "No registered storyline quests in this session.",
+        "source_reads": 4
+      }
+    },
+    {
+      "phase": "publication_ablation_journal_close",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ]
+      }
+    },
+    {
+      "phase": "publication_ablation_pan_usable",
+      "result": {
+        "status_before": "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(434,313), bounds=(0..836,0..627). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "status_after": "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(450,313), bounds=(0..836,0..627). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "image_size_unchanged": true,
+        "image_origin": [
+          448,
+          96
+        ]
+      }
+    },
+    {
+      "phase": "publication_connection_restored",
+      "result": {
+        "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "resolved_text": "Журнал [J]",
+        "same_callable_restored": true,
+        "source_still_valid": true,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 11
+      }
+    },
+    {
+      "phase": "publication_connection_rehover_visible",
+      "result": {
+        "pixel_match": 1.0,
+        "bbox_in_image": [
+          869,
+          612,
+          949,
+          634
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            902,
+            648
+          ],
+          "mapped_frame_point": [
+            902,
+            648
+          ],
+          "source_coordinate": [
+            902,
+            648
+          ],
+          "inside_hud_hit_rect": true,
+          "actual_cursor": [
+            1350,
+            744
+          ],
+          "widget": ".!label",
+          "widget_class": "Label",
+          "motion_event": {
+            "kind": "motion",
+            "x": 902,
+            "y": 648,
+            "journal_hint_hovered": null
+          }
+        },
+        "published_hint_state": true,
+        "resolved_text": "Журнал [J]",
+        "source_reads": 5,
+        "image_origin": [
+          448,
+          96
+        ],
+        "motion_binding": "if {\"[2042422004480on_image_motion %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n\nif {\"[2042423553472<lambda> %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n",
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 12
+      }
+    },
+    {
+      "phase": "leave_before_source_ablation",
+      "result": {
+        "captured": true,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 13
+      }
+    },
+    {
+      "phase": "same_path_missing_key_prepared",
+      "result": {
+        "archive_sha256": "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+        "same_path": true,
+        "source_key_absent": true
+      }
+    },
+    {
+      "phase": "real_loader_missing_key_refused",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "loader_archive_sha256": "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+        "resolved_text": null,
+        "source_reads": 6,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 14
+      }
+    },
+    {
+      "phase": "journal_action_survives_hint_ablation",
+      "result": {
+        "body": "No registered storyline quests in this session.",
+        "missing_source_action_still_works": true
+      }
+    },
+    {
+      "phase": "journal_close_during_ablation",
+      "result": {
+        "journal_closed": true
+      }
+    },
+    {
+      "phase": "same_path_source_restored",
+      "result": {
+        "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "byte_exact_restore": true,
+        "cache_reset_used": false,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 15
+      }
+    },
+    {
+      "phase": "restored_source_rehover_visible",
+      "result": {
+        "pixel_match": 1.0,
+        "bbox_in_image": [
+          869,
+          612,
+          949,
+          634
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            902,
+            648
+          ],
+          "mapped_frame_point": [
+            902,
+            648
+          ],
+          "source_coordinate": [
+            902,
+            648
+          ],
+          "inside_hud_hit_rect": true,
+          "actual_cursor": [
+            1350,
+            744
+          ],
+          "widget": ".!label",
+          "widget_class": "Label",
+          "motion_event": {
+            "kind": "motion",
+            "x": 902,
+            "y": 648,
+            "journal_hint_hovered": null
+          }
+        },
+        "published_hint_state": true,
+        "resolved_text": "Журнал [J]",
+        "source_reads": 7,
+        "image_origin": [
+          448,
+          96
+        ],
+        "motion_binding": "if {\"[2042422004480on_image_motion %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n\nif {\"[2042423553472<lambda> %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]\" == \"break\"} break\n",
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 16
+      }
+    },
+    {
+      "phase": "restored_widget_exit_clears",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          708,
+          1397,
+          730
+        ],
+        "pointer_mapping": {
+          "image_point": [
+            1044,
+            788
+          ],
+          "mapped_frame_point": null,
+          "source_coordinate": null,
+          "inside_hud_hit_rect": false,
+          "actual_cursor": [
+            1492,
+            884
+          ],
+          "widget": ".!frame.!canvas.!frame",
+          "widget_class": "Frame",
+          "motion_event": null
+        },
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 17
+      }
+    },
+    {
+      "phase": "supported_kotar_dialogue_interaction",
+      "result": {
+        "visible_reply": "Choose 0x3551: Я слушаю."
+      }
+    },
+    {
+      "phase": "dialogue_context_suppresses_hint",
+      "result": {
+        "changed_pixel_ratio": 0.0,
+        "bbox_on_screen": [
+          1317,
+          734,
+          1397,
+          756
+        ],
+        "source_reads_unchanged": true,
+        "supported_session_state_unchanged": true,
+        "supported_state_comparison_index": 18
+      }
+    },
+    {
+      "phase": "visible_ordinary_quit_clicked"
+    }
+  ],
+  "callback_exceptions": [],
+  "runtime_source_reads": [
+    {
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "archive_sha256": "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+      "resolved_text": null
+    },
+    {
+      "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    }
+  ],
+  "original_configured_sdb_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+  "hint_member_sha256": "93300d57795ddf3a88443fb5f4f579cffd4030733d09e7864c7681dd3ee518db",
+  "hint_key": 13,
+  "hint_text": "Журнал [J]",
+  "same_path_relative": "runs\\iteration1189-c051-journal-hover\\attempt5\\scale1\\local\\sdb.pak",
+  "source_transitions": [
+    {
+      "transition": "same_path_key_removed",
+      "relative_path": "runs\\iteration1189-c051-journal-hover\\attempt5\\scale1\\local\\sdb.pak",
+      "sha256": "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+      "parser_result": null
+    },
+    {
+      "transition": "same_path_restored",
+      "relative_path": "runs\\iteration1189-c051-journal-hover\\attempt5\\scale1\\local\\sdb.pak",
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "parser_result": "Журнал [J]"
+    }
+  ],
+  "publication_connection_events": [
+    {
+      "event": "valid_source_before_render_disconnect",
+      "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "event": "render_publication_disconnected",
+      "seam": "input_play._draw_journal_hint",
+      "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    },
+    {
+      "event": "ablation_hover_proved",
+      "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]",
+      "published_state": true,
+      "visible_hint": false,
+      "source_reads": 4,
+      "draw_calls": 1
+    },
+    {
+      "event": "render_publication_restored",
+      "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "resolved_text": "Журнал [J]"
+    }
+  ],
+  "supported_state_comparisons": [
+    {
+      "phase": "source_hint_visible",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "off_target_leave_clears",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "adjacent_pixel_rejected",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "reentry_reloads_source",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "outside_image_rejected",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "widget_exit_clears",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "post_pan_hover_visible",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "leave_before_publication_ablation",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "publication_source_valid",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "publication_connection_disabled",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "publication_ablation_no_hint",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "publication_connection_restored",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "publication_connection_rehover_visible",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "leave_before_source_ablation",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "real_loader_missing_key_refused",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "same_path_source_restored",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "restored_source_rehover_visible",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "restored_widget_exit_clears",
+      "before": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {},
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": null,
+          "page_kind": null,
+          "index": null,
+          "admission": null,
+          "delivery": null,
+          "presentation_closed": true,
+          "presentation_cached_id": null,
+          "presentation_mirror_id": null,
+          "presentation_content": null,
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "phase": "dialogue_context_suppresses_hint",
+      "before": {
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": {
+            "title": "calculated from compiled Kotar CScript",
+            "speaker": "Верховный Жрец Котар",
+            "lines": [
+              "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "keys": [
+              16546,
+              13649
+            ],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "audio_commands": [
+              "Kotar\\dobroe_utro.ogg"
+            ],
+            "deferred_commands": [],
+            "audio_playbacks": [
+              {
+                "reference": "Kotar\\dobroe_utro.ogg",
+                "status": "STARTED_PORT_ONLY_DARE_STREAM",
+                "worker_pid": 3812,
+                "resource_bytes": 185155
+              }
+            ],
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "state_writes": [],
+            "item_commands": [],
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "close_requested": false,
+            "selectable_keys": [
+              13649
+            ]
+          },
+          "page_kind": "calculated",
+          "index": 0,
+          "admission": "initial",
+          "delivery": {
+            "generation": 1,
+            "active": true
+          },
+          "presentation_closed": false,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_content": {
+            "title": "calculated from compiled Kotar CScript",
+            "speaker": "Верховный Жрец Котар",
+            "lines": [
+              "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "keys": [
+              16546,
+              13649
+            ],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "audio_commands": [
+              "Kotar\\dobroe_utro.ogg"
+            ],
+            "deferred_commands": [],
+            "audio_playbacks": [
+              {
+                "reference": "Kotar\\dobroe_utro.ogg",
+                "status": "STARTED_PORT_ONLY_DARE_STREAM",
+                "worker_pid": 3812,
+                "resource_bytes": 185155
+              }
+            ],
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "state_writes": [],
+            "item_commands": [],
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "close_requested": false,
+            "selectable_keys": [
+              13649
+            ]
+          },
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "after": {
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "quests": {
+          "roots": [],
+          "pending": []
+        },
+        "quest_pending_count": 0,
+        "diary": {
+          "roots": []
+        },
+        "dialogue": {
+          "page": {
+            "title": "calculated from compiled Kotar CScript",
+            "speaker": "Верховный Жрец Котар",
+            "lines": [
+              "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "keys": [
+              16546,
+              13649
+            ],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "audio_commands": [
+              "Kotar\\dobroe_utro.ogg"
+            ],
+            "deferred_commands": [],
+            "audio_playbacks": [
+              {
+                "reference": "Kotar\\dobroe_utro.ogg",
+                "status": "STARTED_PORT_ONLY_DARE_STREAM",
+                "worker_pid": 3812,
+                "resource_bytes": 185155
+              }
+            ],
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "state_writes": [],
+            "item_commands": [],
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "close_requested": false,
+            "selectable_keys": [
+              13649
+            ]
+          },
+          "page_kind": "calculated",
+          "index": 0,
+          "admission": "initial",
+          "delivery": {
+            "generation": 1,
+            "active": true
+          },
+          "presentation_closed": false,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_content": {
+            "title": "calculated from compiled Kotar CScript",
+            "speaker": "Верховный Жрец Котар",
+            "lines": [
+              "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "keys": [
+              16546,
+              13649
+            ],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "audio_commands": [
+              "Kotar\\dobroe_utro.ogg"
+            ],
+            "deferred_commands": [],
+            "audio_playbacks": [
+              {
+                "reference": "Kotar\\dobroe_utro.ogg",
+                "status": "STARTED_PORT_ONLY_DARE_STREAM",
+                "worker_pid": 3812,
+                "resource_bytes": 185155
+              }
+            ],
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "state_writes": [],
+            "item_commands": [],
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "close_requested": false,
+            "selectable_keys": [
+              13649
+            ]
+          },
+          "presentation_unsupported": null
+        },
+        "owner_items": {
+          "binding": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count": 1
+        },
+        "movement_player": {
+          "scene": "l1_3",
+          "player_class": "Player",
+          "x": 2088,
+          "y": 1566,
+          "walking": false,
+          "port_only_active": false,
+          "scene_changed": false,
+          "done": false
+        }
+      },
+      "unchanged": true
+    }
+  ],
+  "render_connection_calls": [
+    {
+      "text": "Журнал [J]",
+      "rect": [
+        869,
+        637,
+        66,
+        23
+      ],
+      "base_size": [
+        1024,
+        768
+      ],
+      "image_size": [
+        1024,
+        768
+      ]
+    }
+  ],
+  "quit_clicked": true,
+  "mainloop_returned": true,
+  "journal_gate_calls": [
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        458,
+        106
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1316,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        458,
+        106
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        458,
+        106
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        458,
+        106
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": false
+      },
+      "allowed": true,
+      "journal_hint_text": null,
+      "cursor": [
+        1350,
+        744
+      ]
+    },
+    {
+      "scene_name": "l1_3",
+      "presentation_closed": true,
+      "secondary_window_open": false,
+      "state": {
+        "done": false,
+        "scene_changed": false,
+        "walking": false,
+        "inventory_visible": false,
+        "dialogue_page": null,
+        "dialogue_page_kind": null,
+        "dialogue_index": null,
+        "journal_hint_hovered": true
+      },
+      "allowed": true,
+      "journal_hint_text": "Журнал [J]",
+      "cursor": [
+        1350,
+        744
+      ]
+    }
+  ],
+  "image_motion_events": [
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 10,
+      "y": 10,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 868,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 10,
+      "y": 10,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "leave"
+    },
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "leave"
+    },
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "leave"
+    },
+    {
+      "kind": "leave"
+    },
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 10,
+      "y": 10,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "leave"
+    },
+    {
+      "kind": "motion",
+      "x": 10,
+      "y": 10,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "motion",
+      "x": 902,
+      "y": 648,
+      "journal_hint_hovered": null
+    },
+    {
+      "kind": "leave"
+    },
+    {
+      "kind": "leave"
+    }
+  ],
+  "pointer_positions": [
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1316,
+        744
+      ],
+      "actual": [
+        1316,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1473,
+        744
+      ],
+      "actual": [
+        1473,
+        744
+      ],
+      "widget": ".",
+      "widget_class": "Tk"
+    },
+    {
+      "target": [
+        1492,
+        884
+      ],
+      "actual": [
+        1492,
+        884
+      ],
+      "widget": ".!frame.!canvas.!frame",
+      "widget_class": "Frame"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        458,
+        106
+      ],
+      "actual": [
+        458,
+        106
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1350,
+        744
+      ],
+      "actual": [
+        1350,
+        744
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    },
+    {
+      "target": [
+        1492,
+        884
+      ],
+      "actual": [
+        1492,
+        884
+      ],
+      "widget": ".!frame.!canvas.!frame",
+      "widget_class": "Frame"
+    },
+    {
+      "target": [
+        1350,
+        770
+      ],
+      "actual": [
+        1350,
+        770
+      ],
+      "widget": ".!label",
+      "widget_class": "Label"
+    }
+  ],
+  "input_play_sha256": "3750f1864b11bd0491fe068bb108e9d3202aa7bbf22184fb2408d2a1ae643af6",
+  "ui_panel_sha256": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+  "mainloop_entered": true,
+  "display_size": [
+    1024,
+    768
+  ],
+  "label_size": [
+    1024,
+    768
+  ],
+  "label_origin": [
+    448,
+    96
+  ],
+  "journal_image_point": [
+    902,
+    648
+  ],
+  "fitted_journal_rect": [
+    869,
+    637,
+    935,
+    660
+  ],
+  "adjacent_in_image_point": [
+    868,
+    648
+  ],
+  "target_frame_point": [
+    902,
+    648
+  ],
+  "target_source_coordinate": [
+    902,
+    648
+  ],
+  "adjacent_frame_point": [
+    868,
+    648
+  ],
+  "adjacent_source_coordinate": [
+    868,
+    648
+  ],
+  "adjacent_inside_hit_rect": false,
+  "bubble_bounds": [
+    869,
+    612,
+    949,
+    634
+  ],
+  "screen_size": [
+    1920,
+    1080
+  ],
+  "label_origin_after_pan": [
+    448,
+    96
+  ],
+  "main_returned": true,
+  "root_destroyed": true,
+  "configured_source_unchanged": true,
+  "completed": true,
+  "runtime_source_hash_sequence": [
+    "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+    "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+  ],
+  "cursor_restored": true,
+  "harness_sha256": "fa87e4947d95dbb54a1ac927915c331851a3cb97bfe138544aed249a9eba7934"
+}
