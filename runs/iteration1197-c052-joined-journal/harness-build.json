@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "iteration": 1197,
+  "cycle": "RE-C052 r3/G6",
+  "base_harness": "runs/iteration1196-c052-journal-context/attempt3_viewer_verify.py",
+  "base_harness_sha256": "a978d8aef99eb91cde7affc4664881f29cc54d11be73cfb34ece07b32aac2c9a",
+  "generated_harness": "runs/iteration1197-c052-joined-journal/viewer_verify.py",
+  "generated_harness_sha256": "8788d938d1ee128c1e728afe0cb612fca5461cb59a345ba4fe26d57452d489dd",
+  "production_source_hashes": {
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee"
+  },
+  "prior_source_manifests": [
+    "runs/iteration1194-c052-composed-journal/manifest.json",
+    "runs/iteration1195-c052-journal-connection/manifest.json"
+  ],
+  "status": "compiled; not yet executed"
+}

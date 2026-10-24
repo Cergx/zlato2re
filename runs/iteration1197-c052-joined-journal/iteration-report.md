@@ -1,0 +1,7 @@
+# Iteration1197 — RE-C052 r3/G6
+
+Outcome: partial. The joined PORT_ONLY real-Tk Journal recipe was exercised at scale1. The dialogue and fare-calculation route reached the expected earned Journal state; active-dialogue J was refused without changing state. The keyboard connection ablation refused J as intended, but the HUD mouse action did not open the Journal, so the route stopped before secondary-focus, inventory-context, viewport-pan, continuation and scale2 arms. No acceptance claim for the full matrix. The same HUD geometry/action had succeeded in Iteration1195; this attempt does not establish a production regression. No production source changed.
+
+Run evidence: `viewer-run-started.json`, `joined-journal-scale1-manifest.json`, screenshots under `joined-journal-scale1/`. Teardown succeeded: Tk mainloop returned, root destroyed, cursor and foreground restored. The measured failure was `HUD mouse action did not open earned Journal during ablation`; no Tk `<Button-1>` receipt was captured, so cause remains unresolved. The exact source pins remain equal to the 1194/1195 manifests. Intended consumer is PORT_ONLY; no native game/runtime behavior is claimed.
+
+Next: preserve this failed attempt and instrument actual Tk mouse-event delivery in a distinct attempt/output directory, then rerun the unfinished scale/arms only where the harness supports it. Cycle acceptance remains unmet; do not mark C052 complete. Usage unavailable.
