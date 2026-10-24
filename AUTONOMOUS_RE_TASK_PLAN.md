@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C052","revision":2,"status":"active","type":"native-backed Journal keyboard command to existing live diary","global_milestone":"G6","baseline_iteration":1189,"review_baseline":1193,"N":3,"latest_review":"reviews/review-RE-C052-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C052","revision":3,"status":"active","type":"native-backed Journal keyboard command to existing live diary","global_milestone":"G6","baseline_iteration":1189,"review_baseline":1196,"N":3,"latest_review":"reviews/review-RE-C052-r2.md"} -->
 
 # RE-C052 — Journal keyboard command in the ordinary L1_3 player
 
@@ -10,12 +10,13 @@ key input, shared mouse/keyboard action, supported focus/context refusal and
 ordinary continuation at scales1/2. This is a new input capability, NOT C051
 hover re-acceptance, another hint, native Journal art, or a general key system.
 
-C052r2/G6,N3,original baseline1189,review baseline1193. Preserve all four
-PARTIAL starts/reports1190–1193;4/10 used,no failed/interrupted/research-only/
-unfinished IDs. First unused1194,reviewby1196 or standing early criterion.
-This interval permits at most three more starts;not a quota. Six cycle starts
-remain before the hard maximum10. Same outcome and ORIGINAL acceptance below.
-Do not start1194 until verified r1→r2 revision is applied and live common
+C052r3/G6,N3,original baseline1189,review baseline1196. Preserve all seven
+PARTIAL starts/reports1190–1196;7/10 used,no failed/interrupted/research-only/
+unfinished IDs. First unused1197,reviewby1199 or standing early criterion.
+This final interval permits at most three more starts;not a quota. At ten total
+starts close honestly and select distinct useful work. Same outcome and ORIGINAL
+acceptance below;no renamed shortcut campaign or fourth interval beyond the cap.
+Do not start1197 until verified r2→r3 revision is applied and live common
 STOP/mode/sole-primary/accounting gates pass. No cycle close/reset/reporter.
 
 C051 CLOSED COMPLETED finalr4/G6,1180–1189=10/10;1180–1187 PARTIAL,
@@ -46,7 +47,20 @@ hit-rectangle/art requirements. Primary-noneditable/modifier/repeat policy is
 PORT_ONLY. 1192 proves BOTH-scale empty diary,key reopen/repeat,inventory-preview
 refusal/recovery,Shift+J no-pan and pan restoration. 1193 adds BOTH-scale
 artificial-primary-Entry refusal/root-focus recovery,not a product Entry or
-native-focus result. Only empty content has been observed in C052 so far.
+native-focus result. These empty-diary observations remain supplemental.
+
+1194 adds BOTH-scale empty→ordinary admitted Kotar calculated progression→
+earned root482 dated1124/5/11,child483,pending0;J and mapped HUD show content
+matching packaged SDB and independent native content/date references. Replies
+3AAD/3583 remain calculated-only,not native dialogue/world causality.1195 adds
+keyboard-connection-only ablation while mouse works,original Python callback/
+code restoration and actual release/repress reopening in each same session;
+Tcl script bytes differ on re-registration.1196 adds real V→toggle_inventory
+producer,J refusal with unchanged captured action-relevant fields,V context
+restoration and J reopening at both scales without replacing the dispatcher.
+Both1196 route receipts pass cleanup;attempts1/2 failed. Attempt3 summary
+assembly raised NameError:BASE after both mainloops;independent post-run
+finalizer validated receipts/artifacts,not a clean top-level harness execution.
 
 Reuse ordinary admitted Kotar progression and quest notification processing,
 existing Journal HUD action,presentation/state,resource resolution,configured-
@@ -99,12 +113,13 @@ panel,loader,key event loop,generic command framework or invented binding file.
    visible ordinary Quit,normal mainloop return,destroyed root,zero callback
    exceptions and verified owned-input/cursor cleanup are required.
 
-### r2 method: one composed intended-consumer matrix
+### r3 method: complete the existing composed intended-consumer matrix
 
-The r1 review found instrumentation churn and fragmented one-arm proof,not a
-missing general subsystem. Stop spending starts re-proving the empty Journal.
-Reuse retained1192/1193 observations honestly,but final acceptance still needs
-the joined matrix on one finite final code revision at BOTH fitted scales.
+The r2 method supplied three necessary milestones1194–1196,not final joined
+acceptance. Extend that SAME method once;do not repeat isolated earned-diary,
+connection or inventory proofs as substitutes for the remaining matrix.
+Reuse the retained1194 recipe,1195 connection arm and1196 attempt3 V producer;
+join them on one finite final production revision at BOTH fitted scales.
 Dependent work is not one-start-per-arm and may finish before N is spent:
 
 - Establish ordinary empty→admitted Kotar→earned dated diary with independent
@@ -123,6 +138,13 @@ Dependent work is not one-start-per-arm and may finish before N is spent:
   need not be fabricated. This is separate from connection ablation. If a real
   file-backed producer becomes necessary,restore its exact bytes at the same
   path and retry without manual cache repair;do not add a binding configuration.
+- Complete the still-unobserved actual active-dialogue and secondary Journal
+  focus cases in that recipe. Use the existing Journal Text/Close controls,
+  not a fabricated product Entry. Refused J must leave the same panel/content,
+  dialogue and supported gameplay state unchanged;restore primary focus or
+  finish ordinary dialogue and release/repress J in the SAME session.
+  Repeated J from admitted primary focus must reuse the same Journal;separately
+  record secondary-focus refusal rather than conflating it with open/raise.
 - Capture original callbacks before observing/wrapping them;validate real Tk
   focus and Win32 top-level HWND before input. Retain failed attempts as such.
   Distinct scale/arm outputs,finite relevant pre/post code/input pins and live
@@ -131,9 +153,14 @@ Dependent work is not one-start-per-arm and may finish before N is spent:
   with visible Quit,normal mainloop return,destroyed root,zero callback errors
   and verified owned-input/cursor cleanup.
 
-Retain a composed recipe through final verification rather than repeatedly
-reconstructing/deleting introspection harnesses. Default may repair probes or
-supported-path defects locally;no review per obstacle and no new framework.
+Retain ONE composed recipe through final verification rather than generating
+another arm-specific nested builder. Reuse demonstrated real V where the
+inventory Button is off-screen;validate mapped HUD targets against realized
+display dimensions. Repair local callback/focus/summary-assembly defects before
+final execution;do not rerun successful routes merely for a wrapper failure.
+Keep all failed attempts and any separate finalizer limitation explicit.
+Default may repair probes or supported-path defects locally;no review per
+obstacle,no general framework and no speculative optimization.
 
 
 ## Observable acceptance and limits
@@ -161,7 +188,7 @@ C042 checkpoint,C044/C046 movement,C045 removal,C023 travel,C024 voice,
 C020 terrain or C029 appearance campaign. C012/C013/P382 remain paused.
 No natural start/full world restore/full VM/full-game completion claim.
 
-Review by1196/three new starts,or early ONLY on achieved outcome,materially
+Review by1199/three new starts,or early ONLY on achieved outcome,materially
 invalidated route/scope,necessary protected-file change or repeated equivalent
 failures without useful in-plan alternative. Default may repair local probes/
 harnesses,follow required producers and change methods within this outcome.
@@ -177,20 +204,21 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 
 ## Transition and parent handoff
 
-Review:reviews/review-RE-C052-r1.md;decision:revise_approach,r1→r2.
-Verbatim prior inputs:reviews/archive/RE-C052/task-plan-r1.md and
-iteration-reports-through-r1.md;revision1-closure.json declares cycle_closed:false.
-Recovery:reviews/transitions/RE-C052-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST:reviews/transitions/RE-C052-r1-to-r2.json.
+Review:reviews/review-RE-C052-r2.md;decision:extend_budget,r2→r3.
+Verbatim prior inputs:reviews/archive/RE-C052/task-plan-r2.md and
+iteration-reports-through-r2.md;revision2-closure.json declares cycle_closed:false.
+Recovery:reviews/transitions/RE-C052-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C052-r2-to-r3.json.
 Only REPORTS' required metadata changes;all subsequent bytes/start/report bodies
 remain verbatim. No reset,no reporter inputs,no verify-transition/activate.
 
 Default verifies actual bridge role/identity/execution/usage/nonempty result,
 records the real agent_id,verify-revision,aligns factual STATE/sole NEXT and
-applies revise. Preserve Iteration1193 high-water,original1189,all four PARTIAL
-starts/reports and factual history/lessons. NEXT targets composed earned diary,
-separate connection/context recovery and ordinary continuation at BOTH scales.
-Re-read live gates before1194;continue only the selected existing native driver.
+applies revise. Preserve Iteration1196 high-water,original1189,all seven PARTIAL
+starts/reports and factual history/lessons. NEXT targets the joined final
+BOTH-scale matrix with remaining actual dialogue/secondary-focus/repeat/pan,
+separate established connection/context recovery and ordinary continuation.
+Re-read live gates before1197;continue only the selected existing native driver.
 Reviewer does not edit STATE/status/RESULTS_RU,implementation/evidence or stable
 LOOP;does not start RE,run runtime/tests/builds,spawn agents,stage or commit.
 No new primary,user approval gate or closed-cycle reporting.

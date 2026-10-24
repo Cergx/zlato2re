@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_preservation_verification",
+  "cycle_id": "RE-C052",
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "verified_utc": "2026-10-24T19:01:51.291248+00:00",
+  "archive_byte_equality": true,
+  "reports_after_first_newline_byte_identical": true,
+  "all_start_and_report_records_identical": true,
+  "original_numbered_work_and_acceptance_byte_identical": true,
+  "review_baseline_matches_state": 1196,
+  "counted_iterations": 7,
+  "preserved_iterations": [
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196
+  ],
+  "canonical_report_body_sha256": {
+    "1190": "2f719fc597f59d2e7acbd7806f63307c336268a3b051eb201cd429c461e771b2",
+    "1191": "1f5dec10e1990228f5a1e31accf6673299e7f180e44492f559f8921ae0a96f72",
+    "1192": "4cb1279344b03b7d624f5f064cfa77b365ebda7bcd0e1873df241ebc4e095874",
+    "1193": "f5271d4d1a6864c534236653bc9333e19b44a239ba11c91e61b8f72ecdeda0af",
+    "1194": "a028d0b56ecff946c978a63e02be11a3857cc72d5997ee7a5359ccc5d1f54412",
+    "1195": "80cd569e2cc71f87bd6df04aab4ade7061828e9e51ce5f43b0f599dcfa65b9f5",
+    "1196": "348ac8d3343e8c8ce2e77cb7adf49348198c3957501ae2a6e0148699fc78b852"
+  },
+  "review_budget": 3,
+  "hard_cycle_max": 10,
+  "remaining_cycle_starts": 3,
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "09a9e12cfae7a4c8a8baefec65b124156eeb5a972780b8d658a97079ef63b5a1",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "938d9821b701496572ef6260ff6d76c8401f6adbae95777a6f8fb81d548b5a9f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4fbaf0555a396fe81de5322ddf336acafb8b672d8a0ef4281f693b4a61edeea0",
+    "AUTONOMOUS_RE_REPORTS.md": "ce9c9ebf5918de3c8fa19e62d0b72ce7cf88660b50e5523fa4925265affb434a"
+  },
+  "review_path": "reviews/review-RE-C052-r2.md",
+  "review_sha256": "213beb31294879768bf63b59797d72d8afab4055c3312f208b1a11c3156e24e9",
+  "unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "6d4a192c7cb812ad46063ea02629e1363f2ba92dfba4844c3d236af93740159d",
+    "reviews/workflow-status.json": "f822592571ece6faf1a8c9416e522124e0038cd9ce2ae4ba00939fd437d6498f",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b544a9dfcae97057f33f78beaac9fdfc1130f239591915b399aebe717c363fb3",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "reviews/transitions/RE-C052-r1-to-r2.json": "32f6c89b94028abf8884df78ddf8556eb13a2f7d51507bffbf71e594d1206e58",
+    "reviews/transitions/RE-C051-to-RE-C052.json": "94b6bcae81ba46efd6b5e6232f93bdb9bf0907b307ef65329cb33abb53190b90",
+    "evidence/product-iteration-1194.json": "7436e73b19451a57309a7efec992eba11ca8aad933b123f34c10fc30bf00056e",
+    "evidence/product-iteration-1195.json": "6b5a6d50a648d27b4e83eb5d8a7d4ce8dda706de4fc51025a14e43bf700171ed",
+    "evidence/product-iteration-1196.json": "dea68b8786df47cd3fc9aaf77203cf74bad4b6a6fb6e571ee2990f101719ce8f",
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f"
+  },
+  "assigned_evidence_validation": {
+    "summary_sha256": "db78110f9f9ce88179f6677881e7c1812765504cc004d3359a979207a69e79a1",
+    "route_receipts": 2,
+    "capture_hashes_verified": 26,
+    "captures_visually_inspected": 26,
+    "action_relevant_fields_verified": 11,
+    "successful_route_cleanup_verified": true,
+    "original_postrun_nameerror_preserved": true,
+    "failed_attempts_preserved": true
+  },
+  "runtime_tests_builds_executed": false,
+  "report_reset": false,
+  "reporter_required": false
+}

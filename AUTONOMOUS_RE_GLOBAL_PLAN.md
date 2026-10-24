@@ -148,23 +148,26 @@ native/static or production change in1189. Timing/font/placement/modal policy
 stay PORT_ONLY;player identity UNKNOWN. Finite pins are not exhaustive audits.
 Review:reviews/review-RE-C051-r4.md;final archives:reviews/archive/RE-C051/.
 No r5 or renamed hover campaign;whole project remains incomplete.
-**RE-C052r2/G6,N3**,original baseline1189,review1193,4/10 starts1190–1193,
-ALL PARTIAL,no unfinished/failed/interrupted/research-only IDs;first1194,
-reviewby1196. SAME native-backed Journal keyboard→existing live diary outcome;
-original actual-consumer acceptance remains open. 1190 native configured
-DIK_J open/ordinary-close/repress-reopen supports1191 shared calculated consumer.
-1192 proves BOTH-scale real-key empty diary,inventory-context recovery,no-pan
-modifier refusal and pan restoration;1193 adds artificial Entry focus refusal/
-root-focus recovery,not product Entry or native modal behavior. Native held
-repeat/layout policy UNKNOWN;port focus/repeat remains PORT_ONLY.
-Revise method from fragmented one-arm harness work to composed earned dated
-diary/independent reference,separate keyboard-connection-only restoration and
-real-context refusal/recovery,actual HUD/dialogue/pan continuation and clean
-BOTH-scale final matrix. Do not invent binding files or repeat native slot hunts.
-Original baseline/all starts/reports retained;r1 archives/revision-only closure
-under reviews/archive/RE-C052/. Receipt:reviews/transitions/RE-C052-r1-to-r2.json;
-default verifies/applies revise,not activate;no reset or closed-cycle reporter.
-Six total starts remain before hard maximum10;older partial campaigns parked.
+**RE-C052r3/G6,N3**,original baseline1189,review1196,7/10 starts1190–1196,
+ALL PARTIAL,no unfinished/failed/interrupted/research-only IDs;first1197,
+reviewby1199. SAME native-backed Journal keyboard→existing live diary outcome;
+original actual-consumer acceptance remains open.1190 native configured DIK_J
+open/ordinary-close/repress-reopen supports1191 shared calculated consumer.
+1192/1193 empty-diary/context/artificial-Entry evidence remains supplemental.
+1194 adds BOTH-scale earned dated diary/native-SDB comparison and HUD access;
+1195 adds connection-only ablation while mouse works,Python callback restore/
+repress (not identical Tcl script bytes);1196 adds real V-context refusal/
+ordinary restoration/J recovery without dispatcher replacement. Both1196 routes
+clean;attempts1/2 failed;attempt3 post-run BASE NameError independently finalized.
+Replies3AAD/3583,inventory preview,focus/repeat/timing policy stay PORT_ONLY;
+native held-repeat/layout/modal/diary causality and player identity UNKNOWN.
+Extend existing composed method:join established arms with remaining actual
+active-dialogue/secondary-focus,repeat/pan/non-mutation and ordinary continuation
+on one finite final BOTH-scale revision. No new subsystem,native slot hunt or
+one-start-per-arm quota. Three cycle slots remain;hard maximum10 stays binding.
+Verbatim r2 inputs/revision-only closure under reviews/archive/RE-C052/.
+Receipt:reviews/transitions/RE-C052-r2-to-r3.json;default verifies/applies revise,
+not activate;no reset or closed-cycle reporter. Older partial campaigns parked.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

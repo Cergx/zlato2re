@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C052",
+  "cycle_closed": false,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "baseline_iteration": 1189,
+  "superseded_review_baseline": 1193,
+  "superseded_review_budget": 3,
+  "superseded_interval_iterations": [
+    1194,
+    1195,
+    1196
+  ],
+  "review_baseline": 1196,
+  "review_budget": 3,
+  "iteration_range": [
+    1190,
+    1196
+  ],
+  "started_iterations": [
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196
+  ],
+  "preserved_iterations": [
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196
+  ],
+  "counted_iterations": 7,
+  "partial_iterations": [
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "first_unused_iteration": 1197,
+  "review_by_iteration": 1199,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C052-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C052/task-plan-r2.md",
+      "sha256": "8ba1e4a0c66cb2e42d4bf41fc0b40a1193d9adf42ec0285abec9e5cd1a3f371c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C052/iteration-reports-through-r2.md",
+      "sha256": "83c05e23ae7c158fc1b04ced28512dfe64a525103c14dbd18346dce149dab260"
+    }
+  ],
+  "canonical_report_body_sha256": {
+    "1190": "2f719fc597f59d2e7acbd7806f63307c336268a3b051eb201cd429c461e771b2",
+    "1191": "1f5dec10e1990228f5a1e31accf6673299e7f180e44492f559f8921ae0a96f72",
+    "1192": "4cb1279344b03b7d624f5f064cfa77b365ebda7bcd0e1873df241ebc4e095874",
+    "1193": "f5271d4d1a6864c534236653bc9333e19b44a239ba11c91e61b8f72ecdeda0af",
+    "1194": "a028d0b56ecff946c978a63e02be11a3857cc72d5997ee7a5359ccc5d1f54412",
+    "1195": "80cd569e2cc71f87bd6df04aab4ade7061828e9e51ce5f43b0f599dcfa65b9f5",
+    "1196": "348ac8d3343e8c8ce2e77cb7adf49348198c3957501ae2a6e0148699fc78b852"
+  },
+  "reason": "The r2 method demonstrated earned diary/reference, connection-only recovery and separate real context producer recovery at both scales. Extend once to join those established arms with remaining actual dialogue/secondary-focus, repeat/pan/non-mutation and clean final consumer verification. Original outcome and acceptance are unchanged."
+}
