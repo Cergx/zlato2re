@@ -1,0 +1,650 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "action": "hold-1",
+      "screen_xy": [
+        824,
+        273
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 2622378,
+      "target_root_hwnd": 11011298,
+      "target_verified_utc": "2026-10-24T20:58:05.796445+00:00"
+    },
+    {
+      "action": "resume-1",
+      "screen_xy": [
+        832,
+        273
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 2622378,
+      "target_root_hwnd": 11011298,
+      "target_verified_utc": "2026-10-24T20:58:06.916992+00:00"
+    }
+  ],
+  "checks": {},
+  "cleanup": {
+    "original_mainloop_returned": true,
+    "foreground_restore_request_accepted": false,
+    "root_destroyed": true,
+    "destroy_event_seen": true,
+    "foreground_after_hwnd": 197738,
+    "foreground_restored": false,
+    "cursor_restored": true,
+    "callback_errors": [],
+    "tk_callback_exceptions": []
+  },
+  "activation": {
+    "root_hwnd": 11011298,
+    "foreground_hwnd": 11011298,
+    "foreground_before_hwnd": 11011298,
+    "foreground_before_pid": 16076,
+    "foreground_request_accepted": true,
+    "root_viewable": true,
+    "topmost_temporary": true,
+    "input_target_verification": "WindowFromPoint+GA_ROOT before each click"
+  },
+  "failure": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1204-c053-live-mainloop\\clock_controls_smoke.py\", line 181, in guarded\n    callback()\n    ~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1204-c053-live-mainloop\\clock_controls_smoke.py\", line 310, in resumed\n    raise AssertionError('resume boundary changed the held snapshot')\nAssertionError: resume boundary changed the held snapshot\n",
+  "clock_command_receipts": [
+    {
+      "tick_before_ns": 214981904198700,
+      "tick_after_ns": 214981904471200,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_before_ns": 214983021535700,
+      "tick_after_ns": 214983021736400,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    }
+  ],
+  "clock_poll_receipts": [
+    {
+      "tick_ns": 214980699383900,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        44,
+        640
+      ]
+    },
+    {
+      "tick_ns": 214980749603800,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        47,
+        640
+      ]
+    },
+    {
+      "tick_ns": 214980972249300,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        1,
+        20
+      ]
+    },
+    {
+      "tick_ns": 214981022599000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        4,
+        20
+      ]
+    },
+    {
+      "tick_ns": 214981072947200,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        7,
+        20
+      ]
+    },
+    {
+      "tick_ns": 214981123242700,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        10,
+        80
+      ]
+    },
+    {
+      "tick_ns": 214981284703200,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        19,
+        740
+      ]
+    },
+    {
+      "tick_ns": 214981335010500,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        22,
+        800
+      ]
+    },
+    {
+      "tick_ns": 214981385379700,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        25,
+        800
+      ]
+    },
+    {
+      "tick_ns": 214981438595100,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        28,
+        980
+      ]
+    },
+    {
+      "tick_ns": 214981489066500,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        32,
+        40
+      ]
+    },
+    {
+      "tick_ns": 214981552605000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        35,
+        820
+      ]
+    },
+    {
+      "tick_ns": 214981603615900,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        38,
+        880
+      ]
+    },
+    {
+      "tick_ns": 214981654154000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        41,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214981704567300,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        44,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214981754974300,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        47,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214981805284000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        51,
+        0
+      ]
+    },
+    {
+      "tick_ns": 214981855579400,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        54,
+        0
+      ]
+    },
+    {
+      "tick_ns": 214981906496800,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214981970100200,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982020471900,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982155266400,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982220606200,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982271015400,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982321262200,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982385429800,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982436845500,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982487163900,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982537530400,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982601270200,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982653742200,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982704041700,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982755355100,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982805593000,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982855851500,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982919435900,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214982970364000,
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        56,
+        940
+      ]
+    },
+    {
+      "tick_ns": 214983022118700,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        57,
+        0
+      ]
+    },
+    {
+      "tick_ns": 214983072237000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        15,
+        0,
+        0
+      ]
+    },
+    {
+      "tick_ns": 214983122503400,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        15,
+        3,
+        0
+      ]
+    }
+  ],
+  "recorded_utc": "2026-10-24T20:58:07.967973+00:00",
+  "harness_sha256": "c972e732c6266ecb0353cc4d5598b1c380e3fefc3064d70841c3fa0f578cb2e6",
+  "source_sha256": {
+    "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "action": "hold-1",
+      "screen_xy": [
+        850,
+        299
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 10749932,
+      "target_root_hwnd": 12977570,
+      "target_verified_utc": "2026-10-24T21:04:05.558597+00:00"
+    }
+  ],
+  "checks": {},
+  "cleanup": {
+    "original_mainloop_returned": true,
+    "foreground_restore_request_accepted": true,
+    "root_destroyed": true,
+    "destroy_event_seen": true,
+    "foreground_after_hwnd": 197738,
+    "foreground_restored": true,
+    "cursor_restored": true,
+    "callback_errors": [],
+    "tk_callback_exceptions": []
+  },
+  "activation": {
+    "root_hwnd": 12977570,
+    "foreground_hwnd": 12977570,
+    "foreground_before_hwnd": 197738,
+    "foreground_before_pid": 17128,
+    "foreground_request_accepted": true,
+    "root_viewable": true,
+    "topmost_temporary": true,
+    "input_target_verification": "WindowFromPoint+GA_ROOT before each click"
+  },
+  "failure": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1204-c053-live-mainloop\\clock_controls_smoke.py\", line 199, in guarded\n    callback()\n    ~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1204-c053-live-mainloop\\clock_controls_smoke.py\", line 240, in complete\n    raise AssertionError(\n        '%s did not produce one clock command receipt' % label)\nAssertionError: hold-1 did not produce one clock command receipt\n",
+  "clock_command_receipts": [],
+  "clock_poll_receipts": [
+    {
+      "tick_ns": 215340523967300,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        24,
+        180
+      ]
+    },
+    {
+      "tick_ns": 215340772499500,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        39,
+        120
+      ]
+    },
+    {
+      "tick_ns": 215340831170200,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        42,
+        660
+      ]
+    },
+    {
+      "tick_ns": 215340893838600,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        46,
+        380
+      ]
+    },
+    {
+      "tick_ns": 215340957659400,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        50,
+        220
+      ]
+    },
+    {
+      "tick_ns": 215341051430000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        55,
+        860
+      ]
+    },
+    {
+      "tick_ns": 215341115563400,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        13,
+        59,
+        700
+      ]
+    },
+    {
+      "tick_ns": 215341179822300,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        3,
+        540
+      ]
+    },
+    {
+      "tick_ns": 215341242945500,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        7,
+        320
+      ]
+    },
+    {
+      "tick_ns": 215341305485800,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        11,
+        100
+      ]
+    },
+    {
+      "tick_ns": 215341369107000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        14,
+        940
+      ]
+    },
+    {
+      "tick_ns": 215341431984000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        18,
+        660
+      ]
+    },
+    {
+      "tick_ns": 215341487973400,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        22,
+        20
+      ]
+    },
+    {
+      "tick_ns": 215341538572100,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        25,
+        80
+      ]
+    },
+    {
+      "tick_ns": 215341589086800,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        28,
+        140
+      ]
+    },
+    {
+      "tick_ns": 215341639553200,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        31,
+        140
+      ]
+    },
+    {
+      "tick_ns": 215341694531000,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        34,
+        440
+      ]
+    },
+    {
+      "tick_ns": 215341759054900,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        38,
+        340
+      ]
+    },
+    {
+      "tick_ns": 215341813593300,
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        41,
+        580
+      ]
+    }
+  ],
+  "recorded_utc": "2026-10-24T21:04:06.580794+00:00",
+  "harness_sha256": "007e75c126e3bc689f1c0c7a419266ce4dce7f571d72312124ffa60dc477d2e8",
+  "source_sha256": {
+    "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b"
+  }
+}
