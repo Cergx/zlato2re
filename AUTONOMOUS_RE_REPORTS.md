@@ -2,8 +2,8 @@
 
 # Active autonomous RE iteration reports
 
-RE-C049r1/G3,N4,baseline1160,review1160,new2/4,cycle2/10,
-firstunused1163,reviewby1164 or standing early criteria. 1161 PARTIAL,1162 PARTIAL.
+RE-C049r1/G3,N4,baseline1160,review1160,new3/4,cycle3/10,
+firstunused1164,reviewby1164 or standing early criteria. 1161 PARTIAL,1162 PARTIAL,1163 PARTIAL.
 Outcome:ONE native-backed one-unit merchant purchase changes the SAME admitted
 buyer's wallet/owned record and real seller stock. Required producers and
 ordinary native scenario first;SEF scr_inv/trade.scr preview is not a shop.
@@ -77,4 +77,18 @@ A second fresh run loaded the same save and sent one ordinary mouse hold at clie
 No buyer or seller identity, displayed price, wallet/item/stock state, or ordinary Buy was captured. No native transaction is claimed. No production or test code changed; tests were not run. See `evidence/product-iteration-1162.json` and both harness manifests.
 
 Next: continue C049 step 1 with a distinct, supported screenshot-gated live merchant route. Require same-session buyer/seller identity, displayed price, and wallet/item plus seller-stock before/after one ordinary Buy. Do not treat this NPC click, the L1_1 scene, or static resources as merchant admission.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1163, "iteration_id": "Iteration1163", "cycle_id": "RE-C049", "started_utc": "2026-10-24T01:55:44.304228+00:00"} -->
+
+<!-- re-report {"iteration": 1163, "iteration_id": "Iteration1163", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "1ef3a7aa7a2688716a4795cf641c4739a518bf92320a3961b5b5ef3dc6d538e2"} -->
+# Iteration 1163 — RE-C049 r1/G3
+
+Outcome: PARTIAL. A fresh disposable load selected baseline save slot4 (`L1_2_10`) and reached its native interior scene. The load-menu preview is labeled `Дом светлоградской стражи`; the exact packaged SEF declares two guard placements (`P392_Ranger_Leader`, `P390_City_Guard_Leader`) and an exit, not a merchant. This rules out this saved guardhouse as the required ordinary purchase scenario, but does not prove live actor identity or merchant behavior elsewhere. No NPC interaction was sent.
+
+The run manifest `runs/20261024T020135.366947Z-input-5540cf02/manifest.json` reports `COMPLETED`, final gameplay frame `distinct_colors=1852`, baseline hashes matching, disposable reset, HKCU restored, no external writes, no game artifacts, and no cleanup errors. Screenshots: `step-002-DRAG.png` (selected preview) and `step-003-DRAG.png` (loaded scene, SHA-256 `067c1d3fa7a4e08bfabd383e3e1b266d386ded35be9e95e51b0a46223cb1778f`). Details: `evidence/product-iteration-1163.json`.
+
+No dialogue/trade panel, buyer/seller identity, price, wallet/item/stock state, or ordinary Buy was observed. No production/test code changed; tests were not run. C049 milestone 1 remains open.
+
+Next: continue C049 step 1 using a distinct supported merchant scene and screenshot-gated ordinary interaction; require same-session identities, displayed price, and wallet/item plus seller stock before/after one Buy. Do not treat L1_2_10's guardhouse, L1_1's unidentified NPC, or static resource declarations as merchant admission.
 <!-- /re-report -->

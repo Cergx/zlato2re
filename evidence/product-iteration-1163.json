@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "iteration": 1163,
+  "cycle": "RE-C049 r1/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T01:55:44.304228+00:00",
+  "finding": "A fresh disposable load reached the saved L1_2_10 interior identified in the save menu as the House of Svetlograd Guard. The exact packaged SEF declares two guard person placements, not a merchant. The final gameplay frame shows no dialogue or trade panel. This distinct saved route does not admit the required native merchant transaction; milestone 1 remains open.",
+  "evidence": {
+    "save": {
+      "slot": 4,
+      "world": "L1_2_10",
+      "source": "runtime/disposable/base/game/Saves/slot4.sav",
+      "identity_claim": "the save area key and load-menu preview identify the loaded scene; neither alone identifies any live actor"
+    },
+    "load_run": {
+      "id": "20261024T020135.366947Z-input-5540cf02",
+      "manifest": "runs/20261024T020135.366947Z-input-5540cf02/manifest.json",
+      "selected_save_preview": "runs/20261024T020135.366947Z-input-5540cf02/screenshots/step-002-DRAG.png",
+      "loaded_gameplay_screenshot": "runs/20261024T020135.366947Z-input-5540cf02/screenshots/step-003-DRAG.png",
+      "loaded_gameplay_screenshot_sha256": "067c1d3fa7a4e08bfabd383e3e1b266d386ded35be9e95e51b0a46223cb1778f",
+      "observed": "The selected preview is labeled Дом светлоградской стражи. The final native frame is an interior with two visible people and no dialogue or trade panel; actor identities are not inferred from pixels.",
+      "distinct_colors": 1852,
+      "content_ratio": 0.697266
+    },
+    "packaged_scene": {
+      "archive": "runtime/disposable/base/game/Data/levels.pak",
+      "member": "levels\\single\\l1_2_10\\l1_2_10.sef",
+      "reader": "replay.pak_reader.Pak + replay.sef_text.persons_of",
+      "declared_persons": [
+        {
+          "resource": "L1_2.P392_Ranger_Leader",
+          "position": "79 48",
+          "tribe": "L1_1_guard",
+          "scr_dialog": "l1_1\\l1_2.p392_ranger_leader.d392.age",
+          "scr_inv": "inv006_crossbowman"
+        },
+        {
+          "resource": "L1_2.P390_City_Guard_Leader",
+          "position": "29 70",
+          "tribe": "L1_1_guard",
+          "scr_dialog": "l1_1\\l1_2.p390_city_guard_leader.d390.age",
+          "scr_inv": "inv001_swordsman_2handed"
+        }
+      ],
+      "scope": "exact extracted SEF person declarations only; no live actor-to-resource identity or merchant interaction is claimed"
+    }
+  },
+  "verification": {
+    "load_harness_status": "COMPLETED",
+    "native_runtime_launched": true,
+    "native_input_sent": true,
+    "npc_or_trade_input_sent": false,
+    "disposable_reset_after_run": true,
+    "baseline_hashes_match": true,
+    "hkcu_restored": true,
+    "external_writes": false,
+    "cleanup_errors": [],
+    "game_artifacts": [],
+    "trade_panel_or_dialogue_observed": false,
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "displayed_price": "unknown",
+    "wallet_mutation": "unknown; not sampled",
+    "owned_item_mutation": "unknown; not sampled",
+    "seller_stock_mutation": "unknown; not sampled",
+    "ordinary_buy_observed": false,
+    "tests": "not run; no production or test code changed"
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "milestone_1_open": true,
+    "required_remaining": [
+      "Admit a supported live native merchant scenario and identify the buyer and seller in the same session.",
+      "Record the displayed price and same-session wallet, owned-item, and seller-stock state before and after one ordinary Buy.",
+      "Recover and implement only the supported transaction producer/consumer contract, then verify the planned consumer acceptance."
+    ]
+  }
+}
