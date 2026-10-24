@@ -1,0 +1,3310 @@
+{
+  "schema": 1,
+  "iteration": 1207,
+  "cycle": "RE-C053 r3/G1",
+  "scene": "l1_3",
+  "mode": "PORT_ONLY_REAL_TK_CLOCK_ABLATION_AND_RETRY",
+  "attempt": 1,
+  "started_utc": "2026-10-24T21:35:16.017852+00:00",
+  "ended_utc": "2026-10-24T21:35:46.563048+00:00",
+  "status": "pass",
+  "metadata_correction": "After execution, corrected only the stale top-level iteration/cycle identity from 1206 / C053 r2 to 1207 / C053 r3. Runtime evidence, timestamps and execution-time hashes remain unchanged.",
+  "errors": [],
+  "scope": "Visible calculated-clock control ablation and exact same-session restoration/retry, unrelated-state invariants, then held-diary Kotar progression at fitted scales; not native world execution.",
+  "runs": {
+    "clock-ablation-scale1": {
+      "route": "clock-ablation-scale1",
+      "requested_scale": 1,
+      "events": [
+        {
+          "name": "initial-page-running",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/initial-page-running.png",
+          "sha256": "33fc8e2cff1bb05c411c6967f99145aa6ad8f1772c2fed04d57a6924925db037",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            21,
+            780
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "clock-running-after-stop-edge-ablation",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/clock-running-after-stop-edge-ablation.png",
+          "sha256": "73d69fe9e57460719afc334c93676d2cf4d1b8e1091f4d0a455d33828cd7df37",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            16,
+            200
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "restored-hold-before-dialogue-progression",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/restored-hold-before-dialogue-progression.png",
+          "sha256": "180bbb78dade9a9366ebd87bbf23917983a0d9adc21184c9ab82e12892227be5",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            28,
+            80
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "resumed-before-dialogue-progression",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/resumed-before-dialogue-progression.png",
+          "sha256": "66bc96ee088546fc6639228b6eb9be4a5b2ad4661da2ee82e5d79eead3bd955d",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            42,
+            0
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "held-clock-before-progression",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/held-clock-before-progression.png",
+          "sha256": "354f01aec99ccde346e5051b517a34e5d3140b46f0d169c2340fd186a2a9f6f7",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "phrase-31a7",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/phrase-31a7.png",
+          "sha256": "8a7f9b3b27ade9ca1680ae405dff86d1e954b02ce284e2237171a34c7f2f307d",
+          "requested_scale": 1,
+          "display_size": [
+            990,
+            743
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 1,
+          "keys": [
+            12711,
+            15021,
+            12717
+          ],
+          "display_keys": [
+            12711,
+            15021,
+            12717
+          ],
+          "lines": [
+            "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+            "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+            "Да, конечно. Продолжайте, учитель."
+          ],
+          "selectable_keys": [
+            15021,
+            12717
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 2,
+          "delivery_active": true,
+          "presentation_cached_id": 2,
+          "presentation_mirror_id": 2,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "phrase-31b3-port-choice",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/phrase-31b3-port-choice.png",
+          "sha256": "f56aad35257d27413ba79564e01ec579e38d3f3af7eb3b4f6ac7ada3a0eb9d4b",
+          "requested_scale": 1,
+          "display_size": [
+            990,
+            743
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 2,
+          "keys": [
+            12723,
+            12724,
+            15021
+          ],
+          "display_keys": [
+            12723,
+            12724,
+            15021
+          ],
+          "lines": [
+            "Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. ",
+            "И я - один из этих трех да?",
+            "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+          ],
+          "selectable_keys": [
+            12724,
+            15021
+          ],
+          "calculated_only_selectable_keys": [
+            15021
+          ],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 3,
+          "delivery_active": true,
+          "presentation_cached_id": 3,
+          "presentation_mirror_id": 3,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "phrase-0052-port-choice",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/phrase-0052-port-choice.png",
+          "sha256": "175c337d065d492cf7ed2300c993e5ba41c4fff772e73c98bdfe877317feb28c",
+          "requested_scale": 1,
+          "display_size": [
+            990,
+            743
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 3,
+          "keys": [
+            82,
+            12727,
+            15021
+          ],
+          "display_keys": [
+            82,
+            12727,
+            15021
+          ],
+          "lines": [
+            "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, Вертас ...",
+            "Меня?! Но почему меня?",
+            "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+          ],
+          "selectable_keys": [
+            12727,
+            15021
+          ],
+          "calculated_only_selectable_keys": [
+            15021
+          ],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 4,
+          "delivery_active": true,
+          "presentation_cached_id": 4,
+          "presentation_mirror_id": 4,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "calculated-farewell-prompt",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/calculated-farewell-prompt.png",
+          "sha256": "dc44f3434775a09b8f81691e87678e3a81183799cbefa7db70e6364f37ccbe5c",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": "calculated_farewell",
+          "keys": [
+            15151,
+            13699
+          ],
+          "display_keys": [
+            15151,
+            13699
+          ],
+          "lines": [
+            "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас. Пусть твой путь будет легким. ",
+            "Прощайте."
+          ],
+          "selectable_keys": [
+            13699
+          ],
+          "calculated_only_selectable_keys": [
+            13699
+          ],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 5,
+          "delivery_active": true,
+          "presentation_cached_id": 5,
+          "presentation_mirror_id": 5,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "closed-after-settlement-while-held",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/closed-after-settlement-while-held.png",
+          "sha256": "c6ad12a88fa5ac7e71c73d7d9e7019868d9f45ed893f306e71447b4087f42a36",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "closed_initial",
+          "dialogue_index": null,
+          "keys": [],
+          "display_keys": [],
+          "lines": [],
+          "selectable_keys": [],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              },
+              {
+                "kind": 25,
+                "item_reference": 1019,
+                "amount": 1,
+                "raw_flags": 40,
+                "stack_limit": 1
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 1,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "diary_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "delivery_generation": 6,
+          "delivery_active": false,
+          "presentation_cached_id": 6,
+          "presentation_mirror_id": 6,
+          "presentation_closed": true,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "resumed-clock-diary-date-preserved",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/resumed-clock-diary-date-preserved.png",
+          "sha256": "55a5b33165650ef40284b311fec5e07b520f6de7c24871249554936df57f3d3c",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "closed_initial",
+          "dialogue_index": null,
+          "keys": [],
+          "display_keys": [],
+          "lines": [],
+          "selectable_keys": [],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              },
+              {
+                "kind": 25,
+                "item_reference": 1019,
+                "amount": 1,
+                "raw_flags": 40,
+                "stack_limit": 1
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 1,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "diary_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "delivery_generation": 6,
+          "delivery_active": false,
+          "presentation_cached_id": 6,
+          "presentation_mirror_id": 6,
+          "presentation_closed": true,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            18,
+            20,
+            220
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "retained-repeat-page",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/retained-repeat-page.png",
+          "sha256": "8ecc7c55e4d4f1b44493845fad1f93b1446df2f055f1c59a872a2eab49d37d0e",
+          "requested_scale": 1,
+          "display_size": [
+            1024,
+            768
+          ],
+          "source_frame_size": [
+            4176,
+            3132
+          ],
+          "dialogue_admission": "retained_repeat",
+          "dialogue_index": "retained_repeat",
+          "keys": [
+            12803,
+            12826
+          ],
+          "display_keys": [
+            12803,
+            12826
+          ],
+          "lines": [
+            "Не задерживайся здесь. ",
+            "Да, учитель..."
+          ],
+          "selectable_keys": [
+            12826
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              },
+              {
+                "kind": 25,
+                "item_reference": 1019,
+                "amount": 1,
+                "raw_flags": 40,
+                "stack_limit": 1
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 1,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "diary_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            21,
+            9,
+            660
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        }
+      ],
+      "journal_events": [
+        {
+          "name": "journal-empty-before-kotar",
+          "text": "No registered storyline quests in this session.",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/journal-empty-before-kotar.png",
+          "sha256": "3b3443e45e8f4d2f5bbc9ff04cd85a592f5e8071a743435a79d59f882bf01baf",
+          "window_hwnd": 15075306
+        },
+        {
+          "name": "journal-earned-opened-by-j",
+          "text": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/journal-earned-opened-by-j.png",
+          "sha256": "568718ec62a2cc9459c7b99982420a91e4ef514cc7529ecfeeff95ccb6a0464f",
+          "window_hwnd": 4982850
+        },
+        {
+          "name": "journal-earned-reopened-by-j",
+          "text": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale1/journal-earned-reopened-by-j.png",
+          "sha256": "2b8bde54cffb9580e4a531a677050ab7fe15e4095d40716b228bcad39210e725",
+          "window_hwnd": 3474528
+        }
+      ],
+      "choices": [
+        {
+          "route": "clock-ablation-scale1",
+          "scale": 1,
+          "choice": "0x3551",
+          "button_text": "Choose 0x3551: Я слушаю."
+        },
+        {
+          "route": "clock-ablation-scale1",
+          "scale": 1,
+          "choice": "0x31ad",
+          "button_text": "Choose 0x31AD: Да, конечно. Продолжайте, учитель."
+        },
+        {
+          "route": "clock-ablation-scale1",
+          "scale": 1,
+          "choice": "0x31b4",
+          "button_text": "Choose 0x31B4: И я - один из этих трех да?"
+        },
+        {
+          "route": "clock-ablation-scale1",
+          "scale": 1,
+          "choice": "0x3aad",
+          "button_text": "Choose calculated PORT_ONLY (native reply not observed) 0x3AAD: Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+        },
+        {
+          "route": "clock-ablation-scale1",
+          "scale": 1,
+          "choice": "0x3583",
+          "button_text": "Choose calculated PORT_ONLY (native reply not observed) 0x3583: Прощайте."
+        }
+      ],
+      "input_events": [
+        {
+          "kind": "keyboard_sendinput",
+          "action": "open-empty-journal-key",
+          "vk": 74,
+          "down_up_count": 2,
+          "focus_class": "Tk",
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "close-empty-journal",
+          "screen_xy": [
+            414,
+            357
+          ],
+          "target_hwnd": 15075306,
+          "foreground_after": 15075306
+        },
+        {
+          "kind": "mouse_click",
+          "action": "start-admitted-kotar",
+          "screen_xy": [
+            136,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "ablation-hold-control-stop-edge",
+          "screen_xy": [
+            589,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "visible-hold-after-exact-connection-restore",
+          "screen_xy": [
+            589,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "resume-for-clock-only-invariant",
+          "screen_xy": [
+            597,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "rehold-before-ordinary-kotar-progression",
+          "screen_xy": [
+            589,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-3551",
+          "screen_xy": [
+            960,
+            130
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-31ad",
+          "screen_xy": [
+            960,
+            156
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-31b4",
+          "screen_xy": [
+            960,
+            130
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-3aad",
+          "screen_xy": [
+            960,
+            156
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-3583",
+          "screen_xy": [
+            960,
+            130
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "resume-after-held-diary-enqueue",
+          "screen_xy": [
+            669,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "keyboard_sendinput",
+          "action": "open-earned-journal-key",
+          "vk": 74,
+          "down_up_count": 2,
+          "focus_class": "Tk",
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "close-journal-earned-opened-by-j",
+          "screen_xy": [
+            440,
+            383
+          ],
+          "target_hwnd": 4982850,
+          "foreground_after": 4982850
+        },
+        {
+          "kind": "keyboard_sendinput",
+          "action": "reopen-earned-journal-key",
+          "vk": 74,
+          "down_up_count": 2,
+          "focus_class": "Tk",
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "close-earned-journal-after-reopen",
+          "screen_xy": [
+            466,
+            409
+          ],
+          "target_hwnd": 3474528,
+          "foreground_after": 3474528
+        },
+        {
+          "kind": "mouse_click",
+          "action": "open-admitted-retained-repeat",
+          "screen_xy": [
+            149,
+            83
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        },
+        {
+          "kind": "mouse_click",
+          "action": "visible-quit",
+          "screen_xy": [
+            1199,
+            57
+          ],
+          "target_hwnd": 3081318,
+          "foreground_after": 3081318
+        }
+      ],
+      "errors": [],
+      "clean_exit": true,
+      "mainloop_returned": true,
+      "foreground_at_mainloop": 3081318,
+      "root_destroyed_after_return": true,
+      "cursor_before": [
+        719,
+        809
+      ],
+      "cursor_after": [
+        719,
+        809
+      ],
+      "cursor_restored": true,
+      "foreground_before": 197738,
+      "foreground_after": 197738,
+      "foreground_restored": true,
+      "held_clock_snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        17,
+        54,
+        60
+      ],
+      "held_poll_receipts": [
+        {
+          "after_id": "after#79",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ]
+        },
+        {
+          "after_id": "after#81",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ]
+        },
+        {
+          "after_id": "after#84",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ]
+        },
+        {
+          "after_id": "after#86",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ]
+        },
+        {
+          "after_id": "after#88",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ]
+        },
+        {
+          "after_id": "after#90",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            54,
+            60
+          ]
+        }
+      ],
+      "restored_hold_poll_receipts": [
+        {
+          "after_id": "after#59",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            28,
+            80
+          ]
+        },
+        {
+          "after_id": "after#61",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            28,
+            80
+          ]
+        },
+        {
+          "after_id": "after#64",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            28,
+            80
+          ]
+        }
+      ],
+      "ablation_calls": [
+        {
+          "tick_ms": 217216987,
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            34,
+            380
+          ],
+          "was_active": true
+        }
+      ],
+      "ablation_result": {
+        "before_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          16,
+          21,
+          780
+        ],
+        "before_after_id": "after#37",
+        "calendar_advanced": true,
+        "after_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          17,
+          16,
+          200
+        ],
+        "after_id": "after#50",
+        "active_during_ablation": true,
+        "only_hold_at_call_suppressed": true,
+        "exact_hold_at_restored": true,
+        "restored_hold_state_invariants": {
+          "unchanged_fields": [
+            "script_state",
+            "owner",
+            "owner_ref1019_count",
+            "owner_money",
+            "quest_pending",
+            "quest_roots",
+            "diary_roots",
+            "delivery_generation",
+            "delivery_active",
+            "presentation_cached_id",
+            "presentation_mirror_id",
+            "presentation_closed",
+            "camera_state"
+          ],
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        "resume_state_invariants": {
+          "unchanged_fields": [
+            "script_state",
+            "owner",
+            "owner_ref1019_count",
+            "owner_money",
+            "quest_pending",
+            "quest_roots",
+            "diary_roots",
+            "delivery_generation",
+            "delivery_active",
+            "presentation_cached_id",
+            "presentation_mirror_id",
+            "presentation_closed",
+            "camera_state"
+          ],
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        },
+        "held_before_dialogue_state_invariants": {
+          "unchanged_fields": [
+            "script_state",
+            "owner",
+            "owner_ref1019_count",
+            "owner_money",
+            "quest_pending",
+            "quest_roots",
+            "diary_roots",
+            "delivery_generation",
+            "delivery_active",
+            "presentation_cached_id",
+            "presentation_mirror_id",
+            "presentation_closed",
+            "camera_state"
+          ],
+          "camera_state": {
+            "viewport_offset": [
+              418,
+              313
+            ],
+            "movement_camera": null
+          }
+        }
+      },
+      "started_utc": "2026-10-24T21:35:18.777347+00:00",
+      "ended_utc": "2026-10-24T21:35:31.725508+00:00",
+      "realized_canvas_size": [
+        1024,
+        768
+      ],
+      "realized_scale": 1
+    },
+    "clock-ablation-scale2": {
+      "route": "clock-ablation-scale2",
+      "requested_scale": 2,
+      "events": [
+        {
+          "name": "initial-page-running",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/initial-page-running.png",
+          "sha256": "25bebbcf1efe5b98be070b1d94fff3d5dc6053dd590b60e01605482396f7b3d4",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            15,
+            40,
+            260
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "clock-running-after-stop-edge-ablation",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/clock-running-after-stop-edge-ablation.png",
+          "sha256": "e34c5afd0d63dcdd5a604e4c40bc4a3ddad49e1ca878173c544c9d53f19ac53d",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            34,
+            740
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "restored-hold-before-dialogue-progression",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/restored-hold-before-dialogue-progression.png",
+          "sha256": "df56ddfd4b2e05b85bd0ad611420c565313e1c79eed06ea52ba484cc94c2da06",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            44,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "resumed-before-dialogue-progression",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/resumed-before-dialogue-progression.png",
+          "sha256": "1e4db093100da9cb64cf0e0d626940276bfa573d0cd7fe413ac77a7c17f20510",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            57,
+            960
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "held-clock-before-progression",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/held-clock-before-progression.png",
+          "sha256": "36a0fd084e6e97ffd44380917645d5d317acde60e4dc5312336cd8cf81d15794",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 0,
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "phrase-31a7",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/phrase-31a7.png",
+          "sha256": "811c728d3c75363c9acfe5df0a3e9b35c65e580bf419c8b288a80dbe554c9b8d",
+          "requested_scale": 2,
+          "display_size": [
+            495,
+            371
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 1,
+          "keys": [
+            12711,
+            15021,
+            12717
+          ],
+          "display_keys": [
+            12711,
+            15021,
+            12717
+          ],
+          "lines": [
+            "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+            "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+            "Да, конечно. Продолжайте, учитель."
+          ],
+          "selectable_keys": [
+            15021,
+            12717
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 2,
+          "delivery_active": true,
+          "presentation_cached_id": 2,
+          "presentation_mirror_id": 2,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "phrase-31b3-port-choice",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/phrase-31b3-port-choice.png",
+          "sha256": "2db2c4ff4fe27181d468820f32cb112c111c86c34132d160943c7230da435004",
+          "requested_scale": 2,
+          "display_size": [
+            495,
+            371
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 2,
+          "keys": [
+            12723,
+            12724,
+            15021
+          ],
+          "display_keys": [
+            12723,
+            12724,
+            15021
+          ],
+          "lines": [
+            "Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. ",
+            "И я - один из этих трех да?",
+            "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+          ],
+          "selectable_keys": [
+            12724,
+            15021
+          ],
+          "calculated_only_selectable_keys": [
+            15021
+          ],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 3,
+          "delivery_active": true,
+          "presentation_cached_id": 3,
+          "presentation_mirror_id": 3,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "phrase-0052-port-choice",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/phrase-0052-port-choice.png",
+          "sha256": "247f461f3cce92a3619eb1d585a9c7d9ccc150f234d615378f9d63f5fe5d32fb",
+          "requested_scale": 2,
+          "display_size": [
+            495,
+            371
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": 3,
+          "keys": [
+            82,
+            12727,
+            15021
+          ],
+          "display_keys": [
+            82,
+            12727,
+            15021
+          ],
+          "lines": [
+            "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, Вертас ...",
+            "Меня?! Но почему меня?",
+            "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+          ],
+          "selectable_keys": [
+            12727,
+            15021
+          ],
+          "calculated_only_selectable_keys": [
+            15021
+          ],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 4,
+          "delivery_active": true,
+          "presentation_cached_id": 4,
+          "presentation_mirror_id": 4,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "calculated-farewell-prompt",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/calculated-farewell-prompt.png",
+          "sha256": "fee27f336714ee8d970ae0e80c5b72e8493beba53bcbfd56758f89a3736f81d6",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "initial",
+          "dialogue_index": "calculated_farewell",
+          "keys": [
+            15151,
+            13699
+          ],
+          "display_keys": [
+            15151,
+            13699
+          ],
+          "lines": [
+            "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас. Пусть твой путь будет легким. ",
+            "Прощайте."
+          ],
+          "selectable_keys": [
+            13699
+          ],
+          "calculated_only_selectable_keys": [
+            13699
+          ],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 0,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [],
+          "diary_roots": [],
+          "delivery_generation": 5,
+          "delivery_active": true,
+          "presentation_cached_id": 5,
+          "presentation_mirror_id": 5,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "closed-after-settlement-while-held",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/closed-after-settlement-while-held.png",
+          "sha256": "93a0d26251729027b29b3d400cc3ba539fcead44de1de5049fb12abfe76635d9",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "closed_initial",
+          "dialogue_index": null,
+          "keys": [],
+          "display_keys": [],
+          "lines": [],
+          "selectable_keys": [],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              },
+              {
+                "kind": 25,
+                "item_reference": 1019,
+                "amount": 1,
+                "raw_flags": 40,
+                "stack_limit": 1
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 1,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "diary_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "delivery_generation": 6,
+          "delivery_active": false,
+          "presentation_cached_id": 6,
+          "presentation_mirror_id": 6,
+          "presentation_closed": true,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ],
+          "clock_active": false,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "resumed-clock-diary-date-preserved",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/resumed-clock-diary-date-preserved.png",
+          "sha256": "f5186d35ba322900580aea4d74971d6ca4fd11883c4d193fc6c7f9e7f9c358d5",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "closed_initial",
+          "dialogue_index": null,
+          "keys": [],
+          "display_keys": [],
+          "lines": [],
+          "selectable_keys": [],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              },
+              {
+                "kind": 25,
+                "item_reference": 1019,
+                "amount": 1,
+                "raw_flags": 40,
+                "stack_limit": 1
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 1,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "diary_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "delivery_generation": 6,
+          "delivery_active": false,
+          "presentation_cached_id": 6,
+          "presentation_mirror_id": 6,
+          "presentation_closed": true,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            36,
+            840
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        {
+          "name": "retained-repeat-page",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/retained-repeat-page.png",
+          "sha256": "f1ceef9e1ae7bae1305d02dfcf2689b3b31ca96f0c4d0057e85093fb3d391aaa",
+          "requested_scale": 2,
+          "display_size": [
+            512,
+            384
+          ],
+          "source_frame_size": [
+            2088,
+            1566
+          ],
+          "dialogue_admission": "retained_repeat",
+          "dialogue_index": "retained_repeat",
+          "keys": [
+            12803,
+            12826
+          ],
+          "display_keys": [
+            12803,
+            12826
+          ],
+          "lines": [
+            "Не задерживайся здесь. ",
+            "Да, учитель..."
+          ],
+          "selectable_keys": [
+            12826
+          ],
+          "calculated_only_selectable_keys": [],
+          "script_state": {
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "Kotar_povtor": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0
+          },
+          "owner": {
+            "items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              },
+              {
+                "kind": 25,
+                "item_reference": 1019,
+                "amount": 1,
+                "raw_flags": 40,
+                "stack_limit": 1
+              }
+            ],
+            "world_level": 0,
+            "rng_state_after_fill": 3357800067
+          },
+          "owner_ref1019_count": 1,
+          "owner_money": 1000,
+          "quest_pending": 0,
+          "quest_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "diary_roots": [
+            {
+              "key": 482,
+              "value_word": 0,
+              "flag_word": 1,
+              "selector": 255,
+              "date_words": [
+                1124,
+                5,
+                11
+              ],
+              "children": [
+                483
+              ],
+              "completed_children": [],
+              "end_date_words": null
+            }
+          ],
+          "delivery_generation": 1,
+          "delivery_active": true,
+          "presentation_cached_id": 1,
+          "presentation_mirror_id": 1,
+          "presentation_closed": false,
+          "journal_text": null,
+          "journal_visible": false,
+          "dialogue_error": null,
+          "clock_snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            20,
+            21,
+            360
+          ],
+          "clock_active": true,
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        }
+      ],
+      "journal_events": [
+        {
+          "name": "journal-empty-before-kotar",
+          "text": "No registered storyline quests in this session.",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/journal-empty-before-kotar.png",
+          "sha256": "cc416d0d1a1e3457c86f0e1aea596f6a1895fc5241ec7a7f9ea4add15c35581f",
+          "window_hwnd": 6817000
+        },
+        {
+          "name": "journal-earned-opened-by-j",
+          "text": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/journal-earned-opened-by-j.png",
+          "sha256": "98b476e0d87529c3b4f07559bd483413fa550946f1cb75be10667e53250e47e1",
+          "window_hwnd": 12781520
+        },
+        {
+          "name": "journal-earned-reopened-by-j",
+          "text": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+          "screenshot": "runs/iteration1207-c053-clock-ablation/clock-ablation-scale2/journal-earned-reopened-by-j.png",
+          "sha256": "c43eaa4ec4e5fb1d3b23c39c1f7d78cba06d1daf4b42c42470f71eea9453efac",
+          "window_hwnd": 8653308
+        }
+      ],
+      "choices": [
+        {
+          "route": "clock-ablation-scale2",
+          "scale": 2,
+          "choice": "0x3551",
+          "button_text": "Choose 0x3551: Я слушаю."
+        },
+        {
+          "route": "clock-ablation-scale2",
+          "scale": 2,
+          "choice": "0x31ad",
+          "button_text": "Choose 0x31AD: Да, конечно. Продолжайте, учитель."
+        },
+        {
+          "route": "clock-ablation-scale2",
+          "scale": 2,
+          "choice": "0x31b4",
+          "button_text": "Choose 0x31B4: И я - один из этих трех да?"
+        },
+        {
+          "route": "clock-ablation-scale2",
+          "scale": 2,
+          "choice": "0x3aad",
+          "button_text": "Choose calculated PORT_ONLY (native reply not observed) 0x3AAD: Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+        },
+        {
+          "route": "clock-ablation-scale2",
+          "scale": 2,
+          "choice": "0x3583",
+          "button_text": "Choose calculated PORT_ONLY (native reply not observed) 0x3583: Прощайте."
+        }
+      ],
+      "input_events": [
+        {
+          "kind": "keyboard_sendinput",
+          "action": "open-empty-journal-key",
+          "vk": 74,
+          "down_up_count": 2,
+          "focus_class": "Tk",
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "close-empty-journal",
+          "screen_xy": [
+            518,
+            461
+          ],
+          "target_hwnd": 6817000,
+          "foreground_after": 6817000
+        },
+        {
+          "kind": "mouse_click",
+          "action": "start-admitted-kotar",
+          "screen_xy": [
+            136,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "ablation-hold-control-stop-edge",
+          "screen_xy": [
+            589,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "visible-hold-after-exact-connection-restore",
+          "screen_xy": [
+            589,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "resume-for-clock-only-invariant",
+          "screen_xy": [
+            597,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "rehold-before-ordinary-kotar-progression",
+          "screen_xy": [
+            589,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-3551",
+          "screen_xy": [
+            960,
+            130
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-31ad",
+          "screen_xy": [
+            960,
+            156
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-31b4",
+          "screen_xy": [
+            960,
+            130
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-3aad",
+          "screen_xy": [
+            960,
+            156
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "dialogue-choice-3583",
+          "screen_xy": [
+            960,
+            130
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "resume-after-held-diary-enqueue",
+          "screen_xy": [
+            669,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "keyboard_sendinput",
+          "action": "open-earned-journal-key",
+          "vk": 74,
+          "down_up_count": 2,
+          "focus_class": "Tk",
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "close-journal-earned-opened-by-j",
+          "screen_xy": [
+            544,
+            487
+          ],
+          "target_hwnd": 12781520,
+          "foreground_after": 12781520
+        },
+        {
+          "kind": "keyboard_sendinput",
+          "action": "reopen-earned-journal-key",
+          "vk": 74,
+          "down_up_count": 2,
+          "focus_class": "Tk",
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "close-earned-journal-after-reopen",
+          "screen_xy": [
+            570,
+            513
+          ],
+          "target_hwnd": 8653308,
+          "foreground_after": 8653308
+        },
+        {
+          "kind": "mouse_click",
+          "action": "open-admitted-retained-repeat",
+          "screen_xy": [
+            149,
+            83
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        },
+        {
+          "kind": "mouse_click",
+          "action": "visible-quit",
+          "screen_xy": [
+            1199,
+            57
+          ],
+          "target_hwnd": 3146854,
+          "foreground_after": 3146854
+        }
+      ],
+      "errors": [],
+      "clean_exit": true,
+      "mainloop_returned": true,
+      "foreground_at_mainloop": 3146854,
+      "root_destroyed_after_return": true,
+      "cursor_before": [
+        719,
+        809
+      ],
+      "cursor_after": [
+        719,
+        809
+      ],
+      "cursor_restored": true,
+      "foreground_before": 197738,
+      "foreground_after": 197738,
+      "foreground_restored": true,
+      "held_clock_snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        17,
+        11,
+        940
+      ],
+      "held_poll_receipts": [
+        {
+          "after_id": "after#235",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ]
+        },
+        {
+          "after_id": "after#237",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ]
+        },
+        {
+          "after_id": "after#240",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ]
+        },
+        {
+          "after_id": "after#242",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ]
+        },
+        {
+          "after_id": "after#244",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ]
+        },
+        {
+          "after_id": "after#246",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            17,
+            11,
+            940
+          ]
+        }
+      ],
+      "restored_hold_poll_receipts": [
+        {
+          "after_id": "after#215",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            44,
+            940
+          ]
+        },
+        {
+          "after_id": "after#217",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            44,
+            940
+          ]
+        },
+        {
+          "after_id": "after#220",
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            16,
+            44,
+            940
+          ]
+        }
+      ],
+      "ablation_calls": [
+        {
+          "tick_ms": 217232503,
+          "snapshot": [
+            1124,
+            5,
+            11,
+            0,
+            6,
+            15,
+            53,
+            700
+          ],
+          "was_active": true
+        }
+      ],
+      "ablation_result": {
+        "before_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          15,
+          40,
+          260
+        ],
+        "before_after_id": "after#193",
+        "calendar_advanced": true,
+        "after_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          16,
+          34,
+          740
+        ],
+        "after_id": "after#206",
+        "active_during_ablation": true,
+        "only_hold_at_call_suppressed": true,
+        "exact_hold_at_restored": true,
+        "restored_hold_state_invariants": {
+          "unchanged_fields": [
+            "script_state",
+            "owner",
+            "owner_ref1019_count",
+            "owner_money",
+            "quest_pending",
+            "quest_roots",
+            "diary_roots",
+            "delivery_generation",
+            "delivery_active",
+            "presentation_cached_id",
+            "presentation_mirror_id",
+            "presentation_closed",
+            "camera_state"
+          ],
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        "resume_state_invariants": {
+          "unchanged_fields": [
+            "script_state",
+            "owner",
+            "owner_ref1019_count",
+            "owner_money",
+            "quest_pending",
+            "quest_roots",
+            "diary_roots",
+            "delivery_generation",
+            "delivery_active",
+            "presentation_cached_id",
+            "presentation_mirror_id",
+            "presentation_closed",
+            "camera_state"
+          ],
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        },
+        "held_before_dialogue_state_invariants": {
+          "unchanged_fields": [
+            "script_state",
+            "owner",
+            "owner_ref1019_count",
+            "owner_money",
+            "quest_pending",
+            "quest_roots",
+            "diary_roots",
+            "delivery_generation",
+            "delivery_active",
+            "presentation_cached_id",
+            "presentation_mirror_id",
+            "presentation_closed",
+            "camera_state"
+          ],
+          "camera_state": {
+            "viewport_offset": [
+              209,
+              157
+            ],
+            "movement_camera": null
+          }
+        }
+      },
+      "started_utc": "2026-10-24T21:35:34.388602+00:00",
+      "ended_utc": "2026-10-24T21:35:46.529377+00:00",
+      "realized_canvas_size": [
+        512,
+        384
+      ],
+      "realized_scale": 2
+    }
+  },
+  "causal_ablation": true,
+  "same_session_restore_and_retry": true,
+  "clock_only_state_invariants": true,
+  "prior_attempts": [],
+  "expected_visible_entry": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+  "native_visible_entry": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+  "independent_oracle": {
+    "native_reference": {
+      "date": "11.05.1124",
+      "title": "Дорога в Марвию",
+      "description": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут."
+    },
+    "native_reference_path": "evidence/product-iteration-986.json",
+    "native_reference_sha256": "02cd9f9e0b34e05bb8f0ce89da05d9c4516465ccc91dffaa926d79fa9a1ceb3d",
+    "date_reference_path": "evidence/product-iteration-926.json",
+    "date_reference_sha256": "f4f003841783049a3796c37917e11df0d764730540207e43214f8769e66b2cc1",
+    "date_contract_excerpt": "Hash-pinned native924 quest-observation.json SHA256974b6e235f56ce0069795f818a28f48514a7ed69a5ac6ea46606a8e6367fb9ca confirms initial admission date1124/5/11 and preservation through fill; native874/875 title/date screenshot agrees. Actual resource CScript reply chain3551,31AD,31B4,31B7,31C9,3583 exercised; no captured date used as implementation input.",
+    "pak_member_sha256": {
+      "kotar_cscript": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "diary_technical_sdb": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+      "diary_localized_sdb": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16"
+    },
+    "sdb_records": {
+      "road": {
+        "key": 482,
+        "text": "Дорога в Марвию"
+      },
+      "road_1": {
+        "key": 483,
+        "text": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+      }
+    }
+  },
+  "source_hashes": {
+    "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee"
+  },
+  "harness_sha256": "60a88bc258d6ed12f00ba66c97cfb2a3bd48fb0056d4b1432f48e413ab3877bc",
+  "base_harness": "runs/iteration1206-c053-held-diary/viewer_verify.py",
+  "base_harness_sha256": "71c62dc3787da0f8df5cbbcb5a37f35d52cdeb557af432b08f25a184207023e2",
+  "builder_sha256": "62beeb0fae75a77bb4c0eb39f075f79c203fcd0f8af98e3de6d402e4da08188e",
+  "assertions": {
+    "empty_before_progression": true,
+    "ordinary_supported_dialogue_choices": true,
+    "clock_held_before_and_during_ordinary_progression": true,
+    "existing_poll_timer_continued_while_held": true,
+    "held_diary_date_matches_live_clock": true,
+    "resume_preserved_earned_diary_date": true,
+    "live_queue_drained": true,
+    "earned_root_key_and_date": true,
+    "stage_key": 483,
+    "visible_text_matches_native_capture_and_sdb": true,
+    "keyboard_j_open": true,
+    "keyboard_journal_reopen": true,
+    "both_scales": true,
+    "causal_ablation": true,
+    "same_session_restore_and_retry": true,
+    "clock_only_state_invariants": true,
+    "native_game_or_dxwnd_launched": false
+  }
+}

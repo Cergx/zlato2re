@@ -22258,5 +22258,432 @@
       "This records C051 acceptance pending the mandatory fresh independent @slow review; the project is not complete."
     ],
     "next": "Request the mandatory fresh re-strategist review through OMP @slow at the C051 hard maximum; close only against the unchanged acceptance, then follow the verified strategic transition and reporting protocol."
+  },
+  "PRODUCT_ITERATION_1207_C053_CLOCK_ABLATION": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1207,
+    "cycle_id": "RE-C053",
+    "revision": "r3/G1",
+    "outcome": "partial",
+    "started_utc": "2026-10-24T21:31:17.167839+00:00",
+    "harness_started_utc": "2026-10-24T21:35:16.017852+00:00",
+    "harness_ended_utc": "2026-10-24T21:35:46.563048+00:00",
+    "title": "Prove causal clock hold control and exact same-session restoration",
+    "claim": "At fitted real-Tk scales1/2, suppressing only GameClock.hold_at makes the actual visible Hold input leave the live clock active while timer polling continues and the calendar advances. Restoring the exact method allows same-session visible hold/resume; ordinary held Kotar progression retains the earned diary date.",
+    "uncertainty_reduced": [
+      "A real pointer click on the actual Hold control invoked the ablated hold_at method exactly once per scale; both clocks remained active, advanced their eight words, and the existing timer ID changed.",
+      "The exact original hold_at method was restored and identity-checked before a same-session visible retry; the clock then remained held across timer polling and resumed through the visible control.",
+      "Script, owner/inventory/RNG, quest/diary, delivery, presentation and viewport fields were unchanged across hold/resume alone at both scales.",
+      "After re-holding, ordinary supported Kotar progression produced diary root482/child483 dated1124/5/11, matching the held live clock; Journal open/reopen and retained-repeat continuation passed."
+    ],
+    "implementation": "No production source or permanent tests changed. Retained builder, real-Tk harness, manifests, receipts, screenshots and logs are in runs/iteration1207-c053-clock-ablation/.",
+    "source_identity": {
+      "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+      "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee"
+    },
+    "harness_sha256": "60a88bc258d6ed12f00ba66c97cfb2a3bd48fb0056d4b1432f48e413ab3877bc",
+    "builder_sha256": "62beeb0fae75a77bb4c0eb39f075f79c203fcd0f8af98e3de6d402e4da08188e",
+    "base_harness_sha256": "71c62dc3787da0f8df5cbbcb5a37f35d52cdeb557af432b08f25a184207023e2",
+    "run_manifest_sha256": "aee5aea726d04ce72a053adc72bd0943b0bbc5aff312da897b2cbb0d5a8ef397",
+    "report_body_sha256": "29aaab1e1e1952c21347ec9b753f65558d48152879a213c057127dd73416d2b1",
+    "metadata_correction": "After execution, corrected only the stale top-level iteration/cycle identity from 1206 / C053 r2 to 1207 / C053 r3. Runtime evidence, timestamps and execution-time hashes remain unchanged.",
+    "runtime_observation": {
+      "clock-ablation-scale1": {
+        "requested_scale": 1,
+        "clean_exit": true,
+        "mainloop_returned": true,
+        "root_destroyed_after_return": true,
+        "cursor_restored": true,
+        "foreground_restored": true,
+        "errors": [],
+        "ablation_before_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          16,
+          21,
+          780
+        ],
+        "ablation_after_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          17,
+          16,
+          200
+        ],
+        "ablation_before_timer_id": "after#37",
+        "ablation_after_timer_id": "after#50",
+        "ablation_calls": [
+          {
+            "tick_ms": 217216987,
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              16,
+              34,
+              380
+            ],
+            "was_active": true
+          }
+        ],
+        "exact_connection_restored": true,
+        "restored_hold_poll_receipts": [
+          {
+            "after_id": "after#59",
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              17,
+              28,
+              80
+            ]
+          },
+          {
+            "after_id": "after#61",
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              17,
+              28,
+              80
+            ]
+          },
+          {
+            "after_id": "after#64",
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              17,
+              28,
+              80
+            ]
+          }
+        ],
+        "hold_resume_invariants": {
+          "restored_hold_state_invariants": {
+            "unchanged_fields": [
+              "script_state",
+              "owner",
+              "owner_ref1019_count",
+              "owner_money",
+              "quest_pending",
+              "quest_roots",
+              "diary_roots",
+              "delivery_generation",
+              "delivery_active",
+              "presentation_cached_id",
+              "presentation_mirror_id",
+              "presentation_closed",
+              "camera_state"
+            ],
+            "camera_state": {
+              "viewport_offset": [
+                418,
+                313
+              ],
+              "movement_camera": null
+            }
+          },
+          "resume_state_invariants": {
+            "unchanged_fields": [
+              "script_state",
+              "owner",
+              "owner_ref1019_count",
+              "owner_money",
+              "quest_pending",
+              "quest_roots",
+              "diary_roots",
+              "delivery_generation",
+              "delivery_active",
+              "presentation_cached_id",
+              "presentation_mirror_id",
+              "presentation_closed",
+              "camera_state"
+            ],
+            "camera_state": {
+              "viewport_offset": [
+                418,
+                313
+              ],
+              "movement_camera": null
+            }
+          },
+          "held_before_dialogue_state_invariants": {
+            "unchanged_fields": [
+              "script_state",
+              "owner",
+              "owner_ref1019_count",
+              "owner_money",
+              "quest_pending",
+              "quest_roots",
+              "diary_roots",
+              "delivery_generation",
+              "delivery_active",
+              "presentation_cached_id",
+              "presentation_mirror_id",
+              "presentation_closed",
+              "camera_state"
+            ],
+            "camera_state": {
+              "viewport_offset": [
+                418,
+                313
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        "held_diary_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          17,
+          54,
+          60
+        ],
+        "held_dialogue_poll_count": 6,
+        "per_scale_manifest_sha256": "dffe7d60234c95497fb9ce4edcf552a7712ce8713adef5958c0d2681b8ff3a25"
+      },
+      "clock-ablation-scale2": {
+        "requested_scale": 2,
+        "clean_exit": true,
+        "mainloop_returned": true,
+        "root_destroyed_after_return": true,
+        "cursor_restored": true,
+        "foreground_restored": true,
+        "errors": [],
+        "ablation_before_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          15,
+          40,
+          260
+        ],
+        "ablation_after_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          16,
+          34,
+          740
+        ],
+        "ablation_before_timer_id": "after#193",
+        "ablation_after_timer_id": "after#206",
+        "ablation_calls": [
+          {
+            "tick_ms": 217232503,
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              15,
+              53,
+              700
+            ],
+            "was_active": true
+          }
+        ],
+        "exact_connection_restored": true,
+        "restored_hold_poll_receipts": [
+          {
+            "after_id": "after#215",
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              16,
+              44,
+              940
+            ]
+          },
+          {
+            "after_id": "after#217",
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              16,
+              44,
+              940
+            ]
+          },
+          {
+            "after_id": "after#220",
+            "snapshot": [
+              1124,
+              5,
+              11,
+              0,
+              6,
+              16,
+              44,
+              940
+            ]
+          }
+        ],
+        "hold_resume_invariants": {
+          "restored_hold_state_invariants": {
+            "unchanged_fields": [
+              "script_state",
+              "owner",
+              "owner_ref1019_count",
+              "owner_money",
+              "quest_pending",
+              "quest_roots",
+              "diary_roots",
+              "delivery_generation",
+              "delivery_active",
+              "presentation_cached_id",
+              "presentation_mirror_id",
+              "presentation_closed",
+              "camera_state"
+            ],
+            "camera_state": {
+              "viewport_offset": [
+                209,
+                157
+              ],
+              "movement_camera": null
+            }
+          },
+          "resume_state_invariants": {
+            "unchanged_fields": [
+              "script_state",
+              "owner",
+              "owner_ref1019_count",
+              "owner_money",
+              "quest_pending",
+              "quest_roots",
+              "diary_roots",
+              "delivery_generation",
+              "delivery_active",
+              "presentation_cached_id",
+              "presentation_mirror_id",
+              "presentation_closed",
+              "camera_state"
+            ],
+            "camera_state": {
+              "viewport_offset": [
+                209,
+                157
+              ],
+              "movement_camera": null
+            }
+          },
+          "held_before_dialogue_state_invariants": {
+            "unchanged_fields": [
+              "script_state",
+              "owner",
+              "owner_ref1019_count",
+              "owner_money",
+              "quest_pending",
+              "quest_roots",
+              "diary_roots",
+              "delivery_generation",
+              "delivery_active",
+              "presentation_cached_id",
+              "presentation_mirror_id",
+              "presentation_closed",
+              "camera_state"
+            ],
+            "camera_state": {
+              "viewport_offset": [
+                209,
+                157
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        "held_diary_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          17,
+          11,
+          940
+        ],
+        "held_dialogue_poll_count": 6,
+        "per_scale_manifest_sha256": "43a8eb2cea5712e8704e93a27dbfc5a799057eea7751bd26f1b4ba466d24fdbb"
+      }
+    },
+    "limits": [
+      "Calculated PORT_ONLY UI behavior; not native-game pause, clock cadence or whole-game pause parity.",
+      "Ordinary resource-scene invalidation, stale-control refusal, supported recovery, and the pinned composed acceptance matrix remain unverified.",
+      "C053 acceptance and whole-project completion remain unmet."
+    ],
+    "acceptance": {
+      "causal_control_ablation_both_scales": true,
+      "same_session_exact_connection_restore_and_retry": true,
+      "held_clock_polling": true,
+      "hold_resume_nonclock_invariants": true,
+      "ordinary_held_diary_consumer": true,
+      "journal_and_repeat_continuation": true,
+      "clean_teardown_both_scales": true,
+      "scene_invalidation_and_recovery": false,
+      "composed_acceptance_matrix": false,
+      "cycle_acceptance_met": false
+    },
+    "workflow_status_after_state_sync": {
+      "cycle_id": "RE-C053",
+      "revision": 3,
+      "N": 3,
+      "review_baseline": 1206,
+      "cycle_hard_max": 10,
+      "counted_iterations": 8,
+      "iteration_ids": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1205,
+        1206,
+        1207
+      ],
+      "starts_since_review": 1,
+      "remaining_in_cycle": 2,
+      "unreported_highwater": [],
+      "unfinished": [],
+      "reporting": null,
+      "decision": "execute",
+      "next_iteration": 1208
+    }
   }
 }
