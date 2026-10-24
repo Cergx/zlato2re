@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "iteration": 1166,
+  "cycle": "RE-C049 r2/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T02:55:29.012460+00:00",
+  "finding": "A screenshot-gated disposable slot8 load and read-only same-session Client/Server snapshot uniquely joined the source-backed P388 candidate to Client entity 34 and Server key 34 by exact resource/name; its raw Client grid also matches the authored world-grid coordinate. This resolves the prior placement/res_name identity gap for this scene, but does not map the actor to a screen target or establish dialogue, trade, or purchase behavior.",
+  "evidence": {
+    "source_candidate": {
+      "scenario_admission": "runs/iteration1161-c049-static-scenario/scenario-admission.json",
+      "source_join": "runs/iteration1137-c045-item-removal/source-joins.json",
+      "placement": "L1_2.P388_Kojemyaka",
+      "authored_position": [238, 266],
+      "authored_position_space": "world-grid",
+      "display_name": "Кузнец Грын",
+      "person_script": "scripts\\persons\\l1_2.p388_kojemyaka.scr",
+      "person_script_res_name": "L0.P1192_Smiths_Male02",
+      "dialogue_member": "scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs",
+      "dialogue_sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019"
+    },
+    "first_capture_attempt": {
+      "route_observation": "runs/iteration1166-c049-p388-id/route-observation.json",
+      "helper_manifest": "runs/20261024T030231.353002Z-input-0778404e/manifest.json",
+      "result": "FAILED_BEFORE_MENU_INPUT",
+      "error": "main-menu screenshot-content gate failed against the Iteration688 reference; ROI scores [31.0037, 32.5950, 29.4098] exceeded threshold 18",
+      "menu_drags_sent": 0,
+      "npc_input_sent": false,
+      "cleanup": {
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "external_writes": false,
+        "game_artifacts": [],
+        "cleanup_errors": []
+      }
+    },
+    "successful_capture": {
+      "route_observation": "runs/iteration1166-c049-p388-id-r2/route-observation.json",
+      "execution_manifest": "runs/iteration1166-c049-p388-id-r2/execution-manifest.json",
+      "gameplay_frame": "runs/iteration1166-c049-p388-id-r2/slot8-gameplay-baseline.png",
+      "helper_stdout": "runs/iteration1166-c049-p388-id-r2/harness-stdout.log",
+      "helper_run": "runs/20261024T030833.618936Z-input-1eaadb2e",
+      "helper_manifest": "runs/20261024T030833.618936Z-input-1eaadb2e/manifest.json",
+      "started_utc": "2026-10-24T03:08:33.619924+00:00",
+      "updated_utc": "2026-10-24T03:10:27.791558+00:00",
+      "status": "COMPLETED",
+      "screenshot_gate_count": 8,
+      "menu_drags": ["DRAG@770:235", "DRAG@168:725", "DRAG@210:232", "DRAG@618:693"],
+      "gameplay_frame_note": "Fresh slot8 market-scene frame passed the retained screenshot-content gate; it does not visually identify the joined actor."
+    },
+    "identity_join": {
+      "result": "PASS_UNIQUE_RESOURCE_NAME_AND_CLIENT_ID_SERVER_KEY",
+      "resource_candidate_count": 1,
+      "exact_name_resource_candidate_count": 1,
+      "client_entity_id": 34,
+      "client_pointer": "0x1a02f340",
+      "client_record_name": "Кузнец Грын",
+      "client_resource_name": "L0.P1192_Smiths_Male02",
+      "client_raw_grid_plus_0x3C0": [238, 266],
+      "authored_world_grid_match": true,
+      "server_key": 34,
+      "server_record_count": 1,
+      "server_pointer": "0x196f4c10",
+      "same_session": true,
+      "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only."
+    }
+  },
+  "verification": {
+    "baseline_hashes_match": true,
+    "disposable_reset_after": true,
+    "hkcu_restored": true,
+    "external_writes": false,
+    "game_artifacts": [],
+    "cleanup_errors": [],
+    "post_run_game_processes": [],
+    "menu_navigation_only": true,
+    "npc_hover": false,
+    "npc_click": false,
+    "dialogue_input": false,
+    "serialized_command": false,
+    "screen_target_mapping_for_entity_34": false,
+    "dialogue_entry_observed": false,
+    "trade_panel_observed": false,
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "displayed_price": "unknown",
+    "buyer_wallet_before_after": "not captured",
+    "buyer_item_before_after": "not captured",
+    "seller_stock_before_after": "not captured",
+    "ordinary_buy_observed": false,
+    "throwaway_observer_py_compile": "passed",
+    "project_tests": "not run; no production or permanent test code changed"
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Map live Client entity 34 to a current-camera screen target using independently verified same-session evidence before any NPC input.",
+      "Open the source-supported dialogue route and observe the native trade panel, buyer/seller, offer and displayed price.",
+      "Capture same-session buyer wallet, item and seller stock before and after one ordinary Buy; implement and verify only the supported transaction through the existing consumer and its required refusal/restoration controls."
+    ]
+  }
+}

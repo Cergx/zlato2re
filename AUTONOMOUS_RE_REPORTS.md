@@ -126,3 +126,23 @@ See `evidence/product-iteration-1165.json` and `runs/iteration1165-c049-p388-sou
 
 Next: continue C049 step1 by obtaining a source-backed live P388 identity join or a direct target/dialogue observation before any interaction. Do not reuse the old move-only `[735,210]` click, infer screen pixels from authored `[238,266]`, or treat the serialized trade command as a visible shop.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1166, "iteration_id": "Iteration1166", "cycle_id": "RE-C049", "started_utc": "2026-10-24T02:55:29.012460+00:00"} -->
+
+<!-- re-report {"iteration": 1166, "iteration_id": "Iteration1166", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "e61c551902b72c6d4c87acfb218ad9203170eaa96aa7d8f0b65c942354862720"} -->
+# Iteration 1166 — RE-C049 r2/G3
+
+Outcome: PARTIAL. A screenshot-gated disposable slot8 load and read-only same-session Client/Server snapshot uniquely joined the source-backed P388 candidate to Client entity34 and Server key34 by exact resource/name. This resolves the prior placement/res_name identity gap for the loaded scene. The wider native trade and purchase acceptance remains unmet.
+
+The first fresh attempt stopped at its main-menu screenshot gate: the Iteration688 reference produced ROI scores 31.0037, 32.5950 and 29.4098 against threshold18. It sent no menu drag or NPC input; the helper restored HKCU and reset the disposable runtime. I corrected the stale reference to the retained Iteration858 main-menu frame and used a distinct run directory rather than overwriting the failed capture. The second run passed all eight screenshot-content gates and performed only four planned menu drags to load slot8. Its fresh gameplay frame matches the retained slot8 market-scene reference.
+
+Before any NPC interaction, the same running process was sampled read-only. The source candidate is `L1_2.P388_Kojemyaka`, display name `Кузнец Грын`, person script `scripts\\persons\\l1_2.p388_kojemyaka.scr`, and declared `res_name=L0.P1192_Smiths_Male02`. The runtime observer found one resource candidate and one exact-name/resource candidate; Client entity34 at `0x1a02f340` joined to exactly one Server actor record/key34 at `0x196f4c10`. Its raw Client grid field at `+0x3C0` is `[238,266]`, exactly matching the source-authored world-grid position. The observer reports `PASS_UNIQUE_RESOURCE_NAME_AND_CLIENT_ID_SERVER_KEY`. This is a same-session actor identity and grid-space join; it does not establish which visible pixels represent entity34. The authored world-grid coordinate was not used as a screen coordinate.
+
+No NPC hover, click, dialogue input, serialized command, trade-panel observation, or purchase occurred. The screenshot shows the slot8 market scene but does not visually identify the joined actor or provide a current-camera target mapping. Buyer/seller identity, offer, price, wallet/item/stock brackets, and ordinary Buy remain unknown. The source-traced `RS_PassToTradePanel` route remains conditional and was not executed.
+
+The successful helper manifest records `COMPLETED`, matching disposable baseline hashes, `disposable_reset_after=true`, `hkcu_restored=true`, `external_writes=false`, no game artifacts and no cleanup errors; the observer recorded no remaining GoldenLand/DXWnd process. The first attempt also restored HKCU and reset the disposable runtime despite its pre-input gate failure. `python -m py_compile` passed for the throwaway observer; project tests were not run because no production or permanent test code changed. C049 acceptance remains false.
+
+Evidence: `evidence/product-iteration-1166.json`; `runs/iteration1166-c049-p388-id-r2/route-observation.json`, `execution-manifest.json`, `slot8-gameplay-baseline.png`, screenshot gates and helper log; failed first-gate record `runs/iteration1166-c049-p388-id/route-observation.json`.
+
+Next: derive a current-camera screen-target association for Client entity34 with an independent screenshot/identity gate before any NPC input. Then test only the source-supported dialogue path and capture same-session buyer/seller, offer/price and wallet/item/stock before and after one ordinary Buy. Do not infer target pixels from authored coordinates or treat the serialized command as a visible shop.
+<!-- /re-report -->
