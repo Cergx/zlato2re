@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "iteration": 1175,
+  "cycle": "RE-C050 r2/G2",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T07:02:06.576937+00:00",
+  "method": "read-only exact D143 graph parse and bounded configured-save area/person join; reused existing Tier-A PAK, save, SEF, and native evidence",
+  "dialogue": {
+    "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+    "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+    "node_count": 1311,
+    "money_assignment": {
+      "node": 1283,
+      "tag": 50,
+      "target_variable": "money",
+      "variable_slot": 6,
+      "command_id": "0x05000002",
+      "command": "RS_GetItemCountI",
+      "arguments": ["Hero", "MON_1_0_1"]
+    },
+    "comparison": {
+      "node": 1297,
+      "tag": 10,
+      "operator": "strict GT (native tag-10 semantics pinned by existing evidence/product-iteration-1049.json)",
+      "left": "money (slot 6)",
+      "right": 4,
+      "true_edge": "0x0c -> node1306 -> D_Answer(14306)",
+      "false_edge": "0x08 -> node1300 -> D_Answer(14307)",
+      "preceding_page": "D_Say(14302); D_Answer(14303)",
+      "evaluator_status": "unsupported-predicate at node1297; branch outcomes are graph structure, not an executed/native page"
+    }
+  },
+  "comparison_bearing_save_candidates": [
+    {"slot":"slot0.sav","sha256":"6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438","area_key":"L1_3","local_person_count":39,"D143_person_matches":[]},
+    {"slot":"slot4.sav","sha256":"4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026","area_key":"L1_2_10","local_person_count":4,"D143_person_matches":[]},
+    {"slot":"slot5.sav","sha256":"bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027","area_key":"L1_1","local_person_count":41,"D143_person_matches":[]},
+    {"slot":"slot7.sav","sha256":"dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810","area_key":"L1_3","local_person_count":39,"D143_person_matches":[]},
+    {"slot":"slot8.sav","sha256":"4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168","area_key":"L1_2","local_person_count":112,"D143_person_matches":[]},
+    {"slot":"slot9.sav","sha256":"686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60","area_key":"L1_3","local_person_count":39,"D143_person_matches":[]}
+  ],
+  "positive_control": {
+    "level_member": "levels\\single\\l2_2_1\\l2_2_1.sef",
+    "person": "L2_1.P143_Zemfira",
+    "position": "110 63",
+    "scr_dialog": "zlato_czen_1\\l2_1.p143_zemfira.d143.age",
+    "scr_inv": "party\\zemfira",
+    "source": "evidence/product-iteration-1049.json"
+  },
+  "actor_bearing_save_scenarios": [
+    {"slot":"slot2.sav","area_key":"L2_2_1","entry":"fresh-dialogue-entry","state":{"LastPhrase":0.0,"LastAnswer":568.0,"L23_IvlisHome_HelpIvlis":1.0,"L23_zevfira_povtor":1.0},"source_status":"graph-end","phrase_key":14316,"reply_keys":[13015],"money_comparison_reached":false},
+    {"slot":"slot3.sav","area_key":"L2_2_1","entry":"fresh-dialogue-entry","state":{"LastPhrase":0.0,"LastAnswer":2806.0,"L23_IvlisHome_HelpIvlis":0.0,"L23_zevfira_povtor":1.0},"source_status":"graph-end","phrase_key":14316,"reply_keys":[13015],"money_comparison_reached":false},
+    {"slot":"slot6.sav","area_key":"L2_2_1","entry":"fresh-dialogue-entry","state":{"LastPhrase":0.0,"LastAnswer":11970.0,"L23_IvlisHome_HelpIvlis":0.0,"L23_zevfira_povtor":1.0},"source_status":"graph-end","phrase_key":14316,"reply_keys":[13015],"money_comparison_reached":false}
+  ],
+  "additional_retained_sources": {
+    "entry_analysis": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+    "entry_walker": "runs/iteration1049-zemfira-d143-entry/trace_entry.py:157-239",
+    "actor_census": "runs/iteration1085-zemfira-ally-production-consumer/save-census.json",
+    "actor_census_correction": "evidence/product-iteration-1085.json",
+    "native_actor_dispatch": "evidence/client-dialogue-cs-20261004.json entry 16165-16170: runtime dispatch explicitly unproven",
+    "loader_contract": "replay/dialogue_entry.py:8-15,86-104: local level person scr_dialog is loader input; ally descriptor text is only a comment/cross-reference"
+  },
+  "interpretation": "The six retained comparison-bearing configured-save candidates have no matching local P143/D143 person in their saved-area SEF records. The known local actor-bearing saves (slots 2, 3, and 6) instead source-simulate page 14316/reply 13015 without reaching node1297. This rules out a coherent local-level actor/entry join among these retained candidates, not every possible runtime route: dispatch from global resource L0.P1044_Zemfira to D143 remains UNKNOWN. No current owner, actual money amount, native comparison execution, or native branch/page is established.",
+  "runtime_or_input": false,
+  "implementation_or_tests": false,
+  "acceptance": {"met":false,"project_complete":false,"same_session_actor_current_owner_join":false,"native_D143_money_execution":false,"consumer_integration":false},
+  "workflow_status_before_finish": {"cycle_id":"RE-C050","revision":2,"N":3,"review_baseline":1174,"counted_iterations":5,"iteration_ids":[1171,1172,1173,1174,1175],"starts_since_review":1,"remaining_in_cycle":5,"unfinished":[1175],"reporting":null,"decision":"recover_interrupted_iteration","next_iteration":1176},
+  "state_integrity": {"state_max_lesson":136,"state_lesson_count":135,"recorded_at_iteration":1175,"note":"No state lessons added or removed; recorded_at_iteration advanced 1174 to 1175."}
+}

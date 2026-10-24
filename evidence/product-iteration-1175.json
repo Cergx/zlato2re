@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "iteration": 1175,
+  "cycle": "RE-C050 r2/G2",
+  "outcome": "partial",
+  "status": "STATIC_D143_BRANCH_AND_BOUNDED_LOCAL_ACTOR_JOIN; NO_COHERENT_LOCAL_CANDIDATE",
+  "started_utc": "2026-10-24T07:02:06.576937+00:00",
+  "title": "Check D143 comparison branch and candidate area-to-actor eligibility",
+  "uncertainty_reduced": [
+    "Exact packaged D143 graph node1283 assigns RS_GetItemCountI(Hero,MON_1_0_1) to script variable money (slot6); node1297 is the strict money>4 gate. After D_Say14302/D_Answer14303, true edge 0x0c reaches D_Answer14306 and false edge 0x08 reaches D_Answer14307. The current source evaluator stops at node1297 as unsupported; no branch execution or native page is claimed.",
+    "A bounded existing-resolver join of the six retained comparison-bearing configured-save candidates (slots0,4,5,7,8,9) to their saved-area SEF person records found no local L2_1.P143_Zemfira / D143 match. The known positive L2_2_1 placement is source-qualified to the exact D143 key.",
+    "The actor-bearing configured saves slots2,3,6 are in the L2_2_1 local scene, but their retained fresh-entry traces source-calculate page14316/reply13015 and do not reach the money comparison. This is not the required comparison-bearing candidate.",
+    "The local-level join leaves open a separate global-map dispatch route; the retained resource/ally descriptor relationship does not establish runtime dispatch from L0.P1044_Zemfira to D143."
+  ],
+  "implementation": "No production behavior changed.",
+  "verification": {
+    "run_artifact": "runs/iteration1175-c050-d143-candidate-join/candidate-join.json",
+    "existing_entry_analysis": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+    "existing_graph_walker": "runs/iteration1049-zemfira-d143-entry/trace_entry.py",
+    "existing_actor_census": "runs/iteration1085-zemfira-ally-production-consumer/save-census.json",
+    "exact_dialogue_sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+    "positive_control": "levels\\single\\l2_2_1\\l2_2_1.sef -> L2_1.P143_Zemfira -> zlato_czen_1\\l2_1.p143_zemfira.d143.age",
+    "method": "Parsed the exact Tier-A dialogue via existing DialogueResolver/load_dialogue; inspected the retained configured-save entry simulations and existing save/SEF resolvers; verified the positive local D143 placement. Read-only only; no tests/runtime/input."
+  },
+  "missing_gameplay_contract": "No same-session actor/current-Hero-owner/save join, actual reference812 value, native money comparison, or source-selected native branch/page. The global-map actor dispatch remains UNKNOWN.",
+  "next_milestone": "Request an early re-strategist review: the selected local-level candidate route has no coherent configured input satisfying both the comparison and actor placement; ask for an executable same-cycle route/target decision without closing C050 or changing acceptance.",
+  "acceptance": {"met":false,"project_complete":false,"same_session_actor_current_owner_join":false,"native_D143_money_execution":false,"consumer_integration":false},
+  "workflow_status_before_finish": {"cycle_id":"RE-C050","revision":2,"N":3,"review_baseline":1174,"counted_iterations":5,"iteration_ids":[1171,1172,1173,1174,1175],"starts_since_review":1,"remaining_in_cycle":5,"unfinished":[1175],"reporting":null,"decision":"recover_interrupted_iteration","next_iteration":1176},
+  "state_integrity": {"state_max_lesson":136,"state_lesson_count":135,"recorded_at_iteration":1175,"note":"No lesson added or removed; only recorded_at_iteration advances from1174."}
+}

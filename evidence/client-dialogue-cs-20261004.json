@@ -20977,5 +20977,15 @@
       "report": "runs/iteration1165-c049-p388-source/finish-body.md",
       "candidate": "runs/iteration1161-c049-static-scenario/scenario-admission.json"
     }
+  },
+  "iteration1175": {
+    "schema": 1,
+    "iteration": 1175,
+    "cycle": "RE-C050 r2/G2",
+    "outcome": "partial",
+    "title": "Check D143 comparison branch and candidate area-to-actor eligibility",
+    "summary": "D143 node1297 is money>4; six retained comparison-bearing configured saves have no local D143 person, while actor-bearing slots2/3/6 source-calculate 14316/13015 without reaching the comparison. Global-map dispatch remains unknown.",
+    "product_evidence": "evidence/product-iteration-1175.json",
+    "run_artifact": "runs/iteration1175-c050-d143-candidate-join/candidate-join.json"
   }
 }
