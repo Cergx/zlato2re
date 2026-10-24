@@ -86,3 +86,13 @@ The old slot0 captured-state graph walk lists `D_Say(14302)`, sound reference `Z
 
 No runtime, input, save/archive census, implementation, or permanent test changed. Slot0's bounded local L1_3 SEF join has no P143/D143 match; this does not refute a global route. Same-session actor/current-Hero-owner/reference812 identity and initial acceptance remain unproven. Evidence and run artifacts: `runs/iteration1176-c050-dialogue-contract/` and central ledger entry `C050ITERATION1176D143GLOBALPRODUCER`. Continue with the existing C050 r3 plan; do not repeat candidate census or launch runtime without concrete identity and a fresh same-session target gate.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1177, "iteration_id": "Iteration1177", "cycle_id": "RE-C050", "started_utc": "2026-10-24T08:02:57.919850+00:00"} -->
+
+<!-- re-report {"iteration": 1177, "iteration_id": "Iteration1177", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "75c6772bde11f4ca3dee020c493fb4f0c4662b831b86c32f21afc21d4ab6bd4e"} -->
+Iteration1177 — RE-C050 r3/G2 — PARTIAL. Ghidra headless inspection of the existing Server.dll project confirms the native type-2 actor factory allocates 0x2bc8 bytes, the constructor initializes actor+0x2680 to zero, and sets type +0x14 to 2. The retained consumer passes a type-checked world-table actor's +0x2680 field to the existing dialogue loader, which formats `scripts\\dialogs\\%s.cs`; the global actor producer remains unknown. A type-2 diagnostic branch contains a `DialogName: %s` label but provides no producer or actor-to-D143 binding.
+
+A bounded exact PAK resolver check found no direct dialogue key/stem `L0.P1044_Zemfira`; the positive control resolves the known D143 resource and its local person script. The configured `randomdialognames.sdb` parsed exactly to EOF as 109 records/23 distinct strings with no direct P1044/P143/D143 text matches; same-archive inventory/technical name tables served as parser controls. These checks reject only the tested direct paths, not scene-qualified or numeric-index dispatch.
+
+The global actor-to-dialogue-key/entry-state producer, same-session actor/current-Hero-owner/reference812 join, native money predicate/page, and intended-consumer integration remain unresolved. No runtime, input, save/archive census, code, or tests changed. C050 acceptance and project completion remain false. Next: resume the named global producer route in Iteration1178; the N=3 review checkpoint is due by 1178.
+<!-- /re-report -->
