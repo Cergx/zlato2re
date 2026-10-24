@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "iteration": 1169,
+  "cycle": "RE-C049 r3/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T04:58:18.036979+00:00",
+  "finding": "A read-only Ghidra GlobalDataRefs query for the observed GoldenLand.exe owner pointer VA 0x040694d8 returned zero direct references. This does not exclude computed or dynamic access and did not recover a Client34 camera/projection path. Projection remains UNVERIFIED. The retained Iteration1167 cursor scan had no Client34 hit among 4,253 bounded samples, but was non-exhaustive and is not a fresh current-session target association. No identity/target gate passed in Iteration1169; no game runtime, interaction, dialogue, serialized command, trade, transaction, or Buy occurred. C049 acceptance remains unmet.",
+  "evidence": {
+    "owner_reference_query": {
+      "program": "GoldenLand.exe",
+      "project": "host_action_full",
+      "script": "GlobalDataRefs.java",
+      "query_address": "0x040694d8",
+      "reference_count": 0,
+      "scope": "direct Ghidra references to the queried VA only; not a census of computed or dynamic accesses",
+      "read_only_project_copy": true,
+      "headless_return_code": 0,
+      "query_marker_verified": true,
+      "source_project_hashes_preserved": true,
+      "disposable_copy_cleanup_verified": true,
+      "prepared_utc": "2026-10-24T05:01:14.544710+00:00",
+      "finished_utc": "2026-10-24T05:01:26.921984+00:00",
+      "artifacts": [
+        "runs/iteration1169-c049-p388-owner-refs/run-manifest.json",
+        "runs/iteration1169-c049-p388-owner-refs/query-console.log",
+        "runs/iteration1169-c049-p388-owner-refs/query-script.log"
+      ]
+    },
+    "p388_target_context": {
+      "retained_prior_iteration": 1167,
+      "prior_bounded_sample_count": 4253,
+      "prior_target_gate": "NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID",
+      "prior_scan_exhaustive": false,
+      "fresh_client34_server_key34_hover_association_in_1169": false,
+      "identity_target_gate_in_1169": "NOT_PASSED"
+    },
+    "projection_and_interaction": {
+      "client34_projection": "UNVERIFIED",
+      "game_runtime_started": false,
+      "mouse_or_keyboard_input_sent": false,
+      "dialogue_opened": false,
+      "serialized_command_executed": false,
+      "trade_panel_opened": false,
+      "transaction_observed": false,
+      "buy_observed": false
+    }
+  },
+  "verification": {
+    "workflow_begin_recorded": true,
+    "preflight_cycle_status": {
+      "cycle_id": "RE-C049",
+      "revision": 3,
+      "counted_iterations_before_start": 8,
+      "starts_since_review_before_start": 1,
+      "remaining_in_cycle_before_start": 2,
+      "unfinished_before_start": [],
+      "reporting_before_start": null,
+      "next_iteration_before_start": 1169
+    },
+    "STOP_exists_at_preflight": false,
+    "STOP_modified": false,
+    "existing_OMP_session_remained_primary": true,
+    "project_tests": "not run; static investigation only, no production or permanent test code changed"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1169,
+    "note": "Iteration1169 adds no method lesson and removes none; lesson accounting is unchanged."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Recover a supported Client34 camera/visibility/pick path with known-hit positive controls and establish a fresh current-session identity/target association.",
+      "Admit and execute an ordinary visible dialogue/trade route for the same buyer and seller.",
+      "Capture same-session offered item, displayed price, wallet, owned item and seller stock before and after one ordinary Buy.",
+      "Implement the supported transaction behavior and pass the existing purchase and both-scale acceptance without weakening requirements."
+    ]
+  }
+}

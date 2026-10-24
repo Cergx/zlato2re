@@ -1,17 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C049","revision":2,"review_baseline":1164,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C049","revision":3,"review_baseline":1167,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10,
-firstunused1165,reviewby1167 or standing early criteria;revision applied.
-1161 PARTIAL,1162 PARTIAL,1163 PARTIAL,1164 PARTIAL;acceptance remains false.
-R1 plan/pre-r2 reports archived verbatim;no reset,no close,no reporter.
-Review:reviews/review-RE-C049-r1.md.
-Ready revision:reviews/transitions/RE-C049-r1-to-r2.json.
-Outcome:ONE native-backed one-unit merchant purchase changes the SAME admitted
-buyer's wallet/owned record and real seller stock. Required producers and
-ordinary native scenario first;SEF scr_inv/trade.scr preview is not a shop.
-Supported implementation and actual both-scale consumer are required,not a fixture.
+RE-C049r3/G3,N3,original baseline1160,review1167,new0/3,cycle7/10,
+firstunused1168,reviewby1170/hard ceiling or standing early criteria.
+1161–1167 all PARTIAL;no unfinished/failed/interrupted/research-only IDs.
+R2 plan/pre-r3 reports archived verbatim;no reset,no close,no reporter.
+Review:reviews/review-RE-C049-r2.md.
+Ready revision:reviews/transitions/RE-C049-r2-to-r3.json.
+Outcome unchanged:ONE native-backed one-unit merchant purchase changes the SAME
+buyer's wallet/owned record and real seller stock,then the both-scale consumer.
+P388 source route/live identity supported;target mapping/dialogue/Buy unproven.
+Prefer source-admitted hit-observed merchant13,or supported P388 camera/pick repair.
+Old pointers/coordinates authorize no input;preview is not a shop. Final3 starts.
 
 C048 CLOSED COMPLETED finalr2/G6,acceptance_met:true,1159–1160=2/10:
 1159 PARTIAL,1160 COMPLETED;no failed/interrupted/research-only/unfinished IDs.
@@ -191,4 +192,26 @@ The outer run completed with return code 0; no GoldenLand/DXWnd process remained
 Evidence: `evidence/product-iteration-1168.json`; `runs/iteration1168-c049-client13-admission/candidate13-source-admission.json`; `runs/iteration1168-c049-client13-dialogue-entry/route-observation.json`, `execution-manifest.json`, `post-dialogue-click.png`, and `post-click-visual-review.json`; prior P388 boundary `runs/iteration1167-c049-p388-camera-association/route-observation.json`.
 
 Next: Iteration1169 under the active r3 plan. Recover the immediate P388 camera/visibility/pick boundary only through known-hit controls and independently supported projection or an ordinary supported camera action; do not repeat a blind lattice or issue an ungated click. Attempt dialogue/trade only after fresh same-session identity and current-camera target gates pass. Preserve C049 accounting and the original purchase acceptance.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1169, "iteration_id": "Iteration1169", "cycle_id": "RE-C049", "started_utc": "2026-10-24T04:58:18.036979+00:00"} -->
+
+<!-- re-report {"iteration": 1169, "iteration_id": "Iteration1169", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "938e5a73d8bb0862b281321538b5dad26dc698ba59cb2bc80d4db5ae83a7e37c"} -->
+# Iteration 1169 — RE-C049 r3/G3 — PARTIAL
+
+Outcome: PARTIAL. This is the ninth counted C049 start (9/10 total) and the second start since review baseline 1167 (2/3 in the r3 interval). One start remains before the hard maximum; the N=3 review checkpoint is due by Iteration1170 or the hard maximum.
+
+## Milestone and evidence
+
+The P388 camera/visibility/pick path remains unresolved. A read-only `GlobalDataRefs.java` query in the existing `host_action_full` Ghidra project, executed through `tools/ghidra/run_readonly_project_copy.py`, queried `GoldenLand.exe` VA `0x040694d8`, the owner pointer observed in the retained Iteration1167 runtime sample. Ghidra reported `REFERENCE COUNT 040694d8 = 0`. The runner verified the query marker, read-only processing, unchanged project hashes and disposable-copy cleanup; headless returned 0. This is a zero count of direct references to that exact VA only. It does not exclude computed/dynamic access, does not prove a camera/pick path absent, and recovers no projection.
+
+Projection remains UNVERIFIED. The retained Iteration1167 cursor-only bounded scan found no Client entity34 hit in 4,253 samples; it was explicitly non-exhaustive and establishes neither actor absence nor a target coordinate. Iteration1169 did not obtain a fresh Client34/Server-key34/current-hover association. The identity/target gate therefore did not pass. No game runtime was launched, no input or dialogue action occurred, and no trade panel, serialized command, transaction or Buy was observed.
+
+## Cleanup and acceptance
+
+The Ghidra runner completed the bounded query on a disposable read-only project copy, verified source project hashes unchanged and reported cleanup verified. No project code changed and tests were not run. C049 acceptance and whole-project completion remain false.
+
+Evidence: `evidence/product-iteration-1169.json`; `runs/iteration1169-c049-p388-owner-refs/run-manifest.json`, `query-console.log`, and `query-script.log`; retained prior target scan `runs/iteration1167-c049-p388-camera-association/route-observation.json`.
+
+Next: Iteration1170 is the final start in the current N=3 interval. Continue only with an alternative positive-controlled source/data path to the Client owner hit-test and camera mapping; do not repeat the exact owner-VA query, the 4,253-point lattice, or click without a fresh current-session identity/target gate. Finish the iteration and dispatch the required `re-strategist` review through `@slow` at the interval boundary, then wait for its executable decision before continuing. Preserve purchase acceptance and accounting.
 <!-- /re-report -->
