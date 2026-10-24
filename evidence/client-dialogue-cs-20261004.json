@@ -20987,5 +20987,112 @@
     "summary": "D143 node1297 is money>4; six retained comparison-bearing configured saves have no local D143 person, while actor-bearing slots2/3/6 source-calculate 14316/13015 without reaching the comparison. Global-map dispatch remains unknown.",
     "product_evidence": "evidence/product-iteration-1175.json",
     "run_artifact": "runs/iteration1175-c050-d143-candidate-join/candidate-join.json"
+  },
+  "C050ITERATION1176D143GLOBALPRODUCER": {
+    "iteration": 1176,
+    "cycle": "RE-C050 r3/G2",
+    "outcome": "partial",
+    "status": "consumer path bounded; global actor dialogue-key producer remains unknown",
+    "contract": {
+      "dialogue_member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "bytes": 21543,
+      "tier": "A",
+      "nodes": 1311,
+      "exact_end": true,
+      "out_of_range_links": 0,
+      "slot0_retained_entry_walk": {
+        "state": {
+          "LastPhrase": 0,
+          "LastAnswer": 13699,
+          "L23_IvlisHome_HelpIvlis": 0,
+          "L23_zevfira_povtor": 0
+        },
+        "phrase_key": 14302,
+        "reply_keys": [
+          14303
+        ],
+        "operations": [
+          {
+            "node": 1279,
+            "command": "D_PlaySound",
+            "argument": "Zemfira\\pozoloti_ruchku.ogg"
+          },
+          {
+            "node": 1283,
+            "command": "RS_GetItemCountI",
+            "arguments": [
+              "Hero",
+              "MON_1_0_1"
+            ],
+            "target": "money"
+          },
+          {
+            "node": 1288,
+            "command": "RS_GetPersonParameterI",
+            "arguments": [
+              "Hero",
+              "REPUTATION"
+            ],
+            "target": "slava"
+          },
+          {
+            "node": 1293,
+            "command": "D_Answer",
+            "argument": 14303
+          }
+        ],
+        "older_captured_state_walk_gate": {
+          "node": 1297,
+          "operator": "GT",
+          "expression": [
+            "money",
+            4
+          ],
+          "status": "source trace only; not native execution"
+        }
+      },
+      "current_strict_evaluator": {
+        "module": "replay.cs_dialogue.evaluate_supported_dialogue",
+        "result": "closed_fail",
+        "exception": "UnsupportedDialogueScript",
+        "message": "unsupported call result target 'money'",
+        "boundary": "wrapper1283, before the reputation getter at1288 and predicate1297"
+      },
+      "reputation_query": {
+        "registration": "evidence/product-iteration-940.json:74-76 maps 0x04000000 to RS_GetPersonParameterI/0x140404f0",
+        "existing_handler_scope": "evidence/product-iteration-957.json:8-13 traces INTELLIGENCE only; no REPUTATION result or admitted current slot0 Hero value",
+        "graph_variable_uses": "runs/iteration1176-c050-dialogue-contract/variable-uses.json",
+        "reputation_value": "unknown; do not infer or drop"
+      },
+      "audio": {
+        "reference": "Zemfira\\pozoloti_ruchku.ogg",
+        "strict_evaluator_has_D_PlaySound_collector": "replay/cs_dialogue.py:267-276",
+        "native_server_client_handoff": "unknown; replay/README.md:161-182 says not implemented",
+        "complete_D143_execution": "fails before this path executes in strict evaluator"
+      }
+    },
+    "native_consumer": {
+      "caller": "evidence/native-server-full-disassembly-20260916.txt:84590-84612",
+      "worker": "runs/iteration941-dialogue-entry/query-console.log:48-103",
+      "bounded_fact": "native caller obtains a world-table actor pointer, type-checks bits, and passes actor+0x2680 as FUN_140441D8 param_3. Separately, the L2_2_1 positive SEF scr_dialog path resolves to the exact D143 member. The producer join between that source and the global L0.P1044 actor field remains unknown.",
+      "global_L0_P1044_actor_producer": "unknown; no same-session actor/current-Hero-owner/reference812 join or native D143 admission/page was captured"
+    },
+    "source_boundaries": {
+      "prior_local_join": "runs/iteration1175-c050-d143-candidate-join/candidate-join.json:33-63; slot0 L1_3 has no local P143/D143 person match, scoped only to that candidate join",
+      "positive_local_example": "evidence/product-iteration-1049.json:11-15; L2_2_1 local placement/person binding, not a global dispatch proof",
+      "ally_annotation": "evidence/client-dialogue-cs-20261004.json:16165-16170; trailing D143 annotation is a comment; runtime dispatch remains unproven"
+    },
+    "artifacts": {
+      "product": "runs/iteration1176-c050-dialogue-contract/product-iteration-1176.json",
+      "dialogue_contract": "runs/iteration1176-c050-dialogue-contract/dialogue-contract.json",
+      "strict_evaluator_boundary": "runs/iteration1176-c050-dialogue-contract/evaluator-boundary.json",
+      "variable_uses": "runs/iteration1176-c050-dialogue-contract/variable-uses.json"
+    },
+    "limits": [
+      "No live runtime, input, save/archive census, cross-archive negative search, native branch/page, or consumer integration.",
+      "No conclusion that the global actor does not dispatch to D143; producer and identity remain UNKNOWN.",
+      "C050 initial acceptance and whole-project completion remain false."
+    ]
   }
 }

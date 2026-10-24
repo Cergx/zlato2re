@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "iteration": 1176,
+  "cycle": "RE-C050 r3/G2",
+  "outcome": "partial",
+  "status": "D143_GLOBAL_ACTOR_CONSUMER_TRACED_PRODUCER_UNKNOWN",
+  "started_utc": "2026-10-24T07:31:47.506010+00:00",
+  "title": "Trace the L0.P1044 Zemfira dialogue key and D143 dependencies",
+  "finding": [
+    "Read-only exact-member parsing through automation.host_paths, replay.Pak, and replay.cs_reader revalidated scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs at 21,543 bytes, 1,311 Tier-A nodes, exact end, zero out-of-range links, SHA-256 2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd. The retained Iter1049 captured-state path walk for slot0/LastPhrase=0 lists phrase14302, reply14303, command node1279 D_PlaySound, command1283 RS_GetItemCountI(Hero,MON_1_0_1), command1288 RS_GetPersonParameterI(Hero,REPUTATION), then predicate node1297 money>4. This is not accepted execution through the current strict evaluator: a fresh read-only call to replay.cs_dialogue.evaluate_supported_dialogue on the exact same graph and recorded state fails closed at wrapper1283 with unsupported call result target 'money', before wrapper1288 and node1297. No reply selection, native branch, or page is observed.",
+    "The retained Server caller slice obtains a type-checked target actor pointer from the world actor table and passes actor+0x2680 to FUN_140441D8 as param_3; that function formats param_3 as scripts\\dialogs\\%s.cs. This identifies a native dialogue-key consumer path. It does not establish who populates that actor field for resource L0.P1044_Zemfira, nor a global actor-to-D143 binding. The positive exact local person member scripts\\persons\\l2_1.p143_zemfira.scr names L0.P1044_Zemfira only as res_name. The ally_sprite.scr D143 suffix remains a comment; no global dispatch inference follows.",
+    "The exact D143 graph has D_PlaySound node1279 with Zemfira\\pozoloti_ruchku.ogg. The strict evaluator has a D_PlaySound reference collector (replay/cs_dialogue.py:267-276), but complete execution of this D143 path fails earlier at node1283. The native Server-to-Client sound handoff remains unproven and the viewer's sound-resource join is PORT_ONLY; no native audio effect/parity is claimed.",
+    "D143 wrapper1288 structurally assigns RS_GetPersonParameterI(Hero,REPUTATION), command0x04000000, to local slava. Existing registration evidence maps the command to handler0x140404f0; existing handler evidence only traces the INTELLIGENCE arm, not a REPUTATION result or admitted slot0 Hero value. The exact D143 graph has additional slava-name nodes, including uses by tag-15 predicate node1027 and tag-48 operation node1032; their reachability/consumer relation to this slot0 path is not established. The current strict evaluator fails before computing this result. Do not drop the operation or infer a numeric result.",
+    "The retained slot0 candidate join is bounded to its prior saved-area SEF input and has no local P143/D143 match; the known positive local placement is L2_2_1. A global actor route remains possible but unproven. No runtime, input, save/archive census, production code, or test suite changed."
+  ],
+  "artifacts": {
+    "bounded_dialogue_contract": "runs/iteration1176-c050-dialogue-contract/dialogue-contract.json",
+    "slava_node_uses": "runs/iteration1176-c050-dialogue-contract/variable-uses.json",
+    "strict_evaluator_boundary": "runs/iteration1176-c050-dialogue-contract/evaluator-boundary.json",
+    "source_slot0_trace": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json:14-120",
+    "prior_local_candidate_join": "runs/iteration1175-c050-d143-candidate-join/candidate-join.json:33-63",
+    "native_consumer_disassembly": "evidence/native-server-full-disassembly-20260916.txt:84590-84612",
+    "native_consumer_decompile": "runs/iteration941-dialogue-entry/query-console.log:48-103",
+    "command_registration": "evidence/product-iteration-940.json:74-76",
+    "handler_scope": "evidence/product-iteration-957.json:8-13",
+    "audio_boundary": "replay/README.md:161-182",
+    "strict_evaluator_implementation": "replay/cs_dialogue.py:222-276"
+  },
+  "acceptance": {
+    "global_actor_dialogue_key_producer": false,
+    "same_session_actor_current_hero_owner_reference812_join": false,
+    "native_money_comparison_and_branch": false,
+    "native_d143_page_or_reply": false,
+    "consumer_integration": false,
+    "project_complete": false
+  }
+}

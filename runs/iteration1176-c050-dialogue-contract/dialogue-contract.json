@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "iteration": 1176,
+  "cycle": "RE-C050 r3/G2",
+  "method": "read-only exact-member query through automation.host_paths and replay.Pak/read_cs; no save census, runtime, input, or archive writes",
+  "inputs": {
+    "scripts_pak": "C:\\re\\zlato2game\\Data\\scripts.pak",
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "ally_descriptor": {
+      "member": "scripts\\ally_sprite.scr",
+      "bytes": 1105,
+      "sha256": "b36cc5af1c2e17119b6fa5eaee8364a5a771056693e2afe9d202f5b9312fb5a5",
+      "line": "ally: \t\"L0.P1044_Zemfira\" \"engineres\\interface\\ally\\scr\\marianna_(Zemfira)\" //L2_1.P143_Zemfira.D143"
+    },
+    "person_script": {
+      "member": "scripts\\persons\\l2_1.p143_zemfira.scr",
+      "bytes": 2789,
+      "sha256": "7c6b32dd3556645bdaed805bb39afec8e8a26b7ae6a5770e267e4a149241ca4a",
+      "has_resource_res_name": true
+    },
+    "D143": {
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "bytes": 21543,
+      "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "tier": "A",
+      "nodes": 1311,
+      "end": 21543,
+      "out_of_range_links": []
+    }
+  },
+  "D143_reached_wrapper_structure": [
+    {
+      "wrapper_node": 1275,
+      "result_name_node": 1276,
+      "result_name": "result",
+      "command_node": 1277,
+      "command_id": 16777220,
+      "arguments": [
+        14302.0
+      ],
+      "continuation_true": 1279,
+      "continuation_false": 1279
+    },
+    {
+      "wrapper_node": 1279,
+      "result_name_node": 1280,
+      "result_name": "result",
+      "command_node": 1281,
+      "command_id": 16777223,
+      "arguments": [
+        "Zemfira\\pozoloti_ruchku.ogg"
+      ],
+      "continuation_true": 1283,
+      "continuation_false": 1283
+    },
+    {
+      "wrapper_node": 1283,
+      "result_name_node": 1284,
+      "result_name": "money",
+      "command_node": 1285,
+      "command_id": 83886082,
+      "arguments": [
+        "Hero",
+        "MON_1_0_1"
+      ],
+      "continuation_true": 1288,
+      "continuation_false": 1288
+    },
+    {
+      "wrapper_node": 1288,
+      "result_name_node": 1289,
+      "result_name": "slava",
+      "command_node": 1290,
+      "command_id": 67108864,
+      "arguments": [
+        "Hero",
+        "REPUTATION"
+      ],
+      "continuation_true": 1293,
+      "continuation_false": 1293
+    },
+    {
+      "wrapper_node": 1293,
+      "result_name_node": 1294,
+      "result_name": "result",
+      "command_node": 1295,
+      "command_id": 16777222,
+      "arguments": [
+        14303.0
+      ],
+      "continuation_true": 1297,
+      "continuation_false": 1297
+    }
+  ],
+  "reputation_local_variable_graph_occurrences": {
+    "name": "slava",
+    "tag23_nodes": [
+      1021,
+      1026,
+      1028,
+      1035,
+      1200,
+      1233,
+      1266,
+      1289
+    ],
+    "direct_node_references": [
+      {
+        "owner_node": 1020,
+        "owner_tag": 50,
+        "field": "0x10"
+      }
+    ]
+  },
+  "retained_native_consumer_chain": {
+    "source": "evidence/native-server-full-disassembly-20260916.txt:84590-84612; runs/iteration941-dialogue-entry/query-console.log:48-103",
+    "bounded_finding": "the dialogue-queue caller obtains its target actor pointer from the world actor table, checks the actor type bits, passes actor+0x2680 as FUN_140441D8 param_3, and FUN_140441D8 formats param_3 as scripts\\dialogs\\%s.cs. This proves the native consumer field/path, not who populated that field for L0.P1044_Zemfira.",
+    "field_producer": "UNKNOWN: the retained caller does not join actor+0x2680 to the Client resource key L0.P1044_Zemfira or to the ally_sprite.scr comment."
+  },
+  "retained_candidate_boundary": {
+    "source": "runs/iteration1175-c050-d143-candidate-join/candidate-join.json:33-63",
+    "slot0_area": "L1_3",
+    "slot0_local_D143_matches": [],
+    "local_positive_control": "levels\\single\\l2_2_1\\l2_2_1.sef -> L2_1.P143_Zemfira -> D143",
+    "scope": "does not exclude a global actor route; does not establish same-session actor or current Hero owner"
+  },
+  "limits": [
+    "The L0.P1044_Zemfira string is a Client resource name in the person res_name and ally descriptor; the D143 suffix in ally_sprite.scr is a comment, not proven dispatch data.",
+    "The source trace is not native D143 admission/page execution; no live actor/current-Hero-owner/reference812 join was captured.",
+    "No code, tests, game runtime, save, or protected input changed."
+  ]
+}

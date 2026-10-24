@@ -1,0 +1,15 @@
+{
+  "resource": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+  "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+  "initial_state": {
+    "LastPhrase": 0.0,
+    "LastAnswer": 13699.0,
+    "L23_IvlisHome_HelpIvlis": 0.0,
+    "L23_zevfira_povtor": 0.0
+  },
+  "result": "closed_fail",
+  "exception": "UnsupportedDialogueScript",
+  "message": "unsupported call result target 'money'",
+  "boundary": "tag-50 wrapper 1283, RS_GetItemCountI(Hero,MON_1_0_1) result target money; evaluator stops before RS_GetPersonParameterI at wrapper1288 and before predicate node1297",
+  "meaning": "the older entry-analysis node1297 trace is a static/captured-state graph walk, not successful execution of this exact source through the present strict evaluator"
+}

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C050","revision":2,"review_baseline":1174,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C050","revision":3,"review_baseline":1175,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -75,4 +75,14 @@ PARTIAL. Read configured immutable slot2.sav at SHA256 6bec4c76178a8183d38299bd7
 
 <!-- re-report {"iteration": 1175, "iteration_id": "Iteration1175", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140"} -->
 Iteration1175 — RE-C050 r2/G2 — PARTIAL. The exact packaged D143 graph assigns `RS_GetItemCountI(Hero, MON_1_0_1)` to `money` at node1283; node1297 tests `money > 4` after D_Say14302/D_Answer14303. Its true edge reaches D_Answer14306, false reaches D_Answer14307, but the current evaluator stops at the unsupported predicate; this is not native execution. A bounded existing-resolver join of the six retained comparison-bearing saves (slots0,4,5,7,8,9) found no local P143/D143 person in their saved-area SEF records; the positive control is the L2_2_1 Zemfira placement. Actor-bearing slots2/3/6 are in L2_2_1 but their source traces end at page14316/reply13015 without node1297. Global-map actor dispatch to D143 remains UNKNOWN. No coherent local-level candidate is established; no current owner, actual money amount, native branch/page, runtime, input, code, or tests. Evidence: `runs/iteration1175-c050-d143-candidate-join/candidate-join.json`, `evidence/product-iteration-1175.json`. Request early strategy review for the materially incompatible route; C050 acceptance and whole-project completion remain false.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1176, "iteration_id": "Iteration1176", "cycle_id": "RE-C050", "started_utc": "2026-10-24T07:31:47.506010+00:00"} -->
+
+<!-- re-report {"iteration": 1176, "iteration_id": "Iteration1176", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "bd690d87cdd0ac093a8ca1a7ba200fc0316645dd0cb43b714bcd5c1ea454777b"} -->
+**Iteration1176 — RE-C050 r3/G2 — PARTIAL.** Read the exact Tier-A D143 member through the configured PAK resolver and inspected its local `slava` references. The retained Server caller obtains a type-checked actor pointer from the world table and passes `actor+0x2680` to the dialogue loader, which formats it as `scripts\dialogs\%s.cs`. That establishes the consumer, not the producer for `L0.P1044_Zemfira`; the global actor-to-D143 key remains unknown. `ally_sprite.scr`'s D143 suffix is a comment, and the P143 person script uses `L0.P1044_Zemfira` as `res_name`, not proven dispatch.
+
+The old slot0 captured-state graph walk lists `D_Say(14302)`, sound reference `Zemfira\pozoloti_ruchku.ogg`, `RS_GetItemCountI(Hero,MON_1_0_1) -> money`, `RS_GetPersonParameterI(Hero,REPUTATION) -> slava`, `D_Answer(14303)`, then `money > 4` at node1297. This is not executable acceptance: calling the current strict evaluator on the exact D143 graph and recorded slot0 state fails closed at wrapper1283 (`unsupported call result target 'money'`) before it reaches the reputation getter or node1297. The reputation result and native branch/page remain unresolved. The native Server-to-Client sound handoff remains unknown; the retained viewer join is PORT_ONLY.
+
+No runtime, input, save/archive census, implementation, or permanent test changed. Slot0's bounded local L1_3 SEF join has no P143/D143 match; this does not refute a global route. Same-session actor/current-Hero-owner/reference812 identity and initial acceptance remain unproven. Evidence and run artifacts: `runs/iteration1176-c050-dialogue-contract/` and central ledger entry `C050ITERATION1176D143GLOBALPRODUCER`. Continue with the existing C050 r3 plan; do not repeat candidate census or launch runtime without concrete identity and a fresh same-session target gate.
 <!-- /re-report -->

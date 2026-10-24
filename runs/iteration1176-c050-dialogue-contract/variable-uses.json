@@ -1,0 +1,88 @@
+{
+  "resource": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+  "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+  "variable": "slava",
+  "name_nodes": [
+    {
+      "name_node": 1021,
+      "references": [
+        {
+          "owner_node": 1020,
+          "owner_tag": 50,
+          "field": "0x10"
+        }
+      ]
+    },
+    {
+      "name_node": 1026,
+      "references": [
+        {
+          "owner_node": 1025,
+          "owner_tag": 50,
+          "field": "0x10"
+        }
+      ]
+    },
+    {
+      "name_node": 1028,
+      "references": [
+        {
+          "owner_node": 1027,
+          "owner_tag": 15,
+          "field": "0x10"
+        }
+      ]
+    },
+    {
+      "name_node": 1035,
+      "references": [
+        {
+          "owner_node": 1032,
+          "owner_tag": 48,
+          "field": "0x20"
+        }
+      ]
+    },
+    {
+      "name_node": 1200,
+      "references": [
+        {
+          "owner_node": 1199,
+          "owner_tag": 50,
+          "field": "0x10"
+        }
+      ]
+    },
+    {
+      "name_node": 1233,
+      "references": [
+        {
+          "owner_node": 1232,
+          "owner_tag": 50,
+          "field": "0x10"
+        }
+      ]
+    },
+    {
+      "name_node": 1266,
+      "references": [
+        {
+          "owner_node": 1265,
+          "owner_tag": 50,
+          "field": "0x10"
+        }
+      ]
+    },
+    {
+      "name_node": 1289,
+      "references": [
+        {
+          "owner_node": 1288,
+          "owner_tag": 50,
+          "field": "0x10"
+        }
+      ]
+    }
+  ],
+  "scope": "exact Tier-A D143 graph, exact parsed node-link references; not a runtime execution trace"
+}
