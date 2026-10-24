@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C050-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C050",
+  "next_cycle": "RE-C050",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1174,
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174
+  ],
+  "review_path": "reviews/review-RE-C050-r1.md",
+  "review_sha256": "a448cfa7e3bdecc5f05c7b334b307f90adfb38d7b39ad4b2c246ef51dfe588d8",
+  "next_plan_sha256": "047e3415cbed8f72bb591c942158e871a3317ed44800a4b8af080a0f10e35535",
+  "global_plan_sha256": "1be40d0d8e00004927119f5a23cd4d3ca227319c1b75362ac275267ba1216fc1",
+  "user_actions_sha256": "74588c06e5b5757ad21646c7d3f57c08c6dc0a56cb680409fc58a11b6896fcba",
+  "reports_sha256": "31f7666a7bd31f127cad59bb42743421109e5868ba09b94c2be5083e4ea6d4cd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C050/task-plan-r1.md",
+      "sha256": "f9fe8b62206fe67f500696ef6b27d9145c5d10d7687cf51cb8699a6d2bfd3eb8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C050/iteration-reports-through-r1.md",
+      "sha256": "2c2bc6a394fbde3eb827d92978ef50d3a4d04f1b194e0d36332c5250ee253218"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C050/revision1-closure.json",
+      "sha256": "1cd284cf33ac8f9592577754301831a3394fca2f884c2edf802c6d9424c66a20"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C050/revision1-closure.json",
+  "disposition_path": "reviews/archive/RE-C050/revision1-closure.json",
+  "disposition_sha256": "1cd284cf33ac8f9592577754301831a3394fca2f884c2edf802c6d9424c66a20",
+  "verification_path": "reviews/archive/RE-C050/revision2-verification.json",
+  "verification_sha256": "ea5ac0055335e08e33bce6af59b85d86688ad8509403be52e3c83d05a4c656a6",
+  "recovery_path": "reviews/transitions/RE-C050-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "f3ef6bf9b4fdd26d4e4b33abec0ce9a0bc57609c3ab86a3a5ed3344ff76866b7",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1170,
+  "old_revision": 1,
+  "next_revision": 2,
+  "old_review_budget": 4,
+  "old_interval_starts_consumed": 4,
+  "cycle_started_iterations": 4,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1171,
+    1172,
+    1174
+  ],
+  "failed_iterations": [
+    1173
+  ],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1171,
+    1174
+  ],
+  "first_unused_iteration": 1175,
+  "review_by_iteration": 1177,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C049-to-RE-C050.json",
+  "prior_activation_receipt_sha256": "328b7f80a68ac556fb1474162457946ccbdf910fa05fc1a467b179f62f3b477d",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original C050 outcome; first establish one eligible comparison-bearing D143 source/session, not slot2 wallet-only capture. Retained slot0 node1297 money>4 is the first source hypothesis, not native admission. Then native same-session actor/current Hero owner/reference812/source comparison join, supported read-only integration and unchanged ordinary both-scale intended-consumer acceptance. Repair observed local prelaunch hazards with input protection/cleanup preserved; do not infer a timeout/root cause. N3 through1177, all four prior starts retained. No reporter or closed-cycle activation.",
+  "state_alignment": [
+    "Keep factual Iteration1174 and all pre-runtime/cancelled-capture facts; acceptance and project completion false.",
+    "Replace sole Current NEXT with C050r2/G2,N3,original baseline1170,review1174,first1175,reviewby1177; four preserved starts,failed1173,six remaining to hard ceiling10.",
+    "Select comparison-bearing source/session eligibility first; retained slot2 trace calls money but has no money predicate and L106 scene join remains UNKNOWN. Slot0/node1297 is only a source hypothesis.",
+    "After independently verified specialist receipt and verify-revision,apply revise and check status; retain live STOP/mode/sole-primary gates and existing native driver."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C050-r1-to-r2.json",
+    "Align factual STATE and sole NEXT without rewriting owner plans or historical reports.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C050-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned; this ready review is not proof of role routing, specialist definition identity, successful bridge execution or actual usage.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "One coherent comparison-bearing D143 session and native actor/current Hero owner/reference812/source comparison/page join remain unestablished. No consumer integration/acceptance.",
+  "reviewer_verification": "Verbatim archives, four canonical body hashes and start/report suffix, metadata-only reports change, unchanged original dependent work/acceptance/boundaries, selective reads, nonowner hash invariance; no runtime/RE/tests/builds/agents/staging/commit/driver."
+}

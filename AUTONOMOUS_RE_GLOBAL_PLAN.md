@@ -120,9 +120,16 @@ estimator fails11 held-out controls(0/11 within12px),not all projection models.
 No transaction or newly executable port behavior;preview remains preview.
 Park original acceptance and unresolved Client34 projection/ordinary admission/
 same-session before-after Buy. No r4 or renamed merchant-targeting hunt.
-**RE-C050r1/G2,N4**,baseline/review1170,zero starts,first1171,reviewby1174:
-recover the actual D143 `money` producer/owner binding,connect one supported
-read-only initial page,and verify ordinary both-scale consumer/recovery.
+**RE-C050r2/G2,N3**,original baseline1170,review1174,FOUR preserved starts:
+PARTIAL1171/1172/1174,FAILED1173,no unfinished IDs;first1175,reviewby1177,
+six starts remain to hard maximum10. Acceptance false;no new port behavior.
+Exact D143 command/comparisons and MON_1_0_1→812 provider map are supported.
+Slot2/L106 remains a static candidate without scene/live-owner admission;its
+retained14316/13015 fresh-entry trace calls money but reaches no money predicate.
+Revise route selection before capture:one coherent comparison-bearing entry,
+native same-session producer/owner join,connected read-only implementation and
+unchanged ordinary both-scale consumer/ablation/refusal/restoration/retry.
+Review:reviews/review-RE-C050-r1.md. Same cycle,no report reset or reporter.
 Distinct data dependency,not a payment or weaker C049 completion.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

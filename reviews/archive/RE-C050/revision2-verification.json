@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "verified_before_ready_receipt",
+  "cycle_id": "RE-C050",
+  "revision": 2,
+  "decision": "revise_approach",
+  "verified_utc": "2026-10-24T06:54:33.864061+00:00",
+  "archive_byte_equality": true,
+  "reports_metadata_only": true,
+  "canonical_start_report_suffix_sha256": "756a073021984604681b1a42422b6ef41dd939fe692899cddb7f07529562abb7",
+  "canonical_report_body_sha256": {
+    "1171": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a",
+    "1172": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a",
+    "1173": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962",
+    "1174": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf"
+  },
+  "all_four_starts_preserved": true,
+  "original_dependent_work_acceptance_and_boundaries_byte_equal": true,
+  "original_coherent_outcome_byte_equal": true,
+  "unrelated_global_history_unchanged": true,
+  "plan_metadata": {
+    "cycle_id": "RE-C050",
+    "revision": 2,
+    "status": "active",
+    "type": "native-backed read-only owner money to source-selected dialogue entry",
+    "global_milestone": "G2",
+    "baseline_iteration": 1170,
+    "review_baseline": 1174,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C050-r1.md"
+  },
+  "report_metadata": {
+    "cycle_id": "RE-C050",
+    "revision": 2,
+    "review_baseline": 1174,
+    "N": 3
+  },
+  "unchanged_pins": {
+    "AUTONOMOUS_RE_STATE.md": "05dd9ed8d0565e042092982ce5edca17522a666e5b9f84d4cb85d41506f81f29",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "114e474ccd77c55f2c983718894478aecd22505ffe3035a4e38bb4e2d3e906f4",
+    "reviews/workflow-status.json": "a628a699830ec03a790cb49d0e20844fe1629de2c8184d53580a9202a214fb1d",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "evidence/product-iteration-1171.json": "d4cae01759715d99c66477ec9e590fd767c30ace6b105d921e6fed3de3ab82ce",
+    "evidence/product-iteration-1172.json": "ca1c82368e06829cea8b435678f6e247a11cfaf7ed83a104a27b1dc978a05b26",
+    "evidence/product-iteration-1173.json": "3316db44f9f92f8535a876077b63e1695bc85031b8e74f0ad723c6830eb026e9",
+    "evidence/product-iteration-1174.json": "277d652455e4b8e3232f1cf38348f7dc1991879275bf47b9273e2508a686dbca"
+  },
+  "unchanged_pins_verified": true,
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "047e3415cbed8f72bb591c942158e871a3317ed44800a4b8af080a0f10e35535",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1be40d0d8e00004927119f5a23cd4d3ca227319c1b75362ac275267ba1216fc1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "74588c06e5b5757ad21646c7d3f57c08c6dc0a56cb680409fc58a11b6896fcba",
+    "AUTONOMOUS_RE_REPORTS.md": "31f7666a7bd31f127cad59bb42743421109e5868ba09b94c2be5083e4ea6d4cd",
+    "reviews/review-RE-C050-r1.md": "a448cfa7e3bdecc5f05c7b334b307f90adfb38d7b39ad4b2c246ef51dfe588d8",
+    "reviews/archive/RE-C050/revision1-closure.json": "1cd284cf33ac8f9592577754301831a3394fca2f884c2edf802c6d9424c66a20",
+    "reviews/transitions/RE-C050-r1-to-r2.pre-revision.json": "f3ef6bf9b4fdd26d4e4b33abec0ce9a0bc57609c3ab86a3a5ed3344ff76866b7"
+  },
+  "pending_review_preserved": true,
+  "reporting": null,
+  "report_reset": false,
+  "reporter_required": false,
+  "verification_scope": "Selective owner-file reading, existing workflow plan/accounting parsers, byte/hash/accounting invariants. No RE/runtime/tests/builds/staging/commit/agents. Parent must verify bridge and apply revision."
+}

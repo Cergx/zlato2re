@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C050","revision":1,"status":"active","type":"native-backed read-only owner money to source-selected dialogue entry","global_milestone":"G2","baseline_iteration":1170,"review_baseline":1170,"N":4,"latest_review":"reviews/review-RE-C049-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C050","revision":2,"status":"active","type":"native-backed read-only owner money to source-selected dialogue entry","global_milestone":"G2","baseline_iteration":1170,"review_baseline":1174,"N":3,"latest_review":"reviews/review-RE-C050-r1.md"} -->
 
 # RE-C050 — Current-owner money controls one admitted initial dialogue page
 
@@ -13,9 +13,11 @@ input restoration permits ordinary retry at scales1/2.
 This is a distinct read-only dialogue data dependency, NOT another merchant/
 targeting campaign, a payment, or weaker completion of C049. It must reach the
 existing intended consumer; a decoded expression or headless fixture is intermediate.
-C050r1/G2,N4,baseline/review1170,zero starts,first unused1171,reviewby1174
-or standing early criteria. Hard maximum10 unique starts,including failed/
-research-only/interrupted work. Normally3–5 dependent iterations,not one per query.
+C050r2/G2,N3,original baseline1170,review baseline1174. Preserve all FOUR
+starts1171–1174:PARTIAL1171/1172/1174,FAILED1173,no unfinished IDs. First
+unused1175;review by1177 or standing early criteria. Six starts remain to the
+hard maximum10;this interval authorizes at most three,not all six. Failed/
+research-only/interrupted starts count. No report reset or cycle rename.
 
 C049 CLOSED PARTIAL finalr3/G3,1161–1170=10/10,all ten PARTIAL reports.
 Original purchase acceptance remains FALSE. Final plan/reports archived verbatim
@@ -48,6 +50,49 @@ producer. An unrelated save's balance is not an RL_5/slot1 input. Do not default
 money to zero,copy the retained1000,seed inventory,overwrite saved variables or
 hardcode a page to force success. Current-owner money may be the answer only
 after proof;otherwise recover the actual native source and preserve honest labels.
+
+## r1 review decision: select a load-bearing route before recapture
+
+reviews/review-RE-C050-r1.md revises the approach,not the outcome.1171 pins
+the command/comparison contract;1172 corrects the stale provider UNKNOWN with
+Iteration866's full1848-entry map,MON_1_0_1→812 and QST_1_0_51→1019.
+1173 fails before slot2 load;1174 is cancelled before its input snapshot
+completes. No1174 runtime launch,timeout diagnosis,owner sample or page evidence.
+
+Crucial retained-route correction:runs/iteration1049-zemfira-d143-entry/
+entry-analysis.json reports slot2 fresh-entry14316/13015 as graph-end with
+no money predicate in its predicate trace,despite calling the money producer.
+Saved-last-phrase3791 yields no page. This is NOT the required load-bearing
+comparison path. Its L106→D143 scene join is also UNKNOWN. Do not spend another
+capture merely recovering slot2's wallet or make an unused read artificially
+required to pass ablation. The retained slot0 fresh-entry trace reaches
+money>4 at node1297 (14302/14303 candidate),but is NOT native D143 admission.
+
+Next substantive work:first inspect one retained comparison-bearing candidate's
+exact continuation/guards and area→actor→D143 eligibility with existing source/
+save resolvers;slot0 is the first source hypothesis,not a preselected live input.
+Do not repeat a save/corpus census or combine slot0 money with RL_5 variables.
+Select only a session that can actually reach the comparison and intended entry.
+If this candidate is incompatible,follow one concrete supported in-plan route;
+do not drift into an unbounded actor/travel/merchant campaign. Material route
+invalidation triggers review under the existing criteria,not fabricated success.
+
+Before any fresh capture,repair the local runner hazards without game input:
+resolved repository imports,JSON-safe metadata,distinct output manifests,
+correct slot-specific selection AND observer gates.1174 capture.py:106 invokes
+an immutable-root tree snapshot before the runner;the retained main repeats it
+at slot2b.py:451. That is a concrete repeated setup path,NOT a measured hang or
+proven cause of cancellation. Make prelaunch progress/cost observable and avoid
+redundant identical work only while retaining input protection/cleanup proof.
+Use the existing gated loader/read-only owner reader in a fresh run,not another
+blind replay of the failed observer or stale target points. Keep owned cleanup.
+
+Then join the chosen native actor/current Hero owner/reference812 input and
+source-selected comparison/page in ONE session. Prefer the actual reference
+sum contract:CurrentInventory.count_reference(812) filters by item reference;
+CurrentInventory.money filters kind0x12. Do not equate these without evidence.
+No new wallet abstraction or unconditional money value;recover the real producer
+and signed/numeric semantics,then integrate and accept below in the same cycle.
 
 ## Dependent work and checkpoints
 
@@ -126,11 +171,12 @@ remain paused. No natural-start/full-world restore/full VM or whole-game claim.
 
 ## Review, safety and continuation
 
-Review after at most four starts above1170,by1174,or early ONLY on achieved
+Review after at most THREE new starts above1174,by1177,or early ONLY on achieved
 outcome,materially invalidated route/scope,necessary protected-file change or
 repeated equivalent failures with no useful in-plan alternative. Local query/
 harness failure permits in-plan repair/method change;not a review per query.
-Count all starts;at10 close honestly and reselect,no reset/rename/extension.
+All four prior starts and reports remain counted;at10 close honestly and
+reselect,no reset/rename/extension. This review does not close C050.
 
 Resolve paths with automation.host_paths;guard each write. Authoritative/legacy
 inputs immutable;runtime writes only disposable/work;controlled outputs in runs/.
@@ -138,13 +184,16 @@ Matching runtime/input/capture/probe/cleanup skills and live mode/STOP/sole-prim
 gates apply. No blind input,privilege bypass or new user-approval prerequisite.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;only operator clears STOP.
 
-Latest review:reviews/review-RE-C049-r3.md;decision:close_partial.
-Closure:reviews/archive/RE-C049/closure.json.
-Recovery:reviews/transitions/RE-C049-to-RE-C050.pre-transition.json.
-Ready transition LAST:reviews/transitions/RE-C049-to-RE-C050.json.
-Closed-cycle reporter inputs:reviews/archive/RE-C049/reporter-inputs.json.
-Default verifies real specialist bridge execution,verify-transition,aligns
-factual STATE/sole NEXT,activate/status,then dispatches/verifies ONE @task reporter
-and acknowledges C049. Pending gates block1171;reviewer does not activate/ack.
-After gates pass selected existing native driver continues under standing
-authorization,without another user prompt. No new driver or primary.
+Latest review:reviews/review-RE-C050-r1.md;decision:revise_approach.
+Verbatim r1 plan/reports:reviews/archive/RE-C050/task-plan-r1.md and
+reviews/archive/RE-C050/iteration-reports-through-r1.md.
+Revision disposition:reviews/archive/RE-C050/revision1-closure.json;
+cycle_closed:false,acceptance_met:false. No closed-cycle reporter inputs.
+Recovery:reviews/transitions/RE-C050-r1-to-r2.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C050-r1-to-r2.json.
+Default verifies real specialist bridge execution,records actual agent_id,
+verify-revision,aligns factual STATE/sole NEXT,then revise/status. Do NOT use
+activate/verify-transition,reset REPORTS or dispatch a reporter for this revision.
+The historical C049→C050 activation and acknowledged C049 reporting stay intact.
+After pending gates clear,the selected existing native driver continues under
+standing authorization without another user prompt. No new driver or primary.
