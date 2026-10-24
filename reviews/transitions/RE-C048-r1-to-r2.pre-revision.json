@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "status": "pre_revision_archives_verified",
+  "created_utc": "2026-10-23T22:32:19.118612+00:00",
+  "transition_id": "RE-C048-r1-to-r2",
+  "cycle_id": "RE-C048",
+  "cycle_closed": false,
+  "original_plan_sha256": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861",
+  "original_reports_sha256": "8815144884f6f3d85def43a095603c9ae944ad629f257cb93bbbecf4d1e3885b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C048/task-plan-r1.md",
+      "sha256": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C048/iteration-reports-before-r2.md",
+      "sha256": "8815144884f6f3d85def43a095603c9ae944ad629f257cb93bbbecf4d1e3885b"
+    }
+  ],
+  "preserved_iterations": [
+    1159
+  ],
+  "recorded_outcomes": {
+    "1159": "partial"
+  },
+  "factual_high_water": 1159,
+  "canonical_report_body_sha256": {
+    "1159": "216e61e98e1c4f2f12d9dc5f1a1b65b6bfb90d4810bc2efe4d15408bb06a60f6"
+  },
+  "canonical_hashing_rule": "universal-newline text,body.strip(),UTF-8 SHA256; archives byte-exact",
+  "settled_state_sha256": "492eb8f743f2b432cdd3618d166d044f78e0c5b0aa55cddac5aa76557d905fcf",
+  "pending_workflow_sha256": "a8dd6e4ff43a4ca6f268ea2fd52dd4bc421ba11b9d8aa70a9eda06453c7f4ac8",
+  "nonowner_preimage_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0e7081c6fc4cb72cb9de16a4e8b0fd4cd4eb7522b3784f9e10717c2411758a09",
+    "replay/input_play.py": "0f9f2b5348671b22c142fa88ede68337df8c31df2ff646381c6914a3f02fe770",
+    "replay/ui_panel.py": "fd401e616951baecfb3e2d910852afe46df8a3fe9fe92073753dad61fd05dc65",
+    "replay/README.md": "0e0a9380adb753dd6d3b2acd078e67449e68816e2b4aeb4c8f10b08c9cacab01",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "daf4fc6085569b9623c9ba4ef0c0970f43ca671efe0ab2d1eecfae7a78f32c58"
+  },
+  "selected_review_input_sha256": {
+    "runs/iteration1159-journal-scale1/acceptance.json": "913e0a72b535742d9b58ae0834c0e5384139bbf908ef560b585f84c9b7b45df7",
+    "runs/iteration1159-journal-scale1-v2/acceptance.json": "6b1d92c7eef69f879828190381c9e6413ef4fcea4de5a7356bf3f471af3be365",
+    "runs/iteration1159-journal-scale1-v3/acceptance.json": "01a6d64c3d55b1fc944c4fa4b937982276a55b133d6a5abd77d5c1a01b22a68b",
+    "evidence/product-iteration-874.json": "a424cf8579c2bb9f7847956ea8a5c8250e563a5346c805db12b79335350d9b53",
+    "reviews/transitions/RE-C047-to-RE-C048.json": "f3cbbf339a67f4ec33e58a42280350012945cde48d2d03ae60f231b1e269bbd0"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "pending_review_remains_default_owned": true
+}

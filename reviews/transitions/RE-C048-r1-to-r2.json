@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C048-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C048",
+  "next_cycle": "RE-C048",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1159,
+  "preserved_iterations": [
+    1159
+  ],
+  "review_path": "reviews/review-RE-C048-r1.md",
+  "review_sha256": "2b44beee0af4c1ba77a591548ec0e1747df592a5f802f17054cc29bfce11e12f",
+  "next_plan_sha256": "ab91b2f301386df69cf7dcbf72462ee79790b68c8281119c98168454a761acdd",
+  "global_plan_sha256": "3eaf9d9cca6c682544361c6d87246bf85d073b8bebe34ba35907a313782cc329",
+  "user_actions_sha256": "5faba5fb438c25dc2e49c06c9cc9761e7ec7332d374115cb404c3c4889aefd82",
+  "reports_sha256": "7f5bc72861eae99541fe046255c6fdc36dcb9eb4af5d83192e628333a07154df",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C048/task-plan-r1.md",
+      "sha256": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C048/iteration-reports-before-r2.md",
+      "sha256": "8815144884f6f3d85def43a095603c9ae944ad629f257cb93bbbecf4d1e3885b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C048/revision1-closure.json",
+      "sha256": "6098220cb5cd15a5687307fce46d868aaa718418fc216fe3eecd90bdf48313c4"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C048/revision1-closure.json",
+  "disposition_path": "reviews/archive/RE-C048/revision1-closure.json",
+  "disposition_sha256": "6098220cb5cd15a5687307fce46d868aaa718418fc216fe3eecd90bdf48313c4",
+  "verification_path": "reviews/archive/RE-C048/revision2-verification.json",
+  "verification_sha256": "4e15ff672df25f78c9b53eda1707378828f23858bf62c67fcd4c5174008ded62",
+  "recovery_path": "reviews/transitions/RE-C048-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "cc4d8bbd774c7e8771315d908b0d7da3ac3962e45f663bc8f0ae1975855b3dc9",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1158,
+  "old_revision": 1,
+  "next_revision": 2,
+  "old_review_budget": 4,
+  "old_interval_starts_consumed": 1,
+  "cycle_started_iterations": 1,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1159
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1159,
+    1159
+  ],
+  "first_unused_iteration": 1160,
+  "review_by_iteration": 1162,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C047-to-RE-C048.json",
+  "prior_activation_receipt_sha256": "f3cbbf339a67f4ec33e58a42280350012945cde48d2d03ae60f231b1e269bbd0",
+  "application_owner": "default",
+  "ready_owner_decision": "Authorize bounded ordinary production L1_3 fit and actual-image HUD hit mapping;scale1 reference capped by1024x768 and measured remaining client/work area,scale2 genuinely half that reference. Keep readable ordinary controls/provenance,existing world/crop/pan/session semantics and accepted RL_5 path. Retain ALL Journal/state/ablation/restoration/retry/visible Quit requirements;no scale7-only substitute,offscreen input or observer widget repacking.",
+  "state_alignment": [
+    "Keep factual high-water1159,1159 PARTIAL and all three pre-input diagnostics;no input/Journal/ordinary Quit acceptance and no scale2 runtime was achieved. Preserve canonical start/report and older closures.",
+    "Set sole NEXT to C048r2/G6,N3,baseline1158,review1159,new0/3,cycle1/10,next1160,reviewby1162:bounded production fit and correct actual-photo mapping,then unchanged both-scale real-Tk live Journal matrix on final pinned revision.",
+    "Keep pending/unapplied separate from verified/applied. Independently verify current specialist bridge role/identity/execution/actual usage/result,record actual bridge run ID under default status ownership,verify-revision,align STATE/sole NEXT,then revise/status. Do not infer role execution from this receipt.",
+    "No activate/verify-transition,cycle close,REPORTS reset,new reporter or repeated C047 reporting. Do not redispatch this completed review. No RE or continuation was started during review.",
+    "Before1160 re-read live mode/STOP/sole-primary/accounting/plan gates. Only operator clears STOP;standing authorization remains active without a new user gate."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C048-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C048-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Verify actual bridge execution and record real agent_id;verify-revision;align factual STATE/sole NEXT without changing1159 high-water/accounting;revise/status;only after common gates may1160 start. Parent runs implementation verification after its own changes.",
+  "routing_usage_verification": "Parent-owned;this revision receipt certifies only the owner decision and hash-pinned files,not selected OMP role or actual usage.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Verbatim prior r1 plan and settled pre-r2 REPORTS archives,canonical report body hash and byte-exact active start/report suffix,metadata/accounting,selected final reads and finite nonowner SHA256 invariance. Ready receipt written last. No runtime,GUI acceptance,RE starts,continuation,tests/builds/formatters,agents,staging or commit."
+}

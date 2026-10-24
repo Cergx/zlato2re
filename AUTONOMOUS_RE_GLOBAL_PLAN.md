@@ -105,8 +105,15 @@ not r4 or renamed loader/matrix continuation;native cell/grid limits remain.
 Two completed canonical reports,no partial/failed/interrupted/unfinished IDs;
 r1=1/3,r2=1/3,original baseline1156,final review1157/N3. Corrected final
 ordinary both-scale layout,preview,identity/exit proof and L1_3 smoke accepted.
-**RE-C048r1/G6,N4**,baseline/review1158,new0/4,cycle0/10,next1159,
-reviewby1162:one native-backed HUD Journal action reaches the live calculated diary.
+**RE-C048 CLOSED COMPLETED finalr2/G6,acceptance_met:true,1159–1160=2/10.**
+1159 PARTIAL,1160 COMPLETED,no failed/interrupted/research-only/unfinished IDs;
+r1=1/4,r2=1/3,baseline1158,final review1159/N3. Both-scale actual pointer
+empty→farewell→dated diary,pan-invariant hit,refusal/ablation/restoration/retry
+and visible clean Quit accepted after bounded production L1_3 fit. Native
+Journal-panel/active-dialogue parity and diary causality remain unknown.
+**RE-C049r1/G3,N4**,baseline/review1160,new0/4,cycle0/10,next1161,
+reviewby1164:one native-backed one-unit merchant purchase changes the live
+wallet/recipient/stock through an ordinary consumer;required producers first.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -197,7 +204,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1158;parent aligns NEXT after this review.
+STATE retains sole NEXT/high-water1160;parent aligns NEXT after verified transition/reporting.
 
 ## Objective and completion criteria
 
@@ -226,7 +233,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10,rarity consumer UNKNOWN. C039 CLOSED PARTIAL1088–1097,10/10:native weight×amount implemented,original consumer gaps remain,maximum outside acceptance. C040 CLOSED PARTIAL finalr3,1098–1107=10/10:stored saved-Hero sheet supported/live-arbitrated;proxy inputs captured/model computes8/15,NOT native-arbitrated or published;full admission/lifecycle and original effective-consumer acceptance unmet. Native-output hunt parked;no capacity/C039 repair. C012/C013/P382 paused. C045 CLOSED PARTIAL finalr4,1137–1146=10/10,ten PARTIAL reports:static source/removal/open-reset/evaluation/host-caller contracts,NO executable removal/live-owner/UI or causal branch. Ordinary P387 trigger/lifecycle and consumer remain UNKNOWN;no impossibility claim or renamed continuation. Original acceptance false;parked. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
 | G5 | Save/load resumes integrated progression | C014/C015 bounded Kotar checkpoint retained. C042 CLOSED PARTIAL finalr3,1113–1122=10/10:eight completed milestones,1118 partial,1122 interrupted. Schema2 ordered RL_5 PORT_ONLY resume,movement-only ablation/recovery and actual corrupt/wrong-source refusal/recovery supported;original unconfigured/nonempty-state/refused-save/final-matrix gates unmet. Park checkpoint acceptance;not native world restoration. C043 completed G2 route,C044 partial route domain,C045 partial removal and C046 active-command replacement do not repair checkpoint acceptance. |
-| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked; bounded camera/locomotion/recovery from C025–C028 retained. C029 CLOSED PARTIAL at10/10 starts1015–1024: native actor appearance join unrecovered; explicit fail-closed PORT_ONLY Siger stand-in remains. Appearance work parked. C047 CLOSED COMPLETED finalr2,1157–1158=2/10: ordinary full-scene RL_5 desktop accessibility, labelled preview and pointer Quit at scales1/2 on1920×1032; not native UI parity. C048r1/N4 targets one native-backed HUD Journal action feeding the existing calculated diary; control identity/gates/action and actual integration not yet recovered. |
+| G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked; bounded camera/locomotion/recovery from C025–C028 retained. C029 CLOSED PARTIAL at10/10 starts1015–1024: native actor appearance join unrecovered; explicit fail-closed PORT_ONLY Siger stand-in remains. Appearance work parked. C047 CLOSED COMPLETED finalr2,1157–1158=2/10: ordinary RL_5 desktop accessibility, labelled preview and pointer Quit at scales1/2 on1920×1032; not native UI parity. C048 CLOSED COMPLETED finalr2,1159 PARTIAL/1160 COMPLETED=2/10: native-backed object5 HUD action reaches the calculated live diary at actual fitted scales1/2 with pan/refusal/ablation/restoration/exit acceptance. Native panel, general input gates and native diary causality remain unknown. |
 
 Current bounded play is explicitly admitted. Captured limited row/name bindings
 and independent comparisons remain; placement/HUD/inferred slots, manual scene/
@@ -239,11 +246,14 @@ ordinary pointer open/close plus both-scale full-scene pan/status/details/Hero,
 settled current-camera arrival/refusal and clean visible Quit on one finite
 recorded source/input revision. L1_3 initial/reply-center/Quit smoke passes;
 reply not selected.1157 baseline JSON/PNG remain unpaired observations.
-C048 is a DISTINCT single HUD action integration,not another layout campaign.
-Recover the native Journal control and input gates,then connect its ordinary
-screen-space pointer hit to the existing live calculated diary and prove the
-consumer before/after farewell,close/reopen,pan and dispatch-only ablation/retry.
-No new quest mechanics,native diary parity,C046 repair or older closure upgrade.
+C048 CLOSED COMPLETED is a DISTINCT single HUD action integration,not native
+Journal parity.1159's clipped-image diagnostics remain failures before input.
+1160 provides genuine1024x768/512x384 fitted images,readable ordinary controls,
+actual-image hit mapping and both-scale live calculated diary acceptance.
+C049 moves to a missing gameplay transaction,not another HUD/layout campaign:
+ONE ordinary native merchant buy,real wallet/recipient/stock/price producers,
+supported admitted implementation and intended-consumer verification. Existing
+SEF scr_inv/trade.scr preview does not prove merchant identity or owned stock.
 
 ## Strategy and major blockers
 
@@ -874,17 +884,22 @@ Recorded19.89s/19.49s/8.93s are unlike-session durations,not measured speedup.
 Two substantive starts fixed a real operational bottleneck;observer timeouts/
 wheel-placement failures remain attempts,not erased or new iteration IDs.
 
-C048r1/G6/N4,baseline/review1158,new0/4,cycle0/10,next1159,reviewby1162,
-selects one native HUD Journal action to the existing calculated live diary.
-Recover object/action identity,geometry and necessary native input gates first;
-do not guess icon semantics or demand all HUD dispatch/general VM. Then actual
-both-scale pointer consumers show empty/post-farewell dated road Journal,
-close/reopen and camera-pan-invariant screen-space hit without click-through.
-Dispatch-only ablation retains the ordinary Journal button;restore and retry.
-No manual state fixture or disconnected preview replaces consumer acceptance.
-C038 AI,C039 aggregate,C040 native-output/capacity,appearance,rarity,voice,travel,
-native892/900,C020 L1_3 terrain,C042 checkpoint,C044 crossing,C045 removal and
-C046 active replacement acceptance remain parked;prior closures unchanged.
+C048 closes COMPLETED finalr2/G6,1159–1160=2/10,one PARTIAL and one COMPLETED
+canonical report,no unfinished/failed/interrupted/research-only iteration IDs.
+R1 spent1/4;r2 spent1/3. Three1159 pre-input attempts and1160 diagnostics remain
+attempt history. Both final scale manifests share finite source pins matching
+current changed production code;22 named desktop capture hashes verify.
+Actual pointer empty→farewell→dated diary,close/reopen,pan-invariant HUD hit,
+active-dialogue refusal,dispatch-only ablation/labelled alternative/restored
+retry and visible clean Quit satisfy the ORIGINAL bounded acceptance.
+Native Journal-panel/general HUD/active-dialogue parity and diary causality
+remain unknown. Comparative optimization unmeasured;no exhaustive input audit.
+C049r1/G3,N4,baseline/review1160,new0/4,cycle0/10,next1161,reviewby1164:
+one supported ordinary merchant purchase debits the actual buyer and changes
+recipient/stock,with all required producers and real both-scale consumer.
+Do not invent merchant/stock/prices from SEF preview tuples or mix foreign
+wallet/owner identities. Full trade/equipment/VM is unnecessary for one case.
+All parked earlier outcomes remain parked;prior verdicts/counts unchanged.
 Either operator-selected native environment may continue after verified handoff;
 an explicit continue selects its receiving environment,never two primaries.
 Prior native stop/exit,request/child inactivity,owner/session/process reconciliation
@@ -907,24 +922,24 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C047-r2.md`,**close_completed**,
+Latest review:`reviews/review-RE-C048-r2.md`,**close_completed**,
 acceptance_met:true,cycle_closed:true,whole project incomplete.
-C047 finalr2 preserves1157–1158,all attempts and both completed canonical bodies;
-r1=1/3,r2=1/3,baseline1156,final review1157,N3,two unused final-interval starts.
-Verbatim final plan/reports,closure,verification and reporter inputs:
-`reviews/archive/RE-C047/`. Prior r1 revision artifacts remain immutable.
-Recovery:`reviews/transitions/RE-C047-to-RE-C048.pre-transition.json`.
-Ready transition LAST:`reviews/transitions/RE-C047-to-RE-C048.json`.
-Parent verifies bridge role/definition/execution/actual usage/nonempty result,
-verify-transition,aligns factual STATE/sole NEXT,then activates C048.
-Dispatch ONE existing closed-C047 results reporter via OMP @task;wait/verify/
-acknowledge before1159. C046 reporting stays acknowledged;do not repeat it.
-C0461156 and C0421122 remain interrupted;C043 stays completed.
-C048r1/G6/N4,baseline/review1158,new0/4,cycle0/10,next1159,reviewby1162,
-recovers one native-backed Journal HUD action and reaches the calculated diary.
+C048 preserves1159 PARTIAL/1160 COMPLETED and both starts;final r2 plan/REPORTS
+archived VERBATIM before reset. Stale pre1160 prose is reconciled in closure.
+Archives/closure/reporter inputs:`reviews/archive/RE-C048/`.
+Recovery:`reviews/transitions/RE-C048-to-RE-C049.pre-transition.json`.
+Ready transition LAST:`reviews/transitions/RE-C048-to-RE-C049.json`.
+Parent verifies actual bridge role/definition/execution/usage/nonempty result,
+verify-transition,aligns STATE/sole NEXT,then activate/status. REQUIRED closed-
+C048 reporter via existing @task must finish and be independently verified/
+acknowledged before1161. Reviewer does not activate,acknowledge or launch RE.
+Prior C048 r1 revision remains cycle_closed:false;C047/C046 reporting stays
+acknowledged. C0461156/C0421122 remain interrupted;C043 stays completed.
+C049r1/G3/N4 is a single native-backed one-unit purchase,not C045 removal,
+C039 aggregate,C040 attributes or another HUD/fixture campaign. Baseline and
+review1160,zero starts,first1161,reviewby1164 or standing early conditions.
 No new user-only blocker/approval gate;UA-C023-ATTACH optional/dormant and
 UA-OMO-VERSION fulfilled. Pending/ack status stays default-owned;common STOP,
 single-primary lifecycle and operator-owned specialist model routes unchanged.
 Reviewer leaves STATE,status,RESULTS_RU,evidence,implementation and LOOP untouched.
-REPORTS reset only after verified final archives/closure/successor plan.
 No runtime/tests/builds/agents/staging/commit/driver launch. Only operator clears STOP.

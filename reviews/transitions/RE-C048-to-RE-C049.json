@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "closed_cycle_transition",
+  "transition_id": "RE-C048-to-RE-C049",
+  "closed_cycle": "RE-C048",
+  "next_cycle": "RE-C049",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C048-r2.md",
+  "review_sha256": "af9b79207a6176ab9b35057ab3744744720c15e8433c2156a7dc99295f814c43",
+  "next_plan_sha256": "9a390f689155a8f1d31b5f7552835d8ded835e48583d102767acd1b1cd41f7f9",
+  "global_plan_sha256": "46b6d287c96175018c3ef99556806c02537d1a1189b83b9f80b9d098f4588a4a",
+  "user_actions_sha256": "772c7ac98a330beab508300c3771d5ee2e536e9eaaa240da2878afb92adfe9fc",
+  "reports_sha256": "52980a026b87dd2665d3b16d41b39d10a8faa2b81fd8b3ae3c80b7eafd06996d",
+  "closure_path": "reviews/archive/RE-C048/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C048/task-plan-r2.md",
+      "sha256": "ab91b2f301386df69cf7dcbf72462ee79790b68c8281119c98168454a761acdd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C048/iteration-reports.md",
+      "sha256": "2dfe9b4e44daccaf4a841aee3e2e682cc01d3ae78c21f42d444ca1851093814e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C048/closure.json",
+      "sha256": "9b891eec72fda27ae55a16c0034c3c2d358540d2fcff2f3e06dd4836c3d67010"
+    }
+  ],
+  "final_revision": 2,
+  "baseline_iteration": 1158,
+  "review_baseline": 1159,
+  "N": 3,
+  "iteration_range": [
+    1159,
+    1160
+  ],
+  "preserved_iterations": [
+    1159,
+    1160
+  ],
+  "completed_iterations": [
+    1160
+  ],
+  "partial_iterations": [
+    1159
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "cycle_started_iterations": 2,
+  "final_interval_starts_consumed": 1,
+  "final_interval_unused_starts": 2,
+  "new_cycle_revision": 1,
+  "new_cycle_global_milestone": "G3",
+  "new_cycle_type": "native-backed one-unit merchant purchase to live owner and wallet",
+  "new_cycle_baseline_iteration": 1160,
+  "new_cycle_review_baseline": 1160,
+  "new_cycle_N": 4,
+  "new_cycle_started_iterations": 0,
+  "first_unused_iteration": 1161,
+  "review_by_iteration": 1164,
+  "cycle_hard_max": 10,
+  "report_reset": true,
+  "report_reset_after_verified_archives": true,
+  "reporter_required": true,
+  "closed_cycle_reporter_input_paths": [
+    "reviews/archive/RE-C048/reporter-inputs.json"
+  ],
+  "reporter_inputs_sha256": "52b0f3296e45a0c1824f9d38720c0a8e8134ea4ecc1df94604ecb529d7a6f316",
+  "requires_activation": true,
+  "application_owner": "default",
+  "recovery_path": "reviews/transitions/RE-C048-to-RE-C049.pre-transition.json",
+  "recovery_sha256": "36c34bdd6098898bd96ea4cd10136bfabac71f108253abf0d8b8f33acc6568cd",
+  "pre_reset_verification_path": "reviews/archive/RE-C048/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "fe0b371cce04ca7f61b77934759aaa6b1d8fe289aeee7a4c738d601da0ac3a73",
+  "verification_path": "reviews/archive/RE-C048/transition-verification.json",
+  "verification_sha256": "14537956b50504be327a9e2eb91d0922687aca49903df5b8856c49af30a23551",
+  "state_alignment_path": "reviews/review-RE-C048-r2.md#archives-transition-and-default-alignment",
+  "state_alignment_instructions": [
+    "Keep Iteration:1160; preserve1159 PARTIAL and1160 COMPLETED exactly once; record C048 closed COMPLETED acceptance_met:true/cycle2/10, not whole-project completion.",
+    "Replace stale sole Current NEXT with C049 r1/G3/N4 baseline/review1160 zero starts first1161 reviewby1164; transition/reporting pending until default completes gates. Do not claim execute before acknowledgement.",
+    "Verify actual bridge role/identity/success/usage/nonempty result and persist actual run_id in pending status; verify-transition then activate; wait for required one closed-C048 reporter via @task, verify receipt and unique complete RESULTS_RU block with fresh parent-supplied recorded_utc, then reported/status.",
+    "After gates pass align sole NEXT to one native merchant scenario and actual wallet/stock/recipient/price producers, not static preview tuples or a parked campaign; only selected existing native driver continues under STOP/mode/ownership checks."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C048-to-RE-C049.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C048-to-RE-C049.json",
+    "python tools/re_workflow.py status",
+    "[dispatch and verify exactly one existing closed-C048 re-results-reporter via @task]",
+    "python tools/re_workflow.py reported --cycle RE-C048",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Actual bridge verification first; verify-transition; factual STATE/sole NEXT alignment; activate/status; reporter execution and unique block verification; reported/status; only then common gates and possible1161. Reviewer runs only verification/status, not activation or reporting.",
+  "routing_usage_verification": "Parent-owned bridge verification required;this owner receipt does not certify specialist execution.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Archives byte-exact and canonical outcomes preserved;new plan/header/accounting/closure validated;22 capture digests and finite local pins match;nonowner and prior revision hashes unchanged. No runtime/RE/tests/builds/agents/staging/commit. Ready receipt written last."
+}

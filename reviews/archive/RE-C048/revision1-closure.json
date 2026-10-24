@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C048",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1158,
+  "review_baseline": 1158,
+  "old_interval_budget": 4,
+  "old_interval_starts_consumed": 1,
+  "iteration_range": [
+    1159,
+    1159
+  ],
+  "preserved_iterations": [
+    1159
+  ],
+  "cycle_started_iterations": 1,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1159
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1159,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1160,
+  "review_by_iteration": 1162,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C048-r1.md",
+  "review_sha256": "2b44beee0af4c1ba77a591548ec0e1747df592a5f802f17054cc29bfce11e12f",
+  "canonical_report_body_sha256": {
+    "1159": "216e61e98e1c4f2f12d9dc5f1a1b65b6bfb90d4810bc2efe4d15408bb06a60f6"
+  },
+  "reason": "Required scale1/2 OS-pointer route materially invalidated by a clipped production PhotoImage. Authorize bounded production L1_3 fit and actual-image mapping with genuine fitted1:2 dimensions; retain same Journal outcome, all consumer/state/ablation/provenance/exit gates and original1162 checkpoint. No native re-hunt,cycle closure or user prerequisite."
+}

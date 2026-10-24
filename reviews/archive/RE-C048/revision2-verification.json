@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_owner_verification",
+  "cycle_id": "RE-C048",
+  "revision": 2,
+  "cycle_closed": false,
+  "verified": true,
+  "verification_scope": "Selective owner file reads,byte-exact archive and canonical marker/body preservation,metadata/accounting and finite nonowner SHA256 checks only;not parent workflow verify-revision or specialist role verification.",
+  "archive_byte_equality": {
+    "task_plan": true,
+    "reports": true
+  },
+  "canonical_start_and_report_suffix_byte_equal": true,
+  "canonical_report_body_sha256": {
+    "1159": "216e61e98e1c4f2f12d9dc5f1a1b65b6bfb90d4810bc2efe4d15408bb06a60f6"
+  },
+  "preserved_iterations": [
+    1159
+  ],
+  "recorded_outcomes": {
+    "1159": "partial"
+  },
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1159,
+    1159
+  ],
+  "baseline_iteration": 1158,
+  "review_baseline": 1159,
+  "N": 3,
+  "first_unused_iteration": 1160,
+  "review_by_iteration": 1162,
+  "plan_metadata": {
+    "cycle_id": "RE-C048",
+    "revision": 2,
+    "status": "active",
+    "type": "native-backed single HUD Journal action to calculated live diary",
+    "global_milestone": "G6",
+    "baseline_iteration": 1158,
+    "review_baseline": 1159,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C048-r1.md"
+  },
+  "reports_metadata": {
+    "cycle_id": "RE-C048",
+    "revision": 2,
+    "review_baseline": 1159,
+    "N": 3
+  },
+  "owner_file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ab91b2f301386df69cf7dcbf72462ee79790b68c8281119c98168454a761acdd",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3eaf9d9cca6c682544361c6d87246bf85d073b8bebe34ba35907a313782cc329",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "5faba5fb438c25dc2e49c06c9cc9761e7ec7332d374115cb404c3c4889aefd82",
+    "AUTONOMOUS_RE_REPORTS.md": "7f5bc72861eae99541fe046255c6fdc36dcb9eb4af5d83192e628333a07154df",
+    "reviews/review-RE-C048-r1.md": "2b44beee0af4c1ba77a591548ec0e1747df592a5f802f17054cc29bfce11e12f"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C048/task-plan-r1.md",
+      "sha256": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C048/iteration-reports-before-r2.md",
+      "sha256": "8815144884f6f3d85def43a095603c9ae944ad629f257cb93bbbecf4d1e3885b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C048/revision1-closure.json",
+      "sha256": "6098220cb5cd15a5687307fce46d868aaa718418fc216fe3eecd90bdf48313c4"
+    }
+  ],
+  "nonowner_files_unchanged": {
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0e7081c6fc4cb72cb9de16a4e8b0fd4cd4eb7522b3784f9e10717c2411758a09",
+    "replay/input_play.py": "0f9f2b5348671b22c142fa88ede68337df8c31df2ff646381c6914a3f02fe770",
+    "replay/ui_panel.py": "fd401e616951baecfb3e2d910852afe46df8a3fe9fe92073753dad61fd05dc65",
+    "replay/README.md": "0e0a9380adb753dd6d3b2acd078e67449e68816e2b4aeb4c8f10b08c9cacab01",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "daf4fc6085569b9623c9ba4ef0c0970f43ca671efe0ab2d1eecfae7a78f32c58"
+  },
+  "settled_state_sha256_unchanged": "492eb8f743f2b432cdd3618d166d044f78e0c5b0aa55cddac5aa76557d905fcf",
+  "pending_workflow_sha256_unchanged": "a8dd6e4ff43a4ca6f268ea2fd52dd4bc421ba11b9d8aa70a9eda06453c7f4ac8",
+  "selected_review_input_sha256": {
+    "runs/iteration1159-journal-scale1/acceptance.json": "913e0a72b535742d9b58ae0834c0e5384139bbf908ef560b585f84c9b7b45df7",
+    "runs/iteration1159-journal-scale1-v2/acceptance.json": "6b1d92c7eef69f879828190381c9e6413ef4fcea4de5a7356bf3f471af3be365",
+    "runs/iteration1159-journal-scale1-v3/acceptance.json": "01a6d64c3d55b1fc944c4fa4b937982276a55b133d6a5abd77d5c1a01b22a68b",
+    "evidence/product-iteration-874.json": "a424cf8579c2bb9f7847956ea8a5c8250e563a5346c805db12b79335350d9b53",
+    "reviews/transitions/RE-C047-to-RE-C048.json": "f3cbbf339a67f4ec33e58a42280350012945cde48d2d03ae60f231b1e269bbd0"
+  },
+  "default_factual_evidence_sha256": "f82537d3cfa6a3dadd7f5e616b295f3887f6a996a494914215ff320712bda640",
+  "report_reset": false,
+  "reporter_required": false,
+  "runtime_or_gui_acceptance_launched": false,
+  "tests_builds_or_formatters_run": false,
+  "re_started": false,
+  "staging_or_commit": false
+}

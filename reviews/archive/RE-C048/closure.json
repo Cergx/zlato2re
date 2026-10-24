@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C048",
+  "final_revision": 2,
+  "status": "completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "decision": "close_completed",
+  "iteration_range": [
+    1159,
+    1160
+  ],
+  "iterations": [
+    1159,
+    1160
+  ],
+  "counted_starts": 2,
+  "finalized_reports": 2,
+  "completed_iteration_ids": [
+    1160
+  ],
+  "partial_iteration_ids": [
+    1159
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1159": "partial",
+    "1160": "completed"
+  },
+  "baseline_iteration": 1158,
+  "review_baseline": 1159,
+  "N": 3,
+  "interval_iterations": [
+    1160
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "revision_starts": {
+    "1": [
+      1159
+    ],
+    "2": [
+      1160
+    ]
+  },
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "early_review_reason": "Achieved original bounded single native-backed HUD Journal action to live calculated diary at both requested scales after required production fit; N is a maximum, not a quota.",
+  "outcome": "COMPLETED original bounded C048 acceptance: guarded object5 pointer action reaches existing initially empty and post-farewell dated L1_3 calculated diary at fitted scales1/2; close/reopen, pan-invariant HUD hit, active-dialogue refusal/no click-through, dispatch-only ablation and labelled alternative/restoration/retry, clean visible pointer Quit. Native Journal-panel/general HUD/active-dialogue parity and native diary causality remain unknown.",
+  "stale_snapshot_reconciliation": "Archived final r2 plan/reports retain pre1160 new0/3 cycle1/10 acceptance-unmet prose verbatim; actual markers are1159 partial and1160 completed, cycle2/10, r2 interval1/3. No extra iteration IDs for diagnostic attempts.",
+  "review_path": "reviews/review-RE-C048-r2.md",
+  "review_sha256": "af9b79207a6176ab9b35057ab3744744720c15e8433c2156a7dc99295f814c43",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C048/task-plan-r2.md",
+      "sha256": "ab91b2f301386df69cf7dcbf72462ee79790b68c8281119c98168454a761acdd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C048/iteration-reports.md",
+      "sha256": "2dfe9b4e44daccaf4a841aee3e2e682cc01d3ae78c21f42d444ca1851093814e"
+    }
+  ],
+  "canonical_iteration_body_sha256": {
+    "1159": "216e61e98e1c4f2f12d9dc5f1a1b65b6bfb90d4810bc2efe4d15408bb06a60f6",
+    "1160": "c110f66daf52f76a9619fa22984c5db9e58abfc3f0ebcc6d1f206b6da4358d51"
+  },
+  "canonical_body_hashing_rule": "re_workflow.finish universal-newline text, body.strip(), UTF-8 SHA256; whole archives byte-exact.",
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C048/revision2-verification.json": "4e15ff672df25f78c9b53eda1707378828f23858bf62c67fcd4c5174008ded62",
+    "reviews/archive/RE-C048/revision1-closure.json": "6098220cb5cd15a5687307fce46d868aaa718418fc216fe3eecd90bdf48313c4",
+    "reviews/archive/RE-C048/iteration-reports-before-r2.md": "8815144884f6f3d85def43a095603c9ae944ad629f257cb93bbbecf4d1e3885b",
+    "reviews/archive/RE-C048/task-plan-r1.md": "90b583d701416b1fd8caaf8095d02c38b2259cb754622004a117b3293d428861",
+    "reviews/transitions/RE-C048-r1-to-r2.json": "1773ff66ee29bb742702bdec6a3a93ce5de71c8059d9666af2422d02d9952dc8",
+    "reviews/transitions/RE-C048-r1-to-r2.pre-revision.json": "cc4d8bbd774c7e8771315d908b0d7da3ac3962e45f663bc8f0ae1975855b3dc9"
+  },
+  "prior_revision_closures": [
+    "reviews/archive/RE-C048/revision1-closure.json"
+  ],
+  "actual_result_verification": [
+    {
+      "manifest": "runs/iteration1160-journal-fit-scale1-v6/acceptance.json",
+      "sha256": "2849ddf3284f7cbbd2a1ec4e69d677b30ce89139b8356d1699760027376b90bd",
+      "scale": 1,
+      "display_size": [
+        1024,
+        768
+      ],
+      "captures_verified": 11,
+      "clean_exit": true,
+      "quit_clicked": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "failsafe_fired": false,
+      "callback_errors": [],
+      "harness_errors": []
+    },
+    {
+      "manifest": "runs/iteration1160-journal-fit-scale2-v2/acceptance.json",
+      "sha256": "cb87c3db11b2abfecbe3412b19144b520d8e33e9f09c763ae620429f115411b4",
+      "scale": 2,
+      "display_size": [
+        512,
+        384
+      ],
+      "captures_verified": 11,
+      "clean_exit": true,
+      "quit_clicked": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "failsafe_fired": false,
+      "callback_errors": [],
+      "harness_errors": []
+    }
+  ],
+  "identity_limits": "Identical finite source_identity dictionaries in two retained manifests; current changed production files and local product874/plan match at review start;22 image hashes verified. Not exhaustive transitive-input or independent historical pre/post verification. Temporary observer no longer present; its recorded hash not reverified.",
+  "optimization": "Comparative optimization unmeasured; bounded fit resolves observed clipping, not a speedup claim.",
+  "next_cycle": "RE-C049",
+  "next_cycle_N": 4,
+  "next_global_milestone": "G3",
+  "next_baseline_iteration": 1160,
+  "next_review_baseline": 1160,
+  "next_first_iteration": 1161,
+  "next_review_by_iteration": 1164,
+  "next_task": "One native-backed one-unit merchant purchase: real wallet/stock/recipient producer contract, supported admitted implementation, ordinary both-scale consumer and transaction-only ablation/refusal/restoration/continuation.",
+  "reporter_inputs_path": "reviews/archive/RE-C048/reporter-inputs.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C048/pre-reset-verification.json",
+  "remaining_limits": [
+    "Native Journal-panel and active-dialogue parity not claimed.",
+    "Native diary-row creation causality not established.",
+    "Captured/admitted world and PORT_ONLY sprite/camera/crop/selection remain.",
+    "Whole game and all older partial outcomes remain incomplete."
+  ],
+  "verification_limits": "Strategic metadata/file/hash/code/retained-image review only; no native/port runtime, RE, tests/builds, agents, staging or commit. Parent verifies bridge execution, applies activation and reporting."
+}
