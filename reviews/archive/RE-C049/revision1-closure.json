@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C049",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1160,
+  "review_baseline": 1160,
+  "old_interval_budget": 4,
+  "old_interval_starts_consumed": 4,
+  "iteration_range": [
+    1161,
+    1164
+  ],
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "cycle_started_iterations": 4,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1164,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1165,
+  "review_by_iteration": 1167,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C049-r1.md",
+  "review_sha256": "54aa0e4c5edb2acd4dbd521688318e8e032e177408d877f2b842d4f604858387",
+  "canonical_report_body_sha256": {
+    "1161": "532d05a11a658b14c88a3386e6c0a2371614e3196759eaa80e57081dc4f638fc",
+    "1162": "6095c10f5f2805c96fadfaf8a7941ba24ed8c53d290f1594ba37ad359804e445",
+    "1163": "1ef3a7aa7a2688716a4795cf641c4739a518bf92320a3961b5b5ef3dc6d538e2",
+    "1164": "90e7d876d4a94fb547a34f3b89e396be722e5a06a31da71070b1114fd21649a0"
+  },
+  "reason": "Four partial starts have no native merchant admission. Retain purchase/producers/implementation/original consumer acceptance; replace unrelated save previews with exact P388/slot8 dialogue-route derivation, validated current-camera actor targeting, same-session screenshot gates and pre-Buy sampling. Prior move-only coordinate is not a universal merchant-click refutation."
+}

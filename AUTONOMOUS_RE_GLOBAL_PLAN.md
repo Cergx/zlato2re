@@ -111,9 +111,10 @@ r1=1/4,r2=1/3,baseline1158,final review1159/N3. Both-scale actual pointer
 empty→farewell→dated diary,pan-invariant hit,refusal/ablation/restoration/retry
 and visible clean Quit accepted after bounded production L1_3 fit. Native
 Journal-panel/active-dialogue parity and diary causality remain unknown.
-**RE-C049r1/G3,N4**,baseline/review1160,new0/4,cycle0/10,next1161,
-reviewby1164:one native-backed one-unit merchant purchase changes the live
-wallet/recipient/stock through an ordinary consumer;required producers first.
+**RE-C049r2/G3,N3**,original baseline1160,review1164,new0/3,cycle4/10;
+1161–1164 all PARTIAL,acceptance_met:false,next1165,reviewby1167.
+Revise from unrelated save previews to source-led P388/slot8 dialogue admission,
+then unchanged native purchase,required producers and both-scale live consumer.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -894,11 +895,21 @@ active-dialogue refusal,dispatch-only ablation/labelled alternative/restored
 retry and visible clean Quit satisfy the ORIGINAL bounded acceptance.
 Native Journal-panel/general HUD/active-dialogue parity and diary causality
 remain unknown. Comparative optimization unmeasured;no exhaustive input audit.
-C049r1/G3,N4,baseline/review1160,new0/4,cycle0/10,next1161,reviewby1164:
-one supported ordinary merchant purchase debits the actual buyer and changes
-recipient/stock,with all required producers and real both-scale consumer.
-Do not invent merchant/stock/prices from SEF preview tuples or mix foreign
-wallet/owner identities. Full trade/equipment/VM is unnecessary for one case.
+C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10,next1165,
+reviewby1167;all1161–1164 PARTIAL,no unfinished/failed/interrupted/research-only IDs.
+One supported ordinary merchant purchase must debit the actual buyer and change
+recipient/stock,with all required producers and the real both-scale consumer.
+1161's P388/slot8 source candidate remains unadmitted;1162's NPC click opened no
+dialogue/trade;1163/1164 only reached guardhouse/temple scenes. No gameplay added.
+Correct the operational method:derive the P388 trade-bearing visible answer and
+conditions,identify/reacquire the live target in a settled current-camera frame,
+then follow gated ordinary dialogue/Buy with same-session before/after sampling.
+Menu-only slot batches and old[735,210] move-only input do not provide that gate.
+No unrelated save-preview campaign;fallbacks need a source-backed merchant join.
+Do not invent merchant/stock/prices from SEF tuples or mix foreign wallet/owner
+identities. Full trade/equipment/VM is unnecessary. Comparative optimization
+unmeasured;this method revision promises no speedup. Six cycle starts remain;
+three authorized now,at most three later only after another verified review.
 All parked earlier outcomes remain parked;prior verdicts/counts unchanged.
 Either operator-selected native environment may continue after verified handoff;
 an explicit continue selects its receiving environment,never two primaries.
@@ -922,22 +933,22 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C048-r2.md`,**close_completed**,
-acceptance_met:true,cycle_closed:true,whole project incomplete.
-C048 preserves1159 PARTIAL/1160 COMPLETED and both starts;final r2 plan/REPORTS
-archived VERBATIM before reset. Stale pre1160 prose is reconciled in closure.
-Archives/closure/reporter inputs:`reviews/archive/RE-C048/`.
-Recovery:`reviews/transitions/RE-C048-to-RE-C049.pre-transition.json`.
-Ready transition LAST:`reviews/transitions/RE-C048-to-RE-C049.json`.
+Latest review:`reviews/review-RE-C049-r1.md`,**revise_approach**,
+acceptance_met:false,cycle_closed:false,whole project incomplete.
+C049 r1 plan and pre-r2 REPORTS archived VERBATIM under reviews/archive/RE-C049/;
+revision1-closure.json preserves1161–1164,all PARTIAL and cycle4/10.
+Recovery:reviews/transitions/RE-C049-r1-to-r2.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C049-r1-to-r2.json.
 Parent verifies actual bridge role/definition/execution/usage/nonempty result,
-verify-transition,aligns STATE/sole NEXT,then activate/status. REQUIRED closed-
-C048 reporter via existing @task must finish and be independently verified/
-acknowledged before1161. Reviewer does not activate,acknowledge or launch RE.
-Prior C048 r1 revision remains cycle_closed:false;C047/C046 reporting stays
-acknowledged. C0461156/C0421122 remain interrupted;C043 stays completed.
-C049r1/G3/N4 is a single native-backed one-unit purchase,not C045 removal,
-C039 aggregate,C040 attributes or another HUD/fixture campaign. Baseline and
-review1160,zero starts,first1161,reviewby1164 or standing early conditions.
+records real agent_id,verify-revision,aligns STATE/sole NEXT,then revise/status.
+Do not activate/verify-transition,reset REPORTS,dispatch a reporter or close C049.
+REPORTS metadata only is aligned;all starts/bodies remain byte-exact.
+C048/C047/C046 reporting stays acknowledged;C048 remains COMPLETED.
+C0461156/C0421122 remain interrupted;C043 stays completed.
+C049r2/G3/N3 retains the original native-backed one-unit purchase acceptance,
+not C045 removal,C039 aggregate,C040 attributes or another HUD/fixture campaign.
+Baseline1160,review1164,four consumed starts,first1165,reviewby1167 or standing
+early conditions;hard maximum10 and prior history are unchanged.
 No new user-only blocker/approval gate;UA-C023-ATTACH optional/dormant and
 UA-OMO-VERSION fulfilled. Pending/ack status stays default-owned;common STOP,
 single-primary lifecycle and operator-owned specialist model routes unchanged.

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C049",
+  "revision": 2,
+  "decision": "revise_approach",
+  "created_utc": "2026-10-24T02:23:03.681147+00:00",
+  "archive_byte_equality": true,
+  "active_canonical_start_report_suffix_byte_exact": true,
+  "canonical_body_hashes_verified": {
+    "1161": "532d05a11a658b14c88a3386e6c0a2371614e3196759eaa80e57081dc4f638fc",
+    "1162": "6095c10f5f2805c96fadfaf8a7941ba24ed8c53d290f1594ba37ad359804e445",
+    "1163": "1ef3a7aa7a2688716a4795cf641c4739a518bf92320a3961b5b5ef3dc6d538e2",
+    "1164": "90e7d876d4a94fb547a34f3b89e396be722e5a06a31da71070b1114fd21649a0"
+  },
+  "original_required_producers_implementation_consumer_acceptance_text_unchanged": true,
+  "unchanged_contract_sha256": "620ea9fab634b92ff97c3385f4bfb45508b78e1142f9924ae065ba57cbc394ca",
+  "plan_report_metadata_aligned": true,
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "partial_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "unfinished_iterations": [],
+  "baseline_iteration": 1160,
+  "review_baseline": 1164,
+  "review_budget": 3,
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "next_iteration": 1165,
+  "review_by_iteration": 1167,
+  "report_reset": false,
+  "reporter_required": false,
+  "nonowner_preimage_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "887b1ff11de253a6c6e694f38569deee6bb31baca59fc6ae820c4ef6ee411bbe",
+    "reviews/workflow-status.json": "a7616d1776971a7da267278bc9b55c969ad5ad3fcca85308bf8c877ab6cbe8d8",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "eb1759babce8d818cd8e998d7b0098c70d8d3b23d75cbaa5516dc7e6433d5ccc",
+    "replay/input_play.py": "ae54c2ff6e34664bc039ae9a24cc2d5ad20da30cd348f4cc66ecab32eceb1086",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9"
+  },
+  "finite_nonowner_hash_invariance": true,
+  "selected_final_owner_regions_read": true,
+  "workflow_status_unchanged_pending": true,
+  "verification_scope": "Archive bytes,canonical hashes,unchanged original producer/implementation/consumer acceptance region,metadata/accounting,selective final owner reads and finite nonowner hash invariance. No runtime,GUI acceptance,tests/builds,RE start,agent,git stage/commit or driver launch."
+}

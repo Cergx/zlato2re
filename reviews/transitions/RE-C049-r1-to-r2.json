@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C049-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C049",
+  "next_cycle": "RE-C049",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1164,
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "review_path": "reviews/review-RE-C049-r1.md",
+  "review_sha256": "54aa0e4c5edb2acd4dbd521688318e8e032e177408d877f2b842d4f604858387",
+  "next_plan_sha256": "b78607c5e5697df05052fd342a60e9a4988054a8efd8fe35d77954e31dd69c63",
+  "global_plan_sha256": "78405fd2c034e0407af5c01e40a7f7fba6d9d98d4e54f6e2b371e63b6f6f07ef",
+  "user_actions_sha256": "3385c81e7bc93689c4a96a3cb429b36b06132fe62fcd09a460516314a96591eb",
+  "reports_sha256": "2f2db5b02b069dab656575aa17085980e0aec891cfbf652cd03ffde08ed2302a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C049/task-plan-r1.md",
+      "sha256": "9a390f689155a8f1d31b5f7552835d8ded835e48583d102767acd1b1cd41f7f9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C049/iteration-reports-before-r2.md",
+      "sha256": "2fe76641fe5881a4d28d0934c3638025609424fcd4d897b1a784057edbe46f69"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C049/revision1-closure.json",
+      "sha256": "f88b1b1cdb284b1e694b213e5114adca07e2aa3e95ac80301da997aad6a7b49c"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C049/revision1-closure.json",
+  "disposition_path": "reviews/archive/RE-C049/revision1-closure.json",
+  "disposition_sha256": "f88b1b1cdb284b1e694b213e5114adca07e2aa3e95ac80301da997aad6a7b49c",
+  "verification_path": "reviews/archive/RE-C049/revision2-verification.json",
+  "verification_sha256": "0e8b3595ebc2f28cb3aa2d4aa3af320c0c907e6d9775d31588fac3af1b82411a",
+  "recovery_path": "reviews/transitions/RE-C049-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "7b9718d719d4b024ccb1262ca33a8703bf22790a781fb85a1431c58e30f0b146",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1160,
+  "old_revision": 1,
+  "next_revision": 2,
+  "old_review_budget": 4,
+  "old_interval_starts_consumed": 4,
+  "cycle_started_iterations": 4,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1161,
+    1164
+  ],
+  "first_unused_iteration": 1165,
+  "review_by_iteration": 1167,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C048-to-RE-C049.json",
+  "prior_activation_receipt_sha256": "24d9dcefbfc21e608e7b4ea81fdad1eb650e971ddaac5833f2dbe8c2b19e56a7",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original one-unit merchant purchase outcome. N3 through1167: derive exact P388 trade-answer/conditions,load slot8/L1_2,validate live identity/current-camera target,drive settled screenshot-gated ordinary dialogue/trade and sample same-session state BEFORE/AFTER Buy. Then required producers,connected owner/wallet/stock implementation and unchanged both-scale intended-consumer acceptance. No blind coordinates or unrelated save previews;source-backed fallback allowed. Hard maximum10 and all starts retained.",
+  "state_alignment": [
+    "Keep factual high-water1164 and all four PARTIAL outcomes1161–1164,cycle4/10,acceptance false;no native merchant,purchase or production behavior was added. Preserve all older verdicts and interrupted IDs.",
+    "Set sole NEXT to C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10,next1165,reviewby1167:source-led P388/slot8 ordinary dialogue/trade route with verified live target,same-session gates and before/after Buy bracket,then unchanged producer/integration/consumer work.",
+    "Independently verify specialist bridge role/identity/success/actual usage/nonempty result and persist actual agent_id;verify-revision;align factual STATE/sole NEXT;revise/status. Receipt does not prove role execution.",
+    "No activate/verify-transition,cycle closure,REPORTS reset,new reporter,duplicate review or new driver. C048 reporting stays acknowledged.",
+    "Before1165 re-read mode/STOP/sole-primary/accounting/plan;only operator clears STOP. No user-only blocker or new approval gate."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C049-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C049-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned;this hash-pinned owner decision is not proof of selected OMP role or actual usage.",
+  "reports_scope_reconciliation": "Workflow-required metadata/status update only;assignment blanket REPORTS prohibition conflicts with revision verifier baseline equality. Canonical starts/reports remain byte-exact;no reset.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "Native P388/merchant admission and ordinary transaction remain unobserved;new plan executes an evidence-led hypothesis without claiming success.",
+  "reviewer_verification": "Archive bytes,canonical hashes,unchanged original producer/implementation/consumer acceptance region,metadata/accounting,selective final owner reads and finite nonowner hash invariance. No runtime,GUI acceptance,tests/builds,RE start,agent,git stage/commit or driver launch."
+}

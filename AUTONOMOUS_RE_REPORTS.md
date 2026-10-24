@@ -3,7 +3,7 @@
 # Active autonomous RE iteration reports
 
 RE-C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10,
-firstunused1165,reviewby1167;revision awaiting default verification/application.
+firstunused1165,reviewby1167 or standing early criteria;revision applied.
 1161 PARTIAL,1162 PARTIAL,1163 PARTIAL,1164 PARTIAL;acceptance remains false.
 R1 plan/pre-r2 reports archived verbatim;no reset,no close,no reporter.
 Review:reviews/review-RE-C049-r1.md.

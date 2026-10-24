@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "status": "pre_revision_archives_verified",
+  "created_utc": "2026-10-24T02:20:24.257869+00:00",
+  "transition_id": "RE-C049-r1-to-r2",
+  "cycle_id": "RE-C049",
+  "cycle_closed": false,
+  "original_plan_sha256": "9a390f689155a8f1d31b5f7552835d8ded835e48583d102767acd1b1cd41f7f9",
+  "original_reports_sha256": "2fe76641fe5881a4d28d0934c3638025609424fcd4d897b1a784057edbe46f69",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C049/task-plan-r1.md",
+      "sha256": "9a390f689155a8f1d31b5f7552835d8ded835e48583d102767acd1b1cd41f7f9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C049/iteration-reports-before-r2.md",
+      "sha256": "2fe76641fe5881a4d28d0934c3638025609424fcd4d897b1a784057edbe46f69"
+    }
+  ],
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164
+  ],
+  "recorded_outcomes": {
+    "1161": "partial",
+    "1162": "partial",
+    "1163": "partial",
+    "1164": "partial"
+  },
+  "factual_high_water": 1164,
+  "canonical_report_body_sha256": {
+    "1161": "532d05a11a658b14c88a3386e6c0a2371614e3196759eaa80e57081dc4f638fc",
+    "1162": "6095c10f5f2805c96fadfaf8a7941ba24ed8c53d290f1594ba37ad359804e445",
+    "1163": "1ef3a7aa7a2688716a4795cf641c4739a518bf92320a3961b5b5ef3dc6d538e2",
+    "1164": "90e7d876d4a94fb547a34f3b89e396be722e5a06a31da71070b1114fd21649a0"
+  },
+  "nonowner_preimage_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "887b1ff11de253a6c6e694f38569deee6bb31baca59fc6ae820c4ef6ee411bbe",
+    "reviews/workflow-status.json": "a7616d1776971a7da267278bc9b55c969ad5ad3fcca85308bf8c877ab6cbe8d8",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "eb1759babce8d818cd8e998d7b0098c70d8d3b23d75cbaa5516dc7e6433d5ccc",
+    "replay/input_play.py": "ae54c2ff6e34664bc039ae9a24cc2d5ad20da30cd348f4cc66ecab32eceb1086",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "pending_review_remains_default_owned": true
+}

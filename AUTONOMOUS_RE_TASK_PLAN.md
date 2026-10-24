@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C049","revision":1,"status":"active","type":"native-backed one-unit merchant purchase to live owner and wallet","global_milestone":"G3","baseline_iteration":1160,"review_baseline":1160,"N":4,"latest_review":"reviews/review-RE-C048-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C049","revision":2,"status":"active","type":"native-backed one-unit merchant purchase to live owner and wallet","global_milestone":"G3","baseline_iteration":1160,"review_baseline":1164,"N":3,"latest_review":"reviews/review-RE-C049-r1.md"} -->
 
 # RE-C049 — One ordinary merchant purchase changes the live wallet and owner
 
@@ -12,18 +12,19 @@ and changes that buyer's owned record and the seller's stock as natively proven.
 Then observe the result and subsequent supported interaction in the real consumer.
 This advances missing spending/ownership behavior, not another static UI opener.
 
-C049r1/G3,N4,baseline1160,review1160,new0/4,cycle0/10;firstunused1161,
-reviewby1164 or standing early criteria. Count every substantive start including
-failed/research-only/interrupted work;hard maximum10. N is a maximum,not a quota.
-Required producer recovery,implementation and consumer verification are dependent
-work in ONE cycle,not separate cycles per missing price/owner/stock edge.
+C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10;
+firstunused1165,reviewby1167 or standing early criteria. Six cycle starts remain;
+this interval authorizes at most three,not six. Count every substantive start,
+including failed/research-only/interrupted work;hard maximum10. No reset/rename.
+Required producer recovery,implementation and consumer verification remain
+dependent work in ONE cycle,not separate cycles per missing price/owner/stock edge.
 
-C048 CLOSED COMPLETED finalr2/G6,acceptance_met:true,1159–1160=2/10:
-1159 PARTIAL,1160 COMPLETED,no failed/research-only/interrupted/unfinished IDs.
-R1 used1/4;r2 used1/3. Three1159 pre-input failures remain historical attempts.
-Both-scale fitted Journal acceptance is calculated/admitted/PORT_ONLY,not native
-Journal-panel or active-dialogue parity. Original plan/reports archived verbatim.
-C048 reporter is REQUIRED after this successor activates,before C049 RE starts.
+R1 spent4/4:1161–1164 are all PARTIAL,no unfinished/failed/interrupted/
+research-only IDs.1161 supplies a static P388 candidate;1162's unidentified
+L1_1 click did not open dialogue/trade;1163 loaded a guardhouse;1164 loaded a
+temple without NPC input. None admits a merchant or transaction;acceptance false.
+R1 plan and pre-r2 REPORTS are archived verbatim;all starts/bodies remain active.
+C048 CLOSED COMPLETED finalr2/G6,1159–1160=2/10;reporting already acknowledged.
 C047/C043 completed;older partial closures and interrupted IDs remain unchanged.
 
 ## Existing gap and necessary reuse
@@ -49,13 +50,40 @@ splice a saved foreign wallet into the L1_3 Hero or manufacture stock/prices.
 ## Dependent work and checkpoints
 
 1. **Establish one executable native scenario and ordinary transaction.**
-   Inspect existing admitted saves/scenario tools and targeted merchant/resource
-   anchors;choose a reachable real merchant,one offered item and one-unit input.
-   Use disposable runtime only. Observe before/after buyer identity,wallet,
-   item amount/record identity,seller/stock and displayed price with screenshot
-   gates. Determine the actual ordinary selection/Buy action;do not assume the
-   static trade.scr preview is the native shop. Do not edit protected saves,
-   seed money/stock or replace ordinary input with a debugger transaction.
+   Replace unrelated slot previews with the retained source-led candidate:
+   runs/iteration1161-c049-static-scenario/scenario-admission.json joins
+   slot8/L1_2,P388_Kojemyaka at authored[238,266],inv008_weapon_trader and
+   the exact dialogue l1_1\l1_2.p388_kojemyaka.d388.age. This is NOT admission.
+   First use the existing resolver/CS graph tools to reverse-walk serialized
+   trade node320/wrapper318 to its owning answer/page,visible text and entry
+   conditions. Establish a finite ordinary dialogue route;do not execute a
+   serialized command directly or infer reachability from its presence.
+   Prepare a bounded same-process screenshot-gated drive with the existing
+   disposable/capture/input primitives. Generic menu-input batches alone do
+   not supply adaptive gates or transaction sampling;repair only this immediate
+   missing capability,not a general automation framework. Gate each ordinary
+   interaction on a fresh settled frame and current-window/client geometry.
+   Load slot8,verify L1_2,locate and identify the live candidate using an actual
+   name/target/dialogue observation or validated read-only actor join. Resolve
+   placement P388 versus person-script res_name=L0.P1192_Smiths_Male02;
+   do not equate appearance with identity or authored cells with screen pixels.
+   Approach if necessary,settle,reacquire the target in the CURRENT camera,
+   then open dialogue and follow only the source-supported visible trade option.
+   The old[735,210] move-only click is not a verified NPC hit or a universal
+   refutation of merchant clicking;do not repeat it unchanged. A changed target
+   hypothesis must be recorded before input. No more blind NPC coordinates.
+   A fallback is allowed only after an explicit source/save/dialogue join to
+   another reachable trade-bearing actor,not another unrelated menu preview.
+   A source/projection/targeting repair and its actual gated attempt belong in
+   one meaningful iteration where feasible;do not spend a start per query/load.
+   Once the ordinary panel is visible,identify the SAME buyer/seller,one offered
+   item,displayed price and supported one-unit selection/Buy action. Capture
+   wallet,owned record and seller stock BEFORE Buy and AFTER its settled result,
+   using native UI/read-only memory/save evidence as required. Do not discover
+   the need for before-state only after purchasing. No seeded money/stock,
+   protected-save edits,debugger transaction or direct panel invocation.
+   If the route fails,preserve the exact gate/identity/condition failure and
+   choose a genuinely different supported in-plan method,not a new random save.
 2. **Close only the required producers/caller contract.**
    Trace the actual payer/recipient/stock records,price and quantity arithmetic,
    admission/affordability/availability gates and commit/lifecycle behavior.
@@ -114,11 +142,12 @@ No new general save/world restore,natural-start/full VM or whole-game completion
 
 ## Review, safety and continuation
 
-Review by1164 after four starts above1160,or early only on achieved outcome,
-materially invalidated route/scope,necessary protected-file change,or repeated
-equivalent failures with no useful in-plan alternative. Hard maximum10 permits
-only honest close/reselection. Default may follow required producers and change
-local methods within this outcome without strategic review of each query.
+Review by1167 after at most three new starts above1164,or early only on achieved
+outcome,materially invalidated route/scope,necessary protected-file change,or
+repeated equivalent failures with no useful in-plan alternative. Do not dispatch
+review after each local query. Original baseline1160 and starts1161–1164 remain;
+after this interval cycle usage is at most7/10,with at most3 starts left.
+The hard ten-start ceiling requires honest close/reselection,not another name.
 
 Resolve roots through automation.host_paths;guard every intentional write.
 Authoritative/legacy inputs immutable;runtime writes only disposable/work;
@@ -127,12 +156,17 @@ cleanup skills and live STATE mode/STOP before runtime. No privilege/security
 bypass,unowned process termination or new user approval gate. UA-C023-ATTACH stays
 optional/dormant;UA-OMO-VERSION fulfilled. Only operator clears STOP.
 
-Latest review:reviews/review-RE-C048-r2.md.
-Closure/archives/reporter inputs:reviews/archive/RE-C048/.
-Recovery:reviews/transitions/RE-C048-to-RE-C049.pre-transition.json.
-Ready transition LAST:reviews/transitions/RE-C048-to-RE-C049.json.
-Default verifies actual specialist bridge execution and verify-transition,
-aligns factual STATE/sole NEXT,activates,then dispatches ONE closed-C048 reporter
-via existing @task;wait/verify/ack before1161. Pending review/transition/reporting
-blocks RE. Use only selected existing native driver,no second primary or loop.
+Latest review:reviews/review-RE-C049-r1.md;decision:revise_approach.
+R1 archives:reviews/archive/RE-C049/task-plan-r1.md and
+reviews/archive/RE-C049/iteration-reports-before-r2.md.
+Revision disposition:reviews/archive/RE-C049/revision1-closure.json,
+cycle_closed:false,acceptance_met:false. No cycle close or reporter.
+Recovery:reviews/transitions/RE-C049-r1-to-r2.pre-revision.json.
+Ready revision LAST:reviews/transitions/RE-C049-r1-to-r2.json.
+Default independently verifies actual specialist bridge role/identity/success/
+usage/result,records the real agent_id,then verify-revision,aligns factual
+STATE/sole NEXT,revise/status. Never activate/verify-transition this revision.
+REPORTS metadata changes only;all canonical starts/reports remain verbatim.
+Pending review/transition/reporting blocks RE. No new approval gate;re-read live
+mode/STOP/sole-primary/accounting before1165 using the selected native driver.
 Strategist leaves STATE/status/results/evidence/implementation/LOOP untouched.
