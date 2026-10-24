@@ -20963,5 +20963,19 @@
     "replacement_ablation_restoration_tested": false,
     "required_file_refusal_restoration_tested": false,
     "cycle_acceptance_met": false
+  },
+  "C049Iteration1165P388Route": {
+    "iteration": 1165,
+    "cycle_id": "RE-C049",
+    "revision": 2,
+    "outcome": "partial",
+    "finding": "Read-only conditional source trace reached serialized RS_PassToTradePanel, but live identity/admission and transaction remain unverified; exact identity gate prevented runtime/input.",
+    "recorded_utc": "2026-10-24T02:51:18.619590+00:00",
+    "evidence": {
+      "product": "evidence/product-iteration-1165.json",
+      "route_trace": "runs/iteration1165-c049-p388-source/trade-route.json",
+      "report": "runs/iteration1165-c049-p388-source/finish-body.md",
+      "candidate": "runs/iteration1161-c049-static-scenario/scenario-admission.json"
+    }
   }
 }

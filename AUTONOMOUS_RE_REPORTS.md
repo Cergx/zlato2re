@@ -110,3 +110,19 @@ See `evidence/product-iteration-1164.json` and `runs/20261024T021302.556052Z-inp
 
 Next: after the mandatory interval review, continue C049 step 1 with a supported live merchant scenario. Do not treat this temple save as merchant admission or transaction evidence.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1165, "iteration_id": "Iteration1165", "cycle_id": "RE-C049", "started_utc": "2026-10-24T02:28:47.483774+00:00"} -->
+
+<!-- re-report {"iteration": 1165, "iteration_id": "Iteration1165", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "c3bb309b2c17429dbc98f082cbb12a4a7c969f040c5a134d00d4487ecdc6ca02"} -->
+# Iteration 1165 — RE-C049 r2/G3
+
+Outcome: PARTIAL. A read-only source trace mapped the P388 candidate's conditional dialogue route to a serialized trade-panel command, but no native admission or transaction was established.
+
+The trace uses the exact Tier-A `scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs` member (12,189 bytes, 766 nodes, SHA-256 `e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019`) already joined by the retained candidate artifact. A fresh-entry source path with `LastPhrase=0` yields D_Say key2195 and reply key5945 (`Я хочу посмотреть на твои изделия.`); after that reply, the conditional path yields key5946 and reply4456 (`*дальше*`). The `(LastPhrase=5946, LastAnswer=4456)` source branch reaches `RS_PassToTradePanel` ID `0x0700000D` at node320/wrapper318, then `D_CloseDialog` node321. Branches include node386 `LastAnswer==5945`, node81 `LastPhrase==5946`, and node312 `LastAnswer==4456`. This is a conditional source trace only: calls were not executed, no native page was observed, and the fresh-entry route is not established for configured slot8, whose saved values are `LastPhrase=15151`, `LastAnswer=13699`. The bounded evaluator also fails closed on absent/unsupported `L1_Svetlograd_n3_GetElexir`; it is not a P388 VM.
+
+The live identity gate remained closed: the authored placement is `L1_2.P388_Kojemyaka`, while its person script declares `res_name=L0.P1192_Smiths_Male02`; no same-session Client entity-to-Server actor-key join or direct target/dialogue observation bound this placement to a live actor. Therefore no runtime or input was attempted. No buyer/seller identity, trade panel, offer, displayed price, wallet/item/stock before-and-after state, or ordinary Buy was observed. No implementation or test code changed; tests were not run. C049 acceptance remains false.
+
+See `evidence/product-iteration-1165.json` and `runs/iteration1165-c049-p388-source/trade-route.json`.
+
+Next: continue C049 step1 by obtaining a source-backed live P388 identity join or a direct target/dialogue observation before any interaction. Do not reuse the old move-only `[735,210]` click, infer screen pixels from authored `[238,266]`, or treat the serialized trade command as a visible shop.
+<!-- /re-report -->

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "iteration": 1165,
+  "cycle": "RE-C049 r2/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T02:28:47.483774+00:00",
+  "finding": "A read-only source walk mapped a conditional P388 dialogue route to the serialized trade-panel command, but native admission and actor identity remain unverified. The exact live-identity gate was not met, so no runtime or input was attempted.",
+  "evidence": {
+    "source_candidate": "runs/iteration1161-c049-static-scenario/scenario-admission.json",
+    "source_trace": "runs/iteration1165-c049-p388-source/trade-route.json",
+    "iteration_report": "runs/iteration1165-c049-p388-source/finish-body.md",
+    "dialogue_member": {
+      "path": "scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs",
+      "bytes": 12189,
+      "sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019",
+      "closed_tier_a_nodes": 766
+    },
+    "source_route": {
+      "fresh_entry_scalars": {"LastPhrase": 0, "LastAnswer": 13699},
+      "first_phrase_key": 2195,
+      "first_reply_keys": [2196, 16308, 5945],
+      "trade_option_reply_key": 5945,
+      "next_phrase_key": 5946,
+      "next_reply_key": 4456,
+      "trade_command": {"name": "RS_PassToTradePanel", "id": "0x0700000D", "node": 320, "parent_wrapper": 318, "arguments": []},
+      "close_command": {"name": "D_CloseDialog", "id": "0x01000005", "node": 321, "argument": 0.0},
+      "call_handlers_executed": false
+    },
+    "slot8_persisted_dialogue_scalars": {"LastPhrase": 15151, "LastAnswer": 13699},
+    "evaluator_boundary": "The bounded Kotar evaluator is not a P388 VM; its attempt stopped at absent/unsupported state variable L1_Svetlograd_n3_GetElexir. No native entry scalar or initial page was captured."
+  },
+  "verification": {
+    "runtime_launched": false,
+    "native_input_sent": false,
+    "live_p388_actor_join": false,
+    "identity_blocker": "The exact SEF placement is P388_Kojemyaka, while the associated person script declares res_name=L0.P1192_Smiths_Male02; no same-session Client entity to Server actor-key join or direct target/dialogue observation bound that placement to a live actor.",
+    "dialogue_entry_observed": false,
+    "trade_panel_observed": false,
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "displayed_price": "unknown",
+    "buyer_wallet_before_after": "not captured",
+    "buyer_item_before_after": "not captured",
+    "seller_stock_before_after": "not captured",
+    "ordinary_buy_observed": false,
+    "tests": "not run; no implementation or test code changed"
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Join P388 placement to a live actor by same-session read-only identity evidence or direct target/dialogue observation before any NPC input.",
+      "Observe one ordinary native purchase with same-session buyer/seller, offer, displayed price, and wallet/item/stock before-and-after evidence.",
+      "Implement and verify only the source-supported transaction through the existing consumer and its required refusal/restoration controls."
+    ]
+  }
+}
