@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "iteration": 1194,
+  "cycle": "RE-C052 r2/G6",
+  "outcome": "partial",
+  "status": "PORT_ONLY_REAL_TK_BOTH_SCALE_KOTAR_CALCULATED_DIARY_RENDER_AND_HUD_ACCESS_VERIFIED; C052_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-24T17:43:25.622407+00:00",
+  "title": "Compare the earned Kotar diary through the live Journal consumer at both fitted scales",
+  "uncertainty_reduced": [
+    "At both fitted l1_3 PORT_ONLY scales, the actual Tk mainloop and actual Win32 VK_J/mouse input opened the empty Journal before dialogue progression, then created a live calculated diary with exactly one root key482 dated 1124/5/11 and child key483; pending notifications were zero after the ordinary event-turn settlement.",
+    "The live Journal showed the date, title and SDB description after J open, close/reopen, and the actual mapped HUD mouse action. The runtime text including the SDB-preserved trailing space matched the packaged record; right-trimming that one trailing space matched the independent native Journal capture and date oracle.",
+    "Both runs passed the retained dialogue page, visible Quit, normal mainloop return, root destruction, zero callback/harness errors, cursor restoration and pre-run foreground restoration. The first attempt failed only its instrumentation HUD-coordinate and foreground-return gates; it is preserved and the corrected second attempt passed."
+  ],
+  "implementation": "No production code or permanent tests changed. runs/iteration1194-c052-composed-journal/build_harness.py creates a patched copy of the retained Iteration974 real-Tk harness; viewer_verify.py ran the calculated consumer only. Both failed and successful attempt artifacts remain under runs/iteration1194-c052-composed-journal/.",
+  "source_identity": {
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "base_harness": "d20ee9308723040367a399cc514a631fad2b7c08dc0939dc0959b335ca5e0bdd",
+    "generated_harness": "83bc74e1e26f0e41a1aca9364ed2713d08cd4b17f16148e092582182e360fff6",
+    "builder": "9c1a8461289039c747beb55a3ef53846d8c537ff6f532cb2474e02c817d3ab1f",
+    "native_journal_reference": "02cd9f9e0b34e05bb8f0ce89da05d9c4516465ccc91dffaa926d79fa9a1ceb3d",
+    "independent_date_reference": "f4f003841783049a3796c37917e11df0d764730540207e43214f8769e66b2cc1"
+  },
+  "static_anchors": {
+    "native_content": "evidence/product-iteration-986.json: native Journal open recorded 11.05.1124, Дорога в Марвию, and the matching description.",
+    "independent_date": "evidence/product-iteration-926.json: native gameplay oracle confirms admission date 1124/5/11; prior actual GUI run showed 11.05.1124.",
+    "resource_records": "The configured SDB diary technical/literal members resolve road=482 and road_1=483; their exact bytes and the Kotar CScript member are SHA-pinned in the run manifest."
+  },
+  "runtime_observation": {
+    "runtime": "PORT_ONLY replay.input_play Tk viewer, ordinary l1_3, actual Win32 input and actual Tk mainloop; no GoldenLand or DXWnd process launched.",
+    "test_commands": [
+      "python runs/iteration1194-c052-composed-journal/build_harness.py: PASS; generated harness compiled and retained base patch anchors were asserted.",
+      "python runs/iteration1194-c052-composed-journal/viewer_verify.py attempt1: FAIL at HUD mapping validation; per-session manifest and screenshots retained.",
+      "python runs/iteration1194-c052-composed-journal/viewer_verify.py attempt2: PASS for fitted scale1 and scale2; root manifest status=pass and errors=[]."
+    ],
+    "working_directory": "C:/re/zlato2re",
+    "runs": [
+      {
+        "scale": 1,
+        "route": "attempt2-scale1-context-b",
+        "session_manifest": "runs/iteration1194-c052-composed-journal/attempt2-scale1-context-b-manifest.json",
+        "empty_journal_screenshot": "runs/iteration1194-c052-composed-journal/attempt2-scale1-context-b/journal-empty-before-kotar.png",
+        "empty_journal_sha256": "d79099f560b51faef6190f3e066a6c2c3e9c619f3ba2b644af9e0f1246e42c88",
+        "earned_journal_screenshot": "runs/iteration1194-c052-composed-journal/attempt2-scale1-context-b/journal-earned-opened-by-hud.png",
+        "earned_journal_sha256": "e574ba181503c7abd97abbb2ee5eab9ca700e61dbc8f87e1570cde0b67f128c0",
+        "realized_size": [
+          1024,
+          768
+        ],
+        "cleanup": {
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "callback_errors": 0,
+          "cursor_restored": true,
+          "foreground_restored": true
+        }
+      },
+      {
+        "scale": 2,
+        "route": "attempt2-scale2-context-b",
+        "session_manifest": "runs/iteration1194-c052-composed-journal/attempt2-scale2-context-b-manifest.json",
+        "empty_journal_screenshot": "runs/iteration1194-c052-composed-journal/attempt2-scale2-context-b/journal-empty-before-kotar.png",
+        "empty_journal_sha256": "a0f9c76b209c607255fba6f3221e5e3a269e43a529427ab920b568db2432852e",
+        "earned_journal_screenshot": "runs/iteration1194-c052-composed-journal/attempt2-scale2-context-b/journal-earned-opened-by-hud.png",
+        "earned_journal_sha256": "6a9a666508defce4de0cc7d08687c30944ed87585ee5f3b4e576641aa3a676ea",
+        "realized_size": [
+          512,
+          384
+        ],
+        "cleanup": {
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "callback_errors": 0,
+          "cursor_restored": true,
+          "foreground_restored": true
+        }
+      }
+    ],
+    "failed_attempt": {
+      "route": "scale1-context-b",
+      "session_manifest": "runs/iteration1194-c052-composed-journal/scale1-context-b-manifest.json",
+      "failure": "HUD mapped-point check mistakenly used 4176x3132 pre-fit source dimensions instead of the actual 1024x768 display; cleanup also captured the Tk root after it became foreground rather than the pre-run window. No successful HUD input occurred in this attempt."
+    },
+    "test_result": "Two scale-specific actual Tk sessions passed. Each recorded 0x3551, 0x31ad, 0x31b4, then calculated-only 0x3aad and 0x3583; exactly one key482 root at date_words [1124,5,11], child [483], and pending=0. J-opened, J-reopened and HUD-opened Journal text matched the live SDB text; trailing whitespace normalized for comparison with native screenshot."
+  },
+  "limits": [
+    "This is calculated PORT_ONLY Tk consumer evidence, not launched-game execution. Choices 0x3AAD and 0x3583 were explicitly labeled calculated-only; the path does not prove native dialogue support, native command handoff, native diary causality, or world behavior.",
+    "No J-on-open repeat/idempotence test, pan arm, keyboard-connection-only ablation/restoration, same-session live-context producer refusal/recovery, active-dialogue/secondary-focus refusal, or full composed refusal/recovery matrix was exercised in this iteration.",
+    "C052 acceptance and whole-project completion remain false."
+  ],
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "empty_journal_before_progression_both_scales": true,
+    "calculated_port_earned_dated_diary_compared_with_native_and_sdb_both_scales": true,
+    "actual_j_open_close_reopen_both_scales": true,
+    "actual_hud_mouse_journal_access_both_scales": true,
+    "visible_retained_dialogue_page_and_quit_both_scales": true,
+    "mainloop_root_callback_cursor_and_foreground_cleanup_both_scales": true,
+    "editable_primary_focus_refusal_and_same_session_recovery_both_scales": true,
+    "inventory_context_refusal_and_recovery_both_scales": true,
+    "keyboard_connection_ablation_and_restore_same_session_both_scales": false,
+    "live_context_producer_refusal_and_restore_same_session_both_scales": false,
+    "pan_and_j_repeat_in_same_composed_recipe_both_scales": false,
+    "native_supported_dialogue_path_for_earned_entry": false,
+    "whole_cycle_acceptance": false
+  },
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1193,
+    "cycle_hard_max": 10,
+    "counted_iterations": 5,
+    "iteration_ids": [
+      1190,
+      1191,
+      1192,
+      1193,
+      1194
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 5,
+    "unreported_highwater": [],
+    "unfinished": [
+      1194
+    ],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1195
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1194,
+    "note": "No STATE lessons were added or removed. Five unique starts are accounted since C052 cycle baseline1189; this partial iteration is the first start since review baseline1193."
+  }
+}
