@@ -1,109 +1,81 @@
-<!-- re-reports {"cycle_id":"RE-C052","revision":3,"review_baseline":1196,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C053","revision":2,"review_baseline":1203,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C052r1/G6,N4,baseline/review1189,zero starts,first unused1190,
-reviewby1193 or standing early criteria. Distinct native-backed Journal
-keyboard command→existing calculated live diary in ordinary fitted L1_3.
-Recover actual key/action/context producer;[J] is only an anchor,not native
-execution proof. Shared existing consumer→actual-key BOTH-scale recovery/
-focus-refusal/non-mutation/empty-earned diary/continuation/clean Quit.
-Not C051 hover re-acceptance,a tooltip framework or a general key system.
+RE-C053r1/G1,N4,baseline/review1199,zero starts;first unused1200,
+reviewby1203 or standing early criteria. Distinct explicit calculated-clock
+hold/resume through existing native-derived stop/start,live status and ordinary
+enqueue-time diary dating. Clock-only PORT_ONLY controls,not native Pause,
+whole-game freeze,a keyboard feature or continuation of C052 acceptance.
 
-C051 CLOSED COMPLETED finalr4/G6,acceptance_met:true,1180–1189=10/10;
-1180–1187 PARTIAL,1188/1189 completed;no unfinished/failed/interrupted/
-research-only IDs. Original baseline1179,final review1188/N1,interval1/1.
-Source/native bounded object5→text join and final BOTH-scale31-phase matrix
-meet unchanged acceptance:independent connection-only restore/rehover,
-SEPARATE required-key refusal/exact same-path restore/rehover,19 actual
-supported-state comparisons per scale,correct scale2 in-image adjacent
-control,ordinary Journal/pan/admitted Kotar entry and clean visible Quit.
-Timing/art/placement/modal policy PORT_ONLY;player identity UNKNOWN.
-1187 wrapper JSON failure and all earlier attempts remain preserved.
-No new production/native/static behavior in1189;1188 supplied integration.
+C052 CLOSED PARTIAL finalr3/G6,acceptance_met:false,1190–1199=10/10.
+All ten canonical reports PARTIAL;no unfinished/failed/interrupted/research-only
+iteration IDs. Original baseline1189,final review1196/N3,intervals4+3+3.
+Bounded native J action and port input connection retained;separate earned-diary/
+connection/V-context observations do not meet original full joined BOTH-scale
+focus/repeat/pan/recovery/continuation/clean-exit acceptance.1197 scale1 HUD
+delivery cause UNKNOWN;no Tk mouse receipt/opener call. Mainloop/root/input
+cleanup passed but clean_exit:false/harness AssertionError.1195 same-path mouse
+success remains supported;no proven product regression.1198/1199 no viewer run
+or production change.1196 summary BASE failure independently finalized.
 
-Final C051r4 plan and ALL ten starts/reports preserved VERBATIM:
-reviews/archive/RE-C051/task-plan-r4.md
-reviews/archive/RE-C051/iteration-reports.md
-reviews/archive/RE-C051/closure.json
-Byte equality,ten canonical body hashes,accounting,successor plan and unchanged
-nonowner/prior-revision hashes verified BEFORE this genuine-cycle reset:
-reviews/archive/RE-C051/pre-reset-verification.json.
-Final plan's nine-start snapshot remains historical;closure reconciles markers.
-No r5,renamed hover campaign,dropped start or prior-revision/report rewrite.
+Finalr3 plan and ALL ten starts/reports preserved VERBATIM BEFORE this reset:
+reviews/archive/RE-C052/task-plan-r3.md
+reviews/archive/RE-C052/iteration-reports.md
+reviews/archive/RE-C052/closure.json
+Byte equality,ten canonical body hashes,all starts/outcomes,prior revision
+artifacts,nonowner hashes and successor metadata verified before reset:
+reviews/archive/RE-C052/pre-reset-verification.json.
+Final plan's seven-start/first1197 snapshot remains historical;closure reconciles
+canonical markers. No C052r4,renamed Journal matrix or dropped/rewritten report.
 
-Review:reviews/review-RE-C051-r4.md;decision:close_completed.
-Recovery:reviews/transitions/RE-C051-to-RE-C052.pre-transition.json.
-Ready transition LAST:reviews/transitions/RE-C051-to-RE-C052.json.
-REQUIRED closed-C051 reporter inputs:reviews/archive/RE-C051/reporter-inputs.json.
-Parent verifies actual bridge role/identity/execution/usage/nonempty result,
-records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activates.
-Then ONE existing @task closed-C051 reporter with fresh parent-clock recorded_utc;
-verify unique complete result and bridge,acknowledge BEFORE1190.
+Review:reviews/review-RE-C052-r3.md;decision:close_partial.
+Recovery:reviews/transitions/RE-C052-to-RE-C053.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C052-to-RE-C053.json.
+REQUIRED closed-C052 reporter inputs:reviews/archive/RE-C052/reporter-inputs.json.
+Default verifies authentic bridge role/identity/success/usage/nonempty result,
+records actual agent_id,verify-transition,aligns factual STATE/sole NEXT at1199,
+then activates. ONE existing @task closed-C052 reporter with fresh parent-clock
+recorded_utc;verify unique complete result/bridge and acknowledge BEFORE1200.
 Pending review/transition/reporting blocks RE;reviewer does not activate or ack.
 
-C050/C049 and older partial outcomes stay partial;C048/C047/C043 stay completed
-within their original limits. Whole project remains incomplete. Prior reporting
-not repeated;no user-only blocker or new permission gate. UA-C023-ATTACH
-optional/dormant,UA-OMO-VERSION fulfilled. STOP,mode,sole-primary ownership,
-standing authorization and role routes unchanged;only operator clears STOP.
+C051/C048/C047/C043 stay completed within their original limits;older partial
+cycles stay partial. Whole project incomplete. UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. No user-only blocker or renewed permission gate.
+STOP,mode,sole-primary ownership,standing authorization and role routes unchanged;
+only operator clears STOP. Higher AGENTS.md/cycle protocol permits this verified
+strategist-owned archive/reset despite assignment's over-narrow no-REPORTS clause.
 STATE/status/RESULTS_RU/evidence/implementation/LOOP untouched by reviewer.
 No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
 
-<!-- re-start {"iteration": 1190, "iteration_id": "Iteration1190", "cycle_id": "RE-C052", "started_utc": "2026-10-24T15:06:19.230242+00:00"} -->
+<!-- re-start {"iteration": 1200, "iteration_id": "Iteration1200", "cycle_id": "RE-C053", "started_utc": "2026-10-24T20:13:12.060888+00:00"} -->
 
-<!-- re-report {"iteration": 1190, "iteration_id": "Iteration1190", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "2f719fc597f59d2e7acbd7806f63307c336268a3b051eb201cd429c461e771b2"} -->
-Iteration1190 completed one bounded native contract milestone for RE-C052 r1/G6. The disposable saved slot0 fixture matched the retained L1_3 save hash. Its runtime `GoldenLand.ini` maps `DIK_J` to `vk_diary_show`; the base and work configuration hashes matched.
+<!-- re-report {"iteration": 1200, "iteration_id": "Iteration1200", "cycle_id": "RE-C053", "outcome": "partial", "body_sha256": "aa330e965fc98884bec6e56490d7dbe730a30a04a8d2be3110ecfed33155be9c"} -->
+# Iteration1200 — RE-C053 r1/G1
 
-With a screenshot-gated 1024x768 L1_3 gameplay window foreground, one 150ms DIK_J scan-code down/up opened the native Journal. The resulting screenshot visually matched the retained Journal reference (64x48 grayscale MAD 0.0). A screenshot-targeted click on the visible bottom-right X returned to the gameplay HUD, and a second independent J down/up after release reopened the Journal (MAD 0.1). Both key events inserted one down and one up into the same owned foreground window. This establishes the bounded open/ordinary-close/reopen path, not a toggle or held-key autorepeat contract.
+Outcome: partial. Audited the existing calculated-clock contract before adding UI. `GameClock` is immutable; `stop()` preserves all eight public calendar words and tick state while setting `active=False`; `update()` is an identity while inactive; `start(now)` reactivates and rebases `last_tick`, excluding held elapsed time. Existing `tests/test_game_clock.py` asserts paused updates are discarded and resumed elapsed time advances normally. `clock_tick` is one existing 50ms Tk `after` loop that updates the same session clock; no other production caller invokes stop/start. `receive_calculated_close` passes that same clock to `QuestRegistrations.enqueue`, which snapshots Y/M/D at enqueue, and the clock update remains before normal registration delivery. Checkpoint readiness explicitly requires active clock. `disable_quest_session` clears the clock on unsupported scene handoff; the outstanding scheduled tick then self-terminates on its existing None guard. No new UI, second clock, timer, or production change.
 
-No production consumer was changed. Held repeat, other focus/modal contexts, the Client's numeric input slot attribution, real-Tk integration, both-scale acceptance and full C052 acceptance remain open; the whole project remains incomplete. Runtime cleanup restored HKCU and the disposable baseline, reported no external writes or cleanup errors, and left no owned game/DXWnd process. Evidence: `evidence/product-iteration-1190.json`; run: `runs/iteration1190-c052-journal-key-native/`.
+Verification: `python -m unittest discover -s tests -p test_game_clock.py` — 6 tests passed; `python -m unittest discover -s tests -p test_quest_registration.py` — 11 passed. Native-derived behavior is limited to retained default-rate arithmetic/start baseline; pause controls, 50ms polling and UI remain PORT_ONLY. Next: add a visible calculated-clock status/hold-resume control using this existing timer/session, preserve checkpoint refusal while held, then prove actual Tk input and date invariants. No native whole-game pause claim. Usage unavailable.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1191, "iteration_id": "Iteration1191", "cycle_id": "RE-C052", "started_utc": "2026-10-24T15:46:26.501890+00:00"} -->
+<!-- re-start {"iteration": 1201, "iteration_id": "Iteration1201", "cycle_id": "RE-C053", "started_utc": "2026-10-24T20:15:34.198623+00:00"} -->
 
-<!-- re-report {"iteration": 1191, "iteration_id": "Iteration1191", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "1f5dec10e1990228f5a1e31accf6673299e7f180e44492f559f8921ae0a96f72"} -->
-Iteration1191 completed one bounded RE-C052 r1/G6 integration milestone; outcome PARTIAL. The proven native DIK_J -> vk_diary_show action now routes through the existing calculated Journal consumer in the fitted l1_3 PORT_ONLY viewer. Keyboard admission uses the existing live-session gate and primary, noneditable focus; it no longer requires the static native HUD layer that PORT_ONLY does not load. Mouse Journal hits still require their source-backed hit rectangle and HUD layer. Refused J-like input is consumed before the former pan route. The temporary event trace used to identify Windows Tk lock-state bits was removed.
+<!-- re-report {"iteration": 1201, "iteration_id": "Iteration1201", "cycle_id": "RE-C053", "outcome": "partial", "body_sha256": "b8941486a898c197e5fc733b78da116acb000838b492cd3abd6ab2639bc8c42d"} -->
+# Iteration1201 — RE-C053 r1/G1
 
-`python -m unittest tests.test_journal_hud -v` passed all 6 tests. In the real Tk mainloop at scale 1, actual Win32 VK_J down/up with NumLock on opened one Journal Toplevel. The visible Journal Close button closed it; J reopened it. Repeated J keydowns reused one Toplevel. Shift+J was refused without pan fallthrough; the visible status remained at offset `(418,313)`. The viewer exited through its visible Quit control with process return code 0, no remaining viewer windows, and an empty log. The run manifest and captures are in `runs/iteration1191-c052-journal-key-final/`; evidence is `evidence/product-iteration-1191.json`.
+Outcome: partial. Audited the existing ordinary L1_3 fitted-display control tree and live-session lifecycle before editing. In fitted mode, `primary_controls_frame` is packed above the scene and its `primary_action_buttons` already contains admitted Kotar and Journal actions; the clock is initialized only with the ordinary dialogue-backed session. A single `clock_tick` polls every 50 ms and reschedules while the same `state['game_clock']` exists, including when the immutable clock is inactive. This is sufficient to display live clock state and hold/resume without another timer. Scene handoff calls `disable_quest_session`, clears that same clock and quest/diary state, and the tick terminates on its next dispatch; Quit cancels the timer. The clock status/control must be explicitly marked calculated/PORT_ONLY, disable/refuse when the session clock is absent or the scene changes, and refresh the existing checkpoint admission UI so held state remains ineligible. At hold input, first update with the current monotonic tick, then stop; on resume start that same object at the current tick. The single timer continues to poll and update status. No production code changed in this audit.
 
-This is not C052 acceptance. Only scale 1 was exercised; both-scale acceptance, earned nonempty dated diary comparison, remaining supported focus/context/recovery cases, and full cycle acceptance remain open. Native scan-code, alternate-layout, modal, and held-key repeat semantics are not claimed. The whole project remains incomplete.
+Verification: `python -m unittest discover -s tests -p test_game_clock.py` — 6 passed; `python -m py_compile replay/input_play.py` — passed. Next: integrate status and visible hold/resume controls with the same session clock/timer, then test calendar freeze/resume, checkpoint refusal and invalidation; actual fitted-scale Tk consumer acceptance remains required. No native whole-game pause or scheduling parity claim.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1192, "iteration_id": "Iteration1192", "cycle_id": "RE-C052", "started_utc": "2026-10-24T16:37:48.628652+00:00"} -->
+<!-- re-start {"iteration": 1202, "iteration_id": "Iteration1202", "cycle_id": "RE-C053", "started_utc": "2026-10-24T20:18:07.610224+00:00"} -->
 
-<!-- re-report {"iteration": 1192, "iteration_id": "Iteration1192", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "4cb1279344b03b7d624f5f064cfa77b365ebda7bcd0e1873df241ebc4e095874"} -->
-Iteration1192 completed one bounded RE-C052 r1/G6 consumer-acceptance milestone (3/4 starts); outcome PARTIAL. Two separate ordinary l1_3 PORT_ONLY sessions ran the actual Tk mainloop at fitted scales 1 and 2. The visible calculated Journal rendered the live empty diary text at 1024x768 and 512x384. Real Win32 VK_J down/up opened it at both scales; visible Close and J reopened it; repeat J reused the same Toplevel.
-
-At both scales the actual inventory-preview control set the live context flag. J was refused while that context was active, with no Journal, player movement, viewport movement or rendered-scene change. Hiding the preview in the same session restored eligibility; J then opened the Journal. Shift+J was observed by Tk with state 0x09 and refused without Journal or pan fallthrough. Visible Pan view down/up changed and restored the viewport and rendered frame. Both sessions exited through the visible Quit control; mainloop returned, no Journal windows remained and no callback exceptions were recorded. The focused Journal contract suite passed all 6 tests.
-
-The live GameClock advanced during the Tk sessions; equality was not asserted for that continuously ticking field. The diary and quest registrations, script state, player position, viewport, dialogue and inventory context were checked separately. A first harness run stopped before any input or capture because the harness assumed viewport was a direct key-handler closure variable; the harness was corrected to obtain it through the live pan command, then both scale-specific acceptance runs passed. This was an instrumentation failure, not a product failure.
-
-No roots or diary entries were seeded. Earned nonempty dated diary content and an independent content reference, keyboard-connection ablation/restoration, the remaining required-input/focus/context refusal-recovery cases, ordinary supported dialogue continuation and full C052 acceptance remain open. This is PORT_ONLY Tk consumer evidence, not native-runtime or whole-project completion. Evidence: `evidence/product-iteration-1192.json`; manifests and captures: `runs/iteration1192-c052-journal-scale1-retry1/` and `runs/iteration1192-c052-journal-scale2-retry1/`.
+<!-- re-report {"iteration": 1202, "iteration_id": "Iteration1202", "cycle_id": "RE-C053", "outcome": "partial", "body_sha256": "0ef76ec1fb58ebbc42fbe8cf0bfbc78a6218742b3da82e90f322dfc642ce2e6c"} -->
+Iteration1202 (RE-C053 r1/G1, third start since review1199) PARTIAL. Added explicit calculated-clock hold/resume controls to the fitted ordinary L1_3 Tk consumer, reusing the session's single GameClock and existing 50ms poll. Hold synchronizes elapsed time at the action tick before stopping; resume rebases the same clock. The visible PORT_ONLY status shows all eight calendar words and running/held state; checkpoint admission stays disabled while held and session invalidation clears controls. Added monotonic-boundary regression coverage and updated the README. Focused GameClock7/7 and quest-registration11/11 passed; `python tests/run_all.py` passed all528; py_compile passed. Actual real-Tk scale1 acceptance (`scale1-attempt4`) observed two hold/resume cycles, unchanged held calendar despite timer callbacks, one clock object, enabled/disabled checkpoint state, visible status and clean teardown. Scales2, diary enqueue dating while held, and scene invalidation/recovery remain untested; cycle acceptance remains open. Attempt1 ended with one unverified quit click after the foreground gate failed; the target surface/effect is unknown. Attempt2 sent no input but exposed a harness cleanup TclError; attempt3's clock-boundary sample was too late, not a product failure. Attempt4 corrected these gates and passed. No native pause parity claimed. Evidence/harness: this run directory. Full suite used for the runtime surface. Next: run actual scale2 and complete the held-diary and scene-reset cases. measured usage/time unavailable.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1193, "iteration_id": "Iteration1193", "cycle_id": "RE-C052", "started_utc": "2026-10-24T16:57:48.809197+00:00"} -->
+<!-- re-start {"iteration": 1203, "iteration_id": "Iteration1203", "cycle_id": "RE-C053", "started_utc": "2026-10-24T20:44:35.859138+00:00"} -->
 
-<!-- re-report {"iteration": 1193, "iteration_id": "Iteration1193", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "f5271d4d1a6864c534236653bc9333e19b44a239ba11c91e61b8f72ecdeda0af"} -->
-Iteration1193 completed one bounded RE-C052 r1/G6 focus-gate consumer milestone (4/4 starts); outcome PARTIAL. At fitted l1_3 scales 1 and 2, an actual Win32 mouse click focused an artificial Tk Entry in the real primary Toplevel; an actual VK_J down/up reached the global handler. Context was allowed but editable focus was refused; the handler returned break, J entered the Entry, no Journal opened, no pan ran, and the captured gameplay/session snapshot stayed unchanged. Restoring primary-root focus in each same session admitted J and opened exactly one Journal with the exact empty-diary text. Visible Close then J reopened it; visible Quit returned from each actual mainloop. Both runs passed with zero callback/harness errors and cursor restoration. First five runs were preserved as instrumentation failures; they are not product failures or acceptance evidence. No production code or permanent tests changed. Evidence: evidence/product-iteration-1193.json; passing manifests/captures: runs/iteration1193-c052-journal-focus-scale1-attempt6/ and runs/iteration1193-c052-journal-focus-scale2-attempt6/. This is artificial-Entry PORT_ONLY evidence; earned diary comparison, keyboard-connection ablation, other required-input/context paths, supported dialogue continuation, C052 acceptance and whole-project completion remain open.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1194, "iteration_id": "Iteration1194", "cycle_id": "RE-C052", "started_utc": "2026-10-24T17:43:25.622407+00:00"} -->
-
-<!-- re-report {"iteration": 1194, "iteration_id": "Iteration1194", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "a028d0b56ecff946c978a63e02be11a3857cc72d5997ee7a5359ccc5d1f54412"} -->
-Iteration1194 completed one bounded RE-C052 r2/G6 composed Journal-consumer milestone (1/3 starts since review); outcome PARTIAL. Two actual Tk mainloops ran the PORT_ONLY l1_3 viewer at fitted scales 1 and 2. Actual Win32 J and mouse input opened the empty Journal before progression, drove the retained Kotar route, and opened the earned diary by J, close/reopen by J, and mapped HUD mouse control. The settled calculated diary had one root key482 dated 1124/5/11, child483, and zero pending notifications. Runtime text matched independent native date/title/description and packaged SDB; only the SDB's preserved trailing space was removed for native screenshot comparison. The retained-dialogue page and visible Quit worked; both mainloops returned, roots were destroyed, callback errors were zero, and cursor/pre-run foreground were restored. Attempt1's instrumentation failure is preserved; corrected attempt2 passed. Choices 3AAD/3583 remain calculated-only; no native dialogue/world behavior is claimed. C052 acceptance and project completion remain false. Evidence: evidence/product-iteration-1194.json; manifests/screenshots: runs/iteration1194-c052-composed-journal/.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1195, "iteration_id": "Iteration1195", "cycle_id": "RE-C052", "started_utc": "2026-10-24T18:14:35.922029+00:00"} -->
-
-<!-- re-report {"iteration": 1195, "iteration_id": "Iteration1195", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "80cd569e2cc71f87bd6df04aab4ade7061828e9e51ce5f43b0f599dcfa65b9f5"} -->
-Iteration1195 completed one bounded RE-C052 r2/G6 connection-ablation milestone (2/3 starts since review; outcome PARTIAL). At fitted PORT_ONLY l1_3 scales 1 and 2, the actual VK_J down/up reached the real Tk handler while only its `open_quest_journal` closure cell was disconnected. Journal stayed closed; the handler returned `break`; the existing mouse HUD still opened the earned diary. In both same sessions the original Python `on_key` callback/code object was restored and a released/repressed J reopened the same Journal. The Tk `<Key>` callback observed one KeyPress (event type 2), although SendInput sent both down and up. The Tcl binding-script hash changed on re-registration, so byte-identical Tcl script restoration is not claimed. Both routes passed visible Quit, mainloop/root cleanup, zero errors and cursor/foreground restoration. Attempt1's incorrect press+release callback-count assertion is preserved; corrected attempt2 passed. Harness, manifests and screenshots: `runs/iteration1195-c052-journal-connection/`; evidence: `evidence/product-iteration-1195.json`. No production code or permanent tests changed. This is PORT_ONLY; calculated-only replies 0x3AAD/0x3583 do not establish native dialogue, and the separate required context-producer refusal arm plus original C052 acceptance remain open. Next: continue within C052 for the remaining producer arm; mandatory review by1196. Harness time 22.4s; model usage unavailable.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1196, "iteration_id": "Iteration1196", "cycle_id": "RE-C052", "started_utc": "2026-10-24T18:36:16.725293+00:00"} -->
-
-<!-- re-report {"iteration": 1196, "iteration_id": "Iteration1196", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "348ac8d3343e8c8ce2e77cb7adf49348198c3957501ae2a6e0148699fc78b852"} -->
-Iteration1196 completed one bounded RE-C052 r2/G6 live-context refusal/recovery milestone (3/3 starts since review; outcome PARTIAL). At fitted PORT_ONLY l1_3 scales 1 and 2, actual Win32 V opened the existing inventory-preview route through the unchanged `on_key` callback. Actual J while `inventory_visible` was true left the Journal closed and the shared context predicate false. The captured dialogue, quest/diary, owner, delivery and presentation fields remained unchanged by the refused action. V then closed the preview in each same session, restored context eligibility, and actual J reopened the same earned diary. The dispatcher was not replaced; both routes exited through visible Quit with normal mainloop/root cleanup, zero callback errors and cursor/foreground restoration.
-
-Attempts 1 and 2 failed before completing the arm: the mouse prerequisite did not open in attempt 1; attempt 2 targeted an off-screen Tk Button at y=1152, with foreground restoration interrupted by a notification. Attempt 3 passed both route receipts and assertions, then raised `NameError: BASE` while assembling its summary manifest. The independent finalizer revalidated both scale receipts, screenshots, state transitions and cleanup; no runtime rerun was needed. PORT_ONLY only: the static inventory preview does not prove native inventory semantics; no GoldenLand/DXWnd runtime ran, and C052 acceptance remains open. No production code or permanent tests changed. Next: mandatory RE-C052 interval review. Runtime routes took 21.8s; model usage unavailable.
+<!-- re-report {"iteration": 1203, "iteration_id": "Iteration1203", "cycle_id": "RE-C053", "outcome": "partial", "body_sha256": "e3c77a174916681b29d109da0743a0f75bebf51005b7d13aa96180f7a088466b"} -->
+Iteration1203 (RE-C053 r1/G1, fourth start since review1199) PARTIAL. Reused Iteration1202's retained real-Tk harness for one scale2 run; no production source changed. Actual pointer delivery reached the visible PORT_ONLY clock control. Two hold/resume cycles passed: running time advanced before hold; the same GameClock remained while its existing timer ran; all eight calendar words stayed fixed during held polling; checkpoint was disabled while held; resume preserved the hold-boundary snapshot then advanced. No callback errors; Tk mainloop returned, root was destroyed and cursor restored. The required foreground-restoration check failed: foreground HWND differed afterward (current foreground is an Orca window, PID17128). Therefore cleanup acceptance is incomplete; no claim of full clean teardown. Screenshots/result: `runs/iteration1203-c053-clock-scale2/scale2/`. No held-diary enqueue, scene invalidation/recovery, ordinary dialogue continuation, or independent oracle comparison was run. C053 acceptance remains unmet. Next: make the two-scale causal/held-diary/scene-invalidation matrix and foreground cleanup proof complete; do not infer date-consumer or scene-reset behavior from this run. Usage unavailable.
 <!-- /re-report -->

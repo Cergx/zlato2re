@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C053-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C053",
+  "next_cycle": "RE-C053",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1203,
+  "preserved_iterations": [1200, 1201, 1202, 1203],
+  "review_path": "reviews/review-RE-C053-r1.md",
+  "review_sha256": "330dd068511273c7d435ff61a3aebcd34c1408aa1d6b315593cbfe9e543e5175",
+  "next_plan_sha256": "2ca7c54f68eed9b1f8c724af283ca83bf98127b236654c528b1374bccb6a4233",
+  "global_plan_sha256": "0f8bcb2894bd1756f953fba7b1d95c30e30b7f3f644deb54b1744577a3616259",
+  "user_actions_sha256": "ecafde8ae4cfc6f95796ca5e029f327c9962b261a4fa1339a693edbf4a3e751a",
+  "reports_sha256": "7d192cf1c23ca97f64847173510d185f15befbb5c298ff2ed982d3974321e2f8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C053/task-plan-r1.md",
+      "sha256": "13a47ca30b3b689649c3778fa6dd22dd994ce2cf6fd4120da16bcb1ea7461552"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C053/iteration-reports-through-r1.md",
+      "sha256": "71ed64031cd3d9a61bf0cefbe0205ba1b668a5f217239c910101dfd71133bc20"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C053/revision1-closure.json",
+      "sha256": "f6281e64017671da485f6dd9de0ecb7eaa70c0cf175438a327cd1be3153e7e31"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C053/revision1-closure.json",
+  "disposition_sha256": "f6281e64017671da485f6dd9de0ecb7eaa70c0cf175438a327cd1be3153e7e31",
+  "verification_path": "reviews/archive/RE-C053/revision2-verification.json",
+  "verification_sha256": "9d8f3b84db9129734a4f5b61d3f25c379d5829ae326265389dd2fab6009276ff",
+  "recovery_path": "reviews/transitions/RE-C053-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "4b81fe07d7164539a1ea861154fa4548c3c70201e7d4a805ae10a26f3e424941",
+  "baseline_iteration": 1199,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 4,
+  "partial_iterations": [1200, 1201, 1202, 1203],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1204,
+  "review_by_iteration": 1206,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C052-to-RE-C053.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "state_alignment": [
+    "Keep Iteration1203 high-water, original baseline1199 and all four PARTIAL starts/reports1200-1203.",
+    "After authentic bridge verification and actual agent_id recording, align active summary to RE-C053 r2/G1,N3,review1203,4/10 used,first1204/reviewby1206,six cycle starts remain.",
+    "Replace stale sole Current NEXT1201/NEXT1202 with composed real-mainloop quantitative clock/oracle, held ordinary Kotar enqueue/diary, separate connection-only ablation/restoration/retry, scene invalidation/supported recovery, Journal/dialogue continuation and BOTH-scale clean visible Quit/input/cursor/foreground proof. Pass live common gates before1204. No new scheduler or clock/date/owner/diary injection.",
+    "Append factual correction: retained recipe never calls old_mainloop; manual update dispatch/root destruction do not prove original-mainloop return at either scale. Second-held equality checks a saved immutable object; callback count includes pre-hold dispatch. Preserve original reports; acceptance remains unmet.",
+    "Keep1203 foreground cleanup FAILED and original C052 closed PARTIAL. No activate, report reset or reporter. Apply verify-revision then revise and status; do not redispatch this completed review."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C053-r1-to-r2.json",
+    "After bridge verification, actual agent_id recording and STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C053-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent verifies bridge role, definition identity, success, actual usage and non-empty final result; reviewer label is not proof."
+}

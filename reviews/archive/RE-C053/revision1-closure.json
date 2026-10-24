@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C053",
+  "cycle_closed": false,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "baseline_iteration": 1199,
+  "superseded_review_baseline": 1199,
+  "superseded_review_budget": 4,
+  "superseded_interval_iterations": [
+    1200,
+    1201,
+    1202,
+    1203
+  ],
+  "review_baseline": 1203,
+  "review_budget": 3,
+  "iteration_range": [
+    1200,
+    1203
+  ],
+  "started_iterations": [
+    1200,
+    1201,
+    1202,
+    1203
+  ],
+  "preserved_iterations": [
+    1200,
+    1201,
+    1202,
+    1203
+  ],
+  "counted_iterations": 4,
+  "partial_iterations": [
+    1200,
+    1201,
+    1202,
+    1203
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "first_unused_iteration": 1204,
+  "review_by_iteration": 1206,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C053-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C053/task-plan-r1.md",
+      "sha256": "13a47ca30b3b689649c3778fa6dd22dd994ce2cf6fd4120da16bcb1ea7461552"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C053/iteration-reports-through-r1.md",
+      "sha256": "71ed64031cd3d9a61bf0cefbe0205ba1b668a5f217239c910101dfd71133bc20"
+    }
+  ],
+  "canonical_report_body_sha256": {
+    "1200": "aa330e965fc98884bec6e56490d7dbe730a30a04a8d2be3110ecfed33155be9c",
+    "1201": "b8941486a898c197e5fc733b78da116acb000838b492cd3abd6ab2639bc8c42d",
+    "1202": "0ef76ec1fb58ebbc42fbe8cf0bfbc78a6218742b3da82e90f322dfc642ce2e6c",
+    "1203": "e3c77a174916681b29d109da0743a0f75bebf51005b7d13aa96180f7a088466b"
+  },
+  "reason": "Integrated clock control exists; retained manual-update Tk recipe does not prove real mainloop return or the original composed held-diary/causal/scene-recovery consumer acceptance. Preserve original acceptance and replace fragmented smoke with real-mainloop composed verification."
+}

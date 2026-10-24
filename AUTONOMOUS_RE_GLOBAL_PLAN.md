@@ -148,26 +148,35 @@ native/static or production change in1189. Timing/font/placement/modal policy
 stay PORT_ONLY;player identity UNKNOWN. Finite pins are not exhaustive audits.
 Review:reviews/review-RE-C051-r4.md;final archives:reviews/archive/RE-C051/.
 No r5 or renamed hover campaign;whole project remains incomplete.
-**RE-C052r3/G6,N3**,original baseline1189,review1196,7/10 starts1190–1196,
-ALL PARTIAL,no unfinished/failed/interrupted/research-only IDs;first1197,
-reviewby1199. SAME native-backed Journal keyboard→existing live diary outcome;
-original actual-consumer acceptance remains open.1190 native configured DIK_J
-open/ordinary-close/repress-reopen supports1191 shared calculated consumer.
-1192/1193 empty-diary/context/artificial-Entry evidence remains supplemental.
-1194 adds BOTH-scale earned dated diary/native-SDB comparison and HUD access;
-1195 adds connection-only ablation while mouse works,Python callback restore/
-repress (not identical Tcl script bytes);1196 adds real V-context refusal/
-ordinary restoration/J recovery without dispatcher replacement. Both1196 routes
-clean;attempts1/2 failed;attempt3 post-run BASE NameError independently finalized.
-Replies3AAD/3583,inventory preview,focus/repeat/timing policy stay PORT_ONLY;
-native held-repeat/layout/modal/diary causality and player identity UNKNOWN.
-Extend existing composed method:join established arms with remaining actual
-active-dialogue/secondary-focus,repeat/pan/non-mutation and ordinary continuation
-on one finite final BOTH-scale revision. No new subsystem,native slot hunt or
-one-start-per-arm quota. Three cycle slots remain;hard maximum10 stays binding.
-Verbatim r2 inputs/revision-only closure under reviews/archive/RE-C052/.
-Receipt:reviews/transitions/RE-C052-r2-to-r3.json;default verifies/applies revise,
-not activate;no reset or closed-cycle reporter. Older partial campaigns parked.
+**RE-C052 CLOSED PARTIAL finalr3/G6,acceptance_met:false,1190–1199=10/10.**
+Ten PARTIAL reports,no unfinished/failed/interrupted/research-only iteration IDs;
+baseline1189,final review1196/N3,intervals4+3+3.1190 native configured J open/
+ordinary-close/repress-reopen supports1191 shared calculated-diary connection.
+1194 earned dated diary,1195 separate keyboard-connection restoration and
+1196 real V-context refusal/recovery are useful BOTH-scale observations,not
+the final joined matrix.1196 summary BASE NameError independently finalized.
+1197 scale1 reaches earned diary/active-dialogue refusal,then HUD mouse access
+fails during keyboard ablation;no Tk mouse receipt/opener call,cause UNKNOWN.
+Mainloop/root/input cleanup passed,but clean_exit:false/harness AssertionError;
+scale2/later arms unexercised.1195 prior successful same-path mouse access
+prevents a refutation or established product-regression claim.1198/1199 add no
+viewer run/production change. Original focus/repeat/pan/recovery/continuation/
+clean-exit acceptance remains unmet;no r4 or renamed Journal input campaign.
+Finalr3 plan/all ten reports preserved verbatim under reviews/archive/RE-C052/;
+review:reviews/review-RE-C052-r3.md. Prior revision accounting remains immutable.
+**RE-C053r2/G1,N3**,original baseline1199,review1203,4/10 starts consumed:
+1200–1203 ALL PARTIAL,no unfinished/failed/interrupted/research-only IDs.
+1202 exposes explicit native-derived calculated-calendar hold/resume and live
+PORT_ONLY status;retained scale1/2 OS-pointer smoke supports first-held freeze/
+resume-boundary behavior,not full acceptance.1203 foreground cleanup FAILED.
+Reviewer found manual root.update pumping instead of saved real Tk.mainloop
+and a second-held check of a saved immutable value,not current live state.
+Original held-diary/independent oracle/connection ablation/scene invalidation/
+ordinary continuation/BOTH-scale clean matrix remains unmet. Revise the same
+outcome toward composed real-mainloop verification,not more isolated audits.
+First1204,reviewby1206;six starts remain to hard maximum10. No reset,closure,
+reporter or C052 reopening. Optimization unmeasured;whole project incomplete.
+Review:reviews/review-RE-C053-r1.md;revision:reviews/transitions/RE-C053-r1-to-r2.json.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -311,9 +320,12 @@ no actor/value/page join or newly executable money behavior. Preserve the
 single-save negative scope. C051 closes COMPLETED at10/10:the source-backed
 move-only Journal hint meets the unchanged BOTH-scale bounded consumer contract,
 including independent publication/source recovery and real state comparisons.
-C052 selects a distinct Journal keyboard input capability,not hover repair:
-recover the actual key dispatch and context producer,share the existing diary
-consumer,and verify actual-key read-only empty/earned diary behavior at both scales.
+C052 closes PARTIAL at10/10:bounded native J action and calculated integration
+are supported,but original joined consumer acceptance remains unmet. Park it,
+including unresolved1197 HUD delivery;do not rename its remaining matrix.
+C053 selects explicit calculated-clock hold/resume and live status. Reuse
+product926's native-derived clock arithmetic and ordinary enqueue consumer;
+the new controls/policy stay PORT_ONLY,not native user-pause or frame scheduling.
 
 ## Strategy and major blockers
 
@@ -1043,7 +1055,7 @@ source-backed Journal HUD hover content→ordinary fitted player consumer;
 native874 hover comparison and existing object5 identity/hit/action are reuse,
 not proven text-provider semantics or permission to implement a literal fixture.
 
-Current C051 close:reviews/review-RE-C051-r4.md,close_completed,
+Historical C051 close:reviews/review-RE-C051-r4.md,close_completed,
 acceptance_met:true,project_complete:false,1180–1189=10/10,finalr4/G6.
 Final plan/all ten reports archived VERBATIM at reviews/archive/RE-C051/;
 closure reconciles the plan's nine-start snapshot and retains earlier attempts.
@@ -1055,10 +1067,18 @@ Parent verifies actual bridge role/identity/execution/usage/nonempty result,
 records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activate.
 Then ONE existing @task closed-C051 reporter with fresh parent-clock recorded_utc;
 verify unique complete result/bridge and acknowledge reporting BEFORE1190.
-C052r1/G6,N4,baseline/review1189,zero starts,first1190,reviewby1193 selects the
-distinct native-backed Journal keyboard action→existing live diary consumer.
-Source/action/context producers and actual-key BOTH-scale acceptance required;
-literal[J] is only an anchor,not native key/toggle/repeat/modal execution proof.
+Historical C052 activation:r1/G6,N4,baseline/review1189,first1190. It now closes
+PARTIAL finalr3 at1199;all ten starts/reports preserved,no acceptance extension.
+Current review:reviews/review-RE-C052-r3.md;closure:reviews/archive/RE-C052/closure.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C052-to-RE-C053.json.
+Recovery:reviews/transitions/RE-C052-to-RE-C053.pre-transition.json.
+Closed-C052 reporter inputs:reviews/archive/RE-C052/reporter-inputs.json.
+Default verifies actual bridge,records authentic agent_id,verify-transition,
+aligns factual STATE/sole NEXT at1199,activates and completes ONE existing @task
+closed-C052 reporter/verification/acknowledgement BEFORE1200. No duplicate review.
+C053r1/G1,N4,baseline/review1199,zero starts,first1200/reviewby1203:explicit
+calculated-clock hold/resume through existing stop/start,live status and earned
+enqueue-time diary dating;not native Pause or full-game simulation freeze.
 
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled. Common STOP,mode,single-primary and specialist routes

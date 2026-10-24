@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "inputs_archived_before_owner_revision",
+  "cycle_id": "RE-C053",
+  "cycle_closed": false,
+  "old_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "baseline_iteration": 1199,
+  "old_review_baseline": 1199,
+  "old_review_budget": 4,
+  "review_baseline": 1203,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1200,
+    1201,
+    1202,
+    1203
+  ],
+  "canonical_report_body_sha256": {
+    "1200": "aa330e965fc98884bec6e56490d7dbe730a30a04a8d2be3110ecfed33155be9c",
+    "1201": "b8941486a898c197e5fc733b78da116acb000838b492cd3abd6ab2639bc8c42d",
+    "1202": "0ef76ec1fb58ebbc42fbe8cf0bfbc78a6218742b3da82e90f322dfc642ce2e6c",
+    "1203": "e3c77a174916681b29d109da0743a0f75bebf51005b7d13aa96180f7a088466b"
+  },
+  "owner_sha256_before": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "13a47ca30b3b689649c3778fa6dd22dd994ce2cf6fd4120da16bcb1ea7461552",
+    "AUTONOMOUS_RE_REPORTS.md": "71ed64031cd3d9a61bf0cefbe0205ba1b668a5f217239c910101dfd71133bc20",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ac821c42acd926391e76c752cb665d1b46d11042fab0261729439656c025fa56",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a76a1463fd8dc9f013ef4c73a8283a6e31d28afc86ed4a7b54394642794b98d3"
+  },
+  "unchanged_pins": {
+    "AUTONOMOUS_RE_STATE.md": "4cfda87eaa944c9004ef4294c92ee1276063bbb4cc956028818b8ee38dcd0737",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "bc2bdedddeb025ade22e58965c207e40fbc63f72679ddd70a2cdf9148d3160af",
+    "reviews/workflow-status.json": "3088dba661309fbdc1005e7185c440294bc39037fdee1915e5c8d540152819a5",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "tests/test_game_clock.py": "9d4c9d56a4b5d66eed11f4d24a8f640ee5b05ddebf807c9222ca6cc1ab43ba39",
+    "reviews/transitions/RE-C052-to-RE-C053.json": "c28f832d5b9a1b1ea7a3da2bd59ee30ec8baebbe80443cd576190859c6858e03",
+    "runs/iteration1202-c053-calculated-clock-controls/clock_controls_smoke.py": "13b31a2a54e7931d08b03c984a4f2d90fc36b58d7ce3e26668528c18ebaa5ece",
+    "runs/iteration1202-c053-calculated-clock-controls/scale1-attempt4/result.json": "f92520b47c2054cff2fe1e330343ba6f2426e9bc67603ef30e87586b30bf0273",
+    "runs/iteration1203-c053-clock-scale2/scale2/result.json": "8fd5ac874634ad2ef42cae47c9d1716a82c0a5b7b56c0a8aaf39557ad2361ed7"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C053/task-plan-r1.md",
+      "sha256": "13a47ca30b3b689649c3778fa6dd22dd994ce2cf6fd4120da16bcb1ea7461552"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C053/iteration-reports-through-r1.md",
+      "sha256": "71ed64031cd3d9a61bf0cefbe0205ba1b668a5f217239c910101dfd71133bc20"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C053/revision1-closure.json",
+      "sha256": "f6281e64017671da485f6dd9de0ecb7eaa70c0cf175438a327cd1be3153e7e31"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_instruction": "Preserve pending review; finish this same in-cycle revision. Parent verifies bridge and verify-revision before revise. Do not activate, reset reports, dispatch reporter or begin RE while pending."
+}
