@@ -335,6 +335,42 @@ def _ui_font(size=18):
     raise RuntimeError('no Cyrillic-capable font found')
 
 
+def _draw_journal_hint(image, text, rect, base_size):
+    """Draw the one source-backed L1_3 hint in fitted-image coordinates."""
+    from PIL import ImageDraw
+
+    if not isinstance(text, str) or not text:
+        return
+    image_width, image_height = image.size
+    base_width, base_height = base_size
+    if (image_width <= 0 or image_height <= 0
+            or base_width <= 0 or base_height <= 0):
+        return
+    try:
+        font = _ui_font(14)
+    except RuntimeError:
+        return
+    draw = ImageDraw.Draw(image)
+    bounds = draw.textbbox((0, 0), text, font=font)
+    box_width = bounds[2] - bounds[0] + 12
+    box_height = bounds[3] - bounds[1] + 8
+    if box_width + 4 > image_width or box_height + 4 > image_height:
+        return
+    left = rect[0] * image_width // base_width
+    top = rect[1] * image_height // base_height
+    control_height = rect[3] * image_height // base_height
+    x = max(2, min(left, image_width - box_width - 2))
+    y = top - box_height - 4
+    if y < 2:
+        y = min(image_height - box_height - 2, top + control_height + 4)
+    if y < 2:
+        return
+    draw.rectangle((x, y, x + box_width, y + box_height),
+                   fill=(0, 0, 0), outline=(255, 255, 255))
+    draw.text((x + 6 - bounds[0], y + 4 - bounds[1]), text,
+              font=font, fill=(255, 255, 255))
+
+
 def walk_until_trigger(scene, start, keys):
     """Run the PORT_ONLY debug walker until its placement predicate matches.
 
@@ -436,7 +472,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
          levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None,
          checkpoint_path=None, resume_checkpoint_path=None,
-         native_snapshot_id=None):
+         native_snapshot_id=None, sdb_pak_path=None):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -727,6 +763,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'session_area_key': (scene.name.casefold() if scene is not None
                              else ''),
         'movement_after_id': None,
+        'journal_hint_hovered': False,
+        'journal_hint_text': None,
     }
     journal_hud_rect = None
     scaled_point_in_rect = None
@@ -742,6 +780,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journal_hud_rect = rect_of(journal_control)
     display_fit_mode = (
         movement is None and scene.name.casefold() == 'l1_3')
+    journal_hint_source_path = sdb_pak_path
+    if journal_hud_rect is not None and journal_hint_source_path is None:
+        journal_hint_source_path = os.path.join(pak_data_dir(), 'sdb.pak')
     if display_fit_mode:
         from ui_panel import fit_render_size
     from interaction import DialoguePresentation
@@ -2351,6 +2392,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                          display_size[1] / source_frame_size[1])
             if display_size != source_frame_size:
                 img = img.resize(display_size, Image.Resampling.NEAREST)
+        if state['journal_hint_hovered']:
+            if (journal_hint_context_allowed()
+                    and state['journal_hint_text'] is not None):
+                _draw_journal_hint(
+                    img, state['journal_hint_text'], journal_hud_rect,
+                    static_hud_layer.size)
+            else:
+                state['journal_hint_hovered'] = False
+                state['journal_hint_text'] = None
         photo = ImageTk.PhotoImage(img)
         holder['img'] = photo
         holder['frame'] = img
@@ -2628,6 +2678,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             window, text='Close journal', command=close_quest_journal).pack(pady=8)
         window.protocol('WM_DELETE_WINDOW', close_quest_journal)
         update_quest_journal()
+        if state['journal_hint_hovered'] or state['journal_hint_text'] is not None:
+            state['journal_hint_hovered'] = False
+            state['journal_hint_text'] = None
+            root.after_idle(refresh)
 
     def pull_quest_registrations():
         if state['done'] or state['current_quests'] is None:
@@ -3333,6 +3387,60 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             viewport_command_notice_label.configure(
                 text='Unsupported target: no command sent. ' + detail)
             viewport_command_notice_label.pack(before=viewport_controls)
+    def journal_hint_context_allowed():
+        if journal_hud_rect is None or static_hud_layer is None:
+            return False
+        secondary_window_open = any(state[name] is not None for name in (
+            'quest_window', 'global_map_window', 'trade_window', 'save_window',
+            'save_scene_window', 'spell_window', 'saved_owner_items_window'))
+        return _journal_hud_action_allowed(
+            scene.name, state, presentation.closed, secondary_window_open)
+
+    def clear_journal_hint():
+        changed = (state['journal_hint_hovered']
+                   or state['journal_hint_text'] is not None)
+        state['journal_hint_hovered'] = False
+        state['journal_hint_text'] = None
+        return changed
+
+    def load_journal_hint_text():
+        try:
+            from pak_reader import Pak
+            from ui_panel import gpanel_journal_hint_text
+            return gpanel_journal_hint_text(Pak(journal_hint_source_path))
+        except Exception:
+            # A missing or damaged source disables only this optional hint.
+            return None
+
+    def on_image_motion(event):
+        frame_size = holder.get('display_size')
+        image_rect = holder.get('image_rect')
+        if (frame_size is None or image_rect is None
+                or not journal_hint_context_allowed()):
+            if clear_journal_hint():
+                refresh()
+            return
+        image_point = image_point_to_frame(
+            image_rect, event.x, event.y)
+        inside = (
+            image_point is not None
+            and scaled_point_in_rect(
+                journal_hud_rect, image_point[0], image_point[1],
+                frame_size, static_hud_layer.size))
+        if not inside:
+            if clear_journal_hint():
+                refresh()
+            return
+        if state['journal_hint_hovered']:
+            return
+        state['journal_hint_hovered'] = True
+        state['journal_hint_text'] = load_journal_hint_text()
+        refresh()
+
+    def on_image_leave(_event):
+        if clear_journal_hint():
+            refresh()
+
     def on_image_click(event):
         frame_size = holder.get('display_size')
         image_point = None
@@ -3400,6 +3508,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['movement_after_id'] = None
 
     root.bind_all('<Key>', on_key)
+    if journal_hud_rect is not None:
+        label.bind('<Motion>', on_image_motion)
+        label.bind('<Leave>', on_image_leave)
     if movement is not None or journal_hud_rect is not None:
         label.bind('<Button-1>', on_image_click)
     if movement is not None:
@@ -4897,6 +5008,7 @@ def main(argv=None):
             play(scene, scale, args.output, dialogue_pages=pages,
                  levels_pak=levels, scripts_pak=scripts,
                  persons_pak=persons, sdb_pak=sdb,
+                 sdb_pak_path=os.path.join(data, 'sdb.pak'),
                  checkpoint_path=args.checkpoint_path,
                  resume_checkpoint_path=args.resume_checkpoint,
                  native_snapshot_id=args.native_snapshot)

@@ -434,6 +434,19 @@ session Journal without creating or consuming registrations; the labelled
 Journal control remains available. Screen-space hits map through the actual
 fitted image rectangle, not the clipped widget dimensions.
 
+The fitted `l1_3` Tk viewer also publishes a move-only PORT_ONLY hint over this
+control. It maps pointer motion through the actual fitted PhotoImage rectangle,
+then resolves the unique key `0x0d` from the exact `sdb\\hints.sdb` member of
+the configured `sdb.pak`; Iterations1182/1187 tie that key to object5's native
+dispatch, and the packaged text is `Журнал [J]`. The viewer reopens the source
+on each entry, so same-path source restoration is observed without a private
+cache reset. Leave, widget exit, invalid/missing/duplicate source records, or a
+blocked dialogue/inventory/secondary-window context clear or suppress only the
+hint. The existing Journal click remains unchanged; hovering never dispatches
+the action, plays audio, or mutates dialogue, diary, quest, owner, item, or
+movement state. Tooltip placement and timing are PORT_ONLY; native font,
+modal-layout, and timing parity are not claimed.
+
 Iteration1159's real-Tk scale-1 attempt is retained as a historical failure:
 the 4176x3132 `PhotoImage` was clipped by the 1924x910 label and no pointer
 input occurred. Iteration1160's ordinary real-Tk acceptance is captured in

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C051-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C051",
+  "next_cycle": "RE-C051",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 1188,
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188
+  ],
+  "review_path": "reviews/review-RE-C051-r3.md",
+  "review_sha256": "9ae039c360271c9b190c095086a3b84077f2630745482df53fe7033c37fe0f0c",
+  "next_plan_sha256": "872f76368b6af94ccf1ef4608581e4f709dbd7e34ace747425bc72d7ad37c273",
+  "global_plan_sha256": "2748564d7130fd5c898666e64a28f288b726e4b49ad1f583abec01d494fc45b6",
+  "user_actions_sha256": "806e4772a470f9519bc357da0c5dc9f2124e3a7e60a7503dca74ed24a6cebadb",
+  "reports_sha256": "46547e9a245d62ba3510be6f45f0651bff8cf4fa014ea3615609e5e926615b19",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r3.md",
+      "sha256": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r3.md",
+      "sha256": "afb448c75e5077052e6e552582c451b850cdf23585a5dfba1c20c3c0b81c536d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C051/revision3-closure.json",
+      "sha256": "50899b957b7e40a67b4dbd8b9bfb860f51524c671c90654aacfeb5c4b921b47b"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C051/revision3-closure.json",
+  "disposition_sha256": "50899b957b7e40a67b4dbd8b9bfb860f51524c671c90654aacfeb5c4b921b47b",
+  "verification_path": "reviews/archive/RE-C051/revision4-verification.json",
+  "verification_sha256": "038d7d267d91ef79b6ca0a7f3a7e4004bc8f759baa39a0463b1320f2b44ea599",
+  "recovery_path": "reviews/transitions/RE-C051-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "f66d04f744d61a60e82c924126fa0a849014fa9dce68b7f7f45ff1baf236f501",
+  "baseline_iteration": 1179,
+  "old_revision": 3,
+  "next_revision": 4,
+  "old_review_baseline": 1186,
+  "old_review_budget": 3,
+  "old_interval_starts_consumed": 2,
+  "old_interval_unused": 1,
+  "cycle_started_iterations": 9,
+  "partial_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187
+  ],
+  "completed_iterations": [
+    1188
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1180,
+    1188
+  ],
+  "first_unused_iteration": 1189,
+  "review_by_iteration": 1189,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 1,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C050-to-RE-C051.json",
+  "prior_activation_receipt_sha256": "8c62505b4594fd86610cc9a73988642e027200783339e5c2ea1d13d0546f9d1c",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original C051 outcome and unchanged acceptance. Use only the original remaining allocation1189 for a joined BOTH-scale consumer matrix with publication-connection-only ablation/restoration, actual supported-session non-mutation comparisons and a correctly scaled in-image adjacent control. Retain real-key recovery separately. No extra cycle capacity or native research; at10 close honestly and reselect.",
+  "state_alignment": [
+    "Before official verify-revision, default corrects stale factual STATE Iteration header1187 to1188 from the nine accounted reports; reviewer has not edited STATE.",
+    "Preserve completed canonical report1188 and all1180-1187 PARTIAL reports; add an explicit factual acceptance correction rather than rewriting history.",
+    "Sole NEXT: C051r4/G6,N1,baseline1179,review1188,9/10 preserved; repair only the named consumer-observation gaps in1189, then mandatory honest closure/reselection at10.",
+    "Historical r3 baseline1186,N3,2/3 consumption stays archived; r4 uses only its last unused allocation.",
+    "Do not dispatch a reporter or use closed-cycle activate; do not redispatch this completed review. Whole project incomplete."
+  ],
+  "default_commands": [
+    "Independently verify actual specialist bridge role/definition/success/usage/nonempty result; record real agent_id under default status ownership.",
+    "Correct factual STATE header to1188 and align its acceptance/NEXT before verify-revision.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C051-r3-to-r4.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C051-r3-to-r4.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned; reviewer label and files do not prove role invocation, definition identity, execution success, actual usage or nonempty final result.",
+  "unresolved_blocker": null,
+  "application_prerequisite": "Parent-owned factual STATE high-water correction1187->1188 is required before official verify-revision; do not change receipt baselines to match stale STATE.",
+  "research_prerequisite": null,
+  "reports_edit_scope": "Only metadata changed; every later byte, CRLF, nine starts and nine canonical bodies preserved.",
+  "official_verify_revision_executed": false
+}

@@ -60,6 +60,25 @@ def gpanel_journal_control(scripts_pak):
     return control
 
 
+def gpanel_journal_hint_text(sdb_pak):
+    """Resolve the unique native-confirmed Journal hint, or fail closed.
+
+    Object 5 dispatches hint key 0x0d; its source is the exact
+    ``sdb\\hints.sdb`` member. Duplicate, missing, or malformed data is not
+    eligible for display.
+    """
+    try:
+        from sdb_text import walk_sdb
+        records = walk_sdb(sdb_pak.read('sdb\\hints.sdb'))
+        matches = [text for key, text in records if key == 0x0d]
+    except Exception:
+        return None
+    if len(matches) != 1 or not matches[0].strip():
+        return None
+    return matches[0]
+
+
+
 def fit_render_size(frame_size, max_display_size, render_scale=1):
     """Fit one rendered frame to a shared scale-1 reference without upscaling."""
     def valid_size(size):

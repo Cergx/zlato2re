@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C051",
+  "cycle_closed": false,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "baseline_iteration": 1179,
+  "superseded_review_baseline": 1186,
+  "superseded_review_budget": 3,
+  "superseded_interval_iterations": [
+    1187,
+    1188
+  ],
+  "superseded_interval_consumed": 2,
+  "superseded_interval_unused": 1,
+  "review_baseline": 1188,
+  "review_budget": 1,
+  "iteration_range": [
+    1180,
+    1188
+  ],
+  "started_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188
+  ],
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188
+  ],
+  "counted_iterations": 9,
+  "partial_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187
+  ],
+  "completed_iterations": [
+    1188
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_report_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886",
+    "1183": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa",
+    "1184": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855",
+    "1185": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d",
+    "1186": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c",
+    "1187": "0b123337ba6046c09a4016eca9f1c83012dee1bcdba28a673cd473881cec9904",
+    "1188": "b732cb7e39eddbb6aab8f70185dc77ebcc22ab913c1f7869f999036f8a91e716"
+  },
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 1,
+  "first_unused_iteration": 1189,
+  "review_by_iteration": 1189,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C051-r3.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r3.md",
+      "sha256": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r3.md",
+      "sha256": "afb448c75e5077052e6e552582c451b850cdf23585a5dfba1c20c3c0b81c536d"
+    }
+  ],
+  "reason": "Implementation and source recovery are supported, but the unchanged acceptance lacks independent publication-connection ablation/restoration, full gameplay non-mutation observations, and a correctly scaled in-image adjacent control at scale2. Use only the one remaining original allocation; no new cycle or extra start."
+}

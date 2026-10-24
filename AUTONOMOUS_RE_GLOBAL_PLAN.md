@@ -133,25 +133,27 @@ Close early under material-route criterion,not at a falsely claimed hard ceiling
 No C050r5,other-save hunt,disconnected money fixture or renamed actor campaign.
 Review:reviews/review-RE-C050-r4.md;verbatim final inputs/closure under
 reviews/archive/RE-C050/. Required closed-C050 reporting precedes successor RE.
-**RE-C051r3/G6,N3**,original baseline1179,review1186,1180–1186=7/10:
-seven PARTIAL reports,no unfinished/failed/interrupted IDs;next1187,reviewby1189.
-Same source-backed Journal object5 hover outcome;acceptance remains FALSE.
-Packaged hints.sdb text and action5→key0x0d/event0x4f forwarding are supported
-static components;native874 independently shows the label at the candidate HUD
-location,not the internal object/event/receiver/provider join.1185–1186's16
-direct +0x9c setter calls pass0x32/0x33 in eight unowned contexts,not an object5
-registration/type contract. No new gameplay in1180–1186;optimization unmeasured.
-Decision:revise_approach. Prioritize one controlled native move/leave/re-entry
-observation with actual event/control identity,receiver branch and text provider;
-reuse existing gated disposable drive/observer,not a new framework or forced key.
-Only observed dependencies justify further static tracing;no repeated generic
-queue/field/type scans or another screenshot-only874 repetition. Then integrate
-source-backed move-only publication and the unchanged BOTH-scale consumer matrix.
-Only three starts remain;final possible interval ends by1189 or valid early review.
-At10 close honestly and reselect,not extend/rename the same hover campaign.
-Review:reviews/review-RE-C051-r2.md;receipt:reviews/transitions/RE-C051-r2-to-r3.json.
-All seven starts/reports preserved with verbatim r2 archives;no close/reset/reporter.
-Native timing/modal/art/shortcut parity remains unsupported;whole project incomplete.
+**RE-C051r4/G6,N1**,original baseline1179,review1188,1180–1188=9/10:
+eight PARTIAL reports and1188 completed,no unfinished/failed/interrupted/
+research-only IDs. Historical r3 baseline1186/N3 consumed2/3;preserved verbatim.
+Only1189 remains;this revision consumes that original unused allocation,not
+extra capacity. Same source-backed Journal hover outcome;acceptance still FALSE.
+1187 supports the bounded native payload5/event0x4f/same-receiver/key0x0d join,
+leave clear and re-entry. Its wrapper JSON failure remains;independent native
+input manifest and debugger cleanup support the retained observations.
+1188 adds visible configured-source Журнал [J] at fitted scales1/2,post-pan
+hover,ordinary Journal,real key refusal/exact same-path restore/rehover and
+clean Quit. It is PORT_ONLY publication,not native timing/modal/art parity.
+The final passing harness omits independent connection-only ablation and full
+gameplay non-mutation comparisons;its scale2 adjacent point868 is outside the
+512px image. A successful limited harness does not meet the unchanged contract.
+Decision:revise_approach;repair only that consumer matrix at BOTH scales in1189,
+preserving source refusal separately,all positive/continuation/exit evidence
+and original acceptance. No further native/type/field search or new subsystem.
+Review:reviews/review-RE-C051-r3.md;receipt:reviews/transitions/RE-C051-r3-to-r4.json.
+All nine starts/reports and finalr3 inputs preserved;no close/reset/reporter.
+At10 close honestly and reselect;no r5 or renamed hover campaign.
+Native shortcut/player identity and full project remain unsupported/incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -292,10 +294,11 @@ C049 exhausted ten starts without a native purchase or port transaction.
 SEF scr_inv/trade.scr remains a preview,not merchant identity,stock or prices.
 C050 closes PARTIAL at9/10 after its exact slot0 saved-record candidate fails;
 no actor/value/page join or newly executable money behavior. Preserve the
-single-save negative scope. C051 selects a distinct move-only Journal hint
-through the already identified object5 and existing fitted player infrastructure.
-Actual authored text/key/provider remains to be proven,then connected ordinary
-both-scale consumption;no screenshot-string constant or detached fixture.
+single-save negative scope. C051 now implements the distinct source-backed
+move-only Journal hint in the fitted ordinary player. Native1187 and source1188
+support its content/path;the unchanged full consumer acceptance is not yet met.
+Use only remaining1189 for connection-only restoration,actual non-mutation
+comparisons and scaled adjacent control in the complete BOTH-scale matrix.
 
 ## Strategy and major blockers
 
@@ -1020,10 +1023,22 @@ Parent verifies actual bridge role/definition/execution/usage/nonempty result,
 records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activate.
 Then ONE @task closed-C050 reporter with fresh parent-clock recorded_utc;
 verify unique complete result and bridge,acknowledge reporting BEFORE1180.
-C051r1/G6,N3,baseline/review1179,next1180,reviewby1182,zero starts. Distinct
+Historical C051 activation:r1/G6,N3,baseline/review1179,next1180,reviewby1182,zero starts. Distinct
 source-backed Journal HUD hover content→ordinary fitted player consumer;
 native874 hover comparison and existing object5 identity/hit/action are reuse,
 not proven text-provider semantics or permission to implement a literal fixture.
+
+Current C051 review:r3 achieved-outcome assessment keeps acceptance FALSE despite
+working1188 publication. Same-cycle r4/G6,N1,review1188 uses ONLY remaining1189
+for connection-only restoration,full supported-state comparisons and correctly
+scaled adjacent control in the original BOTH-scale matrix. No new native work.
+Verbatim finalr3 plan and all nine reports:reviews/archive/RE-C051/task-plan-r3.md
+and iteration-reports-through-r3.md;revision3-closure.json is cycle_closed:false.
+Ready receipt:reviews/transitions/RE-C051-r3-to-r4.json;review:reviews/review-RE-C051-r3.md.
+Default FIRST corrects stale factual STATE header1187→1188 and NEXT's acceptance
+claim,then verify-revision/revise after actual bridge verification. No activation,
+report reset or reporter. At1189/10 close honestly and select a distinct outcome.
+
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled. Common STOP,mode,single-primary and specialist routes
 unchanged. Reviewer leaves STATE/status/RESULTS_RU/evidence/implementation/LOOP

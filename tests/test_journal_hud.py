@@ -1,5 +1,6 @@
 """Consumer-visible contract for the one runtime-confirmed HUD Journal action."""
 import os
+import struct
 import sys
 import unittest
 
@@ -15,7 +16,7 @@ from automation.host_paths import resolve_host_path  # noqa: E402
 from input_play import _journal_hud_action_allowed  # noqa: E402
 from pak_reader import Pak  # noqa: E402
 from ui_panel import (fit_render_size, gpanel_journal_control,
-                      image_point_to_frame, rect_of,
+                      gpanel_journal_hint_text, image_point_to_frame, rect_of,
                       scaled_point_in_rect)
 
 
@@ -54,6 +55,44 @@ class JournalHudContract(unittest.TestCase):
                     b'OBJECT_END\n')
 
         self.assertIsNone(gpanel_journal_control(DriftedScripts()))
+
+    def test_journal_hint_requires_one_exact_native_sdb_record(self):
+        class HintSource:
+            def __init__(self, payload):
+                self.payload = payload
+                self.members = []
+
+            def read(self, member):
+                self.members.append(member)
+                return self.payload
+
+        def sdb_payload(*records):
+            result = bytearray(b'SDB ')
+            for key, text in records:
+                encoded = text.encode('cp1251')
+                result.extend(struct.pack('<II', key, len(encoded)))
+                result.extend(encoded)
+            return bytes(result)
+
+        source = HintSource(sdb_payload((0x0d, 'Журнал [J]')))
+        self.assertEqual(gpanel_journal_hint_text(source), 'Журнал [J]')
+        self.assertEqual(source.members, ['sdb\\hints.sdb'])
+        self.assertIsNone(gpanel_journal_hint_text(
+            HintSource(sdb_payload((0x0c, 'Журнал [J]')))))
+        self.assertIsNone(gpanel_journal_hint_text(
+            HintSource(sdb_payload(
+                (0x0d, 'Журнал [J]'), (0x0d, 'Другой текст')))))
+        self.assertIsNone(gpanel_journal_hint_text(
+            HintSource(b'SDB \\x0d\\x00')))
+
+        class MissingSource:
+            def read(self, _member):
+                raise KeyError('sdb\\hints.sdb')
+
+        self.assertIsNone(gpanel_journal_hint_text(MissingSource()))
+        archive = Pak(os.path.join(BASE, 'sdb.pak'))
+        self.assertEqual(gpanel_journal_hint_text(archive), 'Журнал [J]')
+
 
 
     def test_journal_hit_uses_fitted_photo_rect_at_both_display_scales(self):

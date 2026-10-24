@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "status": "owner_metadata_and_hashes_verified_before_ready_receipt",
+  "cycle_id": "RE-C051",
+  "revision": 4,
+  "decision": "revise_approach",
+  "baseline_iteration": 1179,
+  "review_baseline": 1188,
+  "N": 1,
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188
+  ],
+  "partial_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187
+  ],
+  "completed_iterations": [
+    1188
+  ],
+  "canonical_report_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886",
+    "1183": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa",
+    "1184": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855",
+    "1185": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d",
+    "1186": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c",
+    "1187": "0b123337ba6046c09a4016eca9f1c83012dee1bcdba28a673cd473881cec9904",
+    "1188": "b732cb7e39eddbb6aab8f70185dc77ebcc22ab913c1f7869f999036f8a91e716"
+  },
+  "archived_plan_byte_equal": true,
+  "archived_reports_byte_equal": true,
+  "active_reports_after_metadata_byte_equal": true,
+  "original_dependent_work_and_acceptance_byte_equal": true,
+  "all_nine_starts_and_reports_unchanged": true,
+  "one_remaining_original_allocation_only": true,
+  "budget_reaches_but_does_not_exceed_hard_max": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r3.md",
+      "sha256": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r3.md",
+      "sha256": "afb448c75e5077052e6e552582c451b850cdf23585a5dfba1c20c3c0b81c536d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C051/revision3-closure.json",
+      "sha256": "50899b957b7e40a67b4dbd8b9bfb860f51524c671c90654aacfeb5c4b921b47b"
+    }
+  ],
+  "owner_sha256_after": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "872f76368b6af94ccf1ef4608581e4f709dbd7e34ace747425bc72d7ad37c273",
+    "AUTONOMOUS_RE_REPORTS.md": "46547e9a245d62ba3510be6f45f0651bff8cf4fa014ea3615609e5e926615b19",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2748564d7130fd5c898666e64a28f288b726e4b49ad1f583abec01d494fc45b6",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "806e4772a470f9519bc357da0c5dc9f2124e3a7e60a7503dca74ed24a6cebadb"
+  },
+  "unchanged_pins": {
+    "AUTONOMOUS_RE_STATE.md": "ecf29b9e4e8b272d13769fa608003d88a928e85b781344449859559dbc183a4e",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81c5f55a33124afa2f3fb3511b8cb94f50574d660d97c1670a33b3973ac12c57",
+    "reviews/workflow-status.json": "b33c272dfdaa93e9a159bfe7d04c797c9ac2a512541db9923181745877da64b2",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "evidence/client-dialogue-cs-20261004.json": "07ed0e0b66d0a945056801195900184a325a860e7bb4b3d7f40ee95f8ef0bad9",
+    "replay/input_play.py": "3750f1864b11bd0491fe068bb108e9d3202aa7bbf22184fb2408d2a1ae643af6",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "tests/test_journal_hud.py": "72844eac3a00f70f044897ad12ed4f941f94f5fa52968b0749c8f8fbf4b3fbf3",
+    "replay/README.md": "fc86a9e43b37f640f47ff392ee6cebb38ee257125801ee823422a97768ec4947",
+    "runs/iteration1188-c051-journal-hover/acceptance.py": "7e40dfd0cbc13efa1bbc7ff00352d33e1e01affa0461785a6ac2ebd27a61f006",
+    "reviews/archive/RE-C051/iteration-reports-through-r1.md": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f",
+    "reviews/archive/RE-C051/iteration-reports-through-r2.md": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f",
+    "reviews/archive/RE-C051/revision1-closure.json": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa",
+    "reviews/archive/RE-C051/revision2-closure.json": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362",
+    "reviews/archive/RE-C051/revision2-verification.json": "8693d0c5bad64d235fb1ebb9717710bf902f7327b0db451043b895ffd1193bf2",
+    "reviews/archive/RE-C051/revision3-verification.json": "1233db13ae1f786c1bacc148c5fe35178cb3ebf6059a54da5636efeab74d6399",
+    "reviews/archive/RE-C051/task-plan-r1.md": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+    "reviews/archive/RE-C051/task-plan-r2.md": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b",
+    "reviews/transitions/RE-C051-r2-to-r3.json": "2ea5b5e5d7255c85cf41767c52b9c92f2695f4659c6884cd596c2517870ec4d9",
+    "reviews/transitions/RE-C050-to-RE-C051.json": "8c62505b4594fd86610cc9a73988642e027200783339e5c2ea1d13d0546f9d1c"
+  },
+  "review_path": "reviews/review-RE-C051-r3.md",
+  "review_sha256": "9ae039c360271c9b190c095086a3b84077f2630745482df53fe7033c37fe0f0c",
+  "both_scale_retained_code_pins_match_current": true,
+  "report_reset": false,
+  "cycle_closed": false,
+  "reporter_required": false,
+  "runtime_tests_builds_or_re_started": false,
+  "parent_state_alignment_required": {
+    "observed_iteration_header": 1187,
+    "required_iteration_header": 1188,
+    "report1188_outcome": "completed",
+    "canonical_report_rewrite": false,
+    "reason": "Official verify-revision requires the review baseline to equal factual STATE high-water. STATE ownership belongs to default; this reviewer leaves it untouched."
+  },
+  "official_verify_revision_executed": false,
+  "application": "Default verifies bridge, corrects factual STATE header and NEXT acceptance claim, then verify-revision/revise; pending status remains unchanged."
+}

@@ -22098,5 +22098,55 @@
     "state_lessons_added": 0,
     "state_max_lesson": 136,
     "state_lesson_count": 135
+  },
+  "PRODUCT_ITERATION_1188_C051_JOURNAL_HOVER": {
+    "iteration": 1188,
+    "cycle": "RE-C051",
+    "revision": "r3/G6",
+    "outcome": "COMPLETED",
+    "question": "Does the source-backed Journal object5 hint work in the existing fitted L1_3 player and pass the real-Tk consumer matrix at scales 1 and 2?",
+    "implementation": {
+      "files": [
+        "replay/ui_panel.py",
+        "replay/input_play.py",
+        "tests/test_journal_hud.py",
+        "replay/README.md"
+      ],
+      "source": "Configured sdb.pak; unique nonblank sdb\\hints.sdb key 0x0d resolves to Журнал [J]. The viewer opens the configured archive on hover entry, fails closed on unavailable or invalid source, draws in fitted image coordinates, and clears on exit or unsupported dialogue context. Existing Journal action remains unchanged.",
+      "native_basis": "Iteration1187 evidence establishes the bounded object5 -> event payload 5 -> receiver -> text-key consumer join; this implementation is PORT_ONLY and does not claim native tooltip timing/font/modal parity."
+    },
+    "acceptance": {
+      "runs": [
+        "runs/iteration1188-c051-journal-hover/attempt3/scale1/acceptance.json",
+        "runs/iteration1188-c051-journal-hover/attempt3/scale2/acceptance.json"
+      ],
+      "scales": {
+        "1": "passed",
+        "2": "passed"
+      },
+      "each_run_phases": 22,
+      "visible_source_text_pixel_match": 1.0,
+      "configured_sdb_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "ablation_archive_sha256": "1520615c6181166de0ec8f14f6d0faf135f7c98212dcebd9c553c35756a5f6b0",
+      "source_key_refusal_and_same_path_exact_restore": true,
+      "retry_without_cache_reset": true,
+      "pointer_entry_leave_reentry_adjacent_outside_and_post_pan": true,
+      "journal_action_and_kotar_dialogue_remain_usable": true,
+      "dialogue_suppresses_hint": true,
+      "visible_quit_mainloop_return_root_destroyed_and_no_callback_exceptions": true,
+      "configured_source_unchanged": true,
+      "cursor_restored": true
+    },
+    "verification": {
+      "focused_tests": "python -m unittest tests.test_journal_hud -v: 5 passed",
+      "full_suite": "python -m unittest discover -s tests -v: 493 passed",
+      "compile": "python -m py_compile runs/iteration1188-c051-journal-hover/acceptance.py replay/input_play.py replay/ui_panel.py tests/test_journal_hud.py: passed"
+    },
+    "method_adjustments": "Two earlier post-pan direct-pointer harness attempts did not establish hover; final attempt starts from an explicit off-target in-image position before actual pointer entry and passes at both scales. Earlier failed artifacts retained.",
+    "limits": [
+      "Native tooltip timing, placement, font, and modal parity remain unverified; PORT_ONLY.",
+      "The viewer-designated player sprite identity remains UNKNOWN."
+    ],
+    "next": "Submit the achieved bounded C051 acceptance for fresh independent review through re-strategist @slow; do not claim whole-project completion."
   }
 }

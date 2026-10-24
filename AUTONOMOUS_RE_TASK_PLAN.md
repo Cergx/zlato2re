@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C051","revision":3,"status":"active","type":"source-backed read-only Journal HUD hover hint","global_milestone":"G6","baseline_iteration":1179,"review_baseline":1186,"N":3,"latest_review":"reviews/review-RE-C051-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C051","revision":4,"status":"active","type":"source-backed read-only Journal HUD hover hint","global_milestone":"G6","baseline_iteration":1179,"review_baseline":1188,"N":1,"latest_review":"reviews/review-RE-C051-r3.md"} -->
 
 # RE-C051 — One source-backed Journal hover hint in the ordinary player
 
@@ -10,13 +10,14 @@ read-only hint and ordinary continuation at scales1/2. This independently useful
 discoverability behavior is NOT C050 money/actor admission, C049 purchase,
 C048 Journal-action re-acceptance or a general tooltip framework.
 
-C051r3/G6,N3,original baseline1179,review baseline1186;1180–1186 are
-seven PARTIAL reports,7/10 unique starts,no unfinished/failed/interrupted IDs.
-The r2 interval1183–1186 consumed4/4. First unused1187;reviewby1189 or
-standing early criteria. Only three cycle starts remain;this is the final
-possible interval,not three mandatory query stages. At10 starts close honestly.
-Preserve every start/report;source→required producer→implementation→consumer
-remains one outcome with unchanged acceptance below.
+C051r4/G6,N1,original baseline1179,review baseline1188;1180–1188 are
+nine unique starts:1180–1187 PARTIAL,1188 completed,no unfinished/failed/
+interrupted/research-only IDs. Preserve the superseded r3 interval's baseline1186,
+N3 and2/3 consumption in its verbatim archive. Its single unused allocation
+is the ONLY remaining cycle start:1189. This revision adds no cycle capacity.
+Review at1189/10 starts and close honestly;no further extension or renamed campaign.
+Source→required producer→implementation→consumer remains the same outcome,
+with the original dependent work and acceptance below unchanged.
 C050 CLOSED PARTIAL finalr4/G2,baseline1170,review1178/N2,1171–1179=9/10:
 eight PARTIAL,FAILED1173,no unfinished IDs. Final interval used1/2;one start
 remains unused,not transferred or justification for r5/renamed money work.
@@ -47,53 +48,58 @@ labelled Journal control;do not create another panel,loader or hit mapper.
 1180–1182 identify packaged hints.sdb key0x0d text Журнал [J],the hint reset
 and FUN_12059dd8 action5→key0x0d table. Event0x4f forwards its first dword
 through FUN_1205625c/FUN_1204bf94 to the setter;FUN_12059f88 consumes the key.
-The object has no authored hint field. Exact object5 event identity,move/leave
-semantics,receiver/provider continuity and applicable handler branch remain
-UNPROVEN. Matching action5/object ID5 is correlation,not admission.
+1187's pixel-gated native target captures payload5/code0x4f,the handler and
+same-receiver consumer with key0x0d/action5;leave clears the pair,re-entry
+restores it. Its wrapper FAILED after capture with JSONDecodeError;retained
+phase records,debugger restore/detach and independent native-input cleanup
+support the bounded join,not a successful wrapper or general tooltip semantics.
+Widget factory/type and native font/timing/modal/keyboard-J parity stay unknown.
 
-1183 inspected keyboard/follow-on paths,not the hover producer.1184 re-read
-native874's visible response,not a new event/state capture.1185–1186 recover
-the +0x9c setter and all16 recorded direct references:each of eight pairs passes
-0x32/0x33,all caller owners UNKNOWN. This is not a type/registration join.
-The five-module ASCII-token zero is encoding/file-bounded;the output-capped
-field query did not verify. No gameplay or hint publication was added.
+1188 implements real configured-source resolution on entry and fitted-image
+publication in replay/ui_panel.py and replay/input_play.py. Its final attempt3
+scale1/2 manifests and screenshots support visible content,entry/exit/re-entry,
+post-pan target,ordinary Journal open/close,same-path key refusal/exact restore/
+ordinary rehover without cache reset,admitted Kotar page and clean visible Quit.
+Both earlier failed post-pan attempts remain failures,not extra RE starts.
+Reported focused5/full493 tests are retained evidence,not rerun by this reviewer.
 
-## r3 interval route and progress discipline
+## r4 final allocation: observe the unchanged consumer invariants
 
-Decision:revise_approach;same cycle,outcome and acceptance. Use controlled
-native hover observation to discriminate the actual path instead of pursuing
-unjoined +0x9c/type setters. This route is not yet executed or guaranteed.
-After parent verification/application and fresh live mode/STOP/sole-primary
-gates,reuse existing disposable gated drive and observer tooling. A verified
-existing disposable session may be reused;otherwise a bounded owned launch
-is allowed in USER_AWAY_RUNTIME_ALLOWED. Do not turn attach-only procedure
-limits or optional UA-C023-ATTACH into a new user-start/PID requirement.
+Decision:revise_approach;same open cycle,outcome and acceptance. The hint works,
+but the reported matrix is narrower than acceptance. Use ONLY1189 to repair
+the retained consumer harness and run one joined final matrix at BOTH scales.
+No new native observation,static search,tooltip framework or gameplay expansion.
+Reuse all1187/1188 source/native evidence and the existing ordinary player.
 
-Capture off-target→object5 move-only hover→leave→re-entry with adjacent
-contrast and visible screenshot gates. Pair input slices with actual selected
-control/event payload,receiver/state and the text lookup/result. Start from
-retained FUN_1205625c/FUN_1204bf94 and FUN_12059f88 contracts;identify the
-actually traversed branch and provider,not an assumed event0x4f or native type6.
-Read-only staged memory is preferred;existing bounded debugger observation
-may resolve transient dispatch with break-time samples and verified exact
-restore/detach/owned cleanup. No forced setter,key,object,click or memory state
-to manufacture the join. Addresses require current module/instance validation.
+1. Add a distinct publication-CONNECTION-only ablation with pristine source
+   still resolving Журнал [J]. Disable only hint rendering/publication,not the
+   loader,Journal action,whole input binding or session. Ordinary pointer hover
+   must visibly lack the hint while Journal and scene remain usable. Restore
+   that exact connection and actually leave/rehover in the SAME session.
+   The existing real-file missing-key arm remains a SEPARATE required-input
+   refusal/restoration/retry arm;it cannot stand in for connection ablation.
+2. Observe actual session diary,quest registrations/pending work,dialogue state,
+   current owner/items and movement/player state before/after pure hover/leave/
+   re-entry and their refusal/ablation/restoration phases. Compare supported
+   values,not only the gate's done/walking flags,empty Journal text or file hashes.
+   Deliberate Journal/pan/dialogue commands may change their own UI state;take
+   comparison snapshots around the hover operations,not across intentional actions.
+3. Scale the adjacent in-image point from the ACTUAL fitted object rectangle.
+  1188 uses RECT[0]-1=868 at both scales;scale2 width512 makes that an outside
+   image probe,not an adjacent control. Record an actual in-image neighbor and
+   assert the pointer/widget/image mapping. Retain the separate outside/exit arms.
+4. Keep positive/post-pan/source-recovered visible screenshots and independent
+   packaged/native content comparison,ordinary Journal and supported dialogue
+   continuation,finite relevant source/input pins and visible normal Quit with
+   returned mainloop,destroyed root and zero callback exceptions. Distinct new
+   attempt/scale/arm paths;never overwrite1188 or hide its failed attempts.
 
-Only follow a remaining static dependency when the observed receiver/return/
-provider narrows it concretely. Do not require the whole GUI factory,engine or
-all16 unowned callers if a bounded object/event/source contract is supported.
-No more generic queue/field/reset scans,ASCII-token variants,0x9c callsite
-enumeration or launch merely to repeat874. Failed capture/zero hits is a method
-result,not absence;repair local gating/query issues within the same target.
-
-Once the exact required join is supported,continue directly into the existing
-source-backed integration and BOTH-scale consumer matrix;combine stages where
-practical. No disconnected fixture,hardcoded candidate label/key or weakened
-acceptance. If the route becomes materially invalid or equivalent failures
-leave no useful in-plan alternative,review early and close/reselect honestly;
-otherwise review by1189. No r4 extension past10,renamed hover campaign or
-automatic stop at an ordinary iteration boundary. Timing,placement and
-conservative modal policy remain PORT_ONLY;optimization remains unmeasured.
+Fix local harness issues within1189;stages are not separate starts. No acceptance
+weakening,manual private-cache recovery or source failure relabelled connection
+ablation. At10 starts close completed only if original acceptance is observed;
+otherwise close partial with exact gaps and select a distinct useful outcome.
+Timing,placement and conservative modal policy remain PORT_ONLY;optimization
+unmeasured. Whole project incomplete. No user-only prerequisite or new prompt.
 
 ## Dependent work and checkpoints
 
@@ -155,11 +161,11 @@ repair,C045 removal,C023 travel,C024 voice,C020 terrain or C029 appearance.
 C012/C013/P382 remain paused. No natural-start/world restore/full VM/full-game
 claim,tooltip-system rewrite,keyboard shortcut,other HUD action or audio work.
 
-Review by1189 or early ONLY on achieved outcome,materially invalidated route/
-scope,necessary protected-file change or repeated equivalent failures without
-useful in-plan alternative. Local parser/harness/query issues permit repair
-and method change within this target,not review per query. At10 starts close
-honestly and choose a different outcome;never reset/rename to gain budget.
+Review at1189/10 starts,or early ONLY on achieved outcome,materially invalidated
+route/scope,necessary protected-file change or repeated equivalent failures
+without useful in-plan alternative. Repair local harness issues in that start.
+At the hard ceiling close honestly and choose a different outcome;no r5,
+renamed hover campaign or accounting reset.
 
 Resolve paths through automation.host_paths;guard every write. Inputs immutable,
 game/runtime writes only disposable/work,controlled artifacts under project runs/.
@@ -170,18 +176,20 @@ LOOP unchanged:stable policy is not objectively stale.
 
 ## Revision and parent handoff
 
-Review:reviews/review-RE-C051-r2.md;decision:revise_approach,same open cycle.
-Verbatim prior plan/reports:reviews/archive/RE-C051/task-plan-r2.md and
-iteration-reports-through-r2.md;revision2-closure.json declares cycle_closed:false.
-Recovery:reviews/transitions/RE-C051-r2-to-r3.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C051-r2-to-r3.json.
+Review:reviews/review-RE-C051-r3.md;decision:revise_approach,same open cycle.
+Verbatim prior plan/reports:reviews/archive/RE-C051/task-plan-r3.md and
+iteration-reports-through-r3.md;revision3-closure.json declares cycle_closed:false.
+Recovery:reviews/transitions/RE-C051-r3-to-r4.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C051-r3-to-r4.json.
 No report reset,cycle closure,closed-cycle activation or reporter inputs.
 REPORTS changes ONLY its required metadata line;all later bytes stay verbatim.
 
-Default verifies actual specialist bridge role/identity/success/usage/result,
-records real agent_id,runs verify-revision,aligns factual STATE/sole NEXT and
-applies revise. Keep Iteration1186 and all seven PARTIAL starts;next unused1187
-only after gates clear. Do not dispatch this completed review again. Pending
-review blocks RE;reviewer does not activate,apply revision or start1187.
-Existing native driver continues under standing authorization;no new primary,
-prompt or policy. Review no later than1189;at the hard ceiling close honestly.
+Default verifies actual specialist bridge role/identity/success/usage/result and
+records its real agent_id. FIRST repair factual STATE header1187→1188 and add the
+review's acceptance correction without rewriting the completed canonical report.
+Then verify-revision,align sole NEXT and apply revise. Preserve all nine starts,
+baseline1179 and historical r3 baseline1186/N3. Next unused1189 only after gates
+clear;pending review blocks RE. Do not redispatch this completed review.
+Reviewer does not edit STATE,status or implementation,apply revision,start RE,
+run runtime/tests/builds,spawn agents,stage or commit. Existing native driver
+continues under standing authorization;no new primary,prompt or policy.

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C051","revision":3,"review_baseline":1186,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C051","revision":4,"review_baseline":1188,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -95,4 +95,14 @@ Iteration1186 (RE-C051 r2/G6) PARTIAL. Seven focused read-only Ghidra listings c
 
 <!-- re-report {"iteration": 1187, "iteration_id": "Iteration1187", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "0b123337ba6046c09a4016eca9f1c83012dee1bcdba28a673cd473881cec9904"} -->
 Iteration1187 (RE-C051 r3/G6) PARTIAL. The fresh screenshot-gated disposable L1_3 run confirmed `Журнал [J]` at packaged GPanel object5. Break-time Client.dll samples captured event-node payload5/code0x4f through FUN_1205625c and FUN_1204bf94 to FUN_12059f88 on the same receiver with key0x0d/action5; the native leave event cleared that pair, adjacent contrast had no event, and re-entry restored the state. The independent native-input manifest records all16 route steps changed, COMPLETED, debugger restoration/detach, HKCU restoration, disposable reset and no cleanup errors; the baseline manifest hash matched before/after. The observer wrapper raised JSONDecodeError only after all phases were captured; its retained phase data and separate input manifest support the observation. This closes the bounded source/provider join, not the port feature or real-Tk acceptance. No production code or permanent tests changed. Evidence: evidence/client-dialogue-cs-20261004.json:PRODUCT_ITERATION_1187_C051_JOURNAL_HOVER and runs/iteration1187-c051-object5-hover-observation-retry4/.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1188, "iteration_id": "Iteration1188", "cycle_id": "RE-C051", "started_utc": "2026-10-24T13:13:50.640129+00:00"} -->
+
+<!-- re-report {"iteration": 1188, "iteration_id": "Iteration1188", "cycle_id": "RE-C051", "outcome": "completed", "body_sha256": "b732cb7e39eddbb6aab8f70185dc77ebcc22ab913c1f7869f999036f8a91e716"} -->
+Iteration1188 completed the source-backed Journal hover integration in the existing PORT_ONLY fitted L1_3 player. The configured `sdb.pak` resolves the unique nonblank `sdb\hints.sdb` key `0x0d` to `Журнал [J]`; the player reads it on actual hover entry, draws within the fitted image, and fails closed when the required key is absent. The existing Journal action remains available. Native object5/event/text-consumer evidence is carried forward from Iteration1187; this does not claim native tooltip timing, font, placement, or modal parity.
+
+The real-Tk consumer matrix passed at scales 1 and 2 in `runs/iteration1188-c051-journal-hover/attempt3/scale1/acceptance.json` and `.../scale2/acceptance.json`. Both manifests record visible source text, off-target/leave/re-entry and adjacent/outside-image rejection, unchanged fitted HUD target after pan, ordinary Journal open/close, usable Kotar dialogue with hint suppression, same-path missing-key refusal, byte-exact source restore and same-session rehover without cache reset, visible Quit, returned mainloop, destroyed root, restored cursor, unchanged configured source, and zero callback exceptions. Two earlier attempts did not establish post-pan hover after a direct pointer jump from the Pan control; those artifacts remain preserved. The passing attempt used a real pointer off-target-to-target entry after pan.
+
+Verification: focused tests `python -m unittest tests.test_journal_hud -v` passed (5 tests); full suite `python -m unittest discover -s tests -v` passed (493 tests); `py_compile` passed for the harness and changed Python files. The bounded C051 acceptance is submitted for fresh independent review; this does not establish whole-project completion. The viewer-designated player identity remains UNKNOWN.
 <!-- /re-report -->
