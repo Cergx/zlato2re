@@ -96,3 +96,11 @@ A bounded exact PAK resolver check found no direct dialogue key/stem `L0.P1044_Z
 
 The global actor-to-dialogue-key/entry-state producer, same-session actor/current-Hero-owner/reference812 join, native money predicate/page, and intended-consumer integration remain unresolved. No runtime, input, save/archive census, code, or tests changed. C050 acceptance and project completion remain false. Next: resume the named global producer route in Iteration1178; the N=3 review checkpoint is due by 1178.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1178, "iteration_id": "Iteration1178", "cycle_id": "RE-C050", "started_utc": "2026-10-24T08:26:18.856792+00:00"} -->
+
+<!-- re-report {"iteration": 1178, "iteration_id": "Iteration1178", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "aac51e4606ee59f2f46f1cce78c37993ccfccd4c355542f3cdf9267a78ae4311"} -->
+Iteration1178 — RE-C050 r3/G2 — PARTIAL. A bounded native trace recovered a type-2 actor dialogue-key restore path through the slot-save BT_HERO reader. Capstone confirms FUN_14018f7c installs vtable 0x1408e4a8; FUN_1403210c loads BT_HERO records, creates type-2 actors, and calls slot +4 at 0x14032522. Section-mapped bytes at vtable+4 (0x1408e4ac) are 58 e7 01 14, targeting FUN_1401e758. Its string-input helper result is length-limited to 0x103 and a 0x108-byte length-plus-buffer record is copied to actor+0x267c, with text beginning at +0x2680. The retained consumer passes actor+0x2680 to FUN_140441d8.
+
+This establishes save restoration of the dialogue-key text field, not the initial scene/global producer. No binding to L0.P1044_Zemfira or D143, same-session actor/current-Hero-owner/reference812 join, native money branch/page, or consumer integration was recovered. No runtime, input, new save/archive census, production code, or tests. Initial C050 acceptance and project completion remain false. Iteration1178 is the third start since baseline1175; the mandatory interval review is now due.
+<!-- /re-report -->

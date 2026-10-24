@@ -21094,5 +21094,48 @@
       "No conclusion that the global actor does not dispatch to D143; producer and identity remain UNKNOWN.",
       "C050 initial acceptance and whole-project completion remain false."
     ]
+  },
+  "C050ITERATION1178TYPE2DIALOGUEKEYSAVEREADER": {
+    "iteration": 1178,
+    "cycle": "RE-C050 r3/G2",
+    "outcome": "partial",
+    "status": "type-2 dialogue-key save restoration recovered; initial global actor producer unknown",
+    "slot_save_reader": {
+      "function": "FUN_1403210c",
+      "scope": "slot-save loader constructs Saves_slot_%d_sav and selects BT_HERO; the record loop creates type-2 actors and invokes vtable slot +4 with the BT_HERO stream",
+      "factory_call": "0x1403250b calls FUN_1405c83c(2)",
+      "indirect_call": "0x14032522 calls dword ptr [eax+4] after loading the new actor vptr"
+    },
+    "type2_dialogue_text_field": {
+      "constructor": "FUN_14018f7c stores vptr 0x1408e4a8 at 0x14018fb5 and initializes length at +0x267c / first text byte at +0x2680",
+      "vtable_base": "0x1408e4a8",
+      "slot": "+0x04",
+      "slot_va": "0x1408e4ac",
+      "slot_bytes": "58 e7 01 14",
+      "slot_target": "FUN_1401e758 at 0x1401e758",
+      "stream_helper": "FUN_14001214(param_1) supplies null-terminated text; function measures at most 0x103 bytes",
+      "copy": "0x42 dwords (0x108 bytes) from a 4-byte length plus 260-byte text buffer to this+0x267c; text begins at this+0x2680",
+      "consumer": "Server.dll 0x140441b7 passes actor+0x2680 to FUN_140441d8, which formats scripts/dialogs/%s.cs"
+    },
+    "verification": {
+      "pe_mapping": "tools/pe_map.py maps Server.dll VA 0x1408e4ac to file offset 0x824ac; bytes 58e70114 decode little-endian to 0x1401e758",
+      "capstone": "tools/pedis.py verified the constructor vptr store, factory/indirect callsite, and the source-string/copy sequence at 0x1401e9c4-0x1401ea3b",
+      "ghidra_readonly_copy": "run_readonly_project_copy.py passed marker verification, per-file hashes unchanged, cleanup verified; run-manifest.json records the query"
+    },
+    "limits": [
+      "This proves a type-2 actor save-restore path for the dialogue text field, not the initial scene/global producer.",
+      "No source-level binding to L0.P1044_Zemfira or D143, same-session actor/current-Hero-owner/reference812 join, native money predicate/page, or consumer integration.",
+      "No runtime, input, new save/archive census, production code, or tests. Initial C050 acceptance and whole-project completion remain false."
+    ],
+    "artifacts": {
+      "product": "runs/iteration1178-c050-type2-producer/product-iteration-1178.json",
+      "report": "runs/iteration1178-c050-type2-producer/iteration-report.md",
+      "caller_decompile": "runs/iteration1178-c050-type2-producer/caller-1403210c.log",
+      "slot_query": "runs/iteration1178-c050-vtable-slot04/run-manifest.json",
+      "slot_query_output": "runs/iteration1178-c050-vtable-slot04/query-console.log:44-586",
+      "mapped_bytes": "runs/iteration1178-c050-type2-producer/vtable-slot04-pe-map.txt",
+      "capstone": "runs/iteration1178-c050-type2-producer/type2-constructor-capstone.log; save-loader-callsite-capstone.log; pedis-1401e758.log",
+      "consumer": "evidence/native-server-full-disassembly-20260916.txt:84606-84612"
+    }
   }
 }
