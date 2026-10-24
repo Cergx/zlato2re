@@ -111,10 +111,19 @@ r1=1/4,r2=1/3,baseline1158,final review1159/N3. Both-scale actual pointer
 empty→farewell→dated diary,pan-invariant hit,refusal/ablation/restoration/retry
 and visible clean Quit accepted after bounded production L1_3 fit. Native
 Journal-panel/active-dialogue parity and diary causality remain unknown.
-**RE-C049r2/G3,N3**,original baseline1160,review1164,new0/3,cycle4/10;
-1161–1164 all PARTIAL,acceptance_met:false,next1165,reviewby1167.
-Revise from unrelated save previews to source-led P388/slot8 dialogue admission,
-then unchanged native purchase,required producers and both-scale live consumer.
+**RE-C049 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1161–1170=10/10.**
+Ten PARTIAL canonical reports,no unfinished/failed/interrupted/research-only IDs;
+intervals4+3+3,baseline1160,final review1167/N3. P388 source/live identity and
+Client13 source/hover association supported,not ordinary dialogue/trade/Buy.
+1169's one-VA direct-reference zero is bounded;1170's affine median-hit
+estimator fails11 held-out controls(0/11 within12px),not all projection models.
+No transaction or newly executable port behavior;preview remains preview.
+Park original acceptance and unresolved Client34 projection/ordinary admission/
+same-session before-after Buy. No r4 or renamed merchant-targeting hunt.
+**RE-C050r1/G2,N4**,baseline/review1170,zero starts,first1171,reviewby1174:
+recover the actual D143 `money` producer/owner binding,connect one supported
+read-only initial page,and verify ordinary both-scale consumer/recovery.
+Distinct data dependency,not a payment or weaker C049 completion.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -251,10 +260,12 @@ C048 CLOSED COMPLETED is a DISTINCT single HUD action integration,not native
 Journal parity.1159's clipped-image diagnostics remain failures before input.
 1160 provides genuine1024x768/512x384 fitted images,readable ordinary controls,
 actual-image hit mapping and both-scale live calculated diary acceptance.
-C049 moves to a missing gameplay transaction,not another HUD/layout campaign:
-ONE ordinary native merchant buy,real wallet/recipient/stock/price producers,
-supported admitted implementation and intended-consumer verification. Existing
-SEF scr_inv/trade.scr preview does not prove merchant identity or owned stock.
+C049 exhausted ten starts without a native purchase or port transaction.
+SEF scr_inv/trade.scr remains a preview,not merchant identity,stock or prices.
+C050 instead targets a concrete unsupported read-only D143 money dependency
+through the existing admitted owner/entry/delivery/presentation consumer.
+Existing money accessors are reuse candidates,not proof of script semantics;
+the eligible session must supply source,actor/area,entry variables and owner.
 
 ## Strategy and major blockers
 
@@ -895,22 +906,41 @@ active-dialogue refusal,dispatch-only ablation/labelled alternative/restored
 retry and visible clean Quit satisfy the ORIGINAL bounded acceptance.
 Native Journal-panel/general HUD/active-dialogue parity and diary causality
 remain unknown. Comparative optimization unmeasured;no exhaustive input audit.
-C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10,next1165,
-reviewby1167;all1161–1164 PARTIAL,no unfinished/failed/interrupted/research-only IDs.
-One supported ordinary merchant purchase must debit the actual buyer and change
-recipient/stock,with all required producers and the real both-scale consumer.
-1161's P388/slot8 source candidate remains unadmitted;1162's NPC click opened no
-dialogue/trade;1163/1164 only reached guardhouse/temple scenes. No gameplay added.
-Correct the operational method:derive the P388 trade-bearing visible answer and
-conditions,identify/reacquire the live target in a settled current-camera frame,
-then follow gated ordinary dialogue/Buy with same-session before/after sampling.
-Menu-only slot batches and old[735,210] move-only input do not provide that gate.
-No unrelated save-preview campaign;fallbacks need a source-backed merchant join.
-Do not invent merchant/stock/prices from SEF tuples or mix foreign wallet/owner
-identities. Full trade/equipment/VM is unnecessary. Comparative optimization
-unmeasured;this method revision promises no speedup. Six cycle starts remain;
-three authorized now,at most three later only after another verified review.
-All parked earlier outcomes remain parked;prior verdicts/counts unchanged.
+C049 closes PARTIAL finalr3/G3,1161–1170=10/10,all ten PARTIAL reports,
+no unfinished/failed/interrupted/research-only IDs;original acceptance false.
+R1's unrelated save previews did not admit a merchant.1165's P388 source
+route and1166/1167 live resource/name identity are retained inputs,not a shop.
+1167's4253 hover samples hit11 other IDs and no34;non-exhaustive,not absence.
+1168 source-admitted Client13 and passed its fresh identity/hover gate,but
+the actual post-click market PNG has no dialogue/trade panel. Hit identity
+is not activation/range semantics. No buyer/offer/price/wallet/item/stock
+before-after bracket or ordinary Buy exists.1169's zero direct references
+to one owner VA excludes neither computed nor dynamic access.1170's
+leave-one-ID-out affine median-hit estimator fails its11 positive controls:
+0/11 within12px,1/11 within24px,median141.051px,max312.794px. This rejects
+only that estimator;Client34 projection stays UNVERIFIED. No fresh runtime
+target/identity gate or interaction in1170. No newly playable transaction.
+Hard ceiling requires honest closure,not a targeting-only successor.
+Ten starts/zero transaction/consumer observations and4253 samples are workload
+proxies;comparative CPU/time/token/cost optimization remains unmeasured.
+
+C050r1/G2,N4,baseline/review1170,first1171,reviewby1174 selects a DISTINCT
+read-only current-owner money→source-selected initial dialogue outcome.
+product1049 records the unsupported D143 `money` comparison;current strict
+evaluator excludes it. Existing owner/save money accessors and entry/delivery/
+presentation are useful reuse,not a native semantic join. Recover exact node/
+caller/actual producer/numeric gates and one coherent eligible saved session;
+connect only the proven path,then actual both-scale entry/display/non-mutation,
+connection-only ablation,real-input refusal/exact restoration/retry and
+ordinary continuation. Fixture/scalar dumps are intermediate. Native initial
+page comparison where available is separate from actor activation/reply parity.
+Do not splice foreign wallets into RL_5,default absent money,seed state or
+alias script money to an accessor without native proof. No full VM/natural start.
+C049 Client34 projection/visibility/pick,ordinary dialogue/trade and SAME-session
+offer/price/wallet/owned-item/stock before-after Buy remain parked prerequisites,
+not C050 work. Future trade needs a new independently supported executable route;
+no automatic return,renamed purchase budget or retroactive C049 upgrade.
+All other parked outcomes remain parked;prior verdicts/counts unchanged.
 Either operator-selected native environment may continue after verified handoff;
 an explicit continue selects its receiving environment,never two primaries.
 Prior native stop/exit,request/child inactivity,owner/session/process reconciliation
@@ -933,24 +963,25 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C049-r1.md`,**revise_approach**,
-acceptance_met:false,cycle_closed:false,whole project incomplete.
-C049 r1 plan and pre-r2 REPORTS archived VERBATIM under reviews/archive/RE-C049/;
-revision1-closure.json preserves1161–1164,all PARTIAL and cycle4/10.
-Recovery:reviews/transitions/RE-C049-r1-to-r2.pre-revision.json.
-Ready revision LAST:reviews/transitions/RE-C049-r1-to-r2.json.
+Latest review:`reviews/review-RE-C049-r3.md`,**close_partial**,
+acceptance_met:false,cycle_closed:true,whole project incomplete.
+Final C049r3 plan and all ten reports archived VERBATIM under
+reviews/archive/RE-C049/;closure.json reconciles stale pre1168 seven-start prose.
+Prior r1/r2 revision artifacts remain immutable,cycle_closed:false for revisions.
+Recovery:reviews/transitions/RE-C049-to-RE-C050.pre-transition.json.
+Ready transition LAST:reviews/transitions/RE-C049-to-RE-C050.json.
+Closed-C049 reporter inputs:reviews/archive/RE-C049/reporter-inputs.json.
 Parent verifies actual bridge role/definition/execution/usage/nonempty result,
-records real agent_id,verify-revision,aligns STATE/sole NEXT,then revise/status.
-Do not activate/verify-transition,reset REPORTS,dispatch a reporter or close C049.
-REPORTS metadata only is aligned;all starts/bodies remain byte-exact.
-C048/C047/C046 reporting stays acknowledged;C048 remains COMPLETED.
-C0461156/C0421122 remain interrupted;C043 stays completed.
-C049r2/G3/N3 retains the original native-backed one-unit purchase acceptance,
-not C045 removal,C039 aggregate,C040 attributes or another HUD/fixture campaign.
-Baseline1160,review1164,four consumed starts,first1165,reviewby1167 or standing
-early conditions;hard maximum10 and prior history are unchanged.
-No new user-only blocker/approval gate;UA-C023-ATTACH optional/dormant and
-UA-OMO-VERSION fulfilled. Pending/ack status stays default-owned;common STOP,
+records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activate.
+Then ONE existing @task reporter with fresh parent-clock recorded_utc;
+verify unique complete block and bridge,reported/status BEFORE C050 RE.
+C048/C047/C046 reporting stays acknowledged;C048/C047/C043 remain completed;
+C0461156/C0421122 remain interrupted. Never reset historical accounting.
+C050r1/G2/N4 baseline/review1170,zero starts,next1171,reviewby1174 or standing
+early criteria. Same read-only outcome spans producers,implementation and actual
+intended-consumer acceptance;not one cycle per missing edge or query.
+No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Default owns pending/ack status. Common STOP,
 single-primary lifecycle and operator-owned specialist model routes unchanged.
 Reviewer leaves STATE,status,RESULTS_RU,evidence,implementation and LOOP untouched.
-No runtime/tests/builds/agents/staging/commit/driver launch. Only operator clears STOP.
+No runtime/RE/tests/builds/agents/staging/commit/driver launch. Only operator clears STOP.

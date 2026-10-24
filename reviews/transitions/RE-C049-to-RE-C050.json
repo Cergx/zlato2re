@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "closed_cycle_transition",
+  "transition_id": "RE-C049-to-RE-C050",
+  "closed_cycle": "RE-C049",
+  "next_cycle": "RE-C050",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C049-r3.md",
+  "review_sha256": "50d78c6036faa8928c81118826da3709743a80f5d3bf0e9fe0d6115b41dd0826",
+  "next_plan_sha256": "f9fe8b62206fe67f500696ef6b27d9145c5d10d7687cf51cb8699a6d2bfd3eb8",
+  "reuse_api_name_correction": "Final TASK_PLAN corrects retained review's CurrentOwner.money shorthand to the actual replay.inventory.CurrentInventory.money property,lines30-44. No new API or semantic assumption. Pre-reset verification records the earlier plan hash truthfully;ready receipt pins corrected final plan. Immutable C049 archives/review unchanged.",
+  "global_plan_sha256": "7161d2eb3b8aaff7ee63a88b479086b1a3aa4cd773296daeb67e79196244e175",
+  "user_actions_sha256": "bc30ffcbcfe2cfce8054fd838390b444c138321914f9b1ba39dd2b367450a8e4",
+  "reports_sha256": "32a3584a9244a4557ca5ce3ec537fec7bd08361290d2940f2d1e10aa0b1a1595",
+  "closure_path": "reviews/archive/RE-C049/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C049/task-plan-r3.md",
+      "sha256": "b940732bee13022482c47a59f18513ff79e72c1e287bbad89f55ba893d9d5d5a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C049/iteration-reports.md",
+      "sha256": "de1385b7ba246e1a1fb4123d19961dabc4dc2606dbc84a5729b684c839643a12"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C049/closure.json",
+      "sha256": "2471fe3ab2838daeb46b6468f19f40b4a375788c9ac58e997f5a6a976c243404"
+    }
+  ],
+  "final_revision": 3,
+  "baseline_iteration": 1160,
+  "review_baseline": 1167,
+  "N": 3,
+  "iteration_range": [
+    1161,
+    1170
+  ],
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170
+  ],
+  "completed_iterations": [],
+  "partial_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "cycle_started_iterations": 10,
+  "final_interval_starts_consumed": 3,
+  "final_interval_unused_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "new_cycle_revision": 1,
+  "new_cycle_global_milestone": "G2",
+  "new_cycle_type": "native-backed read-only owner money to source-selected dialogue entry",
+  "new_cycle_baseline_iteration": 1170,
+  "new_cycle_review_baseline": 1170,
+  "new_cycle_N": 4,
+  "new_cycle_started_iterations": 0,
+  "first_unused_iteration": 1171,
+  "review_by_iteration": 1174,
+  "report_reset": true,
+  "report_reset_after_verified_archives": true,
+  "reporter_required": true,
+  "closed_cycle_reporter_input_paths": [
+    "reviews/archive/RE-C049/reporter-inputs.json"
+  ],
+  "reporter_inputs_sha256": "96621e747f0e3532349019e0cf1ffe736fa4866586d1fd8b4fdc77d74f4780b4",
+  "requires_activation": true,
+  "application_owner": "default",
+  "recovery_path": "reviews/transitions/RE-C049-to-RE-C050.pre-transition.json",
+  "recovery_sha256": "ab6d3306fcdf5b985e9fcf500243bbd70d4bbc4ecc5bc3b94c7a9097a2d9e11b",
+  "pre_reset_verification_path": "reviews/archive/RE-C049/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "f9fa243adda45fd3558ce6080eef367bae165e2dedd3a85f2aefb9fdb51ebc91",
+  "verification_path": "reviews/archive/RE-C049/transition-verification.json",
+  "verification_sha256": "3c643728723bb2196fb5dde4ac70f73cf10c0fe9d013bab6b099cab52d3db5b6",
+  "state_alignment_path": "reviews/review-RE-C049-r3.md#archives-transition-and-default-alignment",
+  "state_alignment_instructions": [
+    "Keep Iteration:1170 and all1161-1170 PARTIAL facts;record C049 CLOSED PARTIAL10/10,acceptance_met:false and no executable purchase/transaction.",
+    "Keep projection UNVERIFIED,1167 non-exhaustive scan,1168 no-panel result,1169 one-VA direct-reference zero and1170 rejected estimator scope. Preserve original same-session Buy and both-scale consumer acceptance as parked unmet prerequisites.",
+    "Replace sole Current NEXT with C050r1/G2/N4 baseline/review1170,0 starts,first1171,reviewby1174;first recover exact D143 money operand/caller/actual coherent owner-session producer,not merchant targeting or default wallet alias. Pending workflow gates come first.",
+    "Verify actual specialist bridge role/identity/success/usage/nonempty result and record real agent_id;verify-transition,align STATE,activate/status;ONE closed-C049 reporter via existing @task with fresh parent-clock recorded_utc;verify unique completed block and bridge;reported/status before any1171.",
+    "Do not change model routes,clear STOP,start a second primary,launch a driver,drop historical accounting or auto-return to parked trade work. Continue only selected native primary under common live gates."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C049-to-RE-C050.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C049-to-RE-C050.json",
+    "python tools/re_workflow.py status",
+    "[dispatch and verify one existing @task closed-C049 reporter]",
+    "python tools/re_workflow.py reported --cycle RE-C049",
+    "python tools/re_workflow.py status"
+  ],
+  "default_command_order_note": "Parent bridge verification first;verify-transition;factual STATE/sole NEXT alignment;activate;required reporting;only then common gates and possible1171. Reviewer does not activate/acknowledge/dispatch/begin.",
+  "routing_usage_verification": "Parent-owned bridge proof required;this owner receipt does not certify role execution.",
+  "unresolved_blocker": null,
+  "reviewer_verification": "Final archives byte-exact,ten canonical body hashes verified,closure/new plan/reports accounting checked,nonowner/prior revision hashes unchanged;retained final image inspected. No runtime/RE/tests/builds/agents/staging/commit. Ready receipt written last."
+}

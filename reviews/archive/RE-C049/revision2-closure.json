@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C049",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1160,
+  "review_baseline": 1164,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "iteration_range": [
+    1161,
+    1167
+  ],
+  "old_interval_iterations": [
+    1165,
+    1166,
+    1167
+  ],
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167
+  ],
+  "cycle_started_iterations": 7,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1167,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1168,
+  "review_by_iteration": 1170,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C049-r2.md",
+  "review_sha256": "31ea9900d2d948536cb5728b8d66e2ce2bbba6acce0bb7acf2ae424d9893e5cf",
+  "canonical_report_body_sha256": {
+    "1161": "532d05a11a658b14c88a3386e6c0a2371614e3196759eaa80e57081dc4f638fc",
+    "1162": "6095c10f5f2805c96fadfaf8a7941ba24ed8c53d290f1594ba37ad359804e445",
+    "1163": "1ef3a7aa7a2688716a4795cf641c4739a518bf92320a3961b5b5ef3dc6d538e2",
+    "1164": "90e7d876d4a94fb547a34f3b89e396be722e5a06a31da71070b1114fd21649a0",
+    "1165": "c3bb309b2c17429dbc98f082cbb12a4a7c969f040c5a134d00d4487ecdc6ca02",
+    "1166": "e61c551902b72c6d4c87acfb218ad9203170eaa96aa7d8f0b65c942354862720",
+    "1167": "22cc1a5640405e23c6eec1ffa74f3233477d9f9f32fbf31ddd21d6afffc71f21"
+  },
+  "reason": "Retain original native one-unit purchase, required producers, supported implementation and both-scale consumer acceptance. Source-admit already hit-observed Client13 as a candidate alternate, otherwise repair immediate P388 camera/visibility/pick with known-hit controls; no repeated densified lattice or unrelated saves. Same cycle and all seven partial starts preserved. Final three-start interval to the hard ceiling."
+}

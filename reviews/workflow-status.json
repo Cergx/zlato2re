@@ -1,39 +1,35 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C049",
+  "active_cycle": "RE-C050",
   "last_transition": {
-    "id": "RE-C049-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C049-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C049-to-RE-C050",
+    "receipt": "reviews/transitions/RE-C049-to-RE-C050.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C049",
-    "reason": "RE-C049 r2/G3 interval boundary: N=3 is spent by starts 1165-1167. Iteration1167 completed PARTIAL with NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID; entity34 screen mapping, dialogue and Buy remain unproven. Require a fresh re-strategist decision before any next iteration or interaction.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C049",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C049-r1.md",
-    "receipt": "reviews/transitions/RE-C049-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C049/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C049-r2.md",
+    "receipt": "reviews/transitions/RE-C049-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C049/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261024T021846Z-9205d5e0",
+    "agent_id": "20261024T035526Z-2edc1e78",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1164,
+      "review_baseline": 1167,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1161,
         1162,
         1163,
-        1164
+        1164,
+        1165,
+        1166,
+        1167
       ]
     }
   }

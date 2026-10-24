@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "verified_before_report_reset",
+  "closed_cycle": "RE-C049",
+  "next_cycle": "RE-C050",
+  "archives_byte_exact": true,
+  "canonical_bodies_verified": 10,
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170
+  ],
+  "outcomes_all_partial": true,
+  "unfinished": [],
+  "original_reports_still_active_at_verification": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C049/task-plan-r3.md",
+      "sha256": "b940732bee13022482c47a59f18513ff79e72c1e287bbad89f55ba893d9d5d5a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C049/iteration-reports.md",
+      "sha256": "de1385b7ba246e1a1fb4123d19961dabc4dc2606dbc84a5729b684c839643a12"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C049/closure.json",
+      "sha256": "2471fe3ab2838daeb46b6468f19f40b4a375788c9ac58e997f5a6a976c243404"
+    }
+  ],
+  "next_plan": {
+    "cycle_id": "RE-C050",
+    "revision": 1,
+    "status": "active",
+    "type": "native-backed read-only owner money to source-selected dialogue entry",
+    "global_milestone": "G2",
+    "baseline_iteration": 1170,
+    "review_baseline": 1170,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C049-r3.md"
+  },
+  "next_plan_sha256": "5a56e28ad46e318e22b29a4fd0573aaab5ba5634831cbdc273fc6ae8382cf1f7",
+  "global_plan_sha256": "7161d2eb3b8aaff7ee63a88b479086b1a3aa4cd773296daeb67e79196244e175",
+  "user_actions_sha256": "bc30ffcbcfe2cfce8054fd838390b444c138321914f9b1ba39dd2b367450a8e4",
+  "review_sha256": "50d78c6036faa8928c81118826da3709743a80f5d3bf0e9fe0d6115b41dd0826",
+  "reporter_inputs_sha256": "96621e747f0e3532349019e0cf1ffe736fa4866586d1fd8b4fdc77d74f4780b4",
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "f63cd0db08736838ec576d6d401d732f3e7119083ac70b3e14abfcc8f9e70fc9",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "eb1759babce8d818cd8e998d7b0098c70d8d3b23d75cbaa5516dc7e6433d5ccc",
+    "reviews/workflow-status.json": "2c732a85eea4d50cd6ea9dc07e7f507cf835a88b6c0cb57fcdfade4f30b79309"
+  },
+  "prior_revisions_unchanged": {
+    "reviews/archive/RE-C049/iteration-reports-before-r2.md": "2fe76641fe5881a4d28d0934c3638025609424fcd4d897b1a784057edbe46f69",
+    "reviews/archive/RE-C049/iteration-reports-before-r3.md": "03314ca5a7adeb8efad0cf5d91faee2d6725b9d17472a902b77e57fe1aff0893",
+    "reviews/archive/RE-C049/revision1-closure.json": "f88b1b1cdb284b1e694b213e5114adca07e2aa3e95ac80301da997aad6a7b49c",
+    "reviews/archive/RE-C049/revision2-closure.json": "6e44e8c5fa13e2ac1575be2c8b0c24d379717043ff2422e9c89af9e91a97564e",
+    "reviews/archive/RE-C049/revision2-verification.json": "0e8b3595ebc2f28cb3aa2d4aa3af320c0c907e6d9775d31588fac3af1b82411a",
+    "reviews/archive/RE-C049/revision3-verification.json": "df157115a7db8efffd668c80696eceb3d7ce64cff59878943753df5359aeec3d",
+    "reviews/archive/RE-C049/task-plan-r1.md": "9a390f689155a8f1d31b5f7552835d8ded835e48583d102767acd1b1cd41f7f9",
+    "reviews/archive/RE-C049/task-plan-r2.md": "b78607c5e5697df05052fd342a60e9a4988054a8efd8fe35d77954e31dd69c63"
+  },
+  "verification_scope": "Workflow bookkeeping and retained evidence review;no new RE,tests or runtime."
+}

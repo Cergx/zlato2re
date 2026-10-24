@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C049-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C049",
+  "next_cycle": "RE-C049",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1167,
+  "preserved_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167
+  ],
+  "review_path": "reviews/review-RE-C049-r2.md",
+  "review_sha256": "31ea9900d2d948536cb5728b8d66e2ce2bbba6acce0bb7acf2ae424d9893e5cf",
+  "next_plan_sha256": "b940732bee13022482c47a59f18513ff79e72c1e287bbad89f55ba893d9d5d5a",
+  "global_plan_sha256": "3c19b537b8bcdcb0483cf2df4c25fb5d3a916f776c6cf0f98556fc94268c1d06",
+  "user_actions_sha256": "543de8f5895e401c45bf44b30d85d2550c5803d95f76c4a2ae60d5c0c83374b7",
+  "reports_sha256": "c575ca33c1264dbf48917bf80136faa22bd8952b2476b9d3bd5227938ea7d6e8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C049/task-plan-r2.md",
+      "sha256": "b78607c5e5697df05052fd342a60e9a4988054a8efd8fe35d77954e31dd69c63"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C049/iteration-reports-before-r3.md",
+      "sha256": "03314ca5a7adeb8efad0cf5d91faee2d6725b9d17472a902b77e57fe1aff0893"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C049/revision2-closure.json",
+      "sha256": "6e44e8c5fa13e2ac1575be2c8b0c24d379717043ff2422e9c89af9e91a97564e"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C049/revision2-closure.json",
+  "disposition_path": "reviews/archive/RE-C049/revision2-closure.json",
+  "disposition_sha256": "6e44e8c5fa13e2ac1575be2c8b0c24d379717043ff2422e9c89af9e91a97564e",
+  "verification_path": "reviews/archive/RE-C049/revision3-verification.json",
+  "verification_sha256": "df157115a7db8efffd668c80696eceb3d7ce64cff59878943753df5359aeec3d",
+  "recovery_path": "reviews/transitions/RE-C049-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "5498e421af1a3f722e8a6abf5c30c4bf2f02fcdb54201e635b21f05fc301ca79",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1160,
+  "old_revision": 2,
+  "next_revision": 3,
+  "old_review_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "cycle_started_iterations": 7,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1161,
+    1167
+  ],
+  "first_unused_iteration": 1168,
+  "review_by_iteration": 1170,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C048-to-RE-C049.json",
+  "prior_activation_receipt_sha256": "24d9dcefbfc21e608e7b4ea81fdad1eb650e971ddaac5833f2dbe8c2b19e56a7",
+  "prior_revision_receipt": "reviews/transitions/RE-C049-r1-to-r2.json",
+  "prior_revision_receipt_sha256": "93036cab8d71df7512586bf01f677c44cd449764dfc823dc5f6f50839fb75cbe",
+  "application_owner": "default",
+  "ready_owner_decision": "Final N3 interval, same original purchase outcome. First source-admit the retained hit-observed Client13 candidate to an ordinary trade-bearing route; if unavailable, diagnose the immediate P388 camera/visibility/pick boundary with known-hit controls and supported projection/camera action. Reacquire identity and screen association in a fresh slot8 process before input; combine gated ordinary dialogue/Buy and SAME buyer/item/stock before-after sampling, then required producers, supported implementation and unchanged BOTH-scale consumer acceptance. No densified blind lattice, unrelated saves, direct commands, acceptance weakening or renamed budget. At ten starts close honestly and reselect.",
+  "state_alignment": [
+    "Keep high-water1167 and its PARTIAL result; nine screenshot gates, unique same-session Client34/Server34,4253 non-exhaustive hover samples with no34; no mapping/dialogue/trade/Buy or port transaction.",
+    "After independent bridge and revision verification, align sole Current NEXT to C049r3/G3,N3,baseline1160,review1167,7/10 consumed,next1168,reviewby1170/hard ceiling.",
+    "Concrete NEXT: source-admit hit-observed candidate13 (Торговец заклинаниями, raw resource247) to a visible trade route; otherwise supported P388 camera/pick diagnosis. Reacquire current-session identity/hover before ordinary input, then capture same-session transaction brackets and continue unchanged implementation/consumer gates.",
+    "No cycle close/reset/reporter; preserve all seven PARTIAL canonical reports and prior parked-cycle verdicts. Recheck shared STOP/mode/single-primary/accounting before any new substantive start."
+  ],
+  "default_commands": [
+    "Verify actual specialist bridge role, definition identity, successful execution, usage and nonempty final result; persist its real agent_id under default status ownership.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C049-r2-to-r3.json",
+    "Align factual STATE and its sole Current NEXT without rewriting strategist-owned plans.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C049-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned; this hash-pinned review decision is not proof of selected OMP role or actual usage.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "Neither candidate13 source/trade admission nor P388 current-camera target association is established. Native merchant transaction and connected consumer acceptance remain unobserved.",
+  "reviewer_verification": "Verbatim archives, canonical start/report suffix and normalized body hashes, unchanged producer/implementation/consumer contract, metadata/accounting, selected owner-file reads, recorded gate/hit observations and finite nonowner hash invariance; no runtime/tests/builds/agents/staging/commit/driver."
+}

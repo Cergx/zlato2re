@@ -1,172 +1,150 @@
-<!-- re-plan {"cycle_id":"RE-C049","revision":2,"status":"active","type":"native-backed one-unit merchant purchase to live owner and wallet","global_milestone":"G3","baseline_iteration":1160,"review_baseline":1164,"N":3,"latest_review":"reviews/review-RE-C049-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C050","revision":1,"status":"active","type":"native-backed read-only owner money to source-selected dialogue entry","global_milestone":"G2","baseline_iteration":1170,"review_baseline":1170,"N":4,"latest_review":"reviews/review-RE-C049-r3.md"} -->
 
-# RE-C049 — One ordinary merchant purchase changes the live wallet and owner
+# RE-C050 — Current-owner money controls one admitted initial dialogue page
 
 ## Coherent outcome and accounting
 
-Recover ONE ordinary native one-unit purchase from a real merchant, including
-the price, payer/recipient, stock and transaction gates that actually produce it.
-Implement that supported transaction in one coherent admitted port session:
-an ordinary selected offer/price/Buy action debits the current buyer's wallet
-and changes that buyer's owned record and the seller's stock as natively proven.
-Then observe the result and subsequent supported interaction in the real consumer.
-This advances missing spending/ownership behavior, not another static UI opener.
+Recover the native meaning and required producer of ONE D143 `money` comparison,
+bind its read-only input to the correct admitted session, and let the existing
+ordinary dialogue-entry consumer display the source-selected page. Prove that
+this money dependency is load-bearing, refusals are non-mutating, and exact
+input restoration permits ordinary retry at scales1/2.
 
-C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10;
-firstunused1165,reviewby1167 or standing early criteria. Six cycle starts remain;
-this interval authorizes at most three,not six. Count every substantive start,
-including failed/research-only/interrupted work;hard maximum10. No reset/rename.
-Required producer recovery,implementation and consumer verification remain
-dependent work in ONE cycle,not separate cycles per missing price/owner/stock edge.
+This is a distinct read-only dialogue data dependency, NOT another merchant/
+targeting campaign, a payment, or weaker completion of C049. It must reach the
+existing intended consumer; a decoded expression or headless fixture is intermediate.
+C050r1/G2,N4,baseline/review1170,zero starts,first unused1171,reviewby1174
+or standing early criteria. Hard maximum10 unique starts,including failed/
+research-only/interrupted work. Normally3–5 dependent iterations,not one per query.
 
-R1 spent4/4:1161–1164 are all PARTIAL,no unfinished/failed/interrupted/
-research-only IDs.1161 supplies a static P388 candidate;1162's unidentified
-L1_1 click did not open dialogue/trade;1163 loaded a guardhouse;1164 loaded a
-temple without NPC input. None admits a merchant or transaction;acceptance false.
-R1 plan and pre-r2 REPORTS are archived verbatim;all starts/bodies remain active.
-C048 CLOSED COMPLETED finalr2/G6,1159–1160=2/10;reporting already acknowledged.
-C047/C043 completed;older partial closures and interrupted IDs remain unchanged.
+C049 CLOSED PARTIAL finalr3/G3,1161–1170=10/10,all ten PARTIAL reports.
+Original purchase acceptance remains FALSE. Final plan/reports archived verbatim
+with their stale7/10 prose;closure reconciles the actual markers. No C049r4 or
+renamed merchant hunt. Required closed-C049 reporting precedes C050 RE.
+C048/C047/C043 remain completed;older partial and interrupted outcomes unchanged.
 
-## Existing gap and necessary reuse
+## Concrete anchor and necessary reuse
 
-The current viewer has only a SEF inventory-resource/trade.scr preview.
-input_play.open_trade_preview and replay/README.md explicitly say that scr_inv
-does NOT establish merchant identity,owned stock,numeric meanings,prices,
-quantity,selection or buy/sell behavior. l6_2 is a resource candidate,not a
-proven transaction scenario. Do not relabel that preview as a working shop.
+evidence/product-iteration-1049.json records that D143's other saved entry paths
+encounter an unsupported `money` comparison. It describes candidate pages14316/
+13015 or14302/14303,NOT a guarantee those whole paths are supported today.
+replay/cs_dialogue.py still excludes `money` from SUPPORTED_STATE.
+replay/dialogue_entry.py already resolves the exact source-qualified D143 graph
+and supplies persisted entry variables to the existing evaluator.
 
-Reuse replay/input_play.py's existing preview/lifecycle and current-owner
-inspection paths;replay/inventory.py,item_catalog.py,save_reader.py,save_browser.py,
-sef_text.py and ui_panel.py as applicable after reading their actual contracts.
-Reuse existing PAK resolver,host paths and disposable slot-load/capture tools.
-evidence/native-ui-contracts-skills-trade-menu.json gives declared geometry,
-not native transaction activation or semantics. Source hints are not acceptance.
+Reuse replay/inventory.py CurrentInventory.money and replay/save_reader.py's native
+kind0x12 money accessors ONLY if native producer/caller evidence supports that
+binding. Their existence does not prove the script operand means that wallet.
+Read current contracts and applicable evidence before editing. Reuse existing
+owner/session admission,DialogueEntry,delivery,presentation and input_play paths;
+no second evaluator,static page fixture,standalone wallet model or general VM.
+API-name correction to the retained review:its `CurrentOwner.money` reference
+means the actual `CurrentInventory.money` property (inventory.py:30–44).
+No CurrentOwner API is required or proposed;the native semantic join is still open.
 
-No requirement for a complete trade system,equipment,combat,all merchant classes,
-sell/barter,haggling or full VM. A captured/admitted scenario is allowed if all
-transaction inputs belong to the SAME identified buyer/seller/session. Do not
-splice a saved foreign wallet into the L1_3 Hero or manufacture stock/prices.
+All inputs must belong to ONE identified eligible saved/admitted actor/area/
+session:source dialogue,entry variables,current Hero owner and actual money
+producer. An unrelated save's balance is not an RL_5/slot1 input. Do not default
+money to zero,copy the retained1000,seed inventory,overwrite saved variables or
+hardcode a page to force success. Current-owner money may be the answer only
+after proof;otherwise recover the actual native source and preserve honest labels.
 
 ## Dependent work and checkpoints
 
-1. **Establish one executable native scenario and ordinary transaction.**
-   Replace unrelated slot previews with the retained source-led candidate:
-   runs/iteration1161-c049-static-scenario/scenario-admission.json joins
-   slot8/L1_2,P388_Kojemyaka at authored[238,266],inv008_weapon_trader and
-   the exact dialogue l1_1\l1_2.p388_kojemyaka.d388.age. This is NOT admission.
-   First use the existing resolver/CS graph tools to reverse-walk serialized
-   trade node320/wrapper318 to its owning answer/page,visible text and entry
-   conditions. Establish a finite ordinary dialogue route;do not execute a
-   serialized command directly or infer reachability from its presence.
-   Prepare a bounded same-process screenshot-gated drive with the existing
-   disposable/capture/input primitives. Generic menu-input batches alone do
-   not supply adaptive gates or transaction sampling;repair only this immediate
-   missing capability,not a general automation framework. Gate each ordinary
-   interaction on a fresh settled frame and current-window/client geometry.
-   Load slot8,verify L1_2,locate and identify the live candidate using an actual
-   name/target/dialogue observation or validated read-only actor join. Resolve
-   placement P388 versus person-script res_name=L0.P1192_Smiths_Male02;
-   do not equate appearance with identity or authored cells with screen pixels.
-   Approach if necessary,settle,reacquire the target in the CURRENT camera,
-   then open dialogue and follow only the source-supported visible trade option.
-   The old[735,210] move-only click is not a verified NPC hit or a universal
-   refutation of merchant clicking;do not repeat it unchanged. A changed target
-   hypothesis must be recorded before input. No more blind NPC coordinates.
-   A fallback is allowed only after an explicit source/save/dialogue join to
-   another reachable trade-bearing actor,not another unrelated menu preview.
-   A source/projection/targeting repair and its actual gated attempt belong in
-   one meaningful iteration where feasible;do not spend a start per query/load.
-   Once the ordinary panel is visible,identify the SAME buyer/seller,one offered
-   item,displayed price and supported one-unit selection/Buy action. Capture
-   wallet,owned record and seller stock BEFORE Buy and AFTER its settled result,
-   using native UI/read-only memory/save evidence as required. Do not discover
-   the need for before-state only after purchasing. No seeded money/stock,
-   protected-save edits,debugger transaction or direct panel invocation.
-   If the route fails,preserve the exact gate/identity/condition failure and
-   choose a genuinely different supported in-plan method,not a new random save.
-2. **Close only the required producers/caller contract.**
-   Trace the actual payer/recipient/stock records,price and quantity arithmetic,
-   admission/affordability/availability gates and commit/lifecycle behavior.
-   Use targeted runtime/static/source evidence where observations leave ambiguity.
-   An observed debit is not a generic price formula;only implement the supported
-   case. Unknown rounding,stacking,restock,buyback or general pricing stay UNKNOWN.
-   Local query failures or a bad candidate allow another in-plan scenario/method,
-   not a review after every helper. Record materially invalidated route honestly.
-3. **Connect the proven transaction to its intended consumer.**
-   Extend existing owner/wallet model and ordinary viewer surface,not a second
-   isolated shop fixture. Explicit scenario admission may remain PORT_ONLY;
-   source-backed/captured inputs and calculated consequences must be labelled.
-   Display selected offer,one-unit quantity and proven price before ordinary Buy.
-   Commit the correct wallet/recipient/stock changes together;unsupported or
-   unavailable inputs refuse without partial debit/grant. Preserve exact owner
-   identity and unaffected records. Refresh selection,visible wallet and inventory
-   through the existing session/lifecycle;no fake success text or hardcoded result.
-4. **Accept actual behavior at scales1/2 on one final relevant revision.**
-   In the real Tk event loop,use visible ordinary pointer controls to admit the
-   supported session,inspect the offer and execute the same supported purchase.
-   Observe the exact debit,recipient/stock change and unchanged unrelated state;
-   close/reopen and inspect the actual owned record,then continue one supported
-   ordinary interaction without losing/duplicating the transaction. Match the
-   bounded native contract,not native UI pixels.
-   Ablate ONLY the transaction connection:the same Buy input must not debit,
-   grant or remove stock;ordinary inspection remains functional. Restore and
-   actually retry. Refuse a genuinely required source/identity input using the
-   real loader/boundary,restore exact input and retry in the same session;do not
-   replace the whole subsystem. Use only contract-supported contrast gates,not
-   a fabricated unaffordable native state. Retain distinct screenshots,measured
-   on-screen geometry and clean visible pointer Quit/mainloop/root/callback proof.
+1. **Close the immediate expression/caller and required-input contract.**
+   Inspect the exact D143 node,operator,constant/threshold and applicable branch
+   guards,including any reached unsupported predicate. Trace the native script
+   `money` read to its actual owner/session source and numeric semantics. Pin
+   source bytes and native control evidence;no bare name-to-accessor inference.
+   Use existing source resolver,section-mapped static tools and positive controls.
+   Select one eligible configured session whose area/actor,entry variables and
+   money input join coherently. Inspect prerequisites together,not another broad
+   save/corpus census. Retained page candidates are hints,not native admission.
+   If needed capture only the missing read-only native input in a bounded
+   disposable session under existing gates;do not rebuild actor activation.
+   A native page observation is an independent comparison where available,
+   not permission to reuse stale points or claim native reply/activation parity.
+2. **Integrate the supported read-only path into the existing session.**
+   Pass the recovered value through the real owner/entry boundary and evaluator
+   to existing delivery/presentation. Support only required proven operations/
+   predicates on this path;do not add unrelated expression syntax or commands.
+   Unknown/missing/foreign money or owner identity must refuse visibly without
+   publishing a false page or changing wallet,inventory,party,quests or movement.
+   Respect native arithmetic/type/threshold semantics;do not conflate an absent
+   wallet with a valid zero. Preserve current supported slot1/page886 behavior.
+   Explicit scenario admission and marker/dismiss may remain PORT_ONLY;
+   calculated output must be labelled,not called captured/native output.
+3. **Accept the actual intended consumer on one final relevant revision.**
+   At scales1/2,enter the coherent eligible session through ordinary existing
+   controls,inspect owner/wallet,activate the supported target/entry and observe
+   the exact source-selected prompt/reply rows. No payment or reply effect is
+   requested. Close through an already supported labelled control,reopen,then
+   continue one ordinary supported interaction. Wallet/owned records and
+   unrelated modeled state must remain identical throughout this read-only path.
+   Compare actual rendered content/order to independent resolved text/source
+   outputs and any applicable native frame,not a copy of the same UI callback.
+   Ablate ONLY the money→predicate connection:the same input must not publish
+   the money-dependent page;owner inspection and existing dialogue machinery
+   remain functional. Restore and actually retry.
+   Refuse one genuinely required money/identity/source input through its real
+   loader/boundary,not by replacing the whole resolver. Restore exact same-path
+   input and actually retry IN THE SAME SESSION. Re-read the live owner/value;
+   no manual private-cache reset as the sole recovery. Exercise a native-supported
+   threshold contrast if coherent real inputs exist;do not fabricate money or
+   foreign-session scalars to manufacture a contrast. Retain distinct screenshots,
+   visible refusal and clean ordinary pointer Quit/mainloop/root/callback proof.
 
 ## Observable acceptance and limits
 
-Completed requires the ONE real native merchant purchase and its necessary input
-producers to support an implemented buyer-wallet/recipient/stock transition,
-verified through the actual both-scale consumer and the restored/refused controls
-above. A decoded .inv tuple,static price candidate,button wiring,headless fixture,
-read-only preview or native observation without connected implementation is NOT
-completion. Full merchant simulation is not required to accept a bounded case.
-If only findings/partial behavior exist,report that honestly;never weaken this
-acceptance or rename the same outcome to reset the cycle's starts.
+Completed requires the native-backed expression and actual money-source/owner
+binding,connected supported read-only execution and BOTH-scale ordinary consumer
+with load-bearing ablation,required-input refusal/exact restoration/retry,
+unchanged modeled state and continuation. No scalar dump,source string,accessor
+forwarding test,button wiring or standalone fixture substitutes for this.
+Only a supported bounded initial page is required,not all D143 branches.
+If the native producer differs from current-owner wallet,do not alias it;follow
+the actual producer or mark the chosen route materially invalidated for review.
 
-Keep finite relevant code/input identities before/after final runs and distinct
-artifacts. No exhaustive filesystem audit or unrelated missing-file matrix.
-Document the supported action/admission/limits in replay/README.md. Permanent
-regressions only for consumer-visible transaction invariants,boundaries or errors;
-no source-text/wiring/mock echoes. No performance claim without measured baseline.
-Reuse C047/C048 production accessibility without another general layout campaign.
+Document supported admission/action/limits in replay/README.md after implementation.
+Use permanent tests only for consumer-visible numeric boundaries,identity,
+non-mutation or recovery invariants. Reuse retained harness conventions;keep
+finite relevant input/code pins and distinct final scale artifacts,not an
+exhaustive filesystem audit. No performance claim without measured comparison.
 
-C045 scripted item removal/host trigger,C039 carried-weight acceptance,C040
-effective-output/capacity,C031 rarity,C029 appearance,C042 checkpoints,C044/C046
-movement,C023 travel,C024 voice,C020 terrain and native892/900 remain parked.
-C012/C013/P382 remain paused. This is neither their repair nor a renamed campaign.
-No new general save/world restore,natural-start/full VM or whole-game completion.
+C049 parked prerequisites remain:Client34 projection/visibility/pick UNVERIFIED;
+fresh same-session identity AND current-camera target gate;ordinary dialogue/
+trade admission;one same-session offer/price and wallet/owned-item/seller-stock
+BEFORE and AFTER ordinary Buy;required transaction producers/implementation
+and original both-scale purchase acceptance. C050 does not attempt or close
+any of those. A future trade proposal needs a new supported executable route,
+not an automatic return or a new name for the exhausted hunt.
+No merchant scan,affine target estimate,direct serialized panel dispatch,Buy,
+sell,stock/price model or grant. No C034 native892/reply campaign,C038 policy,
+C039 weight,C040 attributes,C042 checkpoint,C044/C046 movement,C045 removal,
+C023 travel,C024 voice,C020 terrain or C029 appearance repair. C012/C013/P382
+remain paused. No natural-start/full-world restore/full VM or whole-game claim.
 
 ## Review, safety and continuation
 
-Review by1167 after at most three new starts above1164,or early only on achieved
-outcome,materially invalidated route/scope,necessary protected-file change,or
-repeated equivalent failures with no useful in-plan alternative. Do not dispatch
-review after each local query. Original baseline1160 and starts1161–1164 remain;
-after this interval cycle usage is at most7/10,with at most3 starts left.
-The hard ten-start ceiling requires honest close/reselection,not another name.
+Review after at most four starts above1170,by1174,or early ONLY on achieved
+outcome,materially invalidated route/scope,necessary protected-file change or
+repeated equivalent failures with no useful in-plan alternative. Local query/
+harness failure permits in-plan repair/method change;not a review per query.
+Count all starts;at10 close honestly and reselect,no reset/rename/extension.
 
-Resolve roots through automation.host_paths;guard every intentional write.
-Authoritative/legacy inputs immutable;runtime writes only disposable/work;
-controlled artifacts under project runs/. Follow matching capture/input/probe/
-cleanup skills and live STATE mode/STOP before runtime. No privilege/security
-bypass,unowned process termination or new user approval gate. UA-C023-ATTACH stays
-optional/dormant;UA-OMO-VERSION fulfilled. Only operator clears STOP.
+Resolve paths with automation.host_paths;guard each write. Authoritative/legacy
+inputs immutable;runtime writes only disposable/work;controlled outputs in runs/.
+Matching runtime/input/capture/probe/cleanup skills and live mode/STOP/sole-primary
+gates apply. No blind input,privilege bypass or new user-approval prerequisite.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;only operator clears STOP.
 
-Latest review:reviews/review-RE-C049-r1.md;decision:revise_approach.
-R1 archives:reviews/archive/RE-C049/task-plan-r1.md and
-reviews/archive/RE-C049/iteration-reports-before-r2.md.
-Revision disposition:reviews/archive/RE-C049/revision1-closure.json,
-cycle_closed:false,acceptance_met:false. No cycle close or reporter.
-Recovery:reviews/transitions/RE-C049-r1-to-r2.pre-revision.json.
-Ready revision LAST:reviews/transitions/RE-C049-r1-to-r2.json.
-Default independently verifies actual specialist bridge role/identity/success/
-usage/result,records the real agent_id,then verify-revision,aligns factual
-STATE/sole NEXT,revise/status. Never activate/verify-transition this revision.
-REPORTS metadata changes only;all canonical starts/reports remain verbatim.
-Pending review/transition/reporting blocks RE. No new approval gate;re-read live
-mode/STOP/sole-primary/accounting before1165 using the selected native driver.
-Strategist leaves STATE/status/results/evidence/implementation/LOOP untouched.
+Latest review:reviews/review-RE-C049-r3.md;decision:close_partial.
+Closure:reviews/archive/RE-C049/closure.json.
+Recovery:reviews/transitions/RE-C049-to-RE-C050.pre-transition.json.
+Ready transition LAST:reviews/transitions/RE-C049-to-RE-C050.json.
+Closed-cycle reporter inputs:reviews/archive/RE-C049/reporter-inputs.json.
+Default verifies real specialist bridge execution,verify-transition,aligns
+factual STATE/sole NEXT,activate/status,then dispatches/verifies ONE @task reporter
+and acknowledges C049. Pending gates block1171;reviewer does not activate/ack.
+After gates pass selected existing native driver continues under standing
+authorization,without another user prompt. No new driver or primary.

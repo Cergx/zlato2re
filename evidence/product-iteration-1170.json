@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "iteration": 1170,
+  "cycle": "RE-C049 r3/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T05:10:24.388498+00:00",
+  "finding": "An offline leave-one-entity-ID-out affine fit using the retained Iteration1167 Client actor grids and sampled native hit points failed held-out validation: 11 known hit IDs were controls, the hit-point tally matched the recorded scan counts, but 0/11 held-out predictions were within 12 px of any retained hit point and only 1/11 were within 24 px (median nearest-hit distance 141.051 px; maximum 312.794 px). This rejects this particular affine estimator as a validated target locator; it does not disprove every possible projection or actor-anchor model. Client34 projection remains UNVERIFIED. The full-fit target point is only a discarded hint, not a screen coordinate. No fresh identity/target gate passed; no runtime, interaction, dialogue, serialized command, trade, transaction, or Buy occurred. C049 acceptance remains unmet.",
+  "evidence": {
+    "held_out_fit": {
+      "artifact": "runs/iteration1170-c049-p388-fit/fit-results.json",
+      "script": "runs/iteration1170-c049-p388-fit/fit_known_hits.py",
+      "source_observation": "runs/iteration1167-c049-p388-camera-association/route-observation.json",
+      "control_population": "11 Client entity IDs with retained positive owner-hit-pointer samples; each joined to its same-session raw Client grid in the Iteration1167 baseline snapshot",
+      "scan_hit_tally_matches_observed_points": true,
+      "method": "leave-one-entity-ID-out affine least squares from each control's raw grid pair to its median sampled hit coordinate; each held-out prediction compared with that ID's retained hit samples",
+      "held_out_ids": [11, 13, 17, 20, 22, 23, 25, 28, 29, 32, 76],
+      "held_out_count": 11,
+      "prior_scan_sample_spacing_px": 12,
+      "nearest_retained_hit_distance_px": {
+        "median": 141.051,
+        "maximum": 312.794,
+        "within_12px": 0,
+        "within_24px": 1
+      },
+      "estimator_result": "NOT_VALIDATED",
+      "scope_limit": "This is a failure of this median-hit-point affine estimator on retained historical samples, not a refutation of every projection model. Prior scan was non-exhaustive and did not provide fresh current-session target identity."
+    },
+    "target_and_interaction": {
+      "client34_projection": "UNVERIFIED",
+      "current_client34_server_key34_hover_gate": "NOT_PASSED",
+      "runtime_started": false,
+      "input_sent": false,
+      "dialogue_opened": false,
+      "serialized_command_executed": false,
+      "trade_panel_opened": false,
+      "transaction_observed": false,
+      "buy_observed": false
+    },
+    "prior_bounded_result": {
+      "iteration": 1167,
+      "candidate_count": 4253,
+      "candidate_population_exhaustive": false,
+      "target_gate": "NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID"
+    }
+  },
+  "verification": {
+    "workflow_begin_recorded": true,
+    "preflight_status": {
+      "cycle_id": "RE-C049",
+      "revision": 3,
+      "counted_iterations_before_start": 9,
+      "starts_since_review_before_start": 2,
+      "remaining_in_cycle_before_start": 1,
+      "unfinished_before_start": [],
+      "reporting_before_start": null,
+      "next_iteration_before_start": 1170
+    },
+    "post_begin_status": {
+      "counted_iterations": 10,
+      "starts_since_review": 3,
+      "remaining_in_cycle": 0,
+      "unfinished": [1170],
+      "decision": "recover_interrupted_iteration"
+    },
+    "STOP_exists_at_preflight": false,
+    "STOP_modified": false,
+    "existing_OMP_session_remained_primary": true,
+    "project_tests": "not run; bounded offline evidence analysis only, no product code or permanent tests changed"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1170,
+    "note": "Iteration1170 adds no method lesson and removes none; lesson accounting is unchanged."
+  },
+  "review": {
+    "mandatory_interval_review_due": true,
+    "cycle_hard_max_reached": true,
+    "next_iteration_may_begin_before_verified_review_decision": false
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Recover a validated Client34 camera/visibility/pick mapping with independent positive controls and a fresh current-session identity/target gate.",
+      "Admit and execute an ordinary visible dialogue/trade route for the same buyer and seller.",
+      "Capture same-session offered item, displayed price, wallet, owned item and seller stock before and after one ordinary Buy.",
+      "Implement the supported transaction behavior and pass the existing purchase and both-scale acceptance without weakening requirements."
+    ]
+  }
+}
