@@ -59,3 +59,13 @@ With a screenshot-gated 1024x768 L1_3 gameplay window foreground, one 150ms DIK_
 
 No production consumer was changed. Held repeat, other focus/modal contexts, the Client's numeric input slot attribution, real-Tk integration, both-scale acceptance and full C052 acceptance remain open; the whole project remains incomplete. Runtime cleanup restored HKCU and the disposable baseline, reported no external writes or cleanup errors, and left no owned game/DXWnd process. Evidence: `evidence/product-iteration-1190.json`; run: `runs/iteration1190-c052-journal-key-native/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1191, "iteration_id": "Iteration1191", "cycle_id": "RE-C052", "started_utc": "2026-10-24T15:46:26.501890+00:00"} -->
+
+<!-- re-report {"iteration": 1191, "iteration_id": "Iteration1191", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "1f5dec10e1990228f5a1e31accf6673299e7f180e44492f559f8921ae0a96f72"} -->
+Iteration1191 completed one bounded RE-C052 r1/G6 integration milestone; outcome PARTIAL. The proven native DIK_J -> vk_diary_show action now routes through the existing calculated Journal consumer in the fitted l1_3 PORT_ONLY viewer. Keyboard admission uses the existing live-session gate and primary, noneditable focus; it no longer requires the static native HUD layer that PORT_ONLY does not load. Mouse Journal hits still require their source-backed hit rectangle and HUD layer. Refused J-like input is consumed before the former pan route. The temporary event trace used to identify Windows Tk lock-state bits was removed.
+
+`python -m unittest tests.test_journal_hud -v` passed all 6 tests. In the real Tk mainloop at scale 1, actual Win32 VK_J down/up with NumLock on opened one Journal Toplevel. The visible Journal Close button closed it; J reopened it. Repeated J keydowns reused one Toplevel. Shift+J was refused without pan fallthrough; the visible status remained at offset `(418,313)`. The viewer exited through its visible Quit control with process return code 0, no remaining viewer windows, and an empty log. The run manifest and captures are in `runs/iteration1191-c052-journal-key-final/`; evidence is `evidence/product-iteration-1191.json`.
+
+This is not C052 acceptance. Only scale 1 was exercised; both-scale acceptance, earned nonempty dated diary comparison, remaining supported focus/context/recovery cases, and full cycle acceptance remain open. Native scan-code, alternate-layout, modal, and held-key repeat semantics are not claimed. The whole project remains incomplete.
+<!-- /re-report -->

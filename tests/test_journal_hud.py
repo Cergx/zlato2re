@@ -13,7 +13,8 @@ if REPLAY not in sys.path:
     sys.path.insert(0, REPLAY)
 
 from automation.host_paths import resolve_host_path  # noqa: E402
-from input_play import _journal_hud_action_allowed  # noqa: E402
+from input_play import (_journal_hud_action_allowed,
+                        _journal_keyboard_action_allowed)  # noqa: E402
 from pak_reader import Pak  # noqa: E402
 from ui_panel import (fit_render_size, gpanel_journal_control,
                       gpanel_journal_hint_text, image_point_to_frame, rect_of,
@@ -164,6 +165,55 @@ class JournalHudContract(unittest.TestCase):
         self.assertFalse(_journal_hud_action_allowed('l1_3', base, False, False))
         self.assertFalse(_journal_hud_action_allowed('l1_3', base, True, True))
 
+
+    def test_journal_keyboard_requires_unmodified_primary_focus(self):
+        class FocusWidget:
+            def __init__(self, top, widget_class):
+                self.top = top
+                self.widget_class = widget_class
+
+            def winfo_toplevel(self):
+                return self.top
+
+            def winfo_class(self):
+                return self.widget_class
+
+        class KeyEvent:
+            def __init__(self, keysym, state, widget):
+                self.keysym = keysym
+                self.state = state
+                self.widget = widget
+
+        root = object()
+        primary_focus = FocusWidget(root, 'Frame')
+        for keysym, state in (
+                ('j', 0), ('J', 0), ('J', 0x02),
+                ('j', 0x08), ('j', 0x20), ('j', 0x0A), ('j', 0x28)):
+            with self.subTest(keysym=keysym, state=state):
+                self.assertTrue(_journal_keyboard_action_allowed(
+                    KeyEvent(keysym, state, primary_focus), root, True))
+
+        self.assertFalse(_journal_keyboard_action_allowed(
+            KeyEvent('j', 0, primary_focus), root, False))
+
+        for keysym, state in (
+                (None, 0), ('', 0), ('k', 0), ('j', 1), ('J', 1),
+                ('j', 4), ('j', 0x10), ('j', 0x40), ('j', 0x80),
+                ('j', 0x100), ('j', None)):
+            with self.subTest(keysym=keysym, state=state):
+                self.assertFalse(_journal_keyboard_action_allowed(
+                    KeyEvent(keysym, state, primary_focus), root, True))
+
+        refused_focuses = (
+            FocusWidget(root, 'Entry'),
+            FocusWidget(root, 'TEntry'),
+            FocusWidget(object(), 'Frame'),
+            None,
+        )
+        for widget in refused_focuses:
+            with self.subTest(widget=widget):
+                self.assertFalse(_journal_keyboard_action_allowed(
+                    KeyEvent('j', 0, widget), root, True))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

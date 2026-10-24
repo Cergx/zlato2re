@@ -3,10 +3,11 @@
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
 `--play l93_4` exposes the PORT_ONLY interaction path. V toggles a static
 inventory preview; the map button opens a static PORT_ONLY global-map view.
-A separate PORT_ONLY viewport pan (h/j/k/l or the pan buttons) moves only the
-world view: terrain, actors and the port sprite share one transform, while
-player coordinates, HUD, dialogue and controls stay in screen space. Exact
-native crop/step/bounds are NOT proven by this control.
+PORT_ONLY viewport pan uses `h/j/k/l` or visible pan buttons. In the ordinary
+fitted `l1_3` viewer, the unmodified `j`/`J` keysym is reserved for the guarded
+Journal action; lock-key state is ignored and the visible pan-down button
+remains. Other modes retain `j` pan. Pan moves only the world view; exact native
+crop/step/bounds are unproven.
 Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
 preview; this does not establish merchant, ownership, or transaction semantics.
 The save-slot browser reads configured authoritative saves and can show
@@ -24,7 +25,8 @@ at scale 1. Left clicks command entity1 through the captured native occupancy
 snapshot: direct routes plus monotonic recovered north/west, north/east,
 south/west and south/east indirect slices. The frozen synthetic control remains
 separate and synthetic.
-H/J/K/L change only its independent camera.
+Other modes use H/J/K/L for view-only pan; ordinary fitted `l1_3` reserves an
+unmodified `j`/`J` keysym for the guarded Journal action.
 """
 import os
 import sys
@@ -54,7 +56,9 @@ KEYMAP = {
 # VIEWPORT-ONLY keys, deliberately distinct from KEYMAP above. The runtime
 # observation is a native VK_UP pan, but the port's arrow keys already drive
 # the PORT_ONLY debug player and rebinding them would fuse the view transform
-# to player coordinates, which the NEXT forbids. These keys move the view only.
+# to player coordinates, which the NEXT forbids. In fitted l1_3, the Journal
+# shortcut consumes j; the visible pan-down button remains. Other modes retain
+# all four keyboard pan keys.
 PAN_KEYMAP = {
     'h': (-1, 0),
     'l': (1, 0),
@@ -310,6 +314,39 @@ def _journal_hud_action_allowed(scene_name, state, presentation_closed,
         and secondary_window_open is False
     )
 
+# Iteration1190 confirmed native GoldenLand.ini DIK_J -> vk_diary_show. The
+# PORT_ONLY viewer admits its `j`/`J` keysym without action modifiers; Tk lock
+# state bits are ignored. This is not scan-code or keyboard-layout parity.
+_JOURNAL_KEYSYM = 'j'
+# Windows Tk reports Caps/Num/Scroll lock state in bits 0x02, 0x08, and 0x20.
+_JOURNAL_KEY_LOCK_STATE_MASK = 0x02 | 0x08 | 0x20
+_JOURNAL_EDITABLE_FOCUS_CLASSES = frozenset((
+    'entry', 'tentry', 'text', 'ttext', 'spinbox', 'tspinbox', 'tcombobox',
+))
+
+
+def _journal_keyboard_action_allowed(event, main_window, context_allowed):
+    """Admit an unmodified J keysym only from the primary noneditable window."""
+    keysym = getattr(event, 'keysym', None)
+    key_state = getattr(event, 'state', None)
+    if (not isinstance(keysym, str)
+            or keysym.casefold() != _JOURNAL_KEYSYM
+            or not isinstance(key_state, int)
+            or key_state & ~_JOURNAL_KEY_LOCK_STATE_MASK
+            or context_allowed is not True):
+        return False
+    widget = getattr(event, 'widget', None)
+    if widget is None:
+        return False
+    try:
+        return (
+            widget.winfo_toplevel() is main_window
+            and str(widget.winfo_class()).casefold()
+            not in _JOURNAL_EDITABLE_FOCUS_CLASSES
+        )
+    except Exception:
+        # An uninspectable/destroyed focus target cannot establish safe context.
+        return False
 
 def _ui_font(size=18):
     """A font that actually has Cyrillic, pinned so the frame is reproducible.
@@ -3337,8 +3374,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         animate(0)
 
+    def journal_action_context_allowed():
+        # Keyboard Journal actions depend on session state, not native HUD art.
+        secondary_window_open = any(state[name] is not None for name in (
+            'global_map_window', 'trade_window', 'save_window',
+            'save_scene_window', 'spell_window', 'saved_owner_items_window'))
+        return _journal_hud_action_allowed(
+            scene.name, state, presentation.closed, secondary_window_open)
+
+
     def on_key(event):
         key = (event.keysym or '').lower()
+        if display_fit_mode and key == _JOURNAL_KEYSYM:
+            if _journal_keyboard_action_allowed(
+                    event, root, journal_action_context_allowed()):
+                # Open/raise only; open_quest_journal reuses the existing window.
+                open_quest_journal()
+            # In fitted l1_3, refused J input must not fall through to PAN_KEYMAP.
+            return 'break'
         if key == 'q':
             quit_viewer()
         elif state['walking']:
@@ -3357,6 +3410,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if port_only_mode:
                 update_port_proximity()
             refresh()
+
 
     def on_ground_click(event):
         import time
@@ -3456,13 +3510,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     frame_size, static_hud_layer.size)):
 
 
-            secondary_window_open = any(state[name] is not None for name in (
-                'global_map_window', 'trade_window', 'save_window',
-                'save_scene_window', 'spell_window',
-                'saved_owner_items_window'))
-            if _journal_hud_action_allowed(
-                    scene.name, state, presentation.closed,
-                    secondary_window_open):
+            if journal_action_context_allowed():
                 open_quest_journal()
             # A blocked Journal hit must never fall through to another surface.
             return 'break'

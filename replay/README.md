@@ -407,13 +407,11 @@ Iteration1009 replaced that static proxy for RL_5 with a resource-backed present
 
 ### PORT_ONLY viewport pan in other modes
 
-The non-RL_5 modes have four separate pan buttons and `H/J/K/L` keyboard controls.
-They apply a bounded central-80% crop resized with nearest-neighbour
-interpolation after terrain, resource actors, and the viewer-designated port
-sprite have been composed. The crop applies one transform to that whole world
-image; it does not change actor/player coordinates or gameplay state. The
-static HUD, captured dialogue, and Tk controls are layered in screen space and
-remain fixed. Arrow keys remain the separate PORT_ONLY debug-player nudge.
+The non-`rl_5` modes have four separate pan buttons and `H/J/K/L` keyboard
+controls. In ordinary fitted `l1_3`, an unmodified `j`/`J` keysym is reserved
+for the guarded Journal action below; use the visible Pan down button for
+downward pan. Other modes retain `J` as a pan key. Arrow keys remain the
+separate PORT_ONLY debug-player nudge.
 The 16-frame-pixel step, crop fraction, and bounds are PORT_ONLY choices; this
 control does not claim native camera parity or prove the port sprite is the
 native controlled actor.
@@ -433,6 +431,17 @@ inventory, or competing window. The path targets the existing calculated
 session Journal without creating or consuming registrations; the labelled
 Journal control remains available. Screen-space hits map through the actual
 fitted image rectangle, not the clipped widget dimensions.
+
+Native configuration binds physical `DIK_J` to `vk_diary_show`; Iteration1190
+opened the native panel on a foreground key press
+(`evidence/product-iteration-1190.json`). The ordinary fitted `l1_3` viewer
+admits a `j`/`J` keysym from the main, noneditable window through the live-session
+gate. Caps/Num/Scroll lock state is ignored; action modifiers and unknown state
+bits fail closed. Refused J-like events are consumed rather than falling
+through to pan, movement, dialogue, or another action. An existing Journal is
+raised, never toggled or duplicated; key repeats therefore do not create extra
+windows. This is a PORT_ONLY keysym mapping, not physical scan-code or keyboard-
+layout parity; modal behavior is not claimed.
 
 The fitted `l1_3` Tk viewer also publishes a move-only PORT_ONLY hint over this
 control. It maps pointer motion through the actual fitted PhotoImage rectangle,

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "iteration": 1191,
+  "cycle": "RE-C052 r1/G6",
+  "outcome": "partial",
+  "status": "PORT_ONLY_JOURNAL_KEY_OPEN_REOPEN_REPEAT_IDEMPOTENCE_AND_SHIFT_REFUSAL_VERIFIED; BOTH_SCALE_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-24T15:46:26.501890+00:00",
+  "title": "Integrate the proven Journal key action into the ordinary L1_3 consumer",
+  "uncertainty_reduced": [
+    "The ordinary fitted l1_3 PORT_ONLY key path now uses the existing calculated Journal consumer and live-session gate. Keyboard eligibility no longer depends on static native HUD art, which is intentionally not loaded in PORT_ONLY mode. The existing mouse hit still requires the exact fitted image hit rectangle and static HUD layer before using the shared session gate.",
+    "On Windows Tk, runtime probes measured NumLock as event.state 0x08 and ScrollLock as 0x20. The final gate permits the explicit lock-state mask (CapsLock 0x02, NumLock 0x08, ScrollLock 0x20), accepts j/J keysyms from the primary noneditable window, and rejects action-modifier or unknown bits. Unit tests cover allowed lock-bit combinations, other modifiers, unsupported focus and missing key data.",
+    "A real Tk mainloop at scale 1 accepted a Win32 SendInput VK_J down/up with NumLock on. The existing Journal Toplevel appeared; visible Close followed by J reopened it. Repeated keydowns reused one Toplevel. Shift+J was refused and consumed; the viewport status remained at offset (418,313), so it did not fall through to the former J pan action. The viewer exited through its visible Quit control with process return code 0 and an empty log."
+  ],
+  "implementation": "Modified replay/input_play.py to route eligible unmodified J keysyms through the existing guarded Journal consumer, keep refused J-like keys from falling through, and allow measured Windows Tk lock-state bits. Removed the unnecessary static-HUD-art requirement from the keyboard session gate while retaining the hit-geometry/art checks for mouse actions. Updated tests/test_journal_hud.py and replay/README.md. No native game/runtime configuration or C052 plan was changed.",
+  "static_anchors": {
+    "native_key_action": "Iteration1190 evidence established the exact native GoldenLand.ini DIK_J -> vk_diary_show binding and visible native open/ordinary-close/reopen sequence; see evidence/product-iteration-1190.json.",
+    "consumer": "replay/input_play.py existing open_quest_journal, close_quest_journal, _journal_hud_action_allowed and fitted l1_3 key handler.",
+    "port_only_art_boundary": "PORT_ONLY mode does not load static_hud_layer; the keyboard action is a live-session action, while on_image_click still requires journal_hud_rect and static_hud_layer."
+  },
+  "runtime_observation": {
+    "run_manifest": "runs/iteration1191-c052-journal-key-final/manifest.json",
+    "manifest_sha256": "3bd1855520f3b2791cf5b12da054c411a481d1037c842a0deb6f3bba71241ce9",
+    "runtime": "PORT_ONLY replay.input_play Tk viewer, ordinary l1_3, scale 1, real Tk mainloop; no GoldenLand process was launched.",
+    "keyboard_state": {
+      "NumLock": true,
+      "CapsLock": false,
+      "ScrollLock": false
+    },
+    "captures": {
+      "scene_ready": "runs/iteration1191-c052-journal-key-final/screenshots/01-scene-ready.png; SHA256 64ce13a38de718a5f782a3ed29e2ac998915513dd3fc047d24087a275052fefa",
+      "button_open": "runs/iteration1191-c052-journal-key-final/screenshots/02-button-open-journal.png; SHA256 85a0935ef9b7bb4d8fdfd4ad08bfbfd31af088c99269f166d852d0b5a7bce5fb",
+      "keyboard_open": "runs/iteration1191-c052-journal-key-final/screenshots/03-key-open-journal.png; SHA256 9d7eb20d79af59d22da9db2e56380e0fb6d0e9ff57c52d74da59d5e53ceb5f74",
+      "repeat_same_window": "runs/iteration1191-c052-journal-key-final/screenshots/04-repeat-keeps-one-journal.png; SHA256 4ea237ab6f704cae04db08c5fe51ba56ec19cabd8e0e20472f5d92d14cd5b971",
+      "reopen_after_close": "runs/iteration1191-c052-journal-key-final/screenshots/05-key-reopens-journal.png; SHA256 9d7eb20d79af59d22da9db2e56380e0fb6d0e9ff57c52d74da59d5e53ceb5f74",
+      "shift_refusal_before": "runs/iteration1191-c052-journal-key-final/screenshots/06-before-shift-j.png; SHA256 5269b01e8b5d384913bc916b999803528291b688db22d5cb65bb4a4b05f93157",
+      "shift_refusal_after": "runs/iteration1191-c052-journal-key-final/screenshots/07-after-shift-j.png; SHA256 5269b01e8b5d384913bc916b999803528291b688db22d5cb65bb4a4b05f93157"
+    },
+    "diagnostic": "runs/iteration1191-c052-journal-key-debug/viewer.log recorded focus/context success and the Windows Tk event.state values that identified NumLock=0x08 and ScrollLock=0x20; the temporary trace was removed from production code.",
+    "cleanup": {
+      "visible_quit_control_used": true,
+      "process_returncode": 0,
+      "owned_viewer_windows_remaining": [],
+      "viewer_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lock_states_restored": true
+    }
+  },
+  "limits": [
+    "Only scale 1 was exercised. C052 still requires both fitted scales, earned nonempty dated diary content and its independent comparison, remaining supported focus/context/recovery cases, and the rest of the active plan's acceptance matrix.",
+    "This is a PORT_ONLY Tk keysym mapping, not physical scan-code or alternate keyboard-layout parity. Repeated keydowns verified idempotent reuse of one port Toplevel, not native held-key repeat semantics. Modal behavior and whole-project completion are not claimed."
+  ],
+  "next_milestone": "Iteration1192: continue the remaining RE-C052 r1/G6 consumer acceptance matrix from the active plan; do not treat this scale-1 milestone as cycle acceptance.",
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 1,
+    "N": 4,
+    "review_baseline": 1189,
+    "cycle_hard_max": 10,
+    "counted_iterations": 2,
+    "iteration_ids": [1190, 1191],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "unreported_highwater": [],
+    "unfinished": [1191],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1192
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "native_DIK_J_Journal_open": true,
+    "port_scale1_actual_key_open": true,
+    "ordinary_close_and_reopen": true,
+    "repeated_keydowns_reuse_one_window": true,
+    "modified_key_refused_without_fallthrough": true,
+    "two_scale_real_Tk_acceptance": false,
+    "earned_dated_diary_comparison": false,
+    "whole_cycle_acceptance": false
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1191,
+    "note": "No STATE lessons were added or removed. This records start 2/4 since the C052 review baseline; the factual high-water advances only after finish."
+  }
+}
