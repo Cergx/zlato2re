@@ -1,0 +1,12 @@
+2026-10-24 14:03:10 INFO  DispatchDump.java> ### FUNCTION 1404c890 FUN_1404c890 body [[1404c890, 1404cae6]] size 599  
+2026-10-24 14:03:10 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-24 14:03:10 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c8b8  CALL 0x1400129c   -> 1400129c  "V$jPè|"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c8c1  JLE 0x1404cacc   -> 1404cacc  "SèÊûÿÄ"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c8fc  CALL 0x1400129c   -> 1400129c  "V$jPè|"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c964  CALL 0x1404ec2c   -> 1404ec2c  "Uìjÿh]d¡"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c9b5  JNC 0x1404c9bb   -> 1404c9bb  "Ç$"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c9cd  JZ 0x1404cadd   -> 1404cadd  "¿t×éñþÿÿWVUSì$"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404c9eb  JNZ 0x1404c9df   -> 1404c9df  "ÇÆÒuò$"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404cabf  JL 0x1404c8da   -> 1404c8da  "hÀ"  
+2026-10-24 14:03:10 INFO  DispatchDump.java>   1404cae2  JMP 0x1404c9d8   -> 1404c9d8  "´$"  

@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C050",
+  "final_revision": 4,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1171,
+    1179
+  ],
+  "iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178,
+    1179
+  ],
+  "counted_starts": 9,
+  "finalized_reports": 9,
+  "completed_iteration_ids": [],
+  "partial_iteration_ids": [
+    1171,
+    1172,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178,
+    1179
+  ],
+  "failed_iteration_ids": [
+    1173
+  ],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1171": "partial",
+    "1172": "partial",
+    "1173": "failed",
+    "1174": "partial",
+    "1175": "partial",
+    "1176": "partial",
+    "1177": "partial",
+    "1178": "partial",
+    "1179": "partial"
+  },
+  "baseline_iteration": 1170,
+  "review_baseline": 1178,
+  "N": 2,
+  "interval_iterations": [
+    1179
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 1,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_cycle_starts": 1,
+  "revision_starts": {
+    "1": [
+      1171,
+      1172,
+      1173,
+      1174
+    ],
+    "2": [
+      1175
+    ],
+    "3": [
+      1176,
+      1177,
+      1178
+    ],
+    "4": [
+      1179
+    ]
+  },
+  "outcome": "PARTIAL: source/native semantic contracts and generic type2 key restore recovered; exact designated slot0 BT_HERO closes with zero additional type2 records, so the named saved-actor candidate cannot supply the required binding. No concrete in-plan alternative, coherent eligible actor/owner/value session, connected money execution or original both-scale consumer acceptance. Close early under authorized material-route criterion; do not spend unused start on disconnected fixtures or rename the outcome.",
+  "negative_scope": "Only configured Saves/slot0.sav BT_HERO additional-type2 loop. No claim of absence in initial/global creation, other saves or runtime; root Hero identity is not established.",
+  "stale_snapshot_reconciliation": "Final r4 plan retains eight-start/first1179 snapshot verbatim; canonical markers prove1171-1179 nine starts/reports, eight partial plus failed1173; final interval1/2.",
+  "review_path": "reviews/review-RE-C050-r4.md",
+  "review_sha256": "cd902401b83f4c9dfa06910c74fb42f77b935c5ee11f15af85804c3f32113c5c",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C050/task-plan-r4.md",
+      "sha256": "e582f3559594fd557f98c8c24ddca266f4ed2b3c08b1d9d9c385c0e6591553af"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C050/iteration-reports.md",
+      "sha256": "5a20573a040704a028166f42314228175bf6bd0f22b5b5411319f808b3af86f5"
+    }
+  ],
+  "canonical_iteration_body_sha256": {
+    "1171": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a",
+    "1172": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a",
+    "1173": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962",
+    "1174": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf",
+    "1175": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140",
+    "1176": "bd690d87cdd0ac093a8ca1a7ba200fc0316645dd0cb43b714bcd5c1ea454777b",
+    "1177": "75c6772bde11f4ca3dee020c493fb4f0c4662b831b86c32f21afc21d4ab6bd4e",
+    "1178": "aac51e4606ee59f2f46f1cce78c37993ccfccd4c355542f3cdf9267a78ae4311",
+    "1179": "3052918252f4cc2c817a231ffdd8e94d0aae418808c72f2910574544d895e999"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; whole archives byte-exact.",
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C050/iteration-reports-through-r1.md": "2c2bc6a394fbde3eb827d92978ef50d3a4d04f1b194e0d36332c5250ee253218",
+    "reviews/archive/RE-C050/iteration-reports-through-r2.md": "531b9c970f198fe0708f2b175c239d51da2dd4921e2c0f90d80b509ab136d136",
+    "reviews/archive/RE-C050/iteration-reports-through-r3.md": "c64a23dccaa5d0af1d19a1e42623e7154910c4c3da166cb9bf1dbae989acf792",
+    "reviews/archive/RE-C050/revision1-closure.json": "1cd284cf33ac8f9592577754301831a3394fca2f884c2edf802c6d9424c66a20",
+    "reviews/archive/RE-C050/revision2-closure.json": "e42c84eaa464bb778cb1c33ace4a0c0d3701c2d7f78712ac1a7eb9b603fc9630",
+    "reviews/archive/RE-C050/revision2-verification.json": "ea5ac0055335e08e33bce6af59b85d86688ad8509403be52e3c83d05a4c656a6",
+    "reviews/archive/RE-C050/revision3-closure.json": "537a0034a3fe2f2aeb1a15d7965d2084c3988066f18b1e09eda168ea5f2e6e4c",
+    "reviews/archive/RE-C050/revision3-verification.json": "540a7de25641c77e1ac1acb951e010780ffa119656acf1ab8d29c79d044372b2",
+    "reviews/archive/RE-C050/revision4-verification.json": "3f5a5a24267ebfe45723d1a0b885b2c80750b7070c2b3089a8cfbf8e833f2374",
+    "reviews/archive/RE-C050/task-plan-r1.md": "f9fe8b62206fe67f500696ef6b27d9145c5d10d7687cf51cb8699a6d2bfd3eb8",
+    "reviews/archive/RE-C050/task-plan-r2.md": "047e3415cbed8f72bb591c942158e871a3317ed44800a4b8af080a0f10e35535",
+    "reviews/archive/RE-C050/task-plan-r3.md": "f2b478830abb2db41bd7b3ee2e795e36d8fdcf1e3889fec490043028b80e5b85"
+  },
+  "optimization": "Comparative optimization unmeasured; nine starts/zero connected consumers and1179 elapsed912s are workload observations, not speedup.",
+  "next_cycle": "RE-C051",
+  "next_cycle_N": 3,
+  "next_global_milestone": "G6",
+  "next_baseline_iteration": 1179,
+  "next_review_baseline": 1179,
+  "next_first_iteration": 1180,
+  "next_review_by_iteration": 1182,
+  "next_task": "Distinct source-backed object5 Journal hover hint through the existing fitted L1_3 ordinary player; required text producer, read-only integration and both-scale intended-consumer acceptance. Not money/actor/purchase or C048 re-acceptance.",
+  "reporter_inputs_path": "reviews/archive/RE-C050/reporter-inputs.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C050/pre-reset-verification.json",
+  "verification_limits": "Strategic retained artifact/source/image and file/hash/accounting inspection only. No native queries, RE, tests, builds, agents, staging or commit. Parent verifies bridge, transition and reporter."
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C051-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C051",
+  "next_cycle": "RE-C051",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1186,
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "review_path": "reviews/review-RE-C051-r2.md",
+  "review_sha256": "f43c0592d880319055b563b35e3ecdfdfe10fcebd3acfdba81340f1a127ee842",
+  "next_plan_sha256": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c",
+  "global_plan_sha256": "435406e4acb0af9bd625611c0ce34c4235ddfac927966828ee197a937361d7f3",
+  "user_actions_sha256": "6ae3cb3e10e130f52a222c448309929e96b527383fdd3b48722c96c2be92f340",
+  "reports_sha256": "1ae762ddefc23fb9726d7cbbc2b64c665cf0189edd3e0febb0254a3e82baf7a3",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r2.md",
+      "sha256": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r2.md",
+      "sha256": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C051/revision2-closure.json",
+      "sha256": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C051/revision2-closure.json",
+  "disposition_sha256": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362",
+  "verification_path": "reviews/archive/RE-C051/revision3-verification.json",
+  "verification_sha256": "1233db13ae1f786c1bacc148c5fe35178cb3ebf6059a54da5636efeab74d6399",
+  "recovery_path": "reviews/transitions/RE-C051-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "14257e132554bc171b4da69bc36d32f2813470db7a3ace88efce938f765103b4",
+  "baseline_iteration": 1179,
+  "old_revision": 2,
+  "next_revision": 3,
+  "old_review_budget": 4,
+  "old_interval_starts_consumed": 4,
+  "cycle_started_iterations": 7,
+  "partial_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1180,
+    1186
+  ],
+  "first_unused_iteration": 1187,
+  "review_by_iteration": 1189,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C050-to-RE-C051.json",
+  "prior_activation_receipt_sha256": "8c62505b4594fd86610cc9a73988642e027200783339e5c2ea1d13d0546f9d1c",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original C051 outcome and unchanged acceptance. Final N3 interval switches from unjoined field/type searches to controlled native move/leave/re-entry event/control/receiver/provider observation, followed by supported integration and real BOTH-scale consumer verification. At10 close honestly and reselect; no rename/reset.",
+  "state_alignment": [
+    "Keep factual Iteration1186 and all seven PARTIAL starts1180–1186,original baseline1179 and exact unproven object/event/provider limits.",
+    "After parent verifies actual bridge role/identity/success/usage/result and applies revision,align active summary to RE-C051 r3/G6,N3,review1186,first unused1187,reviewby1189,three cycle starts remaining.",
+    "Replace sole Current NEXT with: under fresh mode/STOP/sole-primary gates,use existing gated disposable drive/observer to discriminate the actual object5 move-only hover/leave/re-entry event and payload,selected control identity,receiver branch/state and text provider/result; only observed dependencies justify further static tracing. Once joined,integrate source-backed hint and satisfy unchanged BOTH-scale consumer matrix. No forced candidate key,unjoined +0x9c/type/queue search or screenshot-only874 repetition.",
+    "Remove stale dispatch instruction for this completed review;keep C050 PARTIAL and all other outcome limits;whole project incomplete. No reporter/reset/activate. At1189 or valid early criterion review;at10 unique starts close honestly and choose a distinct outcome."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C051-r2-to-r3.json",
+    "After actual bridge verification,real agent_id recording and factual STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C051-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned; reviewer label/files are not proof of role invocation,definition identity,execution success,actual usage or nonempty final result.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "Exact object5 hover producer/payload/receiver/provider join remains unknown; no C051 implementation or actual Tk acceptance yet. Runtime context/probe feasibility must be checked live,not assumed.",
+  "reports_edit_scope": "Only required metadata line changed;every later byte and all seven canonical bodies preserved."
+}

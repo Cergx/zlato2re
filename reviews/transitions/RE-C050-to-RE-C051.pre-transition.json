@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "pre-transition-preserved",
+  "closed_cycle": "RE-C050",
+  "next_cycle": "RE-C051",
+  "decision": "close_partial",
+  "source_plan_sha256": "e582f3559594fd557f98c8c24ddca266f4ed2b3c08b1d9d9c385c0e6591553af",
+  "source_reports_sha256": "5a20573a040704a028166f42314228175bf6bd0f22b5b5411319f808b3af86f5",
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178,
+    1179
+  ],
+  "canonical_iteration_body_sha256": {
+    "1171": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a",
+    "1172": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a",
+    "1173": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962",
+    "1174": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf",
+    "1175": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140",
+    "1176": "bd690d87cdd0ac093a8ca1a7ba200fc0316645dd0cb43b714bcd5c1ea454777b",
+    "1177": "75c6772bde11f4ca3dee020c493fb4f0c4662b831b86c32f21afc21d4ab6bd4e",
+    "1178": "aac51e4606ee59f2f46f1cce78c37993ccfccd4c355542f3cdf9267a78ae4311",
+    "1179": "3052918252f4cc2c817a231ffdd8e94d0aae418808c72f2910574544d895e999"
+  },
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "d585a8a66c808dcc58e95d4fb9f8621ebf527d7a97e69dce333031205ae02ba9",
+    "reviews/workflow-status.json": "92ca1ad4f63b8838d339d6ff51401791db46ef71b5e986db3b15ac66811f0878",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "114e474ccd77c55f2c983718894478aecd22505ffe3035a4e38bb4e2d3e906f4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "evidence/client-dialogue-cs-20261004.json": "14db3d43db5e8e61159ca67cb7550183d941f28849d85e2a8548025405e369cb",
+    "evidence/host-reassembly-buffer-20261003.json": "7471111b67e0a179bc6c5b4648ccce3f8669b6fdea65ac5405d59cc835699d0f",
+    "replay/input_play.py": "ae54c2ff6e34664bc039ae9a24cc2d5ad20da30cd348f4cc66ecab32eceb1086",
+    "replay/ui_panel.py": "a02b20ea95e7a7fb688f1a5835948baed4192fc5f888904cc438b28a31944a09",
+    "replay/README.md": "1e44e724cfc06e1fb98e4ee04d24f64e21ce55a0029b36c808eb1280ef718cb9"
+  },
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C050/iteration-reports-through-r1.md": "2c2bc6a394fbde3eb827d92978ef50d3a4d04f1b194e0d36332c5250ee253218",
+    "reviews/archive/RE-C050/iteration-reports-through-r2.md": "531b9c970f198fe0708f2b175c239d51da2dd4921e2c0f90d80b509ab136d136",
+    "reviews/archive/RE-C050/iteration-reports-through-r3.md": "c64a23dccaa5d0af1d19a1e42623e7154910c4c3da166cb9bf1dbae989acf792",
+    "reviews/archive/RE-C050/revision1-closure.json": "1cd284cf33ac8f9592577754301831a3394fca2f884c2edf802c6d9424c66a20",
+    "reviews/archive/RE-C050/revision2-closure.json": "e42c84eaa464bb778cb1c33ace4a0c0d3701c2d7f78712ac1a7eb9b603fc9630",
+    "reviews/archive/RE-C050/revision2-verification.json": "ea5ac0055335e08e33bce6af59b85d86688ad8509403be52e3c83d05a4c656a6",
+    "reviews/archive/RE-C050/revision3-closure.json": "537a0034a3fe2f2aeb1a15d7965d2084c3988066f18b1e09eda168ea5f2e6e4c",
+    "reviews/archive/RE-C050/revision3-verification.json": "540a7de25641c77e1ac1acb951e010780ffa119656acf1ab8d29c79d044372b2",
+    "reviews/archive/RE-C050/revision4-verification.json": "3f5a5a24267ebfe45723d1a0b885b2c80750b7070c2b3089a8cfbf8e833f2374",
+    "reviews/archive/RE-C050/task-plan-r1.md": "f9fe8b62206fe67f500696ef6b27d9145c5d10d7687cf51cb8699a6d2bfd3eb8",
+    "reviews/archive/RE-C050/task-plan-r2.md": "047e3415cbed8f72bb591c942158e871a3317ed44800a4b8af080a0f10e35535",
+    "reviews/archive/RE-C050/task-plan-r3.md": "f2b478830abb2db41bd7b3ee2e795e36d8fdcf1e3889fec490043028b80e5b85"
+  },
+  "report_reset_authority": "AGENTS.md and cycle workflow assign archive/reset solely to strategist. Bounded assignment REPORTS no-edit restriction conflicts with required genuine-cycle close and is superseded only for verified archive-before-reset; canonical bodies and historical reports remain immutable."
+}

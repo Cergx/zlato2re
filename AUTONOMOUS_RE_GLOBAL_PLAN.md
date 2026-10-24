@@ -120,17 +120,38 @@ estimator fails11 held-out controls(0/11 within12px),not all projection models.
 No transaction or newly executable port behavior;preview remains preview.
 Park original acceptance and unresolved Client34 projection/ordinary admission/
 same-session before-after Buy. No r4 or renamed merchant-targeting hunt.
-**RE-C050r2/G2,N3**,original baseline1170,review1174,FOUR preserved starts:
-PARTIAL1171/1172/1174,FAILED1173,no unfinished IDs;first1175,reviewby1177,
-six starts remain to hard maximum10. Acceptance false;no new port behavior.
-Exact D143 command/comparisons and MON_1_0_1→812 provider map are supported.
-Slot2/L106 remains a static candidate without scene/live-owner admission;its
-retained14316/13015 fresh-entry trace calls money but reaches no money predicate.
-Revise route selection before capture:one coherent comparison-bearing entry,
-native same-session producer/owner join,connected read-only implementation and
-unchanged ordinary both-scale consumer/ablation/refusal/restoration/retry.
-Review:reviews/review-RE-C050-r1.md. Same cycle,no report reset or reporter.
-Distinct data dependency,not a payment or weaker C049 completion.
+**RE-C050 CLOSED PARTIAL finalr4/G2,acceptance_met:false,1171–1179=9/10.**
+Eight PARTIAL reports and FAILED1173,no unfinished/research-only/interrupted IDs;
+original baseline1170,final review1178/N2,final interval1/2,one start UNUSED.
+Exact D143 command/comparisons,reference812 mapping and generic type2 key restore
+are reusable,not a coherent admitted actor/owner/value/page or playable behavior.
+1179 parsed ONLY configured slot0.sav:BT_HERO2404 bytes closes exactly,root end
+2400,additional-type2 count0 and no remainder. The designated saved-record
+candidate cannot supply L0.P1044_Zemfira;initial/global creation,other saves and
+runtime presence remain UNKNOWN. No supported in-plan alternative is established.
+Close early under material-route criterion,not at a falsely claimed hard ceiling.
+No C050r5,other-save hunt,disconnected money fixture or renamed actor campaign.
+Review:reviews/review-RE-C050-r4.md;verbatim final inputs/closure under
+reviews/archive/RE-C050/. Required closed-C050 reporting precedes successor RE.
+**RE-C051r3/G6,N3**,original baseline1179,review1186,1180–1186=7/10:
+seven PARTIAL reports,no unfinished/failed/interrupted IDs;next1187,reviewby1189.
+Same source-backed Journal object5 hover outcome;acceptance remains FALSE.
+Packaged hints.sdb text and action5→key0x0d/event0x4f forwarding are supported
+static components;native874 independently shows the label at the candidate HUD
+location,not the internal object/event/receiver/provider join.1185–1186's16
+direct +0x9c setter calls pass0x32/0x33 in eight unowned contexts,not an object5
+registration/type contract. No new gameplay in1180–1186;optimization unmeasured.
+Decision:revise_approach. Prioritize one controlled native move/leave/re-entry
+observation with actual event/control identity,receiver branch and text provider;
+reuse existing gated disposable drive/observer,not a new framework or forced key.
+Only observed dependencies justify further static tracing;no repeated generic
+queue/field/type scans or another screenshot-only874 repetition. Then integrate
+source-backed move-only publication and the unchanged BOTH-scale consumer matrix.
+Only three starts remain;final possible interval ends by1189 or valid early review.
+At10 close honestly and reselect,not extend/rename the same hover campaign.
+Review:reviews/review-RE-C051-r2.md;receipt:reviews/transitions/RE-C051-r2-to-r3.json.
+All seven starts/reports preserved with verbatim r2 archives;no close/reset/reporter.
+Native timing/modal/art/shortcut parity remains unsupported;whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -221,7 +242,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1160;parent aligns NEXT after verified transition/reporting.
+STATE retains sole NEXT/high-water1179;parent aligns NEXT after verified transition/reporting.
 
 ## Objective and completion criteria
 
@@ -269,10 +290,12 @@ Journal parity.1159's clipped-image diagnostics remain failures before input.
 actual-image hit mapping and both-scale live calculated diary acceptance.
 C049 exhausted ten starts without a native purchase or port transaction.
 SEF scr_inv/trade.scr remains a preview,not merchant identity,stock or prices.
-C050 instead targets a concrete unsupported read-only D143 money dependency
-through the existing admitted owner/entry/delivery/presentation consumer.
-Existing money accessors are reuse candidates,not proof of script semantics;
-the eligible session must supply source,actor/area,entry variables and owner.
+C050 closes PARTIAL at9/10 after its exact slot0 saved-record candidate fails;
+no actor/value/page join or newly executable money behavior. Preserve the
+single-save negative scope. C051 selects a distinct move-only Journal hint
+through the already identified object5 and existing fitted player infrastructure.
+Actual authored text/key/provider remains to be proven,then connected ordinary
+both-scale consumption;no screenshot-string constant or detached fixture.
 
 ## Strategy and major blockers
 
@@ -970,7 +993,7 @@ at `reviews/archive/RE-C017/global-plan-before-c017-r2.md`; its SHA-256 is in
 `reviews/archive/RE-C017/revision1-closure.json`. Read it selectively, not at every
 entry. Nothing there upgrades captured/admitted behavior to native simulation.
 
-Latest review:`reviews/review-RE-C049-r3.md`,**close_partial**,
+Historical closed-cycle review:`reviews/review-RE-C049-r3.md`,**close_partial**,
 acceptance_met:false,cycle_closed:true,whole project incomplete.
 Final C049r3 plan and all ten reports archived VERBATIM under
 reviews/archive/RE-C049/;closure.json reconciles stale pre1168 seven-start prose.
@@ -984,11 +1007,26 @@ Then ONE existing @task reporter with fresh parent-clock recorded_utc;
 verify unique complete block and bridge,reported/status BEFORE C050 RE.
 C048/C047/C046 reporting stays acknowledged;C048/C047/C043 remain completed;
 C0461156/C0421122 remain interrupted. Never reset historical accounting.
-C050r1/G2/N4 baseline/review1170,zero starts,next1171,reviewby1174 or standing
-early criteria. Same read-only outcome spans producers,implementation and actual
-intended-consumer acceptance;not one cycle per missing edge or query.
+C050 closes PARTIAL finalr4/G2,1171–1179=9/10,eight PARTIAL and FAILED1173,
+baseline1170,review1178/N2,1/2 final interval,one UNUSED cycle start.
+Current close review:reviews/review-RE-C050-r4.md;acceptance/project false.
+Finalr4 plan and ALL nine canonical starts/reports preserved VERBATIM under
+reviews/archive/RE-C050/;closure reconciles the stale eight-start snapshot.
+Prior r1/r2/r3 revision closures remain immutable and cycle_closed:false.
+Recovery:reviews/transitions/RE-C050-to-RE-C051.pre-transition.json.
+Ready transition LAST:reviews/transitions/RE-C050-to-RE-C051.json.
+Required reporter inputs:reviews/archive/RE-C050/reporter-inputs.json.
+Parent verifies actual bridge role/definition/execution/usage/nonempty result,
+records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activate.
+Then ONE @task closed-C050 reporter with fresh parent-clock recorded_utc;
+verify unique complete result and bridge,acknowledge reporting BEFORE1180.
+C051r1/G6,N3,baseline/review1179,next1180,reviewby1182,zero starts. Distinct
+source-backed Journal HUD hover content→ordinary fitted player consumer;
+native874 hover comparison and existing object5 identity/hit/action are reuse,
+not proven text-provider semantics or permission to implement a literal fixture.
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,
-UA-OMO-VERSION fulfilled. Default owns pending/ack status. Common STOP,
-single-primary lifecycle and operator-owned specialist model routes unchanged.
-Reviewer leaves STATE,status,RESULTS_RU,evidence,implementation and LOOP untouched.
-No runtime/RE/tests/builds/agents/staging/commit/driver launch. Only operator clears STOP.
+UA-OMO-VERSION fulfilled. Common STOP,mode,single-primary and specialist routes
+unchanged. Reviewer leaves STATE/status/RESULTS_RU/evidence/implementation/LOOP
+untouched;only required verified REPORTS archive/reset under owner protocol.
+No runtime/RE/tests/builds/agents/staging/commit/driver launch by reviewer.
+Stable LOOP policy is not stale and needs no edit. Only operator clears STOP.

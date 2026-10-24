@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C050-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C050",
+  "next_cycle": "RE-C050",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1175,
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175
+  ],
+  "review_path": "reviews/review-RE-C050-r2.md",
+  "review_sha256": "1c6d45e50bf29380abb6a7189839c16328cf9575bb29294a92d5f998d3378bfb",
+  "next_plan_sha256": "f2b478830abb2db41bd7b3ee2e795e36d8fdcf1e3889fec490043028b80e5b85",
+  "global_plan_sha256": "79ccb56b32327aeb2ffc1291de8fb5ad1ed020d7db57e70b67a008af47e63e12",
+  "user_actions_sha256": "f74c899be36eed42b34e747700408f6e775951126d10fd19b593935df70bd821",
+  "reports_sha256": "b27649421b4b72ba8a60b5aa5b497389a457ce3b01a9e71ad4517f9efbeb989f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C050/task-plan-r2.md",
+      "sha256": "047e3415cbed8f72bb591c942158e871a3317ed44800a4b8af080a0f10e35535"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C050/iteration-reports-through-r2.md",
+      "sha256": "531b9c970f198fe0708f2b175c239d51da2dd4921e2c0f90d80b509ab136d136"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C050/revision2-closure.json",
+      "sha256": "e42c84eaa464bb778cb1c33ace4a0c0d3701c2d7f78712ac1a7eb9b603fc9630"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C050/revision2-closure.json",
+  "disposition_path": "reviews/archive/RE-C050/revision2-closure.json",
+  "disposition_sha256": "e42c84eaa464bb778cb1c33ace4a0c0d3701c2d7f78712ac1a7eb9b603fc9630",
+  "verification_path": "reviews/archive/RE-C050/revision3-verification.json",
+  "verification_sha256": "540a7de25641c77e1ac1acb951e010780ffa119656acf1ab8d29c79d044372b2",
+  "recovery_path": "reviews/transitions/RE-C050-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "ef561d47d91601dee02faa1a265bef571f18c5e8e8cb4ce9cf002bc690e7935f",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1170,
+  "old_revision": 2,
+  "next_revision": 3,
+  "old_review_budget": 3,
+  "old_interval_starts_consumed": 1,
+  "cycle_started_iterations": 5,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1171,
+    1172,
+    1174,
+    1175
+  ],
+  "failed_iterations": [
+    1173
+  ],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1171,
+    1175
+  ],
+  "first_unused_iteration": 1176,
+  "review_by_iteration": 1178,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 5,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C049-to-RE-C050.json",
+  "prior_activation_receipt_sha256": "328b7f80a68ac556fb1474162457946ccbdf910fa05fc1a467b179f62f3b477d",
+  "prior_revision_receipt": "reviews/transitions/RE-C050-r1-to-r2.json",
+  "prior_revision_receipt_sha256": "05bd09446e1c2e6f4319782136d885b34139b36ed76edc22abc14dbb6b73a6ec",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original C050 outcome. Replace incompatible local-placement candidate selection with bounded recovery of the ONE L0.P1044_Zemfira dialogue-key and entry-state producer for the retained slot0 comparison hypothesis; dispatch/eligibility remain UNKNOWN. No capture merely to hunt a target and no slot2 unused-wallet retry. Another retained comparison candidate requires concrete eligibility evidence, not a new census or travel/activation campaign. Then same-session actor/Hero/current-owner/reference812/source join, connected read-only implementation and original unchanged ordinary both-scale consumer acceptance. N3 through1178; all five starts and reports retained. No close/reset/reporter.",
+  "state_alignment": [
+    "Preserve factual high-water1175 and all1171-1175 reports: PARTIAL1171/1172/1174/1175,FAILED1173; no unfinished IDs.",
+    "Replace the sole Current NEXT review-request instruction with RE-C050r3/G2,N3,original baseline1170,review baseline1175,next1176,checkpoint by1178;5/10 starts consumed,five remain.",
+    "Resolve the single named global-actor dialogue-key/entry-state producer for slot0 as a hypothesis, not established dispatch. Preserve1175 bounded local negative, actor-bearing non-comparison traces and absence of native call/page/live owner.",
+    "Keep native source/current Hero owner/reference812 join, connected supported implementation and entire original consumer acceptance outstanding and unchanged. No cross-session scalar/page substitution or forced saved flags.",
+    "Verify bridge role/definition/success/actual usage/nonempty result,record actual agent_id,verify-revision,align STATE/NEXT,revise/status; then selected native primary alone may continue after live STOP/mode/ownership/accounting gates. No cycle activation or reporter."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C050-r2-to-r3.json",
+    "Align factual STATE and its sole Current NEXT as above; preserve evidence/failure facts.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C050-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned: this revision receipt is not proof of specialist role invocation, definition identity, execution success or actual usage/result.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "Global actor-to-scene-qualified-D143/entry-state binding and eligible comparison session remain UNKNOWN; same-session actor/current-Hero-owner/reference812 value, integration and actual intended-consumer acceptance remain unestablished.",
+  "reviewer_verification": "Verbatim archives byte-equal; all five canonical report hashes and complete metadata-excluded report bytes preserved; original dependent work/acceptance/boundaries byte-equal; twelve nonowner/historical pins unchanged; selective reads and hash checks. No runtime/RE/tests/builds/agents/staging/commit/driver or workflow application."
+}

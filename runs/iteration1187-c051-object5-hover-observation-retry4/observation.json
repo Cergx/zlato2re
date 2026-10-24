@@ -1,0 +1,1378 @@
+{
+  "iteration": 1187,
+  "cycle_id": "RE-C051",
+  "question": "Does the screenshot-confirmed Journal object5 hover emit native event payload 5 and reach the existing text-key consumer?",
+  "run_dir": "C:\\re\\zlato2re\\runs\\iteration1187-c051-object5-hover-observation-retry4",
+  "route": [
+    [
+      768,
+      147
+    ],
+    [
+      847,
+      724
+    ],
+    [
+      255,
+      573
+    ],
+    [
+      255,
+      695
+    ],
+    [
+      753,
+      700
+    ],
+    [
+      753,
+      700
+    ],
+    [
+      753,
+      700
+    ],
+    [
+      255,
+      695
+    ],
+    [
+      300,
+      685
+    ],
+    [
+      300,
+      635
+    ],
+    [
+      753,
+      700
+    ],
+    [
+      753,
+      700
+    ],
+    [
+      753,
+      700
+    ],
+    [
+      300,
+      685
+    ],
+    [
+      300,
+      653
+    ],
+    [
+      300,
+      653
+    ]
+  ],
+  "target": {
+    "client_point": [
+      902,
+      648
+    ],
+    "packaged_object_id": 5,
+    "packaged_rect": [
+      869,
+      637,
+      66,
+      23
+    ],
+    "input": "move-only"
+  },
+  "control_points": {
+    "off_target": [
+      800,
+      648
+    ],
+    "adjacent": [
+      936,
+      648
+    ]
+  },
+  "references": {
+    "runs\\iteration1187-c051-object5-hover-observation-retry2\\screenshots\\farewell-ready.png": "3a1f64ed8d2462053ccf8454465d5af24a3c42318c46549f351b7da793602779",
+    "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-reply.png": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a",
+    "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-wait.png": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d",
+    "runs\\20261024T123124.686053Z-input-50d1fd75\\screenshots\\step-014-DRAG.png": "ffe35d8163064561aa58625228e70d77de0ed1b5be52457b42a8ca6e633f559f",
+    "runs\\iteration874-journal-ui\\screenshots\\step-016-journal-hover.png": "b3f35e2501e0ec132a577ff9410d59859d61871cc1919b0d87c536a3a0557f64"
+  },
+  "phases": [
+    {
+      "name": "off-target",
+      "started_utc": "2026-10-24T12:57:25.343783+00:00",
+      "finished_utc": "2026-10-24T12:57:26.516109+00:00",
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          808,
+          679
+        ],
+        "client_point": [
+          800,
+          648
+        ],
+        "duration_s": 0.8
+      },
+      "screenshot": {
+        "label": "off-target",
+        "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/off-target.png",
+        "sha256": "f5fd2aa9e6521799a2daf6e12a426d6d1619438d7aa1d1825042fee22a0da33e",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "captured_utc": "2026-10-24T12:57:26.493924+00:00"
+      },
+      "gate": {
+        "tooltip_reference_error": 125.99639934533552,
+        "accepted": true
+      },
+      "dispatcher_hits": [],
+      "handler_hits": [],
+      "consumer_hits": [],
+      "state": {
+        "label": "off-target",
+        "sampled_utc": "2026-10-24T12:57:26.516128+00:00",
+        "receiver": null,
+        "fields": null,
+        "reason": "no handler receiver captured"
+      }
+    },
+    {
+      "name": "target1",
+      "started_utc": "2026-10-24T12:57:26.523750+00:00",
+      "finished_utc": "2026-10-24T12:57:28.397823+00:00",
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          910,
+          679
+        ],
+        "client_point": [
+          902,
+          648
+        ],
+        "duration_s": 1.5
+      },
+      "screenshot": {
+        "label": "target1",
+        "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/target1.png",
+        "sha256": "fff8fa809e6fe8da09939c3de8ba176cddc94aefe53bcfda6d7abe09d1a1318d",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "captured_utc": "2026-10-24T12:57:28.365142+00:00"
+      },
+      "gate": {
+        "expected": "Журнал [J]",
+        "region": [
+          809,
+          566,
+          997,
+          631
+        ],
+        "positive_reference_error": 0.0,
+        "no-tooltip_control_error": 125.99639934533552,
+        "accepted": true
+      },
+      "dispatcher_hits": [
+        {
+          "utc": "2026-10-24T12:57:26.640903+00:00",
+          "monotonic": 186141.6536984,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "target1",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x36",
+              "raw": "0500000036000000"
+            }
+          }
+        },
+        {
+          "utc": "2026-10-24T12:57:26.707760+00:00",
+          "monotonic": 186141.7205652,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "target1",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x56",
+              "raw": "0500000056000000"
+            }
+          }
+        },
+        {
+          "utc": "2026-10-24T12:57:27.624001+00:00",
+          "monotonic": 186142.6368119,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "target1",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x4f",
+              "raw": "050000004f000000"
+            }
+          }
+        }
+      ],
+      "handler_hits": [
+        {
+          "utc": "2026-10-24T12:57:27.624396+00:00",
+          "monotonic": 186142.6371939,
+          "address": "0x1204bf94",
+          "site": "ui-event-handler",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x16",
+            "esi": "0x402da00",
+            "ebx": "0x2",
+            "edx": "0x40a94d8",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x11050d60",
+            "ebp": "0x1afbc0",
+            "eip": "0x1204bf95",
+            "eflags": "0x200246",
+            "esp": "0x1aef74"
+          },
+          "record": {
+            "site": "0x1204bf94",
+            "phase": "target1",
+            "this": "0x3e5c7d8",
+            "return_address": "0x12056406",
+            "event_payload": 5,
+            "payload5_receiver": "0x3e5c7d8",
+            "consumer_armed_after_payload5": true,
+            "receiver_fields": {
+              "0x248": "0x0",
+              "0x24c": "0xffffffff",
+              "0x250": "0x0",
+              "0x254": "0x0",
+              "0x258": "0x2d",
+              "0x284": "0xffff",
+              "0x288": "0x0"
+            },
+            "receiver_fields_raw": "00000000ffffffff00000000000000002d0000000000000000000000010000000100000000000000906f6304808066044082660400846604d8456604ffff000000000000"
+          }
+        }
+      ],
+      "consumer_hits": [
+        {
+          "utc": "2026-10-24T12:57:27.668883+00:00",
+          "monotonic": 186142.681695,
+          "address": "0x12059f88",
+          "site": "text-key-consumer",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x1",
+            "esi": "0x3e5c7d8",
+            "ebx": "0x0",
+            "edx": "0x40e0100",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x24b0d",
+            "ebp": "0x0",
+            "eip": "0x12059f89",
+            "eflags": "0x200246",
+            "esp": "0x1afb6c"
+          },
+          "record": {
+            "site": "0x12059f88",
+            "phase": "target1",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204d6ff",
+            "consumer_entry": true,
+            "target_receiver_at_consumer": "0x3e5c7d8",
+            "consumer_matches_target_receiver": true,
+            "receiver_fields": {
+              "0x248": "0x0",
+              "0x24c": "0xffffffff",
+              "0x250": "0x0",
+              "0x254": "0x0",
+              "0x258": "0x5",
+              "0x284": "0xd",
+              "0x288": "0x5"
+            },
+            "receiver_fields_raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d84566040d00000005000000"
+          }
+        }
+      ],
+      "state": {
+        "label": "target1",
+        "sampled_utc": "2026-10-24T12:57:28.397846+00:00",
+        "receiver": "0x3e5c7d8",
+        "fields": {
+          "0x248": "0x0",
+          "0x24c": "0xffffffff",
+          "0x250": "0x0",
+          "0x254": "0x0",
+          "0x258": "0x5",
+          "0x284": "0xd",
+          "0x288": "0x5"
+        },
+        "raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d84566040d00000005000000"
+      }
+    },
+    {
+      "name": "leave",
+      "started_utc": "2026-10-24T12:57:28.404669+00:00",
+      "finished_utc": "2026-10-24T12:57:29.570617+00:00",
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          808,
+          679
+        ],
+        "client_point": [
+          800,
+          648
+        ],
+        "duration_s": 0.8
+      },
+      "screenshot": {
+        "label": "leave",
+        "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/leave.png",
+        "sha256": "544faf8fb1ef4fd42f1188f1703633400b734b1ca77d39ea49b3ff5de2a08801",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "captured_utc": "2026-10-24T12:57:29.550849+00:00"
+      },
+      "gate": {
+        "tooltip_reference_error": 125.99639934533552,
+        "accepted": true
+      },
+      "dispatcher_hits": [
+        {
+          "utc": "2026-10-24T12:57:28.474428+00:00",
+          "monotonic": 186143.4872498,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "leave",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x37",
+              "raw": "0500000037000000"
+            }
+          }
+        }
+      ],
+      "handler_hits": [],
+      "consumer_hits": [],
+      "state": {
+        "label": "leave",
+        "sampled_utc": "2026-10-24T12:57:29.570635+00:00",
+        "receiver": "0x3e5c7d8",
+        "fields": {
+          "0x248": "0x0",
+          "0x24c": "0xffffffff",
+          "0x250": "0x0",
+          "0x254": "0x0",
+          "0x258": "0x5",
+          "0x284": "0xffff",
+          "0x288": "0x0"
+        },
+        "raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d8456604ffff000000000000"
+      }
+    },
+    {
+      "name": "adjacent",
+      "started_utc": "2026-10-24T12:57:29.577126+00:00",
+      "finished_utc": "2026-10-24T12:57:30.756191+00:00",
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          944,
+          679
+        ],
+        "client_point": [
+          936,
+          648
+        ],
+        "duration_s": 0.8
+      },
+      "screenshot": {
+        "label": "adjacent",
+        "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/adjacent.png",
+        "sha256": "d403973dfc057eba39645ac6de3daac25b294a791fdf1ee9e08ae98bcabab88d",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "captured_utc": "2026-10-24T12:57:30.734348+00:00"
+      },
+      "gate": {
+        "tooltip_reference_error": 125.99639934533552,
+        "accepted": true
+      },
+      "dispatcher_hits": [],
+      "handler_hits": [],
+      "consumer_hits": [],
+      "state": {
+        "label": "adjacent",
+        "sampled_utc": "2026-10-24T12:57:30.756208+00:00",
+        "receiver": "0x3e5c7d8",
+        "fields": {
+          "0x248": "0x0",
+          "0x24c": "0xffffffff",
+          "0x250": "0x0",
+          "0x254": "0x0",
+          "0x258": "0x5",
+          "0x284": "0xffff",
+          "0x288": "0x0"
+        },
+        "raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d8456604ffff000000000000"
+      }
+    },
+    {
+      "name": "reentry",
+      "started_utc": "2026-10-24T12:57:30.764283+00:00",
+      "finished_utc": "2026-10-24T12:57:32.627787+00:00",
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          910,
+          679
+        ],
+        "client_point": [
+          902,
+          648
+        ],
+        "duration_s": 1.5
+      },
+      "screenshot": {
+        "label": "reentry",
+        "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/reentry.png",
+        "sha256": "d71cefd4d241ff37ed2236169c73cdc3f3b0548db4c70ace6283901c6bba7dfb",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "captured_utc": "2026-10-24T12:57:32.596052+00:00"
+      },
+      "gate": {
+        "expected": "Журнал [J]",
+        "region": [
+          809,
+          566,
+          997,
+          631
+        ],
+        "positive_reference_error": 0.0,
+        "no-tooltip_control_error": 125.99639934533552,
+        "accepted": true
+      },
+      "dispatcher_hits": [
+        {
+          "utc": "2026-10-24T12:57:30.840553+00:00",
+          "monotonic": 186145.85341,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "reentry",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x36",
+              "raw": "0500000036000000"
+            }
+          }
+        },
+        {
+          "utc": "2026-10-24T12:57:30.892244+00:00",
+          "monotonic": 186145.9050996,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "reentry",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x56",
+              "raw": "0500000056000000"
+            }
+          }
+        },
+        {
+          "utc": "2026-10-24T12:57:31.940947+00:00",
+          "monotonic": 186146.9538163,
+          "address": "0x1205625c",
+          "site": "ui-event-dispatcher-probe",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x11050d60",
+            "esi": "0x380ab28",
+            "ebx": "0x0",
+            "edx": "0x5",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x1203e3c0",
+            "ebp": "0x3e5c7d8",
+            "eip": "0x1205625d",
+            "eflags": "0x200246",
+            "esp": "0x1afbc4"
+          },
+          "record": {
+            "site": "0x1205625c",
+            "phase": "reentry",
+            "this": "0x3e5c7d8",
+            "return_address": "0x1204cf8a",
+            "event_node_pointer": "0x11050d60",
+            "event_node": {
+              "ptr": "0x11050d60",
+              "dword0_payload": 5,
+              "dword1_code": "0x4f",
+              "raw": "050000004f000000"
+            }
+          }
+        }
+      ],
+      "handler_hits": [
+        {
+          "utc": "2026-10-24T12:57:31.941409+00:00",
+          "monotonic": 186146.9542655,
+          "address": "0x1204bf94",
+          "site": "ui-event-handler",
+          "exception_code": "0x4000001f",
+          "first_chance": 1,
+          "was_patched": true,
+          "registers": {
+            "edi": "0x16",
+            "esi": "0x402da00",
+            "ebx": "0x2",
+            "edx": "0x40a94d8",
+            "ecx": "0x3e5c7d8",
+            "eax": "0x11050d60",
+            "ebp": "0x1afbc0",
+            "eip": "0x1204bf95",
+            "eflags": "0x200246",
+            "esp": "0x1aef74"
+          },
+          "record": {
+            "site": "0x1204bf94",
+            "phase": "reentry",
+            "this": "0x3e5c7d8",
+            "return_address": "0x12056406",
+            "event_payload": 5,
+            "payload5_receiver": "0x3e5c7d8",
+            "receiver_fields": {
+              "0x248": "0x0",
+              "0x24c": "0xffffffff",
+              "0x250": "0x0",
+              "0x254": "0x0",
+              "0x258": "0x5",
+              "0x284": "0xffff",
+              "0x288": "0x0"
+            },
+            "receiver_fields_raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d8456604ffff000000000000"
+          }
+        }
+      ],
+      "consumer_hits": [],
+      "state": {
+        "label": "reentry",
+        "sampled_utc": "2026-10-24T12:57:32.627807+00:00",
+        "receiver": "0x3e5c7d8",
+        "fields": {
+          "0x248": "0x0",
+          "0x24c": "0xffffffff",
+          "0x250": "0x0",
+          "0x254": "0x0",
+          "0x258": "0x5",
+          "0x284": "0xd",
+          "0x288": "0x5"
+        },
+        "raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d84566040d00000005000000"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "label": "reply-two-choice-gate",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/reply-two-choice-gate.png",
+      "sha256": "f300dbecdf5e3e33381fddb7fb0ae9ab97736c2e22967603fc0a500cfcb41f85",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:16.094323+00:00"
+    },
+    {
+      "label": "farewell-ready",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/farewell-ready.png",
+      "sha256": "8120d6fa0aab0febc640e6b22bca2ad756a466dfff3d18e426f156e9de56a22f",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:22.750996+00:00"
+    },
+    {
+      "label": "gameplay-after-goodbye",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/gameplay-after-goodbye.png",
+      "sha256": "ddc8d53ab1cad75da0dfac26834d7488f86ca024c053c2054332ac98dda821b5",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:25.205285+00:00"
+    },
+    {
+      "label": "off-target",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/off-target.png",
+      "sha256": "f5fd2aa9e6521799a2daf6e12a426d6d1619438d7aa1d1825042fee22a0da33e",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:26.493924+00:00"
+    },
+    {
+      "label": "target1",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/target1.png",
+      "sha256": "fff8fa809e6fe8da09939c3de8ba176cddc94aefe53bcfda6d7abe09d1a1318d",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:28.365142+00:00"
+    },
+    {
+      "label": "leave",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/leave.png",
+      "sha256": "544faf8fb1ef4fd42f1188f1703633400b734b1ca77d39ea49b3ff5de2a08801",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:29.550849+00:00"
+    },
+    {
+      "label": "adjacent",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/adjacent.png",
+      "sha256": "d403973dfc057eba39645ac6de3daac25b294a791fdf1ee9e08ae98bcabab88d",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:30.734348+00:00"
+    },
+    {
+      "label": "reentry",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/reentry.png",
+      "sha256": "d71cefd4d241ff37ed2236169c73cdc3f3b0548db4c70ace6283901c6bba7dfb",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:32.596052+00:00"
+    }
+  ],
+  "status": "FAILED",
+  "input_integrity_before": {
+    "protected_root_keys": [
+      "authoritative_dxwnd",
+      "authoritative_zlato2",
+      "legacy_zlato2"
+    ],
+    "baseline_manifest": "runtime/disposable/baseline.json",
+    "baseline_manifest_sha256": "708c69e06057e157a5ff6a6b93b90bf00ae759c5f3104849eb14810bba5a0178"
+  },
+  "reply_choice_gate": {
+    "expected": "same visible two-choice Kotar reply page; answer 2 is selected only after this gate",
+    "region": [
+      230,
+      520,
+      830,
+      700
+    ],
+    "reference_error": 0.0,
+    "accepted": true,
+    "screenshot": {
+      "label": "reply-two-choice-gate",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/reply-two-choice-gate.png",
+      "sha256": "f300dbecdf5e3e33381fddb7fb0ae9ab97736c2e22967603fc0a500cfcb41f85",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:16.094323+00:00"
+    }
+  },
+  "farewell_gate": {
+    "expected": "current Kotar farewell text and visible '1. Прощайте.' reply",
+    "region": [
+      230,
+      520,
+      830,
+      700
+    ],
+    "reference_error": 0.0,
+    "accepted": true,
+    "screenshot": {
+      "label": "farewell-ready",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/farewell-ready.png",
+      "sha256": "8120d6fa0aab0febc640e6b22bca2ad756a466dfff3d18e426f156e9de56a22f",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:22.750996+00:00"
+    }
+  },
+  "gameplay_gate": {
+    "expected": "Получен предмет: Браслет Алдана",
+    "region": [
+      200,
+      700,
+      500,
+      717
+    ],
+    "positive_reference_error": 0.0,
+    "blank_control_error": 14.802941176470588,
+    "accepted": true,
+    "screenshot": {
+      "label": "gameplay-after-goodbye",
+      "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/gameplay-after-goodbye.png",
+      "sha256": "ddc8d53ab1cad75da0dfac26834d7488f86ca024c053c2054332ac98dda821b5",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "captured_utc": "2026-10-24T12:57:25.205285+00:00"
+    }
+  },
+  "debugger": {
+    "pid": 10820,
+    "window": 1049822,
+    "client": {
+      "name": "Client.dll",
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "client_validation": {
+      "polls": 1,
+      "loaded_module_count": 84
+    },
+    "live_static_decode": {
+      "0x1204bf94": {
+        "file_offset": "0x4bf94",
+        "bytes": "5756555381ec0c0400008bd9a1240911",
+        "instructions": [
+          {
+            "address": "0x1204bf94",
+            "mnemonic": "push",
+            "op_str": "edi"
+          },
+          {
+            "address": "0x1204bf95",
+            "mnemonic": "push",
+            "op_str": "esi"
+          },
+          {
+            "address": "0x1204bf96",
+            "mnemonic": "push",
+            "op_str": "ebp"
+          },
+          {
+            "address": "0x1204bf97",
+            "mnemonic": "push",
+            "op_str": "ebx"
+          },
+          {
+            "address": "0x1204bf98",
+            "mnemonic": "sub",
+            "op_str": "esp, 0x40c"
+          }
+        ]
+      },
+      "0x1205625c": {
+        "file_offset": "0x5625c",
+        "bytes": "558bec81ec440c0000897de88975f089",
+        "instructions": [
+          {
+            "address": "0x1205625c",
+            "mnemonic": "push",
+            "op_str": "ebp"
+          },
+          {
+            "address": "0x1205625d",
+            "mnemonic": "mov",
+            "op_str": "ebp, esp"
+          },
+          {
+            "address": "0x1205625f",
+            "mnemonic": "sub",
+            "op_str": "esp, 0xc44"
+          },
+          {
+            "address": "0x12056265",
+            "mnemonic": "mov",
+            "op_str": "dword ptr [ebp - 0x18], edi"
+          },
+          {
+            "address": "0x12056268",
+            "mnemonic": "mov",
+            "op_str": "dword ptr [ebp - 0x10], esi"
+          }
+        ]
+      },
+      "0x12059f88": {
+        "file_offset": "0x59f88",
+        "bytes": "5756555381ec240500008be9a1240911",
+        "instructions": [
+          {
+            "address": "0x12059f88",
+            "mnemonic": "push",
+            "op_str": "edi"
+          },
+          {
+            "address": "0x12059f89",
+            "mnemonic": "push",
+            "op_str": "esi"
+          },
+          {
+            "address": "0x12059f8a",
+            "mnemonic": "push",
+            "op_str": "ebp"
+          },
+          {
+            "address": "0x12059f8b",
+            "mnemonic": "push",
+            "op_str": "ebx"
+          },
+          {
+            "address": "0x12059f8c",
+            "mnemonic": "sub",
+            "op_str": "esp, 0x524"
+          }
+        ]
+      }
+    },
+    "initially_armed": [
+      "0x1204bf94"
+    ],
+    "deferred_dispatcher": "0x1205625c",
+    "deferred_consumer": "0x12059f88"
+  },
+  "instrumentation_validation": {
+    "target_or_reentry_breakpoint_hits": 9,
+    "adjacent_breakpoint_hits": 0,
+    "off_target_breakpoint_hits": 0,
+    "target_event_path_supported": true,
+    "zero_target_hits_are_inconclusive": true
+  },
+  "debugger_cleanup": {
+    "restore_readback": {
+      "0x1204bf94": true,
+      "0x1205625c": true,
+      "0x12059f88": true
+    },
+    "thread_restore_readback": {
+      "0x1204bf94": true,
+      "0x1205625c": true,
+      "0x12059f88": true
+    },
+    "detach": true,
+    "errors": [],
+    "hits": [
+      {
+        "utc": "2026-10-24T12:57:26.640903+00:00",
+        "monotonic": 186141.6536984,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "target1",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x36",
+            "raw": "0500000036000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:26.707760+00:00",
+        "monotonic": 186141.7205652,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "target1",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x56",
+            "raw": "0500000056000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:27.624001+00:00",
+        "monotonic": 186142.6368119,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "target1",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x4f",
+            "raw": "050000004f000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:27.624396+00:00",
+        "monotonic": 186142.6371939,
+        "address": "0x1204bf94",
+        "site": "ui-event-handler",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x16",
+          "esi": "0x402da00",
+          "ebx": "0x2",
+          "edx": "0x40a94d8",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x11050d60",
+          "ebp": "0x1afbc0",
+          "eip": "0x1204bf95",
+          "eflags": "0x200246",
+          "esp": "0x1aef74"
+        },
+        "record": {
+          "site": "0x1204bf94",
+          "phase": "target1",
+          "this": "0x3e5c7d8",
+          "return_address": "0x12056406",
+          "event_payload": 5,
+          "payload5_receiver": "0x3e5c7d8",
+          "consumer_armed_after_payload5": true,
+          "receiver_fields": {
+            "0x248": "0x0",
+            "0x24c": "0xffffffff",
+            "0x250": "0x0",
+            "0x254": "0x0",
+            "0x258": "0x2d",
+            "0x284": "0xffff",
+            "0x288": "0x0"
+          },
+          "receiver_fields_raw": "00000000ffffffff00000000000000002d0000000000000000000000010000000100000000000000906f6304808066044082660400846604d8456604ffff000000000000"
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:27.668883+00:00",
+        "monotonic": 186142.681695,
+        "address": "0x12059f88",
+        "site": "text-key-consumer",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x1",
+          "esi": "0x3e5c7d8",
+          "ebx": "0x0",
+          "edx": "0x40e0100",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x24b0d",
+          "ebp": "0x0",
+          "eip": "0x12059f89",
+          "eflags": "0x200246",
+          "esp": "0x1afb6c"
+        },
+        "record": {
+          "site": "0x12059f88",
+          "phase": "target1",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204d6ff",
+          "consumer_entry": true,
+          "target_receiver_at_consumer": "0x3e5c7d8",
+          "consumer_matches_target_receiver": true,
+          "receiver_fields": {
+            "0x248": "0x0",
+            "0x24c": "0xffffffff",
+            "0x250": "0x0",
+            "0x254": "0x0",
+            "0x258": "0x5",
+            "0x284": "0xd",
+            "0x288": "0x5"
+          },
+          "receiver_fields_raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d84566040d00000005000000"
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:28.474428+00:00",
+        "monotonic": 186143.4872498,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "leave",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x37",
+            "raw": "0500000037000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:30.840553+00:00",
+        "monotonic": 186145.85341,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "reentry",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x36",
+            "raw": "0500000036000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:30.892244+00:00",
+        "monotonic": 186145.9050996,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "reentry",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x56",
+            "raw": "0500000056000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:31.940947+00:00",
+        "monotonic": 186146.9538163,
+        "address": "0x1205625c",
+        "site": "ui-event-dispatcher-probe",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11050d60",
+          "esi": "0x380ab28",
+          "ebx": "0x0",
+          "edx": "0x5",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x1203e3c0",
+          "ebp": "0x3e5c7d8",
+          "eip": "0x1205625d",
+          "eflags": "0x200246",
+          "esp": "0x1afbc4"
+        },
+        "record": {
+          "site": "0x1205625c",
+          "phase": "reentry",
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204cf8a",
+          "event_node_pointer": "0x11050d60",
+          "event_node": {
+            "ptr": "0x11050d60",
+            "dword0_payload": 5,
+            "dword1_code": "0x4f",
+            "raw": "050000004f000000"
+          }
+        }
+      },
+      {
+        "utc": "2026-10-24T12:57:31.941409+00:00",
+        "monotonic": 186146.9542655,
+        "address": "0x1204bf94",
+        "site": "ui-event-handler",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x16",
+          "esi": "0x402da00",
+          "ebx": "0x2",
+          "edx": "0x40a94d8",
+          "ecx": "0x3e5c7d8",
+          "eax": "0x11050d60",
+          "ebp": "0x1afbc0",
+          "eip": "0x1204bf95",
+          "eflags": "0x200246",
+          "esp": "0x1aef74"
+        },
+        "record": {
+          "site": "0x1204bf94",
+          "phase": "reentry",
+          "this": "0x3e5c7d8",
+          "return_address": "0x12056406",
+          "event_payload": 5,
+          "payload5_receiver": "0x3e5c7d8",
+          "receiver_fields": {
+            "0x248": "0x0",
+            "0x24c": "0xffffffff",
+            "0x250": "0x0",
+            "0x254": "0x0",
+            "0x258": "0x5",
+            "0x284": "0xffff",
+            "0x288": "0x0"
+          },
+          "receiver_fields_raw": "00000000ffffffff0000000000000000050000000000000000000000010000000100000000000000906f6304808066044082660400846604d8456604ffff000000000000"
+        }
+      }
+    ],
+    "debug_errors": [],
+    "pending_steps": 0,
+    "patched_sites_after_cleanup": []
+  },
+  "route_drags_intercepted": 16,
+  "harness_return_code": 0,
+  "error": "JSONDecodeError: Extra data: line 21 column 4 (char 201)"
+}

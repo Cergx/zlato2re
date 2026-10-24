@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C050-to-RE-C051",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C050",
+  "next_cycle": "RE-C051",
+  "review_path": "reviews/review-RE-C050-r4.md",
+  "review_sha256": "cd902401b83f4c9dfa06910c74fb42f77b935c5ee11f15af85804c3f32113c5c",
+  "next_plan_sha256": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+  "global_plan_sha256": "de4b01cda56e209f150493bffe4dc60d26bba95d4ac238c92000ef6fc9cfe540",
+  "user_actions_sha256": "44c3d7f88d8837beb299248eca2c3dbdb0fb2815645862d00a9d359d1f8ef254",
+  "reports_sha256": "2b86b1e10b872075913d04e42a5dc4e4c516ca573ea131fe8304bc95d165585a",
+  "closure_path": "reviews/archive/RE-C050/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C050/task-plan-r4.md",
+      "sha256": "e582f3559594fd557f98c8c24ddca266f4ed2b3c08b1d9d9c385c0e6591553af"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C050/iteration-reports.md",
+      "sha256": "5a20573a040704a028166f42314228175bf6bd0f22b5b5411319f808b3af86f5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C050/closure.json",
+      "sha256": "2dc1f98037eb6fb848601e87b61ff12d8b9662a53126219513a0ac863cc2044a"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C050/reporter-inputs.json",
+  "reporter_inputs_sha256": "73410ee076e522d4547eba3b1b48e8bf50d92b9325a8d4f66943ce1696bd254f",
+  "pre_reset_verification_path": "reviews/archive/RE-C050/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "aec0d2bd495d4cdde379dadbea60bf5082e204927cffd94239133f6c0c9d1edc",
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178,
+    1179
+  ],
+  "failed_iteration_ids": [
+    1173
+  ],
+  "counted_starts": 9,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 1,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_budget": 3,
+  "review_baseline": 1179,
+  "closed_cycle_reporter_required": true,
+  "parent_actions": [
+    "verify actual bridge role/identity/execution/usage/result and record real agent_id",
+    "verify-transition",
+    "align factual STATE/sole NEXT",
+    "activate",
+    "single existing @task closed-C050 reporter",
+    "verify unique completed result and bridge;acknowledge",
+    "recheck STOP/mode/sole-primary/accounting gates before1180"
+  ],
+  "not_execution_route_proof": true
+}

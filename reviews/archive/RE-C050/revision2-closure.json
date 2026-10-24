@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C050",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1170,
+  "review_baseline": 1174,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 1,
+  "old_interval_iterations": [
+    1175
+  ],
+  "iteration_range": [
+    1171,
+    1175
+  ],
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175
+  ],
+  "cycle_started_iterations": 5,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1171,
+    1172,
+    1174,
+    1175
+  ],
+  "failed_iterations": [
+    1173
+  ],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1175,
+  "new_review_budget": 3,
+  "first_unused_iteration": 1176,
+  "review_by_iteration": 1178,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 5,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C050-r2.md",
+  "review_sha256": "1c6d45e50bf29380abb6a7189839c16328cf9575bb29294a92d5f998d3378bfb",
+  "canonical_report_body_sha256": {
+    "1171": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a",
+    "1172": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a",
+    "1173": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962",
+    "1174": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf",
+    "1175": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140"
+  },
+  "reason": "Bounded local actor/save join is incompatible; resolve the single named global-actor dialogue-key and entry-state producer for one comparison-bearing session before capture. Dispatch remains UNKNOWN. Same outcome, original acceptance, all five starts and reports preserved."
+}

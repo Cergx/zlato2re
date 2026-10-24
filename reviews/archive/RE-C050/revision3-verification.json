@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C050",
+  "revision": 3,
+  "status": "owner_files_and_archives_verified",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175
+  ],
+  "canonical_report_body_sha256": {
+    "1171": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a",
+    "1172": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a",
+    "1173": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962",
+    "1174": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf",
+    "1175": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140"
+  },
+  "archived_plan_byte_equal": true,
+  "archived_reports_byte_equal": true,
+  "reports_metadata_only_change": true,
+  "original_dependent_work_acceptance_and_boundaries_byte_equal": true,
+  "concrete_anchor_and_reuse_byte_equal": true,
+  "original_baseline_preserved": 1170,
+  "review_baseline": 1175,
+  "N": 3,
+  "review_by_iteration": 1178,
+  "counted_starts": 5,
+  "remaining_to_hard_max": 5,
+  "interval_within_hard_max": true,
+  "unchanged_pins": {
+    "AUTONOMOUS_RE_STATE.md": "a4562ccaafe7905032277d143800c5fc788de6b966d277e29465a40551c3499c",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "114e474ccd77c55f2c983718894478aecd22505ffe3035a4e38bb4e2d3e906f4",
+    "reviews/workflow-status.json": "2688ec0614ba8e559c26cea083317905e6cc9f5cc51e43aec16ac45485533c8c",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "evidence/product-iteration-1175.json": "bb8f85f7b1a2f77fe7f2e8a2025f484143bbc39db332e9073a7f7402e273e5ef",
+    "reviews/transitions/RE-C049-to-RE-C050.json": "328b7f80a68ac556fb1474162457946ccbdf910fa05fc1a467b179f62f3b477d",
+    "reviews/transitions/RE-C050-r1-to-r2.json": "05bd09446e1c2e6f4319782136d885b34139b36ed76edc22abc14dbb6b73a6ec"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C050/task-plan-r2.md",
+      "sha256": "047e3415cbed8f72bb591c942158e871a3317ed44800a4b8af080a0f10e35535"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C050/iteration-reports-through-r2.md",
+      "sha256": "531b9c970f198fe0708f2b175c239d51da2dd4921e2c0f90d80b509ab136d136"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C050/revision2-closure.json",
+      "sha256": "e42c84eaa464bb778cb1c33ace4a0c0d3701c2d7f78712ac1a7eb9b603fc9630"
+    }
+  ],
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f2b478830abb2db41bd7b3ee2e795e36d8fdcf1e3889fec490043028b80e5b85",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "79ccb56b32327aeb2ffc1291de8fb5ad1ed020d7db57e70b67a008af47e63e12",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f74c899be36eed42b34e747700408f6e775951126d10fd19b593935df70bd821",
+    "AUTONOMOUS_RE_REPORTS.md": "b27649421b4b72ba8a60b5aa5b497389a457ce3b01a9e71ad4517f9efbeb989f"
+  },
+  "review_path": "reviews/review-RE-C050-r2.md",
+  "review_sha256": "1c6d45e50bf29380abb6a7189839c16328cf9575bb29294a92d5f998d3378bfb",
+  "report_reset": false,
+  "reporter_required": false,
+  "reviewer_scope": "Selective source/evidence inspection, workflow status, byte/hashes/accounting verification only; no RE/runtime/test/build/implementation/evidence/STATE/status/RESULTS_RU/LOOP mutations, agents, staging or commit. Parent applies revision only after independently verifying bridge execution."
+}

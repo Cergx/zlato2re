@@ -21137,5 +21137,966 @@
       "capstone": "runs/iteration1178-c050-type2-producer/type2-constructor-capstone.log; save-loader-callsite-capstone.log; pedis-1401e758.log",
       "consumer": "evidence/native-server-full-disassembly-20260916.txt:84606-84612"
     }
+  },
+  "PRODUCT_ITERATION_1179_C050_SLOT0_BTHERO": {
+    "iteration": 1179,
+    "cycle_id": "RE-C050",
+    "revision": "r4/G2",
+    "status": "PARTIAL",
+    "input": {
+      "area_key": "L1_3",
+      "relative_path": "Saves/slot0.sav",
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "size_bytes": 159522,
+      "user_name_cp1251_hex": "c2e5f0f2e0f1",
+      "world_magic_hex": "42545f5343524e"
+    },
+    "scope": "One configured authoritative Saves/slot0.sav only; no other saves were scanned.",
+    "native_reader_trace": {
+      "root_reader": "Server.dll FUN_1401e424; nested variable reads FUN_1405ca18 -> FUN_1404c890; trailing root reader FUN_1401d8bc.",
+      "root_end_offset": 2400,
+      "root_vector_count": 0,
+      "additional_type2_record_count_offset": 2400,
+      "additional_type2_record_count": 0,
+      "bytes_remaining_after_count": 0,
+      "exact_BT_HERO_closure": true
+    },
+    "positive_control": "The same bounded root parser followed nonzero lookup IDs and a count=2 FUN_1404c890 branch with two 0xc0-byte entries and their nested counts; the final BT_HERO chunk closed exactly. This validates nonzero variable-section traversal, not a nonzero extra-type2 loop in this save.",
+    "finding": "The slot0 BT_HERO root restore reaches offset 2400; the native additional-type2-record count at offset 2400 is signed zero and the 2404-byte body closes with no remaining bytes. No additional type-2 BT_HERO actor record exists in this single saved slot to bind to L0.P1044_Zemfira.",
+    "limits": "This does not prove the named actor is absent from global/initial creation, other saves, or any runtime session. The root Hero reader is distinct and its bytes do not establish the named actor's dialogue key, entry eligibility, same-session owner, or reference812 state.",
+    "artifacts": {
+      "parser": "runs/iteration1179-c050-saved-actor-key/parse_slot0_bthero.py",
+      "parsed_layout": "runs/iteration1179-c050-saved-actor-key/slot0-bthero-reader-offsets.json",
+      "root_reader_decompile": "runs/iteration1179-c050-saved-actor-key/query-console.log",
+      "lookup_reader_decompile": "runs/iteration1179-c050-hero-node-reader/query-console.log",
+      "lookup_payload_decompile": "runs/iteration1179-c050-hero-lookup-payload/query-console.log",
+      "root_inventory_decompile": "runs/iteration1179-c050-root-inventory-reader/query-console.log",
+      "prior_type2_restore": "runs/iteration1178-c050-vtable-slot04/query-console.log"
+    },
+    "verification": "Existing save_reader framing cross-check; exact top-level chunk closure; parser py_compile and execution passed; configured authoritative input SHA-256 remained unchanged after parsing; Ghidra read-only-copy positive-control and cleanup checks passed.",
+    "decision": "The named saved-actor route is materially unsupported in the retained slot0 candidate and no in-plan alternative is established. Request the plan-authorized early material-route review; do not start iteration1180 before its decision."
+  },
+  "PRODUCT_ITERATION_1180_C051_JOURNAL_HINT": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1180,
+    "cycle_id": "RE-C051",
+    "revision": "r1/G6",
+    "status": "PARTIAL",
+    "title": "C051 Journal object5 hint-source candidate",
+    "scope": "Configured immutable scripts and SDB archives only; exact object-to-hint-key binding remains open.",
+    "source_resolution": "automation.host_paths through host_data.pak_data_dir(); configured authoritative_zlato2/Data.",
+    "object5": {
+      "archive": "scripts.pak",
+      "member": "scripts\\ui\\gpanel_new.scr",
+      "member_sha256": "f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d",
+      "member_size": 14771,
+      "parsed_objects": 45,
+      "id": 5,
+      "type": "GUI_SIMPLE_BUTTON",
+      "visible": true,
+      "enabled": true,
+      "client_rect": [
+        869,
+        637,
+        66,
+        23
+      ],
+      "pressed_image": "engineres\\gpanel\\newbut1",
+      "click_sound": "sounds\\ui\\panel\\journal",
+      "authored_hint_related_fields": {}
+    },
+    "patch_override": {
+      "archive": "scripts.update.3.pak",
+      "archive_sha256": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+      "member_present": false
+    },
+    "exact_text_candidate": {
+      "text": "Журнал [J]",
+      "key": "0x0d",
+      "member": "sdb\\hints.sdb",
+      "archives": [
+        {
+          "archive": "sdb.pak",
+          "archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+          "member_sha256": "93300d57795ddf3a88443fb5f4f579cffd4030733d09e7864c7681dd3ee518db",
+          "records": 146
+        },
+        {
+          "archive": "sdb.update.3.pak",
+          "archive_sha256": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+          "member_sha256": "f7bc2d8f8e94fa4a721c858798d08f3126038c5db8bc977801124e003cf9e1a2",
+          "records": 162
+        }
+      ],
+      "positive_controls": [
+        "sdb\\hints.sdb key 0x85: Добавлена запись в журнал",
+        "sdb\\user_interface.sdb key 0xdd: Добавлена запись в журнал"
+      ],
+      "exact_target_absent_from_user_interface_sdb": true
+    },
+    "native_consumer_candidate": {
+      "client_function": "Client.dll FUN_12059f88",
+      "key_field": "this+0x284 (0xffff is treated as absent)",
+      "text_lookup": "DAT_121109a0 vtable+0x30 called with this+0x284",
+      "display_path": "Returned text is copied into a local buffer and passed to FUN_120a6a80 with DAT_12110ef0; FUN_12059f88 has one direct caller, FUN_1204d160, reached from FUN_1203c7f0.",
+      "object5_hover_to_key_field": "UNPROVEN"
+    },
+    "implementation": {
+      "changed": false,
+      "reason": "The packaged text/key candidate and a native SDB text consumer are identified, but no source/dataflow joins Journal object5 hover to this+0x284=0x0d. Hardcoding would invent the missing binding."
+    },
+    "verification": {
+      "resource_parse": "Existing Pak resolver and bounded object parser passed the retained gpanel_journal_control guard; object5 was unique among 45 parsed objects.",
+      "sdb_parse": "Existing sdb_text.walk_sdb exact-closure parser found the unique target key in both bounded hints.sdb members; positive controls fired in hints.sdb and user_interface.sdb.",
+      "ghidra": "Focused read-only project-copy queries for the hint global, candidate consumer, caller chain and host global passed positive-control, unchanged-source and cleanup checks.",
+      "runtime": "No game launch/attach, input or native runtime observation in this iteration."
+    },
+    "artifacts": {
+      "object_inspector": "runs/iteration1180-c051-journal-object5/inspect_gpanel_object5.py",
+      "object_result": "runs/iteration1180-c051-journal-object5/gpanel-object5.json",
+      "source_excerpt": "runs/iteration1180-c051-journal-object5/gpanel_new.scr",
+      "patch_check": "runs/iteration1180-c051-journal-object5/gpanel-object5-patch.json",
+      "sdb_inspector": "runs/iteration1180-c051-journal-object5/inspect_journal_hint_sdb.py",
+      "sdb_result": "runs/iteration1180-c051-journal-object5/journal-hint-sdb-results.json",
+      "client_hint_refs": "runs/iteration1180-c051-hints-global-refs/query-script.log",
+      "consumer_decompile": "runs/iteration1180-c051-hints-consumer-12059f88/query-console.log",
+      "consumer_callers": "runs/iteration1180-c051-hints-callers-12059f88/query-script.log",
+      "render_caller": "runs/iteration1180-c051-hints-caller-1204d160/query-console.log",
+      "frame_caller": "runs/iteration1180-c051-hints-caller-1203c7f0/query-console.log",
+      "host_hint_refs": "runs/iteration1180-c051-host-hints-global-refs/query-script.log",
+      "iteration_report": "runs/iteration1180-c051-journal-object5/iteration-report.md"
+    },
+    "limits": [
+      "The exact text candidate is not yet proven to be the native tooltip source for object5.",
+      "No setter or hit-test path maps object5 hover to the native key field; no object-to-key claim is made.",
+      "No PORT_ONLY hint, production behavior, runtime parity, modal policy, or shortcut behavior was implemented or tested."
+    ],
+    "next_milestone": "Trace only the concrete native hover/key setter from the candidate SDB consumer back to the exact object5 identity; do not hardcode the text/key or repeat the screenshot observation."
+  },
+  "PRODUCT_ITERATION_1181_C051_JOURNAL_HINT": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1181,
+    "cycle_id": "RE-C051",
+    "revision": "r1/G6",
+    "status": "PARTIAL",
+    "title": "C051 Journal hover hint-state clear path",
+    "scope": "Read-only Client.dll decompilation of the candidate native hint state and selected reset callers; no broad census or runtime.",
+    "clear_helper": {
+      "function": "Client.dll FUN_12059dac",
+      "body_range": "0x12059dac-0x12059dd4",
+      "fields": {
+        "+0x24c": "0xffffffff",
+        "+0x284": "0xffff (absent hint key)",
+        "+0x248": 0,
+        "+0x254": 0,
+        "+0x288": 0
+      },
+      "direct_caller_count": 29,
+      "meaning": "Exact clear behavior for the candidate native hint state; does not identify a setter or tie the state to Journal object5."
+    },
+    "sampled_callers": {
+      "FUN_120a2120": "Calls FUN_12059dac on DAT_1211099c and then FUN_1204c464; no object5/key-0x0d setter is established.",
+      "FUN_120a2354": "Calls FUN_12059dac on DAT_1211099c and stores param_1 at its own this+0x108; no object5/key-0x0d setter is established.",
+      "FUN_1204bf94_and_FUN_1204cb68": "Focused decompilation output contains no direct 0x284/0x288 or mouse/tooltip field match.",
+      "FUN_120c35f0": "Focused decompilation did not identify the candidate key field or an object5 hover path."
+    },
+    "conclusion": "The exact native hover/key setter and the join from Journal GUI_SIMPLE_BUTTON object5 to candidate SDB key 0x0d remain UNKNOWN. The clear helper confirms sentinel/reset semantics only.",
+    "implementation": {
+      "changed": false,
+      "reason": "Without the exact object5-to-field/key producer join, hardcoding the candidate key or adding disconnected behavior would invent the missing contract."
+    },
+    "verification": {
+      "ghidra_queries": "All bounded read-only project-copy queries passed positive-control, unchanged-source and cleanup checks.",
+      "runtime": "No game launch/attach, native memory capture or input.",
+      "tests": "No code change; no tests run."
+    },
+    "artifacts": {
+      "iteration_report": "runs/iteration1181-c051-hint-clear-12059dac/iteration-report.md",
+      "clear_helper": "runs/iteration1181-c051-hint-clear-12059dac/query-console.log",
+      "clear_callers": "runs/iteration1181-c051-hint-clear-callers-12059dac/query-script.log",
+      "window_helper": "runs/iteration1181-c051-window-helper-120c35f0/query-console.log",
+      "window_helper_callers": "runs/iteration1181-c051-window-helper-callers-120c35f0/query-script.log",
+      "panel_event_helper": "runs/iteration1181-c051-panel-event-helper-120a2354/query-console.log",
+      "panel_event_helper_callers": "runs/iteration1181-c051-panel-event-helper-callers-120a2354/query-script.log",
+      "reset_caller_120a2120": "runs/iteration1181-c051-hint-reset-caller-120a2120/query-console.log",
+      "reset_caller_1204bf94": "runs/iteration1181-c051-hint-reset-caller-1204bf94/query-console.log",
+      "reset_caller_1204cb68": "runs/iteration1181-c051-hint-reset-caller-1204cb68/query-console.log"
+    },
+    "limits": [
+      "The clear helper's field semantics do not prove which user input sets the key.",
+      "The Journal label at SDB key 0x0d remains only a packaged candidate, not a proven tooltip for object5.",
+      "No runtime parity, implementation, or consumer acceptance is claimed."
+    ],
+    "next_milestone": "Iteration1182: trace only the exact native hit-test/property path from Journal object5 to the key writer, or record the bounded unresolved edge; finish the planned start and request the mandatory review before Iteration1183."
+  },
+  "PRODUCT_ITERATION_1182_C051_JOURNAL_HINT": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1182,
+    "cycle_id": "RE-C051",
+    "revision": "r1/G6",
+    "status": "PARTIAL",
+    "title": "C051 native action-to-hint mapping candidate",
+    "scope": "Configured Client.dll static code/data only; trace from hint-state writer through one direct event-dispatch path, without claiming object identity or runtime hover behavior.",
+    "native_hint_setter": {
+      "function": "Client.dll FUN_12059dd8",
+      "body_range": "0x12059dd8-0x12059f50",
+      "contract": "When its state gates pass and param_1 matches one of 17 static action values, writes the paired dword hint key to this+0x284 and the action value to this+0x288; otherwise clears the pair to 0xffff/0. A repeated current action returns without updating.",
+      "action_to_hint_key_table": {
+        "address": "0x120f83c0",
+        "entry_count": 17,
+        "stride_bytes": 8,
+        "values": {
+          "0x01": "0x07",
+          "0x02": "0x06",
+          "0x03": "0x09",
+          "0x04": "0x08",
+          "0x05": "0x0d",
+          "0x06": "0x0b",
+          "0x07": "0x0c",
+          "0x08": "0x0a",
+          "0x22": "0x04",
+          "0x23": "0x04",
+          "0x24": "0x05",
+          "0x25": "0x05",
+          "0x0e": "0x0e",
+          "0x11": "0xffff",
+          "0x13": "0xffff",
+          "0x10": "0xffff",
+          "0x12": "0xffff"
+        },
+        "action_0x05_maps_to_key_0x0d": "PROVEN_STATIC"
+      },
+      "source_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "event_dispatch_path": {
+      "FUN_1205625c": "When event node dword1 equals 0x4f, passes dword0 to FUN_1204bf94.",
+      "FUN_1204bf94": "One direct caller of FUN_12059dd8; in its fallback branch passes param_1 to FUN_12059dd8 and FUN_12059f54. Its selected-widget type-6 branch follows a different +0x98 text path.",
+      "direct_callers": {
+        "FUN_12059dd8": [
+          "FUN_1204bf94"
+        ],
+        "FUN_1205625c": [
+          "FUN_1204cb68",
+          "FUN_1205b068"
+        ]
+      },
+      "unproven": "What produces event node dword0/dword1, whether 0x4f is specifically object hover, and whether object5 emits dword0=5. Direct-call listings do not exclude indirect calls."
+    },
+    "packaged_correlation": {
+      "resource": "configured scripts.pak:scripts\\ui\\gpanel_new.scr object5, OBJECT_ID=5, GUI_SIMPLE_BUTTON, journal click sound",
+      "text_candidate": "configured sdb\\hints.sdb key 0x0d is Журнал [J] in base and update.3",
+      "assessment": "CORRELATION: native action 5 maps to SDB key 0x0d, matching the separate packaged object ID and text candidate; the event-payload-to-object5 identity join remains unproven."
+    },
+    "implementation": {
+      "changed": false,
+      "reason": "The candidate mapping is not an exact object5 event/source join; implementing or hardcoding key 0x0d would overclaim."
+    },
+    "verification": {
+      "pe_scan": "Section-mapped Capstone 5.0.7 linear sweep of configured Client.dll .text used the PE-derived VA base; 249933 instructions decoded, 71 +0x284/+0x288 base-displacement candidates, and the known FUN_12059dac control fell in its verified body range. Candidates are leads, not all verified instruction boundaries.",
+      "ghidra": "Exact-entry DispatchDump and CallersOf queries for FUN_12059dd8, FUN_1205625c and related helpers passed query-marker, unchanged-project and cleanup checks.",
+      "exploratory_mid_function_queries": "Queries at 0x12059f42, 0x1204e6f5 and 0x120af132 returned logs but failed the runner's function-marker check because the supplied addresses were not function entries; project hashes were unchanged and cleanup was verified. The exact-entry FUN_12059dd8 query independently passed.",
+      "queue_helper_query": "CallersOf FUN_1203f6c8 was truncated after 256 callers; no negative is inferred from it.",
+      "runtime": "No game launch/attach, native memory capture or input.",
+      "tests": "No code change; no tests run."
+    },
+    "artifacts": {
+      "iteration_report": "runs/iteration1182-c051-client-hint-field-scan/iteration-report.md",
+      "capstone_candidates": "runs/iteration1182-c051-client-hint-field-scan/candidate_sites.json",
+      "decoded_table": "runs/iteration1182-c051-client-hint-field-scan/hint-selector-table.json",
+      "setter_decompile": "runs/iteration1182-c051-hint-setter-12059dd8/query-console.log",
+      "setter_callers": "runs/iteration1182-c051-hint-setter-callers-12059dd8/query-script.log",
+      "event_dispatcher": "runs/iteration1182-c051-ui-event-producer-1205625c/query-console.log",
+      "event_dispatcher_callers": "runs/iteration1182-c051-ui-event-producer-callers-1205625c/query-script.log",
+      "event_handler": "runs/iteration1181-c051-hint-reset-caller-1204bf94/query-console.log",
+      "queue_parent": "runs/iteration1181-c051-hint-reset-caller-1204cb68/query-console.log",
+      "second_queue_parent": "runs/iteration1182-c051-ui-event-parent-1205b068/query-console.log",
+      "display_helper": "runs/iteration1182-c051-hint-display-12059f54/query-console.log",
+      "queue_helper_callers": "runs/iteration1182-c051-ui-event-queue-callers-1203f6c8/query-script.log",
+      "object5_source": "runs/iteration1180-c051-journal-object5/gpanel-object5.json",
+      "previous_text_key": "evidence/client-dialogue-cs-20261004.json:PRODUCT_ITERATION_1180_C051_JOURNAL_HINT"
+    },
+    "limits": [
+      "The exact native event producer and the event field's meaning are not recovered.",
+      "Action ID 5 matching object ID 5 is correlation, not proven identity or hit-test dataflow.",
+      "The selected-widget type-6 branch may use a separate text path; object5's native type mapping is unknown.",
+      "The source-to-required-text-to-consumer chain and C051 initial acceptance remain incomplete."
+    ],
+    "next_milestone": "Mandatory review after Iteration1182. Continue only under its decision; if C051 continues, trace the exact object5 event-payload producer or change approach within the same cycle without spending additional unplanned starts. Do not begin Iteration1183 before review resolves."
+  },
+  "PRODUCT_ITERATION_1183_C051_JOURNAL_HINT": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1183,
+    "cycle_id": "RE-C051",
+    "revision": "r2/G6",
+    "status": "PARTIAL",
+    "title": "Inspected queue-writer branches do not identify event0x4f object producer",
+    "scope": "Exact-entry, read-only Ghidra decompilation in configured Client.dll project cli_p. No runtime or source changes.",
+    "findings": {
+      "FUN_120506e0": "Body 0x120506e0-0x12050d67 queues keyboard-state values through FUN_1203f6c8; the event-code argument is 1 and the other shown arguments are 0x32/0x33/0x34/0x35. This is not the event0x4f producer on the observed call contract.",
+      "FUN_12063b10": "Body 0x12063b10-0x12063d7c queues keyboard-state values through FUN_1203f6c8 with event-code argument 1 and shown state tags 0x32/0x33/0x34/0x35/0x38/0x39. The key-value loop includes many values but does not establish a node with dword1=0x4f.",
+      "FUN_1204f264": "Body 0x1204f264-0x120501b0 follows the inspected event0x48 path and calls FUN_1203f6c8 with event-code arguments 0x04, 0x26 or 0x2a. The decompiler reports removed unreachable blocks; inference is limited to the reachable decompilation.",
+      "FUN_120502e8": "Body 0x120502e8-0x120505f0 queues event code 0x2b and checks mapped UI objects/types for a neighboring target. No object5 identity or event0x4f handoff is established.",
+      "overall": "These exact functions do not identify the event0x4f producer, its first-dword identity, object5 move/leave semantics, native object type or SDB provider-to-visible-consumer path. No negative is inferred from the truncated 256-caller listing or from uninspected callsites."
+    },
+    "verification": {
+      "read_only_ghidra_project_copies": "All four exact-entry DispatchDump queries passed: query positive-control marker found, query verifier success, disposable project content unchanged, and cleanup verified.",
+      "runtime": "No game launch/attach, memory capture or input.",
+      "implementation": "No code changed.",
+      "tests": "No code change; no tests run."
+    },
+    "artifacts": {
+      "iteration_report": "runs/iteration1183-c051-ui-input-120506e0/iteration-report.md",
+      "keyboard_event_producer": "runs/iteration1183-c051-ui-input-120506e0/query-console.log",
+      "event_48_followon": "runs/iteration1183-c051-event-48-followon-1204f264/query-console.log",
+      "widget_event_classifier": "runs/iteration1183-c051-widget-event-classifier-120502e8/query-console.log",
+      "keyboard_state_producer": "runs/iteration1183-c051-ui-event-producer-12063b10/query-console.log",
+      "retained_event_queue_contract": "runs/iteration1182-c051-ui-event-parent-1205b068/query-console.log",
+      "retained_queue_callers_truncated": "runs/iteration1182-c051-ui-event-queue-callers-1203f6c8/query-script.log"
+    },
+    "next_milestone": "Switch away from repeating generic queue-caller scans: use the plan's bounded existing runtime observation, if a gated disposable gameplay context is available, to capture actual object5 hover/move/leave with adjacent/off-target contrast and read-only event/state/provider evidence. Do not force the setter or candidate key. If runtime gates or a reusable context are unavailable, use a narrower exact registration/control path rather than infer a negative from the truncated list."
+  },
+  "PRODUCT_ITERATION_1184_C051_JOURNAL_HINT": {
+    "iteration": 1184,
+    "cycle": "RE-C051",
+    "revision": "r2/G6",
+    "outcome": "PARTIAL",
+    "retained_runtime_hover": {
+      "manifest": "runs/iteration874-journal-ui/manifest.json",
+      "step": 16,
+      "input": "HOVER",
+      "duration_seconds": 5.0,
+      "screen_point": [
+        911,
+        684
+      ],
+      "client_point": [
+        902,
+        648
+      ],
+      "foreground_confirmed": true,
+      "button_pressed": false,
+      "before": "runs/iteration874-journal-ui/screenshots/step-016-before-journal-hover.png",
+      "after": "runs/iteration874-journal-ui/screenshots/step-016-journal-hover.png",
+      "before_visual": "No Journal tooltip visible.",
+      "after_visual": "The game frame displays Журнал [J].",
+      "changed_ratio": 0.039714,
+      "packaged_candidate": {
+        "member": "scripts\\ui\\gpanel_new.scr",
+        "object_id": 5,
+        "object_type": "GUI_SIMPLE_BUTTON",
+        "visible": true,
+        "enabled": true,
+        "client_rect": [
+          869,
+          637,
+          66,
+          23
+        ],
+        "point_inside_rect": true
+      },
+      "classification": "PROVEN_RUNTIME visible hover response at the recorded client point; the point-in-rectangle association is not proof of internal event payload/object identity.",
+      "not_proven": [
+        "event 0x4f producer and first-dword payload for object5",
+        "native object type or hover setter for object5",
+        "the hints.sdb key 0x0d to visible tooltip provider join",
+        "adjacent/off-target/leave contrast or memory-state transition"
+      ],
+      "text_key_assessment": "Журнал [J] at hints.sdb key 0x0d remains a packaged correlation, not a proven provider join."
+    },
+    "static_field_getters": {
+      "FUN_12047c6c": {
+        "entry": "0x12047c6c",
+        "body": "return *(undefined4 *)(param_1 + 0x9c);",
+        "field_offset": "0x9c",
+        "query_manifest": "runs/iteration1184-c051-widget-type-getter-12047c6c/run-manifest.json"
+      },
+      "FUN_12047c74": {
+        "entry": "0x12047c74",
+        "body": "return *(undefined4 *)(param_1 + 0xa0);",
+        "field_offset": "0xa0",
+        "query_manifest": "runs/iteration1184-c051-widget-subtype-getter-12047c74/run-manifest.json"
+      },
+      "assessment": "Exact getters identify fields only; their semantics and any mapping to packaged object5 remain unknown."
+    },
+    "verification": {
+      "query_runner": "tools/ghidra/run_readonly_project_copy.py",
+      "queries": {
+        "0x12047c6c": {
+          "status": "passed",
+          "positive_control": true,
+          "query_verifier": true,
+          "source_unchanged": true,
+          "cleanup_verified": true
+        },
+        "0x12047c74": {
+          "status": "passed",
+          "positive_control": true,
+          "query_verifier": true,
+          "source_unchanged": true,
+          "cleanup_verified": true
+        }
+      },
+      "new_runtime": false,
+      "production_change": false,
+      "tests_run": false
+    },
+    "next": "Trace the exact GUI factory/registration path that populates widget+0x9c for the GPanel object path, then join the hover event producer; no broad caller scans or launch merely to repeat Iteration874.",
+    "state_lessons_added": 0,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "PRODUCT_ITERATION_1185_C051_WIDGET_REGISTRATION": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1185,
+    "cycle_id": "RE-C051",
+    "revision": "r2/G6",
+    "status": "PARTIAL",
+    "title": "Client +0x9c setter candidate; GPanel registration join remains open",
+    "scope": "Exact ASCII token scan across current configured executable-module files and focused read-only Ghidra queries for Client object+0x9c; no runtime, input, implementation, or test changes.",
+    "source_resolution": "Resolved authoritative_zlato2 through automation.host_paths; current executable-module names enumerated from that configured installation.",
+    "type_token_scan": {
+      "tokens": [
+        "GUI_SIMPLE_BUTTON",
+        "GUI_CHECK_BUTTON"
+      ],
+      "encoding": "exact ASCII bytes only",
+      "scanned_current_nonempty_file_count": 5,
+      "scan_control_passed_for_each_nonempty_file": true,
+      "exact_occurrences": {
+        "GUI_SIMPLE_BUTTON": 0,
+        "GUI_CHECK_BUTTON": 0
+      },
+      "modules": [
+        {
+          "name": "Client.dll",
+          "size": 1331200,
+          "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+          "inventory_hash_matches": true,
+          "positive_control": "GetClientAPI",
+          "positive_control_count": 1,
+          "target_counts": {
+            "GUI_SIMPLE_BUTTON": 0,
+            "GUI_CHECK_BUTTON": 0
+          }
+        },
+        {
+          "name": "GoldenLand.exe",
+          "size": 372736,
+          "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+          "inventory_hash_matches": true,
+          "positive_control": "sdb\\diary\\role_perks.sdb",
+          "positive_control_count": 1,
+          "target_counts": {
+            "GUI_SIMPLE_BUTTON": 0,
+            "GUI_CHECK_BUTTON": 0
+          }
+        },
+        {
+          "name": "Server.dll",
+          "size": 589824,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+          "inventory_hash_matches": true,
+          "positive_control": "RS_AddPerson_1",
+          "positive_control_count": 1,
+          "target_counts": {
+            "GUI_SIMPLE_BUTTON": 0,
+            "GUI_CHECK_BUTTON": 0
+          }
+        },
+        {
+          "name": "dare.dll",
+          "size": 208896,
+          "sha256": "5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31",
+          "inventory_hash_matches": true,
+          "positive_control": "This program cannot be run in DOS mode",
+          "positive_control_count": 1,
+          "target_counts": {
+            "GUI_SIMPLE_BUTTON": 0,
+            "GUI_CHECK_BUTTON": 0
+          }
+        },
+        {
+          "name": "version.dll",
+          "size": 783360,
+          "sha256": "81a67d01f7ba6c4739f399d5ffe59dfd76244ec3cd33c3e0233ebb9376eb3a2a",
+          "inventory_entry_present": false,
+          "historical_hash_comparison": "UNAVAILABLE",
+          "positive_control": "MZ",
+          "positive_control_count": 10,
+          "mz_header": true,
+          "target_counts": {
+            "GUI_SIMPLE_BUTTON": 0,
+            "GUI_CHECK_BUTTON": 0
+          }
+        },
+        {
+          "name": "protect.dll",
+          "size": 0,
+          "status": "empty file; no byte scan"
+        }
+      ],
+      "limits": "This is exact-byte absence in the enumerated current files only; it does not refute other encodings, dynamic construction, external modules, or packaged resources. version.dll was present in the configured installation although the prior inventory marks it absent; its current hash is recorded without inventing a historical comparison."
+    },
+    "field_setter": {
+      "module": "Client.dll",
+      "function": "FUN_12047c3c",
+      "entry": "0x12047c3c",
+      "inclusive_body": "0x12047c3c-0x12047c48",
+      "decompiled_contract": "void __thiscall setter(void *this, undefined4 param_1): *(undefined4 *)(this+0x9c)=param_1; return.",
+      "direct_call_reference_count": 16,
+      "call_reference_owners": "All 16 CallersOf.java references have function=UNKNOWN in the analyzed Ghidra project; this does not establish a single object class or registration path.",
+      "one_callsite_context": {
+        "callsite": "0x120450b9",
+        "caller_function": "UNRESOLVED; FuncAt reports no function containing the address",
+        "conditional_values": "The nearby listing checks EAX/EDX against 0x32 and 0x33 and passes the corresponding 0x32/0x33 immediate to FUN_12047c3c.",
+        "assessment": "A bounded unowned callsite example only; it is not proven to be the GPanel object factory or a GUI object-type mapping."
+      },
+      "claim_boundary": "The function writes an object field at +0x9c; the receiver's class, field meaning, factory/registration path and relation to packaged gpanel_new.scr object5 remain UNKNOWN."
+    },
+    "verification": {
+      "byte_scan": "Five nonempty current files were scanned with per-file SHA-256 and positive controls; all four files with prior inventory hashes matched. The exact type-token targets were zero in each file.",
+      "read_only_ghidra_queries": {
+        "setter_decompile": {
+          "run": "runs/iteration1185-c051-widget-setter-decompile/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_copy_unchanged": true,
+          "cleanup_verified": true
+        },
+        "setter_references": {
+          "run": "runs/iteration1185-c051-widget-setter-funcat/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_copy_unchanged": true,
+          "cleanup_verified": true
+        },
+        "direct_callers": {
+          "run": "runs/iteration1185-c051-widget-field-calls/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_copy_unchanged": true,
+          "cleanup_verified": true
+        },
+        "callsite_context": {
+          "run": "runs/iteration1185-c051-widget-callsite-120450b9/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_copy_unchanged": true,
+          "cleanup_verified": true
+        }
+      },
+      "aborted_exploratory_query": "The initial full +0x9c candidate/decompiler query exceeded the 2 MiB runner output cap (2,135,103 bytes); its query did not verify and is not used as a census. The disposable process was confirmed absent, only its generated temporary file and stale lock were removed, and finalize-existing verified the disposable project-copy contents returned to their pre-query hashes and cleanup. See runs/iteration1185-c051-widget-field-refs/run-manifest.json.",
+      "runtime": "No game launch/attach, input, memory capture, or native runtime observation.",
+      "implementation": "No production code changed.",
+      "tests": "No code changed; no tests run."
+    },
+    "artifacts": {
+      "byte_scan_result": "runs/iteration1185-c051-ui-type-literal-scan/type-literal-scan.json",
+      "aborted_field_scan": "runs/iteration1185-c051-widget-field-refs/run-manifest.json",
+      "setter_decompile": "runs/iteration1185-c051-widget-setter-decompile/query-console.log",
+      "setter_references": "runs/iteration1185-c051-widget-setter-funcat/query-console.log",
+      "direct_callers": "runs/iteration1185-c051-widget-field-calls/query-console.log",
+      "callsite_context": "runs/iteration1185-c051-widget-callsite-120450b9/query-console.log"
+    },
+    "implementation": {
+      "changed": false,
+      "reason": "The exact setter and candidate numeric callsite are not tied to the packaged GPanel object5 or the hover-event producer; adding behavior would invent the missing registration and identity join."
+    },
+    "limits": [
+      "Exact GUI_SIMPLE_BUTTON/GUI_CHECK_BUTTON ASCII literals are absent only from the enumerated current executable-module bytes; this does not prove the native type tokens or mappings are absent elsewhere.",
+      "The +0x9c setter has 16 direct Ghidra references, but no caller function owners were recognized; the one inspected callsite is not linked to object5.",
+      "The exact factory/registration path, native type semantics, event payload-to-object5 join, and SDB provider-to-visible-consumer chain remain UNKNOWN."
+    ],
+    "next_milestone": "Iteration1186 is the planned fourth start after review baseline1182. Use the one remaining planned start to trace a concrete GPanel factory/registration path or record the bounded unresolved join, then request the mandatory C051 review by1186; do not start a continuation driver."
+  },
+  "PRODUCT_ITERATION_1186_C051_WIDGET_CALLERS": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 1186,
+    "cycle_id": "RE-C051",
+    "revision": "r2/G6",
+    "status": "PARTIAL",
+    "title": "Sixteen direct setter references pass 0x32/0x33; object5 join remains open",
+    "scope": "Focused read-only Ghidra listing for the complete 16-address direct-reference set already recorded in Iteration1185, grouped as eight paired callsite windows; no broad scan, runtime, input, implementation, or tests.",
+    "field_setter": {
+      "module": "Client.dll",
+      "inventory_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "function": "FUN_12047c3c",
+      "entry": "0x12047c3c",
+      "contract": "The 13-byte function writes its stack argument to [ECX+0x9c] and returns.",
+      "direct_reference_count": 16,
+      "direct_reference_owners": "All 16 references were reported with function=UNKNOWN by CallersOf.java. The focused FuncAt queries did not identify a containing function at any first callsite."
+    },
+    "callsite_context": {
+      "groups": [
+        {
+          "calls": [
+            "0x120450b9",
+            "0x120450d1"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x1204a683",
+            "0x1204a69f"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x12045949",
+            "0x12045963"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x1204b87f",
+            "0x1204b89b"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x120495c7",
+            "0x120495de"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x12047778",
+            "0x12047796"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x12048e97",
+            "0x12048eb6"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        },
+        {
+          "calls": [
+            "0x12044de0",
+            "0x12044df7"
+          ],
+          "arguments": [
+            "0x32",
+            "0x33"
+          ]
+        }
+      ],
+      "interpretation": "Each paired listing conditionally compares an input against 0x32 or 0x33, pushes the same constant, loads the receiver into ECX, then calls FUN_12047c3c. This characterizes only these 16 direct references; it does not identify the field as a control ID or prove a GPanel object5 relation."
+    },
+    "verification": {
+      "new_read_only_ghidra_queries": [
+        {
+          "run": "runs/iteration1186-c051-callsite-1204a683/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "run": "runs/iteration1186-c051-callsite-12045949/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "run": "runs/iteration1186-c051-callsite-1204b87f/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "run": "runs/iteration1186-c051-callsite-120495c7/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "run": "runs/iteration1186-c051-callsite-12047778/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "run": "runs/iteration1186-c051-callsite-12048e97/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "run": "runs/iteration1186-c051-callsite-12044de0/",
+          "status": "passed",
+          "positive_control": true,
+          "disposable_project_content_unchanged": true,
+          "cleanup_verified": true
+        }
+      ],
+      "reused_prior_query": {
+        "run": "runs/iteration1185-c051-widget-callsite-120450b9/",
+        "status": "passed",
+        "positive_control": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      "runtime": "No game launch, attach, input, memory capture, or native observation.",
+      "implementation": "No production code changed.",
+      "tests": "No code changed; no tests run."
+    },
+    "artifacts": {
+      "summary": "runs/iteration1186-c051-callsite-12044de0/caller-census-summary.json",
+      "complete_direct_reference_listing": "runs/iteration1185-c051-widget-field-calls/query-script.log",
+      "callsite_windows": [
+        "runs/iteration1186-c051-callsite-1204a683/query-console.log",
+        "runs/iteration1186-c051-callsite-12045949/query-console.log",
+        "runs/iteration1186-c051-callsite-1204b87f/query-console.log",
+        "runs/iteration1186-c051-callsite-120495c7/query-console.log",
+        "runs/iteration1186-c051-callsite-12047778/query-console.log",
+        "runs/iteration1186-c051-callsite-12048e97/query-console.log",
+        "runs/iteration1186-c051-callsite-12044de0/query-console.log",
+        "runs/iteration1185-c051-widget-callsite-120450b9/query-console.log"
+      ]
+    },
+    "limits": [
+      "Only the 16 recorded direct calls to FUN_12047c3c were inspected; other direct/indirect stores to +0x9c were not censused.",
+      "All inspected arguments are 0x32 or 0x33; this does not establish the field semantics, receiver class or mapping to GPanel object5 ID 5.",
+      "The concrete object5 factory/registration path, event0x4f producer and payload, move/leave semantics, and SDB provider-to-visible-consumer join remain UNKNOWN."
+    ],
+    "next_milestone": "The C051 r2/G6 interval has consumed its fourth start. Request the mandatory fresh re-strategist review through @slow, verify the bridge receipt and result independently, and apply its executable decision before any further RE start."
+  },
+  "PRODUCT_ITERATION_1187_C051_JOURNAL_HOVER": {
+    "iteration": 1187,
+    "cycle": "RE-C051",
+    "revision": "r3/G6",
+    "outcome": "PARTIAL",
+    "question": "Does the screenshot-confirmed packaged Journal object5 hover emit a native event carrying payload 5 and reach the existing text-key consumer?",
+    "runtime": {
+      "observer_run": "runs/iteration1187-c051-object5-hover-observation-retry4/",
+      "native_input_run": "runs/20261024T125433.235146Z-input-f5d3d8ae/",
+      "native_input_manifest": {
+        "status": "COMPLETED",
+        "steps": 16,
+        "all_steps_changed": true,
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "game_artifacts": [],
+        "cleanup_errors": []
+      },
+      "route": "Screenshot-gated existing L1_3/Kotar dialogue route; the final reply was the visible goodbye needed to reach gameplay. No Journal HUD click or other gameplay-control click followed; only pointer moves were sent for hover phases.",
+      "client_module": {
+        "path": "runtime/disposable/work/game/Client.dll",
+        "base": "0x12000000",
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+        "runtime_validation": true,
+        "static_bytes_at_probe_sites_validated": true
+      },
+      "screenshots": {
+        "target1": {
+          "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/target1.png",
+          "sha256": "fff8fa809e6fe8da09939c3de8ba176cddc94aefe53bcfda6d7abe09d1a1318d",
+          "expected_text": "Журнал [J]",
+          "positive_reference_error": 0.0,
+          "no_tooltip_control_error": 125.99639934533552,
+          "gate_passed": true
+        },
+        "off_target": {
+          "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/off-target.png",
+          "sha256": "f5fd2aa9e6521799a2daf6e12a426d6d1619438d7aa1d1825042fee22a0da33e",
+          "point": [
+            800,
+            648
+          ],
+          "gate_passed": true,
+          "debugger_hits": 0
+        },
+        "leave": {
+          "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/leave.png",
+          "sha256": "544faf8fb1ef4fd42f1188f1703633400b734b1ca77d39ea49b3ff5de2a08801",
+          "no_tooltip_gate_passed": true
+        },
+        "adjacent": {
+          "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/adjacent.png",
+          "sha256": "d403973dfc057eba39645ac6de3daac25b294a791fdf1ee9e08ae98bcabab88d",
+          "point": [
+            936,
+            648
+          ],
+          "no_tooltip_gate_passed": true,
+          "debugger_hits": 0
+        },
+        "reentry": {
+          "path": "runs/iteration1187-c051-object5-hover-observation-retry4/screenshots/reentry.png",
+          "sha256": "d71cefd4d241ff37ed2236169c73cdc3f3b0548db4c70ace6283901c6bba7dfb",
+          "expected_text": "Журнал [J]",
+          "positive_reference_error": 0.0,
+          "no_tooltip_control_error": 125.99639934533552,
+          "gate_passed": true
+        }
+      },
+      "event_and_text_consumer": {
+        "dispatcher": "Client.dll FUN_1205625c",
+        "handler": "Client.dll FUN_1204bf94",
+        "consumer": "Client.dll FUN_12059f88",
+        "receiver": "0x3e5c7d8",
+        "target_dispatch_events": [
+          {
+            "payload_dword0": 5,
+            "code_dword1": "0x36"
+          },
+          {
+            "payload_dword0": 5,
+            "code_dword1": "0x56"
+          },
+          {
+            "payload_dword0": 5,
+            "code_dword1": "0x4f"
+          }
+        ],
+        "target_handler": {
+          "event_payload": 5,
+          "this": "0x3e5c7d8",
+          "return_address": "0x12056406",
+          "fields_at_handler_entry": {
+            "+0x284": "0xffff",
+            "+0x288": "0x0"
+          },
+          "consumer_breakpoint_armed_after_payload5": true
+        },
+        "text_consumer": {
+          "this": "0x3e5c7d8",
+          "return_address": "0x1204d6ff",
+          "matches_target_receiver": true,
+          "fields_at_entry": {
+            "+0x284": "0x0d",
+            "+0x288": "0x5"
+          }
+        },
+        "leave": {
+          "dispatch_code_dword1": "0x37",
+          "fields_after_leave": {
+            "+0x284": "0xffff",
+            "+0x288": "0x0"
+          }
+        },
+        "reentry": {
+          "dispatch_events": [
+            {
+              "payload_dword0": 5,
+              "code_dword1": "0x36"
+            },
+            {
+              "payload_dword0": 5,
+              "code_dword1": "0x56"
+            },
+            {
+              "payload_dword0": 5,
+              "code_dword1": "0x4f"
+            }
+          ],
+          "handler_payload": 5,
+          "receiver": "0x3e5c7d8",
+          "fields_after_reentry": {
+            "+0x284": "0x0d",
+            "+0x288": "0x5"
+          },
+          "second_consumer_breakpoint_sampled": false
+        },
+        "adjacent_dispatch_or_handler_hits": 0,
+        "off_target_is_a_blank_gap_not_a_positive_control": true,
+        "interpretation": "At the pixel-confirmed Journal location, the runtime dispatcher records event-node payload 5 including code 0x4f, FUN_1204bf94 receives payload 5 on receiver 0x3e5c7d8, and FUN_12059f88 is entered shortly afterward on that same receiver with key 0x0d/action 5. Iteration1182's static table maps action 5 to hints.sdb key 0x0d; the packaged key's independently recorded text is Журнал [J]. The leave phase records code 0x37 and clears the key/action pair. This supports the bounded object5→event→receiver→text-key consumer join; it does not identify the widget factory/type, native font/timing/modal semantics, or port acceptance."
+      },
+      "instrumentation_cleanup": {
+        "breakpoint_bytes_restored_readback": {
+          "0x1204bf94": true,
+          "0x1205625c": true,
+          "0x12059f88": true
+        },
+        "thread_state_restored_readback": {
+          "0x1204bf94": true,
+          "0x1205625c": true,
+          "0x12059f88": true
+        },
+        "detached": true,
+        "debug_errors": [],
+        "pending_steps": 0,
+        "patched_sites_after_cleanup": []
+      },
+      "baseline_integrity": {
+        "before_sha256": "708c69e06057e157a5ff6a6b93b90bf00ae759c5f3104849eb14810bba5a0178",
+        "after_sha256": "708c69e06057e157a5ff6a6b93b90bf00ae759c5f3104849eb14810bba5a0178",
+        "unchanged": true
+      },
+      "observer_wrapper_error": "The observer recorded all five hover phases and debugger cleanup, but its outer JSON parser raised JSONDecodeError: Extra data after menu.main returned 0. The separate native-input manifest independently records COMPLETED, all 16 changed steps, HKCU restoration, disposable reset and no cleanup errors."
+    },
+    "method_adjustments": [
+      {
+        "run": "runs/20261024T122549.156091Z-input-77cd842f/",
+        "result": "observer NameError: phase was not defined before input; cleanup passed."
+      },
+      {
+        "run": "runs/20261024T123124.686053Z-input-50d1fd75/",
+        "result": "terminal dialogue click was gated on the wrong visible page; reward gate rejected before observer attach; cleanup passed."
+      },
+      {
+        "run": "runs/20261024T124002.384467Z-input-4b77c6cc/",
+        "result": "farewell screenshot reference belonged to another dialogue branch; gate rejected before terminal click; cleanup passed."
+      },
+      {
+        "run": "runs/20261024T124528.091678Z-input-7a9e0227/",
+        "result": "all route/reward gates passed, but an invalid observer assumption required an event on a blank off-target gap; it stopped before target phases; cleanup passed. The empty gap was removed as a required positive control."
+      }
+    ],
+    "limits": [
+      "No Journal HUD click, dialogue reply beyond the established goodbye route, world click, save, or mutation was performed in the observation phases.",
+      "The native object factory/type and general tooltip timing/font/modal behavior remain unknown; this does not establish native keyboard-J execution.",
+      "No production implementation or real-Tk consumer acceptance was completed in Iteration1187; the C051 acceptance remains unmet."
+    ],
+    "verification": {
+      "runtime_input_manifest_completed": true,
+      "all_screenshot_gates_passed": true,
+      "event_receiver_text_key_join_observed": true,
+      "debugger_cleanup_passed": true,
+      "HKCU_restored": true,
+      "disposable_reset_after": true,
+      "baseline_hash_unchanged": true,
+      "remaining_game_processes": [],
+      "production_change": false,
+      "tests_run": false
+    },
+    "next": "Continue directly to the bounded source-backed Journal hint integration in the existing L1_3 fitted player, then prove the unchanged complete real-Tk consumer contract at scales 1 and 2, including source refusal/restoration/retry and visible clean Quit. Do not claim acceptance from this native observation alone.",
+    "state_lessons_added": 0,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
   }
 }

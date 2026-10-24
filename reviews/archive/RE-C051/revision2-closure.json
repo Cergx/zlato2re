@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C051",
+  "cycle_closed": false,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "baseline_iteration": 1179,
+  "superseded_review_baseline": 1182,
+  "superseded_review_budget": 4,
+  "superseded_interval_iterations": [
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "review_baseline": 1186,
+  "review_budget": 3,
+  "iteration_range": [
+    1180,
+    1186
+  ],
+  "started_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "counted_iterations": 7,
+  "partial_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "first_unused_iteration": 1187,
+  "review_by_iteration": 1189,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C051-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r2.md",
+      "sha256": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r2.md",
+      "sha256": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f"
+    }
+  ],
+  "canonical_report_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886",
+    "1183": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa",
+    "1184": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855",
+    "1185": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d",
+    "1186": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c"
+  },
+  "reason": "Exact field-setter references are exhausted as an object-identity lead; select controlled native hover event/receiver/provider observation rather than more unjoined type/field scans. Original integration and consumer acceptance unchanged."
+}

@@ -1,199 +1,187 @@
-<!-- re-plan {"cycle_id":"RE-C050","revision":2,"status":"active","type":"native-backed read-only owner money to source-selected dialogue entry","global_milestone":"G2","baseline_iteration":1170,"review_baseline":1174,"N":3,"latest_review":"reviews/review-RE-C050-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C051","revision":3,"status":"active","type":"source-backed read-only Journal HUD hover hint","global_milestone":"G6","baseline_iteration":1179,"review_baseline":1186,"N":3,"latest_review":"reviews/review-RE-C051-r2.md"} -->
 
-# RE-C050 — Current-owner money controls one admitted initial dialogue page
+# RE-C051 — One source-backed Journal hover hint in the ordinary player
 
 ## Coherent outcome and accounting
 
-Recover the native meaning and required producer of ONE D143 `money` comparison,
-bind its read-only input to the correct admitted session, and let the existing
-ordinary dialogue-entry consumer display the source-selected page. Prove that
-this money dependency is load-bearing, refusals are non-mutating, and exact
-input restoration permits ordinary retry at scales1/2.
+Recover the actual text producer for the already identified Journal HUD object5,
+connect move-only hover to the existing fitted L1_3 player, and verify its visible
+read-only hint and ordinary continuation at scales1/2. This independently useful
+discoverability behavior is NOT C050 money/actor admission, C049 purchase,
+C048 Journal-action re-acceptance or a general tooltip framework.
 
-This is a distinct read-only dialogue data dependency, NOT another merchant/
-targeting campaign, a payment, or weaker completion of C049. It must reach the
-existing intended consumer; a decoded expression or headless fixture is intermediate.
-C050r2/G2,N3,original baseline1170,review baseline1174. Preserve all FOUR
-starts1171–1174:PARTIAL1171/1172/1174,FAILED1173,no unfinished IDs. First
-unused1175;review by1177 or standing early criteria. Six starts remain to the
-hard maximum10;this interval authorizes at most three,not all six. Failed/
-research-only/interrupted starts count. No report reset or cycle rename.
-
-C049 CLOSED PARTIAL finalr3/G3,1161–1170=10/10,all ten PARTIAL reports.
-Original purchase acceptance remains FALSE. Final plan/reports archived verbatim
-with their stale7/10 prose;closure reconciles the actual markers. No C049r4 or
-renamed merchant hunt. Required closed-C049 reporting precedes C050 RE.
-C048/C047/C043 remain completed;older partial and interrupted outcomes unchanged.
+C051r3/G6,N3,original baseline1179,review baseline1186;1180–1186 are
+seven PARTIAL reports,7/10 unique starts,no unfinished/failed/interrupted IDs.
+The r2 interval1183–1186 consumed4/4. First unused1187;reviewby1189 or
+standing early criteria. Only three cycle starts remain;this is the final
+possible interval,not three mandatory query stages. At10 starts close honestly.
+Preserve every start/report;source→required producer→implementation→consumer
+remains one outcome with unchanged acceptance below.
+C050 CLOSED PARTIAL finalr4/G2,baseline1170,review1178/N2,1171–1179=9/10:
+eight PARTIAL,FAILED1173,no unfinished IDs. Final interval used1/2;one start
+remains unused,not transferred or justification for r5/renamed money work.
+All nine starts/reports and finalr4 plan archived verbatim;closure reconciles
+their stale eight-start snapshot. Original money-page acceptance remains FALSE.
+Only configured slot0 BT_HERO additional-type2 count was proven0 with exact
+closure;initial/global creation,other saves and runtime presence stay UNKNOWN.
+Required closed-C050 reporting precedes C051 RE. C049 remains PARTIAL;
+C048/C047/C043 remain completed within their original limits.
 
 ## Concrete anchor and necessary reuse
 
-evidence/product-iteration-1049.json records that D143's other saved entry paths
-encounter an unsupported `money` comparison. It describes candidate pages14316/
-13015 or14302/14303,NOT a guarantee those whole paths are supported today.
-replay/cs_dialogue.py still excludes `money` from SUPPORTED_STATE.
-replay/dialogue_entry.py already resolves the exact source-qualified D143 graph
-and supplies persisted entry variables to the existing evaluator.
+evidence/product-iteration-874.json records move-only native hover at client
+(902,648) over the Journal rect(869,637,66,23),displaying Журнал [J].
+runs/iteration874-journal-ui/screenshots/step-016-journal-hover.png supplies
+the independent visible comparison;do not launch just to repeat that observation.
+It does not prove native delay,font/layout parity,keyboard J execution or
+active-dialogue/modal rules.
 
-Reuse replay/inventory.py CurrentInventory.money and replay/save_reader.py's native
-kind0x12 money accessors ONLY if native producer/caller evidence supports that
-binding. Their existence does not prove the script operand means that wallet.
-Read current contracts and applicable evidence before editing. Reuse existing
-owner/session admission,DialogueEntry,delivery,presentation and input_play paths;
-no second evaluator,static page fixture,standalone wallet model or general VM.
-API-name correction to the retained review:its `CurrentOwner.money` reference
-means the actual `CurrentInventory.money` property (inventory.py:30–44).
-No CurrentOwner API is required or proposed;the native semantic join is still open.
+replay/ui_panel.py:gpanel_journal_control already resolves a unique visible/
+enabled object5 from gpanel_new.scr and validates type,rect,pressed art and
+Journal click sound. Reuse parse_objects/load_ui,existing resource resolution,
+image_point_to_frame/scaled_point_in_rect and the fitted-image surface.
+replay/input_play.py already has a guarded ordinary Journal action and static
+HUD layer. Preserve that action,existing calculated diary and independent
+labelled Journal control;do not create another panel,loader or hit mapper.
 
-All inputs must belong to ONE identified eligible saved/admitted actor/area/
-session:source dialogue,entry variables,current Hero owner and actual money
-producer. An unrelated save's balance is not an RL_5/slot1 input. Do not default
-money to zero,copy the retained1000,seed inventory,overwrite saved variables or
-hardcode a page to force success. Current-owner money may be the answer only
-after proof;otherwise recover the actual native source and preserve honest labels.
+1180–1182 identify packaged hints.sdb key0x0d text Журнал [J],the hint reset
+and FUN_12059dd8 action5→key0x0d table. Event0x4f forwards its first dword
+through FUN_1205625c/FUN_1204bf94 to the setter;FUN_12059f88 consumes the key.
+The object has no authored hint field. Exact object5 event identity,move/leave
+semantics,receiver/provider continuity and applicable handler branch remain
+UNPROVEN. Matching action5/object ID5 is correlation,not admission.
 
-## r1 review decision: select a load-bearing route before recapture
+1183 inspected keyboard/follow-on paths,not the hover producer.1184 re-read
+native874's visible response,not a new event/state capture.1185–1186 recover
+the +0x9c setter and all16 recorded direct references:each of eight pairs passes
+0x32/0x33,all caller owners UNKNOWN. This is not a type/registration join.
+The five-module ASCII-token zero is encoding/file-bounded;the output-capped
+field query did not verify. No gameplay or hint publication was added.
 
-reviews/review-RE-C050-r1.md revises the approach,not the outcome.1171 pins
-the command/comparison contract;1172 corrects the stale provider UNKNOWN with
-Iteration866's full1848-entry map,MON_1_0_1→812 and QST_1_0_51→1019.
-1173 fails before slot2 load;1174 is cancelled before its input snapshot
-completes. No1174 runtime launch,timeout diagnosis,owner sample or page evidence.
+## r3 interval route and progress discipline
 
-Crucial retained-route correction:runs/iteration1049-zemfira-d143-entry/
-entry-analysis.json reports slot2 fresh-entry14316/13015 as graph-end with
-no money predicate in its predicate trace,despite calling the money producer.
-Saved-last-phrase3791 yields no page. This is NOT the required load-bearing
-comparison path. Its L106→D143 scene join is also UNKNOWN. Do not spend another
-capture merely recovering slot2's wallet or make an unused read artificially
-required to pass ablation. The retained slot0 fresh-entry trace reaches
-money>4 at node1297 (14302/14303 candidate),but is NOT native D143 admission.
+Decision:revise_approach;same cycle,outcome and acceptance. Use controlled
+native hover observation to discriminate the actual path instead of pursuing
+unjoined +0x9c/type setters. This route is not yet executed or guaranteed.
+After parent verification/application and fresh live mode/STOP/sole-primary
+gates,reuse existing disposable gated drive and observer tooling. A verified
+existing disposable session may be reused;otherwise a bounded owned launch
+is allowed in USER_AWAY_RUNTIME_ALLOWED. Do not turn attach-only procedure
+limits or optional UA-C023-ATTACH into a new user-start/PID requirement.
 
-Next substantive work:first inspect one retained comparison-bearing candidate's
-exact continuation/guards and area→actor→D143 eligibility with existing source/
-save resolvers;slot0 is the first source hypothesis,not a preselected live input.
-Do not repeat a save/corpus census or combine slot0 money with RL_5 variables.
-Select only a session that can actually reach the comparison and intended entry.
-If this candidate is incompatible,follow one concrete supported in-plan route;
-do not drift into an unbounded actor/travel/merchant campaign. Material route
-invalidation triggers review under the existing criteria,not fabricated success.
+Capture off-target→object5 move-only hover→leave→re-entry with adjacent
+contrast and visible screenshot gates. Pair input slices with actual selected
+control/event payload,receiver/state and the text lookup/result. Start from
+retained FUN_1205625c/FUN_1204bf94 and FUN_12059f88 contracts;identify the
+actually traversed branch and provider,not an assumed event0x4f or native type6.
+Read-only staged memory is preferred;existing bounded debugger observation
+may resolve transient dispatch with break-time samples and verified exact
+restore/detach/owned cleanup. No forced setter,key,object,click or memory state
+to manufacture the join. Addresses require current module/instance validation.
 
-Before any fresh capture,repair the local runner hazards without game input:
-resolved repository imports,JSON-safe metadata,distinct output manifests,
-correct slot-specific selection AND observer gates.1174 capture.py:106 invokes
-an immutable-root tree snapshot before the runner;the retained main repeats it
-at slot2b.py:451. That is a concrete repeated setup path,NOT a measured hang or
-proven cause of cancellation. Make prelaunch progress/cost observable and avoid
-redundant identical work only while retaining input protection/cleanup proof.
-Use the existing gated loader/read-only owner reader in a fresh run,not another
-blind replay of the failed observer or stale target points. Keep owned cleanup.
+Only follow a remaining static dependency when the observed receiver/return/
+provider narrows it concretely. Do not require the whole GUI factory,engine or
+all16 unowned callers if a bounded object/event/source contract is supported.
+No more generic queue/field/reset scans,ASCII-token variants,0x9c callsite
+enumeration or launch merely to repeat874. Failed capture/zero hits is a method
+result,not absence;repair local gating/query issues within the same target.
 
-Then join the chosen native actor/current Hero owner/reference812 input and
-source-selected comparison/page in ONE session. Prefer the actual reference
-sum contract:CurrentInventory.count_reference(812) filters by item reference;
-CurrentInventory.money filters kind0x12. Do not equate these without evidence.
-No new wallet abstraction or unconditional money value;recover the real producer
-and signed/numeric semantics,then integrate and accept below in the same cycle.
+Once the exact required join is supported,continue directly into the existing
+source-backed integration and BOTH-scale consumer matrix;combine stages where
+practical. No disconnected fixture,hardcoded candidate label/key or weakened
+acceptance. If the route becomes materially invalid or equivalent failures
+leave no useful in-plan alternative,review early and close/reselect honestly;
+otherwise review by1189. No r4 extension past10,renamed hover campaign or
+automatic stop at an ordinary iteration boundary. Timing,placement and
+conservative modal policy remain PORT_ONLY;optimization remains unmeasured.
 
 ## Dependent work and checkpoints
 
-1. **Close the immediate expression/caller and required-input contract.**
-   Inspect the exact D143 node,operator,constant/threshold and applicable branch
-   guards,including any reached unsupported predicate. Trace the native script
-   `money` read to its actual owner/session source and numeric semantics. Pin
-   source bytes and native control evidence;no bare name-to-accessor inference.
-   Use existing source resolver,section-mapped static tools and positive controls.
-   Select one eligible configured session whose area/actor,entry variables and
-   money input join coherently. Inspect prerequisites together,not another broad
-   save/corpus census. Retained page candidates are hints,not native admission.
-   If needed capture only the missing read-only native input in a bounded
-   disposable session under existing gates;do not rebuild actor activation.
-   A native page observation is an independent comparison where available,
-   not permission to reuse stale points or claim native reply/activation parity.
-2. **Integrate the supported read-only path into the existing session.**
-   Pass the recovered value through the real owner/entry boundary and evaluator
-   to existing delivery/presentation. Support only required proven operations/
-   predicates on this path;do not add unrelated expression syntax or commands.
-   Unknown/missing/foreign money or owner identity must refuse visibly without
-   publishing a false page or changing wallet,inventory,party,quests or movement.
-   Respect native arithmetic/type/threshold semantics;do not conflate an absent
-   wallet with a valid zero. Preserve current supported slot1/page886 behavior.
-   Explicit scenario admission and marker/dismiss may remain PORT_ONLY;
-   calculated output must be labelled,not called captured/native output.
-3. **Accept the actual intended consumer on one final relevant revision.**
-   At scales1/2,enter the coherent eligible session through ordinary existing
-   controls,inspect owner/wallet,activate the supported target/entry and observe
-   the exact source-selected prompt/reply rows. No payment or reply effect is
-   requested. Close through an already supported labelled control,reopen,then
-   continue one ordinary supported interaction. Wallet/owned records and
-   unrelated modeled state must remain identical throughout this read-only path.
-   Compare actual rendered content/order to independent resolved text/source
-   outputs and any applicable native frame,not a copy of the same UI callback.
-   Ablate ONLY the money→predicate connection:the same input must not publish
-   the money-dependent page;owner inspection and existing dialogue machinery
-   remain functional. Restore and actually retry.
-   Refuse one genuinely required money/identity/source input through its real
-   loader/boundary,not by replacing the whole resolver. Restore exact same-path
-   input and actually retry IN THE SAME SESSION. Re-read the live owner/value;
-   no manual private-cache reset as the sole recovery. Exercise a native-supported
-   threshold contrast if coherent real inputs exist;do not fabricate money or
-   foreign-session scalars to manufacture a contrast. Retain distinct screenshots,
-   visible refusal and clean ordinary pointer Quit/mainloop/root/callback proof.
+1. **Close required source and hover-input contracts.** Pin the exact packaged
+   object/text member and relevant native evidence;establish encoding,key
+   semantics and object identity together. Use configured immutable inputs and
+   existing resolvers with useful positive controls. Inspect current consumer
+   bindings before editing. Distinguish source/native-supported content from
+   PORT_ONLY placement,delay and conservative session policy. Do not imply that
+   displaying [J] implements or proves the native shortcut.
+2. **Connect one supported read-only hover path.** Use actual rendered-image
+   coordinates,not clipped label size,world coordinates or stale screen points.
+   Ordinary pointer entry shows independently sourced text;exit/re-entry and
+   leaving the widget remove/recreate it without stale publication. Keep the
+   hint inside the visible fitted window. Limit admission to the supported
+   L1_3 HUD/session;hide it while its target is unavailable or a secondary
+   panel obscures it. Explicit conservative modal policy is PORT_ONLY.
+   Missing/foreign/invalid required object/text input must not show stale or
+   fabricated text,break the existing Journal action or mutate gameplay.
+   Avoid a generic abstraction unless the existing code already provides one.
+3. **Accept the actual intended consumer on one relevant final revision.**
+   At scales1/2 in the real Tk event loop,move the actual pointer onto/off the
+   visible object5 region without clicking;observe source-resolved content,
+   leave/re-enter,widget exit and no hint on adjacent/outside-image points.
+   Pan and repeat at the same screen-fixed HUD target;world transform must
+   not move the hit region. Compare visible text to independent source/native
+   evidence,not an echo of the UI callback. Continue through ordinary Journal
+   open/close and one supported dialogue/world interaction. Hint visibility
+   must not open a panel or change diary,dialogue,owner/items,quests or movement.
+   Ablate ONLY hint publication:ordinary Journal action and scene remain usable.
+   Restore and actually rehover. Refuse one genuinely required text/source key
+   through the real loader,not by replacing the whole resolver;restore exact
+   same-path input and actually retry in the SAME SESSION without manual private
+   cache reset as recovery. Keep distinct scale/arm artifacts and finite final
+   source/input pins. Observe visible ordinary Quit,normal mainloop return,
+   destroyed root and zero callback exceptions,not failsafe-only cleanup.
 
 ## Observable acceptance and limits
 
-Completed requires the native-backed expression and actual money-source/owner
-binding,connected supported read-only execution and BOTH-scale ordinary consumer
-with load-bearing ablation,required-input refusal/exact restoration/retry,
-unchanged modeled state and continuation. No scalar dump,source string,accessor
-forwarding test,button wiring or standalone fixture substitutes for this.
-Only a supported bounded initial page is required,not all D143 branches.
-If the native producer differs from current-owner wallet,do not alias it;follow
-the actual producer or mark the chosen route materially invalidated for review.
+Completed requires the actual text producer,connected move-only source-backed
+publication and BOTH-scale ordinary rendered consumer with source/connection
+restoration,re-entry,pan invariance,non-mutation and continuation above.
+A decoded field,tooltip fixture,button wiring or repeated C048 click proof is
+intermediate. Native timing/art/modal parity and general controls are outside
+acceptance;retain honest PORT_ONLY labels. No extra native capture is required
+when retained evidence independently supports the bounded behavior.
 
-Document supported admission/action/limits in replay/README.md after implementation.
-Use permanent tests only for consumer-visible numeric boundaries,identity,
-non-mutation or recovery invariants. Reuse retained harness conventions;keep
-finite relevant input/code pins and distinct final scale artifacts,not an
-exhaustive filesystem audit. No performance claim without measured comparison.
+Update replay/README.md after implementation with exact action,source and limits.
+Use permanent tests only for meaningful hit boundaries,identity,stale-state,
+non-mutation or recovery invariants;actual visible consumer proof remains required.
+Optimization unmeasured unless a comparable baseline/proxy is actually recorded.
 
-C049 parked prerequisites remain:Client34 projection/visibility/pick UNVERIFIED;
-fresh same-session identity AND current-camera target gate;ordinary dialogue/
-trade admission;one same-session offer/price and wallet/owned-item/seller-stock
-BEFORE and AFTER ordinary Buy;required transaction producers/implementation
-and original both-scale purchase acceptance. C050 does not attempt or close
-any of those. A future trade proposal needs a new supported executable route,
-not an automatic return or a new name for the exhausted hunt.
-No merchant scan,affine target estimate,direct serialized panel dispatch,Buy,
-sell,stock/price model or grant. No C034 native892/reply campaign,C038 policy,
-C039 weight,C040 attributes,C042 checkpoint,C044/C046 movement,C045 removal,
-C023 travel,C024 voice,C020 terrain or C029 appearance repair. C012/C013/P382
-remain paused. No natural-start/full-world restore/full VM or whole-game claim.
+## Boundaries, review and safety
 
-## Review, safety and continuation
+No C050r5,renamed money/global-actor campaign,other-save hunt or unused-money
+fixture. No C049 merchant/projection/purchase,C034892/reply,C038 consumed-state,
+C039 weight,C040 attributes/native outputs,C042 checkpoint,C044/C046 movement
+repair,C045 removal,C023 travel,C024 voice,C020 terrain or C029 appearance.
+C012/C013/P382 remain paused. No natural-start/world restore/full VM/full-game
+claim,tooltip-system rewrite,keyboard shortcut,other HUD action or audio work.
 
-Review after at most THREE new starts above1174,by1177,or early ONLY on achieved
-outcome,materially invalidated route/scope,necessary protected-file change or
-repeated equivalent failures with no useful in-plan alternative. Local query/
-harness failure permits in-plan repair/method change;not a review per query.
-All four prior starts and reports remain counted;at10 close honestly and
-reselect,no reset/rename/extension. This review does not close C050.
+Review by1189 or early ONLY on achieved outcome,materially invalidated route/
+scope,necessary protected-file change or repeated equivalent failures without
+useful in-plan alternative. Local parser/harness/query issues permit repair
+and method change within this target,not review per query. At10 starts close
+honestly and choose a different outcome;never reset/rename to gain budget.
 
-Resolve paths with automation.host_paths;guard each write. Authoritative/legacy
-inputs immutable;runtime writes only disposable/work;controlled outputs in runs/.
-Matching runtime/input/capture/probe/cleanup skills and live mode/STOP/sole-primary
-gates apply. No blind input,privilege bypass or new user-approval prerequisite.
+Resolve paths through automation.host_paths;guard every write. Inputs immutable,
+game/runtime writes only disposable/work,controlled artifacts under project runs/.
+Matching UI/runtime/input/capture skills and live mode/STOP/sole-primary gates
+apply. No blind input,UAC bypass,new driver or new user-approval prerequisite.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;only operator clears STOP.
+LOOP unchanged:stable policy is not objectively stale.
 
-Latest review:reviews/review-RE-C050-r1.md;decision:revise_approach.
-Verbatim r1 plan/reports:reviews/archive/RE-C050/task-plan-r1.md and
-reviews/archive/RE-C050/iteration-reports-through-r1.md.
-Revision disposition:reviews/archive/RE-C050/revision1-closure.json;
-cycle_closed:false,acceptance_met:false. No closed-cycle reporter inputs.
-Recovery:reviews/transitions/RE-C050-r1-to-r2.pre-revision.json.
-Ready revision LAST:reviews/transitions/RE-C050-r1-to-r2.json.
-Default verifies real specialist bridge execution,records actual agent_id,
-verify-revision,aligns factual STATE/sole NEXT,then revise/status. Do NOT use
-activate/verify-transition,reset REPORTS or dispatch a reporter for this revision.
-The historical C049→C050 activation and acknowledged C049 reporting stay intact.
-After pending gates clear,the selected existing native driver continues under
-standing authorization without another user prompt. No new driver or primary.
+## Revision and parent handoff
+
+Review:reviews/review-RE-C051-r2.md;decision:revise_approach,same open cycle.
+Verbatim prior plan/reports:reviews/archive/RE-C051/task-plan-r2.md and
+iteration-reports-through-r2.md;revision2-closure.json declares cycle_closed:false.
+Recovery:reviews/transitions/RE-C051-r2-to-r3.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C051-r2-to-r3.json.
+No report reset,cycle closure,closed-cycle activation or reporter inputs.
+REPORTS changes ONLY its required metadata line;all later bytes stay verbatim.
+
+Default verifies actual specialist bridge role/identity/success/usage/result,
+records real agent_id,runs verify-revision,aligns factual STATE/sole NEXT and
+applies revise. Keep Iteration1186 and all seven PARTIAL starts;next unused1187
+only after gates clear. Do not dispatch this completed review again. Pending
+review blocks RE;reviewer does not activate,apply revision or start1187.
+Existing native driver continues under standing authorization;no new primary,
+prompt or policy. Review no later than1189;at the hard ceiling close honestly.

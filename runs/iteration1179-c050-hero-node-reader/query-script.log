@@ -1,0 +1,8 @@
+2026-10-24 14:00:19 INFO  DispatchDump.java> ### FUNCTION 1405ca18 FUN_1405ca18 body [[1405ca18, 1405ca5b]] size 68  
+2026-10-24 14:00:19 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-24 14:00:19 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-24 14:00:19 INFO  DispatchDump.java>   1405ca1f  CALL 0x1400129c   -> 1400129c  "V$jPè|"  
+2026-10-24 14:00:19 INFO  DispatchDump.java>   1405ca26  JZ 0x1405ca53   -> 1405ca53  "¸ÿÿÿÿ^Â"  
+2026-10-24 14:00:19 INFO  DispatchDump.java>   1405ca2e  CALL 0x1404bc04   -> 1404bc04  "Uìjÿhú\d¡"  
+2026-10-24 14:00:19 INFO  DispatchDump.java>   1405ca3c  CALL 0x1404bf8c   -> 1404bf8c  "VÇ$"  
+2026-10-24 14:00:19 INFO  DispatchDump.java>   1405ca48  CALL 0x1404c890   -> 1404c890  "USì"  

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "inputs_archived_before_owner_revision",
+  "cycle_id": "RE-C051",
+  "cycle_closed": false,
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "baseline_iteration": 1179,
+  "old_review_baseline": 1182,
+  "old_review_budget": 4,
+  "old_interval_iterations": [
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "review_baseline": 1186,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+  ],
+  "canonical_report_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886",
+    "1183": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa",
+    "1184": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855",
+    "1185": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d",
+    "1186": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c"
+  },
+  "owner_sha256_before": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b",
+    "AUTONOMOUS_RE_REPORTS.md": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "84753ae2cce569ab1c66da36d666cb49a26b79290af62766a1841435478b35e1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a7fe2f885d641d656b9657cee839e5b1089b8ab394b25612c08751c824a0e752"
+  },
+  "unchanged_pins": {
+    "AUTONOMOUS_RE_STATE.md": "0a3637d3a6823f6f2a7d5b9742481e2917db883385c15607feba0724606028b1",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81c5f55a33124afa2f3fb3511b8cb94f50574d660d97c1670a33b3973ac12c57",
+    "reviews/workflow-status.json": "1d4bf7103b9837b767bf7c48cd134195afb5386e2afd740668487d4d95bcb70b",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "evidence/client-dialogue-cs-20261004.json": "e08e808cf9913c75ec19c25febc0ec37a1a36dd950e83a2a97c9ae604f03ee1b",
+    "replay/input_play.py": "ae54c2ff6e34664bc039ae9a24cc2d5ad20da30cd348f4cc66ecab32eceb1086",
+    "replay/ui_panel.py": "a02b20ea95e7a7fb688f1a5835948baed4192fc5f888904cc438b28a31944a09",
+    "reviews/transitions/RE-C050-to-RE-C051.json": "8c62505b4594fd86610cc9a73988642e027200783339e5c2ea1d13d0546f9d1c",
+    "reviews/archive/RE-C051/iteration-reports-through-r1.md": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f",
+    "reviews/archive/RE-C051/revision1-closure.json": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa",
+    "reviews/archive/RE-C051/revision2-verification.json": "8693d0c5bad64d235fb1ebb9717710bf902f7327b0db451043b895ffd1193bf2",
+    "reviews/archive/RE-C051/task-plan-r1.md": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+    "reviews/transitions/RE-C051-r1-to-r2.json": "3cd8788eaeabf76ff18cb4260179ad15dedbccc96d29de79a587e0058c361f9c",
+    "reviews/transitions/RE-C051-r1-to-r2.pre-revision.json": "f04be2b8d41e6205cb42db0c5e896c8d3e16a71185b138304eba606f3c8f5cd7",
+    "reviews/review-RE-C051-r1.md": "787b5254588db7bb6b52a617acdfcc5c809712903d85c7d63f36515ba4dca0a9"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r2.md",
+      "sha256": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r2.md",
+      "sha256": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C051/revision2-closure.json",
+      "sha256": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reports_edit_scope": "Only re-reports metadata; all bytes after first newline preserved.",
+  "recovery_instruction": "Keep review pending; finish this same C051 r2-to-r3 revision. No activate, reporter, RE start or driver by reviewer. Parent verifies actual specialist receipt and applies revise."
+}

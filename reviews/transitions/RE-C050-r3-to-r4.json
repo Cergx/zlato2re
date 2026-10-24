@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C050-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C050",
+  "next_cycle": "RE-C050",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 1178,
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178
+  ],
+  "review_path": "reviews/review-RE-C050-r3.md",
+  "review_sha256": "25ce8c8b0c979ad2869a3feb948b49f4d8d90cf19996cd7bacd83684c6f80fbc",
+  "next_plan_sha256": "e582f3559594fd557f98c8c24ddca266f4ed2b3c08b1d9d9c385c0e6591553af",
+  "global_plan_sha256": "502c65ab3077e8c5d58a79c19b00e071f6b7ab637e1a4ee4df48ceae81180e84",
+  "user_actions_sha256": "8b487126b80bc3a582e8493b2b4620cb1fda1bad8d42ab84981b98b3b1d21f02",
+  "reports_sha256": "cfc2d08f9fde8642ff1c6edafdd48fc7f39d12abb8f4c09b43084001d51657ec",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C050/task-plan-r3.md",
+      "sha256": "f2b478830abb2db41bd7b3ee2e795e36d8fdcf1e3889fec490043028b80e5b85"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C050/iteration-reports-through-r3.md",
+      "sha256": "c64a23dccaa5d0af1d19a1e42623e7154910c4c3da166cb9bf1dbae989acf792"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C050/revision3-closure.json",
+      "sha256": "537a0034a3fe2f2aeb1a15d7965d2084c3988066f18b1e09eda168ea5f2e6e4c"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C050/revision3-closure.json",
+  "disposition_path": "reviews/archive/RE-C050/revision3-closure.json",
+  "disposition_sha256": "537a0034a3fe2f2aeb1a15d7965d2084c3988066f18b1e09eda168ea5f2e6e4c",
+  "verification_path": "reviews/archive/RE-C050/revision4-verification.json",
+  "verification_sha256": "3f5a5a24267ebfe45723d1a0b885b2c80750b7070c2b3089a8cfbf8e833f2374",
+  "recovery_path": "reviews/transitions/RE-C050-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "2c52ad9e67af4342d78d7cfac119e455f00294578d923d7151e6756d8b9f4aca",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1170,
+  "old_revision": 3,
+  "next_revision": 4,
+  "old_review_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "cycle_started_iterations": 8,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1171,
+    1172,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178
+  ],
+  "failed_iterations": [
+    1173
+  ],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1171,
+    1178
+  ],
+  "first_unused_iteration": 1179,
+  "review_by_iteration": 1180,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 2,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C049-to-RE-C050.json",
+  "prior_activation_receipt_sha256": "328b7f80a68ac556fb1474162457946ccbdf910fa05fc1a467b179f62f3b477d",
+  "prior_revision_receipt": "reviews/transitions/RE-C050-r2-to-r3.json",
+  "prior_revision_receipt_sha256": "b72c4f166e7055018d66bab6a573479b13d1605c6e1ba62ab80d389d92f1c179",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original C050 outcome, final N2 interval through1180. Use1178 native type-2 BT_HERO restore reader to prove one exact named saved L0.P1044_Zemfira dialogue-key/entry-state join for retained slot0 comparison hypothesis; actor presence and eligibility remain UNKNOWN. Initial scene/global creation is not required if a saved producer independently supplies the admitted session inputs and eligibility. No memory-to-file offset assumption, raw string ownership, all-save census or broad dispatch/actor hunt. Then original same-session actor/Hero-owner/reference812/source join, supported read-only integration and unchanged ordinary both-scale consumer acceptance. Preserve all eight starts/reports; at10 close honestly and reselect. No cycle close/reset/reporter.",
+  "state_alignment": [
+    "Preserve factual high-water1178, all1171-1178 reports and failed1173; seven PARTIAL, one FAILED, no unfinished IDs.",
+    "Replace sole Current NEXT pending-review instruction after verified completion with C050r4/G2,N2,original baseline1170,review1178,next1179,checkpointby1180;8/10 consumed,two remaining.",
+    "Prioritize exact native-framed named saved actor/key/entry/session eligibility via1178 BT_HERO reader for slot0 hypothesis. Generic restoration does not prove actor presence,D143 binding or ordinary admission. Initial global creation remains UNKNOWN,not mandatory if saved producer independently proves required inputs.",
+    "Keep native same-session actor/current-Hero-owner/reference812,required REPUTATION/reached consumers,connected implementation and all original both-scale acceptance outstanding. No fabricated scalar,page,foreign session,forced flags or unused-wallet substitution.",
+    "Verify actual specialist bridge role/identity/success/usage/nonempty result and record real agent_id; verify-revision,align STATE/NEXT,revise/status; only then selected existing primary continues under live STOP/mode/ownership/accounting gates. No cycle activation or reporter."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C050-r3-to-r4.json",
+    "Align factual STATE and sole Current NEXT as above; preserve all evidence/failure facts.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C050-r3-to-r4.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned: this plan/review/receipt is not proof of exact specialist role invocation, definition identity, execution success or actual usage/result.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "Exact named saved actor/key/entry/session/owner join remains unproven; same-session reference812 input, required semantics, integration and original intended-consumer acceptance outstanding.",
+  "reviewer_verification": "Verbatim archived bytes; all eight canonical body hashes; metadata-only REPORTS modification; original dependent work/acceptance/boundaries and reuse bytes preserved; thirteen nonowner/historical pins unchanged; selective reads and workflow metadata/accounting checks. Parent alone applies revision."
+}

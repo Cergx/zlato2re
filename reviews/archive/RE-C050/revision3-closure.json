@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C050",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "revision_status": "superseded",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1170,
+  "review_baseline": 1175,
+  "old_interval_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "old_interval_iterations": [
+    1176,
+    1177,
+    1178
+  ],
+  "iteration_range": [
+    1171,
+    1178
+  ],
+  "preserved_iterations": [
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178
+  ],
+  "cycle_started_iterations": 8,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1171,
+    1172,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178
+  ],
+  "failed_iterations": [
+    1173
+  ],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "new_review_baseline": 1178,
+  "new_review_budget": 2,
+  "first_unused_iteration": 1179,
+  "review_by_iteration": 1180,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 2,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C050-r3.md",
+  "review_sha256": "25ce8c8b0c979ad2869a3feb948b49f4d8d90cf19996cd7bacd83684c6f80fbc",
+  "canonical_report_body_sha256": {
+    "1171": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a",
+    "1172": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a",
+    "1173": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962",
+    "1174": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf",
+    "1175": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140",
+    "1176": "bd690d87cdd0ac093a8ca1a7ba200fc0316645dd0cb43b714bcd5c1ea454777b",
+    "1177": "75c6772bde11f4ca3dee020c493fb4f0c4662b831b86c32f21afc21d4ab6bd4e",
+    "1178": "aac51e4606ee59f2f46f1cce78c37993ccfccd4c355542f3cdf9267a78ae4311"
+  },
+  "reason": "Use the recovered type-2 BT_HERO reader for one exact named saved actor/key/entry join in the retained slot0 comparison hypothesis. No named record or eligible session is yet proven. Initial world creation need not block an independently supported admitted saved-session route. Preserve original outcome and acceptance; final N2 interval to hard max10. No census, disconnected fixture, accounting reset or cycle close."
+}

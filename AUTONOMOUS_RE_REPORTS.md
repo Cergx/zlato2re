@@ -1,106 +1,98 @@
-<!-- re-reports {"cycle_id":"RE-C050","revision":3,"review_baseline":1175,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C051","revision":3,"review_baseline":1186,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C050r1/G2,N4,baseline/review1170,zero starts,first unused1171,
-reviewby1174 or standing early criteria. Distinct read-only actual `money`
-producer→coherent admitted owner/session→source-selected initial dialogue page.
-Required producer proof,connected implementation and ordinary both-scale
-consumer/non-mutation/ablation/refusal/exact restoration/retry/continuation.
-Not a merchant-targeting campaign,payment or weaker completion of C049.
+RE-C051r1/G6,N3,baseline/review1179,zero starts,first unused1180,
+reviewby1182 or standing early criteria. Distinct source-backed Journal object5
+hover hint→existing fitted L1_3 ordinary player. Required actual text producer,
+connected move-only publication and visible BOTH-scale entry/exit,pan invariance,
+source/connection restoration,non-mutation,ordinary continuation and clean Quit.
+Not money/actor admission,purchase,C048 click re-acceptance or a tooltip framework.
 
-C049 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1161–1170=10/10;
-all ten canonical reports PARTIAL,no unfinished/failed/interrupted/research-only
-IDs;intervals4+3+3. Original baseline1160,final review1167/N3,3/3 consumed.
-Source/live identity findings do not establish dialogue/trade/Buy or a connected
-port transaction. Client34 projection UNVERIFIED.1167 bounded scan non-exhaustive;
-1169 direct-reference zero concerns one VA only;1170 affine estimator fails
-11 held-out positive IDs(0/11 within12px),not all possible projections.
-No new executable port behavior;resource preview is not a shop.
+C050 CLOSED PARTIAL finalr4/G2,acceptance_met:false,1171–1179=9/10;
+eight PARTIAL plus FAILED1173,no unfinished/research-only/interrupted IDs.
+Original baseline1170,final review1178/N2,1/2 consumed final interval;
+one cycle start UNUSED,not transferred or justification for renamed work.
+1179 parsed ONLY configured slot0.sav:BT_HERO2404 bytes closes exactly;
+root end2400,additional-type2 count0,no remaining bytes. This candidate cannot
+supply the named saved actor;initial/global creation,other saves and runtime
+presence remain UNKNOWN. No coherent actor/owner/value/page or new port behavior.
 
-Original C049 finalr3 plan and ALL ten starts/reports archived VERBATIM:
-reviews/archive/RE-C049/task-plan-r3.md
-reviews/archive/RE-C049/iteration-reports.md
-reviews/archive/RE-C049/closure.json
-Archive byte equality,ten canonical body hashes,actual accounting,closure,
-successor plan and unchanged nonowner/prior-revision hashes were verified
-BEFORE this reset:reviews/archive/RE-C049/pre-reset-verification.json.
-Archived preamble's seven-start snapshot is stale but preserved,reconciled in
-closure. No historical start or failed method is removed or renamed.
+Final C050r4 plan and ALL nine starts/reports preserved VERBATIM:
+reviews/archive/RE-C050/task-plan-r4.md
+reviews/archive/RE-C050/iteration-reports.md
+reviews/archive/RE-C050/closure.json
+Byte equality,all nine canonical body hashes,accounting,closure,successor plan
+and unchanged nonowner/prior-revision hashes verified BEFORE reset:
+reviews/archive/RE-C050/pre-reset-verification.json.
+Final plan's eight-start snapshot remains historical;closure reconciles markers.
+Prior revision artifacts are immutable;no failed start or report is removed.
 
-Review:reviews/review-RE-C049-r3.md.
-Recovery:reviews/transitions/RE-C049-to-RE-C050.pre-transition.json.
-Ready transition LAST:reviews/transitions/RE-C049-to-RE-C050.json.
-REQUIRED closed-C049 reporter inputs:reviews/archive/RE-C049/reporter-inputs.json.
+Review:reviews/review-RE-C050-r4.md;decision:close_partial.
+Recovery:reviews/transitions/RE-C050-to-RE-C051.pre-transition.json.
+Ready transition LAST:reviews/transitions/RE-C050-to-RE-C051.json.
+REQUIRED closed-C050 reporter inputs:reviews/archive/RE-C050/reporter-inputs.json.
 Parent verifies actual bridge role/identity/success/usage/nonempty result,
 records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activates,
-then dispatches ONE existing @task closed-C049 reporter with fresh parent-clock
-recorded_utc. Verify unique completed block and bridge,acknowledge BEFORE1171.
+then dispatches ONE existing @task closed-C050 reporter with fresh parent-clock
+recorded_utc. Verify unique completed block and bridge,acknowledge BEFORE1180.
 Pending review/transition/reporting blocks RE;reviewer does not activate or ack.
 
-C049 projection/ordinary dialogue-trade/same-session before-after Buy prerequisites
-remain parked,not C050 work. No new purchase budget,automatic trade return or
-retroactive original acceptance upgrade. C048/C047/C043 remain completed;
-prior partial closures/interrupted IDs unchanged. Prior reporting not repeated.
+Required archive/reset authority is AGENTS.md and the cycle workflow:strategist
+alone performs this verified genuine-cycle reset despite assignment's narrower
+no-REPORTS-edit clause. Canonical/historical bodies remain untouched in archives.
+No C050r5,renamed money/global-actor hunt,other-save census or disconnected fixture.
+C049 remains partial;C048/C047/C043 completed within original limits;older outcomes
+unchanged. Prior reporting not repeated. Whole project remains incomplete.
 No user-only blocker;UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled.
 Common STOP,mode,sole-primary ownership,standing authorization and role routes
-unchanged. Reviewer edits no STATE/status/RESULTS_RU/evidence/implementation/LOOP;
-no runtime/RE/tests/builds/agents/driver/staging/commit or substantive start.
+unchanged. STATE/status/RESULTS_RU/evidence/implementation/LOOP untouched by reviewer.
+No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
 
-<!-- re-start {"iteration": 1171, "iteration_id": "Iteration1171", "cycle_id": "RE-C050", "started_utc": "2026-10-24T05:32:35.676738+00:00"} -->
+<!-- re-start {"iteration": 1180, "iteration_id": "Iteration1180", "cycle_id": "RE-C051", "started_utc": "2026-10-24T09:31:12.867363+00:00"} -->
 
-<!-- re-report {"iteration": 1171, "iteration_id": "Iteration1171", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a"} -->
-Iteration1171 — RE-C050 r1/G2 — workflow outcome partial; bounded source-analysis boundary completed. The exact D143 Tier-A graph is pinned to SHA-256 2e624fc8… in both configured script archives. Five tag-50 wrappers assign tag-48 `RS_GetItemCountI(Hero, MON_1_0_1)` results to local `money`; six tag-10 nodes use strict `>` with thresholds 249.0 (two) and 4.0 (four). The same-hash Server contract maps command 0x05000002 to FUN_14040d40, exact-name Hero resolution to actor+0x10 owner, and the provider-selected item-reference sum. The MON_1_0_1 reference mapping and the D143-session Hero/current-owner/configured-save join remain UNKNOWN. Iteration864/865 is a different session and is not substituted. No runtime, input, implementation, test, fabricated numeric value, or acceptance claim. C050 remains active and acceptance false; continue the missing same-session/provider join at1172. Evidence: evidence/product-iteration-1171.json and runs/iteration1171-c050-d143-money-contract/analysis.json.
+<!-- re-report {"iteration": 1180, "iteration_id": "Iteration1180", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533"} -->
+Iteration1180 — RE-C051 r1/G6 — PARTIAL. The configured `scripts.pak` member `scripts\ui\gpanel_new.scr` parses 45 objects; unique visible/enabled object5 is a `GUI_SIMPLE_BUTTON` at `(869,637,66,23)` with Journal click sound and no authored hint fields. `scripts.update.3.pak` does not override it. Exact `Журнал [J]` occurs at key `0x0d` in `sdb\hints.sdb` in both base and update.3 archives; positive controls passed. Client `FUN_12059f88` reads `this+0x284` as a key for the SDB text API and displays the result, but the object5 hover path to that field/key is not proven. Read-only Ghidra queries passed positive-control, unchanged-project and cleanup checks. No runtime, input, implementation or tests. Do not hardcode the candidate label/key or treat this as an object-to-provider join. Next: trace the exact hover/key setter and prove its association to object5 before implementing the source-backed hint.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1172, "iteration_id": "Iteration1172", "cycle_id": "RE-C050", "started_utc": "2026-10-24T05:49:18.836676+00:00"} -->
+<!-- re-start {"iteration": 1181, "iteration_id": "Iteration1181", "cycle_id": "RE-C051", "started_utc": "2026-10-24T10:06:42.360741+00:00"} -->
 
-<!-- re-report {"iteration": 1172, "iteration_id": "Iteration1172", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "51365bb69afc6a7d23255163667d4c78b4f04d132dd9ab4fa25b82e3a2ab651a"} -->
-Iteration1172 — RE-C050 r1/G2 — workflow outcome partial. Corrected the Iteration1171 synthesis: existing Iteration866 verification is PASS and proves equality of all 1,848 metadata/provider entries, MON_1_0_1→reference812, and the independent QST_1_0_51→1019 control. A read-only parse of configured authoritative slot2.sav recorded SHA-256 6bec4c76… and 19,964 saved Hero-wallet units at reference812, with L23_IvlisHome_HelpIvlis=1 and L23_zevfira_povtor=1. Existing slot2 fresh-dialogue source analysis reaches D_Say14316, tag-50 RS_GetItemCountI(Hero,MON_1_0_1) at node1260, and D_Answer13015. This is a static source/save candidate only: Iteration866 explicitly did not execute the native D143 branch, and no same-session live actor/current-Hero-owner/save join was captured. No runtime, input, code, tests or integration occurred. C050 acceptance remains false; next is a bounded same-session native capture followed by only plan-supported work.
+<!-- re-report {"iteration": 1181, "iteration_id": "Iteration1181", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da"} -->
+Iteration1181 — RE-C051 r1/G6 — PARTIAL. Read-only Client.dll decompilation of `FUN_12059dac` proves the hint-state clear helper writes `0xffff` to its argument+0x284 and zero to +0x288, among other reset fields; Ghidra lists 29 direct callers. Sampled callers `FUN_120a2120` and `FUN_120a2354` invoke the clear helper but do not establish a Journal-object hover/key setter. `FUN_120c35f0` also did not expose the target field or an identified mouse-hover path. The exact object5-to-key-0x0d join remains UNKNOWN; no hardcoding or implementation. All bounded Ghidra project-copy queries passed positive controls, unchanged-source and cleanup checks. No runtime, input, or tests.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1173, "iteration_id": "Iteration1173", "cycle_id": "RE-C050", "started_utc": "2026-10-24T06:03:45.636476+00:00"} -->
+<!-- re-start {"iteration": 1182, "iteration_id": "Iteration1182", "cycle_id": "RE-C051", "started_utc": "2026-10-24T10:17:48.878025+00:00"} -->
 
-<!-- re-report {"iteration": 1173, "iteration_id": "Iteration1173", "cycle_id": "RE-C050", "outcome": "failed", "body_sha256": "ba96b265b7404b1f57c120e5223a140e107398c79df3dcde984fedb079361962"} -->
-Iteration1173 — RE-C050 r1/G2 — failed. The target was a bounded slot2 native join of the D143 source/page, Zemfira actor and live Hero owner/reference812. Existing static evidence remains: Iteration866 maps MON_1_0_1→812; the configured slot2 graph reaches D_Say14316, RS_GetItemCountI(Hero,MON_1_0_1) at node1260, then D_Answer13015. Three harness attempts failed before any same-session identity capture. Attempt01 refused the outer manifest before game launch; attempt02 failed importing `automation` because the nested run root was wrong; attempt03 opened the load menu and passed only the main-menu gate, then rejected the requested row2 point (210,322) because the observer still expected (210,232). The observation has zero snapshots, no row2/load/gameplay gate, no Client/Server join, no Hero owner/reference812 sample, and no dialogue/page/native-call evidence. No production code or tests changed; no binding is fabricated. Attempt03 cleanup recorded disposable reset, baseline hashes matched, `external_writes=false`; the post-run process check was empty. Next: use a materially different bounded method for the remaining slot2 admission question; preserve UNKNOWN if it cannot establish the join. C050 acceptance and project completion remain false. Usage/time unavailable.
+<!-- re-report {"iteration": 1182, "iteration_id": "Iteration1182", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886"} -->
+Iteration1182 — RE-C051 r1/G6 — PARTIAL. A section-mapped Capstone scan of only configured Client.dll `.text` found 71 candidate operands at +0x284/+0x288; its positive control matched the Ghidra-verified reset function. Ghidra confirms `FUN_12059dd8` maps one of 17 static action values to a paired hint SDB key in `this+0x284`, recording the action in `+0x288`; otherwise it clears the pair. The table maps action 5 to key 0x0d, matching packaged GPanel object5's ID 5 and the `Журнал [J]` SDB candidate. The direct path is `FUN_1205625c` event code 0x4f → `FUN_1204bf94` → `FUN_12059dd8`, passing the event's first dword. This is a concrete static mapping and correlation, not proof that object5 emits that event/value or that its hover consumes this text. No code, runtime/input, or tests; no key hardcoded. Exact-entry Ghidra queries passed; three exploratory mid-function-address queries failed the runner's marker check but preserved project hashes and cleanup.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1174, "iteration_id": "Iteration1174", "cycle_id": "RE-C050", "started_utc": "2026-10-24T06:26:27.537258+00:00"} -->
+<!-- re-start {"iteration": 1183, "iteration_id": "Iteration1183", "cycle_id": "RE-C051", "started_utc": "2026-10-24T10:39:48.527069+00:00"} -->
 
-<!-- re-report {"iteration": 1174, "iteration_id": "Iteration1174", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "cd6fc4b6940ea8504cea1c64eaaac98e9f5cc5da4ba062d18f6ff85a17ad5adf"} -->
-PARTIAL. Read configured immutable slot2.sav at SHA256 6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23: BT_INFO user Cergx, area key L106; BT_HERO body length19788; BT_VARS count927; LastPhrase3791, LastAnswer568, L23_IvlisHome_HelpIvlis=1, L23_zevfira_povtor=1. The retained source candidate remains static: D_Say14316/reply13015 with RS_GetItemCountI(Hero,MON_1_0_1) at node1260; L106 has not been joined to the D143 scene. The bounded read-only current-owner capture harness had two pre-runtime errors (ModuleNotFoundError for automation; bytes serialization TypeError), then the third attempt wrote only static input and no input-before/runtime-observation/identity-sample. Cancelled job bg_441 before the runner input snapshot completed; no owned GoldenLand/DXWnd process remained after cancellation. No live Hero actor/current-owner/reference812 value or D143 execution/page was observed. No code/tests/consumer changes; acceptance false. See evidence/product-iteration-1174.json and runs/iteration1174-c050-slot2-owner-snapshot/.
+<!-- re-report {"iteration": 1183, "iteration_id": "Iteration1183", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa"} -->
+Iteration1183 — RE-C051 r2/G6 — PARTIAL. Exact-entry read-only Client.dll decompilation of `FUN_120506e0` and `FUN_12063b10` shows keyboard-state queue calls whose event-code argument is `1`, not `0x4f`; these routines do not identify object5's event producer. The inspected `FUN_1204f264` follow-on branch queues event codes `0x04`, `0x26` and `0x2a`; its child `FUN_120502e8` queues `0x2b` and filters mapped neighboring widgets, without joining object5 to the `0x4f` path. `FUN_1204f264` decompilation reports removed unreachable blocks, so no broader negative is inferred. The event0x4f producer, first-dword identity, move/leave semantics, receiving object/type and SDB provider-to-visible-consumer path remain unproven. The generic queue-caller listing remains truncated and is not treated as a negative. Four read-only Ghidra project-copy queries passed positive-control, unchanged-project and cleanup checks. No game runtime, input, source change or tests. See `evidence/client-dialogue-cs-20261004.json:PRODUCT_ITERATION_1183_C051_JOURNAL_HINT` and the query artifacts in `runs/iteration1183-c051-*/`.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1175, "iteration_id": "Iteration1175", "cycle_id": "RE-C050", "started_utc": "2026-10-24T07:02:06.576937+00:00"} -->
+<!-- re-start {"iteration": 1184, "iteration_id": "Iteration1184", "cycle_id": "RE-C051", "started_utc": "2026-10-24T10:55:24.886668+00:00"} -->
 
-<!-- re-report {"iteration": 1175, "iteration_id": "Iteration1175", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "ac7e8f89b7881daafcc8928e1519a668a989b5bf08b596332e6833428dbee140"} -->
-Iteration1175 — RE-C050 r2/G2 — PARTIAL. The exact packaged D143 graph assigns `RS_GetItemCountI(Hero, MON_1_0_1)` to `money` at node1283; node1297 tests `money > 4` after D_Say14302/D_Answer14303. Its true edge reaches D_Answer14306, false reaches D_Answer14307, but the current evaluator stops at the unsupported predicate; this is not native execution. A bounded existing-resolver join of the six retained comparison-bearing saves (slots0,4,5,7,8,9) found no local P143/D143 person in their saved-area SEF records; the positive control is the L2_2_1 Zemfira placement. Actor-bearing slots2/3/6 are in L2_2_1 but their source traces end at page14316/reply13015 without node1297. Global-map actor dispatch to D143 remains UNKNOWN. No coherent local-level candidate is established; no current owner, actual money amount, native branch/page, runtime, input, code, or tests. Evidence: `runs/iteration1175-c050-d143-candidate-join/candidate-join.json`, `evidence/product-iteration-1175.json`. Request early strategy review for the materially incompatible route; C050 acceptance and whole-project completion remain false.
+<!-- re-report {"iteration": 1184, "iteration_id": "Iteration1184", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855"} -->
+Retained Iteration874 screenshot pair shows Журнал [J] after a no-button HOVER at client (902,648), within packaged GPanel object5 rectangle (869,637,66,23). This confirms a visible response at the candidate location, not internal object/event payload or SDB provider identity. Exact Client.dll getters FUN_12047c6c/FUN_12047c74 return fields +0x9c/+0xa0 but do not establish object5 type or setter. Two read-only Ghidra project-copy queries passed positive-control, unchanged-project and cleanup verification. No new runtime, input, production change or tests; C051 acceptance remains open.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1176, "iteration_id": "Iteration1176", "cycle_id": "RE-C050", "started_utc": "2026-10-24T07:31:47.506010+00:00"} -->
+<!-- re-start {"iteration": 1185, "iteration_id": "Iteration1185", "cycle_id": "RE-C051", "started_utc": "2026-10-24T11:09:04.317308+00:00"} -->
 
-<!-- re-report {"iteration": 1176, "iteration_id": "Iteration1176", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "bd690d87cdd0ac093a8ca1a7ba200fc0316645dd0cb43b714bcd5c1ea454777b"} -->
-**Iteration1176 — RE-C050 r3/G2 — PARTIAL.** Read the exact Tier-A D143 member through the configured PAK resolver and inspected its local `slava` references. The retained Server caller obtains a type-checked actor pointer from the world table and passes `actor+0x2680` to the dialogue loader, which formats it as `scripts\dialogs\%s.cs`. That establishes the consumer, not the producer for `L0.P1044_Zemfira`; the global actor-to-D143 key remains unknown. `ally_sprite.scr`'s D143 suffix is a comment, and the P143 person script uses `L0.P1044_Zemfira` as `res_name`, not proven dispatch.
-
-The old slot0 captured-state graph walk lists `D_Say(14302)`, sound reference `Zemfira\pozoloti_ruchku.ogg`, `RS_GetItemCountI(Hero,MON_1_0_1) -> money`, `RS_GetPersonParameterI(Hero,REPUTATION) -> slava`, `D_Answer(14303)`, then `money > 4` at node1297. This is not executable acceptance: calling the current strict evaluator on the exact D143 graph and recorded slot0 state fails closed at wrapper1283 (`unsupported call result target 'money'`) before it reaches the reputation getter or node1297. The reputation result and native branch/page remain unresolved. The native Server-to-Client sound handoff remains unknown; the retained viewer join is PORT_ONLY.
-
-No runtime, input, save/archive census, implementation, or permanent test changed. Slot0's bounded local L1_3 SEF join has no P143/D143 match; this does not refute a global route. Same-session actor/current-Hero-owner/reference812 identity and initial acceptance remain unproven. Evidence and run artifacts: `runs/iteration1176-c050-dialogue-contract/` and central ledger entry `C050ITERATION1176D143GLOBALPRODUCER`. Continue with the existing C050 r3 plan; do not repeat candidate census or launch runtime without concrete identity and a fresh same-session target gate.
+<!-- re-report {"iteration": 1185, "iteration_id": "Iteration1185", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d"} -->
+Iteration1185 (RE-C051 r2/G6) PARTIAL. A validated exact-ASCII scan of the five nonempty current configured executable-module files found no GUI_SIMPLE_BUTTON or GUI_CHECK_BUTTON bytes; all four modules with prior inventory hashes matched, and the current version.dll hash was recorded without inventing a historical comparison. Focused read-only Ghidra queries identify Client.dll FUN_12047c3c as writing its argument to object+0x9c, with 16 direct references whose caller-function owners remain unknown; the inspected 0x32/0x33 callsite is not joined to GPanel object5. The exact GUI factory/registration, object type, hover payload-to-object5, and SDB provider joins remain unresolved. Four focused Ghidra queries passed positive-control, disposable-copy unchanged, and cleanup checks. A broad +0x9c query exceeded the runner output cap and was not verified or used as a census; disposable cleanup was subsequently verified. No runtime, input, production, or test changes. Evidence: evidence/client-dialogue-cs-20261004.json:PRODUCT_ITERATION_1185_C051_WIDGET_REGISTRATION and runs/iteration1185-c051-widget-setter-decompile/. C051 acceptance remains false; mandatory review is due by Iteration1186.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1177, "iteration_id": "Iteration1177", "cycle_id": "RE-C050", "started_utc": "2026-10-24T08:02:57.919850+00:00"} -->
+<!-- re-start {"iteration": 1186, "iteration_id": "Iteration1186", "cycle_id": "RE-C051", "started_utc": "2026-10-24T11:38:31.481087+00:00"} -->
 
-<!-- re-report {"iteration": 1177, "iteration_id": "Iteration1177", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "75c6772bde11f4ca3dee020c493fb4f0c4662b831b86c32f21afc21d4ab6bd4e"} -->
-Iteration1177 — RE-C050 r3/G2 — PARTIAL. Ghidra headless inspection of the existing Server.dll project confirms the native type-2 actor factory allocates 0x2bc8 bytes, the constructor initializes actor+0x2680 to zero, and sets type +0x14 to 2. The retained consumer passes a type-checked world-table actor's +0x2680 field to the existing dialogue loader, which formats `scripts\\dialogs\\%s.cs`; the global actor producer remains unknown. A type-2 diagnostic branch contains a `DialogName: %s` label but provides no producer or actor-to-D143 binding.
-
-A bounded exact PAK resolver check found no direct dialogue key/stem `L0.P1044_Zemfira`; the positive control resolves the known D143 resource and its local person script. The configured `randomdialognames.sdb` parsed exactly to EOF as 109 records/23 distinct strings with no direct P1044/P143/D143 text matches; same-archive inventory/technical name tables served as parser controls. These checks reject only the tested direct paths, not scene-qualified or numeric-index dispatch.
-
-The global actor-to-dialogue-key/entry-state producer, same-session actor/current-Hero-owner/reference812 join, native money predicate/page, and intended-consumer integration remain unresolved. No runtime, input, save/archive census, code, or tests changed. C050 acceptance and project completion remain false. Next: resume the named global producer route in Iteration1178; the N=3 review checkpoint is due by 1178.
+<!-- re-report {"iteration": 1186, "iteration_id": "Iteration1186", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c"} -->
+Iteration1186 (RE-C051 r2/G6) PARTIAL. Seven focused read-only Ghidra listings covered the remaining fourteen of the 16 direct references to Client.dll FUN_12047c3c; together with the retained 0x120450b9 pair, all eight paired contexts pass 0x32 and 0x33 to the setter, which writes its argument at +0x9c. Ghidra reports the caller functions as UNKNOWN, so this does not identify the field meaning, receiver class, GPanel object5 registration, event0x4f hover payload, or SDB provider. All seven new project-copy queries passed positive controls, unchanged-copy checks, and cleanup verification. No runtime, input, implementation, test, or lesson changes. Evidence: evidence/client-dialogue-cs-20261004.json:PRODUCT_ITERATION_1186_C051_WIDGET_CALLERS and runs/iteration1186-c051-callsite-12044de0/caller-census-summary.json. C051 remains incomplete; the N=4 mandatory review is due.
 <!-- /re-report -->
 
-<!-- re-start {"iteration": 1178, "iteration_id": "Iteration1178", "cycle_id": "RE-C050", "started_utc": "2026-10-24T08:26:18.856792+00:00"} -->
+<!-- re-start {"iteration": 1187, "iteration_id": "Iteration1187", "cycle_id": "RE-C051", "started_utc": "2026-10-24T11:57:19.513256+00:00"} -->
 
-<!-- re-report {"iteration": 1178, "iteration_id": "Iteration1178", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "aac51e4606ee59f2f46f1cce78c37993ccfccd4c355542f3cdf9267a78ae4311"} -->
-Iteration1178 — RE-C050 r3/G2 — PARTIAL. A bounded native trace recovered a type-2 actor dialogue-key restore path through the slot-save BT_HERO reader. Capstone confirms FUN_14018f7c installs vtable 0x1408e4a8; FUN_1403210c loads BT_HERO records, creates type-2 actors, and calls slot +4 at 0x14032522. Section-mapped bytes at vtable+4 (0x1408e4ac) are 58 e7 01 14, targeting FUN_1401e758. Its string-input helper result is length-limited to 0x103 and a 0x108-byte length-plus-buffer record is copied to actor+0x267c, with text beginning at +0x2680. The retained consumer passes actor+0x2680 to FUN_140441d8.
-
-This establishes save restoration of the dialogue-key text field, not the initial scene/global producer. No binding to L0.P1044_Zemfira or D143, same-session actor/current-Hero-owner/reference812 join, native money branch/page, or consumer integration was recovered. No runtime, input, new save/archive census, production code, or tests. Initial C050 acceptance and project completion remain false. Iteration1178 is the third start since baseline1175; the mandatory interval review is now due.
+<!-- re-report {"iteration": 1187, "iteration_id": "Iteration1187", "cycle_id": "RE-C051", "outcome": "partial", "body_sha256": "0b123337ba6046c09a4016eca9f1c83012dee1bcdba28a673cd473881cec9904"} -->
+Iteration1187 (RE-C051 r3/G6) PARTIAL. The fresh screenshot-gated disposable L1_3 run confirmed `Журнал [J]` at packaged GPanel object5. Break-time Client.dll samples captured event-node payload5/code0x4f through FUN_1205625c and FUN_1204bf94 to FUN_12059f88 on the same receiver with key0x0d/action5; the native leave event cleared that pair, adjacent contrast had no event, and re-entry restored the state. The independent native-input manifest records all16 route steps changed, COMPLETED, debugger restoration/detach, HKCU restoration, disposable reset and no cleanup errors; the baseline manifest hash matched before/after. The observer wrapper raised JSONDecodeError only after all phases were captured; its retained phase data and separate input manifest support the observation. This closes the bounded source/provider join, not the port feature or real-Tk acceptance. No production code or permanent tests changed. Evidence: evidence/client-dialogue-cs-20261004.json:PRODUCT_ITERATION_1187_C051_JOURNAL_HOVER and runs/iteration1187-c051-object5-hover-observation-retry4/.
 <!-- /re-report -->

@@ -1,0 +1,272 @@
+{
+  "bt_hero": {
+    "body_length": 2404,
+    "chunk_offset": 837217,
+    "declared_length": 2404,
+    "final_chunk_and_exact_world_closure": true
+  },
+  "input": {
+    "area_key": "L1_3",
+    "relative_path": "Saves/slot0.sav",
+    "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "size_bytes": 159522,
+    "user_name_cp1251_hex": "c2e5f0f2e0f1",
+    "world_magic_hex": "42545f5343524e"
+  },
+  "native_extra_actor_loop": {
+    "bytes_remaining_after_count": 0,
+    "caller": "FUN_1403210c",
+    "count_offset": 2400,
+    "exact_chunk_payload_closure_after_loop": true,
+    "record_reader_invoked": false,
+    "records_are_iterated_only_when_count_gt_zero": true,
+    "signed_count": 0
+  },
+  "native_root_reader": {
+    "FUN_1401d8bc_signed_vector_count": 0,
+    "FUN_1404c890_nested_payloads": [
+      {
+        "entries": [],
+        "entry_count": 0,
+        "object_id": 1
+      },
+      {
+        "entries": [
+          {
+            "index": 0,
+            "nested_count": 0
+          },
+          {
+            "index": 1,
+            "nested_count": 0
+          }
+        ],
+        "entry_count": 2,
+        "object_id": 1
+      },
+      {
+        "entries": [],
+        "entry_count": 0,
+        "object_id": 1
+      }
+    ],
+    "FUN_1405ca18_lookup_ids": [
+      1,
+      1,
+      1
+    ],
+    "fixed_read_trace": [
+      {
+        "field": "FUN_1401e424 initial scalar 0",
+        "offset": 0,
+        "signed_value": 279,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 initial scalar 1",
+        "offset": 4,
+        "signed_value": 71,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 initial scalar 2",
+        "offset": 8,
+        "signed_value": 7,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 fixed actor block +0xff0, 0x11c bytes",
+        "offset": 12,
+        "size": 284
+      },
+      {
+        "field": "FUN_1401e424 scalar 0 after 0x11c block",
+        "offset": 296,
+        "signed_value": 21,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 scalar 1 after 0x11c block",
+        "offset": 300,
+        "signed_value": 21,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 scalar 2 after 0x11c block",
+        "offset": 304,
+        "signed_value": 12,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 fixed actor block +0x1510, 0x600 bytes",
+        "offset": 308,
+        "size": 1536
+      },
+      {
+        "field": "FUN_1405ca18 lookup id 0",
+        "offset": 1844,
+        "signed_value": 1,
+        "size": 4
+      },
+      {
+        "field": "FUN_1404c890 entry count for lookup 0",
+        "offset": 1848,
+        "signed_value": 0,
+        "size": 4
+      },
+      {
+        "field": "FUN_1405ca18 lookup id 1",
+        "offset": 1852,
+        "signed_value": 1,
+        "size": 4
+      },
+      {
+        "field": "FUN_1404c890 entry count for lookup 1",
+        "offset": 1856,
+        "signed_value": 2,
+        "size": 4
+      },
+      {
+        "field": "FUN_1404c890 entry 1:0 fixed 0xc0 bytes",
+        "offset": 1860,
+        "size": 192
+      },
+      {
+        "field": "FUN_1404c890 entry 1:0 nested count",
+        "offset": 2052,
+        "signed_value": 0,
+        "size": 4
+      },
+      {
+        "field": "FUN_1404c890 entry 1:1 fixed 0xc0 bytes",
+        "offset": 2056,
+        "size": 192
+      },
+      {
+        "field": "FUN_1404c890 entry 1:1 nested count",
+        "offset": 2248,
+        "signed_value": 0,
+        "size": 4
+      },
+      {
+        "field": "FUN_1405ca18 lookup id 2",
+        "offset": 2252,
+        "signed_value": 1,
+        "size": 4
+      },
+      {
+        "field": "FUN_1404c890 entry count for lookup 2",
+        "offset": 2256,
+        "signed_value": 0,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 trailing scalar 0",
+        "offset": 2260,
+        "signed_value": 0,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401e424 trailing scalar 1",
+        "offset": 2264,
+        "signed_value": 1,
+        "size": 4
+      },
+      {
+        "field": "FUN_1401d8bc fixed block 0, 0x20 bytes",
+        "offset": 2268,
+        "size": 32
+      },
+      {
+        "field": "FUN_1401d8bc fixed block 1, 0x20 bytes",
+        "offset": 2300,
+        "size": 32
+      },
+      {
+        "field": "FUN_1401d8bc fixed block 2, 0x20 bytes",
+        "offset": 2332,
+        "size": 32
+      },
+      {
+        "field": "FUN_1401d8bc fixed block 3, 0x20 bytes",
+        "offset": 2364,
+        "size": 32
+      },
+      {
+        "field": "FUN_1401d8bc vector count",
+        "offset": 2396,
+        "signed_value": 0,
+        "size": 4
+      },
+      {
+        "field": "FUN_1403210c extra type-2 actor count",
+        "offset": 2400,
+        "signed_value": 0,
+        "size": 4
+      }
+    ],
+    "function": "FUN_1401e424",
+    "initial_scalars": [
+      279,
+      71,
+      7
+    ],
+    "post_0x11c_scalars": [
+      21,
+      21,
+      12
+    ],
+    "root_end_exactly_bounded_by_disassembly": true,
+    "root_end_offset": 2400,
+    "trailing_scalars": [
+      0,
+      1
+    ]
+  },
+  "population_scope": "the single retained configured slot0.sav only; no other saves scanned",
+  "schema": 1,
+  "top_level_chunks": [
+    {
+      "end": 750020,
+      "length": 750008,
+      "offset": 0,
+      "tag": "BT_SCRN "
+    },
+    {
+      "end": 750122,
+      "length": 90,
+      "offset": 750020,
+      "tag": "BT_INFO "
+    },
+    {
+      "end": 777725,
+      "length": 27591,
+      "offset": 750122,
+      "tag": "BT_VARS "
+    },
+    {
+      "end": 836621,
+      "length": 58884,
+      "offset": 777725,
+      "tag": "BT_TRIBE"
+    },
+    {
+      "end": 836821,
+      "length": 188,
+      "offset": 836621,
+      "tag": "BT_DIARY"
+    },
+    {
+      "end": 837217,
+      "length": 384,
+      "offset": 836821,
+      "tag": "BT_HSTRY"
+    },
+    {
+      "end": 839633,
+      "length": 2404,
+      "offset": 837217,
+      "tag": "BT_HERO "
+    }
+  ]
+}
