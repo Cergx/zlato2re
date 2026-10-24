@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "iteration": 1192,
+  "cycle": "RE-C052 r1/G6",
+  "outcome": "partial",
+  "status": "PORT_ONLY_REAL_TK_BOTH_SCALE_EMPTY_JOURNAL_CONTEXT_REFUSAL_AND_SAME_SESSION_RECOVERY_VERIFIED; C052_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-24T16:37:48.628652+00:00",
+  "title": "Verify the fitted Journal key consumer across scales and one context recovery arm",
+  "uncertainty_reduced": [
+    "Two separate ordinary l1_3 PORT_ONLY sessions entered the actual Tk mainloop at the requested fitted scales. The visible calculated Journal contained the live session's empty diary in both: source/display size 4176x3132 -> 1024x768 at scale 1, and 2088x1566 -> 512x384 at scale 2 (1024x768 reference).",
+    "Actual Win32 VK_J down/up reached the viewer's global Tk key handler at both scales. It opened the existing Journal; visible Close and J reopened it; a repeated J reused the same Toplevel. The Journal body was exactly 'No registered storyline quests in this session.'; QuestRegistrations(roots=()), DiaryRegistrations(roots=()) and script state remained unchanged.",
+    "The visible PORT_ONLY inventory-preview control was used as a real context producer. With inventory_visible true, an actual J event was refused: no Journal, no viewport/player change and identical rendered-scene hash. Hiding the preview in the same session restored the gate; a fresh actual J opened the Journal. This covers one port context, not native inventory or every focus/modal context.",
+    "At both scales the actual Shift+J event reached Tk with state 0x09 (Shift plus NumLock) and was refused without Journal or pan fallthrough. A visible Pan view down/up pair changed and restored the viewport and rendered frame. Visible Quit returned from mainloop; the harness recorded zero remaining Journal windows and no callback exceptions."
+  ],
+  "implementation": "No production code or permanent tests changed. This iteration exercised existing Journal key routing and its live-session gate through the real Tk consumer; the acceptance harness was temporary and is removed after verification.",
+  "source_identity": {
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "tests/test_journal_hud.py": "78a09f8a6e6855d6459fa134b5c134cd4ee240b6baa46d814da552ce05d2e35d",
+    "temporary_harness_sha256": "c0037eee2d696b5db6bf890ca9956f3b043abecb5876980eb5f79e1cd6b9791b"
+  },
+  "static_anchors": {
+    "native_key_action": "Iteration1190 established the exact native GoldenLand.ini DIK_J -> vk_diary_show binding and the visible native open/ordinary-close/reopen sequence; evidence/product-iteration-1190.json.",
+    "consumer": "Iteration1191 integrated that action into the existing calculated open_quest_journal consumer and live-session gate; evidence/product-iteration-1191.json.",
+    "scope": "This evidence is PORT_ONLY Tk consumer acceptance, not native game execution or diary-content parity."
+  },
+  "runtime_observation": {
+    "runtime": "PORT_ONLY replay.input_play Tk viewer, ordinary l1_3, actual Tk mainloop; no GoldenLand process was launched.",
+    "test_command": "python -m unittest discover -s tests -p test_journal_hud.py -v",
+    "test_result": "6 tests passed.",
+    "runs": [
+      {
+        "scale": 1,
+        "manifest": "runs/iteration1192-c052-journal-scale1-retry1/manifest.json",
+        "manifest_sha256": "c90f5383e3a943765c59fc2ab4c2709bcea91a73c7aa65775b6baf650d08c490",
+        "source_frame_size": [4176, 3132],
+        "reference_size": [1024, 768],
+        "displayed_frame_size": [1024, 768],
+        "keyboard_toggle_state": {"NumLock": true, "CapsLock": false, "ScrollLock": false},
+        "initial_viewport_offset": [418, 313],
+        "pan_down_offset": [418, 329],
+        "restored_viewport_offset": [418, 313],
+        "journal_window_hwnd_after_recovery_and_repeat": 7603610,
+        "visible_captures": {
+          "journal_open_after_context_restore": {"path": "runs/iteration1192-c052-journal-scale1-retry1/screenshots/07-j-opens-after-context-restore.png", "sha256": "c95a2fd6d187223281be7a410bdd144e78941a2199459abd7795ea80988bdfef"},
+          "j_refused_during_inventory_preview": {"path": "runs/iteration1192-c052-journal-scale1-retry1/screenshots/05-j-refused-inventory-context.png", "sha256": "f589cf8c12ae302b6bb06396caa686b039d4948e0b9b6e963486005479bad02c"},
+          "scene_after_pan_restoration": {"path": "runs/iteration1192-c052-journal-scale1-retry1/screenshots/14-pan-restored-final-scene.png", "sha256": "4d9d571dfd722e21796fb057a5741c61b1f137e39c82a91415cdf5bc5113aa90"}
+        },
+        "cleanup": {"visible_quit_control_used": true, "mainloop_returned": true, "remaining_journal_windows": 0, "callback_errors": 0, "process_exit_code": 0}
+      },
+      {
+        "scale": 2,
+        "manifest": "runs/iteration1192-c052-journal-scale2-retry1/manifest.json",
+        "manifest_sha256": "51fd99a6af6c524291b3669b7a0f36dd68786b63464c2e25b2cde8a5b62d74b1",
+        "source_frame_size": [2088, 1566],
+        "reference_size": [1024, 768],
+        "displayed_frame_size": [512, 384],
+        "keyboard_toggle_state": {"NumLock": true, "CapsLock": false, "ScrollLock": false},
+        "initial_viewport_offset": [209, 157],
+        "pan_down_offset": [209, 173],
+        "restored_viewport_offset": [209, 157],
+        "journal_window_hwnd_after_recovery_and_repeat": 3867902,
+        "visible_captures": {
+          "journal_open_after_context_restore": {"path": "runs/iteration1192-c052-journal-scale2-retry1/screenshots/07-j-opens-after-context-restore.png", "sha256": "7b5bd771ee6ffba7d98574befaf4a436390b62ade057901dafd866df3d666ff8"},
+          "j_refused_during_inventory_preview": {"path": "runs/iteration1192-c052-journal-scale2-retry1/screenshots/05-j-refused-inventory-context.png", "sha256": "5d7d9ffb42f7a103e2114d24d29e86087472aa3da3e72d6bc5329588bd235100"},
+          "scene_after_pan_restoration": {"path": "runs/iteration1192-c052-journal-scale2-retry1/screenshots/14-pan-restored-final-scene.png", "sha256": "8e945d3b1191e631a8a92a24976d536443df70ee0d3e235b18f9e0ef32f41a42"}
+        },
+        "cleanup": {"visible_quit_control_used": true, "mainloop_returned": true, "remaining_journal_windows": 0, "callback_errors": 0, "process_exit_code": 0}
+      }
+    ],
+    "instrumentation_probe": {
+      "manifest": "runs/iteration1192-c052-journal-scale1/manifest.json",
+      "manifest_sha256": "af5ae0ccb1714bff52de38c49fe306bf2777792fd019a17870d8b2cc91042908",
+      "classification": "harness instrumentation failure before any input or capture; not a product acceptance failure",
+      "cause": "The first harness assumed viewport was a direct on_key closure value; the live viewer exposes it through the captured Pan view down command's pan_viewport closure. The harness was corrected and both separate acceptance runs then passed.",
+      "screenshots": 0,
+      "input_actions": 0
+    },
+    "clock_observation": "The live GameClock representation advanced during each Tk session. Clock equality was not asserted; quest/diary registrations, script state, player position, viewport, dialogue and inventory-context invariants were compared."
+  },
+  "limits": [
+    "The diary was empty in both sessions. Earned nonempty dated content, its independent reference comparison and ordinary supported dialogue continuation remain open; no roots or diary entries were seeded by the harness.",
+    "Only the inventory-preview context and Shift+J modifier refusal were tested. Primary-focus/noneditable refusal, keyboard-connection-only ablation and restoration, the remaining required-input producer refusal/recovery, mouse HUD hit continuation, and other supported gameplay continuation remain open.",
+    "The test is a PORT_ONLY Win32 virtual-key/Tk keysym route, not native scan-code parity, alternate keyboard-layout parity, native inventory behavior or held-key repeat semantics. C052 acceptance and whole-project completion are not claimed."
+  ],
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "native_DIK_J_Journal_open": true,
+    "port_scale1_actual_key_open_close_reopen": true,
+    "port_scale2_actual_key_open_close_reopen": true,
+    "same_window_repeat_idempotence_both_scales": true,
+    "inventory_context_refusal_and_same_session_recovery_both_scales": true,
+    "modified_key_refusal_without_pan_fallthrough_both_scales": true,
+    "pan_down_up_restoration_both_scales": true,
+    "visible_empty_diary_content_both_scales": true,
+    "earned_dated_diary_comparison": false,
+    "keyboard_connection_ablation_and_restore": false,
+    "required_input_producer_refusal_and_restore": false,
+    "ordinary_supported_dialogue_continuation": false,
+    "whole_cycle_acceptance": false
+  },
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 1,
+    "N": 4,
+    "review_baseline": 1189,
+    "cycle_hard_max": 10,
+    "counted_iterations": 3,
+    "iteration_ids": [1190, 1191, 1192],
+    "starts_since_review": 3,
+    "remaining_in_cycle": 7,
+    "unreported_highwater": [],
+    "unfinished": [1192],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1193
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1192,
+    "note": "No STATE lessons were added or removed. Three unique starts are accounted since C052 review baseline1189; this iteration closes as partial."
+  }
+}

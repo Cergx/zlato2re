@@ -69,3 +69,15 @@ Iteration1191 completed one bounded RE-C052 r1/G6 integration milestone; outcome
 
 This is not C052 acceptance. Only scale 1 was exercised; both-scale acceptance, earned nonempty dated diary comparison, remaining supported focus/context/recovery cases, and full cycle acceptance remain open. Native scan-code, alternate-layout, modal, and held-key repeat semantics are not claimed. The whole project remains incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1192, "iteration_id": "Iteration1192", "cycle_id": "RE-C052", "started_utc": "2026-10-24T16:37:48.628652+00:00"} -->
+
+<!-- re-report {"iteration": 1192, "iteration_id": "Iteration1192", "cycle_id": "RE-C052", "outcome": "partial", "body_sha256": "4cb1279344b03b7d624f5f064cfa77b365ebda7bcd0e1873df241ebc4e095874"} -->
+Iteration1192 completed one bounded RE-C052 r1/G6 consumer-acceptance milestone (3/4 starts); outcome PARTIAL. Two separate ordinary l1_3 PORT_ONLY sessions ran the actual Tk mainloop at fitted scales 1 and 2. The visible calculated Journal rendered the live empty diary text at 1024x768 and 512x384. Real Win32 VK_J down/up opened it at both scales; visible Close and J reopened it; repeat J reused the same Toplevel.
+
+At both scales the actual inventory-preview control set the live context flag. J was refused while that context was active, with no Journal, player movement, viewport movement or rendered-scene change. Hiding the preview in the same session restored eligibility; J then opened the Journal. Shift+J was observed by Tk with state 0x09 and refused without Journal or pan fallthrough. Visible Pan view down/up changed and restored the viewport and rendered frame. Both sessions exited through the visible Quit control; mainloop returned, no Journal windows remained and no callback exceptions were recorded. The focused Journal contract suite passed all 6 tests.
+
+The live GameClock advanced during the Tk sessions; equality was not asserted for that continuously ticking field. The diary and quest registrations, script state, player position, viewport, dialogue and inventory context were checked separately. A first harness run stopped before any input or capture because the harness assumed viewport was a direct key-handler closure variable; the harness was corrected to obtain it through the live pan command, then both scale-specific acceptance runs passed. This was an instrumentation failure, not a product failure.
+
+No roots or diary entries were seeded. Earned nonempty dated diary content and an independent content reference, keyboard-connection ablation/restoration, the remaining required-input/focus/context refusal-recovery cases, ordinary supported dialogue continuation and full C052 acceptance remain open. This is PORT_ONLY Tk consumer evidence, not native-runtime or whole-project completion. Evidence: `evidence/product-iteration-1192.json`; manifests and captures: `runs/iteration1192-c052-journal-scale1-retry1/` and `runs/iteration1192-c052-journal-scale2-retry1/`.
+<!-- /re-report -->
