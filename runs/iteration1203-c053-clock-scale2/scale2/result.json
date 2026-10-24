@@ -1,0 +1,165 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "action": "hold-1",
+      "screen_xy": [
+        746,
+        195
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 5638202,
+      "target_root_hwnd": 3802216
+    },
+    {
+      "action": "resume-1",
+      "screen_xy": [
+        754,
+        195
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 5638202,
+      "target_root_hwnd": 3802216
+    },
+    {
+      "action": "hold-2",
+      "screen_xy": [
+        746,
+        195
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 5638202,
+      "target_root_hwnd": 3802216
+    },
+    {
+      "action": "resume-2",
+      "screen_xy": [
+        754,
+        195
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 5638202,
+      "target_root_hwnd": 3802216
+    },
+    {
+      "action": "quit",
+      "screen_xy": [
+        991,
+        169
+      ],
+      "input": "Win32 mouse move/down-hold/up",
+      "target_hwnd": 16124034,
+      "target_root_hwnd": 3802216
+    }
+  ],
+  "checks": {
+    "scale": 2,
+    "running_advanced_before_hold": true,
+    "first_hold_click_receipt_count": 4,
+    "live_clock_timer_callbacks_while_held": 8,
+    "same_clock_object_while_held": true,
+    "calendar_words_unchanged_during_hold": true,
+    "held_status_visible": true,
+    "checkpoint_disabled_while_held": true,
+    "resume_rebased_without_date_jump": true,
+    "clock_advanced_after_resume": true,
+    "second_hold_resume_cycle": true,
+    "clock_status_after_resume": "Calculated clock (PORT_ONLY): 1124-05-11 weekday 0 06:15:30.720 — running",
+    "first_hold_snapshot": [
+      1124,
+      5,
+      11,
+      0,
+      6,
+      14,
+      19,
+      80
+    ],
+    "post_resume_snapshot": [
+      1124,
+      5,
+      11,
+      0,
+      6,
+      15,
+      30,
+      720
+    ],
+    "tk_callback_exceptions": []
+  },
+  "cleanup": {
+    "root_destroyed": true,
+    "destroy_event_seen": true,
+    "foreground_restored": false,
+    "cursor_restored": true,
+    "callback_errors": []
+  },
+  "activation": {
+    "root_hwnd": 3802216,
+    "foreground_hwnd": 3802216,
+    "foreground_request_accepted": true,
+    "root_viewable": true,
+    "topmost_temporary": true,
+    "input_target_verification": "WindowFromPoint+GA_ROOT before each click"
+  },
+  "clock_command_receipts": [
+    {
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        19,
+        80
+      ]
+    },
+    {
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        19,
+        80
+      ]
+    },
+    {
+      "active": false,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        15,
+        24,
+        180
+      ]
+    },
+    {
+      "active": true,
+      "snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        15,
+        24,
+        180
+      ]
+    }
+  ],
+  "recorded_utc": "2026-10-24T20:44:57.162929+00:00",
+  "harness_sha256": "13b31a2a54e7931d08b03c984a4f2d90fc36b58d7ce3e26668528c18ebaa5ece",
+  "source_sha256": {
+    "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b"
+  }
+}
