@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "iteration": 1168,
+  "cycle": "RE-C049 r3/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T04:08:04.876839+00:00",
+  "finding": "Client entity13's exact resource/name/world-grid source join identifies an L1_2 spell trader with a dialogue and inventory source, but this remains source-only: the dialogue's RS_PassToTradePanel nodes are not proven reachable or executed. A fresh same-session Client13/Server-key13/hover-pointer gate permitted one ordinary left click; the independently inspected post-click frame shows no dialogue or trade panel. P388's prior non-exhaustive 4,253-point current-camera scan had no Client34 hit; this iteration did not repeat that scan or target Client34. No buyer/offer/price/wallet/item/stock bracket or Buy was observed. C049 acceptance remains false.",
+  "evidence": {
+    "client13_source_join": {
+      "artifact": "runs/iteration1168-c049-client13-admission/candidate13-source-admission.json",
+      "classification": "SOURCE_JOIN_ONLY_NOT_NATIVE_ADMISSION",
+      "observed_candidate": {
+        "client_entity_id": 13,
+        "resource_key_raw": 247,
+        "display_name": "Торговец заклинаниями",
+        "raw_grid_plus_0x3C0": [140, 135]
+      },
+      "technames_resource": "L0.P1125_Astrologers_Male01",
+      "exact_level_placement": {
+        "member": "levels\\single\\l1_2\\l1_2.sef",
+        "person_resource": "L0.P707_spelltraider2",
+        "position": [140, 135],
+        "scr_dialog": "l0_universal_traider.age",
+        "scr_inv": "inv020_caster_trader"
+      },
+      "person_script": "scripts\\persons\\l0.p707_spelltraider2.scr",
+      "dialogue_member": "scripts\\dialogs\\l0_universal_traider.age.cs",
+      "dialogue_sha256": "a02d59e2e207a48c55424a23c437996acbeb1ff680cc4973035ad3305b255cf2",
+      "trade_command": {
+        "symbol": "RS_PassToTradePanel",
+        "id": "0x0700000D",
+        "node_indices": [136, 171, 206, 241, 276, 474],
+        "reachability_or_execution_proven": false
+      },
+      "inventory_member": "scripts\\inventory\\inv020_caster_trader.inv",
+      "interpretation_limit": "The exact source join and command presence do not prove a reachable visible answer/page, native handler invocation, visible trade panel, offer, price, or transaction."
+    },
+    "client13_runtime_attempt": {
+      "run_directory": "runs/iteration1168-c049-client13-dialogue-entry",
+      "execution_manifest": "runs/iteration1168-c049-client13-dialogue-entry/execution-manifest.json",
+      "route_observation": "runs/iteration1168-c049-client13-dialogue-entry/route-observation.json",
+      "target_identity_gate": "PASS_UNIQUE_FRESH_CLIENT13_SERVER_KEY13_HOVER_ASSOCIATION",
+      "npc_click_sent": true,
+      "click_contract": "One move-then-hold left click after fresh same-session unique Client13/Server key13 identity and hit-pointer equality; no reply selection or serialized command.",
+      "reply_selection_sent": false,
+      "serialized_command_executed": false,
+      "post_click_screenshot": "runs/iteration1168-c049-client13-dialogue-entry/post-dialogue-click.png",
+      "post_click_screenshot_sha256": "0e2d45ef4875f4e6b8ff227d2c16f74c21c14acc8d796682288cf4655ca7dbb1",
+      "visual_review": "runs/iteration1168-c049-client13-dialogue-entry/post-click-visual-review.json",
+      "dialogue_opened": false,
+      "dialogue_panel_visible": false,
+      "dialogue_text_or_reply_rows_visible": false,
+      "trade_panel_visible": false,
+      "transaction_sent": false
+    },
+    "p388_fallback_context": {
+      "source_observation": "runs/iteration1167-c049-p388-camera-association/route-observation.json",
+      "scan_samples": 4253,
+      "target_gate": "NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID",
+      "candidate_population_exhaustive": false,
+      "entity34_target_absence_claimed": false,
+      "iteration1168_entity34_scan_or_click_performed": false
+    }
+  },
+  "verification": {
+    "preflight_status": {
+      "counted_iterations": 8,
+      "iteration_ids": [1161, 1162, 1163, 1164, 1165, 1166, 1167, 1168],
+      "starts_since_review_baseline_1167": 1,
+      "remaining_to_cycle_hard_max_10": 2,
+      "unfinished_before_finish": [1168],
+      "reporting_pending": false
+    },
+    "STOP_exists": false,
+    "game_process_rows_before": [],
+    "game_process_rows_after": [],
+    "outer_run_status": "COMPLETED",
+    "outer_helper_return_code": 0,
+    "disposable_reset_after": true,
+    "hkcu_restored": true,
+    "cleanup_errors": [],
+    "nested_external_writes_field": null,
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "offered_item": "not captured",
+    "displayed_price": "unknown",
+    "buyer_wallet_before_after": "not captured",
+    "buyer_owned_item_before_after": "not captured",
+    "seller_stock_before_after": "not captured",
+    "ordinary_buy_observed": false,
+    "project_tests": "not run; investigation-only iteration, no production or permanent test code changed"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1168,
+    "note": "Iteration1168 adds no method lesson and removes none; lesson accounting is unchanged. The factual STATE iteration high-water was advanced after the canonical report was recorded."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Admit a reachable native dialogue/trade-panel path for the same-session buyer and seller.",
+      "Observe an ordinary one-unit Buy with same-session offer/price and before/after buyer wallet, owned item, and seller stock.",
+      "Implement and verify the supported transaction through the actual scale-1 and scale-2 consumer with refusal/ablation/restoration controls."
+    ]
+  }
+}

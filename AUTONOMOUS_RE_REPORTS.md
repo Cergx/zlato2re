@@ -168,3 +168,27 @@ Outer run completed with return code 0; helper status `COMPLETED`. HKCU restorat
 ## Next
 Iteration1167 reaches the N=3 review boundary (three starts since baseline1164). Finish this partial result, mark the review pending, and dispatch one fresh `re-strategist` through `@slow`. Wait for the review decision before any next iteration. Do not interact with the NPC until a supported, independently verifiable entity34-to-screen association is established.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1168, "iteration_id": "Iteration1168", "cycle_id": "RE-C049", "started_utc": "2026-10-24T04:08:04.876839+00:00"} -->
+
+<!-- re-report {"iteration": 1168, "iteration_id": "Iteration1168", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "c22da0c3d93f4471c7596d800d2c2592bc8ff319e912f8cf35713ba5274e5f6b"} -->
+# Iteration 1168 — RE-C049 r3/G3 — PARTIAL
+
+Outcome: PARTIAL. This is the eighth counted C049 start (8/10 total), and the first start since review baseline 1167 (1/3 in the r3 interval). The pre-finish workflow status counted 1161–1168 and marked only 1168 unfinished; no reporting was pending. Review is not yet due; it remains due by 1170 or the hard maximum.
+
+## Milestone and evidence
+
+A source join for the hit-observed Client entity13 (`Торговец заклинаниями`, raw resource key247) found one exact L1_2 placement at `[140,135]`, the matching `L0.P1125_Astrologers_Male01` resource name, person script, `l0_universal_traider.age` dialogue and `inv020_caster_trader` inventory. The exact-closure dialogue contains `RS_PassToTradePanel` references at nodes 136, 171, 206, 241, 276 and 474. The evidence is classified `SOURCE_JOIN_ONLY_NOT_NATIVE_ADMISSION`: graph reachability, handler execution and an ordinary visible trade route remain unproven.
+
+A fresh disposable session passed the unique Client13 / Server key13 / current hover-pointer gate. One move-then-hold left click was sent. The post-click screenshot was independently inspected and shows gameplay with no dialogue panel, dialogue text/reply rows, or trade panel. No reply, serialized command, transaction or Buy was sent. The exact captured result is `dialogue_opened=false`; no buyer, offer, price, wallet/item or stock bracket was captured.
+
+The retained P388 evidence from Iteration1167 still records `NO_ENTITY34_HIT_WITHIN_BOUNDED_SCREEN_GRID` after 4,253 cursor-only samples. That population was non-exhaustive; it establishes neither entity34 absence nor its screen location. No repeated lattice, entity34 click or target-absence claim was made in Iteration1168.
+
+## Cleanup, acceptance, and next
+
+The outer run completed with return code 0; no GoldenLand/DXWnd process remained, disposable reset and HKCU restoration were true, and cleanup errors were empty. The nested manifest's `external_writes` field is null, so no stronger external-write claim is made. No production or permanent test code changed; project tests were not run. C049 acceptance and whole-project completion remain false.
+
+Evidence: `evidence/product-iteration-1168.json`; `runs/iteration1168-c049-client13-admission/candidate13-source-admission.json`; `runs/iteration1168-c049-client13-dialogue-entry/route-observation.json`, `execution-manifest.json`, `post-dialogue-click.png`, and `post-click-visual-review.json`; prior P388 boundary `runs/iteration1167-c049-p388-camera-association/route-observation.json`.
+
+Next: Iteration1169 under the active r3 plan. Recover the immediate P388 camera/visibility/pick boundary only through known-hit controls and independently supported projection or an ordinary supported camera action; do not repeat a blind lattice or issue an ungated click. Attempt dialogue/trade only after fresh same-session identity and current-camera target gates pass. Preserve C049 accounting and the original purchase acceptance.
+<!-- /re-report -->
