@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "inputs_archived_before_owner_revision",
+  "cycle_id": "RE-C053",
+  "cycle_closed": false,
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "extend_budget",
+  "baseline_iteration": 1199,
+  "old_review_baseline": 1203,
+  "old_review_budget": 3,
+  "review_baseline": 1206,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206
+  ],
+  "canonical_report_body_sha256": {
+    "1200": "aa330e965fc98884bec6e56490d7dbe730a30a04a8d2be3110ecfed33155be9c",
+    "1201": "b8941486a898c197e5fc733b78da116acb000838b492cd3abd6ab2639bc8c42d",
+    "1202": "0ef76ec1fb58ebbc42fbe8cf0bfbc78a6218742b3da82e90f322dfc642ce2e6c",
+    "1203": "e3c77a174916681b29d109da0743a0f75bebf51005b7d13aa96180f7a088466b",
+    "1204": "0f89d9a8186daae4b4b328793c139bd2eb9a45c07fc1e430b1165182eefb3b9c",
+    "1205": "f9ef84525be1532f623af1f647193b0057254d8c40ea1f4215dadddba32f0d45",
+    "1206": "de8c6dca5e4ed5f8644499b65850ffe062b535266196605fc5938c34e089d00d"
+  },
+  "owner_sha256_before": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2ca7c54f68eed9b1f8c724af283ca83bf98127b236654c528b1374bccb6a4233",
+    "AUTONOMOUS_RE_REPORTS.md": "35b2b17f54e076793fe170d12692428b80f641284c9af75bc3444e668990684b",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0f8bcb2894bd1756f953fba7b1d95c30e30b7f3f644deb54b1744577a3616259",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "ecafde8ae4cfc6f95796ca5e029f327c9962b261a4fa1339a693edbf4a3e751a"
+  },
+  "unchanged_pins": {
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "bc2bdedddeb025ade22e58965c207e40fbc63f72679ddd70a2cdf9148d3160af",
+    "AUTONOMOUS_RE_STATE.md": "495e448c4845c3391b87cfd5578db67d164e8f74762e41aeb99b93bde7b39efb",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/input_play.py": "04771bb2dd8a947f2bd4775cf43bb930665f78095824490d9b125dbb5b7b3e9f",
+    "reviews/archive/RE-C053/iteration-reports-through-r1.md": "71ed64031cd3d9a61bf0cefbe0205ba1b668a5f217239c910101dfd71133bc20",
+    "reviews/archive/RE-C053/revision1-closure.json": "f6281e64017671da485f6dd9de0ecb7eaa70c0cf175438a327cd1be3153e7e31",
+    "reviews/archive/RE-C053/revision2-verification.json": "9d8f3b84db9129734a4f5b61d3f25c379d5829ae326265389dd2fab6009276ff",
+    "reviews/archive/RE-C053/task-plan-r1.md": "13a47ca30b3b689649c3778fa6dd22dd994ce2cf6fd4120da16bcb1ea7461552",
+    "reviews/transitions/RE-C052-to-RE-C053.json": "c28f832d5b9a1b1ea7a3da2bd59ee30ec8baebbe80443cd576190859c6858e03",
+    "reviews/transitions/RE-C052-to-RE-C053.pre-transition.json": "bdd087bf36a669f833be92cf04121363bb241327a9e925bbdd5ceeed94cd4167",
+    "reviews/transitions/RE-C053-r1-to-r2.json": "6636d8fc44f3e9ae144c9bf51694e60b67e1f929791b2722a819616375ea33de",
+    "reviews/transitions/RE-C053-r1-to-r2.pre-revision.json": "4b81fe07d7164539a1ea861154fa4548c3c70201e7d4a805ae10a26f3e424941",
+    "reviews/workflow-status.json": "010448a695594e8f94050cef8834d11d7c45fd05d4878b7d922b5eb3db9e41de",
+    "runs/iteration1202-c053-calculated-clock-controls/clock_controls_smoke.py": "13b31a2a54e7931d08b03c984a4f2d90fc36b58d7ce3e26668528c18ebaa5ece",
+    "runs/iteration1202-c053-calculated-clock-controls/scale1-attempt4/result.json": "f92520b47c2054cff2fe1e330343ba6f2426e9bc67603ef30e87586b30bf0273",
+    "runs/iteration1203-c053-clock-scale2/scale2/result.json": "8fd5ac874634ad2ef42cae47c9d1716a82c0a5b7b56c0a8aaf39557ad2361ed7",
+    "runs/iteration1204-c053-live-mainloop/clock_controls_smoke.py": "007e75c126e3bc689f1c0c7a419266ce4dce7f571d72312124ffa60dc477d2e8",
+    "runs/iteration1205-c053-native-clock-oracle/comparison.json": "9b2bcbf50e20dac430b556005c2fc22d669089ad367807055c76364f23f78296",
+    "runs/iteration1206-c053-held-diary/manifest.json": "8691b84612e85717ff7c7c8cd164e76cc1052b872b5383b96762b43462e35197",
+    "runs/iteration1206-c053-held-diary/viewer_verify.py": "71c62dc3787da0f8df5cbbcb5a37f35d52cdeb557af432b08f25a184207023e2",
+    "tests/test_game_clock.py": "9d4c9d56a4b5d66eed11f4d24a8f640ee5b05ddebf807c9222ca6cc1ab43ba39"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C053/task-plan-r2.md",
+      "sha256": "2ca7c54f68eed9b1f8c724af283ca83bf98127b236654c528b1374bccb6a4233"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C053/iteration-reports-through-r2.md",
+      "sha256": "35b2b17f54e076793fe170d12692428b80f641284c9af75bc3444e668990684b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C053/revision2-closure.json",
+      "sha256": "a0a71ad773c96bd0fe948ace715a23e7aa7749e353bbf7f75ce890c54eeca8b9"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_instruction": "Keep pending review and all seven starts/reports; finish this same in-cycle revision. Parent verifies authentic bridge and revision receipt, aligns STATE/NEXT, then revise. No activate, reporter, report reset or RE start while pending."
+}

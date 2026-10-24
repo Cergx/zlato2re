@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C053",
+  "cycle_closed": false,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "baseline_iteration": 1199,
+  "superseded_review_baseline": 1203,
+  "superseded_review_budget": 3,
+  "superseded_interval_iterations": [
+    1204,
+    1205,
+    1206
+  ],
+  "review_baseline": 1206,
+  "review_budget": 3,
+  "iteration_range": [
+    1200,
+    1206
+  ],
+  "started_iterations": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206
+  ],
+  "preserved_iterations": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206
+  ],
+  "counted_iterations": 7,
+  "partial_iterations": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "first_unused_iteration": 1207,
+  "review_by_iteration": 1209,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C053-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C053/task-plan-r2.md",
+      "sha256": "2ca7c54f68eed9b1f8c724af283ca83bf98127b236654c528b1374bccb6a4233"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C053/iteration-reports-through-r2.md",
+      "sha256": "35b2b17f54e076793fe170d12692428b80f641284c9af75bc3444e668990684b"
+    }
+  ],
+  "canonical_report_body_sha256": {
+    "1200": "aa330e965fc98884bec6e56490d7dbe730a30a04a8d2be3110ecfed33155be9c",
+    "1201": "b8941486a898c197e5fc733b78da116acb000838b492cd3abd6ab2639bc8c42d",
+    "1202": "0ef76ec1fb58ebbc42fbe8cf0bfbc78a6218742b3da82e90f322dfc642ce2e6c",
+    "1203": "e3c77a174916681b29d109da0743a0f75bebf51005b7d13aa96180f7a088466b",
+    "1204": "0f89d9a8186daae4b4b328793c139bd2eb9a45c07fc1e430b1165182eefb3b9c",
+    "1205": "f9ef84525be1532f623af1f647193b0057254d8c40ea1f4215dadddba32f0d45",
+    "1206": "de8c6dca5e4ed5f8644499b65850ffe062b535266196605fc5938c34e089d00d"
+  },
+  "reason": "Real-mainloop/live-state measurement repair, measured native-byte arithmetic comparison and held ordinary Kotar diary consumer now have useful both-scale evidence. Causal stop connection and scene invalidation/recovery are still open; extend the same unchanged outcome for the final three available starts, with composed consumer acceptance required."
+}

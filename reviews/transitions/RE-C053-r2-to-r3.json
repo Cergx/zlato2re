@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C053-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C053",
+  "next_cycle": "RE-C053",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 1206,
+  "preserved_iterations": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206
+  ],
+  "review_path": "reviews/review-RE-C053-r2.md",
+  "review_sha256": "281a4a31628e203c2488080cfa221b4da22272c1add9e145bc3c3feafce810a2",
+  "next_plan_sha256": "43c5f1ebf11685b6d3ea8502f0560333ecf9079dc9063502083be0b2a499b02e",
+  "global_plan_sha256": "2b5f6ba477e1f4aea1ab0c2d8b3c3ba9585067c1f7c3bf8bc43363de20149ea8",
+  "user_actions_sha256": "938676e8099cee593fc9993f6e9d72467ad834cd4edb53c4acb2c5199b31d44b",
+  "reports_sha256": "fe10447d7b13446e356e81aaf6f286eb7bc087bf1f0fc26520216bb25f215777",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C053/task-plan-r2.md",
+      "sha256": "2ca7c54f68eed9b1f8c724af283ca83bf98127b236654c528b1374bccb6a4233"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C053/iteration-reports-through-r2.md",
+      "sha256": "35b2b17f54e076793fe170d12692428b80f641284c9af75bc3444e668990684b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C053/revision2-closure.json",
+      "sha256": "a0a71ad773c96bd0fe948ace715a23e7aa7749e353bbf7f75ce890c54eeca8b9"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C053/revision2-closure.json",
+  "disposition_sha256": "a0a71ad773c96bd0fe948ace715a23e7aa7749e353bbf7f75ce890c54eeca8b9",
+  "verification_path": "reviews/archive/RE-C053/revision3-verification.json",
+  "verification_sha256": "a137456538ec916780793a566950b5839f60c956c2c50d804af823604c90c280",
+  "recovery_path": "reviews/transitions/RE-C053-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "6b79ce3022e0f80cd741c969bc2e9ff0c56dbbb5d5acd1aaaeacf865eea1acd1",
+  "baseline_iteration": 1199,
+  "old_revision": 2,
+  "next_revision": 3,
+  "cycle_started_iterations": 7,
+  "partial_iterations": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1207,
+  "review_by_iteration": 1209,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "final_available_interval": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C052-to-RE-C053.json",
+  "prior_revision_receipt": "reviews/transitions/RE-C053-r1-to-r2.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "state_alignment": [
+    "Keep factual high-water1206, original baseline1199 and all seven PARTIAL starts/reports1200-1206; no unfinished iteration or reporting.",
+    "After authentic bridge role/definition/success/usage/result verification and actual agent_id recording, align active summary and sole Current NEXT to RE-C053 r3/G1, calculated clock hold/resume integration,N3,review baseline1206,7/10 used,first1207/reviewby1209,three remaining cycle starts.",
+    "Preserve1204 real-mainloop/live-state/cleanup,1205 calibrated measured arithmetic and1206 held ordinary Kotar diary/date/J/read-only/repeat-page/cleanup results. Six1206 observer samples with changing timer IDs are not six instrumented clock_tick invocations;1205 first hold is calibration,not independent initial-state prediction. PORT_ONLY controls,not native pause/cadence parity.",
+    "Replace review-due NEXT with separate hold-control-to-stop-only ablation/exact same-session restoration/retry and hold/resume-alone state invariants; ordinary resource-scene invalidation/stale-control refusal/supported recovery; final finite pinned BOTH-scale composed clock/held-diary/causal/lifecycle/Journal/admitted-dialogue/clean-exit matrix. Fresh ordinary viewer allowed for recovery;no injected clock/date/owner/diary or invented world persistence.",
+    "Keep1203 foreground failure and r1 recipe corrections; do not rewrite canonical reports or reopen C052. No reset,activate,reporter,new driver or scheduler. At10 unique starts close honestly and select distinct useful work;no extension or renamed clock-acceptance task.",
+    "Apply verify-revision then revise and status only after authentic completed review verification and STATE/NEXT alignment. Re-read live STOP/mode/sole-primary/accounting/reporting gates before1207 under the selected existing native driver; do not redispatch this completed boundary review."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C053-r2-to-r3.json",
+    "After bridge verification, actual agent_id recording and STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C053-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent verifies bridge role, exact specialist definition identity, success, actual usage and non-empty final result. No provider/model allowlist and no proof by reviewer label."
+}

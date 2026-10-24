@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C053","revision":2,"status":"active","type":"calculated clock hold/resume integration","global_milestone":"G1","baseline_iteration":1199,"review_baseline":1203,"N":3,"latest_review":"reviews/review-RE-C053-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C053","revision":3,"status":"active","type":"calculated clock hold/resume integration","global_milestone":"G1","baseline_iteration":1199,"review_baseline":1206,"N":3,"latest_review":"reviews/review-RE-C053-r2.md"} -->
 
 # RE-C053 — Explicit calculated-calendar pause/resume in ordinary L1_3
 
@@ -12,23 +12,30 @@ eight public calendar words while monotonic time advances, then resume without
 charging the held interval. This is clock-only control, NOT native whole-game
 pause, a keyboard feature, an automatic dialogue pause or a C052 continuation.
 
-C053r2/G1,N3,original baseline1199,review baseline1203. Preserve all four
-PARTIAL starts/reports1200–1203;no unfinished/failed/interrupted/research-only
-IDs. First unused1204,review by1206 or a standing early criterion. Four of
-hard maximum10 starts consumed;six remain. This interval authorizes at most
-three more starts,not a reset. Same outcome and original acceptance unchanged.
-No cycle closure,REPORTS reset or reporter. Default must verify the authentic
-review bridge and revision receipt,align factual STATE/NEXT and apply revise
-before new RE. Prior C052 activation/reporting remain historical and settled.
+C053r3/G1,N3,original baseline1199,review baseline1206. Preserve all seven
+PARTIAL starts/reports1200–1206;no unfinished/failed/interrupted/research-only
+iteration IDs. First unused1207,review by1209 or a standing early criterion.
+Seven of hard maximum10 starts consumed;three remain. This FINAL interval
+authorizes at most those three starts,not a reset. Original outcome/acceptance
+unchanged. At10 total starts close honestly;no r4 extension or renamed clock
+acceptance campaign. No cycle closure,REPORTS reset or reporter now. Default
+verifies authentic review bridge/receipt,aligns STATE/NEXT and applies revise.
 
-1202 implemented explicit calculated controls;retained scale1/2 OS-pointer
-smokes show first-held calendar stability and resume-boundary preservation.
-1203 foreground restoration FAILED. Independent r1 review found the recipe
-replaces Tk.mainloop with manual root.update pumping and never calls the
-saved real mainloop;normal-mainloop return is unproven at BOTH scales.
-The second-held check inspects a saved immutable object,not current live
-state;the timer count includes pre-hold dispatch. Keep original reports,
-append factual corrections,do not infer the missing consumer acceptance.
+1202 implemented explicit calculated controls.1204 repaired the retained
+recipe to enter the saved original Tk.mainloop and read CURRENT live state;
+both scales completed two held intervals with monotonic action/poll receipts
+and cursor/foreground/root cleanup.1205 compared measured active intervals
+against retained native Server.dll instructions:967ms scale1/948ms scale2
+predict both second-hold snapshots after first-hold calibration. Arithmetic
+comparison only,not independent first-hold prediction or native scheduling.
+1206 ordinary held Kotar progression yielded root482/child483 dated1124/5/11
+at BOTH scales;resume advanced live time without re-dating;J open/reopen and
+repeat-page continuation/cleanup passed. Six sampled live states per scale
+with changing timer IDs support ongoing polling,not six instrumented timer
+dispatches. Native-referenced text/date matches do not prove native pause.
+No production change in1204–1206. Preserve1203 foreground failure and r1
+manual-update/saved-object corrections. Remaining causal connection,scene
+invalidation/recovery and final composed acceptance are NOT established.
 
 C052 CLOSED PARTIAL finalr3/G6,1190–1199=10/10,all ten PARTIAL reports,
 no unfinished/failed/interrupted/research-only iteration IDs. Original
@@ -131,12 +138,17 @@ calculated subset honestly. A later full simulation-pause capability is separate
    unrelated Orca or infer why restoration failed. A fallback destroy is not
    visible-Quit or original-mainloop-return proof. Retain failed attempts.
 
-The next interval is three dependent milestones,not isolated queries:
-(1) repair recipe/measurement/live-state/cleanup boundaries and oracle reuse;
-(2) compose held ordinary progression/enqueue/delivery and independent diary
-comparison;(3) execute final finite pinned BOTH-scale causal/scene-recovery/
-ordinary-continuation/clean-exit matrix. Combine when ready;N is a maximum.
-Default may repair actual implementation/caller defects found within scope.
+The final interval closes dependent gaps,not one-query milestones:
+(1) extend the retained real-mainloop observing recipe with the separate
+control→stop ablation/exact same-session restore/retry and unrelated-state
+comparisons;(2) exercise the ordinary resource-scene producer,stale-control
+refusal and supported recovery;(3) execute the finite pinned BOTH-scale
+composed matrix including existing positive/held-diary/oracle/continuation
+criteria. Combine when ready;N is a maximum,not three mandatory reruns.
+Use successful1204–1206 receipts to design/reuse the path,not rerun them
+solely for wording. Final matrix must include the still-open arms on the
+same finite revision;disjoint successes alone do not meet acceptance.
+Default may repair actual implementation/caller defects within scope.
 
 ## Observable acceptance and limits
 
@@ -170,12 +182,13 @@ C042 checkpoint acceptance,C044/C046 movement,C045 removal,C023 travel,
 C024 voice,C020 terrain or C029 appearance. C012/C013/P382 remain paused.
 Whole-game completion,natural startup/player identity and global parity stay open.
 
-Review by1206/three new starts since1203,or early ONLY on achieved outcome,materially
-invalidated route/scope,necessary protected-file change or repeated equivalent
-failures with no useful in-plan alternative. Default may repair local probes,
-follow actual required producers and change methods within this outcome;
-no review per local obstacle. Preserve cycle identity/all starts/reports on
-revision;at ten total starts close honestly and select distinct useful work.
+Review by1209/three new starts since1206,or early ONLY on achieved outcome,
+materially invalidated route/scope,necessary protected-file change or repeated
+equivalent failures with no useful in-plan alternative. Default may repair
+local probes,follow actual required producers and change methods within this
+outcome;no review per local obstacle. Preserve all starts/reports. This is
+the final available interval:at ten total starts close honestly and select
+distinct useful work,not extend or rename remaining clock acceptance.
 
 Resolve paths through automation.host_paths;guard every mutation. Immutable
 inputs untouched;runtime changes only disposable/work,controlled outputs runs/.
@@ -186,20 +199,23 @@ dormant;UA-OMO-VERSION fulfilled;no user-only prerequisite.
 
 ## Revision and parent handoff
 
-Review:reviews/review-RE-C053-r1.md;decision:revise_approach.
+Review:reviews/review-RE-C053-r2.md;decision:extend_budget.
 Original acceptance above remains unchanged;C053 remains open,not completed.
-Superseded plan/reports:reviews/archive/RE-C053/task-plan-r1.md and
-iteration-reports-through-r1.md;revision1-closure.json declares cycle_closed:false.
-Recovery:reviews/transitions/RE-C053-r1-to-r2.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C053-r1-to-r2.json.
-Closed-cycle reporter inputs:NONE. Do not reset reports or restart C052 reporting.
+Superseded r2 plan and all seven starts/reports archived verbatim:
+reviews/archive/RE-C053/task-plan-r2.md and iteration-reports-through-r2.md;
+revision2-closure.json declares cycle_closed:false. Prior r1 archives stand.
+Recovery:reviews/transitions/RE-C053-r2-to-r3.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C053-r2-to-r3.json.
+Closed-cycle reporter inputs:NONE. No reset or closed-cycle activation.
 
 Default verifies actual bridge role/identity/success/usage/nonempty result,
 records authentic agent_id,verify-revision,aligns factual STATE/sole NEXT
-at1203,then revise and status. Keep baseline1199,four PARTIAL starts1200–1203,
-4/10 used,review1203,N3,first1204/reviewby1206,six total starts remaining.
-Replace stale1201/NEXT1202 summary;append the manual-update and saved-object
-verification corrections without rewriting original reports/history/lessons.
-Then re-read common gates and use only the selected existing native driver.
-Reviewer does not activate,acknowledge,edit STATE/status/RESULTS_RU/evidence/
-implementation/LOOP,run RE/runtime/tests/builds,spawn agents,stage or commit.
+at1206,then revise and status. Keep baseline1199,seven PARTIAL starts1200–1206,
+7/10 used,review1206,N3,first1207/reviewby1209,three total starts remaining.
+Replace review-due NEXT with remaining causal/scene-recovery/composed-matrix
+work;retain1204–1206 successes and all historical failures/limits. No native
+pause/cadence or full-project completion claim. Re-read common gates and use
+only the selected existing native driver. Reviewer does not activate,acknowledge,
+edit STATE/status/RESULTS_RU/evidence/implementation/LOOP,run RE/runtime/tests/
+builds,spawn agents,stage or commit. Parent runs workflow checks after owner
+completion and must not redispatch this already completed boundary review.

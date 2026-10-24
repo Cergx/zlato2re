@@ -164,19 +164,23 @@ viewer run/production change. Original focus/repeat/pan/recovery/continuation/
 clean-exit acceptance remains unmet;no r4 or renamed Journal input campaign.
 Finalr3 plan/all ten reports preserved verbatim under reviews/archive/RE-C052/;
 review:reviews/review-RE-C052-r3.md. Prior revision accounting remains immutable.
-**RE-C053r2/G1,N3**,original baseline1199,review1203,4/10 starts consumed:
-1200–1203 ALL PARTIAL,no unfinished/failed/interrupted/research-only IDs.
+**RE-C053r3/G1,N3**,original baseline1199,review1206,7/10 starts consumed:
+1200–1206 ALL PARTIAL,no unfinished/failed/interrupted/research-only iteration IDs.
 1202 exposes explicit native-derived calculated-calendar hold/resume and live
-PORT_ONLY status;retained scale1/2 OS-pointer smoke supports first-held freeze/
-resume-boundary behavior,not full acceptance.1203 foreground cleanup FAILED.
-Reviewer found manual root.update pumping instead of saved real Tk.mainloop
-and a second-held check of a saved immutable value,not current live state.
-Original held-diary/independent oracle/connection ablation/scene invalidation/
-ordinary continuation/BOTH-scale clean matrix remains unmet. Revise the same
-outcome toward composed real-mainloop verification,not more isolated audits.
-First1204,reviewby1206;six starts remain to hard maximum10. No reset,closure,
-reporter or C052 reopening. Optimization unmeasured;whole project incomplete.
-Review:reviews/review-RE-C053-r1.md;revision:reviews/transitions/RE-C053-r1-to-r2.json.
+PORT_ONLY status.1204 repairs original-mainloop/live-state measurement and
+passes both-scale two-cycle pointer/cleanup smokes.1205's calibrated native-byte
+oracle predicts both second holds from measured967/948ms active intervals;
+arithmetic comparison,not independent first-hold prediction or native cadence.
+1206 both-scale held ordinary Kotar progression produces root482/child483 dated
+1124/5/11 equal to the held snapshot;resume does not re-date,J open/reopen and
+repeat-page continuation/cleanup pass. Six sampled states with changing timer
+IDs support polling,not six instrumented timer dispatches. No new production
+change in1204–1206. Original causal ablation/scene invalidation/recovery/final
+composed BOTH-scale acceptance remains unmet;1203 foreground failure and r1
+recipe corrections stand. Extend SAME outcome for final three available starts,
+first1207/reviewby1209;at10 close honestly,not rename missing clock edges.
+No reset,closure,reporter or C052 reopening. Optimization unmeasured;project incomplete.
+Review:reviews/review-RE-C053-r2.md;revision:reviews/transitions/RE-C053-r2-to-r3.json.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
