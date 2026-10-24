@@ -1,0 +1,643 @@
+{
+  "schema": 1,
+  "iteration": 1208,
+  "cycle": "RE-C053 r3/G1",
+  "route": "recovery-scale1",
+  "session": {
+    "route": "recovery-scale1",
+    "session_phase": "recovery",
+    "requested_scale": 1,
+    "events": [
+      {
+        "name": "fresh-l1_3-session-after-supported-initialization",
+        "screenshot": "runs/iteration1208-c053-scene-recovery/recovery-scale1/fresh-l1_3-session-after-supported-initialization.png",
+        "sha256": "e9abfbca3bda90b195f23f3a0feecf7a8646d268a1d9173c5b42526bf0aa74fc",
+        "requested_scale": 1,
+        "display_size": [
+          1024,
+          768
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "dialogue_admission": null,
+        "dialogue_index": null,
+        "keys": [],
+        "display_keys": [],
+        "lines": [],
+        "selectable_keys": [],
+        "calculated_only_selectable_keys": [],
+        "script_state": {},
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": null,
+        "delivery_active": null,
+        "presentation_cached_id": null,
+        "presentation_mirror_id": null,
+        "presentation_closed": true,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          14,
+          42,
+          120
+        ],
+        "clock_active": true,
+        "scene_changed": false,
+        "travel_status": null,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      {
+        "name": "recovered-session-initial-kotar-page",
+        "screenshot": "runs/iteration1208-c053-scene-recovery/recovery-scale1/recovered-session-initial-kotar-page.png",
+        "sha256": "7bf1e6e2a31cc005e27b049694e92ee5fb8f0fadf1aac6424c41331d23efe8ba",
+        "requested_scale": 1,
+        "display_size": [
+          1024,
+          768
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "dialogue_admission": "initial",
+        "dialogue_index": 0,
+        "keys": [
+          16546,
+          13649
+        ],
+        "display_keys": [
+          16546,
+          13649
+        ],
+        "lines": [
+          "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "selectable_keys": [
+          13649
+        ],
+        "calculated_only_selectable_keys": [],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 1,
+        "delivery_active": true,
+        "presentation_cached_id": 1,
+        "presentation_mirror_id": 1,
+        "presentation_closed": false,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          16,
+          27,
+          720
+        ],
+        "clock_active": true,
+        "scene_changed": false,
+        "travel_status": null,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      {
+        "name": "recovered-session-phrase-31a7",
+        "screenshot": "runs/iteration1208-c053-scene-recovery/recovery-scale1/recovered-session-phrase-31a7.png",
+        "sha256": "00e76e403014aa9ca77bdafe9c6579f707998fb341597af4a53d4e33283b3a34",
+        "requested_scale": 1,
+        "display_size": [
+          990,
+          743
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "dialogue_admission": "initial",
+        "dialogue_index": 1,
+        "keys": [
+          12711,
+          15021,
+          12717
+        ],
+        "display_keys": [
+          12711,
+          15021,
+          12717
+        ],
+        "lines": [
+          "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+          "Да, конечно. Продолжайте, учитель."
+        ],
+        "selectable_keys": [
+          15021,
+          12717
+        ],
+        "calculated_only_selectable_keys": [],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 1.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 2,
+        "delivery_active": true,
+        "presentation_cached_id": 2,
+        "presentation_mirror_id": 2,
+        "presentation_closed": false,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          17,
+          16,
+          260
+        ],
+        "clock_active": true,
+        "scene_changed": false,
+        "travel_status": null,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      {
+        "name": "recovered-session-phrase-31b3",
+        "screenshot": "runs/iteration1208-c053-scene-recovery/recovery-scale1/recovered-session-phrase-31b3.png",
+        "sha256": "92f308737f16c4f9bdca8e73c2fc7220ff0a0c9e13a61f2a98053e56c2a76622",
+        "requested_scale": 1,
+        "display_size": [
+          990,
+          743
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "dialogue_admission": "initial",
+        "dialogue_index": 2,
+        "keys": [
+          12723,
+          12724,
+          15021
+        ],
+        "display_keys": [
+          12723,
+          12724,
+          15021
+        ],
+        "lines": [
+          "Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. ",
+          "И я - один из этих трех да?",
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+        ],
+        "selectable_keys": [
+          12724,
+          15021
+        ],
+        "calculated_only_selectable_keys": [
+          15021
+        ],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 1.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 3,
+        "delivery_active": true,
+        "presentation_cached_id": 3,
+        "presentation_mirror_id": 3,
+        "presentation_closed": false,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          18,
+          2,
+          700
+        ],
+        "clock_active": true,
+        "scene_changed": false,
+        "travel_status": null,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      {
+        "name": "recovered-session-phrase-0052",
+        "screenshot": "runs/iteration1208-c053-scene-recovery/recovery-scale1/recovered-session-phrase-0052.png",
+        "sha256": "47225d86ca6d0fd2395a0108f1263ce80a308fed36bd360b3e1f451f15080bcd",
+        "requested_scale": 1,
+        "display_size": [
+          990,
+          743
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "dialogue_admission": "initial",
+        "dialogue_index": 3,
+        "keys": [
+          82,
+          12727,
+          15021
+        ],
+        "display_keys": [
+          82,
+          12727,
+          15021
+        ],
+        "lines": [
+          "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, Вертас ...",
+          "Меня?! Но почему меня?",
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+        ],
+        "selectable_keys": [
+          12727,
+          15021
+        ],
+        "calculated_only_selectable_keys": [
+          15021
+        ],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 1.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 4,
+        "delivery_active": true,
+        "presentation_cached_id": 4,
+        "presentation_mirror_id": 4,
+        "presentation_closed": false,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          18,
+          49,
+          320
+        ],
+        "clock_active": true,
+        "scene_changed": false,
+        "travel_status": null,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      }
+    ],
+    "journal_events": [
+      {
+        "name": "recovered-session-empty-journal",
+        "text": "No registered storyline quests in this session.",
+        "screenshot": "runs/iteration1208-c053-scene-recovery/recovery-scale1/recovered-session-empty-journal.png",
+        "sha256": "cb5e9da0df23e7a1ff188d90b23836d285cafd51f4c066629e2d3389b5dc0c93",
+        "window_hwnd": 14092422
+      }
+    ],
+    "choices": [
+      {
+        "route": "recovery-scale1",
+        "scale": 1,
+        "choice": "0x3551",
+        "button_text": "Choose 0x3551: Я слушаю."
+      },
+      {
+        "route": "recovery-scale1",
+        "scale": 1,
+        "choice": "0x31ad",
+        "button_text": "Choose 0x31AD: Да, конечно. Продолжайте, учитель."
+      },
+      {
+        "route": "recovery-scale1",
+        "scale": 1,
+        "choice": "0x31b4",
+        "button_text": "Choose 0x31B4: И я - один из этих трех да?"
+      }
+    ],
+    "input_events": [
+      {
+        "kind": "keyboard_sendinput",
+        "action": "open-recovered-empty-journal",
+        "vk": 74,
+        "down_up_count": 2,
+        "focus_class": "Tk",
+        "target_hwnd": 26347468,
+        "foreground_after": 26347468
+      },
+      {
+        "kind": "mouse_click",
+        "action": "close-recovered-empty-journal",
+        "screen_xy": [
+          518,
+          461
+        ],
+        "target_hwnd": 14092422,
+        "foreground_after": 14092422
+      },
+      {
+        "kind": "mouse_click",
+        "action": "start-kotar-after-supported-recovery",
+        "screen_xy": [
+          136,
+          83
+        ],
+        "target_hwnd": 26347468,
+        "foreground_after": 26347468
+      },
+      {
+        "kind": "mouse_click",
+        "action": "dialogue-choice-3551",
+        "screen_xy": [
+          960,
+          130
+        ],
+        "target_hwnd": 26347468,
+        "foreground_after": 26347468
+      },
+      {
+        "kind": "mouse_click",
+        "action": "dialogue-choice-31ad",
+        "screen_xy": [
+          960,
+          156
+        ],
+        "target_hwnd": 26347468,
+        "foreground_after": 26347468
+      },
+      {
+        "kind": "mouse_click",
+        "action": "dialogue-choice-31b4",
+        "screen_xy": [
+          960,
+          130
+        ],
+        "target_hwnd": 26347468,
+        "foreground_after": 26347468
+      },
+      {
+        "kind": "mouse_click",
+        "action": "visible-quit-after-l1-3-recovery",
+        "screen_xy": [
+          1199,
+          57
+        ],
+        "target_hwnd": 26347468,
+        "foreground_after": 26347468
+      }
+    ],
+    "errors": [],
+    "clean_exit": true,
+    "mainloop_returned": true,
+    "foreground_at_mainloop": 26347468,
+    "root_destroyed_after_return": true,
+    "cursor_before": [
+      719,
+      809
+    ],
+    "cursor_after": [
+      719,
+      809
+    ],
+    "cursor_restored": true,
+    "foreground_before": 197738,
+    "foreground_after": 197738,
+    "foreground_restored": true,
+    "held_clock_snapshot": null,
+    "held_poll_receipts": [],
+    "restored_hold_poll_receipts": [],
+    "ablation_calls": [],
+    "ablation_result": {},
+    "scene_handoff_result": {
+      "scene_changed": true,
+      "travel_status": "PORT_ONLY: loaded packaged destination l1_2 from tg_exit_L1_2.scr; entry L1_2_e_L1_3 resolves to Server spawn input cell (309,51), direction enum 3. Native occupancy adjustment, player actor creation or repositioning, pixel projection, and persistence are not simulated.",
+      "invalidated_clock_is_none": true,
+      "invalidated_quests_are_none": true,
+      "invalidated_diary_is_none": true,
+      "clock_timer_stopped": true,
+      "stale_status_text": "Calculated clock unavailable (PORT_ONLY; no live L1_3 session).",
+      "stale_button_text": "Calculated clock unavailable",
+      "stale_button_state": "disabled",
+      "pre_handoff_diary_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "post_handoff_diary_roots": [
+        {
+          "key": 482,
+          "value_word": 0,
+          "flag_word": 1,
+          "selector": 255,
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "end_date_words": null
+        }
+      ],
+      "retained_diary_unchanged": true,
+      "retained_clock_snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        20,
+        26,
+        460
+      ],
+      "retained_clock_unchanged": true,
+      "physical_stale_control_click_recorded": true,
+      "clock_still_none_after_click": true,
+      "clock_timer_still_stopped_after_click": true,
+      "diary_still_invalidated_after_click": true,
+      "old_records_unchanged_after_click": true
+    },
+    "recovery_result": {
+      "fresh_l1_3_live_session": true,
+      "fresh_clock_active": true,
+      "fresh_clock_is_distinct": true,
+      "fresh_diary_roots": [],
+      "fresh_session_clock_snapshot": [
+        1124,
+        5,
+        11,
+        0,
+        6,
+        14,
+        42,
+        120
+      ],
+      "fresh_clock_button_state": "normal",
+      "old_records_unchanged_after_recovery": true,
+      "journal_empty": true,
+      "dialogue_choices": [
+        "0x3551",
+        "0x31ad",
+        "0x31b4"
+      ],
+      "initial_dialogue_continued": true,
+      "old_records_unchanged_after_dialogue": true
+    },
+    "started_utc": "2026-10-24T21:57:36.409925+00:00",
+    "ended_utc": "2026-10-24T21:57:41.592194+00:00"
+  }
+}
