@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "iteration": 1164,
+  "cycle": "RE-C049 r1/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T02:10:24.982872+00:00",
+  "finding": "A fresh disposable slot-load route selected a populated save whose load-menu preview is labeled Храм Великих Героев and reached its interior scene. This is a distinct non-merchant candidate route; it produced no merchant admission or transaction evidence.",
+  "evidence": {
+    "run_id": "20261024T021302.556052Z-input-58fd57d5",
+    "manifest": "runs/20261024T021302.556052Z-input-58fd57d5/manifest.json",
+    "preview_screenshot": "runs/20261024T021302.556052Z-input-58fd57d5/screenshots/step-003-DRAG.png",
+    "gameplay_screenshot": "runs/20261024T021302.556052Z-input-58fd57d5/screenshots/step-004-DRAG.png",
+    "planned_steps": [
+      "DRAG@770:235",
+      "DRAG@168:725",
+      "DRAG@210:322",
+      "DRAG@618:693"
+    ],
+    "preview_label": "Храм Великих Героев",
+    "preview_save_time": "07:44 11.05.1124",
+    "gameplay_distinct_colors": 1495,
+    "cleanup": {
+      "status": "COMPLETED",
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "hkcu_restored": true,
+      "external_writes": false,
+      "game_artifacts": [],
+      "cleanup_errors": []
+    }
+  },
+  "verification": {
+    "runtime_launched": true,
+    "menu_input_sent": true,
+    "npc_input_sent": false,
+    "same_session_interaction_before_after": false,
+    "dialogue_or_trade_panel": "not observed",
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "displayed_price": "unknown",
+    "buyer_wallet_mutation": "unknown",
+    "buyer_owned_item_mutation": "unknown",
+    "seller_stock_mutation": "unknown",
+    "ordinary_buy": "not attempted",
+    "tests": "not run; no production or test code changed"
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Observe one live disposable native merchant Buy with same-session buyer/seller, displayed price, wallet, owned item, and seller stock before/after.",
+      "Recover only the actual transaction producers and consumer contract after the native event is observed.",
+      "Implement the supported transaction through the existing owner/wallet model and actual Tk consumer; verify the required both-scale, ablation, restoration/retry, and source-refusal acceptance."
+    ]
+  }
+}

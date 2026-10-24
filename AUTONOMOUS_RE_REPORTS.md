@@ -1,9 +1,13 @@
-<!-- re-reports {"cycle_id":"RE-C049","revision":1,"review_baseline":1160,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C049","revision":2,"review_baseline":1164,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C049r1/G3,N4,baseline1160,review1160,new3/4,cycle3/10,
-firstunused1164,reviewby1164 or standing early criteria. 1161 PARTIAL,1162 PARTIAL,1163 PARTIAL.
+RE-C049r2/G3,N3,original baseline1160,review1164,new0/3,cycle4/10,
+firstunused1165,reviewby1167;revision awaiting default verification/application.
+1161 PARTIAL,1162 PARTIAL,1163 PARTIAL,1164 PARTIAL;acceptance remains false.
+R1 plan/pre-r2 reports archived verbatim;no reset,no close,no reporter.
+Review:reviews/review-RE-C049-r1.md.
+Ready revision:reviews/transitions/RE-C049-r1-to-r2.json.
 Outcome:ONE native-backed one-unit merchant purchase changes the SAME admitted
 buyer's wallet/owned record and real seller stock. Required producers and
 ordinary native scenario first;SEF scr_inv/trade.scr preview is not a shop.
@@ -91,4 +95,18 @@ The run manifest `runs/20261024T020135.366947Z-input-5540cf02/manifest.json` rep
 No dialogue/trade panel, buyer/seller identity, price, wallet/item/stock state, or ordinary Buy was observed. No production/test code changed; tests were not run. C049 milestone 1 remains open.
 
 Next: continue C049 step 1 using a distinct supported merchant scene and screenshot-gated ordinary interaction; require same-session identities, displayed price, and wallet/item plus seller stock before/after one Buy. Do not treat L1_2_10's guardhouse, L1_1's unidentified NPC, or static resource declarations as merchant admission.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1164, "iteration_id": "Iteration1164", "cycle_id": "RE-C049", "started_utc": "2026-10-24T02:10:24.982872+00:00"} -->
+
+<!-- re-report {"iteration": 1164, "iteration_id": "Iteration1164", "cycle_id": "RE-C049", "outcome": "partial", "body_sha256": "90e7d876d4a94fb547a34f3b89e396be722e5a06a31da71070b1114fd21649a0"} -->
+# Iteration 1164 — RE-C049 r1/G3
+
+Outcome: PARTIAL. A fresh disposable slot-load run selected a populated save whose load-menu preview reads `Храм Великих Героев` (07:44 11.05.1124) and reached an interior scene. This is a distinct non-merchant candidate route, not evidence that the named scene contains no merchant elsewhere. The run's final screenshot has 1495 distinct colors; the manifest reports `COMPLETED`, baseline hashes matched, disposable reset, HKCU restored, no external writes, no game artifacts, and no cleanup errors.
+
+The sequence contained only load-menu navigation. No NPC input was sent. No dialogue/trade panel, buyer/seller identity, price, wallet/item/stock state, or ordinary Buy was observed. C049 milestone 1 remains open; no production or test code changed.
+
+See `evidence/product-iteration-1164.json` and `runs/20261024T021302.556052Z-input-58fd57d5/`.
+
+Next: after the mandatory interval review, continue C049 step 1 with a supported live merchant scenario. Do not treat this temple save as merchant admission or transaction evidence.
 <!-- /re-report -->
