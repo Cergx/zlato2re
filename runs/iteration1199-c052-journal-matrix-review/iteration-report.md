@@ -1,0 +1,5 @@
+# Iteration1199 — RE-C052 r3/G6
+
+Outcome: partial. The required joined two-scale matrix did not complete. Startup gates passed and the unique Iteration1199 begin was recorded. No new Tk viewer execution or production change was made: the Iteration1197 HUD delivery failure still lacks a Tk event receipt, and the retained Iteration1195 success confirms the same production path had worked previously. Iteration1198 narrowed the unresolved boundary but cannot distinguish OS input delivery, realized widget hit-testing, or context refusal without instrumented callback evidence. The scale1/2 matrix's active-dialogue, secondary-Journal focus, repeat/pan, and ordinary continuation arms remain incomplete. No acceptance claim or cause attribution is made.
+
+Next: repair the retained composed recipe with a distinct output directory and explicit `winfo_containing` plus `<Button-1>` receipt/context/opener observations, preserving previous attempts. Then resume the both-scale matrix within original C052 acceptance. PORT_ONLY; project remains incomplete. Usage unavailable.
