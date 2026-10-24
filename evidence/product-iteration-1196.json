@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "iteration": 1196,
+  "cycle": "RE-C052 r2/G6",
+  "outcome": "partial",
+  "status": "BOTH_SCALE_PORT_ONLY_INVENTORY_PREVIEW_CONTEXT_REFUSAL_AND_SAME_SESSION_RECOVERY_VERIFIED; C052_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-24T18:36:16.725293+00:00",
+  "harness_started_utc": "2026-10-24T18:46:01.554199+00:00",
+  "harness_ended_utc": "2026-10-24T18:46:23.350387+00:00",
+  "title": "Exercise the real inventory-preview context producer and Journal refusal/recovery",
+  "uncertainty_reduced": [
+    "At fitted PORT_ONLY l1_3 scales 1 and 2, actual Win32 VK_J down/up opened the earned Journal through the unchanged root on_key handler before inventory preview.",
+    "Actual Win32 VK_V used the existing on_key -> toggle_inventory route and made inventory_visible true. Actual J while that context was live left Journal closed and the shared context predicate false; captured dialogue, quest/diary, owner, delivery and presentation fields remained unchanged by the refused action.",
+    "The same-session V input hid the preview, restored context eligibility, and a new actual J down/up reopened the same earned diary at both scales. The original on_key dispatcher was not replaced.",
+    "Both real Tk sessions exited through visible Quit; mainloops returned, roots were destroyed, callback errors were zero, and cursor/foreground were restored. Failed attempts 1 and 2 are retained. Attempt 3 passed both route receipts/assertions, then raised NameError while assembling only its top-level summary manifest; the independent finalizer validated the receipts, screenshots, state and cleanup without rerunning the UI."
+  ],
+  "implementation": "No production code or permanent tests changed. All PORT_ONLY builder, harness, per-scale route receipts, screenshots, post-run finalizer and logs are under runs/iteration1196-c052-journal-context/.",
+  "source_identity": {
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "native_journal_reference": "02cd9f9e0b34e05bb8f0ce89da05d9c4516465ccc91dffaa926d79fa9a1ceb3d",
+    "independent_date_reference": "f4f003841783049a3796c37917e11df0d764730540207e43214f8769e66b2cc1",
+    "generated_harness_attempt3": "a978d8aef99eb91cde7affc4664881f29cc54d11be73cfb34ece07b32aac2c9a",
+    "builder_attempt3": "56269fda24ef05c4018d0e1badb408fbbb70f477cd95bfe475f8ee16de58cedb",
+    "attempt1_manifest": "2dbb9454e2538c6c7efcec8856adca2dfd2b00e30307060278e63ff300a7f148",
+    "attempt2_manifest": "b8c26e28267c21a4798d3f77fdfc179d29cedfedc8ebc6f7698345836412281c",
+    "scale1_session_manifest": "92ed66d17caab17a74cf6a0a72130c12799955f36027a8093b353a9b5b33442a",
+    "scale2_session_manifest": "30000312a8a7bfa7d26b568282fc8d97d9e4efe9d1ac9a596730dac31dc297e3",
+    "finalizer": "b522c0ff7a030b11c8e8a47d914c83215ac2c8781a64d265c071ce35999aa679",
+    "post_run_manifest": "db78110f9f9ce88179f6677881e7c1812765504cc004d3359a979207a69e79a1"
+  },
+  "runtime_observation": {
+    "runtime": "PORT_ONLY replay.input_play Tk viewer, ordinary l1_3, actual Tk mainloop and actual Win32 VK_J/VK_V inputs; no GoldenLand or DXWnd process launched.",
+    "test_commands": [
+      "python runs/iteration1196-c052-journal-context/build_harness.py",
+      "python runs/iteration1196-c052-journal-context/viewer_verify.py (attempt 1; failed before context arm)",
+      "python runs/iteration1196-c052-journal-context/build_harness_attempt2.py",
+      "python runs/iteration1196-c052-journal-context/attempt2_viewer_verify.py (attempt 2; off-screen button path)",
+      "python runs/iteration1196-c052-journal-context/build_harness_attempt3.py",
+      "python runs/iteration1196-c052-journal-context/attempt3_viewer_verify.py (both route receipts passed; top-level manifest assembly raised NameError)",
+      "python runs/iteration1196-c052-journal-context/finalize_attempt3.py (independent post-run validation passed)"
+    ],
+    "working_directory": "C:/re/zlato2re",
+    "run_manifest": "runs/iteration1196-c052-journal-context/attempt3-manifest.json",
+    "run_manifest_sha256": "db78110f9f9ce88179f6677881e7c1812765504cc004d3359a979207a69e79a1",
+    "attempt": 3,
+    "status": "route_receipts_passed_and_independently_validated",
+    "run_harness_postrun_error": {
+      "exception": "NameError",
+      "message": "name 'BASE' is not defined",
+      "line": 926,
+      "scope": "Top-level manifest assembly after both Tk mainloops returned, route cleanup gates passed, and route assertions completed."
+    },
+    "routes": [
+      {
+        "scale": 1,
+        "realized_canvas_size": [1024, 768],
+        "actual_j_vk": 74,
+        "actual_v_vk": 86,
+        "route_manifest": "runs/iteration1196-c052-journal-context/attempt3-journal-context-producer-scale1-manifest.json",
+        "route_manifest_sha256": "92ed66d17caab17a74cf6a0a72130c12799955f36027a8093b353a9b5b33442a",
+        "actual_j_before_preview": true,
+        "actual_v_opened_inventory_preview": true,
+        "actual_j_refused_while_preview_live": true,
+        "context_predicate_false_during_preview": true,
+        "same_session_v_restored_context_and_j_reopened_diary": true,
+        "dispatcher_replaced": false,
+        "action_relevant_state_unchanged_by_refused_j": true,
+        "visible_quit_and_clean_exit": true,
+        "callback_errors": 0,
+        "cursor_restored": true,
+        "foreground_restored": true
+      },
+      {
+        "scale": 2,
+        "realized_canvas_size": [512, 384],
+        "actual_j_vk": 74,
+        "actual_v_vk": 86,
+        "route_manifest": "runs/iteration1196-c052-journal-context/attempt3-journal-context-producer-scale2-manifest.json",
+        "route_manifest_sha256": "30000312a8a7bfa7d26b568282fc8d97d9e4efe9d1ac9a596730dac31dc297e3",
+        "actual_j_before_preview": true,
+        "actual_v_opened_inventory_preview": true,
+        "actual_j_refused_while_preview_live": true,
+        "context_predicate_false_during_preview": true,
+        "same_session_v_restored_context_and_j_reopened_diary": true,
+        "dispatcher_replaced": false,
+        "action_relevant_state_unchanged_by_refused_j": true,
+        "visible_quit_and_clean_exit": true,
+        "callback_errors": 0,
+        "cursor_restored": true,
+        "foreground_restored": true
+      }
+    ],
+    "screenshots_verified": 26,
+    "failed_attempts": [
+      {
+        "attempt": 1,
+        "reason": "Prerequisite mouse HUD Journal action failed to open; context arm not reached.",
+        "cleanup": "mainloop returned; root destroyed; cursor and foreground restored"
+      },
+      {
+        "attempt": 2,
+        "reason": "Tk-visible inventory Button was below the screen; click y=1152 did not set inventory_visible.",
+        "cleanup": "mainloop returned; root destroyed; cursor restored; foreground restoration false after notification/toast stole focus"
+      }
+    ],
+    "harness_time_seconds": 21.796188
+  },
+  "independent_oracle": {
+    "native_reference_path": "evidence/product-iteration-986.json",
+    "native_reference_sha256": "02cd9f9e0b34e05bb8f0ce89da05d9c4516465ccc91dffaa926d79fa9a1ceb3d",
+    "date_reference_path": "evidence/product-iteration-926.json",
+    "date_reference_sha256": "f4f003841783049a3796c37917e11df0d764730540207e43214f8769e66b2cc1",
+    "visible_entry": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. ",
+    "claim_limit": "The entry is the previously earned calculated diary; this iteration verifies only refusal/recovery, not native inventory or native dialogue semantics."
+  },
+  "limits": [
+    "PORT_ONLY calculated viewer evidence only; native GoldenLand and DXWnd were not launched.",
+    "The inventory preview renders inv_gui.scr; this does not prove native player inventory semantics.",
+    "This milestone verifies the real V-key context producer and J refusal/recovery only; original C052 acceptance and remaining arms are still open.",
+    "Attempt3 produced no self-assembled top-level manifest; both successful route receipts and artifacts were revalidated by a separate post-run finalizer."
+  ],
+  "acceptance": {
+    "actual_j_positive_control_both_scales": true,
+    "actual_v_key_live_context_producer_both_scales": true,
+    "actual_j_refused_while_preview_live_both_scales": true,
+    "same_session_v_restore_and_j_reopen_both_scales": true,
+    "original_dispatcher_not_replaced_both_scales": true,
+    "action_relevant_fields_unchanged_by_refused_j_both_scales": true,
+    "visible_quit_and_clean_input_cleanup_both_scales": true,
+    "full_c052_original_acceptance": false,
+    "native_behavior_claimed": false
+  },
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1193,
+    "cycle_hard_max": 10,
+    "counted_iterations": 7,
+    "iteration_ids": [1190, 1191, 1192, 1193, 1194, 1195, 1196],
+    "starts_since_review": 3,
+    "remaining_in_cycle": 3,
+    "unreported_highwater": [],
+    "unfinished": [1196],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1197
+  },
+  "workflow_status_after_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1193,
+    "cycle_hard_max": 10,
+    "counted_iterations": 7,
+    "iteration_ids": [1190, 1191, 1192, 1193, 1194, 1195, 1196],
+    "starts_since_review": 3,
+    "remaining_in_cycle": 3,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "update_factual_state",
+    "next_iteration": 1197
+  },
+  "workflow_status_after_state_sync": {
+    "cycle_id": "RE-C052",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1193,
+    "cycle_hard_max": 10,
+    "counted_iterations": 7,
+    "iteration_ids": [1190, 1191, 1192, 1193, 1194, 1195, 1196],
+    "starts_since_review": 3,
+    "remaining_in_cycle": 3,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "review_due",
+    "next_iteration": 1197
+  },
+  "report_record": {
+    "path": "AUTONOMOUS_RE_REPORTS.md",
+    "iteration": 1196,
+    "cycle_id": "RE-C052",
+    "outcome": "partial",
+    "body_sha256": "348ac8d3343e8c8ce2e77cb7adf49348198c3957501ae2a6e0148699fc78b852",
+    "word_count": 216
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1196,
+    "note": "No STATE lessons were added or removed. STATE iteration header advanced from1195 to1196; C052 remains open; seven unique cycle starts and three starts since review are preserved."
+  }
+}
