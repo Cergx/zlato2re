@@ -46,3 +46,9 @@ No user-only blocker;UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled.
 Common STOP,mode,sole-primary ownership,standing authorization and role routes
 unchanged. Reviewer edits no STATE/status/RESULTS_RU/evidence/implementation/LOOP;
 no runtime/RE/tests/builds/agents/driver/staging/commit or substantive start.
+
+<!-- re-start {"iteration": 1171, "iteration_id": "Iteration1171", "cycle_id": "RE-C050", "started_utc": "2026-10-24T05:32:35.676738+00:00"} -->
+
+<!-- re-report {"iteration": 1171, "iteration_id": "Iteration1171", "cycle_id": "RE-C050", "outcome": "partial", "body_sha256": "8ef7403a094073a67637458028dab9325baa44a4710e1a72bed745e648eff90a"} -->
+Iteration1171 — RE-C050 r1/G2 — workflow outcome partial; bounded source-analysis boundary completed. The exact D143 Tier-A graph is pinned to SHA-256 2e624fc8… in both configured script archives. Five tag-50 wrappers assign tag-48 `RS_GetItemCountI(Hero, MON_1_0_1)` results to local `money`; six tag-10 nodes use strict `>` with thresholds 249.0 (two) and 4.0 (four). The same-hash Server contract maps command 0x05000002 to FUN_14040d40, exact-name Hero resolution to actor+0x10 owner, and the provider-selected item-reference sum. The MON_1_0_1 reference mapping and the D143-session Hero/current-owner/configured-save join remain UNKNOWN. Iteration864/865 is a different session and is not substituted. No runtime, input, implementation, test, fabricated numeric value, or acceptance claim. C050 remains active and acceptance false; continue the missing same-session/provider join at1172. Evidence: evidence/product-iteration-1171.json and runs/iteration1171-c050-d143-money-contract/analysis.json.
+<!-- /re-report -->

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "iteration": 1171,
+  "cycle": "RE-C050 r1/G2",
+  "outcome": "partial",
+  "status": "COMPLETED_BOUNDARY",
+  "binding": "UNKNOWN",
+  "integration": false,
+  "boundary": "COMPLETED_BOUNDARY: exact D143 local producer, numeric comparison sites, and native command contract are pinned; current session binding is still unknown.",
+  "started_utc": "2026-10-24T05:32:35.676738+00:00",
+  "title": "Pin the D143 local money producer and thresholds without fabricating a same-session owner input",
+  "finding": "The exact D143 graph stores `RS_GetItemCountI(Hero, MON_1_0_1)` into its local `money` through five tag-50/tag-48 nodes (command code 0x05000002). Six tag-10 sites compare that result strictly greater than 249.0 (two sites) or 4.0 (four sites). The matching Server handler is FUN_14040d40; its exact-name Hero resolution and actor+0x10 current-owner/item-reference path are pinned by same-hash Iteration865 native evidence. The concrete provider reference and a Hero actor-to-configured-save join for the D143 session remain UNKNOWN. No numeric input, eligible session, or integration is claimed.",
+  "evidence": {
+    "dialogue_source": {
+      "key": "zlato_czen_1\\l2_1.p143_zemfira.d143.age",
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "archives": ["scripts.pak", "scripts.update.3.pak"],
+      "resolution": "existing DialogueResolver exact-path match in both archives",
+      "uncompressed_bytes": 21543,
+      "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "stream_tier": "A",
+      "exact_end": 21543,
+      "node_count": 1311,
+      "out_of_range_links": 0
+    },
+    "local_money": {
+      "tag": 23,
+      "local_name": "money",
+      "name_reference_dword_0x48": 6,
+      "all_reference_nodes": [429, 747, 752, 862, 1195, 1209, 1228, 1242, 1261, 1284, 1298],
+      "assignment_wrapper_tag": 50,
+      "command_tag": 48,
+      "command_code": "0x05000002",
+      "command_name": "RS_GetItemCountI",
+      "call_nodes": [
+        {"wrapper": 746, "result_node": 747, "command_node": 748, "args": ["Hero", "MON_1_0_1"]},
+        {"wrapper": 1194, "result_node": 1195, "command_node": 1196, "args": ["Hero", "MON_1_0_1"]},
+        {"wrapper": 1227, "result_node": 1228, "command_node": 1229, "args": ["Hero", "MON_1_0_1"]},
+        {"wrapper": 1260, "result_node": 1261, "command_node": 1262, "args": ["Hero", "MON_1_0_1"]},
+        {"wrapper": 1283, "result_node": 1284, "command_node": 1285, "args": ["Hero", "MON_1_0_1"]}
+      ]
+    },
+    "comparisons": {
+      "operand_node_tag": 23,
+      "operand": "money",
+      "operator_tag": 10,
+      "operator": "strict left > right",
+      "native_operator_dispatch": "Server FUN_1403A010; existing tag-10 operator table is pinned in runs/iteration903-tag2-consumer/query-console.log and independently reused in evidence/product-iteration-865.json",
+      "sites": [
+        {"node": 428, "money_node": 429, "threshold_node": 430, "threshold": 249.0},
+        {"node": 751, "money_node": 752, "threshold_node": 753, "threshold": 249.0},
+        {"node": 861, "money_node": 862, "threshold_node": 863, "threshold": 4.0},
+        {"node": 1208, "money_node": 1209, "threshold_node": 1210, "threshold": 4.0},
+        {"node": 1241, "money_node": 1242, "threshold_node": 1243, "threshold": 4.0},
+        {"node": 1297, "money_node": 1298, "threshold_node": 1299, "threshold": 4.0}
+      ],
+      "threshold_counts": {"249.0": 2, "4.0": 4}
+    },
+    "native_producer": {
+      "function": "FUN_14040d40",
+      "command_code": "0x05000002",
+      "name_resolution": "FUN_1402914c resolves the exact bytewise actor name `Hero`; the successful handler follows actor+0x10 to the inventory owner.",
+      "item_reference": "FUN_1404c574 obtains the provider-selected reference through DAT_14088dfc vtable+0x2c and sums matching occupied item+0xb0 signed dwords whose item+0xa8 reference matches; the result is returned numerically through x87 FILD.",
+      "provider_mapping": "UNKNOWN: the exact MON_1_0_1-to-item-reference value is not established by retained Iteration865 evidence.",
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "same_hash_native_control": "evidence/product-iteration-865.json (registered handler, exact-name actor resolver, current-owner chain, item-reference sum, numeric return, and tag-10 strict comparison)",
+      "positive_controls": [
+        "Iteration865's exact RS_GetItemCountI(Hero, MON_1_0_1) consumer and mapped handler have positive D_Say/call-site controls.",
+        "Iteration864 independently observed actor key22 named Hero, owner key43, and current item keys82/83 in one separate slot0 run; it is not joined to the D143 session."
+      ]
+    },
+    "session_binding": {
+      "status": "UNKNOWN",
+      "numeric_money_input": "UNKNOWN",
+      "eligible_session_selected": false,
+      "reason": "The retained D143 runtime capture associates Zemfira's visible Client entity2 with Server key2 but does not record the named Hero actor's +0x10 owner or join that owner to the configured save/BT_HERO in that dialogue session. Iteration864/865 Hero-owner observations are from a different slot0 session; cross-session substitution is invalid. The provider mapping also remains unknown.",
+      "retained_d143_sample": "runs/iteration1049-zemfira-initial-page/route-observation.json",
+      "separate_hero_sample": "runs/iteration864-wallet/observation.json",
+      "implementation": false
+    }
+  },
+  "verification": {
+    "workflow_begin_recorded": true,
+    "preflight": {
+      "cycle_id": "RE-C050",
+      "revision": 1,
+      "starts_before_iteration1171": 0,
+      "starts_since_review_before_iteration1171": 0,
+      "next_iteration_before_start": 1171,
+      "STOP_exists": false,
+      "STOP_modified": false,
+      "existing_OMP_session_remained_primary": true,
+      "review_pending": false,
+      "reporting_pending": false
+    },
+    "probe": "runs/iteration1171-c050-d143-money-contract/trace_d143_money_contract.py",
+    "probe_output": "runs/iteration1171-c050-d143-money-contract/analysis.json",
+    "probe_result": "PASS: exact resolver checks, both archive members, Tier-A exact closure, all 11 money references, five command wrappers, six tag-10 sites, and same-Server-hash native handler evidence.",
+    "runtime_started": false,
+    "input_sent": false,
+    "production_code_changed": false,
+    "tests_changed": false
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1171,
+    "note": "No STATE lesson added or removed; lesson high-water unchanged."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Resolve the D143-session Hero actor/current owner and configured-save join without mixing sessions.",
+      "Resolve the provider output for MON_1_0_1 from native/package evidence; do not substitute RS_GetMoney or a saved cash total.",
+      "Integrate only the supported source-backed read-only money path and preserve visible refusal for unknown inputs.",
+      "Run the active plan's ordinary consumer acceptance at scales 1 and 2, including refusal, non-mutation, ablation, exact restoration, retry, and continuation requirements."
+    ]
+  }
+}

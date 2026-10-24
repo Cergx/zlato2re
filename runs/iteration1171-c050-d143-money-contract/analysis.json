@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "iteration": 1171,
+  "method": "Existing DialogueResolver + exact-closure Tier-A CScript parse; same Server.dll SHA as prior native handler evidence.",
+  "dialogue_key": "zlato_czen_1\\l2_1.p143_zemfira.d143.age",
+  "archives": {
+    "scripts.pak": {
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "resolution": "path",
+      "member_bytes": 21543,
+      "member_sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "tier": "A",
+      "exact_end": 21543,
+      "node_count": 1311,
+      "out_of_range_links": 0
+    },
+    "scripts.update.3.pak": {
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "resolution": "path",
+      "member_bytes": 21543,
+      "member_sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "tier": "A",
+      "exact_end": 21543,
+      "node_count": 1311,
+      "out_of_range_links": 0
+    }
+  },
+  "money_local": {
+    "name": "money",
+    "tag": 23,
+    "local_name_reference_dword_0x48": 6,
+    "reference_node_count": 11,
+    "tag50_command_assignments": [
+      {
+        "wrapper_node": 746,
+        "local_node": 747,
+        "command_node": 748,
+        "command_tag": 48,
+        "command_code": "0x05000002",
+        "arguments": [
+          "Hero",
+          "MON_1_0_1"
+        ]
+      },
+      {
+        "wrapper_node": 1194,
+        "local_node": 1195,
+        "command_node": 1196,
+        "command_tag": 48,
+        "command_code": "0x05000002",
+        "arguments": [
+          "Hero",
+          "MON_1_0_1"
+        ]
+      },
+      {
+        "wrapper_node": 1227,
+        "local_node": 1228,
+        "command_node": 1229,
+        "command_tag": 48,
+        "command_code": "0x05000002",
+        "arguments": [
+          "Hero",
+          "MON_1_0_1"
+        ]
+      },
+      {
+        "wrapper_node": 1260,
+        "local_node": 1261,
+        "command_node": 1262,
+        "command_tag": 48,
+        "command_code": "0x05000002",
+        "arguments": [
+          "Hero",
+          "MON_1_0_1"
+        ]
+      },
+      {
+        "wrapper_node": 1283,
+        "local_node": 1284,
+        "command_node": 1285,
+        "command_tag": 48,
+        "command_code": "0x05000002",
+        "arguments": [
+          "Hero",
+          "MON_1_0_1"
+        ]
+      }
+    ]
+  },
+  "comparisons": {
+    "tag10_native_operator": "strict left > right",
+    "comparison_nodes": [
+      {
+        "node": 428,
+        "operator_tag": 10,
+        "left_node": 429,
+        "left_name": "money",
+        "right_node": 430,
+        "threshold": 249.0
+      },
+      {
+        "node": 751,
+        "operator_tag": 10,
+        "left_node": 752,
+        "left_name": "money",
+        "right_node": 753,
+        "threshold": 249.0
+      },
+      {
+        "node": 861,
+        "operator_tag": 10,
+        "left_node": 862,
+        "left_name": "money",
+        "right_node": 863,
+        "threshold": 4.0
+      },
+      {
+        "node": 1208,
+        "operator_tag": 10,
+        "left_node": 1209,
+        "left_name": "money",
+        "right_node": 1210,
+        "threshold": 4.0
+      },
+      {
+        "node": 1241,
+        "operator_tag": 10,
+        "left_node": 1242,
+        "left_name": "money",
+        "right_node": 1243,
+        "threshold": 4.0
+      },
+      {
+        "node": 1297,
+        "operator_tag": 10,
+        "left_node": 1298,
+        "left_name": "money",
+        "right_node": 1299,
+        "threshold": 4.0
+      }
+    ],
+    "threshold_counts": {
+      "249.0": 2,
+      "4.0": 4
+    },
+    "native_operator_source": "evidence/product-iteration-865.json; Server FUN_1403A010 tag10 control is also pinned by runs/iteration903-tag2-consumer/query-console.log"
+  },
+  "native_producer": {
+    "command": "RS_GetItemCountI",
+    "code": "0x05000002",
+    "handler": {
+      "code": "0x05000002",
+      "literal": "RS_GetItemCountI",
+      "function": "0x14040d40",
+      "bytes": 88,
+      "invalid_signature_return": 0.0,
+      "path": "DAT_14089740 -> FUN_1402914c(world) -> actor+0x10 -> FUN_1404bf8c(manager) -> FUN_1404c574(owner,DAT_14089748) -> FILD signed dword -> ST0",
+      "limit": "The successful-signature handler dereferences the resolved actor without a visible null check. No invented missing-actor zero fallback."
+    },
+    "actor_name_resolution": {
+      "function": "0x1402914c",
+      "bytes": 290,
+      "contract": "Enumerates world slots through vtable+0xf8/+0xfc; requires occupied actor, (actor+0x14 &0x3e)==2, exact bytewise name at+0x4c, and actor+0x150==0. Returns null if no match. The independent selected-actor name control does not capture the +0x150 field."
+    },
+    "reference_value": {
+      "function": "0x1404c574",
+      "bytes": 282,
+      "contract": "Null item key or provider failure returns0. Provider+0x2c receives the item key and an out-buffer. Its output first dword is compared to each occupied item+0xa8; matching item+0xb0 values accumulate modulo2^32. Decompiler uninitialized iStack_41c is resolved by the passed out-buffer and exact raw stack accesses."
+    },
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "source_evidence": "evidence/product-iteration-865.json",
+    "provider_reference_mapping": "UNKNOWN; retained Iteration865 evidence explicitly leaves MON_1_0_1/MONEY mapping unresolved."
+  },
+  "session_binding": {
+    "status": "UNKNOWN",
+    "reason": "The retained D143 run joins the visible Zemfira target to Server key2 but does not capture the named Hero actor's current owner or join that owner to this configured save/BT_HERO. Iteration864/865 Hero-owner data comes from a different native session. No cross-session join or numeric value is admitted.",
+    "numeric_money_input": "UNKNOWN",
+    "integration": false
+  },
+  "controls": {
+    "dialogue_resolver_self_check": "PASS",
+    "tier_a_and_exact_closure": true,
+    "both_configured_script_archives_same_sha": true,
+    "positive_native_handler_control": "PASS; Server SHA and FUN_14040d40/FUN_1402914c/FUN_1404c574 match Iteration865 evidence"
+  },
+  "runtime_or_product_changes": {
+    "runtime_started": false,
+    "input_sent": false,
+    "production_code_changed": false,
+    "tests_changed": false
+  }
+}
