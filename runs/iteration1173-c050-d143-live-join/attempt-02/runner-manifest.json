@@ -1,0 +1,26 @@
+{
+  "iteration": 1173,
+  "method": "bounded slot2 load; screenshot-gated dynamic row2 selection; same-session Client ID2/Zemfira to unique Server key2 pointer join; read-only Hero owner/reference812 capture; at most one target click after fresh identity gate; no reply or save",
+  "template": "runs\\iteration1049-zemfira-initial-page\\prepared-observer.py",
+  "template_sha256": "f9f9d4d186a50c71fff0a2ddd9d2b3037334a27e97cb30482c3fe08eb246d8aa",
+  "prepared_script": "runs\\iteration1173-c050-d143-live-join\\attempt-02\\prepared-observer.py",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration1173-c050-d143-live-join\\attempt-02",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "game": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "dxwnd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe"
+  },
+  "preflight": {
+    "stop_absent": true,
+    "mode_gate_passed": true,
+    "owned_game_processes": []
+  },
+  "timeout_seconds": 420,
+  "status": "FAILED",
+  "return_code": 1,
+  "elapsed_seconds": 0.174,
+  "stdout_bytes": 0,
+  "stderr_bytes": 286,
+  "observation_exists": false
+}

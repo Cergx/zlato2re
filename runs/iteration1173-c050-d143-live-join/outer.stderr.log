@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\re\zlato2re\runs\iteration1173-c050-d143-live-join\prepared-observer.py", line 33, in <module>
+    raise FileExistsError("refusing to overwrite Iteration897 evidence")
+FileExistsError: refusing to overwrite Iteration897 evidence

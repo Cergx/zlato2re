@@ -1,0 +1,19 @@
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{"index": 1, "monotonic_s": 50.915, "content_ratio": 0.958333, "distinct_colors": 2378, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{
+  "run": "C:\\re\\zlato2re\\runs\\20261024T061404.755987Z-input-432734c3",
+  "status": "FAILED",
+  "result": null,
+  "error": "RuntimeError: unexpected drag coordinate (210, 322), expected (210, 232)"
+}

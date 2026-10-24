@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "iteration": 1173,
+  "cycle": "RE-C050 r1/G2",
+  "outcome": "failed",
+  "status": "BOUNDED_CAPTURE_HARNESS_FAILED_BEFORE_IDENTITY_JOIN",
+  "started_utc": "2026-10-24T06:03:45.636476+00:00",
+  "title": "Attempt same-session slot2 D143 actor and Hero-owner join",
+  "finding": "Existing static evidence still supports slot2 as a candidate: the saved variables are L23_IvlisHome_HelpIvlis=1 and L23_zevfira_povtor=1; the fresh-entry source graph reaches D_Say14316, tag-50 RS_GetItemCountI(Hero,MON_1_0_1) at node1260, then D_Answer13015. Iteration866 independently proves MON_1_0_1 maps to reference812. The bounded Iteration1173 capture never loaded slot2 and produced no native same-session actor, current-Hero-owner, reference812 or D143 page/call evidence. Acceptance remains false.",
+  "static_evidence": {
+    "provider_mapping": {
+      "status": "PROVEN_STATIC_REUSED",
+      "currency_key": "MON_1_0_1",
+      "reference": 812,
+      "evidence": "evidence/product-iteration-866.json"
+    },
+    "slot2_candidate": {
+      "source_analysis": "runs/iteration1049-zemfira-d143-entry/entry-analysis.json",
+      "source_scenario": "slot2.sav/fresh-dialogue-entry",
+      "source_page_key": 14316,
+      "money_query_node": 1260,
+      "reply_key": 13015,
+      "saved_wallet_count_reference812": 19964,
+      "saved_variables": {
+        "L23_IvlisHome_HelpIvlis": 1,
+        "L23_zevfira_povtor": 1
+      }
+    },
+    "interpretation_limit": "Static graph/save and prior provider mapping do not prove the live slot2 actor, D143 execution, current Hero owner, or a same-session reference812 value."
+  },
+  "capture_attempts": {
+    "attempt01": {
+      "runner_manifest": "runs/iteration1173-c050-d143-live-join/execution-manifest.json",
+      "stderr": "runs/iteration1173-c050-d143-live-join/outer.stderr.log",
+      "status": "FAILED_BEFORE_GAME_LAUNCH",
+      "elapsed_seconds": 0.5,
+      "reason": "Generated observer refused to overwrite the outer execution-manifest.json; no observation was written."
+    },
+    "attempt02": {
+      "runner_manifest": "runs/iteration1173-c050-d143-live-join/attempt-02/runner-manifest.json",
+      "stderr": "runs/iteration1173-c050-d143-live-join/attempt-02/outer.stderr.log",
+      "status": "FAILED_BEFORE_GAME_LAUNCH",
+      "elapsed_seconds": 0.174,
+      "reason": "Generated observer computed the wrong repository root from the nested attempt path and raised ModuleNotFoundError: No module named automation."
+    },
+    "attempt03": {
+      "runner_manifest": "runs/iteration1173-c050-d143-live-join/attempt-03/runner-manifest.json",
+      "observer_manifest": "runs/iteration1173-c050-d143-live-join/attempt-03/execution-manifest.json",
+      "observation": "runs/iteration1173-c050-d143-live-join/attempt-03/route-observation.json",
+      "inner_run": "runs/20261024T061404.755987Z-input-432734c3",
+      "status": "FAILED",
+      "return_code": 1,
+      "elapsed_seconds": 127.713,
+      "reason": "The main-menu screenshot gate passed and the load menu opened. The requested row2 point (210,322) was rejected before selection because the retained observer still expected (210,232). Only one menu gate was recorded; snapshots=0, click_gate=null, cursor scan=null, no slot2 load, no identity join, no Hero owner/reference812 sample, and no dialogue/page/native-call evidence.",
+      "cleanup": {
+        "disposable_reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "post_run_game_processes": []
+      }
+    }
+  },
+  "verification": {
+    "workflow_status_before_finish": {
+      "cycle": "RE-C050",
+      "revision": 1,
+      "N": 4,
+      "review_baseline": 1170,
+      "starts": [
+        1171,
+        1172,
+        1173
+      ],
+      "starts_since_review": 3,
+      "unfinished": [
+        1173
+      ],
+      "review": null,
+      "reporting": null,
+      "next_iteration": 1174
+    },
+    "observation_summary": {
+      "status": "FAILED",
+      "screenshot_gates": [
+        "menu"
+      ],
+      "snapshots": 0,
+      "click_gate": null,
+      "scan": null
+    },
+    "runtime_behavior_changed": false,
+    "production_code_changed": false,
+    "tests_changed": false,
+    "same_session_actor_join": false,
+    "live_hero_current_owner_captured": false,
+    "live_reference812_count_captured": false,
+    "native_d143_call_or_page_observed": false,
+    "no_binding_fabricated": true
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1173,
+    "note": "No STATE lesson added or removed; high-water counts preserved."
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "remaining": [
+      "Same-session slot2 D143 actor/source, live Hero owner and reference812 join.",
+      "Actual native D143 branch/value/page comparison.",
+      "Supported read-only integration and ordinary consumer acceptance at both scales with refusal, ablation/restoration/retry and non-mutation.",
+      "Independent interval review and cycle acceptance."
+    ]
+  }
+}

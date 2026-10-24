@@ -1,0 +1,46 @@
+{
+  "iteration": 1173,
+  "named_contract": "fresh screenshot-derived cursor candidates; cursor hit pointer -> Client ID2 -> unique Server actor key2; at most one gated click",
+  "purpose": "load the existing slot2 candidate save; content-gate the menu transitions; derive a bounded cursor-only scan from the fresh gameplay screenshot; click only after a fresh unique Client ID2/Server key2 numeric join",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1173-c050-d143-live-join\\attempt-03\\prepared-observer.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 420
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@770:235,DRAG@210:322,DRAG@618:693,HOVER@0:0",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.0",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration1173-c050-d143-live-join\\attempt-03",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "input_scope": "three screenshot-content-gated proven slot1 menu drags; bounded cursor-only scan derived from the fresh gameplay screenshot; at most one left hold, only after a fresh unique Client ID2/Server key2 numeric association is proven; no save",
+  "status": "PREPARED_BEFORE_LAUNCH"
+}

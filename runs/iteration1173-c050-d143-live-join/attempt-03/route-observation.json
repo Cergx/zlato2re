@@ -1,0 +1,111 @@
+{
+  "iteration": 1173,
+  "screenshot_gates": [
+    {
+      "expected": "menu",
+      "score_rgb_mean_by_roi": [
+        1.1646679561573177,
+        0.9962088974854932,
+        1.4475200989486703
+      ],
+      "threshold": 18,
+      "path": "runs\\iteration1173-c050-d143-live-join\\attempt-03\\gate-00-menu.png",
+      "reference": "runs\\iteration858-id3-life-transition\\screenshots\\step-000-main-menu.png",
+      "foreground_verified": true
+    }
+  ],
+  "snapshots": [],
+  "named_contract": "fresh screenshot-derived cursor candidates; cursor hit pointer -> Client ID2 -> unique Server actor key2; at most one gated click",
+  "interpretation_limit": "Pointer identity and Client-ID-to-Server-key equality only. Action/resource fields remain raw; no destination, dialogue, attackability, or movement semantics inferred.",
+  "reference_calibration": {
+    "menu": {
+      "menu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "load": [
+        112.46504190844617,
+        110.18398452611218,
+        96.83384044526902
+      ],
+      "slot1": [
+        95.90354609929078,
+        105.30259187620891,
+        87.72977118119975
+      ],
+      "gameplay": [
+        80.11997421018698,
+        98.86380399742102,
+        80.81207173778603
+      ]
+    },
+    "load": {
+      "menu": [
+        40.17022946859904
+      ],
+      "load": [
+        0.0
+      ],
+      "slot1": [
+        3.2184782608695652
+      ],
+      "gameplay": [
+        66.12814009661837
+      ]
+    },
+    "slot1": {
+      "menu": [
+        45.57294303797468
+      ],
+      "load": [
+        3.1775316455696205
+      ],
+      "slot1": [
+        0.0
+      ],
+      "gameplay": [
+        72.36613924050634
+      ]
+    },
+    "gameplay": {
+      "menu": [
+        64.28134403806125,
+        59.66425301706201,
+        59.95714547789396
+      ],
+      "load": [
+        63.46257508177223,
+        56.18621167984463,
+        57.469345074298296
+      ],
+      "slot1": [
+        64.5685637823372,
+        53.56260230267721,
+        57.469345074298296
+      ],
+      "gameplay": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "reference_sha256": {
+    "menu": "930fcf5b3308f878ea6e19d23061fc9b91399ad903f534170c357cc1d187e86a",
+    "load": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+    "slot1": "974a67b662c44152dc682dfdcfc7574ec81c6e3f5b93b096384015e1a244ce40",
+    "gameplay": "d0b21513f3bc99dcbff74cca38f2c02e32e6eff1ba79a3cda8919a2e3f3d4d72"
+  },
+  "harness": {
+    "return_code": 1,
+    "stdout_log": "runs/iteration1173-c050-d143-live-join/attempt-03/harness-stdout.log",
+    "summary": {
+      "run": "C:\\re\\zlato2re\\runs\\20261024T061404.755987Z-input-432734c3",
+      "status": "FAILED",
+      "result": null,
+      "error": "RuntimeError: unexpected drag coordinate (210, 322), expected (210, 232)"
+    }
+  },
+  "status": "FAILED"
+}

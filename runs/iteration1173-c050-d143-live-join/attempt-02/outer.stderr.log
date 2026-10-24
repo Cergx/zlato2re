@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\re\zlato2re\runs\iteration1173-c050-d143-live-join\attempt-02\prepared-observer.py", line 18, in <module>
+    from automation.host_paths import assert_writable_target, resolve_host_path
+ModuleNotFoundError: No module named 'automation'
