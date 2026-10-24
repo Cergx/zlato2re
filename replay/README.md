@@ -913,8 +913,15 @@ the independent gameplay-date oracle. No captured clock words are inputs.
 The native zero-duration-year ordinal guard ignores whole decomposed days/months;
 the port preserves this behavior rather than substituting normal elapsed-date
 addition. The UI polls monotonic milliseconds every50ms: frame/pause scheduling
-is PORT_ONLY, not native dialogue or uninstrumented timing parity. Clock
-speed-controls and restore are unsupported. Iteration927 also projects the
+is PORT_ONLY, not native dialogue or uninstrumented timing parity. In the fitted
+ordinary L1_3 viewer, **Hold calculated clock (PORT_ONLY)** and **Resume
+calculated clock (PORT_ONLY)** control only this same session GameClock. The
+visible status displays all eight calendar words and running/held state. Hold
+accounts elapsed time through the click before stopping; resume rebases that
+clock, so held elapsed is excluded. The 50ms timer and Tk event loop continue;
+this is not a whole-game pause. The Kotar checkpoint remains disabled while
+held, and resource-scene handoff invalidates the clock control. Native pause
+dispatch and timing parity remain unsupported. Iteration927 also projects the
 second date group for an admitted-root `RS_QuestComplete` command:
 start date is retained, completion date is captured at enqueue, and the
 receiving diary uses completion date for the nonzero partition.

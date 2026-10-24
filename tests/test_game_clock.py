@@ -22,6 +22,17 @@ class GameClockTests(unittest.TestCase):
         started = clock.start(500_000)
         self.assertEqual(started.update(501_000).snapshot()[4:], (6, 13, 0, 0))
 
+
+    def test_hold_accounts_through_action_and_resume_excludes_held_interval(self):
+        clock = GameClock.fresh(tick_ms=100)
+        held = clock.hold_at(110)
+        self.assertFalse(held.active)
+        self.assertEqual(held.last_tick, 110)
+        self.assertEqual(held.snapshot()[4:], (6, 12, 0, 600))
+        self.assertEqual(held.update(900_000).snapshot(), held.snapshot())
+        resumed = held.start(900_000)
+        self.assertEqual(resumed.update(900_010).snapshot()[4:],
+                         (6, 12, 1, 200))
     def test_unsigned_tick_wrap_is_a_small_forward_interval(self):
         clock = GameClock.fresh(tick_ms=0xfffffff0)
         self.assertEqual(clock.update(0x10).snapshot(), clock.advance(32).snapshot())

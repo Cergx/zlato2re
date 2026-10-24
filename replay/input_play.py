@@ -2687,6 +2687,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if quest_button is not None:
             quest_button.configure(
                 text='Quest restore/scene handoff unsupported', state='disabled')
+        refresh_calculated_clock_controls()
+        refresh_checkpoint_button()
 
     def open_quest_journal():
         if state['current_quests'] is None:
@@ -2815,6 +2817,51 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text=('Save calculated Kotar checkpoint (PORT_ONLY)'
                       if enabled else
                       'Checkpoint waits for a drained closed Kotar session'))
+
+    def calculated_clock_session_available():
+        return (
+            scene.name.casefold() == 'l1_3'
+            and not state['done'] and not state['scene_changed']
+            and state['game_clock'] is not None
+            and state['current_quests'] is not None
+            and state['current_diary'] is not None)
+
+    def refresh_calculated_clock_controls():
+        if (calculated_clock_status_label is None
+                and calculated_clock_toggle_button is None):
+            return
+        clock = state['game_clock']
+        if not calculated_clock_session_available():
+            if calculated_clock_status_label is not None:
+                calculated_clock_status_label.configure(
+                    text='Calculated clock unavailable (PORT_ONLY; no live L1_3 session).')
+            if calculated_clock_toggle_button is not None:
+                calculated_clock_toggle_button.configure(
+                    text='Calculated clock unavailable', state='disabled')
+            return
+        year, month, day, weekday, hour, minute, second, millisecond = (
+            clock.snapshot())
+        status = 'held' if not clock.active else 'running'
+        calculated_clock_status_label.configure(
+            text=('Calculated clock (PORT_ONLY): %04d-%02d-%02d weekday %d '
+                  '%02d:%02d:%02d.%03d — %s'
+                  % (year, month, day, weekday, hour, minute, second,
+                     millisecond, status)))
+        calculated_clock_toggle_button.configure(
+            text=('Resume calculated clock (PORT_ONLY)' if not clock.active
+                  else 'Hold calculated clock (PORT_ONLY)'),
+            state='normal')
+
+    def toggle_calculated_clock():
+        if not calculated_clock_session_available():
+            refresh_calculated_clock_controls()
+            return
+        now = int(time.monotonic() * 1000) & 0xffffffff
+        clock = state['game_clock']
+        state['game_clock'] = (
+            clock.hold_at(now) if clock.active else clock.start(now))
+        refresh_calculated_clock_controls()
+        refresh_checkpoint_button()
 
     def rl5_checkpoint_ready():
         """Write only a settled state that the RL_5 checkpoint can represent.
@@ -3237,6 +3284,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def quit_viewer():
         state['done'] = True
+        refresh_calculated_clock_controls()
         after_id = state.get('clock_after_id')
         if after_id is not None:
             try:
@@ -3583,6 +3631,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     kotar_notice_label = None
     checkpoint_button = None
     checkpoint_status_label = None
+    calculated_clock_status_label = None
+    calculated_clock_toggle_button = None
     travel_notice_label = None
     if travel_edge is not None:
         travel_notice_label = tkinter.Label(
@@ -3687,6 +3737,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=open_quest_journal)
         pack_content(quest_button,
                      side='left' if display_fit_mode else 'top')
+    if dialogue_pages and display_fit_mode:
+        calculated_clock_status_label = tkinter.Label(
+            primary_controls_frame, anchor='w', justify='left',
+            wraplength=max(260, frame_width))
+        calculated_clock_status_label.pack(fill='x')
+        calculated_clock_toggle_button = tkinter.Button(
+            primary_action_buttons,
+            text='Hold calculated clock (PORT_ONLY)',
+            command=toggle_calculated_clock)
+        calculated_clock_toggle_button.pack(side='left')
     saved_owner_items_button = tkinter.Button(
         details_parent, text='Show saved owner-item records (READ_ONLY)',
         command=open_saved_owner_items, state='disabled')
@@ -3717,6 +3777,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         state['game_clock'] = state['game_clock'].update(
             int(time.monotonic() * 1000))
+        refresh_calculated_clock_controls()
         state['clock_after_id'] = root.after(50, clock_tick)
 
     if current_clock is not None:
@@ -3724,6 +3785,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     refresh()
     refresh_kotar_admission_button()
+    refresh_calculated_clock_controls()
     root.mainloop()
     if audio_backend is not None:
         audio_backend.close()

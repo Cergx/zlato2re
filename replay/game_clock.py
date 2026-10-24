@@ -46,6 +46,10 @@ class GameClock:
     def stop(self):
         return replace(self, active=False)
 
+    def hold_at(self, tick_ms):
+        """Account running time through a PORT_ONLY hold action, then stop."""
+        return self.update(tick_ms).stop()
+
     def update(self, tick_ms):
         if not self.active:
             return self

@@ -63,7 +63,7 @@ FLOORS = {
     'test_dialogue_viewer_pages.py': 2,
     'test_quest_progress.py': 4,
     'test_quest_registration.py': 11,
-    'test_game_clock.py': 6,
+    'test_game_clock.py': 7,
     'test_save_vars.py': 4,
     'test_re_workflow.py': 10,
     # Iteration845 replaced obsolete assertions for the previously swapped
@@ -85,6 +85,7 @@ FLOORS = {
     'test_ally_policy.py': 10,
     'test_hero_record.py': 16,
     'test_hero_effective.py': 23,
+    'test_omp_specialist_bridge.py': 6,
 }
 
 
