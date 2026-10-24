@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "pre-transition",
+  "closed_cycle": "RE-C051",
+  "next_cycle": "RE-C052",
+  "decision": "close_completed",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r4.md",
+      "sha256": "872f76368b6af94ccf1ef4608581e4f709dbd7e34ace747425bc72d7ad37c273"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports.md",
+      "sha256": "771eecdd577b7f23032ea38d82de0f8b3abed6d5d060e52157a9bbf3fe97c401"
+    }
+  ],
+  "original_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "872f76368b6af94ccf1ef4608581e4f709dbd7e34ace747425bc72d7ad37c273",
+    "AUTONOMOUS_RE_REPORTS.md": "771eecdd577b7f23032ea38d82de0f8b3abed6d5d060e52157a9bbf3fe97c401",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2748564d7130fd5c898666e64a28f288b726e4b49ad1f583abec01d494fc45b6",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "806e4772a470f9519bc357da0c5dc9f2124e3a7e60a7503dca74ed24a6cebadb"
+  },
+  "preserved_nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "ee09fad21f7e6f6e6c1054bfbcf6e7a8cc5152ccada898dca04d27f0ab131670",
+    "reviews/workflow-status.json": "097451ab2b1c32fee607be82470dd4c2ca2eaaf17003672f30af73bdf18d6186",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81c5f55a33124afa2f3fb3511b8cb94f50574d660d97c1670a33b3973ac12c57",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "evidence/client-dialogue-cs-20261004.json": "e6737e9c8e3bc8167225005f29e75debf61666d14e2abaa6789a854738b47794",
+    "replay/input_play.py": "3750f1864b11bd0491fe068bb108e9d3202aa7bbf22184fb2408d2a1ae643af6",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee"
+  },
+  "preserved_prior_revision_sha256": {
+    "reviews/archive/RE-C051/iteration-reports-through-r1.md": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f",
+    "reviews/archive/RE-C051/iteration-reports-through-r2.md": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f",
+    "reviews/archive/RE-C051/iteration-reports-through-r3.md": "afb448c75e5077052e6e552582c451b850cdf23585a5dfba1c20c3c0b81c536d",
+    "reviews/archive/RE-C051/revision1-closure.json": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa",
+    "reviews/archive/RE-C051/revision2-closure.json": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362",
+    "reviews/archive/RE-C051/revision2-verification.json": "8693d0c5bad64d235fb1ebb9717710bf902f7327b0db451043b895ffd1193bf2",
+    "reviews/archive/RE-C051/revision3-closure.json": "50899b957b7e40a67b4dbd8b9bfb860f51524c671c90654aacfeb5c4b921b47b",
+    "reviews/archive/RE-C051/revision3-verification.json": "1233db13ae1f786c1bacc148c5fe35178cb3ebf6059a54da5636efeab74d6399",
+    "reviews/archive/RE-C051/revision4-verification.json": "038d7d267d91ef79b6ca0a7f3a7e4004bc8f759baa39a0463b1320f2b44ea599",
+    "reviews/archive/RE-C051/task-plan-r1.md": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+    "reviews/archive/RE-C051/task-plan-r2.md": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b",
+    "reviews/archive/RE-C051/task-plan-r3.md": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c"
+  },
+  "iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188,
+    1189
+  ],
+  "note": "Final C051 plan and all ten starts/reports verified byte-exact before any owner replacement; pending review blocks RE until parent activation/reporting."
+}

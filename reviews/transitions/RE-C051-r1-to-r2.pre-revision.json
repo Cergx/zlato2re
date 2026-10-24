@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "inputs_archived_before_owner_revision",
+  "cycle_id": "RE-C051",
+  "cycle_closed": false,
+  "old_revision": 1,
+  "next_revision": 2,
+  "decision": "extend_budget",
+  "baseline_iteration": 1179,
+  "old_review_baseline": 1179,
+  "old_review_budget": 3,
+  "old_interval_iterations": [
+    1180,
+    1181,
+    1182
+  ],
+  "review_baseline": 1182,
+  "review_budget": 4,
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182
+  ],
+  "canonical_report_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886"
+  },
+  "owner_sha256_before": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+    "AUTONOMOUS_RE_REPORTS.md": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "de4b01cda56e209f150493bffe4dc60d26bba95d4ac238c92000ef6fc9cfe540",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "44c3d7f88d8837beb299248eca2c3dbdb0fb2815645862d00a9d359d1f8ef254"
+  },
+  "unchanged_pins": {
+    "AUTONOMOUS_RE_STATE.md": "12b8d51e2517bd7983e4c11c80218bc396555a744c8ec3dc86e5b526f7b8eb79",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81c5f55a33124afa2f3fb3511b8cb94f50574d660d97c1670a33b3973ac12c57",
+    "reviews/workflow-status.json": "fbf9c4b0194fee6022b667cd639dea80fbb6df5dea01075c02c6445930c5eafc",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "a561db286c0de9801fb7cb677f7aef438353b4a84866ddc9fe870e2c99056ea9",
+    "evidence/client-dialogue-cs-20261004.json": "c18bb7e9486fff4dbf474c2f5229e5a2fbfa923b21541dd0febb75a49f356ca5",
+    "replay/input_play.py": "ae54c2ff6e34664bc039ae9a24cc2d5ad20da30cd348f4cc66ecab32eceb1086",
+    "replay/ui_panel.py": "a02b20ea95e7a7fb688f1a5835948baed4192fc5f888904cc438b28a31944a09",
+    "reviews/transitions/RE-C050-to-RE-C051.json": "8c62505b4594fd86610cc9a73988642e027200783339e5c2ea1d13d0546f9d1c"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r1.md",
+      "sha256": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r1.md",
+      "sha256": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reports_edit_scope": "Only re-reports metadata line may change; every byte after its first newline remains unchanged. Required by cycle protocol and verify_revision report/plan baseline check, superseding the assignment no-edit restriction.",
+  "recovery_instruction": "Keep review pending; finish the same RE-C051 r1-to-r2 revision, preserve all starts and report bodies. Parent verifies and applies revise; no activate, reporter or new RE start by reviewer."
+}

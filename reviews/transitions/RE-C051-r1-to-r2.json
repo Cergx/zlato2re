@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C051-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C051",
+  "next_cycle": "RE-C051",
+  "decision": "extend_budget",
+  "review_budget": 4,
+  "review_baseline": 1182,
+  "preserved_iterations": [
+    1180,
+    1181,
+    1182
+  ],
+  "review_path": "reviews/review-RE-C051-r1.md",
+  "review_sha256": "787b5254588db7bb6b52a617acdfcc5c809712903d85c7d63f36515ba4dca0a9",
+  "next_plan_sha256": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b",
+  "global_plan_sha256": "84753ae2cce569ab1c66da36d666cb49a26b79290af62766a1841435478b35e1",
+  "user_actions_sha256": "a7fe2f885d641d656b9657cee839e5b1089b8ab394b25612c08751c824a0e752",
+  "reports_sha256": "e7cbeba20ac63bfbebc5b45bdd07d55bac3afc42c2b829dab23c565c1dc9372d",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r1.md",
+      "sha256": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports-through-r1.md",
+      "sha256": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C051/revision1-closure.json",
+      "sha256": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C051/revision1-closure.json",
+  "disposition_sha256": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa",
+  "verification_path": "reviews/archive/RE-C051/revision2-verification.json",
+  "verification_sha256": "8693d0c5bad64d235fb1ebb9717710bf902f7327b0db451043b895ffd1193bf2",
+  "recovery_path": "reviews/transitions/RE-C051-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "f04be2b8d41e6205cb42db0c5e896c8d3e16a71185b138304eba606f3c8f5cd7",
+  "baseline_iteration": 1179,
+  "old_revision": 1,
+  "next_revision": 2,
+  "old_review_budget": 3,
+  "old_interval_starts_consumed": 3,
+  "cycle_started_iterations": 3,
+  "partial_iterations": [
+    1180,
+    1181,
+    1182
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "iteration_range": [
+    1180,
+    1182
+  ],
+  "first_unused_iteration": 1183,
+  "review_by_iteration": 1186,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C050-to-RE-C051.json",
+  "prior_activation_receipt_sha256": "8c62505b4594fd86610cc9a73988642e027200783339e5c2ea1d13d0546f9d1c",
+  "application_owner": "default",
+  "ready_owner_decision": "Same original C051 source-backed Journal object5 hover outcome;material static progress warrants finite N4 extension. Close exact event/identity/receiver/branch/provider and hover join,then supported integration and unchanged intended-consumer acceptance. No correlation admission or query quota.",
+  "state_alignment": [
+    "Keep factual Iteration1182 and all existing limits;1180–1182 remain PARTIAL,3/10 unique starts,no unfinished IDs.",
+    "After parent verifies specialist bridge and applies revise,align active summary to RE-C051 r2/G6,baseline1179,review1182,N4,first unused1183,reviewby1186,seven cycle starts remaining.",
+    "Replace sole Current NEXT with: close exact object5 event payload/identity,receiver/branch/provider and hover-consumer join using concrete event0x4f path;then source-backed ordinary L1_3 integration and unchanged BOTH-scale acceptance. No hardcoded candidate key or broad census.",
+    "Remove stale instruction to dispatch this already-completed review. Preserve C050 PARTIAL and whole-project incomplete;no reporter/reset/closed-cycle activation."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C051-r1-to-r2.json",
+    "After actual bridge verification and factual STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C051-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent-owned; reviewer label and ready files do not prove exact role invocation,definition identity,successful execution or actual usage/nonempty result.",
+  "unresolved_blocker": null,
+  "research_prerequisite": "Exact object5 event-payload/identity/receiver/branch/provider and hover-consumer join remains unproven;no implementation or new gameplay yet.",
+  "reports_edit_scope": "Required metadata line only;all later bytes preserved;cycle protocol and verifier baseline consistency supersede assignment no-edit restriction."
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "iteration": 1190,
+  "cycle": "RE-C052 r1/G6",
+  "outcome": "partial",
+  "status": "NATIVE_DIK_J_TO_DIARY_OPEN_CLOSE_REOPEN_PROVEN; HELD_REPEAT_AND_PORT_INTEGRATION_OPEN",
+  "started_utc": "2026-10-24T15:06:19.230242+00:00",
+  "title": "Prove the native Journal J action in a saved L1_3 session",
+  "uncertainty_reduced": [
+    "The disposable runtime's exact base/work GoldenLand.ini binding is DIK_J -> vk_diary_show; work and base configuration hashes match. The same file binds DIK_I -> vk_inventory_show, retained as a source-backed keyboard positive control but not needed because J visibly succeeded.",
+    "With the exact retained slot0.sav fixture (SHA256 6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438; BT_PNAME identifies L1_3), a foreground 0x24 scan-code J down/up pulse opened the native Journal panel. Its 1024x768 capture visually matches the retained Journal reference (64x48 grayscale MAD 0.0).",
+    "A screenshot-targeted click on the visible bottom-right X returned to the loaded gameplay scene. A second independent J down/up after release and ordinary close reopened the Journal (MAD 0.1). The observed supported sequence is closed -> J open -> ordinary close -> J reopen; this does not prove held-key autorepeat or J's behavior while the Journal is already open."
+  ],
+  "implementation": "No production code or consumer behavior changed. This iteration records a native action contract only.",
+  "static_anchors": {
+    "runtime_binding_file": "runtime/disposable/base/game/GoldenLand.ini",
+    "runtime_binding_sha256": "d4d17004e21334c14d9766cef126ef291728c405648b13122fd8c9459164d04b",
+    "bindings": {
+      "DIK_J": "vk_diary_show",
+      "DIK_I": "vk_inventory_show"
+    },
+    "retained_matrix": "evidence/native-control-matrix.json",
+    "native_action_name_registry": "evidence/client-command-registry-20261003.json",
+    "native_input_getter_query": "runs/iteration1190-c052-host-input-getter/query-console.log",
+    "client_input_callsite_query": "runs/iteration1190-c052-client-input-nearby/query-console.log; the nearby listing shows PUSH 0x2B before CALL [vtable+0x0C] at 0x12084094-0x1208409E, but no containing function was defined at 0x1208409E.",
+    "native_input_getter_limit": "The host vtable +0x0c target 0x0040A5AC gates and returns a 32-bit slot at this+0xA08+4*mappedIndex; the mapped byte is loaded from arg+this+0xE08. The numeric slot semantics and its relation to vk_diary_show remain unproven. The actual DIK_J-to-Journal relation is independently established by the runtime configuration and screenshot-gated behavior."
+  },
+  "runtime_observation": {
+    "run_manifest": "runs/iteration1190-c052-journal-key-native/manifest.json",
+    "runtime": "runtime/disposable/work; GoldenLand.exe PID 17304 under disposable DXWnd PID 2612; GX-Class HWND 0x6e083c; client 1024x768",
+    "session_fixture": {
+      "save": "runtime/disposable/base/game/Saves/slot0.sav",
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "retained_identity_evidence": "evidence/native-save-load-slot0-20261010.json",
+      "level_identity": "L1_3 via unique BT_PNAME record name"
+    },
+    "screenshot_gates": {
+      "load_menu_reference": "runs/20261010T001549.949008Z-iter566-slot0-load/screenshots/01-native_load_menu.png; gray MAD <= 20",
+      "slot0_selected": "row-0 green outline 301 pixels at y=170; row-1 negative control 0 at y=260; populated text gate passed",
+      "gameplay_before_key": "runs/iteration1190-c052-journal-key-native/screenshots/pre-j-stable-gameplay.png; 1486 distinct sampled colors, nonblack ratio 0.7607, red HUD 1594 pixels, blue HUD 1810 pixels"
+    },
+    "key_events": [
+      {
+        "scan_code": "0x24 (DIK_J)",
+        "down_and_up_inserted": [1, 1],
+        "held_seconds": 0.15,
+        "foreground_matched_target_hwnd": true,
+        "visible_result": "Journal matched retained screenshot"
+      },
+      {
+        "scan_code": "0x24 (DIK_J)",
+        "down_and_up_inserted": [1, 1],
+        "held_seconds": 0.15,
+        "sequence": "after key release and screenshot-confirmed ordinary X close",
+        "foreground_matched_target_hwnd": true,
+        "visible_result": "Journal reopened and matched retained screenshot"
+      }
+    ],
+    "captures": {
+      "first_journal": "runs/iteration1190-c052-journal-key-native/screenshots/after-first-j.png; SHA256 ced9de83bd0c5d3d0d6b26566282c222b4690bfb8cbe98d606977477568783f8; gray MAD 0.0",
+      "ordinary_close_gameplay": "runs/iteration1190-c052-journal-key-native/screenshots/after-ordinary-journal-close.png; SHA256 e711d69fcae9d8332e6165aaf1b7483b49b9abc605e6ab1dbc3ec3c2e9b24eb3; gameplay HUD gate passed",
+      "second_journal": "runs/iteration1190-c052-journal-key-native/screenshots/after-second-j.png; SHA256 4540a7cc35462e14e131c0dac7cbe2bb88d47e83c1392dfc403e6a042d0b4db2; gray MAD 0.1",
+      "retained_journal_reference": "runs/iteration874-journal-ui/screenshots/step-017-journal-click.png"
+    },
+    "cleanup": {
+      "controller_status": "CLEANED",
+      "cleanup_errors": [],
+      "HKCU_restored": true,
+      "owned_game_dxwnd_processes_remaining": [],
+      "disposable_reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false
+    }
+  },
+  "limits": [
+    "The 150ms down/up action and a second independent press establish press/release and re-arming after ordinary close, not DirectInput held-key autorepeat or repeated keydown behavior while the Journal is open.",
+    "No behavior is claimed for dialogue, other modal windows, secondary/editable focus, modifiers, or alternate keyboard layouts.",
+    "The Client's numeric input slot 0x2B remains unattributed at the code level. No port integration, full state-diff, both-scale Tk acceptance, or whole-project completion is claimed."
+  ],
+  "next_milestone": "Iteration1191: integrate only the proven DIK_J -> vk_diary_show action into the existing guarded live Journal consumer; define conservative PORT_ONLY focus/repeat behavior for unproven contexts, prevent refused input from falling through, then exercise actual keyboard events in the real Tk mainloop.",
+  "workflow_status_before_finish": {
+    "cycle_id": "RE-C052",
+    "revision": 1,
+    "N": 4,
+    "review_baseline": 1189,
+    "cycle_hard_max": 10,
+    "counted_iterations": 1,
+    "iteration_ids": [1190],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "unreported_highwater": [],
+    "unfinished": [1190],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 1191
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "native_DIK_J_Journal_open": true,
+    "ordinary_close_and_release_reopen": true,
+    "held_key_repeat_semantics": false,
+    "port_integration": false,
+    "two_scale_real_Tk_acceptance": false
+  },
+  "state_integrity": {
+    "max_lesson": 136,
+    "lesson_count": 135,
+    "recorded_at_iteration": 1190,
+    "note": "No STATE lesson added or removed; the factual iteration high-water advances after reporting this iteration."
+  }
+}

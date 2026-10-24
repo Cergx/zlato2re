@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "status": "verified-before-report-reset",
+  "closed_cycle": "RE-C051",
+  "next_cycle": "RE-C052",
+  "final_plan_byte_exact": true,
+  "all_reports_byte_exact": true,
+  "canonical_body_hash_count": 10,
+  "canonical_iteration_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886",
+    "1183": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa",
+    "1184": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855",
+    "1185": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d",
+    "1186": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c",
+    "1187": "0b123337ba6046c09a4016eca9f1c83012dee1bcdba28a673cd473881cec9904",
+    "1188": "b732cb7e39eddbb6aab8f70185dc77ebcc22ab913c1f7869f999036f8a91e716",
+    "1189": "076a6e12b36faf237d0d774355b2142980a11cf8cc8f15ec0b6e0ca479a4ceea"
+  },
+  "iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188,
+    1189
+  ],
+  "failed_iteration_ids": [],
+  "unfinished_iterations": [],
+  "closure_sha256": "b4270e3d177c373db5b55616772748a41ee0081438510d66d2833a7d0a67f8bb",
+  "review_sha256": "de4cf07022e44835120a1abe4821657001bef31289164f3fabfffca4512710c8",
+  "next_plan_sha256": "024b4fc539cb21644e8a32833acb7709022367f99801038d28cd690f55c9a261",
+  "global_plan_sha256": "935a59949becad2bc7642ff95b1fbba1f452d14fda356db1ba992d3e6c186687",
+  "user_actions_sha256": "257ec17bdcc342d1b3cd4562966805e6e54e2cc70c3a4eed33cc7ba3e2c9a531",
+  "reporter_inputs_sha256": "db2a32d4c3fd6b158ad3b5d13611f3f3ef326be6d2d0cdaaf24a05af72942ea1",
+  "original_reports_sha256": "771eecdd577b7f23032ea38d82de0f8b3abed6d5d060e52157a9bbf3fe97c401",
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "ee09fad21f7e6f6e6c1054bfbcf6e7a8cc5152ccada898dca04d27f0ab131670",
+    "reviews/workflow-status.json": "097451ab2b1c32fee607be82470dd4c2ca2eaaf17003672f30af73bdf18d6186",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81c5f55a33124afa2f3fb3511b8cb94f50574d660d97c1670a33b3973ac12c57",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "evidence/client-dialogue-cs-20261004.json": "e6737e9c8e3bc8167225005f29e75debf61666d14e2abaa6789a854738b47794",
+    "replay/input_play.py": "3750f1864b11bd0491fe068bb108e9d3202aa7bbf22184fb2408d2a1ae643af6",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee"
+  },
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C051/iteration-reports-through-r1.md": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f",
+    "reviews/archive/RE-C051/iteration-reports-through-r2.md": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f",
+    "reviews/archive/RE-C051/iteration-reports-through-r3.md": "afb448c75e5077052e6e552582c451b850cdf23585a5dfba1c20c3c0b81c536d",
+    "reviews/archive/RE-C051/revision1-closure.json": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa",
+    "reviews/archive/RE-C051/revision2-closure.json": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362",
+    "reviews/archive/RE-C051/revision2-verification.json": "8693d0c5bad64d235fb1ebb9717710bf902f7327b0db451043b895ffd1193bf2",
+    "reviews/archive/RE-C051/revision3-closure.json": "50899b957b7e40a67b4dbd8b9bfb860f51524c671c90654aacfeb5c4b921b47b",
+    "reviews/archive/RE-C051/revision3-verification.json": "1233db13ae1f786c1bacc148c5fe35178cb3ebf6059a54da5636efeab74d6399",
+    "reviews/archive/RE-C051/revision4-verification.json": "038d7d267d91ef79b6ca0a7f3a7e4004bc8f759baa39a0463b1320f2b44ea599",
+    "reviews/archive/RE-C051/task-plan-r1.md": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+    "reviews/archive/RE-C051/task-plan-r2.md": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b",
+    "reviews/archive/RE-C051/task-plan-r3.md": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c"
+  },
+  "nonowner_unchanged": true,
+  "prior_revision_artifacts_unchanged": true,
+  "pending_review_unchanged": true,
+  "acceptance_manifests": [
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale1/acceptance.json",
+      "sha256": "318c63bd5f490481a2064bbc80b22b9f4e64c71467bb5e3a4c34e1e8983115ca",
+      "scale": 1,
+      "phases": 31,
+      "supported_state_comparisons": 19
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/acceptance.json",
+      "sha256": "b99b758e9832d95c64baa422191d94b041e458109b1473f73a8c47ccb4e80cb9",
+      "scale": 2,
+      "phases": 31,
+      "supported_state_comparisons": 19
+    }
+  ],
+  "representative_visually_inspected_images": [
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale1/screenshots/source-hint-visible-first.png",
+      "sha256": "6bb49ad08277b3bbb4baf0d05b75b87682d1ce842562f460d0373e055f9514f0",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale1/screenshots/render-connection-ablation-no-hint.png",
+      "sha256": "8665badb4f46122501b160fa16cdd76d1ffbe458d282567c357b9dda9b4bfdb3",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale1/screenshots/publication-connection-restored-visible.png",
+      "sha256": "dcbde2ebb8da933830c36266b4deca2e59ed6049fe1f66e7e031336f2da19cda",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale1/screenshots/missing-source-no-hint.png",
+      "sha256": "460b6c8a7ef9662df9dd5a8d01ce3c09ddcf566be5881eb70c72a4b0c4d1d77a",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/source-hint-visible-first.png",
+      "sha256": "2d3d9d45109d1a9facfb5e228967d7121dc8419782ea0df00296d18907fe545e",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/render-connection-ablation-no-hint.png",
+      "sha256": "747e35ec94a80b4f885bedefdd85f1d5478b0528a3c589a6577fef017e20e8d8",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/missing-source-no-hint.png",
+      "sha256": "af0f2bfdf016cdf0bad322aac706273dd72580547eeffce53c7fe1050ce76472",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/restored-hint-visible.png",
+      "sha256": "8148b9b30150209dcb714dfcc5be2daca04d90a47f8acb94832f720f43e398fd",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/adjacent-rejected.png",
+      "sha256": "18c24a997436d0ccb1e406fe0f8b6429834c2dec280688d213d634b7d00a061d",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/dialogue-hover-suppressed.png",
+      "sha256": "37e40213f75ebd6805f41dc8267257dbd2e019a2d8101a6b20a6a0d12536f2d2",
+      "visually_inspected": true
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/screenshots/journal-hud-open.png",
+      "sha256": "a152324da8b2c1da610324063716bf7cd5121ec782a63c5f2c4cb973d716fa89",
+      "visually_inspected": true
+    }
+  ],
+  "independent_native_text_image": {
+    "path": "runs/iteration874-journal-ui/screenshots/step-016-journal-hover.png",
+    "sha256": "b3f35e2501e0ec132a577ff9410d59859d61871cc1919b0d87c536a3a0557f64"
+  },
+  "checks": [
+    "workflow plan/accounting parser accepts successor and archived cycle metadata",
+    "ten archived canonical report bodies match their declared hashes",
+    "both final manifest phase counts31 and actual before/after equality19 each",
+    "current production/harness hashes match both manifest pins",
+    "source-key refusal and independent render-connection recovery/exit fields inspected",
+    "representative desktop positive/ablation/restoration/refusal/adjacent/Journal/dialogue/Quit-visible PNGs viewed"
+  ],
+  "verification_limits": "Retained artifacts/source/images and read-only hash/accounting validation;no RE/runtime/tests/builds or specialist dispatch. Quit button visible in pre-quit desktop PNGs;normal click/mainloop/root cleanup is trace/source supported,not a post-destruction screenshot."
+}

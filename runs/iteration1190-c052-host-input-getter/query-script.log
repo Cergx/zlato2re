@@ -1,0 +1,20 @@
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> ### VTABLE QUERY 0047fce0  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> slot+0x0c bytes=ac a5 40 00 target=0040a5ac  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> TARGET_HAS_NO_DEFINED_FUNCTION; creating temporary boundary from pointer target  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> TARGET_FUNCTION entry=0040a5ac name=FUN_0040a5ac body=[[0040a5ac, 0040a5d6]] size=43  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5ac PUSH EDI flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5ad MOV EDI,ECX flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5af MOV ECX,EDI flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5b1 CALL 0x0040ac60 flow=UNCONDITIONAL_CALL  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5b6 TEST EAX,EAX flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5b8 JZ 0x0040a5c0 flow=CONDITIONAL_JUMP  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5ba XOR EAX,EAX flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5bc POP EDI flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5bd RET 0x4 flow=TERMINATOR  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5c0 MOV EAX,dword ptr [ESP + 0x8] flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5c4 MOVZX EDX,byte ptr [EAX + EDI*0x1 + 0xe08] flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5cc MOV EAX,dword ptr [EDI + EDX*0x4 + 0xa08] flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5d3 POP EDI flow=FALL_THROUGH  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> INSN 0040a5d4 RET 0x4 flow=TERMINATOR  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> ### TARGET DECOMPILED C ###  
+2026-10-24 20:12:50 INFO  VtableSlotDump.java> QUERY_OK  

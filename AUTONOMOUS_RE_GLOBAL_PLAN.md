@@ -133,27 +133,28 @@ Close early under material-route criterion,not at a falsely claimed hard ceiling
 No C050r5,other-save hunt,disconnected money fixture or renamed actor campaign.
 Review:reviews/review-RE-C050-r4.md;verbatim final inputs/closure under
 reviews/archive/RE-C050/. Required closed-C050 reporting precedes successor RE.
-**RE-C051r4/G6,N1**,original baseline1179,review1188,1180–1188=9/10:
-eight PARTIAL reports and1188 completed,no unfinished/failed/interrupted/
-research-only IDs. Historical r3 baseline1186/N3 consumed2/3;preserved verbatim.
-Only1189 remains;this revision consumes that original unused allocation,not
-extra capacity. Same source-backed Journal hover outcome;acceptance still FALSE.
-1187 supports the bounded native payload5/event0x4f/same-receiver/key0x0d join,
-leave clear and re-entry. Its wrapper JSON failure remains;independent native
-input manifest and debugger cleanup support the retained observations.
-1188 adds visible configured-source Журнал [J] at fitted scales1/2,post-pan
-hover,ordinary Journal,real key refusal/exact same-path restore/rehover and
-clean Quit. It is PORT_ONLY publication,not native timing/modal/art parity.
-The final passing harness omits independent connection-only ablation and full
-gameplay non-mutation comparisons;its scale2 adjacent point868 is outside the
-512px image. A successful limited harness does not meet the unchanged contract.
-Decision:revise_approach;repair only that consumer matrix at BOTH scales in1189,
-preserving source refusal separately,all positive/continuation/exit evidence
-and original acceptance. No further native/type/field search or new subsystem.
-Review:reviews/review-RE-C051-r3.md;receipt:reviews/transitions/RE-C051-r3-to-r4.json.
-All nine starts/reports and finalr3 inputs preserved;no close/reset/reporter.
-At10 close honestly and reselect;no r5 or renamed hover campaign.
-Native shortcut/player identity and full project remain unsupported/incomplete.
+**RE-C051 CLOSED COMPLETED finalr4/G6,acceptance_met:true,1180–1189=10/10.**
+Eight PARTIAL reports and completed1188/1189,no unfinished/failed/interrupted/
+research-only IDs;original baseline1179,final review1188/N1,intervals3+4+2+1.
+1187's bounded native payload5/event0x4f/same-receiver/key0x0d join and source
+resolution feed1188's fitted Journal hint;1189 closes the unchanged consumer
+contract on the final BOTH-scale31-phase real-Tk matrix. Independent renderer-
+connection ablation/exact callable restore/rehover,SEPARATE real missing-key
+refusal/exact same-path restore/rehover,19 supported-state comparisons per
+scale,correct scale2 in-image adjacent point434,324→868,648,ordinary Journal/
+pan/admitted Kotar page and normal visible Quit are supported.
+1187 wrapper JSON failure and earlier matrix attempts remain failures;no new
+native/static or production change in1189. Timing/font/placement/modal policy
+stay PORT_ONLY;player identity UNKNOWN. Finite pins are not exhaustive audits.
+Review:reviews/review-RE-C051-r4.md;final archives:reviews/archive/RE-C051/.
+No r5 or renamed hover campaign;whole project remains incomplete.
+**RE-C052r1/G6,N4**,baseline/review1189,zero starts,first1190,reviewby1193:
+DISTINCT native-backed Journal keyboard command→existing calculated live diary.
+Recover real key/action/required-context producer;[J] alone is NOT execution
+proof. Reuse existing panel,gates and mouse path;focus/repeat arbitration matters
+because current on_key is globally bound. Native-supported subset→integration→
+actual both-scale causal key/restore/refusal/nonempty-diary/continuation/exit.
+Required closed-C051 reporting precedes1190;all older partial campaigns parked.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -294,11 +295,12 @@ C049 exhausted ten starts without a native purchase or port transaction.
 SEF scr_inv/trade.scr remains a preview,not merchant identity,stock or prices.
 C050 closes PARTIAL at9/10 after its exact slot0 saved-record candidate fails;
 no actor/value/page join or newly executable money behavior. Preserve the
-single-save negative scope. C051 now implements the distinct source-backed
-move-only Journal hint in the fitted ordinary player. Native1187 and source1188
-support its content/path;the unchanged full consumer acceptance is not yet met.
-Use only remaining1189 for connection-only restoration,actual non-mutation
-comparisons and scaled adjacent control in the complete BOTH-scale matrix.
+single-save negative scope. C051 closes COMPLETED at10/10:the source-backed
+move-only Journal hint meets the unchanged BOTH-scale bounded consumer contract,
+including independent publication/source recovery and real state comparisons.
+C052 selects a distinct Journal keyboard input capability,not hover repair:
+recover the actual key dispatch and context producer,share the existing diary
+consumer,and verify actual-key read-only empty/earned diary behavior at both scales.
 
 ## Strategy and major blockers
 
@@ -1028,16 +1030,22 @@ source-backed Journal HUD hover content→ordinary fitted player consumer;
 native874 hover comparison and existing object5 identity/hit/action are reuse,
 not proven text-provider semantics or permission to implement a literal fixture.
 
-Current C051 review:r3 achieved-outcome assessment keeps acceptance FALSE despite
-working1188 publication. Same-cycle r4/G6,N1,review1188 uses ONLY remaining1189
-for connection-only restoration,full supported-state comparisons and correctly
-scaled adjacent control in the original BOTH-scale matrix. No new native work.
-Verbatim finalr3 plan and all nine reports:reviews/archive/RE-C051/task-plan-r3.md
-and iteration-reports-through-r3.md;revision3-closure.json is cycle_closed:false.
-Ready receipt:reviews/transitions/RE-C051-r3-to-r4.json;review:reviews/review-RE-C051-r3.md.
-Default FIRST corrects stale factual STATE header1187→1188 and NEXT's acceptance
-claim,then verify-revision/revise after actual bridge verification. No activation,
-report reset or reporter. At1189/10 close honestly and select a distinct outcome.
+Current C051 close:reviews/review-RE-C051-r4.md,close_completed,
+acceptance_met:true,project_complete:false,1180–1189=10/10,finalr4/G6.
+Final plan/all ten reports archived VERBATIM at reviews/archive/RE-C051/;
+closure reconciles the plan's nine-start snapshot and retains earlier attempts.
+Prior r1/r2/r3 revision closures remain immutable,cycle_closed:false.
+Recovery:reviews/transitions/RE-C051-to-RE-C052.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C051-to-RE-C052.json.
+Closed-C051 reporter inputs:reviews/archive/RE-C051/reporter-inputs.json.
+Parent verifies actual bridge role/identity/execution/usage/nonempty result,
+records real agent_id,verify-transition,aligns factual STATE/sole NEXT,activate.
+Then ONE existing @task closed-C051 reporter with fresh parent-clock recorded_utc;
+verify unique complete result/bridge and acknowledge reporting BEFORE1190.
+C052r1/G6,N4,baseline/review1189,zero starts,first1190,reviewby1193 selects the
+distinct native-backed Journal keyboard action→existing live diary consumer.
+Source/action/context producers and actual-key BOTH-scale acceptance required;
+literal[J] is only an anchor,not native key/toggle/repeat/modal execution proof.
 
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled. Common STOP,mode,single-primary and specialist routes

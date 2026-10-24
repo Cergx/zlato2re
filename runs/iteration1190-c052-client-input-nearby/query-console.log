@@ -1,0 +1,85 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\re\zlato2re\runs\iteration1190-c052-client-input-nearby\query-ghidra.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1016 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (3203 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runs\iteration1190-c052-client-input-nearby\disposable-cli_p-project\cli_p (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runs\iteration1190-c052-client-input-nearby\disposable-cli_p-project\cli_p (HeadlessProject)  
+INFO  REPORT: Processing read-only project file: /Client.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: FuncAt.java '0x1208409E'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\FuncAt.java (HeadlessAnalyzer)  
+INFO  FuncAt.java> === query for 1208409e (GhidraScript)  
+INFO  FuncAt.java> NO FUNCTION CONTAINING 1208409e (GhidraScript)  
+INFO  FuncAt.java> NEAREST PRECEDING FUNCTION: 12083adc FUN_12083adc body [[12083adc, 12083d85]] (GhidraScript)  
+INFO  FuncAt.java> NEARBY LISTING 1208405e .. 120840de: (GhidraScript)  
+INFO  FuncAt.java>    12084063 MOV EAX,dword ptr [ECX] (GhidraScript)  
+INFO  FuncAt.java>    12084065 CALL dword ptr [EAX + 0x30] (GhidraScript)  
+INFO  FuncAt.java>    12084068 MOV dword ptr [EBX + 0x128],EAX (GhidraScript)  
+INFO  FuncAt.java>    1208406e POP EBX (GhidraScript)  
+INFO  FuncAt.java>    1208406f POP ESI (GhidraScript)  
+INFO  FuncAt.java>    12084070 RET (GhidraScript)  
+INFO  FuncAt.java>    12084074 PUSH ESI (GhidraScript)  
+INFO  FuncAt.java>    12084075 PUSH EBX (GhidraScript)  
+INFO  FuncAt.java>    12084076 SUB ESP,0xc0 (GhidraScript)  
+INFO  FuncAt.java>    1208407c MOV ESI,ECX (GhidraScript)  
+INFO  FuncAt.java>    1208407e MOV ECX,dword ptr [0x1210fd04] (GhidraScript)  
+INFO  FuncAt.java>    12084084 LEA EAX,[ESP + 0x14] (GhidraScript)  
+INFO  FuncAt.java>    12084088 PUSH EAX (GhidraScript)  
+INFO  FuncAt.java>    12084089 MOV BL,0x0 (GhidraScript)  
+INFO  FuncAt.java>    1208408b CALL 0x120254d0 (GhidraScript)  
+INFO  FuncAt.java>    12084090 TEST EAX,EAX (GhidraScript)  
+INFO  FuncAt.java>    12084092 JNZ 0x120840e0 (GhidraScript)  
+INFO  FuncAt.java>    12084094 MOV ECX,dword ptr [0x12110f48] (GhidraScript)  
+INFO  FuncAt.java>    1208409a PUSH 0x2b (GhidraScript)  
+INFO  FuncAt.java>    1208409c MOV EAX,dword ptr [ECX] (GhidraScript)  
+INFO  FuncAt.java>    1208409e CALL dword ptr [EAX + 0xc] (GhidraScript)  
+INFO  FuncAt.java>    120840a1 TEST EAX,EAX (GhidraScript)  
+INFO  FuncAt.java>    120840a3 JZ 0x120840d7 (GhidraScript)  
+INFO  FuncAt.java>    120840a5 MOV EAX,dword ptr [ESI + 0xd8] (GhidraScript)  
+INFO  FuncAt.java>    120840ab TEST EAX,EAX (GhidraScript)  
+INFO  FuncAt.java>    120840ad JNZ 0x120840d7 (GhidraScript)  
+INFO  FuncAt.java>    120840af MOV ECX,ESI (GhidraScript)  
+INFO  FuncAt.java>    120840b1 CALL 0x120838b0 (GhidraScript)  
+INFO  FuncAt.java>    120840b6 MOV EAX,[0x12110954] (GhidraScript)  
+INFO  FuncAt.java>    120840bb PUSH dword ptr [EAX + 0x14] (GhidraScript)  
+INFO  FuncAt.java>    120840be MOV ECX,ESI (GhidraScript)  
+INFO  FuncAt.java>    120840c0 CALL 0x1208a5c0 (GhidraScript)  
+INFO  FuncAt.java>    120840c5 MOV ECX,dword ptr [0x12110f44] (GhidraScript)  
+INFO  FuncAt.java>    120840cb PUSH 0x1 (GhidraScript)  
+INFO  FuncAt.java>    120840cd MOV EAX,dword ptr [ECX] (GhidraScript)  
+INFO  FuncAt.java>    120840cf PUSH 0x1212bc70 (GhidraScript)  
+INFO  FuncAt.java>    120840d4 CALL dword ptr [EAX + 0x10] (GhidraScript)  
+INFO  FuncAt.java>    120840d7 ADD ESP,0xc0 (GhidraScript)  
+INFO  FuncAt.java>    120840dd POP EBX (GhidraScript)  
+INFO  FuncAt.java>    120840de POP ESI (GhidraScript)  

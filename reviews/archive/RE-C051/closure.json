@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C051",
+  "final_revision": 4,
+  "status": "completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "decision": "close_completed",
+  "iteration_range": [
+    1180,
+    1189
+  ],
+  "iterations": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188,
+    1189
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_iteration_ids": [
+    1188,
+    1189
+  ],
+  "partial_iteration_ids": [
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1180": "partial",
+    "1181": "partial",
+    "1182": "partial",
+    "1183": "partial",
+    "1184": "partial",
+    "1185": "partial",
+    "1186": "partial",
+    "1187": "partial",
+    "1188": "completed",
+    "1189": "completed"
+  },
+  "baseline_iteration": 1179,
+  "review_baseline": 1188,
+  "N": 1,
+  "interval_iterations": [
+    1189
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "unused_cycle_starts": 0,
+  "revision_starts": {
+    "1": [
+      1180,
+      1181,
+      1182
+    ],
+    "2": [
+      1183,
+      1184,
+      1185,
+      1186
+    ],
+    "3": [
+      1187,
+      1188
+    ],
+    "4": [
+      1189
+    ]
+  },
+  "outcome": "COMPLETED within the unchanged bounded contract: source/native-backed object5 Journal text -> ordinary fitted L1_3 move-only hint. Both final scales show positive/leave/reentry/pan, independent render-connection ablation/exact callable restore/rehover, separate real-key refusal/exact same-path source restoration/rehover, nineteen supported-state comparisons each, correct in-image scale2 adjacent rejection, ordinary Journal/pan/admitted Kotar entry and clean visible Quit. No extra C051 start or whole-project completion.",
+  "limits": [
+    "Timing, placement, font and conservative modal policy remain PORT_ONLY.",
+    "Player identity UNKNOWN; no native keyboard-J execution, general tooltip/Journal parity or natural-world admission.",
+    "1187 wrapper JSONDecodeError and earlier harness/capture attempts remain failed attempts; no new native/static evidence or production change in1189.",
+    "Pixel expectation uses the same port drawing helper; native/source text comparison is independent, native rendering parity is not claimed.",
+    "Finite relevant production/harness/SDB pins are not exhaustive dependency/input closure; supported-state snapshots are not native whole-world invariants."
+  ],
+  "stale_snapshot_reconciliation": "Archived final r4 plan describes nine starts/first1189; canonical markers prove all ten starts/reports1180-1189. Preserve it verbatim.",
+  "review_path": "reviews/review-RE-C051-r4.md",
+  "review_sha256": "de4cf07022e44835120a1abe4821657001bef31289164f3fabfffca4512710c8",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C051/task-plan-r4.md",
+      "sha256": "872f76368b6af94ccf1ef4608581e4f709dbd7e34ace747425bc72d7ad37c273"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C051/iteration-reports.md",
+      "sha256": "771eecdd577b7f23032ea38d82de0f8b3abed6d5d060e52157a9bbf3fe97c401"
+    }
+  ],
+  "canonical_iteration_body_sha256": {
+    "1180": "5fbc1a22b5848e6f9d657f7a8691069c05963703e7ad231ba5b5267895a68533",
+    "1181": "e3dc1417c9a3842009615c647708f391746563f7b9255cb63a0e1f850c5021da",
+    "1182": "8f1b4cf0871dce8339e9a23548744cde5f921fbe4fb44506d153391c997bb886",
+    "1183": "59fedf33004c2908ba8a40b368104232b49b680033fc215dae302354ee369efa",
+    "1184": "1e199b6a90c0c5303a38220f49659c59533950209a16cf09e2bcc7dcb3995855",
+    "1185": "6f71420ceff683874065a2c2f3074fc5fd2033476c138e0a13a19d52b875f82d",
+    "1186": "d9d166951a0110fb700fd71bfc511c3fdc0769d7bc9b02c7808cae4b657f3f7c",
+    "1187": "0b123337ba6046c09a4016eca9f1c83012dee1bcdba28a673cd473881cec9904",
+    "1188": "b732cb7e39eddbb6aab8f70185dc77ebcc22ab913c1f7869f999036f8a91e716",
+    "1189": "076a6e12b36faf237d0d774355b2142980a11cf8cc8f15ec0b6e0ca479a4ceea"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; whole archives byte-exact.",
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C051/iteration-reports-through-r1.md": "0865dfa89b47ae2f4c9bf41c1f1a3c7d15e1906962d18d39fa6560c3075b578f",
+    "reviews/archive/RE-C051/iteration-reports-through-r2.md": "3bbe97ec90e3518f7a7ff550c40335c2a4928ddd5d1e2a95db09dfa34c2aca9f",
+    "reviews/archive/RE-C051/iteration-reports-through-r3.md": "afb448c75e5077052e6e552582c451b850cdf23585a5dfba1c20c3c0b81c536d",
+    "reviews/archive/RE-C051/revision1-closure.json": "8e8b9ac611bf3a3030be31e6cadb20affe00a71735f9cdc4ba9162f7ee10b6aa",
+    "reviews/archive/RE-C051/revision2-closure.json": "c5908bfb129cdff12b2a3608837384b32c03f873e0949eca2396b84760d89362",
+    "reviews/archive/RE-C051/revision2-verification.json": "8693d0c5bad64d235fb1ebb9717710bf902f7327b0db451043b895ffd1193bf2",
+    "reviews/archive/RE-C051/revision3-closure.json": "50899b957b7e40a67b4dbd8b9bfb860f51524c671c90654aacfeb5c4b921b47b",
+    "reviews/archive/RE-C051/revision3-verification.json": "1233db13ae1f786c1bacc148c5fe35178cb3ebf6059a54da5636efeab74d6399",
+    "reviews/archive/RE-C051/revision4-verification.json": "038d7d267d91ef79b6ca0a7f3a7e4004bc8f759baa39a0463b1320f2b44ea599",
+    "reviews/archive/RE-C051/task-plan-r1.md": "2ab0d21f52cf8d5e31ea570e451ce1b490761a61fb59c8887b6b79899b767702",
+    "reviews/archive/RE-C051/task-plan-r2.md": "8479bfd1109b4fdfd410ff5f668ff801aa5b85c5b0f38dfa125e7d8ec390460b",
+    "reviews/archive/RE-C051/task-plan-r3.md": "69d950660a27a859fdb3ab1c5b075105ce74a3eecbfeee5848ee7b301ab20c3c"
+  },
+  "acceptance_manifests": [
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale1/acceptance.json",
+      "sha256": "318c63bd5f490481a2064bbc80b22b9f4e64c71467bb5e3a4c34e1e8983115ca",
+      "scale": 1,
+      "phases": 31,
+      "supported_state_comparisons": 19
+    },
+    {
+      "path": "runs/iteration1189-c051-journal-hover/attempt5/scale2/acceptance.json",
+      "sha256": "b99b758e9832d95c64baa422191d94b041e458109b1473f73a8c47ccb4e80cb9",
+      "scale": 2,
+      "phases": 31,
+      "supported_state_comparisons": 19
+    }
+  ],
+  "optimization": "Comparative optimization unmeasured; reported48.4s matrix and51.0s verification are workload durations, not speedup.",
+  "next_cycle": "RE-C052",
+  "next_cycle_N": 4,
+  "next_global_milestone": "G6",
+  "next_baseline_iteration": 1189,
+  "next_review_baseline": 1189,
+  "next_first_iteration": 1190,
+  "next_review_by_iteration": 1193,
+  "next_task": "Distinct native-backed Journal keyboard command through existing live calculated diary; recover real key/action/context producer and prove actual-key both-scale causal recovery/non-mutation/empty-earned diary/continuation/exit. Not a hover continuation or general key system.",
+  "reporter_inputs_path": "reviews/archive/RE-C051/reporter-inputs.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C051/pre-reset-verification.json",
+  "verification_limits": "Retained artifact/source/image and canonical accounting/hash verification only; no RE/runtime/tests/builds/agents/staging/commit. Parent verifies actual bridge, transition and reporting."
+}
