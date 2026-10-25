@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "iteration": 1222,
+  "cycle": "RE-C056 r1/G3",
+  "outcome": "partial",
+  "status": "SOURCE_PIN_VERIFIED; FAREWELL_SCREENSHOT_GATE_REFUSED; NO_REWARD_OR_INVENTORY_CLICK; C056_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-25T13:30:46.536182+00:00",
+  "title": "Source-pin GPanel package and record guarded route refusal",
+  "uncertainty_reduced": [
+    "Configured scripts.pak, disposable base, and disposable work scripts.pak SHA-256 are all 25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46. Configured/base/work scripts.update.3.pak SHA-256 is ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763; the update archive has no gpanel_new.scr override. The exact configured gpanel_new.scr member is 14,771 bytes, SHA-256 f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d.",
+    "The configured member parsed to 45 live objects. Unique OBJECT_ID=1 is visible/enabled GUI_SIMPLE_BUTTON at [12,639,63,21], IMAGE_PRESSED=engineres\\gpanel\\but1, PLAY_ON_CLICK=sounds\\ui\\panel\\inventory; the candidate client point (35,650) lies inside that rectangle. The work-copy package hashes matched after disposable reset before native launch, stayed unchanged before cleanup, and were restored by the final reset. This pins the package available in the launched work tree, not a direct in-memory resource-loader read.",
+    "One disposable native attempt launched GoldenLand PID10036 with Client.dll SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16. Fourteen pre-final route clicks reached the original input routine. The final planned reply at (300,553) was intercepted before sending because the screenshot did not match the expected Kotar farewell and '1. Прощайте.' row; the gate reported mean_abs_luma 12.977524177949709 and accepted=false.",
+    "The visually reviewed pre-reply capture instead shows the earlier Kotar dialogue and visible response '1. И я - один из этих трех да?'. Inner harness screenshots after steps 13 and 14 show no visible page transition following the (300,685) click. No final reply, item reward, inventory hover, inventory HUD click, panel capture, or current-owner item state was observed.",
+    "Cleanup receipt: disposable_reset_after=true, baseline_hashes_match=true, hkcu_restored=true, game_artifacts=[], cleanup_errors=[]; harness stdout reports external_writes=false. A post-run PID filter returned no matching task for PID10036. No production source, permanent tests, package inputs, configuration, or protected roots changed. C056 acceptance remains open."
+  ],
+  "source_identity": {
+    "source_resolver": "replay.host_data.pak_data_dir + replay.pak_reader.Pak + replay.ui_panel.load_ui",
+    "configured_archive": "scripts.pak",
+    "configured_archive_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "update_archive": "scripts.update.3.pak",
+    "update_archive_sha256": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+    "update_archive_member_override": false,
+    "member": "scripts\\ui\\gpanel_new.scr",
+    "member_sha256": "f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d",
+    "member_size": 14771,
+    "live_object_count": 45,
+    "object_id_1": {
+      "OBJECT_TYPE": "GUI_SIMPLE_BUTTON",
+      "OBJECT_VISIBLE": "TRUE",
+      "OBJECT_ENABLED": "TRUE",
+      "rectangle": [12, 639, 63, 21],
+      "IMAGE_PRESSED": "engineres\\gpanel\\but1",
+      "PLAY_ON_CLICK": "sounds\\ui\\panel\\inventory"
+    },
+    "client_click_point_xy": [35, 650],
+    "click_point_inside_declared_rectangle": true,
+    "runtime_work_hashes_at_launch": {
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "scripts.update.3.pak": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763"
+    },
+    "runtime_work_hashes_before_cleanup": {
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "scripts.update.3.pak": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763"
+    },
+    "runtime_work_hashes_after_cleanup": {
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "scripts.update.3.pak": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763"
+    }
+  },
+  "native_observation": {
+    "harness_run": "runs/20261025T134230.133201Z-input-60acf206",
+    "outer_run": "runs/iteration1222-c056-gpanel-source-pinned",
+    "process_pid": 10036,
+    "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "screenshot": "runs/iteration1222-c056-gpanel-source-pinned/screenshots/farewell-open-before-reply.png",
+    "screenshot_sha256": "a24d2ce6f607c72aee38eedf65ce739d8a08f642793ca711e12d8b0e454d60df",
+    "visible_reply": "1. И я - один из этих трех да?",
+    "expected_gate": "Kotar farewell phrase and visible '1. Прощайте.' reply row",
+    "gate": {
+      "dialogue_open": true,
+      "region": [230, 520, 700, 575],
+      "mean_abs_luma": 12.977524177949709,
+      "accepted": false
+    },
+    "ordinary_route_clicks_sent": 14,
+    "final_reply_click_sent": false,
+    "inventory_hover_sent": false,
+    "inventory_hud_click_sent": false,
+    "classification": "GATE_REFUSAL_BEFORE_TARGET_CONSUMER_ACTION"
+  },
+  "implementation": "No production source, permanent tests, native-runtime code, or configuration changed. The one-off probe and retained artifacts are under the iteration run directory; its source pin and screenshot gate stopped before the target inventory action.",
+  "artifacts": {
+    "iteration_report": "runs/iteration1222-c056-gpanel-source-pinned/iteration-report.md",
+    "source_pin": "runs/iteration1222-c056-gpanel-source-pinned/source-pin.json",
+    "execution_manifest": "runs/iteration1222-c056-gpanel-source-pinned/execution-manifest.json",
+    "observation": "runs/iteration1222-c056-gpanel-source-pinned/inventory-observation.json",
+    "harness_stdout": "runs/iteration1222-c056-gpanel-source-pinned/harness-stdout.log",
+    "pinned_member_copy": "runs/iteration1222-c056-gpanel-source-pinned/gpanel_new.scr",
+    "native_manifest": "runs/20261025T134230.133201Z-input-60acf206/manifest.json",
+    "unchanged_dialogue_frames": [
+      "runs/20261025T134230.133201Z-input-60acf206/screenshots/step-013-DRAG.png",
+      "runs/20261025T134230.133201Z-input-60acf206/screenshots/step-014-DRAG.png"
+    ]
+  }
+}

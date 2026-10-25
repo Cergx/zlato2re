@@ -22931,5 +22931,12 @@
     "cycle": "RE-C056 r1/G3",
     "outcome": "partial",
     "status": "EXACT_CONFIGURED_GPanel_OBJECT1_SOURCE_CONFIRMED; OBJECT1_TO_NATIVE_INVENTORY_DISPATCH_UNKNOWN"
+  },
+  "PRODUCT_ITERATION_1222_C056_GPANEL_SOURCE_PINNED_ROUTE_REFUSED": {
+    "evidence_file": "evidence/product-iteration-1222.json",
+    "sha256": "fefa4455c9920910cc1caadb58b934e7494ca07baa300f8b52819d4311f905bd",
+    "cycle": "RE-C056 r1/G3",
+    "outcome": "partial",
+    "status": "SOURCE_PIN_VERIFIED; FAREWELL_SCREENSHOT_GATE_REFUSED; NO_REWARD_OR_INVENTORY_CLICK; C056_ACCEPTANCE_OPEN"
   }
 }

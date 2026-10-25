@@ -55,3 +55,19 @@ The retained screenshot-gated Iteration887 probe hovered and clicked (35,650), i
 
 Next: resolve the object1 event-to-native-state route or run the exact source-pinned screenshot-gated native control; then connect only the proven action to the existing current-owner inspector. C056 remains open; iteration1222 is next, review due by1224.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1222, "iteration_id": "Iteration1222", "cycle_id": "RE-C056", "started_utc": "2026-10-25T13:30:46.536182+00:00"} -->
+
+<!-- re-report {"iteration": 1222, "iteration_id": "Iteration1222", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278"} -->
+# Iteration1222 — source-pinned GPanel route gate
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r1/G3, 2/4 starts since baseline1220. **Started:** 2026-10-25T13:30:46.536182+00:00.
+
+The configured `scripts.pak` SHA-256 `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46`, `scripts.update.3.pak` SHA-256 `ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763`, and `gpanel_new.scr` member SHA-256 `f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d` matched configured inputs and disposable base/work packages. The parsed live population had 45 objects; unique `OBJECT_ID=1` was visible/enabled `GUI_SIMPLE_BUTTON`, rect `(12,639,63,21)`, `IMAGE_PRESSED=engineres\\gpanel\\but1`, `PLAY_ON_CLICK=sounds\\ui\\panel\\inventory`; `scripts.update.3.pak` had no member override. Work-copy package hashes matched after reset before launch and remained unchanged before cleanup. This pins the package available in the launched disposable work tree; no in-memory resource-loader read was made.
+
+One bounded native attempt launched Client.dll SHA-256 `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16` in the disposable runtime. Fourteen route clicks were sent. The final planned reply click at `(300,553)` was intercepted and refused by the screenshot gate: the expected Kotar farewell / `1. Прощайте.` row was absent (mean luma error 12.9775). The visually reviewed screenshot instead shows the earlier dialogue ending with `1. И я - один из этих трех да?`. Captures after route steps 13 and 14 show no visible page transition after the `(300,685)` click. No final reply, reward notification, inventory hover, or HUD click was sent; no panel or current-owner item state was captured. The historical Iteration887 panel remains only cross-run coordinate correlation, not source-pinned behavior.
+
+Cleanup evidence: native harness status FAILED at the gate; `hkcu_restored=true`, `disposable_reset_after=true`, `cleanup_errors=[]`, no game artifacts, baseline hashes matched, and stdout reports `external_writes=false`. A post-run PID filter found no task for GoldenLand PID10036. No production source, permanent tests, package inputs, configuration, or protected roots changed. The one-off probe and all run artifacts remain under `runs/iteration1222-c056-gpanel-source-pinned/` and `runs/20261025T134230.133201Z-input-60acf206/`.
+
+**Next:** do not replay the stale `(300,685)` route blindly. Recover the visible reply-row hit area and gate that exact page before one grounded transition; only continue toward the reward and HUD control after fresh screenshot gates. C056 acceptance remains open.
+<!-- /re-report -->
