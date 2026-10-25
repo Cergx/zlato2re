@@ -86,3 +86,15 @@ The retained result is `runs/iteration1236-c058-boundary-audit/attempt2/smoke-re
 
 No GoldenLand/DXWnd run; all calculated gameplay remains PORT_ONLY. C058 acceptance and project completion are not claimed. Next: verify deferred quest-callback behavior around replacing the session.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1238, "iteration_id": "Iteration1238", "cycle_id": "RE-C058", "started_utc": "2026-10-25T23:34:59.400903+00:00"} -->
+
+<!-- re-report {"iteration": 1238, "iteration_id": "Iteration1238", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "b26e403bb93726f5aca69d31451e435bd38b5a3368edf888b0baa518f251114e"} -->
+# Iteration1238 — C058 deferred quest callback safety
+
+**Outcome: PARTIAL.** `receive_calculated_close` queues the current quest requests and schedules `root.after_idle(pull_quest_registrations)`; restart readiness refuses while requests remain pending. The callback reads `state['current_quests']` at execution.
+
+Extended the retained actual-Tk PORT_ONLY observer. At fitted scales1/2, it captured the actual first-session drain callback, let normal Tk delivery drain the old request, then replayed that exact callable after session replacement. In both runs the new quest/diary identities, pending count, roots and session signature remained unchanged. Fresh progression then earned root482/child483; the visible Journal matched the new diary. Both routes passed with 19 visible clicks, one live clock poll and clean Quit/root/foreground/cursor cleanup. Source pins (62 entries) and configured archive hashes matched before/after; the viewer exited. No GoldenLand/DXWnd.
+
+Evidence: `evidence/product-iteration-1238.json`; `runs/iteration1238-c058-quest-callback/attempt1/acceptance-result.json` (SHA256 `20b55e194e1a99848a6d405f268ddfaf8f24f62a017055e59929a494c09afd04`). The callback was replayed after its ordinary drain, not while old work remained pending; this proves PORT_ONLY stale-call safety, not native timing. C058 acceptance remains open. No production-code change.
+<!-- /re-report -->

@@ -22973,5 +22973,12 @@
     "outcome": "PARTIAL",
     "finding": "Implemented a PORT_ONLY restart at settled closed_initial/closed_repeat boundaries. Real fitted Tk acceptance passed at scales1/2: missing packaged-input refusal preserved the earned session, exact restore/retry succeeded, fresh route re-earned one 1019 and matching Journal/diary state, retained repeat and pan/resize/refit worked, and second restart returned the fresh initial page. Four focused tests passed. Native game/DXWnd were not run; whole cycle acceptance remains open.",
     "evidence": "evidence/product-iteration-1237.json; runs/iteration1237-c058-kotar-restart/attempt18/acceptance-result.json"
+  },
+  "PRODUCT_ITERATION_1238_C058_QUEST_CALLBACK": {
+    "iteration": 1238,
+    "cycle": "RE-C058 r1/G1",
+    "outcome": "PARTIAL",
+    "finding": "The actual Tk observer retained the first session’s scheduled pull_quest_registrations callback, allowed normal drain, and replayed that exact callable after successful restart at fitted scales1/2. The replacement session remained unchanged and empty; fresh root482/child483 quest/diary state then appeared in the current Journal. The restart gate refuses while old requests are pending, so this is PORT_ONLY stale-call replay evidence, not delayed native callback timing.",
+    "evidence": "evidence/product-iteration-1238.json; runs/iteration1238-c058-quest-callback/attempt1/acceptance-result.json"
   }
 }

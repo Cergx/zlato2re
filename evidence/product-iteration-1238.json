@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "iteration": 1238,
+  "cycle": "RE-C058 r1/G1",
+  "title": "Verify deferred quest callback safety after Kotar restart",
+  "started_utc": "2026-10-25T23:34:59.400903+00:00",
+  "outcome": "partial",
+  "status": "REAL_TK_STALE_QUEST_CALLBACK_REPLAY_PASS_SCALE1_2; CYCLE_ACCEPTANCE_REMAINS_OPEN",
+  "checks": {
+    "deferred_callback_contract": {
+      "status": "PASS",
+      "static_path": "replay/input_play.py:receive_calculated_close enqueues current_quests and schedules root.after_idle(pull_quest_registrations); pull_quest_registrations obtains current_quests from state at execution. _kotar_checkpoint_ready refuses restart while current_quests.pending is nonempty.",
+      "observer": "The retained actual Tk observer captured the exact scheduled pull_quest_registrations function from the first session. Normal Tk delivery drained its request before the restart gate admitted replacement. After successful restart, the same retained function reference was replayed at both fitted scales against the new empty session.",
+      "observed": "The replacement quest and diary object identities, pending count, root collections and session signature remained unchanged; new quest/diary roots remained empty. Fresh progression then earned one quest root482/child483, and the visible Journal title/text matched the current diary at scales1/2.",
+      "scope": "PORT_ONLY calculated viewer behavior; this is retained-callback replay after its ordinary drain, not evidence that a still-pending Tk/native callback can cross the restart boundary. The gate prevents restart while requests remain pending."
+    },
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual fitted Tk input_play viewer with visible Win32 pointer input; PORT_ONLY; no GoldenLand/DXWnd process launched.",
+      "run": "runs/iteration1238-c058-quest-callback/attempt1/acceptance-result.json",
+      "result_sha256": "20b55e194e1a99848a6d405f268ddfaf8f24f62a017055e59929a494c09afd04",
+      "scales": [1, 2],
+      "clicks_per_scale": 19,
+      "stale_deferred_quest_callback_replay_noop": true,
+      "current_diary_journal_agreement": true,
+      "clock_poll_pending_during_play": 1,
+      "clock_poll_after_quit": 0,
+      "Tk_root_destroyed": true,
+      "foreground_and_cursor_restored": true,
+      "viewer_pid_9364_absent_after_run": true
+    },
+    "provenance": {
+      "source_identity_count": 62,
+      "source_identity_before_equals_after": true,
+      "configured_archives_before_equals_after": true,
+      "configured_scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "final_harness_sha256": "50c350aee5d8bdcb6d81545b9774a1576b80dbaa4ab203b7067fda2aa405e852",
+      "builder_sha256": "175590e4ca3a86567d587e41ccfa75fd36c743a635293e0994e52c465a659fcc"
+    },
+    "attempt_history": [
+      "The first builder invocation failed because the run-directory script lacked the repository root on sys.path; the builder was corrected to resolve its root and import automation.host_paths before it generated the harness.",
+      "The generated builder and harness passed py_compile; the scale1/scale2 actual Tk acceptance then passed in attempt1."
+    ]
+  },
+  "implementation": {
+    "production_change": false,
+    "permanent_test_change": false,
+    "consumer_regression": "runs/iteration1238-c058-quest-callback/viewer_verify.py extends the retained real-Tk observer with the stale quest-drain replay assertion."
+  },
+  "limitations": [
+    "Replaying the retained callback after its normal drain establishes that this callable reads the replacement session and does not leak old registration into its empty quest/diary state; it does not establish native callback timing or delayed execution while old requests are pending.",
+    "All dialogue, restart, quest and Journal behavior remains PORT_ONLY. C058 acceptance and whole-project completion remain open."
+  ]
+}
