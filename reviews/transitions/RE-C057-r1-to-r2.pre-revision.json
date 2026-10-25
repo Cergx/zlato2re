@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "recorded_utc": "2026-10-25T19:44:28.987388+00:00",
+  "cycle_id": "RE-C057",
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1231,
+    1232
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r1.md",
+      "sha256": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r1.md",
+      "sha256": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision1-closure.json",
+      "sha256": "cef4fd688006483f546366404de8325259016379dc2b0f56a76930bca1479941"
+    }
+  ],
+  "original_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b5ca9837a2b09aa5513c99f356a7dec52d9d6e729d2de029ed56b316c32b6254",
+    "AUTONOMOUS_RE_REPORTS.md": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1496ac64288eabdf6b3a7d716f48cb28602ef4a019636c27760bddcdfc6d3970"
+  },
+  "nonowner_before_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "a441690b102e9bb74acf11b53c2f6c5971a055422e599b62635957a8c884ce11",
+    "reviews/workflow-status.json": "b40d18bf3dd73f21d1925edcb51d79100a6665316e0a90557c16a53e891ecbac",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81416af734426da26a77c2a2cf2ab1313367827d818e5d6ca2c24c71eabf96d4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "replay/README.md": "0e4ca10ac5d6848fee2061f8717ca36429277f2f43e29c15231d071e6d87fe4f",
+    "evidence/product-iteration-1231.json": "4cc2430bd2a180f1b971e8942cda37d694f40fed63675dc119c32d73f0f57478",
+    "evidence/product-iteration-1232.json": "662a87e23f8da17bf46926c8096b317140c8e9d02e07f903b7d1296c777697a1"
+  },
+  "reports_after_first_line_sha256": "3a5c9c43b3b08a4efee0eb3389a0987d9fe77e59dc0b0b21e5e844841dca4356",
+  "review_path": "reviews/review-RE-C057-r1.md",
+  "review_sha256": "1fc36c6011113dbb96adc0b9ed9faefaba37a996422a2c138838fbe82d8668b8",
+  "ready_receipt": "reviews/transitions/RE-C057-r1-to-r2.json",
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_instruction": "Pending review blocks RE. Preserve both starts/reports; finish same revision and write ready receipt last. Do not activate a new cycle or dispatch reporting."
+}

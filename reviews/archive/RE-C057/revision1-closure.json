@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C057",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1230,
+  "old_review_baseline": 1230,
+  "old_N": 3,
+  "new_review_baseline": 1232,
+  "new_N": 3,
+  "iterations": [
+    1231,
+    1232
+  ],
+  "iteration_range": [
+    1231,
+    1232
+  ],
+  "counted_starts": 2,
+  "finalized_reports": 2,
+  "completed_iteration_ids": [
+    1231,
+    1232
+  ],
+  "partial_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "canonical_iteration_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 8,
+  "unused_r1_interval_starts": 1,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C057-r1.md",
+  "review_sha256": "1fc36c6011113dbb96adc0b9ed9faefaba37a996422a2c138838fbe82d8668b8",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r1.md",
+      "sha256": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r1.md",
+      "sha256": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06"
+    }
+  ],
+  "retained_acceptance_checks": [
+    {
+      "manifest": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/run.json",
+      "manifest_sha256": "9d28255cb896869fdd1c19c43ec920d52f1d04bde1231eb42fa5751a0eecaeeb",
+      "pins_equal": true,
+      "pins_sha256": "7b6a6c7995fbc60e4f52d5db2f5fbe35bd96008aa1807496c3721f1eb293b32c",
+      "all_referenced_screenshot_hashes_verified": true,
+      "access_snapshots_equal": true,
+      "dialogue_baseline": {
+        "index": "None",
+        "page_kind": "None",
+        "page": "None",
+        "delivery": "None",
+        "presentation_closed": true,
+        "presentation_cached_id": "None",
+        "presentation_mirror_id": "None",
+        "presentation_content": "None"
+      },
+      "pointer_click_names": [
+        "ordinary-pan-view-right",
+        "open-inventory-preview",
+        "select-current-owner-record",
+        "close-inventory-preview",
+        "reopen-inventory-preview",
+        "final-close-inventory-preview",
+        "visible-quit-viewer"
+      ],
+      "reopen_click_count": 1,
+      "clean_teardown": true
+    },
+    {
+      "manifest": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/run.json",
+      "manifest_sha256": "a5948507ae7a87ae8b2b095f79c5925d141a02fdb9c343e7fb9eb8975b56607c",
+      "pins_equal": true,
+      "pins_sha256": "b25ab36a1678f32d226709cf707ad0538f0a2a0335411637d76c64ac66e85dae",
+      "all_referenced_screenshot_hashes_verified": true,
+      "access_snapshots_equal": true,
+      "dialogue_baseline": {
+        "index": "None",
+        "page_kind": "None",
+        "page": "None",
+        "delivery": "None",
+        "presentation_closed": true,
+        "presentation_cached_id": "None",
+        "presentation_mirror_id": "None",
+        "presentation_content": "None"
+      },
+      "pointer_click_names": [
+        "ordinary-pan-view-right",
+        "open-inventory-preview",
+        "select-current-owner-record",
+        "close-inventory-preview",
+        "reopen-inventory-preview",
+        "final-close-inventory-preview",
+        "visible-quit-viewer"
+      ],
+      "reopen_click_count": 1,
+      "clean_teardown": true
+    }
+  ],
+  "outcome": "Both-scale ordinary details and real resize/restoration are useful completed milestones; retained dialogue is absent and each route has only one reopen, not the original joined two-cycle initial-page contract. Revise the same observing route without weakening acceptance or reopening C056."
+}

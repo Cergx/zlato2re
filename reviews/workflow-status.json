@@ -2,40 +2,31 @@
   "schema": 1,
   "active_cycle": "RE-C057",
   "last_transition": {
-    "id": "RE-C056-to-RE-C057",
-    "receipt": "reviews/transitions/RE-C056-to-RE-C057.json"
+    "id": "RE-C057-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C057-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C057",
-    "reason": "C057 both-scale ordinary Tk consumer acceptance achieved in Iteration1232; independently review the acceptance evidence and issue an executable cycle decision under r1/G6/N3",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C056",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C056-r2.md",
-    "receipt": "reviews/transitions/RE-C056-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C056/revision2-closure.json",
+    "cycle_id": "RE-C057",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C057-r1.md",
+    "receipt": "reviews/transitions/RE-C057-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C057/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261025T170043Z-4b20edff",
-    "decision": "extend_budget",
+    "agent_id": "20261025T194202Z-3d27c5b8",
+    "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 2,
-      "review_baseline": 1228,
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1232,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1221,
-        1222,
-        1223,
-        1224,
-        1225,
-        1226,
-        1227,
-        1228
+        1231,
+        1232
       ]
     }
   }

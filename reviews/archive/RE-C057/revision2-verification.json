@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_preservation_verification",
+  "cycle_id": "RE-C057",
+  "old_revision": 1,
+  "next_revision": 2,
+  "recorded_utc": "2026-10-25T19:45:59.563927+00:00",
+  "decision": "revise_approach",
+  "archive_byte_equality_verified": true,
+  "reports_after_first_line_byte_equal": true,
+  "canonical_bodies_and_hashes_preserved": true,
+  "preserved_iterations": [
+    1231,
+    1232
+  ],
+  "recorded_outcomes": {
+    "1231": "completed",
+    "1232": "completed"
+  },
+  "canonical_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9"
+  },
+  "unchanged_dependent_steps_sha256": "298fe2cb2a0d57637f7d0a69da648462080fbccdc76751089a2940d256994d72",
+  "unchanged_observable_acceptance_section_sha256": "37fff7413d321e599b949ce6283a1f6014c0d2db918b054c6c2641cd6fd19e2c",
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "a441690b102e9bb74acf11b53c2f6c5971a055422e599b62635957a8c884ce11",
+    "reviews/workflow-status.json": "b40d18bf3dd73f21d1925edcb51d79100a6665316e0a90557c16a53e891ecbac",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81416af734426da26a77c2a2cf2ab1313367827d818e5d6ca2c24c71eabf96d4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "replay/README.md": "0e4ca10ac5d6848fee2061f8717ca36429277f2f43e29c15231d071e6d87fe4f",
+    "evidence/product-iteration-1231.json": "4cc2430bd2a180f1b971e8942cda37d694f40fed63675dc119c32d73f0f57478",
+    "evidence/product-iteration-1232.json": "662a87e23f8da17bf46926c8096b317140c8e9d02e07f903b7d1296c777697a1"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r1.md",
+      "sha256": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r1.md",
+      "sha256": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision1-closure.json",
+      "sha256": "cef4fd688006483f546366404de8325259016379dc2b0f56a76930bca1479941"
+    }
+  ],
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "cc5da6593b0f4df66f4389929ce7cf29b17b9b5ce0b3d21389fed127bb9df2a7",
+    "AUTONOMOUS_RE_REPORTS.md": "98611ace28494c83a90d430eedffae43aecfd54e0d44df4017fe34279e4b269f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8ddf272b1216c0d58919fc5d313d510213a437c25f0add7d5df08c60e6bf5f9a",
+    "reviews/review-RE-C057-r1.md": "1fc36c6011113dbb96adc0b9ed9faefaba37a996422a2c138838fbe82d8668b8"
+  },
+  "retained_positive_checks": [
+    {
+      "manifest": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/run.json",
+      "manifest_sha256": "9d28255cb896869fdd1c19c43ec920d52f1d04bde1231eb42fa5751a0eecaeeb",
+      "pins_equal": true,
+      "pins_sha256": "7b6a6c7995fbc60e4f52d5db2f5fbe35bd96008aa1807496c3721f1eb293b32c",
+      "all_referenced_screenshot_hashes_verified": true,
+      "access_snapshots_equal": true,
+      "dialogue_baseline": {
+        "index": "None",
+        "page_kind": "None",
+        "page": "None",
+        "delivery": "None",
+        "presentation_closed": true,
+        "presentation_cached_id": "None",
+        "presentation_mirror_id": "None",
+        "presentation_content": "None"
+      },
+      "pointer_click_names": [
+        "ordinary-pan-view-right",
+        "open-inventory-preview",
+        "select-current-owner-record",
+        "close-inventory-preview",
+        "reopen-inventory-preview",
+        "final-close-inventory-preview",
+        "visible-quit-viewer"
+      ],
+      "reopen_click_count": 1,
+      "clean_teardown": true
+    },
+    {
+      "manifest": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/run.json",
+      "manifest_sha256": "a5948507ae7a87ae8b2b095f79c5925d141a02fdb9c343e7fb9eb8975b56607c",
+      "pins_equal": true,
+      "pins_sha256": "b25ab36a1678f32d226709cf707ad0538f0a2a0335411637d76c64ac66e85dae",
+      "all_referenced_screenshot_hashes_verified": true,
+      "access_snapshots_equal": true,
+      "dialogue_baseline": {
+        "index": "None",
+        "page_kind": "None",
+        "page": "None",
+        "delivery": "None",
+        "presentation_closed": true,
+        "presentation_cached_id": "None",
+        "presentation_mirror_id": "None",
+        "presentation_content": "None"
+      },
+      "pointer_click_names": [
+        "ordinary-pan-view-right",
+        "open-inventory-preview",
+        "select-current-owner-record",
+        "close-inventory-preview",
+        "reopen-inventory-preview",
+        "final-close-inventory-preview",
+        "visible-quit-viewer"
+      ],
+      "reopen_click_count": 1,
+      "clean_teardown": true
+    }
+  ],
+  "retained_failed_run": {
+    "manifest": "runs/iteration1232-c057-pan-reflow/attempt13/scale2/run.json",
+    "manifest_sha256": "2ca04e0bf043911ef38cec8493e1f2b1efa261838aa724e06b37ead3f288772c",
+    "status": "FAIL",
+    "events": [],
+    "pins_equal": true,
+    "mainloop_returned": true,
+    "root_destroyed": true,
+    "foreground_restore_matched": false,
+    "cursor_restore_matched": false
+  },
+  "visual_inspection": [
+    "attempt13/scale1/owner-summary-visible.png",
+    "attempt13/scale1/selected-detail-text-visible.png",
+    "attempt14/scale2/owner-summary-visible.png",
+    "attempt14/scale2/selected-detail-text-visible.png"
+  ],
+  "verification_limits": "Retained artifacts, selective source/visual inspection, canonical accounting and hashes only. No runtime, RE, tests/builds, implementation, other agents, lifecycle application, staging or commit. Parent owns bridge verification and verify-revision/revise after specialist completion."
+}

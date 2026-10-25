@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C057-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C057",
+  "next_cycle": "RE-C057",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1232,
+  "preserved_iterations": [
+    1231,
+    1232
+  ],
+  "review_path": "reviews/review-RE-C057-r1.md",
+  "review_sha256": "1fc36c6011113dbb96adc0b9ed9faefaba37a996422a2c138838fbe82d8668b8",
+  "next_plan_sha256": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c",
+  "global_plan_sha256": "cc5da6593b0f4df66f4389929ce7cf29b17b9b5ce0b3d21389fed127bb9df2a7",
+  "user_actions_sha256": "8ddf272b1216c0d58919fc5d313d510213a437c25f0add7d5df08c60e6bf5f9a",
+  "reports_sha256": "98611ace28494c83a90d430eedffae43aecfd54e0d44df4017fe34279e4b269f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r1.md",
+      "sha256": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r1.md",
+      "sha256": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision1-closure.json",
+      "sha256": "cef4fd688006483f546366404de8325259016379dc2b0f56a76930bca1479941"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C057/revision1-closure.json",
+  "disposition_sha256": "cef4fd688006483f546366404de8325259016379dc2b0f56a76930bca1479941",
+  "verification_path": "reviews/archive/RE-C057/revision2-verification.json",
+  "verification_sha256": "d8e5982dc54f8510d04771062c6b90ae2ef0bd0f8603b63f3560b37c7f4d8109",
+  "recovery_path": "reviews/transitions/RE-C057-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "89a27e864e63b02931c3f4939711951a5c16f98fa4cd854862142bf6f755bf91",
+  "baseline_iteration": 1230,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 2,
+  "completed_iterations": [
+    1231,
+    1232
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1233,
+  "review_by_iteration": 1235,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C056-to-RE-C057.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "remaining_acceptance_gap": "Both accepted runs preserved no active page/delivery and made only one reopen after pan/resize. Establish nonempty admitted initial page through visible Start; demonstrate two close/reopen cycles and joined before/after ordinary navigation at both scales, without replying.",
+  "state_alignment": [
+    "Retain high-water1232 and canonical COMPLETED1231/1232 as useful milestones; C057 full acceptance is OPEN, not achieved. Preserve serial resize/navigation positives and failed overlap attempt.",
+    "C057r2/G6,N3,original baseline1230/review1232;2/10 starts consumed,eight remain;next1233/reviewby1235.",
+    "After actual bridge verification and verify-revision, align sole NEXT to the nonempty admitted-initial-page/two-close-reopen joined before/after navigation route, then apply revise and recheck live gates.",
+    "No cycle-close activation,report reset or reporter;acknowledged C056/C055 history and all parked verdicts unchanged."
+  ],
+  "default_commands": [
+    "Verify actual specialist bridge role,definition,success,usage,nonempty result and persist actual agent_id under default status ownership.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C057-r1-to-r2.json",
+    "Align factual STATE/sole NEXT under default ownership.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C057-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C057-r1.md",
+    "reviews/archive/RE-C057/task-plan-r1.md",
+    "reviews/archive/RE-C057/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C057/revision1-closure.json",
+    "reviews/archive/RE-C057/revision2-verification.json",
+    "reviews/transitions/RE-C057-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C057-r1-to-r2.json"
+  ],
+  "report_metadata_note": "Only required first machine header changed. Every remaining byte,start marker and canonical body is unchanged;review qualifies the original completed1232 cycle-acceptance claim without rewriting it.",
+  "verification_limits": "Retained artifacts, selective source/visual inspection, canonical accounting and hashes only. No runtime, RE, tests/builds, implementation, other agents, lifecycle application, staging or commit. Parent owns bridge verification and verify-revision/revise after specialist completion.",
+  "routing_usage_verification": "Parent independently verifies exact specialist @slow invocation,definition identity,successful execution,actual usage and nonempty result. Self-label is not routing evidence;no mapping change."
+}

@@ -231,15 +231,20 @@ No C056r4 or renamed missing-edge campaign;park original acceptance honestly.
 Review:reviews/review-RE-C056-r3.md;final archives:reviews/archive/RE-C056/.
 1226 historical C0551220 attempt2 overwrite stays recorded;that directory is not
 intact reusable evidence. C055 verdict unchanged;no artifact/receipt repair.
-**RE-C057r1/G6,N3**,ordinary fitted details-pane navigation,baseline/review1230,
-first1231/reviewby1233. DISTINCT independently useful wheel/scrollbar navigation
-through dynamically packed content and exposed controls at both fitted scales,
-before/after pan/reflow. Reuse existing details canvas and visible preview control;
-audit ordinary reachability first,fix only demonstrated defects,then observe
-whole-client readable content and real pointer transitions. A wrong inherited
-harness assumption is not a product bug. No C056 HUD/source/lifecycle matrix,
-new inventory engine,full historical acceptance harness or native UI parity.
-No user-only blocker;optimization unmeasured;whole project incomplete.
+**RE-C057r2/G6,N3**,SAME ordinary fitted details-pane navigation outcome,
+original baseline1230/review1232,first unused1233/reviewby1235. Preserve BOTH
+COMPLETED milestones1231/1232,2/10 consumed,eight remain,no unfinished IDs.
+1232 proves real resize/refit/restoration and readable dynamic owner details with
+wheel/thumb,pan and clean serial scale1/2 exits. But both page/delivery snapshots
+are None and the route has one reopen only,after pan/reflow. Original initial-page
+continuity,two close/reopens and final joined before/after navigation are OPEN.
+Decision:revise_approach,acceptance_met:false,cycle_closed:false,project_complete:false.
+Use existing admitted Kotar Start WITHOUT reply and narrowly extend the ordinary
+observer to the original non-vacuous contract at both scales. No C056 HUD/source/
+lifecycle matrix,native run,new inventory subsystem or historical-matrix copy.
+Attempt13/scale2 overlap remains failed;serial14 is positive. No report reset,
+cycle rename or reporter. Review:reviews/review-RE-C057-r1.md. No user-only blocker;
+optimization unmeasured;whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -330,7 +335,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1230;parent aligns NEXT after verified transition/reporting.
+STATE retains sole NEXT/high-water1232;parent aligns NEXT after verified C057 revision.
 
 ## Objective and completion criteria
 
@@ -392,8 +397,10 @@ dismissal/re-entry action closes COMPLETED at6/10 with full bounded consumer pro
 Both policies remain PORT_ONLY,not native pause/cancellation or natural admission.
 C055 closes its distinct readable fitted dialogue outcome COMPLETED at5/10.
 C056's inventory HUD→live-owner inspection outcome closes PARTIAL at10/10;
-its missing causal/source/lifecycle acceptance stays parked. C057 selects the
+its missing causal/source/lifecycle acceptance stays parked. C057 retains the
 distinct ordinary fitted details-pane navigation contract,not renamed C056 proof.
+Its r2 preserves useful resize/navigation positives but requires a nonempty initial
+page/delivery and two close/reopen cycles in the joined both-scale before/after route.
 Neither outcome reopens accepted dismissal or parked partial-cycle acceptance.
 
 ## Strategy and major blockers
@@ -1193,3 +1200,16 @@ untouched;REPORTS first machine header alone advances to r2/review1224/N4 under
 required in-cycle protocol;all remaining bytes/canonical reports stay verbatim.
 No runtime/RE/tests/builds/agents/staging/commit/driver launch by reviewer.
 Stable LOOP policy is not stale and needs no edit. Only operator clears STOP.
+
+### Current C057 in-cycle review handoff
+
+C057r1 reviewed after1232:revise_approach,cycle_closed:false,acceptance_met:false.
+Same outcome/revision2/G6,N3,original baseline1230/review1232,next1233/by1235;
+all1231/1232 starts and canonical COMPLETED milestone reports stay counted.
+Verbatim r1 plan/reports and open-cycle disposition:reviews/archive/RE-C057/.
+Recovery:reviews/transitions/RE-C057-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C057-r1-to-r2.json.
+Default verifies actual bridge/agent_id,verify-revision,aligns STATE/sole NEXT,
+revise/status. No cycle-close activation,REPORTS reset or closed-cycle reporter.
+Next is the admitted-initial-page/two-close-reopen joined ordinary navigation
+route,not a new source/native/owner campaign. No new permission or user blocker.

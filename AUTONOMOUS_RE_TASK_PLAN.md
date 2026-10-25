@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C057","revision":1,"status":"active","type":"ordinary fitted details-pane navigation","global_milestone":"G6","baseline_iteration":1230,"review_baseline":1230,"N":3,"latest_review":"reviews/review-RE-C056-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C057","revision":2,"status":"active","type":"ordinary fitted details-pane navigation","global_milestone":"G6","baseline_iteration":1230,"review_baseline":1232,"N":3,"latest_review":"reviews/review-RE-C057-r1.md"} -->
 
 # RE-C057 — Ordinary navigation reaches changing fitted details
 
@@ -11,9 +11,12 @@ Use real wheel/scrollbar input and the existing visible inventory preview contro
 as a dynamic-content consumer. This is independently useful PORT_ONLY presentation,
 not C056's inventory-HUD integration, another inventory model or native UI parity.
 
-C057r1/G6,N3,baseline/review1230,zero starts/reports. First1231;review by1233
-or a standing early criterion. N budgets dependent milestones,not one query or
-assertion per iteration;hard maximum10 unique starts includes failures/interruption.
+C057r2/G6,N3,original baseline1230,review baseline1232. Preserve BOTH unique
+starts1231/1232 and their canonical COMPLETED milestone reports;2/10 consumed,
+eight cycle starts remain,no unfinished IDs. First unused1233;review by1235 or
+a standing early criterion. r1 used2/3;its early achievement claim was reviewed
+as incomplete,not a failed milestone or a closed cycle. No accounting reset.
+N budgets dependent milestones,not one assertion per start;hard maximum10.
 
 C056 CLOSED PARTIAL finalr3/G3,acceptance_met:false,project_complete:false.
 All ten starts1221–1230 have canonical PARTIAL reports;no unfinished IDs;
@@ -121,6 +124,46 @@ with ordinary navigation and PORT_ONLY limits. If no product change,record the
 working route and observation correction without claiming a new game capability.
 Optimization unmeasured unless an actual baseline/comparison is retained.
 
+## r2 remaining route — original acceptance unchanged
+
+Independent review:reviews/review-RE-C057-r1.md.1232's accepted attempt13/scale1
+and serial attempt14/scale2 prove real pan,HWND resize/refit/restoration,readable
+owner summary/row/detail,wheel/thumb,one reopen and clean visible Quit. The
+production Configure refit is useful PORT_ONLY behavior;do not re-prove a bug
+merely because this review found an observing-route omission.
+
+Both accepted access_baseline.dialogue snapshots have page/delivery/content=None
+and presentation_closed=true;no admitted Kotar Start click occurred. The pointer
+route contains only open→select→close→reopen→final-close,not TWO close/reopen
+cycles. Navigation begins AFTER pan/resize/restoration.1231's earlier scale1
+baseline does not join the final both-scale before/after route. Empty-page equality
+cannot discharge step3's explicit initial-page/active-delivery preservation.
+Do not count initial open as reopen or relabel these absent observations as passed.
+
+1. Audit/reuse the actual initial-page,resize and content callers;extend the
+   existing observer narrowly in fresh paths. Use the visible Start admitted
+   Kotar control and record nonempty live initial page,active delivery and
+   presentation before navigation. No reply,reward,private seeding or native run.
+2. In that SAME session at each fitted scale,exercise real wheel/scrollbar and
+   exposed controls through readable owner summary,current-owner row and detail;
+   complete two explicit close→reopen cycles. Demonstrate ordinary navigation
+   before pan/reflow and repeat after actual pan,HWND resize and restoration,
+   retaining the initial page/delivery and modeled owner/script/quest/diary.
+   Sequential text views are sufficient;all original visibility/input guards
+   remain. Repair production only if the actual consumer demonstrates a defect.
+3. Join both scales SERIALly on one pinned revision;capture before/after pins
+   even on failure,full-client images and exact transitions,visible Quit and
+   identity-bound original-mainloop/root/foreground/cursor cleanup. Do not create
+   one iteration per arm or copy the old six-route acceptance harness.
+
+Attempt13/scale2 remains a retained failure:overlap,foreground refusal before
+input,events=[],unverified foreground/cursor restoration. Serial attempt14/scale2
+is the positive. Equal owner/script snapshots are supported;the flag
+rng_state_retained_in_viewer:false is not a sampled RNG state. Keep unavailable
+internals honest;no new RNG subsystem is required.536 existing tests were reported
+passed;default runs relevant checks after any actual code change,not new wiring tests.
+Optimization unmeasured. This is the SAME C057 outcome,not a successor campaign.
+
 ## Boundaries, ownership and review
 
 No new inventory HUD/source/callback hunt,native layout,grant/equip/use/trade,
@@ -133,7 +176,7 @@ Strategist owns plans/review/archives/reset/transition;reporter owns RESULTS_RU.
 This reviewer performs no implementation,RE,runtime,tests/builds,other agents,
 application,staging or commit. LOOP stable;no policy change.
 
-Review at3 new starts/by1233,or early ONLY on achieved outcome,materially
+Review at3 new starts after1232/by1235,or early ONLY on achieved outcome,materially
 invalidated route/scope,necessary protected-file change or repeated equivalent
 failure without useful in-plan alternative. Local observing repairs and needed
 source/caller changes remain default's work,not review-per-obstacle.
@@ -144,18 +187,20 @@ Common STOP/mode/single-primary/accounting/review/reporting gates apply;only ope
 clears STOP. No new approval gate,driver,watcher,role mapping or UAC bypass.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only prerequisite.
 
-## Genuine close handoff
+## In-cycle revision handoff
 
-Review:reviews/review-RE-C056-r3.md;decision:close_partial.
-Final C056r3 plan and all ten reports archived VERBATIM BEFORE reset under
-reviews/archive/RE-C056/;closure.json preserves ten starts,body hashes,prior
-revision artifacts and correction. Verification:pre-reset-verification.json.
-Recovery:reviews/transitions/RE-C056-to-RE-C057.pre-transition.json.
-Ready receipt LAST:reviews/transitions/RE-C056-to-RE-C057.json.
-Closed-cycle reporter inputs:reviews/archive/RE-C056/reporter-inputs.json.
+Review:reviews/review-RE-C057-r1.md;decision:revise_approach,acceptance_met:false,
+cycle_closed:false,project_complete:false. No C057 cycle close or reporter.
+Verbatim r1 plan/reports archived BEFORE replacement under reviews/archive/RE-C057/;
+revision1-closure.json preserves1231/1232,canonical body hashes and open-cycle status.
+Recovery:reviews/transitions/RE-C057-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C057-r1-to-r2.json.
+REPORTS changes only its first machine header;all later bytes remain unchanged.
 
-Default verifies actual fresh bridge role/definition/success/usage/nonempty result
-and actual agent_id,then verify-transition,aligns factual STATE/sole NEXT at1230,
-activates C057 and completes ONE fresh existing @task closed-C056 report.
-Verify unique complete result/bridge and acknowledge BEFORE1231;no duplicate
-review or reporter. First substantive1231 begin only after live shared gates.
+Default verifies actual bridge role/definition/success/usage/nonempty result and
+real agent_id,then verify-revision,aligns factual STATE/sole NEXT at1232,applies
+revise and checks status. No verify-transition/activate/reporting/reset.
+First substantive1233 only after live shared gates;NEXT is the remaining SAME
+C057 admitted-initial-page/two-close-reopen/before-after ordinary consumer route.
+Prior C056 CLOSED PARTIAL and acknowledged reporting remain unchanged.
+
