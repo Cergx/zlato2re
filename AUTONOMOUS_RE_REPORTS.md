@@ -43,3 +43,11 @@ UA-OMO-VERSION fulfilled. Common STOP/mode/single-primary/accounting gates apply
 STATE/status/RESULTS_RU/evidence/implementation/LOOP unchanged by reviewer.
 No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
 Parent performs lifecycle checks after all owner files are finalized.
+
+<!-- re-start {"iteration": 1231, "iteration_id": "Iteration1231", "cycle_id": "RE-C057", "started_utc": "2026-10-25T18:08:52.666210+00:00"} -->
+
+<!-- re-report {"iteration": 1231, "iteration_id": "Iteration1231", "cycle_id": "RE-C057", "outcome": "completed", "body_sha256": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe"} -->
+Iteration1231 completed the C057 scale-1 ordinary-navigation baseline. In the actual fitted L1_3 Tk viewer, real pointer wheel input exposed the initially off-viewport inventory control; the details scrollbar trough also moved the pane, while a wheel over the scene left its yview unchanged. The visible PORT_ONLY control opened calculated owner details. The complete summary (1000 money, one item record, reference/amount 812/1000), the current-owner money row and its supported read-only detail were displayed within measured pane/root/screen bounds. Normal close, reopen after content growth/shrink, final close and visible Quit all reached their intended states. Scrollregion heights changed 405→635→405→680.
+
+Attempts 1–2 stopped on observer defects (wrong state key; scrollbar incorrectly tested against the canvas). Attempt 3 passed the route but lacked full client/screen clipping guards. Corrected attempt 4 passed with no callback errors; mainloop returned, root was destroyed, cursor/foreground restored, and viewer PID 10984 exited. Before/after pins matched exactly: 16 configured PAKs and 67 source files. Evidence and screenshots: `runs/iteration1231-c057-details-navigation/attempt4/`; no GoldenLand/DXWnd or production-code change. All presentation/record semantics remain PORT_ONLY. C057 acceptance remains open for both scales and post-pan/reflow navigation. Attempt-4 UI run elapsed 13.81s; model usage unavailable.
+<!-- /re-report -->

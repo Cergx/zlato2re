@@ -522,6 +522,15 @@ dynamic art,
 transparency, stacking, and saved-state parity remain unsupported. `rl_5`
 remains asset-only for this HUD action, and `l93_4` does not receive this layer.
 
+In ordinary fitted `l1_3`, a pointer wheel over the details pane and its
+scrollbar move only that pane; a wheel over the scene leaves it unchanged.
+Scroll to reveal **Show inventory preview (PORT_ONLY)** when it is below the
+visible pane. Opening it expands the calculated current-owner summary and record
+rows; the supported row detail and normal hide/reopen control remain reachable
+after content growth and shrinkage. This scale-1 observation is PORT_ONLY
+presentation of calculated state, not native inventory layout or item-action
+parity. Evidence: `runs/iteration1231-c057-details-navigation/attempt4/`.
+
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In all viewer modes,
 `V` or “Show inventory preview (PORT_ONLY)” toggles a static `inv_gui.scr`
