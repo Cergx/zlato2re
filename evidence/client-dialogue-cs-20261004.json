@@ -22685,5 +22685,95 @@
       "decision": "execute",
       "next_iteration": 1208
     }
+  },
+  "PRODUCT_ITERATION_1210_KOTAR_LIFECYCLE_AUDIT": {
+    "cycle_id": "RE-C054",
+    "iteration_id": "Iteration1210",
+    "outcome": "PARTIAL",
+    "finding": "Source-backed initial Kotar entry lifecycle audited; no dismissal or re-entry implementation was made.",
+    "source_binding": {
+      "level": "l1_3",
+      "actor_resource": "L1_3.P1_Kotar",
+      "dialogue_key": "l1_1\\l1_3.p1_kotar.d1.age",
+      "caller": "levels\\single\\l1_3\\scripts\\core.scr",
+      "caller_target": "L1_3.P1_Kotar",
+      "caller_key": "L1_1\\L1_3.P1_Kotar.D1.age",
+      "script_resource": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "resolution": "path",
+      "admission": "PORT_ONLY",
+      "binding_test": "test_authored_actor_reference_matches_guarded_core_trigger_and_exact_asset"
+    },
+    "initial_world_inputs": {
+      "source_member": "scripts\\dialogs_special\\zlato_vars.scr",
+      "required_values": {
+        "L23_IvlisHome_HelpIvlis": 0.0,
+        "Kotar_povtor": 0.0,
+        "L1_Svetlograd_n1_GetWeapon": 0.0
+      },
+      "input_mapping_unchanged_after_evaluation": true,
+      "missing_input_behavior": "fails closed; no default substituted"
+    },
+    "evaluated_initial_page": {
+      "source": "CSCRIPT_CALCULATED",
+      "keys_decimal": [
+        16546,
+        13649
+      ],
+      "keys_hex": [
+        "0x40A2",
+        "0x3551"
+      ],
+      "selected_reply_key": null,
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 0.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      },
+      "state_writes": [],
+      "item_commands": [],
+      "deferred_commands": [],
+      "close_requested": false,
+      "audio_commands": [
+        "Kotar\\dobroe_utro.ogg"
+      ],
+      "audio_playbacks_in_audit": [],
+      "audio_test_note": "The evaluator was run with audio_player=None; no worker or sound was started."
+    },
+    "entry_and_effect_lifecycle": {
+      "initial_admission": "start_kotar_dialogue accepts admission None only when delivery is None; it evaluates _initial_kotar_page before installing DialogueDelivery(0, True). receive_calculated_kotar_page publishes the calculated initial page and changes admission to initial.",
+      "delivery": "DialogueDelivery(0, True).page(...) advances the visible first page to generation 1 and remains active; a PORT_ONLY clear from that active page would advance to generation 2 and mark delivery inactive.",
+      "presentation": "The actual consumer requires presentation.receive(header, ...) == DISPLAYED; its close prefix has zero phrase/count and returns CLEARED. Cache and mirror generations must remain synchronized.",
+      "session_mutations": "The initial result has no state writes, item commands, deferred commands, or close request. receive_calculated_kotar_page stores the calculated script state and returns the same current_person_owner; it does not enqueue a quest or update the clock/diary. No owner item command runs for this page.",
+      "audio": "PORT_ONLY D_PlaySound path. _kotar_page_from_state calls the configured backend when present; DareAudioBackend launches an asynchronous x86 PowerShell/DARE worker and its normal close is after Tk mainloop exit. This audit did not initialize/play audio. Dismissal cannot be claimed to cancel an in-flight sound; each source-backed re-entry would issue the initial sound command again.",
+      "earned_close_boundary": "Do not use receive_calculated_close for dismissal: it updates the game clock, enqueues deferred commands, publishes script/owner state, and labels the result closed_initial for the earned reply path."
+    },
+    "safe_dismissal_predicate": {
+      "active_page_required": [
+        "dialogue_pages is enabled; live scene is l1_3; state.done is false; scene_changed is false",
+        "dialogue_admission == 'initial' and dialogue_page_kind == 'calculated' and dialogue_index == 0",
+        "presentation is open, supported, and contains this source-calculated initial page",
+        "page.keys == [0x40A2, 0x3551] and page.selected_reply_key is None",
+        "DialogueDelivery is active and its generation equals both presentation cache IDs",
+        "no page-originated state_writes, item_commands, deferred_commands, or close request"
+      ],
+      "required_reentry_phase": "Use a new dismissed_initial admission state; never reuse closed_initial, which denotes an earned farewell and enables retained-repeat eligibility.",
+      "reentry_inputs_and_retention": "Re-resolve the exact packaged dialogue graph and the three required packaged world declarations through existing producers; preserve the current owner, quest/diary, and clock objects/state. Do not restore an arbitrary snapshot, replay a captured page, or claim a native reset.",
+      "generation_policy": "The current first open starts at generation 0, but a same-session re-entry must continue from the post-clear presentation generation in this PORT_ONLY model rather than reuse generation 0; this policy is not yet implemented or consumer-tested.",
+      "stale_callback_boundary": "Current choice closures capture only the reply key. After an identical re-entry, an old retained callback could match the new page; callback ownership must also be bound to the current admission/generation before dismissal/re-entry is safe.",
+      "audio_boundary": "The script has no pending gameplay command from initial entry; asynchronous PORT_ONLY audio may still be playing and is not cancelled by a presentation clear. Preserve/document this behavior; do not claim audio cancellation."
+    },
+    "verification": {
+      "unit_command": "python -m unittest discover -s tests -p test_cscript_dialogue_subset.py -k initial_ -v",
+      "unit_result": "3 tests passed: initial compiled page matches independent native header; missing world inputs fail closed; packaged initial int declarations reject missing/ambiguous/invalid values.",
+      "runtime_eval": "Executed _kotar_initial_page against configured Pak inputs through TestKotarCscriptSubset.setUpClass; result recorded above; audio_player=None; no game runtime, pointer input, or audio worker.",
+      "code_changed": false,
+      "permanent_tests_changed": false
+    },
+    "remaining_limits": [
+      "No first-page dismissal or re-entry behavior implemented.",
+      "No actual Tk consumer acceptance, scale-1/scale-2 pointer run, stale-callback proof, required-input intervention/recovery, or audio worker run in this audit.",
+      "Native actor admission, native cancellation, native audio handoff, rollback, and native generation reset are not established.",
+      "RE-C054 acceptance remains false; this is an intermediate audit milestone only."
+    ]
   }
 }
