@@ -939,6 +939,21 @@ second date group for an admitted-root `RS_QuestComplete` command:
 start date is retained, completion date is captured at enqueue, and the
 receiving diary uses completion date for the nonzero partition.
 
+For fitted ordinary L1_3 rendering, the current Kotar page and PORT_ONLY
+dialogue text are taken from their existing live presentation state and drawn
+after the final image fit. The existing dialogue box is mapped by the measured
+horizontal/vertical display-to-source ratios; `overlay_dialogue` then uses its
+normal 18-pixel UI font on the fitted image, before the static HUD is applied.
+This changes display legibility only: source text, page ownership, admission,
+choice delivery, and game-state semantics remain unchanged. It does not enlarge
+or crop the fitted scene and does not claim native font/panel parity. An ordinary
+Tk consumer showed the initial Kotar page at fitted sizes 990×743 (scale 1) and
+495×371 (scale 2); these are this run's observations, not fixed defaults.
+Desktop captures and pointer/quit manifests are in
+`runs/iteration1216-c055-fitted-dialogue/`. This confirms only the initial page;
+branching, farewell, retained repeat, complete text access, and clear/refusal
+acceptance remain open. Non-fitted callers retain source-space composition.
+
 This is **bounded command/state projection, not complete quest execution**.
 Actual Ivlis/world/script invocation, full wire records and persistence remain
 unsupported. A new completion button or manually placed actor was not added.

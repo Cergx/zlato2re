@@ -2347,6 +2347,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if dialogue_choice_frame is not None:
                 dialogue_choice_frame.pack_forget()
         viewport_offset = viewport['offset']
+        display_dialogue = None
         if movement is not None:
             img = compose_world_view()
             viewport_status_label.configure(text=movement.status())
@@ -2359,18 +2360,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     img, page['lines'], box=dialogue_box,
                     speaker=page['speaker'])
         elif port_only_mode and state['port_only_active']:
-            img = compose_with_dialogue(
-                scene, player, sprite, port_only_text, scale, dialogue_box,
-                speaker=state['port_only_speaker'],
-                viewport_offset=viewport_offset)
+            if display_fit_mode:
+                img = compose_world_view()
+                display_dialogue = (
+                    port_only_text, state['port_only_speaker'])
+            else:
+                img = compose_with_dialogue(
+                    scene, player, sprite, port_only_text, scale,
+                    dialogue_box, speaker=state['port_only_speaker'],
+                    viewport_offset=viewport_offset)
         elif not presentation.closed:
             page = presentation.content
-            img = compose_with_dialogue(
-                scene, player, sprite, page['lines'], scale, dialogue_box,
-                speaker=page['speaker'], viewport_offset=viewport_offset)
+            if display_fit_mode:
+                img = compose_world_view()
+                display_dialogue = (page['lines'], page['speaker'])
+            else:
+                img = compose_with_dialogue(
+                    scene, player, sprite, page['lines'], scale,
+                    dialogue_box, speaker=page['speaker'],
+                    viewport_offset=viewport_offset)
         else:
             img = compose_world_view()
-        img = _overlay_static_hud(img, static_hud_layer)
+        if not display_fit_mode:
+            img = _overlay_static_hud(img, static_hud_layer)
         refresh_hero_attribute_sheet()
         refresh_inventory_detail_controls()
         if state['inventory_visible']:
@@ -2442,6 +2454,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                          display_size[1] / source_frame_size[1])
             if display_size != source_frame_size:
                 img = img.resize(display_size, Image.Resampling.NEAREST)
+        if display_dialogue is not None:
+            dialogue_lines, dialogue_speaker = display_dialogue
+            display_box = tuple(
+                int(round(value * fit_scale[axis % 2]))
+                for axis, value in enumerate(dialogue_box))
+            img = overlay_dialogue(
+                img, dialogue_lines, box=display_box,
+                speaker=dialogue_speaker)
+        if display_fit_mode:
+            img = _overlay_static_hud(img, static_hud_layer)
         if state['journal_hint_hovered']:
             if (journal_hint_context_allowed()
                     and state['journal_hint_text'] is not None):

@@ -183,27 +183,31 @@ qualified by final review.1209 first-finalizer failure retained separately;
 No r4 or renamed clock-receipt campaign;C052 remains PARTIAL. Optimization
 unmeasured;project incomplete. Review:reviews/review-RE-C053-r3.md.
 Finalr3 plan/all ten reports and closure:reviews/archive/RE-C053/.
-**RE-C054r3/G1,N3**,original baseline1209,review1214;1210–1214=5/10:
-four PARTIAL1210–1213 and COMPLETED1214,none unfinished/failed/interrupted/
-research-only. First1215,reviewby1217;five total starts remain,three authorized
-in this interval. Same-cycle revise_approach,not closure/reset/reporting.
-1214 attempt5 supports the full six-route real-Tk fitted-scale1/2 dismissal/
-re-entry behavior:two cycles,deep no-gameplay-delta comparisons,later/earned/
-repeat continuity,clear-edge restore/retry,required-source refusal/recovery,
-stale callbacks and scene invalidation.38 event screenshots and44 actual
-pointer actions have matching route receipts;normal Quit/mainloop/root/cursor
-and equal foreground-HWND restoration recorded.12 source/16 archive pins and
-member/harness pins bracket execution unchanged. Viewer PID14552 is bound
-to six HWNDs,but original external foreground HWND197738 has NO recorded
-owning-process identity and restoration is not identity-gated. Thus original
-cycle acceptance remains false;preserve canonical1214 COMPLETED milestone.
-Repair only the observing identity capture/revalidation and rerun the unchanged
-joined matrix in fresh paths;no standalone fixture as completion,no new cycle.
-Five of22 DARE results code1;no playback completion/cancel/native-stop claim.
-Review:reviews/review-RE-C054-r2.md;ready same-cycle revision:
-reviews/transitions/RE-C054-r2-to-r3.json. r2 plan/all five reports archived
-verbatim under reviews/archive/RE-C054/;REPORTS metadata only. No reporter,
-C053/C052 repair,world rollback or natural admission/actor-projection upgrade.
+**RE-C054 CLOSED COMPLETED finalr3/G1,acceptance_met:true,1210–1215=6/10.**
+Four PARTIAL1210–1213 and COMPLETED1214/1215,no unfinished/failed/interrupted/
+research-only IDs;baseline1209,final review1214/N3,final interval1/3.
+Four total starts intentionally unused.1215 joins the unchanged six-route real-Tk
+fitted-scale1/2 dismissal/re-entry matrix with original foreground HWND/thread/PID/
+name/parent/image captured before viewer construction/input,revalidated immediately
+before restore and matched afterward.44 target-bound pointer actions,38 event-image
+hashes,20 individual stale-callback deep comparisons and six clean exits checked.
+Two dismiss/re-entry cycles,non-mutation,later/earned/repeat continuity,clear-edge
+ablation/exact restore,real source refusal/recovery and scene invalidation accepted.
+Pre/post pins bracket execution unchanged:13 source entries,16 archives,two members;
+manifest's separate source list has10. Corrected builder continuity hash is NOT
+proof of exact exercised-harness generation.1215 audio exits16 zero/six1 establish
+termination only;1214's17 zero/five1 remains distinct. No native cancellation,
+audio-stop,natural admission or world rollback claim;prior verdicts unchanged.
+Review:reviews/review-RE-C054-r3.md;verbatim final archives/closure:
+reviews/archive/RE-C054/. Required closed-cycle reporting precedes successor RE.
+**RE-C055r1/G6,N3**,baseline/review1215,zero starts,first1216,reviewby1218:
+readable source-backed current dialogue at the existing fitted L1_3 scales1/2.
+Actual1215 screenshots show tiny pre-fit dialogue text;refresh draws it before
+final resizing. Reuse live presentation,font/wrapping and final-fit consumers for
+one readable display-space path,not a duplicate transcript or new dialogue model.
+Preserve true fitted scene sizes,ordinary controls,source/selectability/gameplay,
+clear/invalidation and BOTH-scale source/edge refusal-restoration consumer proof.
+No native typography/panel parity,C053/C052 reopening or parked campaign revival.
 Whole project incomplete;no user-only blocker or measured optimization claim.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
@@ -351,10 +355,12 @@ including independent publication/source recovery and real state comparisons.
 C052 closes PARTIAL at10/10:bounded native J action and calculated integration
 are supported,but original joined consumer acceptance remains unmet. Park it,
 including unresolved1197 HUD delivery;do not rename its remaining matrix.
-C053's explicit calculated-clock capability is supported,but its unchanged
-full receipt contract closes PARTIAL at10/10. C054 selects a DISTINCT unanswered
-initial-dialogue dismissal/re-entry action. Both policies remain PORT_ONLY;
-neither is native user-pause/cancellation or a natural actor-admission claim.
+C053's explicit calculated-clock capability is supported,but its unchanged full
+receipt contract remains PARTIAL at10/10. C054's DISTINCT unanswered-initial-page
+dismissal/re-entry action closes COMPLETED at6/10 with full bounded consumer proof.
+Both policies remain PORT_ONLY,not native pause/cancellation or natural admission.
+C055 addresses the separately visible fitted-dialogue legibility limitation;it
+does not reopen accepted dismissal or any parked partial-cycle acceptance.
 
 ## Strategy and major blockers
 
@@ -1117,9 +1123,18 @@ Required closed-C053 reporter inputs:reviews/archive/RE-C053/reporter-inputs.jso
 Default verifies actual bridge/agent_id,verify-transition,aligns factual
 STATE/sole NEXT at1209,activates and completes ONE @task closed-C053 report
 with fresh parent-clock recorded_utc and verified unique result BEFORE1210.
-Historical successor activation:C054r1/G1,N3,baseline/review1209,first1210.
-Current C054r3 remains the SAME initial-dismissal outcome after1214;see the
-post-1214 review/revision above. Prior r1/r2 starts/reports stay immutable.
+Historical C054 activation:r1/G1,N3,baseline/review1209,first1210.
+C054 finalr3 closes COMPLETED at1215 with six starts/four partial/two completed.
+Final review:reviews/review-RE-C054-r3.md;closure:reviews/archive/RE-C054/closure.json.
+Recovery:reviews/transitions/RE-C054-to-RE-C055.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C054-to-RE-C055.json.
+Required closed-C054 reporter inputs:reviews/archive/RE-C054/reporter-inputs.json.
+Default verifies authentic bridge/agent_id,verify-transition,aligns factual
+STATE/sole NEXT at1215,activates and completes ONE @task closed-C054 report with
+fresh parent-clock recorded_utc and verified unique result BEFORE1216.
+Successor C055r1/G6,N3,baseline/review1215,first1216,reviewby1218,zero starts:
+readable fitted current dialogue;source-backed presentation accessibility,not
+native typography/panel parity or C053/C052/C054 acceptance repair.
 All parked outcomes remain parked;no retrospective C053/C052 acceptance upgrade.
 
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,

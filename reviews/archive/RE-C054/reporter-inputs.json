@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C054",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1210,
+    1215
+  ],
+  "iterations": [
+    1210,
+    1211,
+    1212,
+    1213,
+    1214,
+    1215
+  ],
+  "archived_plan_path": "reviews/archive/RE-C054/task-plan-r3.md",
+  "archived_plan_sha256": "6871bd7c6a66aaef89edd1be8cb6a23e732e72393ddae92b90b34789b61265ed",
+  "archived_reports_path": "reviews/archive/RE-C054/iteration-reports.md",
+  "archived_reports_sha256": "ef412d35646271bc2723ef0301dabdefe0205e5bf3598da56cb691a844aca27d",
+  "closure_path": "reviews/archive/RE-C054/closure.json",
+  "closure_sha256": "6383250a48c6f49bbc0e82cbdd44ce1af55b6039e3f4aec8f46c78a0f3cf9ce7",
+  "review_path": "reviews/review-RE-C054-r3.md",
+  "review_sha256": "07bce9db83309236b469747c075710a5a0aa381b53213a44abf7114c72ad09d8",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C055",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "runs/iteration1215-c054-foreground-process-identity/iteration-report.md",
+    "runs/iteration1215-c054-foreground-process-identity/attempt1/manifest.json",
+    "runs/iteration1215-c054-foreground-process-identity/attempt1/pre-run-pins.json",
+    "runs/iteration1215-c054-foreground-process-identity/attempt1/post-run-pins.json",
+    "runs/iteration1215-c054-foreground-process-identity/attempt1/viewer-scale1/initial-kotar-before-dismissal.png",
+    "runs/iteration1215-c054-foreground-process-identity/attempt1/viewer-scale2/initial-kotar-before-dismissal.png",
+    "evidence/host-reassembly-buffer-20261003.json",
+    "evidence/client-dialogue-cs-20261004.json"
+  ],
+  "required_report_content": [
+    "C054 closed COMPLETED finalr3/G1,acceptance_met:true: six starts1210-1215,four PARTIAL and two COMPLETED,all canonical reports preserved. Four unused starts need not be spent.",
+    "New visible explicitly PORT_ONLY first-page-only dismissal and source-backed ordinary same-session re-entry do not choose a reply,grant items,write quest/diary state or roll back the world.",
+    "Both-scale joined six-route actual-Tk evidence supports repeated dismissal/re-entry,earned diary/repeat continuity,clear-edge ablation/exact restoration,required-source refusal/recovery and stale-callback/scene invalidation.",
+    "All six routes capture original external foreground HWND/process before viewer construction/input,revalidate immediately before restore and record matching post-restore identity;visible Quit and clean mainloop/root/cursor cleanup. Viewer PID is distinct from original owner.",
+    "Pre/post execution pins unchanged:13 source entries,16 archives,two members;manifest has separate10-source list. Direct harness pins support exercised recipe;corrected builder hash is not exact generation proof.",
+    "DARE worker termination only;1215 exit codes16 zero/six1 do not prove full playback,cancellation or native audio-stop. Preserve1214 separate17 zero/five1.",
+    "C053/C052 and other parked partial outcomes stay unchanged;no natural admission,world rollback,native panel parity or whole-project completion. C055 is distinct fitted-dialogue legibility work,not remaining C054 acceptance."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine successor activation;ONE fresh existing re-results-reporter @task through official bridge.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies fresh system-clock recorded_utc immediately before single insertion;preserve existing timestamp on retry/repair.",
+    "Write ONLY unique RESULTS_RU cycle_result for RE-C054,usually60-120 Russian words;check/repair block idempotently.",
+    "No implementation/evidence/plans/STATE edits,runtime,new direction,agents or continuation.",
+    "Parent verifies actual bridge and complete unique result before reported --cycle RE-C054;required before1216."
+  ],
+  "recorded_utc": "PARENT_MUST_SUPPLY_FRESH_SYSTEM_CLOCK_VALUE_AT_INSERTION"
+}
