@@ -1,0 +1,59 @@
+{
+  "project_root": "C:\\re\\zlato2re",
+  "run_dir": "runs/iteration1212-c054-dialogue-dismissal-acceptance",
+  "source_hashes": {
+    "replay/input_play.py": "d432e0fb919ff90ec7dabd0ad557bfdd38ec2b1174cec49c72767d32c5db58ed",
+    "replay/pak_reader.py": "017baded1fd2879bf1c04d1de73fdc6064894ad0d5ba4f323e2e53c4dc619891",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "replay/dare_audio.py": "a315d5ce640bcac3ec1e0eda9788935c415d6ee3b54a7997be070b56555544fb",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/travel.py": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd"
+  },
+  "archive_dir": "C:\\re\\zlato2game\\Data",
+  "archive_hashes": {
+    "engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+    "engineres.update.3.pak": "1274ea8bb071e3e333ffba2b59f265c9bdfcfd4a93c5bf30846c3336998da255",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "items.update.3.pak": "6bdad0451ba0f597ed24735a4221963ff7db05a46996448fbbd680d49946022a",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "levels.update.3.pak": "7a502a9b99d10e14d47211ecb2bcd51d4f6740401676249a51dc88f31deae63d",
+    "magic.pak": "6a5b8a2f944d62de45e97b783d9bc118ab8a124f27bb336e9830e894eed0015a",
+    "music.pak": "9c28e57b7c186fd71249a49af307abcbe902494623af661eb0f2c2c80745f3ce",
+    "persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "scripts.update.3.pak": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "sdb.update.3.pak": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+    "sounds.pak": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+    "sounds.update.3.pak": "796787787822f26b6c340c62ef4c75644d359c8aaf743a7697c9c67a813a328d",
+    "wear.pak": "95fc162a6df906908160779f748ced235e4a028c7e7320e901e5289eb579df96"
+  },
+  "member_hashes": {
+    "scripts:Kotar": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+    "scripts:zlato_vars": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726"
+  },
+  "builder_sha256": "368a499b99de4cbfec99a5875f526b24aab4b1585b191c97938c5a37a68e98e2",
+  "harness_sha256": "d0b7cdff4a9dfa0770f19270c6e5160f266f9b8d64f9786ec0f81cb0175d1d66",
+  "base_harness_sha256": "ebceb74730a8ac17e36f9cad19fdc5eab838777083a12e82f1cf65025c5bce38",
+  "audio_output_dirs_before": [
+    "d1f7ceb7aeda49a4827349b4c61f47d6"
+  ],
+  "recorded_utc": "2026-10-25T07:39:59.754875+00:00",
+  "pre_run_path": "runs/iteration1212-c054-dialogue-dismissal-acceptance/pre-run-pins.json",
+  "compared_fields": [
+    "source_hashes",
+    "archive_hashes",
+    "member_hashes",
+    "builder_sha256",
+    "harness_sha256",
+    "base_harness_sha256"
+  ],
+  "unchanged": true,
+  "changes": {}
+}

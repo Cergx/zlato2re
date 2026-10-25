@@ -22835,5 +22835,94 @@
       "runs/iteration1211-kotar-ui-scale1-fixed/",
       "runs/iteration1211-kotar-ui-scale1-fixed/iteration-report.md"
     ]
+  },
+  "PRODUCT_ITERATION_1212_KOTAR_DISMISSAL_ATTEMPT": {
+    "cycle_id": "RE-C054",
+    "revision": 1,
+    "iteration_id": "Iteration1212",
+    "outcome": "PARTIAL",
+    "recorded_utc": "2026-10-25T07:43:51.811446+00:00",
+    "attempt": {
+      "mode": "PORT_ONLY real-Tk viewer",
+      "scale": 1,
+      "command": "python viewer_verify.py",
+      "harness_sha256": "d0b7cdff4a9dfa0770f19270c6e5160f266f9b8d64f9786ec0f81cb0175d1d66",
+      "window": {
+        "hwnd": 8782762,
+        "pid": 6952,
+        "display_size": [
+          990,
+          743
+        ],
+        "source_frame": [
+          4176,
+          3132
+        ]
+      },
+      "initial_page": {
+        "source": "CSCRIPT_CALCULATED",
+        "phrase_key": "0x40A2",
+        "reply_key": "0x3551",
+        "reply_selected": false
+      },
+      "owner_before_dismissal": {
+        "money": 1000,
+        "items": [
+          {
+            "reference": 812,
+            "amount": 1000
+          }
+        ],
+        "reference_1019_count": 0
+      },
+      "failure": "Harness asserted owner_ref1019_count == 1 before dismissal; observed baseline count was 0. No dismissal or before/after mutation comparison occurred. This is a harness assumption failure, not a product regression.",
+      "cleanup": {
+        "tk_root_destroyed_on_assertion": true,
+        "pending_clock_tick_warning": true,
+        "clean_mainloop_return": false,
+        "foreground_restored": true,
+        "cursor_before": [
+          708,
+          574
+        ],
+        "cursor_after_harness": [
+          136,
+          83
+        ],
+        "cursor_restored_externally": true
+      },
+      "dare": {
+        "result": "STARTED_PORT_ONLY_DARE_STREAM",
+        "worker_pid": 21124,
+        "later_tasklist": "INFO: No tasks are running which match the specified criteria",
+        "audible_playback_or_native_cancellation_claimed": false
+      },
+      "post_run_pins": {
+        "unchanged": true,
+        "archive_count": 16,
+        "paths": [
+          "pre-run-pins.json",
+          "post-run-pins.json"
+        ]
+      },
+      "artifacts": [
+        "viewer-scale1-manifest.json",
+        "viewer-scale1/initial-kotar-before-dismissal.png",
+        "viewer_verify.py",
+        "iteration-report.md"
+      ],
+      "not_exercised": [
+        "dismissal/re-entry",
+        "later reply",
+        "scale2",
+        "state-delta comparison",
+        "ablation/restoration",
+        "source refusal/recovery",
+        "stale callback",
+        "scene invalidation",
+        "visible Quit acceptance"
+      ],
+      "conclusion": "Initial calculated page reached; acceptance remains false. The next step is to have the interval reviewer approve a baseline-delta oracle before continuing the existing contract."
+    }
   }
 }
