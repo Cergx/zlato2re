@@ -136,3 +136,21 @@ All attributable DARE worker processes were observed terminated after viewer tea
 
 Earlier 1214 harness artifacts remain preserved at the run root and under `attempt2/` through `attempt4/`; attempt5 is the first complete matrix. C054 acceptance predicates are now supported by the actual-consumer evidence; independent strategist review will determine cycle disposition. The whole RE project remains incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1215, "iteration_id": "Iteration1215", "cycle_id": "RE-C054", "started_utc": "2026-10-25T09:19:34.360394+00:00"} -->
+
+<!-- re-report {"iteration": 1215, "iteration_id": "Iteration1215", "cycle_id": "RE-C054", "outcome": "completed", "body_sha256": "ce72cb2bfe9c29455479c2e961f8aadf1eba948efe88691b97fdf9dd763addc4"} -->
+# Iteration1215 — COMPLETED
+
+Cycle: RE-C054 r3/G1. Begin: `2026-10-25T09:19:34.360394+00:00`. Consumer run: `runs/iteration1215-c054-foreground-process-identity/attempt1/manifest.json`, started `2026-10-25T09:33:11.839990+00:00`, ended `2026-10-25T09:34:02.093604+00:00`, status `pass`, no errors.
+
+The joined actual-Tk matrix completed six routes: acceptance, clear-edge ablation, and scene invalidation at fitted scales 1 and 2. All six had visible Quit, actual pointer actions, original mainloop return, root destruction, cursor restoration, and zero callback errors. The two initial-page screenshots are `attempt1/viewer-scale1/initial-kotar-before-dismissal.png` and `attempt1/viewer-scale2/initial-kotar-before-dismissal.png`; they show the PORT_ONLY scene at the tested scales. No native game or DXWnd was launched.
+
+Each route captured the original foreground identity before viewer construction/input: HWND 197738, thread 16832, PID 17128, `Orca.exe`, parent PID 9480, image `C:\Users\serfe\AppData\Local\Programs\orca\Orca.exe`. Immediately before restore, the same HWND/process identity was revalidated. `SetForegroundWindow` returned true; every post-restore identity matched and `foreground_restored` is true. The manifest records all six per-route identity objects, not a present-day retrospective sample. Its assertions also record target-PID-bound pointer input, both scales, state comparisons, ablation/restoration, required-source refusal/recovery, stale-scene refusal, and clean teardown.
+
+`pre-run-pins.json` and `post-run-pins.json` show unchanged source, archive, member, builder, harness and pin-script hashes; 16 PAKs and two packaged members were pinned. No audio output directory was added or removed. The run establishes worker-process termination only; no audio playback-completion or cancellation semantics are claimed. No production source changed.
+
+Harness provenance caveat: the first `build_harness.py` execution wrote `viewer_verify.py` and then failed while applying a pin-script anchor. After correcting the anchor, a rerun correctly refused to overwrite the existing viewer. That generated viewer was reviewed, compiled, and exercised; a separate retained `pin_sources.py` generated the successful pre/post pin receipts. The builder hash is run-continuity evidence, not proof that the corrected builder version generated this viewer.
+
+The r3 acceptance gap—pre-run original foreground process identity and identity-bound restoration—is now directly evidenced for all six routes; independent strategist review must determine cycle disposition. C054 is not closed here. The whole RE project remains incomplete.
+<!-- /re-report -->
