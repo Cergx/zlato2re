@@ -22938,5 +22938,15 @@
     "cycle": "RE-C056 r1/G3",
     "outcome": "partial",
     "status": "SOURCE_PIN_VERIFIED; FAREWELL_SCREENSHOT_GATE_REFUSED; NO_REWARD_OR_INVENTORY_CLICK; C056_ACCEPTANCE_OPEN"
+  },
+  "PRODUCT_ITERATION_1223_C056_DIALOGUE_ROW_GATE_REFUSED": {
+    "evidence_file": "evidence/product-iteration-1223.json",
+    "sha256": "da17da2c5110fce2ed689603605d6a3cc32b4b280f256ab3c55c568044d60841",
+    "cycle": "RE-C056 r1/G3",
+    "outcome": "partial",
+    "status": "SCREENSHOT_GATE_REFUSED_BEFORE_INPUT_6; NO_REPLY_ROW_CLICK; C056_ACCEPTANCE_OPEN",
+    "correction_file": "runs/iteration1223-c056-dialogue-row-transition/report-correction.md",
+    "correction_sha256": "5cb81dd5f2639e93749a97d3f9de6dd300eb5edc2a11ba7fc29fb168f23060bc",
+    "canonical_report_body_sha256_preserved": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20"
   }
 }

@@ -71,3 +71,21 @@ Cleanup evidence: native harness status FAILED at the gate; `hkcu_restored=true`
 
 **Next:** do not replay the stale `(300,685)` route blindly. Recover the visible reply-row hit area and gate that exact page before one grounded transition; only continue toward the reward and HUD control after fresh screenshot gates. C056 acceptance remains open.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1223, "iteration_id": "Iteration1223", "cycle_id": "RE-C056", "started_utc": "2026-10-25T13:59:07.475097+00:00"} -->
+
+<!-- re-report {"iteration": 1223, "iteration_id": "Iteration1223", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20"} -->
+# Iteration1223 — screenshot-gated dialogue-row probe
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r1/G3, 3/4 starts since baseline1220. **Started:** 2026-10-25T13:59:07.475097+00:00.
+
+Review of the retained step-013/014 frames located the visible reply text `1. И я - один из этих трех да?` at approximately x238–451, y687–701. The prior `(300,685)` click was above the glyphs; `(326,694)` is a grounded candidate point inside them, not a recovered native hitbox.
+
+One bounded disposable native run used the existing `_native_menu_input` helper and per-input screenshot gates. Five inputs were sent: `(768,147)`, `(847,724)`, `(255,573)`, `(255,695)`, `(753,700)`. Before the sixth planned `(753,700)`, the gate compared the current dialogue-panel crop `(198,512,824,718)` to retained reference step005 and measured mean absolute luma error `12.8799513012` against the strict `<2` limit. The gate refused before sending input six. Visual review shows a Kotar narrative page, not the reply row; it resembles the retained narrative page but is not accepted as the exact reference state. No reply-row click, next-page transition, reward, inventory hover/click, panel, or current-owner item state was observed. The candidate `(326,694)` remains untested as an input.
+
+The existing run manifest records `status=FAILED`, `game_pid=null`, `disposable_reset_after=true`, `hkcu_restored=true`, `cleanup_errors=[]`, and `game_artifacts=[]`. The screenshot-gated attempt stopped at the first reference mismatch; no retry was made. All controllable run output and the throwaway observer remain under `runs/iteration1223-c056-dialogue-row-transition/` and `runs/20261025T140722.066291Z-input-2698f15a/`. Protected inputs and persistent configuration were not modified.
+
+**Next:** C056 acceptance remains open. Do not replay the prior six-click route or use `(326,694)` without a fresh exact-content gate. Resolve the visible-page mismatch with a content-identity method or recover the row-selection route statically, then continue only after a screenshot gate identifies the intended reply. Iteration1224 is next; mandatory review is due by1224.
+<!-- /re-report -->
+
+**Factual correction — Iteration1223 report** (canonical report body and `body_sha256` preserved): the native manifest has no top-level `game_pid` field; `goldenland.pid` records PID3900 during the run. The game was launched. A post-cleanup `process_rows()` scan filtered by the exact disposable-work executable path returned no rows. Cleanup is confirmed by `disposable_reset_after=true`, `hkcu_restored=true`, `cleanup_errors=[]`, and `game_artifacts=[]`. Details: `runs/iteration1223-c056-dialogue-row-transition/report-correction.md`.

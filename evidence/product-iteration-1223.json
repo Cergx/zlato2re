@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "iteration": 1223,
+  "cycle": "RE-C056 r1/G3",
+  "outcome": "partial",
+  "status": "SCREENSHOT_GATE_REFUSED_BEFORE_INPUT_6; NO_REPLY_ROW_CLICK; C056_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-25T13:59:07.475097+00:00",
+  "title": "Gate the visible Kotar dialogue row before one transition",
+  "uncertainty_reduced": [
+    "Retained steps013/014 show the reply text '1. И я - один из этих трех да?' with approximate glyph bounds x238-451,y687-701. Candidate point (326,694) is inside those visible glyphs; native hitbox and response remain UNKNOWN.",
+    "One disposable native run sent five inputs: (768,147),(847,724),(255,573),(255,695),(753,700). The pre-input6 content gate expected retained reference step005 in crop [198,512,824,718], measured mean absolute luma error 12.87995130121902 against a strict <2 threshold, and refused before sending input6.",
+    "The visually reviewed pre-input6 screenshot shows a Kotar narrative text page rather than the reply row. It resembles the retained narrative page, but the exact identity gate failed; no claim of the intended reply page or next-page transition is made. No reply-row click or inventory action was sent.",
+    "Native harness manifest records status FAILED, GoldenLand PID3900 during the run, Client.dll SHA256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16, disposable_reset_after=true, hkcu_restored=true, cleanup_errors=[], game_artifacts=[]. A post-cleanup process_rows scan filtered by the exact disposable-work GoldenLand.exe path returned no rows.",
+    "The canonical report initially mislabeled an absent top-level game_pid field as null. A factual correction preserves its original body/hash and records the actual launch PID and post-cleanup process scan. No production source, permanent tests, protected inputs, or persistent configuration were intentionally changed."
+  ],
+  "native_observation": {
+    "harness_run": "runs/20261025T140722.066291Z-input-2698f15a",
+    "harness_started_utc": "2026-10-25T14:07:22.067140+00:00",
+    "outer_run": "runs/iteration1223-c056-dialogue-row-transition",
+    "process_pid": 3900,
+    "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "planned_inputs": [[768,147],[847,724],[255,573],[255,695],[753,700],[753,700],[753,700],[753,700],[753,700],[753,700],[326,694]],
+    "inputs_sent": 5,
+    "next_planned_input": [753,700],
+    "next_input_sent": false,
+    "row_candidate": {
+      "visible_text_in_retained_reference": "1. И я - один из этих трех да?",
+      "approximate_glyph_bounds_client": [238,687,451,701],
+      "candidate_point_client": [326,694],
+      "sent": false,
+      "hitbox_recovered": false
+    },
+    "gate": {
+      "region": [198,512,824,718],
+      "reference_screenshot": "runs/20261025T134230.133201Z-input-60acf206/screenshots/step-005-DRAG.png",
+      "reference_sha256": "c663f73dc500db29f043ea75cde30832f51adee1dd81976b7408fbed6fe2a303",
+      "current_screenshot": "runs/iteration1223-c056-dialogue-row-transition/screenshots/before-input-06.png",
+      "current_sha256": "25d8be2c47b62de80bd0866c35e631793a61e0ef74edb6286023a5676e01d4f9",
+      "mean_abs_luma": 12.87995130121902,
+      "limit": 2.0,
+      "accepted": false,
+      "classification": "GATE_REFUSAL_BEFORE_NEXT_INPUT"
+    },
+    "cleanup": {
+      "manifest_status": "FAILED",
+      "disposable_reset_after": true,
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "game_artifacts": [],
+      "post_cleanup_owned_game_processes": []
+    }
+  },
+  "implementation": "No production implementation or permanent test changed. The retained output is a one-off screenshot-gated native observation; C056 acceptance remains open.",
+  "artifacts": {
+    "iteration_report": "runs/iteration1223-c056-dialogue-row-transition/iteration-report.md",
+    "report_correction": "runs/iteration1223-c056-dialogue-row-transition/report-correction.md",
+    "observer": "runs/iteration1223-c056-dialogue-row-transition/observe.py",
+    "observation": "runs/iteration1223-c056-dialogue-row-transition/observation.json",
+    "execution_manifest": "runs/iteration1223-c056-dialogue-row-transition/execution-manifest.json",
+    "post_gate_screenshot": "runs/iteration1223-c056-dialogue-row-transition/screenshots/before-input-06.png",
+    "native_manifest": "runs/20261025T140722.066291Z-input-2698f15a/manifest.json",
+    "native_post_input5_screenshot": "runs/20261025T140722.066291Z-input-2698f15a/screenshots/step-005-DRAG.png"
+  }
+}
