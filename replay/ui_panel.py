@@ -60,6 +60,29 @@ def gpanel_journal_control(scripts_pak):
     return control
 
 
+def gpanel_inventory_control(scripts_pak):
+    """Return the source-identified GPanel object 1, or fail closed.
+
+    Its ordinary response was confirmed separately in a source-pinned runtime
+    observation. These declarations identify the visible hit; the click sound
+    is not treated as an action callback.
+    """
+    matches = [obj for obj in load_ui(scripts_pak, 'gpanel_new.scr')
+               if obj.get('OBJECT_ID') == '1']
+    if len(matches) != 1:
+        return None
+    control = matches[0]
+    if (control.get('OBJECT_TYPE') != 'GUI_SIMPLE_BUTTON'
+            or control.get('OBJECT_VISIBLE') != 'TRUE'
+            or control.get('OBJECT_ENABLED') != 'TRUE'
+            or rect_of(control) != (12, 639, 63, 21)
+            or control.get('IMAGE_PRESSED') != 'engineres\\gpanel\\but1'
+            or control.get('PLAY_ON_CLICK')
+            != 'sounds\\ui\\panel\\inventory'):
+        return None
+    return control
+
+
 def gpanel_journal_hint_text(sdb_pak):
     """Resolve the unique native-confirmed Journal hint, or fail closed.
 

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle": "RE-C056 r2/G3",
+  "iteration": 1226,
+  "status": "PORT_ONLY_CURRENT_OWNER_HUD_CONSUMER_VERIFIED_BOTH_SCALES; FULL_C056_ACCEPTANCE_OPEN",
+  "outcome": "partial",
+  "title": "Connect fitted GPanel object1 to current-owner inspection",
+  "started_utc": "2026-10-25T15:36:16.640590+00:00",
+  "implementation": "Added fail-closed source validation for unique visible/enabled GPanel OBJECT_ID=1 at (12,639,63,21), and routed its fitted ordinary L1_3 hit to the existing read-only current_person_owner inspector using the current image mapping and active-scene/non-walking/current-owner guards. The existing visible button and V route remain. Object1's native callback is not recovered; this is a PORT_ONLY presentation route, not native panel parity.",
+  "tests": [
+    {"command": "python tests/test_journal_hud.py", "result": "passed", "tests": 9},
+    {"command": "python tests/test_ui_panel.py", "result": "passed", "tests": 25},
+    {"command": "python -m py_compile replay/input_play.py replay/ui_panel.py tests/test_journal_hud.py", "result": "passed"}
+  ],
+  "runtime_observation": {
+    "scope": "Actual fitted Tk mainloops with guarded Win32 pointer input only; no GoldenLand game, DXWnd or native runtime.",
+    "manifest": "runs/iteration1226-c056-gpanel-hud/gpanel-consumer-smoke.json",
+    "manifest_status": "PASS at fitted scales 1 and 2",
+    "source_rect": [12, 639, 63, 21],
+    "owner_before": {
+      "person_name": "Hero",
+      "world_level": 0,
+      "rng_state_after_fill": 3357800067,
+      "items": [{"kind": 18, "item_reference": 812, "amount": 1000, "raw_flags": 3221225472, "stack_limit": 100000000}]
+    },
+    "owner_after": {
+      "person_name": "Hero",
+      "world_level": 0,
+      "rng_state_after_fill": 3357800067,
+      "items": [{"kind": 18, "item_reference": 812, "amount": 1000, "raw_flags": 3221225472, "stack_limit": 100000000}]
+    },
+    "owner_unchanged": true,
+    "routes": [
+      {
+        "scale": 1,
+        "display_size": [1024, 768],
+        "actions": ["object1-open", "object1-close", "object1-reopen"],
+        "visible_result": "Calculated Hero current owner: 1000 money; 1 item record; reference/amount 812/1000",
+        "screenshots": [
+          {"path": "runs/iteration1226-c056-gpanel-hud/scale1-inventory-open.png", "sha256": "25f2bb5a872dd889acef5f0fffdd3207e00d75c3d4b9e8615a9d78a05db68157"},
+          {"path": "runs/iteration1226-c056-gpanel-hud/scale1-inventory-reopened.png", "sha256": "772113c8808629f173aa4a609ac2a345b8576e1431966662868487643068e42c"}
+        ],
+        "ordinary_quit_destroyed_root": true
+      },
+      {
+        "scale": 2,
+        "display_size": [512, 384],
+        "actions": ["object1-open", "object1-close", "object1-reopen"],
+        "visible_result": "Calculated Hero current owner: 1000 money; 1 item record; reference/amount 812/1000",
+        "screenshots": [
+          {"path": "runs/iteration1226-c056-gpanel-hud/scale2-inventory-open.png", "sha256": "75f56ffb22a148e0d9fef78b128d0959a34c29458eb2fb5d3ea60705b835c609"},
+          {"path": "runs/iteration1226-c056-gpanel-hud/scale2-inventory-reopened.png", "sha256": "d6bf30a28d8713a7209e38ea58cf3d4172bc16f92401535937a461a0011115a7"}
+        ],
+        "ordinary_quit_destroyed_root": true
+      }
+    ]
+  },
+  "artifacts": {
+    "manifest": "runs/iteration1226-c056-gpanel-hud/gpanel-consumer-smoke.json",
+    "screenshots": "runs/iteration1226-c056-gpanel-hud/scale{1,2}-inventory-{open,reopened}.png",
+    "implementation": ["replay/ui_panel.py", "replay/input_play.py"],
+    "tests": ["tests/test_journal_hud.py"],
+    "documentation": "replay/README.md",
+    "report": "runs/iteration1226-c056-gpanel-hud/iteration-report.md"
+  },
+  "uncertainty_reduced": [
+    "The exact source-pinned ordinary GPanel object1 hit now reaches the existing live current-owner read-only consumer in ordinary fitted L1_3. Real pointer input opened, closed and reopened it at both fitted scales; the live Hero record remained 812/1000 and the owner/RNG/item record was unchanged.",
+    "The smoke proves the PORT_ONLY consumer path and visible surface only. It does not prove native callback identity, earned 1019/1 grant visibility, selection/detail, post-pan hit behavior, causal ablation/restoration, missing-source refusal/restoration, or scene/owner lifecycle refusal. Full C056 acceptance remains open."
+  ],
+  "incident": {
+    "kind": "accidental historical harness invocation",
+    "action": "A mistaken `viewer_verify.py --help` invocation ran the historical C055 attempt2 harness; it failed at the first scale1 route with `AssertionError: C054 Tk route did not satisfy clean exit`.",
+    "rewritten_local_artifacts": [
+      "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1/{c055-display-only-pan-reflow-before.png,c055-fitted-display-edge-restored.png,c055-fitted-display-edge-disconnected.png,c055-fitted-display-edge-live.png,initial-kotar-before-dismissal.png}",
+      "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1-render/{play_start.png,play_last.png}",
+      "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1-manifest.json",
+      "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1-c055-fitted-display-edge-{restored,disconnected,live}-actual-display.png"
+    ],
+    "preserved_receipts": ["runs/iteration1220-c055-pan-reflow/attempt2/manifest.json", "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1-postrun.json"],
+    "confirmed_mismatch": {
+      "path": "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1/initial-kotar-before-dismissal.png",
+      "preserved_receipt_sha256": "e1ead6a28aa6436ba55d5d66db41bfb376e1c146255228061901ed0b25d01f5e",
+      "current_sha256": "ce2a1555868179f1dd4ab48554e59f6defdf20e9f4517f3045945a43216b852e"
+    },
+    "handling": "No C055 report/result was rewritten and no restoration was attempted. Preserved overall manifest and postrun receipt no longer certify the rewritten scale1 artifacts."
+  },
+  "not_done": [
+    "No GoldenLand/DXWnd run, gameplay input, reward grant, 1019/1 selection/detail, pan/lifecycle check, causal ablation/restoration or missing-source intervention.",
+    "C056 acceptance remains open; review due by iteration1228."
+  ]
+}

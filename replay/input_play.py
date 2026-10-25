@@ -1,8 +1,12 @@
 """Portable viewer over the recovered GoldenLand resource slice.
 
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
-`--play l93_4` exposes the PORT_ONLY interaction path. V toggles a static
-inventory preview; the map button opens a static PORT_ONLY global-map view.
+`--play l93_4` exposes the PORT_ONLY interaction path. V toggles a PORT_ONLY
+inventory panel; the map button opens a static PORT_ONLY global-map view. In
+the ordinary fitted `l1_3` viewer, the source-pinned GPanel object 1 hit reaches
+the existing read-only live-owner consumer only while its source and current
+owner are admitted. This is not the native characteristics panel or an item
+grid. The visible inventory button and V remain.
 PORT_ONLY viewport pan uses `h/j/k/l` or visible pan buttons. In the ordinary
 fitted `l1_3` viewer, the unmodified `j`/`J` keysym is reserved for the guarded
 Journal action; lock-key state is ignored and the visible pan-down button
@@ -330,6 +334,19 @@ def _journal_hud_action_allowed(scene_name, state, presentation_closed,
         and presentation_closed is True
         and secondary_window_open is False
     )
+
+
+def _inventory_hud_action_allowed(scene_name, state, control_available):
+    """Admit only the fitted source hit with a live current-owner binding."""
+    return (
+        control_available is True
+        and scene_name.casefold() == 'l1_3'
+        and state.get('done') is False
+        and state.get('scene_changed') is False
+        and state.get('walking') is False
+        and state.get('current_person_owner') is not None
+    )
+
 
 # Iteration1190 confirmed native GoldenLand.ini DIK_J -> vk_diary_show. The
 # PORT_ONLY viewer admits its `j`/`J` keysym without action modifiers; Tk lock
@@ -822,18 +839,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'journal_hint_hovered': False,
         'journal_hint_text': None,
     }
+    inventory_hud_rect = None
     journal_hud_rect = None
     scaled_point_in_rect = None
     image_point_to_frame = None
     if (static_hud_layer is not None
-            and scene.name.casefold() == 'l1_3'
-            and current_quests is not None
-            and current_diary is not None):
-        from ui_panel import (gpanel_journal_control, image_point_to_frame,
-                              rect_of, scaled_point_in_rect)
-        journal_control = gpanel_journal_control(scripts_pak)
-        if journal_control is not None:
-            journal_hud_rect = rect_of(journal_control)
+            and scene.name.casefold() == 'l1_3'):
+        from ui_panel import (gpanel_inventory_control,
+                              image_point_to_frame, rect_of,
+                              scaled_point_in_rect)
+        inventory_control = gpanel_inventory_control(scripts_pak)
+        if inventory_control is not None:
+            inventory_hud_rect = rect_of(inventory_control)
+        if current_quests is not None and current_diary is not None:
+            from ui_panel import gpanel_journal_control
+            journal_control = gpanel_journal_control(scripts_pak)
+            if journal_control is not None:
+                journal_hud_rect = rect_of(journal_control)
     display_fit_mode = (
         movement is None and scene.name.casefold() == 'l1_3')
     journal_hint_source_path = sdb_pak_path
@@ -1103,6 +1125,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             details_parent,
             text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry and '
                   'first exact-size declared bitmap are an asset preview. '
+                  + ('Object 1 has a source-pinned hit that toggles the '
+                     'existing read-only current-owner consumer only with an '
+                     'admitted owner; this is not native panel behavior. '
+                     if inventory_hud_rect is not None else
+                     'No source-pinned object 1 inventory hit is active in '
+                     'this viewer mode. ')
                   + ('Object 5 has a guarded action path; hit testing uses '
                      'the fitted photo rectangle, not clipped widget size. '
                      'This remains an asset preview, not the native Journal '
@@ -3598,8 +3626,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'save_scene_window', 'spell_window',
                 'saved_owner_items_window')):
             return
-        # Other HUD art remains a preview. Keep it out of ground dispatch;
-        # the one supported Journal target is routed before this handler.
+        # Other HUD art remains a preview. The supported Journal and
+        # inventory targets are routed before this handler.
         if event.y * scale >= 630:
             return
         screen_x, screen_y = event.x * scale, event.y * scale
@@ -3676,9 +3704,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         frame_size = holder.get('display_size')
         image_point = None
         # Use the actual PhotoImage rectangle; the label may be clipped.
-        if journal_hud_rect is not None and frame_size is not None:
+        image_rect = holder.get('image_rect')
+        if (frame_size is not None and image_rect is not None
+                and (inventory_hud_rect is not None
+                     or journal_hud_rect is not None)):
             image_point = image_point_to_frame(
-                holder['image_rect'], event.x, event.y)
+                image_rect, event.x, event.y)
+        if (inventory_hud_rect is not None
+                and static_hud_layer is not None
+                and image_point is not None
+                and scaled_point_in_rect(
+                    inventory_hud_rect, image_point[0], image_point[1],
+                    frame_size, static_hud_layer.size)):
+            source_available = (
+                display_fit_mode and static_hud_layer is not None)
+            if _inventory_hud_action_allowed(
+                    scene.name, state, source_available):
+                toggle_inventory()
+            # A blocked inventory hit must not fall through to another surface.
+            return 'break'
+
         if (journal_hud_rect is not None
                 and static_hud_layer is not None
                 and image_point is not None
@@ -3736,7 +3781,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if journal_hud_rect is not None:
         label.bind('<Motion>', on_image_motion)
         label.bind('<Leave>', on_image_leave)
-    if movement is not None or journal_hud_rect is not None:
+    if (movement is not None or journal_hud_rect is not None
+            or inventory_hud_rect is not None):
         label.bind('<Button-1>', on_image_click)
     if movement is not None:
         state['movement_after_id'] = root.after(16, movement_tick)

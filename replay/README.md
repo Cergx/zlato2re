@@ -490,11 +490,25 @@ restored HUD action succeeded on retry. Both runs ended through visible Quit
 with normal return, root destruction, and zero callback or harness errors.
 Each run retains its acceptance manifest and distinct screenshots.
 
+Iteration1226 adds a separate PORT_ONLY route for source-pinned GPanel object 1
+at `(12,639,63,21)` in fitted ordinary `l1_3`. Its click is admitted only with
+the exact declaration, a live current owner, an unchanged scene, and no active
+walk. It opens the existing calculated current-owner inspector, not the native
+character sheet. Actual Win32 pointer clicks through the fitted Tk image at
+scales 1 and 2 showed 1000 money and reference 812/amount 1000, then closed and
+reopened the view without changing the owner records. Screenshots and manifest:
+`runs/iteration1226-c056-gpanel-hud/`. This proves only the PORT_ONLY consumer
+path; native callback identity, earned 1019/1 inspection, and final C056
+acceptance remain open.
+
+
 For ordinary `l1_3`, secondary text now wraps to the measured client width in
 the scrollable details pane; primary actions remain visible. The fit path is
 gated to ordinary `l1_3`, leaving the existing `rl_5` layout unchanged. Native
 Journal-panel parity is not claimed, and native active-dialogue/modal behavior
-remains unverified. Every other HUD control remains inert; native dynamic art,
+remains unverified. Except for object 1's PORT_ONLY current-owner route and
+object 5's Journal path above, every other GPanel control remains inert; native
+dynamic art,
 transparency, stacking, and saved-state parity remain unsupported. `rl_5`
 remains asset-only for this HUD action, and `l93_4` does not receive this layer.
 

@@ -1,4 +1,4 @@
-"""Consumer-visible contract for the one runtime-confirmed HUD Journal action."""
+"""Consumer-visible contract for source-pinned GPanel HUD actions."""
 import os
 import struct
 import sys
@@ -13,12 +13,13 @@ if REPLAY not in sys.path:
     sys.path.insert(0, REPLAY)
 
 from automation.host_paths import resolve_host_path  # noqa: E402
-from input_play import (_journal_hud_action_allowed,
+from input_play import (_inventory_hud_action_allowed,
+                        _journal_hud_action_allowed,
                         _journal_keyboard_action_allowed)  # noqa: E402
 from pak_reader import Pak  # noqa: E402
-from ui_panel import (fit_render_size, gpanel_journal_control,
-                      gpanel_journal_hint_text, image_point_to_frame, rect_of,
-                      scaled_point_in_rect)
+from ui_panel import (fit_render_size, gpanel_inventory_control,
+                      gpanel_journal_control, gpanel_journal_hint_text,
+                      image_point_to_frame, rect_of, scaled_point_in_rect)
 
 
 BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
@@ -35,6 +36,84 @@ class JournalHudContract(unittest.TestCase):
         self.assertEqual(rect_of(control), (869, 637, 66, 23))
         self.assertEqual(control['IMAGE_PRESSED'], 'engineres\\gpanel\\newbut1')
         self.assertEqual(control['PLAY_ON_CLICK'], 'sounds\\ui\\panel\\journal')
+
+    def test_inventory_control_is_source_pinned_and_maps_at_both_scales(self):
+        control = gpanel_inventory_control(
+            Pak(os.path.join(BASE, 'scripts.pak')))
+        self.assertIsNotNone(control)
+        self.assertEqual(control['OBJECT_ID'], '1')
+        self.assertEqual(control['OBJECT_TYPE'], 'GUI_SIMPLE_BUTTON')
+        self.assertEqual(control['OBJECT_VISIBLE'], 'TRUE')
+        self.assertEqual(control['OBJECT_ENABLED'], 'TRUE')
+        rect = rect_of(control)
+        self.assertEqual(rect, (12, 639, 63, 21))
+        self.assertEqual(control['IMAGE_PRESSED'],
+                         'engineres\\gpanel\\but1')
+        self.assertEqual(control['PLAY_ON_CLICK'],
+                         'sounds\\ui\\panel\\inventory')
+
+        scale1 = fit_render_size((4176, 3132), (1024, 768), render_scale=1)
+        scale2 = fit_render_size((2088, 1566), (1024, 768), render_scale=2)
+        self.assertEqual(scale1, (1024, 768))
+        self.assertEqual(scale2, (512, 384))
+        self.assertTrue(scaled_point_in_rect(rect, 43, 649, scale1))
+        self.assertTrue(scaled_point_in_rect(rect, 21, 324, scale2))
+        image_rect = (13, 17, *scale2)
+        point = image_point_to_frame(image_rect, 34, 341)
+        self.assertEqual(point, (21, 324))
+        self.assertTrue(scaled_point_in_rect(
+            rect, point[0], point[1], scale2))
+        self.assertFalse(scaled_point_in_rect(rect, 0, 0, scale2))
+
+    def test_inventory_action_requires_source_owner_and_live_scene(self):
+        base = {
+            'done': False,
+            'scene_changed': False,
+            'walking': False,
+            'current_person_owner': object(),
+        }
+        self.assertTrue(_inventory_hud_action_allowed('l1_3', base, True))
+        # The same hit must remain able to close the visible consumer.
+        self.assertTrue(_inventory_hud_action_allowed(
+            'l1_3', dict(base, inventory_visible=True), True))
+        self.assertFalse(_inventory_hud_action_allowed('l1_3', base, False))
+        self.assertFalse(_inventory_hud_action_allowed('l3_1', base, True))
+        for state in (
+                dict(base, done=True),
+                dict(base, scene_changed=True),
+                dict(base, walking=True),
+                dict(base, current_person_owner=None)):
+            with self.subTest(state=state):
+                self.assertFalse(
+                    _inventory_hud_action_allowed('l1_3', state, True))
+
+    def test_inventory_control_fails_closed_on_resource_drift_and_duplicates(
+            self):
+        def record(left=12):
+            return (
+                b'OBJECT_START\n'
+                b'OBJECT_ID 1\n'
+                b'OBJECT_TYPE GUI_SIMPLE_BUTTON\n'
+                b'OBJECT_VISIBLE TRUE\n'
+                b'OBJECT_ENABLED TRUE\n'
+                + ('OBJECT_LEFT %d\n' % left).encode('ascii')
+                + b'OBJECT_TOP 639\n'
+                + b'OBJECT_WIDTH 63\n'
+                + b'OBJECT_HEIGHT 21\n'
+                + b'OBJECT_END\n')
+
+        class Scripts:
+            def __init__(self, payload):
+                self.payload = payload
+
+            def read(self, member):
+                if member != 'scripts\\ui\\gpanel_new.scr':
+                    raise KeyError(member)
+                return self.payload
+
+        self.assertIsNone(gpanel_inventory_control(Scripts(record(left=13))))
+        self.assertIsNone(gpanel_inventory_control(
+            Scripts(record() + record())))
 
     def test_resource_drift_fails_closed(self):
         class DriftedScripts:

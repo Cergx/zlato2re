@@ -119,3 +119,17 @@ Attempt1 showed the `Инвентарь [I]` tooltip and `ХАРАКТЕРИСТ
 
 The completed manifest records GoldenLand PID11252 and Client.dll SHA256 `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16`. HKCU restoration and disposable reset passed; no game artifacts or cleanup errors; package and slot5 hashes stayed unchanged. No production code or permanent tests changed. Internal native callback semantics and the link to the current-owner consumer remain unknown; C056 acceptance remains open.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1226, "iteration_id": "Iteration1226", "cycle_id": "RE-C056", "started_utc": "2026-10-25T15:36:16.640590+00:00"} -->
+
+<!-- re-report {"iteration": 1226, "iteration_id": "Iteration1226", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "f6253829fac74c5f93c2ce9e02921cef889b6a2ae9cd3bfa0185d9559baeab16"} -->
+# Iteration1226 — GPanel object1 current-owner consumer
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r2/G3, 6/10 cycle starts; two starts since review baseline1224, review due by1228. **Started:** 2026-10-25T15:36:16.640590+00:00.
+
+Connected the exact source-pinned visible/enabled object1 hit `(12,639,63,21)` to the existing read-only current-owner inspector in fitted ordinary L1_3. The fail-closed path requires the source declaration, live owner, active unchanged scene and non-walking state. `test_journal_hud.py` passed 9 tests, `test_ui_panel.py` passed 25, and `py_compile` passed.
+
+Actual Tk mainloops with guarded Win32 pointer input passed at scale1 (1024×768) and scale2 (512×384): open, close, reopen displayed Hero money1000 and reference/amount 812/1000; owner records and RNG were unchanged. Ordinary Quit destroyed both roots. Screenshots and manifest are under `runs/iteration1226-c056-gpanel-hud/`. This proves the PORT_ONLY consumer route only; native callback identity, earned 1019/1 selection/detail, pan, ablation, source-refusal and lifecycle checks remain open. No GoldenLand or DXWnd runtime.
+
+**Incident:** an accidental `viewer_verify.py --help` invocation executed C055 attempt2 and failed at its first scale1 route (`C054 Tk route did not satisfy clean exit`). It rewrote five prior scale1 screenshots, both scale1 render images, the scale1 manifest and three scale1 actual-display images. Preserved C055 manifest/postrun receipts now mismatch at least `initial-kotar-before-dismissal.png` (recorded SHA `e1ead6…`, current `ce2a15…`). No historical report/result was changed or artifact restored; C055 evidence in that attempt must not be reused as intact.
+<!-- /re-report -->
