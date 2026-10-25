@@ -105,3 +105,17 @@ The GPanel loader `FUN_1204e01c` calls `FUN_1203f95c` with the `scripts\\UI\\gpa
 
 No native runtime, game input, production code, permanent tests, protected inputs, or persistent configuration were changed. All C056 acceptance remains open; the live-owner HUD action is not implemented or proven. Continue by finding a structurally validated native association, not by treating parser presence or adjacent object fields as the click edge.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1225, "iteration_id": "Iteration1225", "cycle_id": "RE-C056", "started_utc": "2026-10-25T14:57:04.465549+00:00"} -->
+
+<!-- re-report {"iteration": 1225, "iteration_id": "Iteration1225", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "6f88ef42f20901b55b27a4462590a3f010d92af1d846212f1861e8685e04da18"} -->
+# Iteration1225 — source-pinned GPanel object1 response
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r2/G3, 1/4 starts since review baseline1224; review due by1228. **Started:** 2026-10-25T14:57:04.465549+00:00.
+
+Configured `scripts.pak` (`25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46`) and `scripts.update.3.pak` (`ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763`) matched disposable base/work at launch and cleanup. The exact `gpanel_new.scr` member SHA256 is `f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d`; no update3 override. Unique visible/enabled OBJECT_ID=1 is a GUI_SIMPLE_BUTTON at `(12,639,63,21)`. The existing slot5 fixture loaded ordinary non-dialogue L1_1.
+
+Attempt1 showed the `Инвентарь [I]` tooltip and `ХАРАКТЕРИСТИКИ` panel, then closed normally; its reopen gate safely refused because the wide right-HUD crop included the cursor's `Текущее заклинание [V]` tooltip (mean luma error 18.14217). Attempt2 compared that same-session post-close tooltip separately from exact static lower-right controls. All nine gates passed; eight screenshot-gated inputs verified the tooltip, visible character panel, normal close at `(952,727)`, and reopen. The panel visibly contains stats and equipment/item slots; no item action was tested.
+
+The completed manifest records GoldenLand PID11252 and Client.dll SHA256 `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16`. HKCU restoration and disposable reset passed; no game artifacts or cleanup errors; package and slot5 hashes stayed unchanged. No production code or permanent tests changed. Internal native callback semantics and the link to the current-owner consumer remain unknown; C056 acceptance remains open.
+<!-- /re-report -->

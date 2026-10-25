@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "iteration": 1225,
+  "cycle": "RE-C056 r2/G3",
+  "outcome": "partial",
+  "status": "SOURCE_PINNED_OBJECT1_TOOLTIP_CHARACTER_PANEL_CLOSE_REOPEN_VERIFIED; NATIVE_CALLBACK_AND_CURRENT_OWNER_LINK_UNKNOWN; C056_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-25T14:57:04.465549+00:00",
+  "title": "Source-pinned ordinary GPanel object1 response",
+  "uncertainty_reduced": [
+    "Configured scripts.pak SHA256 25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46 and scripts.update.3.pak SHA256 ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763 matched the disposable base/work copies at launch and cleanup. The exact scripts\\ui\\gpanel_new.scr member SHA256 f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d had no update3 override; the live table contained 45 objects and unique visible/enabled OBJECT_ID=1 GUI_SIMPLE_BUTTON at (12,639,63,21), sound sounds\\ui\\panel\\inventory.",
+    "A source-pinned, screenshot-gated slot5 load reached ordinary non-dialogue L1_1. Hovering client (35,650) displayed Инвентарь [I]; clicking opened the visible ХАРАКТЕРИСТИКИ panel with stats and equipment/item slots. Normal close at (952,727), hover, and click reopened the panel. This establishes the user-visible response, not the internal callback identity or item-model semantics.",
+    "The first attempt safely refused reopen after a wide right-HUD comparison included the cursor tooltip Текущее заклинание [V] (mean luma error 18.14217). The corrected gate compared that same-session close-state tooltip separately and still required exact lower-right static controls; the corrected run completed all nine gates and eight inputs."
+  ],
+  "runtime_observation": {
+    "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "first_attempt": {
+      "run": "runs/iteration1225-c056-gpanel-opener/runs/20261025T151417.502411Z-input-b9707515",
+      "status": "FAILED_AT_SCREENSHOT_GATE",
+      "inputs_sent": 6,
+      "refused_gate": "town_scene_before_reopen",
+      "right_hud_mean_abs_luma": 18.14217,
+      "cleanup_verified": true
+    },
+    "corrected_attempt": {
+      "run": "runs/iteration1225-c056-gpanel-opener-corrected-gate/runs/20261025T152237.790189Z-input-83eb8986",
+      "status": "COMPLETED",
+      "inputs_sent": 8,
+      "accepted_gates": 9,
+      "goldenland_pid": 11252,
+      "cleanup": {
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "game_artifacts": [],
+        "cleanup_errors": []
+      }
+    }
+  },
+  "implementation": "No production implementation or permanent tests changed. No save operation, protected-input modification, package/configuration mutation, or persistent game state was observed. Runtime package and slot5 save hashes matched before launch and after disposable cleanup. Native callback semantics and the port current-owner consumer link remain unknown; full C056 acceptance remains open.",
+  "artifacts": {
+    "iteration_report": "runs/iteration1225-c056-gpanel-opener-corrected-gate/iteration-report.md",
+    "observer": "runs/iteration1225-c056-gpanel-opener/observe.py",
+    "first_attempt": "runs/iteration1225-c056-gpanel-opener/",
+    "corrected_attempt": "runs/iteration1225-c056-gpanel-opener-corrected-gate/",
+    "open_panel_screenshot": "runs/iteration1225-c056-gpanel-opener-corrected-gate/runs/20261025T152237.790189Z-input-83eb8986/screenshots/step-005-DRAG.png",
+    "closed_panel_screenshot": "runs/iteration1225-c056-gpanel-opener-corrected-gate/runs/20261025T152237.790189Z-input-83eb8986/screenshots/step-006-DRAG.png",
+    "reopen_tooltip_screenshot": "runs/iteration1225-c056-gpanel-opener-corrected-gate/runs/20261025T152237.790189Z-input-83eb8986/screenshots/step-007-HOVER.png",
+    "reopened_panel_screenshot": "runs/iteration1225-c056-gpanel-opener-corrected-gate/runs/20261025T152237.790189Z-input-83eb8986/screenshots/step-008-DRAG.png",
+    "reopened_panel_screenshot_sha256": "7aa801d1abe1988b4e25e1860d0949ecd7bf95154b6919be120a1c7f4dc3dfc2",
+    "corrected_run_manifest": "runs/iteration1225-c056-gpanel-opener-corrected-gate/runs/20261025T152237.790189Z-input-83eb8986/manifest.json"
+  }
+}
