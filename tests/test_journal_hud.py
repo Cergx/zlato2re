@@ -14,6 +14,7 @@ if REPLAY not in sys.path:
 
 from automation.host_paths import resolve_host_path  # noqa: E402
 from input_play import (_inventory_hud_action_allowed,
+                        _inventory_hud_source_available,
                         _journal_hud_action_allowed,
                         _journal_keyboard_action_allowed)  # noqa: E402
 from pak_reader import Pak  # noqa: E402
@@ -115,6 +116,39 @@ class JournalHudContract(unittest.TestCase):
         self.assertIsNone(gpanel_inventory_control(
             Scripts(record() + record())))
 
+
+    def test_inventory_source_refusal_is_refreshed_and_same_path_recovers(self):
+        source = Pak(os.path.join(BASE, 'scripts.pak'))
+        original_read = Pak.read
+        member = r'scripts\ui\gpanel_new.scr'
+        readers = []
+        refusal = {'active': True}
+
+        def controlled_read(instance, name):
+            if name == member:
+                readers.append(instance)
+                if refusal['active']:
+                    raise KeyError(name)
+            return original_read(instance, name)
+
+        Pak.read = controlled_read
+        try:
+            expected_rect = (12, 639, 63, 21)
+            self.assertFalse(
+                _inventory_hud_source_available(source, expected_rect))
+            self.assertEqual(len(readers), 1)
+            refusal['active'] = False
+            self.assertTrue(
+                _inventory_hud_source_available(source, expected_rect))
+            self.assertEqual(len(readers), 2)
+            for reader in readers:
+                self.assertIsNot(reader, source)
+                self.assertEqual(
+                    os.path.abspath(reader.path),
+                    os.path.abspath(source.path))
+        finally:
+            Pak.read = original_read
+        self.assertIs(Pak.read, original_read)
     def test_resource_drift_fails_closed(self):
         class DriftedScripts:
             def read(self, member):

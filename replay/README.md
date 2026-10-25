@@ -501,6 +501,16 @@ reopened the view without changing the owner records. Screenshots and manifest:
 path; native callback identity, earned 1019/1 inspection, and final C056
 acceptance remain open.
 
+Iteration1229 reopens the configured `scripts.pak` path and reparses the exact
+GPanel object1 declaration on every PORT_ONLY click. A controlled `Pak.read`
+`KeyError` for `scripts\ui\gpanel_new.scr` refused the real click at both fitted
+scales; restoring the original read path enabled a same-session retry. The
+source archive SHA-256 was unchanged: no member was physically removed or
+modified. This confirms source-read refusal/recovery in the calculated consumer,
+not native callback identity. The six-route real-Tk run and input pins are
+retained under `runs/iteration1229-c056-source-lifecycle/attempt4/`; evidence:
+`evidence/product-iteration-1229.json`. Full C056 acceptance remains open.
+
 
 For ordinary `l1_3`, secondary text now wraps to the measured client width in
 the scrollable details pane; primary actions remain visible. The fit path is

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle": "RE-C056 r3/G3",
+  "iteration": 1229,
+  "status": "SOURCE_LIFECYCLE_REFUSAL_AND_SAME_PATH_RECOVERY_PASSED_BOTH_FITTED_SCALES; FULL_C056_ACCEPTANCE_OPEN",
+  "outcome": "partial",
+  "title": "Verify per-click GPanel source lifecycle and refusal recovery",
+  "started_utc": "2026-10-25T17:12:43.841747+00:00",
+  "implementation": {
+    "files": ["replay/pak_reader.py", "replay/input_play.py", "tests/test_journal_hud.py"],
+    "behavior": "Pak retains its configured path. Each PORT_ONLY GPanel object1 click reopens that exact scripts.pak path, reparses the required declaration and admits the action only when the source rectangle remains exact. Expected package/read/parse failures fail closed.",
+    "regression": "The permanent test injects KeyError at Pak.read for the exact required member, confirms a distinct reader is reopened from the same configured path and the action refuses, then restores the original read path and confirms same-path recovery. The patched read method is restored in finally."
+  },
+  "checks": {
+    "unit_test": "python tests/test_journal_hud.py",
+    "unit_test_result": "10 tests passed",
+    "actual_tk_consumer": {
+      "manifest": "runs/iteration1229-c056-source-lifecycle/attempt4/manifest.json",
+      "status": "pass",
+      "routes": ["viewer-scale1", "viewer-scale2", "ablation-scale1", "ablation-scale2", "scene-invalidation-scale1", "scene-invalidation-scale2"],
+      "assertions": {
+        "live_gpanel_source_revalidated_per_click": true,
+        "controlled_missing_member_refused_and_same_path_retry_succeeded": true,
+        "source_archive_bytes_unchanged": true,
+        "both_fitted_scales": true,
+        "scene_changed_and_stale_callbacks_refused": true,
+        "mainloop_return_root_destroyed_cursor_foreground_restored": true,
+        "native_game_or_dxwnd_launched": false
+      },
+      "source_refusal": "At the real Pak.read boundary, a controlled KeyError was raised for scripts\\ui\\gpanel_new.scr. The refused click left the current-owner inspector closed; restoring the exact original read method allowed a same-session retry to open and close it. This simulates a missing-member read; archive bytes/member were not physically altered.",
+      "archive_sha256_before_and_after": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "cleanup": "Six route receipts; original mainloops returned, roots destroyed, cursor and foreground restored; all route errors empty."
+    },
+    "input_pins": {
+      "before": "runs/iteration1229-c056-source-lifecycle/attempt4/inputs-before.json",
+      "after": "runs/iteration1229-c056-source-lifecycle/attempt4/inputs-after.json",
+      "configured_pak_count": 16,
+      "source_file_count": 65,
+      "route_receipts": 6,
+      "independently_reread_unique_members": 1658,
+      "archives_unchanged": true
+    }
+  },
+  "attempts": [
+    {"attempt": 1, "result": "failed", "cause": "Harness preflight lacked inputs-before.json; the viewer was not launched."},
+    {"attempt": 2, "result": "failed", "cause": "Harness click helper lacked ctx.inventory_hud_rect and stopped during the C055 pan probe before reaching source refusal; cleanup restored the mainloop, root, cursor and foreground."},
+    {"attempt": 3, "result": "failed", "cause": "Harness wrapper patch-anchor escaping failed; no viewer was launched."},
+    {"attempt": 4, "result": "pass", "cause": "Repaired retained harness; six-route real-Tk acceptance and source refusal/recovery passed. Earlier attempts remain preserved."}
+  ],
+  "limitations": [
+    "The refusal was a controlled Pak.read KeyError injection, not physical deletion or mutation of an archive member.",
+    "This is PORT_ONLY consumer evidence, not native GoldenLand behavior or native callback identity.",
+    "Full C056 acceptance remains open: causal C056-specific HUD ablation/restoration and joined acceptance remain for Iteration1230 and the mandatory review checkpoint."
+  ],
+  "runtime": {
+    "run_directory": "runs/iteration1229-c056-source-lifecycle/",
+    "successful_attempt": "runs/iteration1229-c056-source-lifecycle/attempt4/",
+    "native_game_or_dxwnd": false
+  }
+}

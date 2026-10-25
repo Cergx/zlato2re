@@ -79,6 +79,7 @@ def extract(data, entry):
 
 class Pak:
     def __init__(self, path):
+        self.path = path
         with open(path, 'rb') as f:
             self.data = f.read()
         self.header_word, self.entries = read_index(self.data)

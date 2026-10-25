@@ -348,6 +348,23 @@ def _inventory_hud_action_allowed(scene_name, state, control_available):
     )
 
 
+def _inventory_hud_source_available(scripts_pak, expected_rect):
+    """Re-read the admitted GPanel control from the current archive path."""
+    source_path = getattr(scripts_pak, 'path', None)
+    if source_path is None:
+        return False
+    import struct
+    import zlib
+    from pak_reader import Pak, PakError
+    from ui_panel import gpanel_inventory_control, rect_of
+    try:
+        control = gpanel_inventory_control(Pak(source_path))
+    except (OSError, KeyError, PakError, struct.error, zlib.error):
+        return False
+    return (control is not None
+            and rect_of(control) == expected_rect)
+
+
 # Iteration1190 confirmed native GoldenLand.ini DIK_J -> vk_diary_show. The
 # PORT_ONLY viewer admits its `j`/`J` keysym without action modifiers; Tk lock
 # state bits are ignored. This is not scan-code or keyboard-layout parity.
@@ -3717,7 +3734,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     inventory_hud_rect, image_point[0], image_point[1],
                     frame_size, static_hud_layer.size)):
             source_available = (
-                display_fit_mode and static_hud_layer is not None)
+                display_fit_mode and static_hud_layer is not None
+                and _inventory_hud_source_available(
+                    scripts_pak, inventory_hud_rect))
             if _inventory_hud_action_allowed(
                     scene.name, state, source_available):
                 toggle_inventory()

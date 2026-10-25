@@ -167,3 +167,19 @@ All six retained routes recorded clean exit; original Tk mainloops returned, roo
 
 C056 remains PARTIAL and open. Native action association, C056-specific ablation/restoration, required-source refusal/restoration/retry, and owner/scene lifecycle refusal/recovery remain unproven. No GoldenLand/DXWnd runtime, production code, permanent test, or documentation changed. The N=4 independent review is due now; do not begin Iteration1229 before its verified decision is applied.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1229, "iteration_id": "Iteration1229", "cycle_id": "RE-C056", "started_utc": "2026-10-25T17:12:43.841747+00:00"} -->
+
+<!-- re-report {"iteration": 1229, "iteration_id": "Iteration1229", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "e3c628632f7f476309817a6daba5a75a8fc0b6f731db31adbb7b03c2c2f69faa"} -->
+# Iteration1229 — GPanel source lifecycle refusal and recovery
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r3/G3, 9/10 unique starts after this finish; review baseline1228, N=2, one start remains (Iteration1230). **Started:** 2026-10-25T17:12:43.841747+00:00.
+
+`Pak` now retains its configured path. Each PORT_ONLY GPanel object1 click reopens that same `scripts.pak`, reparses `scripts\ui\gpanel_new.scr`, and admits the action only when the exact declaration/rectangle remains available. The focused `tests/test_journal_hud.py` run passed all10 tests, including a regression that injects `KeyError` at the exact `Pak.read` boundary, verifies a distinct reader reopens the same path and refusal occurs, restores the read method, and proves same-path recovery.
+
+The final real-Tk six-route harness passed at fitted scales1 and2. After actual pan, the controlled `Pak.read` `KeyError` for the exact required member refused the pointer click and kept the current-owner inspector closed; restoring the original read path allowed a same-session retry to open and close the current-owner inspector. The injection simulated a missing-member read; no archive bytes or member were physically changed. The `scripts.pak` before/after SHA-256 remained `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46`. Existing scene-invalidation/stale-callback, clear-edge, required-source, display, pointer-identity and cleanup routes also passed. Six route receipts were clean; original mainloops returned, roots were destroyed, and cursor/foreground restoration passed. No GoldenLand/DXWnd process was launched.
+
+Attempts1–3 remain retained failures: attempt1 lacked `inputs-before.json` and launched no viewer; attempt2 stopped in the C055 pan probe because the helper lacked `ctx.inventory_hud_rect`, before reaching source refusal; attempt3's wrapper patch-anchor escaping failed before launch. Attempt4 repaired the harness and passed; no earlier attempt was overwritten. Input pins confirm16 configured PAKs,65 source files,six route receipts and1,658 independently reread package members, unchanged.
+
+Evidence: `evidence/product-iteration-1229.json`; final run and pins: `runs/iteration1229-c056-source-lifecycle/attempt4/`. Full C056 acceptance remains PARTIAL/open. Iteration1230 must exercise the C056-specific HUD causal ablation/exact restoration and joined acceptance under the active plan; then the mandatory N=2 independent review is due. Native callback identity is not claimed or required. No cycle closure, reporting or project completion.
+<!-- /re-report -->
