@@ -1,0 +1,900 @@
+{
+  "schema": 1,
+  "iteration": 1217,
+  "cycle": "RE-C055 r1/G6",
+  "route": "scene-invalidation-scale1",
+  "session": {
+    "route": "scene-invalidation-scale1",
+    "session_phase": "c054_scene",
+    "requested_scale": 1,
+    "events": [
+      {
+        "name": "scene-invalidation-initial-page",
+        "screenshot": "runs/iteration1217-c055-long-dialogue/attempt2/scene-invalidation-scale1/scene-invalidation-initial-page.png",
+        "sha256": "20c8366443889651e4ff34bba15477966d69364ba4fed0cadff9818a6b1bcd61",
+        "requested_scale": 1,
+        "host_monotonic_ns": 265217608682600,
+        "display_size": [
+          990,
+          743
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "client_size": [
+          1920,
+          1009
+        ],
+        "reference_size": [
+          1024,
+          743
+        ],
+        "fit_scale": [
+          0.23706896551724138,
+          0.23722860791826308
+        ],
+        "dialogue_admission": "initial",
+        "dialogue_index": 0,
+        "keys": [
+          16546,
+          13649
+        ],
+        "display_keys": [
+          16546,
+          13649
+        ],
+        "lines": [
+          "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "selectable_keys": [
+          13649
+        ],
+        "calculated_only_selectable_keys": [],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 1,
+        "delivery_active": true,
+        "presentation_cached_id": 1,
+        "presentation_mirror_id": 1,
+        "presentation_closed": false,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          15,
+          3,
+          960
+        ],
+        "clock_active": true,
+        "clock_last_tick": 265217492,
+        "scene_changed": false,
+        "travel_status": null,
+        "dialogue_page_effects": {
+          "state_writes": [],
+          "item_commands": [],
+          "deferred_commands": [],
+          "party_commands": null,
+          "policy_commands": null,
+          "close_requested": false,
+          "audio_commands": [
+            "Kotar\\dobroe_utro.ogg"
+          ],
+          "audio_playbacks": [
+            {
+              "reference": "Kotar\\dobroe_utro.ogg",
+              "status": "STARTED_PORT_ONLY_DARE_STREAM",
+              "worker_pid": 5320,
+              "resource_bytes": 185155
+            }
+          ]
+        },
+        "dialogue_callback_epoch": 1,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      {
+        "name": "scene-invalidation-dismissed-before-switch",
+        "screenshot": "runs/iteration1217-c055-long-dialogue/attempt2/scene-invalidation-scale1/scene-invalidation-dismissed-before-switch.png",
+        "sha256": "c54136256000e312ea84fcebb37f2d35919d5f402cd373b9532f0c179b4b8cf6",
+        "requested_scale": 1,
+        "host_monotonic_ns": 265218247452300,
+        "display_size": [
+          1024,
+          768
+        ],
+        "source_frame_size": [
+          4176,
+          3132
+        ],
+        "client_size": [
+          1920,
+          1009
+        ],
+        "reference_size": [
+          1024,
+          768
+        ],
+        "fit_scale": [
+          0.24521072796934865,
+          0.24521072796934865
+        ],
+        "dialogue_admission": "dismissed_initial",
+        "dialogue_index": null,
+        "keys": [],
+        "display_keys": [],
+        "lines": [],
+        "selectable_keys": [],
+        "calculated_only_selectable_keys": [],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "owner_ref1019_count": 0,
+        "owner_money": 1000,
+        "quest_pending": 0,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 2,
+        "delivery_active": false,
+        "presentation_cached_id": 2,
+        "presentation_mirror_id": 2,
+        "presentation_closed": true,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": [
+          1124,
+          5,
+          11,
+          0,
+          6,
+          15,
+          43,
+          500
+        ],
+        "clock_active": true,
+        "clock_last_tick": 265218151,
+        "scene_changed": false,
+        "travel_status": null,
+        "dialogue_page_effects": null,
+        "dialogue_callback_epoch": 2,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      {
+        "name": "resource-scene-invalidated-stale-callbacks-refused",
+        "screenshot": "runs/iteration1217-c055-long-dialogue/attempt2/scene-invalidation-scale1/resource-scene-invalidated-stale-callbacks-refused.png",
+        "sha256": "6dcd8e9609750257246f343b8e98369c919efb4b625c3695be833f9f80cf429c",
+        "requested_scale": 1,
+        "host_monotonic_ns": 265219779755600,
+        "display_size": [
+          1024,
+          747
+        ],
+        "source_frame_size": [
+          4032,
+          2944
+        ],
+        "client_size": [
+          1920,
+          1009
+        ],
+        "reference_size": [
+          1024,
+          768
+        ],
+        "fit_scale": [
+          0.25396825396825395,
+          0.25373641304347827
+        ],
+        "dialogue_admission": "dismissed_initial",
+        "dialogue_index": null,
+        "keys": [],
+        "display_keys": [],
+        "lines": [],
+        "selectable_keys": [],
+        "calculated_only_selectable_keys": [],
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner": null,
+        "owner_ref1019_count": null,
+        "owner_money": null,
+        "quest_pending": null,
+        "quest_roots": [],
+        "diary_roots": [],
+        "delivery_generation": 2,
+        "delivery_active": false,
+        "presentation_cached_id": 2,
+        "presentation_mirror_id": 2,
+        "presentation_closed": true,
+        "journal_text": null,
+        "journal_visible": false,
+        "dialogue_error": null,
+        "clock_snapshot": null,
+        "clock_active": null,
+        "clock_last_tick": null,
+        "scene_changed": true,
+        "travel_status": "PORT_ONLY: loaded packaged destination l1_2 from tg_exit_L1_2.scr; entry L1_2_e_L1_3 resolves to Server spawn input cell (309,51), direction enum 3. Native occupancy adjustment, player actor creation or repositioning, pixel projection, and persistence are not simulated.",
+        "dialogue_page_effects": null,
+        "dialogue_callback_epoch": 3,
+        "camera_state": {
+          "viewport_offset": [
+            403,
+            294
+          ],
+          "movement_camera": null
+        }
+      }
+    ],
+    "journal_events": [],
+    "choices": [],
+    "input_events": [
+      {
+        "kind": "mouse_click",
+        "action": "c054-scene-start-initial",
+        "screen_xy": [
+          136,
+          83
+        ],
+        "target_hwnd": 10291162,
+        "target_pid": 20652,
+        "process_image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "foreground_after": 10291162
+      },
+      {
+        "kind": "mouse_click",
+        "action": "c054-scene-dismiss-before-resource-switch",
+        "screen_xy": [
+          199,
+          156
+        ],
+        "target_hwnd": 10291162,
+        "target_pid": 20652,
+        "process_image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "foreground_after": 10291162
+      },
+      {
+        "kind": "mouse_click",
+        "action": "c054-actual-resource-scene-invalidation",
+        "screen_xy": [
+          951,
+          1027
+        ],
+        "target_hwnd": 10291162,
+        "target_pid": 20652,
+        "process_image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "foreground_after": 10291162
+      },
+      {
+        "kind": "mouse_click",
+        "action": "c054-visible-quit-scene-invalidation",
+        "screen_xy": [
+          1199,
+          57
+        ],
+        "target_hwnd": 10291162,
+        "target_pid": 20652,
+        "process_image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "foreground_after": 10291162
+      }
+    ],
+    "errors": [],
+    "clean_exit": true,
+    "mainloop_returned": true,
+    "foreground_at_mainloop": 10291162,
+    "root_destroyed_after_return": true,
+    "cursor_before": [
+      708,
+      574
+    ],
+    "cursor_after": [
+      708,
+      574
+    ],
+    "cursor_restored": true,
+    "foreground_before": 197738,
+    "foreground_after": 197738,
+    "foreground_before_identity": {
+      "status": "captured",
+      "hwnd": 197738,
+      "thread_id": 16832,
+      "pid": 17128,
+      "name": "Orca.exe",
+      "parent_pid": 9480,
+      "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe"
+    },
+    "foreground_after_identity": {
+      "status": "captured",
+      "hwnd": 197738,
+      "thread_id": 16832,
+      "pid": 17128,
+      "name": "Orca.exe",
+      "parent_pid": 9480,
+      "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe"
+    },
+    "foreground_restore": {
+      "status": "restore_requested",
+      "prelaunch_owner_identity": {
+        "status": "captured",
+        "hwnd": 197738,
+        "thread_id": 16832,
+        "pid": 17128,
+        "name": "Orca.exe",
+        "parent_pid": 9480,
+        "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe"
+      },
+      "revalidated_owner_identity": {
+        "status": "captured",
+        "hwnd": 197738,
+        "thread_id": 16832,
+        "pid": 17128,
+        "name": "Orca.exe",
+        "parent_pid": 9480,
+        "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe"
+      },
+      "set_foreground_window_return": true,
+      "post_restore_foreground_hwnd": 197738,
+      "post_restore_owner_identity": {
+        "status": "captured",
+        "hwnd": 197738,
+        "thread_id": 16832,
+        "pid": 17128,
+        "name": "Orca.exe",
+        "parent_pid": 9480,
+        "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe"
+      },
+      "foreground_restored": true
+    },
+    "foreground_restored": true,
+    "held_clock_snapshot": null,
+    "held_poll_receipts": [],
+    "restored_hold_poll_receipts": [],
+    "ablation_calls": [],
+    "clock_action_receipts": [],
+    "ablation_result": {},
+    "scene_handoff_result": null,
+    "recovery_result": null,
+    "target_process_identity": {
+      "pid": 20652,
+      "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "hwnd": 10291162,
+      "window_pid": 20652,
+      "thread_id": 19888
+    },
+    "c054_result": {
+      "phase": "c054_scene",
+      "pre_start_gameplay": {
+        "script_state": {},
+        "owner_identity": 2798291699264,
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "quest_identity": 2798291699872,
+        "quest_pending": 0,
+        "quest_pending_rows": [],
+        "quest_roots": [],
+        "diary_identity": 2798291700176,
+        "diary_roots": [],
+        "clock_active": true,
+        "clock_weekday_bias": 1,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      "pre_action_snapshots": [
+        {
+          "label": "c054-scene-start-initial",
+          "gameplay_signature": {
+            "script_state": {},
+            "owner_identity": 2798291699264,
+            "owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            },
+            "quest_identity": 2798291699872,
+            "quest_pending": 0,
+            "quest_pending_rows": [],
+            "quest_roots": [],
+            "diary_identity": 2798291700176,
+            "diary_roots": [],
+            "clock_active": true,
+            "clock_weekday_bias": 1,
+            "camera_state": {
+              "viewport_offset": [
+                418,
+                313
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        {
+          "label": "c054-scene-dismiss-before-resource-switch",
+          "gameplay_signature": {
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "owner_identity": 2798291699264,
+            "owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            },
+            "quest_identity": 2798291699872,
+            "quest_pending": 0,
+            "quest_pending_rows": [],
+            "quest_roots": [],
+            "diary_identity": 2798291700176,
+            "diary_roots": [],
+            "clock_active": true,
+            "clock_weekday_bias": 1,
+            "camera_state": {
+              "viewport_offset": [
+                418,
+                313
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        {
+          "label": "c054-actual-resource-scene-invalidation",
+          "gameplay_signature": {
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "owner_identity": 2798291699264,
+            "owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            },
+            "quest_identity": 2798291699872,
+            "quest_pending": 0,
+            "quest_pending_rows": [],
+            "quest_roots": [],
+            "diary_identity": 2798291700176,
+            "diary_roots": [],
+            "clock_active": true,
+            "clock_weekday_bias": 1,
+            "camera_state": {
+              "viewport_offset": [
+                418,
+                313
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        {
+          "label": "scene-invalidation-after-resource-switch:dismiss",
+          "gameplay_signature": {
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "owner_identity": null,
+            "owner": null,
+            "quest_identity": null,
+            "quest_pending": null,
+            "quest_pending_rows": null,
+            "quest_roots": null,
+            "diary_identity": null,
+            "diary_roots": null,
+            "clock_active": null,
+            "clock_weekday_bias": null,
+            "camera_state": {
+              "viewport_offset": [
+                403,
+                294
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        {
+          "label": "scene-invalidation-after-resource-switch:reply",
+          "gameplay_signature": {
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "owner_identity": null,
+            "owner": null,
+            "quest_identity": null,
+            "quest_pending": null,
+            "quest_pending_rows": null,
+            "quest_roots": null,
+            "diary_identity": null,
+            "diary_roots": null,
+            "clock_active": null,
+            "clock_weekday_bias": null,
+            "camera_state": {
+              "viewport_offset": [
+                403,
+                294
+              ],
+              "movement_camera": null
+            }
+          }
+        },
+        {
+          "label": "c054-visible-quit-scene-invalidation",
+          "gameplay_signature": {
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "owner_identity": null,
+            "owner": null,
+            "quest_identity": null,
+            "quest_pending": null,
+            "quest_pending_rows": null,
+            "quest_roots": null,
+            "diary_identity": null,
+            "diary_roots": null,
+            "clock_active": null,
+            "clock_weekday_bias": null,
+            "camera_state": {
+              "viewport_offset": [
+                403,
+                294
+              ],
+              "movement_camera": null
+            }
+          }
+        }
+      ],
+      "scene_baseline": {
+        "script_state": {
+          "L1_Svetlograd_n1_GetWeapon": 0.0,
+          "Kotar_povtor": 0.0,
+          "L23_IvlisHome_HelpIvlis": 0.0
+        },
+        "owner_identity": 2798291699264,
+        "owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        },
+        "quest_identity": 2798291699872,
+        "quest_pending": 0,
+        "quest_pending_rows": [],
+        "quest_roots": [],
+        "diary_identity": 2798291700176,
+        "diary_roots": [],
+        "clock_active": true,
+        "clock_weekday_bias": 1,
+        "camera_state": {
+          "viewport_offset": [
+            418,
+            313
+          ],
+          "movement_camera": null
+        }
+      },
+      "stale_callback_checks": [
+        {
+          "label": "scene-invalidation-after-resource-switch",
+          "callbacks": [
+            "dismiss",
+            "reply"
+          ],
+          "per_callback": [
+            {
+              "callback": "dismiss",
+              "gameplay_before": {
+                "script_state": {
+                  "L1_Svetlograd_n1_GetWeapon": 0.0,
+                  "Kotar_povtor": 0.0,
+                  "L23_IvlisHome_HelpIvlis": 0.0
+                },
+                "owner_identity": null,
+                "owner": null,
+                "quest_identity": null,
+                "quest_pending": null,
+                "quest_pending_rows": null,
+                "quest_roots": null,
+                "diary_identity": null,
+                "diary_roots": null,
+                "clock_active": null,
+                "clock_weekday_bias": null,
+                "camera_state": {
+                  "viewport_offset": [
+                    403,
+                    294
+                  ],
+                  "movement_camera": null
+                }
+              },
+              "gameplay_after": {
+                "script_state": {
+                  "L1_Svetlograd_n1_GetWeapon": 0.0,
+                  "Kotar_povtor": 0.0,
+                  "L23_IvlisHome_HelpIvlis": 0.0
+                },
+                "owner_identity": null,
+                "owner": null,
+                "quest_identity": null,
+                "quest_pending": null,
+                "quest_pending_rows": null,
+                "quest_roots": null,
+                "diary_identity": null,
+                "diary_roots": null,
+                "clock_active": null,
+                "clock_weekday_bias": null,
+                "camera_state": {
+                  "viewport_offset": [
+                    403,
+                    294
+                  ],
+                  "movement_camera": null
+                }
+              },
+              "presentation_before": {
+                "scene_changed": true,
+                "admission": "dismissed_initial",
+                "dialogue_index": null,
+                "page_keys": [],
+                "delivery_generation": 2,
+                "delivery_active": false,
+                "presentation_cached_id": 2,
+                "presentation_mirror_id": 2,
+                "presentation_closed": true,
+                "presentation_content_is_page": true,
+                "dialogue_error": null
+              },
+              "presentation_after": {
+                "scene_changed": true,
+                "admission": "dismissed_initial",
+                "dialogue_index": null,
+                "page_keys": [],
+                "delivery_generation": 2,
+                "delivery_active": false,
+                "presentation_cached_id": 2,
+                "presentation_mirror_id": 2,
+                "presentation_closed": true,
+                "presentation_content_is_page": true,
+                "dialogue_error": null
+              }
+            },
+            {
+              "callback": "reply",
+              "gameplay_before": {
+                "script_state": {
+                  "L1_Svetlograd_n1_GetWeapon": 0.0,
+                  "Kotar_povtor": 0.0,
+                  "L23_IvlisHome_HelpIvlis": 0.0
+                },
+                "owner_identity": null,
+                "owner": null,
+                "quest_identity": null,
+                "quest_pending": null,
+                "quest_pending_rows": null,
+                "quest_roots": null,
+                "diary_identity": null,
+                "diary_roots": null,
+                "clock_active": null,
+                "clock_weekday_bias": null,
+                "camera_state": {
+                  "viewport_offset": [
+                    403,
+                    294
+                  ],
+                  "movement_camera": null
+                }
+              },
+              "gameplay_after": {
+                "script_state": {
+                  "L1_Svetlograd_n1_GetWeapon": 0.0,
+                  "Kotar_povtor": 0.0,
+                  "L23_IvlisHome_HelpIvlis": 0.0
+                },
+                "owner_identity": null,
+                "owner": null,
+                "quest_identity": null,
+                "quest_pending": null,
+                "quest_pending_rows": null,
+                "quest_roots": null,
+                "diary_identity": null,
+                "diary_roots": null,
+                "clock_active": null,
+                "clock_weekday_bias": null,
+                "camera_state": {
+                  "viewport_offset": [
+                    403,
+                    294
+                  ],
+                  "movement_camera": null
+                }
+              },
+              "presentation_before": {
+                "scene_changed": true,
+                "admission": "dismissed_initial",
+                "dialogue_index": null,
+                "page_keys": [],
+                "delivery_generation": 2,
+                "delivery_active": false,
+                "presentation_cached_id": 2,
+                "presentation_mirror_id": 2,
+                "presentation_closed": true,
+                "presentation_content_is_page": true,
+                "dialogue_error": null
+              },
+              "presentation_after": {
+                "scene_changed": true,
+                "admission": "dismissed_initial",
+                "dialogue_index": null,
+                "page_keys": [],
+                "delivery_generation": 2,
+                "delivery_active": false,
+                "presentation_cached_id": 2,
+                "presentation_mirror_id": 2,
+                "presentation_closed": true,
+                "presentation_content_is_page": true,
+                "dialogue_error": null
+              }
+            }
+          ],
+          "state_unchanged": true,
+          "presentation_unchanged": true,
+          "gameplay_signature": {
+            "script_state": {
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "Kotar_povtor": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "owner_identity": null,
+            "owner": null,
+            "quest_identity": null,
+            "quest_pending": null,
+            "quest_pending_rows": null,
+            "quest_roots": null,
+            "diary_identity": null,
+            "diary_roots": null,
+            "clock_active": null,
+            "clock_weekday_bias": null,
+            "camera_state": {
+              "viewport_offset": [
+                403,
+                294
+              ],
+              "movement_camera": null
+            }
+          },
+          "presentation_signature": {
+            "scene_changed": true,
+            "admission": "dismissed_initial",
+            "dialogue_index": null,
+            "page_keys": [],
+            "delivery_generation": 2,
+            "delivery_active": false,
+            "presentation_cached_id": 2,
+            "presentation_mirror_id": 2,
+            "presentation_closed": true,
+            "presentation_content_is_page": true,
+            "dialogue_error": null
+          }
+        }
+      ],
+      "scene_invalidation": {
+        "scene_changed": true,
+        "travel_status": "PORT_ONLY: loaded packaged destination l1_2 from tg_exit_L1_2.scr; entry L1_2_e_L1_3 resolves to Server spawn input cell (309,51), direction enum 3. Native occupancy adjustment, player actor creation or repositioning, pixel projection, and persistence are not simulated.",
+        "stale_callbacks_refused": true,
+        "gameplay_unchanged_after_stale_callbacks": true,
+        "presentation_unchanged_after_stale_callbacks": true
+      }
+    },
+    "started_utc": "2026-10-25T10:55:19.814114+00:00",
+    "ended_utc": "2026-10-25T10:55:23.671508+00:00"
+  }
+}

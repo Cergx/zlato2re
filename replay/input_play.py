@@ -247,24 +247,41 @@ def _wrap_dialogue(lines, font, width):
     return wrapped
 
 
-def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None):
-    """Draw the dialogue box on an already composed frame (screen space).
+def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
+                     fit_to_content=False):
+    """Draw source-backed dialogue in the frame's own displayed pixel space.
 
-    The box coordinates are in the frame's own pixel space, so a scaled frame
-    needs a scaled box.
+    Fitted scenes keep the readable UI font and grow the panel to fit its
+    current text within the existing frame; this never resizes the scene.
     """
     from PIL import ImageDraw
     if not lines:
         return frame
     font = _ui_font()
+    if fit_to_content:
+        margin = 8
+        width = max(1, min(frame.width - margin * 2, 720))
+        wrapped = _wrap_dialogue(lines, font, max(1, width - 20))
+        line_height = 24
+        height = 8 + (line_height if speaker else 0) + len(wrapped) * line_height + 6
+        max_height = frame.height - margin * 2
+        if height > max_height:
+            raise ValueError(
+                'fitted dialogue content exceeds displayed frame: '
+                '%dpx required, %dpx available' % (height, max_height))
+        box = (margin, margin, margin + width, margin + height)
+    else:
+        wrapped = _wrap_dialogue(lines, font, box[2] - box[0] - 20)
     d = ImageDraw.Draw(frame)
     d.rectangle(list(box), fill=(8, 8, 16), outline=(210, 180, 90))
     y = box[1] + 8
     if speaker:
         d.text((box[0] + 10, y), speaker, fill=(255, 220, 130), font=font)
         y += 24
-    for line in _wrap_dialogue(lines, font, box[2] - box[0] - 20):
+    for line in wrapped:
         if y + 22 > box[3] - 4:
+            if fit_to_content:
+                raise AssertionError('fitted dialogue layout clipped wrapped text')
             break
         d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
         y += 24
@@ -2373,7 +2390,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             page = presentation.content
             if display_fit_mode:
                 img = compose_world_view()
-                display_dialogue = (page['lines'], page['speaker'])
+                # The live page owns both phrase and reply text. Its selectable
+                # replies remain in the adjacent choice controls; draw only
+                # the source phrase over the fitted scene to avoid duplication.
+                display_dialogue = (page['lines'][:1], page['speaker'])
             else:
                 img = compose_with_dialogue(
                     scene, player, sprite, page['lines'], scale,
@@ -2456,12 +2476,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 img = img.resize(display_size, Image.Resampling.NEAREST)
         if display_dialogue is not None:
             dialogue_lines, dialogue_speaker = display_dialogue
-            display_box = tuple(
-                int(round(value * fit_scale[axis % 2]))
-                for axis, value in enumerate(dialogue_box))
             img = overlay_dialogue(
-                img, dialogue_lines, box=display_box,
-                speaker=dialogue_speaker)
+                img, dialogue_lines, speaker=dialogue_speaker,
+                fit_to_content=True)
         if display_fit_mode:
             img = _overlay_static_hud(img, static_hud_layer)
         if state['journal_hint_hovered']:

@@ -171,13 +171,17 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertEqual(pages[2]['keys'], [0x31b3, 0x31b4])
         self.assertEqual(captured_reply_transition(pages, 2),
                          (3, 'И я - один из этих трех да?'))
-        self.assertEqual(pages[3]['keys'], [0x52])
+        self.assertEqual(pages[3]['keys'], [0x52, 0x31b7, 0x3aad])
         self.assertIn('Нет. Ими стали Сигер', pages[3]['lines'][0])
         self.assertIn('тебя, Вертас', pages[3]['lines'][0])
         self.assertNotIn('%%HeroName', pages[3]['lines'][0])
+        self.assertEqual(pages[3]['lines'][1:], [
+            'Меня?! Но почему меня?',
+            'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.',
+        ])
         self.assertIsNone(captured_reply_transition(pages, 3))
         self.assertNotIn(0x3aad, pages[2]['keys'])
-        self.assertNotIn(0x31b7, pages[3]['keys'])
+        self.assertEqual(pages[3]['keys'][1:], [0x31b7, 0x3aad])
 
         for mutation in ('selected_reply_key', 'destination', 'verification'):
             changed = [dict(page) for page in pages]
@@ -230,5 +234,45 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertEqual(r.resolve('P999_NoSuchKey'), (None, None))
         self.assertEqual(len(r.keys_in(levels_pak())), 11)
 
+    def test_fitted_dialogue_draws_the_final_wrapped_word_and_refuses_overflow(self):
+        from PIL import Image, ImageChops, ImageDraw
+        from input_play import _ui_font, _wrap_dialogue, overlay_dialogue
+
+        size = (495, 371)
+        marker = 'ПОЛНЫЙ_ТЕКСТ'
+        text = 'Ресурсная фраза ' * 30 + marker
+        font = _ui_font()
+        width = min(size[0] - 16, 720)
+        wrapped = _wrap_dialogue([text], font, width - 20)
+        self.assertGreater(len(wrapped), 1)
+        self.assertTrue(wrapped[-1].endswith(marker))
+
+        background = (32, 64, 96)
+        rendered = overlay_dialogue(
+            Image.new('RGB', size, background), [text],
+            speaker='Котар', fit_to_content=True)
+        height = 8 + 24 + len(wrapped) * 24 + 6
+        panel = (8, 8, 8 + width, 8 + height)
+        untexted_panel = Image.new('RGB', size, background)
+        ImageDraw.Draw(untexted_panel).rectangle(
+            list(panel), fill=(8, 8, 16), outline=(210, 180, 90))
+        final_line = wrapped[-1]
+        marker_x = 18 + int(font.getlength(
+            final_line[:-len(marker)]))
+        marker_y = 16 + 24 + 24 * (len(wrapped) - 1)
+        marker_box = (
+            marker_x - 1, marker_y,
+            marker_x + int(font.getlength(marker)) + 3,
+            marker_y + 24)
+        self.assertIsNotNone(
+            ImageChops.difference(
+                rendered.crop(marker_box),
+                untexted_panel.crop(marker_box)).getbbox(),
+            'the final wrapped word was clipped')
+
+        with self.assertRaisesRegex(ValueError, 'exceeds displayed frame'):
+            overlay_dialogue(
+                Image.new('RGB', size, background),
+                ['слово ' * 2000], fit_to_content=True)
 if __name__ == '__main__':
     unittest.main(verbosity=2)

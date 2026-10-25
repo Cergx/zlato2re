@@ -939,20 +939,23 @@ second date group for an admitted-root `RS_QuestComplete` command:
 start date is retained, completion date is captured at enqueue, and the
 receiving diary uses completion date for the nonzero partition.
 
-For fitted ordinary L1_3 rendering, the current Kotar page and PORT_ONLY
-dialogue text are taken from their existing live presentation state and drawn
-after the final image fit. The existing dialogue box is mapped by the measured
-horizontal/vertical display-to-source ratios; `overlay_dialogue` then uses its
-normal 18-pixel UI font on the fitted image, before the static HUD is applied.
-This changes display legibility only: source text, page ownership, admission,
-choice delivery, and game-state semantics remain unchanged. It does not enlarge
-or crop the fitted scene and does not claim native font/panel parity. An ordinary
-Tk consumer showed the initial Kotar page at fitted sizes 990×743 (scale 1) and
-495×371 (scale 2); these are this run's observations, not fixed defaults.
-Desktop captures and pointer/quit manifests are in
-`runs/iteration1216-c055-fitted-dialogue/`. This confirms only the initial page;
-branching, farewell, retained repeat, complete text access, and clear/refusal
-acceptance remain open. Non-fitted callers retain source-space composition.
+Fitted ordinary L1_3 rendering reads the current Kotar page from the existing
+live presentation state and draws the NPC utterance after the final image fit,
+using the normal 18-pixel UI font in display pixels. Its panel width is bounded
+by the frame and 720 pixels; height follows wrapped text, and an utterance that
+cannot fit vertically fails closed rather than clipping. The same page's reply
+labels remain in the adjacent Tk choice controls. This changes legibility only:
+source text, page ownership, admission, choice delivery, and game-state
+semantics remain unchanged. It neither enlarges nor crops the fitted scene and
+does not claim native font/panel parity. The reused six-route real-Tk consumer
+matrix at fitted sizes 990×743 and 495×371 exercised the initial page, sampled
+later dialogue and farewell, retained repeat, clear-edge ablation, source
+failure/refusal, and scene invalidation; the matrix passed and restored cursor
+and foreground. Long-page screenshots and manifest are in
+`runs/iteration1217-c055-long-dialogue/attempt2/`. The existing ablation is
+not a display-publication-edge test: C055's fitted-display edge ablation and
+restore, and full intended-consumer acceptance, remain open. Non-fitted callers
+retain source-space composition.
 
 This is **bounded command/state projection, not complete quest execution**.
 Actual Ivlis/world/script invocation, full wire records and persistence remain
