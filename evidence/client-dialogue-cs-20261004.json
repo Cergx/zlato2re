@@ -22775,5 +22775,65 @@
       "Native actor admission, native cancellation, native audio handoff, rollback, and native generation reset are not established.",
       "RE-C054 acceptance remains false; this is an intermediate audit milestone only."
     ]
+  },
+  "PRODUCT_ITERATION_1211_KOTAR_DISMISSAL_REENTRY": {
+    "cycle_id": "RE-C054",
+    "iteration_id": "Iteration1211",
+    "outcome": "PARTIAL",
+    "implemented": {
+      "delivery_method": "DialogueDelivery.dismiss_port_only() advances the delivery generation, emits a zero/zero clear header, and returns inactive viewer delivery; no earned-close/native-cancel claim.",
+      "admission_state": "dismissed_initial is distinct from closed_initial.",
+      "eligibility": "Only the unanswered calculated first page in unchanged L1_3 with no page-originated state/item/deferred/party/policy/close effects, supported open presentation, owner identity, active delivery and matching delivery/cache generations.",
+      "reentry": "Requires closed synchronized presentation, inactive delivery, no active page/index/selection, same session; recalculates packaged initial inputs and continues generation.",
+      "stale_callbacks": "Reply choice closures capture dialogue_callback_epoch; clearing choices advances the epoch. Scene invalidation hides the dismissal action.",
+      "layout_fix": "In fitted mode the dismissal control is in primary_controls_frame, above the scrollable detail pane."
+    },
+    "observed_initial_page": {
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_key": "0x40A2",
+      "reply_key": "0x3551",
+      "reply_selected": false,
+      "native_runtime": false
+    },
+    "verification": {
+      "focused_cscript_dialogue_tests": "26 passed",
+      "focused_dialogue_delivery_tests": "9 passed",
+      "full_suite": "python tests/run_all.py: 531 tests passed",
+      "ast_parse": "replay/input_play.py parsed successfully after the final layout change",
+      "tk_runs": [
+        {
+          "run": "runs/iteration1211-kotar-ui/",
+          "scale": 7,
+          "pid": 13352,
+          "exit_code": 0,
+          "observed": "Start, pointer dismissal and same-session re-entry; screenshots retained."
+        },
+        {
+          "run": "runs/iteration1211-kotar-ui-scale1/",
+          "scale": 1,
+          "pid": 9616,
+          "exit_code": 0,
+          "observed": "Page displayed, but dismissal action was not visible in the viewport because it was in the scrollable details pane; this exposed the layout defect."
+        },
+        {
+          "run": "runs/iteration1211-kotar-ui-scale1-fixed/",
+          "scale": 1,
+          "pid": 7248,
+          "exit_code": 0,
+          "observed": "Actual pointer actions completed Start/dismiss/re-entry twice; screenshots retained."
+        }
+      ]
+    },
+    "limits": [
+      "No GoldenLand/DXWnd runtime was launched; this is calculated PORT_ONLY Tk behavior.",
+      "No reply was selected. No full no-mutation snapshot comparison, scale-2 matrix, source-input failure/refusal/recovery, dismissal seam ablation/restoration, stale callback/scene invalidation or clean-exit matrix was run.",
+      "The viewer reported STARTED_PORT_ONLY_DARE_STREAM; audio completion and external effects were not monitored. No audio-stop, native cancellation, rollback, or native behavior claim.",
+      "RE-C054 acceptance remains false; whole project remains incomplete."
+    ],
+    "artifacts": [
+      "runs/iteration1211-kotar-ui/",
+      "runs/iteration1211-kotar-ui-scale1-fixed/",
+      "runs/iteration1211-kotar-ui-scale1-fixed/iteration-report.md"
+    ]
   }
 }

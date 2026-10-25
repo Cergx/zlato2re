@@ -733,6 +733,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                if resumed_session is not None else None),
         'dialogue_error': None,
         'dialogue_choice_buttons': [],
+        'dialogue_callback_epoch': 0, 'dialogue_reply_selected': False,
+        'kotar_dismiss_button': [], 'kotar_dismiss_epoch': None,
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
@@ -1028,6 +1030,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # labelled and explicit instead of implying a native dismissal.
     zemfira_dismiss_frame = tkinter.Frame(
         details_parent if display_fit_mode else root)
+    kotar_dismiss_frame = tkinter.Frame(
+        primary_controls_frame if display_fit_mode else root)
     if movement is not None:
         tkinter.Label(
             details_parent,
@@ -1866,6 +1870,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 person for person in scene.persons if person.get('scr_inv')
             ]
             state['scene_changed'] = True
+            hide_kotar_dismiss_control()
             state['current_person_owner'] = None
             disable_quest_session()
             state['port_only_active'] = False
@@ -2234,11 +2239,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        viewport_offset=viewport['offset'])
 
     def clear_dialogue_choice_buttons():
+        state['dialogue_callback_epoch'] += 1
         for button in state['dialogue_choice_buttons']:
             button.destroy()
         state['dialogue_choice_buttons'] = []
         if dialogue_choice_frame is not None:
             dialogue_choice_frame.pack_forget()
+
+    def dispatch_dialogue_choice(selected_key, callback_epoch):
+        if callback_epoch != state['dialogue_callback_epoch']:
+            return
+        if state['dialogue_index'] == 'zemfira_initial':
+            select_calculated_zemfira_choice(selected_key)
+        else:
+            select_calculated_choice(selected_key, callback_epoch)
 
     def show_dialogue_choice_buttons(page):
         clear_dialogue_choice_buttons()
@@ -2248,6 +2262,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         calculated_only = set(page.get('calculated_only_selectable_keys', ()))
         line_by_key = dict(zip(page.get('display_keys', ())[1:],
                                page.get('lines', ())[1:]))
+        callback_epoch = state['dialogue_callback_epoch']
         for key in page.get('display_keys', ())[1:]:
             if key not in selectable:
                 continue
@@ -2259,10 +2274,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text=prefix + '0x%04X: %s' % (key, line),
                 anchor='w', justify='left',
                 wraplength=max(240, frame_width - 24),
-                command=lambda selected_key=key:
-                    (select_calculated_zemfira_choice(selected_key)
-                     if state['dialogue_index'] == 'zemfira_initial'
-                     else select_calculated_choice(selected_key)))
+                command=lambda selected_key=key, epoch=callback_epoch:
+                    dispatch_dialogue_choice(selected_key, epoch))
             button.configure(wraplength=holder['choice_wraplength'])
             button.pack(fill='x')
             state['dialogue_choice_buttons'].append(button)
@@ -2573,7 +2586,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page'] = page
         if retained_repeat:
             state['dialogue_admission'] = 'retained_repeat'
-        elif state['dialogue_admission'] is None:
+        elif state['dialogue_admission'] in (None, 'dismissed_initial'):
             state['dialogue_admission'] = 'initial'
         state['dialogue_error'] = None
         state['script_state'] = calculated['script_state']
@@ -2642,6 +2655,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             show_dialogue_choice_buttons(page)
         else:
             clear_dialogue_choice_buttons()
+        refresh_kotar_dismiss_control()
         refresh()
 
     def receive_captured_clear():
@@ -2952,6 +2966,36 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                  % (length, path))
         refresh_checkpoint_button()
 
+    def hide_kotar_dismiss_control():
+        for button in state['kotar_dismiss_button']:
+            button.destroy()
+        state['kotar_dismiss_button'] = []
+        state['kotar_dismiss_epoch'] = None
+        kotar_dismiss_frame.pack_forget()
+
+    def refresh_kotar_dismiss_control():
+        if not _kotar_initial_dismissal_ready(
+                scene.name, state, presentation):
+            hide_kotar_dismiss_control()
+            return
+        callback_epoch = state['dialogue_callback_epoch']
+        if (state['kotar_dismiss_button']
+                and state['kotar_dismiss_epoch'] == callback_epoch):
+            if not kotar_dismiss_frame.winfo_manager():
+                pack_dialogue_control(kotar_dismiss_frame, fill='x')
+            return
+        hide_kotar_dismiss_control()
+        button = tkinter.Button(
+            kotar_dismiss_frame,
+            text=('Dismiss unanswered initial Kotar page (PORT_ONLY; '
+                  'audio may continue)'),
+            command=lambda epoch=callback_epoch:
+                dismiss_initial_kotar_dialogue(epoch))
+        button.pack(side='left')
+        state['kotar_dismiss_button'] = [button]
+        state['kotar_dismiss_epoch'] = callback_epoch
+        pack_dialogue_control(kotar_dismiss_frame, fill='x')
+
     def refresh_kotar_admission_button():
         if kotar_button is None:
             return
@@ -2968,6 +3012,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             kotar_button.configure(
                 text='Further Kotar repeat counts are unsupported',
                 state='disabled')
+        elif mode == 'dismissed_initial':
+            available = _kotar_initial_reentry_ready(
+                scene.name, state, presentation)
+            kotar_button.configure(
+                text=('Re-enter admitted initial Kotar page (PORT_ONLY)'
+                      if available else
+                      'Kotar initial re-entry waits for the closed delivery'),
+                state='normal' if available else 'disabled')
         elif mode in ('initial', 'retained_repeat'):
             kotar_button.configure(
                 text='Kotar calculated conversation active',
@@ -2980,6 +3032,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             kotar_button.configure(
                 text='Start admitted Kotar (packaged initial world state)',
                 state='normal')
+        refresh_kotar_dismiss_control()
         refresh_checkpoint_button()
 
     def receive_calculated_close(calculated):
@@ -3027,6 +3080,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
         # Do not drain within the VM or merely by opening the journal.
         root.after_idle(pull_quest_registrations)
+    def dismiss_initial_kotar_dialogue(callback_epoch):
+        if (callback_epoch != state['dialogue_callback_epoch']
+                or not _kotar_initial_dismissal_ready(
+                    scene.name, state, presentation)):
+            return
+        delivery = state['dialogue_delivery']
+        next_delivery, header = delivery.dismiss_port_only()
+        if presentation.receive(header, lambda _record: None) != 'CLEARED':
+            return
+        state['dialogue_delivery'] = next_delivery
+        state['dialogue_admission'] = 'dismissed_initial'
+        state['dialogue_index'] = None
+        state['dialogue_page_kind'] = None
+        state['dialogue_page'] = None
+        state['dialogue_reply_selected'] = False
+        state['dialogue_error'] = None
+        clear_dialogue_choice_buttons()
+        if deferred_command_label is not None:
+            deferred_command_label.pack_forget()
+        refresh_kotar_admission_button()
+        refresh()
+
     def show_zemfira_dismiss_control():
         for button in state['zemfira_dismiss_button'] or ():
             button.destroy()
@@ -3199,20 +3274,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
 
     def start_kotar_dialogue():
+        admission = state['dialogue_admission']
         if (not dialogue_pages or state['scene_changed']
-                or state['dialogue_admission'] not in (None, 'closed_initial')):
+                or admission not in (None, 'dismissed_initial', 'closed_initial')):
             return
         try:
-            if state['dialogue_admission'] is None:
-                if state['dialogue_delivery'] is not None:
-                    return
+            if admission in (None, 'dismissed_initial'):
+                if admission is None:
+                    if (state['dialogue_delivery'] is not None
+                            or not presentation.closed):
+                        return
+                    next_delivery = DialogueDelivery(0, True)
+                else:
+                    if not _kotar_initial_reentry_ready(
+                            scene.name, state, presentation):
+                        return
+                    next_delivery = DialogueDelivery(
+                        state['dialogue_delivery'].generation, True)
                 calculated = _initial_kotar_page(
                     levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
                     _kotar_initial_world_inputs(scripts_pak),
                     audio_player=audio_backend,
                     current_person_owner=state['current_person_owner'], items_pak=items_pak)
-                # Native admitted successful-load reset, not actor/client admission.
-                state['dialogue_delivery'] = DialogueDelivery(0, True)
+                state['dialogue_delivery'] = next_delivery
+                state['dialogue_reply_selected'] = False
                 receive_calculated_kotar_page(calculated, required_index=0)
                 return
             if not kotar_repeat_state_ready():
@@ -3231,7 +3316,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['dialogue_error'] = str(exc)
             refresh()
 
-    def select_calculated_choice(selected_key):
+    def select_calculated_choice(selected_key, callback_epoch=None):
+        if (callback_epoch is not None
+                and callback_epoch != state['dialogue_callback_epoch']):
+            return
         index = state['dialogue_index']
         page = state['dialogue_page']
         valid_index = (
@@ -3251,6 +3339,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 {**page, 'script_state': state['script_state']},
                 selected_reply_key=selected_key, audio_player=audio_backend,
                 current_person_owner=state['current_person_owner'], items_pak=items_pak)
+            state['dialogue_reply_selected'] = True
             if calculated['close_requested']:
                 receive_calculated_close(calculated)
             else:
@@ -3323,6 +3412,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             person for person in scene.persons if person.get('scr_inv')
         ]
         state['scene_changed'] = True
+        hide_kotar_dismiss_control()
         state['current_person_owner'] = None
         disable_quest_session()
         if scene.entry_point is None:
@@ -3990,7 +4080,56 @@ def _kotar_initial_world_inputs(pak_scripts):
     return result
 
 
+def _kotar_initial_dismissal_ready(level, state, presentation):
+    """Whether an unanswered, effect-free initial Kotar page may be dismissed."""
+    delivery = state.get('dialogue_delivery')
+    page = state.get('dialogue_page')
+    return (
+        str(level).casefold() == 'l1_3'
+        and not state.get('done')
+        and not state.get('scene_changed')
+        and not state.get('walking')
+        and state.get('dialogue_admission') == 'initial'
+        and state.get('dialogue_index') == 0
+        and state.get('dialogue_page_kind') == 'calculated'
+        and state.get('dialogue_reply_selected') is False
+        and isinstance(page, dict)
+        and page.get('source') == 'CSCRIPT_CALCULATED'
+        and page.get('selected_reply_key') is None
+        and not page.get('state_writes')
+        and not page.get('item_commands')
+        and not page.get('deferred_commands')
+        and not page.get('party_commands')
+        and not page.get('policy_commands')
+        and page.get('close_requested') is False
+        and page.get('current_person_owner') is state.get('current_person_owner')
+        and not presentation.closed
+        and presentation.unsupported is None
+        and presentation.content is page
+        and delivery is not None
+        and delivery.active
+        and delivery.generation == presentation.cached_id
+        and delivery.generation == presentation.mirror_id)
 
+def _kotar_initial_reentry_ready(level, state, presentation):
+    """Whether an explicitly dismissed first page can be source-reopened."""
+    delivery = state.get('dialogue_delivery')
+    return (
+        str(level).casefold() == 'l1_3'
+        and not state.get('done')
+        and not state.get('scene_changed')
+        and not state.get('walking')
+        and state.get('dialogue_admission') == 'dismissed_initial'
+        and state.get('dialogue_index') is None
+        and state.get('dialogue_page_kind') is None
+        and state.get('dialogue_page') is None
+        and state.get('dialogue_reply_selected') is False
+        and delivery is not None
+        and not delivery.active
+        and presentation.closed
+        and presentation.unsupported is None
+        and delivery.generation == presentation.cached_id
+        and delivery.generation == presentation.mirror_id)
 
 
 def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,

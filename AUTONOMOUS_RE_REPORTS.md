@@ -65,3 +65,16 @@ Safe dismissal requires the live unchanged L1_3 session, `initial` admission, ca
 
 Verification: `python -m unittest discover -s tests -p test_cscript_dialogue_subset.py -k initial_ -v` — 3 passed. Direct in-process evaluation against configured Pak inputs produced the recorded page/effects. No game runtime, input, audio worker, implementation, or permanent test change. The planned dismissal/re-entry and actual both-scale consumer acceptance remain unimplemented; cycle acceptance is false. Evidence: `PRODUCT_ITERATION_1210_KOTAR_LIFECYCLE_AUDIT` in `evidence/client-dialogue-cs-20261004.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1211, "iteration_id": "Iteration1211", "cycle_id": "RE-C054", "started_utc": "2026-10-25T06:48:24.146934+00:00"} -->
+
+<!-- re-report {"iteration": 1211, "iteration_id": "Iteration1211", "cycle_id": "RE-C054", "outcome": "partial", "body_sha256": "475e2908051cc1c0ca109232cba5ae48614739503cfd6c27a0ac756eb60c361e"} -->
+# Iteration1211 — PARTIAL
+
+Implemented an explicit PORT_ONLY dismissal for the unanswered calculated initial Kotar page and same-session source-backed re-entry. `DialogueDelivery.dismiss_port_only()` advances the presentation generation and retires the viewer delivery without invoking the earned-reply close path. Eligibility rejects changed scenes, selected replies, later/closed pages, unsynchronized delivery and page-originated effects. Re-entry requires `dismissed_initial`, re-resolves packaged inputs, retains the session and continues from the post-clear generation. Reply callbacks are epoch-bound; scene changes hide the action. A first scale-1 Tk pass exposed that the control was below the scrollable detail pane; it now lives in fitted primary actions.
+
+Focused tests: CScript dialogue subset 26/26 and delivery 9/9; `ast.parse` passed. Real Tk pointer smoke: scale-1 completed two Start→dismiss→re-entry cycles using the calculated 0x40A2/0x3551 page; scale-7 also completed one cycle. Screenshots are in `runs/iteration1211-kotar-ui/` and `runs/iteration1211-kotar-ui-scale1-fixed/`. Three viewer processes exited with code0 (PIDs 13352, 9616, 7248); no GoldenLand/DXWnd runtime. The visible status reported a PORT_ONLY DARE stream start; actual audio completion and external effects were not monitored. No claim of native cancellation, audio stop, gameplay-effect equivalence or rollback.
+Full suite: `python tests/run_all.py` — 531 tests passed.
+
+C054 remains PARTIAL: scale-2 acceptance, state-delta comparisons, required-source failure/recovery, dismissal-edge ablation/restoration and stale-callback/scene-change consumer arms remain open. Whole-project completion is not claimed.
+<!-- /re-report -->

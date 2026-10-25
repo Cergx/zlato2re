@@ -1,8 +1,9 @@
-"""Supported admitted Server reply headers, not full Type12 wire or scheduling.
+"""Supported dialogue headers plus explicit PORT_ONLY viewer retirement.
 
-The viewer's explicitly admitted initial conversation starts at the native
-successful-load reset generation0. Actor/client admission and the Client cache
-constructor remain separate; normal-page and close generations are calculated.
+The initial dialogue uses a calculated admitted Server generation reset.
+Actor/client admission and the Client cache constructor remain separate;
+ordinary reply and close generations are calculated. The explicit dismissal
+only clears the port presentation and does not model native D_CloseDialog.
 """
 from dataclasses import dataclass
 import struct
@@ -44,5 +45,10 @@ class DialogueDelivery:
         the new generation. Only the three-word Client clear prefix is modeled;
         actor/auxiliary fields, audio payloads and host cadence are not invented.
         """
+        generation = self._next_generation()
+        return DialogueDelivery(generation, False), struct.pack('<III', generation, 0, 0)
+
+    def dismiss_port_only(self):
+        """Retire an active viewer page without claiming native close behavior."""
         generation = self._next_generation()
         return DialogueDelivery(generation, False), struct.pack('<III', generation, 0, 0)

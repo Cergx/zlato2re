@@ -25,6 +25,19 @@ world inputs are parsed from explicit `int` declarations in packaged
 native samples. Native admitted reset supplies LastPhrase0, LastAnswer0 and
 Server generation0; actor/client admission remains explicit and the blank Client
 cache stays a PORT_ONLY bootstrap.
+“Dismiss unanswered initial Kotar page (PORT_ONLY; audio may continue)” is
+available only on the still-open calculated first page, before a reply is
+selected, while delivery and both presentation generations remain synchronized
+and the page has no state, item, quest, party, policy, or close effects. It
+clears only the viewer presentation and retires that calculated delivery at the
+next generation; it does not invoke `D_CloseDialog`, select `0x3551`, roll back
+the session, stop the asynchronous DARE stream, or claim native cancellation.
+The existing Start control then re-resolves the packaged initial inputs in the
+same session, preserves its owner/quest/diary/clock state, and continues the
+presentation generation. Repeated dismiss/re-entry is allowed. Earned closes,
+later pages, retained repeats, stale callbacks, and changed scenes cannot use
+this action; ordinary native cancellation and audio-stop semantics remain
+unknown.
 
 The strict entry graph now resolves through the placed `L1_3.P1_Kotar`
 record's SEF `scr_dialog`, after checking the matching entity/key pair in the

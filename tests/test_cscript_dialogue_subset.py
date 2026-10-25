@@ -18,7 +18,8 @@ from input_play import (
     _calculated_retained_kotar_repeat,
     _kotar_dialogue_binding, _kotar_native_anchor_records,
     _kotar_script_nodes, _observed_kotar_pages, _initial_kotar_page,
-    _kotar_initial_world_inputs)
+    _kotar_initial_world_inputs, _kotar_initial_dismissal_ready,
+    _kotar_initial_reentry_ready)
 import input_play
 from pak_reader import Pak
 from inventory import (
@@ -181,6 +182,75 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(inputs, before)
         self.assertEqual(page['script_state'], before)
         self.assertFalse(page['close_requested'])
+
+    def test_initial_kotar_dismissal_requires_live_unsel_effect_free_page(self):
+        from dialogue_delivery import DialogueDelivery
+        from interaction import DialoguePresentation
+        owner = object()
+        page = {
+            'source': 'CSCRIPT_CALCULATED',
+            'selected_reply_key': None,
+            'state_writes': (),
+            'item_commands': (),
+            'deferred_commands': (),
+            'party_commands': (),
+            'policy_commands': (),
+            'close_requested': False,
+            'current_person_owner': owner,
+        }
+        state = {
+            'done': False, 'scene_changed': False, 'walking': False,
+            'dialogue_admission': 'initial', 'dialogue_index': 0,
+            'dialogue_page_kind': 'calculated', 'dialogue_page': page,
+            'dialogue_reply_selected': False,
+            'dialogue_delivery': DialogueDelivery(1, True),
+            'current_person_owner': owner,
+        }
+        presentation = DialoguePresentation(1, content=page)
+        self.assertTrue(_kotar_initial_dismissal_ready(
+            'L1_3', state, presentation))
+        self.assertFalse(_kotar_initial_dismissal_ready(
+            'L1_2', state, presentation))
+        for key, value in (
+                ('dialogue_admission', 'closed_initial'),
+                ('dialogue_index', 1),
+                ('dialogue_reply_selected', True),
+                ('scene_changed', True),
+                ('walking', True),
+                ('dialogue_delivery', DialogueDelivery(2, True))):
+            with self.subTest(key=key, value=value):
+                self.assertFalse(_kotar_initial_dismissal_ready(
+                    'L1_3', {**state, key: value}, presentation))
+        with_effect = {**page, 'deferred_commands': ({'reference': 'road'},)}
+        self.assertFalse(_kotar_initial_dismissal_ready(
+            'L1_3', {**state, 'dialogue_page': with_effect},
+            DialoguePresentation(1, content=with_effect)))
+
+    def test_dismissed_initial_reentry_requires_closed_synchronized_delivery(self):
+        import struct
+        from dialogue_delivery import DialogueDelivery
+        from interaction import DialoguePresentation
+        page = {'phrase': 0x40A2}
+        presentation = DialoguePresentation(1, content=page)
+        retired, clear = DialogueDelivery(1, True).dismiss_port_only()
+        self.assertEqual(struct.unpack('<III', clear), (2, 0, 0))
+        self.assertEqual(presentation.receive(
+            clear, lambda _record: self.fail('clear must not resolve content')),
+            'CLEARED')
+        state = {
+            'done': False, 'scene_changed': False, 'walking': False,
+            'dialogue_admission': 'dismissed_initial',
+            'dialogue_index': None, 'dialogue_page_kind': None,
+            'dialogue_page': None, 'dialogue_reply_selected': False,
+            'dialogue_delivery': retired,
+        }
+        self.assertTrue(_kotar_initial_reentry_ready(
+            'l1_3', state, presentation))
+        self.assertFalse(_kotar_initial_reentry_ready(
+            'l1_3', {**state, 'dialogue_delivery': DialogueDelivery(2, True)},
+            presentation))
+        self.assertFalse(_kotar_initial_reentry_ready(
+            'l1_3', state, DialoguePresentation(1, content=page)))
 
     def test_initial_entry_does_not_default_missing_world_inputs(self):
         inputs = _kotar_initial_world_inputs(self.scripts)

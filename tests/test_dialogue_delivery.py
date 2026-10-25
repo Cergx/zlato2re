@@ -20,6 +20,20 @@ class TestDialogueDelivery(unittest.TestCase):
         self.assertEqual(next_delivery,DialogueDelivery(7,False))
         self.assertTrue(delivery.active)
 
+    def test_port_only_dismiss_retires_without_native_close_claim(self):
+        import struct
+        delivery = DialogueDelivery(6, True)
+        presentation = DialoguePresentation(6, content={'phrase': 0x40A2})
+        dismissed, header = delivery.dismiss_port_only()
+        self.assertEqual(struct.unpack('<III', header), (7, 0, 0))
+        self.assertEqual(presentation.receive(
+            header, lambda _record: self.fail('clear must not resolve content')),
+            'CLEARED')
+        self.assertEqual(dismissed, DialogueDelivery(7, False))
+        self.assertTrue(delivery.active)
+        with self.assertRaises(ValueError):
+            dismissed.dismiss_port_only()
+
     def test_uint32_wrap_still_changes_generation_and_clears(self):
         delivery,header=DialogueDelivery(0xffffffff,True).close()
         presentation=DialoguePresentation(0xffffffff,content={'phrase':1})
