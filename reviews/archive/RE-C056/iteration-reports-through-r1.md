@@ -1,0 +1,107 @@
+<!-- re-reports {"cycle_id":"RE-C056","revision":1,"review_baseline":1220,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C056r1/G3,N4,baseline/review1220,zero starts/reports.
+First unused1221;reviewby1224 or standing early criterion.
+Outcome:one source/native-confirmed inventory GPanel action reaches the existing
+calculated live-owner inspector,not static art/saved-wallet/SEF previews.
+Inventory object ID/action remains UNKNOWN pending required-source/native recovery.
+No native inventory-layout/equipment/trade/weight-capacity or parked-cycle claim.
+
+C055 CLOSED COMPLETED finalr3/G6,acceptance_met:true,1216–1220=5/10:
+1216/1217 PARTIAL,1218 INTERRUPTED,1219/1220 COMPLETED;no unfinished IDs.
+Final interval1220=1/3;five cycle starts intentionally unused.
+Final BOTH-scale actual-Tk consumer matrix includes same-page pan/inverse-pan,
+fitted reflow/refresh/exact desktop restoration,causal fitted-display loss/exact
+restore,real-source refusal/exact restoration/retry and retained full ordinary
+dismissal/reentry/earned/repeat/invalidation continuity. PORT_ONLY,not native
+font/panel/admission/audio/world parity or whole-project completion.
+Attempt1 clock-identity assertion remains a harness failure,not a pan result.
+1218 stays interrupted;1219 broad prose/count error is qualified,not rewritten.
+
+Final C055r3 plan and ALL five starts/canonical bodies archived VERBATIM BEFORE reset:
+reviews/archive/RE-C055/task-plan-r3.md
+reviews/archive/RE-C055/iteration-reports.md
+reviews/archive/RE-C055/closure.json
+Prior revision artifacts preserved unchanged. Byte equality,all body hashes,
+outcomes,prior archives,nonowner hashes and successor metadata verified first:
+reviews/archive/RE-C055/pre-reset-verification.json.
+Final plan's four-start snapshot stays historical;closure reconciles five.
+
+Review:reviews/review-RE-C055-r3.md;decision:close_completed.
+Recovery:reviews/transitions/RE-C055-to-RE-C056.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C055-to-RE-C056.json.
+REQUIRED closed-C055 reporter inputs:reviews/archive/RE-C055/reporter-inputs.json.
+Default verifies authentic bridge role/identity/success/actual usage/nonempty result
+and actual agent_id,then verify-transition,aligns factual STATE/sole NEXT at1220,
+activates C056 and completes ONE fresh existing @task closed-C055 reporter.
+Verify unique complete result/bridge and acknowledge BEFORE1221.
+Pending review/transition/reporting blocks RE;reviewer does not apply or report.
+
+C054 stays completed;C053/C052 and all other parked verdicts unchanged.
+No user-only blocker/new permission gate;UA-C023-ATTACH optional/dormant;
+UA-OMO-VERSION fulfilled. Common STOP/mode/single-primary/accounting gates apply.
+STATE/status/RESULTS_RU/evidence/implementation/LOOP untouched by reviewer.
+No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
+Parent performs lifecycle checks after owner completion.
+
+<!-- re-start {"iteration": 1221, "iteration_id": "Iteration1221", "cycle_id": "RE-C056", "started_utc": "2026-10-25T13:04:13.374785+00:00"} -->
+
+<!-- re-report {"iteration": 1221, "iteration_id": "Iteration1221", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa"} -->
+Iteration1221 (RE-C056 r1/G3, first start since baseline1220) PARTIAL. The configured scripts.pak member scripts\\ui\\gpanel_new.scr resolves to exact visible/enabled OBJECT_ID 1: GUI_SIMPLE_BUTTON at (12,639,63,21), with PLAY_ON_CLICK sounds\\ui\\panel\\inventory. The existing parser positive control for Journal object5 passed; parsed population was45. Base and work scripts.pak hashes match configured authoritative input; scripts.update.3.pak has no member override.
+
+The retained screenshot-gated Iteration887 probe hovered and clicked (35,650), inside this rectangle, and opened the native character sheet. Its historical launch manifest lacks a scripts.pak/member hash, so this remains a coordinate-level correlation, not a source-pinned click→action proof. Read-only Client.dll Ghidra evidence confirms a dynamic state-transition caller FUN_1203dcb4→FUN_1203cfd0 and a separate inv_gui owner branch at parameter0x0e; no object1→state0x0e edge was recovered. The object’s only parsed click action is the sound; do not infer the inventory callback. No production code, permanent tests, or native runtime changed.
+
+Next: resolve the object1 event-to-native-state route or run the exact source-pinned screenshot-gated native control; then connect only the proven action to the existing current-owner inspector. C056 remains open; iteration1222 is next, review due by1224.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1222, "iteration_id": "Iteration1222", "cycle_id": "RE-C056", "started_utc": "2026-10-25T13:30:46.536182+00:00"} -->
+
+<!-- re-report {"iteration": 1222, "iteration_id": "Iteration1222", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278"} -->
+# Iteration1222 — source-pinned GPanel route gate
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r1/G3, 2/4 starts since baseline1220. **Started:** 2026-10-25T13:30:46.536182+00:00.
+
+The configured `scripts.pak` SHA-256 `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46`, `scripts.update.3.pak` SHA-256 `ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763`, and `gpanel_new.scr` member SHA-256 `f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d` matched configured inputs and disposable base/work packages. The parsed live population had 45 objects; unique `OBJECT_ID=1` was visible/enabled `GUI_SIMPLE_BUTTON`, rect `(12,639,63,21)`, `IMAGE_PRESSED=engineres\\gpanel\\but1`, `PLAY_ON_CLICK=sounds\\ui\\panel\\inventory`; `scripts.update.3.pak` had no member override. Work-copy package hashes matched after reset before launch and remained unchanged before cleanup. This pins the package available in the launched disposable work tree; no in-memory resource-loader read was made.
+
+One bounded native attempt launched Client.dll SHA-256 `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16` in the disposable runtime. Fourteen route clicks were sent. The final planned reply click at `(300,553)` was intercepted and refused by the screenshot gate: the expected Kotar farewell / `1. Прощайте.` row was absent (mean luma error 12.9775). The visually reviewed screenshot instead shows the earlier dialogue ending with `1. И я - один из этих трех да?`. Captures after route steps 13 and 14 show no visible page transition after the `(300,685)` click. No final reply, reward notification, inventory hover, or HUD click was sent; no panel or current-owner item state was captured. The historical Iteration887 panel remains only cross-run coordinate correlation, not source-pinned behavior.
+
+Cleanup evidence: native harness status FAILED at the gate; `hkcu_restored=true`, `disposable_reset_after=true`, `cleanup_errors=[]`, no game artifacts, baseline hashes matched, and stdout reports `external_writes=false`. A post-run PID filter found no task for GoldenLand PID10036. No production source, permanent tests, package inputs, configuration, or protected roots changed. The one-off probe and all run artifacts remain under `runs/iteration1222-c056-gpanel-source-pinned/` and `runs/20261025T134230.133201Z-input-60acf206/`.
+
+**Next:** do not replay the stale `(300,685)` route blindly. Recover the visible reply-row hit area and gate that exact page before one grounded transition; only continue toward the reward and HUD control after fresh screenshot gates. C056 acceptance remains open.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1223, "iteration_id": "Iteration1223", "cycle_id": "RE-C056", "started_utc": "2026-10-25T13:59:07.475097+00:00"} -->
+
+<!-- re-report {"iteration": 1223, "iteration_id": "Iteration1223", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20"} -->
+# Iteration1223 — screenshot-gated dialogue-row probe
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r1/G3, 3/4 starts since baseline1220. **Started:** 2026-10-25T13:59:07.475097+00:00.
+
+Review of the retained step-013/014 frames located the visible reply text `1. И я - один из этих трех да?` at approximately x238–451, y687–701. The prior `(300,685)` click was above the glyphs; `(326,694)` is a grounded candidate point inside them, not a recovered native hitbox.
+
+One bounded disposable native run used the existing `_native_menu_input` helper and per-input screenshot gates. Five inputs were sent: `(768,147)`, `(847,724)`, `(255,573)`, `(255,695)`, `(753,700)`. Before the sixth planned `(753,700)`, the gate compared the current dialogue-panel crop `(198,512,824,718)` to retained reference step005 and measured mean absolute luma error `12.8799513012` against the strict `<2` limit. The gate refused before sending input six. Visual review shows a Kotar narrative page, not the reply row; it resembles the retained narrative page but is not accepted as the exact reference state. No reply-row click, next-page transition, reward, inventory hover/click, panel, or current-owner item state was observed. The candidate `(326,694)` remains untested as an input.
+
+The existing run manifest records `status=FAILED`, `game_pid=null`, `disposable_reset_after=true`, `hkcu_restored=true`, `cleanup_errors=[]`, and `game_artifacts=[]`. The screenshot-gated attempt stopped at the first reference mismatch; no retry was made. All controllable run output and the throwaway observer remain under `runs/iteration1223-c056-dialogue-row-transition/` and `runs/20261025T140722.066291Z-input-2698f15a/`. Protected inputs and persistent configuration were not modified.
+
+**Next:** C056 acceptance remains open. Do not replay the prior six-click route or use `(326,694)` without a fresh exact-content gate. Resolve the visible-page mismatch with a content-identity method or recover the row-selection route statically, then continue only after a screenshot gate identifies the intended reply. Iteration1224 is next; mandatory review is due by1224.
+<!-- /re-report -->
+
+**Factual correction — Iteration1223 report** (canonical report body and `body_sha256` preserved): the native manifest has no top-level `game_pid` field; `goldenland.pid` records PID3900 during the run. The game was launched. A post-cleanup `process_rows()` scan filtered by the exact disposable-work executable path returned no rows. Cleanup is confirmed by `disposable_reset_after=true`, `hkcu_restored=true`, `cleanup_errors=[]`, and `game_artifacts=[]`. Details: `runs/iteration1223-c056-dialogue-row-transition/report-correction.md`.
+
+<!-- re-start {"iteration": 1224, "iteration_id": "Iteration1224", "cycle_id": "RE-C056", "started_utc": "2026-10-25T14:29:08.742032+00:00"} -->
+
+<!-- re-report {"iteration": 1224, "iteration_id": "Iteration1224", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6"} -->
+# Iteration1224 — trace the GPanel script-loading chain
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r1/G3, 4/4 starts since baseline1220; mandatory interval review due. **Started:** 2026-10-25T14:29:08.742032+00:00.
+
+I changed method from screenshot-route repetition to bounded read-only Client.dll analysis. The initial `fn_bounds.py` check at 0x1203c7f0 did not validate its prologue-based candidate (0x12039ecc; exit 1); it was discarded as an inapplicable function-bound method, not used to make a negative claim. The chained command stopped before examining its second address.
+
+Six Ghidra headless queries used `DispatchDump.java` via `tools/ghidra/run_readonly_project_copy.py` against read-only disposable copies of the existing `cli_p` project. Each manifest records status `passed`, return code 0, positive control found, project content unchanged, no remaining copy locks or owned processes, and cleanup verified. Query outputs/manifests: `runs/iteration1224-c056-gpanel-object-loader/` (0x1204e01c), `runs/iteration1224-c056-gpanel-root-setup/` (0x12059cac), `runs/iteration1224-c056-gpanel-script-reader/` (0x1203f95c), `runs/iteration1224-c056-gpanel-declaration-parser/` (0x120421ac), `runs/iteration1224-c056-gpanel-line-parser/` (0x12004520), and `runs/iteration1224-c056-gpanel-property-parser/` (0x1201a548).
+
+The GPanel loader `FUN_1204e01c` calls `FUN_1203f95c` with the `scripts\\UI\\gpanel_new.scr` string, initializes three arrays of art-related objects, calls `FUN_12059cac`, then continues GPanel setup. `FUN_1203f95c` resolves/reads the supplied script and calls the 0x120421ac declaration parser. That parser reads lines and delegates line lookup to 0x12004520; that helper uses 0x1201a548 to hash and compare a key against a bucketed linked list and returns the matched record's second dword. `FUN_12059cac` builds a 0x7c-byte descriptor and passes it to 0x120223b8. These results establish a generic script/record-loading chain and a GPanel setup helper; they do not recover `OBJECT_ID=1`'s native click dispatch, its action callback, or an ordinary inventory response. The 0x120421ac decompilation reports extensive unreachable blocks and an eliminated jump table, so no field-name or negative-dispatch conclusion is drawn from it. The earlier GPanel object/action association remains UNKNOWN.
+
+No native runtime, game input, production code, permanent tests, protected inputs, or persistent configuration were changed. All C056 acceptance remains open; the live-owner HUD action is not implemented or proven. Continue by finding a structurally validated native association, not by treating parser presence or adjacent object fields as the click edge.
+<!-- /re-report -->

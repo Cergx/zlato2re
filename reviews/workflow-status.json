@@ -2,36 +2,33 @@
   "schema": 1,
   "active_cycle": "RE-C056",
   "last_transition": {
-    "id": "RE-C055-to-RE-C056",
-    "receipt": "reviews/transitions/RE-C055-to-RE-C056.json"
+    "id": "RE-C056-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C056-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C056",
-    "reason": "Mandatory C056 N=4 review after Iteration1224; all four starts since baseline1220 are PARTIAL and the live-owner inventory acceptance is unmet. Iteration1224 statically traced the GPanel script-loading and key-lookup chain but did not establish OBJECT_ID1 native click dispatch or inventory behavior. Decide honestly whether to extend the same cycle, revise approach within the same cycle, or close it partial; preserve all starts/accounting and do not weaken acceptance.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C055",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C055-r2.md",
-    "receipt": "reviews/transitions/RE-C055-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C055/revision2-closure.json",
+    "cycle_id": "RE-C056",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C056-r1.md",
+    "receipt": "reviews/transitions/RE-C056-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C056/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261025T114152Z-d6c2514b",
+    "agent_id": "20261025T144510Z-11fc184d",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 3,
-      "review_baseline": 1219,
+      "revision": 2,
+      "review_budget": 4,
+      "review_baseline": 1224,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1216,
-        1217,
-        1218,
-        1219
+        1221,
+        1222,
+        1223,
+        1224
       ]
     }
   }

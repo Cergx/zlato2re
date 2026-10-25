@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C056",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1220,
+  "review_baseline_before": 1220,
+  "review_baseline_after": 1224,
+  "interval_budget_before": 4,
+  "interval_starts": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "interval_starts_consumed": 4,
+  "unused_interval_starts": 0,
+  "preserved_iterations": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "iteration_range": [
+    1221,
+    1224
+  ],
+  "cycle_started_iterations": 4,
+  "outcomes": {
+    "Iteration1221": "partial",
+    "Iteration1222": "partial",
+    "Iteration1223": "partial",
+    "Iteration1224": "partial"
+  },
+  "canonical_body_hashes": {
+    "Iteration1221": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa",
+    "Iteration1222": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278",
+    "Iteration1223": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20",
+    "Iteration1224": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6"
+  },
+  "partial_iterations": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_budget": 4,
+  "first_unused_iteration": 1225,
+  "review_by_iteration": 1228,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "underlying_failed_attempts_preserved": [
+    1222,
+    1223
+  ],
+  "outcome": "Exact source object1 and generic loading chain recovered; native opener/action remains unproven, no new production inventory HUD behavior. Change dependency order to source-pinned ordinary opener before reward progression, then unchanged full live-owner consumer acceptance.",
+  "remaining_acceptance": [
+    "Source/native-confirmed inventory object/action and ordinary response",
+    "Existing current-owner consumer reached by ordinary fitted HUD input at both scales, initial812 and earned1019 with selected detail",
+    "Close/reopen, current-camera mapping, exact edge restoration, real-source refusal/exact restoration/ordinary retry",
+    "Scene/owner lifecycle safety and unchanged dialogue/Journal continuation on one final pinned consumer revision with identity-bound input/foreground and clean visible exit"
+  ],
+  "review_path": "reviews/review-RE-C056-r1.md",
+  "review_sha256": "b28a3147071daa99f3812c53196edc7527e6645f0e698f83b42bce7e98aee6dd",
+  "archived_task_plan": "reviews/archive/RE-C056/task-plan-r1.md",
+  "archived_task_plan_sha256": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e",
+  "archived_reports": "reviews/archive/RE-C056/iteration-reports-through-r1.md",
+  "archived_reports_sha256": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "historical_metadata_note": "The pre-revision REPORTS bootstrap prose remains verbatim and historical; the first machine header alone reflects r2/review1224/N4. See current plan/review for current count and action status."
+}

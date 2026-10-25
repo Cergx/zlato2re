@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C056","revision":1,"status":"active","type":"live-owner inventory HUD access","global_milestone":"G3","baseline_iteration":1220,"review_baseline":1220,"N":4,"latest_review":"reviews/review-RE-C055-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C056","revision":2,"status":"active","type":"live-owner inventory HUD access","global_milestone":"G3","baseline_iteration":1220,"review_baseline":1224,"N":4,"latest_review":"reviews/review-RE-C056-r1.md"} -->
 
 # RE-C056 — Inventory HUD input reaches the live current owner
 
@@ -12,10 +12,12 @@ Reuse existing inspection/detail and fit conventions. This is bounded
 native-backed action association plus PORT_ONLY read-only presentation, not a
 native inventory layout clone, item use/equip, trade or general inventory engine.
 
-C056r1/G3,N4,baseline/review1220,zero starts. First unused1221;review by1224
-or a standing early criterion. Every substantive/failed/interrupted start counts;
-hard maximum10 in this cycle. N is one dependent interval,not four one-query tasks.
-No substantive C056 work before verified activation and closed-C055 reporting.
+C056r2/G3,N4,original baseline1220,review baseline1224. Starts1221–1224
+are all PARTIAL:4/10 consumed,no unfinished IDs,six cycle starts remain.
+First unused1225;review by1228/four new starts or a standing early criterion.
+N is one dependent interval,not four one-query tasks;hard maximum10 total.
+Preserve all four starts/reports and1223's factual PID correction verbatim.
+Closed-C055 activation/reporting is historical and acknowledged;no new reporter.
 
 C055 CLOSED COMPLETED finalr3/G6,acceptance_met:true,1216–1220=5/10:
 1216/1217 PARTIAL,1218 INTERRUPTED,1219/1220 COMPLETED;no unfinished IDs.
@@ -30,8 +32,13 @@ weight/capacity,merchant/equipment,Journal-input,native-repeat or save campaign.
 
 - replay/ui_panel.py:parse_objects/load_ui/rect_of already consume packaged
   GPanel declarations;gpanel_journal_control establishes ONLY Journal object5.
-  Inventory object ID,action dispatch and ordinary native response are UNKNOWN.
-  Do not infer them from neighboring pixels,icon appearance or Journal constants.
+  1221/1222 pin unique visible/enabled object1 at(12,639,63,21) in the configured
+  gpanel_new.scr,member SHA256
+  f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d.
+  PLAY_ON_CLICK is an inventory-named sound,NOT a proven action callback.
+  Object1's native action/ordinary response remains UNKNOWN;887's panel is only
+  cross-run coordinate correlation without package-hash launch provenance.
+  1224's generic loader/key-lookup chain is intermediate,not event dispatch.
 - replay/input_play.py:toggle_inventory,inventory_caption,
   refresh_inventory_detail_controls and select_inventory_record already consume
   current_person_owner and immutable owned records. Their separate ART SAMPLES,
@@ -51,16 +58,25 @@ weight/capacity,merchant/equipment,Journal-input,native-repeat or save campaign.
 
 ## Dependent work and checkpoints
 
-1. **Establish the actual action and required producer.**
-   Inspect existing GPanel/native-action evidence and packaged declarations through
-   the existing resolver. Select one inventory control by exact source identity.
-   Trace its actual caller/dispatch to the inventory action;confirm ordinary native
-   input/visible response in a bounded screenshot-gated disposable session where
-   retained evidence does not already establish it. Record object geometry,source
-   bytes/action identity and supported interaction context together. No broad UI
-   census or guessed literal binding. Source/static observation alone is intermediate
-   if ordinary native association remains unknown. Do not require full native
-   inventory item layout,selector or action implementation to bind one opener.
+1. **Establish the actual action without unnecessary reward prerequisites.**
+   1222/1223 failed before reaching the HUD because they first attempted full
+   Kotar progression. First obtain fresh screenshot-gated ordinary non-dialogue
+   gameplay with exact configured/base/work package and member identity;reuse
+   an existing supported route. Observe source-backed object1's tooltip/context,
+   ordinary HUD click,visible response,normal close and reopen. Earning the reward
+   is NOT a prerequisite to this opener observation;it remains final port acceptance.
+   Repair any necessary route/content-identity producer within this outcome;do
+   not replay stale clicks or relax failed screenshot gates. The untested glyph
+   point(326,694) is not a native hitbox. Preserve both failed native attempts.
+   Record source geometry/bytes,context,input and actual action/response together.
+   If the response is the characteristics panel suggested by887,describe that
+   honestly;do not claim a native item grid. Recover only the association needed
+   for the bounded PORT_ONLY read-only consumer,not full native panel behavior.
+   No internal numeric callback is required if exact source-pinned ordinary
+   input/response proves this action. If association remains ambiguous,trace
+   the targeted caller/event boundary;generic parser descent needs a concrete
+   hypothesis linking it to dispatch. Decompiler unreachable/jump-table warnings
+   are not evidence of absent fields/actions. No broad UI census or guessed binding.
 2. **Connect the proven input to the existing live-owner consumer.**
    Add only the supported object/action path using current fitted-photo mapping
    and existing toggle/current-owner inspection. Ensure ordinary activation makes
@@ -131,10 +147,11 @@ redesign or new general UI service. No parked C039/C040/C045/C049/P382/C052/C053
 native-repeat or receipt-polish revival. Existing partial verdicts stay partial.
 Native input must use current screenshot/identity gates and disposable work only.
 
-Review by1224/four starts since1220,or early ONLY on achieved outcome,materially
-invalidated route/scope,necessary protected-file change or repeated equivalent
-failures without useful in-plan alternative. Local query/harness repairs,required
-producers and method changes remain default's work,not reviews per obstacle.
+Review by1228/four new starts since1224,or early ONLY on achieved outcome,
+materially invalidated route/scope,necessary protected-file change or repeated
+equivalent failures without useful in-plan alternative. Local query/harness
+repairs,required producers and method changes remain default's work,not reviews
+per obstacle. Combine dependent recovery/implementation/proof where supported.
 At10 total starts close honestly;never rename or discard accounting to gain budget.
 Resolve host paths through automation.host_paths;guard every mutation inside
 project_root/outside protected inputs;game/runtime changes only disposable/work.
@@ -142,20 +159,23 @@ Common live STOP/mode/single-primary/accounting/review/reporting gates apply.
 No new permission gate,UAC bypass,blind native input,driver,watcher or role change.
 Only operator clears STOP. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 
-## Genuine-cycle handoff
+## In-cycle revision handoff
 
-Review:reviews/review-RE-C055-r3.md;closed C055 archives:
-reviews/archive/RE-C055/task-plan-r3.md,iteration-reports.md,closure.json.
-Prior revision inputs/dispositions remain immutable. Recovery:
-reviews/transitions/RE-C055-to-RE-C056.pre-transition.json.
-Pre-reset verification:reviews/archive/RE-C055/pre-reset-verification.json.
-Ready transition receipt LAST:reviews/transitions/RE-C055-to-RE-C056.json.
-Closed-C055 reporter inputs:reviews/archive/RE-C055/reporter-inputs.json.
+Review:reviews/review-RE-C056-r1.md;decision:revise_approach.
+Verbatim superseded inputs:reviews/archive/RE-C056/task-plan-r1.md and
+iteration-reports-through-r1.md;disposition:revision1-closure.json under that
+directory declares cycle_closed:false. Original baseline1220 and all four
+PARTIAL starts/canonical bodies/corrections remain;acceptance above is unchanged.
+Recovery:reviews/transitions/RE-C056-r1-to-r2.pre-revision.json.
+Verification:reviews/archive/RE-C056/revision2-verification.json.
+Ready revision receipt LAST:reviews/transitions/RE-C056-r1-to-r2.json.
+REPORTS changes only its first machine header to r2/review1224/N4;all other
+bytes remain verbatim,no reset. No cycle close,reporter or fabricated activation.
 
 Default verifies authentic fresh bridge role/definition/success/actual usage/
-nonempty result and actual agent_id,then verify-transition,aligns factual
-STATE/sole NEXT at1220 and activates. Dispatch ONE existing @task closed-C055
-reporter after activation;verify unique complete result/bridge and acknowledge
-BEFORE1221. No application,reporter,RE/runtime/tests/builds,other agents,
-staging,commit,STOP/driver change by reviewer. STATE/status/RESULTS_RU/evidence/
-implementation/LOOP unchanged. Parent performs lifecycle checks after owners finish.
+nonempty result and actual agent_id,then verify-revision,aligns factual
+STATE/sole NEXT at1224 and applies revise. Preserve prior C055 activation and
+acknowledged reporting. First unused1225;reviewby1228;4/10 already consumed.
+No application,RE/runtime/tests/builds,other agents,staging,commit,STOP/driver
+change by reviewer. STATE/status/RESULTS_RU/evidence/implementation/LOOP unchanged.
+Parent performs lifecycle checks after owner completion.

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "recorded_utc": "2026-10-25T14:47:01.996677+00:00",
+  "cycle_id": "RE-C056",
+  "old_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "baseline_iteration": 1220,
+  "review_baseline_before": 1220,
+  "review_baseline_after": 1224,
+  "preserved_iterations": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "source_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e",
+    "AUTONOMOUS_RE_REPORTS.md": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "c2e83f4b825c4c9b9455962d96d9999a6b493f81e3e55ed87bea15b68b24939e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "bd1142285199243b7ada28ccc1eb54edaf2aa89b2dbad87f206201f6f73a10a3"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C056/task-plan-r1.md",
+      "sha256": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C056/iteration-reports-through-r1.md",
+      "sha256": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88"
+    }
+  ],
+  "archive_byte_equality_verified": true,
+  "nonowner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "e5211bfcc9a816a8defe345746799e86a439aed1196f47158ddca2806181a41a",
+    "reviews/workflow-status.json": "15073ab0276766d2a5696dd0259872a332ceccf7561bfff47544ca29a5128e21",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "750aa3dc07b6159a9c5d419f0918637361ed503b68b8d339578ae5d649ec0eb7",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "e9e352bded097709cc0460cb812e6b971abcbf6b2425be00aea35a751b39fe52",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "replay/README.md": "931a5b697aa9e5dcc4fa1047822d3475abd2887e55cdb5d354ff70aba1eec311",
+    "evidence/product-iteration-1221.json": "e19faee2d1329f4679dbc996e3418598434e55ca52ea2f37d705ed82ed807f4d",
+    "evidence/product-iteration-1222.json": "fefa4455c9920910cc1caadb58b934e7494ca07baa300f8b52819d4311f905bd",
+    "evidence/product-iteration-1223.json": "da17da2c5110fce2ed689603605d6a3cc32b4b280f256ab3c55c568044d60841",
+    "evidence/product-iteration-1224.json": "17d0a7886a4894e11406d8932090ba56986f04c4ce46873e611ab97e4c033751"
+  },
+  "canonical_body_sha256": {
+    "Iteration1221": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa",
+    "Iteration1222": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278",
+    "Iteration1223": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20",
+    "Iteration1224": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6"
+  },
+  "recorded_outcomes": {
+    "Iteration1221": "partial",
+    "Iteration1222": "partial",
+    "Iteration1223": "partial",
+    "Iteration1224": "partial"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "prior_activation_receipt": "reviews/transitions/RE-C055-to-RE-C056.json",
+  "pending_status_owner": "default",
+  "reports_edit_scope": "Required machine metadata first line only; every remaining byte retained. The assignment blanket REPORTS restriction conflicts with the higher-priority in-cycle workflow metadata requirement; no canonical body or correction is edited."
+}

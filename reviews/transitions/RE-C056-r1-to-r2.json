@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C056-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C056",
+  "next_cycle": "RE-C056",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 1224,
+  "preserved_iterations": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "review_path": "reviews/review-RE-C056-r1.md",
+  "review_sha256": "b28a3147071daa99f3812c53196edc7527e6645f0e698f83b42bce7e98aee6dd",
+  "next_plan_sha256": "b7e807bcfc04bf2cffc095cd3e6919f80b80a9afd29ad43d6669531013b8b004",
+  "global_plan_sha256": "b276a009da3b5f2bb7ce56d641c4cfb1931129132ff53b01f78720b168d0e477",
+  "user_actions_sha256": "194d544f4ff50eec6ed04697d83c1b01d7ca9f969642a30a44214d56565f981e",
+  "reports_sha256": "250cd15e0bbe9419b46099b463c09b126d3ed100776287e22d7ce11f4a101273",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C056/task-plan-r1.md",
+      "sha256": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C056/iteration-reports-through-r1.md",
+      "sha256": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C056/revision1-closure.json",
+      "sha256": "6dbb61b6bbdb6c676242bc76298a11d7c09e988a26ddf8d1c7313ffe1cddf017"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C056/revision1-closure.json",
+  "disposition_sha256": "6dbb61b6bbdb6c676242bc76298a11d7c09e988a26ddf8d1c7313ffe1cddf017",
+  "verification_path": "reviews/archive/RE-C056/revision2-verification.json",
+  "verification_sha256": "21dc1f00904de75411a1202c1e5763272b6243eea464f219507989b74636133c",
+  "recovery_path": "reviews/transitions/RE-C056-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "381c51537b40e469a9436642b19c9a9574fbd1d426a2873401196b368b7fde8b",
+  "baseline_iteration": 1220,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 4,
+  "partial_iterations": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1225,
+  "review_by_iteration": 1228,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C055-to-RE-C056.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "remaining_acceptance_gap": "Source-pinned native opener/action and unchanged full both-scale initial/earned live-owner HUD consumer acceptance are unproven. Recover opener independently of reward progression, then implement and prove original matrix.",
+  "state_alignment": [
+    "Retain high-water1224 and canonical PARTIAL1221–1224 including1223 correction; no accounting reset.",
+    "C056r2/G3,baseline1220/review1224/N4,4/10 consumed,six cycle starts remain,next1225/reviewby1228.",
+    "Sole NEXT verifies bridge and this revision, applies revise, then follows source-pinned ordinary opener before reward-route repair and unchanged consumer proof.",
+    "No closed-cycle activation or reporting; preserve acknowledged C055 history and all parked verdicts."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C056-r1-to-r2.json",
+    "Align factual STATE/sole NEXT under default ownership after authentic bridge verification.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C056-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C056-r1.md",
+    "reviews/archive/RE-C056/task-plan-r1.md",
+    "reviews/archive/RE-C056/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C056/revision1-closure.json",
+    "reviews/archive/RE-C056/revision2-verification.json",
+    "reviews/transitions/RE-C056-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C056-r1-to-r2.json"
+  ],
+  "report_metadata_note": "Only required first machine header changed; every remaining byte including canonical bodies, historical prose and correction retained. Assignment blanket restriction conflicts with higher-priority required in-cycle metadata alignment; no reset.",
+  "verification_limits": "Retained artifacts, selective source/document inspection, hashes/accounting only. No new RE/game/debugger/test/build/agent/implementation/staging/commit/driver activity. Parent owns authentic bridge verification and revision application.",
+  "routing_usage_verification": "Parent verifies exact specialist definition, @slow invocation, success, actual usage and nonempty final result; no self-label or mapping change establishes execution."
+}

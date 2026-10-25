@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_preservation_verification",
+  "cycle_id": "RE-C056",
+  "old_revision": 1,
+  "next_revision": 2,
+  "recorded_utc": "2026-10-25T14:50:33.243614+00:00",
+  "decision": "revise_approach",
+  "archive_byte_equality_verified": true,
+  "reports_after_first_line_byte_equal": true,
+  "canonical_bodies_and_hashes_preserved": true,
+  "preserved_iterations": [
+    1221,
+    1222,
+    1223,
+    1224
+  ],
+  "recorded_outcomes": {
+    "Iteration1221": "partial",
+    "Iteration1222": "partial",
+    "Iteration1223": "partial",
+    "Iteration1224": "partial"
+  },
+  "canonical_body_sha256": {
+    "Iteration1221": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa",
+    "Iteration1222": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278",
+    "Iteration1223": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20",
+    "Iteration1224": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6"
+  },
+  "factual_correction_retained": true,
+  "unchanged_consumer_steps_2_to_4_sha256": "3ac6ab54adc74a586b1d7b359843c94c35fdc1903d4f0682ab1a86fe32e33346",
+  "unchanged_observable_acceptance_section_sha256": "56bf1b73359228c7fbaf54d67613ea3bbf5fa1a4ad4faaa08e87d5fe5fae138a",
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "e5211bfcc9a816a8defe345746799e86a439aed1196f47158ddca2806181a41a",
+    "reviews/workflow-status.json": "15073ab0276766d2a5696dd0259872a332ceccf7561bfff47544ca29a5128e21",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "750aa3dc07b6159a9c5d419f0918637361ed503b68b8d339578ae5d649ec0eb7",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "e9e352bded097709cc0460cb812e6b971abcbf6b2425be00aea35a751b39fe52",
+    "replay/ui_panel.py": "3400142947925abe493bb718d664c70e03af05720422b504fabdbffb2255daee",
+    "replay/README.md": "931a5b697aa9e5dcc4fa1047822d3475abd2887e55cdb5d354ff70aba1eec311",
+    "evidence/product-iteration-1221.json": "e19faee2d1329f4679dbc996e3418598434e55ca52ea2f37d705ed82ed807f4d",
+    "evidence/product-iteration-1222.json": "fefa4455c9920910cc1caadb58b934e7494ca07baa300f8b52819d4311f905bd",
+    "evidence/product-iteration-1223.json": "da17da2c5110fce2ed689603605d6a3cc32b4b280f256ab3c55c568044d60841",
+    "evidence/product-iteration-1224.json": "17d0a7886a4894e11406d8932090ba56986f04c4ce46873e611ab97e4c033751"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C056/task-plan-r1.md",
+      "sha256": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C056/iteration-reports-through-r1.md",
+      "sha256": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C056/revision1-closure.json",
+      "sha256": "6dbb61b6bbdb6c676242bc76298a11d7c09e988a26ddf8d1c7313ffe1cddf017"
+    }
+  ],
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "b7e807bcfc04bf2cffc095cd3e6919f80b80a9afd29ad43d6669531013b8b004",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b276a009da3b5f2bb7ce56d641c4cfb1931129132ff53b01f78720b168d0e477",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "194d544f4ff50eec6ed04697d83c1b01d7ca9f969642a30a44214d56565f981e",
+    "AUTONOMOUS_RE_REPORTS.md": "250cd15e0bbe9419b46099b463c09b126d3ed100776287e22d7ce11f4a101273",
+    "reviews/review-RE-C056-r1.md": "b28a3147071daa99f3812c53196edc7527e6645f0e698f83b42bce7e98aee6dd"
+  },
+  "retained_1224_manifest_checks": [
+    {
+      "run": "runs/iteration1224-c056-gpanel-object-loader",
+      "manifest_sha256": "bde129cd9330bb5aee90955012a0f8dafc7c61203dabc6c081b688518d2436dd",
+      "checks": {
+        "status": "passed",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_read_only": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true,
+        "query_verifier_success": true,
+        "runner_verification_success": true
+      }
+    },
+    {
+      "run": "runs/iteration1224-c056-gpanel-root-setup",
+      "manifest_sha256": "96ee1d704affc6682f8d411c91007384da22fc7f67f84a9ac481eafb527e53ca",
+      "checks": {
+        "status": "passed",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_read_only": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true,
+        "query_verifier_success": true,
+        "runner_verification_success": true
+      }
+    },
+    {
+      "run": "runs/iteration1224-c056-gpanel-script-reader",
+      "manifest_sha256": "d4d9db83569a17a9c56ccf794baa6c8e113c676c465f55e3ef02b995fd4a4283",
+      "checks": {
+        "status": "passed",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_read_only": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true,
+        "query_verifier_success": true,
+        "runner_verification_success": true
+      }
+    },
+    {
+      "run": "runs/iteration1224-c056-gpanel-declaration-parser",
+      "manifest_sha256": "714bb1e90b67f4b162ae71b45b8b522351930f11268db8a82152a4ae637d67c7",
+      "checks": {
+        "status": "passed",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_read_only": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true,
+        "query_verifier_success": true,
+        "runner_verification_success": true
+      }
+    },
+    {
+      "run": "runs/iteration1224-c056-gpanel-line-parser",
+      "manifest_sha256": "04854c7c04c17d710e3520a7fc0ddda4ce24bd9118afc13d64da185e83565c81",
+      "checks": {
+        "status": "passed",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_read_only": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true,
+        "query_verifier_success": true,
+        "runner_verification_success": true
+      }
+    },
+    {
+      "run": "runs/iteration1224-c056-gpanel-property-parser",
+      "manifest_sha256": "9ddbe74484f08b8d2beb68251587fd025466c1df73f72b4eb3362a5bf2da51c2",
+      "checks": {
+        "status": "passed",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_read_only": true,
+        "disposable_project_content_unchanged": true,
+        "cleanup_verified": true,
+        "query_verifier_success": true,
+        "runner_verification_success": true
+      }
+    }
+  ],
+  "query_warning_verified": "/* WARNING: Recovered jumptable eliminated as dead code */",
+  "verification_limits": "Retained artifacts, metadata, hashes, accounting and selective document/code inspection only. No RE query, runtime, input, tests, build or implementation change. Default independently verifies authentic bridge usage/routing and applies the revision.",
+  "report_reset": false,
+  "reporter_required": false,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false
+}
