@@ -136,6 +136,22 @@ closed-repeat terminal control remains disabled. C015's matched-Tk evidence is
 under `runs/iteration964-kotar-differential/verified/`; the prior fresh-process
 boundary/rejection checks are under `runs/iteration963-kotar-checkpoint/`.
 
+### Restarting the calculated Kotar session (PORT_ONLY)
+
+After a calculated L1_3 Kotar session settles at `closed_initial` or
+`closed_repeat`, use **Restart calculated Kotar scenario (PORT_ONLY)** in the
+always-visible primary action row. The action prepares the fresh Hero owner,
+initial packaged declarations, empty quest/diary registrations, and clock
+before replacing the earned session. Preparation failure leaves the existing
+session unchanged and reports refusal. Success closes the old Journal,
+invalidates stale dialogue callbacks, and retains the scene, player,
+camera/viewport, fitted layout, presentation/cache generation, and single
+clock poll. Then select **Start fresh calculated Kotar scenario (PORT_ONLY)**
+to enter its initial page and earn the calculated state again.
+
+This is a calculated viewer-session restart, not a native New Game, actor or
+world reset, save/load, or proof of native callback semantics.
+
 ### Settled RL_5 checkpoint/resume (PORT_ONLY)
 
 The calculated RL_5 viewer can persist a settled session through its ordinary

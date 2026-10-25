@@ -803,7 +803,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'quest_window': None, 'quest_body': None,
         'dialogue_delivery': (resumed_session.delivery
                               if resumed_session is not None else None),
-        'saved_wallet': None, 'saved_wallet_slot': None,
+        'fresh_restart_pending': False,
+        'kotar_restart_inputs': None,
         'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
@@ -2896,35 +2897,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and state['current_diary'] is not None
             and state['game_clock'] is not None)
     def kotar_checkpoint_ready():
-        phase = state['dialogue_admission']
-        expected_repeat = 1.0 if phase == 'closed_initial' else 2.0
-        script_state = state['script_state']
-        delivery = state['dialogue_delivery']
-        owner = state['current_person_owner']
-        quests = state['current_quests']
-        diary = state['current_diary']
-        clock = state['game_clock']
-        return (
-            scene.name.casefold() == 'l1_3'
-            and phase in ('closed_initial', 'closed_repeat')
-            and not state['done'] and not state['scene_changed']
-            and not state['walking'] and presentation.closed
-            and presentation.unsupported is None
-            and state['dialogue_index'] is None
-            and state['dialogue_page_kind'] is None
-            and state['dialogue_page'] is None
-            and delivery is not None and not delivery.active
-            and delivery.generation == presentation.cached_id
-            and delivery.generation == presentation.mirror_id
-            and script_state.get('L23_IvlisHome_HelpIvlis') == 0.0
-            and script_state.get('Kotar_povtor') == expected_repeat
-            and script_state.get('L1_Svetlograd_n1_GetWeapon') == 0.0
-            and script_state.get('L1_Svetlograd_s1_MainQuest') == 1.0
-            and owner is not None
-            and owner.current_owner.count_reference(1019) == 1
-            and quests is not None and not quests.pending
-            and diary is not None and quests.roots == diary.roots
-            and clock is not None and clock.active is True)
+        return _kotar_checkpoint_ready(
+            scene.name, state, presentation)
 
     def refresh_checkpoint_button():
         if checkpoint_button is not None:
@@ -2942,6 +2916,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text=('Save calculated Kotar checkpoint (PORT_ONLY)'
                       if enabled else
                       'Checkpoint waits for a drained closed Kotar session'))
+        if restart_button is not None:
+            enabled = kotar_checkpoint_ready()
+            restart_button.configure(
+                text=('Restart calculated Kotar scenario (PORT_ONLY)'
+                      if enabled else
+                      'Restart waits for a drained closed Kotar session'),
+                state='normal' if enabled else 'disabled')
 
     def calculated_clock_session_available():
         return (
@@ -3076,6 +3057,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Saved %d-byte calculated session to %s (PORT_ONLY; not a native save).'
                  % (length, path))
         refresh_checkpoint_button()
+    def restart_kotar_scenario():
+        if not kotar_checkpoint_ready():
+            checkpoint_status_label.configure(
+                text='Restart refused: session is not at a supported closed boundary.')
+            return
+        try:
+            prepared = _prepare_fresh_kotar_restart(
+                scripts_pak, sdb_pak, items_pak,
+                int(time.monotonic() * 1000) & 0xffffffff)
+        except (KeyError, OSError, UnicodeError, ValueError) as error:
+            checkpoint_status_label.configure(
+                text='Restart refused; the current earned session is unchanged: %s'
+                     % error)
+            return
+        old_choice_buttons = tuple(state['dialogue_choice_buttons'])
+        old_dismiss_buttons = tuple(state['kotar_dismiss_button'])
+        if not _commit_fresh_kotar_restart(
+                scene.name, state, presentation, prepared):
+            checkpoint_status_label.configure(
+                text='Restart refused; the current earned session is unchanged.')
+            return
+        close_quest_journal()
+        for button in old_choice_buttons:
+            button.destroy()
+        for button in old_dismiss_buttons:
+            button.destroy()
+        kotar_dismiss_frame.pack_forget()
+        if deferred_command_label is not None:
+            deferred_command_label.pack_forget()
+        if state['inventory_visible']:
+            inventory_status_label.configure(text=inventory_caption())
+        checkpoint_status_label.configure(
+            text='Fresh calculated Kotar session prepared; choose Start to open '
+                 'its initial page (PORT_ONLY; not a native world reset).')
+        refresh_kotar_admission_button()
+        refresh_calculated_clock_controls()
+        refresh()
+
 
     def hide_kotar_dismiss_control():
         for button in state['kotar_dismiss_button']:
@@ -3111,7 +3130,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if kotar_button is None:
             return
         mode = state['dialogue_admission']
-        if mode == 'closed_initial' and kotar_repeat_state_ready():
+        if mode is None and state['fresh_restart_pending']:
+            available = _kotar_restart_start_ready(
+                scene.name, state, presentation)
+            kotar_button.configure(
+                text=('Start fresh calculated Kotar scenario (PORT_ONLY)'
+                      if available else
+                      'Fresh Kotar start waits for synchronized closed delivery'),
+                state='normal' if available else 'disabled')
+        elif mode == 'closed_initial' and kotar_repeat_state_ready():
             kotar_button.configure(
                 text='Open admitted retained-state Kotar repeat (calculated)',
                 state='normal')
@@ -3386,30 +3413,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def start_kotar_dialogue():
         admission = state['dialogue_admission']
+        fresh_restart = (
+            admission is None and state['fresh_restart_pending'])
         if (not dialogue_pages or state['scene_changed']
                 or admission not in (None, 'dismissed_initial', 'closed_initial')):
             return
         try:
             if admission in (None, 'dismissed_initial'):
-                if admission is None:
+                if fresh_restart:
+                    if not _kotar_restart_start_ready(
+                            scene.name, state, presentation):
+                        return
+                    next_delivery = _kotar_restart_delivery(
+                        state['dialogue_delivery'], presentation, active=True)
+                    initial_inputs = state['kotar_restart_inputs']
+                elif admission is None:
                     if (state['dialogue_delivery'] is not None
                             or not presentation.closed):
                         return
                     next_delivery = DialogueDelivery(0, True)
+                    initial_inputs = _kotar_initial_world_inputs(scripts_pak)
                 else:
                     if not _kotar_initial_reentry_ready(
                             scene.name, state, presentation):
                         return
                     next_delivery = DialogueDelivery(
                         state['dialogue_delivery'].generation, True)
+                    initial_inputs = _kotar_initial_world_inputs(scripts_pak)
                 calculated = _initial_kotar_page(
                     levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
-                    _kotar_initial_world_inputs(scripts_pak),
-                    audio_player=audio_backend,
-                    current_person_owner=state['current_person_owner'], items_pak=items_pak)
+                    initial_inputs, audio_player=audio_backend,
+                    current_person_owner=state['current_person_owner'],
+                    items_pak=items_pak)
                 state['dialogue_delivery'] = next_delivery
                 state['dialogue_reply_selected'] = False
                 receive_calculated_kotar_page(calculated, required_index=0)
+                if fresh_restart:
+                    state['fresh_restart_pending'] = False
+                    state['kotar_restart_inputs'] = None
                 return
             if not kotar_repeat_state_ready():
                 raise ValueError(
@@ -3428,8 +3469,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
 
     def select_calculated_choice(selected_key, callback_epoch=None):
-        if (callback_epoch is not None
-                and callback_epoch != state['dialogue_callback_epoch']):
+        if not _dialogue_callback_epoch_matches(
+                callback_epoch, state['dialogue_callback_epoch']):
             return
         index = state['dialogue_index']
         page = state['dialogue_page']
@@ -3850,7 +3891,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     travel_button = None
     kotar_button = None
     kotar_notice_label = None
-    checkpoint_button = None
+    restart_button = None
     checkpoint_status_label = None
     calculated_clock_status_label = None
     calculated_clock_toggle_button = None
@@ -3912,6 +3953,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 details_parent, text='Checkpoint waits for a drained closed Kotar session',
                 command=save_kotar_checkpoint, state='disabled')
             checkpoint_button.pack()
+            restart_button = tkinter.Button(
+                primary_action_buttons if display_fit_mode else details_parent,
+                text='Restart waits for a drained closed Kotar session',
+                command=restart_kotar_scenario, state='disabled')
+            pack_content(restart_button,
+                         side='left' if display_fit_mode else 'top')
     elif movement is not None:
         # RE-C042: the calculated RL_5 session's own PORT_ONLY checkpoint.
         # It preserves settled position, camera, heading and follow mode plus
@@ -4264,6 +4311,155 @@ def _kotar_initial_reentry_ready(level, state, presentation):
         and presentation.unsupported is None
         and delivery.generation == presentation.cached_id
         and delivery.generation == presentation.mirror_id)
+def _dialogue_callback_epoch_matches(callback_epoch, current_epoch):
+    return callback_epoch is None or callback_epoch == current_epoch
+
+def _kotar_checkpoint_ready(level, state, presentation):
+    script_state = state['script_state']
+    delivery = state['dialogue_delivery']
+    owner = state['current_person_owner']
+    quests = state['current_quests']
+    diary = state['current_diary']
+    clock = state['game_clock']
+    phase = state['dialogue_admission']
+    return (
+        str(level).casefold() == 'l1_3'
+        and phase in ('closed_initial', 'closed_repeat')
+        and not state['done'] and not state['scene_changed']
+        and not state['walking'] and presentation.closed
+        and presentation.unsupported is None
+        and state['dialogue_index'] is None
+        and state['dialogue_page_kind'] is None
+        and state['dialogue_page'] is None
+        and delivery is not None and not delivery.active
+        and delivery.generation == presentation.cached_id
+        and delivery.generation == presentation.mirror_id
+        and script_state.get('L23_IvlisHome_HelpIvlis') == 0.0
+        and script_state.get('Kotar_povtor') == (
+            1.0 if phase == 'closed_initial' else 2.0)
+        and script_state.get('L1_Svetlograd_n1_GetWeapon') == 0.0
+        and script_state.get('L1_Svetlograd_s1_MainQuest') == 1.0
+        and owner is not None
+        and owner.current_owner.count_reference(1019) == 1
+        and quests is not None and not quests.pending
+        and diary is not None and quests.roots == diary.roots
+        and clock is not None and clock.active is True)
+
+
+def _kotar_restart_delivery(delivery, presentation, *, active):
+    if (delivery is None or delivery.active
+            or not presentation.closed or presentation.unsupported is not None
+            or not isinstance(delivery.generation, int)
+            or isinstance(delivery.generation, bool)
+            or not 0 <= delivery.generation <= 0xffffffff
+            or delivery.generation != presentation.cached_id
+            or delivery.generation != presentation.mirror_id):
+        raise ValueError('Kotar restart requires an inactive synchronized closed delivery')
+    from dialogue_delivery import DialogueDelivery
+    return DialogueDelivery(delivery.generation, bool(active))
+
+
+def _prepare_fresh_kotar_restart(scripts_pak, sdb_pak, items_pak, tick_ms):
+    from game_clock import GameClock
+    from inventory import (
+        bind_fresh_hero_current_owner, initialize_fresh_hero_inventory)
+    from quest_registration import DiaryRegistrations, QuestRegistrations
+    owner = bind_fresh_hero_current_owner(
+        initialize_fresh_hero_inventory(
+            scripts_pak, sdb_pak, items_pak, world_level=0, rng_seed=1))
+    initial_inputs = _kotar_initial_world_inputs(scripts_pak)
+    quests = QuestRegistrations()
+    diary = DiaryRegistrations()
+    clock = GameClock.fresh(tick_ms=tick_ms)
+    if (not initial_inputs or quests.pending or quests.roots
+            or diary.roots or not clock.active):
+        raise ValueError('fresh Kotar session preparation returned incomplete inputs')
+    return {
+        'owner': owner,
+        'initial_inputs': initial_inputs,
+        'quests': quests,
+        'diary': diary,
+        'clock': clock,
+    }
+
+
+def _commit_fresh_kotar_restart(level, state, presentation, prepared):
+    if not _kotar_checkpoint_ready(level, state, presentation):
+        return False
+    required_inputs = {
+        'L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
+        'L1_Svetlograd_n1_GetWeapon',
+    }
+    if (not isinstance(prepared, dict)
+            or set(prepared) != {
+                'owner', 'initial_inputs', 'quests', 'diary', 'clock'}
+            or set(prepared['initial_inputs']) != required_inputs
+            or prepared['owner'] is None
+            or prepared['owner'] is state['current_person_owner']
+            or prepared['quests'] is state['current_quests']
+            or prepared['diary'] is state['current_diary']
+            or prepared['clock'] is state['game_clock']
+            or prepared['quests'].pending or prepared['quests'].roots
+            or prepared['diary'].roots
+            or prepared['quests'].roots != prepared['diary'].roots
+            or prepared['clock'].active is not True):
+        return False
+    delivery = _kotar_restart_delivery(
+        state['dialogue_delivery'], presentation, active=False)
+    state.update({
+        'current_person_owner': prepared['owner'],
+        'script_state': {},
+        'current_quests': prepared['quests'],
+        'current_diary': prepared['diary'],
+        'game_clock': prepared['clock'],
+        'dialogue_delivery': delivery,
+        'dialogue_admission': None,
+        'dialogue_index': None,
+        'dialogue_page_kind': None,
+        'dialogue_page': None,
+        'dialogue_error': None,
+        'dialogue_choice_buttons': [],
+        'dialogue_callback_epoch': state['dialogue_callback_epoch'] + 1,
+        'dialogue_reply_selected': False,
+        'kotar_dismiss_button': [],
+        'kotar_dismiss_epoch': None,
+        'fresh_restart_pending': True,
+        'kotar_restart_inputs': prepared['initial_inputs'],
+        'inventory_inspection_selection': None,
+    })
+    return True
+
+
+def _kotar_restart_start_ready(level, state, presentation):
+    delivery = state.get('dialogue_delivery')
+    quests = state.get('current_quests')
+    diary = state.get('current_diary')
+    clock = state.get('game_clock')
+    inputs = state.get('kotar_restart_inputs')
+    required_inputs = {
+        'L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
+        'L1_Svetlograd_n1_GetWeapon',
+    }
+    return (
+        str(level).casefold() == 'l1_3'
+        and state.get('fresh_restart_pending') is True
+        and state.get('dialogue_admission') is None
+        and not state.get('done') and not state.get('scene_changed')
+        and not state.get('walking')
+        and state.get('dialogue_index') is None
+        and state.get('dialogue_page_kind') is None
+        and state.get('dialogue_page') is None
+        and state.get('dialogue_reply_selected') is False
+        and presentation.closed and presentation.unsupported is None
+        and delivery is not None and not delivery.active
+        and delivery.generation == presentation.cached_id
+        and delivery.generation == presentation.mirror_id
+        and isinstance(inputs, dict) and set(inputs) == required_inputs
+        and state.get('script_state') == {}
+        and state.get('current_person_owner') is not None
+        and quests is not None and not quests.pending and not quests.roots
+        and diary is not None and quests.roots == diary.roots
+        and clock is not None and clock.active is True)
 
 
 def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,

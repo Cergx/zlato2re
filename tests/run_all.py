@@ -74,6 +74,7 @@ FLOORS = {
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_script_corpus.py': 1,
     'test_inv_corpus.py': 4, 'test_viewport.py': 5,
     'test_inventory.py': 12,
+    'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,
     'test_kotar_reply_focus_preflight.py': 7,
     'test_scenario_oracle.py': 6, 'test_server_dialogue.py': 4,

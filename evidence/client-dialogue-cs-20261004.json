@@ -22966,5 +22966,12 @@
         "runs/iteration1224-c056-gpanel-property-parser/"
       ]
     }
+  },
+  "PRODUCT_ITERATION_1237_C058_KOTAR_RESTART": {
+    "iteration": 1237,
+    "cycle": "RE-C058 r1/G1",
+    "outcome": "PARTIAL",
+    "finding": "Implemented a PORT_ONLY restart at settled closed_initial/closed_repeat boundaries. Real fitted Tk acceptance passed at scales1/2: missing packaged-input refusal preserved the earned session, exact restore/retry succeeded, fresh route re-earned one 1019 and matching Journal/diary state, retained repeat and pan/resize/refit worked, and second restart returned the fresh initial page. Four focused tests passed. Native game/DXWnd were not run; whole cycle acceptance remains open.",
+    "evidence": "evidence/product-iteration-1237.json; runs/iteration1237-c058-kotar-restart/attempt18/acceptance-result.json"
   }
 }

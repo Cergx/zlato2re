@@ -74,3 +74,15 @@ The retained result is `runs/iteration1236-c058-boundary-audit/attempt2/smoke-re
 
 **Next:** implement the transaction in the explicit viewer action/caller, retain earned state on refusal, and prove restart/re-earn plus Journal behavior and a second `closed_repeat` restart at both scales before acceptance. Stay within L1_3 PORT_ONLY scope.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1237, "iteration_id": "Iteration1237", "cycle_id": "RE-C058", "started_utc": "2026-10-25T22:29:13.168128+00:00"} -->
+
+<!-- re-report {"iteration": 1237, "iteration_id": "Iteration1237", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "f21340667decf3bb368488f4646606fe8ecd3c70ba61d0ecb93091c4f5843765"} -->
+# Iteration1237 — C058 settled-boundary Kotar restart
+
+**Outcome: PARTIAL.** Implemented a PORT_ONLY scenario restart at settled `closed_initial`/`closed_repeat` boundaries. Fresh owner, packaged initial state, empty quest/diary registrations and clock are prepared before commit; missing-source refusal preserves the earned session. Successful commit replaces calculated session state, closes stale Journal/detail state, advances callback epoch, and retains scene/player/viewport/presentation/cache and the single clock poll.
+
+`tests/test_kotar_restart.py`: 4/4 passed. Actual fitted Tk consumer acceptance passed at scales1/2 in `runs/iteration1237-c058-kotar-restart/attempt18/acceptance-result.json` (SHA256 `7dcaa03c5bc29fdccb4c08000a9cd264f92477201eda5c5371f4a3715fdf3efd`). Visible restart refused with a disposable PAK missing `scripts\\dialogs_special\\zlato_vars.scr` without altering earned state; exact source restore and retry succeeded. Both scales re-earned item1019 and matching quest/diary/Journal state, exercised retained repeat, pan/resize/refit and a second restart, and rejected a stale reply callback. One clock poll remained during play and was cancelled on visible Quit; root, cursor and foreground cleanup passed. Attempts16/17 failed in harness callback/resize checks and remain preserved.
+
+No GoldenLand/DXWnd run; all calculated gameplay remains PORT_ONLY. C058 acceptance and project completion are not claimed. Next: verify deferred quest-callback behavior around replacing the session.
+<!-- /re-report -->

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "iteration": 1237,
+  "cycle": "RE-C058 r1/G1",
+  "title": "Implement and accept settled-boundary Kotar restart",
+  "started_utc": "2026-10-25T22:29:13.168128+00:00",
+  "outcome": "partial",
+  "status": "PORT_ONLY_RESTART_IMPLEMENTED; BOTH_SCALE_REAL_TK_ACCEPTANCE_PASS; CYCLE_ACCEPTANCE_REMAINS_OPEN",
+  "checks": {
+    "restart_contract": {
+      "status": "PASS",
+      "behavior": "At settled closed_initial/closed_repeat only, prepare the fresh owner, packaged initial variables, empty quest/diary and clock before mutation. Refusal leaves earned state intact. Successful commit replaces calculated session fields, closes stale Journal/detail state, increments callback epoch and retains synchronized presentation/cache, scene/player/viewport/layout and one clock poll.",
+      "source": "replay/input_play.py",
+      "permanent_tests": "tests/test_kotar_restart.py:4/4 passed; covers both settled phases, cache/delivery synchronization, refusal preservation, stale dialogue callback rejection, and invalid active/unsynchronized delivery refusal."
+    },
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual fitted Tk viewer with visible Win32 mouse input; PORT_ONLY calculated dialogue/reward route; no GoldenLand/DXWnd process.",
+      "run": "runs/iteration1237-c058-kotar-restart/attempt18/acceptance-result.json",
+      "result_sha256": "7dcaa03c5bc29fdccb4c08000a9cd264f92477201eda5c5371f4a3715fdf3efd",
+      "scales": [1, 2],
+      "observed": [
+        "Both scales reached initial and re-earned closed_initial; actual fresh-start callbacks returned with restart-pending consumed, as asserted before progressing.",
+        "A disposable scripts.pak copy missing scripts\\dialogs_special\\zlato_vars.scr visibly refused restart without changing the earned owner, item 1019, quest/diary, clock, dialogue or presentation. Exact packaged source was restored and retry succeeded.",
+        "Normal fresh start re-earned exactly one item reference 1019 beside initial item 812/1000; quest/diary root 482 and the visible Journal text agreed.",
+        "Retained repeat 0x321A closed at closed_repeat; actual pan changed the viewport; resize/refit changed the client to 1344x980; a second restart returned the fresh initial page while retaining the panned viewport.",
+        "Retained old reply callback was a no-op. One clock poll was pending during play, none remained after Quit; Tk root was destroyed and the original foreground/cursor restored."
+      ],
+      "configured_archive_integrity": "Configured scripts.pak SHA256 remained 25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46; the disposable missing-member archive SHA256 was c44081ec3e9b6bd7ba6dcc889ddb5ea970e461824454c70076a6a28f60b5eafd."
+    }
+  },
+  "runtime": {
+    "run_directory": "runs/iteration1237-c058-kotar-restart/",
+    "final_harness": "runs/iteration1237-c058-kotar-restart/viewer_restart_acceptance.py",
+    "final_harness_sha256": "3344a5464799b5914ff3baade8f123707b909a7eda352e4743358fe784e5cf45",
+    "input_play_sha256": "7dc34322bf91513e1a9c5fc20ee6ba5e82c808677aff8fbb50cb90432737af35",
+    "test_sha256": "51c7be7d36123ec23d7f37bacdc17b5d50e4da99c04dfedcdf946a0d96a871f5",
+    "readme_sha256": "2210ad189ec84f87103127aecb6b934a0ba6adb04993bc2a1e6a683fd1a59f06",
+    "fixture_builder_sha256": "f47c7815c6b6e94dd85673ff2d99949e0be6ed3f028087833cf25dc084513e1f",
+    "fixture_manifest_sha256": "5b1c50826b9b79a7053ce563f60a3f61824855551ca78fbd8361bdb7f31e1128",
+    "native_game_or_dxwnd": false,
+    "audio_worker_started": false,
+    "failed_attempts_preserved": [
+      "attempt16 failed on a callback-signature mismatch in the harness after the substantive restart route had passed.",
+      "attempt17 failed because the window manager kept the maximized Tk client size during the resize check; attempt18 restored the window and passed actual resize/refit."
+    ]
+  },
+  "limitations": [
+    "Calculated dialogue/reward/restart behavior is PORT_ONLY and not native New Game, native actor admission, or full-world reset evidence.",
+    "The C058 coherent cycle outcome remains open; Iteration1237 does not establish native semantics or complete the whole project."
+  ]
+}
