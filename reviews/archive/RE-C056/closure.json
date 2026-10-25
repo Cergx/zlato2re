@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C056",
+  "final_revision": 3,
+  "status": "partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "decision": "close_partial",
+  "iteration_range": [
+    1221,
+    1230
+  ],
+  "iterations": [
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "partial_iteration_ids": [
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230
+  ],
+  "completed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1221": "partial",
+    "1222": "partial",
+    "1223": "partial",
+    "1224": "partial",
+    "1225": "partial",
+    "1226": "partial",
+    "1227": "partial",
+    "1228": "partial",
+    "1229": "partial",
+    "1230": "partial"
+  },
+  "baseline_iteration": 1220,
+  "review_baseline": 1228,
+  "N": 2,
+  "interval_iterations": [
+    1229,
+    1230
+  ],
+  "interval_starts_consumed": 2,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "unused_cycle_starts": 0,
+  "revision_starts": {
+    "r1": [
+      1221,
+      1222,
+      1223,
+      1224
+    ],
+    "r2": [
+      1225,
+      1226,
+      1227,
+      1228
+    ],
+    "r3": [
+      1229,
+      1230
+    ]
+  },
+  "outcome": "Source/native inventory action and useful both-scale calculated live-owner inspection implemented, but original C056 causal HUD edge, actual required-source intervention and specific owner/old-HUD lifecycle joined acceptance unmet. Hard ceiling closes PARTIAL; no r4 or renamed missing-edge campaign.",
+  "stale_snapshot_reconciliation": "Final r3 plan has eight-start snapshot; archived canonical markers establish ten all-partial starts/reports. Preserve original bodies and explicit1223 PID correction.1228 native-action wording is qualified by1225 ordinary response and r2 review.",
+  "review_path": "reviews/review-RE-C056-r3.md",
+  "review_sha256": "173c1b68d3374e0b310587cc7907d08220d06070877c8b68c2b1d5d81e865279",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C056/task-plan-r3.md",
+      "sha256": "80087bd82c7791468512cd3172f20af058356faf88e3d2992fcf2037a09590cf"
+    },
+    {
+      "path": "reviews/archive/RE-C056/iteration-reports.md",
+      "sha256": "ffb8f485733134b5283cbb1a40d50176504e514be9b107eacb650aeac86cf36b"
+    }
+  ],
+  "canonical_iteration_body_sha256": {
+    "1221": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa",
+    "1222": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278",
+    "1223": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20",
+    "1224": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6",
+    "1225": "6f88ef42f20901b55b27a4462590a3f010d92af1d846212f1861e8685e04da18",
+    "1226": "f6253829fac74c5f93c2ce9e02921cef889b6a2ae9cd3bfa0185d9559baeab16",
+    "1227": "a0de12f87731e5231446d007097cc8a59846cdb9bdeddd915a66673b69f4051d",
+    "1228": "50425530c72c0f9955975109353f0b3521ad7196c794ad487e96a9d8af2e9373",
+    "1229": "e3c628632f7f476309817a6daba5a75a8fc0b6f731db31adbb7b03c2c2f69faa",
+    "1230": "ec69e1cfcf743ac991b73a608cdaad2d320049c0626437b900d7cab668d72ded"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C056/iteration-reports-through-r1.md": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88",
+    "reviews/archive/RE-C056/iteration-reports-through-r2.md": "bc8c1beb525a159e19c7b1f38ff30fa7ad40450fe06e4a4ff18408af116db5bd",
+    "reviews/archive/RE-C056/revision1-closure.json": "6dbb61b6bbdb6c676242bc76298a11d7c09e988a26ddf8d1c7313ffe1cddf017",
+    "reviews/archive/RE-C056/revision2-closure.json": "275208df3954334071064e4156f5886d911db24b57a504aeb85e210674b89c6e",
+    "reviews/archive/RE-C056/revision2-verification.json": "21dc1f00904de75411a1202c1e5763272b6243eea464f219507989b74636133c",
+    "reviews/archive/RE-C056/revision3-verification.json": "9e507edce3ea7f69bf96b8ffa662ad2bdab1e6b63394e7747ff1d668b1fb6710",
+    "reviews/archive/RE-C056/task-plan-r1.md": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e",
+    "reviews/archive/RE-C056/task-plan-r2.md": "b7e807bcfc04bf2cffc095cd3e6919f80b80a9afd29ad43d6669531013b8b004"
+  },
+  "iteration1230_attempt_manifests": [
+    {
+      "attempt": 1,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt1/viewer-scale1-manifest.json",
+      "sha256": "e9181a3d68b8ef5a259fc8b3a6ddeb03e4c909e965738e1c99472df0b612747b",
+      "error": "NameError: name 'scene' is not defined",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 2,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt2/viewer-scale1-manifest.json",
+      "sha256": "6b7316a56bc0974a144c2d407eac31506f327b8d0fa97e0995245ff19d2b1254",
+      "error": "AssertionError: c056-original-visible-control-open-during-edge-ablation widget is not visible",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 3,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt3/viewer-scale1-manifest.json",
+      "sha256": "5f28158526b0beeae9ea43ce562bfac8bcd8147bb89e6d410d365b4a198bf436",
+      "error": "AssertionError: .!frame.!canvas.!frame.!label6",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 4,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt4/viewer-scale1-manifest.json",
+      "sha256": "b7c10224e8ab4edb8468253c4b8320fe7139f6a59691e172fad7b4d8814ab73c",
+      "error": "AssertionError: original visible inventory control failed to close",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 5,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt5/viewer-scale1-manifest.json",
+      "sha256": "f8d090a8d806e5f9f136e064901d7019cfd3b27859cd86a7cee93154afef869e",
+      "error": "AssertionError: .!frame.!canvas.!frame.!label6",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 6,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt6/viewer-scale1-manifest.json",
+      "sha256": "51b2be8905f8b5d2f9b8b73df7507634e19f3c784da28a4ea9fe69a166ae9658",
+      "error": "AssertionError: .!frame.!canvas.!frame.!label6",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    }
+  ],
+  "iteration1229_manifest_sha256": "8e5e82f68148a86aeb66fa5644bec3d413a595bbdad53e63481ee462f95af8f3",
+  "acceptance_gaps": [
+    "C056-only HUD action-edge ablation/exact restoration/same-session retry on complete final both-scale consumer revision",
+    "Real required declaration/member withhold/corruption and exact-source restore/retry;1229 KeyError is simulated",
+    "Specific unavailable/retired owner and old inventory-HUD callback refusal/non-mutation across scene lifecycle;inherited scene routes insufficient",
+    "1230 no finished route,no scale2,no after-phase integrity certification"
+  ],
+  "limits": [
+    "Calculated/admitted/captured/PORT_ONLY read-only inspection;not native item/reward/layout/context/callback parity",
+    "1230 six scale1 attempt failures retained,one error each;mainloop/root/cursor/foreground cleanup recorded,not clean acceptance",
+    "1226 historical1220 attempt2 artifact overwrite retained;C055 verdict unchanged,no artifact repair",
+    "Inherited1230 manifest iteration1229/session c054 labels not actual new provenance"
+  ],
+  "optimization": "unmeasured;attempt counts are operational workload,not speedup",
+  "next_cycle": "RE-C057",
+  "next_cycle_N": 3,
+  "next_global_milestone": "G6",
+  "next_baseline_iteration": 1230,
+  "next_review_baseline": 1230,
+  "next_first_iteration": 1231,
+  "next_review_by_iteration": 1233,
+  "next_task": "Ordinary fitted details-pane navigation and dynamic-content reachability via existing wheel/scrollbar/visible controls,not C056 HUD acceptance repair.",
+  "reporter_inputs_path": "reviews/archive/RE-C056/reporter-inputs.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C056/pre-reset-verification.json",
+  "verification_limits": "Retained records/hash/canonical accounting/owner metadata only;no runtime,RE,tests,builds,agents,application,staging or commit."
+}

@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "status": "verified_before_report_reset",
+  "closed_cycle": "RE-C056",
+  "next_cycle": "RE-C057",
+  "verbatim_final_plan": {
+    "path": "reviews/archive/RE-C056/task-plan-r3.md",
+    "sha256": "80087bd82c7791468512cd3172f20af058356faf88e3d2992fcf2037a09590cf"
+  },
+  "verbatim_active_reports": {
+    "path": "reviews/archive/RE-C056/iteration-reports.md",
+    "sha256": "ffb8f485733134b5283cbb1a40d50176504e514be9b107eacb650aeac86cf36b"
+  },
+  "active_reports_still_original": true,
+  "canonical_report_body_sha256": {
+    "1221": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa",
+    "1222": "81b6681e1213d01fc280a5cb4074e1d3d9a6ec9153e637ffd2c5401d2fd25278",
+    "1223": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20",
+    "1224": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6",
+    "1225": "6f88ef42f20901b55b27a4462590a3f010d92af1d846212f1861e8685e04da18",
+    "1226": "f6253829fac74c5f93c2ce9e02921cef889b6a2ae9cd3bfa0185d9559baeab16",
+    "1227": "a0de12f87731e5231446d007097cc8a59846cdb9bdeddd915a66673b69f4051d",
+    "1228": "50425530c72c0f9955975109353f0b3521ad7196c794ad487e96a9d8af2e9373",
+    "1229": "e3c628632f7f476309817a6daba5a75a8fc0b6f731db31adbb7b03c2c2f69faa",
+    "1230": "ec69e1cfcf743ac991b73a608cdaad2d320049c0626437b900d7cab668d72ded"
+  },
+  "all_ten_starts_finalized_partial": true,
+  "prior_revision_artifact_sha256": {
+    "reviews/archive/RE-C056/iteration-reports-through-r1.md": "c436bbe6e3744cc3585fd842be530bf64cc1d5f49786f97125f7b36b4d619f88",
+    "reviews/archive/RE-C056/iteration-reports-through-r2.md": "bc8c1beb525a159e19c7b1f38ff30fa7ad40450fe06e4a4ff18408af116db5bd",
+    "reviews/archive/RE-C056/revision1-closure.json": "6dbb61b6bbdb6c676242bc76298a11d7c09e988a26ddf8d1c7313ffe1cddf017",
+    "reviews/archive/RE-C056/revision2-closure.json": "275208df3954334071064e4156f5886d911db24b57a504aeb85e210674b89c6e",
+    "reviews/archive/RE-C056/revision2-verification.json": "21dc1f00904de75411a1202c1e5763272b6243eea464f219507989b74636133c",
+    "reviews/archive/RE-C056/revision3-verification.json": "9e507edce3ea7f69bf96b8ffa662ad2bdab1e6b63394e7747ff1d668b1fb6710",
+    "reviews/archive/RE-C056/task-plan-r1.md": "06629928678fff1f031d171c695b01c9faf107e653a8bb2533c515407dbdc07e",
+    "reviews/archive/RE-C056/task-plan-r2.md": "b7e807bcfc04bf2cffc095cd3e6919f80b80a9afd29ad43d6669531013b8b004"
+  },
+  "nonowner_sha256_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "f191b5a99ad036e23d359da1332ab3ab394124923e1b6f795acdd4f303d3894b",
+    "reviews/workflow-status.json": "6959edbd929a0c3555cf67ab141055228d54e6c8358506aba7df8a08fb4ad5c3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "750aa3dc07b6159a9c5d419f0918637361ed503b68b8d339578ae5d649ec0eb7",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "ce96a210dfb8b4c53f27b4dc4bacda9b4a85fece6a1d2fb2fbcb0e0a8bffd9f4",
+    "evidence/product-iteration-1229.json": "ac9f088c4ecaed939e112727ca568eb3f95b26fc7e29d8764b07af23da85ec48",
+    "evidence/product-iteration-1230.json": "2d8e0109be7235a600748df47166e5818e5a37d9fe77f676c0dc34850dd1bc9c",
+    "replay/input_play.py": "b233e130edb02c00ce59fc57ef6887763fc1e0bcdd740db6a2e4dcbf1b83ae83",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "tests/test_journal_hud.py": "c9a3ccaf0d8d722e21cf826cc08c96f0932ce68fa9ec305eb4617f39d49b725e"
+  },
+  "new_plan_metadata": {
+    "cycle_id": "RE-C057",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary fitted details-pane navigation",
+    "global_milestone": "G6",
+    "baseline_iteration": 1230,
+    "review_baseline": 1230,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C056-r3.md"
+  },
+  "final_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b5ca9837a2b09aa5513c99f356a7dec52d9d6e729d2de029ed56b316c32b6254",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1496ac64288eabdf6b3a7d716f48cb28602ef4a019636c27760bddcdfc6d3970",
+    "reviews/review-RE-C056-r3.md": "173c1b68d3374e0b310587cc7907d08220d06070877c8b68c2b1d5d81e865279"
+  },
+  "closure_path": "reviews/archive/RE-C056/closure.json",
+  "closure_sha256": "869864a366932662b9bc5eb8dff4b7d6c00dea8c68ec905b37a7ac6ce4a9ab44",
+  "reporter_inputs_path": "reviews/archive/RE-C056/reporter-inputs.json",
+  "reporter_inputs_sha256": "09a7617fccc49ed74a1fb4c22c35ce99d1c8d110947ae1f8234385b78efe6109",
+  "attempt1230_records": [
+    {
+      "attempt": 1,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt1/viewer-scale1-manifest.json",
+      "sha256": "e9181a3d68b8ef5a259fc8b3a6ddeb03e4c909e965738e1c99472df0b612747b",
+      "error": "NameError: name 'scene' is not defined",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 2,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt2/viewer-scale1-manifest.json",
+      "sha256": "6b7316a56bc0974a144c2d407eac31506f327b8d0fa97e0995245ff19d2b1254",
+      "error": "AssertionError: c056-original-visible-control-open-during-edge-ablation widget is not visible",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 3,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt3/viewer-scale1-manifest.json",
+      "sha256": "5f28158526b0beeae9ea43ce562bfac8bcd8147bb89e6d410d365b4a198bf436",
+      "error": "AssertionError: .!frame.!canvas.!frame.!label6",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 4,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt4/viewer-scale1-manifest.json",
+      "sha256": "b7c10224e8ab4edb8468253c4b8320fe7139f6a59691e172fad7b4d8814ab73c",
+      "error": "AssertionError: original visible inventory control failed to close",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 5,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt5/viewer-scale1-manifest.json",
+      "sha256": "f8d090a8d806e5f9f136e064901d7019cfd3b27859cd86a7cee93154afef869e",
+      "error": "AssertionError: .!frame.!canvas.!frame.!label6",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    },
+    {
+      "attempt": 6,
+      "path": "runs/iteration1230-c056-hud-action-edge/attempt6/viewer-scale1-manifest.json",
+      "sha256": "51b2be8905f8b5d2f9b8b73df7507634e19f3c784da28a4ea9fe69a166ae9658",
+      "error": "AssertionError: .!frame.!canvas.!frame.!label6",
+      "iteration_label": 1229,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true
+    }
+  ],
+  "iteration1229_six_clean_routes_checked": [
+    "viewer-scale1",
+    "ablation-scale1",
+    "scene-invalidation-scale1",
+    "viewer-scale2",
+    "ablation-scale2",
+    "scene-invalidation-scale2"
+  ],
+  "limitations": "Only retained record/hash/accounting/owner-document verification. No tests/builds/runtime/research/application/agents.1230 after-pin or C056 edge success not certified.",
+  "next_step": "Strategist resets reports to empty C057 header only after this verification;ready transition receipt last;parent verifies/applies/reports."
+}

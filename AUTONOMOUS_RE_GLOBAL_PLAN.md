@@ -216,27 +216,29 @@ Attempt1 clock-identity assertion is a retained harness failure,not a pan result
 Review:reviews/review-RE-C055-r3.md;verbatim final inputs/closure:
 reviews/archive/RE-C055/. PORT_ONLY readability,not native font/panel/admission,
 audio/world parity,arbitrary-page fit or whole-project completion.
-**RE-C056r3/G3,N2**,live-owner inventory HUD access,original baseline1220,
-review baseline1228:1221–1228 all PARTIAL,8/10 consumed,no unfinished IDs.
-Only1229–1230 remain;reviewby1230 or standing early criterion;honest close at10.
-Same outcome/acceptance:ONE source/native-confirmed GPanel inventory action→
-existing calculated current-owner inspector,not static art/saved-wallet previews.
-1225 exact package/member-pinned ordinary object1 hover/click/close/reopen proves
-visible action association:Инвентарь [I]→ХАРАКТЕРИСТИКИ with stats/equipment/items.
-Internal callback/native owner/context semantics remain UNKNOWN;numeric callback
-was explicitly optional,not another required hunt.1226 integrates the read-only
-consumer;1227/1228 prove BOTH-scale initial/earned1019/detail/reopen and post-pan
-current-camera access. All port behavior remains calculated/admitted/PORT_ONLY.
-C056-specific causal edge loss/exact restore,REAL source refusal/exact restoration/
-same-session retry and owner/scene stale-callback safety remain mandatory on the
-final pinned consumer revision. Construction-time declaration capture is a real
-recovery dependency;fix/prove it within the existing path,no private cache reset,
-whole-resolver substitution,new model/window or disconnected fixture campaign.
-1226 incident overwrote named C0551220 attempt2 artifacts;that directory is not
-intact reusable acceptance evidence. Historical verdict/reports unchanged;fresh
-C056 attempts only. No historical receipt/artifact repair or parked-cycle revival.
-No new inventory engine,equipment,use,trade,weight/capacity or native item-grid claim.
-Review:reviews/review-RE-C056-r2.md;extend_budget in same cycle,no reporter/reset.
+**RE-C056 CLOSED PARTIAL finalr3/G3,acceptance_met:false,1221–1230=10/10.**
+All ten canonical reports PARTIAL,no unfinished IDs;intervals4+4+2,baseline1220,
+final review1228/N2.1225 source/package-pinned ordinary native object1 hover/
+click/close/reopen proves visible inventory action association,not callback/
+owner/context/item semantics.1226 connects the calculated live-owner inspector;
+1227/1228 support both-scale initial/earned1019/detail/reopen/current-camera pan.
+1229 six clean routes add fresh-reader/same-path recovery from injected Pak.read
+KeyError,NOT actual required member/declaration intervention/exact-file restore.
+1230 six retained scale1 attempts fail in helper/visibility/control sequencing;
+no completed route,scale2,certified C056 edge ablation or after-pin integrity.
+Original final joined HUD causal/source/owner-lifecycle acceptance remains unmet.
+No C056r4 or renamed missing-edge campaign;park original acceptance honestly.
+Review:reviews/review-RE-C056-r3.md;final archives:reviews/archive/RE-C056/.
+1226 historical C0551220 attempt2 overwrite stays recorded;that directory is not
+intact reusable evidence. C055 verdict unchanged;no artifact/receipt repair.
+**RE-C057r1/G6,N3**,ordinary fitted details-pane navigation,baseline/review1230,
+first1231/reviewby1233. DISTINCT independently useful wheel/scrollbar navigation
+through dynamically packed content and exposed controls at both fitted scales,
+before/after pan/reflow. Reuse existing details canvas and visible preview control;
+audit ordinary reachability first,fix only demonstrated defects,then observe
+whole-client readable content and real pointer transitions. A wrong inherited
+harness assumption is not a product bug. No C056 HUD/source/lifecycle matrix,
+new inventory engine,full historical acceptance harness or native UI parity.
 No user-only blocker;optimization unmeasured;whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
@@ -328,7 +330,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1220;parent aligns NEXT after verified transition/reporting.
+STATE retains sole NEXT/high-water1230;parent aligns NEXT after verified transition/reporting.
 
 ## Objective and completion criteria
 
@@ -389,8 +391,10 @@ receipt contract remains PARTIAL at10/10. C054's DISTINCT unanswered-initial-pag
 dismissal/re-entry action closes COMPLETED at6/10 with full bounded consumer proof.
 Both policies remain PORT_ONLY,not native pause/cancellation or natural admission.
 C055 closes its distinct readable fitted dialogue outcome COMPLETED at5/10.
-C056 selects a distinct inventory HUD action→existing live-owner inspection link;
-it does not reopen accepted dismissal or parked partial-cycle acceptance.
+C056's inventory HUD→live-owner inspection outcome closes PARTIAL at10/10;
+its missing causal/source/lifecycle acceptance stays parked. C057 selects the
+distinct ordinary fitted details-pane navigation contract,not renamed C056 proof.
+Neither outcome reopens accepted dismissal or parked partial-cycle acceptance.
 
 ## Strategy and major blockers
 

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle": "RE-C056 r3/G3",
+  "iteration": 1230,
+  "status": "HUD_EDGE_MATRIX_NOT_ACCEPTED; RECOVERABLE_HARNESS_VIEWPORT_FAILURE",
+  "outcome": "partial",
+  "title": "C056 HUD action-edge ablation and restoration",
+  "started_utc": "2026-10-25T17:34:29.035915+00:00",
+  "checks": {
+    "actual_tk_consumer": {
+      "manifest": "runs/iteration1230-c056-hud-action-edge/attempt6/viewer-scale1-manifest.json",
+      "status": "failed_before_route_completion",
+      "routes_completed": 0,
+      "requested_scale": 1,
+      "failure": "After the C056 HUD action/control sequence, the retained C055 pan/reflow probe failed its existing visible-status-label intersection assertion. The six-route acceptance did not complete; fitted scale2 was not reached.",
+      "cleanup": {
+        "mainloop_returned": true,
+        "root_destroyed_after_return": true,
+        "cursor_restored": true,
+        "foreground_restored": true,
+        "callback_errors": 1
+      },
+      "native_game_or_dxwnd_launched": false
+    },
+    "input_pins": {
+      "before": "runs/iteration1230-c056-hud-action-edge/attempt6/inputs-before.json",
+      "configured_pak_count": 16,
+      "source_file_count": 65,
+      "harness_file_count": 3,
+      "after": null,
+      "after_pin_failure": "The pin tool refused after-phase certification because it required six fitted-scale route receipts; the failed run produced none. No unchanged-after claim is made."
+    }
+  },
+  "attempts": [
+    {"attempt": 1, "result": "failed", "cause": "C055 helper raised NameError for undefined scene during the first fitted-scale route; Tk mainloop returned and cleanup completed."},
+    {"attempt": 2, "result": "failed", "cause": "The original inventory control was outside the visible details canvas; the pointer helper correctly refused the click."},
+    {"attempt": 3, "result": "failed", "cause": "Guarded real-wheel scrolling to the original control changed the details viewport; the retained C055 probe then refused because its status label was outside the canvas."},
+    {"attempt": 4, "result": "failed", "cause": "Restoring the prior viewport before verifying the visible control disrupted its close path; the C055 route stopped before completion."},
+    {"attempt": 5, "result": "failed", "cause": "The visible-control consumer opened/closed, but the later post-pan owner surface remained outside the canvas and the route refused."},
+    {"attempt": 6, "result": "failed", "cause": "Restoring the canvas to yview zero did not resolve the retained C055 post-pan owner surface intersection assertion; no fitted-scale route completed."}
+  ],
+  "limitations": [
+    "No six-route/both-scale acceptance was achieved; do not accept the C056 causal ablation/restoration milestone from these failed harness attempts.",
+    "The immediate route failure appears in the retained Tk details-canvas viewport/layout path; whether the C056 edge assertion independently passed before this later failure is not certified as a route result.",
+    "No production source, permanent tests, or docs were changed. Full C056 acceptance remains open; RE-C056 is at its hard ten-start limit pending mandatory review."
+  ],
+  "runtime": {
+    "run_directory": "runs/iteration1230-c056-hud-action-edge/",
+    "last_attempt": "runs/iteration1230-c056-hud-action-edge/attempt6/",
+    "native_game_or_dxwnd": false
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C056-to-RE-C057",
+  "closed_cycle": "RE-C056",
+  "next_cycle": "RE-C057",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C056-r3.md",
+  "review_sha256": "173c1b68d3374e0b310587cc7907d08220d06070877c8b68c2b1d5d81e865279",
+  "next_plan_sha256": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9",
+  "global_plan_sha256": "b5ca9837a2b09aa5513c99f356a7dec52d9d6e729d2de029ed56b316c32b6254",
+  "user_actions_sha256": "1496ac64288eabdf6b3a7d716f48cb28602ef4a019636c27760bddcdfc6d3970",
+  "reports_sha256": "6e9a62bad7205ea4de00f59578bbb32bf6aa9a069a22247b6ffcdaa7cb5f5076",
+  "closure_path": "reviews/archive/RE-C056/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C056/task-plan-r3.md",
+      "sha256": "80087bd82c7791468512cd3172f20af058356faf88e3d2992fcf2037a09590cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C056/iteration-reports.md",
+      "sha256": "ffb8f485733134b5283cbb1a40d50176504e514be9b107eacb650aeac86cf36b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C056/closure.json",
+      "sha256": "869864a366932662b9bc5eb8dff4b7d6c00dea8c68ec905b37a7ac6ce4a9ab44"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C056/pre-reset-verification.json",
+  "verification_sha256": "4420a415d100b23c304b90de97dc66b7852cc2d151e3c0161445b76528973028",
+  "recovery_path": "reviews/transitions/RE-C056-to-RE-C057.pre-transition.json",
+  "recovery_sha256": "ce8fedf85a7e5ca78b93c1d06e6424600729f53039e69f136888731b38b4b9dd",
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C056/reporter-inputs.json",
+  "reporter_inputs_sha256": "09a7617fccc49ed74a1fb4c22c35ce99d1c8d110947ae1f8234385b78efe6109",
+  "report_reset": true,
+  "reporter_required": true,
+  "preserved_iterations": [
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230
+  ],
+  "recorded_outcomes": {
+    "1221": "partial",
+    "1222": "partial",
+    "1223": "partial",
+    "1224": "partial",
+    "1225": "partial",
+    "1226": "partial",
+    "1227": "partial",
+    "1228": "partial",
+    "1229": "partial",
+    "1230": "partial"
+  },
+  "unfinished_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_closed_cycle_starts": 0,
+  "next_cycle_type": "ordinary fitted details-pane navigation",
+  "next_global_milestone": "G6",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 1230,
+  "next_review_baseline": 1230,
+  "first_unused_iteration": 1231,
+  "review_by_iteration": 1233,
+  "unresolved_blocker": null,
+  "application_owner": "default",
+  "changed_paths": [
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C056-r3.md",
+    "reviews/archive/RE-C056/task-plan-r3.md",
+    "reviews/archive/RE-C056/iteration-reports.md",
+    "reviews/archive/RE-C056/closure.json",
+    "reviews/archive/RE-C056/reporter-inputs.json",
+    "reviews/archive/RE-C056/pre-reset-verification.json",
+    "reviews/transitions/RE-C056-to-RE-C057.pre-transition.json",
+    "reviews/transitions/RE-C056-to-RE-C057.json"
+  ],
+  "state_alignment": [
+    "Keep factual high-water1230;C056 CLOSED PARTIAL finalr3/G3,10/10 starts1221–1230,all canonical reports PARTIAL,no unfinished IDs;acceptance_met:false,project_complete:false.",
+    "Retain1225 source/native ordinary object1 association and useful calculated PORT_ONLY owner/detail/current-camera positives;numeric callback/native owner/context/item semantics unknown,not a new required hunt.",
+    "1229 injected Pak.read KeyError is not actual-source/member intervention;inherited scene routes do not certify C056-specific owner/old-HUD lifecycle.1230 six failed scale1 attempts,no complete route/scale2/edge certification/after-pin;cleanup recorded despite route errors.",
+    "Replace review-dispatch Current NEXT with C057r1/G6,N3,baseline/review1230,first1231/reviewby1233:ordinary existing wheel/scrollbar navigation through changing fitted details using visible preview controls,full-client readback and access-only invariants. Audit consumer first;only fix demonstrated production defect.",
+    "C057 is DISTINCT independently useful navigation,not renamed C056 HUD ablation/source/owner matrix. Keep C056 partial and original acceptance parked. C054/C055 completed and all prior verdicts unchanged;1226 artifact incident retained,no historical repair.",
+    "After actual fresh bridge verification and agent_id recording,verify-transition;align factual STATE/sole NEXT,activate;complete ONE fresh existing @task C056 closed-cycle reporter,verify unique complete result/bridge and acknowledge BEFORE1231. Do not redispatch this completed review.",
+    "No user-only blocker,new permission gate,driver,watcher or role change. Only operator clears STOP. Pass live STOP/mode/single-primary/accounting/reporting gates before1231."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C056-to-RE-C057.json",
+    "After actual bridge/agent_id verification and factual STATE/NEXT alignment: python tools/re_workflow.py activate --receipt reviews/transitions/RE-C056-to-RE-C057.json",
+    "ONE re-results-reporter @task for reviews/archive/RE-C056/reporter-inputs.json after activation;parent supplies fresh system-clock recorded_utc immediately before insertion.",
+    "After verified unique complete result/bridge: python tools/re_workflow.py reported --cycle RE-C056",
+    "python tools/re_workflow.py status"
+  ],
+  "verification_limits": "Assigned status command plus retained-manifest/hash/canonical-body/owner-metadata checks only. No runtime/RE/tests/builds/other agents/lifecycle application/staging/commit/driver launch. Parent runs lifecycle verify-transition after owners finish.",
+  "routing_usage_verification": "Parent verifies exact role invocation,definition identity,success,actual usage and nonempty result;self-label is not routing evidence. No mapping change."
+}

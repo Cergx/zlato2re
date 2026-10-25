@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C056",
+  "cycle_closed": true,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1221,
+    1230
+  ],
+  "iterations": [
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230
+  ],
+  "archived_plan_path": "reviews/archive/RE-C056/task-plan-r3.md",
+  "archived_plan_sha256": "80087bd82c7791468512cd3172f20af058356faf88e3d2992fcf2037a09590cf",
+  "archived_reports_path": "reviews/archive/RE-C056/iteration-reports.md",
+  "archived_reports_sha256": "ffb8f485733134b5283cbb1a40d50176504e514be9b107eacb650aeac86cf36b",
+  "closure_path": "reviews/archive/RE-C056/closure.json",
+  "closure_sha256": "869864a366932662b9bc5eb8dff4b7d6c00dea8c68ec905b37a7ac6ce4a9ab44",
+  "review_path": "reviews/review-RE-C056-r3.md",
+  "review_sha256": "173c1b68d3374e0b310587cc7907d08220d06070877c8b68c2b1d5d81e865279",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C057",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "evidence/product-iteration-1225.json",
+    "evidence/product-iteration-1227.json",
+    "evidence/product-iteration-1228.json",
+    "evidence/product-iteration-1229.json",
+    "evidence/product-iteration-1230.json",
+    "runs/iteration1230-c056-hud-action-edge/iteration-report.md",
+    "runs/iteration1229-c056-source-lifecycle/attempt4/manifest.json",
+    "runs/iteration1230-c056-hud-action-edge/attempt6/viewer-scale1-manifest.json"
+  ],
+  "required_report_content": [
+    "C056 CLOSED PARTIAL finalr3/G3,acceptance_met:false,project_complete:false;all ten starts1221–1230 PARTIAL,no unfinished IDs. Hard ceiling consumed,no extension/renamed matrix.",
+    "1225 exact-source native object1 tooltip/open/close/reopen association;callback/native owner/context/item semantics unknown.",
+    "Calculated PORT_ONLY live-owner HUD route supports initial812/1000,earned1019/1 selection/detail,reopen and both-scale current-camera access;not native reward/inventory parity.",
+    "1229 fresh-reader same-path refusal/recovery injects Pak.read KeyError,NOT physical source/member alteration and exact-file restore;full original acceptance unmet.",
+    "1230 six preserved scale1 attempts fail in helpers/details-canvas/control sequencing;zero complete routes,no scale2,no certified HUD edge result or after-pin integrity. Mainloop/root/cursor/foreground cleanup recorded despite route errors.",
+    "Original joined causal HUD edge,real-source intervention and specific owner/old-HUD lifecycle acceptance stays parked. Historical C055 verdict unchanged;1226 overwrite incident remains,no artifact repair.",
+    "Successor C057r1/G6,N3,baseline1230:distinct ordinary wheel/scrollbar navigation through changing details and visible controls,both scales,before/after pan/reflow;not C056 acceptance retry. No new native/game completion or optimization claim."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine successor activation;ONE fresh existing re-results-reporter @task through official bridge.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies fresh system-clock recorded_utc immediately before single result insertion;preserve existing timestamp on retry/repair.",
+    "Write one unique complete RESULTS_RU cycle_result for RE-C056,usually60–120 Russian words;idempotently check/repair.",
+    "No implementation/evidence/plans/STATE edits,runtime,new direction,agents or continuation.",
+    "Parent verifies actual bridge role/identity/success/usage/result and unique complete Russian result,then reported --cycle RE-C056;required BEFORE1231."
+  ]
+}
