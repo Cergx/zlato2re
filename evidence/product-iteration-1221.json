@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "iteration": 1221,
+  "cycle": "RE-C056 r1/G3",
+  "outcome": "partial",
+  "status": "EXACT_CONFIGURED_GPanel_OBJECT1_SOURCE_CONFIRMED; OBJECT1_TO_NATIVE_INVENTORY_DISPATCH_UNKNOWN; C056_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-25T13:04:13.374785+00:00",
+  "title": "Pin one packaged inventory HUD object and bound its native dispatch evidence",
+  "uncertainty_reduced": [
+    "The configured scripts.pak member scripts\\ui\\gpanel_new.scr is 14,771 bytes with SHA-256 f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d. Its unique live OBJECT_ID 1 is a visible/enabled GUI_SIMPLE_BUTTON at [12,639,63,21], with IMAGE_PRESSED engineres\\gpanel\\but1 and PLAY_ON_CLICK sounds\\ui\\panel\\inventory. The existing parser's Journal object5 control passed; the parsed live-object population was 45.",
+    "The base scripts.pak SHA-256 is 25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46 in configured authoritative Data, disposable base, and disposable work. The configured scripts.update.3.pak contains no gpanel_new.scr member; its base/work SHA-256 is ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763.",
+    "The retained screenshot-gated Iteration887 route hovered and then move-and-hold clicked client point (35,650), inside the current object1 rectangle, after the native tooltip read 'Инвентарь [I]'; the captured panel showed 'ХАРАКТЕРИСТИКИ'. This is a cross-run coordinate correlation only: the Iteration887 launch manifest has no scripts.pak/member hash, so it does not directly pin that response to this exact resource revision.",
+    "On the matching Client.dll image SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16, a read-only Ghidra caller query found a direct call from FUN_1203dcb4 to FUN_1203cfd0. Its decompilation shows a dynamically computed state transition passed to FUN_1203cfd0 when the target changes. Existing bounded evidence identifies parameter 0x0e in FUN_1203cfd0 as the distinct inv_gui branch using owner global 0x121109a8; gpanel_new uses owner global 0x1211099c. The object1 click-to-state-0x0e edge remains unknown.",
+    "A focused direct-reference query found 111 Ghidra references to GPanel owner global 0x1211099c. FUN_1203c7f0 is a broad update path, not proof of object1 dispatch. One unbounded instruction region at 0x12045bec references GPanel state, but Ghidra has no containing function there; the function-bound diagnostic was unvalidated and no function identity or action semantics are claimed."
+  ],
+  "source_identity": {
+    "source_resolver": "replay.host_data.pak_data_dir + replay.pak_reader.Pak + replay.ui_panel.load_ui",
+    "configured_archive": "scripts.pak",
+    "configured_archive_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "member": "scripts\\ui\\gpanel_new.scr",
+    "member_sha256": "f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d",
+    "member_size": 14771,
+    "live_object_count": 45,
+    "object_id_1": {
+      "OBJECT_TYPE": "GUI_SIMPLE_BUTTON",
+      "OBJECT_VISIBLE": "TRUE",
+      "OBJECT_ENABLED": "TRUE",
+      "OBJECT_LEFT": "12",
+      "OBJECT_TOP": "639",
+      "OBJECT_WIDTH": "63",
+      "OBJECT_HEIGHT": "21",
+      "IMAGE_PRESSED": "engineres\\gpanel\\but1",
+      "PLAY_ON_CLICK": "sounds\\ui\\panel\\inventory"
+    },
+    "native_click_point_client_xy": [35, 650],
+    "click_point_inside_declared_rectangle": true,
+    "update3_override": false,
+    "positive_control": {
+      "object_id": "5",
+      "geometry": [869, 637, 66, 23],
+      "play_on_click": "sounds\\ui\\panel\\journal"
+    }
+  },
+  "native_observation": {
+    "retained_run": "runs/iteration887-inventory-ui",
+    "launch_manifest": "runs/20261013T194349.604792Z-input-ed6842f2/manifest.json",
+    "execution_manifest": "runs/iteration887-inventory-ui/execution-manifest.json",
+    "tooltip_screenshot": "runs/iteration887-inventory-ui/screenshots/inventory-tooltip-before-click.png",
+    "panel_screenshot": "runs/iteration887-inventory-ui/screenshots/inventory-panel-after-click.png",
+    "actual_input": "one move-and-hold click at client (35,650), after the exact Inventory tooltip gate",
+    "observed_response": "native panel headed ХАРАКТЕРИСТИКИ",
+    "source_archive_hash_pinned_by_historical_launch": false,
+    "classification": "CORRELATION"
+  },
+  "static_transition": {
+    "module": "Client.dll",
+    "module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "gpanel_owner_global": "0x1211099c",
+    "inventory_owner_global": "0x121109a8",
+    "transition_handler": "FUN_1203cfd0",
+    "dynamic_state_transition_caller": "FUN_1203dcb4",
+    "gpanel_reference_count": 111,
+    "object_id_1_to_inventory_transition": "UNKNOWN",
+    "gpanel_event_property_beyond_PLAY_ON_CLICK": "UNKNOWN"
+  },
+  "implementation": "No production source, permanent tests, package inputs, native runtime, or configuration changed. Exact source bytes, parsed fields, read-only Ghidra outputs, and runner manifests are retained under runs/iteration1221-c056-inventory-object-action/ and runs/c056-1221-*.",
+  "artifacts": {
+    "source_inspector": "runs/iteration1221-c056-inventory-object-action/inspect_gpanel_inventory.py",
+    "source_member_bytes": "runs/iteration1221-c056-inventory-object-action/gpanel_new.scr",
+    "parsed_source_result": "runs/iteration1221-c056-inventory-object-action/gpanel-source-result.json",
+    "transition_callers": "runs/c056-1221-inv-open-callers/query-script.log",
+    "transition_caller_decompile": "runs/c056-1221-inv-open-dispatch/query-console.log",
+    "gpanel_global_references": "runs/c056-1221-gpanel-datarefs/query-script.log",
+    "update_path_candidate_decompile": "runs/c056-1221-gpanel-handler-candidate/query-console.log",
+    "unvalidated_function_boundary_diagnostic": "runs/c056-1221-gpanel-ref-boundary"
+  }
+}

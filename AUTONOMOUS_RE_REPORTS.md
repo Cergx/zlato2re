@@ -45,3 +45,13 @@ UA-OMO-VERSION fulfilled. Common STOP/mode/single-primary/accounting gates apply
 STATE/status/RESULTS_RU/evidence/implementation/LOOP untouched by reviewer.
 No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
 Parent performs lifecycle checks after owner completion.
+
+<!-- re-start {"iteration": 1221, "iteration_id": "Iteration1221", "cycle_id": "RE-C056", "started_utc": "2026-10-25T13:04:13.374785+00:00"} -->
+
+<!-- re-report {"iteration": 1221, "iteration_id": "Iteration1221", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "1434db21508090428547ecfd2b5917cbb520f9afdfacb90d4dcf10bab3ae7ffa"} -->
+Iteration1221 (RE-C056 r1/G3, first start since baseline1220) PARTIAL. The configured scripts.pak member scripts\\ui\\gpanel_new.scr resolves to exact visible/enabled OBJECT_ID 1: GUI_SIMPLE_BUTTON at (12,639,63,21), with PLAY_ON_CLICK sounds\\ui\\panel\\inventory. The existing parser positive control for Journal object5 passed; parsed population was45. Base and work scripts.pak hashes match configured authoritative input; scripts.update.3.pak has no member override.
+
+The retained screenshot-gated Iteration887 probe hovered and clicked (35,650), inside this rectangle, and opened the native character sheet. Its historical launch manifest lacks a scripts.pak/member hash, so this remains a coordinate-level correlation, not a source-pinned click→action proof. Read-only Client.dll Ghidra evidence confirms a dynamic state-transition caller FUN_1203dcb4→FUN_1203cfd0 and a separate inv_gui owner branch at parameter0x0e; no object1→state0x0e edge was recovered. The object’s only parsed click action is the sound; do not infer the inventory callback. No production code, permanent tests, or native runtime changed.
+
+Next: resolve the object1 event-to-native-state route or run the exact source-pinned screenshot-gated native control; then connect only the proven action to the existing current-owner inspector. C056 remains open; iteration1222 is next, review due by1224.
+<!-- /re-report -->
