@@ -118,3 +118,5 @@ Fresh artifacts are preserved under `attempt2/`. The corrected observer uses the
 
 Iteration1213 is PARTIAL. This preserves the initial-page observation and diagnoses both harness failures; it does not satisfy dismissal/re-entry or any complete C054 acceptance. No third rebuild/retry was made in this iteration. C054 remains PARTIAL, original acceptance unmet, and the whole project is not complete. Preserve both attempts and continue the active r2 acceptance at unused Iteration1214 with a distinct safe method for the nested runner-root issue; retain all prior artifacts and accounting. Review remains due by Iteration1215. No historical report or plan was rewritten.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1214, "iteration_id": "Iteration1214", "cycle_id": "RE-C054", "started_utc": "2026-10-25T08:30:25.607605+00:00"} -->
