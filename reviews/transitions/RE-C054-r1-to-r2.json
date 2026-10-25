@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C054-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C054",
+  "next_cycle": "RE-C054",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1212,
+  "preserved_iterations": [
+    1210,
+    1211,
+    1212
+  ],
+  "review_path": "reviews/review-RE-C054-r1.md",
+  "review_sha256": "07923296b480966a493af2c9550ad5fca431fef74bd643fcf61bef8c6d0d5268",
+  "next_plan_sha256": "08a928ada596deea5f446780cb2e91f9f59af7ab625a7d858a932fad93755cc3",
+  "global_plan_sha256": "113b8150adde5af187311f0f8ad5c1fb91ac8243d7ec4e89a8c9261345fe0995",
+  "user_actions_sha256": "0025b28dbb1fb4875b56e890cb894acd03631b428d44ca4762be41f25b498bc0",
+  "reports_sha256": "60958363b07525d66725065d613cc07f0345ae602c990a072a3e5fcd01d910df",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C054/task-plan-r1.md",
+      "sha256": "9767036fe59070ccebdde5dc92beec16c87672cd37b692df2cb65d834075b244"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C054/iteration-reports-through-r1.md",
+      "sha256": "b65f2eeae144ac818b6bbca44abe3fdb12a9b45ff939308e71b0228539040532"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C054/revision1-closure.json",
+      "sha256": "80e033722b5a9f31d87371a73748edad7caafa9d401294751b58b7cb7b7c2a6f"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C054/revision1-closure.json",
+  "disposition_sha256": "80e033722b5a9f31d87371a73748edad7caafa9d401294751b58b7cb7b7c2a6f",
+  "verification_path": "reviews/archive/RE-C054/revision2-verification.json",
+  "verification_sha256": "ce2170af589ea2ca91cca19bb7af1f9e8128a28c8ac429db9ca54a3173a4fc34",
+  "recovery_path": "reviews/transitions/RE-C054-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "7cc1fcc8632ceff501a115f0be68fc669405ec2ac1c5c38425a4ae5fb2399628",
+  "baseline_iteration": 1209,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 3,
+  "partial_iterations": [
+    1210,
+    1211,
+    1212
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1213,
+  "review_by_iteration": 1215,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C053-to-RE-C054.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "state_alignment": [
+    "Keep factual high-water1212 and PARTIAL outcomes/starts1210-1212; preserve all cleanup limits and canonical reports.1212 is finished,not an unfinished iteration to reopen.",
+    "After authentic bridge exact-role/definition/success/actual-usage/nonempty-result verification and actual agent_id recording, align active summary/sole Current NEXT to C054r2/G1, explicit initial-dialogue dismissal integration,N3,review baseline1212,original baseline1209,3/10 starts used,first1213/reviewby1215.",
+    "NEXT:repair retained real-mainloop baseline oracle using independent deep before/after snapshots; no fixed initial1019 count or self-comparison. Preserve initial source-backed predicates and source-calculated earned effects. Continue unchanged both-scale actual consumer/causal restoration/real source refusal-recovery/stale-owner/scene/normal visible-Quit contract,including pre/post pins and original foreground-process identity.",
+    "Preserve1211 pointer smoke as limited support;1212 reached initial page only and proves no product regression or post-action delta. DARE/native cancellation and audio-stop remain unsupported.",
+    "No report reset,cycle closure,reporter,activate,new driver or second review. At10 unique starts close honestly.",
+    "Apply verify-revision then revise and status only after authentic completed review and STATE/NEXT alignment. Re-read live STOP/mode/sole-primary/accounting/reporting gates before one fresh begin1213 under the selected existing driver."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C054-r1-to-r2.json",
+    "After bridge verification, actual agent_id recording and STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C054-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "routing_usage_verification": "Parent verifies bridge exact role invocation, specialist definition identity, successful execution, actual usage and nonempty final result; reviewer label is not proof. Role/model mappings unchanged."
+}

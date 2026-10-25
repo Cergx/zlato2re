@@ -164,23 +164,40 @@ viewer run/production change. Original focus/repeat/pan/recovery/continuation/
 clean-exit acceptance remains unmet;no r4 or renamed Journal input campaign.
 Finalr3 plan/all ten reports preserved verbatim under reviews/archive/RE-C052/;
 review:reviews/review-RE-C052-r3.md. Prior revision accounting remains immutable.
-**RE-C053r3/G1,N3**,original baseline1199,review1206,7/10 starts consumed:
-1200–1206 ALL PARTIAL,no unfinished/failed/interrupted/research-only iteration IDs.
+**RE-C053 CLOSED PARTIAL finalr3/G1,acceptance_met:false,1200–1209=10/10.**
+Nine PARTIAL reports1200–1208 and COMPLETED1209,no unfinished/failed/
+interrupted/research-only IDs;baseline1199,final review1206/N3,intervals4+3+3.
 1202 exposes explicit native-derived calculated-calendar hold/resume and live
-PORT_ONLY status.1204 repairs original-mainloop/live-state measurement and
-passes both-scale two-cycle pointer/cleanup smokes.1205's calibrated native-byte
-oracle predicts both second holds from measured967/948ms active intervals;
-arithmetic comparison,not independent first-hold prediction or native cadence.
-1206 both-scale held ordinary Kotar progression produces root482/child483 dated
-1124/5/11 equal to the held snapshot;resume does not re-date,J open/reopen and
-repeat-page continuation/cleanup pass. Six sampled states with changing timer
-IDs support polling,not six instrumented timer dispatches. No new production
-change in1204–1206. Original causal ablation/scene invalidation/recovery/final
-composed BOTH-scale acceptance remains unmet;1203 foreground failure and r1
-recipe corrections stand. Extend SAME outcome for final three available starts,
-first1207/reviewby1209;at10 close honestly,not rename missing clock edges.
-No reset,closure,reporter or C052 reopening. Optimization unmeasured;project incomplete.
-Review:reviews/review-RE-C053-r2.md;revision:reviews/transitions/RE-C053-r2-to-r3.json.
+PORT_ONLY status.1209's final real-Tk BOTH-scale behavioral matrix supports
+same-session control-edge ablation/exact restore/retry,two hold/resume cycles,
+held Kotar diary/date/Journal,state invariants,resource-scene invalidation/
+stale-control refusal,fresh ordinary L1_3 recovery and four visible clean exits.
+Native Server.dll measured-tick endpoint predictions1101/450ms and1092/467ms
+match after starting-snapshot calibration;not independent startup/native cadence.
+Original required pre-run foreground PROCESS identity and execution-time pre/post
+source pins are absent. Equal HWND197738 restoration and matching exit/current
+pins stand;no harmful restoration or production regression is alleged.
+Canonical1209 COMPLETED report remains verbatim;cycle-acceptance assertion is
+qualified by final review.1209 first-finalizer failure retained separately;
+1208 overwritten failed artifacts are not recovered.1203/r1 corrections stand.
+No r4 or renamed clock-receipt campaign;C052 remains PARTIAL. Optimization
+unmeasured;project incomplete. Review:reviews/review-RE-C053-r3.md.
+Finalr3 plan/all ten reports and closure:reviews/archive/RE-C053/.
+**RE-C054r2/G1,N3**,original baseline1209,review1212;1210–1212=3/10,
+all PARTIAL,none unfinished/failed/interrupted/research-only;first1213,
+reviewby1215,seven total starts remain. Same-cycle revise_approach,not closure.
+1210 lifecycle audit and1211 bounded implementation/earlier pointer smoke
+support explicit PORT_ONLY unanswered initial Kotar dismissal/source re-entry.
+1212 reached initial scale1 page,then failed its count1019==1 oracle versus
+observed0 before dismissal;not product-regression or post-action delta evidence.
+Use independently captured before/after full gameplay signatures,not a fixed
+item baseline or self-comparison. Keep actual BOTH-scale ordinary/causal-edge/
+required-input restoration,stale-owner/scene/earned-repeat and clean-exit proof;
+original acceptance unchanged and false. No audio-stop/native cancel claim.
+Review:reviews/review-RE-C054-r1.md;revision receipt:
+reviews/transitions/RE-C054-r1-to-r2.json. Archive r1/reports verbatim,change
+REPORTS metadata only,no reset/reporter. Not C053/C052 acceptance repair,
+world rollback or a general dialogue system. Whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -271,7 +288,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1179;parent aligns NEXT after verified transition/reporting.
+STATE retains sole NEXT/high-water1209;parent aligns NEXT after verified transition/reporting.
 
 ## Objective and completion criteria
 
@@ -327,9 +344,10 @@ including independent publication/source recovery and real state comparisons.
 C052 closes PARTIAL at10/10:bounded native J action and calculated integration
 are supported,but original joined consumer acceptance remains unmet. Park it,
 including unresolved1197 HUD delivery;do not rename its remaining matrix.
-C053 selects explicit calculated-clock hold/resume and live status. Reuse
-product926's native-derived clock arithmetic and ordinary enqueue consumer;
-the new controls/policy stay PORT_ONLY,not native user-pause or frame scheduling.
+C053's explicit calculated-clock capability is supported,but its unchanged
+full receipt contract closes PARTIAL at10/10. C054 selects a DISTINCT unanswered
+initial-dialogue dismissal/re-entry action. Both policies remain PORT_ONLY;
+neither is native user-pause/cancellation or a natural actor-admission claim.
 
 ## Strategy and major blockers
 
@@ -1080,9 +1098,22 @@ Closed-C052 reporter inputs:reviews/archive/RE-C052/reporter-inputs.json.
 Default verifies actual bridge,records authentic agent_id,verify-transition,
 aligns factual STATE/sole NEXT at1199,activates and completes ONE existing @task
 closed-C052 reporter/verification/acknowledgement BEFORE1200. No duplicate review.
-C053r1/G1,N4,baseline/review1199,zero starts,first1200/reviewby1203:explicit
+Historical C053r1/G1 activation:N4,baseline/review1199,first1200;explicit
 calculated-clock hold/resume through existing stop/start,live status and earned
 enqueue-time diary dating;not native Pause or full-game simulation freeze.
+Current C053 finalr3 closes PARTIAL at1209/10 starts;canonical1209 COMPLETED
+milestone is preserved,not a successful full-cycle acceptance verdict.
+Final review:reviews/review-RE-C053-r3.md;closure:reviews/archive/RE-C053/closure.json.
+Recovery:reviews/transitions/RE-C053-to-RE-C054.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C053-to-RE-C054.json.
+Required closed-C053 reporter inputs:reviews/archive/RE-C053/reporter-inputs.json.
+Default verifies actual bridge/agent_id,verify-transition,aligns factual
+STATE/sole NEXT at1209,activates and completes ONE @task closed-C053 report
+with fresh parent-clock recorded_utc and verified unique result BEFORE1210.
+Successor:C054r1/G1,N3,baseline/review1209,zero starts,first1210/reviewby1212.
+Required initial-entry lifecycle audit feeds explicit first-page-only dismissal,
+ordinary source-backed re-entry and real consumer refusal/restoration/continuation.
+All parked outcomes remain parked;no retrospective C053/C052 acceptance upgrade.
 
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled. Common STOP,mode,single-primary and specialist routes

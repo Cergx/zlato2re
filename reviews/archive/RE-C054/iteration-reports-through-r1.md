@@ -1,0 +1,92 @@
+<!-- re-reports {"cycle_id":"RE-C054","revision":1,"review_baseline":1209,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C054r1/G1,N3,baseline/review1209,zero starts;first unused1210,
+review by1212 or standing early criteria. Distinct explicit PORT_ONLY dismissal
+of the unanswered initial admitted Kotar page and ordinary source-backed
+same-session re-entry,without reply selection,grant,quest or earned-farewell
+state. Not native cancellation,world rollback,C053 receipt repair or C052 input
+acceptance. Required initial-entry lifecycle audit feeds supported implementation
+and actual BOTH-scale consumer/refusal/restoration/continuation proof.
+
+C053 CLOSED PARTIAL finalr3/G1,acceptance_met:false,1200–1209=10/10.
+Canonical outcomes:nine PARTIAL1200–1208 and COMPLETED1209,no unfinished/
+failed/interrupted/research-only iteration IDs. Original baseline1199,final
+review1206/N3,intervals4+3+3. Final1209 real-Tk BOTH-scale behavioral matrix
+supports clock controls,causal restoration,repeated holds,native-derived
+measured-tick endpoint comparisons,held earned diary/Journal,resource-scene
+invalidation/stale-control refusal,fresh ordinary recovery and four clean exits.
+But required pre-run foreground PROCESS identity and execution-time pre/post
+source pins are absent. Equal HWND restoration and matching exit/current
+pins stand;no product regression or harmful restoration is alleged.
+Canonical1209 remains COMPLETED verbatim;its full-cycle acceptance assertion
+is qualified by the independent final review. First1209 finalizer failure
+retained separately;1208 admits overwritten failed artifacts. Prior1203/r1
+corrections and all PORT_ONLY/native-pause/cadence/persistence limits stand.
+No r4 or renamed clock acceptance. C052 remains closed PARTIAL;project incomplete.
+
+Final C053r3 plan and ALL ten starts/reports archived VERBATIM BEFORE reset:
+reviews/archive/RE-C053/task-plan-r3.md
+reviews/archive/RE-C053/iteration-reports.md
+reviews/archive/RE-C053/closure.json
+Byte equality,ten canonical body hashes,all outcomes,prior revision artifacts,
+nonowner hashes and successor metadata verified before reset:
+reviews/archive/RE-C053/pre-reset-verification.json.
+The final plan's stale seven-start/first1207 snapshot remains historical;
+closure reconciles all ten canonical markers without rewriting any report.
+
+Review:reviews/review-RE-C053-r3.md;decision:close_partial.
+Recovery:reviews/transitions/RE-C053-to-RE-C054.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C053-to-RE-C054.json.
+REQUIRED closed-C053 reporter inputs:reviews/archive/RE-C053/reporter-inputs.json.
+Default verifies authentic bridge role/identity/success/actual usage/result,
+records actual agent_id,verify-transition,aligns factual STATE/sole NEXT at1209,
+then activates. ONE existing @task closed-C053 reporter with fresh parent-clock
+recorded_utc;verify unique complete result/bridge and acknowledge BEFORE1210.
+Pending review/transition/reporting blocks RE;reviewer does not activate or ack.
+
+C051/C048/C047/C043 stay completed within their original limits;older partial
+cycles stay partial. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
+No user-only blocker,new permission gate,driver,scheduler or model-route change.
+STOP,mode,sole-primary ownership and standing authorization unchanged;only
+operator clears STOP. STATE/status/RESULTS_RU/evidence/implementation/LOOP
+untouched by reviewer. No runtime/RE/tests/builds/agents/driver/staging/commit
+or successor start. Parent performs lifecycle checks after owner completion.
+
+<!-- re-start {"iteration": 1210, "iteration_id": "Iteration1210", "cycle_id": "RE-C054", "started_utc": "2026-10-25T06:30:38.024393+00:00"} -->
+
+<!-- re-report {"iteration": 1210, "iteration_id": "Iteration1210", "cycle_id": "RE-C054", "outcome": "partial", "body_sha256": "30dfbb3cdfc13bbdc9808bb017a53043800c7b39c422b652e9f80c3d2e8b4b0a"} -->
+## Iteration1210 — PARTIAL
+
+Audited the source-backed initial Kotar entry path and its effects. The configured L1_3 binding joins the single `L1_3.P1_Kotar` placement to the guarded `core.scr` call and exact packaged CScript path; admission remains PORT_ONLY. The three required `zlato_vars.scr` integers resolve to 0.0. The calculated first page is keys `0x40A2`/`0x3551`, with no selected reply, state writes, item commands, deferred commands, or close request. It emits `Kotar\\dobroe_utro.ogg` as a PORT_ONLY audio command; audio may continue asynchronously and is not undone by clearing the page. The calculation preserves the passed owner; the page consumer does not enqueue quests or update the clock/diary.
+
+Safe dismissal requires the live unchanged L1_3 session, `initial` admission, calculated page index 0, open/supported presentation, synchronized active delivery/cache, no selected reply, and no page-originated gameplay effects. Re-entry needs a distinct `dismissed_initial` phase, not `closed_initial` (earned farewell); re-resolve the packaged inputs and preserve owner/quest/diary/clock. Continue from the post-clear cache generation, not generation 0. Current choice callbacks capture only the reply key, so stale callbacks need generation/admission ownership before re-entry is safe. Do not call `receive_calculated_close` or claim native cancellation/audio rollback.
+
+Verification: `python -m unittest discover -s tests -p test_cscript_dialogue_subset.py -k initial_ -v` — 3 passed. Direct in-process evaluation against configured Pak inputs produced the recorded page/effects. No game runtime, input, audio worker, implementation, or permanent test change. The planned dismissal/re-entry and actual both-scale consumer acceptance remain unimplemented; cycle acceptance is false. Evidence: `PRODUCT_ITERATION_1210_KOTAR_LIFECYCLE_AUDIT` in `evidence/client-dialogue-cs-20261004.json`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1211, "iteration_id": "Iteration1211", "cycle_id": "RE-C054", "started_utc": "2026-10-25T06:48:24.146934+00:00"} -->
+
+<!-- re-report {"iteration": 1211, "iteration_id": "Iteration1211", "cycle_id": "RE-C054", "outcome": "partial", "body_sha256": "475e2908051cc1c0ca109232cba5ae48614739503cfd6c27a0ac756eb60c361e"} -->
+# Iteration1211 — PARTIAL
+
+Implemented an explicit PORT_ONLY dismissal for the unanswered calculated initial Kotar page and same-session source-backed re-entry. `DialogueDelivery.dismiss_port_only()` advances the presentation generation and retires the viewer delivery without invoking the earned-reply close path. Eligibility rejects changed scenes, selected replies, later/closed pages, unsynchronized delivery and page-originated effects. Re-entry requires `dismissed_initial`, re-resolves packaged inputs, retains the session and continues from the post-clear generation. Reply callbacks are epoch-bound; scene changes hide the action. A first scale-1 Tk pass exposed that the control was below the scrollable detail pane; it now lives in fitted primary actions.
+
+Focused tests: CScript dialogue subset 26/26 and delivery 9/9; `ast.parse` passed. Real Tk pointer smoke: scale-1 completed two Start→dismiss→re-entry cycles using the calculated 0x40A2/0x3551 page; scale-7 also completed one cycle. Screenshots are in `runs/iteration1211-kotar-ui/` and `runs/iteration1211-kotar-ui-scale1-fixed/`. Three viewer processes exited with code0 (PIDs 13352, 9616, 7248); no GoldenLand/DXWnd runtime. The visible status reported a PORT_ONLY DARE stream start; actual audio completion and external effects were not monitored. No claim of native cancellation, audio stop, gameplay-effect equivalence or rollback.
+Full suite: `python tests/run_all.py` — 531 tests passed.
+
+C054 remains PARTIAL: scale-2 acceptance, state-delta comparisons, required-source failure/recovery, dismissal-edge ablation/restoration and stale-callback/scene-change consumer arms remain open. Whole-project completion is not claimed.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1212, "iteration_id": "Iteration1212", "cycle_id": "RE-C054", "started_utc": "2026-10-25T07:17:04.873023+00:00"} -->
+
+<!-- re-report {"iteration": 1212, "iteration_id": "Iteration1212", "cycle_id": "RE-C054", "outcome": "partial", "body_sha256": "6100b88fe06d6eba4b91fb33c17f8f27e5e988da0935740dfa7a58009f02a92d"} -->
+# Iteration1212 — PARTIAL
+
+One scale-1 real-Tk attempt reached the calculated initial Kotar page through the actual Start pointer route. HWND 8782762 and PID 6952 were captured; the displayed page keys were 0x40A2/0x3551. Before any dismissal input, the harness aborted on its hard-coded initial-owner invariant (`owner_ref1019_count == 1`): the observed baseline instead had money 1000, ref812 amount1000, and item1019 count0. This is a harness assumption failure, not a product regression or a before/after no-mutation result. No dismissal/re-entry, later reply, scale-2, ablation, source-refusal/retry, stale-callback, scene-invalidation, or visible-Quit acceptance was exercised.
+
+The Tk root was destroyed on the assertion path with a pending `clock_tick` warning; clean mainloop return is not claimed. The harness left the pointer at [136,83] instead of the captured [708,574]; an explicit Win32 SetCursorPos restored the original point. Foreground restoration was observed. DARE reported `STARTED_PORT_ONLY_DARE_STREAM` (worker PID 21124); a later `tasklist` query found no matching process. No audible-playback or native-cancellation claim. Post-run pins report `unchanged: true` for 16 configured archive inputs and the run's source/harness pins. Artifacts: `pre-run-pins.json`, `post-run-pins.json`, `viewer-scale1-manifest.json`, `viewer-scale1/initial-kotar-before-dismissal.png`, `viewer_verify.py` (SHA256 `d0b7cdff4a9dfa0770f19270c6e5160f266f9b8d64f9786ec0f81cb0175d1d66`).
+
+Next useful action: have the interval reviewer approve a corrected consumer oracle comparing captured baseline state to post-dismissal deltas, then continue the existing acceptance contract without a new begin. C054 acceptance remains false; the project remains incomplete.
+<!-- /re-report -->

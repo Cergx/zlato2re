@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "pre-revision-inputs-verified",
+  "transition_id": "RE-C054-r1-to-r2",
+  "cycle_id": "RE-C054",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-10-25T07:54:01.120145+00:00",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "9767036fe59070ccebdde5dc92beec16c87672cd37b692df2cb65d834075b244",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "dc5feab570476410713ea6e9dcf650e1ee22a90a3c37af08e891ee0f770e13e9",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a6ea77f187cad45f927119937e599246917d8633870dbf3c83242f2a157be217",
+    "AUTONOMOUS_RE_REPORTS.md": "b65f2eeae144ac818b6bbca44abe3fdb12a9b45ff939308e71b0228539040532"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C054/task-plan-r1.md",
+      "sha256": "9767036fe59070ccebdde5dc92beec16c87672cd37b692df2cb65d834075b244"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C054/iteration-reports-through-r1.md",
+      "sha256": "b65f2eeae144ac818b6bbca44abe3fdb12a9b45ff939308e71b0228539040532"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C054/revision1-closure.json",
+  "disposition_sha256": "80e033722b5a9f31d87371a73748edad7caafa9d401294751b58b7cb7b7c2a6f",
+  "verbatim_archives_verified": true,
+  "preserved_iterations": [
+    1210,
+    1211,
+    1212
+  ],
+  "factual_high_water": 1212,
+  "nonowner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "fafb1e33e2d4bf0d9f34c32ac1c91f5a4e31a957566b97f19ebdab2b0358c48d",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "46e08716cf2a4b28f8239f323a3a10d271c2ee568702045e44a2866c279dc9c9",
+    "reviews/workflow-status.json": "ef4f77a9af465a41f8caeb8ad3a9fb84250f3448e80fa6029bc0b236a6f309e2",
+    "evidence/client-dialogue-cs-20261004.json": "e6f2825a49265a9ffa5e4df2b1b17cddf8d31a1d08255e22b4cb76fd1a988840",
+    "replay/input_play.py": "d432e0fb919ff90ec7dabd0ad557bfdd38ec2b1174cec49c72767d32c5db58ed",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+  },
+  "recovery": "Pending review remains blocking. Complete this same revision from archived verbatim inputs; no reset, rebegin, activation, reporter or second review. Parent owns STATE/NEXT and status alignment."
+}

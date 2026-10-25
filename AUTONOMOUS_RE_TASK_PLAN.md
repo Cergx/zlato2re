@@ -1,221 +1,205 @@
-<!-- re-plan {"cycle_id":"RE-C053","revision":3,"status":"active","type":"calculated clock hold/resume integration","global_milestone":"G1","baseline_iteration":1199,"review_baseline":1206,"N":3,"latest_review":"reviews/review-RE-C053-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C054","revision":2,"status":"active","type":"explicit initial-dialogue dismissal integration","global_milestone":"G1","baseline_iteration":1209,"review_baseline":1212,"N":3,"latest_review":"reviews/review-RE-C054-r1.md"} -->
 
-# RE-C053 — Explicit calculated-calendar pause/resume in ordinary L1_3
+# RE-C054 — Explicit PORT_ONLY dismissal of unanswered initial Kotar dialogue
 
 ## Coherent outcome and accounting
 
-Expose an accessible, explicitly labelled calculated-clock hold/resume action
-and live calendar/status in the existing ordinary L1_3 player. Connect the
-existing native-derived GameClock.stop/start/update semantics to the actual
-session and enqueue-time quest dating. Running→held→running must freeze the
-eight public calendar words while monotonic time advances, then resume without
-charging the held interval. This is clock-only control, NOT native whole-game
-pause, a keyboard feature, an automatic dialogue pause or a C052 continuation.
+Give the ordinary L1_3 player one visible, explicitly PORT_ONLY action to leave
+the admitted initial Kotar page BEFORE selecting its first reply, then re-enter
+the same source-calculated initial conversation in that session. This is a
+calculated presentation/admission policy, not a native cancellation command,
+farewell selection, quest completion, rollback, checkpoint or world reset.
 
-C053r3/G1,N3,original baseline1199,review baseline1206. Preserve all seven
-PARTIAL starts/reports1200–1206;no unfinished/failed/interrupted/research-only
-iteration IDs. First unused1207,review by1209 or a standing early criterion.
-Seven of hard maximum10 starts consumed;three remain. This FINAL interval
-authorizes at most those three starts,not a reset. Original outcome/acceptance
-unchanged. At10 total starts close honestly;no r4 extension or renamed clock
-acceptance campaign. No cycle closure,REPORTS reset or reporter now. Default
-verifies authentic review bridge/receipt,aligns STATE/NEXT and applies revise.
+C054r2/G1,N3,original baseline1209,review baseline1212;three unique starts
+1210–1212=3/10,all PARTIAL,none unfinished/failed/interrupted/research-only.
+First unused1213;next review by1215 or a standing early criterion. Seven total
+cycle starts remain;this interval authorizes at most three,not seven. Hard
+maximum10 includes every start. Required-input recovery,implementation and
+actual consumer proof remain one outcome;no cycle per edge or isolated query.
 
-1202 implemented explicit calculated controls.1204 repaired the retained
-recipe to enter the saved original Tk.mainloop and read CURRENT live state;
-both scales completed two held intervals with monotonic action/poll receipts
-and cursor/foreground/root cleanup.1205 compared measured active intervals
-against retained native Server.dll instructions:967ms scale1/948ms scale2
-predict both second-hold snapshots after first-hold calibration. Arithmetic
-comparison only,not independent first-hold prediction or native scheduling.
-1206 ordinary held Kotar progression yielded root482/child483 dated1124/5/11
-at BOTH scales;resume advanced live time without re-dating;J open/reopen and
-repeat-page continuation/cleanup passed. Six sampled live states per scale
-with changing timer IDs support ongoing polling,not six instrumented timer
-dispatches. Native-referenced text/date matches do not prove native pause.
-No production change in1204–1206. Preserve1203 foreground failure and r1
-manual-update/saved-object corrections. Remaining causal connection,scene
-invalidation/recovery and final composed acceptance are NOT established.
-
-C052 CLOSED PARTIAL finalr3/G6,1190–1199=10/10,all ten PARTIAL reports,
-no unfinished/failed/interrupted/research-only iteration IDs. Original
-baseline1189,final review1196/N3,intervals4+3+3;acceptance_met:false.
-Finalr3 plan/all ten starts/reports archived verbatim before reset. The original
-joined BOTH-scale Journal keyboard/focus/recovery/continuation/clean-exit matrix
-is unmet.1197 scale1 active-dialogue refusal is supported;HUD delivery cause
-UNKNOWN,not a refuted path or proven product regression.1198/1199 added no
-viewer run or production change. No C052r4,renamed Journal matrix,input-delivery
-diagnostic campaign or retrospective acceptance. C051/C048/C047 stay completed
-within their own limits;older partial campaigns stay partial. Project incomplete.
+C053 CLOSED PARTIAL finalr3/G1,1200–1209=10/10,acceptance_met:false:
+nine PARTIAL reports1200–1208 and COMPLETED1209,none unfinished/failed/
+interrupted/research-only. Its full real-Tk behavioral matrix supports the
+clock capability at both scales,but mandatory pre-run foreground PROCESS
+identity and execution-time before/after source pins were not recorded.
+Equal HWND restoration and matching exit/current pins remain supported;
+no harmful restoration or production regression is alleged. Canonical1209
+stays COMPLETED verbatim;its cycle-acceptance claim is qualified in the review.
+No C053r4 or renamed clock-receipt/acceptance campaign. Project incomplete.
 
 ## Concrete anchors and necessary reuse
 
-- replay/game_clock.py: GameClock.snapshot returns eight public calendar words;
-  stop returns inactive;update/advance do nothing while inactive;start(tick_ms)
-  reactivates and rebases last_tick. Reuse this immutable model,not a second
-  clock or calendar implementation.
-- evidence/product-iteration-926.json and retained runs/iteration926-integration/
-  native_clock_oracle.py/native-clock-oracle.json/verify.py record default-rate,
-  startup,calendar/tick and stop/start-baseline contracts and independent
-  native-byte/model comparisons. This is native-derived arithmetic,NOT native
-  user-pause dispatch,automatic modal pause or live scheduling parity. Verify
-  which retained oracle paths remain executable before reuse;repair local
-  query/API drift without reopening broad native input research.
-- replay/input_play.py: actual game_clock session state,clock_tick polling,
-  clock update immediately before calculated Kotar quest enqueue,live diary
-  consumer,clock.active checkpoint predicate and resource-scene invalidation.
-  Audit every affected caller before editing;do not bypass checkpoint admission.
-- Existing ordinary admitted Kotar progression supplies the real owner,
-  deferred requests and earned dated diary;product926 and1194 provide independent
-  content/date references. No seeded roots,manually assigned calendar words,
-  captured date as implementation input or fresh-clock substitution on resume.
-
-The decision to expose clock-only controls,wording,placement,poll cadence and
-continued UI/event-turn processing are PORT_ONLY. Do not call this native Pause
-or freeze world movement,AI,audio,dialogue or request delivery by implication.
-No native user-pause contract is needed to expose this independently supported
-calculated subset honestly. A later full simulation-pause capability is separate.
+- replay/input_play.py:start_kotar_dialogue re-resolves _initial_kotar_page through
+  packaged source/world inputs. Implemented dismissed_initial re-entry continues
+  the retired delivery generation;closed_initial remains earned farewell only.
+- replay/dialogue_delivery.py:DialogueDelivery.dismiss_port_only and
+  input_play.dismiss_initial_kotar_dialogue implement explicit first-page
+  retirement via the presentation clear prefix,not native cancellation.
+  The page guard checks unanswered calculated ownership/effects;reply callbacks
+  are epoch-bound.1211 pointer smoke supports the path,not full acceptance.
+- Initial entry may dispatch PORT_ONLY DARE audio. Clearing the page does not
+  establish cancellation/silencing/rollback of that asynchronous stream.
+- input_play.dismiss_zemfira_dialogue is the existing explicit calculated
+  dismissal precedent. Reuse its simple close/presentation pattern where
+  valid,not its actor admission or any claim of native cancellation.
+- receive_calculated_close is an EARNED reply-effects path:updates clock,
+  publishes owner/script changes,enqueues deferred quests and sets closed_initial.
+  Do not call it to cancel or synthesize a fake calculated farewell result.
+- Existing source-backed initial Kotar page0x40A2/reply0x3551 and packaged
+  world scalars,owner,quest/diary,clock and ordinary entry-error handling are
+  required inputs. Reuse strict admission and existing live-session producers;
+  no captured page,seeded roots,default wallet or second session model.
+- Existing fitted primary controls,real Tk mainloop and serial scale1/2 recipes
+  provide the actual consumer path. Preserve ordinary clock/Journal behavior,
+  not C053's missing historical receipts or C052's unresolved input matrix.
 
 ## Dependent work and checkpoints
 
-1. **Close the required clock/caller contract,then implement when ready.**
-   Reuse existing stop/start oracle and trace live polling,enqueue,checkpoint
-   and scene invalidation. Specify pause-boundary accounting: charge running
-   elapsed up to the actual hold action,then stop;resume rebases the same clock
-   at the current monotonic tick before its next update. Repeated hold/resume
-   must preserve session-clock lineage,not Python identity across immutable
-   replacements;never recreate fresh calendar state,duplicate an after callback
-   or charge held time. Preserve current default-rate/calendar quirks.
-2. **Integrate one ordinary consumer.**
-   Add/extend the existing accessible primary controls with explicit calculated
-   clock status and hold/resume. Actual controls read/write the same session
-   clock consumed by ordinary enqueue;no second loop,synthetic elapsed source,
-   keyboard binding or generic action framework. Unsupported/no-live-session
-   controls are disabled/refused,not supplied a default clock. Keep checkpoint
-   admission disabled while inactive;ordinary supported resume restores its
-   prior eligibility without broadening the checkpoint contract. Scene change
-   must invalidate the clock controls along with the existing session,not leave
-   a stale timer/status pretending the old session continues.
-3. **Verify the actual intended consumer on one finite final revision.**
-   Repair the retained recipe to schedule finite phases via after INSIDE the
-   saved real Tk.mainloop;manual root.update pumping is not this acceptance.
-   At fitted scales1/2,use actual pointer actions on ordinary visible controls,
-   not button.invoke/direct callbacks. Observe running calendar advance;hold;
-   multiple naturally dispatched polling turns with monotonic elapsed and
-   unchanged eight words;resume without charging held time;a second cycle.
-   Check CURRENT state after both holds,not a saved immutable clock value.
-   Record action/poll monotonic ticks separately from calendar words and use
-   independent expected-clock/native-derived oracle comparisons for measured
-   running intervals. A label,active flag or equality at resume alone is not
-   quantitative proof. Callback counts must isolate the held interval.
-   Through ordinary admitted Kotar choices while the calculated clock is held,
-   produce the earned diary and verify enqueue used the held date and normal
-   event-turn processing still delivered the requests. Resume must not re-date
-   those records. Independently compare packaged text/retained date references;
-   snapshot script/owner/items/RNG/quest/diary/delivery and camera fields around
-   hold/resume alone. Expected progression effects are compared separately,
-   not wrongly asserted absent. No clock/date injection to force a date boundary.
-4. **Prove causal connection and required-input refusal,not just appearance.**
-   Separately disconnect ONLY the hold-control→clock-stop connection in a
-   retained observing arm:actual control input must fail the frozen-calendar
-   criterion while ordinary event-loop polling remains alive. Restore the exact
-   connection and retry through the same visible control in the SAME session.
-   Do not replace the whole dispatcher,timer or GameClock model. At the actual
-   live-session producer,exercise ordinary resource-scene invalidation and prove
-   clock controls/status refuse/disable without recreating the previous clock
-   or changing old earned records. Recover through existing supported ordinary
-   L1_3 initialization,using a fresh viewer session if that is the only supported
-   route;do not invent in-place world restore or construct a clock in the harness.
-   Invalidation intentionally clears current diary/session;prove previously
-   earned immutable records were not mutated by comparing retained pre-handoff
-   records. Do not demand unsupported persistence/display in a fresh session.
-   Verify ordinary Journal read-only access and supported dialogue continuation;
-   do NOT import C052's unresolved keyboard/focus matrix. Finish BOTH scales
-   with visible Quit,normal mainloop return,destroyed root,zero callback errors
-   and verified owned-input/cursor/foreground cleanup.
-   Keep1203's failed foreground gate immutable. Record exact pre-run HWND/
-   process identity and safe bounded restoration receipts;never manipulate
-   unrelated Orca or infer why restoration failed. A fallback destroy is not
-   visible-Quit or original-mainloop-return proof. Retain failed attempts.
+1. **Establish safe first-page dismissal/re-entry at the actual callers.**
+   Inspect initial-entry effects and presentation/delivery/page lifetimes,
+   including audio dispatch and the current source/world-input resolver.
+   Name the supported predicate:live unchanged L1_3 session,calculated initial
+   admission,first page with no selected reply,valid active delivery/cache,
+   no pending effects. Prove which script/owner/queue state initial entry changes
+   and which is intentionally retained. Do not assume all entry is side-effect
+   free or restore a copied arbitrary world snapshot.
+   Re-entry must re-resolve required packaged input through the existing producer;
+   decide a minimal explicit lifecycle without resetting another session's
+   clock/owner/diary or claiming native context generation reset. If this cannot
+   be supported,record the exact producer dependency and follow it in scope.
+2. **Implement the explicit bounded ordinary action.**
+   Add an accessible labelled PORT_ONLY dismissal control only for that
+   unanswered initial page. Clear the actual presentation and retire its live
+   delivery/choice ownership without selecting0x3551 or another reply.
+   Expose ordinary initial re-entry through the existing Start admitted Kotar
+   control;do not enable retained-repeat/earned-checkpoint eligibility.
+   Later pages,retained-repeat/completed dialogue,no active page and changed
+   resource scenes must disable/refuse dismissal. Previously retained
+   reply/dismiss callbacks must not affect a closed or different conversation.
+   No generic action framework,second dispatcher,new scheduler or native-input
+   research is needed to expose this honestly labelled calculated subset.
+3. **Exercise the actual intended consumer,not a fixture.**
+   At fitted scales1/2 inside saved original Tk.mainloop,use actual pointer
+   actions on visible controls:ordinary initial entry,dismiss before first
+   reply,closed presentation,ordinary same-session re-entry and matching
+   source-calculated initial phrase/reply. Repeat dismiss/re-entry to detect
+   stale ownership,then choose supported replies and reach ordinary earned
+   diary/close. Prove cancellation itself did not grant1019,write MainQuest,
+   queue a quest or mutate owner/items/RNG/diary/camera;clock may naturally run.
+   Presentation/delivery/admission changes are expected and compared separately.
+   Later-page refusal must not erase the conversation or effects;earned close
+   and existing repeat must retain their previous semantics.
+   Separately disconnect only dismissal's close/publication edge:the actual
+   visible action must fail to clear the actual page;restore the exact edge
+   and retry that action in the SAME session. Do not replace the whole consumer.
+   Exercise a real required source-input failure at ordinary re-entry,refuse
+   without a captured/default page or gameplay mutation,restore exact input and
+   retry via ordinary Start. Reuse a reversible project-local input intervention;
+   never alter configured authoritative archives. Stale retained callbacks
+   after dismissal/re-entry and resource-scene invalidation must be refused.
+   Observe normal visible Quit,original-mainloop return,destroyed root,zero
+   callback errors and verified owned-input/cursor/foreground restoration.
 
-The final interval closes dependent gaps,not one-query milestones:
-(1) extend the retained real-mainloop observing recipe with the separate
-control→stop ablation/exact same-session restore/retry and unrelated-state
-comparisons;(2) exercise the ordinary resource-scene producer,stale-control
-refusal and supported recovery;(3) execute the finite pinned BOTH-scale
-composed matrix including existing positive/held-diary/oracle/continuation
-criteria. Combine when ready;N is a maximum,not three mandatory reruns.
-Use successful1204–1206 receipts to design/reuse the path,not rerun them
-solely for wording. Final matrix must include the still-open arms on the
-same finite revision;disjoint successes alone do not meet acceptance.
-Default may repair actual implementation/caller defects within scope.
+## Observable acceptance and verification boundaries
 
-## Observable acceptance and limits
+Completed requires the NEW visible first-page-only action and ordinary
+same-session source-backed re-entry,plus the final both-scale consumer,
+connection-restoration,required-input refusal/recovery and stale-owner proof.
+Audit-only output,manually cleared labels,harness callbacks or a new button
+without live lifecycle effects are intermediate,not completion.
 
-Completed requires the integrated ordinary user capability and the finite
-BOTH-scale causal/required-live-input/ordinary-continuation proof above.
-Retained clock arithmetic alone,fixture dates,label changes,synthetic input,
-test callback echoes or a harness-only stop are intermediate,not completion.
-Calendar words and monotonic ticks must be recorded distinctly. A normal
-event-loop delay is not native scheduling parity;do not claim full simulation
-pause or a CPU/time/cost improvement. Comparative optimization is unmeasured.
+Keep one finite observing recipe with distinct scale/arm/attempt paths.
+Capture relevant source/harness/input pins BEFORE the run and again AFTER it;
+record pre-input HWND and process identity and bound restoration to the
+verified identity. Inspect actual pointer/event receipts before diagnosing
+delivery failures. Preserve failed attempts rather than overwrite their names.
+Do not conflate observer samples with dispatched-callback counts.
 
-Keep one retained recipe with distinct scale/arm/attempt outputs,actual input
-and realized widget receipts,finite relevant code/source pins before/after and
-live state comparisons. Observe actual Tk pointer delivery before attributing
-an input failure;1197's missing receipt is a method lesson,not a C053 work item.
-Do not rerun successful consumer paths merely to repair summary formatting.
-Preserve every failed attempt and separate-finalizer limitation.
+After smoke proof,update replay/README.md with exact first-page-only behavior,
+re-entry semantics and PORT_ONLY/native limits. Permanent regression coverage
+only for meaningful lifecycle/non-mutation/refusal/ownership boundaries;
+source-text or wiring checks do not substitute for actual consumer proof.
+No optimization claim without measured baseline/comparison.
 
-After implementation,update replay/README.md with exact clock-only behavior,
-controls,source reuse and PORT_ONLY limits. Permanent tests only for plausible
-consumer-visible clock boundary/non-mutation/refusal/recovery invariants;actual
-consumer proof remains required. No general harness or new scheduler.
+## r2 approach correction — observing oracle, unchanged acceptance
+
+1210 audited effect-free initial entry;1211 implemented bounded dismissal/
+re-entry and fitted primary control.1212 reached only the initial scale1 page:
+the harness wrongly required initial item1019 count1;actual count0,money1000,
+ref812 amount1000. It aborted before dismissal. No product regression or
+before/after non-mutation evidence follows. All three PARTIAL reports remain.
+
+Repair the retained recipe locally;do not fix production to satisfy a guessed
+wallet/item baseline. Capture independent deep value snapshots BEFORE Start,
+after supported initial entry and immediately before each dismiss/re-entry/
+refusal/stale-callback action. Compare observed AFTER against the corresponding
+saved BEFORE,not a fresh signature passed as its own expected value. Keep live
+owner/session/quest/diary identity plus full script map,owner item records and
+RNG,queued rows/quest roots/diary,camera and clock policy. Clock words may advance
+naturally;presentation/admission/delivery/epoch changes are checked separately.
+Initial page keys0x40A2/0x3551,unselected reply and no gameplay commands remain
+independent source-backed predicates. Record actual initial count;prove zero
+item1019 delta from dismissal,not count1 or a newly re-pinned count0 constant.
+Do not apply cancellation invariants across later earned replies:those must
+produce their supported source-calculated grant/MainQuest/quest/diary effects.
+
+Reuse1212's real-mainloop observing recipe in fresh distinct attempt paths,
+correct all initial/ablation/recovery oracle callers and preserve failed1212.
+Do not inject wallet/items,seed state,clear caches privately or replace loaders.
+First exercise corrected ordinary dismissal/re-entry and later-page/earned/
+repeat continuity,then causal edge and real source-refusal recovery,stale-owner/
+scene invalidation and a final coherent BOTH-scale matrix. These are dependent
+phases,not three required one-phase iterations;combine when supported. Local
+harness failures may be repaired within scope without per-obstacle review.
+Preserve the original both-scale,actual-pointer,pre/post pins,foreground-process
+identity,visible Quit,clean mainloop/root/input restoration requirements below
+and above. Assertion-path root destruction is not normal visible-Quit proof.
+
 
 ## Boundaries, review and safety
 
-No C052 completion effort,Journal shortcut/focus/event-delivery repair,new HUD
-action,tooltip or keyboard system. No native whole-game pause/input hunt,
-speed controls,calendar rewrite,save/world restore or renderer/audio changes.
-No reopening C050 money/actor,C049 trade,C039 weight,C040 effective attributes,
-C042 checkpoint acceptance,C044/C046 movement,C045 removal,C023 travel,
-C024 voice,C020 terrain or C029 appearance. C012/C013/P382 remain paused.
-Whole-game completion,natural startup/player identity and global parity stay open.
+Do not cancel later Kotar pages or implement arbitrary rollback,auto-pause,
+native Escape/close-key behavior,a full dialogue VM or natural actor admission.
+No native audio-stop contract is assumed;disclose existing PORT_ONLY stream
+lifecycle rather than silently claim native cancellation/silencing.
+Do not replay initial state over an earned session or erase earned diary/items.
+No C053/C052 acceptance repair,clock/speed redesign,Journal focus/key campaign,
+save/world restore,travel continuity,renderer or combat/trade expansion.
+All parked C050/C049/C045/C046/C044/C042/C040/C039/C029/C024/C023/C020/C017
+outcomes and C012/C013/P382 remain parked;prior verdicts stay unchanged.
 
-Review by1209/three new starts since1206,or early ONLY on achieved outcome,
+Review by1215/three new starts since1212,or early ONLY on achieved outcome,
 materially invalidated route/scope,necessary protected-file change or repeated
-equivalent failures with no useful in-plan alternative. Default may repair
-local probes,follow actual required producers and change methods within this
-outcome;no review per local obstacle. Preserve all starts/reports. This is
-the final available interval:at ten total starts close honestly and select
-distinct useful work,not extend or rename remaining clock acceptance.
+equivalent failures without a useful in-plan alternative. Default may repair
+local harness/query/caller issues and follow required producers without review
+per obstacle. At10 total starts close honestly;never rename to escape budget.
 
-Resolve paths through automation.host_paths;guard every mutation. Immutable
-inputs untouched;runtime changes only disposable/work,controlled outputs runs/.
-Matching skills and live STOP/mode/sole-primary/accounting gates apply. No
-blind input,UAC bypass,new driver or permission gate. Only operator clears STOP.
-LOOP remains unchanged:stable policy is not stale. UA-C023-ATTACH optional/
-dormant;UA-OMO-VERSION fulfilled;no user-only prerequisite.
+Resolve paths through automation.host_paths and guard every mutation.
+Immutable inputs untouched;runtime changes only disposable/work,outputs runs/.
+Matching skills and live STOP/mode/sole-primary/accounting/reporting gates apply.
+No blind input,UAC bypass,new driver or permission gate. Only operator clears
+STOP. LOOP unchanged. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;
+no user-only prerequisite.
 
-## Revision and parent handoff
+## Transition and parent handoff
 
-Review:reviews/review-RE-C053-r2.md;decision:extend_budget.
-Original acceptance above remains unchanged;C053 remains open,not completed.
-Superseded r2 plan and all seven starts/reports archived verbatim:
-reviews/archive/RE-C053/task-plan-r2.md and iteration-reports-through-r2.md;
-revision2-closure.json declares cycle_closed:false. Prior r1 archives stand.
-Recovery:reviews/transitions/RE-C053-r2-to-r3.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C053-r2-to-r3.json.
-Closed-cycle reporter inputs:NONE. No reset or closed-cycle activation.
+Review:reviews/review-RE-C054-r1.md;decision:revise_approach,same cycle open.
+Superseded r1 plan and pre-edit REPORTS archived VERBATIM before replacement:
+reviews/archive/RE-C054/task-plan-r1.md
+reviews/archive/RE-C054/iteration-reports-through-r1.md
+Disposition:reviews/archive/RE-C054/revision1-closure.json,cycle_closed:false.
+Recovery:reviews/transitions/RE-C054-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C054-r1-to-r2.json.
+REPORTS metadata only changes;all starts/canonical bodies stay verbatim.
+No report reset,cycle closure,successor activation or closed-cycle reporter.
+Prior C053-to-C054 activation/reporting remains historical and acknowledged.
 
-Default verifies actual bridge role/identity/success/usage/nonempty result,
-records authentic agent_id,verify-revision,aligns factual STATE/sole NEXT
-at1206,then revise and status. Keep baseline1199,seven PARTIAL starts1200–1206,
-7/10 used,review1206,N3,first1207/reviewby1209,three total starts remaining.
-Replace review-due NEXT with remaining causal/scene-recovery/composed-matrix
-work;retain1204–1206 successes and all historical failures/limits. No native
-pause/cadence or full-project completion claim. Re-read common gates and use
-only the selected existing native driver. Reviewer does not activate,acknowledge,
-edit STATE/status/RESULTS_RU/evidence/implementation/LOOP,run RE/runtime/tests/
-builds,spawn agents,stage or commit. Parent runs workflow checks after owner
-completion and must not redispatch this already completed boundary review.
+Default verifies authentic bridge role/definition/success/usage/nonempty result,
+records actual agent_id,verify-revision,aligns factual STATE/sole NEXT at1212
+to r2/G1,N3,review1212,3/10 used,first1213/reviewby1215,then revise and status.
+1212 is finished PARTIAL:preserve its begin/report,never reopen or duplicate it;
+after gates pass record the next fresh begin1213 before substantive work.
+No redispatch of this completed review. No user-only blocker or new permission.
+Reviewer does not edit STATE/status/RESULTS_RU/evidence/implementation/LOOP,
+apply revision,acknowledge,run RE/runtime/tests/builds,spawn,stage or commit.
+Parent performs lifecycle checks after owner completion.
