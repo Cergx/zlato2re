@@ -120,3 +120,19 @@ Iteration1213 is PARTIAL. This preserves the initial-page observation and diagno
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 1214, "iteration_id": "Iteration1214", "cycle_id": "RE-C054", "started_utc": "2026-10-25T08:30:25.607605+00:00"} -->
+
+<!-- re-report {"iteration": 1214, "iteration_id": "Iteration1214", "cycle_id": "RE-C054", "outcome": "completed", "body_sha256": "7a309057f97a8ecd2c9addc6608fd20477ea82b084fa46b0de53309ab945304e"} -->
+# Iteration1214 — COMPLETED
+
+Cycle: RE-C054 r2/G1. Begin: 2026-10-25T08:30:25.607605+00:00. The completed consumer run is `runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/manifest.json` (started 08:55:14.829089Z, ended 08:56:04.126105Z; status `pass`). The source/archive post-run pins are unchanged: 12 source files, 16 packaged archives, Kotar CScript and `zlato_vars.scr`; no audio-output-directory delta. No native game or DXWnd was launched. Production sources were not modified.
+
+The final real-Tk matrix contains six clean routes: acceptance, clear-edge/source-input ablation, and scene invalidation, each at fitted scales 1 and 2. Every route records the original mainloop return, root destruction, cursor and foreground restoration, zero callback errors, and target process PID 14552 equal to its window PID. Actual mouse actions are bound to that process/window. Visible Quit was used for each route.
+
+Both acceptance routes admitted the packaged initial page with keys `0x40A2/0x3551`, no selected reply, owner money 1000, no item1019, and no quest/diary roots. Each route performed two actual dismissal/re-entry cycles. Independent saved gameplay snapshots matched after each re-entry; dismissal itself left owner/items/RNG, script values, quest/diary, and camera unchanged. Supported later replies reached the earned close with item1019 count 1, `MainQuest=1`, quest/diary root 482 with child 483 and date 1124/5/11. The retained-repeat page exposed keys `0x3203/0x321A` with the earned state preserved. Expected SDB text and the native reference differ only by trailing whitespace; the oracle compares the normalized visible description.
+
+At each scale, disconnecting only the actual presentation-clear edge caused the unanswered initial page to remain live without gameplay mutation; one exact `(record_id=2, phrase=0, count=0)` clear call was observed. Restoring the original edge and retrying in the same session dismissed it. Removing only the required `L23_IvlisHome_HelpIvlis` integer declaration from a project-local copy of `scripts\dialogs_special\zlato_vars.scr` caused re-entry to refuse with `packaged initial Kotar declarations are incomplete`, without a page or gameplay mutation; restoring the original bytes and using ordinary Start reopened the source-backed page. The packaged scene switch to L1_2 then refused stale dismiss/reply callbacks without changing gameplay or presentation at either scale. Scene destination/entry cell and direction remain PORT_ONLY; native actor placement/pixel projection/persistence are not simulated.
+
+All attributable DARE worker processes were observed terminated after viewer teardown. Five of 22 worker results had return code 1 (four with empty stderr, one with CLIXML stderr); this run does not establish audio playback completion, cancellation, or native audio-stop semantics. The README already documents the first-page-only PORT_ONLY behavior and limitations. `python -m unittest discover -s tests -p test_cscript_dialogue_subset.py` passed all 26 tests.
+
+Earlier 1214 harness artifacts remain preserved at the run root and under `attempt2/` through `attempt4/`; attempt5 is the first complete matrix. C054 acceptance predicates are now supported by the actual-consumer evidence; independent strategist review will determine cycle disposition. The whole RE project remains incomplete.
+<!-- /re-report -->
