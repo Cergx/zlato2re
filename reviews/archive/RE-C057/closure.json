@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C057",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1231,
+    1235
+  ],
+  "iterations": [
+    1231,
+    1232,
+    1233,
+    1234,
+    1235
+  ],
+  "counted_starts": 5,
+  "finalized_reports": 5,
+  "completed_iteration_ids": [
+    1231,
+    1232,
+    1233,
+    1234,
+    1235
+  ],
+  "partial_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1231": "completed",
+    "1232": "completed",
+    "1233": "completed",
+    "1234": "completed",
+    "1235": "completed"
+  },
+  "canonical_iteration_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9",
+    "1233": "f10b891a84a2040435559578c9d71a5009f9f036e2a17c923fa05d3a0a846190",
+    "1234": "fa5aa4d4d08d6bf7ab736bb18b3bec6b3d23147f44aad8816e18c72e2127d9e7",
+    "1235": "30f1765f47ecdc87fc67e0d1abdf1a1e14fd43f9ecfd5533d83e744792ef92b5"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "baseline_iteration": 1230,
+  "review_baseline": 1234,
+  "N": 3,
+  "interval_iterations": [
+    1235
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_cycle_starts": 5,
+  "revision_starts": {
+    "r1": [
+      1231,
+      1232
+    ],
+    "r2": [
+      1233
+    ],
+    "r3": [
+      1234
+    ],
+    "r4": [
+      1235
+    ]
+  },
+  "stale_snapshot_reconciliation": "Verbatim final r4 plan retains pre-1235 four-start/next1235 snapshot. Canonical active reports and factual STATE establish five completed starts1231–1235, first unused1236. No start reset or historical-body rewrite.",
+  "outcome": "Original ordinary both-scale fitted details navigation accepted on common observer6404e046... with immutable pre-viewer foreground identity, readable sequential content and access/cleanup proof. PORT_ONLY; native/player/item/general world semantics not certified.",
+  "review_path": "reviews/review-RE-C057-r4.md",
+  "review_sha256": "0a2c86e965b2fedaabf9003de8af626e890edf54199d24918c00997e4e7bc5f8",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r4.md",
+      "sha256": "b6d1dfc18666229d8279788a8faaa30d9972e65d72ac4f46f80eb825a3873103"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports.md",
+      "sha256": "71e6553d42840108ad0170de43fba8bfdf9c5bd777e246f2abb171098b5200e2"
+    }
+  ],
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C057/iteration-reports-through-r1.md": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06",
+    "reviews/archive/RE-C057/iteration-reports-through-r2.md": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e",
+    "reviews/archive/RE-C057/iteration-reports-through-r3.md": "67dd3fb6e968d5acba856f929548feaa1cf054a1c5856f3c2eeca9e8ed172434",
+    "reviews/archive/RE-C057/revision1-closure.json": "cef4fd688006483f546366404de8325259016379dc2b0f56a76930bca1479941",
+    "reviews/archive/RE-C057/revision2-closure.json": "7d6a5d8244fffcdcebb224b80bc0027b31e8275521b8d49a647d53a4a2415bb6",
+    "reviews/archive/RE-C057/revision2-verification.json": "d8e5982dc54f8510d04771062c6b90ae2ef0bd0f8603b63f3560b37c7f4d8109",
+    "reviews/archive/RE-C057/revision3-closure.json": "194c28b2ee754591ebd4c3a37f9488704ae60f0b5a3db1b8d515ceb53a9ffb9c",
+    "reviews/archive/RE-C057/revision3-verification.json": "c0545e13eab4c70f22184d6a2afd0ccbac962f9383b5041a74b33c951016deab",
+    "reviews/archive/RE-C057/revision4-verification.json": "267173fa510fdd2636c985a8168487d3f2753d74cc0ed1328e9d981c31071c76",
+    "reviews/archive/RE-C057/task-plan-r1.md": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9",
+    "reviews/archive/RE-C057/task-plan-r2.md": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c",
+    "reviews/archive/RE-C057/task-plan-r3.md": "99d5897505047cf6b3a90d7dd20fbc7dd550edaf234aee3d829d0ee61d54b9bd"
+  },
+  "retained_failed_runs": [
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt1/scale1/run.json",
+      "sha256": "de88cde05ddd8a95615a51002a6a96ea179fbc67039ec59722ea63c4a535b7f0",
+      "status": "FAIL",
+      "errors": [
+        "UnboundLocalError(\"cannot access local variable 'after_kotar_start' where it is not associated with a value\")",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": false,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt2/scale1/run.json",
+      "sha256": "c9c614e3805c60ff15759046bfd4c6497d530b0aee5446abb5ad5b38f8c7f36f",
+      "status": "FAIL",
+      "errors": [
+        "RuntimeError('expanded details did not produce a scrollable viewport')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt3/scale1/run.json",
+      "sha256": "dbb522a4c401258883f4facba3269bd5e770c2b64367c349d3a7edbf6c1c9d7a",
+      "status": "FAIL",
+      "errors": [
+        "RuntimeError('after-reflow-owner-summary remained clipped after real wheel scrolling: (332, 912, 1571, 1038)')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt4/scale1/run.json",
+      "sha256": "58d009e067f0d813a4b478e1dbe05eb866378ce696435bcfefdec73eca898437",
+      "status": "FAIL",
+      "errors": [
+        "RuntimeError('after-reflow-cycle2-reopen-owner-summary remained clipped after real wheel scrolling: (332, 922, 1571, 1048)')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt5/scale2/run.json",
+      "sha256": "c42770130a7a7505fecd48a2421da5b513d68d9962d856b335f9af6e5651f002",
+      "status": "FAIL",
+      "errors": [
+        "ValueError('fitted dialogue content exceeds displayed frame: 254px required, 102px available')",
+        "RuntimeError('real HWND resize did not refit to the current client')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt6/scale2/run.json",
+      "sha256": "738110d6810b627f194909b12d8fc21129bb5ec1eb5cb3587d4e8de6c79195ce",
+      "status": "FAIL",
+      "errors": [
+        "ValueError('fitted dialogue content exceeds displayed frame: 182px required, 136px available')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    }
+  ],
+  "failure_history_note": "All six1233 manifests retain prior SHA256 and FAIL; attempt1 foreground restoration false.1232 concurrent scale2 failure remains failure. Canonical COMPLETED milestones unchanged.",
+  "remaining_limits": [
+    "Native game and DXWnd not run in1235; no production change in1235.",
+    "Orca.exe foreground identity; no universal process creation-time/PID-reuse proof.",
+    "Notifications cover some image portions; required text is readable sequentially, not every image unobscured.",
+    "Scale2 prepared taller normal rectangle; scale1 transient window extends below desktop.",
+    "Modeled page RNG retention is not native RNG audit; audio worker cleanup is not native cancellation.",
+    "C056 partial and all other parked verdicts unchanged; project incomplete; optimization unmeasured."
+  ],
+  "next_cycle": "RE-C058",
+  "next_plan_type": "PORT_ONLY settled-boundary admitted scenario restart",
+  "next_N": 4,
+  "next_baseline_iteration": 1235,
+  "first_unused_iteration": 1236,
+  "reporter_required": true,
+  "reporter_inputs": "reviews/archive/RE-C057/reporter-inputs.json"
+}

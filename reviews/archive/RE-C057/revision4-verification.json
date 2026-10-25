@@ -1,0 +1,113 @@
+{
+  "observer_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+  "scales": {
+    "scale1": {
+      "manifest_sha256": "b445b845a4ece7adddccff45f82647ad35e1a3bc2ad804e694368ec439f3e028",
+      "pin_bytes_identical": true,
+      "inputs_sha256": "ae07aa4d7c4a3e99b61ff2f50c8f8cda630fca29a6851cfe1ae82834fdb8ce6e",
+      "images_checked": 59,
+      "access_snapshots_checked": 9,
+      "guarded_clicks_checked": 17,
+      "started_utc": "2026-10-25T21:09:17.997042+00:00",
+      "finished_utc": "2026-10-25T21:10:20.030267+00:00",
+      "status": "PASS",
+      "foreground_identity_capture_phase": "start_mainloop: after root construction; before route/input",
+      "audio_worker_returncodes": [
+        0
+      ]
+    },
+    "scale2": {
+      "manifest_sha256": "b6550f8d9198611813670e39a6267e54c19c1425d80e876211dccc7907c70aff",
+      "pin_bytes_identical": true,
+      "inputs_sha256": "ae07aa4d7c4a3e99b61ff2f50c8f8cda630fca29a6851cfe1ae82834fdb8ce6e",
+      "images_checked": 59,
+      "access_snapshots_checked": 9,
+      "guarded_clicks_checked": 17,
+      "started_utc": "2026-10-25T21:10:58.924237+00:00",
+      "finished_utc": "2026-10-25T21:11:20.357617+00:00",
+      "status": "PASS",
+      "foreground_identity_capture_phase": "start_mainloop: after root construction; before route/input",
+      "audio_worker_returncodes": [
+        0
+      ]
+    }
+  },
+  "schema": 1,
+  "kind": "strategic_retained_artifact_and_revision_verification",
+  "cycle_id": "RE-C057",
+  "old_revision": 3,
+  "next_revision": 4,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "metadata_verified": {
+    "cycle_id": "RE-C057",
+    "revision": 4,
+    "status": "active",
+    "type": "ordinary fitted details-pane navigation",
+    "global_milestone": "G6",
+    "baseline_iteration": 1230,
+    "review_baseline": 1234,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C057-r3.md"
+  },
+  "archives_byte_exact": true,
+  "report_bytes_after_first_header_unchanged": true,
+  "starts_preserved": [
+    1231,
+    1232,
+    1233,
+    1234
+  ],
+  "canonical_iteration_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9",
+    "1233": "f10b891a84a2040435559578c9d71a5009f9f036e2a17c923fa05d3a0a846190",
+    "1234": "fa5aa4d4d08d6bf7ab736bb18b3bec6b3d23147f44aad8816e18c72e2127d9e7"
+  },
+  "all_four_outcomes": "completed",
+  "no_unfinished_iterations": true,
+  "previous_revision_artifacts_unchanged": true,
+  "six_iteration1233_failed_manifests_unchanged": true,
+  "six_failure_pre_post_pins_identical": true,
+  "product1233_scale2_hash_correction_present": true,
+  "current_finite_input_rehash_mismatches": [
+    "AUTONOMOUS_RE_STATE.md"
+  ],
+  "finite_rehash_note": "Expected later STATE update only; all other74 source files and16 archives match retained pins before review owner edits.",
+  "nonowner_unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "66db0133ed42803d0ad11da6ddd512af4add691023e1e132cfd2424264f5374e",
+    "reviews/workflow-status.json": "6f06cd0120796d4105f40d35fcce5bc10ebbd0237f0d6c0e7483ca15798f6b4f",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81416af734426da26a77c2a2cf2ab1313367827d818e5d6ca2c24c71eabf96d4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "evidence/product-iteration-1233.json": "e146e3fca83d2bbbc9e2bf9308a74591b97fe87878ca44a8b7eaf70813947e42",
+    "evidence/product-iteration-1234.json": "ca581a8aa2f4608726bf67cd81434a3a68376b0ece7f2577f296e8344b2d9125",
+    "replay/input_play.py": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "runs\\iteration1234-c057-common-observer\\observe_viewer.py": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7"
+  },
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "b6d1dfc18666229d8279788a8faaa30d9972e65d72ac4f46f80eb825a3873103",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "349caaa5e228e8ae69b54545c57f52ca51fa9516b36a86183d3d21e753b88d59",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2eddf9f8f9b1dca9e95f5c93b002d3838b0350fab18e5132809df8bc7a85bd37",
+    "AUTONOMOUS_RE_REPORTS.md": "9fe3a76b5036f0c797fa0ed3d53807704eeb99c9ab9bfeab327b9ae2b10eb500",
+    "reviews/review-RE-C057-r3.md": "655c3d7f7068cb60afa75292c7b9d1e197f7c8c3119c220d559fb07f15d4fbc7",
+    "reviews/archive/RE-C057/task-plan-r3.md": "99d5897505047cf6b3a90d7dd20fbc7dd550edaf234aee3d829d0ee61d54b9bd",
+    "reviews/archive/RE-C057/iteration-reports-through-r3.md": "67dd3fb6e968d5acba856f929548feaa1cf054a1c5856f3c2eeca9e8ed172434",
+    "reviews/archive/RE-C057/revision3-closure.json": "194c28b2ee754591ebd4c3a37f9488704ae60f0b5a3db1b8d515ceb53a9ffb9c",
+    "reviews/transitions/RE-C057-r3-to-r4.pre-revision.json": "d68e48b9da580e0b9eae69fb7fb5802d2a3a23d5ee90435e7a0e516519571e10"
+  },
+  "remaining_acceptance_gap": {
+    "requirement": "Original r1 plan111–114, retained r3 plan115–118: original foreground HWND/process identity before viewer/input.",
+    "early_hwnd_capture": "observe_viewer.py:216–220",
+    "late_process_identity_capture": "observe_viewer.py:start_mainloop:997",
+    "viewer_construction": "replay/input_play.py:971, before root.mainloop:4013; observer hook already requires mapped root1010–1013.",
+    "restoration": "observe_viewer.py:1055–1063 compares against the later process baseline; no bad restoration observed.",
+    "repair_owner": "default: observer only; retain immutable identity before input_play.main, freeze and repeat same final both-scale route."
+  },
+  "report_metadata_authority": "Required strategist-owned header-only update under AGENTS/workflow; no body edit/reset.",
+  "observed_workflow_status": "execute, review:null,reporting:null before owner edits; default must bind actual verified bridge review/agent_id before application.",
+  "verification_scope": "Read-only retained JSON/source/PNG hashes, images, canonical bodies, metadata and guarded destination checks; assigned status only. No RE/runtime/tests/builds/lifecycle application/agents/staging/commit. Parent runs verify-revision/revise after owner completion.",
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C057",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1230,
+  "old_review_baseline": 1232,
+  "old_N": 3,
+  "new_review_baseline": 1233,
+  "new_N": 3,
+  "iterations": [
+    1231,
+    1232,
+    1233
+  ],
+  "iteration_range": [
+    1231,
+    1233
+  ],
+  "counted_starts": 3,
+  "finalized_reports": 3,
+  "completed_iteration_ids": [
+    1231,
+    1232,
+    1233
+  ],
+  "partial_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "canonical_iteration_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9",
+    "1233": "f10b891a84a2040435559578c9d71a5009f9f036e2a17c923fa05d3a0a846190"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "unused_r2_interval_starts": 2,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C057-r2.md",
+  "review_sha256": "c65b1dc36d78733b2f112df0c5a9805532ab5dd430458555fc9cdf8b4e13bd12",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r2.md",
+      "sha256": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r2.md",
+      "sha256": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e"
+    }
+  ],
+  "outcome": "Actual both-scale admitted-page navigation, two close/reopen cycles across pan/reflow and sequential text readability are supported. Final accepted scale1/scale2 observer pins differ; product1233 incorrectly reports the scale1 observer hash for scale2. Preserve per-run positives and final common-revision acceptance requirement."
+}

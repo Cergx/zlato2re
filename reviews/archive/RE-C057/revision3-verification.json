@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_preservation_verification",
+  "cycle_id": "RE-C057",
+  "old_revision": 2,
+  "next_revision": 3,
+  "recorded_utc": "2026-10-25T20:47:25.622589+00:00",
+  "decision": "revise_approach",
+  "archive_byte_equality_verified": true,
+  "reports_after_first_line_byte_equal": true,
+  "canonical_bodies_and_hashes_preserved": true,
+  "preserved_iterations": [
+    1231,
+    1232,
+    1233
+  ],
+  "recorded_outcomes": {
+    "1231": "completed",
+    "1232": "completed",
+    "1233": "completed"
+  },
+  "canonical_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9",
+    "1233": "f10b891a84a2040435559578c9d71a5009f9f036e2a17c923fa05d3a0a846190"
+  },
+  "unchanged_sections_sha256": {
+    "Evidence, dependencies and required reuse": "711e2ba4f86df70659277e8794f8b9166340ff0f49b39b0840c1a794dd00dfcd",
+    "Dependent work and checkpoints": "e7315f6b99e4b71fb2e7e414241d17fa395eab2a21d32225ead52a8401ac0eef",
+    "Observable acceptance and verification": "d6fbbb6b1734b2da02005dd01d8b506973426fa14fa1a00ee3cb06276a96a4d0"
+  },
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "223e3a9d31d73b26d353745a34a07dcb7b54057aec6f74e134735fdf1a9ae58a",
+    "reviews/workflow-status.json": "db86fb68156fa184da448fb69d1f23819ffa9e6dc67764bf0f6ffbb95ef72878",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81416af734426da26a77c2a2cf2ab1313367827d818e5d6ca2c24c71eabf96d4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "replay/README.md": "0e4ca10ac5d6848fee2061f8717ca36429277f2f43e29c15231d071e6d87fe4f",
+    "evidence/product-iteration-1233.json": "40898e05aef4b763e2a3c8378ba90d11fc9be3e0ccd3238854f1236b4594c0f2",
+    "runs/iteration1233-c057-admitted-navigation/observe_viewer.py": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r2.md",
+      "sha256": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r2.md",
+      "sha256": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision2-closure.json",
+      "sha256": "7d6a5d8244fffcdcebb224b80bc0027b31e8275521b8d49a647d53a4a2415bb6"
+    }
+  ],
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "99d5897505047cf6b3a90d7dd20fbc7dd550edaf234aee3d829d0ee61d54b9bd",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "a235750fbb936859754f1e57c20bf374d36477b9f7e6f1cd7a8f1be6e549fd89",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "dfab5fbc57263e8ccb299406a44e55b0908b0503721baf191543e1deecfe9bc4",
+    "AUTONOMOUS_RE_REPORTS.md": "a44d2a2f42352292971e0f73ec1dccc1304327975697292bd45485ff78539f06",
+    "reviews/review-RE-C057-r2.md": "c65b1dc36d78733b2f112df0c5a9805532ab5dd430458555fc9cdf8b4e13bd12"
+  },
+  "retained_positive_checks": [
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/run.json",
+      "manifest_sha256": "537ae59fa94a2f75f5d7bc8408e7df99de6790df2022001c42b652d53c6f7fc3",
+      "status": "PASS",
+      "scale": 1,
+      "started_utc": "2026-10-25T20:21:33.688012+00:00",
+      "finished_utc": "2026-10-25T20:22:35.429193+00:00",
+      "input_counts": {
+        "archives": 16,
+        "source_files": 75
+      },
+      "input_pin_pair_byte_identical": true,
+      "observer_sha256": "ce86a0a67048a90f5caa0fda4e53018af95af2b53e8757b0cc5c9965eca5bddc",
+      "screenshot_count": 59,
+      "all_screenshot_hashes_checked": true,
+      "access_comparisons": 9,
+      "all_access_snapshots_equal_initial": true,
+      "explicit_close_reopen_cycles": 2,
+      "widget_clicks": 17,
+      "all_widget_targets_and_pointer_points_inside_clipped_bounds": true,
+      "maximum_accepted_bottom_clip_px": 18,
+      "sequential_relevant_text_visually_readable": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restoration_identity_revalidated_and_matched": true,
+      "cursor_restored": true,
+      "audio_cleanup_passed": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/run.json",
+      "manifest_sha256": "14e60b980b9e14f12b177fc801d7749cde39c740b2ad9309d7dc78b3ad619613",
+      "status": "PASS",
+      "scale": 2,
+      "started_utc": "2026-10-25T20:28:59.796939+00:00",
+      "finished_utc": "2026-10-25T20:29:21.132117+00:00",
+      "input_counts": {
+        "archives": 16,
+        "source_files": 75
+      },
+      "input_pin_pair_byte_identical": true,
+      "observer_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+      "screenshot_count": 59,
+      "all_screenshot_hashes_checked": true,
+      "access_comparisons": 9,
+      "all_access_snapshots_equal_initial": true,
+      "explicit_close_reopen_cycles": 2,
+      "widget_clicks": 17,
+      "all_widget_targets_and_pointer_points_inside_clipped_bounds": true,
+      "maximum_accepted_bottom_clip_px": 1,
+      "sequential_relevant_text_visually_readable": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restoration_identity_revalidated_and_matched": true,
+      "cursor_restored": true,
+      "audio_cleanup_passed": true
+    }
+  ],
+  "retained_failed_runs": [
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt1/scale1/run.json",
+      "sha256": "de88cde05ddd8a95615a51002a6a96ea179fbc67039ec59722ea63c4a535b7f0",
+      "status": "FAIL",
+      "errors": [
+        "UnboundLocalError(\"cannot access local variable 'after_kotar_start' where it is not associated with a value\")",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": false,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt2/scale1/run.json",
+      "sha256": "c9c614e3805c60ff15759046bfd4c6497d530b0aee5446abb5ad5b38f8c7f36f",
+      "status": "FAIL",
+      "errors": [
+        "RuntimeError('expanded details did not produce a scrollable viewport')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt3/scale1/run.json",
+      "sha256": "dbb522a4c401258883f4facba3269bd5e770c2b64367c349d3a7edbf6c1c9d7a",
+      "status": "FAIL",
+      "errors": [
+        "RuntimeError('after-reflow-owner-summary remained clipped after real wheel scrolling: (332, 912, 1571, 1038)')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt4/scale1/run.json",
+      "sha256": "58d009e067f0d813a4b478e1dbe05eb866378ce696435bcfefdec73eca898437",
+      "status": "FAIL",
+      "errors": [
+        "RuntimeError('after-reflow-cycle2-reopen-owner-summary remained clipped after real wheel scrolling: (332, 922, 1571, 1048)')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt5/scale2/run.json",
+      "sha256": "c42770130a7a7505fecd48a2421da5b513d68d9962d856b335f9af6e5651f002",
+      "status": "FAIL",
+      "errors": [
+        "ValueError('fitted dialogue content exceeds displayed frame: 254px required, 102px available')",
+        "RuntimeError('real HWND resize did not refit to the current client')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    {
+      "manifest": "runs/iteration1233-c057-admitted-navigation/attempt6/scale2/run.json",
+      "sha256": "738110d6810b627f194909b12d8fc21129bb5ec1eb5cb3587d4e8de6c79195ce",
+      "status": "FAIL",
+      "errors": [
+        "ValueError('fitted dialogue content exceeds displayed frame: 182px required, 136px available')",
+        "mainloop returned without visible Quit transition"
+      ],
+      "input_pin_pair_byte_identical": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "foreground_restored": true,
+      "cursor_restored": true
+    }
+  ],
+  "both_scale_source_pin_difference": {
+    "only_differing_path": "runs/iteration1233-c057-admitted-navigation/observe_viewer.py",
+    "scale1_sha256": "ce86a0a67048a90f5caa0fda4e53018af95af2b53e8757b0cc5c9965eca5bddc",
+    "scale2_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+    "all_other_source_entries_equal": 74,
+    "all_archives_equal": 16,
+    "current_observer_matches": "scale2",
+    "same_exercised_observer_revision": false,
+    "evidence_scale2_observer_hash_needs_correction": true
+  },
+  "sequential_visual_rule_verdict": "Relevant summary/row/detail text is covered over overlapping whole-client views. Small label-box clipping alone neither proves nor refutes text readability. No remaining visibility defect established.",
+  "verification_limits": "Read-only retained artifact, image, hashes, canonical-body and owner-metadata checks; assigned status command only. No viewer/game/runtime, RE, tests/builds, lifecycle application, agents, staging or commit. Parent verifies bridge and runs verify-revision/revise after owner completion."
+}

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C057-to-RE-C058",
+  "closed_cycle": "RE-C057",
+  "next_cycle": "RE-C058",
+  "review_path": "reviews/review-RE-C057-r4.md",
+  "review_sha256": "0a2c86e965b2fedaabf9003de8af626e890edf54199d24918c00997e4e7bc5f8",
+  "next_plan_sha256": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1",
+  "global_plan_sha256": "43ac37ee2d55b52edc9b8e68238ce5704ec59736ab1a45bf8d2f47ab7870b063",
+  "user_actions_sha256": "9d21bc7ccd77e75ebc652e23a460727d191dd0e1443058afea10df692856633a",
+  "reports_sha256": "0e2023f7ec85cde927219fdc20b38a8680bb7a07b33f4b822a342d1081359995",
+  "closure_path": "reviews/archive/RE-C057/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r4.md",
+      "sha256": "b6d1dfc18666229d8279788a8faaa30d9972e65d72ac4f46f80eb825a3873103"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports.md",
+      "sha256": "71e6553d42840108ad0170de43fba8bfdf9c5bd777e246f2abb171098b5200e2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/closure.json",
+      "sha256": "9a72b5d91d7735e672cd5bb292d1a4b5b05aa7af05291e209b5e404f77d01edd"
+    }
+  ],
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 4,
+  "iteration_range": [
+    1231,
+    1235
+  ],
+  "preserved_iterations": [
+    1231,
+    1232,
+    1233,
+    1234,
+    1235
+  ],
+  "counted_iterations": 5,
+  "unfinished_iterations": [],
+  "unused_cycle_starts": 5,
+  "stale_accounting_reconciled_by": "reviews/archive/RE-C057/closure.json",
+  "next_revision": 1,
+  "next_type": "PORT_ONLY settled-boundary admitted scenario restart",
+  "next_global_milestone": "G1",
+  "baseline_iteration": 1235,
+  "review_baseline": 1235,
+  "review_budget": 4,
+  "first_unused_iteration": 1236,
+  "review_by_iteration": 1239,
+  "report_reset": true,
+  "reporter_required": true,
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C057/reporter-inputs.json",
+  "reporter_inputs_sha256": "2fab7449b0ee4d964fab3f523e34308ced037e05f24d19a84b38995ebcc46bca",
+  "verification_path": "reviews/archive/RE-C057/pre-reset-verification.json",
+  "verification_sha256": "10f84743ac874251c94fb9fb9cee9b17d2fbeabb7c7506193b40a9b39dfe87e7",
+  "post_reset_verification_path": "reviews/archive/RE-C057/post-reset-verification.json",
+  "post_reset_verification_sha256": "23a455e6bde3505388eba9241b8c3ea13c6c8549cb6b52c0cfd007281374f9f3",
+  "recovery_path": "reviews/transitions/RE-C057-to-RE-C058.pre-transition.json",
+  "recovery_sha256": "ab73fc47f7040178633efdce46efdbb287ccdd1da2c7baa52be0b29df8b0f264",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "state_alignment": [
+    "Keep factual high-water1235 and canonical completed milestones1231–1235.",
+    "Record C057 CLOSED COMPLETED finalr4/G6,original baseline1230,final review1234/N3,5/10,unused interval2/cycle5;retain PORT_ONLY/notification/geometry/RNG/audio limits and all failures.",
+    "Sole NEXT:verify/apply transition,complete required closed-C057 reporting,then C058r1/G1,N4 at1236:explicit fresh admitted scenario restart after supported settled closed boundary,with failure preserving earned session and actual new progression.",
+    "C056 remains PARTIAL;other parked outcomes and completed C054/C055 unchanged;whole project incomplete."
+  ],
+  "default_commands": [
+    "Independently verify actual fresh bridge role/definition/success/usage/nonempty result;bind pending review agent_id under status ownership.",
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C057-to-RE-C058.json",
+    "Align STATE/sole NEXT at1235 without rewriting strategist owner files.",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C057-to-RE-C058.json",
+    "Dispatch ONE fresh existing re-results-reporter @task with reporter-inputs and parent-clock recorded_utc;verify unique result and bridge before acknowledgment.",
+    "python tools/re_workflow.py reported --cycle RE-C057",
+    "python tools/re_workflow.py status",
+    "Re-read live shared STOP/mode/owner/accounting/STATE/plan gates before first successor begin1236."
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C057-r4.md",
+    "reviews/archive/RE-C057/task-plan-r4.md",
+    "reviews/archive/RE-C057/iteration-reports.md",
+    "reviews/archive/RE-C057/closure.json",
+    "reviews/archive/RE-C057/pre-reset-verification.json",
+    "reviews/archive/RE-C057/reporter-inputs.json",
+    "reviews/transitions/RE-C057-to-RE-C058.pre-transition.json",
+    "reviews/transitions/RE-C057-to-RE-C058.json",
+    "reviews/archive/RE-C057/post-reset-verification.json"
+  ],
+  "unchanged_surfaces": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "replay/input_play.py",
+    "evidence/product-iteration-1233.json",
+    "evidence/product-iteration-1234.json",
+    "evidence/product-iteration-1235.json"
+  ],
+  "verification_limits": "Retained artifact/source/image/hash/geometry/canonical-accounting verification and assigned status only. No new RE/runtime/tests/builds/agents/lifecycle application/staging/commit. Parent runs workflow verification after owner completion.",
+  "role_proof": "Parent verifies actual bridge receipt; reviewer label is not evidence of role execution. No mapping/provider/model changes."
+}

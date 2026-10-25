@@ -1,65 +1,76 @@
-<!-- re-reports {"cycle_id":"RE-C057","revision":2,"review_baseline":1232,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C058","revision":1,"review_baseline":1235,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C057r1/G6,N3,baseline/review1230,zero starts/reports.
-First unused1231;review by1233 or a standing early criterion.
-Outcome:ordinary wheel/scrollbar navigation through changing fitted details and
-exposed controls at both scales,before/after pan/reflow. PORT_ONLY presentation;
-not a C056 HUD-ablation/source/owner-lifecycle acceptance retry.
+RE-C058r1/G1,N4,baseline/review1235,zero starts/reports.
+First unused1236;review by1239 or a standing early criterion.
+Outcome:explicit PORT_ONLY fresh admitted Kotar scenario restart at supported
+settled closed boundaries in the SAME viewer;atomic preparation/refusal,retired
+old callbacks and actual new progression. Not native New Game,world reset,
+dismissal,checkpoint restore or C056 owner/HUD acceptance retry.
 
-C056 CLOSED PARTIAL finalr3/G3,acceptance_met:false,project_complete:false.
-All ten starts1221–1230 have canonical PARTIAL reports,no unfinished IDs;
-intervals4+4+2,original baseline1220,final review1228/N2,hard maximum10 consumed.
-Native/source action and useful calculated owner inspection remain supported;
-original final joined causal/real-source/owner-lifecycle acceptance stays parked.
-1230 six failed scale1 attempts:zero complete routes,no scale2,edge certification
-or after-pin integrity. Cleanup recorded,not clean acceptance.
-1229 refusal was injected Pak.read KeyError,not physical source intervention.
-Canonical old bodies,1223 correction,failed attempts and prior archives preserved.
+C057 CLOSED COMPLETED finalr4/G6,acceptance_met:true,project_complete:false.
+ALL five canonical COMPLETED starts/reports1231–1235,no unfinished IDs;
+intervals2+1+1+1,original baseline1230,final review1234/N3,unused interval2/cycle5.
+The final r4 plan's stale four-start/first1235 snapshot is preserved verbatim;
+closure.json reconciles actual accounting to canonical markers/STATE1235.
+1235's common observer6404e046… supports original both-scale ordinary details
+navigation,readable sequential content,two close/reopen cycles across pan/real
+HWND resize/refit and immutable full pre-viewer Orca foreground identity.
+16 archives/75 source pins agree before/after/across scales;118 PNG hashes checked.
+Notifications obscure portions;not all images unobscured. Modeled RNG retention
+is not native RNG proof;worker cleanup is not native audio cancellation.
+All failures preserved,including six1233 FAILs and attempt1 restoration false.
+1232 production fit repair remains PORT_ONLY;1235 changed observation only.
+C056 stays CLOSED PARTIAL;C054/C055 completed;all other parked verdicts unchanged.
 
-Final C056r3 plan and ALL ten starts/reports archived VERBATIM BEFORE reset:
-reviews/archive/RE-C056/task-plan-r3.md
-reviews/archive/RE-C056/iteration-reports.md
-reviews/archive/RE-C056/closure.json
-All ten canonical body hashes,byte-exact archives,prior revision artifacts,
-nonowner files and successor metadata verified before this reset:
-reviews/archive/RE-C056/pre-reset-verification.json.
+Final C057r4 plan and ALL starts/reports archived VERBATIM BEFORE reset:
+reviews/archive/RE-C057/task-plan-r4.md
+reviews/archive/RE-C057/iteration-reports.md
+reviews/archive/RE-C057/closure.json
+Verification:reviews/archive/RE-C057/pre-reset-verification.json.
+Review:reviews/review-RE-C057-r4.md;decision:close_completed.
+Recovery:reviews/transitions/RE-C057-to-RE-C058.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C057-to-RE-C058.json.
+REQUIRED closed-cycle reporter inputs:reviews/archive/RE-C057/reporter-inputs.json.
+Default verifies actual bridge/agent_id,verify-transition,aligns STATE/sole NEXT
+at1235,activates C058 and completes ONE existing @task closed-C057 reporter with
+fresh parent-clock recorded_utc;verify unique complete result/bridge and
+acknowledge BEFORE1236. No duplicate review/reporter for superseded revisions.
 
-Review:reviews/review-RE-C056-r3.md;decision:close_partial.
-Recovery:reviews/transitions/RE-C056-to-RE-C057.pre-transition.json.
-Ready genuine-cycle receipt LAST:reviews/transitions/RE-C056-to-RE-C057.json.
-REQUIRED closed-cycle reporter inputs:reviews/archive/RE-C056/reporter-inputs.json.
-Default verifies actual fresh bridge role/definition/success/usage/nonempty result
-and actual agent_id,then verify-transition,aligns factual STATE/sole NEXT at1230,
-activates C057 and completes ONE fresh existing @task closed-C056 reporter.
-Verify unique complete result/bridge and acknowledge BEFORE1231.
-Pending review/transition/reporting blocks RE;reviewer does not apply or report.
-
-C054/C055 stay completed;all other parked verdicts unchanged.
-1226 overwrite of old C0551220 attempt2 remains;do not reuse as intact or repair.
-No user-only blocker/new permission gate;UA-C023-ATTACH optional/dormant;
-UA-OMO-VERSION fulfilled. Common STOP/mode/single-primary/accounting gates apply.
+Common STOP/mode/single-primary/accounting/review/reporting gates unchanged.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only blocker.
 STATE/status/RESULTS_RU/evidence/implementation/LOOP unchanged by reviewer.
 No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
 Parent performs lifecycle checks after all owner files are finalized.
 
-<!-- re-start {"iteration": 1231, "iteration_id": "Iteration1231", "cycle_id": "RE-C057", "started_utc": "2026-10-25T18:08:52.666210+00:00"} -->
+<!-- re-start {"iteration": 1236, "iteration_id": "Iteration1236", "cycle_id": "RE-C058", "started_utc": "2026-10-25T22:08:48.290318+00:00"} -->
 
-<!-- re-report {"iteration": 1231, "iteration_id": "Iteration1231", "cycle_id": "RE-C057", "outcome": "completed", "body_sha256": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe"} -->
-Iteration1231 completed the C057 scale-1 ordinary-navigation baseline. In the actual fitted L1_3 Tk viewer, real pointer wheel input exposed the initially off-viewport inventory control; the details scrollbar trough also moved the pane, while a wheel over the scene left its yview unchanged. The visible PORT_ONLY control opened calculated owner details. The complete summary (1000 money, one item record, reference/amount 812/1000), the current-owner money row and its supported read-only detail were displayed within measured pane/root/screen bounds. Normal close, reopen after content growth/shrink, final close and visible Quit all reached their intended states. Scrollregion heights changed 405→635→405→680.
+<!-- re-report {"iteration": 1236, "iteration_id": "Iteration1236", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "3ed46c6017706ee38eae48bb3c5e0e4d3e31bf25ad5c3393d414f24d625c1c01"} -->
+# Iteration1236 — C058 settled-boundary restart transaction audit
 
-Attempts 1–2 stopped on observer defects (wrong state key; scrollbar incorrectly tested against the canvas). Attempt 3 passed the route but lacked full client/screen clipping guards. Corrected attempt 4 passed with no callback errors; mainloop returned, root was destroyed, cursor/foreground restored, and viewer PID 10984 exited. Before/after pins matched exactly: 16 configured PAKs and 67 source files. Evidence and screenshots: `runs/iteration1231-c057-details-navigation/attempt4/`; no GoldenLand/DXWnd or production-code change. All presentation/record semantics remain PORT_ONLY. C057 acceptance remains open for both scales and post-pan/reflow navigation. Attempt-4 UI run elapsed 13.81s; model usage unavailable.
-<!-- /re-report -->
+**Outcome: PARTIAL.** The existing producers, boundary gate, session readers, retained presentation state, deferred quest drain, clock poll, and stale callback guards were mapped. A real Tk consumer smoke reached both supported settled L1_3 boundaries at fitted scales 1 and 2 in two dialogue contexts. No production restart transaction was implemented or exercised; refusal preservation and fresh re-earn remain unproven.
 
-<!-- re-start {"iteration": 1232, "iteration_id": "Iteration1232", "cycle_id": "RE-C057", "started_utc": "2026-10-25T18:37:22.711485+00:00"} -->
+## Audited transaction contract
 
-<!-- re-report {"iteration": 1232, "iteration_id": "Iteration1232", "cycle_id": "RE-C057", "outcome": "completed", "body_sha256": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9"} -->
-Iteration1232 completed the planned C057 both-scale ordinary fitted-details acceptance. A real Tk viewer resize reproduced the l1_3 stale-fit defect; `replay/input_play.py` now debounces root `<Configure>` size changes only in `display_fit_mode` and refits without requesting focus during window-manager resizing.
+- Permit restart only when `kotar_checkpoint_ready()` accepts the current L1_3 state at `closed_initial` or `closed_repeat`: calculated close presentation settled, delivery inactive and synchronized, deferred quest queue drained, expected script flags/earned state present, no pending quest, scene not changed, no unsupported/shutdown state, and active clock. A held clock is refused. `kotar_repeat_state_ready()` is not a sufficient general gate.
+- Prepare the new owner and all packaged initial inputs before mutating live state. Reuse the current fresh owner/bootstrap path (`bind_fresh_hero_current_owner(initialize_fresh_hero_inventory(...))`), `_kotar_initial_world_inputs`, empty `QuestRegistrations`/`DiaryRegistrations`, and `GameClock.fresh`; these are supported PORT_ONLY producers, not native-world reset semantics.
+- On preparation or boundary refusal, preserve the exact old owner, script flags, quest/diary, clock, dialogue presentation/delivery, and visible session surfaces. No partial assignment or clearing earned state.
+- On commit replace current owner, script state, quest/diary registrations, clock, and dialogue session/admission/page/error state. Retire choice/dismiss controls and invalidate stale dialogue callbacks monotonically. Close the old quest Journal; clear stale inventory detail selection and refresh any visible inventory owner caption and ordinary controls. Keep the existing single timer; it reads current state dynamically. The queued idle quest pull is not cancellable, but reads current state dynamically; the drained-queue gate ensures it has no old commands to apply.
+- Preserve the root, L1_3 scene/resources, player, viewport/camera, fitted layout, `DialoguePresentation` object/cache, and current timer. Keep delivery/cache/mirror synchronization at the currently retained cache identity; do not reset it to zero or rewind unrelated presentation state. The current initial start path accepts only an absent delivery, so the implementation must explicitly adapt that caller for a validated closed/inactive synchronized delivery without reviving a pre-restart callback. The existing retained-repeat path resets its delivery/cache generation (observed IDs 5/6 to 1 then 2); this existing behavior is not evidence of native semantics and was not changed here.
+- Existing choice/dismiss callbacks check their captured callback epoch; inventory detail callbacks check binding/row identity. Refreshing detail state alone does not replace the underlying `DialoguePresentation` or cancel Tk's already queued idle callback, so the gate, dynamic-state behavior, and monotonic invalidation are part of the required transaction.
 
-The saved mainloop route passed serially at fitted scales1 and2. Each route used real same-page pan, `USER32.SetWindowPos` on the actual Tk HWND, a smaller window followed by exact normal-geometry restoration and maximized fit refresh, scene-wheel negative control, details wheel and actual scrollbar-thumb drag, owner summary and record detail, preview close/reopen, and visible Quit. Scale1 resized the 1280x982 client to 1280x894 and refit 886x665, then restored 1024x768; scale2 resized 1280x598 to 1280x510 and refit 187x140, then restored 512x384. The selected row was `Деньги — kind=0x00000012 reference=812 amount=1000`; the calculated owner summary was 1000 money and one record, reference/amount 812/1000. Owner, script, quest, diary, dialogue/presentation, player-position and captured viewer-RNG-presence snapshots were equal across pan/navigation/reflow. Each original mainloop returned, root was destroyed, visible Quit was clicked, foreground identity was revalidated/restored, cursor restored, callback errors were zero. The 16 configured archives and 68 pinned source files matched exactly before/after each accepted run.
+## Consumer evidence
 
-Attempt13 scale1 passed. Attempt13 scale2 is retained as a failure: the two-scale GUI routes were launched concurrently; its initial foreground gate refused the viewer HWND before any input (zero events), input pins were unchanged, mainloop returned and root was destroyed, but foreground/cursor restoration did not verify. No acceptance credit was taken for it. The same scale2 route passed serially in attempt14 with complete cleanup.
+`python runs/iteration1236-c058-boundary-audit/viewer_verify_attempt2.py` ran an actual saved-mainloop Tk viewer. All four routes (`scale1-context-a`, `scale1-context-b`, `scale2-context-a`, `scale2-context-b`) exited with `clean_exit=true` and no route errors. Each reached `closed_initial` after calculated farewell and deferred settlement, then opened and settled the retained repeat to `closed_repeat`. At both closed boundaries: dialogue page/index was null, delivery inactive, presentation closed, delivery generation/cache/mirror IDs synchronized, quest pending count zero, quest root 482 with child 483 matched diary root 482/child 483 dated 1124/5/11, owner money was 1000 and one item-1019 reference was present, and the clock remained active. Initial settlement had `Kotar_povtor=1`, `MainQuest=1`; repeat settlement had `Kotar_povtor=2`, `MainQuest=1`. The actual visible UI and production callbacks were exercised; the farewell interaction and data model are calculated PORT_ONLY behavior.
 
-`python tests/run_all.py`: 536 tests passed. The resize fix and route remain PORT_ONLY viewer behavior; no GoldenLand or DXWnd process was launched, and no native inventory/item semantics are claimed. Evidence and screenshots: `evidence/product-iteration-1232.json` and `runs/iteration1232-c057-pan-reflow/`.
+The retained result is `runs/iteration1236-c058-boundary-audit/attempt2/smoke-result.json` (SHA-256 `e78d2dded745caa2d0543f15f390a51c82dae0d0e5aa6048479d9e34f6e811d8`). Its final harness is pinned at `d0d17a80f8f5f2b37df10b6874c5f8b49cb49f2f35bf81f7ddb8cf736909444f`; retained base harness `d20ee9308723040367a399cc514a631fad2b7c08dc0939dc0959b335ca5e0bdd`; `replay/input_play.py` `df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56`. The result also records all replay/automation sources, five scenario/evidence inputs, and 16 configured archive hashes.
+
+## Failed harness attempts and limits
+
+- The first generated harness exercised the routes but failed during result finalization with `NameError: BASE`, before writing the machine-readable result; partial screenshots remain under `attempt1/`.
+- The first attempt2 harness launch failed before Tk interaction with `FileExistsError` because its output path still named `attempt1`; the builder/target were corrected to `attempt2`, then the recorded actual Tk run passed.
+- DARE audio was deliberately disabled by replacing backend construction with an `AudioPlaybackError`; no DARE worker was started. No GoldenLand/DXWnd runtime or native claim. No production source change, permanent test, or completed restart/refusal acceptance.
+
+**Next:** implement the transaction in the explicit viewer action/caller, retain earned state on refusal, and prove restart/re-earn plus Journal behavior and a second `closed_repeat` restart at both scales before acceptance. Stay within L1_3 PORT_ONLY scope.
 <!-- /re-report -->

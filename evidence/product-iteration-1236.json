@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "iteration": 1236,
+  "cycle": "RE-C058 r1/G1",
+  "title": "Audit settled L1_3 boundaries for a restart transaction",
+  "started_utc": "2026-10-25T22:08:48.290318+00:00",
+  "outcome": "partial",
+  "status": "BOUNDARY_AUDIT_COMPLETE; ACTUAL_TK_SETTLED_BOUNDARY_SMOKE_PASS; RESTART_TRANSACTION_AND_REFUSAL_NOT_IMPLEMENTED_OR_ACCEPTED",
+  "checks": {
+    "boundary_audit": {
+      "status": "PASS",
+      "contract": "Allow only kotar_checkpoint_ready() at settled closed_initial/closed_repeat after deferred quest drain; prepare fresh owner/script/quest/diary/clock before any assignment; refusal preserves the complete earned session; success replaces session state while retaining root/scene/player/viewport/camera/layout/presentation cache/current single timer and invalidating callbacks monotonically.",
+      "fresh_producers": [
+        "bind_fresh_hero_current_owner(initialize_fresh_hero_inventory(..., world_level=0, rng_seed=1))",
+        "_kotar_initial_world_inputs",
+        "QuestRegistrations()",
+        "DiaryRegistrations()",
+        "GameClock.fresh"
+      ],
+      "reader_and_callback_constraints": [
+        "pull_quest_registrations() consumes dynamic current_quests; settled queue must be empty before commit",
+        "clock_tick reads the current game_clock and reschedules the existing single timer",
+        "choice and dismiss callbacks reject stale dialogue_callback_epoch captures",
+        "inventory-detail closures validate current binding and row identity",
+        "close the Journal and clear/refresh stale inventory detail state on success",
+        "start_kotar_dialogue currently assumes no delivery for the initial path; caller must support only the validated inactive, synchronized retained delivery without rewinding the presentation cache"
+      ],
+      "retained_repeat_observation": "Existing retained-repeat entry reset delivery/cache generation from 5/6 to 1 and closed at 2; this is calculated PORT_ONLY behavior, not a native semantic claim and was not changed."
+    },
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual saved-mainloop Tk viewer with production callbacks; calculated dialogue/reward path is PORT_ONLY",
+      "run": "runs/iteration1236-c058-boundary-audit/attempt2/smoke-result.json",
+      "result_sha256": "e78d2dded745caa2d0543f15f390a51c82dae0d0e5aa6048479d9e34f6e811d8",
+      "routes": ["scale1-context-a", "scale1-context-b", "scale2-context-a", "scale2-context-b"],
+      "all_routes_clean_exit": true,
+      "route_errors": [],
+      "settled_boundaries_per_route": ["closed_initial", "closed_repeat"],
+      "observed": "At both settled boundaries the page/index were null, delivery inactive, presentation closed, delivery generation/cache/mirror synchronized, quest pending count zero, quest and diary roots matched at 482 with child 483 and date 1124/5/11, owner money was 1000 with one 1019 reference, and clock remained active. Initial close had Kotar_povtor=1/MainQuest=1; repeat close had Kotar_povtor=2/MainQuest=1."
+    }
+  },
+  "runtime": {
+    "run_directory": "runs/iteration1236-c058-boundary-audit/",
+    "final_harness": "runs/iteration1236-c058-boundary-audit/viewer_verify_attempt2.py",
+    "final_harness_sha256": "d0d17a80f8f5f2b37df10b6874c5f8b49cb49f2f35bf81f7ddb8cf736909444f",
+    "base_harness_sha256": "d20ee9308723040367a399cc514a631fad2b7c08dc0939dc0959b335ca5e0bdd",
+    "input_play_sha256": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "configured_archives_and_source_pins": "See source_identity in the pinned smoke-result.json; all 16 configured archive hashes and recorded replay/automation/evidence inputs are retained there.",
+    "native_game_or_dxwnd": false,
+    "production_source_changed": false,
+    "permanent_tests_changed": false,
+    "dare_audio_worker_started": false,
+    "throwaway_harness_generation_failures": [
+      "First harness completed UI route actions but finalization failed with NameError: BASE before writing result; partial attempt1 screenshots retained.",
+      "Initial attempt2 invocation failed before UI with FileExistsError because output path still named attempt1; builder and target path were corrected before the passing attempt2 run."
+    ]
+  },
+  "limitations": [
+    "The restart transaction was not implemented or exercised; refusal preservation, fresh re-earn, Journal refresh, and restart from closed_repeat remain unproven.",
+    "Calculated PORT_ONLY dialogue/reward behavior is not native game, New Game, or world-reset evidence.",
+    "Audio backend construction was disabled; no DARE playback worker was started or tested."
+  ]
+}

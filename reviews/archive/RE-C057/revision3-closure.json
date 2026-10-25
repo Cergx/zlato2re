@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C057",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1230,
+  "old_review_baseline": 1233,
+  "old_N": 3,
+  "new_review_baseline": 1234,
+  "new_N": 3,
+  "iterations": [
+    1231,
+    1232,
+    1233,
+    1234
+  ],
+  "iteration_range": [
+    1231,
+    1234
+  ],
+  "counted_starts": 4,
+  "finalized_reports": 4,
+  "completed_iteration_ids": [
+    1231,
+    1232,
+    1233,
+    1234
+  ],
+  "partial_iteration_ids": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "canonical_iteration_body_sha256": {
+    "1231": "a2f5f48901895df3963030b2a39d4f6792b7ea7dc553b49643f477b7fd027afe",
+    "1232": "f6a0295467a550e924583a8a011f38132c9d6a693283efc7b46c30831f478bf9",
+    "1233": "f10b891a84a2040435559578c9d71a5009f9f036e2a17c923fa05d3a0a846190",
+    "1234": "fa5aa4d4d08d6bf7ab736bb18b3bec6b3d23147f44aad8816e18c72e2127d9e7"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "unused_r3_interval_starts": 2,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C057-r3.md",
+  "review_sha256": "655c3d7f7068cb60afa75292c7b9d1e197f7c8c3119c220d559fb07f15d4fbc7",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r3.md",
+      "sha256": "99d5897505047cf6b3a90d7dd20fbc7dd550edaf234aee3d829d0ee61d54b9bd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r3.md",
+      "sha256": "67dd3fb6e968d5acba856f929548feaa1cf054a1c5856f3c2eeca9e8ed172434"
+    }
+  ],
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C057/iteration-reports-through-r1.md": "7bee5a5b033ef7141ad2eebac3f559df0c7e290e8a335a8ff546e4c3aa93ee06",
+    "reviews/archive/RE-C057/iteration-reports-through-r2.md": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e",
+    "reviews/archive/RE-C057/revision1-closure.json": "cef4fd688006483f546366404de8325259016379dc2b0f56a76930bca1479941",
+    "reviews/archive/RE-C057/revision2-closure.json": "7d6a5d8244fffcdcebb224b80bc0027b31e8275521b8d49a647d53a4a2415bb6",
+    "reviews/archive/RE-C057/revision2-verification.json": "d8e5982dc54f8510d04771062c6b90ae2ef0bd0f8603b63f3560b37c7f4d8109",
+    "reviews/archive/RE-C057/revision3-verification.json": "c0545e13eab4c70f22184d6a2afd0ccbac962f9383b5041a74b33c951016deab",
+    "reviews/archive/RE-C057/task-plan-r1.md": "c64daf264c19f2a43ceef81887139ed67295722556d4f7d9e8dd8be7dcecc2b9",
+    "reviews/archive/RE-C057/task-plan-r2.md": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c"
+  },
+  "preserved_iteration1233_failed_attempts": [
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt1/scale1/run.json",
+      "sha256": "de88cde05ddd8a95615a51002a6a96ea179fbc67039ec59722ea63c4a535b7f0",
+      "status": "FAIL",
+      "foreground_restore_matched": false,
+      "visible_quit": false
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt2/scale1/run.json",
+      "sha256": "c9c614e3805c60ff15759046bfd4c6497d530b0aee5446abb5ad5b38f8c7f36f",
+      "status": "FAIL",
+      "foreground_restore_matched": true,
+      "visible_quit": false
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt3/scale1/run.json",
+      "sha256": "dbb522a4c401258883f4facba3269bd5e770c2b64367c349d3a7edbf6c1c9d7a",
+      "status": "FAIL",
+      "foreground_restore_matched": true,
+      "visible_quit": false
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt4/scale1/run.json",
+      "sha256": "58d009e067f0d813a4b478e1dbe05eb866378ce696435bcfefdec73eca898437",
+      "status": "FAIL",
+      "foreground_restore_matched": true,
+      "visible_quit": false
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt5/scale2/run.json",
+      "sha256": "c42770130a7a7505fecd48a2421da5b513d68d9962d856b335f9af6e5651f002",
+      "status": "FAIL",
+      "foreground_restore_matched": true,
+      "visible_quit": false
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt6/scale2/run.json",
+      "sha256": "738110d6810b627f194909b12d8fc21129bb5ec1eb5cb3587d4e8de6c79195ce",
+      "status": "FAIL",
+      "foreground_restore_matched": true,
+      "visible_quit": false
+    }
+  ],
+  "outcome": "Common observer and finite pins agree across both serial navigation runs; original pre-viewer process-identity baseline is absent. Preserve per-run PASS, clean restoration and all canonical completed milestones; repair observer capture ordering only and repeat original final route."
+}

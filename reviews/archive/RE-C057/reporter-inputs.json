@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C057",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1231,
+    1235
+  ],
+  "iterations": [
+    1231,
+    1232,
+    1233,
+    1234,
+    1235
+  ],
+  "archived_plan_path": "reviews/archive/RE-C057/task-plan-r4.md",
+  "archived_plan_sha256": "b6d1dfc18666229d8279788a8faaa30d9972e65d72ac4f46f80eb825a3873103",
+  "archived_reports_path": "reviews/archive/RE-C057/iteration-reports.md",
+  "archived_reports_sha256": "71e6553d42840108ad0170de43fba8bfdf9c5bd777e246f2abb171098b5200e2",
+  "closure_path": "reviews/archive/RE-C057/closure.json",
+  "closure_sha256": "9a72b5d91d7735e672cd5bb292d1a4b5b05aa7af05291e209b5e404f77d01edd",
+  "review_path": "reviews/review-RE-C057-r4.md",
+  "review_sha256": "0a2c86e965b2fedaabf9003de8af626e890edf54199d24918c00997e4e7bc5f8",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C058",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "evidence/product-iteration-1232.json",
+    "evidence/product-iteration-1235.json",
+    "runs/iteration1235-c057-previewer-identity/observe_viewer.py",
+    "runs/iteration1235-c057-previewer-identity/attempt1/scale1/run.json",
+    "runs/iteration1235-c057-previewer-identity/attempt1/scale2/run.json",
+    "runs/iteration1235-c057-previewer-identity/unresolved-identity-negative-control.json"
+  ],
+  "required_report_content": [
+    "C057 CLOSED COMPLETED finalr4/G6,acceptance_met:true,project_complete:false;five canonical COMPLETED starts1231–1235,no unfinished IDs,5/10;no manufactured extra starts.",
+    "Ordinary both-scale wheel/scrollbar navigation reaches current-owner summary/row/detail,returns to visible controls,and closes/reopens twice across same-page pan and actual HWND resize/refit.1232 fitted resize fix is PORT_ONLY presentation.",
+    "1235 only corrects observation:one frozen observer captures immutable full original Orca identity before viewer construction and matches at mainloop/pre-restore/after;controlled unresolved identity refuses before viewer/input.",
+    "Serial runs;16 archive/75 source pre/post populations equal across scales;118 image hashes,nine access snapshots per scale and visible Quit/mainloop/root/input/audio cleanup checked.",
+    "Notifications cover parts of some images;sequential required text is supported,not wholly unobscured captures/arbitrary small-window fit/native RNG or audio cancellation.",
+    "No new native gameplay in1235;no GoldenLand/DXWnd;calculated admission/owner/detail remain PORT_ONLY. C056 PARTIAL and all historical failures remain unchanged.",
+    "C058 direction only:new explicit PORT_ONLY fresh admitted scenario restart after settled closed Kotar boundaries in the same viewer;not native New Game,dismissal,checkpoint or old HUD-matrix repair. Whole game incomplete;optimization unmeasured."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine successor activation;ONE fresh existing re-results-reporter @task through bridge.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies recorded_utc from system clock immediately before dispatch;no timestamp in this immutable input substitutes for it. Existing completed block is no-op;preserve timestamp on retry/repair.",
+    "Write one unique complete RESULTS_RU cycle_result for RE-C057,usually60–120 Russian words;no code/evidence/plans/STATE edits,runtime,new direction,agents or continuation.",
+    "Parent verifies bridge exact role/definition/success/actual usage/result and unique complete result then reported --cycle RE-C057;required BEFORE1236."
+  ]
+}

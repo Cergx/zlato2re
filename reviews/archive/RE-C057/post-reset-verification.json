@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "post_reset_completion_verification",
+  "cycle_id": "RE-C057",
+  "next_cycle": "RE-C058",
+  "pre_reset_verification": "reviews/archive/RE-C057/pre-reset-verification.json",
+  "pre_reset_sha256": "10f84743ac874251c94fb9fb9cee9b17d2fbeabb7c7506193b40a9b39dfe87e7",
+  "report_reset_content_matches_preverified_expected": true,
+  "newline_note": "Existing REPORTS CRLF preserved by anchored edit. Pre-reset expected_reset_reports_sha256 hashes UTF-8 LF planned content; actual reset file hashes CRLF. Normalized text is identical; receipt uses actual bytes. No canonical archived bytes or history changed.",
+  "expected_lf_content_sha256": "24afe4e4a986349271b810e08be12bfd5c821be5d40b21d7a0f7981687ef040f",
+  "actual_crlf_reports_sha256": "0e2023f7ec85cde927219fdc20b38a8680bb7a07b33f4b822a342d1081359995",
+  "archives_byte_exact": true,
+  "historical_files_unchanged": 191,
+  "nonowner_unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "d2790735a1e7ebbcedbf2785b5d667bb7d2bd95f0d24d6e2a018f95c8e6c71d9",
+    "reviews/workflow-status.json": "e4f99f6ca05a9bb626925ce27289de3b3476b182bc4270dfece0d9a845facff8",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81416af734426da26a77c2a2cf2ab1313367827d818e5d6ca2c24c71eabf96d4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "evidence/product-iteration-1233.json": "e146e3fca83d2bbbc9e2bf9308a74591b97fe87878ca44a8b7eaf70813947e42",
+    "evidence/product-iteration-1234.json": "ca581a8aa2f4608726bf67cd81434a3a68376b0ece7f2577f296e8344b2d9125",
+    "evidence/product-iteration-1235.json": "36862006f7b5339f575ef9c25c044e771d80d71fd31967c2e22e68735aeeb817"
+  },
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "43ac37ee2d55b52edc9b8e68238ce5704ec59736ab1a45bf8d2f47ab7870b063",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "9d21bc7ccd77e75ebc652e23a460727d191dd0e1443058afea10df692856633a",
+    "AUTONOMOUS_RE_REPORTS.md": "0e2023f7ec85cde927219fdc20b38a8680bb7a07b33f4b822a342d1081359995"
+  },
+  "reporter_inputs_sha256": "2fab7449b0ee4d964fab3f523e34308ced037e05f24d19a84b38995ebcc46bca",
+  "canonical_report_count": 5,
+  "canonical_start_count": 5,
+  "no_unfinished_ids": true,
+  "no_successor_start": true,
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false
+}
