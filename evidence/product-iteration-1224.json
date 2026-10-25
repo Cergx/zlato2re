@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "iteration": 1224,
+  "cycle": "RE-C056 r1/G3",
+  "outcome": "partial",
+  "status": "STATIC_GPANEL_LOAD_CHAIN_RECOVERED; OBJECT1_NATIVE_CLICK_DISPATCH_UNKNOWN; C056_ACCEPTANCE_OPEN",
+  "started_utc": "2026-10-25T14:29:08.742032+00:00",
+  "title": "Trace the GPanel script-loading chain",
+  "uncertainty_reduced": [
+    "Client.dll FUN_1204e01c calls FUN_1203f95c with the scripts\\UI\\gpanel_new.scr string, initializes art-related arrays, calls FUN_12059cac, then continues GPanel setup.",
+    "FUN_1203f95c resolves/reads the supplied script and calls FUN_120421ac. The latter reads lines and calls FUN_12004520; that helper delegates to FUN_1201a548, which hashes a key, traverses its bucketed linked list, compares the key, and returns a matched record. This recovers a generic loading/record-lookup chain, not the mapping of an object property to an action.",
+    "FUN_12059cac initializes a 0x7c-byte descriptor and passes it to FUN_120223b8. This does not establish an object1 click callback or inventory behavior.",
+    "The 0x120421ac Ghidra decompilation has extensive unreachable-block warnings and reports an eliminated jump table. No field-name or negative-dispatch claim is drawn from that decompilation. The OBJECT_ID=1 native click edge and ordinary inventory response remain UNKNOWN."
+  ],
+  "static_analysis": {
+    "program": "Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "queries": [
+      {"run": "runs/iteration1224-c056-gpanel-object-loader", "address": "0x1204e01c", "status": "passed"},
+      {"run": "runs/iteration1224-c056-gpanel-root-setup", "address": "0x12059cac", "status": "passed"},
+      {"run": "runs/iteration1224-c056-gpanel-script-reader", "address": "0x1203f95c", "status": "passed"},
+      {"run": "runs/iteration1224-c056-gpanel-declaration-parser", "address": "0x120421ac", "status": "passed"},
+      {"run": "runs/iteration1224-c056-gpanel-line-parser", "address": "0x12004520", "status": "passed"},
+      {"run": "runs/iteration1224-c056-gpanel-property-parser", "address": "0x1201a548", "status": "passed"}
+    ],
+    "verification": "Each run used tools/ghidra/run_readonly_project_copy.py and DispatchDump.java; manifests report read-only source, positive control found, return code 0, disposable content unchanged, no remaining locks/processes, and cleanup verified.",
+    "discarded_method": "fn_bounds.py at 0x1203c7f0 returned an unvalidated candidate at 0x12039ecc and exit 1; the candidate was not used. Because the chained command stopped, address 0x12045bec was not queried by that command."
+  },
+  "implementation": "No production implementation or permanent test changed. No game runtime/input, protected input, or persistent configuration was changed. C056 acceptance remains open.",
+  "artifacts": {
+    "iteration_report": "runs/iteration1224-c056-gpanel-root-setup/iteration-report.md",
+    "query_runs": [
+      "runs/iteration1224-c056-gpanel-object-loader/",
+      "runs/iteration1224-c056-gpanel-root-setup/",
+      "runs/iteration1224-c056-gpanel-script-reader/",
+      "runs/iteration1224-c056-gpanel-declaration-parser/",
+      "runs/iteration1224-c056-gpanel-line-parser/",
+      "runs/iteration1224-c056-gpanel-property-parser/"
+    ]
+  }
+}

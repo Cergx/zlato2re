@@ -22948,5 +22948,23 @@
     "correction_file": "runs/iteration1223-c056-dialogue-row-transition/report-correction.md",
     "correction_sha256": "5cb81dd5f2639e93749a97d3f9de6dd300eb5edc2a11ba7fc29fb168f23060bc",
     "canonical_report_body_sha256_preserved": "1adb2cd1577b0a1b070613151393339cd44c58be931e8ef1ed694c91c9ac7b20"
+  },
+  "PRODUCT_ITERATION_1224_C056_GPANEL_SCRIPT_LOAD_CHAIN": {
+    "evidence_file": "evidence/product-iteration-1224.json",
+    "sha256": "17d0a7886a4894e11406d8932090ba56986f04c4ce46873e611ab97e4c033751",
+    "cycle": "RE-C056 r1/G3",
+    "outcome": "partial",
+    "status": "STATIC_GPANEL_LOAD_CHAIN_RECOVERED; OBJECT1_NATIVE_CLICK_DISPATCH_UNKNOWN; C056_ACCEPTANCE_OPEN",
+    "artifacts": {
+      "iteration_report": "runs/iteration1224-c056-gpanel-root-setup/iteration-report.md",
+      "query_runs": [
+        "runs/iteration1224-c056-gpanel-object-loader/",
+        "runs/iteration1224-c056-gpanel-root-setup/",
+        "runs/iteration1224-c056-gpanel-script-reader/",
+        "runs/iteration1224-c056-gpanel-declaration-parser/",
+        "runs/iteration1224-c056-gpanel-line-parser/",
+        "runs/iteration1224-c056-gpanel-property-parser/"
+      ]
+    }
   }
 }

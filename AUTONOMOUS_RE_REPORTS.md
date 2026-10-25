@@ -89,3 +89,19 @@ The existing run manifest records `status=FAILED`, `game_pid=null`, `disposable_
 <!-- /re-report -->
 
 **Factual correction — Iteration1223 report** (canonical report body and `body_sha256` preserved): the native manifest has no top-level `game_pid` field; `goldenland.pid` records PID3900 during the run. The game was launched. A post-cleanup `process_rows()` scan filtered by the exact disposable-work executable path returned no rows. Cleanup is confirmed by `disposable_reset_after=true`, `hkcu_restored=true`, `cleanup_errors=[]`, and `game_artifacts=[]`. Details: `runs/iteration1223-c056-dialogue-row-transition/report-correction.md`.
+
+<!-- re-start {"iteration": 1224, "iteration_id": "Iteration1224", "cycle_id": "RE-C056", "started_utc": "2026-10-25T14:29:08.742032+00:00"} -->
+
+<!-- re-report {"iteration": 1224, "iteration_id": "Iteration1224", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "b21ecde4e1f8d957bdce96818624e918da48d88e7d3bd90b818f7687cb8aedf6"} -->
+# Iteration1224 — trace the GPanel script-loading chain
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r1/G3, 4/4 starts since baseline1220; mandatory interval review due. **Started:** 2026-10-25T14:29:08.742032+00:00.
+
+I changed method from screenshot-route repetition to bounded read-only Client.dll analysis. The initial `fn_bounds.py` check at 0x1203c7f0 did not validate its prologue-based candidate (0x12039ecc; exit 1); it was discarded as an inapplicable function-bound method, not used to make a negative claim. The chained command stopped before examining its second address.
+
+Six Ghidra headless queries used `DispatchDump.java` via `tools/ghidra/run_readonly_project_copy.py` against read-only disposable copies of the existing `cli_p` project. Each manifest records status `passed`, return code 0, positive control found, project content unchanged, no remaining copy locks or owned processes, and cleanup verified. Query outputs/manifests: `runs/iteration1224-c056-gpanel-object-loader/` (0x1204e01c), `runs/iteration1224-c056-gpanel-root-setup/` (0x12059cac), `runs/iteration1224-c056-gpanel-script-reader/` (0x1203f95c), `runs/iteration1224-c056-gpanel-declaration-parser/` (0x120421ac), `runs/iteration1224-c056-gpanel-line-parser/` (0x12004520), and `runs/iteration1224-c056-gpanel-property-parser/` (0x1201a548).
+
+The GPanel loader `FUN_1204e01c` calls `FUN_1203f95c` with the `scripts\\UI\\gpanel_new.scr` string, initializes three arrays of art-related objects, calls `FUN_12059cac`, then continues GPanel setup. `FUN_1203f95c` resolves/reads the supplied script and calls the 0x120421ac declaration parser. That parser reads lines and delegates line lookup to 0x12004520; that helper uses 0x1201a548 to hash and compare a key against a bucketed linked list and returns the matched record's second dword. `FUN_12059cac` builds a 0x7c-byte descriptor and passes it to 0x120223b8. These results establish a generic script/record-loading chain and a GPanel setup helper; they do not recover `OBJECT_ID=1`'s native click dispatch, its action callback, or an ordinary inventory response. The 0x120421ac decompilation reports extensive unreachable blocks and an eliminated jump table, so no field-name or negative-dispatch conclusion is drawn from it. The earlier GPanel object/action association remains UNKNOWN.
+
+No native runtime, game input, production code, permanent tests, protected inputs, or persistent configuration were changed. All C056 acceptance remains open; the live-owner HUD action is not implemented or proven. Continue by finding a structurally validated native association, not by treating parser presence or adjacent object fields as the click edge.
+<!-- /re-report -->
