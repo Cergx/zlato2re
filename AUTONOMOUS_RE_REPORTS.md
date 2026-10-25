@@ -151,3 +151,19 @@ The attempt3 wrapper manifest retains C055/iteration1220 metadata from its base 
 
 **Next:** Iteration1228 is the mandatory independent review boundary. Apply its verified decision, then continue unchanged C056 acceptance, beginning with post-pan current-camera HUD input and the C056-specific ablation/refusal/lifecycle arms. Full C056 acceptance remains open; do not treat the inherited pan/reflow checks or PORT_ONLY reward as native proof.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1228, "iteration_id": "Iteration1228", "cycle_id": "RE-C056", "started_utc": "2026-10-25T16:42:52.810231+00:00"} -->
+
+<!-- re-report {"iteration": 1228, "iteration_id": "Iteration1228", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "50425530c72c0f9955975109353f0b3521ad7196c794ad487e96a9d8af2e9373"} -->
+# Iteration1228 — post-pan current-owner HUD access
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r2/G3, 8/10 unique starts; four starts since review baseline1224, so the mandatory review is due before any later RE begin. **Started:** 2026-10-25T16:42:52.810231+00:00.
+
+The retained Iteration1227 consumer run exercised object1 before pan. This iteration added the planned post-pan current-camera input at both fitted scales. Attempt1 is preserved as failed: an added exact-rendered-frame equality assertion rejected the intended inspector overlay; it was an invalid harness assertion, not a gameplay/camera regression. Attempt2 removed that assertion and separately checked camera and gameplay/presentation invariants; it passed the full six-route Tk harness. No attempt was overwritten.
+
+At scale1, the post-pan camera remained `[434,313]` through owner open/close; at scale2 it remained `[225,157]`. Guarded mouse input targeted the active viewer PID7220 and the respective HWND, using the source-declared object1 rect `(12,639,63,21)`. Both visible screenshots show the PORT_ONLY current-owner inspector: money1000 and reference/amount812/1000. The initial Kotar page and active delivery remained, with no scene change, dialogue error, script-state change, or quest/diary roots. The inspector was closed at each scale. This is calculated PORT_ONLY consumer behavior, not native actor identity, callback dispatch, inventory, or reward evidence.
+
+All six retained routes recorded clean exit; original Tk mainloops returned, roots were destroyed, and cursor/foreground restoration passed. Before/after pins passed over all16 configured PAKs (1,209,234,165 bytes), 65 source files, six route receipts, and 1,658 independently reread package members across seven archives. Harness/context/archive hashes remained unchanged. Screenshots, per-scale receipts, the failed attempt and successful run are retained under `runs/iteration1228-c056-post-pan-hud-hit/`; product evidence is `evidence/product-iteration-1228.json`.
+
+C056 remains PARTIAL and open. Native action association, C056-specific ablation/restoration, required-source refusal/restoration/retry, and owner/scene lifecycle refusal/recovery remain unproven. No GoldenLand/DXWnd runtime, production code, permanent test, or documentation changed. The N=4 independent review is due now; do not begin Iteration1229 before its verified decision is applied.
+<!-- /re-report -->

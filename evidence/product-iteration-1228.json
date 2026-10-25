@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle": "RE-C056 r2/G3",
+  "iteration": 1228,
+  "status": "PORT_ONLY_POST_PAN_CURRENT_OWNER_HUD_PASSED_BOTH_SCALES; FULL_C056_ACCEPTANCE_OPEN",
+  "outcome": "partial",
+  "title": "Verify post-pan current-owner HUD access at both fitted scales",
+  "started_utc": "2026-10-25T16:42:52.810231+00:00",
+  "implementation": "No production code, permanent tests, or documentation changed. A throwaway extension of the retained C056 real-Tk consumer harness repeated source-pinned GPanel object1 input after an actual camera pan.",
+  "runtime_observation": {
+    "scope": "Actual Tk viewer and HWND/PID-guarded pointer input at fitted scales 1 and 2; PORT_ONLY calculated consumer. No GoldenLand game or DXWnd runtime.",
+    "run_directory": "runs/iteration1228-c056-post-pan-hud-hit/",
+    "successful_attempt": "runs/iteration1228-c056-post-pan-hud-hit/attempt2/manifest.json",
+    "failed_attempt": "runs/iteration1228-c056-post-pan-hud-hit/attempt1/",
+    "attempts": [
+      {
+        "attempt": 1,
+        "result": "failed",
+        "cause": "An added exact-rendered-frame equality assertion rejected the intentional UI change when the owner inspector opened. This was a harness assertion, not an observed gameplay or camera regression. The attempt is retained and not counted as passing."
+      },
+      {
+        "attempt": 2,
+        "result": "pass",
+        "cause": "The invalid frame-equality assertion was removed; assertions instead checked the camera and gameplay/presentation invariants while the panel opened and closed. No prior attempt artifacts were overwritten."
+      }
+    ],
+    "successful_harness": {
+      "status": "pass",
+      "started_utc": "2026-10-25T16:51:36.861431+00:00",
+      "ended_utc": "2026-10-25T16:52:54.327905+00:00",
+      "iteration": 1228,
+      "cycle": "RE-C056 r2/G3",
+      "route_receipts": 6,
+      "all_routes_clean_exit": true,
+      "original_mainloops_returned": true,
+      "roots_destroyed": true,
+      "cursor_restored": true,
+      "foreground_restored": true,
+      "route_errors": []
+    },
+    "consumer_checks": {
+      "both_fitted_scales": true,
+      "declared_object1_source_rect": [12, 639, 63, 21],
+      "scale1": {
+        "camera_after_pan": [434, 313],
+        "camera_after_owner_open": [434, 313],
+        "camera_after_owner_close": [434, 313],
+        "owner_money": 1000,
+        "owner_rows": [{"reference": 812, "amount": 1000}],
+        "owner_binding_preserved": true,
+        "owner_data_preserved": true,
+        "dialogue_page_and_delivery_preserved": true,
+        "non_camera_gameplay_preserved": true,
+        "input_target_pid": 7220,
+        "input_target_hwnd": 35981272,
+        "open_screenshot": {
+          "path": "runs/iteration1228-c056-post-pan-hud-hit/attempt2/viewer-scale1/c056-after-pan-current-camera-owner-open.png",
+          "sha256": "d772298db67f6d0760d1a508bda880b3e9bcb5732cb92a554a07f005f2c90665"
+        },
+        "closed_screenshot": {
+          "path": "runs/iteration1228-c056-post-pan-hud-hit/attempt2/viewer-scale1/c056-after-pan-current-camera-owner-closed.png",
+          "sha256": "816eaff1bf49a0ab84dbc0d25b800b2ccbbef71153be32ab5ad57f8a8cf4dfd7"
+        }
+      },
+      "scale2": {
+        "camera_after_pan": [225, 157],
+        "camera_after_owner_open": [225, 157],
+        "camera_after_owner_close": [225, 157],
+        "owner_money": 1000,
+        "owner_rows": [{"reference": 812, "amount": 1000}],
+        "owner_binding_preserved": true,
+        "owner_data_preserved": true,
+        "dialogue_page_and_delivery_preserved": true,
+        "non_camera_gameplay_preserved": true,
+        "input_target_pid": 7220,
+        "input_target_hwnd": 1573970,
+        "open_screenshot": {
+          "path": "runs/iteration1228-c056-post-pan-hud-hit/attempt2/viewer-scale2/c056-after-pan-current-camera-owner-open.png",
+          "sha256": "1dab6c672320d970a11b3d8bc03dd100a7f208ac6057073c02ffb02d5eb0e3ce"
+        },
+        "closed_screenshot": {
+          "path": "runs/iteration1228-c056-post-pan-hud-hit/attempt2/viewer-scale2/c056-after-pan-current-camera-owner-closed.png",
+          "sha256": "2b8ca067287107aef5184997ab9f1cd5238c5c745aa12290004f5d5a7c6c7b67"
+        }
+      },
+      "dialogue_page": "Initial Kotar page; dialogue index 0 and keys [16546, 13649]. Delivery remained active, script state and quest/diary roots were unchanged, and no dialogue error or scene change was recorded.",
+      "owner_scope": "The displayed owner and record are calculated PORT_ONLY viewer state. This does not establish native owner identity, callback dispatch, gameplay inventory behavior, or an item grant."
+    },
+    "input_pins": {
+      "after_receipt": "runs/iteration1228-c056-post-pan-hud-hit/attempt2/inputs-after.json",
+      "recorded_utc": "2026-10-25T16:53:08.168010+00:00",
+      "configured_pak_archives": 16,
+      "configured_pak_bytes": 1209234165,
+      "hashed_source_files": 65,
+      "route_receipts": 6,
+      "independently_reread_package_members": 1658,
+      "independent_archive_count": 7,
+      "archive_source_hashes_unchanged": true,
+      "source_harness_context_hashes_unchanged": true,
+      "package_member_sha256_checks_passed": true,
+      "before_after_pin_script_passed": true
+    }
+  },
+  "uncertainty_reduced": [
+    "The source-pinned object1 HUD action was exercised after the actual camera pan and opened/closed the existing PORT_ONLY current-owner inspector at both fitted scales.",
+    "Both scale receipts retained the post-pan camera offset and the bound current-owner row 812/1000; the initial dialogue page, delivery and non-camera gameplay checks remained intact."
+  ],
+  "not_done": [
+    "Full C056 acceptance remains open: native callback/action association, C056-specific causal edge ablation and exact restoration, required-source refusal/restoration/retry, and owner/scene lifecycle refusal/recovery are not proven.",
+    "No native game/DXWnd run, production change, permanent test, documentation change, cycle close, review decision, reporting dispatch, or continuation driver occurred in this iteration."
+  ]
+}
