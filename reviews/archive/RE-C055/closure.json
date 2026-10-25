@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C055",
+  "final_revision": 3,
+  "status": "completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "decision": "close_completed",
+  "iteration_range": [
+    1216,
+    1220
+  ],
+  "iterations": [
+    1216,
+    1217,
+    1218,
+    1219,
+    1220
+  ],
+  "counted_starts": 5,
+  "finalized_reports": 5,
+  "completed_iteration_ids": [
+    1219,
+    1220
+  ],
+  "partial_iteration_ids": [
+    1216,
+    1217
+  ],
+  "interrupted_iteration_ids": [
+    1218
+  ],
+  "failed_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1216": "partial",
+    "1217": "partial",
+    "1218": "interrupted",
+    "1219": "completed",
+    "1220": "completed"
+  },
+  "baseline_iteration": 1215,
+  "review_baseline": 1219,
+  "N": 3,
+  "interval_iterations": [
+    1220
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_cycle_starts": 5,
+  "revision_starts": {
+    "r1": [
+      1216,
+      1217,
+      1218
+    ],
+    "r2": [
+      1219
+    ],
+    "r3": [
+      1220
+    ]
+  },
+  "outcome": "Original bounded PORT_ONLY fitted-dialogue readability acceptance completed, including same-page pan/inverse-pan and reflow/exact restoration plus full six-route ordinary consumer continuation at both scales. Not native parity or whole-project completion.",
+  "stale_snapshot_reconciliation": "Final r3 plan is preserved verbatim with four-start/first1220 snapshot. Canonical markers establish five starts through1220; no outcomes or bodies rewritten. Earlier reports header and1219 broad acceptance/10-source prose remain historical and qualified by r2/final reviews. Pre/post pins contain13 sources, manifest10.",
+  "review_path": "reviews/review-RE-C055-r3.md",
+  "review_sha256": "e1b94a959f16b94584723c6cf5268dfedd8de380875ce79702f920237bd677e6",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C055/task-plan-r3.md",
+      "sha256": "ff8bc6924a4400043e1308d278317407f19e5e33ae3c477bb121101160fbcd40"
+    },
+    {
+      "path": "reviews/archive/RE-C055/iteration-reports.md",
+      "sha256": "42366f891980e18e2caa6fd9b761a135e18bea16129d5893bd4b57099b9eeca0"
+    }
+  ],
+  "canonical_iteration_body_sha256": {
+    "1216": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d",
+    "1217": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986",
+    "1218": "fcaf809fb433b49b21b2212074fcbed977a8715149371b6b53577b204e54f8ba",
+    "1219": "3103d727722475e1ce5397223eb8d787bab9d3420dc9743f17928f49758b3ed7",
+    "1220": "81c612b9dc68c4adc1975adfeef14a2c25f4226c7e4eab377096c53a2eaf18c6"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C055/iteration-reports-through-r1.md": "51d83f3e5fded8b5096b4e98b7873e416f335ec8e97a27e901e5a076d26973b9",
+    "reviews/archive/RE-C055/iteration-reports-through-r2.md": "fd3d8dd375efaeddf2ee9a9d28b13aa2bf0a9f7393471f8767328d99865442e0",
+    "reviews/archive/RE-C055/revision1-closure.json": "8f9bb011d3c61fe5d26c2a3b0057f8d589ca494982dd66b8bc340f0e335e7fdf",
+    "reviews/archive/RE-C055/revision2-closure.json": "def6e8da720c619710c75fde5dba8251b022e7f9c18def16422bfae31a7e21ef",
+    "reviews/archive/RE-C055/revision2-verification.json": "0f84c88734118c5d4deab34a8b012339413679a9610f6107b8f3180892021e5a",
+    "reviews/archive/RE-C055/revision3-verification.json": "89c8fdc36df60f356a6528be01884c742a91657f959b8ac827f6c3e0d2228442",
+    "reviews/archive/RE-C055/task-plan-r1.md": "f22b843263c738267199b57687f4f95fed1ef068c8477b68c503ce330bc9802e",
+    "reviews/archive/RE-C055/task-plan-r2.md": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302"
+  },
+  "retained_artifact_sha256": {
+    "runs/iteration1220-c055-pan-reflow/attempt2/manifest.json": "1b1c68f45214ad6ffedce98cd2c5a335258af20340da6b19752d1ef499ed841a",
+    "runs/iteration1220-c055-pan-reflow/attempt2/pre-run-pins.json": "4449ffed89eb80957d60cc06571b644c0aff9dbe818683afa551df5604387b2c",
+    "runs/iteration1220-c055-pan-reflow/attempt2/post-run-pins.json": "11feaa9e211825e9162e14bab35774e5deb42219e5edcd874b6d52ceae7c5ede",
+    "runs/iteration1220-c055-pan-reflow/attempt2/viewer_verify.py": "b1f19f5552dae4396e793c14d6de190ab307b2365e67cf37db042cc6e1213fe6",
+    "runs/iteration1220-c055-pan-reflow/iteration-report.md": "c7fee6d0675626a3a67fb004f5e38115d6ac91c90c7c629c6a015a9c2da2287c",
+    "runs/iteration1220-c055-pan-reflow/attempt1/failure.txt": "2cb3f33c5c8ba45cea61664f8de919cf5005044d95b01d12dcd01c6eb5b4c37a"
+  },
+  "review_verification": {
+    "distinct_manifest_png_paths_hashed": 70,
+    "guarded_mouse_click_receipts_checked": 48,
+    "clean_serial_routes": 6,
+    "both_scale_phase_events_deep_compared": 10,
+    "active_clock_samples_delta_checked": 10,
+    "desktop_inverse_and_restoration_exact": true,
+    "phrase_body_mask_counts_each_scale": [
+      1071,
+      0,
+      1071
+    ],
+    "pre_post_pin_populations": {
+      "sources": 13,
+      "archives": 16,
+      "members": 2
+    },
+    "manifest_source_population": 10
+  },
+  "limits": [
+    "PORT_ONLY fitted presentation and explicit admission; captured Hero name.",
+    "No native font/panel/callback/admission/audio parity or natural player identity.",
+    "No arbitrary-page fit or whole-world/travel/save/equipment/trade completion.",
+    "Builder continuity is not independent exact-generation proof.",
+    "Attempt1 harness failure and1218 interrupted start remain retained."
+  ],
+  "optimization": "Comparative optimization unmeasured; iteration counts/elapsed run duration are not speedup.",
+  "next_cycle": "RE-C056",
+  "next_cycle_N": 4,
+  "next_global_milestone": "G3",
+  "next_baseline_iteration": 1220,
+  "next_review_baseline": 1220,
+  "next_first_iteration": 1221,
+  "next_review_by_iteration": 1224,
+  "next_task": "Recover one source/native-confirmed inventory GPanel object/action and connect fitted HUD input to the existing calculated live-owner inspector; no new inventory engine/native layout claim or parked-cycle repair.",
+  "reporter_inputs_path": "reviews/archive/RE-C055/reporter-inputs.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C055/pre-reset-verification.json",
+  "verification_limits": "Retained artifact/image/hash/accounting and mechanical owner-document checks; no RE/runtime/tests/builds/agents/application/staging/commit. Parent runs lifecycle verification after owner completion."
+}

@@ -1,0 +1,31 @@
+# RE-C055 r1 interval review
+
+## Decision
+
+**extend_budget**, same outcome and cycle: RE-C055 r2/G6, type `readable fitted dialogue presentation`, N=3, original baseline1215, new review baseline1218. First unused1219; review by1221 or a standing early criterion. Three of ten cycle starts are consumed:1216 PARTIAL,1217 PARTIAL,1218 INTERRUPTED. No unfinished starts. Acceptance remains false; cycle remains open; no closed-cycle reporter. Whole project incomplete.
+
+## Actual behavior and limits
+
+- Read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md explicitly, plus LOOP, STATE/NEXT, active plans/reports/status and assigned artifacts. This was a bounded review, not a substantive RE start or execution campaign.
+- Current replay/input_play.py:2389–2401 defers the live fitted phrase, leaving replies in adjacent choice controls;2477–2481 paints after fit. overlay_dialogue:250–288 uses existing UI font, bounded wrapping and dynamic height; vertical overflow raises instead of silently clipping. This is PORT_ONLY accessibility, not native typography/panel parity or arbitrary-page fit support.
+- Independently opened1217 attempt2 `viewer-scale1/later-page-31b3.png` and `viewer-scale2/later-page-31b3.png`: the long Kotar utterance through its final search sentence is visible in both; supported/calculated-only reply distinctions and Quit remain visible. Scale2's panel occupies much of the small scene, without enlarging the scene. Other pages/lifecycle results are supported by retained route receipts, not newly executed by this reviewer.
+-1217 attempt2 manifest records six real-Tk routes at scales1/2: ordinary progression/repeat, clear-edge/source intervention and resource-scene invalidation. It reports pass and no errors. Pre/post pin receipt reports unchanged13 production-source entries,16 archives,two members, harness and auxiliary pins. These are finite recorded populations, not an exhaustive audit or exact builder-generation proof.
+- Its `causal_ablation:true` is the C054 **clear** edge, not C055's new fitted-display edge. Required-input receipt removes declaration `L23_IvlisHome_HelpIvlis` from a project-local zlato_vars member and records refusal/recovery; do not relabel it as missing dialogue SDB text. The original acceptance permits a real required source member; retain exact member intervention semantics and ordinary retry.
+-1218 has no executed consumer/test or production change. Its proposed functions659–737 are unexecuted. More importantly, dispatch1512–1519 and route enumeration1693–1697 still select only the three C054 phases: the new `c055_display_edge_begin` is not scheduled. Running that copy unchanged would still not test the claimed edge. Its whole-frame inequality alone would not establish disappearance/reappearance of readable dialogue. Local harness repair is authorized; this is not a new framework or research blocker.
+- Foreground identity restoration is explicitly recorded in the selected1217 ablation-scale2 receipt before construction/input, before restoration and after it; this review does not reopen C054. Retain that discipline for every new route.
+
+## Remaining coherent work
+
+Repair and explicitly dispatch the fitted-display arm at both scales, with route-specific assertions that fail if the arm is omitted. Disconnect only fit_to_content publication while the same admitted page, source lines, generation and choices remain live. Observe actual displayed dialogue loss, not merely a method call or any frame difference; exact callable restoration plus ordinary same-session refresh/action must restore readable text. Retain independent source-member refusal/exact restoration/ordinary retry and original initial/branching/farewell/repeat, dismiss/re-entry, scene invalidation and clean-exit acceptance on one final pinned revision. Audit display-only refresh/pan/reflow invariants separately from legitimate clock progression and earned gameplay changes. Do not fabricate exact clock equality while it is running or require camera equality across an intentional pan.
+
+Combine related phases into substantive milestones; do not consume starts on one query, metadata-only checks or each arm. Three starts is a maximum review interval, not a quota. Close early if original acceptance is demonstrated; repair local delivery/layout issues within scope without repeated reviews. At ten total starts close honestly; never rename this outcome to erase accounting.
+
+## Operational assessment
+
+Readable production output already exists; the bottleneck is observing-recipe completeness, not a missing native subsystem. Reusing C054 routes was useful for lifecycle regression but left the new connection unobserved;1218 also retained an unscheduled arm. Repair the existing finite recipe and validate its actual per-arm output before claiming pass. No measured performance/optimization result; no optimization cycle, new driver or generalized harness is justified. No user-only blocker. UA-C023-ATTACH remains optional/dormant; UA-OMO-VERSION remains fulfilled. LOOP is stable and unchanged. C053/C052 and all parked verdicts stay unchanged.
+
+## Parent application and factual alignment
+
+Archives: `reviews/archive/RE-C055/task-plan-r1.md`, `iteration-reports-through-r1.md`; revision disposition: `revision1-closure.json` (`cycle_closed:false`). Recovery: `reviews/transitions/RE-C055-r1-to-r2.pre-revision.json`. Verification: `reviews/archive/RE-C055/revision2-verification.json`. Ready revision receipt last: `reviews/transitions/RE-C055-r1-to-r2.json`.
+
+Default verifies the fresh bridge's exact role/definition/success/actual usage/nonempty result, records its actual agent_id, then runs verify-revision and revise against that receipt. Do not activate a cycle transition or dispatch a reporter. Align STATE's sole NEXT at factual high-water1218 to C055r2/G6,N3,review baseline1218,three preserved starts and first unused1219/reviewby1221. Keep1218 INTERRUPTED and acceptance false. Replace the pending-review-only NEXT with execution of the repaired joined fitted-display consumer recipe only after successful application and live STOP/mode/owner/accounting gates. Do not edit canonical report bodies. Parent performs lifecycle checks; reviewer did not launch runtime/tests/builds/agents, stage or commit.

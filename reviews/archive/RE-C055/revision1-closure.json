@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C055",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "baseline_iteration": 1215,
+  "review_baseline_before": 1215,
+  "review_baseline_after": 1218,
+  "interval_budget_before": 3,
+  "interval_starts": [
+    1216,
+    1217,
+    1218
+  ],
+  "preserved_iterations": [
+    1216,
+    1217,
+    1218
+  ],
+  "iteration_range": [
+    1216,
+    1218
+  ],
+  "cycle_started_iterations": 3,
+  "outcomes": {
+    "Iteration1216": "partial",
+    "Iteration1217": "partial",
+    "Iteration1218": "interrupted"
+  },
+  "canonical_body_hashes": {
+    "Iteration1216": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d",
+    "Iteration1217": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986",
+    "Iteration1218": "fcaf809fb433b49b21b2212074fcbed977a8715149371b6b53577b204e54f8ba"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [
+    1218
+  ],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_budget": 3,
+  "first_unused_iteration": 1219,
+  "review_by_iteration": 1221,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "outcome": "Readable fitted output supported; new fitted-display causal publication proof and original joined consumer acceptance remain unmet. Proposed1218 arm is unexecuted and unscheduled. Repair within same outcome.",
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false
+}

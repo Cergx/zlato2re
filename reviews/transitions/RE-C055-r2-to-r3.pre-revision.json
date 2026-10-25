@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C055",
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1216,
+    1217,
+    1218,
+    1219
+  ],
+  "source_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302",
+    "AUTONOMOUS_RE_REPORTS.md": "fd3d8dd375efaeddf2ee9a9d28b13aa2bf0a9f7393471f8767328d99865442e0"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C055/task-plan-r2.md",
+      "sha256": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C055/iteration-reports-through-r2.md",
+      "sha256": "fd3d8dd375efaeddf2ee9a9d28b13aa2bf0a9f7393471f8767328d99865442e0"
+    }
+  ],
+  "nonowner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "9ea600b950ae72a4b892df640eeed0f0a45d1c462b686d019985987d2de48bf5",
+    "reviews/workflow-status.json": "964ff3854581af12b9361b71602373cffdca94c78ce63aa9dd0dbc8db97a45df",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c0486e24fb2e6e656aac2061eaaf7f163df15af45789e87d19f0dd74e99b355f",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "e9e352bded097709cc0460cb812e6b971abcbf6b2425be00aea35a751b39fe52",
+    "replay/README.md": "544099d664851782d088ada4dbadad3a5ac951b2df1facf820f08511d2c25069"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "pending_status_owner": "default",
+  "prior_activation_receipt": "reviews/transitions/RE-C054-to-RE-C055.json",
+  "canonical_body_sha256": {
+    "Iteration1216": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d",
+    "Iteration1217": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986",
+    "Iteration1218": "fcaf809fb433b49b21b2212074fcbed977a8715149371b6b53577b204e54f8ba",
+    "Iteration1219": "3103d727722475e1ce5397223eb8d787bab9d3420dc9743f17928f49758b3ed7"
+  },
+  "recorded_outcomes": {
+    "Iteration1216": "partial",
+    "Iteration1217": "partial",
+    "Iteration1218": "interrupted",
+    "Iteration1219": "completed"
+  }
+}

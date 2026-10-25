@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C055",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1216,
+    1220
+  ],
+  "iterations": [
+    1216,
+    1217,
+    1218,
+    1219,
+    1220
+  ],
+  "archived_plan_path": "reviews/archive/RE-C055/task-plan-r3.md",
+  "archived_plan_sha256": "ff8bc6924a4400043e1308d278317407f19e5e33ae3c477bb121101160fbcd40",
+  "archived_reports_path": "reviews/archive/RE-C055/iteration-reports.md",
+  "archived_reports_sha256": "42366f891980e18e2caa6fd9b761a135e18bea16129d5893bd4b57099b9eeca0",
+  "closure_path": "reviews/archive/RE-C055/closure.json",
+  "closure_sha256": "1cd59e406be2e5191dec52039a46a5687c09516658895d443594c41a6bf6beff",
+  "review_path": "reviews/review-RE-C055-r3.md",
+  "review_sha256": "e1b94a959f16b94584723c6cf5268dfedd8de380875ce79702f920237bd677e6",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C056",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "runs/iteration1220-c055-pan-reflow/iteration-report.md",
+    "runs/iteration1220-c055-pan-reflow/attempt1/failure.txt",
+    "runs/iteration1220-c055-pan-reflow/attempt2/manifest.json",
+    "runs/iteration1220-c055-pan-reflow/attempt2/pre-run-pins.json",
+    "runs/iteration1220-c055-pan-reflow/attempt2/post-run-pins.json",
+    "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale1/c055-display-only-same-page-reflow.png",
+    "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale2/c055-display-only-same-page-reflow.png",
+    "runs/iteration1220-c055-pan-reflow/attempt2/viewer-scale2/later-page-31b3.png"
+  ],
+  "required_report_content": [
+    "C055 CLOSED COMPLETED finalr3/G6,acceptance_met:true;five starts1216–1220:two partial,two completed,1218 interrupted;all original outcomes/bodies preserved,five starts unused.",
+    "Post-fit source-backed current dialogue is readable with complete supported text and adjacent replies at fitted scales1/2,including long,farewell and retained-repeat pages;PORT_ONLY,not native typography/layout.",
+    "Final1220 matrix joins same-page ordinary pan/inverse-pan and fitted resize/refresh/exact desktop restoration with fitted-edge loss/exact restore,real-source refusal/restoration/retry,full dismissal/reentry/earned/repeat and invalidation routes. Page/delivery/non-camera gameplay preserved;clock advances normally.",
+    "Attempt1 is retained harness failure from invalid GameClock identity requirement,not a pan result.1218 stays interrupted. Prior1219 broad acceptance/count prose is qualified by independent reviews,not rewritten.",
+    "Independent70 manifest-referenced PNG hashes,48 guarded mouse receipts,six clean identity-bound exits;pre/post13 sources,16 archives,two members unchanged. Manifest separately lists10 sources.",
+    "No native admission/font/panel/audio/world parity or project completion;optimization unmeasured. C054 stays completed,C053/C052 and parked outcomes unchanged.",
+    "C056 selects one distinct native/source-confirmed inventory HUD action to existing live-owner inspector;inventory object ID/action remains unknown before recovery,not a claimed new feature."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine successor activation;ONE fresh existing re-results-reporter @task through official bridge.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies fresh system-clock recorded_utc immediately before single result insertion;preserve existing timestamp on retry/repair.",
+    "Write only one unique RESULTS_RU cycle_result for RE-C055,usually60–120 Russian words;idempotently check/repair.",
+    "No implementation/evidence/plans/STATE edits,runtime,new direction,agents or continuation.",
+    "Parent verifies actual bridge and unique complete result before reported --cycle RE-C055;required BEFORE1221."
+  ]
+}

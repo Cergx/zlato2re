@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C055-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C055",
+  "next_cycle": "RE-C055",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 1218,
+  "preserved_iterations": [
+    1216,
+    1217,
+    1218
+  ],
+  "review_path": "reviews/review-RE-C055-r1.md",
+  "review_sha256": "cb35b37b8f383451a4797bd7d404cafbe1922201cce5a3f9cd92d0771072cac1",
+  "next_plan_sha256": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302",
+  "global_plan_sha256": "fa5558c711d8f4647d8eb16b7bfec89342803d74daa3c2bb64818cf0d90525a2",
+  "user_actions_sha256": "90178c32774633017d0db568646ef1914f9365acd67687bb40b1290cd9a03d84",
+  "reports_sha256": "2e69676c6883496502f0e2628717cd86bbcd20d25d92226e734de503a6e9f33c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C055/task-plan-r1.md",
+      "sha256": "f22b843263c738267199b57687f4f95fed1ef068c8477b68c503ce330bc9802e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C055/iteration-reports-through-r1.md",
+      "sha256": "51d83f3e5fded8b5096b4e98b7873e416f335ec8e97a27e901e5a076d26973b9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C055/revision1-closure.json",
+      "sha256": "8f9bb011d3c61fe5d26c2a3b0057f8d589ca494982dd66b8bc340f0e335e7fdf"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C055/revision1-closure.json",
+  "disposition_sha256": "8f9bb011d3c61fe5d26c2a3b0057f8d589ca494982dd66b8bc340f0e335e7fdf",
+  "verification_path": "reviews/archive/RE-C055/revision2-verification.json",
+  "verification_sha256": "0f84c88734118c5d4deab34a8b012339413679a9610f6107b8f3180892021e5a",
+  "recovery_path": "reviews/transitions/RE-C055-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "ec304d76a597dfdc0ee00d1b72eb9a2543ac9d213c4db35876801a1091c1b8a2",
+  "baseline_iteration": 1215,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 3,
+  "partial_iterations": [
+    1216,
+    1217
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [
+    1218
+  ],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1219,
+  "review_by_iteration": 1221,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C054-to-RE-C055.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "remaining_acceptance_gap": "New fitted-display publication causal loss/exact restore at BOTH scales, original joined intended-consumer acceptance and display-only invariants.1218 copied arm is unexecuted and unscheduled.",
+  "state_alignment": [
+    "Keep factual high-water1218 and its INTERRUPTED outcome;preserve1216/1217 PARTIAL and all canonical reports.",
+    "After independent bridge verification and revise,sole NEXT:C055r2/G6,N3,review baseline1218,first1219/reviewby1221,three total starts,acceptance false.",
+    "Repair and explicitly schedule/assert the fitted-display arm;execute original BOTH-scale joined consumer acceptance under live STOP/mode/owner/accounting gates.",
+    "No cycle activation/report reset/reporter;C054 remains completed/reported,C053/C052 and parked verdicts unchanged."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C055-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C055-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C055-r1.md",
+    "reviews/archive/RE-C055/task-plan-r1.md",
+    "reviews/archive/RE-C055/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C055/revision1-closure.json",
+    "reviews/archive/RE-C055/revision2-verification.json",
+    "reviews/transitions/RE-C055-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C055-r1-to-r2.json"
+  ],
+  "routing_usage_verification": "Parent must verify fresh bridge exact OMP role invocation,specialist definition identity,successful execution,actual usage and nonempty final result;self-label is not route proof."
+}

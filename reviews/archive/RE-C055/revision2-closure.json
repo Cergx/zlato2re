@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C055",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1215,
+  "review_baseline_before": 1218,
+  "review_baseline_after": 1219,
+  "interval_budget_before": 3,
+  "interval_starts": [
+    1219
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "preserved_iterations": [
+    1216,
+    1217,
+    1218,
+    1219
+  ],
+  "iteration_range": [
+    1216,
+    1219
+  ],
+  "cycle_started_iterations": 4,
+  "outcomes": {
+    "Iteration1216": "partial",
+    "Iteration1217": "partial",
+    "Iteration1218": "interrupted",
+    "Iteration1219": "completed"
+  },
+  "canonical_body_hashes": {
+    "Iteration1216": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d",
+    "Iteration1217": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986",
+    "Iteration1218": "fcaf809fb433b49b21b2212074fcbed977a8715149371b6b53577b204e54f8ba",
+    "Iteration1219": "3103d727722475e1ce5397223eb8d787bab9d3420dc9743f17928f49758b3ed7"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [
+    1218
+  ],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_budget": 3,
+  "first_unused_iteration": 1220,
+  "review_by_iteration": 1222,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "outcome": "Fitted-display causal loss/exact restoration and original six consumer routes supported at both scales. Original display-only pan/reflow invariant exercise remains absent; preserve completed1219 milestone and complete same-outcome proof. No production regression alleged.",
+  "remaining_acceptance": [
+    "Deep same-page display-only gameplay/page/delivery comparisons across ordinary pan/inverse pan with intentional camera difference separated",
+    "Controlled same-page fitted display reflow/refresh/restoration with ordinary running-clock semantics",
+    "Join remaining phases with retained full matrix on one final pre/post-pinned revision"
+  ],
+  "review_path": "reviews/review-RE-C055-r2.md",
+  "review_sha256": "ae1ef556618e54338627bd51286f37db292614354a2799ce3e3a69cd5d1ff2fa",
+  "archived_task_plan": "reviews/archive/RE-C055/task-plan-r2.md",
+  "archived_task_plan_sha256": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302",
+  "archived_reports": "reviews/archive/RE-C055/iteration-reports-through-r2.md",
+  "archived_reports_sha256": "fd3d8dd375efaeddf2ee9a9d28b13aa2bf0a9f7393471f8767328d99865442e0",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_revision_disposition": "reviews/archive/RE-C055/revision1-closure.json",
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact."
+}

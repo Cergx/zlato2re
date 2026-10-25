@@ -962,10 +962,15 @@ cover 13 source entries, 16 archives, and two members; the manifest separately
 lists 10 source hashes. Attempt1's harness import failure remains separately
 retained. The independent r2 review accepted this fitted-edge causal proof but
 found display-only pan/inverse-pan and controlled same-page reflow/refresh/
-restoration invariants untested. C055 acceptance remains unmet under active r3;
-see `runs/iteration1219-c055-display-edge/report-correction.md`. This proves
-bounded PORT_ONLY fitted presentation, not native font/panel parity or whole-
-project completion. Non-fitted callers retain source-space composition.
+restoration invariants untested. That historical r2 gap motivated the final
+Iteration1220 matrix; its attempt1 was a harness failure caused by requiring
+running `GameClock` object identity, not a pan result. Corrected attempt2
+passed the pinned pan/inverse-pan and same-page reflow/restoration checks at
+both scales. The independent r3 recovery review closed C055 COMPLETED with
+`acceptance_met:true` and `project_complete:false`; see
+`reviews/review-RE-C055-r3-recovery.md`. This proves bounded PORT_ONLY fitted
+presentation, not native font/panel parity or whole-project completion.
+Non-fitted callers retain source-space composition.
 
 This is **bounded command/state projection, not complete quest execution**.
 Actual Ivlis/world/script invocation, full wire records and persistence remain

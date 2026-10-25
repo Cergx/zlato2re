@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C055",
+  "old_revision": 1,
+  "next_revision": 2,
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1216,
+    1217,
+    1218
+  ],
+  "source_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f22b843263c738267199b57687f4f95fed1ef068c8477b68c503ce330bc9802e",
+    "AUTONOMOUS_RE_REPORTS.md": "51d83f3e5fded8b5096b4e98b7873e416f335ec8e97a27e901e5a076d26973b9"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C055/task-plan-r1.md",
+      "sha256": "f22b843263c738267199b57687f4f95fed1ef068c8477b68c503ce330bc9802e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C055/iteration-reports-through-r1.md",
+      "sha256": "51d83f3e5fded8b5096b4e98b7873e416f335ec8e97a27e901e5a076d26973b9"
+    }
+  ],
+  "nonowner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "be52f31b1110840931321f7c8630273351aa9fc6a79e43261bbf114dcae3d854",
+    "reviews/workflow-status.json": "ec1ae660cb36f2ac807dee224edca39c7476453ebc89e9d6b459ca945afc458a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c0486e24fb2e6e656aac2061eaaf7f163df15af45789e87d19f0dd74e99b355f",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "e9e352bded097709cc0460cb812e6b971abcbf6b2425be00aea35a751b39fe52"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "pending_status_owner": "default",
+  "prior_activation_receipt": "reviews/transitions/RE-C054-to-RE-C055.json"
+}

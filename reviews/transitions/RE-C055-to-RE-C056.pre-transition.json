@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "pre-transition-recovery",
+  "transition_id": "RE-C055-to-RE-C056",
+  "closed_cycle": "RE-C055",
+  "next_cycle": "RE-C056",
+  "decision": "close_completed",
+  "archive_before_reset": true,
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C055/task-plan-r3.md",
+      "sha256": "ff8bc6924a4400043e1308d278317407f19e5e33ae3c477bb121101160fbcd40"
+    },
+    {
+      "path": "reviews/archive/RE-C055/iteration-reports.md",
+      "sha256": "42366f891980e18e2caa6fd9b761a135e18bea16129d5893bd4b57099b9eeca0"
+    },
+    {
+      "path": "reviews/archive/RE-C055/closure.json",
+      "sha256": "1cd59e406be2e5191dec52039a46a5687c09516658895d443594c41a6bf6beff"
+    }
+  ],
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ff8bc6924a4400043e1308d278317407f19e5e33ae3c477bb121101160fbcd40",
+    "AUTONOMOUS_RE_REPORTS.md": "42366f891980e18e2caa6fd9b761a135e18bea16129d5893bd4b57099b9eeca0",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "550470428e1e3dae96dd0744333e361936c039159c83b509b17c370f3b75368b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "687a2d395c4e5d90d7bc04de65a0ebcd3d8f45c5987165290480130e390f6dbc"
+  },
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "24fa2f7edb5dd0265472f8e53694e46c79506474c3a40de572c8ce58bbbcc635",
+    "reviews/workflow-status.json": "e0122d5df50879d90a3ee445dc74e5b8a367828e7e3182b74d2fea55d648baca",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c0486e24fb2e6e656aac2061eaaf7f163df15af45789e87d19f0dd74e99b355f",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3"
+  },
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C055/iteration-reports-through-r1.md": "51d83f3e5fded8b5096b4e98b7873e416f335ec8e97a27e901e5a076d26973b9",
+    "reviews/archive/RE-C055/iteration-reports-through-r2.md": "fd3d8dd375efaeddf2ee9a9d28b13aa2bf0a9f7393471f8767328d99865442e0",
+    "reviews/archive/RE-C055/revision1-closure.json": "8f9bb011d3c61fe5d26c2a3b0057f8d589ca494982dd66b8bc340f0e335e7fdf",
+    "reviews/archive/RE-C055/revision2-closure.json": "def6e8da720c619710c75fde5dba8251b022e7f9c18def16422bfae31a7e21ef",
+    "reviews/archive/RE-C055/revision2-verification.json": "0f84c88734118c5d4deab34a8b012339413679a9610f6107b8f3180892021e5a",
+    "reviews/archive/RE-C055/revision3-verification.json": "89c8fdc36df60f356a6528be01884c742a91657f959b8ac827f6c3e0d2228442",
+    "reviews/archive/RE-C055/task-plan-r1.md": "f22b843263c738267199b57687f4f95fed1ef068c8477b68c503ce330bc9802e",
+    "reviews/archive/RE-C055/task-plan-r2.md": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302"
+  },
+  "preserved_iterations": [
+    1216,
+    1217,
+    1218,
+    1219,
+    1220
+  ],
+  "recorded_outcomes": {
+    "1216": "partial",
+    "1217": "partial",
+    "1218": "interrupted",
+    "1219": "completed",
+    "1220": "completed"
+  },
+  "canonical_iteration_body_sha256": {
+    "1216": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d",
+    "1217": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986",
+    "1218": "fcaf809fb433b49b21b2212074fcbed977a8715149371b6b53577b204e54f8ba",
+    "1219": "3103d727722475e1ce5397223eb8d787bab9d3420dc9743f17928f49758b3ed7",
+    "1220": "81c612b9dc68c4adc1975adfeef14a2c25f4226c7e4eab377096c53a2eaf18c6"
+  },
+  "review_path": "reviews/review-RE-C055-r3.md",
+  "review_sha256": "e1b94a959f16b94584723c6cf5268dfedd8de380875ce79702f920237bd677e6",
+  "application_owner": "default",
+  "reviewer_must_not_apply": true
+}

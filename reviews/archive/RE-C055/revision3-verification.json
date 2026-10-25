@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "same_cycle_revision_verification",
+  "cycle_id": "RE-C055",
+  "old_revision": 2,
+  "new_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "archived_plan_byte_exact": true,
+  "archived_reports_byte_exact": true,
+  "active_reports_only_machine_header_changed": true,
+  "active_reports_after_first_newline_byte_exact": true,
+  "original_dependent_checkpoints_unchanged": true,
+  "original_observable_acceptance_unchanged": true,
+  "canonical_body_sha256": {
+    "Iteration1216": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d",
+    "Iteration1217": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986",
+    "Iteration1218": "fcaf809fb433b49b21b2212074fcbed977a8715149371b6b53577b204e54f8ba",
+    "Iteration1219": "3103d727722475e1ce5397223eb8d787bab9d3420dc9743f17928f49758b3ed7"
+  },
+  "outcomes": {
+    "Iteration1216": "partial",
+    "Iteration1217": "partial",
+    "Iteration1218": "interrupted",
+    "Iteration1219": "completed"
+  },
+  "preserved_starts": [
+    1216,
+    1217,
+    1218,
+    1219
+  ],
+  "unfinished_iterations": [],
+  "report_reset": false,
+  "reporter_required": false,
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "9ea600b950ae72a4b892df640eeed0f0a45d1c462b686d019985987d2de48bf5",
+    "reviews/workflow-status.json": "964ff3854581af12b9361b71602373cffdca94c78ce63aa9dd0dbc8db97a45df",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c0486e24fb2e6e656aac2061eaaf7f163df15af45789e87d19f0dd74e99b355f",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "e9e352bded097709cc0460cb812e6b971abcbf6b2425be00aea35a751b39fe52",
+    "replay/README.md": "544099d664851782d088ada4dbadad3a5ac951b2df1facf820f08511d2c25069"
+  },
+  "artifact_checks": {
+    "six_final_routes": [
+      "viewer-scale1",
+      "ablation-scale1",
+      "scene-invalidation-scale1",
+      "viewer-scale2",
+      "ablation-scale2",
+      "scene-invalidation-scale2"
+    ],
+    "event_image_sha256_verified": 44,
+    "guarded_pointer_receipts_verified": 44,
+    "actual_display_captures_verified": 6,
+    "actual_display_phrase_mask_each_scale": {
+      "live": 1071,
+      "matching_disconnected": 0,
+      "matching_restored": 1071
+    },
+    "pre_post_pin_populations": {
+      "source_entries": 13,
+      "archive_entries": 16,
+      "member_entries": 2,
+      "manifest_source_entries": 10
+    },
+    "pre_post_compared_fields_unchanged": true,
+    "current_13_sources_and_harness_match_pins": true,
+    "original_foreground_identity_matches_all_six": true,
+    "six_clean_exits": true,
+    "pan_exercise_absent_from_all_44_pointer_actions": true,
+    "event_client_size_population": [
+      [
+        1920,
+        1009
+      ]
+    ],
+    "same_page_controlled_reflow_comparison_absent": true,
+    "scene_switch_offset_changes_not_pan_proof": true
+  },
+  "archive_hashes": {
+    "reviews/archive/RE-C055/task-plan-r2.md": "05aaa28844c733b8b461a0fb47c754bc8ef2a504ab55ace2e2bdcc0133ae5302",
+    "reviews/archive/RE-C055/iteration-reports-through-r2.md": "fd3d8dd375efaeddf2ee9a9d28b13aa2bf0a9f7393471f8767328d99865442e0",
+    "reviews/archive/RE-C055/revision2-closure.json": "def6e8da720c619710c75fde5dba8251b022e7f9c18def16422bfae31a7e21ef"
+  },
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ff8bc6924a4400043e1308d278317407f19e5e33ae3c477bb121101160fbcd40",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "550470428e1e3dae96dd0744333e361936c039159c83b509b17c370f3b75368b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "687a2d395c4e5d90d7bc04de65a0ebcd3d8f45c5987165290480130e390f6dbc",
+    "AUTONOMOUS_RE_REPORTS.md": "b0c2cc829d481cd266f559d058506077c93683c3b18cfc91c2ca5de3eeec7c81",
+    "reviews/review-RE-C055-r2.md": "ae1ef556618e54338627bd51286f37db292614354a2799ce3e3a69cd5d1ff2fa"
+  },
+  "reviewer_limits": "Retained artifacts, actual images, mechanical hash/accounting/document checks only. No new RE/runtime/tests/builds, workflow application, agents, stage, commit or driver. Parent performs lifecycle helper verification/application."
+}

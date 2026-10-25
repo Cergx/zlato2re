@@ -1,154 +1,161 @@
-<!-- re-plan {"cycle_id":"RE-C055","revision":1,"status":"active","type":"readable fitted dialogue presentation","global_milestone":"G6","baseline_iteration":1215,"review_baseline":1215,"N":3,"latest_review":"reviews/review-RE-C054-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C056","revision":1,"status":"active","type":"live-owner inventory HUD access","global_milestone":"G3","baseline_iteration":1220,"review_baseline":1220,"N":4,"latest_review":"reviews/review-RE-C055-r3.md"} -->
 
-# RE-C055 — Readable current dialogue in the fitted L1_3 player
+# RE-C056 — Inventory HUD input reaches the live current owner
 
 ## Coherent outcome and accounting
 
-Make the existing source-backed current Kotar phrase and supported reply text
-readable at ordinary fitted scales1/2, synchronized with the existing live
-presentation and choices. Keep the actual fitted scene dimensions, source text,
-admission and gameplay semantics. This is PORT_ONLY presentation accessibility,
-not native typography/panel parity, a new dialogue VM or a second transcript.
+Recover ONE real inventory GPanel object/action and connect its fitted scene
+hit to the existing calculated live-owner inspection consumer. Ordinary player
+input must expose the current Hero owner's records before/after the earned
+Kotar grant, not merely toggle a static art sample or saved-wallet preview.
+Reuse existing inspection/detail and fit conventions. This is bounded
+native-backed action association plus PORT_ONLY read-only presentation, not a
+native inventory layout clone, item use/equip, trade or general inventory engine.
 
-C055r1/G6,N3,baseline/review1215,zero starts;first unused1216,
-review by1218 or a standing early criterion. Normally combine required producer
-audit, bounded implementation and actual intended-consumer proof across this
-interval; do not turn each query into an iteration or spend N as a quota.
-Hard maximum10 unique starts includes every failed/interrupted start.
+C056r1/G3,N4,baseline/review1220,zero starts. First unused1221;review by1224
+or a standing early criterion. Every substantive/failed/interrupted start counts;
+hard maximum10 in this cycle. N is one dependent interval,not four one-query tasks.
+No substantive C056 work before verified activation and closed-C055 reporting.
 
-C054 CLOSED COMPLETED finalr3/G1,acceptance_met:true,1210–1215=6/10:
-four PARTIAL1210–1213 and COMPLETED1214/1215,no unfinished/failed/interrupted/
-research-only IDs. Final interval1215=1/3;four cycle starts intentionally unused.
-Full final BOTH-scale six-route dismissal/re-entry matrix and original foreground
-identity-bound restoration accepted. All canonical bodies/prior revision outcomes
-are preserved;not native cancellation/audio-stop or whole-project completion.
-C053/C052 stay PARTIAL;all parked outcomes retain original verdicts.
+C055 CLOSED COMPLETED finalr3/G6,acceptance_met:true,1216–1220=5/10:
+1216/1217 PARTIAL,1218 INTERRUPTED,1219/1220 COMPLETED;no unfinished IDs.
+Final interval1220=1/3;five cycle starts intentionally unused. Final BOTH-scale
+same-page pan/inverse-pan,reflow/refresh/exact restoration and full six-route
+consumer acceptance met. Original/prior archives and canonical bodies preserved.
+C054 remains completed;C053/C052 and all other parked verdicts unchanged.
+Whole project incomplete;C056 is not C055 receipt/layout repair or a renamed
+weight/capacity,merchant/equipment,Journal-input,native-repeat or save campaign.
 
 ## Concrete anchors and necessary reuse
 
-- Actual1215 initial-page screenshots show tiny scene-overlay text while primary
-  choice/dismiss buttons remain readable. Realized scene sizes990×743/495×371
-  depend on available client space;these are observations,not new fixed defaults.
-- replay/input_play.py:refresh currently draws dialogue at2353–2370 before final
-  fit/resize at2443–2444. overlay_dialogue and _wrap_dialogue already own UI-font
-  text drawing/wrapping. Audit all affected refresh branches/callers before editing.
-  Prefer one correctly display-space overlay,not two divergent renderers or a
-  duplicate stateful transcript. Preserve non-fitted/caller behavior intentionally.
-- presentation.content is the live admitted/current page. Existing packaged SDB
-  resolution,HeroName expansion,calculated keys,choice/selectable rules,delivery
-  generation and epoch-bound callbacks remain authoritative. Do not render a
-  captured paragraph or call the VM just to paint a frame.
-- Existing fit_render_size,primary controls,scrollable secondary details,HUD/
-  hint coordinate mapping and ordinary refresh are reusable. Keep scale2 half-size
-  semantics and full viewport framing;do not make text readable by enlarging the
-  scene,changing requested scale,cropping more or hiding required controls.
-- Reuse C054's saved original mainloop,serial routes,actual pointer/HWND/PID guards,
-  pre/post pins,original foreground identity capture/revalidation/postcheck and
-  normal visible Quit. Extend the retained observing recipe only as needed;no new
-  general harness/framework,driver or UI service.
+- replay/ui_panel.py:parse_objects/load_ui/rect_of already consume packaged
+  GPanel declarations;gpanel_journal_control establishes ONLY Journal object5.
+  Inventory object ID,action dispatch and ordinary native response are UNKNOWN.
+  Do not infer them from neighboring pixels,icon appearance or Journal constants.
+- replay/input_play.py:toggle_inventory,inventory_caption,
+  refresh_inventory_detail_controls and select_inventory_record already consume
+  current_person_owner and immutable owned records. Their separate ART SAMPLES,
+  saved-owner and SEF previews are not the live owner. Reuse this consumer;do not
+  create a second inventory model/window/cache or silently relabel samples.
+- Existing HUD fit_render_size,rendered-photo hit mapping,current scene guards,
+  Journal dispatch and visible buttons are reusable patterns,not evidence that
+  inventory shares the same object/callback/key. Audit affected callers first.
+- Current fresh modeled Hero owner holds812/1000;the supported earned farewell
+  adds1019/1 once. These are independently retained source/native contracts;
+  no fresh grant/weight/name research is needed for this input-to-consumer link.
+  Bootstrap/name/admission remain captured/calculated/PORT_ONLY as documented.
+- C0551220 attempt2 supplies original-mainloop/serial pointer/HWND/PID guards,
+  before/after pins,identity-bound foreground restoration and clean visible Quit.
+  Reuse the observing recipe selectively;do not inherit unrelated arms as mandatory
+  new subsystem work or create another framework/driver. Preserve failed attempts.
 
 ## Dependent work and checkpoints
 
-1. **Establish the real presentation-space contract and baseline.**
-   Inspect current page→composite→fit→PhotoImage and all affected overlay callers.
-   Retain before screenshots and source text for initial0x40A2/0x3551 and a longer
-   supported multi-reply page at both fitted scales. Name box/font/wrapping bounds
-   in final displayed pixels and how complete supported text remains accessible.
-   Inspect existing font/layout conventions;do not introduce speculative native
-   coordinates. Establish source/text ownership through the existing live producer.
-2. **Implement the bounded readable display path.**
-   Paint current supported text at a readable display-space size with wrapping
-   within the actual displayed scene. Avoid silent phrase/reply truncation for the
-   supported route. If the existing overlay cannot fit a supported page,provide
-   the smallest existing-pattern access to its remaining text rather than shrinking
-   the font back to unreadable pixels or silently dropping lines.
-   Keep one page owner and exact selectable/PORT_ONLY reply distinctions. Closed,
-   dismissed,refused and invalidated presentation must show no stale phrase.
-   No gameplay state,clock,quest,owner or camera mutation from display-only work.
-   Preserve ordinary buttons,HUD hit mapping and non-fitted rendering behavior.
-3. **Prove the final intended consumer,not an enlarged offline crop.**
-   On one finite final pinned revision,inside the original real Tk mainloop at
-   fitted scales1/2,actual pointer input admits the initial page,reads its complete
-   phrase/reply,advances to the longer branching page,uses supported choices to
-   ordinary earned close/dated Journal,then exercises retained repeat. Capture
-   actual desktop/client screenshots showing readable text,complete supported
-   page access and reachable choice/dismiss/Quit controls at unchanged fit policy.
-   Exercise initial dismiss→clear→ordinary same-session re-entry and resource-scene
-   invalidation:old text must disappear and fresh page ownership remain correct.
-   Compare deep saved gameplay snapshots across display-only refresh/pan/reflow;
-   compare expected earned changes separately,not under non-mutation invariants.
-   Disconnect ONLY the new display publication edge:actual page admission must no
-   longer produce the readable output while the same source/page remains live.
-   Restore the exact edge and ordinary same-session refresh/action must restore
-   readable output. Separately withhold a real required source text/member through
-   a scoped project-local input intervention;ordinary entry must refuse without
-   stale/captured/default text or gameplay mutation. Restore exact input and retry
-   ordinarily in that session. Reuse strict producer/errors;do not replace the
-   whole resolver or seed a page. Combine these phases when safe,not one start/arm.
+1. **Establish the actual action and required producer.**
+   Inspect existing GPanel/native-action evidence and packaged declarations through
+   the existing resolver. Select one inventory control by exact source identity.
+   Trace its actual caller/dispatch to the inventory action;confirm ordinary native
+   input/visible response in a bounded screenshot-gated disposable session where
+   retained evidence does not already establish it. Record object geometry,source
+   bytes/action identity and supported interaction context together. No broad UI
+   census or guessed literal binding. Source/static observation alone is intermediate
+   if ordinary native association remains unknown. Do not require full native
+   inventory item layout,selector or action implementation to bind one opener.
+2. **Connect the proven input to the existing live-owner consumer.**
+   Add only the supported object/action path using current fitted-photo mapping
+   and existing toggle/current-owner inspection. Ensure ordinary activation makes
+   the live owner rows actually reachable/readable,not only an invisible state flag
+   or the samples canvas. Keep PORT_ONLY/read-only labels. Preserve existing visible
+   button/V behavior and separate saved/SEF previews;no alias to preview-only data.
+   Refuse unavailable source/owner/retired scene without stale records or mutation.
+   Do not copy Journal context rules without auditing the actual consumer.
+3. **Prove actual intended-consumer behavior on one final revision.**
+   At BOTH fitted scales1/2 inside saved original Tk mainloops,use actual guarded
+   pointer input on the source-backed HUD inventory hit,observe initial live812
+   owner rows,ordinary close/reopen,then supported Kotar progression/earned close
+   and the same HUD action exposing1019/1 beside812/1000. Select1019 through the
+   existing supported record control and observe its supported detail;no new
+   weight/capacity acceptance campaign. Reopen must show live owner,not a stored
+   pre-grant panel. After ordinary pan,repeat current-camera HUD hit and preserve
+   camera/gameplay except the intentional pan. Capture actual desktop/client
+   images with readable rows/detail and reachable normal Close/Quit.
+4. **Join causal/refusal/lifecycle checks to the consumer proof.**
+   Disconnect ONLY the new HUD action-to-consumer edge;the same actual HUD input
+   must fail to expose the owner while the original visible inventory control
+   still works. Restore the exact edge and retry the same HUD input ordinarily in
+   that session. Separately withhold/corrupt the real required object declaration
+   or source member with a scoped project-local intervention;verify fail-closed,
+   exact source restoration and ordinary same-session retry without private cache
+   reset or whole-resolver substitution. Exercise unavailable/retired owner and
+   scene invalidation:old HUD callbacks must not reopen stale records or mutate
+   owner/script/quest/diary/delivery. Retain ordinary dialogue/Journal continuation.
+   Expected earned changes are separate from access-only non-mutation assertions;
+   ordinary running clock advancement is not a defect.
 
 ## Observable acceptance and verification
 
-Completed requires real desktop legibility at BOTH fitted scales for initial,
-longer branching,farewell and retained-repeat pages;complete supported text access;
-unchanged source/selectability/gameplay semantics;correct clear/refusal/invalidation;
-causal display-edge restore and real source-input refusal/exact restore/retry.
-Source lines printed to a log,top-level flags,a larger screenshot export or a
-fixture rendering alone do not substitute for this ordinary consumer outcome.
-Native pixel/layout parity is outside scope and must not be implied.
+Completed requires a source/native-confirmed inventory object/action AND the
+ordinary both-scale HUD→current-owner inspection outcome above,including initial/
+earned state,close/reopen,current-camera mapping,causal exact restoration,real
+required-input refusal/exact restoration/retry and scene/owner lifecycle safety.
+An object dump,static screenshot,boolean toggle,art-only preview,hand-called
+inspector or offline fixture alone does not satisfy the consumer outcome.
+If the native/source route differs from the working hypothesis,correct the method
+within this outcome;do not manufacture native parity or silently narrow acceptance.
 
-Pin relevant production sources,harness,source archives/members and any admitted
-text/name inputs BEFORE execution and AFTER;name finite populations accurately.
-Capture original foreground HWND/owner PID/image BEFORE viewer construction/input,
-revalidate identity immediately before restore,and record post-restore identity.
-Keep target-PID pointer guards,normal visible Quit,original-mainloop return,
-destroyed root,zero callback errors and input/cursor restoration for every route.
-Preserve distinct failed attempt paths;inspect receipts before diagnosing delivery.
-Builder continuity pins do not prove exact generation unless actually established.
+Deep saved access-only signatures cover owner identity/items/RNG,money,script map,
+quest/diary/pending rows,delivery/page/presentation and camera. Isolate intentional
+camera movement and normal clock progression. Do not demand frozen immutable-clock
+object identity,freeze time,seed a private page/owner or fabricate an input.
 
-Meaningful regressions may cover fit/wrapping/complete-content/lifecycle boundaries,
-not source text/wiring or mock echoes. Parent runs changed paths and existing
-relevant suites after implementation;actual consumer smoke remains mandatory.
-After proof update replay/README.md with exact fitted display policy and limits.
-No optimization claim without measured baseline/comparison;legibility is the goal.
+Pin relevant production/harness/declarations/archives/member and admitted inputs
+BEFORE and AFTER final execution;name each finite population accurately. Capture
+original foreground HWND/process identity before viewer construction/input,
+revalidate immediately before restoring and record matching post-restore identity.
+Target-PID/HWND guard every pointer action;serial routes,normal visible Quit,
+original-mainloop return,destroyed root,zero callback/harness errors and restored
+input/cursor are required. Do not overwrite distinct attempts or prove generation
+merely from builder continuity. No native runtime by this reviewer.
+
+Default verifies changed paths and existing relevant suites after implementation;
+actual visible consumer smoke is mandatory. New permanent tests only for meaningful
+consumer boundaries/invariants,not wiring/text echoes. Update replay/README.md with
+exact supported inventory HUD action,contexts,live-owner/read-only limits after proof.
+Optimization unmeasured unless an actual baseline/comparison is retained.
 
 ## Boundaries, review and safety
 
-No new native experiment is required for this PORT_ONLY rendering outcome.
-No native font/panel/callback parity,natural admission,arbitrary dialogue cancel,
-audio-stop,world rollback,general renderer/depth/occlusion redesign or full VM.
-No C054 receipt repair,C053/C052 acceptance reopening,clock redesign,Journal input
-campaign,actor appearance,trade/equipment,travel/world continuity or save campaign.
-All prior parked IDs/outcomes remain parked;whole project incomplete.
+No native inventory layout/selector/equipment/use/trade/weight-capacity recovery,
+natural actor identity/admission,full VM,travel/world/save restoration,renderer
+redesign or new general UI service. No parked C039/C040/C045/C049/P382/C052/C053,
+native-repeat or receipt-polish revival. Existing partial verdicts stay partial.
+Native input must use current screenshot/identity gates and disposable work only.
 
-Review at three starts since1215/by1218,or early ONLY on achieved outcome,materially
+Review by1224/four starts since1220,or early ONLY on achieved outcome,materially
 invalidated route/scope,necessary protected-file change or repeated equivalent
-failures without useful in-plan alternative. Default may repair local queries/
-harnesses/callers and follow required producers within target without review per
-obstacle. At ten total starts close honestly;never rename to escape accounting.
-Resolve host paths with automation.host_paths,guard each mutation,immutable roots
-untouched,runtime changes only disposable/work and controlled outputs under runs/.
-Apply matching skills and live STOP/mode/single-primary/accounting/reporting gates.
-No new approval gate,blind input,UAC bypass,driver,watcher or model-route change.
+failures without useful in-plan alternative. Local query/harness repairs,required
+producers and method changes remain default's work,not reviews per obstacle.
+At10 total starts close honestly;never rename or discard accounting to gain budget.
+Resolve host paths through automation.host_paths;guard every mutation inside
+project_root/outside protected inputs;game/runtime changes only disposable/work.
+Common live STOP/mode/single-primary/accounting/review/reporting gates apply.
+No new permission gate,UAC bypass,blind native input,driver,watcher or role change.
 Only operator clears STOP. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 
-## Transition and parent handoff
+## Genuine-cycle handoff
 
-Review:reviews/review-RE-C054-r3.md;decision:close_completed,C054 acceptance true.
-Final C054r3 plan/ALL six canonical reports archived VERBATIM BEFORE reset:
-reviews/archive/RE-C054/task-plan-r3.md
-reviews/archive/RE-C054/iteration-reports.md
-Closure:reviews/archive/RE-C054/closure.json.
-Recovery:reviews/transitions/RE-C054-to-RE-C055.pre-transition.json.
-Verification:reviews/archive/RE-C054/pre-reset-verification.json.
-Required closed-C054 reporter inputs:reviews/archive/RE-C054/reporter-inputs.json.
-Ready genuine-cycle receipt LAST:reviews/transitions/RE-C054-to-RE-C055.json.
+Review:reviews/review-RE-C055-r3.md;closed C055 archives:
+reviews/archive/RE-C055/task-plan-r3.md,iteration-reports.md,closure.json.
+Prior revision inputs/dispositions remain immutable. Recovery:
+reviews/transitions/RE-C055-to-RE-C056.pre-transition.json.
+Pre-reset verification:reviews/archive/RE-C055/pre-reset-verification.json.
+Ready transition receipt LAST:reviews/transitions/RE-C055-to-RE-C056.json.
+Closed-C055 reporter inputs:reviews/archive/RE-C055/reporter-inputs.json.
 
-Default verifies NEW authentic bridge/real agent_id,verify-transition,aligns factual
-STATE/sole NEXT at1215 to completed C054 plus C055r1/G6,N3,zero starts,first1216/
-reviewby1218,then activates. Complete ONE fresh existing @task closed-C054 reporter
-with fresh parent-clock recorded_utc,verify actual bridge and unique complete result,
-acknowledge BEFORE1216. Clarify source-pin populations:pre/post13,manifest10.
-No duplicate review. Recheck shared gates before beginning successor RE.
-Reviewer does not edit STATE/status/RESULTS_RU/evidence/implementation/LOOP,apply
-transition,report,run RE/runtime/tests/builds,spawn,stage or commit.
-Parent performs lifecycle checks after owner completion.
+Default verifies authentic fresh bridge role/definition/success/actual usage/
+nonempty result and actual agent_id,then verify-transition,aligns factual
+STATE/sole NEXT at1220 and activates. Dispatch ONE existing @task closed-C055
+reporter after activation;verify unique complete result/bridge and acknowledge
+BEFORE1221. No application,reporter,RE/runtime/tests/builds,other agents,
+staging,commit,STOP/driver change by reviewer. STATE/status/RESULTS_RU/evidence/
+implementation/LOOP unchanged. Parent performs lifecycle checks after owners finish.

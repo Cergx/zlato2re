@@ -1,66 +1,47 @@
-<!-- re-reports {"cycle_id":"RE-C055","revision":1,"review_baseline":1215,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C056","revision":1,"review_baseline":1220,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C055r1/G6,N3,baseline/review1215,zero starts;first unused1216,
-review by1218 or standing early criteria. Distinct readable fitted current
-source-backed L1_3 dialogue at scales1/2,not native typography/panel parity.
-Required presentation/source/fit audit feeds bounded implementation and actual
-both-scale consumer/refusal/ablation-restoration/continuation verification.
+RE-C056r1/G3,N4,baseline/review1220,zero starts/reports.
+First unused1221;reviewby1224 or standing early criterion.
+Outcome:one source/native-confirmed inventory GPanel action reaches the existing
+calculated live-owner inspector,not static art/saved-wallet/SEF previews.
+Inventory object ID/action remains UNKNOWN pending required-source/native recovery.
+No native inventory-layout/equipment/trade/weight-capacity or parked-cycle claim.
 
-C054 CLOSED COMPLETED finalr3/G1,acceptance_met:true,1210–1215=6/10:
-four PARTIAL1210–1213 and COMPLETED1214/1215,no unfinished/failed/interrupted/
-research-only IDs. Original baseline1209,final review1214/N3,final interval1/3.
-Four total starts intentionally unused;do not spend a quota or reopen the cycle.
-Final six-route actual-Tk matrix supports repeated first-page dismissal/re-entry,
-saved gameplay invariants,later/earned/dated-diary/repeat continuity,clear-edge
-ablation/exact restore,real source refusal/recovery and stale scene/callback refusal.
-Original external foreground owner captured BEFORE viewer construction/input,
-revalidated immediately BEFORE restore and postchecked in all six routes.
-44 target-bound pointer actions,38 event-image hashes,20 individual retained-
-callback deep comparisons and six clean visible-Quit exits independently checked.
-Pre/post pins bracket execution unchanged:13 sources,16 archives,two members;
-manifest separately pins10 sources. Corrected builder continuity hash does not
-prove exact exercised-harness generation.1215 audio exits16 zero/six1 establish
-termination only;1214's17 zero/five1 remains distinct. No full-playback/native
-cancellation/audio-stop,world rollback,natural admission or project-completion claim.
+C055 CLOSED COMPLETED finalr3/G6,acceptance_met:true,1216–1220=5/10:
+1216/1217 PARTIAL,1218 INTERRUPTED,1219/1220 COMPLETED;no unfinished IDs.
+Final interval1220=1/3;five cycle starts intentionally unused.
+Final BOTH-scale actual-Tk consumer matrix includes same-page pan/inverse-pan,
+fitted reflow/refresh/exact desktop restoration,causal fitted-display loss/exact
+restore,real-source refusal/exact restoration/retry and retained full ordinary
+dismissal/reentry/earned/repeat/invalidation continuity. PORT_ONLY,not native
+font/panel/admission/audio/world parity or whole-project completion.
+Attempt1 clock-identity assertion remains a harness failure,not a pan result.
+1218 stays interrupted;1219 broad prose/count error is qualified,not rewritten.
 
-Final C054r3 plan and ALL six canonical starts/reports archived VERBATIM BEFORE reset:
-reviews/archive/RE-C054/task-plan-r3.md
-reviews/archive/RE-C054/iteration-reports.md
-reviews/archive/RE-C054/closure.json
-Byte equality,six canonical body hashes,all outcomes,prior revision artifacts,
-nonowner hashes and successor metadata verified before reset:
-reviews/archive/RE-C054/pre-reset-verification.json.
-Archived final plan's five-start snapshot remains historical;closure reconciles six
-without changing any canonical report. Prior revision closures remain cycle_closed:false.
+Final C055r3 plan and ALL five starts/canonical bodies archived VERBATIM BEFORE reset:
+reviews/archive/RE-C055/task-plan-r3.md
+reviews/archive/RE-C055/iteration-reports.md
+reviews/archive/RE-C055/closure.json
+Prior revision artifacts preserved unchanged. Byte equality,all body hashes,
+outcomes,prior archives,nonowner hashes and successor metadata verified first:
+reviews/archive/RE-C055/pre-reset-verification.json.
+Final plan's four-start snapshot stays historical;closure reconciles five.
 
-Review:reviews/review-RE-C054-r3.md;decision:close_completed.
-Recovery:reviews/transitions/RE-C054-to-RE-C055.pre-transition.json.
-Ready genuine-cycle receipt LAST:reviews/transitions/RE-C054-to-RE-C055.json.
-REQUIRED closed-C054 reporter inputs:reviews/archive/RE-C054/reporter-inputs.json.
-Default verifies authentic bridge role/identity/success/actual usage/nonempty result,
-records actual agent_id,verify-transition,aligns factual STATE/sole NEXT at1215,
-then activates. ONE fresh existing @task closed-C054 reporter with fresh parent-clock
-recorded_utc;verify unique complete result/bridge and acknowledge BEFORE1216.
-Pending review/transition/reporting blocks RE;reviewer does not activate or acknowledge.
+Review:reviews/review-RE-C055-r3.md;decision:close_completed.
+Recovery:reviews/transitions/RE-C055-to-RE-C056.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C055-to-RE-C056.json.
+REQUIRED closed-C055 reporter inputs:reviews/archive/RE-C055/reporter-inputs.json.
+Default verifies authentic bridge role/identity/success/actual usage/nonempty result
+and actual agent_id,then verify-transition,aligns factual STATE/sole NEXT at1220,
+activates C056 and completes ONE fresh existing @task closed-C055 reporter.
+Verify unique complete result/bridge and acknowledge BEFORE1221.
+Pending review/transition/reporting blocks RE;reviewer does not apply or report.
 
-C053/C052 stay CLOSED PARTIAL;all earlier parked verdicts unchanged. C055 is not
-receipt repair or acceptance reopening. PORT_ONLY/native limitations remain.
-UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled. No user-only blocker,
-new permission gate,driver,scheduler or model-route change. Only operator clears STOP.
+C054 stays completed;C053/C052 and all other parked verdicts unchanged.
+No user-only blocker/new permission gate;UA-C023-ATTACH optional/dormant;
+UA-OMO-VERSION fulfilled. Common STOP/mode/single-primary/accounting gates apply.
 STATE/status/RESULTS_RU/evidence/implementation/LOOP untouched by reviewer.
 No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.
 Parent performs lifecycle checks after owner completion.
-
-<!-- re-start {"iteration": 1216, "iteration_id": "Iteration1216", "cycle_id": "RE-C055", "started_utc": "2026-10-25T10:14:34.902335+00:00"} -->
-
-<!-- re-report {"iteration": 1216, "iteration_id": "Iteration1216", "cycle_id": "RE-C055", "outcome": "partial", "body_sha256": "d1e5fc58b808f5a1ef32178e8d4e30913068efebc40f658693bbe457e180c11d"} -->
-Iteration1216 (RE-C055 r1/G6, first start since review baseline1215) PARTIAL. In replay/input_play.py, fitted ordinary L1_3 refresh now defers the current source-backed dialogue page and PORT_ONLY text until after fit_render_size, maps the existing dialogue box by measured horizontal/vertical fit ratios, redraws with the existing UI font, then applies the static HUD. Non-fitted composition remains unchanged. A real Tk consumer admitted the packaged initial Kotar page by actual pointer at scales1 and2, showed the supported reply label without selecting it, and exited through visible Quit. Desktop screenshots and manifests are under runs/iteration1216-c055-fitted-dialogue/; the observed display sizes were 990x743 and 495x371. Both manifests record foreground and cursor restoration, destroyed root, and zero callback errors. python replay/input_play.py self-check and py_compile passed after the implementation; python tests/test_dialogue.py passed 12/12. replay/README.md now records the exact policy and limits. No native game/DXWnd runtime. C055 acceptance remains incomplete: this run covered only the initial page, not branching, farewell, retained repeat, complete text access, clear/refusal, display/source ablation, or deep gameplay invariants. This smoke did not establish before/after source and asset pins; record and verify those for subsequent acceptance. The cycle and whole project remain open.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1217, "iteration_id": "Iteration1217", "cycle_id": "RE-C055", "started_utc": "2026-10-25T10:40:10.814383+00:00"} -->
-
-<!-- re-report {"iteration": 1217, "iteration_id": "Iteration1217", "cycle_id": "RE-C055", "outcome": "partial", "body_sha256": "7b73e6c9277ec05ad160547cea82aa73d6a82a5ae8d0529d3c4a9352bba64986"} -->
-Real-Tk consumer attempt2 reused the six-route C054 scenario at fitted sizes 990x743 and 495x371; manifest passed, including the initial page, later Kotar dialogue/farewell, retained repeat, full choice-control labels, source-failure refusal/recovery, clear-edge ablation and scene invalidation. Screenshots visibly show the complete long NPC utterance at both scales. Cursor/foreground restoration, root teardown and error checks passed. Pre/post pins unchanged for 13 sources, 16 archives and two members; no new audio output directories; no game/DXWnd launch. `tests/test_dialogue.py` passed 13/13; `replay/README.md` documents the fitted display-space layout. C055 fitted-display-edge ablation/restore and full intended-consumer acceptance remain open; iteration outcome PARTIAL.
-<!-- /re-report -->
