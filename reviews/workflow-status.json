@@ -2,37 +2,34 @@
   "schema": 1,
   "active_cycle": "RE-C054",
   "last_transition": {
-    "id": "RE-C054-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C054-r1-to-r2.json",
+    "id": "RE-C054-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C054-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C054",
-    "reason": "Iteration1214 completed the full C054 r2/G1 real-Tk consumer acceptance matrix at fitted scales 1/2; request the independent cycle disposition under the achieved-outcome early-review criterion.",
-    "agent_id": null
-  },
+  "review": null,
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C054",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C054-r1.md",
-    "receipt": "reviews/transitions/RE-C054-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C054/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C054-r2.md",
+    "receipt": "reviews/transitions/RE-C054-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C054/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261025T075229Z-6d585356",
+    "agent_id": "20261025T090632Z-a2d21c71",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1212,
+      "review_baseline": 1214,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1210,
         1211,
-        1212
+        1212,
+        1213,
+        1214
       ]
     }
   }

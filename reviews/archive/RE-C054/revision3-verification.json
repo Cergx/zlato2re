@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "status": "verified",
+  "recorded_utc": "2026-10-25T09:13:28.474155+00:00",
+  "cycle_id": "RE-C054",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "prior_revision": 2,
+  "next_revision": 3,
+  "factual_high_water": 1214,
+  "preserved_iterations": [
+    1210,
+    1211,
+    1212,
+    1213,
+    1214
+  ],
+  "canonical_body_hashes": {
+    "Iteration1210": "30dfbb3cdfc13bbdc9808bb017a53043800c7b39c422b652e9f80c3d2e8b4b0a",
+    "Iteration1211": "475e2908051cc1c0ca109232cba5ae48614739503cfd6c27a0ac756eb60c361e",
+    "Iteration1212": "6100b88fe06d6eba4b91fb33c17f8f27e5e988da0935740dfa7a58009f02a92d",
+    "Iteration1213": "1f63a6d7e14e5b0609da7c87a633432755860ef582b5e399fae44d01786f6b18",
+    "Iteration1214": "7a309057f97a8ecd2c9addc6608fd20477ea82b084fa46b0de53309ab945304e"
+  },
+  "verbatim_archives_verified": true,
+  "active_reports_changed_only_metadata": true,
+  "start_and_report_accounting_identical": true,
+  "original_dependent_work_and_acceptance_preserved": true,
+  "nonowner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "35f49276ab76d07f3baa8f5293468480fde9206635c9c21d137b6cbb713a018a",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "46e08716cf2a4b28f8239f323a3a10d271c2ee568702045e44a2866c279dc9c9",
+    "reviews/workflow-status.json": "935629f71e0493a3f1385392d8ff17159a892007a7297b299de86af9b2ceb843",
+    "evidence/client-dialogue-cs-20261004.json": "e6f2825a49265a9ffa5e4df2b1b17cddf8d31a1d08255e22b4cb76fd1a988840",
+    "replay/input_play.py": "d432e0fb919ff90ec7dabd0ad557bfdd38ec2b1174cec49c72767d32c5db58ed",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+  },
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "6871bd7c6a66aaef89edd1be8cb6a23e732e72393ddae92b90b34789b61265ed",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6dc5d708c7eb03fa216a6b6b2131e1ec23ea97a1ad9d92db213ab9cc43ef3de0",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "3508718d419ad906b668b78f64795b14d7af76a0d306e5de1805595fcabc09ca",
+    "AUTONOMOUS_RE_REPORTS.md": "a7bc38a2c21cfddc80729f6984a14566342d8e3dc335af7becbdfcd4ca135be4"
+  },
+  "review_path": "reviews/review-RE-C054-r2.md",
+  "review_sha256": "293978810046f54752c486a1ee6b08e3bea8de4415fed11a4eee559090555589",
+  "input_manifest": "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/manifest.json",
+  "input_manifest_sha256": "592cab7a0d6e1431dc4e335a453fd3c6571d8aa4bdcc70492b4738b9ac1b58ae",
+  "retained_evidence_audit": {
+    "routes": {
+      "viewer-scale1": {
+        "events": 11,
+        "pointer_actions": 12,
+        "target_identity": {
+          "pid": 14552,
+          "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "hwnd": 3146826,
+          "window_pid": 14552,
+          "thread_id": 16204
+        },
+        "prior_hwnd": 197738,
+        "after_hwnd": 197738,
+        "prior_foreground_identity_fields": [
+          "foreground_at_mainloop",
+          "foreground_before",
+          "foreground_after",
+          "foreground_restored"
+        ],
+        "audio_results": 8
+      },
+      "ablation-scale1": {
+        "events": 5,
+        "pointer_actions": 6,
+        "target_identity": {
+          "pid": 14552,
+          "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "hwnd": 7407842,
+          "window_pid": 14552,
+          "thread_id": 16204
+        },
+        "prior_hwnd": 197738,
+        "after_hwnd": 197738,
+        "prior_foreground_identity_fields": [
+          "foreground_at_mainloop",
+          "foreground_before",
+          "foreground_after",
+          "foreground_restored"
+        ],
+        "audio_results": 2
+      },
+      "scene-invalidation-scale1": {
+        "events": 3,
+        "pointer_actions": 4,
+        "target_identity": {
+          "pid": 14552,
+          "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "hwnd": 13043668,
+          "window_pid": 14552,
+          "thread_id": 16204
+        },
+        "prior_hwnd": 197738,
+        "after_hwnd": 197738,
+        "prior_foreground_identity_fields": [
+          "foreground_at_mainloop",
+          "foreground_before",
+          "foreground_after",
+          "foreground_restored"
+        ],
+        "audio_results": 1
+      },
+      "viewer-scale2": {
+        "events": 11,
+        "pointer_actions": 12,
+        "target_identity": {
+          "pid": 14552,
+          "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "hwnd": 7538914,
+          "window_pid": 14552,
+          "thread_id": 16204
+        },
+        "prior_hwnd": 197738,
+        "after_hwnd": 197738,
+        "prior_foreground_identity_fields": [
+          "foreground_at_mainloop",
+          "foreground_before",
+          "foreground_after",
+          "foreground_restored"
+        ],
+        "audio_results": 8
+      },
+      "ablation-scale2": {
+        "events": 5,
+        "pointer_actions": 6,
+        "target_identity": {
+          "pid": 14552,
+          "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "hwnd": 7604450,
+          "window_pid": 14552,
+          "thread_id": 16204
+        },
+        "prior_hwnd": 197738,
+        "after_hwnd": 197738,
+        "prior_foreground_identity_fields": [
+          "foreground_at_mainloop",
+          "foreground_before",
+          "foreground_after",
+          "foreground_restored"
+        ],
+        "audio_results": 2
+      },
+      "scene-invalidation-scale2": {
+        "events": 3,
+        "pointer_actions": 4,
+        "target_identity": {
+          "pid": 14552,
+          "image": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "hwnd": 6424760,
+          "window_pid": 14552,
+          "thread_id": 16204
+        },
+        "prior_hwnd": 197738,
+        "after_hwnd": 197738,
+        "prior_foreground_identity_fields": [
+          "foreground_at_mainloop",
+          "foreground_before",
+          "foreground_after",
+          "foreground_restored"
+        ],
+        "audio_results": 1
+      }
+    },
+    "screenshots": {
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/initial-kotar-before-dismissal.png": "00c03fc56503f29a14cfa88832964a45761363e051d9724c1a15adf507bc62e7",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/first-dismissal-clear.png": "51edacfb0906eb6119fc715df9c61785cdbc85cfa26caa9aedc43a77988b1c7a",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/first-same-session-reentry.png": "ece4e5a5506891f7328493c1d1135fe51d7341dcf75ac0a4fa430c7971e62a6b",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/second-dismissal-clear.png": "596b6d22bd4bb04b485cb094efb173840232a839873705030c8089e4844eb18f",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/second-same-session-reentry.png": "eab8fb4f66ff4c2d116d9a330a796801dd7c9fc32cbfd03e7546b43ba84f38dc",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/later-page-dismissal-refusal.png": "83aba7182fdd949dce426fe0e9036df1b1689eaeb36aa555b05fc26548c2ba97",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/later-page-31b3.png": "03103da6e637d86b3b36e5a8956fb7cc9a93e2898d87a527453766cc608f3a29",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/later-page-0052.png": "93728494263da76f74de83147431e0064a2bf8ce8a33f8443ee7c6d83a971e6a",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/calculated-farewell-before-close.png": "0e29ca4c8f9b689d46298c9e1109286bd2a8a425a3609bd43872962a3a1545d9",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/earned-close-after-quest-settlement.png": "0060d3be297a1fb1099907622a9c74675d0124d2a43136f993918f82af303f7c",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale1/retained-state-repeat-page.png": "bb9be24259408e2948243761ebb88c2da29fa9ac7e97a837c16d048aebd885e1",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale1/ablation-initial-page.png": "a8166bb213c05f9b88f9140da5b69f5e96c4aa7bfdc0209d7dd3a79daec4d48c",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale1/ablation-clear-edge-kept-live-page.png": "eae30ed2e22e4d6343f4865cbff6ae0eee671bcfd3dcd34826217d29719b26e5",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale1/restored-edge-dismissal-cleared.png": "3ffce756938bc805a24f67558b45d3eca65bd3575e883cc9f50a86bb4776636a",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale1/required-source-failure-refused-without-page.png": "f50c64853b60010a9df96e8d82b6012108abccdb359a65358f1875b362b235d8",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale1/required-source-restored-initial-page.png": "a2d5048839d715061670fa1c5cb6038eb8951d218a53f0d5af26c1616f2565ec",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/scene-invalidation-scale1/scene-invalidation-initial-page.png": "299ea4f3433e3ed01f7ca9c80119199614235be544fe93d146f580673c62b98e",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/scene-invalidation-scale1/scene-invalidation-dismissed-before-switch.png": "79c1a994761d1f56bc3ee2ef1caf5caefa712ea8dbac27f7ea604502a8c9b2f6",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/scene-invalidation-scale1/resource-scene-invalidated-stale-callbacks-refused.png": "6dcd8e9609750257246f343b8e98369c919efb4b625c3695be833f9f80cf429c",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/initial-kotar-before-dismissal.png": "e722fc1a8cd0a04b3674cae7c951ee94652a776b3618f40cc300cab1e1093f79",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/first-dismissal-clear.png": "e1ae45b178e96bd606ac0e58556b31cae299a1d35ef3e1e3fa6021a9eb49ce1d",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/first-same-session-reentry.png": "e050e13f0c49ec2daf0d4485a78bbe8150b41c39199690dbe1ade22cf9c195de",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/second-dismissal-clear.png": "f580bcf934fa609d0694ce9179d360c2a71d452ea40aa56a35ef1b481297985e",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/second-same-session-reentry.png": "44ef296da6bde817934cea84dd70a92c58837504414a4d36b2ce1da366f3004b",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/later-page-dismissal-refusal.png": "ff201530cba826ca6145d8cec813fb87a0c7ed9098cbff3a6e1176c98033d7ed",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/later-page-31b3.png": "c17dc164127a593c2f2daa933c2414a3aa42cc399c7d35c9713c860f1e9b3545",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/later-page-0052.png": "2620ebc45a281cbb935da182dea1734731c09b792924da7818ee6712b66bdf13",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/calculated-farewell-before-close.png": "3ea76402c0ae5ce852d2dc478af3f0b976b15e93b4f4179f97524a530f9590f2",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/earned-close-after-quest-settlement.png": "f173aaca4b99ea7b9da5462bcd684b8ce603782a5dba9fddc4aa6327c6837395",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/viewer-scale2/retained-state-repeat-page.png": "376b320d6790d97bf542b50500cf5355e8a8d837172f4a5dc88ca55f3c078d40",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale2/ablation-initial-page.png": "db37f1fe8394e95d8e1aea95f0a04b0ef1e751144d3fdc890066ee3a14f9d93d",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale2/ablation-clear-edge-kept-live-page.png": "2e502e5eb745e04dc70497709099b54df0cea26916031e0751c573d4171aceec",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale2/restored-edge-dismissal-cleared.png": "f3254e7c88e20b5d8ba509b1a3a3c1ca1df3a46a3357ff4166df0d09dcd243eb",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale2/required-source-failure-refused-without-page.png": "a543ce67fe1879fdef9e8ee44e0cbef3bc37b5c8773d4b0a02614fba6be50a1a",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/ablation-scale2/required-source-restored-initial-page.png": "66f33a0662bae5549f76329081c99d152ede4ba22808b681ba222de4d935721f",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/scene-invalidation-scale2/scene-invalidation-initial-page.png": "17b8803efbd786e8774b58a62a6cf9e2824f2ab3f2aad1d168ab3a081b12b0aa",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/scene-invalidation-scale2/scene-invalidation-dismissed-before-switch.png": "e5a08043aeb407c56b6b90c8420960b3ecb405ea08213797c1c07244d05c53bc",
+      "runs/iteration1214-c054-dialogue-dismissal-acceptance/attempt5/scene-invalidation-scale2/resource-scene-invalidated-stale-callbacks-refused.png": "a32c82dca2e37e45b05b082801062abfb368a54fd39f219b23418c6ae1df97bf"
+    },
+    "source_pins": 12,
+    "archive_pins": 16,
+    "execution_time_pins_equal": true,
+    "audio": {
+      "result_count": 22,
+      "returncode_counts": {
+        "0": 17,
+        "1": 5
+      },
+      "code1_stderr": [
+        "",
+        "",
+        "",
+        "#< CLIXML",
+        ""
+      ]
+    }
+  },
+  "remaining_acceptance_gap": "Original external foreground HWND197738 has no recorded owning process identity;viewer PID14552/HWND input binding is supported but does not establish identity-bound restoration.",
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false,
+  "verification_scope": "Read-only retained artifact/image/hash/canonical-accounting inspection and plan metadata checks. No runtime, RE, tests/builds or workflow application. Parent runs verify-revision after specialist owner completion and independently verifies bridge role/definition/success/actual-usage/nonempty result."
+}

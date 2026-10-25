@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C054",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "baseline_iteration": 1209,
+  "review_baseline_before": 1212,
+  "review_baseline_after": 1214,
+  "interval_budget_before": 3,
+  "interval_starts": [
+    1213,
+    1214
+  ],
+  "preserved_iterations": [
+    1210,
+    1211,
+    1212,
+    1213,
+    1214
+  ],
+  "iteration_range": [
+    1210,
+    1214
+  ],
+  "cycle_started_iterations": 5,
+  "outcomes": {
+    "Iteration1210": "partial",
+    "Iteration1211": "partial",
+    "Iteration1212": "partial",
+    "Iteration1213": "partial",
+    "Iteration1214": "completed"
+  },
+  "canonical_body_hashes": {
+    "Iteration1210": "30dfbb3cdfc13bbdc9808bb017a53043800c7b39c422b652e9f80c3d2e8b4b0a",
+    "Iteration1211": "475e2908051cc1c0ca109232cba5ae48614739503cfd6c27a0ac756eb60c361e",
+    "Iteration1212": "6100b88fe06d6eba4b91fb33c17f8f27e5e988da0935740dfa7a58009f02a92d",
+    "Iteration1213": "1f63a6d7e14e5b0609da7c87a633432755860ef582b5e399fae44d01786f6b18",
+    "Iteration1214": "7a309057f97a8ecd2c9addc6608fd20477ea82b084fa46b0de53309ab945304e"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_budget": 3,
+  "first_unused_iteration": 1215,
+  "review_by_iteration": 1217,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 5,
+  "outcome": "Six-route both-scale real-Tk behavioral matrix supported. Required original foreground process identity and identity-bound restoration are still absent: recorded target viewer PID/HWND is not the external foreground owner. Preserve completed Iteration1214 and correct the final observing recipe within the same outcome.",
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false
+}

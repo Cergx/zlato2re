@@ -183,21 +183,28 @@ qualified by final review.1209 first-finalizer failure retained separately;
 No r4 or renamed clock-receipt campaign;C052 remains PARTIAL. Optimization
 unmeasured;project incomplete. Review:reviews/review-RE-C053-r3.md.
 Finalr3 plan/all ten reports and closure:reviews/archive/RE-C053/.
-**RE-C054r2/G1,N3**,original baseline1209,review1212;1210–1212=3/10,
-all PARTIAL,none unfinished/failed/interrupted/research-only;first1213,
-reviewby1215,seven total starts remain. Same-cycle revise_approach,not closure.
-1210 lifecycle audit and1211 bounded implementation/earlier pointer smoke
-support explicit PORT_ONLY unanswered initial Kotar dismissal/source re-entry.
-1212 reached initial scale1 page,then failed its count1019==1 oracle versus
-observed0 before dismissal;not product-regression or post-action delta evidence.
-Use independently captured before/after full gameplay signatures,not a fixed
-item baseline or self-comparison. Keep actual BOTH-scale ordinary/causal-edge/
-required-input restoration,stale-owner/scene/earned-repeat and clean-exit proof;
-original acceptance unchanged and false. No audio-stop/native cancel claim.
-Review:reviews/review-RE-C054-r1.md;revision receipt:
-reviews/transitions/RE-C054-r1-to-r2.json. Archive r1/reports verbatim,change
-REPORTS metadata only,no reset/reporter. Not C053/C052 acceptance repair,
-world rollback or a general dialogue system. Whole project incomplete.
+**RE-C054r3/G1,N3**,original baseline1209,review1214;1210–1214=5/10:
+four PARTIAL1210–1213 and COMPLETED1214,none unfinished/failed/interrupted/
+research-only. First1215,reviewby1217;five total starts remain,three authorized
+in this interval. Same-cycle revise_approach,not closure/reset/reporting.
+1214 attempt5 supports the full six-route real-Tk fitted-scale1/2 dismissal/
+re-entry behavior:two cycles,deep no-gameplay-delta comparisons,later/earned/
+repeat continuity,clear-edge restore/retry,required-source refusal/recovery,
+stale callbacks and scene invalidation.38 event screenshots and44 actual
+pointer actions have matching route receipts;normal Quit/mainloop/root/cursor
+and equal foreground-HWND restoration recorded.12 source/16 archive pins and
+member/harness pins bracket execution unchanged. Viewer PID14552 is bound
+to six HWNDs,but original external foreground HWND197738 has NO recorded
+owning-process identity and restoration is not identity-gated. Thus original
+cycle acceptance remains false;preserve canonical1214 COMPLETED milestone.
+Repair only the observing identity capture/revalidation and rerun the unchanged
+joined matrix in fresh paths;no standalone fixture as completion,no new cycle.
+Five of22 DARE results code1;no playback completion/cancel/native-stop claim.
+Review:reviews/review-RE-C054-r2.md;ready same-cycle revision:
+reviews/transitions/RE-C054-r2-to-r3.json. r2 plan/all five reports archived
+verbatim under reviews/archive/RE-C054/;REPORTS metadata only. No reporter,
+C053/C052 repair,world rollback or natural admission/actor-projection upgrade.
+Whole project incomplete;no user-only blocker or measured optimization claim.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -1110,9 +1117,9 @@ Required closed-C053 reporter inputs:reviews/archive/RE-C053/reporter-inputs.jso
 Default verifies actual bridge/agent_id,verify-transition,aligns factual
 STATE/sole NEXT at1209,activates and completes ONE @task closed-C053 report
 with fresh parent-clock recorded_utc and verified unique result BEFORE1210.
-Successor:C054r1/G1,N3,baseline/review1209,zero starts,first1210/reviewby1212.
-Required initial-entry lifecycle audit feeds explicit first-page-only dismissal,
-ordinary source-backed re-entry and real consumer refusal/restoration/continuation.
+Historical successor activation:C054r1/G1,N3,baseline/review1209,first1210.
+Current C054r3 remains the SAME initial-dismissal outcome after1214;see the
+post-1214 review/revision above. Prior r1/r2 starts/reports stay immutable.
 All parked outcomes remain parked;no retrospective C053/C052 acceptance upgrade.
 
 No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant,

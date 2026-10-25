@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C054","revision":2,"status":"active","type":"explicit initial-dialogue dismissal integration","global_milestone":"G1","baseline_iteration":1209,"review_baseline":1212,"N":3,"latest_review":"reviews/review-RE-C054-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C054","revision":3,"status":"active","type":"explicit initial-dialogue dismissal integration","global_milestone":"G1","baseline_iteration":1209,"review_baseline":1214,"N":3,"latest_review":"reviews/review-RE-C054-r2.md"} -->
 
 # RE-C054 — Explicit PORT_ONLY dismissal of unanswered initial Kotar dialogue
 
@@ -10,12 +10,12 @@ the same source-calculated initial conversation in that session. This is a
 calculated presentation/admission policy, not a native cancellation command,
 farewell selection, quest completion, rollback, checkpoint or world reset.
 
-C054r2/G1,N3,original baseline1209,review baseline1212;three unique starts
-1210–1212=3/10,all PARTIAL,none unfinished/failed/interrupted/research-only.
-First unused1213;next review by1215 or a standing early criterion. Seven total
-cycle starts remain;this interval authorizes at most three,not seven. Hard
-maximum10 includes every start. Required-input recovery,implementation and
-actual consumer proof remain one outcome;no cycle per edge or isolated query.
+C054r3/G1,N3,original baseline1209,review baseline1214;five unique starts
+1210–1214=5/10:four PARTIAL1210–1213 and COMPLETED1214,none unfinished/
+failed/interrupted/research-only. First unused1215;next review by1217 or a
+standing early criterion. Five total starts remain;this interval authorizes
+at most three. Do not spend a quota:one coherent corrected final run may close
+the outcome. No new cycle,report reset or reporter for this revision.
 
 C053 CLOSED PARTIAL finalr3/G1,1200–1209=10/10,acceptance_met:false:
 nine PARTIAL reports1200–1208 and COMPLETED1209,none unfinished/failed/
@@ -155,6 +155,46 @@ Preserve the original both-scale,actual-pointer,pre/post pins,foreground-process
 identity,visible Quit,clean mainloop/root/input restoration requirements below
 and above. Assertion-path root destruction is not normal visible-Quit proof.
 
+## r3 approach correction — original foreground identity, unchanged acceptance
+
+1214 attempt5 supports the six-route BOTH-scale behavioral matrix:two ordinary
+dismiss/re-entry cycles,independent deep gameplay comparisons,later/earned/
+repeat continuity,clear-edge restoration,real required-source refusal/recovery,
+stale callbacks/scene invalidation and visible clean Quit. Preserve1214's
+canonical COMPLETED report. Its cycle-acceptance implication is qualified by
+reviews/review-RE-C054-r2.md,not by rewriting the report.
+
+The remaining original requirement is NOT viewer-target identity:that is
+recorded at PID14552 and six owned HWNDs. The original external foreground
+HWND197738 has no recorded PID/image identity. The recipe saves only that
+integer,restores it directly and checks equality. This cannot establish
+identity-bound restoration. Equal HWNDs do not fill the historical gap;do
+not retrospectively query the now-current owner and call it a pre-run sample.
+
+Reuse the attempt5 recipe,not a second harness/framework. Before any viewer
+launch/focus/input,capture the original foreground HWND and its owning process
+identity through existing host utilities. Bind the later restore to that
+captured owner,revalidate it immediately before restoration,and record the
+post-restore identity/result. If the owner disappeared or changed,do not focus
+a recycled/unverified handle;record the exact refusal and cleanup limitation.
+Use existing process identity conventions;no new global watcher or UI service.
+
+Run the unchanged joined six-route fitted-scale1/2 matrix on one finite pinned
+revision with fresh non-overwriting paths,all saved before/after comparisons
+and visible Quit. Keep target-PID input guards and execution-time pre/post
+source/archive/member/harness pins. A standalone identity fixture or one-route
+receipt is intermediate,not substitute consumer acceptance. No production
+change is required by the observed gap;repair observing code only unless a
+real product defect is independently demonstrated. Local repairs remain in
+scope without per-obstacle review.
+
+Five of22 retained DARE results returned code1;17 returned0. Result exit codes
+support process termination,not playback completion,cancellation or native
+audio-stop. Keep that limitation,PORT_ONLY scene destination/actor projection
+and natural admission unknowns. This is not C053/C052 acceptance repair or an
+audio project. No optimization claim or new user-only prerequisite.
+
+
 
 ## Boundaries, review and safety
 
@@ -168,7 +208,7 @@ save/world restore,travel continuity,renderer or combat/trade expansion.
 All parked C050/C049/C045/C046/C044/C042/C040/C039/C029/C024/C023/C020/C017
 outcomes and C012/C013/P382 remain parked;prior verdicts stay unchanged.
 
-Review by1215/three new starts since1212,or early ONLY on achieved outcome,
+Review by1217/three new starts since1214,or early ONLY on achieved outcome,
 materially invalidated route/scope,necessary protected-file change or repeated
 equivalent failures without a useful in-plan alternative. Default may repair
 local harness/query/caller issues and follow required producers without review
@@ -183,23 +223,26 @@ no user-only prerequisite.
 
 ## Transition and parent handoff
 
-Review:reviews/review-RE-C054-r1.md;decision:revise_approach,same cycle open.
-Superseded r1 plan and pre-edit REPORTS archived VERBATIM before replacement:
-reviews/archive/RE-C054/task-plan-r1.md
-reviews/archive/RE-C054/iteration-reports-through-r1.md
-Disposition:reviews/archive/RE-C054/revision1-closure.json,cycle_closed:false.
-Recovery:reviews/transitions/RE-C054-r1-to-r2.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C054-r1-to-r2.json.
-REPORTS metadata only changes;all starts/canonical bodies stay verbatim.
+Review:reviews/review-RE-C054-r2.md;decision:revise_approach,same cycle open.
+Superseded r2 plan and pre-edit REPORTS archived VERBATIM before replacement:
+reviews/archive/RE-C054/task-plan-r2.md
+reviews/archive/RE-C054/iteration-reports-through-r2.md
+Disposition:reviews/archive/RE-C054/revision2-closure.json,cycle_closed:false.
+Recovery:reviews/transitions/RE-C054-r2-to-r3.pre-revision.json.
+Verification:reviews/archive/RE-C054/revision3-verification.json.
+Ready revision receipt LAST:reviews/transitions/RE-C054-r2-to-r3.json.
+REPORTS metadata only changes;all five starts/canonical bodies stay verbatim.
 No report reset,cycle closure,successor activation or closed-cycle reporter.
-Prior C053-to-C054 activation/reporting remains historical and acknowledged.
+Prior C053 activation/reporting and r1→r2 revision stay historical.
 
 Default verifies authentic bridge role/definition/success/usage/nonempty result,
-records actual agent_id,verify-revision,aligns factual STATE/sole NEXT at1212
-to r2/G1,N3,review1212,3/10 used,first1213/reviewby1215,then revise and status.
-1212 is finished PARTIAL:preserve its begin/report,never reopen or duplicate it;
-after gates pass record the next fresh begin1213 before substantive work.
-No redispatch of this completed review. No user-only blocker or new permission.
+records actual agent_id,verify-revision,aligns factual STATE/sole NEXT at1214
+to r3/G1,N3,review1214,5/10 used,first1215/reviewby1217,then revise and status.
+Align stale STATE top summary from1213 to1214's actual completed behavioral
+milestone and this bounded acceptance gap;preserve1213 PARTIAL/history.
+1214 is finished COMPLETED:never reopen or duplicate its begin/report.
+After gates pass record fresh begin1215 before substantive work.
+No redispatch of this completed review. No user-only blocker/new permission.
 Reviewer does not edit STATE/status/RESULTS_RU/evidence/implementation/LOOP,
 apply revision,acknowledge,run RE/runtime/tests/builds,spawn,stage or commit.
 Parent performs lifecycle checks after owner completion.
