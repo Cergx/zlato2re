@@ -947,15 +947,25 @@ cannot fit vertically fails closed rather than clipping. The same page's reply
 labels remain in the adjacent Tk choice controls. This changes legibility only:
 source text, page ownership, admission, choice delivery, and game-state
 semantics remain unchanged. It neither enlarges nor crops the fitted scene and
-does not claim native font/panel parity. The reused six-route real-Tk consumer
-matrix at fitted sizes 990×743 and 495×371 exercised the initial page, sampled
-later dialogue and farewell, retained repeat, clear-edge ablation, source
-failure/refusal, and scene invalidation; the matrix passed and restored cursor
-and foreground. Long-page screenshots and manifest are in
-`runs/iteration1217-c055-long-dialogue/attempt2/`. The existing ablation is
-not a display-publication-edge test: C055's fitted-display edge ablation and
-restore, and full intended-consumer acceptance, remain open. Non-fitted callers
-retain source-space composition.
+does not claim native font/panel parity. The final pinned C055 real-Tk consumer
+run at 990×743 and 495×371 integrated the fitted-display edge probe into the
+original acceptance route. At both scales, disconnecting only the fitted phrase
+publication callable left page identity, active delivery, and gameplay
+unchanged, removed all 1071 matching phrase glyph pixels from actual display,
+and exact callable restoration recovered all 1071. The same matrix exercised
+initial/later branching/farewell and retained-repeat pages, two dismissal/
+re-entry cycles, clear-edge ablation, required-source refusal/restoration/retry,
+and scene invalidation/stale-callback refusal; guarded input and clean teardown
+passed. Manifest and actual display captures are in
+`runs/iteration1219-c055-display-edge/attempt2/`; pre/post pin receipts each
+cover 13 source entries, 16 archives, and two members; the manifest separately
+lists 10 source hashes. Attempt1's harness import failure remains separately
+retained. The independent r2 review accepted this fitted-edge causal proof but
+found display-only pan/inverse-pan and controlled same-page reflow/refresh/
+restoration invariants untested. C055 acceptance remains unmet under active r3;
+see `runs/iteration1219-c055-display-edge/report-correction.md`. This proves
+bounded PORT_ONLY fitted presentation, not native font/panel parity or whole-
+project completion. Non-fitted callers retain source-space composition.
 
 This is **bounded command/state projection, not complete quest execution**.
 Actual Ivlis/world/script invocation, full wire records and persistence remain
