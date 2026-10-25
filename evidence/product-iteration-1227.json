@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle": "RE-C056 r2/G3",
+  "iteration": 1227,
+  "status": "PORT_ONLY_CURRENT_OWNER_EARNED_ITEM_DETAIL_VERIFIED_BOTH_SCALES; FULL_C056_ACCEPTANCE_OPEN",
+  "outcome": "partial",
+  "title": "Verify earned current-owner item detail in the fitted HUD consumer",
+  "started_utc": "2026-10-25T16:07:48.302403+00:00",
+  "implementation": "No production code, tests, or user documentation changed in this iteration. Built a throwaway extension of the retained C055 Tk consumer harness to exercise the C056 fitted GPanel object1 action against the existing read-only live-current-owner inspector.",
+  "runtime_observation": {
+    "scope": "Actual Tk mainloops and guarded Win32 pointer/wheel input at fitted display scales 1 and 2; no GoldenLand game or DXWnd runtime.",
+    "run_directory": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/",
+    "scale_one_receipt": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale1-postrun.json",
+    "scale_two_receipt": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale2-postrun.json",
+    "input_pins_before": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/inputs-before.json",
+    "input_pins_after": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/inputs-after.json",
+    "pin_result": {
+      "configured_pak_archives": 16,
+      "configured_pak_bytes": 1209234165,
+      "hashed_source_files": 65,
+      "route_receipts": 6,
+      "independently_reread_package_members": 1658,
+      "independent_archive_count": 7,
+      "archive_source_hashes_unchanged": true,
+      "source_harness_context_hashes_unchanged": true,
+      "package_member_sha256_checks_passed": true
+    },
+    "consumer_checks": {
+      "both_fitted_scales": true,
+      "initial_current_owner": {
+        "money": 1000,
+        "items": [{"reference": 812, "amount": 1000}],
+        "reopened": true
+      },
+      "earned_current_owner": {
+        "money": 1000,
+        "items": [
+          {"reference": 812, "amount": 1000},
+          {"reference": 1019, "amount": 1}
+        ],
+        "source": "calculated PORT_ONLY Kotar route; not native game reward evidence",
+        "reopened": true
+      },
+      "selected_item": {
+        "reference": 1019,
+        "amount": 1,
+        "selected_binding_is_current_owner": true,
+        "detail": "PORT_ONLY packaged detail visibly showed Браслет Алдана and Вес: 0.1 кг; native selection remains unknown"
+      },
+      "camera": {
+        "initial_offsets": {"scale1": [418, 313], "scale2": [209, 157]},
+        "retained_pan_inverse_pan_reflow_checks_passed": true,
+        "current_camera_gpanel_hit_after_pan": false
+      },
+      "state": "No C056-native or gameplay-state parity claim. The actual current-owner binding contained both records; per-scale route records show no dialogue error or scene change. Ordinary clock progression continued.",
+      "input_guard": "Every recorded C056 mouse HUD action/wheel event was bound to the active viewer HWND/PID and the expected fitted object1 source rect. Both original Tk mainloops returned; roots were destroyed; cursor and the original foreground Orca.exe HWND/thread/PID were restored; route error lists were empty."
+    },
+    "screenshots": {
+      "scale1": {
+        "initial_open": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale1/c056-initial-owner-open.png", "sha256": "44bb8e86849084d245eb3605647fad494a883bb2af526a0994d3004be7f11cd3"},
+        "initial_reopened": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale1/c056-initial-owner-reopened.png", "sha256": "415050ffb5c5039ef8651410a4cacfed5192209579779a3a80e02f403e271f2d"},
+        "earned_open": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale1/c056-earned-owner-open.png", "sha256": "33f2d40fdf8c4090f0165fa52cb0f5733cfef9b68a89ca0d14541906f802eae8"},
+        "item_detail": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale1/c056-earned-item1019-detail.png", "sha256": "2d0e2eb9780913dd1b9b5eab8b41d65cdf49b8940789cdb22027683f8191cbf6"},
+        "earned_reopened": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale1/c056-earned-owner-reopened.png", "sha256": "5f93e618554c86d19ff090ffbf790bdeed4d514155cd08a1c23234ab3d03a9e2"}
+      },
+      "scale2": {
+        "initial_open": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale2/c056-initial-owner-open.png", "sha256": "1e928ee9d92c9f20bc00827380823295fa5da7e181e1f2fbf5a57e43ce79b083"},
+        "initial_reopened": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale2/c056-initial-owner-reopened.png", "sha256": "2c8bf5772f0c4ebd185454fc378a2418bf416aeb4a03a8388f82734f7799ec7c"},
+        "earned_open": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale2/c056-earned-owner-open.png", "sha256": "256645a6ba03e772367d9dcb6ff7d864ad962a8d58b71d25e9dc38f24ab43164"},
+        "item_detail": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale2/c056-earned-item1019-detail.png", "sha256": "e15fb0d40fcdedb623781e562067c6c1f1e875c6b4bf8d3596d39a584400eff2"},
+        "earned_reopened": {"path": "runs/iteration1227-c056-gpanel-earned-detail/attempt3/viewer-scale2/c056-earned-owner-reopened.png", "sha256": "2f836b4418691502c2ca29553a71261acadf495bfdc4fbb3c5d1c79387cc03fe"}
+      }
+    },
+    "harness_integrity_note": "The attempt3 folder holds the C056 events and per-scale receipts, but its retained wrapper manifest.json still self-identifies as C055 iteration1220. The wrapper metadata is not treated as C056 provenance; C056 observations are cross-checked against the per-scale c054_result fields, event receipts, screenshot hashes, and before/after pins."
+  },
+  "attempts": [
+    {"attempt": 1, "result": "failed", "handling": "Preserved; no overwrite."},
+    {"attempt": 2, "result": "failed", "handling": "Preserved; it reached the actual object1 click/screenshot then failed on unavailable capture_actual_display."},
+    {"attempt": 3, "result": "pass", "handling": "Scrolled the actual details Canvas via guarded mouse-wheel input and completed both scales; all output retained."}
+  ],
+  "uncertainty_reduced": [
+    "At both fitted scales the exact source-pinned GPanel object1 actual pointer input opened the existing PORT_ONLY read-only live-owner inspector. It initially exposed 812/1000; the admitted calculated Kotar route then exposed 812/1000 alongside 1019/1.",
+    "The existing supported current-owner row control selected the actual bound 1019/1 record, and its PORT_ONLY packaged detail was visible; ordinary close/reopen retained the live owner and selection at both scales.",
+    "The harness's retained pan/reflow assertions passed, but no C056 inventory hit was repeated after pan. The new HUD edge has not had its own causal ablation/restoration or required-source refusal/restoration test. Native callback identity and native award/item selection remain unknown."
+  ],
+  "not_done": [
+    "C056 full acceptance remains open: native/source-confirmed action association; post-pan current-camera HUD input; C056-specific causal edge ablation/restoration; source-member/declaration refusal, exact restoration and retry; and owner/scene lifecycle refusal/recovery.",
+    "No permanent tests, production behavior, documentation, native game/DXWnd runtime, cycle transition, review dispatch, or continuation driver were performed in Iteration1227."
+  ]
+}

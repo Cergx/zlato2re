@@ -133,3 +133,21 @@ Actual Tk mainloops with guarded Win32 pointer input passed at scale1 (1024×768
 
 **Incident:** an accidental `viewer_verify.py --help` invocation executed C055 attempt2 and failed at its first scale1 route (`C054 Tk route did not satisfy clean exit`). It rewrote five prior scale1 screenshots, both scale1 render images, the scale1 manifest and three scale1 actual-display images. Preserved C055 manifest/postrun receipts now mismatch at least `initial-kotar-before-dismissal.png` (recorded SHA `e1ead6…`, current `ce2a15…`). No historical report/result was changed or artifact restored; C055 evidence in that attempt must not be reused as intact.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1227, "iteration_id": "Iteration1227", "cycle_id": "RE-C056", "started_utc": "2026-10-25T16:07:48.302403+00:00"} -->
+
+<!-- re-report {"iteration": 1227, "iteration_id": "Iteration1227", "cycle_id": "RE-C056", "outcome": "partial", "body_sha256": "a0de12f87731e5231446d007097cc8a59846cdb9bdeddd915a66673b69f4051d"} -->
+# Iteration1227 — earned current-owner detail in the fitted HUD consumer
+
+**Outcome:** PARTIAL. **Cycle:** RE-C056 r2/G3, 7/10 cycle starts; three starts since review baseline1224, mandatory review due by1228. **Started:** 2026-10-25T16:07:48.302403+00:00.
+
+A throwaway extension of the retained C055 Tk harness exercised C056's source-pinned GPanel object1 hit against the existing read-only live-current-owner consumer. Attempts1 and2 remain preserved; attempt3 passed both fitted scales after adding real guarded wheel scrolling to expose the actual detail rows. No production code, tests or docs changed.
+
+At scale1 (1024×768) and scale2 (512×384), actual HWND/PID-bound pointer input opened the initial live Hero owner and showed reference/amount 812/1000. The supported calculated PORT_ONLY Kotar route then reached 1019/1 alongside 812/1000. The existing row control selected the bound current-owner item1019/1, and the visible packaged detail identified Браслет Алдана and displayed Вес: 0.1 кг. Closing and reopening retained the live owner and selected detail at both scales. These are calculated port observations, not native game or native reward evidence.
+
+The per-scale receipts report clean original-mainloop return, destroyed Tk roots, restored cursor and original foreground HWND/thread/PID, and no route errors. Before/after pins match across all16 configured PAK archives (1,209,234,165 bytes), 65 source files and harness/context inputs. Six route receipts were independently checked against configured archives; 1,658 package-member SHA-256 rereads across seven archives matched. The retained pan/inverse-pan/reflow matrix also passed at both scales, but C056 did not repeat object1 after pan. C056-specific causal ablation/restoration, required-source refusal/restoration/retry, owner/scene lifecycle refusal and native callback identity remain open. No GoldenLand or DXWnd runtime ran.
+
+The attempt3 wrapper manifest retains C055/iteration1220 metadata from its base harness; it is not used as C056 provenance. C056 observations are recorded in the per-scale `c054_result` fields and input/event receipts, screenshot hashes and independent before/after pins under `runs/iteration1227-c056-gpanel-earned-detail/attempt3/`; product evidence is `evidence/product-iteration-1227.json`.
+
+**Next:** Iteration1228 is the mandatory independent review boundary. Apply its verified decision, then continue unchanged C056 acceptance, beginning with post-pan current-camera HUD input and the C056-specific ablation/refusal/lifecycle arms. Full C056 acceptance remains open; do not treat the inherited pan/reflow checks or PORT_ONLY reward as native proof.
+<!-- /re-report -->
