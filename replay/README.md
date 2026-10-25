@@ -531,6 +531,22 @@ after content growth and shrinkage. This scale-1 observation is PORT_ONLY
 presentation of calculated state, not native inventory layout or item-action
 parity. Evidence: `runs/iteration1231-c057-details-navigation/attempt4/`.
 
+Iteration1232 completed the C057 ordinary fitted-details route at scales 1 and
+2 after a real resize regression was reproduced: the `l1_3` fitted image stayed
+at stale dimensions when the viewer window changed size. The `display_fit_mode`
+path now debounces top-level `<Configure>` events and refits to the live client
+area without requesting focus during window-manager resizing; other viewer modes
+are unchanged. Actual foreground Tk HWND resize/reflow and restoration, then
+same-page pan, scrollbar drag/wheel navigation, owner summary and current-owner
+detail (money 1000; kind `0x12`, reference 812, amount 1000), close/reopen and
+visible Quit passed at both fitted scales. The owner/script/quest/diary/page
+snapshot was unchanged; both original mainloops returned, roots were destroyed,
+and cursor/foreground restoration and callback-error checks passed. The resize
+is a PORT_ONLY viewer-layout result, not native UI parity. Evidence:
+`runs/iteration1232-c057-pan-reflow/attempt13/scale1/` and
+`runs/iteration1232-c057-pan-reflow/attempt14/scale2/`;
+`evidence/product-iteration-1232.json`.
+
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In all viewer modes,
 `V` or “Show inventory preview (PORT_ONLY)” toggles a static `inv_gui.scr`

@@ -2381,7 +2381,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return True
 
 
-    def refresh():
+    def refresh(*, request_focus=True):
         if state['done']:
             if root_alive():
                 root.destroy()
@@ -2547,10 +2547,37 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         label.configure(image=photo)
         root.update_idletasks()
         root.update()
-        # The root can be destroyed by a re-entrant update inside refresh(),
-        # so the focus request is guarded instead of assumed.
-        if root_alive():
+        # Re-entrant updates can destroy the root. Resize-only refreshes also
+        # avoid stealing focus from the window manager's live size operation.
+        if request_focus and root_alive():
             root.focus_force()
+
+    fitted_display_refresh_id = None
+
+    def schedule_fitted_display_refresh(event):
+        nonlocal fitted_display_refresh_id
+        if (not display_fit_mode or event.widget is not root
+                or state['done']):
+            return
+        configured_size = (
+            max(1, int(event.width)), max(1, int(event.height)))
+        if fitted_display_refresh_id is not None:
+            root.after_cancel(fitted_display_refresh_id)
+            fitted_display_refresh_id = None
+        if configured_size != holder.get('client_size'):
+            fitted_display_refresh_id = root.after(
+                100, refresh_fitted_display_after_resize)
+
+    def refresh_fitted_display_after_resize():
+        nonlocal fitted_display_refresh_id
+        fitted_display_refresh_id = None
+        if not display_fit_mode or state['done'] or not root_alive():
+            return
+        client_size = (
+            max(1, root.winfo_width()), max(1, root.winfo_height()))
+        if client_size != holder.get('client_size'):
+            root.pack_propagate(False)
+            refresh(request_focus=False)
 
     follow_camera_button = None
     follow_ground_band = (
@@ -3980,6 +4007,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     refresh()
     refresh_kotar_admission_button()
     refresh_calculated_clock_controls()
+    if display_fit_mode:
+        root.bind('<Configure>', schedule_fitted_display_refresh, add='+')
+
     root.mainloop()
     if audio_backend is not None:
         audio_backend.close()

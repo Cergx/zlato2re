@@ -5,7 +5,12 @@
     "id": "RE-C056-to-RE-C057",
     "receipt": "reviews/transitions/RE-C056-to-RE-C057.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C057",
+    "reason": "C057 both-scale ordinary Tk consumer acceptance achieved in Iteration1232; independently review the acceptance evidence and issue an executable cycle decision under r1/G6/N3",
+    "agent_id": null
+  },
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C056",

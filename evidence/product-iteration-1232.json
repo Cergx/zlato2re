@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "iteration": 1232,
+  "cycle": "RE-C057 r1/G6",
+  "title": "Both-scale fitted details navigation and resize/reflow",
+  "started_utc": "2026-10-25T18:37:22.711485+00:00",
+  "outcome": "completed",
+  "status": "BOTH_SCALE_ORDINARY_DETAILS_ROUTE_AND_REFLOW_VERIFIED; C057_ACCEPTANCE_ACHIEVED",
+  "attempts": [
+    {
+      "path": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/",
+      "result": "PASS",
+      "summary": "Actual fitted l1_3 Tk route passed at scale1 after same-page pan, real HWND resize/reflow and normal/maximized restoration. Scrollbar thumb drag changed yview; scene wheel was a negative control. Owner detail, access-only state, visible Quit, pins and cleanup verified."
+    },
+    {
+      "path": "runs/iteration1232-c057-pan-reflow/attempt13/scale2/",
+      "result": "failed_initial_foreground_gate; no input emitted",
+      "cause": "The two scale routes were launched concurrently. SetForegroundWindow refused the viewer HWND before any event; events=[] and inputs were unchanged. Mainloop returned and root was destroyed, but foreground/cursor restoration did not verify. This run is retained as failed and not accepted."
+    },
+    {
+      "path": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/",
+      "result": "PASS",
+      "summary": "The scale2 route passed when run serially, including real HWND resize/reflow/restoration, same-page pan, scrollbar thumb drag, scene-wheel negative control, owner detail, access-only state, visible Quit, equal input pins and cleanup."
+    }
+  ],
+  "checks": {
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "actual saved-mainloop Tk viewer; PORT_ONLY",
+      "scene": "l1_3",
+      "scale1": {
+        "manifest": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/run.json",
+        "resize": {
+          "api": "USER32.SetWindowPos on actual Tk HWND",
+          "normal_client": [
+            1280,
+            982
+          ],
+          "resized_client": [
+            1280,
+            894
+          ],
+          "expected_display": [
+            886,
+            665
+          ],
+          "observed_display": [
+            886,
+            665
+          ],
+          "normal_geometry_restored": true,
+          "maximized_fit_restored": [
+            1024,
+            768
+          ]
+        },
+        "same_page_pan": {
+          "before": [
+            418,
+            313
+          ],
+          "after": [
+            434,
+            313
+          ]
+        },
+        "scrollbar": {
+          "thumb_drag_changed_view": true,
+          "before": [
+            0.6179310344827587,
+            0.8206896551724138
+          ],
+          "after": [
+            0.7268965517241379,
+            0.9296551724137931
+          ]
+        },
+        "scene_wheel_unchanged": true,
+        "owner_summary": "Calculated Hero current owner: 1000 money; 1 item records; reference/amount 812/1000.",
+        "selected_record": "Деньги — kind=0x00000012 reference=812 amount=1000",
+        "detail_visible": true,
+        "preview_closed_and_reopened": true,
+        "visible_quit_click": [
+          1199,
+          57
+        ],
+        "access_state_equal_before_pan_after_pan_after_navigation_and_resize": true,
+        "final_state": {
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "inventory_visible": false,
+          "foreground_identity_revalidated_and_restored": true,
+          "cursor_restored": true,
+          "callback_errors": 0
+        },
+        "screenshots": [
+          {
+            "path": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/selected-detail-text-visible.png",
+            "sha256": "989c143ed5c561d209f3ee1bdb113db9f2298ad11809d9dee884585c3768fe05"
+          },
+          {
+            "path": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/window-maximized-restored.png",
+            "sha256": "72f071e5688fb8572b9200580181f82ba882524ba897942d7922008b8f7318c8"
+          }
+        ]
+      },
+      "scale2": {
+        "manifest": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/run.json",
+        "resize": {
+          "api": "USER32.SetWindowPos on actual Tk HWND",
+          "normal_client": [
+            1280,
+            598
+          ],
+          "resized_client": [
+            1280,
+            510
+          ],
+          "expected_display": [
+            187,
+            140
+          ],
+          "observed_display": [
+            187,
+            140
+          ],
+          "normal_geometry_restored": true,
+          "maximized_fit_restored": [
+            512,
+            384
+          ]
+        },
+        "same_page_pan": {
+          "before": [
+            209,
+            157
+          ],
+          "after": [
+            225,
+            157
+          ]
+        },
+        "scrollbar": {
+          "thumb_drag_changed_view": true,
+          "before": [
+            0.14620689655172414,
+            0.8786206896551724
+          ],
+          "after": [
+            0.23586206896551723,
+            0.9682758620689655
+          ]
+        },
+        "scene_wheel_unchanged": true,
+        "owner_summary": "Calculated Hero current owner: 1000 money; 1 item records; reference/amount 812/1000.",
+        "selected_record": "Деньги — kind=0x00000012 reference=812 amount=1000",
+        "detail_visible": true,
+        "preview_closed_and_reopened": true,
+        "visible_quit_click": [
+          1199,
+          57
+        ],
+        "access_state_equal_before_pan_after_pan_after_navigation_and_resize": true,
+        "final_state": {
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "inventory_visible": false,
+          "foreground_identity_revalidated_and_restored": true,
+          "cursor_restored": true,
+          "callback_errors": 0
+        },
+        "screenshots": [
+          {
+            "path": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/selected-detail-text-visible.png",
+            "sha256": "336af80a63b89f70022952674175861cabf51c9d6d4a20a30f1383a276e75c79"
+          },
+          {
+            "path": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/window-maximized-restored.png",
+            "sha256": "91d7c1b012503726acc6e4a9ee94ddaa8c9ec896f962ae2d1c7109d94a730409"
+          }
+        ]
+      },
+      "native_game_or_dxwnd_launched": false
+    },
+    "input_pins": {
+      "configured_archive_count": 16,
+      "source_file_count": 68,
+      "scale1": {
+        "before": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/inputs-before.json",
+        "after": "runs/iteration1232-c057-pan-reflow/attempt13/scale1/inputs-after.json",
+        "exactly_equal": true,
+        "before_after_file_sha256": "7b6a6c7995fbc60e4f52d5db2f5fbe35bd96008aa1807496c3721f1eb293b32c"
+      },
+      "scale2": {
+        "before": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/inputs-before.json",
+        "after": "runs/iteration1232-c057-pan-reflow/attempt14/scale2/inputs-after.json",
+        "exactly_equal": true,
+        "before_after_file_sha256": "b25ab36a1678f32d226709cf707ad0538f0a2a0335411637d76c64ac66e85dae"
+      }
+    },
+    "production": {
+      "file": "replay/input_play.py",
+      "sha256": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+      "change": "Debounced top-level Configure refit gated to display_fit_mode; resize refresh does not request focus."
+    },
+    "harness": {
+      "builder": "runs/iteration1232-c057-pan-reflow/build_harness.py",
+      "builder_sha256": "2f377f73ecc63fe2e429d271f677763a150d1d65c30c42fc436567f155e9283e",
+      "accepted_observer_sha256": "158b460786cd50b668142bcf3dc35a0cfd3d05125f2b724929cada10a4e6f030"
+    },
+    "suite": {
+      "command": "python tests/run_all.py",
+      "status": "PASS",
+      "total_tests": 536
+    },
+    "documentation": {
+      "updated": "replay/README.md",
+      "scope": "Iteration1232 actual both-scale l1_3 resize/navigation proof and PORT_ONLY boundary"
+    }
+  },
+  "runtime": {
+    "run_directory": "runs/iteration1232-c057-pan-reflow/",
+    "accepted_attempts": [
+      "runs/iteration1232-c057-pan-reflow/attempt13/scale1/",
+      "runs/iteration1232-c057-pan-reflow/attempt14/scale2/"
+    ],
+    "native_game_or_dxwnd": false
+  },
+  "limitations": [
+    "The accepted result covers actual Tk consumer layout/navigation only; it does not establish native game UI or inventory/item semantics.",
+    "Attempt13 scale2 is a retained initial-foreground-gate failure with no input and incomplete foreground/cursor cleanup verification; its serial corrected attempt14 passed.",
+    "No permanent UI regression test was added; the changed behavior was exercised by the real Tk consumer at both scales, while the existing full 536-test suite passed."
+  ]
+}
