@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "title": "Host bind command writes a named key mapping; Client pause link remains unresolved",
+  "cycle": "RE-C060 r2/G1",
+  "iteration": 1257,
+  "started_utc": "2026-10-26T17:30:44.088637+00:00",
+  "status": "HOST_BIND_COMMAND_AND_KEY_MAP_WRITER_RECOVERED; VK_MENU_TOGGLE_TO_GV_PAUSE_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "READ_ONLY_GHIDRA_AND_AUTHORITATIVE_PE_DISASSEMBLY",
+  "missing_contract_resolution": "NO_PROVEN_BIND_ACTION_TO_CLIENT_MENU_EVENT_TO_GV_PAUSE_OR_L1_3_CALENDAR_JOIN",
+  "outcome": "partial",
+  "input_binary": {
+    "path_key": "authoritative_zlato2/GoldenLand.exe",
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "image_base": "0x400000"
+  },
+  "related_input_binary": {
+    "path_key": "authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000"
+  },
+  "checks": [
+    "Iteration1257 began once at 2026-10-26T17:30:44.088637+00:00. Workflow status recorded starts1252-1257 (6/10), two starts since review baseline1255, four cycle starts remaining, current unfinished [1257], no pending reporting, and next1258.",
+    "A PE-mapped Capstone candidate scan of configured authoritative GoldenLand.exe SHA256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff covered all file-backed `.text` and `.text1` bytes (262144 and8192); both exact positive controls at 0x0040a61c and0x0040a624 fired. It emitted 27 candidate operand hits for offsets +0x208/+0x608/+0xa08/+0xe08. This is candidate discovery only; linear-sweep candidates are not all validated references and no absence claim is made.",
+    "Ghidra FuncAt at 0x0040a595 identifies `FUN_0040a570`, body [0x0040a570,0x0040a5aa], with one entry reference at 0x0041dd2f whose owner is UNKNOWN. Decompilation: it calls `FUN_00403754` on the name map at `this+0xf08`, supplied byte string and limit0xff; when the result is not0xff it writes that byte to `[this+0xe08+param_1]` and returns1, otherwise returns0. The constructor populates the map with `DIK_*` name/code entries, including BACKSLASH=>0x2b and ESCAPE=>1.",
+    "Ghidra `FUN_0041de24` registers the data label at 0x0048349c with command-service vtable+0x04 as callback pointer0x0041dcf4 and flags0x10. The exact authoritative PE bytes at 0x0048349c are ASCII `bind` followed by NUL; the string and callback are independently preserved in the run artifact. This establishes registration of a `bind` command handler, not an observed command invocation or actual default configuration.",
+    "Ghidra listing and authoritative Capstone decode of [0x0041dcf4,0x0041dd38) show the registered callback block obtains a string-like value through `FUN_00402b0c`, consults the service at DAT_00454814 via vtable+0x24, obtains a second string-like value, loads DAT_00454808 (host input service), then calls `FUN_0040a570` at0x0041dd2f. The callback block has no Ghidra function owner; `tools/fn_bounds.py` also returns UNVALIDATED for the callsite region, so no standalone function boundary or recovered parameter meaning is claimed.",
+    "Client `FUN_1204cb68` queries input-service vtable+0x14 with event argument0x2b in UI-state branches2/8. The query target recovered in Iteration1256 uses event ID as an index into the host `+0xe08` byte map, then reads the `+0x208` state table. The new bind-writer evidence shows that the host can populate `+0xe08` from a DIK name, but does not establish that event index0x2b is the configured `vk_menu_toggle` or which key is currently bound there.",
+    "Client helper `FUN_120501b4`, reached from the 0x2b branch, calls the input-service vtable+0x04 and may reach `FUN_1208c458`; that helper toggles `DAT_12110bf4+0x133f8` only when `DAT_12110bf4+0x133f4 != -1` and Client state is0 or2. `FUN_12059dac` clears five fields on its receiver. These are bounded Client-state effects, not proof of a menu-open command, `gv_pause`, Server pause-state change or calendar effect.",
+    "The distinct Client GUI path still dispatches `gv_pause 1/0` on its event-driven menu open/close handlers; no recovered static path joins the 0x2b query or the `bind` callback to those commands. Server `vk_menu_toggle` default0x2b and host `DIK_BACKSLASH` code0x2b remain numeric correlations, not a recovered configured binding or causal action.",
+    "No game was launched, no input/runtime memory sample was taken, and no product code or active plan was changed."
+  ],
+  "limitations": [
+    "The host `bind` command's actual configuration entries, caller arguments and runtime invocation were not observed. The handler's second service lookup and its first numeric value are not semantically identified beyond the exact call sequence.",
+    "No proof joins bind index0x2b to the registered Server variable `vk_menu_toggle`, its current DIK mapping, Client menu-open event, `gv_pause 1/0`, or same-instance L1_3 pause/resume calendar behavior.",
+    "The callback region at0x0041dcf4 has no Ghidra-defined function; the prologue-based boundary check is UNVALIDATED. Its direct registration pointer and complete Capstone-decoded bytes are recorded without asserting a conventional function boundary.",
+    "The full-section linear-sweep scanner may misdecode embedded data; its candidates are only leads, with exact Ghidra/PE verification for the mapped setter and callback blocks. It does not support a global absence conclusion.",
+    "C060 original acceptance remains unmet. No runtime, gameplay, input or intended-consumer behavior is claimed."
+  ],
+  "verification": [
+    "Read-only Ghidra queries for FUN_0040a570, FUN_0041de24, FUN_00402b0c, the map-writer callsite and Client input/UI helpers passed query-marker/positive-control verification; disposable project hashes were unchanged and cleanup was verified.",
+    "The section-mapped candidate scan checked the authoritative executable SHA256, covered both file-backed `.text*` sections end-to-end, and required positive controls for the known +0xe08 and +0x208 reads.",
+    "The authoritative Capstone artifact checked the executable SHA256, completely decoded the 59-byte map-writer span and 68-byte callback span, verified the direct call targets and extracted `bind` from its configured PE VA.",
+    "No runtime test or behavior change is claimed."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1257-c060-host-field-candidates/iteration-report.md",
+    "candidate_scan_script": "runs/iteration1257-c060-host-field-candidates/host_input_field_candidates.py",
+    "candidate_scan_result": "runs/iteration1257-c060-host-field-candidates/host-input-field-candidates.txt",
+    "bind_label_script": "runs/iteration1257-c060-host-field-candidates/extract_bind_label.py",
+    "bind_label_result": "runs/iteration1257-c060-host-field-candidates/bind-label.txt",
+    "authoritative_binding_trace_script": "runs/iteration1257-c060-host-field-candidates/authoritative_binding_trace.py",
+    "authoritative_binding_trace": "runs/iteration1257-c060-host-field-candidates/authoritative-binding-trace-capstone.txt",
+    "map_writer_funcat_manifest": "runs/iteration1257-c060-map-writer-funcat/run-manifest.json",
+    "map_writer_funcat_log": "runs/iteration1257-c060-map-writer-funcat/query-ghidra.log",
+    "map_writer_manifest": "runs/iteration1257-c060-event-map-writer/run-manifest.json",
+    "map_writer_log": "runs/iteration1257-c060-event-map-writer/query-ghidra.log",
+    "map_update_callsite_manifest": "runs/iteration1257-c060-map-writer-callsite/run-manifest.json",
+    "map_update_callsite_log": "runs/iteration1257-c060-map-writer-callsite/query-ghidra.log",
+    "bind_registration_manifest": "runs/iteration1257-c060-map-update-callback-reg/run-manifest.json",
+    "bind_registration_log": "runs/iteration1257-c060-map-update-callback-reg/query-ghidra.log",
+    "map_update_callers_manifest": "runs/iteration1257-c060-map-update-callers/run-manifest.json",
+    "map_update_callers_log": "runs/iteration1257-c060-map-update-callers/query-script.log",
+    "client_event_refresh_log": "runs/iteration1257-c060-client-event-refresh/query-ghidra.log",
+    "client_menu_event_helper_log": "runs/iteration1257-c060-client-menu-event-helper/query-ghidra.log",
+    "client_state_transition_log": "runs/iteration1257-c060-client-state-transition/query-ghidra.log",
+    "client_state_object_refs_log": "runs/iteration1257-c060-client-state-object-refs/query-ghidra.log",
+    "prior_iteration_input_query": "evidence/product-iteration-1256.json"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1257
+  }
+}

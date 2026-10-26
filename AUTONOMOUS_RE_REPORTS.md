@@ -85,3 +85,21 @@ Evidence: `evidence/product-iteration-1256.json`.
 
 Artifacts: `runs/iteration1256-c060-host-input-query-slot/run-manifest.json`; `runs/iteration1256-c060-host-input-query-slot/query-ghidra.log`; `runs/iteration1256-c060-host-input-query-slot/authoritative-vtable-method-capstone.txt`; `runs/iteration1256-c060-host-input-state-init/run-manifest.json`; `runs/iteration1256-c060-host-input-state-init/query-ghidra.log`; `runs/iteration1256-c060-host-input-api-builder/run-manifest.json`; `runs/iteration1256-c060-host-input-api-builder/query-ghidra.log`; `runs/iteration1256-c060-host-input-service-refs/query-ghidra.log`; `runs/iteration1256-c060-host-input-service-methods/query-ghidra.log`; `runs/iteration1256-c060-client-menu-event/authoritative-span-capstone.txt`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1257, "iteration_id": "Iteration1257", "cycle_id": "RE-C060", "started_utc": "2026-10-26T17:30:44.088637+00:00"} -->
+
+<!-- re-report {"iteration": 1257, "iteration_id": "Iteration1257", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "59a9b0e321f65730230f056e3bb4c74f2ed3e3d266268303f7212890de2a2a50"} -->
+# Iteration1257 — RE-C060 r2/G1 — PARTIAL
+
+Iteration1257 began once at `2026-10-26T17:30:44.088637+00:00`. A positive-control-backed Capstone candidate scan of the configured authoritative GoldenLand.exe covered the file-backed `.text` and `.text1` sections and found 27 candidate field operands; these are discovery leads only, not a complete or validated reference census.
+
+Ghidra identifies `FUN_0040a570` as the host input binding-map writer. It resolves a supplied key-name string through the map at `this+0xf08`; on a result other than `0xff`, it writes the resolved byte to `this+0xe08+param_1`. The host initializer populates that name map with `DIK_*` entries, including `DIK_BACKSLASH=>0x2b` and `DIK_ESCAPE=>1`. Host command initialization `FUN_0041de24` registers the exact label `bind` at `0x0048349c` with callback pointer `0x0041dcf4`. The callback code obtains a string-like value and a value through a service vtable+0x24, then calls the map writer with the host input service at `DAT_00454808`. Actual bind invocations and argument values were not observed; Ghidra assigns no function to the callback block and `fn_bounds.py` reports UNVALIDATED there.
+
+The Client `FUN_1204CB68` path queried event `0x2b` through host input-service vtable+0x14. The prior iteration mapped that query to the `+0xe08` event map and `+0x208` state table; the binding writer now shows a route capable of populating the map from a DIK name. The Client helper path changes bounded local UI state (`DAT_12110bf4+0x133f8`) under state gates, but does not directly dispatch `gv_pause`. The host `DIK_BACKSLASH` code, Server `vk_menu_toggle` default, event index `0x2b`, and separate GUI `gv_pause 1/0` handlers remain unjoined. No actual key binding, user pause action, visible result, or same-instance L1_3 calendar effect is established. C060 acceptance remains unmet.
+
+All selected Ghidra queries passed disposable-copy verification and cleanup. The authoritative PE trace completely decoded the host map-writer and registered callback blocks and verified the `bind` string. No game/runtime launch or input occurred; no implementation or plan changed. This is start 2/3 since review baseline1255; mandatory independent review is due by1258. Four of ten cycle starts remain.
+
+Evidence: `evidence/product-iteration-1257.json`.
+
+Artifacts: `runs/iteration1257-c060-host-field-candidates/host-input-field-candidates.txt`; `runs/iteration1257-c060-host-field-candidates/authoritative-binding-trace-capstone.txt`; `runs/iteration1257-c060-host-field-candidates/bind-label.txt`; `runs/iteration1257-c060-event-map-writer/run-manifest.json`; `runs/iteration1257-c060-event-map-writer/query-ghidra.log`; `runs/iteration1257-c060-map-update-callback-reg/run-manifest.json`; `runs/iteration1257-c060-map-update-callback-reg/query-ghidra.log`; `runs/iteration1257-c060-map-writer-callsite/run-manifest.json`; `runs/iteration1257-c060-map-writer-callsite/query-ghidra.log`; `runs/iteration1257-c060-client-event-refresh/query-ghidra.log`; `runs/iteration1257-c060-client-state-transition/query-ghidra.log`.
+<!-- /re-report -->
