@@ -157,3 +157,19 @@ Authoritative Capstone decoded the pinned Client spans and verified the branch/r
 
 Evidence: `evidence/product-iteration-1260.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1261, "iteration_id": "Iteration1261", "cycle_id": "RE-C060", "started_utc": "2026-10-26T19:38:39.704229+00:00"} -->
+
+<!-- re-report {"iteration": 1261, "iteration_id": "Iteration1261", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "ed7ad263edcc9d134c484f62a9f2c4dc7a91242c7c9125fe73be11f342ecdccd"} -->
+# Iteration1261 — RE-C060 r4/G1 — PARTIAL
+
+Recovered the existing Iteration1261 begin at `2026-10-26T19:38:39.704229+00:00`; no duplicate start was created. Read-only Client.dll Ghidra tracing followed the helpers reached from the input-service `0x2b` branch. `FUN_120525bc` enqueues several UI event classes through `FUN_1203f6c8`; its decompilation contains no literal `0x27` and does not establish the ordinary producer for event `[3,0x27]`. The adjacent direct helpers `FUN_1204c7ac` and `FUN_120506e0` likewise did not establish that event: the latter's visible queue calls use event class `1` and values `0x32`/`0x34`. These are bounded inspected paths, not a complete producer census; computed/deferred behavior and other sources remain possible.
+
+The 0x2b input branch's helper chain therefore does not recover the pause event identity or connect the delivered Escape scan code to it. The Server.dll GameClock update caller/gate remains unresolved. No new source-backed ordinary candidate justifies a native runtime attempt. No game launch, input, runtime sample, product/test/configuration change or process write occurred.
+
+All three read-only Ghidra project-copy queries passed their positive-control, source-content integrity and disposable cleanup checks. This is the second and final start in the active N=2 interval (baseline1259); mandatory independent review is due before any next RE start. Native pause/resume and intended-consumer acceptance remain unmet.
+
+Evidence: `evidence/product-iteration-1261.json`.
+
+Artifacts: `runs/iteration1261-c060-client-2b-helper/run-manifest.json`; `runs/iteration1261-c060-client-2b-helper/query-ghidra.log`; `runs/iteration1261-c060-client-2b-helper/query-script.log`; `runs/iteration1261-c060-client-2b-helper/query-console.log`; `runs/iteration1261-c060-client-2b-helper-a/run-manifest.json`; `runs/iteration1261-c060-client-2b-helper-a/query-ghidra.log`; `runs/iteration1261-c060-client-2b-helper-b/run-manifest.json`; `runs/iteration1261-c060-client-2b-helper-b/query-ghidra.log`.
+<!-- /re-report -->

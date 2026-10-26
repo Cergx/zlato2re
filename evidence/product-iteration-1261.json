@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "cycle": "RE-C060 r4/G1",
+  "iteration": 1261,
+  "started_utc": "2026-10-26T19:38:39.704229+00:00",
+  "title": "Bounded Client 0x2b helper trace does not recover ordinary pause-event producer",
+  "status": "INPUT_0x2B_HELPER_CHAIN_NOT_JOINED_TO_EVENT_3_0x27; GAMECLOCK_UPDATE_GATE_UNRESOLVED",
+  "outcome": "partial",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1261
+  },
+  "artifacts": {
+    "iteration_report": "runs/iteration1261-c060-source-followup/iteration-report.md",
+    "client_2b_helper_log": "runs/iteration1261-c060-client-2b-helper/query-ghidra.log",
+    "client_2b_helper_script_log": "runs/iteration1261-c060-client-2b-helper/query-script.log",
+    "client_2b_helper_manifest": "runs/iteration1261-c060-client-2b-helper/run-manifest.json",
+    "client_2b_helper_a_log": "runs/iteration1261-c060-client-2b-helper-a/query-ghidra.log",
+    "client_2b_helper_a_manifest": "runs/iteration1261-c060-client-2b-helper-a/run-manifest.json",
+    "client_2b_helper_b_log": "runs/iteration1261-c060-client-2b-helper-b/query-ghidra.log",
+    "client_2b_helper_b_manifest": "runs/iteration1261-c060-client-2b-helper-b/run-manifest.json",
+    "prior_event_branch_evidence": "evidence/product-iteration-1260.json"
+  },
+  "verification": {
+    "readonly_ghidra_queries_passed": true,
+    "readonly_query_positive_controls_passed": true,
+    "readonly_source_projects_unchanged": true,
+    "readonly_query_cleanup_verified": true,
+    "game_launched_or_input_sent": false,
+    "runtime_memory_sample_taken": false,
+    "process_write_performed": false,
+    "product_code_or_tests_changed": false
+  },
+  "limitations": [
+    "FUN_120525bc and the adjacent direct helpers FUN_1204c7ac/FUN_120506e0 are only bounded paths from the previously identified 0x2b branch; this is not a complete event-producer census.",
+    "No inspected helper proves the ordinary producer/control identity for event [3,0x27] or joins Escape scan-code delivery to that event; computed/deferred and other-source behavior are not excluded.",
+    "The Server.dll GameClock update caller/gate remains unresolved; no native pause/resume or same-instance calendar effect is established.",
+    "C060 intended-consumer acceptance remains unmet; no new candidate justified runtime input."
+  ],
+  "observation_status": "READ_ONLY_STATIC_ANALYSIS; NO_GAME_LAUNCH_INPUT_OR_RUNTIME_SAMPLE",
+  "early_review_required": false,
+  "early_review_reason": "No independent early-review trigger was established; the mandatory N=2 interval review is due after this second start from review baseline1259."
+}
