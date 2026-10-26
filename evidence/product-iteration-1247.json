@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "title": "C059 top-row digit keys feed the fitted Kotar generated-choice consumer",
+  "cycle": "RE-C059 r1/G1",
+  "iteration": 1247,
+  "started_utc": "2026-10-26T04:15:43.306770+00:00",
+  "status": "PORT_ONLY_TOP_ROW_KEYSYM_1_AND_2_INTEGRATED; C059_ACCEPTANCE_REMAINS_OPEN",
+  "observation_status": "CAPTURED",
+  "missing_contract_resolution": "RESOLVED_FOR_BOUNDED_PORT_ONLY_INTEGRATION; full player-facing acceptance remains open",
+  "outcome": "completed",
+  "checks": [
+    "Recovered the unique existing begin at 2026-10-26T04:15:43.306770+00:00; no duplicate begin. This iteration did not launch GoldenLand or DXWnd.",
+    "Integrated only unmodified top-row Tk keysyms 1 and 2 for the fitted L1_3 calculated Kotar choice context. replay/input_play.py maps each key to its corresponding currently displayed selectable row, labels the first two rows PORT_ONLY, and dispatches through the existing choice callback with its current epoch. The existing visible choice buttons and pointer callback remain in place; no LastAnswer/private-state seeding, hidden fallback, second choice engine, or numpad mapping was added.",
+    "The keyboard guard requires the primary noneditable window, no unsupported modifiers, a visible current calculated Kotar page, valid admitted page index, synchronized active delivery/presentation generations, and no walking, inventory, scene transition, done state, or secondary window. Held keys require release before another selection; stale callbacks are rejected by the existing epoch check.",
+    "python -m py_compile replay/input_play.py tests/test_dialogue_keyboard_choices.py runs/iteration1247-c059-numbered-dialogue/viewer_verify.py succeeded. tests/test_dialogue_keyboard_choices.py passed 4/4; tests/test_dialogue_viewer_pages.py passed 2/2; tests/test_journal_hud.py passed 10/10.",
+    "The retained real-Tk PORT_ONLY smoke at fitted L1_3 scale1 passed: attempt2/summary.json reports PASS and native_game_launched=false. Unavailable digit, editable focus, secondary-window focus, held repeat and stale callback epoch were refused. Key 1 advanced via the existing callback to current first-row reply 13649; after release, key 2 advanced via that callback to current second-row reply 12717. The pointer button's existing callback was exercised with Tk Button.invoke(), not physical pointer input. The roots were destroyed cleanly and the retained screenshots were directly inspected.",
+    "The first smoke attempt exposed a missing local page binding in the existing calculated-choice handler and failed with NameError; the binding was restored, and a separate attempt2 run completed successfully without overwriting the first attempt's artifacts.",
+    "replay/README.md now documents the evidenced keysyms, supported current-page/focus context, PORT_ONLY status and outstanding acceptance limits. Iteration1246 native observations remain separately recorded in evidence/product-iteration-1246.json."
+  ],
+  "limitations": [
+    "Iteration1247 exercised Tk-generated keysyms only at scale1. It does not establish actual Win32 keyboard input, physical keyboard, scan-code or keyboard-layout parity, native callback/wire semantics, or native actor admission.",
+    "Numpad keys and other digits are not mapped. The fitted viewer action is limited to the currently visible selectable rows on admitted calculated L1_3 Kotar pages.",
+    "Scale2 consumer acceptance, actual Win32 input, the longer owner/quest/diary/Journal route, keyboard-edge ablation/restoration and the full control matrix remain open under the active plan. No such acceptance is claimed here.",
+    "This completes only the bounded integration milestone. RE-C059 remains open and the whole project remains incomplete."
+  ],
+  "verification": [
+    "Test command: python -m py_compile replay/input_play.py tests/test_dialogue_keyboard_choices.py runs/iteration1247-c059-numbered-dialogue/viewer_verify.py && python tests/test_dialogue_keyboard_choices.py && python tests/test_dialogue_viewer_pages.py && python tests/test_journal_hud.py; all commands completed successfully.",
+    "Intended-consumer smoke: runs/iteration1247-c059-numbered-dialogue/attempt2/summary.json reports PASS for keyboard and pointer-callback scenarios; native_game_launched=false. The scale1 screenshots are retained under runs/iteration1247-c059-numbered-dialogue/attempt2/ and were directly inspected."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1247
+  }
+}

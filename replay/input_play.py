@@ -399,6 +399,42 @@ def _journal_keyboard_action_allowed(event, main_window, context_allowed):
         # An uninspectable/destroyed focus target cannot establish safe context.
         return False
 
+
+# Iteration1246 proved native DIK_1/DIK_2 select current reply rows 1/2.
+# Tk keysyms and press/release policy below remain PORT_ONLY.
+def _dialogue_digit_key_allowed(event, main_window):
+    keysym = getattr(event, 'keysym', None)
+    key_state = getattr(event, 'state', None)
+    if (not isinstance(keysym, str)
+            or keysym.casefold() not in ('1', '2')
+            or not isinstance(key_state, int)
+            or key_state & ~_JOURNAL_KEY_LOCK_STATE_MASK):
+        return False
+    widget = getattr(event, 'widget', None)
+    if widget is None:
+        return False
+    try:
+        return (
+            widget.winfo_toplevel() is main_window
+            and str(widget.winfo_class()).casefold()
+            not in _JOURNAL_EDITABLE_FOCUS_CLASSES)
+    except Exception:
+        return False
+
+
+def _dialogue_choice_for_digit(page, digit):
+    """Map an evidenced PORT_ONLY digit to its current selectable display row."""
+    if type(digit) is not int or digit not in (1, 2) or not isinstance(page, dict):
+        return None
+    display_keys = page.get('display_keys')
+    selectable = page.get('selectable_keys')
+    if (not isinstance(display_keys, (list, tuple))
+            or not isinstance(selectable, (list, tuple, set, frozenset))
+            or len(display_keys) <= digit):
+        return None
+    selected_key = display_keys[digit]
+    return selected_key if selected_key in selectable else None
+
 def _ui_font(size=18):
     """A font that actually has Cyrillic, pinned so the frame is reproducible.
 
@@ -2327,15 +2363,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         line_by_key = dict(zip(page.get('display_keys', ())[1:],
                                page.get('lines', ())[1:]))
         callback_epoch = state['dialogue_callback_epoch']
-        for key in page.get('display_keys', ())[1:]:
+        for row, key in enumerate(page.get('display_keys', ())[1:], start=1):
             if key not in selectable:
                 continue
             line = line_by_key[key]
             prefix = ('Choose calculated PORT_ONLY (native reply not observed) '
                       if key in calculated_only else 'Choose ')
+            shortcut = (
+                '[key %d, PORT_ONLY] ' % row
+                if display_fit_mode and row in (1, 2) else '')
             button = tkinter.Button(
                 dialogue_choice_frame,
-                text=prefix + '0x%04X: %s' % (key, line),
+                text=shortcut + prefix + '0x%04X: %s' % (key, line),
                 anchor='w', justify='left',
                 wraplength=max(240, frame_width - 24),
                 command=lambda selected_key=key, epoch=callback_epoch:
@@ -2396,11 +2435,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = state['dialogue_index']
         is_calculated_choice_page = (
             state['dialogue_page_kind'] == 'calculated'
-            and (index in (0, 1, 2, 3, 4, 5)
-                 or (index == 'retained_repeat'
-                     and state['dialogue_admission'] == 'retained_repeat')
-                 or (index == 'calculated_farewell'
-                     and state['dialogue_admission'] == 'initial')
+            and (_calculated_kotar_choice_index_allowed(
+                     index, state['dialogue_admission'])
                  or index == 'zemfira_initial'))
         if is_calculated_choice_page:
             if (dialogue_choice_frame is not None
@@ -3475,12 +3511,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         index = state['dialogue_index']
         page = state['dialogue_page']
-        valid_index = (
-            index in (0, 1, 2, 3, 4, 5)
-            or (index == 'retained_repeat'
-                and state['dialogue_admission'] == 'retained_repeat')
-            or (index == 'calculated_farewell'
-                and state['dialogue_admission'] == 'initial'))
+        valid_index = _calculated_kotar_choice_index_allowed(
+            index, state['dialogue_admission'])
         if (state['scene_changed']
                 or state['dialogue_page_kind'] != 'calculated'
                 or not valid_index
@@ -3673,6 +3705,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return _journal_hud_action_allowed(
             scene.name, state, presentation.closed, secondary_window_open)
 
+    held_dialogue_digits = set()
+
+    def dialogue_choice_keyboard_context_allowed():
+        index = state['dialogue_index']
+        page = state['dialogue_page']
+        delivery = state['dialogue_delivery']
+        secondary_window_open = any(state[name] is not None for name in (
+            'quest_window', 'global_map_window', 'trade_window', 'save_window',
+            'save_scene_window', 'spell_window', 'saved_owner_items_window'))
+        return (
+            display_fit_mode
+            and scene.name.casefold() == 'l1_3'
+            and not state['done']
+            and not state['scene_changed']
+            and not state['walking']
+            and not state['inventory_visible']
+            and not secondary_window_open
+            and state['dialogue_page_kind'] == 'calculated'
+            and _calculated_kotar_choice_index_allowed(
+                index, state['dialogue_admission'])
+            and isinstance(page, dict)
+            and bool(state['dialogue_choice_buttons'])
+            and dialogue_choice_frame is not None
+            and bool(dialogue_choice_frame.winfo_manager())
+            and not presentation.closed
+            and presentation.unsupported is None
+            and presentation.content is page
+            and delivery is not None
+            and delivery.active
+            and delivery.generation == presentation.cached_id
+            and delivery.generation == presentation.mirror_id)
+
 
     def on_key(event):
         key = (event.keysym or '').lower()
@@ -3683,6 +3747,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 open_quest_journal()
             # In fitted l1_3, refused J input must not fall through to PAN_KEYMAP.
             return 'break'
+        if key in ('1', '2') and _dialogue_digit_key_allowed(event, root):
+            if key in held_dialogue_digits:
+                return 'break'
+            held_dialogue_digits.add(key)
+            if dialogue_choice_keyboard_context_allowed():
+                selected_key = _dialogue_choice_for_digit(
+                    state['dialogue_page'], int(key))
+                if selected_key is not None:
+                    dispatch_dialogue_choice(
+                        selected_key, state['dialogue_callback_epoch'])
+                    return 'break'
+            return
         if key == 'q':
             quit_viewer()
         elif state['walking']:
@@ -3701,6 +3777,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if port_only_mode:
                 update_port_proximity()
             refresh()
+
+    def on_dialogue_key_release(event):
+        keysym = getattr(event, 'keysym', None)
+        if isinstance(keysym, str):
+            held_dialogue_digits.discard(keysym.casefold())
+
+    def on_dialogue_focus_out(_event):
+        def clear_if_focus_left_viewer():
+            try:
+                focused = root.focus_get()
+                if focused is None or getattr(focused, 'tk', None) is not root.tk:
+                    held_dialogue_digits.clear()
+            except tkinter.TclError:
+                held_dialogue_digits.clear()
+        try:
+            root.after_idle(clear_if_focus_left_viewer)
+        except tkinter.TclError:
+            held_dialogue_digits.clear()
 
 
     def on_ground_click(event):
@@ -3866,6 +3960,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['movement_after_id'] = None
 
     root.bind_all('<Key>', on_key)
+    root.bind_all('<KeyRelease>', on_dialogue_key_release, add='+')
+    root.bind_all('<FocusOut>', on_dialogue_focus_out, add='+')
     if journal_hud_rect is not None:
         label.bind('<Motion>', on_image_motion)
         label.bind('<Leave>', on_image_leave)
@@ -4314,6 +4410,13 @@ def _kotar_initial_reentry_ready(level, state, presentation):
         and delivery.generation == presentation.mirror_id)
 def _dialogue_callback_epoch_matches(callback_epoch, current_epoch):
     return callback_epoch is None or callback_epoch == current_epoch
+
+
+def _calculated_kotar_choice_index_allowed(index, admission):
+    return (
+        index in (0, 1, 2, 3, 4, 5)
+        or (index == 'retained_repeat' and admission == 'retained_repeat')
+        or (index == 'calculated_farewell' and admission == 'initial'))
 
 def _kotar_checkpoint_ready(level, state, presentation):
     script_state = state['script_state']

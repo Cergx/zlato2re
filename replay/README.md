@@ -65,6 +65,10 @@ screenshot, but its native click-to-ID association remains `STRONG_INFERENCE`:
 the recorded farewell click was assigned to `0x3AAD` by row position and
 branch novelty. That button is an explicit, calculable port input, not a
 proven native selection mapping.
+**Numbered dialogue choices (PORT_ONLY).** In the fitted `l1_3` Tk viewer, unmodified top-row `1` and `2` map to displayed positions 1 and 2, respectively, only when that exact current row is selectable; a nonselectable row is not skipped or renumbered. The labels identify these shortcuts as `PORT_ONLY`. Selection uses the current page's generated reply ID and the same guarded callback/epoch path as the visible choice control; unavailable or stale pages, other digits, modifiers, editable focus, secondary-window focus, and held-key repeats do not select another reply.
+
+This is a Tk keysym mapping, not physical keyboard/scan-code or layout parity. Numpad keys, other scenes and native callback/wire semantics are unsupported. Iteration1246 directly observed native top-row `DIK_1`/`DIK_2` changing visible Kotar pages; Iteration1247 exercised only the PORT_ONLY fitted viewer at scale1. Actual Win32 keyboard input, scale2 and the longer owner/quest/diary/Journal acceptance route remain open. Evidence: `evidence/product-iteration-1246.json`, `evidence/product-iteration-1247.json`, and `runs/iteration1247-c059-numbered-dialogue/attempt2/`.
+
 
 On the calculated `0x31B3` page, the native screenshot anchors only visible
 reply `0x31B4`. The viewer retains that choice and adds the resource-backed
