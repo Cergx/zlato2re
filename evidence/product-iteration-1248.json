@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "title": "C059 actual Win32 keyboard input reaches the fitted Kotar Tk choice consumer",
+  "cycle": "RE-C059 r1/G1",
+  "iteration": 1248,
+  "started_utc": "2026-10-26T04:45:11.788945+00:00",
+  "status": "COMPLETED_BOUNDED_PORT_ONLY_CONSUMER_ACCEPTANCE; C059_REVIEW_PENDING",
+  "observation_status": "CAPTURED",
+  "missing_contract_resolution": "RESOLVED_FOR_THE_BOUNDED_CONSUMER_ROUTE; CYCLE_VERDICT_REMAINS_WITH_OWNER_REVIEW",
+  "outcome": "completed",
+  "checks": [
+    "Recovered the unique Iteration1248 begin at 2026-10-26T04:45:11.788945+00:00; no duplicate begin. The acceptance launched no GoldenLand game or DXWnd process.",
+    "Prior evidence remains distinct: Iteration1246 observes native top-row DIK_1/DIK_2 transitions and maps them to generated reply state; Iteration1247 integrates only that mapping through the existing port choice callback and epoch. Iteration1248 tests the actual Win32 scan-code consumer in the real Tk viewer, not the native callback/wire path.",
+    "The retained real-Tk harness passed serial requested scales1 and2 using actual Win32 SendInput top-row scan code 0x02. On each initial Kotar page, key1 selected the current generated choice 0x3551 through the existing consumer and advanced to dialogue index1 with displayed keys [12711,15021,12717] and selectable rows [15021,12717]. The visible next page and subsequent route were captured; the remaining choice progression used the existing physical pointer controls as the positive control.",
+    "On both scales, no-current-page key1 and out-of-range key3 left the dialogue state unchanged. Key1 in a visible editable Entry and in a secondary Toplevel did not select a reply or mutate the dialogue. Invoking the captured old choice callback after the page epoch changed did not change the current page.",
+    "The harness disconnected only the root <Key> binding: actual key1 produced no effect and left page keys [12723,12724,15021] unchanged; physical pointer selection of the same current row 0x31B4 still worked. The exact original Tcl binding text was restored (same SHA-256 within each run), the original on_key callable identity remained unchanged, and a released/repressed key1 selected the current farewell row 0x3583.",
+    "The ordinary calculated route settled with one current-owner item reference1019, no pending quest registration, and one diary root482 dated [1124,5,11] with child483. J opened the visible Journal with '11.05.1124 Дорога в Марвию' and the packaged description; closing and reopening J displayed the same entry. These are PORT_ONLY calculated-consumer results, not native diary or actor-admission claims.",
+    "Both sessions exited through visible Quit with clean saved-mainloop return, root destruction, cursor restoration, restored original foreground HWND/PID/image identity, and no Tk callback errors. Requested fitted sizes at initial page were 990x743 and 495x371; later canvas sizes were 1024x768 and 512x384, exactly half at scale2.",
+    "Attempt7 manifest reports pass, all acceptance assertions true, native_game_or_dxwnd_launched=false, and source_identity_unchanged_during_run=true. Production module hashes and the exact acceptance harness hash matched before/after. Full archive hashes for levels.pak, scripts.pak, persons.pak, sdb.pak, items.pak, sounds.pak, and engineres.pak matched before/after each scale; archive roots were unchanged. Exact consumed Kotar CScript and diary SDB member hashes and the native evidence digests are recorded in the manifest.",
+    "Five earlier harness attempts remain retained as failed: attempt1 omitted the button label prefix; attempt2 expected digit2 on a one-selectable-row page; attempt3 did not actually focus the Entry; attempt4 stopped before key delivery because the Entry was not visible/focused; attempt5 used a false fixed-size assertion. Attempt6 did pass the consumer route but did not record full archive before/after hashes, so attempt7 is the source-pinned acceptance receipt. No prior artifact was overwritten."
+  ],
+  "limitations": [
+    "This is a bounded PORT_ONLY calculated Tk consumer result. Iteration1248 sent actual Win32 key1, not key2, to the Tk viewer; the native DIK_2 observation is separate evidence in Iteration1246. It does not establish general physical-keyboard or layout parity, native callback/wire semantics, native actor admission, or native diary behavior.",
+    "The owner/diary/Journal state is produced by the calculated port route. Only the relevant native references and input mapping are used as independent oracles; no native game was launched in this iteration.",
+    "The C059 cycle remains open pending its scheduled independent review. The whole project remains incomplete."
+  ],
+  "verification": [
+    "python -m py_compile runs/iteration1248-c059-input-consumer/viewer_verify.py succeeded.",
+    "python runs/iteration1248-c059-input-consumer/viewer_verify.py completed at 2026-10-26T05:18:21.506182+00:00 through 2026-10-26T05:18:49.813227+00:00; attempt7/manifest.json reports pass and records both serial real-Tk routes, source/archive hashes, input events, screenshots and clean teardown.",
+    "Directly inspected attempt7 scale1 next-page screenshot, scale1 earned Journal screenshot, scale2 earned Journal screenshot, and scale2 editable-focus refusal screenshot."
+  ],
+  "artifacts": {
+    "manifest": "runs/iteration1248-c059-input-consumer/attempt7/manifest.json",
+    "harness": "runs/iteration1248-c059-input-consumer/viewer_verify.py",
+    "native_input_reference": "evidence/product-iteration-1246.json",
+    "native_dialogue_reference": "evidence/product-iteration-986.json",
+    "date_reference": "evidence/product-iteration-926.json"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1248
+  }
+}

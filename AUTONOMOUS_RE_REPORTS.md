@@ -58,3 +58,21 @@ The first smoke attempt failed with `NameError` after the choice handler lost it
 
 Evidence: `evidence/product-iteration-1247.json`. Scale2 and actual Win32 keyboard input, physical/scan-code/layout parity, the longer owner/quest/diary/Journal route, keyboard-edge ablation/restoration and the full consumer acceptance matrix remain open. No native callback/wire semantics or native actor admission are claimed. This completes only the integration milestone: RE-C059 remains open and the whole project remains incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1248, "iteration_id": "Iteration1248", "cycle_id": "RE-C059", "started_utc": "2026-10-26T04:45:11.788945+00:00"} -->
+
+<!-- re-report {"iteration": 1248, "iteration_id": "Iteration1248", "cycle_id": "RE-C059", "outcome": "completed", "body_sha256": "308f363682a47776c137e7514d92dda96f27014e5fb238fd2d2ee2b870e64ab3"} -->
+# Iteration1248 — completed
+
+Recovered the unique begin at `2026-10-26T04:45:11.788945+00:00`; no duplicate begin. Completed the planned bounded real-Tk consumer milestone on frozen C059 revision `54c61e9`. No GoldenLand or DXWnd process was launched.
+
+**Acceptance.** `runs/iteration1248-c059-input-consumer/attempt7/manifest.json` reports `pass` for serial requested scales1/2. Actual Win32 `SendInput` top-row scan code `0x02` selected current generated Kotar row `0x3551` through the ordinary Tk choice consumer at both scales and displayed the independently supported next page. The remaining route used existing pointer choices as a positive control; after a single `<Key>` binding ablation, key1 had no effect while pointer selection of the same current row `0x31B4` still worked. The exact original Tcl binding and `on_key` callable were restored; a released/repressed key selected the current farewell row `0x3583`.
+
+No-current-page key1, out-of-range key3, editable-Entry key1, secondary-Toplevel key1, and a stale old-page callback were refused without a dialogue-state change. The route settled with one current-owner item reference1019, no pending quest registration, and diary root482 dated 11.05.1124 with child483. Actual J opened and reopened the visible matching Journal entry. Both roots exited via visible Quit; the original foreground identity and cursor were restored, with no callback errors.
+
+The attempt7 receipt pins the six production modules and the harness before/after, plus whole-file hashes for `levels.pak`, `scripts.pak`, `persons.pak`, `sdb.pak`, `items.pak`, `sounds.pak`, and `engineres.pak` before/after each scale; all hashes match. The route is calculated PORT_ONLY Tk behavior. Native DIK_1/DIK_2 mapping remains separately evidenced by Iteration1246; Iteration1248 directly exercised key1 only. No native callback/wire semantics, actor admission, native diary behavior, or general keyboard parity is claimed.
+
+Attempts1–5 failed for retained harness assertion/focus defects; attempt6 passed behavior but lacked full archive hashes. All remain preserved; attempt7 is the pinned pass. Evidence: `evidence/product-iteration-1248.json`, the attempt7 manifest and directly inspected scale1 next-page and scale1/scale2 Journal/refusal screenshots.
+
+This completes Iteration1248's consumer milestone, not cycle closure. C059 remains open for the scheduled independent review; accounting is3/4 starts since review baseline1245, review due by1249. The whole project remains incomplete.
+<!-- /re-report -->
