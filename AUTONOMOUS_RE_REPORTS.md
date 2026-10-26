@@ -126,3 +126,15 @@ The successful artifact is `runs/iteration1239-c058-effect-connection/attempt4/a
 
 All failed and successful route artifacts are retained in `runs/iteration1239-c058-effect-connection/`. Evidence is in `evidence/product-iteration-1239.json`. No native-game or whole-project claim; no STOP or continuation state was changed. Next: mandatory C058 N=4 review through `re-strategist` @slow; do not begin another iteration before its verified executable decision.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1240, "iteration_id": "Iteration1240", "cycle_id": "RE-C058", "started_utc": "2026-10-26T00:34:05.655439+00:00"} -->
+
+<!-- re-report {"iteration": 1240, "iteration_id": "Iteration1240", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "0a5c30f07dab9eb1fe1df1ef97bc4a7a9b4d3e32ae70a63e875f1656b67731c5"} -->
+# Iteration1240 — C058 joined consumer route and scene-boundary refusal
+
+**Outcome: PARTIAL.** Resumed the existing begin `2026-10-26T00:34:05.655439+00:00`; no second begin. Initialized the missing saved-wallet fields in `replay/input_play.py`. `python tests/test_kotar_restart.py` passed 4/4 and `python -m py_compile replay/input_play.py` passed.
+
+Actual Tk attempt22 at fitted scale1 verified same-path missing-member refusal, exact disposable `scripts.pak` restoration/reopen/retry, replacement owner with only 812/1000, retirement of old selection, re-earned 1019 detail/Journal, and a real PORT_ONLY handoff to l1_2. The captured scene identity changed, owner was cleared, changed-scene restart was disabled and its session remained unchanged. Attempt evidence: `runs/iteration1240-c058-joined-consumer-route/attempt22/artifacts/scale1/route-failure.json`; attempts1–22 are retained.
+
+The route did not pass clean completion: the failure artifact records a callback exception when `traced_restart` sampled window layout after Tk destruction. The Quit pointer action is recorded, but zero callback errors and complete teardown are unverified; scale2 was not reached. C058 remains open. Next: separate restart state observation from teardown/re-entrant Tk callbacks, then rerun the frozen serial scale1/2 route with unique artifacts. PORT_ONLY only; no GoldenLand/DXWnd. Final runtime attempt: 23.02s; total iteration usage unavailable.
+<!-- /re-report -->

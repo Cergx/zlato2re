@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "title": "Joined C058 restart consumer route and scene-boundary refusal",
+  "outcome": "partial",
+  "status": "SCALE1_ROUTE_REACHED_SCENE_HANDOFF; FINAL_TK_CALLBACK_SNAPSHOT_FAILED; SCALE2_NOT_REACHED",
+  "iteration": 1240,
+  "cycle": "RE-C058 r2/G1",
+  "started_utc": "2026-10-26T00:34:05.655439+00:00",
+  "checks": {
+    "production_state_initialization": {
+      "status": "PASS",
+      "change": "replay/input_play.py initializes saved_wallet, saved_wallet_slot, and saved_hero_root_state before inventory_caption reads them.",
+      "verification": "python tests/test_kotar_restart.py: 4 passed; python -m py_compile replay/input_play.py passed; actual Tk attempt22 reached the inventory/restart flow without the prior saved_wallet KeyError."
+    },
+    "scale1_consumer_route": {
+      "status": "PARTIAL",
+      "artifact": "runs/iteration1240-c058-joined-consumer-route/attempt22/artifacts/scale1/route-failure.json",
+      "same_path_missing_member_refusal_restore_retry": {
+        "observed": true,
+        "path": "runs/iteration1240-c058-joined-consumer-route/attempt22/disposable-input-data/scripts.pak",
+        "pristine_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "missing_member_sha256": "c44081ec3e9b6bd7ba6dcc889ddb5ea970e461824454c70076a6a28f60b5eafd",
+        "restored_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "same_path_reopened_and_retry": true
+      },
+      "replacement_owner_and_progression": "The failure artifact records the new 812/1000-only owner with the old 1019 selection retired, fresh progression/re-earned 1019 detail and matching diary/Journal, plus the second settled restart after pan/resize/refit.",
+      "scene_handoff_and_restart_refusal": "The artifact records distinct scene identity, destination l1_2, scene_changed=true, current owner cleared, restart control disabled, and unchanged session after the changed-scene guard.",
+      "inputs_unchanged": true,
+      "scale2": "not reached because scale1 route did not produce an accepted clean completion."
+    },
+    "failed_acceptance_gate": {
+      "status": "FAIL",
+      "observation": "The final Tk route recorded a Quit-button pointer action but route-failure.json contains a callback exception in traced_restart: signature(include_clock_value=True) called window_layout after the Tk application had been destroyed. No successful acceptance-result.json was produced; clean zero-callback-error completion is unproven.",
+      "primary_evidence": "runs/iteration1240-c058-joined-consumer-route/attempt22/artifacts/scale1/route-failure.json"
+    },
+    "attempt_history": {
+      "preserved": "Attempts 1 through 22 are retained under runs/iteration1240-c058-joined-consumer-route/.",
+      "attempt22_harness_sha256": "0a8cb9e36dbb8446323ea45add4f5e7023fe4f9ad9908947de81c4ec22d98a75"
+    }
+  },
+  "implementation": {
+    "production_change": true,
+    "permanent_test_change": false,
+    "run_local_observer_only": true
+  },
+  "limitations": [
+    "The serial fitted-scale 1/2 route was not accepted: scale1 ended with a Tk callback/snapshot error and scale2 was not run.",
+    "The scene handoff and disabled changed-scene restart refusal are supported PORT_ONLY observations; no native-game or whole-world semantics are claimed.",
+    "C058 acceptance and project completion remain open."
+  ],
+  "verification": {
+    "focused_tests": "python tests/test_kotar_restart.py: 4 passed",
+    "syntax": "python -m py_compile replay/input_play.py: passed",
+    "attempt22_runtime": "actual Tk; failed final clean-route acceptance after recording the scale1 scene-handoff/refusal state",
+    "attempt22_run_seconds": 23.02,
+    "total_iteration_usage": "unavailable"
+  }
+}
