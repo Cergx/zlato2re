@@ -98,3 +98,28 @@ Extended the retained actual-Tk PORT_ONLY observer. At fitted scales1/2, it capt
 
 Evidence: `evidence/product-iteration-1238.json`; `runs/iteration1238-c058-quest-callback/attempt1/acceptance-result.json` (SHA256 `20b55e194e1a99848a6d405f268ddfaf8f24f62a017055e59929a494c09afd04`). The callback was replayed after its ordinary drain, not while old work remained pending; this proves PORT_ONLY stale-call safety, not native timing. C058 acceptance remains open. No production-code change.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1239, "iteration_id": "Iteration1239", "cycle_id": "RE-C058", "started_utc": "2026-10-25T23:47:51.039416+00:00"} -->
+
+<!-- re-report {"iteration": 1239, "iteration_id": "Iteration1239", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "c15f9e0ffdab7d3a5d0c93338b4cd10de10b774342371f1728ddc36388c9c38f"} -->
+# Iteration1239 — C058 quest-drain effect connection
+
+**Outcome: PARTIAL.** The retained actual-Tk PORT_ONLY observer now proves the consumer-visible effect of the current-session quest-drain callback and its exact restoration at fitted scales 1 and 2. C058 acceptance and whole-project completion remain open.
+
+## Consumer evidence
+
+At each scale, the observer held the exact `root.after_idle(pull_quest_registrations)` callback before Tk delivered it. The pending queue contained two requests; quest and diary roots were empty; the visible Journal said `No registered storyline quests in this session.`; the restart control was disabled. The session signature stayed unchanged while held. Screenshots show the empty Journal at both scales.
+
+The exact callback was then queued through original Tk `after_idle`. Pending count fell to zero; quest root482/child483 and the diary root matched; the visible Journal displayed `Дорога в Марвию`; restart became enabled. The Journal was closed before restart. The same result passed at both scales. Fresh progression/current-Journal behavior and the stale reply and drained quest callback replays after replacement also passed. The latter replay did not mutate the replacement session. This is PORT_ONLY consumer causality, not native callback timing or native quest-manager behavior.
+
+The successful artifact is `runs/iteration1239-c058-effect-connection/attempt4/acceptance-result.json` (SHA-256 `015a310bd92434b9c7c6a01f6bebaf1260f2233df627a916730d51b70456713a`). Both routes used 20 visible pointer clicks. One calculated clock poll remained during play and zero after Quit; the Tk root was destroyed; the only thread remained `MainThread`; foreground and cursor were restored. Viewer PID17416 was absent after the run. The 63 pinned source identities and 16 configured archive hashes matched before/after, including configured `scripts.pak` SHA-256 `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46`. The run-local caller directory remained empty. No GoldenLand/DXWnd process or production/permanent-test change.
+
+## Preserved attempts and limits
+
+- A preflight from `C:\\Windows\\Temp` stopped before Tk because directory enumeration returned Access Denied; a local empty run directory was used as the audited caller CWD.
+- Attempts1 and 2 failed before the callback hold was available to the ablation assertion; their route-failure artifacts remain under `attempt1/` and `attempt2/`.
+- Attempt3 exposed re-entrant event ordering: `refresh()` calls `root.update()` before `receive_calculated_close` schedules `after_idle`, so an already-due poll could run after closure state changed but before callback registration. The failure artifact preserves the later callback trace. Attempt4 waits for the actual hold and passed.
+- One caller-CWD preflight lacked the repository import path and one post-run process probe over-counted generic Python children. Neither was accepted as verification; both were corrected. The final PID-specific process check passed.
+
+All failed and successful route artifacts are retained in `runs/iteration1239-c058-effect-connection/`. Evidence is in `evidence/product-iteration-1239.json`. No native-game or whole-project claim; no STOP or continuation state was changed. Next: mandatory C058 N=4 review through `re-strategist` @slow; do not begin another iteration before its verified executable decision.
+<!-- /re-report -->

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "title": "Verify quest-drain effect connection in the actual Tk consumer",
+  "outcome": "partial",
+  "status": "REAL_TK_QUEST_DRAIN_ABLATION_RESTORATION_PASS_SCALE1_2; CYCLE_ACCEPTANCE_REMAINS_OPEN",
+  "iteration": 1239,
+  "cycle": "RE-C058 r1/G1",
+  "checks": {
+    "quest_drain_effect_edge": {
+      "status": "PASS",
+      "static_path": "replay/input_play.py:receive_calculated_close enqueues into current_quests, refreshes, then schedules root.after_idle(pull_quest_registrations); pull_quest_registrations consumes state['current_quests'] and updates the current diary/Journal.",
+      "method": "At each fitted scale, the run-local actual-Tk observer held the exact production pull_quest_registrations callback before ordinary Tk delivery, opened the visible Journal, then re-queued that same callback through original Tk after_idle.",
+      "scale_1": {
+        "pending_before_restore": 2,
+        "quest_roots_before_restore": [],
+        "diary_roots_before_restore": [],
+        "visible_journal_before_restore": "No registered storyline quests in this session.",
+        "restart_before_restore": "disabled",
+        "session_signature_unchanged_while_held": true,
+        "pending_after_restore": 0,
+        "quest_roots_after_restore": [{"key": 482, "children": [483], "date_words": [1124, 5, 11]}],
+        "diary_roots_after_restore": [{"key": 482, "children": [483], "date_words": [1124, 5, 11]}],
+        "visible_journal_after_restore": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+        "restart_after_restore": "normal",
+        "same_callback_requeued": true,
+        "journal_closed_before_restart": true
+      },
+      "scale_2": {
+        "pending_before_restore": 2,
+        "quest_roots_before_restore": [],
+        "diary_roots_before_restore": [],
+        "visible_journal_before_restore": "No registered storyline quests in this session.",
+        "restart_before_restore": "disabled",
+        "session_signature_unchanged_while_held": true,
+        "pending_after_restore": 0,
+        "quest_roots_after_restore": [{"key": 482, "children": [483], "date_words": [1124, 5, 11]}],
+        "diary_roots_after_restore": [{"key": 482, "children": [483], "date_words": [1124, 5, 11]}],
+        "visible_journal_after_restore": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+        "restart_after_restore": "normal",
+        "same_callback_requeued": true,
+        "journal_closed_before_restart": true
+      },
+      "scope": "Causal PORT_ONLY Tk consumer effect connection, not native callback scheduling, native quest-manager semantics, or GoldenLand behavior."
+    },
+    "stale_callback_and_current_journal": {
+      "status": "PASS",
+      "stale_reply_callback_noop_after_replacement": true,
+      "stale_drained_quest_callback_replay_noop_after_replacement": true,
+      "replacement_session_signature_unchanged": true,
+      "replacement_pending_and_roots_empty": true,
+      "reearned_journal_matches_current_diary_at_scales_1_2": true
+    },
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual fitted Tk input_play viewer with visible Win32 pointer input; PORT_ONLY; no GoldenLand/DXWnd process launched.",
+      "run": "runs/iteration1239-c058-effect-connection/attempt4/acceptance-result.json",
+      "result_sha256": "015a310bd92434b9c7c6a01f6bebaf1260f2233df627a916730d51b70456713a",
+      "scales": [1, 2],
+      "clicks_per_scale": 20,
+      "clock_poll_pending_during_play": 1,
+      "clock_poll_after_quit": 0,
+      "Tk_root_destroyed": true,
+      "main_thread_only_before_and_after": true,
+      "foreground_and_cursor_restored": true,
+      "viewer_pid_17416_absent_after_run": true,
+      "configured_missing_member_refusal_and_exact_restore_retry": true
+    },
+    "provenance": {
+      "source_identity_count": 63,
+      "source_identity_before_equals_after": true,
+      "configured_archives_before_equals_after": true,
+      "configured_archive_count": 16,
+      "configured_scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "final_harness_sha256": "3030ebf5ebab1ecbdf54735af76b455c0175c105b1c79f6975bc4d01235cbe2a",
+      "builder_sha256": "106bee63607c257b8947e9e98dcb84640882686cc653d515a85cd8927f4a43da",
+      "base_harness_sha256": "50c350aee5d8bdcb6d81545b9774a1576b80dbaa4ab203b7067fda2aa405e852",
+      "caller_cwd_audit": {
+        "path": "runs/iteration1239-c058-effect-connection/caller-cwd",
+        "before_entry_count": 0,
+        "after_entry_count": 0,
+        "created_entries": []
+      }
+    },
+    "attempt_history": [
+      "The first caller-directory preflight was denied access to C:\\Windows\\Temp before Tk launch; the run used an empty caller-cwd under this iteration's project-local runs directory instead.",
+      "Attempt1 failed at an early callback-hold assertion; its route-failure.json and screenshots are retained.",
+      "Attempt2 added callback diagnostics but still asserted before Tk had registered the quest-drain callback; its route-failure.json is retained.",
+      "Attempt3 waited for the closed dialogue state but exposed re-entrant refresh/update ordering: the poll could run before the subsequent after_idle registration. The failure artifact retains the later callback trace.",
+      "Attempt4 waited for the callback hold itself before ablation and passed at both scales. All attempts remain under runs/iteration1239-c058-effect-connection/.",
+      "One preflight command lacked the repository import path and one post-run process probe counted generic Python children; both were corrected before accepting the run. The final check used the recorded viewer PID and found it absent, with no OpenCode, GoldenLand, DXWnd, second primary, or STOP change."
+    ]
+  },
+  "implementation": {
+    "production_change": false,
+    "permanent_test_change": false,
+    "run_local_observer_only": true
+  },
+  "limitations": [
+    "The withheld/restored callback effect is established only in the PORT_ONLY Tk viewer; no native game or native callback timing was tested.",
+    "C058 acceptance and whole-project completion remain open; this iteration does not close the cycle."
+  ],
+  "started_utc": "2026-10-25T23:47:51.039416+00:00"
+}
