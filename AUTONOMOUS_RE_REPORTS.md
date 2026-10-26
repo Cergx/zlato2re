@@ -178,3 +178,15 @@ The required visual gate is still open. Scale1 disconnected and restored owner s
 
 Evidence: `evidence/product-iteration-1243.json`; attempt1 failure/input finalization: `runs/iteration1243-c058-observer-finalization/attempt1/artifacts/scale1/route-failure.json`; attempt2 result: `runs/iteration1243-c058-observer-finalization/attempt2/artifacts/acceptance-result.json`; disconnected control and exact restoration: `runs/iteration1243-c058-observer-finalization/attempt2/artifacts/replacement-disconnected-regression.json`. Attempt2 harness AST/build and the failure-finalizer matched/changed/missing/unavailable smoke passed. Review remains due by Iteration1245 (baseline1242, N=3); one start is consumed since review. Total iteration usage unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1244, "iteration_id": "Iteration1244", "cycle_id": "RE-C058", "started_utc": "2026-10-26T02:36:06.330441+00:00"} -->
+
+<!-- re-report {"iteration": 1244, "iteration_id": "Iteration1244", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "23060ab921e0294c0357f4088bc6eaf10bb753126113aac8da04af49a345a96b"} -->
+# Iteration1244 — C058 ordinary-wheel owner visibility
+
+**Outcome: PARTIAL.** Resumed the existing begin `2026-10-26T02:36:06.330441+00:00`; no duplicate begin. Attempt1 and attempt2 are preserved; both failed on guessed detail-label lookup. Attempt3 changed method to actual Win32 mouse-wheel input over the existing Tk details canvas and completed the serial PORT_ONLY route at scales1/2 (32/30 visible clicks).
+
+The scale1 disconnected-owner summary and detail screenshots now expose the deliberate 1019/1 stale state; the restored owner summary visibly shows 812/1000 only. Refused, fresh-ready, re-earned detail and Journal captures were reviewed at both scales. Attempt3 reports matched runtime inputs, unchanged 63 source identities/configured archives, clean mainloop/root teardown, no callback exceptions and zero clock polls after Quit. No GoldenLand/DXWnd process or native-world behavior was tested.
+
+The artifact status remains `CYCLE_ACCEPTANCE_REMAINS_OPEN`: the scale1 restored-detail text readback excludes 1019, but its screenshot still does not visibly expose enough of that lower detail. Evidence: `evidence/product-iteration-1244.json`; attempt3 result/control under `runs/iteration1244-c058-owner-visibility/attempt3/artifacts/`. Attempt3 runtime 44.48s; total iteration usage unavailable. Continue with the remaining C058 start and review by1245.
+<!-- /re-report -->

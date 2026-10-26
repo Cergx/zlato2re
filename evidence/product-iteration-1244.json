@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "title": "C058 scale1 owner visibility through ordinary Tk navigation",
+  "cycle": "RE-C058 r3/G1",
+  "iteration": 1244,
+  "started_utc": "2026-10-26T02:36:06.330441+00:00",
+  "status": "REPLACEMENT_DISCONNECTION_AND_RESTORATION_OBSERVED; CYCLE_ACCEPTANCE_REMAINS_OPEN",
+  "outcome": "partial",
+  "checks": [
+    "Attempt1 and attempt2 failures are preserved; both failed when the observer could not match a guessed detail-label prefix. Attempt3 changed method to fixed-count actual Win32 mouse-wheel navigation; no retry overwrote earlier artifacts.",
+    "Attempt3 actual fitted Tk PORT_ONLY route completed serially at scales1 and2, with 32 and30 visible clicks. Scale1 disconnected-owner summary and detail screenshots show the deliberate stale 1019/1 state; restoration summary visibly shows only 812/1000.",
+    "The harness reports its local replacement/disconnection/restoration, refusal, fresh-ready, re-earned detail, Journal and clock checks true. Whole-cycle status remains open; do not interpret these local flags as closure.",
+    "The scale1 restored-detail text readback contains no old 1019, but its post-wheel screenshot does not expose enough of that lower detail to count as visual proof. The separately re-earned 1019 detail and Journal are visually readable at both scales."
+  ],
+  "limitations": [
+    "C058 original acceptance remains open. The remaining visual gap is a readable whole-client scale1 restored-owner detail capture; text readback alone is not visual evidence.",
+    "PORT_ONLY Tk behavior only; no GoldenLand or DXWnd process, native actor/world behavior, or persistence was exercised.",
+    "Attempt3 measured 44.48 seconds; total iteration usage is unavailable."
+  ],
+  "verification": [
+    "Attempt3 output: runs/iteration1244-c058-owner-visibility/attempt3/artifacts/acceptance-result.json; status REPLACEMENT_DISCONNECTION_AND_RESTORATION_OBSERVED; CYCLE_ACCEPTANCE_REMAINS_OPEN.",
+    "Disconnected control: runs/iteration1244-c058-owner-visibility/attempt3/artifacts/replacement-disconnected-regression.json; screenshot sequence includes replacement-disconnected-old-owner-visible.png and replacement-disconnected-owner-detail-after-ordinary-wheel.png.",
+    "Restoration screenshots: runs/iteration1244-c058-owner-visibility/attempt3/artifacts/scale1/replacement-owner-restored-after-disconnection.png and replacement-owner-restored-detail-after-ordinary-wheel.png. Fresh-ready, refusal, re-earned detail and Journal captures reviewed at both scales.",
+    "Source identities: 63, before/after equal; configured archives and actual runtime inputs equal. Scale1 and scale2 comparisons matched with no changed/missing/unreadable paths; both original mainloops returned, roots were destroyed, callbacks were clean, and pending clock polls were zero after Quit.",
+    "Attempt3 generated harness SHA-256 f3b0ccfb94e9ef14fd77e6ac91411efad984a30af1778e9f9d9dc7521e152bc0; builder SHA-256 97a8f992aa1a09f71757e2aeaca11fd282165714815979db10e2f6fde3ebb081."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1244
+  }
+}
