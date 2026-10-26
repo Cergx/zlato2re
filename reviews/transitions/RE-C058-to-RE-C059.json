@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C058-to-RE-C059",
+  "closed_cycle": "RE-C058",
+  "next_cycle": "RE-C059",
+  "review_path": "reviews/review-RE-C058-r3.md",
+  "review_sha256": "acc0dd744d13380be07b64b7704183a3ba703ccb0ff426f0acd5fb9894f67ffe",
+  "next_plan_sha256": "77aee58812e4e2122ce92ed7c7df0472545fd76c0907f653ebea7837af4620e5",
+  "global_plan_sha256": "5dcbc7f85acbc2b636739efc03a3a3c14e6d7765f2b43dd349dca0f22d4420ae",
+  "user_actions_sha256": "870c0190b9305c315499cbbc18f87130f11aa87563175a7b8a18b6b0f582e58d",
+  "reports_sha256": "dd8f9a50a87a958f244ab3c9600ac9bdbc4ef5d3fcb4c3cc50bf7abd07350df2",
+  "closure_path": "reviews/archive/RE-C058/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r3.md",
+      "sha256": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports.md",
+      "sha256": "ec7209ef51952dbcd56a225a5885582870271f08d996e7a9f72c0a2a2a2bed87"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C058/closure.json",
+      "sha256": "4045fc7c121ea919aeda1b2541ac3a85fa0c6f70b6106e05b606c41552d051d4"
+    }
+  ],
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 3,
+  "iteration_range": [
+    1236,
+    1245
+  ],
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245
+  ],
+  "counted_iterations": 10,
+  "unfinished_iterations": [],
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "unused_cycle_starts": 0,
+  "stale_accounting_reconciled_by": "reviews/archive/RE-C058/closure.json",
+  "next_revision": 1,
+  "next_type": "Native-backed numbered dialogue keyboard input",
+  "next_global_milestone": "G1",
+  "baseline_iteration": 1245,
+  "review_baseline": 1245,
+  "review_budget": 4,
+  "first_unused_iteration": 1246,
+  "review_by_iteration": 1249,
+  "report_reset": true,
+  "reporter_required": true,
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C058/reporter-inputs.json",
+  "reporter_inputs_sha256": "226b6fe20313968d092e1ba950ab9b06dc8a2aa4c275feae1603987f72d21ea9",
+  "verification_path": "reviews/archive/RE-C058/pre-reset-verification.json",
+  "verification_sha256": "3bcd1a86968d8d85da5242e52c2da5e7d143be5f88e1c4018b541b52fcd8dbc4",
+  "post_reset_verification_path": "reviews/archive/RE-C058/post-reset-verification.json",
+  "post_reset_verification_sha256": "14c893d5f3f9ac8139e149688de900c8ef32266bb65cc27e28f9d56a3d3f6a0c",
+  "recovery_path": "reviews/transitions/RE-C058-to-RE-C059.pre-transition.json",
+  "recovery_sha256": "357bb1b6411908fcbb756ea9cbfc7fa2e3c8d5076e9fa1527eba141a32cb9b19",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "state_alignment": [
+    "Keep factual high-water1245,all ten canonical starts/outcomes,nine PARTIAL1236–1244 and COMPLETED milestone1245;preserve lesson highwater136/count135 and all history.",
+    "Record C058 CLOSED PARTIAL finalr3/G1,acceptance_met:false,cycle_closed:true,project_complete:false,baseline1235,final review1242/N3,10/10,interval4+3+3,no unfinished IDs.",
+    "1245 actual replacement-effect control/exact restoration and readable restored scale1 detail stand;required packaged-input refusal image absent at both scales despite text/state/probe. Do not promote clipped negative detail image or retroactively clean1242.",
+    "Sole NEXT:verify/apply this transition,finish ONE required closed-C058 reporter,then C059r1/G1/N4 first1246:produce actual native numbered keyboard reply mapping before integrating existing current-choice/owner/Journal consumer.",
+    "C056 and all other parked outcomes unchanged;C057/C054/C055 completed;native New Game/admission/world/RNG/persistence and whole project incomplete."
+  ],
+  "default_commands": [
+    "Independently verify actual fresh specialist bridge exact role/definition/success/actual usage/nonempty result;bind real bridge agent_id in pending review under default status ownership.",
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C058-to-RE-C059.json",
+    "Align factual STATE/sole NEXT at1245 using this receipt without rewriting owner plans/archives.",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C058-to-RE-C059.json",
+    "Dispatch ONE fresh existing re-results-reporter @task through bridge after activation,explicit reads AGENTS.md/workflow,reporter-inputs plus fresh parent-clock recorded_utc. Verify unique complete result and bridge before acknowledgment.",
+    "python tools/re_workflow.py reported --cycle RE-C058",
+    "python tools/re_workflow.py status",
+    "Re-read live shared STOP/mode/single-primary owner/accounting/STATE/plan gates before first C059 begin1246;do not start another C058 iteration."
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C058-r3.md",
+    "reviews/archive/RE-C058/task-plan-r3.md",
+    "reviews/archive/RE-C058/iteration-reports.md",
+    "reviews/archive/RE-C058/closure.json",
+    "reviews/archive/RE-C058/pre-reset-verification.json",
+    "reviews/archive/RE-C058/post-reset-verification.json",
+    "reviews/archive/RE-C058/reporter-inputs.json",
+    "reviews/transitions/RE-C058-to-RE-C059.pre-transition.json",
+    "reviews/transitions/RE-C058-to-RE-C059.json"
+  ],
+  "unchanged_surfaces": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "replay/input_play.py",
+    "evidence/product-iteration-1245.json"
+  ],
+  "verification_limits": "Retained JSON/source/image/hash/click geometry/canonical accounting and required status check only. No new viewer/game/debugger/research/tests/builds/agents/driver/staging/commit or workflow activation/reporting dispatch. Parent performs official transition/bridge verification after owner completion. Initial LF expected-reset digest corrected with CRLF disclosure; normalized planned text unchanged.",
+  "role_proof": "Only parent bridge receipt verifies actual @slow role/definition/success/usage/result;reviewer label is not execution evidence. Role mappings and STOP untouched."
+}

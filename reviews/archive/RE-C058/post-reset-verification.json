@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "strategic_post_reset_closure_verification",
+  "cycle_id": "RE-C058",
+  "next_cycle": "RE-C059",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "archives_byte_exact_after_reset": true,
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245
+  ],
+  "canonical_iteration_body_sha256": {
+    "1236": "3ed46c6017706ee38eae48bb3c5e0e4d3e31bf25ad5c3393d414f24d625c1c01",
+    "1237": "f21340667decf3bb368488f4646606fe8ecd3c70ba61d0ecb93091c4f5843765",
+    "1238": "b26e403bb93726f5aca69d31451e435bd38b5a3368edf888b0baa518f251114e",
+    "1239": "c15f9e0ffdab7d3a5d0c93338b4cd10de10b774342371f1728ddc36388c9c38f",
+    "1240": "0a5c30f07dab9eb1fe1df1ef97bc4a7a9b4d3e32ae70a63e875f1656b67731c5",
+    "1241": "803daac07b980b9f611fc408c532fdf16bc2f56fc28e5ab3fecef9fb363a62b5",
+    "1242": "e9efbc5c304b2821e0c25f2629941cbc2bf35bfb8c11a802dc72ebb49ec9620f",
+    "1243": "c75007ec6390d5a0fe0a1ce8cd3664cd895b24750498164baddcdcf703f9d680",
+    "1244": "23060ab921e0294c0357f4088bc6eaf10bb753126113aac8da04af49a345a96b",
+    "1245": "df2d884e685b4b3e87986e7fb292a5373b2520bdfe12f8ebd8d454701c38e017"
+  },
+  "reports_header": {
+    "cycle_id": "RE-C059",
+    "revision": 1,
+    "review_baseline": 1245,
+    "N": 4
+  },
+  "new_active_reports_empty": true,
+  "actual_reports_sha256": "dd8f9a50a87a958f244ab3c9600ac9bdbc4ef5d3fcb4c3cc50bf7abd07350df2",
+  "expected_reset_reports_sha256": "dd8f9a50a87a958f244ab3c9600ac9bdbc4ef5d3fcb4c3cc50bf7abd07350df2",
+  "newline_prediction_correction_disclosed_in": "reviews/archive/RE-C058/pre-reset-verification.json",
+  "successor_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "77aee58812e4e2122ce92ed7c7df0472545fd76c0907f653ebea7837af4620e5",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5dcbc7f85acbc2b636739efc03a3a3c14e6d7765f2b43dd349dca0f22d4420ae",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "870c0190b9305c315499cbbc18f87130f11aa87563175a7b8a18b6b0f582e58d"
+  },
+  "nonowner_unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "52ec09632fb1aff9d92448370a701c0885915dc2c7517a2eef8c1bc10988e9b2",
+    "reviews/workflow-status.json": "b8de0004b310019209716ed9baad0cd940ddd6e37b0f54b7f4168b76f44e8e61",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "95e205ca1c47c9c6559c13de1a2912ef2e329254949291639588004717ebe4ae",
+    "replay/input_play.py": "11fb4d696c71f91002a6a121f80b55132a215d34d26663c7cbdff3448fd79955",
+    "evidence/product-iteration-1245.json": "390acd7ef1c8e15d511dbb7ac97f161bd407bc3a988c21179518a4332ad11729"
+  },
+  "historical_unchanged_sha256": {
+    "reviews/archive/RE-C058/revision3-verification.json": "a083b50d2c0c9c7b654e9661b3531f6e744a905e288319f2207bd0673bd536eb",
+    "reviews/archive/RE-C058/revision2-closure.json": "ab491d929b532073ff15cddef539fe00a540b92dbe752717595aecf5098b2f3d",
+    "reviews/archive/RE-C058/iteration-reports-through-r2.md": "2bb1d4abe48777a2ddb8933daa1b0d0350eb19ff4ff3ea8a0bde888e73eaed92",
+    "reviews/archive/RE-C058/task-plan-r2.md": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27",
+    "reviews/archive/RE-C058/revision2-verification.json": "73647d16ad17242a7436e7524af41ce2fbb87317d1651fa1c3db687ce5de0ac3",
+    "reviews/archive/RE-C058/revision1-closure.json": "4a3311212196063932647504783e0f59bc0c55d4c5d8700643a6ed3595a32640",
+    "reviews/archive/RE-C058/iteration-reports-through-r1.md": "a57951f88bcbe23923680ff328b87d947e3f71d9532593a3d8f21370855e5d03",
+    "reviews/archive/RE-C058/task-plan-r1.md": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1",
+    "reviews/transitions/RE-C058-r2-to-r3.json": "37882d585618eb6e7abcbbb82d7c3d182f692ccb0ea4afa62ced20ff21694904",
+    "reviews/transitions/RE-C058-r1-to-r2.json": "47436ee959a536d33b04880bf4118eb8da9b2e3fb24017b01e4b2fc592bda8b3",
+    "reviews/review-RE-C058-r2.md": "7d4fdbba53993bcdaec7b0401bcd4d30d2186c9ab2fb3da87b01df854ba587fe",
+    "reviews/review-RE-C058-r1.md": "7ea106b1cf1b894deab908b169254fbbff79ac16c2d9c945504b1a8966856ebd"
+  },
+  "closure_sha256": "4045fc7c121ea919aeda1b2541ac3a85fa0c6f70b6106e05b606c41552d051d4",
+  "reporter_inputs_sha256": "226b6fe20313968d092e1ba950ab9b06dc8a2aa4c275feae1603987f72d21ea9",
+  "ready_receipt_written_last": true,
+  "pending_workflow_application_owner": "default",
+  "no_runtime_test_or_lifecycle_application": true
+}

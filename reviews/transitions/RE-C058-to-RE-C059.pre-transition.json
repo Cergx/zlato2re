@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "cycle_close_recovery",
+  "closed_cycle": "RE-C058",
+  "next_cycle": "RE-C059",
+  "status": "archives_verified_before_owner_replacement",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245
+  ],
+  "old_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "7e0a3bbdbc662056f1c005cf731cc9c74ced7d2d0753b120e00ccf21ef25fc4f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "16227faab92f2c52fb79204f47d0eb6e1ed59573f4ad6f290cdd2a128e366884",
+    "AUTONOMOUS_RE_REPORTS.md": "ec7209ef51952dbcd56a225a5885582870271f08d996e7a9f72c0a2a2a2bed87"
+  },
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "52ec09632fb1aff9d92448370a701c0885915dc2c7517a2eef8c1bc10988e9b2",
+    "reviews/workflow-status.json": "b8de0004b310019209716ed9baad0cd940ddd6e37b0f54b7f4168b76f44e8e61",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "95e205ca1c47c9c6559c13de1a2912ef2e329254949291639588004717ebe4ae",
+    "replay/input_play.py": "11fb4d696c71f91002a6a121f80b55132a215d34d26663c7cbdff3448fd79955",
+    "evidence/product-iteration-1245.json": "390acd7ef1c8e15d511dbb7ac97f161bd407bc3a988c21179518a4332ad11729"
+  },
+  "historical_sha256": {
+    "reviews/archive/RE-C058/revision3-verification.json": "a083b50d2c0c9c7b654e9661b3531f6e744a905e288319f2207bd0673bd536eb",
+    "reviews/archive/RE-C058/revision2-closure.json": "ab491d929b532073ff15cddef539fe00a540b92dbe752717595aecf5098b2f3d",
+    "reviews/archive/RE-C058/iteration-reports-through-r2.md": "2bb1d4abe48777a2ddb8933daa1b0d0350eb19ff4ff3ea8a0bde888e73eaed92",
+    "reviews/archive/RE-C058/task-plan-r2.md": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27",
+    "reviews/archive/RE-C058/revision2-verification.json": "73647d16ad17242a7436e7524af41ce2fbb87317d1651fa1c3db687ce5de0ac3",
+    "reviews/archive/RE-C058/revision1-closure.json": "4a3311212196063932647504783e0f59bc0c55d4c5d8700643a6ed3595a32640",
+    "reviews/archive/RE-C058/iteration-reports-through-r1.md": "a57951f88bcbe23923680ff328b87d947e3f71d9532593a3d8f21370855e5d03",
+    "reviews/archive/RE-C058/task-plan-r1.md": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1",
+    "reviews/transitions/RE-C058-r2-to-r3.json": "37882d585618eb6e7abcbbb82d7c3d182f692ccb0ea4afa62ced20ff21694904",
+    "reviews/transitions/RE-C058-r1-to-r2.json": "47436ee959a536d33b04880bf4118eb8da9b2e3fb24017b01e4b2fc592bda8b3",
+    "reviews/review-RE-C058-r2.md": "7d4fdbba53993bcdaec7b0401bcd4d30d2186c9ab2fb3da87b01df854ba587fe",
+    "reviews/review-RE-C058-r1.md": "7ea106b1cf1b894deab908b169254fbbff79ac16c2d9c945504b1a8966856ebd"
+  },
+  "archive_plan": "reviews/archive/RE-C058/task-plan-r3.md",
+  "archive_plan_sha256": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c",
+  "archive_reports": "reviews/archive/RE-C058/iteration-reports.md",
+  "archive_reports_sha256": "ec7209ef51952dbcd56a225a5885582870271f08d996e7a9f72c0a2a2a2bed87",
+  "recovery_rule": "Original archives are byte-exact. Review pending remains until default verifies actual specialist bridge, successor transition and activation. Never begin another C058 start or reset/rewrite canonical history."
+}

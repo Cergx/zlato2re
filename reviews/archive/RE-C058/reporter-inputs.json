@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C058",
+  "cycle_closed": true,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1236,
+    1245
+  ],
+  "iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245
+  ],
+  "archived_plan_path": "reviews/archive/RE-C058/task-plan-r3.md",
+  "archived_plan_sha256": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c",
+  "archived_reports_path": "reviews/archive/RE-C058/iteration-reports.md",
+  "archived_reports_sha256": "ec7209ef51952dbcd56a225a5885582870271f08d996e7a9f72c0a2a2a2bed87",
+  "closure_path": "reviews/archive/RE-C058/closure.json",
+  "closure_sha256": "4045fc7c121ea919aeda1b2541ac3a85fa0c6f70b6106e05b606c41552d051d4",
+  "review_path": "reviews/review-RE-C058-r3.md",
+  "review_sha256": "acc0dd744d13380be07b64b7704183a3ba703ccb0ff426f0acd5fb9894f67ffe",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C059",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "evidence/product-iteration-1237.json",
+    "evidence/product-iteration-1240.json",
+    "evidence/product-iteration-1242.json",
+    "evidence/product-iteration-1243.json",
+    "evidence/product-iteration-1245.json",
+    "runs/iteration1245-c058-owner-visibility/iteration-report.md",
+    "runs/iteration1245-c058-owner-visibility/attempt4/artifacts/acceptance-result.json",
+    "runs/iteration1245-c058-owner-visibility/attempt4/artifacts/replacement-disconnected-regression.json",
+    "runs/iteration1245-c058-owner-visibility/attempt4/viewer_verify.py"
+  ],
+  "required_report_content": [
+    "C058 CLOSED PARTIAL finalr3/G1,acceptance_met:false,project_complete:false;all ten canonical starts1236–1245 consumed,nine PARTIAL and COMPLETED milestone1245,no unfinished IDs;no extension/renamed visibility campaign.",
+    "Implemented explicit PORT_ONLY settled-boundary fresh Kotar restart;actual same-path missing-member refusal/exact restore/retry preserves earned state and replaces the session;ordinary re-earn1019/dated Journal,repeat/second restart and bounded callback/clock/scene gates supported at both scales.",
+    "1245 final observer shows actual old-binding negative-control summary1019/1 then exact fresh-binding restored812/1000 and readable scale1 lower detail;that specific milestone is completed.",
+    "Full original acceptance is NOT met:missing-member refusal is recorded as widget text/state/probe without readable screenshot at either scale;32 final event images omit that state. Changed-scene refusal is different. No production regression alleged.",
+    "Finite63 source identities,16 retained archive maps and13 runtime input maps per scale agree;normal Quit/mainloop/root/callback/clock/foreground/cursor cleanup supported. Audio disabled before construction,no worker/native cancellation.",
+    "Keep1242 unsupported reassignment/stale metadata/integrity history and later correction;all failed attempts preserved. Native New Game/actor admission/world/RNG/persistence unsupported;C056 stays PARTIAL,other verdicts unchanged;optimization unmeasured.",
+    "Successor direction only:C059r1/G1/N4 first1246,actual native numbered keyboard reply mapping then existing generated-choice consumer;not a renamed C058 matrix or whole-project completion."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine successor activation;ONE fresh existing re-results-reporter @task through bridge;reviewer does not dispatch it.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies recorded_utc from system clock immediately before dispatch;no immutable input timestamp substitutes. Existing completed result is no-op;preserve timestamp on retry/repair.",
+    "Write one unique complete RESULTS_RU cycle_result for RE-C058,usually60–120 Russian words;no code/evidence/plans/STATE edits,runtime,agents or continuation.",
+    "Parent verifies bridge exact role/definition/success/actual usage/nonempty result and unique complete result;then reported --cycle RE-C058 before first C059 RE."
+  ]
+}

@@ -248,23 +248,30 @@ modeled RNG retention is not native RNG audit;audio cleanup is not cancellation.
 All six1233 failures and canonical bodies preserved;attempt1 restore failed.
 C056 stays PARTIAL;no old acceptance repair. Review:reviews/review-RE-C057-r4.md;
 verbatim final archives/closure:reviews/archive/RE-C057/. Optimization unmeasured.
-**RE-C058r3/G1,N3**,baseline1235/review1242,first unused1243/reviewby1245.
-OPEN,acceptance_met:false,project_complete:false;ALL seven PARTIAL starts/reports
-1236–1242 preserved,7/10 consumed,three remain,no unfinished IDs.1237 implements
-explicit PORT_ONLY settled-boundary fresh Kotar restart;1238/1239 support callback
-safety.1241 connected attempt25 passes both scales:actual same-path input recovery,
-owner/detail/re-earned Journal,boundary refusals,clock,repeat/pan/refit/clean Quit.
-1242's disconnected attempt fails on harness identity before visible inventory;
-scale2 not reached,embedded1241 stale,input-integrity conflict remains. Pinned
-wrapper versus reported reassignment also needs reconciliation;no consumer
-negative control or production regression is established. Selected images clip
-some owner/detail content;label readback alone is not readable screenshot proof.
-Review reviews/review-RE-C058-r2.md decides revise_approach:repair actual mutation
-and common measured success/failure pins,then freeze the original both-scale
-route plus replacement-effect regression/exact restoration. Keep all acceptance.
-No new native/world/C056/audio campaign;optimization unmeasured. Archives preserve
-all accounting;no reset/close/reporter. At10 starts close honestly,no extension/
-rename. Default verifies bridge/applies revision before1243;no user-only blocker.
+**RE-C058 CLOSED PARTIAL finalr3/G1,acceptance_met:false,1236–1245=10/10.**
+Nine PARTIAL1236–1244 and COMPLETED milestone1245,no unfinished IDs;
+intervals4+3+3,baseline1235,final review1242/N3,no remaining starts.
+1237 implements explicit PORT_ONLY settled-boundary fresh Kotar restart;
+1240 fixes saved-wallet initialization.1245 attempt4 completes the frozen
+serial both-scale behavioral route with actual same-path refusal/exact restore/
+retry,current-owner/re-earned1019/dated Journal,repeat/pan/refit/second restart,
+boundary/callback/clock/visible-Quit cleanup and full original foreground guards.
+Scale1 real-commit/old-binding intervention shows1019/1 in the ordinary summary;
+exact fresh binding restoration shows812/1000 only and readable lower detail.
+But original readable packaged-input refusal capture is absent at BOTH scales:
+observer reads status/session,restores/retries without snapshot.32 final event
+images do not include it;changed-scene refusal is not a substitute. No product
+regression alleged;1245 remains canonically completed. All failures/corrections
+and finalr3 plan/reports archived verbatim;1242 misclaim/integrity failure stays.
+Review:reviews/review-RE-C058-r3.md. No C058r4 or renamed visibility campaign.
+**RE-C059r1/G1,N4**,baseline/review1245,zero starts,first1246/reviewby1249:
+recover actual native numbered-reply keyboard mapping,then connect evidenced
+input to existing current generated Kotar choice/owner/Journal consumers and
+verify actual serial both-scale keyboard/pointer/connection-restoration behavior.
+Printed numbered rows are NOT key proof;native mapping remains UNKNOWN.
+Distinct player input route,not C058/parked HUD/Journal/checkpoint repair.
+Required closed-C058 reporting/activation precedes1246;project incomplete,
+optimization unmeasured,no user-only blocker or new approval/role/driver gate.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -420,9 +427,12 @@ C056's inventory HUD→live-owner inspection outcome closes PARTIAL at10/10;
 its missing causal/source/lifecycle acceptance stays parked. C057 closes the
 distinct ordinary fitted details navigation contract COMPLETED at5/10,not renamed
 C056 proof.1235 joins one final observer/both scales/pre-viewer identity with the
-original route. C058 adds a distinct explicit fresh scenario restart at settled
-closed L1_3 boundaries,not a repeat-navigation/old-matrix certification campaign.
-Neither outcome reopens accepted dismissal or parked partial-cycle acceptance.
+original route. C058's distinct explicit settled-boundary fresh L1_3 restart
+closes PARTIAL at10/10:behavior/control restoration supported,but original
+packaged-refusal visibility remains unproven and parked. C059 selects a distinct
+native-backed numbered-reply keyboard→existing-choice consumer,not a renamed
+restart matrix. Native digit mapping must be produced before integration;
+numbered labels alone do not establish it. Other parked verdicts stay unchanged.
 
 ## Strategy and major blockers
 
@@ -1222,7 +1232,7 @@ required in-cycle protocol;all remaining bytes/canonical reports stay verbatim.
 No runtime/RE/tests/builds/agents/staging/commit/driver launch by reviewer.
 Stable LOOP policy is not stale and needs no edit. Only operator clears STOP.
 
-### Current C057 close → C058 handoff
+### Historical C057 close → C058 handoff
 
 C057r4 reviewed after1235:close_completed,cycle_closed:true,acceptance_met:true,
 project_complete:false. Five starts1231–1235 and all canonical COMPLETED reports
@@ -1244,3 +1254,32 @@ progression. New player action,not native New Game/world reset,old HUD matrix,
 checkpoint restoration or dismissal acceptance. Common STOP/mode/owner/accounting
 gates unchanged;only operator clears STOP. No user-only prerequisite,role/driver
 change,optimization claim or whole-project completion.
+
+### Current C058 close → C059 handoff
+
+C058r3 reviewed after1245:close_partial,cycle_closed:true,acceptance_met:false,
+project_complete:false. ALL ten starts1236–1245 and canonical bodies preserved
+verbatim under reviews/archive/RE-C058/ BEFORE reports reset. Nine PARTIAL and
+COMPLETED1245,no unfinished IDs;closure reconciles stale7/10 plan/4-start preamble.
+1245's readable restored scale1 detail and actual replacement contrast stand;
+missing-member refusal has text/state receipts but no final screenshot at either
+scale. No extension or renamed visibility/acceptance campaign at the hard ceiling.
+Review:reviews/review-RE-C058-r3.md.
+Recovery:reviews/transitions/RE-C058-to-RE-C059.pre-transition.json.
+Ready receipt LAST:reviews/transitions/RE-C058-to-RE-C059.json.
+Required reporter inputs:reviews/archive/RE-C058/reporter-inputs.json.
+Default verifies real bridge/agent_id,verify-transition,aligns STATE/sole NEXT
+at1245 and activates successor. ONE fresh existing re-results-reporter @task
+reports closed C058 with parent-clock recorded_utc;verify unique result/bridge,
+acknowledge reported --cycle RE-C058 and check status BEFORE1246.
+
+C059r1/G1,N4,baseline/review1245,zero starts,next1246/reviewby1249:
+produce bounded actual native digit→current numbered reply evidence,then route
+supported keys into existing generated choices and ordinary owner/Journal
+progression. Native key support UNKNOWN;use source/runtime positive controls,
+not numbering assumptions. Preserve pointer route;verify both-scale actual keys,
+relevant current-context refusals and one keyboard-edge disconnection/exact
+restoration. No new input framework,VM/wire/world admission or parked-matrix redo.
+Common STOP/mode/single-primary/accounting gates unchanged;only operator clears
+STOP. No user-only prerequisite,role/driver change or optimization claim.
+

@@ -1,217 +1,159 @@
-<!-- re-plan {"cycle_id":"RE-C058","revision":3,"status":"active","type":"PORT_ONLY settled-boundary admitted scenario restart","global_milestone":"G1","baseline_iteration":1235,"review_baseline":1242,"N":3,"latest_review":"reviews/review-RE-C058-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C059","revision":1,"status":"active","type":"Native-backed numbered dialogue keyboard input","global_milestone":"G1","baseline_iteration":1245,"review_baseline":1245,"N":4,"latest_review":"reviews/review-RE-C058-r3.md"} -->
 
-# RE-C058 — Restart the admitted Kotar scenario without restarting the viewer
+# RE-C059 — Numbered keyboard replies feed the existing Kotar choice consumer
 
 ## Coherent outcome and accounting
 
-A player at a supported settled closed Kotar boundary can explicitly discard
-that calculated scenario and begin a fresh admitted L1_3 session in the SAME
-viewer. A clearly labelled PORT_ONLY restart action creates fresh source-backed
-owner/script/quest/diary/clock state, clears obsolete presentation/selection,
-and leaves ordinary Start, choices, earned grant and dated Journal usable again.
-Preparation failure leaves the existing earned session intact. This is an
-explicit scenario convenience, NOT native New Game, natural actor admission,
-dismissal/re-entry, retained repeat, checkpoint restore or full-world reset.
+A player can select an evidenced numbered Kotar reply with ordinary keyboard
+input in the existing fitted L1_3 viewer, reaching the SAME generated reply/
+script/delivery/owner/Journal consumers as the existing pointer action. Recover
+the bounded native key-to-row contract FIRST; printed row numbers do not prove
+keyboard support. Implement only the supported mapping, explicitly separating
+native input evidence from PORT_ONLY Tk focus/press policy and admitted actors.
 
-C058r3/G1,N3,original baseline1235,review baseline1242. Preserve ALL seven
-PARTIAL starts/reports1236–1242;7/10 consumed,three remain,no unfinished IDs.
-First unused1243;review by1245 or a standing early criterion. At10 starts close
-honestly;no extension/rename/reset to escape the hard maximum. N is not a quota.
+C059r1/G1,N4,baseline/review1245,zero starts/reports. First unused1246; review
+by1249 or a standing early criterion. N is not a quota. Four dependent starts
+normally cover native/source input producer, supported integration and actual
+consumer proof; combine work rather than manufacture a start per assertion.
+Hard maximum10 unique starts includes failed/interrupted/research-only starts.
 
-C057 CLOSED COMPLETED finalr4/G6,acceptance_met:true,project_complete:false.
-Five canonical COMPLETED milestones1231–1235,no unfinished IDs;intervals2+1+1+1,
-original baseline1230,final review1234/N3,unused interval2/cycle5.
-Final observer6404e04650a896f02123d42df95169d8b43af9529737e7d870659606a6c6ed17
-supports original both-scale ordinary navigation and immutable pre-viewer
-Orca process identity. All failures and qualified PORT_ONLY limits remain.
-C056 stays CLOSED PARTIAL;all other parked verdicts and C054/C055 stay unchanged.
+C058 CLOSED PARTIAL finalr3/G1,acceptance_met:false,project_complete:false.
+ALL ten starts1236–1245 consumed: nine PARTIAL1236–1244 and COMPLETED milestone
+1245, no unfinished IDs; intervals4+3+3,baseline1235,final review1242/N3.
+Final attempt4 proves the behavioral restart route, actual replacement contrast/
+restoration and readable restored scale1 detail, but no packaged-input refusal
+image at either scale. That original visual gate stays parked, not renamed into
+C059. Canonical1245 completed and all historical failures/corrections remain.
+C056 remains PARTIAL; C057/C054/C055 completed and other parked verdicts unchanged.
 
-## Existing dependencies and required reuse
+## Required dependencies and reuse
 
-- `replay/input_play.py:700–733` constructs fresh calculated Hero owner using
-  initialize_fresh_hero_inventory/bind_fresh_hero_current_owner with PORT_ONLY
-  world_level0/seed1, GameClock.fresh, QuestRegistrations and DiaryRegistrations.
-  Reuse these producers and the configured archives, not copied expected rows.
-- `_kotar_initial_world_inputs` resolves the existing packaged declarations.
-  `start_kotar_dialogue:3387ff` intentionally retains session state; do not
-  overload Start/dismiss/repeat to silently reset earned progression.
-- Existing DialogueDelivery/presentation generations and dialogue_callback_epoch
-  protect old callbacks; quest queue consumption, the single clock poll,
-  Journal close/update, owner-detail refresh and scene/Quit invalidation are
-  actual consumers. Audit all retained handles/callbacks before choosing reset
-  boundaries. Reuse lifecycle helpers; avoid a second session model/event loop.
-- Current initial construction is supported, not proof that in-place replacement
-  already works. No new native semantics are needed for this explicit port policy.
-  Existing source-backed initial/earned/repeat and C057 navigation are reuse,
-  not permission to certify old C056 HUD source/edge/owner acceptance.
-
-## R3 decision and remaining joined-consumer work
-
-`revise_approach`,not cycle closure. Review:reviews/review-RE-C058-r2.md.
-1237 implemented the transaction;1238/1239 support stale/drained and held-queue
-callback safety.1241's connected attempt25 passes serial fitted scales1/2:
-same-path missing-member refusal/exact restore/retry,owner/detail/re-earned
-Journal,active-page/scene-handoff refusal,repeat/pan/refit/restart and clean Quit.
-This remains independent prior support,NOT a replacement-disconnected regression
-or permission to certify all readable screenshots. Keep all original acceptance.
-
-1242 remains PARTIAL/inconclusive:scale1 failed in its own old-owner identity
-assertion before replacement inventory capture;scale2 never ran. The failure's
-embedded1241 is stale;canonical begin/path identify1242. Its reported input-
-integrity failure conflicts with equal recorded maps and stays unresolved.
-The report describes restoring the old owner after commit,but the pinned retained
-wrapper only records it;reconcile executed mutation versus source before claiming
-any effective disconnection. Do not edit old artifacts or infer a production bug.
-
-Join these dependent repairs into ONE final frozen serial both-scale observer:
-
-1. Reconcile the actual mutation/hash,commit-to-refresh/Start boundary and
-   failed-arm finalization. The retained failure branch omits
-   runtime_inputs_unchanged while the outer guard treats absence as false.
-   Record the same MEASURED before/after comparison on success AND failure;
-   distinguish unknown/missing evidence from a real mismatch,do not suppress
-   the integrity guard or retroactively mark1242 clean. Fresh attempt metadata
-   must match the authoritative iteration;preserve every prior path unchanged.
-2. Choose one bounded actual replacement-effect disconnection or equivalent
-   observing regression against the existing ordinary read-only owner consumer.
-   Verify intervention,then let the SAME normal rendered-owner contract reject
-   the disconnected effect and pass exact restoration. Prefer observation at
-   fresh-ready BEFORE unnecessary Start/re-earn transformations;do not require
-   immutable owner identity across unrelated callbacks,privately seed expected
-   inventory,replace the renderer or repeat quest-drain-only ablation. Keep
-   intervention run-local and restored;production fixes only for real defects.
-3. Freeze the final observer/production revision,then run BOTH scales serially
-   through original positive/refusal/exact-source-recovery/re-earn/repeat/second-
-   restart/callback/clock/scene-handoff/clean visible Quit plus the replacement-
-   effect control/restoration. Preserve full original foreground guards and
-   finite ACTUAL input pins before/after every arm,including failure. Make the
-   relevant owner/detail/Journal and refused/fresh-ready states readable in
-   whole-client sequential captures using ordinary existing navigation;label
-   introspection alone does not prove visibility below the client boundary.
-   Attempt25's scale1 replacement PNG clips the owner below the captured client;
-   scale2 shows the summary but lower detail/notifications limit its image.
-
-These are joined consumer obligations,not one iteration/start per assertion.
-N3 is the remaining hard-ceiling allowance,not a quota. Local harness corrections
-remain in-plan;finish early when the full outcome is demonstrated. No native
-research/reset framework/C056 certification/audio-worker campaign. Audio was
-disabled before backend construction;no native cancellation proof. Historical
-failures,metadata inconsistencies and clipped observations remain recorded.
-
+- Existing packaged Kotar dialogue/SDB, generated reply IDs and normal choice
+  callbacks in replay/input_play.py; cs_dialogue/dialogue_entry/delivery/
+  presentation enforce supported page and callback epochs. A key must select
+  a CURRENT generated choice, not call an old button/captured expected ID.
+- Captured numbered rows, independent Type12 anchors and native selection
+  crosswalk in evidence/client-dialogue-cs-20261004.json and existing Kotar
+  scenario inputs. Existing native mouse selections are controls, NOT key proof.
+- Existing configured GoldenLand.ini/Client input sources and screenshot-gated
+  disposable runtime/read-only LastPhrase/LastAnswer/actor-owner observations.
+  Use automation.host_paths and current native harnesses; no new driver/probe
+  framework. No INT3 or process writes needed merely to try an ordinary key.
+- on_key3677–3703 currently has Journal/Q/D/V/pan/debug movement, no digit route.
+  Preserve those callers and pointer selection. Reuse existing current context/
+  lifetime gates; do not create a second dialogue/session/input event loop.
+- The native J input observation in evidence/product-iteration-1190.json is a
+  keyboard-delivery control only, not a numbered-choice mapping. Native ordinary
+  pointer routes in product-iteration-986.json and source-backed current generated
+  pages are reusable. Do not rerun a parked Journal/HUD acceptance matrix.
 
 ## Dependent work and checkpoints
 
-1. **Audit and define one supported settled-boundary transaction.** Trace fresh
-   construction and every current owner/script/quest/diary/clock/delivery reader,
-   deferred registration and callback invalidation. Select the already supported
-   closed_initial and closed_repeat L1_3 boundaries only after queue drain;
-   restart is unavailable during active dialogue, pending registration, changed
-   scene, unsupported session or shutdown. Name the fields that must be replaced
-   versus presentation-only fields that intentionally persist. Combine audit,
-   concrete helper reuse and a consumer smoke where feasible; no stand-alone
-   lifecycle catalogue or native admission research milestone.
-2. **Implement the explicit player action through existing callers.** Prepare
-   fresh owner and required packaged inputs before committing replacement.
-   On failure publish a clear refusal without clearing earned owner/items,
-   script flags, diary, clock or presentation. On success close stale Journal/
-   detail surfaces, retire old callbacks/delivery, install a fresh calculated
-   session and refresh ordinary controls. Preserve the current scene/camera
-   and fitted layout; do not relaunch the process or rewind unrelated resources.
-   Use monotonic callback/delivery invalidation, not a reset that makes old
-   callbacks valid again. Keep one clock poll; no native world reset claim.
-3. **Prove replayable progression and refusal in the actual consumer.** At
-   serial fitted scales1/2 on ONE frozen final revision, ordinary controls earn
-   the supported farewell item/dated diary, then visible restart removes only
-   that discarded scenario's effects and returns ordinary Start to readiness.
-   Start/progress again and earn exactly one new1019 in the NEW owner, beside
-   initial812/1000; open the calculated Journal to the new earned road entry.
-   Exercise a second settled-boundary restart in the same viewer, including
-   closed_repeat, after ordinary pan and resize/refit. Observe fresh initial
-   state and genuine new progression, not a label-only reset or private seeding.
-   Required-input failure/refusal and exact restoration/ordinary retry must
-   preserve the prior earned session until successful restart. Use a bounded
-   disposable source copy through existing resolver conventions if file
-   intervention is needed; never mutate configured protected archives.
+1. **Produce an actual bounded native key contract.** Inspect exact configured
+   input declarations/caller as needed, then use current screenshot/identity/
+   foreground gates to open the supported initial and two-row Kotar pages.
+   Send released/repressed top-row digit input, sampling actual selected
+   LastPhrase/LastAnswer and visible next page in the same session. Establish
+   at least one actual key-to-current-row transition and a meaningful second
+   row/choice contrast where supported. Reuse known ordinary mouse behavior as
+   a positive control. A printed number, SendInput count or static key symbol
+   alone is not proof. Distinguish top-row/numpad, modifiers, focus and held-key
+   behavior actually observed from unknowns; do not require the entire native
+   submission/wire path. If input fails, use bounded source/delivery diagnostics
+   and a known working key/control rather than repeat blind keys indefinitely.
+2. **Integrate only the recovered mapping.** Route the evidenced unmodified
+   digit(s) through the currently enabled generated choice in the ordinary
+   viewer. Preserve the existing command/callback validation, entry/delivery
+   epoch and current session; no private LastAnswer/state seeding, expected
+   output tables, hidden native support fallback or duplicated choice engine.
+   Make supported shortcuts discoverable beside the actual choices. Scope
+   editable/secondary-window focus and release/press behavior honestly as
+   PORT_ONLY where native details remain unobserved. Unsupported digits or
+   unavailable/stale contexts must not pan, move, start or answer another page.
+3. **Join intended-consumer acceptance on one frozen revision.** Actual Win32
+   keyboard input at serial fitted scales1/2 must select the evidenced current
+   row(s), show the independently supported next page, and continue through the
+   existing ordinary farewell/current-owner1019/dated Journal route. Pointer
+   choice remains usable. A single bounded keyboard-edge disconnection must
+   suppress the key effect while the same current pointer choice works; exact
+   callable/binding restoration plus a released/repressed key must work again.
+   Exercise relevant no-current-page/out-of-range/focus/stale-after-transition
+   refusals without constructing an unrelated full-world matrix. Show readable
+   sequential actual states; state/widget text alone is not visibility proof.
+
+These are one input-to-gameplay outcome, not separate cycles per digit, focus
+edge or missing screenshot. Native absence/refutation is a real outcome; never
+invent a native shortcut or silently replace this outcome with a PORT_ONLY-only
+binding. Local diagnostics/required dependencies remain in-plan; a materially
+invalidated native route warrants the standing early review and honest reselect.
 
 ## Observable acceptance
 
-- Real visible labelled restart input works only at the defined settled closed
-  boundaries. Active-page/pending/changed-scene/stale-callback paths cannot
-  restart or corrupt a session. Observe relevant refusals; do not invent every
-  unsupported world state or revive a historical six-route matrix.
-- New owner is genuinely produced by existing fresh bootstrap; initial money/
-  records match that producer, earned1019/quest/diary do not leak across reset,
-  and subsequent normal progression earns one item/one road registration.
-  Source-derived initial script state and clock start are explicit; native RNG
-  provenance remains unknown. Do not freeze clock identity or native date/time.
-- Old retained reply/quest callbacks cannot mutate the new session. Current
-  Start/reply/Journal/detail/clock consumers read the replacement, not old
-  captured objects. The new clock advances through the existing single poll;
-  no duplicate poll, grant or queued registration after repeated restart.
-- Refuse preparation before destructive mutation; preserve the exact old
-  supported session snapshot on failure, restore the actual missing/corrupt
-  disposable input exactly and retry ordinarily. An injected exception alone
-  does not prove an actual packaged-input guard.
-- Show whole-client sequential readable before/after states, complete visible
-  target geometry, guarded HWND/PID/pointer input and actual transitions at both
-  scales. Keep current camera/fitted-scene behavior separate from reset effects.
-  One effect-connection ablation/restoration or equivalent observing regression
-  must distinguish a real session replacement from UI-only success; do not
-  manufacture another whole-game causal certification campaign.
-- Pin production, final observer and finite actual input population BEFORE and
-  AFTER each run, including failure. Capture full original foreground process
-  identity before viewer construction; retain unchanged, revalidate at mainloop
-  and before restoration, compare afterward. Serial routes only. Preserve every
-  failed attempt under a fresh immutable path.
-- Normal visible Quit, saved original mainloop return, destroyed root, cursor/
-  foreground restoration, zero callback/harness errors and owned audio cleanup.
-  Audio already playing may complete normally; restart does not claim native
-  cancellation or stop asynchronous streams unless separately supported.
+- Retained source/runtime evidence establishes actual native digit input and
+  generated/selected reply correspondence on the bounded supported page(s).
+  Independent next-page/LastAnswer result, not command delivery alone, proves it.
+- The player-visible actual Tk keyboard action uses the existing current
+  generated choice consumer; both-scale page/transition and ordinary
+  owner/quest/diary/Journal progression match supported pointer behavior.
+  No claim of native actor admission, callback wire or general keyboard parity.
+- A single key press cannot answer a destroyed/old page or duplicate a grant;
+  relevant unavailable-digit/closed-or-stale-page/editable-or-secondary-focus
+  refusals preserve the supported session. Define PORT_ONLY press policy
+  explicitly where held/native scheduling is unknown. Keep ordinary J/pan/Q
+  behavior unchanged; no generic input-framework campaign.
+- Keyboard-edge ablation/restoration distinguishes actual connection from
+  UI-only labels. Restore exactly in the same session; ordinary pointer access
+  remains usable. Do not substitute quest drain/restart/source-parser ablation.
+- Freeze production/observer and finite ACTUAL consumed input population before/
+  after each run, including failures. Capture full original foreground process
+  identity before viewer/input, revalidate at mainloop/pre-restore and compare
+  afterward; target HWND/PID/foreground gates apply to keys as well as pointers.
+  Native artifacts/runs and port scales are serial, unique and immutable.
+- Readable whole-client sequential before/after/refused states and complete
+  ordinary control targets at both scales. Actual key receipt plus observed
+  transition matters; no source-text tests or private state success substitute.
+- Normal visible Quit, saved original mainloop return, destroyed root, zero
+  callback/harness errors, single existing clock poll/cancel and attributable
+  audio/input/cursor/foreground cleanup. No native audio cancellation claim.
 
-Default runs relevant existing tests for changed contracts and the actual
-consumer;permanent tests only for meaningful behavior/invariants,not wiring or
-source wording. Update replay/README.md with restart scope and PORT_ONLY limits.
-No fixture-only substitute for intended-consumer acceptance;optimization unmeasured.
+Default runs relevant existing contract tests for changes and the actual
+consumer; add permanent tests only for meaningful behavior/invariants. Update
+replay/README.md with evidenced keys, supported contexts and PORT_ONLY limits.
+Optimization UNMEASURED; no perf target or speculative framework needed.
 
-## Boundaries and review
+## Boundaries, review and safety
 
-No native New Game/script VM/actor creation, full-world reset, save/load, travel,
-equipment/use/trade/combat, appearance or terrain campaign. No C056 HUD causal/
-actual-member/owner matrix, C054 dismissal redo, C052 Journal matrix or C042
-checkpoint acceptance repair. Distinct new explicit scenario restart must stand
-on its own; do not upgrade any parked outcome or relabel captured/admitted state.
-No general reset framework or generic session abstraction without a real caller.
+No C058 restart/refusal-image acceptance repair, native New Game/world reset,
+C056/C052 HUD/Journal matrix, C053 clock receipt repair, C042 checkpoint
+acceptance or parked actor/appearance/trade/removal campaign. No unrestricted
+VM, outgoing wire reconstruction, natural admission, equipment/combat/travel
+or global keyboard remapping. Recover only dependencies needed by this action.
 
-Review after three new starts/by1245,or early ONLY on achieved outcome,
-materially invalidated route/scope,necessary protected-file change or repeated
-equivalent failures without useful in-plan alternative. Default may repair
-queries/harnesses and follow required callers within this outcome without review
-per obstacle. Hard ceiling10;preserve1236–1242,close honestly at the ceiling.
+Review after four new starts/by1249, or early ONLY on achieved outcome,
+materially invalidated route/scope, necessary protected-file change or repeated
+equivalent failures with no useful in-plan alternative. Default may fix local
+queries/harnesses and follow callers without review per obstacle. At ten starts
+close honestly; never rename/drop starts/relax acceptance to obtain more budget.
 
-Resolve paths through automation.host_paths and guard every mutation under
-project_root/outside protected roots. Runtime changes only disposable/work.
-Common STOP/mode/single-primary/accounting/review/reporting gates apply;only the
-operator clears STOP. No new approval gate,role mapping,driver or watcher.
-UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only prerequisite.
+Resolve paths through automation.host_paths; guard each mutation under
+project_root/outside all protected roots, native/runtime writes only under
+runtime/disposable/work. Shared STOP/mode/single-primary/accounting/review/
+reporting gates unchanged; only operator clears STOP. No new approval, role
+mapping, driver, watcher or second primary. UA-C023-ATTACH optional/dormant;
+UA-OMO-VERSION fulfilled; no user-only prerequisite.
 
-## Revision recovery and parent application
+## Parent activation and required closed-cycle reporting
 
-In-cycle review:reviews/review-RE-C058-r2.md;decision:revise_approach.
-Archive BEFORE replacement:
-reviews/archive/RE-C058/task-plan-r2.md
-reviews/archive/RE-C058/iteration-reports-through-r2.md
-reviews/archive/RE-C058/revision2-closure.json (cycle_closed:false).
-Recovery:reviews/transitions/RE-C058-r2-to-r3.pre-revision.json.
-Verification:reviews/archive/RE-C058/revision3-verification.json.
-Ready revision receipt LAST:reviews/transitions/RE-C058-r2-to-r3.json.
-All canonical starts/report bodies AND historical report preamble preserved;
-only the machine REPORTS planning header changes as required by verify_revision.
-No reset,closed-cycle reporter or reporter inputs. Prior C057 activation receipt
-reviews/transitions/RE-C057-to-RE-C058.json remains historical;C057 reporting
-already acknowledged. No transition activation for this revision.
+Review:reviews/review-RE-C058-r3.md; genuine-cycle archives:
+reviews/archive/RE-C058/task-plan-r3.md, iteration-reports.md, closure.json.
+Recovery:reviews/transitions/RE-C058-to-RE-C059.pre-transition.json.
+Ready receipt LAST:reviews/transitions/RE-C058-to-RE-C059.json.
+Required reporter input:reviews/archive/RE-C058/reporter-inputs.json.
 
-Default verifies actual fresh bridge role/definition/success/usage/result and
-binds real agent_id,verify-revision,aligns STATE/sole NEXT at1242,then applies
-revise and checks status BEFORE1243. Review remains pending until default acts.
-Reviewer does not edit STATE/status/RESULTS_RU/implementation/evidence,run
-runtime/RE/tests/builds/agents or stage/commit. LOOP stable;project incomplete.
+Default verifies actual fresh specialist bridge role/identity/success/usage/result,
+binds real agent_id, runs verify-transition, aligns STATE/sole NEXT at1245
+(C058 CLOSED PARTIAL; real1245 milestone and precise visual gap), then activate.
+ONE fresh verified re-results-reporter @task must report closed C058 with fresh
+parent-clock recorded_utc and be acknowledged before C059 RE. Re-read live gates
+before first begin1246. Reviewer does not edit STATE/status/RESULTS_RU/LOOP/
+implementation/evidence or launch runtime/RE/tests/builds/agents/staging/commit.

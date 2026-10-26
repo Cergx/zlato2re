@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C058",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1236,
+    1245
+  ],
+  "iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_iteration_ids": [
+    1245
+  ],
+  "partial_iteration_ids": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1236": "partial",
+    "1237": "partial",
+    "1238": "partial",
+    "1239": "partial",
+    "1240": "partial",
+    "1241": "partial",
+    "1242": "partial",
+    "1243": "partial",
+    "1244": "partial",
+    "1245": "completed"
+  },
+  "canonical_iteration_body_sha256": {
+    "1236": "3ed46c6017706ee38eae48bb3c5e0e4d3e31bf25ad5c3393d414f24d625c1c01",
+    "1237": "f21340667decf3bb368488f4646606fe8ecd3c70ba61d0ecb93091c4f5843765",
+    "1238": "b26e403bb93726f5aca69d31451e435bd38b5a3368edf888b0baa518f251114e",
+    "1239": "c15f9e0ffdab7d3a5d0c93338b4cd10de10b774342371f1728ddc36388c9c38f",
+    "1240": "0a5c30f07dab9eb1fe1df1ef97bc4a7a9b4d3e32ae70a63e875f1656b67731c5",
+    "1241": "803daac07b980b9f611fc408c532fdf16bc2f56fc28e5ab3fecef9fb363a62b5",
+    "1242": "e9efbc5c304b2821e0c25f2629941cbc2bf35bfb8c11a802dc72ebb49ec9620f",
+    "1243": "c75007ec6390d5a0fe0a1ce8cd3664cd895b24750498164baddcdcf703f9d680",
+    "1244": "23060ab921e0294c0357f4088bc6eaf10bb753126113aac8da04af49a345a96b",
+    "1245": "df2d884e685b4b3e87986e7fb292a5373b2520bdfe12f8ebd8d454701c38e017"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; archives byte-exact.",
+  "durable_starts": [
+    {
+      "iteration": 1236,
+      "iteration_id": "Iteration1236",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-25T22:08:48.290318+00:00"
+    },
+    {
+      "iteration": 1237,
+      "iteration_id": "Iteration1237",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-25T22:29:13.168128+00:00"
+    },
+    {
+      "iteration": 1238,
+      "iteration_id": "Iteration1238",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-25T23:34:59.400903+00:00"
+    },
+    {
+      "iteration": 1239,
+      "iteration_id": "Iteration1239",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-25T23:47:51.039416+00:00"
+    },
+    {
+      "iteration": 1240,
+      "iteration_id": "Iteration1240",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-26T00:34:05.655439+00:00"
+    },
+    {
+      "iteration": 1241,
+      "iteration_id": "Iteration1241",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-26T01:37:46.183147+00:00"
+    },
+    {
+      "iteration": 1242,
+      "iteration_id": "Iteration1242",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-26T01:53:51.162000+00:00"
+    },
+    {
+      "iteration": 1243,
+      "iteration_id": "Iteration1243",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-26T02:16:51.210392+00:00"
+    },
+    {
+      "iteration": 1244,
+      "iteration_id": "Iteration1244",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-26T02:36:06.330441+00:00"
+    },
+    {
+      "iteration": 1245,
+      "iteration_id": "Iteration1245",
+      "cycle_id": "RE-C058",
+      "started_utc": "2026-10-26T02:55:51.275389+00:00"
+    }
+  ],
+  "baseline_iteration": 1235,
+  "review_baseline": 1242,
+  "N": 3,
+  "interval_iterations": [
+    1243,
+    1244,
+    1245
+  ],
+  "interval_starts_consumed": 3,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "unused_cycle_starts": 0,
+  "revision_starts": {
+    "1": [
+      1236,
+      1237,
+      1238,
+      1239
+    ],
+    "2": [
+      1240,
+      1241,
+      1242
+    ],
+    "3": [
+      1243,
+      1244,
+      1245
+    ]
+  },
+  "stale_snapshot_reconciliation": "Final r3 plan says seven starts1236–1242; active reports preamble says four/r2. Both archived verbatim. Ten unique starts1236–1245 and ten validated canonical final bodies establish actual accounting; nine partial and completed1245, no unfinished IDs. No history reset.",
+  "outcome": "Explicit PORT_ONLY settled-boundary restart and final serial both-scale behavioral route supported; original readable packaged-input refusal capture missing at both scales.1245 closes restored scale1 detail, not full cycle acceptance.",
+  "acceptance_gap": "Observer1285–1333 reads refusal widget text and snapshots session, restores source and retries without snapshot(); final32 event images (18/14) contain no packaged-input refusal image. Changed-scene refusal is not that source refusal.",
+  "review_path": "reviews/review-RE-C058-r3.md",
+  "review_sha256": "acc0dd744d13380be07b64b7704183a3ba703ccb0ff426f0acd5fb9894f67ffe",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r3.md",
+      "sha256": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports.md",
+      "sha256": "ec7209ef51952dbcd56a225a5885582870271f08d996e7a9f72c0a2a2a2bed87"
+    }
+  ],
+  "prior_revision_artifacts": {
+    "reviews/archive/RE-C058/revision3-verification.json": "a083b50d2c0c9c7b654e9661b3531f6e744a905e288319f2207bd0673bd536eb",
+    "reviews/archive/RE-C058/revision2-closure.json": "ab491d929b532073ff15cddef539fe00a540b92dbe752717595aecf5098b2f3d",
+    "reviews/archive/RE-C058/iteration-reports-through-r2.md": "2bb1d4abe48777a2ddb8933daa1b0d0350eb19ff4ff3ea8a0bde888e73eaed92",
+    "reviews/archive/RE-C058/task-plan-r2.md": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27",
+    "reviews/archive/RE-C058/revision2-verification.json": "73647d16ad17242a7436e7524af41ce2fbb87317d1651fa1c3db687ce5de0ac3",
+    "reviews/archive/RE-C058/revision1-closure.json": "4a3311212196063932647504783e0f59bc0c55d4c5d8700643a6ed3595a32640",
+    "reviews/archive/RE-C058/iteration-reports-through-r1.md": "a57951f88bcbe23923680ff328b87d947e3f71d9532593a3d8f21370855e5d03",
+    "reviews/archive/RE-C058/task-plan-r1.md": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1",
+    "reviews/transitions/RE-C058-r2-to-r3.json": "37882d585618eb6e7abcbbb82d7c3d182f692ccb0ea4afa62ced20ff21694904",
+    "reviews/transitions/RE-C058-r1-to-r2.json": "47436ee959a536d33b04880bf4118eb8da9b2e3fb24017b01e4b2fc592bda8b3",
+    "reviews/review-RE-C058-r2.md": "7d4fdbba53993bcdaec7b0401bcd4d30d2186c9ab2fb3da87b01df854ba587fe",
+    "reviews/review-RE-C058-r1.md": "7ea106b1cf1b894deab908b169254fbbff79ac16c2d9c945504b1a8966856ebd"
+  },
+  "retained_failure_history": [
+    "1240 attempts1–22 incl destroyed-root callback exception; scale2 not reached",
+    "1241 attempt23 stale widget, attempt24 stale metadata; attempt25 connected pass",
+    "1242 no old-binding reassignment, stale embedded1241, identity assertion and contradictory integrity error; later correction does not rewrite it",
+    "1243 attempt1 premature route_results publication",
+    "1244 attempts1/2 guessed detail-label lookup; attempt3 lower detail clipped",
+    "1245 attempt1 missing builder pin; attempt2 lower detail clipped; attempt3 duplicated exact anchor; attempt4 successful bounded route"
+  ],
+  "failure_history_note": "Attempt failures remain inside canonical PARTIAL/COMPLETED milestones, not extra iteration IDs. All old artifacts left untouched; no claim of full historical corpus revalidation.",
+  "remaining_limits": [
+    "Calculated admitted PORT_ONLY L1_3 restart, not native New Game/natural actor admission/world reset/checkpoint restore.",
+    "Seed1/zero-reset bootstrap and visible actor/RNG provenance remain unproven.",
+    "Missing packaged-input refusal visual proof stays parked at hard ceiling; no renamed completion campaign.",
+    "Notifications and clipping qualify selected screenshots; disconnected summary, not clipped negative detail PNG, carries the effect contrast.",
+    "Audio disabled before backend construction; no worker/native cancellation proof.",
+    "C056 and other parked outcomes unchanged; project incomplete; optimization unmeasured."
+  ],
+  "next_cycle": "RE-C059",
+  "next_plan_type": "Native-backed numbered dialogue keyboard input",
+  "next_N": 4,
+  "next_baseline_iteration": 1245,
+  "first_unused_iteration": 1246,
+  "reporter_required": true,
+  "reporter_inputs": "reviews/archive/RE-C058/reporter-inputs.json"
+}
