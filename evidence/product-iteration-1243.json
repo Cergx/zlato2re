@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "title": "C058 replacement-disconnected consumer control and observer finalization",
+  "outcome": "partial",
+  "status": "NEGATIVE_CONTROL_REACHED; SCALE1 OWNER SCREENSHOT NOT READABLE",
+  "iteration": 1243,
+  "cycle": "RE-C058 r3/G1",
+  "started_utc": "2026-10-26T02:16:51.210392+00:00",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1243
+  },
+  "checks": {
+    "actual_intervention": {
+      "status": "RUN_LOCAL_DISCONNECTION_APPLIED_AFTER_SUCCESSFUL_PRODUCTION_COMMIT",
+      "prior_attempt_claim_correction": "Iteration1242 recorded the prior owner but never reassigned it; Iteration1243 did not treat that as a completed intervention.",
+      "mechanism": "After the real _commit_fresh_kotar_restart returned success and produced a distinct fresh owner, the run-local wrapper reassigned state.current_person_owner to the exact pre-commit owner before ordinary refresh.",
+      "fresh_binding_identity_distinct": true,
+      "consumer_text_readback": "The ordinary calculated-owner label read back the old owner's 1019/1 alongside 812/1000; its normal replacement contract would reject that stale result.",
+      "screenshot": "runs/iteration1243-c058-observer-finalization/attempt2/artifacts/scale1/replacement-disconnected-old-owner-visible.png",
+      "screenshot_limit": "The full client screenshot clips the owner label below the client boundary; it does not visually prove the text readback."
+    },
+    "exact_restoration": {
+      "status": "FRESH_BINDING_RESTORED_AND_ORDINARY_CONSUMER_TEXT_CHECKED",
+      "exact_fresh_binding_restored": true,
+      "consumer_text_readback": "1000 money; 812/1000; no 1019/",
+      "detail_text_readback": "Carried weight remained 0 native units and did not retain 1019.",
+      "screenshot": "runs/iteration1243-c058-observer-finalization/attempt2/artifacts/scale1/replacement-owner-restored-after-disconnection.png",
+      "screenshot_limit": "The scale1 owner summary/detail remains clipped below the client boundary."
+    },
+    "attempt1_failure_finalization": {
+      "status": "OBSERVER_FAILED_AFTER_CONTROL_CAPTURE; INPUT_COMPARISON_RECORDED",
+      "failure": "runs/iteration1243-c058-observer-finalization/attempt1/artifacts/scale1/route-failure.json",
+      "failure_detail": "The real disconnected-owner callback captured the old-owner state, then failed when it wrote route_results[1] before that route existed (KeyError: 1); no exact-binding restoration or full route followed in this attempt.",
+      "runtime_inputs_unchanged": true,
+      "runtime_input_comparison_status": "matched",
+      "changed_paths": [],
+      "missing_paths": [],
+      "unreadable_paths": []
+    },
+    "attempt2_both_scale_route": {
+      "status": "COMPLETED_WITH_RUN_LOCAL_OBSERVER_FIX",
+      "harness": "runs/iteration1243-c058-observer-finalization/attempt2/viewer_verify.py",
+      "harness_sha256": "ced68951d6a1916970cedb386f282eb07a8cc3dca4dc982fa6d454844de68e4c",
+      "source_harness": "runs/iteration1243-c058-observer-finalization/attempt1/viewer_verify.py",
+      "source_harness_sha256": "da2a4d0633570b3fea32c9432349a048e1df2bceb04a2c29e1cdf34345ea5a0e",
+      "result": "runs/iteration1243-c058-observer-finalization/attempt2/artifacts/acceptance-result.json",
+      "scales": [1, 2],
+      "runtime_inputs_scale1": "matched; no changed, missing or unreadable paths",
+      "runtime_inputs_scale2": "matched; no changed, missing or unreadable paths",
+      "replacement_control_scale1": "intervention and exact fresh-binding restoration reached; assertions read Tk consumer text, but screenshot readability remains insufficient",
+      "connected_scale2_owner_screenshot": "runs/iteration1243-c058-observer-finalization/attempt2/artifacts/scale2/replacement-owner-visible-812-only.png",
+      "reearned_detail_screenshot": "runs/iteration1243-c058-observer-finalization/attempt2/artifacts/scale1/re-earned-current-owner-detail-1019.png",
+      "journal_screenshot": "runs/iteration1243-c058-observer-finalization/attempt2/artifacts/scale1/re-earned-journal-visible.png",
+      "clean_quit": "Both scales returned from the mainloop, destroyed the Tk root, and finished with zero pending clock polls; no callback errors were recorded.",
+      "runtime": "Actual fitted Tk PORT_ONLY input_play consumer; no GoldenLand/DXWnd process launched."
+    },
+    "failure_finalizer_unit_smoke": {
+      "status": "PASSED",
+      "script": "runs/iteration1243-c058-observer-finalization/verify_finalizer.py",
+      "cases": {
+        "matched": "matched",
+        "changed": "changed_or_missing",
+        "missing": "changed_or_missing",
+        "unavailable": "unavailable"
+      }
+    },
+    "source_changes": {
+      "production_code": false,
+      "permanent_test": false,
+      "model_or_runtime_configuration": false
+    }
+  },
+  "limitations": [
+    "C058's original acceptance is not met: the required readable whole-client scale1 disconnected/fresh-ready owner captures were not achieved. Tk label-text introspection alone is not visual evidence.",
+    "The scale2 connected screenshot shows the 812/1000 owner summary, but lower detail and desktop notifications limit the image; it does not replace the scale1 disconnected-control visual gate.",
+    "The run is PORT_ONLY and does not establish native game, actor, world, or persistence behavior.",
+    "No production defect or production fix was demonstrated; changes are confined to run-local observers and evidence."
+  ],
+  "verification": {
+    "build": "Attempt2 run-local harness generation and AST parse passed.",
+    "runtime": "Actual Tk attempt2 completed the two-scale route in 43.29 seconds; see acceptance-result.json and retained screenshots.",
+    "input_finalization": "Measured before/after comparisons match in attempt1's error finalizer and both attempt2 scales.",
+    "report": "runs/iteration1243-c058-observer-finalization/iteration-report.md",
+    "total_iteration_usage": "unavailable"
+  }
+}

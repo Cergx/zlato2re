@@ -164,3 +164,17 @@ The configured archive digests before/after match; the disposable same-path scri
 
 Evidence: `evidence/product-iteration-1242.json`; failed run: `runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/attempt-failure.json` and `scale1/route-failure.json`. C058 acceptance remains unmet. The N=3 review boundary (baseline1239; starts1240–1242) is due; no 1243 start before the independent `re-strategist @slow` review and its verified executable decision. Total iteration usage unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1243, "iteration_id": "Iteration1243", "cycle_id": "RE-C058", "started_utc": "2026-10-26T02:16:51.210392+00:00"} -->
+
+<!-- re-report {"iteration": 1243, "iteration_id": "Iteration1243", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "c75007ec6390d5a0fe0a1ce8cd3664cd895b24750498164baddcdcf703f9d680"} -->
+# Iteration1243 — C058 intervention and observer finalization
+
+**Outcome: PARTIAL.** Resumed the single existing begin `2026-10-26T02:16:51.210392+00:00`. Reconciled Iteration1242's claim: its wrapper recorded the old owner but never reassigned it, so that run did not disconnect replacement state. Iteration1243's run-local wrapper called the actual `_commit_fresh_kotar_restart`, verified a distinct fresh owner, then reassigned the pre-commit owner before ordinary refresh. No production or permanent-test source changed.
+
+Attempt1 reached the disconnected-owner callback and read the ordinary Tk owner-label text, then failed while recording it (`route_results[1]` did not yet exist). Its failure finalizer preserved the measured runtime-input comparison: matched, with no changed, missing or unreadable paths. Attempt2 deferred publication until the per-scale route existed, retained the full earlier failure artifacts, and completed the actual fitted Tk PORT_ONLY route serially at scales1/2. The run-local negative control read back old-owner 1019/1; restoring the exact fresh binding read back 812/1000 without 1019, and the existing detail cleared the old record. Both scale routes recorded matched runtime inputs, clean mainloop return/root destruction, and zero pending clock polls after Quit. The scale1 re-earned 1019 detail and Journal are visible in their screenshots; the connected scale2 screenshot shows 812/1000.
+
+The required visual gate is still open. Scale1 disconnected and restored owner screenshots clip their owner-summary/detail labels below the client boundary; Tk label-text readback is not proof of visible presentation. The scale2 image has lower-detail and desktop-notification limitations and cannot substitute for the missing scale1 visual capture. C058 remains PARTIAL; no native game, DXWnd, actor, world or persistence behavior was tested. No GoldenLand/DXWnd process was launched.
+
+Evidence: `evidence/product-iteration-1243.json`; attempt1 failure/input finalization: `runs/iteration1243-c058-observer-finalization/attempt1/artifacts/scale1/route-failure.json`; attempt2 result: `runs/iteration1243-c058-observer-finalization/attempt2/artifacts/acceptance-result.json`; disconnected control and exact restoration: `runs/iteration1243-c058-observer-finalization/attempt2/artifacts/replacement-disconnected-regression.json`. Attempt2 harness AST/build and the failure-finalizer matched/changed/missing/unavailable smoke passed. Review remains due by Iteration1245 (baseline1242, N=3); one start is consumed since review. Total iteration usage unavailable.
+<!-- /re-report -->
