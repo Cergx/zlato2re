@@ -35,3 +35,13 @@ C060 began once at `2026-10-26T14:11:34.051093+00:00`. Static analysis recovered
 
 Two bounded disposable runs failed to focus the validated GX-Class window before any planned input. Both restored HKCU and reset disposable work without cleanup errors or game artifacts. The native action/calendar contract remains unresolved; no pause, calendar-freeze, or project-acceptance claim is made. Full suite: 550 tests passed. See `evidence/product-iteration-1252.json` and retained run/query manifests.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1253, "iteration_id": "Iteration1253", "cycle_id": "RE-C060", "started_utc": "2026-10-26T15:47:05.881977+00:00"} -->
+
+<!-- re-report {"iteration": 1253, "iteration_id": "Iteration1253", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "e99e87350136b4a37516b3091da1193092f1a0aa33988c84ed526e7617034607"} -->
+# Iteration1253 — RE-C060 r1/G1 — PARTIAL
+
+A bounded read-only Server.dll trace recovered how the pause-related and key-binding variables enter the engine registry, not the native pause action. `GetServerAPI` (`0x1405cbf0`) passes its `param_1+0x10` pointer to `FUN_14003884`; the caller query found this as the sole direct Server.dll caller. `FUN_14003884` registers `vk_menu_toggle` (default `0x2b`, flags `10`) and stores the returned pointer at `0x1407fa48`; it registers `gv_pause` (default `0`, flags `0x24`) separately. A direct-reference query for `0x1407fa48` returned only its registration write. This does not rule out computed or indirect registry reads, or consumers outside Server.dll.
+
+The base Escape binding is not proof that Escape sets `gv_pause`. No user action was connected to the flag, no native input or calendar sample was taken, and the L1_3 pause/resume contract remains unresolved. All three read-only Ghidra queries passed their query and disposable-project integrity/cleanup checks. No game was launched, no product behavior or plan changed, and no continuation driver was started. C060 remains open; next work must use a distinct source/consumer route or resolve the real foreground prerequisite before any native input attempt.
+<!-- /re-report -->

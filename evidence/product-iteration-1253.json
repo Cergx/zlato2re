@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "title": "Server pause and key-binding registration call path",
+  "cycle": "RE-C060 r1/G1",
+  "iteration": 1253,
+  "started_utc": "2026-10-26T15:47:05.881977+00:00",
+  "status": "SERVER_REGISTRY_INITIALIZATION_RECOVERED; USER_ACTION_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "STATIC_READ_ONLY_GHIDRA_TRACE",
+  "missing_contract_resolution": "NO_NATIVE_USER_ACTION_TO_GV_PAUSE_OR_CALENDAR_JOIN",
+  "outcome": "partial",
+  "checks": [
+    "Iteration 1253 was begun exactly once through tools/re_workflow.py. Before the start, workflow status showed RE-C060 r1/G1, baseline1251, 1252 already partial, next1253, and no unfinished starts. STOP was absent and untouched; the OMP owner process was active. This iteration launched no game and sent no input; no continuation driver was started.",
+    "Read-only Ghidra query of Server.dll FUN_14003884 found one direct caller: GetServerAPI at 0x1405cbf0, call instruction 0x1405ccd0. GetServerAPI loads its param_1+0x10 pointer into _DAT_14088e20 and calls FUN_14003884 with it.",
+    "FUN_14003884 registers vk_menu_toggle through the supplied object's indirect method at first-vtable-word+0x10, with default 0x2b and flags 10, storing the returned pointer at _DAT_1407fa48. The same function registers gv_pause with default 0 and flags 0x24 at DAT_1407fb84. This establishes configuration registration, not an input handler or a pause action.",
+    "A read-only GlobalDataRefs query for 0x1407fa48 returned one direct reference, the initializer WRITE at 0x140046c0. This is only the Ghidra direct-reference result; computed/indirect registry consumption is not refuted. Earlier corrected references for gv_pause remain reads in timing/update/movement paths, not a user-action producer.",
+    "The base DIK_ESCAPE-to-vk_menu_toggle binding does not link Escape to gv_pause. No native user input was connected to the flag, and no same-instance L1_3 calendar transition was measured."
+  ],
+  "limitations": [
+    "The native pause/resume action and its user-visible indication remain unidentified; configuration registration and a key default are not action evidence.",
+    "No native running-to-paused-to-running calendar samples were captured, and no integrated clock behavior is established.",
+    "The Server.dll queries report direct Ghidra references and registration flow only; they do not exclude computed pointers, indirect registry dispatch, or consumers outside Server.dll.",
+    "C060 acceptance and whole-project completion remain false; product behavior, model configuration, active plan, and continuation state were not changed."
+  ],
+  "verification": [
+    "Read-only Ghidra Server.dll query for 0x14003884 returned a caller marker and exactly one direct caller; query verification, project hash checks, and cleanup passed.",
+    "Read-only Ghidra Server.dll query for 0x1405cbf0 decompiled GetServerAPI; query verification, project hash checks, and cleanup passed.",
+    "Read-only Ghidra GlobalDataRefs query for 0x1407fa48 returned the registration WRITE; query verification, disposable-project content checks, and cleanup passed.",
+    "No runtime/game test was run; none is claimed."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1253-c060-server-api-initializer/iteration-report.md",
+    "registration_callers": "runs/iteration1253-c060-pause-registration-callers/run-manifest.json",
+    "registration_caller_log": "runs/iteration1253-c060-pause-registration-callers/query-console.log",
+    "api_initializer": "runs/iteration1253-c060-server-api-initializer/run-manifest.json",
+    "api_initializer_log": "runs/iteration1253-c060-server-api-initializer/query-console.log",
+    "menu_toggle_datarefs": "runs/iteration1253-c060-server-menu-toggle-datarefs/run-manifest.json",
+    "menu_toggle_datarefs_log": "runs/iteration1253-c060-server-menu-toggle-datarefs/query-console.log",
+    "prior_gv_pause_refs": "runs/iteration1252-c060-server-pause-global-refs-corrected/query-console.log"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1253
+  }
+}
