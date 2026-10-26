@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C058",
+  "status": "superseded-revision",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1235,
+  "old_review_baseline": 1239,
+  "old_N": 3,
+  "review_baseline": 1242,
+  "next_N": 3,
+  "started_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242
+  ],
+  "partial_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "first_unused_iteration": 1243,
+  "review_by_iteration": 1245,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r2.md",
+      "sha256": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports-through-r2.md",
+      "sha256": "2bb1d4abe48777a2ddb8933daa1b0d0350eb19ff4ff3ea8a0bde888e73eaed92"
+    }
+  ],
+  "note": "Archived r2 plan and reports preamble are preserved verbatim despite their stale four-start snapshot. Canonical markers and STATE1242 establish seven PARTIAL starts. Historical attempt failures remain failures; 1242 does not prove a consumer regression. No cycle close or accounting reset."
+}

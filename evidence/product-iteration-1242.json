@@ -13,7 +13,7 @@
       "harness_sha256": "f731181fdc0078602b388c2b5ae6bfbc8776950baef024a0a827e2b9cb2b36bf",
       "failure": "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/attempt-failure.json",
       "route_failure": "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/route-failure.json",
-      "failure_detail": "The run-local wrapper called the production commit and reassigned the prior owner reference. After the fresh initial-page callback, the harness's assumption that the exact old owner object remained was false; it failed before visible inventory capture/assertion. This is not consumer-visible regression evidence.",
+      "failure_detail": "The run-local wrapper called the real production commit and recorded the prior owner object, but the pinned source did not reassign it or otherwise disconnect the replacement effect. The actual Tk scale1 path failed in the harness's old-owner-identity assertion after the fresh initial-page callback, before visible inventory capture/assertion. No replacement-effect intervention or consumer-visible regression was observed.",
       "stale_embedded_iteration_metadata": 1241,
       "workflow_iteration_from_existing_begin": 1242,
       "scale1_reached": true,

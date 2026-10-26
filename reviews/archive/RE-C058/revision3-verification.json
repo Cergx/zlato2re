@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C058",
+  "revision": 3,
+  "status": "verified-retained-artifacts-and-revision-structure",
+  "verification_scope": "Read-only full JSON parsing, selective source/image reads, hashes, accounting/metadata comparisons. No tests/builds/runtime/game/debugger/RE/agents/lifecycle application/git. Parent runs official verify-revision after the real bridge is verified.",
+  "archive_byte_equality": {
+    "reviews/archive/RE-C058/task-plan-r2.md": true,
+    "reviews/archive/RE-C058/iteration-reports-through-r2.md": true
+  },
+  "reports_after_first_machine_header_byte_identical": true,
+  "canonical_start_and_report_suffix_byte_identical": true,
+  "original_observable_acceptance_and_verification_text_byte_identical": true,
+  "dependent_work_and_reuse_unchanged": true,
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242
+  ],
+  "outcomes": {
+    "1236": "partial",
+    "1237": "partial",
+    "1238": "partial",
+    "1239": "partial",
+    "1240": "partial",
+    "1241": "partial",
+    "1242": "partial"
+  },
+  "review_baseline": 1242,
+  "baseline_iteration": 1235,
+  "review_budget": 3,
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "first_unused_iteration": 1243,
+  "review_by_iteration": 1245,
+  "cycle_closed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "prior_revision_immutable_archives_and_review": {
+    "reviews/archive/RE-C058/task-plan-r1.md": true,
+    "reviews/archive/RE-C058/iteration-reports-through-r1.md": true,
+    "reviews/archive/RE-C058/revision1-closure.json": true,
+    "reviews/review-RE-C058-r1.md": true
+  },
+  "connected_route": {
+    "path": "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/acceptance-result.json",
+    "sha256": "5588bb4d55cd439790d833b81f69baac4d73205c491fe8827d5fac92b8d91eed",
+    "harness_sha256": "306f70a7ecd3e1951ad5849b946fcf82712ae181f48eeccc71165fe3788ef9ca",
+    "source_map": {
+      "count": 63,
+      "missing": [],
+      "mismatches": []
+    },
+    "source_before_after_equal": true,
+    "configured_archives": {
+      "count": 16,
+      "missing": [],
+      "mismatches": []
+    },
+    "configured_archives_before_after_equal": true,
+    "route_runtime_input_maps": {
+      "1": {
+        "count": 13,
+        "before_after_equal": true
+      },
+      "2": {
+        "count": 13,
+        "before_after_equal": true
+      }
+    },
+    "guarded_clicks": [
+      {
+        "scale": 1,
+        "count": 30,
+        "recorded_target_foreground_PID_and_point_in_rect": true
+      },
+      {
+        "scale": 2,
+        "count": 30,
+        "recorded_target_foreground_PID_and_point_in_rect": true
+      }
+    ],
+    "directly_inspected_images": [
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/replacement-owner-visible-812-only.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/replacement-owner-visible-812-only.png"
+    ],
+    "visual_limit": "Scale1 replacement owner text is below captured client bottom. Scale2 summary 812/1000 is visible; lower detail is clipped and right-side notifications remain. Retained pass is independent connected support, not full readable screenshot/negative-control acceptance."
+  },
+  "failed_control": {
+    "path": "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/attempt-failure.json",
+    "sha256": "7eb146d2f45ea6f1b152cf4661fa0569c0e09fcf95a58f067c93406199e26b9b",
+    "route_path": "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/route-failure.json",
+    "route_sha256": "76c019645a9dc039a88d1b57cf731e5d1ae1710c437478fb448fa4b498a5248e",
+    "harness_sha256": "f731181fdc0078602b388c2b5ae6bfbc8776950baef024a0a827e2b9cb2b36bf",
+    "evidence_harness_hash_matches": true,
+    "canonical_iteration": 1242,
+    "embedded_iteration": 1241,
+    "scales_reached": [
+      1
+    ],
+    "event_count": 6,
+    "last_event": "pre-reset-old-owner-selected-1019",
+    "consumer_negative_control_accepted": false,
+    "configured_archives_before_after_equal": true,
+    "source_before_after_equal": true,
+    "runtime_input_maps_equal": true,
+    "runtime_inputs_unchanged_field_present": false,
+    "reported_integrity_error_preserved": true,
+    "reported_vs_retained_mutation": "Report says old owner reassigned after real commit. Evidence-pinned wrapper lines34-44 calls real commit and records old owner, but contains no state owner reassignment; actual executed intervention needs parent reconciliation.",
+    "structural_integrity_diagnostic": "Failure branch lacks runtime_inputs_unchanged; outer guard defaults it to false. Possible explanation, not retroactive failed-run certification.",
+    "disposable_scripts_current_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+  },
+  "retained_event_png_hash_population": {
+    "count": 34,
+    "all_match": true,
+    "paths": [
+      "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/first-session-initial-page.png",
+      "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/ablation/ablation-quest-drain-pending.png",
+      "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/ablation/ablation-journal-empty.png",
+      "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/restoration/restoration-quest-drain-connected.png",
+      "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/scale1-initial-closed-initial.png",
+      "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/pre-reset-old-owner-selected-1019.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/first-session-initial-page.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/ablation/ablation-quest-drain-pending.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/ablation/ablation-journal-empty.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/restoration/restoration-quest-drain-connected.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/scale1-initial-closed-initial.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/pre-reset-old-owner-selected-1019.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/replacement-owner-visible-812-only.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/fresh-start-initial-page.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/scale1-fresh-reentry-closed-initial.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/re-earned-current-owner-detail-1019.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/re-earned-journal-visible.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/closed-repeat.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/second-restart-fresh-initial-page.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale1/changed-scene-before-restart-refusal.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/first-session-initial-page.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/ablation/ablation-quest-drain-pending.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/ablation/ablation-journal-empty.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/restoration/restoration-quest-drain-connected.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/scale2-initial-closed-initial.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/pre-reset-old-owner-selected-1019.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/replacement-owner-visible-812-only.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/fresh-start-initial-page.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/scale2-fresh-reentry-closed-initial.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/re-earned-current-owner-detail-1019.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/re-earned-journal-visible.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/closed-repeat.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/second-restart-fresh-initial-page.png",
+      "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/scale2/changed-scene-before-restart-refusal.png"
+    ]
+  },
+  "unchanged_protected_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "96a1f566277d112bd11d9131cfc478228e138bc9bc7fe5b51396fce98fc4999e",
+    "reviews/workflow-status.json": "6144f639ccafac295da719c3040ee885fb24d9cabc97b531e682273483b0283b",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "95e205ca1c47c9c6559c13de1a2912ef2e329254949291639588004717ebe4ae",
+    "evidence/product-iteration-1242.json": "7b43174ba9e2782fc59db831b2e267b69673e1c19a57ecb0ef6c11313050db07",
+    "replay/input_play.py": "11fb4d696c71f91002a6a121f80b55132a215d34d26663c7cbdff3448fd79955"
+  },
+  "planning_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "7e0a3bbdbc662056f1c005cf731cc9c74ced7d2d0753b120e00ccf21ef25fc4f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "16227faab92f2c52fb79204f47d0eb6e1ed59573f4ad6f290cdd2a128e366884",
+    "AUTONOMOUS_RE_REPORTS.md": "8d5d320b57534b2ff7c54609dcc4d79f3b8c1dd24298e0309b71cad8334b0f69",
+    "reviews/review-RE-C058-r2.md": "7d4fdbba53993bcdaec7b0401bcd4d30d2186c9ab2fb3da87b01df854ba587fe"
+  },
+  "acceptance_met": false,
+  "project_complete": false,
+  "closed_cycle_reporter_inputs": null,
+  "commit": null
+}

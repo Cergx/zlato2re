@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C058-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C058",
+  "next_cycle": "RE-C058",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1242,
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242
+  ],
+  "review_path": "reviews/review-RE-C058-r2.md",
+  "review_sha256": "7d4fdbba53993bcdaec7b0401bcd4d30d2186c9ab2fb3da87b01df854ba587fe",
+  "next_plan_sha256": "2f0347316f9841fd7287bf9b7680c315bc9fba595b3d8426bd62bbcb5fa8b52c",
+  "global_plan_sha256": "7e0a3bbdbc662056f1c005cf731cc9c74ced7d2d0753b120e00ccf21ef25fc4f",
+  "user_actions_sha256": "16227faab92f2c52fb79204f47d0eb6e1ed59573f4ad6f290cdd2a128e366884",
+  "reports_sha256": "8d5d320b57534b2ff7c54609dcc4d79f3b8c1dd24298e0309b71cad8334b0f69",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r2.md",
+      "sha256": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports-through-r2.md",
+      "sha256": "2bb1d4abe48777a2ddb8933daa1b0d0350eb19ff4ff3ea8a0bde888e73eaed92"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C058/revision2-closure.json",
+      "sha256": "ab491d929b532073ff15cddef539fe00a540b92dbe752717595aecf5098b2f3d"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C058/revision2-closure.json",
+  "disposition_sha256": "ab491d929b532073ff15cddef539fe00a540b92dbe752717595aecf5098b2f3d",
+  "verification_path": "reviews/archive/RE-C058/revision3-verification.json",
+  "verification_sha256": "a083b50d2c0c9c7b654e9661b3531f6e744a905e288319f2207bd0673bd536eb",
+  "recovery_path": "reviews/transitions/RE-C058-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "24a50136b6bf560a81ed39cdfc8ef3be9e33725302cd2514b0754e321aa2b789",
+  "baseline_iteration": 1235,
+  "old_revision": 2,
+  "next_revision": 3,
+  "cycle_started_iterations": 7,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1243,
+  "review_by_iteration": 1245,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C057-to-RE-C058.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "unresolved_acceptance": [
+    "Replacement-disconnected consumer regression/restoration has not been observed;1242 fails in the harness before inventory capture and scale2.",
+    "1242 reported old-owner reassignment conflicts with pinned retained wrapper which only records it; reconcile actual executed intervention.",
+    "1242 integrity error remains despite equal input hash maps; missing unchanged field on failure is a structural diagnostic,not retroactive acceptance.",
+    "Selected attempt25 images clip owner/detail; retain original whole-client sequential readability acceptance.",
+    "Final frozen serial both-scale route and replacement-effect observing control remain required;attempt25 is independent connected support only."
+  ],
+  "state_alignment": [
+    "Keep factual highwater1242 and all seven canonical PARTIAL starts/reports1236-1242;no duplicate begin or rewritten evidence.",
+    "Keep attempt25 connected both-scale pass separate from1242 inconclusive control;preserve stale embedded1241 metadata and failed integrity verdict.",
+    "Add the pinned-wrapper/report mismatch and clipped visual limits as review observations without silently rewriting canonical evidence.",
+    "After actual bridge verification and verify-revision,sole NEXT:C058r3/G1,review1242,N3,first1243;reconcile actual mutation/failure finalization and execute original final both-scale consumer route with bounded replacement-effect regression/exact restoration.",
+    "Default applies revise,checks live status and common STOP/mode/single-primary gates before1243. At10 consumed starts close honestly;no extension/rename."
+  ],
+  "default_commands": [
+    "Independently verify this dispatch actual bridge role/definition/success/usage/result and bind its real agent_id to pending review.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C058-r2-to-r3.json",
+    "Align factual STATE/sole NEXT under default ownership,without changing highwater1242 or rewriting reports/evidence.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C058-r2-to-r3.json",
+    "python tools/re_workflow.py status",
+    "Commit only listed strategist-owned changes after parent verification;do not begin1243 until all live gates pass."
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C058-r2.md",
+    "reviews/archive/RE-C058/task-plan-r2.md",
+    "reviews/archive/RE-C058/iteration-reports-through-r2.md",
+    "reviews/archive/RE-C058/revision2-closure.json",
+    "reviews/archive/RE-C058/revision3-verification.json",
+    "reviews/transitions/RE-C058-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C058-r2-to-r3.json"
+  ],
+  "report_metadata_note": "Only first machine planning-header line changed as REQUIRED by workflow verify_revision report/plan baseline contract. All bytes after that line,including historical preamble and every canonical start/report,are unchanged. No reset.",
+  "verification_limits": "Read-only retained-artifact hashes, complete JSON parsing, selected source/image reads and structural/accounting comparisons only.63 source pins,16 configured archives,34 retained event PNGs and60 connected click geometries/recorded HWND/PID guards checked. No tests/builds/runtime/RE/game/debugger/agents/staging/commit/lifecycle application. Parent runs official verify-revision after bridge verification.",
+  "routing_usage_verification": "Parent must independently verify exact role invocation,specialist definition identity,successful execution,actual usage and nonempty result. Self-label is not evidence.",
+  "commit": null
+}

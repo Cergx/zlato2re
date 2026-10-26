@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C058","revision":2,"status":"active","type":"PORT_ONLY settled-boundary admitted scenario restart","global_milestone":"G1","baseline_iteration":1235,"review_baseline":1239,"N":3,"latest_review":"reviews/review-RE-C058-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C058","revision":3,"status":"active","type":"PORT_ONLY settled-boundary admitted scenario restart","global_milestone":"G1","baseline_iteration":1235,"review_baseline":1242,"N":3,"latest_review":"reviews/review-RE-C058-r2.md"} -->
 
 # RE-C058 — Restart the admitted Kotar scenario without restarting the viewer
 
@@ -13,10 +13,10 @@ Preparation failure leaves the existing earned session intact. This is an
 explicit scenario convenience, NOT native New Game, natural actor admission,
 dismissal/re-entry, retained repeat, checkpoint restore or full-world reset.
 
-C058r2/G1,N3,original baseline1235,review baseline1239. Preserve ALL four
-PARTIAL starts/reports1236–1239;4/10 consumed,six remain,no unfinished IDs.
-First unused1240;review by1242 or a standing early criterion. Hard maximum10
-unique starts includes failed/research-only/interrupted work. N is not a quota.
+C058r3/G1,N3,original baseline1235,review baseline1242. Preserve ALL seven
+PARTIAL starts/reports1236–1242;7/10 consumed,three remain,no unfinished IDs.
+First unused1243;review by1245 or a standing early criterion. At10 starts close
+honestly;no extension/rename/reset to escape the hard maximum. N is not a quota.
 
 C057 CLOSED COMPLETED finalr4/G6,acceptance_met:true,project_complete:false.
 Five canonical COMPLETED milestones1231–1235,no unfinished IDs;intervals2+1+1+1,
@@ -45,47 +45,58 @@ C056 stays CLOSED PARTIAL;all other parked verdicts and C054/C055 stay unchanged
   Existing source-backed initial/earned/repeat and C057 navigation are reuse,
   not permission to certify old C056 HUD source/edge/owner acceptance.
 
-## R2 decision and remaining joined-consumer work
+## R3 decision and remaining joined-consumer work
 
-`revise_approach`,not cycle closure. Review:reviews/review-RE-C058-r1.md.
-1237 implemented the transaction;1238 stale drained-callback replay and1239
-both-scale held-drain/exact-callable restoration are supported PORT_ONLY.
-1239's final observer3030ebf5… passes both scales,20 clicks each,ordinary
-re-earn/repeat/pan/resize/second restart and normal Quit. Do not repeat isolated
-callback milestones or silently certify original acceptance from those positives.
+`revise_approach`,not cycle closure. Review:reviews/review-RE-C058-r2.md.
+1237 implemented the transaction;1238/1239 support stale/drained and held-queue
+callback safety.1241's connected attempt25 passes serial fitted scales1/2:
+same-path missing-member refusal/exact restore/retry,owner/detail/re-earned
+Journal,active-page/scene-handoff refusal,repeat/pan/refit/restart and clean Quit.
+This remains independent prior support,NOT a replacement-disconnected regression
+or permission to certify all readable screenshots. Keep all original acceptance.
 
-Keep EVERY original acceptance bullet below. Use the existing observer and
-producers;consolidate remaining checks into ONE frozen serial both-scale route:
+1242 remains PARTIAL/inconclusive:scale1 failed in its own old-owner identity
+assertion before replacement inventory capture;scale2 never ran. The failure's
+embedded1241 is stale;canonical begin/path identify1242. Its reported input-
+integrity failure conflicts with equal recorded maps and stays unresolved.
+The report describes restoring the old owner after commit,but the pinned retained
+wrapper only records it;reconcile executed mutation versus source before claiming
+any effective disconnection. Do not edit old artifacts or infer a production bug.
 
-1. Audit/fix the retained observer against the entire original acceptance.
-   Preserve immutable full original foreground identity before construction;
-   revalidate THAT identity at mainloop and BEFORE SetForegroundWindow,then
-   compare afterward. Pin actual consumed scenario JSONs and reached imports/
-   inputs as well as recorded replay/observer/PAKs;write per-route before/after
-   receipts including failure. Existing63 pins omit actual scenario JSON readers;
-   aggregate successful maps do not retroactively certify attempts1–3.
-2. Use an actual disposable missing-member path,restore THAT input's exact
-   original bytes,reopen via existing resolver and retry ordinarily. Prior bad/
-   pristine Pak-object substitution proves a real missing-member guard and
-   byte-identical alternate source,not same-path restoration. Observe earned/
-   refused/fresh-ready/re-earned snapshots and clock transaction preservation,
-   producer startup words and subsequent progression through the same poll.
-   Do not freeze clock identity across immutable normal updates.
-3. Through ordinary existing read-only owner/detail controls,show old selected
-   earned state retired,new initial owner812/1000 without1019,and re-earned1019
-   detail reading the replacement. Exercise active-page and actual scene-handoff
-   restart refusals without mutation;retain pending-disabled and stale-callback
-   checks. Keep a bounded observing regression that fails with replacement
-   disconnected;quest-drain ablation alone proves registration,not restart.
-   Then complete the original positive/refusal/recovery/repeated-restart route,
-   prior callback edge and clean visible Quit on the frozen both-scale revision.
+Join these dependent repairs into ONE final frozen serial both-scale observer:
 
-These are dependent consumer obligations,not one iteration per bullet. Combine
-caller repair and actual consumer verification where possible;N3 allows useful
-local correction without a new review per harness obstacle. No new native
-research,reset framework,C056 HUD certification or broader unsupported matrix.
-Audio is disabled before backend construction in retained runs;no worker/audio
-cancellation proof. Historical failed attempts remain failures with their limits.
+1. Reconcile the actual mutation/hash,commit-to-refresh/Start boundary and
+   failed-arm finalization. The retained failure branch omits
+   runtime_inputs_unchanged while the outer guard treats absence as false.
+   Record the same MEASURED before/after comparison on success AND failure;
+   distinguish unknown/missing evidence from a real mismatch,do not suppress
+   the integrity guard or retroactively mark1242 clean. Fresh attempt metadata
+   must match the authoritative iteration;preserve every prior path unchanged.
+2. Choose one bounded actual replacement-effect disconnection or equivalent
+   observing regression against the existing ordinary read-only owner consumer.
+   Verify intervention,then let the SAME normal rendered-owner contract reject
+   the disconnected effect and pass exact restoration. Prefer observation at
+   fresh-ready BEFORE unnecessary Start/re-earn transformations;do not require
+   immutable owner identity across unrelated callbacks,privately seed expected
+   inventory,replace the renderer or repeat quest-drain-only ablation. Keep
+   intervention run-local and restored;production fixes only for real defects.
+3. Freeze the final observer/production revision,then run BOTH scales serially
+   through original positive/refusal/exact-source-recovery/re-earn/repeat/second-
+   restart/callback/clock/scene-handoff/clean visible Quit plus the replacement-
+   effect control/restoration. Preserve full original foreground guards and
+   finite ACTUAL input pins before/after every arm,including failure. Make the
+   relevant owner/detail/Journal and refused/fresh-ready states readable in
+   whole-client sequential captures using ordinary existing navigation;label
+   introspection alone does not prove visibility below the client boundary.
+   Attempt25's scale1 replacement PNG clips the owner below the captured client;
+   scale2 shows the summary but lower detail/notifications limit its image.
+
+These are joined consumer obligations,not one iteration/start per assertion.
+N3 is the remaining hard-ceiling allowance,not a quota. Local harness corrections
+remain in-plan;finish early when the full outcome is demonstrated. No native
+research/reset framework/C056 certification/audio-worker campaign. Audio was
+disabled before backend construction;no native cancellation proof. Historical
+failures,metadata inconsistencies and clipped observations remain recorded.
 
 
 ## Dependent work and checkpoints
@@ -171,11 +182,11 @@ checkpoint acceptance repair. Distinct new explicit scenario restart must stand
 on its own; do not upgrade any parked outcome or relabel captured/admitted state.
 No general reset framework or generic session abstraction without a real caller.
 
-Review after three new starts/by1242, or early ONLY on achieved outcome,
-materially invalidated route/scope, necessary protected-file change or repeated
+Review after three new starts/by1245,or early ONLY on achieved outcome,
+materially invalidated route/scope,necessary protected-file change or repeated
 equivalent failures without useful in-plan alternative. Default may repair
 queries/harnesses and follow required callers within this outcome without review
-per obstacle. Hard ceiling10; preserve1236–1239,no rename/reset to escape starts.
+per obstacle. Hard ceiling10;preserve1236–1242,close honestly at the ceiling.
 
 Resolve paths through automation.host_paths and guard every mutation under
 project_root/outside protected roots. Runtime changes only disposable/work.
@@ -185,21 +196,22 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only prerequisi
 
 ## Revision recovery and parent application
 
-In-cycle review:reviews/review-RE-C058-r1.md;decision:revise_approach.
+In-cycle review:reviews/review-RE-C058-r2.md;decision:revise_approach.
 Archive BEFORE replacement:
-reviews/archive/RE-C058/task-plan-r1.md
-reviews/archive/RE-C058/iteration-reports-through-r1.md
-reviews/archive/RE-C058/revision1-closure.json (cycle_closed:false).
-Recovery:reviews/transitions/RE-C058-r1-to-r2.pre-revision.json.
-Verification:reviews/archive/RE-C058/revision2-verification.json.
-Ready revision receipt LAST:reviews/transitions/RE-C058-r1-to-r2.json.
-All canonical starts/report bodies preserved;REPORTS metadata only,no reset.
-No closed-cycle reporter or reporter inputs. Prior C057 activation receipt
+reviews/archive/RE-C058/task-plan-r2.md
+reviews/archive/RE-C058/iteration-reports-through-r2.md
+reviews/archive/RE-C058/revision2-closure.json (cycle_closed:false).
+Recovery:reviews/transitions/RE-C058-r2-to-r3.pre-revision.json.
+Verification:reviews/archive/RE-C058/revision3-verification.json.
+Ready revision receipt LAST:reviews/transitions/RE-C058-r2-to-r3.json.
+All canonical starts/report bodies AND historical report preamble preserved;
+only the machine REPORTS planning header changes as required by verify_revision.
+No reset,closed-cycle reporter or reporter inputs. Prior C057 activation receipt
 reviews/transitions/RE-C057-to-RE-C058.json remains historical;C057 reporting
 already acknowledged. No transition activation for this revision.
 
 Default verifies actual fresh bridge role/definition/success/usage/result and
-binds real agent_id,verify-revision,aligns STATE/sole NEXT at1239,then applies
-revise and checks status BEFORE1240. Review remains pending until default acts.
+binds real agent_id,verify-revision,aligns STATE/sole NEXT at1242,then applies
+revise and checks status BEFORE1243. Review remains pending until default acts.
 Reviewer does not edit STATE/status/RESULTS_RU/implementation/evidence,run
 runtime/RE/tests/builds/agents or stage/commit. LOOP stable;project incomplete.

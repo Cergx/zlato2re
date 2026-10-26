@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C058",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "from_revision": 2,
+  "to_revision": 3,
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C058-r2.md",
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r2.md",
+      "sha256": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports-through-r2.md",
+      "sha256": "2bb1d4abe48777a2ddb8933daa1b0d0350eb19ff4ff3ea8a0bde888e73eaed92"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C058/revision2-closure.json",
+      "sha256": "ab491d929b532073ff15cddef539fe00a540b92dbe752717595aecf5098b2f3d"
+    }
+  ],
+  "state_highwater": 1242,
+  "review_baseline": 1242,
+  "review_budget": 3,
+  "pending_review_must_remain_pending": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "prior_activation_receipt": "reviews/transitions/RE-C057-to-RE-C058.json",
+  "instructions": "Resume this revision from immutable archived bytes if interrupted. Default verifies the actual bridge role/identity/execution/usage/result and then verify-revision/revise; do not begin1243 before pending gates resolve. No activate, reporter, STOP changes or extra begin. Canonical REPORTS suffix is unchanged; only its machine planning header is updated as required by workflow verify_revision."
+}

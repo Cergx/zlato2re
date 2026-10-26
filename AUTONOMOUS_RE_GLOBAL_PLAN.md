@@ -248,20 +248,23 @@ modeled RNG retention is not native RNG audit;audio cleanup is not cancellation.
 All six1233 failures and canonical bodies preserved;attempt1 restore failed.
 C056 stays PARTIAL;no old acceptance repair. Review:reviews/review-RE-C057-r4.md;
 verbatim final archives/closure:reviews/archive/RE-C057/. Optimization unmeasured.
-**RE-C058r2/G1,N3**,baseline1235/review1239,first unused1240/reviewby1242.
-OPEN,acceptance_met:false,project_complete:false;ALL four PARTIAL starts/reports
-1236–1239 preserved,4/10 consumed,six remain,no unfinished IDs.1237 implements
-explicit PORT_ONLY settled-boundary fresh Kotar restart;1238 stale drained quest
-callback replay and1239 held-drain/exact-callable restoration pass both scales.
-Re-earned1019/current diary,repeat/pan/resize/second restart and clean Quit are
-supported,not native New Game/admission/world reset or C056 HUD acceptance.
-Review reviews/review-RE-C058-r1.md decides revise_approach:consolidate ORIGINAL
-consumer acceptance. Missing original-foreground mainloop/pre-restore checks,
-actual consumed-input/per-route failure pins,same-disposable-path restoration,
-visible replacement detail/selection,boundary refusals and clock receipts remain.
-No one-edge milestones/new native campaign;one frozen serial both-scale route.
-Archives/revision receipt preserve all accounting;no reset/close/reporter.
-Default verifies bridge and applies revision before1240;no user-only prerequisite.
+**RE-C058r3/G1,N3**,baseline1235/review1242,first unused1243/reviewby1245.
+OPEN,acceptance_met:false,project_complete:false;ALL seven PARTIAL starts/reports
+1236–1242 preserved,7/10 consumed,three remain,no unfinished IDs.1237 implements
+explicit PORT_ONLY settled-boundary fresh Kotar restart;1238/1239 support callback
+safety.1241 connected attempt25 passes both scales:actual same-path input recovery,
+owner/detail/re-earned Journal,boundary refusals,clock,repeat/pan/refit/clean Quit.
+1242's disconnected attempt fails on harness identity before visible inventory;
+scale2 not reached,embedded1241 stale,input-integrity conflict remains. Pinned
+wrapper versus reported reassignment also needs reconciliation;no consumer
+negative control or production regression is established. Selected images clip
+some owner/detail content;label readback alone is not readable screenshot proof.
+Review reviews/review-RE-C058-r2.md decides revise_approach:repair actual mutation
+and common measured success/failure pins,then freeze the original both-scale
+route plus replacement-effect regression/exact restoration. Keep all acceptance.
+No new native/world/C056/audio campaign;optimization unmeasured. Archives preserve
+all accounting;no reset/close/reporter. At10 starts close honestly,no extension/
+rename. Default verifies bridge/applies revision before1243;no user-only blocker.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
