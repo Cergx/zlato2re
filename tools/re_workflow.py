@@ -398,6 +398,8 @@ def reported(root, cycle):
         validate_recorded_utc(matches[0][0]['recorded_utc'])
     if not pending:
         return {'decision': 'already_acknowledged', 'cycle_id': cycle}
+    if pending.get('last_attempt', {}).get('status') == 'execution_completed_content_incomplete':
+        raise WorkflowError('report content failed independent verification; retain pending marker until authorized recovery')
     if pending['cycle_id'] != cycle or matches[0][0]['kind'] != pending['kind']:
         raise WorkflowError('reporter entry does not match pending source cycle/kind')
     # Older pending records lack this flag; their timestamp-less markers remain valid.

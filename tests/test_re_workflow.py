@@ -165,6 +165,26 @@ class TestCycleWorkflow(unittest.TestCase):
         self.assertIsNone(w.read_status(self.root)['reporting'])
         self.assertEqual(w.begin(self.root, 948)['decision'], 'start_recorded')
 
+    def test_content_rejection_blocks_ack_even_for_complete_valid_block(self):
+        self.transition(); w.activate(self.root, 'receipt.json')
+        status = w.read_status(self.root)
+        status['reporting']['last_attempt'] = {
+            'status': 'execution_completed_content_incomplete',
+            'reason': 'independent content verification failed',
+        }
+        w.write_status(self.root, status)
+        source = ('<!-- re-result {"kind":"cycle_result","cycle_id":"C1",'
+                  '"recorded_utc":"2025-01-02T03:04:05Z"} -->\n'
+                  'Incomplete result.\n<!-- /re-result -->\n')
+        self.put(w.RESULTS, source)
+        before = self.get(w.STATUS)
+        with self.assertRaisesRegex(w.WorkflowError, 'content failed'):
+            w.reported(self.root, 'C1')
+        self.assertEqual(self.get(w.STATUS), before)
+        self.assertEqual(self.get(w.RESULTS), source)
+        with self.assertRaisesRegex(w.WorkflowError, 'execute_reporting_pending'):
+            w.begin(self.root, 948)
+
     def test_new_reporting_requires_recorded_utc(self):
         self.transition(); w.activate(self.root, 'receipt.json')
         pending = w.read_status(self.root)['reporting']

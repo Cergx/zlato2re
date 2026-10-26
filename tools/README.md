@@ -11,6 +11,13 @@ Planned utilities:
 
 No utility may silently convert an `INFERRED` claim into a native fact.
 
+`tools/re_workflow.py reported` checks result marker structure and timestamps,
+but does not independently judge the content or bridge receipt. The parent must
+verify both before acknowledgement. A recorded
+`execution_completed_content_incomplete` attempt blocks acknowledgement until
+protocol-authorized recovery resolves that failure; a well-formed block alone
+cannot clear it.
+
 ## Bounded external-reference intake
 
 `reference/external/gltools` is immutable, untrusted CTPAX-X material. Never run
