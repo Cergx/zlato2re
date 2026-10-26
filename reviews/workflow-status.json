@@ -35,6 +35,14 @@
       "receipt": "runs/opencode-migration/20261026T213920Z-295bbf71.json",
       "result_file": "runs/opencode-migration/20261026T213920Z-295bbf71-result.md",
       "reason": "Single authorized correction preserved metadata and outside bytes, but independent content verification found no explicit preservation of all prior verdicts and no r5/renamed continuation, required by reporter-inputs.json. No retry under the consumed exception; retain pending."
+    },
+    "bounded_recovery_v2_attempt": {
+      "agent_id": "20261026T215253Z-096c0d46",
+      "status": "execution_completed_no_edit",
+      "receipt": "runs/opencode-migration/20261026T215253Z-096c0d46.json",
+      "result_file": "runs/opencode-migration/20261026T215253Z-096c0d46-result.md",
+      "findings": "runs/c060-report-recovery-v2/attempt-1-result.md",
+      "reason": "Reporter could not independently verify full-file hash or preservation proof and declined to edit; existing block remains content-incomplete. Owner authorization allows slot 2 only after semantic-only rejection of an edited candidate."
     }
   },
   "last_review": {

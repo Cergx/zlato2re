@@ -1,0 +1,5 @@
+# RE-C060-editorial-v2-all-six-items slot 1: unsuccessful, no edit
+
+Bridge `runs/opencode-migration/20261026T215253Z-096c0d46.json` and result `runs/opencode-migration/20261026T215253Z-096c0d46-result.md`: real re-results-reporter @task, returncode 0, role/agent/usage/result/execution verified and current definition hash matched. Nonempty result says reporter could not independently verify the full-file hash or byte-preservation proof and could not read the complete block, so declined to edit. Parent independently confirmed RESULTS equals its v2 preimage byte-for-byte, but parent verification cannot substitute for reporter's required check. Existing block therefore still lacks all-prior-verdicts and no-r5/no-renamed-continuation clauses, and remains content-incomplete.
+
+This is not a semantic-only rejection of an edited candidate; owner authorization permits slot 2 only following semantic-only rejection. No second dispatch; pending stays pending and no acknowledgement. Earlier failed attempts remain preserved in `status-preimage.json`, `runs/c060-report-recovery/`, and their receipts. No RE or continuation.

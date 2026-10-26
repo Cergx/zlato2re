@@ -1,0 +1,5 @@
+# RE-C060-editorial-v2-all-six-items — slot 1 reserved
+
+Slot 1 is consumed by the imminent single dispatch; slot 2 is available only following the owner's documented semantic-only conditions. Authorization: `runs/c060-report-recovery-v2/c060-report-repair-authorization.md`; verified owner bridge receipt `runs/opencode-migration/20261026T214710Z-942fb9cc.json` and nonempty result. Actual @slow identity, usage, execution and definition hash verified. No process referencing the two earlier reporter run IDs was found in the Windows process command-line inventory; their completed receipts are retained.
+
+Full assignment and proposed body: `runs/c060-report-recovery-v2/reporter-assignment.md`. Live RESULTS SHA256 b6b837beb4a2a60e531d914b013820b335a095bc4b96a642920cd60243098228 matches preserved preimage. Reporter inputs SHA256 31168c8a438e9fc4713ba04028951da4484e0c29653b6d23788358c28de3126c, four archive hashes verified against that JSON. Earlier failures remain recorded in `status-preimage.json` and earlier recovery artifacts. Pending status is not acknowledged. Following dispatch, bind its receipt, result and independent findings in a separate record.
