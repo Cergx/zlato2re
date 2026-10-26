@@ -1,0 +1,3 @@
+# C060 corrective reporter dispatch
+
+One-time authorization consumed by this launch. Assignment: `runs/c060-report-recovery/reporter-assignment.md`. Agent: `re-results-reporter`; role: `@task`; bridge: `tools/omp_specialist_bridge.py`. Original attempt remains rejected and recorded in `status-preimage.json` and its original receipt/result. No retry is authorized. Live RESULTS and preimage SHA-256 both verified immediately before preparation as `81ae64a54d6dfc769fd97ff1a87889f3588be7b90f8ea6bcedbcc14235d8b9fb`; original receipt/result and all four archive hashes match the owner authorization. Parent will bind actual bridge run ID in pending workflow status and verify result independently.

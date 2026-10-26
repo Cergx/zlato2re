@@ -28,6 +28,13 @@
       "receipt": "runs/opencode-migration/20261026T200219Z-8c2c56ca.json",
       "result_file": "runs/opencode-migration/20261026T200219Z-8c2c56ca-result.md",
       "reason": "The unique RE-C060 block omits required reporter-input content that existing calculated/admitted/PORT_ONLY clock, Kotar, owner and Journal limits and all prior verdicts remain. Bridge role, agent, successful execution, actual usage and nonempty result verified. Do not acknowledge or retry without a protocol-authorized recovery."
+    },
+    "corrective_attempt": {
+      "agent_id": "20261026T213920Z-295bbf71",
+      "status": "execution_completed_content_incomplete",
+      "receipt": "runs/opencode-migration/20261026T213920Z-295bbf71.json",
+      "result_file": "runs/opencode-migration/20261026T213920Z-295bbf71-result.md",
+      "reason": "Single authorized correction preserved metadata and outside bytes, but independent content verification found no explicit preservation of all prior verdicts and no r5/renamed continuation, required by reporter-inputs.json. No retry under the consumed exception; retain pending."
     }
   },
   "last_review": {

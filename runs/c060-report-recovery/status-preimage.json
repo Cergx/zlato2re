@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "active_cycle": "RE-C061",
+  "last_transition": {
+    "id": "RE-C060-to-RE-C061",
+    "receipt": "reviews/transitions/RE-C060-to-RE-C061.json"
+  },
+  "review": null,
+  "unconfirmed_review_dispatches": [
+    {
+      "agent_id": "C059ScaleReview1250",
+      "agent": "re-strategist",
+      "dispatch": "native OMP task; not tools/omp_specialist_bridge.py",
+      "status": "unconfirmed",
+      "reason": "The task result and transcript do not provide the mandated bridge receipt proving role, agent identity, success, actual usage and result.",
+      "transcript": "history://C059ScaleReview1250"
+    }
+  ],
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C060",
+    "kind": "cycle_result",
+    "agent_id": "20261026T200219Z-8c2c56ca",
+    "input_receipt": "reviews/transitions/RE-C060-to-RE-C061.json",
+    "recorded_utc_required": true,
+    "last_attempt": {
+      "status": "execution_completed_content_incomplete",
+      "receipt": "runs/opencode-migration/20261026T200219Z-8c2c56ca.json",
+      "result_file": "runs/opencode-migration/20261026T200219Z-8c2c56ca-result.md",
+      "reason": "The unique RE-C060 block omits required reporter-input content that existing calculated/admitted/PORT_ONLY clock, Kotar, owner and Journal limits and all prior verdicts remain. Bridge role, agent, successful execution, actual usage and nonempty result verified. Do not acknowledge or retry without a protocol-authorized recovery."
+    }
+  },
+  "last_review": {
+    "cycle_id": "RE-C060",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C060-r3.md",
+    "receipt": "reviews/transitions/RE-C060-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C060/revision3-closure.json",
+    "status": "resolved",
+    "resolved_by": "default",
+    "agent_id": "20261026T184512Z-5827ac90",
+    "decision": "revise_approach",
+    "authorized": {
+      "revision": 4,
+      "review_budget": 2,
+      "review_baseline": 1259,
+      "cycle_hard_max": 10,
+      "starts_preserved": [
+        1252,
+        1253,
+        1254,
+        1255,
+        1256,
+        1257,
+        1258,
+        1259
+      ]
+    }
+  }
+}

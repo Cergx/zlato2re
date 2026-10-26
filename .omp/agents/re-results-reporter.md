@@ -26,6 +26,32 @@ If a supplied expected preimage differs from your read, stop with reporting pend
 Repair lost/incomplete output only from verified reporter-authored recovery inputs;
 do not claim preservation without reading back the actual resulting file.
 
+## Authorized one-time RE-C060 body correction
+
+Explicit owner authorization and mandatory gates:
+`runs/c060-report-recovery/c060-report-repair-exception-authorization.md`.
+For RE-C060 only, while reporting remains pending and unacknowledged, permit
+exactly one bounded corrective invocation through existing OMP `@task`.
+Parent durably records the corrective invocation identity before editing;
+launch consumes this exception whether it succeeds or fails. No duplicate dispatch
+or automatic retry. Preserve the original semantic-failure record and receipt.
+Require parent's full-preimage/hash proof and preserved original receipt/result;
+the exact full RESULTS_RU preimage SHA-256 must be
+`81ae64a54d6dfc769fd97ff1a87889f3588be7b90f8ea6bcedbcc14235d8b9fb`.
+Read the preimage and current target with explicit ranges; mismatch or missing
+proof stops correction with reporting pending. Using a fresh hash-anchored edit,
+replace ONLY the existing C060 body from verified C060 archive/review sources.
+Preserve opening JSON including `recorded_utc`, closing marker and every outside
+byte; retain exactly one complete C060 block. For this correction only, ordinary
+completed-entry replacement/exact-prefix, reporter-authored-recovery-input and
+completed-duplicate no-op restrictions do not bar this archived-source correction.
+Preserve every required_report_content item in C060 reporter-inputs.json, explicitly
+including existing calculated/admitted/PORT_ONLY clock/Kotar/owner/Journal limits
+and all prior verdicts unchanged. Read back the result. Parent independently verifies
+the bridge receipt, archival content, byte preservation and unique complete markers
+before acknowledgement; failure remains pending with no successor RE.
+No general rewrite authority, C042 change, routing change or continuation is granted.
+
 Normally60–120 Russian words per closed cycle: ID and iteration range, goal, concrete
 result and acceptance verdict, meaningful reproducible user check if available,
 main remaining limit and short review/evidence reference. Distinguish native
