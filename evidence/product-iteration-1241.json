@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "title": "C058 joined-consumer route and observer lifecycle",
+  "outcome": "partial",
+  "status": "BOTH_SCALE_ACTUAL_TK_ROUTE_PASS; CYCLE_ACCEPTANCE_REMAINS_OPEN",
+  "iteration": 1241,
+  "cycle": "RE-C058 r2/G1",
+  "started_utc": "2026-10-26T01:37:46.183147+00:00",
+  "checks": {
+    "observer_lifecycle": {
+      "status": "PASS",
+      "run_local_change": "The retained builder now finds restart controls while skipping stale/destroyed Tk Button references that raise tkinter.TclError; historical attempts remain unchanged.",
+      "failed_attempt": "runs/iteration1240-c058-joined-consumer-route/attempt23/artifacts/scale2/route-failure.json",
+      "failed_attempt_detail": "Attempt23 failed in prepare_restart_cell while calling winfo_exists on a destroyed Tk interpreter before the scale2 restart checks. No production code or permanent test changed."
+    },
+    "both_scale_consumer_route": {
+      "status": "PASS",
+      "artifact": "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/acceptance-result.json",
+      "harness": "runs/iteration1240-c058-joined-consumer-route/attempt25/viewer_verify.py",
+      "run_metadata": {
+        "iteration": 1241,
+        "run_path_matches_artifact": true,
+        "attempt24_preserved_but_not_primary": "Attempt24 passed but its copied template mislabeled iteration and run path; attempt25 was run with corrected iteration/path metadata and is the evidence of record."
+      },
+      "scales": {
+        "1": {
+          "visible_pointer_clicks": 30,
+          "callback_exceptions": 0,
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "clock_polls_after_quit": 0,
+          "runtime_inputs_unchanged": true,
+          "foreground_and_cursor_restored": true
+        },
+        "2": {
+          "visible_pointer_clicks": 30,
+          "callback_exceptions": 0,
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "clock_polls_after_quit": 0,
+          "runtime_inputs_unchanged": true,
+          "foreground_and_cursor_restored": true
+        }
+      },
+      "observed_contracts": {
+        "same_path_missing_member_refusal_exact_restore_and_retry": true,
+        "replacement_owner_812_1000_without_old_1019": true,
+        "new_1019_in_current_owner_detail_and_journal": true,
+        "retained_repeat_pan_resize_refit_and_second_restart": true,
+        "active_page_and_changed_scene_restart_refusal": true,
+        "stale_reply_and_deferred_quest_callback_noop": true,
+        "single_existing_clock_poll_progressed_then_cancelled": true,
+        "quest_drain_edge_ablation_and_restoration_both_scales": true,
+        "production_and_actual_runtime_source_pins_unchanged": true,
+        "configured_archive_hashes_unchanged": true,
+        "source_identity_count": 63,
+        "only_main_thread_remained": true
+      },
+      "exact_disposable_restore_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "remaining_cycle_gate": {
+      "status": "OPEN",
+      "reason": "The active plan requires a bounded observing regression that fails when the restart replacement/effect is disconnected. Attempt25 proves quest-drain ablation/restoration, but does not include that separate replacement-disconnected regression. Do not treat the route pass as C058 cycle acceptance."
+    }
+  },
+  "implementation": {
+    "production_change": false,
+    "permanent_test_change": false,
+    "run_local_observer_change": true
+  },
+  "limitations": [
+    "PORT_ONLY calculated Tk consumer behavior; no GoldenLand/DXWnd process or native/world semantics were exercised.",
+    "The active C058 plan's replacement-disconnected observing regression remains unproven; C058 acceptance and project completion remain open.",
+    "Attempt24's result is retained as produced but has stale embedded iteration/run-path metadata; attempt25 is the correctly labelled primary receipt."
+  ],
+  "verification": {
+    "syntax": "python -m py_compile runs/iteration1240-c058-joined-consumer-route/attempt25/viewer_verify.py: passed",
+    "runtime": "Actual fitted Tk consumer run, serial scales 1 and 2: passed; 43.06 seconds.",
+    "acceptance_artifact": "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/acceptance-result.json",
+    "total_iteration_usage": "unavailable"
+  }
+}

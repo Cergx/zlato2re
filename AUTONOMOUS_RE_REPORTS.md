@@ -138,3 +138,15 @@ Actual Tk attempt22 at fitted scale1 verified same-path missing-member refusal, 
 
 The route did not pass clean completion: the failure artifact records a callback exception when `traced_restart` sampled window layout after Tk destruction. The Quit pointer action is recorded, but zero callback errors and complete teardown are unverified; scale2 was not reached. C058 remains open. Next: separate restart state observation from teardown/re-entrant Tk callbacks, then rerun the frozen serial scale1/2 route with unique artifacts. PORT_ONLY only; no GoldenLand/DXWnd. Final runtime attempt: 23.02s; total iteration usage unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1241, "iteration_id": "Iteration1241", "cycle_id": "RE-C058", "started_utc": "2026-10-26T01:37:46.183147+00:00"} -->
+
+<!-- re-report {"iteration": 1241, "iteration_id": "Iteration1241", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "803daac07b980b9f611fc408c532fdf16bc2f56fc28e5ab3fecef9fb363a62b5"} -->
+# Iteration1241 — C058 joined-consumer route and observer lifecycle
+
+**Outcome: PARTIAL.** Resumed the existing begin `2026-10-26T01:37:46.183147+00:00`; no duplicate begin. Attempt23 failed before scale2 restart checks because `prepare_restart_cell` queried a destroyed Tk widget. The run-local builder now skips stale/destroyed restart buttons on `tkinter.TclError`; no production or permanent-test change.
+
+A fresh, correctly labelled actual-Tk attempt25 passed the frozen serial PORT_ONLY route at fitted scales1 and2: 30 visible clicks each, same-path missing-member refusal/exact restore/retry, replacement owner and re-earned 1019 detail/Journal, active-page and changed-scene refusals, repeated restart after pan/refit, stale callbacks, and the existing single clock poll. Both mainloops returned; roots were destroyed, callbacks were clean, timers ended at zero, foreground/cursor and inputs were restored, and 63 source identities/configured archive hashes were unchanged. Receipt: `runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/acceptance-result.json`. Attempt24 remains preserved but has stale copied iteration/run-path metadata; attempt25 is primary. `replay/README.md` already documents the PORT_ONLY restart boundary.
+
+C058 remains open: attempt25 proves quest-drain ablation/restoration, not the active plan's separate observing regression with restart replacement/effect disconnected. No native-game/DXWnd/world claim. Next: address that precise gap in Iteration1242, then run the mandatory interval review by the 1242 boundary. Runtime 43.06s; total iteration usage unavailable.
+<!-- /re-report -->
