@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "title": "Bounded host keyboard polling path does not establish pause",
+  "cycle": "RE-C060 r1/G1",
+  "iteration": 1254,
+  "started_utc": "2026-10-26T15:55:22.239269+00:00",
+  "status": "KEYBOARD_COMBINATION_PREDICATE_RECOVERED; NATIVE_PAUSE_ACTION_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "STATIC_READ_ONLY_GHIDRA_AND_PE_TRACE",
+  "missing_contract_resolution": "NO_NATIVE_USER_ACTION_TO_GV_PAUSE_OR_CALENDAR_JOIN",
+  "outcome": "partial",
+  "input_binary": {
+    "path_key": "authoritative_zlato2/GoldenLand.exe",
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "image_base": "0x400000"
+  },
+  "checks": [
+    "Iteration1254 began once with the existing start at 2026-10-26T15:55:22.239269+00:00. Before finish, tools/re_workflow.py status reported RE-C060 r1/G1, baseline1251, starts 1252/1253/1254, unfinished [1254], next1255 and review due by1255.",
+    "A read-only Ghidra DispatchDump labels 0x0040ac60 as FUN_0040ac60 with body [0x0040ac60,0x0040ad01]. Within that Ghidra-defined body, nine direct calls use IAT 0x00443184 (GetAsyncKeyState). The decompilation tests VK values 9+0x12, 0x1b+0x11, 0x1b+0x12, and 0x11+0x12+0x2e; it returns 1 if a tested combination is down and 0 otherwise. This key-combination predicate is not evidence of a pause action or gv_pause/calendar mutation.",
+    "CallersOf on IAT 0x00443184 reported 9 direct references, all within FUN_0040ac60; CallersOf on FUN_0040ac60 reported four direct callers at 0x0040a635, 0x0040a5b1, 0x0040a5dd and 0x0040a609. Only the first caller was assigned a Ghidra function owner (FUN_0040a630); the other owners were UNKNOWN.",
+    "CallersOf on IAT 0x0044318c reported one direct reference at 0x0040ae04 with owner UNKNOWN. Earlier evidence labels this slot GetCursorPos, but that mapping was not reverified against this executable; this does not connect cursor sampling to the key predicate or gv_pause.",
+    "For 0x0040ad7c, FuncAt reported no Ghidra function containing the address, and CallersOf reported zero direct references. The current authoritative executable bytes there are 8b bb 64 0f 00 00. tools/fn_bounds.py on that current executable returned UNVALIDATED: prior prologue candidate 0x0040a47c is 0x900 bytes away, and its first ret is 0x0040a4cc. Therefore the historical 0x40AD7C-0x40AFB3 range is not accepted here as a validated function boundary; no absence claim is made.",
+    "A function-bound check on 0x0040ac60 also returned UNVALIDATED (prologue candidate 0x0040a47c is 2020 bytes away). The Ghidra-defined body interval is therefore not independently validated by tools/fn_bounds.py.",
+    "An exploratory Client.dll DispatchDump of FUN_12035758 and its direct caller query returned a console-string/parameter-switch body and one call site at 0x120c9b0c. A follow-up DispatchDump at that call site returned NO FUNCTION and query_verifier_success=false; this branch is not used to infer pause behavior.",
+    "No game was launched, no input was sent, no L1_3 calendar samples were captured, and no continuation driver was started. No product code or active plan was changed."
+  ],
+  "limitations": [
+    "The actual native pause/resume action, visible response and same-instance running-to-paused-to-running L1_3 calendar effect remain unresolved.",
+    "The recovered host key-combination predicate is not linked to the Client configuration registry, Server gv_pause, or calendar state.",
+    "Ghidra reference counts are direct-reference results only; computed pointers, indirect dispatch and other modules are not refuted.",
+    "The historical 0x40AD7C-0x40AFB3 range was not validated as a function in the current authoritative executable; tools/fn_bounds.py also cannot independently validate the Ghidra-defined 0x0040ac60 body. These failed boundary checks do not prove absence of code or indirect consumers.",
+    "The Client callsite query at 0x120c9b0c failed function verification and is explicitly non-evidence."
+  ],
+  "verification": [
+    "Read-only Ghidra DispatchDump for 0x0040ac60 passed query verification, disposable-project content hash checks and cleanup.",
+    "Read-only Ghidra CallersOf queries for 0x00443184, 0x0044318c, 0x0040ac60 and 0x0040ad7c passed query verification, disposable-project content hash checks and cleanup; outputs are preserved in their query-console logs.",
+    "Read-only Ghidra FuncAt at 0x0040ad7c passed query verification and cleanup; it reported no containing function and displayed the instruction neighborhood.",
+    "tools/fn_bounds.py ran against the configured authoritative_zlato2/GoldenLand.exe via automation.host_paths; it returned UNVALIDATED for target 0x0040ad7c (snap 2304 bytes) and target 0x0040ac60 (snap 2020 bytes).",
+    "The Client DispatchDump at 0x120c9b0c was rejected by its query verifier (NO FUNCTION, positive_control_found=false); no claim depends on it.",
+    "No runtime/game test or behavior change is claimed."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1254-c060-host-key-poller-xrefs/iteration-report.md",
+    "keyboard_poll_decompile_manifest": "runs/iteration1254-c060-host-key-poller-decomp/run-manifest.json",
+    "keyboard_poll_decompile_log": "runs/iteration1254-c060-host-key-poller-decomp/query-console.log",
+    "keyboard_poll_xrefs_manifest": "runs/iteration1254-c060-host-key-poller-xrefs/run-manifest.json",
+    "keyboard_poll_xrefs_log": "runs/iteration1254-c060-host-key-poller-xrefs/query-console.log",
+    "cursor_xrefs_manifest": "runs/iteration1254-c060-host-cursor-xrefs/run-manifest.json",
+    "cursor_xrefs_log": "runs/iteration1254-c060-host-cursor-xrefs/query-console.log",
+    "legacy_range_funcat_manifest": "runs/iteration1254-c060-host-input-alternate/run-manifest.json",
+    "legacy_range_funcat_log": "runs/iteration1254-c060-host-input-alternate/query-console.log",
+    "legacy_range_xrefs_manifest": "runs/iteration1254-c060-host-poller-entry-xrefs/run-manifest.json",
+    "legacy_range_xrefs_log": "runs/iteration1254-c060-host-poller-entry-xrefs/query-console.log",
+    "fn_bounds_command": "tools/fn_bounds.py targets 0x0040ad7c and 0x0040ac60; both output UNVALIDATED",
+    "client_dispatch_manifest": "runs/iteration1254-c060-client-dispatch-decomp/run-manifest.json",
+    "client_dispatch_log": "runs/iteration1254-c060-client-dispatch-decomp/query-console.log",
+    "client_dispatch_callers_log": "runs/iteration1254-c060-client-dispatch-callers/query-console.log",
+    "unverified_client_callsite_manifest": "runs/iteration1254-c060-client-key-dispatch-caller-decomp/run-manifest.json",
+    "unverified_client_callsite_log": "runs/iteration1254-c060-client-key-dispatch-caller-decomp/query-console.log"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1254
+  }
+}

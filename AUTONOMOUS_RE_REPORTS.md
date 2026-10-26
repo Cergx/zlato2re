@@ -45,3 +45,13 @@ A bounded read-only Server.dll trace recovered how the pause-related and key-bin
 
 The base Escape binding is not proof that Escape sets `gv_pause`. No user action was connected to the flag, no native input or calendar sample was taken, and the L1_3 pause/resume contract remains unresolved. All three read-only Ghidra queries passed their query and disposable-project integrity/cleanup checks. No game was launched, no product behavior or plan changed, and no continuation driver was started. C060 remains open; next work must use a distinct source/consumer route or resolve the real foreground prerequisite before any native input attempt.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1254, "iteration_id": "Iteration1254", "cycle_id": "RE-C060", "started_utc": "2026-10-26T15:55:22.239269+00:00"} -->
+
+<!-- re-report {"iteration": 1254, "iteration_id": "Iteration1254", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "ed3c74507c65ae5434627859a70fbd5aff302d2c3b2927745e7aaf6434cdc6ed"} -->
+# Iteration1254 — RE-C060 r1/G1 — PARTIAL
+
+Iteration1254 began once at `2026-10-26T15:55:22.239269+00:00`. Read-only Ghidra `DispatchDump` labels `0x0040ac60` as `FUN_0040ac60` with body `0x0040ac60–0x0040ad01`: nine direct `GetAsyncKeyState` calls through IAT `0x00443184`; it returns 1 for VK combinations `9+0x12`, `0x1b+0x11`, `0x1b+0x12`, or `0x11+0x12+0x2e`, and 0 otherwise. The key-combination predicate is not linked to `gv_pause` or the calendar. IAT slot `0x0044318c` has one direct reference at `0x0040ae04` with unknown function owner; older evidence maps it to `GetCursorPos`, but that mapping was not reverified against this executable.
+
+Do not use the historical `0x40AD7C–0x40AFB3` range as a validated function boundary: Ghidra reports no function at/containing `0x0040ad7c`; `tools/fn_bounds.py` returns `UNVALIDATED` there (candidate prologue `0x0040a47c`, snap `0x900`). The same tool cannot independently validate Ghidra's `0x0040ac60` body (candidate prologue `0x0040a47c`, snap 2020 bytes). Neither failure proves absence of code or indirect consumers. No native pause action or same-instance L1_3 running→paused→running calendar samples were recovered. No game/input/runtime run, code change or continuation driver. Read-only Ghidra copies were cleaned with source-project hashes unchanged; the one Client callsite query that returned `NO FUNCTION` failed verification and is not evidence. Product usage/time unavailable. Next: continue a distinct registry-to-action dispatch trace; interval review is due by1255. Evidence: `evidence/product-iteration-1254.json`.
+<!-- /re-report -->
