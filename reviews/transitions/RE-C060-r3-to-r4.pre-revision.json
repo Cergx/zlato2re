@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C060",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "old_revision": 3,
+  "next_revision": 4,
+  "decision": "revise_approach",
+  "review_baseline": 1259,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r3.md",
+      "sha256": "79dfd650349bf108f8e671f8ba1ed7a5c67aedb8e12617f62d24fb674dcd0d84"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r3.md",
+      "sha256": "2657db72ac3eb460388017a00ee0724e346a2ff35a28e8d5fd35334812896a06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision3-closure.json",
+      "sha256": "567c1dc7a6cf2d7e037c702cf217566f8b94b40fb76be1c5f45184b2dda1b42c"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "old_global_plan_sha256": "bd6b070a7ddcb5ddff1a94904283cabdc9f6e0a7f00cba317f5f57b6fd4a2779",
+  "old_user_actions_sha256": "f70f167c81b4199f0eb1e553542278254d12cfabbfd81cc0766f7c23e1771063",
+  "state_sha256": "105e0d2de4a5193053c9efa51f1fc0073f18854a2daab784c6d0678fda3a7be2",
+  "workflow_status_sha256": "b530aae83151929b581a2f1fec80f6cbb97c82cde30e0782a5fe74c85f15fa4d",
+  "ready_receipt": "reviews/transitions/RE-C060-r3-to-r4.json",
+  "note": "Byte-identical prior plan and REPORTS archives verified before active edits. Cycle workflow requires changing only REPORTS first metadata line to r4/review1259/N2; every subsequent byte, start and report stays unchanged. This is the narrow strategist-owned protocol synchronization, not an append/reset or default ownership transfer."
+}

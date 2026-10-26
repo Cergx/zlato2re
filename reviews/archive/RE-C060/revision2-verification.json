@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C060",
+  "revision": 2,
+  "status": "owner-files-verified-before-ready-receipt",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "checks": {
+    "superseded_plan_archive_byte_exact": true,
+    "pre_revision_reports_archive_byte_exact": true,
+    "canonical_reports_tail_byte_exact": true,
+    "original_acceptance_section_byte_exact": true,
+    "all_starts_and_reports_preserved": [
+      1252,
+      1253,
+      1254,
+      1255
+    ],
+    "all_outcomes": "partial",
+    "unfinished_iterations": [],
+    "plan_and_reports_revision": 2,
+    "original_baseline": 1251,
+    "review_baseline": 1255,
+    "review_budget": 3,
+    "counted_iterations": 4,
+    "remaining_cycle_starts": 6,
+    "state_workflow_status_loop_unchanged": true,
+    "pending_review_preserved": true,
+    "reporting": null,
+    "report_reset": false,
+    "reporter_required": false,
+    "resolved_project_root_guard": true
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r1.md",
+      "sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r1.md",
+      "sha256": "bfcdf788021af9db35a31c25afc504e6946724eb6b6ad6be9de608642bfa0177"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision1-closure.json",
+      "sha256": "f66c0b9da9b52239f51fda044c8953494dee029f2c3be6087a9fe8dbbcd22976"
+    }
+  ],
+  "file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2353f6d969629182961e56b8967f2632dacc658372e8d0aa2474c7e05847dd38",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5fd509b0a9561800b5b4466691c4a8b0a0b79fba12e3b9a7fc7922543fbad931",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "86c1282d4cac51691342190c4193d18365d3d1e5cbdf26beae451206529a5141",
+    "AUTONOMOUS_RE_REPORTS.md": "8c5c71631156df4c403eef6219870cd3ec2494b6736617c1a41018efb6bb13e5",
+    "reviews/review-RE-C060-r1.md": "c2eb0a1a5aef87940826eda72524bc9376e2213c27cbcbff2b95b5958eb0e14a",
+    "reviews/transitions/RE-C060-r1-to-r2.pre-revision.json": "7f785d206d4364113f0d430da8dc255341001a93c14ea8c781101c419937e439"
+  },
+  "workflow_status": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C060",
+      "reason": "N=4 interval closed at Iteration1255; independently assess C060 acceptance and the four recorded milestones, then issue one executable decision for this same cycle. Preserve all starts and reporting state; do not lower native pause/calendar acceptance; no next RE start before application.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "limits": "Read-only workflow plan/accounting/status parsing and retained artifact/byte/hash inspection only; no tests/builds/formatters, runtime/RE, driver, agents, staging or commit. Parent independently verifies bridge and runs official verify-revision/revise; reviewer did not apply lifecycle changes."
+}

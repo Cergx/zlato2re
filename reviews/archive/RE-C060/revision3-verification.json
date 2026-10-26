@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "strategist_revision_integrity",
+  "cycle_id": "RE-C060",
+  "revision": 3,
+  "checks": {
+    "verbatim_prior_plan_archive": true,
+    "verbatim_pre_revision_reports_archive": true,
+    "all_archive_hashes_match": true,
+    "all_seven_starts_and_reports_preserved": true,
+    "all_report_bytes_after_metadata_unchanged": true,
+    "original_observable_acceptance_and_verification_text_unchanged": true,
+    "same_cycle_original_baseline_preserved": true,
+    "new_review_baseline_equals_state_highwater1258": true,
+    "new_interval_consumes_no_more_than_remaining_three_starts": true,
+    "global_changes_scoped_to_current_selection_and_highwater": true,
+    "untouched_surface_hashes_match": true
+  },
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258
+  ],
+  "partial_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258
+  ],
+  "unfinished_iterations": [],
+  "counted_iterations": 7,
+  "review_baseline": 1258,
+  "N": 3,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "first_unused_iteration": 1259,
+  "review_by_iteration": 1261,
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r2.md",
+      "sha256": "2353f6d969629182961e56b8967f2632dacc658372e8d0aa2474c7e05847dd38"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r2.md",
+      "sha256": "12d840153d4cfe776b84dca59001e5dbc614ec0e84731d280737a832256c0200"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision2-closure.json",
+      "sha256": "c57b81bbc9620b575701817e16ab149091bfeee72fc11449725ab245c1b33bd4"
+    }
+  ],
+  "untouched_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "93da3b63a06a28ddbb9274cb3547e7bbca4169b79cd2934eeb980110e067e0e1",
+    "reviews/workflow-status.json": "b6a05007cfd13869105f7b80f26c5343c761b0c726cf963493ee2b6282f45475",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "99ba9f69fa3c62c2f1ea5a387845318aa7e1b600ef9ead25bf326ca13e93110a",
+    "evidence/product-iteration-1256.json": "2685c4ec1fbb159c4ce18236e93fc31e39d1baa42b0e3d1b7aca060af660cd99",
+    "evidence/product-iteration-1257.json": "e6b0673037492237678498e82be178a028e505fdb7678020fc1da932e8059664",
+    "evidence/product-iteration-1258.json": "f2f1fe13a295184347dc4532bdfdfa0bb0ecc5ef231613a88ecaa38964819ee4"
+  },
+  "read_only_workflow_status": "review_pending; reporting:null",
+  "limits": "Direct metadata/accounting/byte/hash checks and retained artifacts only. No runtime, RE start, ordinary tests/builds/formatters, implementation/evidence edits, lifecycle application, staging or commit. Parent must verify actual bridge receipt and run official verify-revision/revise. Initial integrity-record construction retried only its failed UTF-8 STATE read after the Windows default encoding rejected non-ASCII bytes."
+}

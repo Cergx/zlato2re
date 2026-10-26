@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C060",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "review_baseline": 1258,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r2.md",
+      "sha256": "2353f6d969629182961e56b8967f2632dacc658372e8d0aa2474c7e05847dd38"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r2.md",
+      "sha256": "12d840153d4cfe776b84dca59001e5dbc614ec0e84731d280737a832256c0200"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision2-closure.json",
+      "sha256": "c57b81bbc9620b575701817e16ab149091bfeee72fc11449725ab245c1b33bd4"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "old_global_plan_sha256": "5fd509b0a9561800b5b4466691c4a8b0a0b79fba12e3b9a7fc7922543fbad931",
+  "old_user_actions_sha256": "86c1282d4cac51691342190c4193d18365d3d1e5cbdf26beae451206529a5141",
+  "state_sha256": "93da3b63a06a28ddbb9274cb3547e7bbca4169b79cd2934eeb980110e067e0e1",
+  "workflow_status_sha256": "b6a05007cfd13869105f7b80f26c5343c761b0c726cf963493ee2b6282f45475",
+  "ready_receipt": "reviews/transitions/RE-C060-r2-to-r3.json",
+  "note": "Archive copies byte-verified before replacement. Metadata-only REPORTS synchronization is required by the cycle protocol; every byte after its first line remains unchanged. No report body/start marker edits or reset. Default alone applies revision after independent bridge verification."
+}

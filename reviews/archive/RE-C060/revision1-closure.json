@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C060",
+  "status": "superseded-revision",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1251,
+  "old_review_baseline": 1251,
+  "old_N": 4,
+  "review_baseline": 1255,
+  "next_N": 3,
+  "started_iterations": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "completed_iterations": [],
+  "partial_iterations": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "interval_starts": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "unused_interval_starts": 0,
+  "first_unused_iteration": 1256,
+  "review_by_iteration": 1258,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r1.md",
+      "sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r1.md",
+      "sha256": "bfcdf788021af9db35a31c25afc504e6946724eb6b6ad6be9de608642bfa0177"
+    }
+  ],
+  "canonical_report_markers": [
+    {
+      "iteration": 1252,
+      "iteration_id": "Iteration1252",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "37817346d22bf90b6a6b28dd1be099b2d1dc5d129d75a66f2ff4183e5ca68f46"
+    },
+    {
+      "iteration": 1253,
+      "iteration_id": "Iteration1253",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "e99e87350136b4a37516b3091da1193092f1a0aa33988c84ed526e7617034607"
+    },
+    {
+      "iteration": 1254,
+      "iteration_id": "Iteration1254",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "ed3c74507c65ae5434627859a70fbd5aff302d2c3b2927745e7aaf6434cdc6ed"
+    },
+    {
+      "iteration": 1255,
+      "iteration_id": "Iteration1255",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "fb05b7e678b8dc76e84b14d118aaaf9d08028361fc6109feac9ec1285dc5a35c"
+    }
+  ],
+  "note": "The archived r1 plan and REPORTS introduction retain their historical zero-start selection snapshot verbatim. Actual canonical markers account four PARTIAL starts1252–1255, no unfinished IDs. Two1252 runtime attempts failed focus before all planned input;1253–1255 are static-only. No native pause, visible response, calendar effect or integrated consumer is accepted. Same original outcome; only approach/interval revised."
+}

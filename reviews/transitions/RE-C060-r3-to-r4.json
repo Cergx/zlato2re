@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C060-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C060",
+  "next_cycle": "RE-C060",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "reviewed_revision": 3,
+  "next_revision": 4,
+  "next_type": "Native-backed pause input and calendar scheduling",
+  "global_milestone": "G1",
+  "baseline_iteration": 1251,
+  "review_budget": 2,
+  "review_baseline": 1259,
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259
+  ],
+  "completed_iterations": [],
+  "partial_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 2,
+  "prior_review_interval_starts": [
+    1259
+  ],
+  "prior_interval_budget": 3,
+  "unused_prior_interval_starts": 2,
+  "first_unused_iteration": 1260,
+  "review_by_iteration": 1261,
+  "review_path": "reviews/review-RE-C060-r3.md",
+  "review_sha256": "f387d3b2ff86a46d90749fdd1586dc141e379d299fb9857385a5bff06a66f087",
+  "disposition_path": "reviews/archive/RE-C060/revision3-closure.json",
+  "disposition_sha256": "567c1dc7a6cf2d7e037c702cf217566f8b94b40fb76be1c5f45184b2dda1b42c",
+  "next_plan_sha256": "4401878b342132fc704fa5049d7af3ee27c2a7534349a972b562bd2a48ad71fc",
+  "global_plan_sha256": "d6bc5780b5706630fcb94f72a013f124003aff453aa8338106c3ab0c437764e8",
+  "user_actions_sha256": "767214ed48091c4c497bd2566ad40743817fdc9f71a7f9662a16fc2fc8186d12",
+  "reports_sha256": "4eb0c75059d7b9e0d18355a29022de9e684a5e95a24bcc1b624da6bef1b4a98e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r3.md",
+      "sha256": "79dfd650349bf108f8e671f8ba1ed7a5c67aedb8e12617f62d24fb674dcd0d84"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r3.md",
+      "sha256": "2657db72ac3eb460388017a00ee0724e346a2ff35a28e8d5fd35334812896a06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision3-closure.json",
+      "sha256": "567c1dc7a6cf2d7e037c702cf217566f8b94b40fb76be1c5f45184b2dda1b42c"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C060/revision4-verification.json",
+  "verification_sha256": "620b081a62f13024ed5f7a8eefc56f38223d71658d8aa3836ef7bd4cf7fc2278",
+  "recovery_path": "reviews/transitions/RE-C060-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "633649fafe030865059dd3479f18303599a2807338a38e8bb9891d63159acb1d",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "application_owner": "default",
+  "unresolved_user_blocker": null,
+  "unresolved_acceptance_gates": [
+    "Native ordinary input/context that holds and resumes the same measured L1_3 calendar; Escape/menu1259 did not hold it and post-close read was BLOCKED.",
+    "Supported keyed input connection to existing calculated clock/session, not pointer-only or PORT_ONLY-only substitution.",
+    "All original serial both-scale frozen consumer, action-edge ablation/restoration, refusal/recovery, Kotar/owner/dated Journal, source/foreground and cleanup acceptance."
+  ],
+  "state_alignment": [
+    "Preserve factual Iteration1259 PARTIAL and all eight canonical PARTIAL outcomes1252-1259; lesson highwater136/count135; blocked post-close read, cleanup and prior verdicts unchanged.",
+    "Sole Current NEXT: RE-C060r4/G1/N2, original baseline1251/review1259,8/10 consumed,two remain,zero new interval starts,next1260/reviewby1261.",
+    "First resolve retained1256 GUI gv_pause command and1252 Server reader versus same-clock update fork; only a distinct source-backed ordinary action/context justifies new native input. Finish sampling before bounded runner cleanup.",
+    "Native pause/resume and full original keyed-input/Kotar/owner/Journal consumer acceptance remain unmet; no blind keys, command injection or PORT_ONLY substitution. Early review on material route failure, honest closure/reselection at ten.",
+    "Do not begin1260 until actual completed bridge verification, default-owned review binding, verify-revision, STATE alignment, revise/status and shared live gates pass."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C060-r3-to-r4.json",
+    "Align factual STATE/sole NEXT only; do not rewrite strategist owner files.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C060-r3-to-r4.json",
+    "python tools/re_workflow.py status"
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md"
+  ],
+  "created_paths": [
+    "reviews/archive/RE-C060/task-plan-r3.md",
+    "reviews/archive/RE-C060/iteration-reports-through-r3.md",
+    "reviews/archive/RE-C060/revision3-closure.json",
+    "reviews/archive/RE-C060/revision4-verification.json",
+    "reviews/transitions/RE-C060-r3-to-r4.pre-revision.json",
+    "reviews/transitions/RE-C060-r3-to-r4.json",
+    "reviews/review-RE-C060-r3.md"
+  ],
+  "unchanged_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "105e0d2de4a5193053c9efa51f1fc0073f18854a2daab784c6d0678fda3a7be2",
+    "reviews/workflow-status.json": "b530aae83151929b581a2f1fec80f6cbb97c82cde30e0782a5fe74c85f15fa4d",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "99ba9f69fa3c62c2f1ea5a387845318aa7e1b600ef9ead25bf326ca13e93110a",
+    "evidence/product-iteration-1259.json": "a94b3a7c7e8277514429b5847015be9a4b0dc0b43a6f49f8d68ab37b944d2685",
+    "reviews/transitions/RE-C060-r2-to-r3.json": "519277b8eb5a45cded2e293f80dafcbd96a0bfcdfcac1d988513ece0c9ebdfc5"
+  },
+  "reports_ownership_resolution": "Only first metadata line changed, byte-identical subsequent content. Required by higher project cycle protocol and verifier baseline equality; over-narrow assignment prohibition does not transfer metadata ownership to default or justify an unusable receipt. No start/report body appended, edited or reset.",
+  "verification_limits": "Retained artifact inspection, read-only status and direct metadata/accounting/byte/hash verification; original acceptance and integration checkpoints unchanged. Parent runs official verify-revision/revise after actual bridge verification. No runtime/RE/tests/builds/formatters/agents/advisors/staging/commit or lifecycle application.",
+  "role_proof": "Receipt label is not role-execution proof; parent independently verifies actual bridge role invocation, exact definition identity, successful execution, actual usage and nonempty final result."
+}

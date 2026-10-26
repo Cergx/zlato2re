@@ -278,16 +278,36 @@ whole-host/OS-loader audit,native callback/wire,admission or keyboard parity.
 Prior1250 full-freeze overclaim and every failed attempt/report stay preserved;
 1249 stays PARTIAL,1251 COMPLETED. Final archives:reviews/archive/RE-C059/;
 review:reviews/review-RE-C059-r3.md. Optimization unmeasured.
-**RE-C060r1/G1,N4**,baseline/review1251,zero starts,first1252,reviewby1255:
-recover an actual native ordinary pause/resume action and measured calendar
-effect,then connect only that supported action to the existing L1_3 clock/
-dialogue/owner/Journal consumer. Key,context and native scheduling UNKNOWN;
-clock arithmetic and configured labels are not pause proof. No assumed key,
-second timer or full scheduler. C053 stays CLOSED PARTIAL: this is a new native
-input/scheduling contract,not renamed Hold acceptance or historical pin repair.
-All parked verdicts stay unchanged;no new approval,role mapping or driver.
-Required genuine closed-C059 reporter follows verified transition activation
-before1252. No user-only prerequisite;whole project remains incomplete.
+**RE-C060 CLOSED PARTIAL finalr4/G1,acceptance_met:false,1252–1261=10/10.**
+All ten starts canonically PARTIAL,no unfinished IDs;baseline1251,final review
+1259/N2,intervals4/4+3/3+1/3+2/2.1252's PE mapping correction and bounded
+registry/input-service/GUI-command findings are useful,not an ordinary pause/
+calendar contract.1259 delivered J and Escape with actual foreground and
+screenshot gates;the same Server GameClock advanced before and while the menu
+was open. Gated close returned gameplay,but post-close read was BLOCKED after
+runner exit/reset;no hold/resume,not global pause absence.1260/1261 bounded
+helper traces leave event[3,0x27]'s ordinary producer and exact clock update
+gate unresolved. No new pause-input port behavior or actual intended-consumer
+acceptance. All starts/failures/corrections and finalr4 plan/reports archived
+verbatim;closure reconciles stale8-start plan/zero-start report introduction.
+No r5 or renamed pause/clock-input hunt. Review:reviews/review-RE-C060-r4.md;
+closure:reviews/archive/RE-C060/closure.json. Whole project incomplete.
+
+**Selected successor RE-C061r1/G5,N3**,baseline/review1261,zero starts;
+first1262/reviewby1264. Distinct independently useful READ_ONLY selected-save
+identity: recover exact stored user-name/caption/native meaning and encoding,
+then publish supported text through the existing save browser's ordinary
+selection/reselection without gameplay mutation. Existing BT_INFO parser reads
+but discards caption;SaveSlot/viewer publish technical identity only. Required
+source/native join precedes integration;actual serial both-scale readable
+consumer,publication-only ablation/exact restore,real same-path source refusal/
+byte restore/ordinary retry and clean teardown are mandatory,not fixtures.
+No saved-world restore,checkpoint repair,timestamps,thumbnails or new framework.
+Ready transition:reviews/transitions/RE-C060-to-RE-C061.json. Required closed-
+C060 reporter input:reviews/archive/RE-C060/reporter-inputs.json;verified
+activation and ONE acknowledged @task C060 result precede1262. C059 reporting
+stays acknowledged;all parked verdicts unchanged. No user-only prerequisite,
+role mapping or driver change. Optimization UNMEASURED;LOOP unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -378,7 +398,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1251;parent aligns it after verified C059 closure/C060 transition.
+STATE retains sole NEXT/high-water1261;parent aligns it after verified C060 close/C061 activation.
 
 ## Objective and completion criteria
 
@@ -450,8 +470,10 @@ native-backed numbered-reply keyboard→existing-choice consumer closes COMPLETE
 at6/10: native1246 plus1251's final serial both-scale route join actual key1/2,
 finite pre-consumption input pins,causal restoration/refusals and attributable
 timer/audio cleanup. General native input/admission remains unknown. C060
-selects a DISTINCT native pause-action/calendar contract,not C053 receipt repair.
-Other parked verdicts stay unchanged;whole project remains incomplete.
+closes PARTIAL at10/10 without native pause/calendar or intended-consumer
+acceptance;no renamed continuation. C061 selects distinct source-backed stored
+save-name/caption publication in the ordinary read-only browser,not save/world
+restore or parked-checkpoint repair. Other verdicts stay unchanged;project incomplete.
 
 ## Strategy and major blockers
 

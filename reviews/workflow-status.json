@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C060",
+  "active_cycle": "RE-C061",
   "last_transition": {
-    "id": "RE-C060-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C060-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C060-to-RE-C061",
+    "receipt": "reviews/transitions/RE-C060-to-RE-C061.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C060",
-    "reason": "RE-C060 r3/G1 Iteration1259's screenshot-gated Escape candidate opened the native menu, but the same hash-pinned Server.dll GameClock advanced through three timed same-instance samples while the menu remained open. The active task plan's early-review condition is met: an advancing baseline and delivered action demonstrated no hold, and it forbids guessing further keys with the remaining budget. Review the preserved evidence/report, choose an executable next approach or honest closure with accounting intact, and do not begin iteration1260 before applying the verified decision.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,21 +16,34 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C060",
+    "kind": "cycle_result",
+    "agent_id": "20261026T200219Z-8c2c56ca",
+    "input_receipt": "reviews/transitions/RE-C060-to-RE-C061.json",
+    "recorded_utc_required": true,
+    "last_attempt": {
+      "status": "execution_completed_content_incomplete",
+      "receipt": "runs/opencode-migration/20261026T200219Z-8c2c56ca.json",
+      "result_file": "runs/opencode-migration/20261026T200219Z-8c2c56ca-result.md",
+      "reason": "The unique RE-C060 block omits required reporter-input content that existing calculated/admitted/PORT_ONLY clock, Kotar, owner and Journal limits and all prior verdicts remain. Bridge role, agent, successful execution, actual usage and nonempty result verified. Do not acknowledge or retry without a protocol-authorized recovery."
+    }
+  },
   "last_review": {
     "cycle_id": "RE-C060",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C060-r2.md",
-    "receipt": "reviews/transitions/RE-C060-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C060/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C060-r3.md",
+    "receipt": "reviews/transitions/RE-C060-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C060/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261026T175502Z-3a6dd326",
+    "agent_id": "20261026T184512Z-5827ac90",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 3,
-      "review_baseline": 1258,
+      "revision": 4,
+      "review_budget": 2,
+      "review_baseline": 1259,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1252,
@@ -46,7 +52,8 @@
         1255,
         1256,
         1257,
-        1258
+        1258,
+        1259
       ]
     }
   }

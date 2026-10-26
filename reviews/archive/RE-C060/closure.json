@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C060",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1252,
+    1261
+  ],
+  "iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_iteration_ids": [],
+  "partial_iteration_ids": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1252": "partial",
+    "1253": "partial",
+    "1254": "partial",
+    "1255": "partial",
+    "1256": "partial",
+    "1257": "partial",
+    "1258": "partial",
+    "1259": "partial",
+    "1260": "partial",
+    "1261": "partial"
+  },
+  "canonical_iteration_body_sha256": {
+    "1252": "37817346d22bf90b6a6b28dd1be099b2d1dc5d129d75a66f2ff4183e5ca68f46",
+    "1253": "e99e87350136b4a37516b3091da1193092f1a0aa33988c84ed526e7617034607",
+    "1254": "ed3c74507c65ae5434627859a70fbd5aff302d2c3b2927745e7aaf6434cdc6ed",
+    "1255": "fb05b7e678b8dc76e84b14d118aaaf9d08028361fc6109feac9ec1285dc5a35c",
+    "1256": "4a9a756a7c0afa64b47a20defb7e9baff16f9496813f9984bdc53aab15407c0d",
+    "1257": "59a9b0e321f65730230f056e3bb4c74f2ed3e3d266268303f7212890de2a2a50",
+    "1258": "7ba165701789c378cd05135ec236bb92a9b1bb69a82f73926a7126c2ba2b8152",
+    "1259": "7f799f2ae1496894fcf03339e3400d9055b6e7902e36dee8599a449b47d53f68",
+    "1260": "903397d020fde1b376e9b5c532a09860962cbfa6bc4a08e6faee63738997af4d",
+    "1261": "ed7ad263edcc9d134c484f62a9f2c4dc7a91242c7c9125fe73be11f342ecdccd"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; final archives byte-exact.",
+  "durable_starts": [
+    {
+      "iteration": 1252,
+      "iteration_id": "Iteration1252",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T14:11:34.051093+00:00"
+    },
+    {
+      "iteration": 1253,
+      "iteration_id": "Iteration1253",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T15:47:05.881977+00:00"
+    },
+    {
+      "iteration": 1254,
+      "iteration_id": "Iteration1254",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T15:55:22.239269+00:00"
+    },
+    {
+      "iteration": 1255,
+      "iteration_id": "Iteration1255",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T16:29:22.087666+00:00"
+    },
+    {
+      "iteration": 1256,
+      "iteration_id": "Iteration1256",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T16:53:20.945649+00:00"
+    },
+    {
+      "iteration": 1257,
+      "iteration_id": "Iteration1257",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T17:30:44.088637+00:00"
+    },
+    {
+      "iteration": 1258,
+      "iteration_id": "Iteration1258",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T17:45:33.433140+00:00"
+    },
+    {
+      "iteration": 1259,
+      "iteration_id": "Iteration1259",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T18:01:48.390246+00:00"
+    },
+    {
+      "iteration": 1260,
+      "iteration_id": "Iteration1260",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T18:57:45.410562+00:00"
+    },
+    {
+      "iteration": 1261,
+      "iteration_id": "Iteration1261",
+      "cycle_id": "RE-C060",
+      "started_utc": "2026-10-26T19:38:39.704229+00:00"
+    }
+  ],
+  "baseline_iteration": 1251,
+  "review_baseline": 1259,
+  "N": 2,
+  "interval_iterations": [
+    1260,
+    1261
+  ],
+  "interval_starts_consumed": 2,
+  "unused_interval_starts": 0,
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "unused_cycle_starts": 0,
+  "revision_starts": {
+    "r1": {
+      "iterations": [
+        1252,
+        1253,
+        1254,
+        1255
+      ],
+      "N": 4,
+      "review_baseline": 1251
+    },
+    "r2": {
+      "iterations": [
+        1256,
+        1257,
+        1258
+      ],
+      "N": 3,
+      "review_baseline": 1255
+    },
+    "r3": {
+      "iterations": [
+        1259
+      ],
+      "N": 3,
+      "review_baseline": 1258,
+      "unused_interval_starts": 2
+    },
+    "r4": {
+      "iterations": [
+        1260,
+        1261
+      ],
+      "N": 2,
+      "review_baseline": 1259
+    }
+  },
+  "stale_snapshot_reconciliation": "Final r4 plan snapshots eight starts1252–1259 and REPORTS historical introduction snapshots zero r1 starts. Both archived verbatim. Ten unique canonical starts/reports and body digests establish actual accounting. Earlier revision dispositions remain cycle_closed:false; no dropped or renamed starts. Two unused r3 interval slots do not expand the hard maximum.",
+  "outcome": "Useful PE-map/registry/input-service findings and one screenshot-gated delivered Escape/menu observation: the same native L1_3 calendar advanced before and while the menu was open. Ordinary pause-event producer/state/calendar join unresolved; no native running-paused-running contract, new pause-input port behavior or accepted intended consumer. Close original outcome PARTIAL at ten starts, not global pause impossibility.",
+  "review_path": "reviews/review-RE-C060-r4.md",
+  "review_sha256": "7056350b63a2ea124393ae3b5c0f71c5ab2a7b2464e1f5dc9ae920361492c7d1",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C060/task-plan-r4.md",
+      "sha256": "4401878b342132fc704fa5049d7af3ee27c2a7534349a972b562bd2a48ad71fc"
+    },
+    {
+      "path": "reviews/archive/RE-C060/iteration-reports.md",
+      "sha256": "362768ef9ef27322921decbeda67b02217ee548c0bfaecd483eef1472069d2ea"
+    }
+  ],
+  "retained_failure_history": [
+    "1252 virtual-only address/xref error corrected; both focus-failed native attempts retained.",
+    "1254 function-boundary/query failures and bounded no-reference limitations retained.",
+    "1259 failed foreground-grant return retained despite actual foreground success.",
+    "1259 post-close sample BLOCKED after runner cleanup, never native resume.",
+    "1260/1261 bounded traces do not exclude computed/deferred event producers or indirect clock callers."
+  ],
+  "remaining_limits": [
+    "Native ordinary pause/resume action, event[3,0x27] producer and same-calendar update gate UNKNOWN.",
+    "No C060 supported input integration or final both-scale intended-consumer, causal ablation/refusal/cleanup acceptance.",
+    "Calculated clock and prior admitted/PORT_ONLY actor/owner/Journal behavior unchanged; no natural admission, wire, world or audio freeze.",
+    "Optimization UNMEASURED; all prior parked verdicts unchanged; whole project incomplete."
+  ],
+  "next_cycle": "RE-C061",
+  "next_plan_type": "Source-backed read-only selected-save identity",
+  "next_N": 3,
+  "next_baseline_iteration": 1261,
+  "first_unused_iteration": 1262,
+  "reporter_required": true,
+  "reporter_inputs": "reviews/archive/RE-C060/reporter-inputs.json"
+}

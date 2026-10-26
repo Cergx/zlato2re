@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C060-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C060",
+  "next_cycle": "RE-C060",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "reviewed_revision": 1,
+  "next_revision": 2,
+  "next_type": "Native-backed pause input and calendar scheduling",
+  "global_milestone": "G1",
+  "baseline_iteration": 1251,
+  "review_budget": 3,
+  "review_baseline": 1255,
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "completed_iterations": [],
+  "partial_iterations": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "prior_review_interval_starts": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "prior_interval_budget": 4,
+  "unused_prior_interval_starts": 0,
+  "first_unused_iteration": 1256,
+  "review_by_iteration": 1258,
+  "review_path": "reviews/review-RE-C060-r1.md",
+  "review_sha256": "c2eb0a1a5aef87940826eda72524bc9376e2213c27cbcbff2b95b5958eb0e14a",
+  "disposition_path": "reviews/archive/RE-C060/revision1-closure.json",
+  "disposition_sha256": "f66c0b9da9b52239f51fda044c8953494dee029f2c3be6087a9fe8dbbcd22976",
+  "next_plan_sha256": "2353f6d969629182961e56b8967f2632dacc658372e8d0aa2474c7e05847dd38",
+  "global_plan_sha256": "5fd509b0a9561800b5b4466691c4a8b0a0b79fba12e3b9a7fc7922543fbad931",
+  "user_actions_sha256": "86c1282d4cac51691342190c4193d18365d3d1e5cbdf26beae451206529a5141",
+  "reports_sha256": "8c5c71631156df4c403eef6219870cd3ec2494b6736617c1a41018efb6bb13e5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r1.md",
+      "sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r1.md",
+      "sha256": "bfcdf788021af9db35a31c25afc504e6946724eb6b6ad6be9de608642bfa0177"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision1-closure.json",
+      "sha256": "f66c0b9da9b52239f51fda044c8953494dee029f2c3be6087a9fe8dbbcd22976"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C060/revision2-verification.json",
+  "verification_sha256": "b68e1d16a60dc3d9bd9b66d8ca4ea58bf31c473030c06718c9ead391db510909",
+  "recovery_path": "reviews/transitions/RE-C060-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "7f785d206d4364113f0d430da8dc255341001a93c14ea8c781101c419937e439",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "application_owner": "default",
+  "unresolved_user_blocker": null,
+  "unresolved_acceptance_gates": [
+    "No actual native pause/resume action, visible response or same-instance L1_3 running-to-paused-to-running calendar effect is established.",
+    "1252 foreground acquisition failed before all planned input in both attempts; retry requires an evidenced changed precondition, not a bypass or blind input.",
+    "1253 registry initialization and1254/1255 host predicates do not join vk_menu_toggle/gv_pause/calendar; named action consumer or pause-state producer remains required.",
+    "Supported input-to-existing-clock integration and original frozen both-scale intended-consumer acceptance remain unperformed."
+  ],
+  "state_alignment": [
+    "Keep Iteration1255, all four PARTIAL milestones1252–1255, their existing evidence/report limits and every failed attempt. No factual reclassification or new begin.",
+    "Sole Current NEXT: RE-C060r2/G1 revise_approach, original baseline1251/review1255/N3, first1256/reviewby1258,4/10 consumed and6 hard-ceiling starts remain.",
+    "Named action/menu consumer or gv_pause producer and bounded foreground diagnosis FIRST; park generic host availability unless an actual action dependency requires it. Establish independent advancing baseline, gated native action/visible response and measured same-instance pause/resume before supported integration.",
+    "Original acceptance unchanged and unmet; preserve C053/C056/C058 and all parked verdicts, C059 completed/reporting acknowledged, lesson highwater136/count135 and single-primary/STOP/mode/role mappings."
+  ],
+  "default_commands": [
+    "Verify completed bridge role/definition identity/execution/actual usage/nonempty result and bind actual agent_id to the existing pending review.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C060-r1-to-r2.json",
+    "Align owned factual STATE/sole NEXT as specified; do not edit strategic files or canonical report bodies.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C060-r1-to-r2.json",
+    "python tools/re_workflow.py status",
+    "No activate, report reset, closed-cycle reporter or further RE until verified revision application and live shared gates pass."
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md"
+  ],
+  "created_paths": [
+    "reviews/review-RE-C060-r1.md",
+    "reviews/archive/RE-C060/task-plan-r1.md",
+    "reviews/archive/RE-C060/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C060/revision1-closure.json",
+    "reviews/archive/RE-C060/revision2-verification.json",
+    "reviews/transitions/RE-C060-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C060-r1-to-r2.json"
+  ],
+  "unchanged_surfaces": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "implementation",
+    "evidence",
+    "all prior cycle archives/transitions"
+  ],
+  "verification_limits": "Retained artifact inspection, read-only workflow status and direct plan/accounting parsing, selective reading and byte/hash verification only. Original acceptance section and all bytes after REPORTS metadata line unchanged; old plan/reports archived byte-exact before replacement. No runtime/RE, tests/builds/formatters, agents/advisors/driver, staging/commit or lifecycle application. Parent runs official verify-revision/revise after bridge verification.",
+  "role_proof": "Parent independently verifies the actual bridge role, specialist definition identity, successful execution, usage and nonempty result; this label is not role-execution proof."
+}

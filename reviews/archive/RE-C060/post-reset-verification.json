@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "VERIFIED_AFTER_REPORT_RESET_BEFORE_READY_RECEIPT",
+  "cycle_id": "RE-C060",
+  "next_cycle": "RE-C061",
+  "new_reports_metadata": {
+    "cycle_id": "RE-C061",
+    "revision": 1,
+    "review_baseline": 1261,
+    "N": 3
+  },
+  "new_cycle_starts": [],
+  "new_cycle_reports": [],
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261
+  ],
+  "canonical_report_bodies_verified": 10,
+  "verbatim_final_archives_rechecked": true,
+  "all_prior_artifact_hashes_unchanged": true,
+  "unchanged_surface_sha256": {
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "ce96a210dfb8b4c53f27b4dc4bacda9b4a85fece6a1d2fb2fbcb0e0a8bffd9f4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_STATE.md": "1d6c2352fa57c7a801ed296bee3e329d735ddaf0b6eec3e08d97c56a8ae4cdd7",
+    "reviews/workflow-status.json": "0e48066a2e97b80c5d108fb8b94f562082af27bbff7feb8f422e769528577d21",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "99ba9f69fa3c62c2f1ea5a387845318aa7e1b600ef9ead25bf326ca13e93110a",
+    "replay/save_reader.py": "fcb71a313ac26245be026045504bf378188be0c5442f9864058e8c80b3643507",
+    "replay/save_browser.py": "5de7da0056a7731e36eb7316924562aa56af2c45cf0709308a7c6a60fc44abe9",
+    "replay/input_play.py": "d989d72f1485114bad13a97ba36de0801e2361a0ecd4847036c4cdf56790c085"
+  },
+  "review_sha256": "7056350b63a2ea124393ae3b5c0f71c5ab2a7b2464e1f5dc9ae920361492c7d1",
+  "next_plan_sha256": "55fa513f5bca5ef727f30ab8407bdb9896ddef4ce6aa720d02135230f879b5ab",
+  "global_plan_sha256": "44c8ef9b35c73e0a1f864be4c6cb59bca79452d7fd9824411cc525aa48c1af8f",
+  "user_actions_sha256": "68fd07b128381cb4440358f73d4d8c3900bde96ce5f448539d9d563d8204991e",
+  "reports_sha256": "b0a411516cded7bb73c1db5f1486b9fbaebdbf28150427eaf53a9650698c9be2",
+  "closure_sha256": "20447d4d6ff87241afe93e95abb49396841e6d4ef7cb9b355153ebd34b0019b0",
+  "workflow_state": "Status remains parent-owned pending RE-C060 review; successor owner files prepared, not activated. No C061 start authorized until verified bridge/transition, STATE alignment, activation and required C060 reporting.",
+  "tests_builds_runtime_or_agents_run": false,
+  "official_transition_validation": "Parent must independently verify-transition and bridge receipt before activation; reviewer can inspect the read-only verifier after ready receipt without activating."
+}

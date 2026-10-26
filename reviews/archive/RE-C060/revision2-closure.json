@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C060",
+  "status": "superseded-revision",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1251,
+  "old_review_baseline": 1255,
+  "old_N": 3,
+  "review_baseline": 1258,
+  "next_N": 3,
+  "started_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258
+  ],
+  "partial_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "interval_starts": [
+    1256,
+    1257,
+    1258
+  ],
+  "unused_interval_starts": 0,
+  "first_unused_iteration": 1259,
+  "review_by_iteration": 1261,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r2.md",
+      "sha256": "2353f6d969629182961e56b8967f2632dacc658372e8d0aa2474c7e05847dd38"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r2.md",
+      "sha256": "12d840153d4cfe776b84dca59001e5dbc614ec0e84731d280737a832256c0200"
+    }
+  ],
+  "canonical_report_markers": [
+    {
+      "iteration": 1252,
+      "iteration_id": "Iteration1252",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "37817346d22bf90b6a6b28dd1be099b2d1dc5d129d75a66f2ff4183e5ca68f46"
+    },
+    {
+      "iteration": 1253,
+      "iteration_id": "Iteration1253",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "e99e87350136b4a37516b3091da1193092f1a0aa33988c84ed526e7617034607"
+    },
+    {
+      "iteration": 1254,
+      "iteration_id": "Iteration1254",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "ed3c74507c65ae5434627859a70fbd5aff302d2c3b2927745e7aaf6434cdc6ed"
+    },
+    {
+      "iteration": 1255,
+      "iteration_id": "Iteration1255",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "fb05b7e678b8dc76e84b14d118aaaf9d08028361fc6109feac9ec1285dc5a35c"
+    },
+    {
+      "iteration": 1256,
+      "iteration_id": "Iteration1256",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "4a9a756a7c0afa64b47a20defb7e9baff16f9496813f9984bdc53aab15407c0d"
+    },
+    {
+      "iteration": 1257,
+      "iteration_id": "Iteration1257",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "59a9b0e321f65730230f056e3bb4c74f2ed3e3d266268303f7212890de2a2a50"
+    },
+    {
+      "iteration": 1258,
+      "iteration_id": "Iteration1258",
+      "cycle_id": "RE-C060",
+      "outcome": "partial",
+      "body_sha256": "7ba165701789c378cd05135ec236bb92a9b1bb69a82f73926a7126c2ba2b8152"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "note": "Only revision2 is superseded. Archived plan retains its four-start selection snapshot and REPORTS retains its original zero-start introduction. Canonical markers account seven PARTIAL starts1252-1258. Last interval supplied static/configuration candidates, no native input or calendar measurements. Full original acceptance unchanged and unmet."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C060",
+  "cycle_closed": true,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1252,
+    1261
+  ],
+  "iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261
+  ],
+  "archived_plan_path": "reviews/archive/RE-C060/task-plan-r4.md",
+  "archived_plan_sha256": "4401878b342132fc704fa5049d7af3ee27c2a7534349a972b562bd2a48ad71fc",
+  "archived_reports_path": "reviews/archive/RE-C060/iteration-reports.md",
+  "archived_reports_sha256": "362768ef9ef27322921decbeda67b02217ee548c0bfaecd483eef1472069d2ea",
+  "closure_path": "reviews/archive/RE-C060/closure.json",
+  "closure_sha256": "20447d4d6ff87241afe93e95abb49396841e6d4ef7cb9b355153ebd34b0019b0",
+  "review_path": "reviews/review-RE-C060-r4.md",
+  "review_sha256": "7056350b63a2ea124393ae3b5c0f71c5ab2a7b2464e1f5dc9ae920361492c7d1",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C061",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "evidence/product-iteration-1252.json",
+    "evidence/product-iteration-1256.json",
+    "evidence/product-iteration-1259.json",
+    "evidence/product-iteration-1260.json",
+    "evidence/product-iteration-1261.json",
+    "runs/iteration1259-c060-calendar-pause/clock-samples-before.json",
+    "runs/iteration1259-c060-calendar-pause/clock-samples-candidate.json",
+    "runs/iteration1259-c060-calendar-pause/clock-samples-after.json",
+    "runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-009-SCAN_ESC.png",
+    "runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-011-SCAN_ESC.png"
+  ],
+  "required_report_content": [
+    "C060 CLOSED PARTIAL finalr4/G1 at hard maximum10/10, all starts1252–1261 PARTIAL, no unfinished IDs. Original acceptance_met:false, project_complete:false.",
+    "No new playable or pause-input port behavior. Useful mapping/registry/input findings do not satisfy intended-consumer acceptance.",
+    "1259 ordinary delivered Escape opened the menu; the same native calendar advanced before and during it. Gated Escape close returned visible gameplay, but post-close memory read was BLOCKED after runner cleanup. No hold/resume; not global pause absence.",
+    "1260/1261 bounded source traces leave ordinary event[3,0x27] producer and GameClock update gate unresolved; no new native candidate justified. No renamed continuation or r5.",
+    "Existing calculated/admitted/PORT_ONLY clock/Kotar/owner/Journal limits and all prior verdicts remain. Optimization unmeasured.",
+    "Successor direction only: C061r1/G5/N3,baseline1261,first1262, source-backed human-readable stored selected-save name/caption through existing read-only browser, not save/world restore or C060 repair."
+  ],
+  "dispatch_requirements": [
+    "Only after parent verifies and activates RE-C060-to-RE-C061 transition, ONE fresh existing re-results-reporter @task via tools/omp_specialist_bridge.py; reviewer does not dispatch.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies fresh UTC recorded_utc immediately before dispatch; never invent or use archive close time.",
+    "Write one unique complete RESULTS_RU cycle_result for RE-C060, normally60–120 Russian words; no implementation/STATE/plans/evidence/RE/runtime/agents/driver.",
+    "Parent verifies role/definition/success/actual usage/nonempty result and unique complete result, then reported --cycle RE-C060 before first C061 RE.",
+    "C059 reporting already acknowledged; C060 superseded revisions get no separate reporter."
+  ]
+}

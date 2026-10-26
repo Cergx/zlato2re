@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "strategist_revision_integrity",
+  "cycle_id": "RE-C060",
+  "revision": 4,
+  "checks": {
+    "verbatim_prior_plan_archive": true,
+    "verbatim_pre_revision_reports_archive": true,
+    "all_archive_hashes_match": true,
+    "all_eight_starts_and_reports_preserved": true,
+    "all_report_bytes_after_metadata_unchanged": true,
+    "original_observable_acceptance_and_verification_text_unchanged": true,
+    "original_supported_integration_and_consumer_checkpoints_unchanged": true,
+    "same_cycle_original_baseline_preserved": true,
+    "new_review_baseline_equals_state_highwater1259": true,
+    "new_interval_fits_exactly_remaining_two_starts": true,
+    "global_changes_scoped_to_current_C060_selection": true,
+    "untouched_surface_hashes_match": true
+  },
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259
+  ],
+  "partial_iterations": [
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259
+  ],
+  "unfinished_iterations": [],
+  "counted_iterations": 8,
+  "review_baseline": 1259,
+  "N": 2,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 2,
+  "first_unused_iteration": 1260,
+  "review_by_iteration": 1261,
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r3.md",
+      "sha256": "79dfd650349bf108f8e671f8ba1ed7a5c67aedb8e12617f62d24fb674dcd0d84"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r3.md",
+      "sha256": "2657db72ac3eb460388017a00ee0724e346a2ff35a28e8d5fd35334812896a06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision3-closure.json",
+      "sha256": "567c1dc7a6cf2d7e037c702cf217566f8b94b40fb76be1c5f45184b2dda1b42c"
+    }
+  ],
+  "untouched_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "105e0d2de4a5193053c9efa51f1fc0073f18854a2daab784c6d0678fda3a7be2",
+    "reviews/workflow-status.json": "b530aae83151929b581a2f1fec80f6cbb97c82cde30e0782a5fe74c85f15fa4d",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "99ba9f69fa3c62c2f1ea5a387845318aa7e1b600ef9ead25bf326ca13e93110a",
+    "evidence/product-iteration-1259.json": "a94b3a7c7e8277514429b5847015be9a4b0dc0b43a6f49f8d68ab37b944d2685",
+    "reviews/transitions/RE-C060-r2-to-r3.json": "519277b8eb5a45cded2e293f80dafcbd96a0bfcdfcac1d988513ece0c9ebdfc5"
+  },
+  "current_owner_file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "4401878b342132fc704fa5049d7af3ee27c2a7534349a972b562bd2a48ad71fc",
+    "AUTONOMOUS_RE_REPORTS.md": "4eb0c75059d7b9e0d18355a29022de9e684a5e95a24bcc1b624da6bef1b4a98e",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "d6bc5780b5706630fcb94f72a013f124003aff453aa8338106c3ab0c437764e8",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "767214ed48091c4c497bd2566ad40743817fdc9f71a7f9662a16fc2fc8186d12",
+    "reviews/review-RE-C060-r3.md": "f387d3b2ff86a46d90749fdd1586dc141e379d299fb9857385a5bff06a66f087"
+  },
+  "read_only_workflow_status": "review_pending; reporting:null",
+  "limits": "Retained-artifact inspection and direct byte/hash/metadata/accounting verification only. No runtime/RE start, ordinary tests/builds/formatters, implementation/evidence/STATE/status edits, lifecycle application, staging or commit. Parent runs official verify-revision/revise after verifying actual bridge role/identity/success/usage/result. REPORTS change is first-line metadata only, required by cycle protocol despite over-narrow assignment prohibition."
+}

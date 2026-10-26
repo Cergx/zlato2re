@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C060",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "old_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "review_baseline": 1255,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1252,
+    1253,
+    1254,
+    1255
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C060/task-plan-r1.md",
+      "sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C060/iteration-reports-through-r1.md",
+      "sha256": "bfcdf788021af9db35a31c25afc504e6946724eb6b6ad6be9de608642bfa0177"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C060/revision1-closure.json",
+      "sha256": "f66c0b9da9b52239f51fda044c8953494dee029f2c3be6087a9fe8dbbcd22976"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "old_global_plan_sha256": "57103b8145ca9accdc87f064977616e861ea34af4bd34dfc871f385ea3bdc943",
+  "old_user_actions_sha256": "a82e8055e65468c4f77d5e032bd538470aa7087e512f7f8aaca804103f69ecf1",
+  "state_sha256": "be5c61e2f4ea2e85cf60536debdd74a875f573e8b9a92d4ce8354734e4efa84f",
+  "workflow_status_sha256": "66489da15b38d9822e78011e3523197762d337fc78e263ccd2578b2775bcfe93",
+  "ready_receipt": "reviews/transitions/RE-C060-r1-to-r2.json",
+  "note": "Existing pending interval review remains pending until parent verifies bridge execution and applies revision. Preserve every byte after the REPORTS metadata line. No reset, cycle close, reporter, activate, new RE start or continuation driver."
+}
