@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "title": "C058 replacement-disconnected consumer regression",
+  "outcome": "partial",
+  "status": "ATTEMPT_INCONCLUSIVE; REQUIRED_CONSUMER_OBSERVATION_NOT_REACHED",
+  "iteration": 1242,
+  "cycle": "RE-C058 r2/G1",
+  "started_utc": "2026-10-26T01:53:51.162000+00:00",
+  "checks": {
+    "negative_control_attempt": {
+      "status": "FAILURE_BEFORE_CONSUMER_ASSERTION",
+      "harness": "runs/iteration1242-c058-replacement-disconnected/attempt1/viewer_verify.py",
+      "harness_sha256": "f731181fdc0078602b388c2b5ae6bfbc8776950baef024a0a827e2b9cb2b36bf",
+      "failure": "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/attempt-failure.json",
+      "route_failure": "runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/scale1/route-failure.json",
+      "failure_detail": "The run-local wrapper called the production commit and reassigned the prior owner reference. After the fresh initial-page callback, the harness's assumption that the exact old owner object remained was false; it failed before visible inventory capture/assertion. This is not consumer-visible regression evidence.",
+      "stale_embedded_iteration_metadata": 1241,
+      "workflow_iteration_from_existing_begin": 1242,
+      "scale1_reached": true,
+      "scale2_reached": false,
+      "post_disconnect_visible_screenshot": false
+    },
+    "input_and_source_integrity": {
+      "configured_archives_before_after_equal": true,
+      "disposable_scripts_same_path_restored": true,
+      "disposable_scripts_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "recorded_runtime_input_hash_diff": [],
+      "harness_integrity_check": "FAILED: Runtime evidence input changed during scale 1",
+      "resolution": "unresolved; do not claim clean input-integrity acceptance"
+    },
+    "connected_route_reference": {
+      "status": "PRESERVED_PRIOR_PASS",
+      "artifact": "runs/iteration1240-c058-joined-consumer-route/attempt25/artifacts/acceptance-result.json",
+      "scales": [1, 2]
+    }
+  },
+  "implementation": {
+    "production_change": false,
+    "permanent_test_change": false,
+    "run_local_harness_created": true,
+    "negative_control_accepted": false
+  },
+  "limitations": [
+    "The disconnected replacement effect was not verified at the real Tk consumer; C058 acceptance remains open.",
+    "Scale2 was not reached in this attempt.",
+    "No GoldenLand/DXWnd process or native-world behavior was exercised.",
+    "The connected attempt25 pass does not substitute for the required replacement-disconnected observing regression.",
+    "The failed copied harness retained iteration 1241 metadata in its failure receipt; workflow begin/path identify the actual start as 1242."
+  ],
+  "verification": {
+    "harness_build": "python runs/iteration1242-c058-replacement-disconnected/build_harness.py: passed, generated harness parsed successfully",
+    "runtime": "Actual Tk scale1 attempt failed before the target consumer assertion; scale2 not reached.",
+    "run_report": "runs/iteration1242-c058-replacement-disconnected/iteration-report.md",
+    "total_iteration_usage": "unavailable"
+  }
+}

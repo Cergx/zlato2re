@@ -150,3 +150,17 @@ A fresh, correctly labelled actual-Tk attempt25 passed the frozen serial PORT_ON
 
 C058 remains open: attempt25 proves quest-drain ablation/restoration, not the active plan's separate observing regression with restart replacement/effect disconnected. No native-game/DXWnd/world claim. Next: address that precise gap in Iteration1242, then run the mandatory interval review by the 1242 boundary. Runtime 43.06s; total iteration usage unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1242, "iteration_id": "Iteration1242", "cycle_id": "RE-C058", "started_utc": "2026-10-26T01:53:51.162000+00:00"} -->
+
+<!-- re-report {"iteration": 1242, "iteration_id": "Iteration1242", "cycle_id": "RE-C058", "outcome": "partial", "body_sha256": "e9efbc5c304b2821e0c25f2629941cbc2bf35bfb8c11a802dc72ebb49ec9620f"} -->
+# Iteration1242 — C058 replacement-disconnected consumer regression
+
+**Outcome: PARTIAL.** Resumed the existing begin `2026-10-26T01:53:51.162000+00:00`; no duplicate begin. Built a run-local copy of the retained attempt25 actual-Tk harness and wrapped `_commit_fresh_kotar_restart` to execute the real commit, then restore the prior owner reference for a scale1 negative arm. No production or permanent-test source changed.
+
+The scale1 real-Tk route reached the saved-state restart and exact same-path disposable `scripts.pak` refusal/restore/retry. The harness then stopped in `after_first_restart` because the owner object identity was not retained after the fresh initial-page callback (`disconnected arm did not preserve old owner identity`). It never reached the planned visible inventory assertion or captured the replacement-disconnected screenshot. The failure therefore does **not** prove a consumer-visible regression, nor does it satisfy the active plan's observing gate. Scale2 was not reached. The attempt-failure artifact also retained copied metadata `iteration: 1241`; the workflow begin and containing run path identify this as the 1242 attempt, so do not use that embedded field as authoritative accounting.
+
+The configured archive digests before/after match; the disposable same-path scripts archive was restored to SHA-256 `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46`. The route harness nevertheless raised `Runtime evidence input changed during scale 1`, while a direct comparison of its recorded before/after input hashes returned no differences; this inconsistency remains unresolved and prevents a clean input-integrity claim. No GoldenLand/DXWnd process or native-world behavior was exercised. The connected attempt25 both-scale route remains preserved as an independent prior pass, not a substitute for this missing control.
+
+Evidence: `evidence/product-iteration-1242.json`; failed run: `runs/iteration1242-c058-replacement-disconnected/attempt1/artifacts/attempt-failure.json` and `scale1/route-failure.json`. C058 acceptance remains unmet. The N=3 review boundary (baseline1239; starts1240–1242) is due; no 1243 start before the independent `re-strategist @slow` review and its verified executable decision. Total iteration usage unavailable.
+<!-- /re-report -->
