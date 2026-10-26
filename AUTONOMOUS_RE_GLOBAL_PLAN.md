@@ -1324,7 +1324,7 @@ restoration. No new input framework,VM/wire/world admission or parked-matrix red
 Common STOP/mode/single-primary/accounting gates unchanged;only operator clears
 STOP. No user-only prerequisite,role/driver change or optimization claim.
 
-### Current C059 r1 → r2 in-cycle review
+### Historical/superseded C059 r1 → r2 in-cycle review
 
 Early achieved-outcome review at1248 found useful native and actual consumer
 milestones but incomplete ORIGINAL full acceptance. Decision:revise_approach,

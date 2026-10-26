@@ -33,7 +33,7 @@ The user is away. Both static and dynamic reverse engineering are permitted, inc
 - bringing GoldenLand to the foreground and sending it keyboard/mouse input;
 - taking screenshots;
 - terminating only processes whose ownership by the current experiment is reliably established;
-- running project-local or elevated helpers when elevation completes without interactive input.
+- running project-local helpers; ordinary UAC elevation for a trusted tool is allowed only when the user explicitly confirms the prompt.
 
 Normal transient Windows/tool side effects attributable to the experiment process tree (TEMP, AppData caches, HKCU, debugger state) are allowed when they are part of a named experiment. Foreground ownership is not a blocker in this mode.
 
@@ -63,7 +63,7 @@ Switch to background work rather than waiting. If a runtime experiment is the on
 - Prefer the disposable runtime (`automation.disposable prepare|reset`) over touching any external copy. `reset` refuses to run while owned processes are alive.
 - Never terminate a process whose image path and ownership are not verified. A stale PID, a re-used PID, or an ambiguous inventory is a hard stop for termination, not a reason to guess.
 - Runtime patching (breakpoints, hooks, memory writes) must be reversible: restore the original bytes and verify the restoration, and record cleanup verification explicitly in the run manifest.
-- Do not bypass UAC, never disable or alter security policy, never create persistence, scheduled tasks, autostart entries, or privilege-bypass services. Ordinary UAC for a trusted tool is fine when it completes unattended.
+- Do not bypass UAC, never disable or alter security policy, never create persistence, scheduled tasks, autostart entries, or privilege-bypass services. Ordinary UAC elevation for a trusted tool is allowed only when the user explicitly confirms the prompt.
 - Identify and restore persistent state that affects reproducibility. Where restoration is unsafe or unavailable, record the exact limitation rather than performing speculative cleanup.
 - Keep run artifacts (PML, CSV, manifests, screenshots, logs, dumps) under `runs/<id>/`. Raw runs are usually not committed.
 - Do not modify global security policy or the host beyond what a named experiment requires.
