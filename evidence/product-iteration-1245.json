@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "title": "C058 final restored-owner detail visibility through ordinary Tk navigation",
+  "cycle": "RE-C058 r3/G1",
+  "iteration": 1245,
+  "started_utc": "2026-10-26T02:55:51.275389+00:00",
+  "status": "REPLACEMENT_DISCONNECTION_AND_RESTORATION_OBSERVED; CYCLE_ACCEPTANCE_REMAINS_OPEN",
+  "outcome": "completed",
+  "checks": [
+    "The existing Iteration1245 begin was resumed once; no duplicate begin. Attempt1 failed before Tk construction because its source-identity pin referenced a missing build_harness.py; the failure and copied inputs remain under attempt1. Attempt2 ran the ordinary fitted Tk route at both scales with ten restoration-detail wheel notches, but its restored-detail screenshot still clipped the lower detail. The first attempt3 builder stopped before writing a viewer because an exact source anchor occurred twice; that builder and empty attempt3 path remain preserved.",
+    "Attempt4 used a fresh copy of the pinned attempt2 observer, requested 16 ordinary mouse-wheel notches after the scale1 restored-owner summary, applied 14 until the canvas boundary, and completed the serial fitted Tk PORT_ONLY route at scales1/2 (32/30 visible clicks). All route acceptance flags were true; the runner's recorded cycle status remains CYCLE_ACCEPTANCE_REMAINS_OPEN pending independent review.",
+    "The whole-client scale1 negative-control summary/detail visibly show the disconnected old owner with 812/1000 and 1019/1. After exact fresh-binding restoration, the whole-client summary visibly shows only 812/1000; the bottom-boundary detail screenshot visibly shows the 812/1000 row and carried-weight/instruction detail, with no 1019. The fresh-ready Kotar page, changed-scene restart refusal, re-earned current-owner detail, and Journal were visually inspected; corresponding scale2 summary, fresh-ready, refusal, re-earned detail, and Journal captures were also inspected.",
+    "The final route reports same-path missing-member refusal, exact restore/retry, restart/scene refusals, fresh owner, re-earned 1019 and matching Journal, repeat and second restart, stale callback no-op, and one existing clock poll. Scale1 and scale2 each returned the original mainloop, destroyed the Tk root, reported no callback exceptions, and had zero pending polls after Quit. Audio was disabled before backend construction; no worker started.",
+    "Source identity count was 63 before and after with equal maps; configured archive maps and actual runtime input maps were equal. Both scales reported matched runtime inputs and empty changed/missing/unreadable path lists. The original foreground Orca.exe identity matched before construction, at mainloop, before restoration, and afterward; cursor position was restored. Foreign CWD remained C:\\re\\zlato2re with 60 entries and no created entries.",
+    "This was an actual fitted Tk input_play viewer PORT_ONLY run. No GoldenLand or DXWnd process, native actor/world behavior, or persistence was exercised. No production or permanent test source changed."
+  ],
+  "limitations": [
+    "The run artifact status remains CYCLE_ACCEPTANCE_REMAINS_OPEN. This completed iteration closes the remaining visible scale1 restored-detail gate, but C058 cycle acceptance and closure require the mandatory independent re-strategist review at the 10/10-start hard ceiling.",
+    "All owner, admission, detail, Journal, and restart behavior observed here is PORT_ONLY; native actor identity/world, RNG provenance, persistence, and native-game semantics remain unsupported.",
+    "Attempt4 route command elapsed 45.09 seconds; total iteration duration/usage is unavailable."
+  ],
+  "verification": [
+    "Final result: runs/iteration1245-c058-owner-visibility/attempt4/artifacts/acceptance-result.json; recorded status REPLACEMENT_DISCONNECTION_AND_RESTORATION_OBSERVED; CYCLE_ACCEPTANCE_REMAINS_OPEN.",
+    "Final scale1 restoration: runs/iteration1245-c058-owner-visibility/attempt4/artifacts/replacement-disconnected-regression.json records exact binding restoration and 16 requested/14 applied ordinary wheel notches, canvas boundary reached, view_after [0.768503937007874, 1.0]; screenshot runs/iteration1245-c058-owner-visibility/attempt4/artifacts/scale1/replacement-owner-restored-detail-after-ordinary-wheel.png visibly contains the 812/1000 row and lower detail without 1019.",
+    "Final scale1 disconnected screenshots: runs/iteration1245-c058-owner-visibility/attempt4/artifacts/scale1/replacement-disconnected-old-owner-visible.png and replacement-disconnected-owner-detail-after-ordinary-wheel.png. Final restored summary: replacement-owner-restored-after-disconnection.png. Final fresh-ready/refusal/re-earned detail/Journal captures are under attempt4/artifacts/scale1/ and attempt4/artifacts/scale2/.",
+    "Both scale runtime input comparisons matched with no changed, missing, or unreadable paths; source identity maps (63 entries), configured archive maps, and actual runtime input maps matched before/after. Mainloops returned, roots were destroyed, callbacks were empty, audio worker was absent, cursor/foreground identity restored, and timer pending count after Quit was zero.",
+    "Attempt4 generated observer SHA-256 bd65e7e0e759c2617605a3fc4366a61248e7336ee487ead4ba7c7538013e1cae; builder SHA-256 0e7266a5e6bd6da14f7ef9dcf278153f823937eaeb80df5db1f2c75255a307fb. Attempt2 and failed builder/attempt paths remain unchanged."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1245
+  }
+}

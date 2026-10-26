@@ -190,3 +190,19 @@ The scale1 disconnected-owner summary and detail screenshots now expose the deli
 
 The artifact status remains `CYCLE_ACCEPTANCE_REMAINS_OPEN`: the scale1 restored-detail text readback excludes 1019, but its screenshot still does not visibly expose enough of that lower detail. Evidence: `evidence/product-iteration-1244.json`; attempt3 result/control under `runs/iteration1244-c058-owner-visibility/attempt3/artifacts/`. Attempt3 runtime 44.48s; total iteration usage unavailable. Continue with the remaining C058 start and review by1245.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1245, "iteration_id": "Iteration1245", "cycle_id": "RE-C058", "started_utc": "2026-10-26T02:55:51.275389+00:00"} -->
+
+<!-- re-report {"iteration": 1245, "iteration_id": "Iteration1245", "cycle_id": "RE-C058", "outcome": "completed", "body_sha256": "df2d884e685b4b3e87986e7fb292a5373b2520bdfe12f8ebd8d454701c38e017"} -->
+# Iteration1245 — C058 final restored-owner detail visibility
+
+**Outcome: COMPLETED (iteration milestone only).** Resumed the single existing begin `2026-10-26T02:55:51.275389+00:00`; this is C058 r3/G1 start10/10, with the N=3 review due at its boundary. No duplicate begin or new RE start.
+
+Attempt1 failed before Tk construction because its source-identity pin expected a missing `build_harness.py`; attempt2 completed both fitted scales, but the 10-notch restored-detail capture still lacked the lower visible text. A first attempt3 builder stopped before producing a viewer on a duplicated exact source anchor. All paths remain preserved. Corrected attempt4 requested16 ordinary wheel notches on the restored scale1 detail; 14 were applied until the canvas boundary (`view_after=[0.768503937007874,1.0]`). Its actual fitted Tk PORT_ONLY route completed serially at scales1/2 (32/30 visible clicks).
+
+The final scale1 negative-control summary/detail visibly show the disconnected old owner (812/1000 and1019/1). After restoring the exact fresh binding, the whole-client summary shows only812/1000; the bottom-boundary detail screenshot visibly shows the 812/1000 row and carried-weight/instruction lines without1019. Fresh-ready, changed-scene refusal, re-earned detail, and Journal were visually inspected; scale2 summary, fresh-ready, refusal, re-earned detail, and Journal captures were also inspected. The result's scripted route checks pass, but its status remains `CYCLE_ACCEPTANCE_REMAINS_OPEN`; this report does not declare cycle closure or project completion.
+
+Source identity maps (63 entries), configured archive maps, and actual runtime-input maps were unchanged; both scales report matched inputs with no changed/missing/unreadable paths. Both original mainloops returned, roots were destroyed, callbacks were empty, audio was disabled before backend construction, the original foreground identity/cursor were restored, and timer pending count was zero after Quit. No game/DXWnd process or native-world behavior was exercised; no production/permanent-test source changed.
+
+Final output: `runs/iteration1245-c058-owner-visibility/attempt4/artifacts/acceptance-result.json`; evidence: `evidence/product-iteration-1245.json`. Attempt4 viewer SHA-256 `bd65e7e0e759c2617605a3fc4366a61248e7336ee487ead4ba7c7538013e1cae`; builder SHA-256 `0e7266a5e6bd6da14f7ef9dcf278153f823937eaeb80df5db1f2c75255a307fb`. Route command elapsed45.09s; total iteration usage unavailable. Mandatory independent `re-strategist @slow` review is due before any further start or cycle transition.
+<!-- /re-report -->
