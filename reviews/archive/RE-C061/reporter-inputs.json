@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C061",
+  "cycle_closed": true,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "superseded_before_execution": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": null,
+  "iterations": [],
+  "counted_starts": 0,
+  "finalized_reports": 0,
+  "archived_plan_path": "reviews/archive/RE-C061/task-plan-r1.md",
+  "archived_plan_sha256": "55fa513f5bca5ef727f30ab8407bdb9896ddef4ce6aa720d02135230f879b5ab",
+  "archived_reports_path": "reviews/archive/RE-C061/iteration-reports.md",
+  "archived_reports_sha256": "b0a411516cded7bb73c1db5f1486b9fbaebdbf28150427eaf53a9650698c9be2",
+  "closure_path": "reviews/archive/RE-C061/closure.json",
+  "closure_sha256": "b3ffb1cf12e1ae3dcd1a680681734ad3734ac8eea4254ca3e4c2bfe6a16f310f",
+  "review_path": "reviews/review-RE-C061.md",
+  "review_sha256": "9f121d6e4b886eee60402602407212b3bcc7a860667df8b2b6f231a401cb4def",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "f84651de9b31505b46d602008974ead838af559822c5c6f96b55ed09f87f0588",
+  "next_cycle": "RE-C062",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C061 r1/G5 genuinely CLOSED SUPERSEDED BEFORE EXECUTION, zero starts and zero iteration reports, iteration_range:null. No research/implementation or gameplay added; acceptance_met:false, project_complete:false. Do not fabricate a 1262 start or completed/failed RE.",
+    "The stored selected-save user-name/caption outcome remains independently useful read-only usability, but was deprioritized because it is not a necessary gameplay-progression dependency. Original plan, criteria and empty accounting preserved verbatim.",
+    "This is a genuine outcome replacement, not bootstrap or a superseded in-cycle revision: the closed-cycle result is required even with zero starts. Refer to reviews/review-RE-C061.md.",
+    "C020 remains CLOSED PARTIAL with all eight research-only starts976–983. C062 deliberately revisits its dependency only through the justified discriminating command-time native experiment permitted by its final review, not a renamed Client provider census or an already proven terrain contract. C060 remains PARTIAL with all ten PARTIAL starts1252–1261; its accepted reporting and earlier failures remain historical, not a new reporting request. All prior acceptance/verdicts unchanged.",
+    "Direction ONLY: C062r1/G2/N4, baseline/review1261, first eligible1262/reviewby1265, bounded ordinary L1_3 world movement joined to existing explicitly admitted Kotar earning/current-owner inspection/dated Journal. Actual finite L1_3 movement inputs, actor and coordinate join must be produced first; no assumed loaded world, guessed luminance passability, transferred RL_5 terrain or native save/world restore. Explicit admission and unproven motion/presentation remain admitted/PORT_ONLY; no natural proximity-dialogue/native-parity claim.",
+    "Optimization UNMEASURED; no new gameplay/result for C062 is claimed. This administrative review started no RE and authorized no loop."
+  ],
+  "dispatch_requirements": [
+    "Only after default independently verifies this strategist bridge and RE-C061-to-RE-C062 transition, aligns factual STATE and activates successor. Dispatch ONE fresh existing re-results-reporter @task via tools/omp_specialist_bridge.py. Reviewer does not dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; only RESULTS_RU and its allowed artifacts may change. No plans/STATE/status/implementation/evidence/RE/game/agents/git.",
+    "Parent checks for an existing complete unique RE-C061 cycle_result, samples fresh UTC recorded_utc immediately before dispatch, supplies it in the assignment and binds the actual role/definition/success/usage/result receipt. Never invent timestamp or substitute archive close time.",
+    "One unique complete Russian RE-C061 cycle_result, normally60–120 words but completeness takes precedence. Existing RESULT bytes outside the new block remain unchanged. Parent independently checks semantic coverage, exact preservation and unique complete marker before reported --cycle RE-C061.",
+    "No C060/C059 re-reporting, timestamp repair or acceptance promotion; no separate result for C061 plan revision. C062 is direction only. Reporting failure remains pending under existing bounded recovery protocol; no automatic retry-spin."
+  ]
+}

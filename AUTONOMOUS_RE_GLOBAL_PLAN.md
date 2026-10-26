@@ -293,21 +293,37 @@ verbatim;closure reconciles stale8-start plan/zero-start report introduction.
 No r5 or renamed pause/clock-input hunt. Review:reviews/review-RE-C060-r4.md;
 closure:reviews/archive/RE-C060/closure.json. Whole project incomplete.
 
-**Selected successor RE-C061r1/G5,N3**,baseline/review1261,zero starts;
-first1262/reviewby1264. Distinct independently useful READ_ONLY selected-save
-identity: recover exact stored user-name/caption/native meaning and encoding,
-then publish supported text through the existing save browser's ordinary
-selection/reselection without gameplay mutation. Existing BT_INFO parser reads
-but discards caption;SaveSlot/viewer publish technical identity only. Required
-source/native join precedes integration;actual serial both-scale readable
-consumer,publication-only ablation/exact restore,real same-path source refusal/
-byte restore/ordinary retry and clean teardown are mandatory,not fixtures.
-No saved-world restore,checkpoint repair,timestamps,thumbnails or new framework.
-Ready transition:reviews/transitions/RE-C060-to-RE-C061.json. Required closed-
-C060 reporter input:reviews/archive/RE-C060/reporter-inputs.json;verified
-activation and ONE acknowledged @task C060 result precede1262. C059 reporting
-stays acknowledged;all parked verdicts unchanged. No user-only prerequisite,
-role mapping or driver change. Optimization UNMEASURED;LOOP unchanged.
+**RE-C061 CLOSED SUPERSEDED BEFORE EXECUTION finalr1/G5**,zero starts/reports,
+iteration_range:null,baseline1261,acceptance_met:false. Stored selected-save
+name/caption is useful read-only usability,not a necessary gameplay dependency.
+No RE or implementation attempted,no gameplay added. Original plan/reports/
+criteria archived verbatim:reviews/archive/RE-C061/. Genuine outcome replacement,
+not bootstrap or in-cycle revision;one closed-C061 report remains mandatory.
+
+**Selected successor RE-C062r1/G2,N4**,baseline/review1261,zero starts;
+first eligible1262/reviewby1265. Bounded ordinary L1_3 world movement joined
+to EXISTING explicitly admitted Kotar earning,current-owner item inspection
+and dated Journal in the SAME session. Required first producer:justified
+command-time actor-side native experiment with two clear commands and a
+blocked/rejected control,actual finite movement inputs,independent coordinates
+and same-actor arrival. Not another C020 Client display/provider census:
+C020's eight research-only starts/PARTIAL verdict remain unchanged. The
+reopening condition is a justified discriminating experiment,NOT an already
+recovered terrain contract. No guessed lightmap passability/RL_5 state transfer.
+Native loaded context and port mover admission must each be established;
+neither native world restoration nor natural proximity dialogue is assumed.
+Only supported bounded motion is integrated;admission,terrain-only/occupancy
+and unproven timing/presentation remain explicitly admitted/PORT_ONLY.
+Final serial both-scale real consumer must show arrivals/return/current-camera
+input,Kotar earning,post-earn movement/same owner/Journal,no duplicate rewards,
+movement-only ablation/recovery and separate real-source refusal/restoration.
+Review:reviews/review-RE-C061.md. Ready genuine-cycle receipt:
+reviews/transitions/RE-C061-to-RE-C062.json. Closed-C061 reporter input:
+reviews/archive/RE-C061/reporter-inputs.json. Default verifies bridge/transition,
+aligns STATE,activates C062 and acknowledges ONE @task zero-start C061 result
+before1262. C060/C059 reporting stays acknowledged;all prior verdicts and
+accounting stay unchanged. No new user prerequisite/role/driver/framework.
+Optimization UNMEASURED;LOOP unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -398,7 +414,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1261;parent aligns it after verified C060 close/C061 activation.
+STATE retains sole NEXT/high-water1261;parent aligns it after verified C061 supersession/C062 activation and required zero-start C061 reporting.
 
 ## Objective and completion criteria
 
@@ -471,9 +487,11 @@ at6/10: native1246 plus1251's final serial both-scale route join actual key1/2,
 finite pre-consumption input pins,causal restoration/refusals and attributable
 timer/audio cleanup. General native input/admission remains unknown. C060
 closes PARTIAL at10/10 without native pause/calendar or intended-consumer
-acceptance;no renamed continuation. C061 selects distinct source-backed stored
-save-name/caption publication in the ordinary read-only browser,not save/world
-restore or parked-checkpoint repair. Other verdicts stay unchanged;project incomplete.
+acceptance;no renamed continuation. C061's unstarted read-only caption outcome
+is superseded,not accepted. C062 selects bounded ordinary L1_3 movement through
+existing admitted Kotar earning/owner/Journal,conditional on discriminating
+native movement-input production;not restored world,natural interaction or
+parked subsystem-matrix repair. Other verdicts unchanged;project incomplete.
 
 ## Strategy and major blockers
 
@@ -516,6 +534,15 @@ flags separate from passability. RL_5 state never supplies L1_3 identity/terrain
 Explicit PORT_ONLY terrain-only movement remains a useful future subset once its
 domain/mapping and required inputs are established; full occupancy/planner/native
 click parity need not block it. Its actual consumer acceptance is still unmet.
+
+**C062 selected after administrative C061 supersession:** the prior C020 verdict
+above remains historical and unchanged. Its explicit justified-native-experiment
+condition permits the command-time actor-side input/mapping/rejection experiment
+in C062's active plan. This is a deliberate dependency revisit,not a relabelled
+provider census or evidence that terrain was recovered. Required finite inputs
+must be produced before ordinary L1_3 mover/Kotar/owner/Journal integration;
+unsupported attribution means no guessed movement. No C020 accounting reset,
+acceptance upgrade or automatic continuation at C062's own hard maximum.
 
 **C021 completed bounded native-backed early-farewell conformance984–986,3/4.**
 The screenshot/state-gated ordinary52/3AAD reply produced the Marvia/Aldan response

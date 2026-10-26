@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "closed_cycle": "RE-C061",
+  "next_cycle": "RE-C062",
+  "baseline_iteration": 1261,
+  "preserved_iterations": [],
+  "iteration_range": null,
+  "archive_pairs": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "archive": "reviews/archive/RE-C061/task-plan-r1.md",
+      "sha256": "55fa513f5bca5ef727f30ab8407bdb9896ddef4ce6aa720d02135230f879b5ab",
+      "byte_exact": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "archive": "reviews/archive/RE-C061/iteration-reports.md",
+      "sha256": "b0a411516cded7bb73c1db5f1486b9fbaebdbf28150427eaf53a9650698c9be2",
+      "byte_exact": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "archive": "reviews/archive/RE-C061/global-plan-before-close.md",
+      "sha256": "019fbc486fa6b2babd53a01b550132f2a0875238355aeaa76a773bd49f734a4b",
+      "byte_exact": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "archive": "reviews/archive/RE-C061/user-actions-before-close.md",
+      "sha256": "68fd07b128381cb4440358f73d4d8c3900bde96ce5f448539d9d563d8204991e",
+      "byte_exact": true
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C061/closure.json",
+  "closure_sha256": "b3ffb1cf12e1ae3dcd1a680681734ad3734ac8eea4254ca3e4c2bfe6a16f310f",
+  "preserved_unchanged_inputs": {
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_STATE.md": "3ff7b3553f847a8701620a6c3bd79b72c4786c4fcbd5b9ce3d0c4eedb4693abb",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "e1a8cd9e74acfca80e6d8f71b49f50761b291ba2f3cb79429dd1484215d54060",
+    "reviews/workflow-status.json": "eeccde04c608db221dfececc21703dd67b9246d0c13c9105a9faf4993d7eba89",
+    "reviews/review-RE-C020.md": "59ba4f30505b8a08e0ea7a29f60fd5e9facc055dfef7288f1ed1d5462529293f",
+    "reviews/archive/RE-C020/closure.json": "dc908d309892eecb0b283086837ee98b9fbcf27a216c56c61ad4c7eefd7b5901",
+    "reviews/review-RE-C060-r4.md": "7056350b63a2ea124393ae3b5c0f71c5ab2a7b2464e1f5dc9ae920361492c7d1",
+    "reviews/archive/RE-C060/closure.json": "20447d4d6ff87241afe93e95abb49396841e6d4ef7cb9b355153ebd34b0019b0",
+    "reviews/archive/RE-C060/task-plan-r4.md": "4401878b342132fc704fa5049d7af3ee27c2a7534349a972b562bd2a48ad71fc",
+    "reviews/archive/RE-C060/iteration-reports.md": "362768ef9ef27322921decbeda67b02217ee548c0bfaecd483eef1472069d2ea",
+    "reviews/archive/RE-C060/reporter-inputs.json": "31168c8a438e9fc4713ba04028951da4484e0c29653b6d23788358c28de3126c",
+    "reviews/transitions/RE-C060-to-RE-C061.json": "a7b809dd65daad31fba3bddd20a3f0d0831158923d3352df1175b9bf983f4ed4",
+    "replay/input_play.py": "565c90ac9252ecda6893bf37493d803d087981af5d7d7e10168e3be5503a05c9",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "replay/README.md": "32a6f4e650a082a23d222a14ff37a02ccfc6fa09c7cf40953f9b8bcd1541340b"
+  },
+  "reporting_before_transition": null,
+  "review_pending_cycle": "RE-C061",
+  "ready_receipt": "reviews/transitions/RE-C061-to-RE-C062.json",
+  "default_only_mutations": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json"
+  ],
+  "required_closed_cycle_report": "RE-C061 zero-start superseded outcome after activation; no C060/C059 re-reporting",
+  "no_substantive_start": true
+}

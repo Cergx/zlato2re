@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "stage": "before_reports_reset",
+  "closed_cycle": "RE-C061",
+  "next_cycle": "RE-C062",
+  "archived_zero_start_accounting_verified": true,
+  "archived_iteration_range": null,
+  "active_reports_still_byte_exact_to_archive": true,
+  "new_plan_metadata": {
+    "cycle_id": "RE-C062",
+    "revision": 1,
+    "status": "active",
+    "type": "Bounded movement-to-progression gameplay integration",
+    "global_milestone": "G2",
+    "baseline_iteration": 1261,
+    "review_baseline": 1261,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C061.md"
+  },
+  "review_sha256": "9f121d6e4b886eee60402602407212b3bcc7a860667df8b2b6f231a401cb4def",
+  "next_plan_sha256": "f84651de9b31505b46d602008974ead838af559822c5c6f96b55ed09f87f0588",
+  "global_plan_sha256": "45ce95cdcaeb75bb797619a20938885acdcac60a762727e01b2a3d4559486edf",
+  "user_actions_sha256": "329b1a5c20135770785fc72dee5f120324207cae639b6d194305278f273bea95",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C061/task-plan-r1.md",
+      "sha256": "55fa513f5bca5ef727f30ab8407bdb9896ddef4ce6aa720d02135230f879b5ab"
+    },
+    {
+      "path": "reviews/archive/RE-C061/iteration-reports.md",
+      "sha256": "b0a411516cded7bb73c1db5f1486b9fbaebdbf28150427eaf53a9650698c9be2"
+    },
+    {
+      "path": "reviews/archive/RE-C061/global-plan-before-close.md",
+      "sha256": "019fbc486fa6b2babd53a01b550132f2a0875238355aeaa76a773bd49f734a4b"
+    },
+    {
+      "path": "reviews/archive/RE-C061/user-actions-before-close.md",
+      "sha256": "68fd07b128381cb4440358f73d4d8c3900bde96ce5f448539d9d563d8204991e"
+    }
+  ],
+  "closure_sha256": "b3ffb1cf12e1ae3dcd1a680681734ad3734ac8eea4254ca3e4c2bfe6a16f310f",
+  "reporter_inputs_sha256": "67d48dab9b7da7d94c74c4d8b28be10558e0f61f66ba6b01f3e9f6adae44a869",
+  "protected_sources_unchanged": true,
+  "substantive_iterations_started": 0,
+  "gameplay_acceptance_exercised": false
+}
