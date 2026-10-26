@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C059-to-RE-C060",
+  "closed_cycle": "RE-C059",
+  "next_cycle": "RE-C060",
+  "review_path": "reviews/review-RE-C059-r3.md",
+  "review_sha256": "9e9c300b11d4978136b07aa37bdcaa850318aa969557c8d6278767719f8b30d8",
+  "closure_path": "reviews/archive/RE-C059/closure.json",
+  "closure_sha256": "17132fd0a9c76c9296269ed7b4aab1cdd8a8f6ddf4d5320d75660812bd5cb398",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C059/task-plan-r3.md",
+      "sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222"
+    },
+    {
+      "path": "reviews/archive/RE-C059/iteration-reports.md",
+      "sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355"
+    }
+  ],
+  "original_active_plan_sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222",
+  "original_active_reports_sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355",
+  "counted_starts": 6,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251
+  ],
+  "unfinished_iterations": [],
+  "report_reset_permitted_only_after_verified_archives": true,
+  "pending_owner": "default",
+  "instructions": "No new RE until ready receipt verified, STATE/NEXT aligned, transition activated and one genuine C059 reporter verified/acknowledged. Recover from byte-exact archives; do not rewrite canonical bodies or status from strategist."
+}

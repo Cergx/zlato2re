@@ -1,159 +1,164 @@
-<!-- re-plan {"cycle_id":"RE-C059","revision":1,"status":"active","type":"Native-backed numbered dialogue keyboard input","global_milestone":"G1","baseline_iteration":1245,"review_baseline":1245,"N":4,"latest_review":"reviews/review-RE-C058-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C060","revision":1,"status":"active","type":"Native-backed pause input and calendar scheduling","global_milestone":"G1","baseline_iteration":1251,"review_baseline":1251,"N":4,"latest_review":"reviews/review-RE-C059-r3.md"} -->
 
-# RE-C059 — Numbered keyboard replies feed the existing Kotar choice consumer
+# RE-C060 — Native ordinary pause/resume feeds the calculated session clock
 
 ## Coherent outcome and accounting
 
-A player can select an evidenced numbered Kotar reply with ordinary keyboard
-input in the existing fitted L1_3 viewer, reaching the SAME generated reply/
-script/delivery/owner/Journal consumers as the existing pointer action. Recover
-the bounded native key-to-row contract FIRST; printed row numbers do not prove
-keyboard support. Implement only the supported mapping, explicitly separating
-native input evidence from PORT_ONLY Tk focus/press policy and admitted actors.
+Recover one actual native user pause/resume action and its measured effect on
+the L1_3 calendar, then make that supported action operate the existing
+calculated clock in the fitted viewer without losing the current Kotar page,
+owner or earned Journal. Native key, context, visible indication and calendar
+effect are UNKNOWN at selection; do not assume Space, Escape or Pause.
 
-C059r1/G1,N4,baseline/review1245,zero starts/reports. First unused1246; review
-by1249 or a standing early criterion. N is not a quota. Four dependent starts
-normally cover native/source input producer, supported integration and actual
-consumer proof; combine work rather than manufacture a start per assertion.
-Hard maximum10 unique starts includes failed/interrupted/research-only starts.
+This is a new native INPUT/SCHEDULING contract, not a new name for C053's
+PORT_ONLY Hold/resume acceptance or its missing historical source/foreground
+receipts. C053 stays CLOSED PARTIAL. Arithmetic emulation and a configured key
+name alone cannot establish native pause. Do not silently substitute a
+PORT_ONLY-only shortcut if native pause is absent or does not affect the clock.
 
-C058 CLOSED PARTIAL finalr3/G1,acceptance_met:false,project_complete:false.
-ALL ten starts1236–1245 consumed: nine PARTIAL1236–1244 and COMPLETED milestone
-1245, no unfinished IDs; intervals4+3+3,baseline1235,final review1242/N3.
-Final attempt4 proves the behavioral restart route, actual replacement contrast/
-restoration and readable restored scale1 detail, but no packaged-input refusal
-image at either scale. That original visual gate stays parked, not renamed into
-C059. Canonical1245 completed and all historical failures/corrections remain.
-C056 remains PARTIAL; C057/C054/C055 completed and other parked verdicts unchanged.
+C060r1/G1,N4,baseline/review1251,zero starts/reports. First unused1252;
+review by1255 or a standing early criterion. Hard maximum10 unique substantive
+starts, including failed/research-only/interrupted starts. N is a maximum,
+not a quota or one start per query. Combine source, required producers,
+supported implementation and intended-consumer verification.
 
-## Required dependencies and reuse
+C059 CLOSED COMPLETED finalr3/G1,acceptance_met:true,project_complete:false.
+Six canonical starts1246–1251: COMPLETED1246/1247/1248/1250/1251 and
+PARTIAL1249, no unfinished IDs; original baseline1245, intervals3/4+2/3+1/3.
+Four cycle starts and two final-interval slots intentionally unused.
+Native1246 and final1251 attempt4 establish the original bounded numbered-key
+consumer, not general input, native callback/wire or natural actor admission.
+All prior reports, failures and revision corrections remain immutable.
+C058/C056/C053 and all other parked verdicts stay unchanged.
 
-- Existing packaged Kotar dialogue/SDB, generated reply IDs and normal choice
-  callbacks in replay/input_play.py; cs_dialogue/dialogue_entry/delivery/
-  presentation enforce supported page and callback epochs. A key must select
-  a CURRENT generated choice, not call an old button/captured expected ID.
-- Captured numbered rows, independent Type12 anchors and native selection
-  crosswalk in evidence/client-dialogue-cs-20261004.json and existing Kotar
-  scenario inputs. Existing native mouse selections are controls, NOT key proof.
-- Existing configured GoldenLand.ini/Client input sources and screenshot-gated
-  disposable runtime/read-only LastPhrase/LastAnswer/actor-owner observations.
-  Use automation.host_paths and current native harnesses; no new driver/probe
-  framework. No INT3 or process writes needed merely to try an ordinary key.
-- on_key3677–3703 currently has Journal/Q/D/V/pan/debug movement, no digit route.
-  Preserve those callers and pointer selection. Reuse existing current context/
-  lifetime gates; do not create a second dialogue/session/input event loop.
-- The native J input observation in evidence/product-iteration-1190.json is a
-  keyboard-delivery control only, not a numbered-choice mapping. Native ordinary
-  pointer routes in product-iteration-986.json and source-backed current generated
-  pages are reusable. Do not rerun a parked Journal/HUD acceptance matrix.
+## Necessary dependencies and reuse
+
+- Existing configured input declarations and ordinary game action handlers;
+  use read-only source/targeted caller inspection only as needed to identify
+  the actual pause action. Check the relevant native delivery/state producer,
+  not a whole-keyboard census. Existing native DIK_1/DIK_2 and J observations
+  are delivery controls, NOT pause proof.
+- Native clock recovery in evidence/product-iteration-926.json and
+  replay/game_clock.py; retained measured arithmetic comparison in
+  runs/iteration1205-c053-native-clock-oracle/comparison.json. This establishes
+  arithmetic, not native UI dispatch or frame scheduling. Recover/validate the
+  live clock instance and sample identity before interpreting a stable value.
+- Existing disposable startup/slot-load/input/capture and read-only memory
+  helpers; automation.host_paths supplies roots. No new driver/probe framework.
+  Prefer ordinary input plus read-only samples; no INT3/process writes merely
+  to try a documented action.
+- Existing L1_3 GameClock, one clock_tick poll, Hold/resume controls and
+  current generated choice/owner/quest/Journal consumers in replay/input_play.py.
+  Reuse their lifecycle and context predicates. Do not add a second timer,
+  simulation clock, scheduler or parallel session.
+- C059's completed numbered-key handler and observer are useful reuse.
+  Preserve current-row callback epochs, J/Q/pan/pointer controls and the
+  labelled PORT_ONLY focus/held policy. A finite route input freeze is enough;
+  no universal import audit or whole-host/OS library inventory is needed.
 
 ## Dependent work and checkpoints
 
-1. **Produce an actual bounded native key contract.** Inspect exact configured
-   input declarations/caller as needed, then use current screenshot/identity/
-   foreground gates to open the supported initial and two-row Kotar pages.
-   Send released/repressed top-row digit input, sampling actual selected
-   LastPhrase/LastAnswer and visible next page in the same session. Establish
-   at least one actual key-to-current-row transition and a meaningful second
-   row/choice contrast where supported. Reuse known ordinary mouse behavior as
-   a positive control. A printed number, SendInput count or static key symbol
-   alone is not proof. Distinguish top-row/numpad, modifiers, focus and held-key
-   behavior actually observed from unknowns; do not require the entire native
-   submission/wire path. If input fails, use bounded source/delivery diagnostics
-   and a known working key/control rather than repeat blind keys indefinitely.
-2. **Integrate only the recovered mapping.** Route the evidenced unmodified
-   digit(s) through the currently enabled generated choice in the ordinary
-   viewer. Preserve the existing command/callback validation, entry/delivery
-   epoch and current session; no private LastAnswer/state seeding, expected
-   output tables, hidden native support fallback or duplicated choice engine.
-   Make supported shortcuts discoverable beside the actual choices. Scope
-   editable/secondary-window focus and release/press behavior honestly as
-   PORT_ONLY where native details remain unobserved. Unsupported digits or
-   unavailable/stale contexts must not pan, move, start or answer another page.
-3. **Join intended-consumer acceptance on one frozen revision.** Actual Win32
-   keyboard input at serial fitted scales1/2 must select the evidenced current
-   row(s), show the independently supported next page, and continue through the
-   existing ordinary farewell/current-owner1019/dated Journal route. Pointer
-   choice remains usable. A single bounded keyboard-edge disconnection must
-   suppress the key effect while the same current pointer choice works; exact
-   callable/binding restoration plus a released/repressed key must work again.
-   Exercise relevant no-current-page/out-of-range/focus/stale-after-transition
-   refusals without constructing an unrelated full-world matrix. Show readable
-   sequential actual states; state/widget text alone is not visibility proof.
+1. **Recover the native action and calendar contract.** Resolve the configured
+   action/caller and choose a screenshot-gated disposable L1_3 context in which
+   it is meaningful. Record running calendar samples across measured real
+   intervals; send one foreground/identity-gated press/release; record the
+   visible response and multiple same-instance calendar samples; release/
+   repress to resume and sample advancement. Distinguish actual game pause,
+   menu-only obstruction, stopped time, unavailable action and failed input.
+   A known working native control is a positive delivery check. If a sample
+   is constant before input, resolve the producer/instance rather than claim
+   pause. Recover only the necessary context/dependency; no world census.
+2. **Connect only supported semantics.** If the native action and calendar
+   effect are established, route that input through the existing session
+   clock's supported start/stop/hold path at the actual action tick. Keep the
+   existing single poll and lifetime/scene guards. Label port timing, focus,
+   context or availability restrictions separately where native parity is
+   unknown. Preserve page/owner/quest state, and do not invent native movement,
+   AI/audio freeze, callback delivery or general pause semantics.
+3. **Prove the integrated intended consumer on one frozen revision.** At serial
+   fitted scales1/2, actual Win32 input pauses/resumes the evidenced bounded
+   calendar and leaves a current Kotar page and existing owner/Journal usable
+   according to the observed contract. Show measured stable/advancing samples
+   and readable sequential ordinary states, then continue the current
+   generated-choice route to its supported owner/dated Journal result. Use an
+   independently native-backed state/effect comparison, not a hard-coded
+   expected paused flag. Include a separate input-edge ablation: the same key
+   has no clock effect while the ordinary existing pointer control still
+   works, exact callable/binding restoration, and a released/repressed retry.
+   Exercise relevant unavailable/stale/focus/changed-session refusal and fresh
+   recovery without building an unrelated full-world matrix.
 
-These are one input-to-gameplay outcome, not separate cycles per digit, focus
-edge or missing screenshot. Native absence/refutation is a real outcome; never
-invent a native shortcut or silently replace this outcome with a PORT_ONLY-only
-binding. Local diagnostics/required dependencies remain in-plan; a materially
-invalidated native route warrants the standing early review and honest reselect.
+Local query, observer and required-input fixes remain in-plan. A documented
+native absence or material mismatch is useful evidence, not permission to
+fake success. If it invalidates this route, request the standing early review
+with actual results and an executable alternative; do not repeat blind keys.
 
 ## Observable acceptance
 
-- Retained source/runtime evidence establishes actual native digit input and
-  generated/selected reply correspondence on the bounded supported page(s).
-  Independent next-page/LastAnswer result, not command delivery alone, proves it.
-- The player-visible actual Tk keyboard action uses the existing current
-  generated choice consumer; both-scale page/transition and ordinary
-  owner/quest/diary/Journal progression match supported pointer behavior.
-  No claim of native actor admission, callback wire or general keyboard parity.
-- A single key press cannot answer a destroyed/old page or duplicate a grant;
-  relevant unavailable-digit/closed-or-stale-page/editable-or-secondary-focus
-  refusals preserve the supported session. Define PORT_ONLY press policy
-  explicitly where held/native scheduling is unknown. Keep ordinary J/pan/Q
-  behavior unchanged; no generic input-framework campaign.
-- Keyboard-edge ablation/restoration distinguishes actual connection from
-  UI-only labels. Restore exactly in the same session; ordinary pointer access
-  remains usable. Do not substitute quest drain/restart/source-parser ablation.
-- Freeze production/observer and finite ACTUAL consumed input population before/
-  after each run, including failures. Capture full original foreground process
-  identity before viewer/input, revalidate at mainloop/pre-restore and compare
-  afterward; target HWND/PID/foreground gates apply to keys as well as pointers.
-  Native artifacts/runs and port scales are serial, unique and immutable.
-- Readable whole-client sequential before/after/refused states and complete
-  ordinary control targets at both scales. Actual key receipt plus observed
-  transition matters; no source-text tests or private state success substitute.
-- Normal visible Quit, saved original mainloop return, destroyed root, zero
-  callback/harness errors, single existing clock poll/cancel and attributable
-  audio/input/cursor/foreground cleanup. No native audio cancellation claim.
+- Actual native action/result and same-instance running→paused→running
+  calendar behavior are evidenced with independent screenshots and measured
+  sample intervals. Exact tested key/context and limits are explicit.
+- The evidenced action reaches the existing calculated clock/session consumer
+  in the ordinary viewer, not only an observer flag or fixture. Both-scale
+  actual input, timed state observations and later generated dialogue/owner/
+  Journal continuation are joined on the final frozen revision.
+- One input cannot double-toggle through a stale callback or leak into a
+  destroyed/replaced session. Refused input preserves the supported state;
+  relevant lifetime/focus limits are explicit, PORT_ONLY where unobserved.
+- Separate input-edge ablation/exact restoration distinguishes action delivery
+  from a label or always-held clock. Ordinary pointer clock access and
+  numbered choices/J/pan/Q remain usable; do not substitute clock arithmetic
+  or a source-parser ablation for the action edge.
+- Pin production/observer and finite ACTUAL consumed inputs before consumption
+  and after each attempted route, including failure finalization. Account
+  cached/lazy/refused reads and generated outputs separately. Full original
+  foreground identity is captured before viewer/input, revalidated at
+  mainloop/pre-restore and compared afterward. Every input has HWND/PID/
+  foreground gates; native/port runs and scales are serial, unique, immutable.
+- Readable whole-client before/after/refused states and complete ordinary
+  controls at both scales. Visible Quit, saved original mainloop return,
+  destroyed root, zero callback/harness errors, one ordinary clock poll/cancel
+  and attributable cursor/foreground/audio cleanup. No native audio-stop claim.
 
-Default runs relevant existing contract tests for changes and the actual
-consumer; add permanent tests only for meaningful behavior/invariants. Update
-replay/README.md with evidenced keys, supported contexts and PORT_ONLY limits.
-Optimization UNMEASURED; no perf target or speculative framework needed.
+Default runs relevant existing contract tests after implementation and exercises
+the actual consumer; permanent tests only for meaningful behavioral boundaries.
+Update replay/README.md with proven input, consumer behavior and exact limits.
+Optimization UNMEASURED; no performance or framework objective.
 
 ## Boundaries, review and safety
 
-No C058 restart/refusal-image acceptance repair, native New Game/world reset,
-C056/C052 HUD/Journal matrix, C053 clock receipt repair, C042 checkpoint
-acceptance or parked actor/appearance/trade/removal campaign. No unrestricted
-VM, outgoing wire reconstruction, natural admission, equipment/combat/travel
-or global keyboard remapping. Recover only dependencies needed by this action.
+No C053 receipt repair/reclassification, C058 restart/refusal-image repair,
+C056/C052 HUD/Journal matrix, C042 checkpoint matrix, actor-admission,
+appearance, equipment/combat/trade/removal or travel campaign. No whole-game
+scheduler, time-speed control, audio cancellation, native save/world freeze,
+global keyboard remapping or assumed pause shortcut. Reuse existing controls
+where semantics match; do not manufacture another pause engine.
 
-Review after four new starts/by1249, or early ONLY on achieved outcome,
+Review after four new starts/by1255, or early ONLY on achieved outcome,
 materially invalidated route/scope, necessary protected-file change or repeated
-equivalent failures with no useful in-plan alternative. Default may fix local
-queries/harnesses and follow callers without review per obstacle. At ten starts
-close honestly; never rename/drop starts/relax acceptance to obtain more budget.
+equivalent failures with no useful in-plan alternative. At ten TOTAL starts,
+close honestly/reselect; no rename, dropped starts or weakened acceptance.
 
-Resolve paths through automation.host_paths; guard each mutation under
-project_root/outside all protected roots, native/runtime writes only under
+Resolve paths through automation.host_paths. Guard every mutation inside
+project_root/outside configured protected roots; game/runtime writes only
 runtime/disposable/work. Shared STOP/mode/single-primary/accounting/review/
-reporting gates unchanged; only operator clears STOP. No new approval, role
-mapping, driver, watcher or second primary. UA-C023-ATTACH optional/dormant;
-UA-OMO-VERSION fulfilled; no user-only prerequisite.
+reporting gates unchanged. Only operator clears STOP; no new approval,
+role mapping, driver, watcher or second primary. UA-C023-ATTACH optional/
+dormant; UA-OMO-VERSION fulfilled. No user-only prerequisite at selection.
 
 ## Parent activation and required closed-cycle reporting
 
-Review:reviews/review-RE-C058-r3.md; genuine-cycle archives:
-reviews/archive/RE-C058/task-plan-r3.md, iteration-reports.md, closure.json.
-Recovery:reviews/transitions/RE-C058-to-RE-C059.pre-transition.json.
-Ready receipt LAST:reviews/transitions/RE-C058-to-RE-C059.json.
-Required reporter input:reviews/archive/RE-C058/reporter-inputs.json.
+Review: reviews/review-RE-C059-r3.md. Genuine-cycle archives:
+reviews/archive/RE-C059/task-plan-r3.md, iteration-reports.md, closure.json.
+Recovery: reviews/transitions/RE-C059-to-RE-C060.pre-transition.json.
+Ready receipt LAST: reviews/transitions/RE-C059-to-RE-C060.json.
+Required reporter input: reviews/archive/RE-C059/reporter-inputs.json.
 
-Default verifies actual fresh specialist bridge role/identity/success/usage/result,
-binds real agent_id, runs verify-transition, aligns STATE/sole NEXT at1245
-(C058 CLOSED PARTIAL; real1245 milestone and precise visual gap), then activate.
-ONE fresh verified re-results-reporter @task must report closed C058 with fresh
-parent-clock recorded_utc and be acknowledged before C059 RE. Re-read live gates
-before first begin1246. Reviewer does not edit STATE/status/RESULTS_RU/LOOP/
-implementation/evidence or launch runtime/RE/tests/builds/agents/staging/commit.
+Default verifies actual fresh specialist bridge role/identity/success/usage/
+nonempty result, binds real agent_id, verifies transition, aligns STATE/sole
+NEXT at1251 (C059 CLOSED COMPLETED within bounded limits; C060 native action/
+calendar contract FIRST), then activates. ONE fresh verified
+re-results-reporter @task reports genuinely closed C059 with fresh parent-clock
+recorded_utc and is acknowledged before C060 RE. Re-read live gates before
+begin1252. Reviewer does not edit STATE/status/RESULTS_RU/implementation/evidence
+or launch runtime/RE/tests/builds/agents/staging/commit. LOOP is unchanged.

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C059",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "review_baseline": 1250,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r2.md",
+      "sha256": "677eb8e7105a880c31eadb932fa721d76fbea3a2586624215b020d6ac1dbd9a2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports-through-r2.md",
+      "sha256": "c51ece8b895559edda002549115ca69f58a84eb7a37f0ae87a745ef6323bd4d1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C059/revision2-closure.json",
+      "sha256": "c41fa5a0c179c43bbb3f3497734f301684f899959d0d55fa489a3a4d283d7b54"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "old_global_plan_sha256": "2518fe35c9c1e39bf2b99abc7fd767ba44ff3dd6da55b034472c9eb7d622cee1",
+  "old_user_actions_sha256": "70be356dbd2850798f7272e7800d6a9818f0d03316b24d405aa1da4b445391b5",
+  "state_sha256": "befe2c0ab2847a1201f4babc6bcfe88cda20ed1bb1b368acd546837431c890d7",
+  "workflow_status_sha256": "691b29502a6f59ff950d5ab23076d383ea2329fcfc1bac558957cb7ed7c3e34f",
+  "ready_receipt": "reviews/transitions/RE-C059-r2-to-r3.json",
+  "note": "One existing pending achieved-outcome review; status untouched. Preserve all bytes after REPORTS first metadata line. Default owns factual correction of evidence/STATE overclaim after owner files settle; canonical reports are not rewritten. No cycle close, reporting or activation."
+}

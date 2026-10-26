@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "title": "C059 scale1 real-Tk Win32 key2 attempt",
+  "cycle": "RE-C059 r2/G1",
+  "iteration": 1249,
+  "started_utc": "2026-10-26T11:56:29.941648+00:00",
+  "status": "PARTIAL_BOUNDED_ROUTE_FAILURE",
+  "observation_status": "CAPTURED",
+  "missing_contract_resolution": "KEY2_SCALE1_OBSERVED; JOINED_ACCEPTANCE_NOT_MET",
+  "outcome": "partial",
+  "checks": [
+    "Recovered the existing Iteration1249 begin; no duplicate begin. No GoldenLand game, DXWnd, or autonomous continuation was launched.",
+    "The retained actual Win32 real-Tk route exercised scan code 0x03 (top-row digit2) against current selectable key 0x31AD on the second selectable row. Input receipt records SendInput down/up count2, scan_code 0x03, calculated_current_row 0x31ad, and digit2. The next actual page was observed as keys [0x31B3,0x31B4,0x3AAD], proving the key2 transition at requested scale1.",
+    "The subsequent scale1 route preserved refusal checks, stale callback refusal, key-edge ablation (digit1 suppressed), pointer positive control, exact key binding restoration, pointer continuation and terminal key1. It reached the settled calculated state with owner reference1019 count1, quest/diary root482 dated [1124,5,11], child483, and no pending quest notification.",
+    "The actual J input did not open the expected visible dated Journal; earned_journal_opened raised `actual J did not open the dated earned Journal`. The harness marked scale1 failed and stopped before scale2. Do not claim joined consumer acceptance or key2 acceptance at both scales.",
+    "This attempt retained only the prior six selected production-module hashes and seven full PAK archive before/after hashes. It did not yet measure the full actually loaded project-module/input population or observe the single clock schedule/cancel and audio worker cleanup required by the active plan. Those gates remain open."
+  ],
+  "limitations": [
+    "Single scale1 observation only; key2 at scale2 is untested.",
+    "The attempted route failed at visible Journal acceptance; no Journal screenshot or successful Journal event was captured.",
+    "The source population pin is not exhaustive and the clock/audio lifecycle gates were not observed. C059 remains open and the whole project remains incomplete."
+  ],
+  "verification": [
+    "`python runs/iteration1249-c059-joined-consumer/viewer_verify.py` executed the real Tk route and returned exit code1 with status failed; its manifest and per-scale evidence record the key2 SendInput and subsequent page transition, followed by the Journal failure.",
+    "Directly inspected `runs/iteration1249-c059-joined-consumer/attempt1/scale1-win32-digit-consumer/closed-after-settlement.png`; it shows the settled gameplay viewer, not the expected Journal window."
+  ],
+  "artifacts": {
+    "manifest": "runs/iteration1249-c059-joined-consumer/attempt1/manifest.json",
+    "route_manifest": "runs/iteration1249-c059-joined-consumer/attempt1/scale1-win32-digit-consumer-manifest.json",
+    "harness": "runs/iteration1249-c059-joined-consumer/viewer_verify.py",
+    "closed_state_screenshot": "runs/iteration1249-c059-joined-consumer/attempt1/scale1-win32-digit-consumer/closed-after-settlement.png"
+  }
+}

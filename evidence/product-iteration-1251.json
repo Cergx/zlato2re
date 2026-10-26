@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "title": "C059 finite consumed-input freeze joined to actual Win32 Tk consumer",
+  "cycle": "RE-C059 r3/G1",
+  "iteration": 1251,
+  "started_utc": "2026-10-26T13:05:54.250303+00:00",
+  "status": "COMPLETED_BOUNDED_INPUT_FREEZE_AND_TWO_SCALE_PORT_ONLY_ROUTE; C059_ACCEPTANCE_PENDING_INDEPENDENT_REVIEW",
+  "observation_status": "CAPTURED",
+  "missing_contract_resolution": "FINITE_ACTUAL_CONSUMED_INPUTS_PINNED_AND_BRACKETED_FOR_SETUP_AND_BOTH_ROUTES",
+  "outcome": "completed",
+  "checks": [
+    "Recovered the existing Iteration1251 begin recorded once at 2026-10-26T13:05:54.250303+00:00; no duplicate begin. Workflow accounting remains 6/10 C059 starts, one of three since review baseline1250, with review due by1253. No GoldenLand game, DXWnd, or autonomous continuation was launched.",
+    "Preserved all unique failed harness attempts. Attempt1 stopped before observer/Tk on a redirected-prior-manifest path error; attempt2 stopped before Tk when setup audit found missing dialogue_entry.py and directory-inventory inputs; attempt3 ran only scale1, then failed closed because the replay directory listing was not yet in the preflight inventory. Each failure and its output remains under runs/iteration1251-c059-input-freeze/.",
+    "Attempt4 built a finite, host-config-resolved preflight: 119 file paths hashed before consumer execution, including 36 project module source identities, evidence/scenario JSON and screenshots, all configured save slots, Client.dll, runtime/disposable/base/game/dare.dll and the seven configured PAK archives; Save, automation, replay and run-output directory membership were separately inventoried. All output destinations were verified inside project_root and outside configured protected roots.",
+    "The audit hook observed filesystem open and directory-list events from viewer startup/imports through setup and separately during each actual route. Setup recorded59 events,38 unique expected read paths and2 expected directory reads. Scale1 recorded277 route events,85 unique expected read paths,21 generated-output reads and30 generated-output writes. Scale2 recorded254 events,63 unique expected read paths,21 generated-output reads and30 generated-output writes. No unexpected read, write, or directory read remained.",
+    "Before and after each route, every pinned file/directory identity matched the preflight; module source state had no unexpected or mismatched entries. Both routes recorded equal before/after input state, unchanged configured archive hashes, clean exit, returned original mainloop, restored cursor/foreground, no callback/harness errors, and successful source/harness identity checks. Each scale's DARE worker collection completed and removed its generated run directories; one explicitly closed worker per scale returned code1, so no native audio-stop/completion semantics are claimed.",
+    "The serial actual-Tk PORT_ONLY route passed at fitted scales1/2: real Win32 top-row key input reached the current generated reply, advanced the displayed page, and followed the existing pointer, refusal, binding-ablation/restoration, owner/dated diary and visible Journal arms. The visible screenshots were inspected at both scales. The manifest records all acceptance assertions true and status pass.",
+    "C059 remains open; this run proves the bounded actual-Tk consumer path and its audited consumed-input population, not native-game callback/wire behavior, actor admission, or whole-project completion. No production, permanent-test, game-interaction preset, or model-role changes were made."
+  ],
+  "limitations": [
+    "The exercised reply consumer is the existing PORT_ONLY fitted Tk viewer. Native numbered-key routing/admission and native callback/wire semantics are not established by this iteration; retained earlier native evidence remains separate.",
+    "The Python audit hook covers observed file-open and directory-list operations beneath project_root and the configured protected roots; Windows loader internals and OS libraries outside these roots were not surveyed. The configured DARE DLL was independently hash-pinned before/after each route and its backend workers were observed, not claimed as a native-game load.",
+    "The bounded C059 cycle verdict remains acceptance false pending independent lifecycle review; this iteration does not close the cycle or complete the project."
+  ],
+  "verification": [
+    "python runs/iteration1251-c059-input-freeze/viewer_verify_attempt4.py completed from 2026-10-26T13:30:49.461132+00:00 to 2026-10-26T13:31:18.556214+00:00; its manifest reports status pass and errors [].",
+    "The final manifest records setup and both route audits valid; preflight before/after and route stability true; zero unexpected reads, writes or directory reads; no unexpected/mismatched loaded project modules; archive inputs stable; all frozen-input and two-scale consumer assertions true.",
+    "Inspected the actual after-key1-current-row-next-page and earned Journal screenshots at fitted scales1 and2; both show the expected visible Tk surface."
+  ],
+  "artifacts": {
+    "builder": "runs/iteration1251-c059-input-freeze/build_harness.py",
+    "observer": "runs/iteration1251-c059-input-freeze/input_freeze_observer.py",
+    "final_viewer": "runs/iteration1251-c059-input-freeze/viewer_verify_attempt4.py",
+    "final_preflight": "runs/iteration1251-c059-input-freeze/preflight_attempt4.json",
+    "final_manifest": "runs/iteration1251-c059-input-freeze/attempt4/manifest.json",
+    "scale1_manifest": "runs/iteration1251-c059-input-freeze/attempt4/scale1-win32-digit-consumer-manifest.json",
+    "scale2_manifest": "runs/iteration1251-c059-input-freeze/attempt4/scale2-win32-digit-consumer-manifest.json",
+    "scale1_next_page": "runs/iteration1251-c059-input-freeze/attempt4/scale1-win32-digit-consumer/after-key1-current-row-next-page.png",
+    "scale2_next_page": "runs/iteration1251-c059-input-freeze/attempt4/scale2-win32-digit-consumer/after-key1-current-row-next-page.png",
+    "scale1_journal": "runs/iteration1251-c059-input-freeze/attempt4/scale1-win32-digit-consumer/journal-earned-opened-by-j.png",
+    "scale2_journal": "runs/iteration1251-c059-input-freeze/attempt4/scale2-win32-digit-consumer/journal-earned-opened-by-j.png"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1251
+  }
+}

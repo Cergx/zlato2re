@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_retained_artifact_verification",
+  "cycle_id": "RE-C059",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "review_baseline": 1248,
+  "N": 3,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "completed_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "unfinished_iterations": [],
+  "canonical_report_tail_byte_identical": true,
+  "report_reset": false,
+  "original_observable_acceptance_text_unchanged": true,
+  "archives_byte_exact": true,
+  "state_unchanged": true,
+  "workflow_status_unchanged": true,
+  "state_sha256": "ff5f2a59c4e35abf03ab66cc30414aff4b601385ed78d8f3c41bf58ead6dab3f",
+  "workflow_status_sha256": "c64958dfea3e5ae1a4b6004cd13432a880cb966a12947d9639249c3257bd13c4",
+  "evidence_sha256": {
+    "evidence/product-iteration-1246.json": "7d2fcce8856de694acb94409eb1cce150473fc331605cf269ac1753e972cf3b4",
+    "evidence/product-iteration-1247.json": "8a1deac911b1148140579cf579b89bc860cbe12d4759c25873ffe2e16c84eafa",
+    "evidence/product-iteration-1248.json": "afb5fc3dddcef20097c17608f4ebf8bbb486f78ec975c29d2f7c86ca7f8d5ef3",
+    "runs/iteration1248-c059-input-consumer/attempt7/manifest.json": "2a5ae4bfe004a198802dba27ab0e78e79f8a521e55b2bc9b8fff8d3a672b31e2"
+  },
+  "recorded_event_and_journal_images_hash_checked": 42,
+  "current_six_source_pins_match": true,
+  "current_observer_pin_matches": true,
+  "recorded_seven_archive_before_after_maps_match_both_scales": true,
+  "full_actual_consumed_population_proven": false,
+  "actual_win32_key2_in_attempt7": false,
+  "timer_audio_observer_receipts_in_attempt7": false,
+  "hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "677eb8e7105a880c31eadb932fa721d76fbea3a2586624215b020d6ac1dbd9a2",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2518fe35c9c1e39bf2b99abc7fd767ba44ff3dd6da55b034472c9eb7d622cee1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "70be356dbd2850798f7272e7800d6a9818f0d03316b24d405aa1da4b445391b5",
+    "AUTONOMOUS_RE_REPORTS.md": "59111c4756ce49cead8d74dbff60aef798fd61e90fae1b7c342184ae0754aba2",
+    "reviews/review-RE-C059-r1.md": "8a6c5d7065636329d6053b16e993815aad04d621bb18a99476486adea836237c"
+  },
+  "verification_scope": "Selective retained source/JSON/images, accounting, byte preservation and digest checks. No tests/builds/runtime/RE/new agent/staging/commit or official lifecycle application; parent verifies bridge and runs verify-revision/revise after owner completion."
+}

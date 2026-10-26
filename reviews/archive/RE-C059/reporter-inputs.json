@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C059",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1246,
+    1251
+  ],
+  "iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251
+  ],
+  "archived_plan_path": "reviews/archive/RE-C059/task-plan-r3.md",
+  "archived_plan_sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222",
+  "archived_reports_path": "reviews/archive/RE-C059/iteration-reports.md",
+  "archived_reports_sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355",
+  "closure_path": "reviews/archive/RE-C059/closure.json",
+  "closure_sha256": "17132fd0a9c76c9296269ed7b4aab1cdd8a8f6ddf4d5320d75660812bd5cb398",
+  "review_path": "reviews/review-RE-C059-r3.md",
+  "review_sha256": "9e9c300b11d4978136b07aa37bdcaa850318aa969557c8d6278767719f8b30d8",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C060",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "evidence/product-iteration-1246.json",
+    "evidence/product-iteration-1247.json",
+    "evidence/product-iteration-1249.json",
+    "evidence/product-iteration-1250.json",
+    "evidence/product-iteration-1251.json",
+    "runs/iteration1246-c059-kotar-digit/observation.json",
+    "runs/iteration1251-c059-input-freeze/attempt4/manifest.json",
+    "runs/iteration1251-c059-input-freeze/preflight_attempt4.json",
+    "runs/iteration1251-c059-input-freeze/attempt2/setup-input-audit-failure.json",
+    "runs/iteration1251-c059-input-freeze/attempt3/manifest.json"
+  ],
+  "required_report_content": [
+    "C059 CLOSED COMPLETED finalr3/G1, original bounded acceptance_met:true, project_complete:false. All six canonical starts1246–1251 preserved: five COMPLETED, PARTIAL1249, no unfinished IDs; four hard-ceiling starts intentionally unused.",
+    "Native1246 DIK_1/DIK_2 actual page/LastAnswer transitions separately support the input mapping.1247 integrates only current generated row1/2 via the ordinary callback/epoch consumer, with PORT_ONLY focus/release policy.",
+    "1251 attempt4 final serial actual Win32 Tk scale1/2 route passes key1/key2, pointer control, binding-only ablation/exact restoration/repressed retry, refusals, owner1019/dated visible Journal and clean attributable teardown.",
+    "119 preflight FILE identities before project consumer imports, setup plus per-route measured reads and directory inventories, stable pre/post identities, generated outputs separated; not119 distinct gameplay resources or whole-host/OS-loader census.",
+    "Preserve1249 PARTIAL and exact1251 COMPLETED;1250 canonical COMPLETED milestone keeps its historically qualified input-freeze assertion.1251 failed attempts1–3 and all older failures/corrections remain; no retroactive pin fabrication.",
+    "Calculated/admitted/PORT_ONLY consumer is not native callback/wire, natural actor admission, general physical/numpad/layout input parity or native audio-stop/completion. Optimization unmeasured; other parked verdicts unchanged.",
+    "Successor direction only: C060r1/G1/N4,first1252, native pause-action/calendar contract FIRST, then existing calculated clock/session integration. No assumed key and no repair/reclassification of C053 PARTIAL."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine C060 transition activation; ONE fresh existing re-results-reporter @task through bridge. Reviewer does not dispatch.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies recorded_utc from system clock immediately before dispatch. Existing complete result is no-op; preserve timestamp on retry/repair.",
+    "Write one unique complete RESULTS_RU cycle_result for RE-C059, usually60–120 Russian words; no plans/STATE/evidence/implementation/runtime/agents/continuation.",
+    "Parent verifies exact bridge role/definition/success/actual usage/nonempty result and unique complete result; then reported --cycle RE-C059 before first C060 RE."
+  ]
+}

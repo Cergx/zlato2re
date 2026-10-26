@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C059-to-RE-C060",
+  "closed_cycle": "RE-C059",
+  "next_cycle": "RE-C060",
+  "review_path": "reviews/review-RE-C059-r3.md",
+  "review_sha256": "9e9c300b11d4978136b07aa37bdcaa850318aa969557c8d6278767719f8b30d8",
+  "next_plan_sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d",
+  "global_plan_sha256": "57103b8145ca9accdc87f064977616e861ea34af4bd34dfc871f385ea3bdc943",
+  "user_actions_sha256": "a82e8055e65468c4f77d5e032bd538470aa7087e512f7f8aaca804103f69ecf1",
+  "reports_sha256": "a75083adfa2ffe30a6b514585ecab21a539329e594a2a5baaf6562e52ab9397c",
+  "closure_path": "reviews/archive/RE-C059/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r3.md",
+      "sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports.md",
+      "sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C059/closure.json",
+      "sha256": "17132fd0a9c76c9296269ed7b4aab1cdd8a8f6ddf4d5320d75660812bd5cb398"
+    }
+  ],
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 3,
+  "iteration_range": [
+    1246,
+    1251
+  ],
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251
+  ],
+  "counted_iterations": 6,
+  "unfinished_iterations": [],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_cycle_starts": 4,
+  "unused_final_interval_starts": 2,
+  "stale_accounting_reconciled_by": "reviews/archive/RE-C059/closure.json",
+  "next_revision": 1,
+  "next_type": "Native-backed pause input and calendar scheduling",
+  "next_global_milestone": "G1",
+  "baseline_iteration": 1251,
+  "review_baseline": 1251,
+  "review_budget": 4,
+  "first_unused_iteration": 1252,
+  "review_by_iteration": 1255,
+  "report_reset": true,
+  "reporter_required": true,
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C059/reporter-inputs.json",
+  "reporter_inputs_sha256": "c24ddb2441ad9a57912fd3c1a86b8a80d4114ed9e5b9e68fc9aa4015604dbd8d",
+  "verification_path": "reviews/archive/RE-C059/pre-reset-verification.json",
+  "verification_sha256": "ee3b23754349d1c72c992d85a200ce2388436f9e854c08af8596053bb41b8224",
+  "post_reset_verification_path": "reviews/archive/RE-C059/post-reset-verification.json",
+  "post_reset_verification_sha256": "bb42d84fedd74ace21dedd45f5ba0c5e035ee0b46e7ef5366e4f26e9b51c2fd7",
+  "recovery_path": "reviews/transitions/RE-C059-to-RE-C060.pre-transition.json",
+  "recovery_sha256": "e7044bb70816598df2585f83c06d1759e3afa5d5fb7b15244814828455e8f938",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "state_alignment": [
+    "Keep Iteration1251 and all canonical outcomes/lesson highwater136/count135. Record C059 CLOSED COMPLETED,acceptance_met:true,project_complete:false,6/10 starts preserved; retain1249 PARTIAL and exact1251 COMPLETED.",
+    "Qualify evidence1251 pending-review fields through the verified review; do not rewrite historical reports, prior missing-pin corrections or prior cycle verdicts.",
+    "Sole Current NEXT: verify bridge/transition, activate C060r1/G1/N4 baseline/review1251, verify and acknowledge ONE genuinely closed C059 reporter; then native pause-action and actual calendar contract FIRST before any port input mapping, first unused1252.",
+    "Keep native input evidence separate from calculated/admitted/PORT_ONLY consumer behavior. No callback/wire/admission/general layout/numpad/native audio completion upgrade.",
+    "Recheck live STOP/mode/single-primary/accounting/reporting before begin1252; no new user-only prerequisite or approval."
+  ],
+  "default_commands": [
+    "Verify fresh specialist bridge role/definition/success/actual usage/nonempty result; bind actual agent_id to pending review.",
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C059-to-RE-C060.json",
+    "Align factual STATE/sole NEXT and any review-pending factual evidence without rewriting owner plans/archives or canonical reports.",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C059-to-RE-C060.json",
+    "Dispatch ONE fresh existing re-results-reporter @task with fresh parent-clock recorded_utc and reviews/archive/RE-C059/reporter-inputs.json; verify bridge and complete unique result.",
+    "python tools/re_workflow.py reported --cycle RE-C059",
+    "Re-read live STOP/mode/single-primary/STATE/plan/status gates before first C060 begin1252."
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C059-r3.md",
+    "reviews/archive/RE-C059/task-plan-r3.md",
+    "reviews/archive/RE-C059/iteration-reports.md",
+    "reviews/archive/RE-C059/closure.json",
+    "reviews/archive/RE-C059/reporter-inputs.json",
+    "reviews/archive/RE-C059/pre-reset-verification.json",
+    "reviews/archive/RE-C059/post-reset-verification.json",
+    "reviews/transitions/RE-C059-to-RE-C060.pre-transition.json",
+    "reviews/transitions/RE-C059-to-RE-C060.json"
+  ],
+  "unchanged_surfaces": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "evidence",
+    "implementation",
+    "tests",
+    "runtime",
+    "operator model-role mappings and STOP"
+  ],
+  "verification_limits": "Retained source/JSON/image/hash/canonical-accounting review and read-only workflow validation only. No new viewer/game/debugger/RE experiment/tests/builds/agents/driver/staging/commit; parent independently verifies/applies transition and required reporting.",
+  "role_proof": "Parent verifies actual bridge role/definition/success/usage/result. Reviewer label is not execution proof."
+}

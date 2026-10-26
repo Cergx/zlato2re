@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C059",
+  "status": "superseded-revision",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1245,
+  "old_review_baseline": 1248,
+  "old_N": 3,
+  "review_baseline": 1250,
+  "next_N": 3,
+  "started_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250
+  ],
+  "completed_iterations": [
+    1246,
+    1247,
+    1248,
+    1250
+  ],
+  "partial_iterations": [
+    1249
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 5,
+  "interval_starts": [
+    1249,
+    1250
+  ],
+  "unused_interval_starts": 1,
+  "first_unused_iteration": 1251,
+  "review_by_iteration": 1253,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r2.md",
+      "sha256": "677eb8e7105a880c31eadb932fa721d76fbea3a2586624215b020d6ac1dbd9a2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports-through-r2.md",
+      "sha256": "c51ece8b895559edda002549115ca69f58a84eb7a37f0ae87a745ef6323bd4d1"
+    }
+  ],
+  "note": "The superseded r2 plan retains its historical three-start snapshot verbatim. Factual markers now account five starts, four completed milestones and partial1249. Attempt6 supports actual key2 and clock/audio cleanup but not the unchanged finite actual consumed-input freeze: direct scenario/capture/runtime binary inputs are unbracketed, and the dynamic module snapshot starts after viewer construction. Historical failure artifacts are not retroactively repaired."
+}

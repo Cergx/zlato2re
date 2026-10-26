@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "verified_before_report_reset",
+  "cycle_id": "RE-C059",
+  "next_cycle": "RE-C060",
+  "verbatim_plan_verified": true,
+  "verbatim_reports_verified": true,
+  "all_six_canonical_body_hashes_verified": true,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251
+  ],
+  "recorded_outcomes": {
+    "1246": "completed",
+    "1247": "completed",
+    "1248": "completed",
+    "1249": "partial",
+    "1250": "completed",
+    "1251": "completed"
+  },
+  "archived_final_plan_sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222",
+  "archived_reports_sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355",
+  "closure_sha256": "17132fd0a9c76c9296269ed7b4aab1cdd8a8f6ddf4d5320d75660812bd5cb398",
+  "review_sha256": "9e9c300b11d4978136b07aa37bdcaa850318aa969557c8d6278767719f8b30d8",
+  "next_plan_metadata": {
+    "cycle_id": "RE-C060",
+    "revision": 1,
+    "status": "active",
+    "type": "Native-backed pause input and calendar scheduling",
+    "global_milestone": "G1",
+    "baseline_iteration": 1251,
+    "review_baseline": 1251,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C059-r3.md"
+  },
+  "next_plan_sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d",
+  "global_plan_sha256": "57103b8145ca9accdc87f064977616e861ea34af4bd34dfc871f385ea3bdc943",
+  "user_actions_sha256": "a82e8055e65468c4f77d5e032bd538470aa7087e512f7f8aaca804103f69ecf1",
+  "retained_1251_manifest_sha256": "a98b40bce9d5cc2d5454d59af17ffe46fcf913328a09006a5bc1ec29dd3c1619",
+  "retained_1251_preflight_sha256": "6fddeb776db05b1b644cc839df583dc1023978062f95cfd47b0bf2c8872399ea",
+  "retained_event_image_hashes_verified": 42,
+  "factual_highwater": 1251,
+  "status_not_modified": true,
+  "implementation_or_runtime_not_executed": true
+}

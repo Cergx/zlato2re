@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "title": "C059 joined two-scale Win32 dialogue consumer acceptance",
+  "cycle": "RE-C059 r2/G1",
+  "iteration": 1250,
+  "started_utc": "2026-10-26T12:16:51.496639+00:00",
+  "status": "COMPLETED_BOUNDED_PORT_ONLY_CONSUMER_ROUTE; FULL_INPUT_FREEZE_UNPROVEN; C059_ACCEPTANCE_FALSE",
+  "observation_status": "CAPTURED",
+  "missing_contract_resolution": "BOUNDED_CONSUMER_BEHAVIOR_VERIFIED; ACTUAL_CONSUMED_INPUT_FREEZE_INCOMPLETE",
+  "outcome": "completed",
+  "checks": [
+    "Recovered the unique Iteration1250 begin at 2026-10-26T12:16:51.496639+00:00; no duplicate begin. No GoldenLand game, DXWnd, or autonomous continuation was launched.",
+    "Attempt6 completed the frozen real-Tk route at requested fitted scales1 and2. The actual Win32 input path sent the top-row digit2 to the current generated row 0x31AD on the evidenced two-row page and captured the following visible dialogue page at both scales. The previous separately observed native DIK_1/DIK_2 mapping remains the native-input evidence; this iteration proves the bounded PORT_ONLY Tk consumer path, not native callback/wire behavior.",
+    "Both serial routes retained the ordinary pointer choice as positive control, exercised no-current-page, unavailable-digit, editable-focus, secondary-window and stale-callback refusals, and disconnected only the root <Key> binding. With the binding disconnected, key1 had no effect while the same pointer choice worked; the original Tcl binding and callback were restored exactly and the released/repressed key route continued.",
+    "Both routes progressed through current-owner item1019, drained quest registration, diary root482 dated 1124-05-11 with child483, and opened then reopened the matching visible Journal entry `11.05.1124 Дорога в Марвию` by J. Screenshots show the actual visible consumer, not only widget text or private state.",
+    "Attempt6 reports clean visible Quit, saved mainloop return, destroyed roots, no callback/harness errors, restored cursor and original foreground identity. Its single existing clock chain recorded scale1 scheduled106/executed105/cancelled after#126 and scale2 scheduled108/executed107/cancelled after#255.",
+    "Both scale manifests record equal 34-entry project-module hash maps before target input and after mainloop, but the first snapshot is collected at viewer_verify.py:1061 after viewer construction; project-source loading before then is not fully covered. The manifests also record 1250 successful PAK read events per scale and stable host-config/seven archive maps. They do not record or bracket direct reads of the three scenario JSON files, the effective-capture JSON or configured DARE DLL. These are measured read-event counts, not a complete consumed-input census or 1250 distinct resources.",
+    "The PORT_ONLY DARE audio backend initialized and closed once per scale. At close each route collected all six workers and removed their run directories; five worker exit codes were0 and the final explicitly closed worker returned1 per scale. No native audio cancellation or completion claim is made.",
+    "The five failed Iteration1250 attempts remain preserved: attempt1 stopped before Tk on undefined `buttons`; attempt2 stopped before route input on clock-observer recursion (also exposed missing `native_visible_text`); attempt3 ran scale1 but did not capture a J event or open Journal; attempt4 stopped before Tk on omitted `_appearance_paks`; attempt5's Unicode SendInput produced `??` keysyms and no Journal. Attempt6 is the retained pass; no prior artifacts were overwritten.",
+    "Updated replay/README.md to document the new bounded acceptance and keep the existing PORT_ONLY, scene, native-wire, keyboard-layout and numpad limitations explicit. No product-code, tests, game-interaction preset, game runtime or model-role configuration changed."
+  ],
+  "limitations": [
+    "The actual keyboard consumer route is calculated PORT_ONLY Tk behavior; the independently retained native DIK_1/DIK_2 observations are the bounded native input contract. Native actor admission, callback/wire semantics, native diary behavior, general keyboard layout parity and numpad support remain unproven.",
+    "At attempt6 the Tk thread reported English HKL 0x04090409 before, during and after the J inputs; no layout switch occurred in that route. The separate earlier Russian-layout diagnostic belongs to a different probe and is not evidence that attempt6 switched the layout.",
+    "Iteration1250's completed route is a bounded PORT_ONLY milestone only. Full actual-consumed-input freeze and original C059 acceptance are NOT established. The independently verified r2-to-r3 revise_approach decision remains pending official lifecycle application; C059 stays open and the project remains incomplete.",
+    "Missing actual-input identity/read receipts include evidence/scenarios/startup-kotar.json, kotar-stage2-selection.json, kotar-dialogue-clear.json, evidence/rl5-hero-effective-capture.json and the configured runtime_base/game/dare.dll. Direct, cached, preflight/refusal and post-route reads/hashes are not fully bracketed; absence from the PAK observer is not evidence these inputs were not consumed."
+  ],
+  "verification": [
+    "python -m py_compile runs/iteration1250-c059-joined-observer/viewer_verify.py succeeded before attempt6.",
+    "python runs/iteration1250-c059-joined-observer/viewer_verify.py completed attempt6 from 2026-10-26T12:32:58.063652+00:00 to 2026-10-26T12:33:26.406956+00:00; its manifest reports status pass and errors [].",
+    "Directly inspected the actual key2/second-page screenshots and earned Journal screenshots at both scales."
+  ],
+  "artifacts": {
+    "manifest": "runs/iteration1250-c059-joined-observer/attempt6/manifest.json",
+    "scale1_manifest": "runs/iteration1250-c059-joined-observer/attempt6/scale1-win32-digit-consumer-manifest.json",
+    "scale2_manifest": "runs/iteration1250-c059-joined-observer/attempt6/scale2-win32-digit-consumer-manifest.json",
+    "harness": "runs/iteration1250-c059-joined-observer/viewer_verify.py",
+    "scale1_key2_page": "runs/iteration1250-c059-joined-observer/attempt6/scale1-win32-digit-consumer/phrase-31b3-before-ablation.png",
+    "scale2_key2_page": "runs/iteration1250-c059-joined-observer/attempt6/scale2-win32-digit-consumer/phrase-31b3-before-ablation.png",
+    "scale1_journal": "runs/iteration1250-c059-joined-observer/attempt6/scale1-win32-digit-consumer/journal-earned-opened-by-j.png",
+    "scale2_journal": "runs/iteration1250-c059-joined-observer/attempt6/scale2-win32-digit-consumer/journal-earned-opened-by-j.png"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1250
+  }
+}

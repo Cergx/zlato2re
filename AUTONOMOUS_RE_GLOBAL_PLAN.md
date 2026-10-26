@@ -264,14 +264,30 @@ images do not include it;changed-scene refusal is not a substitute. No product
 regression alleged;1245 remains canonically completed. All failures/corrections
 and finalr3 plan/reports archived verbatim;1242 misclaim/integrity failure stays.
 Review:reviews/review-RE-C058-r3.md. No C058r4 or renamed visibility campaign.
-**RE-C059r1/G1,N4**,baseline/review1245,zero starts,first1246/reviewby1249:
-recover actual native numbered-reply keyboard mapping,then connect evidenced
-input to existing current generated Kotar choice/owner/Journal consumers and
-verify actual serial both-scale keyboard/pointer/connection-restoration behavior.
-Printed numbered rows are NOT key proof;native mapping remains UNKNOWN.
-Distinct player input route,not C058/parked HUD/Journal/checkpoint repair.
-Required closed-C058 reporting/activation precedes1246;project incomplete,
-optimization unmeasured,no user-only blocker or new approval/role/driver gate.
+**RE-C059 CLOSED COMPLETED finalr3/G1,acceptance_met:true,1246–1251=6/10.**
+COMPLETED1246/1247/1248/1250/1251,PARTIAL1249,no unfinished IDs;
+baseline1245,final review1250/N3,intervals3/4+2/3+1/3,four starts unused.
+Native1246 DIK_1/DIK_2 joins the actual Win32 both-scale current-row consumer
+in1251 attempt4: pointer control,key-edge ablation/exact restore,focus/stale
+refusals,owner1019/dated Journal and clean clock/audio/foreground teardown.
+Finite119 FILE pins precede project-consumer startup; setup59 audit events,
+scale1 277/scale2 254 reconcile cached/lazy/refused reads and generated outputs.
+All pre/post states match; no unexplained access/module mismatch remains.
+42 event/Journal image hashes match. Not119 distinct gameplay resources,
+whole-host/OS-loader audit,native callback/wire,admission or keyboard parity.
+Prior1250 full-freeze overclaim and every failed attempt/report stay preserved;
+1249 stays PARTIAL,1251 COMPLETED. Final archives:reviews/archive/RE-C059/;
+review:reviews/review-RE-C059-r3.md. Optimization unmeasured.
+**RE-C060r1/G1,N4**,baseline/review1251,zero starts,first1252,reviewby1255:
+recover an actual native ordinary pause/resume action and measured calendar
+effect,then connect only that supported action to the existing L1_3 clock/
+dialogue/owner/Journal consumer. Key,context and native scheduling UNKNOWN;
+clock arithmetic and configured labels are not pause proof. No assumed key,
+second timer or full scheduler. C053 stays CLOSED PARTIAL: this is a new native
+input/scheduling contract,not renamed Hold acceptance or historical pin repair.
+All parked verdicts stay unchanged;no new approval,role mapping or driver.
+Required genuine closed-C059 reporter follows verified transition activation
+before1252. No user-only prerequisite;whole project remains incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -362,7 +378,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1235;parent aligns NEXT after verified C057 close/transition.
+STATE retains sole NEXT/high-water1251;parent aligns it after verified C059 closure/C060 transition.
 
 ## Objective and completion criteria
 
@@ -429,10 +445,13 @@ distinct ordinary fitted details navigation contract COMPLETED at5/10,not rename
 C056 proof.1235 joins one final observer/both scales/pre-viewer identity with the
 original route. C058's distinct explicit settled-boundary fresh L1_3 restart
 closes PARTIAL at10/10:behavior/control restoration supported,but original
-packaged-refusal visibility remains unproven and parked. C059 selects a distinct
-native-backed numbered-reply keyboard→existing-choice consumer,not a renamed
-restart matrix. Native digit mapping must be produced before integration;
-numbered labels alone do not establish it. Other parked verdicts stay unchanged.
+packaged-refusal visibility remains unproven and parked. C059's distinct
+native-backed numbered-reply keyboard→existing-choice consumer closes COMPLETED
+at6/10: native1246 plus1251's final serial both-scale route join actual key1/2,
+finite pre-consumption input pins,causal restoration/refusals and attributable
+timer/audio cleanup. General native input/admission remains unknown. C060
+selects a DISTINCT native pause-action/calendar contract,not C053 receipt repair.
+Other parked verdicts stay unchanged;whole project remains incomplete.
 
 ## Strategy and major blockers
 
@@ -1255,7 +1274,7 @@ checkpoint restoration or dismissal acceptance. Common STOP/mode/owner/accountin
 gates unchanged;only operator clears STOP. No user-only prerequisite,role/driver
 change,optimization claim or whole-project completion.
 
-### Current C058 close → C059 handoff
+### Historical C058 close → C059 handoff
 
 C058r3 reviewed after1245:close_partial,cycle_closed:true,acceptance_met:false,
 project_complete:false. ALL ten starts1236–1245 and canonical bodies preserved
@@ -1282,4 +1301,27 @@ relevant current-context refusals and one keyboard-edge disconnection/exact
 restoration. No new input framework,VM/wire/world admission or parked-matrix redo.
 Common STOP/mode/single-primary/accounting gates unchanged;only operator clears
 STOP. No user-only prerequisite,role/driver change or optimization claim.
+
+### Current C059 r1 → r2 in-cycle review
+
+Early achieved-outcome review at1248 found useful native and actual consumer
+milestones but incomplete ORIGINAL full acceptance. Decision:revise_approach,
+same C059/G1,cycle_closed:false,acceptance_met:false,project_complete:false.
+ALL three COMPLETED starts/reports1246–1248 preserved;original baseline1245,
+new review1248/N3,first1249/reviewby1251,3/10 consumed/seven ceiling starts left.
+Native DIK_1/DIK_2 and current-row integration stand;the common Win32 route must
+also use key2 on the evidenced two-row page,retain pointer/ablation/restoration/
+refusals/dated Journal,and observe finite actual consumed-input pins plus
+existing timer/audio cleanup. No native admission/wire or unrelated matrix work.
+
+Review:reviews/review-RE-C059-r1.md;verbatim r1 plan/pre-revision reports and
+cycle-open disposition:reviews/archive/RE-C059/. Recovery:
+reviews/transitions/RE-C059-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C059-r1-to-r2.json.
+Default verifies actual bridge role/identity/success/usage/result,binds agent_id,
+runs verify-revision,aligns factual STATE/sole NEXT at1248,then revise and live
+status/STOP/mode/single-primary gates before1249. No REPORTS reset,new cycle,
+closed-cycle reporter,activation,role/driver change or user approval prerequisite.
+Historical C058 reporting remains settled. Optimization unmeasured;LOOP unchanged.
+
 

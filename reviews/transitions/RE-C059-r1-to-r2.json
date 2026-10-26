@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C059-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C059",
+  "next_cycle": "RE-C059",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1248,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "review_path": "reviews/review-RE-C059-r1.md",
+  "review_sha256": "8a6c5d7065636329d6053b16e993815aad04d621bb18a99476486adea836237c",
+  "next_plan_sha256": "677eb8e7105a880c31eadb932fa721d76fbea3a2586624215b020d6ac1dbd9a2",
+  "global_plan_sha256": "2518fe35c9c1e39bf2b99abc7fd767ba44ff3dd6da55b034472c9eb7d622cee1",
+  "user_actions_sha256": "70be356dbd2850798f7272e7800d6a9818f0d03316b24d405aa1da4b445391b5",
+  "reports_sha256": "59111c4756ce49cead8d74dbff60aef798fd61e90fae1b7c342184ae0754aba2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r1.md",
+      "sha256": "77aee58812e4e2122ce92ed7c7df0472545fd76c0907f653ebea7837af4620e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports-through-r1.md",
+      "sha256": "23b55fff89a2f2189eae468da4530b1d7449d85034a74bfe0c5fa6a898a35cb3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C059/revision1-closure.json",
+      "sha256": "f4ef6af514f27ceb16a2091f82cbf07aa096fc8888b8366d07b3ec77914a3764"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C059/revision1-closure.json",
+  "disposition_sha256": "f4ef6af514f27ceb16a2091f82cbf07aa096fc8888b8366d07b3ec77914a3764",
+  "verification_path": "reviews/archive/RE-C059/revision2-verification.json",
+  "verification_sha256": "993ebb4b95f0fd3e4bee07270f3fb5311fa8da88ce05b86034328d611d533ae2",
+  "recovery_path": "reviews/transitions/RE-C059-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "28d5089f9f1de863b0ca1bc276f03d948c752ee1063a11a7d5fad6dc39c7ee3b",
+  "baseline_iteration": 1245,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 3,
+  "completed_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1249,
+  "review_by_iteration": 1251,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C058-to-RE-C059.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "unresolved_acceptance": [
+    "Both-scale actual Win32 key2/current second-row transition: attempt7 uses pointer0x31AD, not scan0x03.",
+    "Finite actual consumed-input pin population: selected six-file list omits executed dependencies; retain genuine seven archive hash support.",
+    "Observe existing single clock-poll/cancel and attributable PORT_ONLY audio cleanup; current clean root/mainloop/foreground/cursor receipts remain valid."
+  ],
+  "state_alignment": [
+    "Keep highwater1248 and all three canonical COMPLETED starts/reports1246-1248, unchanged lesson highwater136/count135, native input and port milestone facts.",
+    "Record independent review: original full acceptance unestablished; revise_approach in same C059r2/G1/N3, original baseline1245, review1248, first1249/reviewby1251,3/10 consumed/seven ceiling starts remain.",
+    "Qualify Iteration1248 full-cycle acceptance with missing actual Win32 key2, finite consumed-population pins and timer/audio observations; no product regression or retroactive milestone failure.",
+    "Sole NEXT after fresh bridge verification and official verify-revision/revise: audit remaining observer prerequisites, then one joined frozen serial scale1/2 current-key1/key2/pointer/ablation/restoration/refusal/owner/Journal route preserving original acceptance and observed cleanup.",
+    "No new native mapping run absent contradiction, no new cycle/activation/report reset/reporter or parked C058/C056/C052 repair; other historical verdicts unchanged."
+  ],
+  "default_commands": [
+    "Verify actual fresh bridge role/definition/success/usage/nonempty result; bind real agent_id in pending review under default ownership.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C059-r1-to-r2.json",
+    "Align factual STATE/sole NEXT at1248 using this receipt; preserve every canonical outcome/body.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C059-r1-to-r2.json",
+    "python tools/re_workflow.py status",
+    "Re-read live STOP/mode/single-primary/accounting gates before begin1249; commit only coherent owned changes after parent checks."
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C059-r1.md",
+    "reviews/archive/RE-C059/task-plan-r1.md",
+    "reviews/archive/RE-C059/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C059/revision1-closure.json",
+    "reviews/archive/RE-C059/revision2-verification.json",
+    "reviews/transitions/RE-C059-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C059-r1-to-r2.json"
+  ],
+  "unchanged_surfaces": [
+    "AUTONOMOUS_RE_LOOP.md",
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "implementation",
+    "evidence",
+    "runtime",
+    "specialist role mappings",
+    "STOP"
+  ],
+  "report_metadata_note": "Only first planning metadata line changes; every byte after its newline, including stale historical preamble and all three starts/reports, is unchanged. No reset.",
+  "verification_limits": "Selective retained source/JSON/images, accounting, byte preservation and digest checks. No tests/builds/runtime/RE/new agent/staging/commit or official lifecycle application; parent verifies bridge and runs verify-revision/revise after owner completion.",
+  "role_proof": "Parent bridge receipt alone establishes actual routed specialist invocation and usage; this label is not proof. No role/model changes."
+}

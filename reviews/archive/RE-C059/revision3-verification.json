@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_retained_artifact_verification",
+  "cycle_id": "RE-C059",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "review_baseline": 1250,
+  "N": 3,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250
+  ],
+  "completed_iterations": [
+    1246,
+    1247,
+    1248,
+    1250
+  ],
+  "partial_iterations": [
+    1249
+  ],
+  "unfinished_iterations": [],
+  "canonical_report_tail_byte_identical": true,
+  "report_reset": false,
+  "original_observable_acceptance_text_unchanged": true,
+  "archives_byte_exact": true,
+  "state_unchanged": true,
+  "workflow_status_unchanged": true,
+  "loop_unchanged": true,
+  "state_sha256": "befe2c0ab2847a1201f4babc6bcfe88cda20ed1bb1b368acd546837431c890d7",
+  "workflow_status_sha256": "691b29502a6f59ff950d5ab23076d383ea2329fcfc1bac558957cb7ed7c3e34f",
+  "evidence_sha256": {
+    "evidence/product-iteration-1246.json": "7d2fcce8856de694acb94409eb1cce150473fc331605cf269ac1753e972cf3b4",
+    "evidence/product-iteration-1247.json": "8a1deac911b1148140579cf579b89bc860cbe12d4759c25873ffe2e16c84eafa",
+    "evidence/product-iteration-1248.json": "afb5fc3dddcef20097c17608f4ebf8bbb486f78ec975c29d2f7c86ca7f8d5ef3",
+    "evidence/product-iteration-1249.json": "67221e810b90ff14ed18d4f9ab1b2bab3f51027400728f8d3dc6ea51489f0c67",
+    "evidence/product-iteration-1250.json": "e4d735e5097a05489629e6c2e0ec3c1be808727078d67cfe919d4f76ef38735b",
+    "runs/iteration1250-c059-joined-observer/attempt6/manifest.json": "cd0b37a51febe8ce48027ae4a29fa69259c1d2de63d08d87086863fdd11182eb"
+  },
+  "recorded_event_and_journal_images_hash_checked": 42,
+  "recorded_images_match": true,
+  "current_observer_sha256": "c7b5669035be7d7955fb20d0e76143bb5f47fc2d6c258ea7bf9a17fe72a9400e",
+  "route_observations": [
+    {
+      "scale": 1,
+      "modules": 34,
+      "module_maps_equal": true,
+      "pak_read_events": 1250,
+      "pak_archives": [
+        "engineres.pak",
+        "items.pak",
+        "levels.pak",
+        "persons.pak",
+        "scripts.pak",
+        "sdb.pak",
+        "sounds.pak"
+      ],
+      "clock": {
+        "initial_id": "after#1",
+        "initial_callback": "('2821203177408clock_tick', 'timer')",
+        "scheduled": 106,
+        "executed": 105,
+        "cancelled": [
+          "after#126"
+        ]
+      },
+      "clean_exit": true
+    },
+    {
+      "scale": 2,
+      "modules": 34,
+      "module_maps_equal": true,
+      "pak_read_events": 1250,
+      "pak_archives": [
+        "engineres.pak",
+        "items.pak",
+        "levels.pak",
+        "persons.pak",
+        "scripts.pak",
+        "sdb.pak",
+        "sounds.pak"
+      ],
+      "clock": {
+        "initial_id": "after#128",
+        "initial_callback": "('2820346427712clock_tick', 'timer')",
+        "scheduled": 108,
+        "executed": 107,
+        "cancelled": [
+          "after#255"
+        ]
+      },
+      "clean_exit": true
+    }
+  ],
+  "full_actual_consumed_population_proven": false,
+  "actual_win32_key2_both_scales": true,
+  "timer_audio_observations_retained": true,
+  "missing_input_receipts": [
+    "evidence/scenarios/startup-kotar.json",
+    "evidence/scenarios/kotar-stage2-selection.json",
+    "evidence/scenarios/kotar-dialogue-clear.json",
+    "evidence/rl5-hero-effective-capture.json",
+    "configured runtime_base/game/dare.dll"
+  ],
+  "input_observation_limits": [
+    "Dynamic .py population first sampled after viewer construction, not before startup consumption.",
+    "Oracle evidence JSON has single digest samples, not before/after route maps.",
+    "Pak.read records successful PAK member reads, not direct file reads or all cached/preflight consumption.",
+    "Historical absent failure pins cannot be backfilled."
+  ],
+  "hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3acde0e1a16c4a3ae244a0a5d9c32f2d43925bc568a469bff5c3b6718cfa4c1d",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "91f213e8b67fcaa671115ddfa633e7e1c8bf50a1240f7b8a4c502bcf8e8ffd23",
+    "AUTONOMOUS_RE_REPORTS.md": "4e2da91542733ffddd76eb1ff1a9dc32be6ec4a2b558aa6ab9ce37001d711760",
+    "reviews/review-RE-C059-r2.md": "5d685fca05e8d04a41f1f26f173e45731369dff01ceddaa08832eb09e1c05cec"
+  },
+  "verification_scope": "Selective retained source/JSON/images, canonical accounting, exact archive/report-tail/acceptance preservation and hashes; required read-only status returned review_pending. No tests/builds/formatters/runtime/RE/new agent/staging/commit or official lifecycle application. Default verifies actual bridge and verify-revision/revise after owner completion. Evidence/STATE correction is default-owned and pending.",
+  "current_six_source_pins_match": true,
+  "six_source_before_after_maps_match": true,
+  "recorded_archive_before_after_maps_match_both_scales": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C059",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "old_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "review_baseline": 1248,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r1.md",
+      "sha256": "77aee58812e4e2122ce92ed7c7df0472545fd76c0907f653ebea7837af4620e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports-through-r1.md",
+      "sha256": "23b55fff89a2f2189eae468da4530b1d7449d85034a74bfe0c5fa6a898a35cb3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C059/revision1-closure.json",
+      "sha256": "f4ef6af514f27ceb16a2091f82cbf07aa096fc8888b8366d07b3ec77914a3764"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "old_global_plan_sha256": "5dcbc7f85acbc2b636739efc03a3a3c14e6d7765f2b43dd349dca0f22d4420ae",
+  "old_user_actions_sha256": "870c0190b9305c315499cbbc18f87130f11aa87563175a7b8a18b6b0f582e58d",
+  "state_sha256": "ff5f2a59c4e35abf03ab66cc30414aff4b601385ed78d8f3c41bf58ead6dab3f",
+  "workflow_status_sha256": "c64958dfea3e5ae1a4b6004cd13432a880cb966a12947d9639249c3257bd13c4",
+  "ready_receipt": "reviews/transitions/RE-C059-r1-to-r2.json",
+  "note": "Default retains pending status until bridge verification and official verify-revision/revise. Every byte after the active reports first metadata line must remain unchanged; no reporter for this revision."
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "verified_after_report_reset",
+  "closed_cycle": "RE-C059",
+  "next_cycle": "RE-C060",
+  "empty_active_reports_verified": true,
+  "active_report_header": {
+    "cycle_id": "RE-C060",
+    "revision": 1,
+    "review_baseline": 1251,
+    "N": 4
+  },
+  "active_reports_sha256": "a75083adfa2ffe30a6b514585ecab21a539329e594a2a5baaf6562e52ab9397c",
+  "byte_exact_archives_verified": true,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251
+  ],
+  "archived_final_plan_sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222",
+  "archived_reports_sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355",
+  "closure_sha256": "17132fd0a9c76c9296269ed7b4aab1cdd8a8f6ddf4d5320d75660812bd5cb398",
+  "review_sha256": "9e9c300b11d4978136b07aa37bdcaa850318aa969557c8d6278767719f8b30d8",
+  "next_plan_sha256": "af09ec3e66b077605a5440e658e139eebed1de08d184b63377215cc54ada487d",
+  "global_plan_sha256": "57103b8145ca9accdc87f064977616e861ea34af4bd34dfc871f385ea3bdc943",
+  "user_actions_sha256": "a82e8055e65468c4f77d5e032bd538470aa7087e512f7f8aaca804103f69ecf1",
+  "workflow_status_untouched": true,
+  "default_activation_and_closed_cycle_reporter_still_required": true
+}

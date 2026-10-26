@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C059",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1246,
+    1251
+  ],
+  "iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251
+  ],
+  "counted_starts": 6,
+  "finalized_reports": 6,
+  "completed_iteration_ids": [
+    1246,
+    1247,
+    1248,
+    1250,
+    1251
+  ],
+  "partial_iteration_ids": [
+    1249
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recorded_outcomes": {
+    "1246": "completed",
+    "1247": "completed",
+    "1248": "completed",
+    "1249": "partial",
+    "1250": "completed",
+    "1251": "completed"
+  },
+  "canonical_iteration_body_sha256": {
+    "1246": "c84114acb2632de954c5cb20f53efe3a70493370f9f3690178660fa71eee9230",
+    "1247": "741518acd71463fbff05d07a9018ffd05598b77f95bbc653f2bd5192fee3b3e3",
+    "1248": "308f363682a47776c137e7514d92dda96f27014e5fb238fd2d2ee2b870e64ab3",
+    "1249": "3e1eb0846214630c70ee9b0b17d5d1fad47a168b873dfdca94d0435d09539968",
+    "1250": "bd0e175cb8d3e63aeb9c74278c2ab89f3bcb272ac920a8d77801bd67d3d38610",
+    "1251": "43ab79aaff7760873058767872c10c6f17f3df8cd529d231f729010c2980856e"
+  },
+  "canonical_body_hashing_rule": "Universal-newline text, body.strip(), UTF-8 SHA256; final archives byte-exact.",
+  "durable_starts": [
+    {
+      "iteration": 1246,
+      "iteration_id": "Iteration1246",
+      "cycle_id": "RE-C059",
+      "started_utc": "2026-10-26T03:34:13.677761+00:00"
+    },
+    {
+      "iteration": 1247,
+      "iteration_id": "Iteration1247",
+      "cycle_id": "RE-C059",
+      "started_utc": "2026-10-26T04:15:43.306770+00:00"
+    },
+    {
+      "iteration": 1248,
+      "iteration_id": "Iteration1248",
+      "cycle_id": "RE-C059",
+      "started_utc": "2026-10-26T04:45:11.788945+00:00"
+    },
+    {
+      "iteration": 1249,
+      "iteration_id": "Iteration1249",
+      "cycle_id": "RE-C059",
+      "started_utc": "2026-10-26T11:56:29.941648+00:00"
+    },
+    {
+      "iteration": 1250,
+      "iteration_id": "Iteration1250",
+      "cycle_id": "RE-C059",
+      "started_utc": "2026-10-26T12:16:51.496639+00:00"
+    },
+    {
+      "iteration": 1251,
+      "iteration_id": "Iteration1251",
+      "cycle_id": "RE-C059",
+      "started_utc": "2026-10-26T13:05:54.250303+00:00"
+    }
+  ],
+  "baseline_iteration": 1245,
+  "review_baseline": 1250,
+  "N": 3,
+  "interval_iterations": [
+    1251
+  ],
+  "interval_starts_consumed": 1,
+  "unused_interval_starts": 2,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_cycle_starts": 4,
+  "revision_starts": {
+    "r1": {
+      "iterations": [
+        1246,
+        1247,
+        1248
+      ],
+      "N": 4
+    },
+    "r2": {
+      "iterations": [
+        1249,
+        1250
+      ],
+      "N": 3
+    },
+    "r3": {
+      "iterations": [
+        1251
+      ],
+      "N": 3
+    }
+  },
+  "stale_snapshot_reconciliation": "Final r3 plan snapshots starts1246–1250; active reports preamble snapshots zero r1 starts. Both archived verbatim. Six unique starts and six verified canonical bodies establish actual accounting; PARTIAL1249 and COMPLETED1251 preserved exactly. All r1/r2 dispositions remain historical, cycle_closed:false for those revisions.",
+  "outcome": "Original bounded native-backed numbered keyboard reply-to-existing Kotar consumer accepted: native1246, integration1247 and frozen actual Win32 serial scale1/2 route1251 attempt4 with finite consumed-input reconciliation, causal ablation/restoration, refusals, owner/dated Journal and clean attributable teardown.",
+  "review_path": "reviews/review-RE-C059-r3.md",
+  "review_sha256": "9e9c300b11d4978136b07aa37bdcaa850318aa969557c8d6278767719f8b30d8",
+  "preserved_files": [
+    {
+      "path": "reviews/archive/RE-C059/task-plan-r3.md",
+      "sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222"
+    },
+    {
+      "path": "reviews/archive/RE-C059/iteration-reports.md",
+      "sha256": "c5ca9a8827e7c12966707664c2b5d6b0ffc0de85610d88f2ea4735136c50f355"
+    }
+  ],
+  "retained_failure_history": [
+    "1249 PARTIAL: J did not open Journal and no scale2.",
+    "1250 COMPLETED milestone: r2 review qualified late module/direct JSON omissions; canonical report unchanged.",
+    "1251 attempts1–3 retained; path/setup/route input audit refusals are not successes.",
+    "All prior attempts and revision archives remain untouched."
+  ],
+  "remaining_limits": [
+    "Native callback/wire, natural actor admission, physical-key/numpad/general layout parity unsupported.",
+    "Tk focus/held policy, calculated owner/Journal, fitting and audio playback remain PORT_ONLY/admitted.",
+    "Audit is finite project/configured-root population, not OS/whole-host loader census.",
+    "Worker termination is not native audio cancellation/completion.",
+    "C053/C056/C058 and other parked verdicts unchanged; optimization unmeasured."
+  ],
+  "next_cycle": "RE-C060",
+  "next_plan_type": "Native-backed pause input and calendar scheduling",
+  "next_N": 4,
+  "next_baseline_iteration": 1251,
+  "first_unused_iteration": 1252,
+  "reporter_required": true,
+  "reporter_inputs": "reviews/archive/RE-C059/reporter-inputs.json"
+}

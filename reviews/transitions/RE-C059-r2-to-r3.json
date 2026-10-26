@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C059-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C059",
+  "next_cycle": "RE-C059",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "reviewed_revision": 2,
+  "next_revision": 3,
+  "next_type": "Native-backed numbered dialogue keyboard input",
+  "global_milestone": "G1",
+  "baseline_iteration": 1245,
+  "review_budget": 3,
+  "review_baseline": 1250,
+  "preserved_iterations": [
+    1246,
+    1247,
+    1248,
+    1249,
+    1250
+  ],
+  "completed_iterations": [
+    1246,
+    1247,
+    1248,
+    1250
+  ],
+  "partial_iterations": [
+    1249
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 5,
+  "prior_review_interval_starts": [
+    1249,
+    1250
+  ],
+  "prior_interval_budget": 3,
+  "unused_prior_interval_starts": 1,
+  "first_unused_iteration": 1251,
+  "review_by_iteration": 1253,
+  "review_path": "reviews/review-RE-C059-r2.md",
+  "review_sha256": "5d685fca05e8d04a41f1f26f173e45731369dff01ceddaa08832eb09e1c05cec",
+  "disposition_path": "reviews/archive/RE-C059/revision2-closure.json",
+  "disposition_sha256": "c41fa5a0c179c43bbb3f3497734f301684f899959d0d55fa489a3a4d283d7b54",
+  "next_plan_sha256": "32022407c2ef66378ad795ef0411db9606290aa2845efc6c29ffbd6362747222",
+  "global_plan_sha256": "3acde0e1a16c4a3ae244a0a5d9c32f2d43925bc568a469bff5c3b6718cfa4c1d",
+  "user_actions_sha256": "91f213e8b67fcaa671115ddfa633e7e1c8bf50a1240f7b8a4c502bcf8e8ffd23",
+  "reports_sha256": "4e2da91542733ffddd76eb1ff1a9dc32be6ec4a2b558aa6ab9ce37001d711760",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r2.md",
+      "sha256": "677eb8e7105a880c31eadb932fa721d76fbea3a2586624215b020d6ac1dbd9a2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports-through-r2.md",
+      "sha256": "c51ece8b895559edda002549115ca69f58a84eb7a37f0ae87a745ef6323bd4d1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C059/revision2-closure.json",
+      "sha256": "c41fa5a0c179c43bbb3f3497734f301684f899959d0d55fa489a3a4d283d7b54"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C059/revision3-verification.json",
+  "verification_sha256": "70caabca5a303efdc02f010df38d84a5dc78e322f7a3c8d40f9113103597519c",
+  "recovery_path": "reviews/transitions/RE-C059-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "25343ef9735c17988ac4ba9557277e46b6cc693123ef0473e2d5700f7a270172",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "application_owner": "default",
+  "unresolved_user_blocker": null,
+  "unresolved_acceptance_gates": [
+    "Finite actual consumed-input population lacks pre-consumption and post-route identity/read receipts: direct scenario/capture JSON, actual configured DARE backend and any remaining route inputs.",
+    "Dynamic project-module snapshot first occurs after viewer construction; cached/preflight/refusal reads and failure finalization are not fully reconciled."
+  ],
+  "state_alignment": [
+    "Keep Iteration1250 and its canonical completed milestone; keep partial1249 and all five starts/reports.",
+    "Explicitly qualify evidence/STATE full input-freeze and achieved-cycle overclaims; do not rewrite canonical report bodies.",
+    "Single Current NEXT: C059r3/G1 revise_approach, baseline1245/review1250/N3, first1251/review by1253,5/10 consumed and5 hard-ceiling starts remain.",
+    "Audit actual finite source/input paths before consumption, observe cached/lazy/refusal loads and finally-path post-route hashes, then retain the same frozen serial both-scale Win32 dialogue/owner/Journal route.",
+    "Reuse supported native1246 mapping, actual both-scale key2 and observed timer/audio teardown; no new native probe absent contradiction.",
+    "Preserve lesson highwater136/count135, historical parked verdicts, single-primary/STOP/mode and role mappings."
+  ],
+  "default_commands": [
+    "Verify completed bridge role/definition/identity/execution/usage/nonempty result and bind actual agent_id to the already pending review.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C059-r2-to-r3.json",
+    "Correct owned factual evidence/STATE assertions and align sole NEXT without editing strategic owner files or canonical report bodies.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C059-r2-to-r3.json",
+    "python tools/re_workflow.py status",
+    "No activate, report reset, closed-cycle reporter or further RE until verified revision and shared live gates pass."
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md"
+  ],
+  "created_paths": [
+    "reviews/review-RE-C059-r2.md",
+    "reviews/archive/RE-C059/task-plan-r2.md",
+    "reviews/archive/RE-C059/iteration-reports-through-r2.md",
+    "reviews/archive/RE-C059/revision2-closure.json",
+    "reviews/archive/RE-C059/revision3-verification.json",
+    "reviews/transitions/RE-C059-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C059-r2-to-r3.json"
+  ],
+  "unchanged_surfaces": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "implementation",
+    "evidence",
+    "all prior archives/transitions"
+  ],
+  "verification_limits": "Selective retained artifact/source/image/accounting/hashing and required read-only status only. No tests/builds/formatters/runtime/RE/continuation/new reviewer/advisor/staging/commit or official revision application. Canonical REPORTS tail byte-exact; acceptance text unchanged; old plan/reports archived byte-exact. Parent owns official bridge/lifecycle verification and factual corrections.",
+  "role_proof": "Actual existing OMP @slow role/identity/success/usage/result must be independently verified from the parent bridge receipt; this label is not execution proof."
+}

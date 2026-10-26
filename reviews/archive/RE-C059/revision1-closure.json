@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C059",
+  "status": "superseded-revision",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1245,
+  "old_review_baseline": 1245,
+  "old_N": 4,
+  "review_baseline": 1248,
+  "next_N": 3,
+  "started_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "completed_iterations": [
+    1246,
+    1247,
+    1248
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "first_unused_iteration": 1249,
+  "review_by_iteration": 1251,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C059/task-plan-r1.md",
+      "sha256": "77aee58812e4e2122ce92ed7c7df0472545fd76c0907f653ebea7837af4620e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C059/iteration-reports-through-r1.md",
+      "sha256": "23b55fff89a2f2189eae468da4530b1d7449d85034a74bfe0c5fa6a898a35cb3"
+    }
+  ],
+  "note": "Canonical completed milestone reports remain verbatim. Early achieved-outcome review found original full consumer acceptance incomplete: final Win32 route uses key1 only, finite consumed-source pins omit executed dependencies, and single clock-poll/cancel plus attributable audio cleanup are not observed. No product regression, cycle close, new cycle or accounting reset."
+}
