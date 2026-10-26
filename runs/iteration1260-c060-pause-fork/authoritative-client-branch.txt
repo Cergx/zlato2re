@@ -1,0 +1,118 @@
+input=authoritative_zlato2/Client.dll sha256=fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16 image_base=0x12000000
+
+[GetClientAPI] VA=0x120ca88c size=562 raw=0xca88c instructions=128 decoded_bytes=562
+
+[FUN_1204cb68_input_dispatch] VA=0x1204cb68 size=1528 raw=0x4cb68 instructions=470 decoded_bytes=1528
+
+[FUN_1205625c_ui_event] VA=0x1205625c size=5081 raw=0x5625c instructions=1417 decoded_bytes=5081
+
+[FUN_1205b068_event_notify] VA=0x1205b068 size=175 raw=0x5b068 instructions=53 decoded_bytes=175
+
+[FUN_120501b4_ui_state] VA=0x120501b4 size=197 raw=0x501b4 instructions=47 decoded_bytes=197
+
+[FUN_12059dac_ui_reset] VA=0x12059dac size=41 raw=0x59dac instructions=7 decoded_bytes=41
+
+[FUN_12089f94_menu_open] VA=0x12089f94 size=571 raw=0x89f94 instructions=169 decoded_bytes=571
+
+[FUN_1208a264_menu_close] VA=0x1208a264 size=261 raw=0x8a264 instructions=82 decoded_bytes=261
+
+[ui-event call sites]
+   0x120562d2: 8b 45 08                         mov eax, dword ptr [ebp + 8]
+   0x120562d5: 8b 50 04                         mov edx, dword ptr [eax + 4]
+   0x120562d8: 83 fa 27                         cmp edx, 0x27
+   0x120562db: 75 0d                            jne 0x120562ea
+   0x120562dd: 8b 0d ec 0b 11 12                mov ecx, dword ptr [0x12110bec]
+   0x120562e3: 6a 01                            push 1
+=> 0x120562e5: e8 aa 3c 03 00                   call 0x12089f94
+   0x120562ea: 8b 5d ec                         mov ebx, dword ptr [ebp - 0x14]
+   0x120562ed: 8b 75 f0                         mov esi, dword ptr [ebp - 0x10]
+   0x120562f0: 8b 7d e8                         mov edi, dword ptr [ebp - 0x18]
+   0x12057422: 8b 45 08                         mov eax, dword ptr [ebp + 8]
+   0x12057425: 8b 50 04                         mov edx, dword ptr [eax + 4]
+   0x12057428: 83 fa 27                         cmp edx, 0x27
+   0x1205742b: 0f 85 a1 00 00 00                jne 0x120574d2
+   0x12057431: 8b 0d ec 0b 11 12                mov ecx, dword ptr [0x12110bec]
+   0x12057437: 6a 01                            push 1
+=> 0x12057439: e8 56 2b 03 00                   call 0x12089f94
+   0x1205743e: e9 8f 00 00 00                   jmp 0x120574d2
+   0x12057443: 8b 45 08                         mov eax, dword ptr [ebp + 8]
+   0x12057446: 8b 50 04                         mov edx, dword ptr [eax + 4]
+
+[input-dispatch immediate 0x2b contexts]
+   0x1204cd10: 8b 0d 84 0b 11 12                mov ecx, dword ptr [0x12110b84]
+   0x1204cd16: 6a 00                            push 0
+   0x1204cd18: e8 af 09 03 00                   call 0x1207d6cc
+   0x1204cd1d: 8b 0d 48 0f 11 12                mov ecx, dword ptr [0x12110f48]
+=> 0x1204cd23: 6a 2b                            push 0x2b
+   0x1204cd25: 8b 01                            mov eax, dword ptr [ecx]
+   0x1204cd27: ff 50 14                         call dword ptr [eax + 0x14]
+   0x1204cd2a: 85 c0                            test eax, eax
+   0x1204cd2c: 0f 84 ac 00 00 00                je 0x1204cdde
+
+   0x1204cf0a: 6a 04                            push 4
+   0x1204cf0c: e8 47 a4 07 00                   call 0x120c7358
+   0x1204cf11: eb 1f                            jmp 0x1204cf32
+   0x1204cf13: 8b 0d 48 0f 11 12                mov ecx, dword ptr [0x12110f48]
+=> 0x1204cf19: 6a 2b                            push 0x2b
+   0x1204cf1b: 8b 01                            mov eax, dword ptr [ecx]
+   0x1204cf1d: ff 50 14                         call dword ptr [eax + 0x14]
+   0x1204cf20: 85 c0                            test eax, eax
+   0x1204cf22: 74 0e                            je 0x1204cf32
+
+
+[API host-supplied input-service field]
+   0x120ca939: c7 43 44 8c bf 0c 12             mov dword ptr [ebx + 0x44], 0x120cbf8c
+   0x120ca940: c7 43 48 88 c1 0c 12             mov dword ptr [ebx + 0x48], 0x120cc188
+   0x120ca947: c7 43 30 54 bd 0c 12             mov dword ptr [ebx + 0x30], 0x120cbd54
+   0x120ca94e: 8b 8a 8c 00 00 00                mov ecx, dword ptr [edx + 0x8c]
+   0x120ca954: 8b 82 90 00 00 00                mov eax, dword ptr [edx + 0x90]
+   0x120ca95a: 89 0d 4c 0f 11 12                mov dword ptr [0x12110f4c], ecx
+   0x120ca960: 8b 4a 14                         mov ecx, dword ptr [edx + 0x14]
+=> 0x120ca963: a3 48 0f 11 12                   mov dword ptr [0x12110f48], eax
+   0x120ca968: 8b 42 04                         mov eax, dword ptr [edx + 4]
+   0x120ca96b: a3 38 0f 11 12                   mov dword ptr [0x12110f38], eax
+
+[menu command dispatch windows]
+   0x12089fc3: 8b 0d 44 0f 11 12                mov ecx, dword ptr [0x12110f44]
+   0x12089fc9: c7 80 4c 04 00 00 00 00 00 00    mov dword ptr [eax + 0x44c], 0
+   0x12089fd3: 8b 11                            mov edx, dword ptr [ecx]
+=> 0x12089fd5: 6a 01                            push 1
+   0x12089fd7: 68 20 c4 12 12                   push 0x1212c420
+   0x12089fdc: ff 52 10                         call dword ptr [edx + 0x10]
+   0x12089fdf: ff b5 9c 01 00 00                push dword ptr [ebp + 0x19c]
+   0x12089fe5: 8b 0d 04 fd 10 12                mov ecx, dword ptr [0x1210fd04]
+   0x1208a338: 8b 0d 44 0f 11 12                mov ecx, dword ptr [0x12110f44]
+   0x1208a33e: c7 85 98 01 00 00 00 00 00 00    mov dword ptr [ebp + 0x198], 0
+   0x1208a348: 8b 01                            mov eax, dword ptr [ecx]
+=> 0x1208a34a: 6a 01                            push 1
+   0x1208a34c: 68 70 bc 12 12                   push 0x1212bc70
+   0x1208a351: ff 50 10                         call dword ptr [eax + 0x10]
+   0x1208a354: 8b 0d 48 0f 11 12                mov ecx, dword ptr [0x12110f48]
+   0x1208a35a: 8b 01                            mov eax, dword ptr [ecx]
+string 0x1212c420: gv_pause 1
+string 0x1212bc70: gv_pause 0
+
+[positive_controls]
+PASS: exact authoritative Client.dll hash, section-mapped spans fully decoded, event->menu call and both command-dispatch slots verified
+0x1204cf19: 6a 2b                            push 0x2b
+0x1204cf1d: ff 50 14                         call dword ptr [eax + 0x14]
+0x1204cf20: 85 c0                            test eax, eax
+0x1204cf22: 74 0e                            je 0x1204cf32
+0x1204cf85: e8 d2 92 00 00                   call 0x1205625c
+query_block 0x1204cf13: 8b 0d 48 0f 11 12                mov ecx, dword ptr [0x12110f48]
+query_block 0x1204cf19: 6a 2b                            push 0x2b
+query_block 0x1204cf1b: 8b 01                            mov eax, dword ptr [ecx]
+query_block 0x1204cf1d: ff 50 14                         call dword ptr [eax + 0x14]
+query_block 0x1204cf20: 85 c0                            test eax, eax
+query_block 0x1204cf22: 74 0e                            je 0x1204cf32
+query_block 0x1204cf24: 8b cd                            mov ecx, ebp
+query_block 0x1204cf26: e8 81 ce 00 00                   call 0x12059dac
+query_block 0x1204cf2b: 8b cd                            mov ecx, ebp
+query_block 0x1204cf2d: e8 82 32 00 00                   call 0x120501b4
+query_block 0x1204cf32: 83 c4 18                         add esp, 0x18
+query_block 0x1204cf35: 5b                               pop ebx
+query_block 0x1204cf36: 5d                               pop ebp
+query_block 0x1204cf37: 5f                               pop edi
+query_block 0x1204cf38: c3                               ret 
+query_block direct call targets: ['0x12059dac', '0x120501b4']
+PASS: this input-query block returns before the separate FUN_1205625c call

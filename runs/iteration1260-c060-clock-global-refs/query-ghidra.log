@@ -1,0 +1,111 @@
+2026-10-27 00:06:03 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-10-27 00:06:03 INFO  (LoggingInitialization) Using log file: C:\re\zlato2re\runs\iteration1260-c060-clock-global-refs\query-ghidra.log  
+2026-10-27 00:06:03 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-10-27 00:06:03 INFO  (Preferences) Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences  
+2026-10-27 00:06:03 INFO  (ClassSearcher) Searching for classes...  
+2026-10-27 00:06:04 INFO  (ClassSearcher) Class search complete (965 ms)  
+2026-10-27 00:06:04 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-10-27 00:06:04 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-10-27 00:06:04 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-10-27 00:06:04 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-10-27 00:06:05 INFO  (AnalyzeHeadless) Headless startup complete (2872 ms)  
+2026-10-27 00:06:05 INFO  (ClassSearcher) Class searcher loaded 60 extension points (20 false positives)  
+2026-10-27 00:06:05 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts  
+2026-10-27 00:06:05 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-10-27 00:06:05 INFO  (HeadlessAnalyzer) Opening existing project: C:\re\zlato2re\runs\iteration1260-c060-clock-global-refs\disposable-srv_p3-project\srv_p3  
+2026-10-27 00:06:05 INFO  (HeadlessProject) Opening project: C:\re\zlato2re\runs\iteration1260-c060-clock-global-refs\disposable-srv_p3-project\srv_p3  
+2026-10-27 00:06:08 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /Server.dll  
+2026-10-27 00:06:08 INFO  (HeadlessAnalyzer) REPORT: Execute script: GlobalDataRefs.java '0x14088E14'   
+2026-10-27 00:06:08 INFO  (HeadlessAnalyzer) SCRIPT: C:\re\zlato2re\tools\ghidra\GlobalDataRefs.java  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> ### GLOBAL DATA REFS 14088e14 ###  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1401b0c0 type=READ operand=1 function=1401afd0 FUN_1401afd0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1401b1bc type=READ operand=1 function=1401afd0 FUN_1401afd0 instruction=MOV EDX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1401b2b9 type=READ operand=1 function=1401b1fc FUN_1401b1fc instruction=MOV EBX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1404fa18 type=READ operand=1 function=1404f980 FUN_1404f980 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1404fa45 type=READ operand=1 function=1404f980 FUN_1404f980 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140279f2 type=READ operand=1 function=14027494 FUN_14027494 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140279ff type=READ operand=1 function=14027494 FUN_14027494 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14027aaa type=READ operand=1 function=14027494 FUN_14027494 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14027b9c type=READ operand=1 function=14027494 FUN_14027494 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14027bbf type=READ operand=1 function=14027494 FUN_14027494 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14027bde type=READ operand=1 function=14027494 FUN_14027494 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140160c5 type=READ operand=1 function=1401609c FUN_1401609c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14016217 type=READ operand=1 function=14016210 FUN_14016210 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1402a30a type=READ operand=1 function=1402a2a4 FUN_1402a2a4 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1402a73d type=READ operand=1 function=1402a2a4 FUN_1402a2a4 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1401606f type=READ operand=1 function=14015eb0 FUN_14015eb0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1401759d type=READ operand=1 function=1401757c FUN_1401757c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14057265 type=READ operand=1 function=1405719c FUN_1405719c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405744a type=READ operand=1 function=1405719c FUN_1405719c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140575ce type=READ operand=1 function=1405719c FUN_1405719c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405771a type=READ operand=1 function=1405719c FUN_1405719c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14057c7c type=READ operand=1 function=14057a2c FUN_14057a2c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14030016 type=WRITE operand=0 function=1402fdc0 FUN_1402fdc0 instruction=MOV [0x14088e14],EAX  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14030183 type=READ operand=1 function=1402fdc0 FUN_1402fdc0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14030192 type=READ operand=1 function=1402fdc0 FUN_1402fdc0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140306d3 type=READ operand=1 function=14030278 FUN_14030278 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140307b3 type=READ operand=1 function=14030278 FUN_14030278 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140307c6 type=WRITE operand=0 function=14030278 FUN_14030278 instruction=MOV dword ptr [0x14088e14],0x0  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14031cb1 type=READ operand=1 function=14031b64 FUN_14031b64 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14032372 type=READ operand=1 function=1403210c FUN_1403210c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140328d2 type=READ operand=1 function=140325fc FUN_140325fc instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1403295b type=READ operand=1 function=140325fc FUN_140325fc instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14032991 type=READ operand=1 function=140325fc FUN_140325fc instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140329ae type=READ operand=1 function=140325fc FUN_140325fc instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14033252 type=READ operand=1 function=14033214 FUN_14033214 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1404fb16 type=READ operand=1 function=1404f980 FUN_1404f980 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1404fb93 type=READ operand=1 function=1404f980 FUN_1404f980 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140297f7 type=READ operand=1 function=140294a0 FUN_140294a0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14029815 type=READ operand=1 function=140294a0 FUN_140294a0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14029850 type=READ operand=1 function=140294a0 FUN_140294a0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140298c9 type=READ operand=1 function=140294a0 FUN_140294a0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140298e1 type=READ operand=1 function=140294a0 FUN_140294a0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 140298f6 type=READ operand=1 function=140294a0 FUN_140294a0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14059214 type=READ operand=1 function=140591b8 FUN_140591b8 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405a006 type=READ operand=1 function=14059f6c FUN_14059f6c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405a261 type=READ operand=1 function=1405a21c FUN_1405a21c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14058e59 type=READ operand=1 function=14058de0 FUN_14058de0 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040dab type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040dd1 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040e01 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040e10 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040e4d type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040e85 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040ea0 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040ee5 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040f21 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14040f91 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405cbc4 type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14018519 type=READ operand=1 function=14018350 movement_action_14018350 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14018529 type=READ operand=1 function=14018350 movement_action_14018350 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14030a4c type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 14030a5c type=READ operand=1 function=UNKNOWN instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405c29b type=READ operand=1 function=1405c26c FUN_1405c26c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405c2b9 type=READ operand=1 function=1405c26c FUN_1405c26c instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405c4e3 type=READ operand=1 function=1405c4c8 FUN_1405c4c8 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REF 1405c5b4 type=READ operand=1 function=1405c4c8 FUN_1405c4c8 instruction=MOV ECX,dword ptr [0x14088e14]  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> REFERENCE COUNT 14088e14 = 66  
+2026-10-27 00:06:08 INFO  (GhidraScript) GlobalDataRefs.java> ### GLOBAL DATA REFS COMPLETE ###  

@@ -1,0 +1,11 @@
+2026-10-27 00:11:12 INFO  DispatchDump.java> ### FUNCTION 1205b068 FUN_1205b068 body [[1205b068, 1205b116]] size 175  
+2026-10-27 00:11:12 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-27 00:11:12 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b06e  CALL dword ptr [0x120f52e0]   -> 120f52e0  "Äk"  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b084  JNC 0x1205b094   -> 1205b094  ""  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b0a8  JZ 0x1205b0c0   -> 1205b0c0  "D$PQèÿÿÄËè×ìÿÿd"  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b0b5  CALL 0x1203f6c8   -> 1203f6c8  "WVUSìùt$Ç$"  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b0d0  CALL 0x12059dac   -> 12059dac  "ÇL"  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b0dd  JNZ 0x1205b110   -> 1205b110  "Ä[Â"  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b102  CALL 0x1205625c   -> 1205625c  "UììD"  
+2026-10-27 00:11:12 INFO  DispatchDump.java>   1205b10b  CALL 0x12059d50   -> 12059d50  "ì¡||$¡|T$D$¡ý¸F"  

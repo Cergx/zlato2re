@@ -1,0 +1,6 @@
+2026-10-27 00:21:36 INFO  DispatchDump.java> ### FUNCTION 1208c458 FUN_1208c458 body [[1208c458, 1208c48a]] size 51  
+2026-10-27 00:21:36 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-27 00:21:36 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-27 00:21:36 INFO  DispatchDump.java>   1208c461  JZ 0x1208c48a   -> 1208c48a  "ÃWSù\$¡$	Ç4"  
+2026-10-27 00:21:36 INFO  DispatchDump.java>   1208c471  JZ 0x1208c477   -> 1208c477  "ø3"  
+2026-10-27 00:21:36 INFO  DispatchDump.java>   1208c475  JNZ 0x1208c48a   -> 1208c48a  "ÃWSù\$¡$	Ç4"  

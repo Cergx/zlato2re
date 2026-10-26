@@ -1,0 +1,57 @@
+2026-10-27 00:06:54 INFO  DispatchDump.java> ### FUNCTION 14027494 FUN_14027494 body [[14027494, 14027cef]] size 2140  
+2026-10-27 00:06:55 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-27 00:06:55 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140274b3  JLE 0x14027574   -> 14027574  ";ø|¿ÿÿÿÿÿÿØ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027508  JNZ 0x14027ccc   -> 14027ccc  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   1402751c  JGE 0x14027574   -> 14027574  ";ø|¿ÿÿÿÿÿÿØ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027569  JZ 0x1402750e   -> 1402750e  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027576  JL 0x1402757d   -> 1402757d  "ÿÿØ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140275a8  JL 0x140275b7   -> 140275b7  "°"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140275b5  JL 0x140275bb   -> 140275bb  "Êh%"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140275b9  JMP 0x14027612   -> 14027612  "Àu3ÛëMèEìd%"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027605  JZ 0x1402760b   -> 1402760b  "°"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027609  JMP 0x1402760d   -> 1402760d  "ÀÀÀu3ÛëMèEìd%"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027614  JNZ 0x1402761a   -> 1402761a  "MèEìd%"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   1402762b  JZ 0x14027781   -> 14027781  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027636  JZ 0x14027781   -> 14027781  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027644  CALL 0x1402b228   -> 1402b228  "UììP}¸u´]°ü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   1402764b  JZ 0x14027781   -> 14027781  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027659  JLE 0x14027781   -> 14027781  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027680  JZ 0x14027c55   -> 14027c55  "ÿ°Ô"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027736  CALL 0x1404bf8c   -> 1404bf8c  "VÇ$"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027742  CALL 0x1404c2d0   -> 1404c2d0  "USì"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027753  CALL 0x1404bf8c   -> 1404bf8c  "VÇ$"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   1402775a  JZ 0x14027764   -> 14027764  "ÿ³"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   1402775f  CALL 0x1404c2d0   -> 1404c2d0  "USì"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027770  CALL 0x1404bf8c   -> 1404bf8c  "VÇ$"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027777  JZ 0x14027781   -> 14027781  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   1402777c  CALL 0x1404c2d0   -> 1404c2d0  "USì"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140277e0  JNZ 0x14027c47   -> 14027c47  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027841  JZ 0x140277e6   -> 140277e6  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027858  JNZ 0x14027586   -> 14027586  "uüÄô"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027919  JLE 0x140279c2   -> 140279c2  ";ø|¿ÿÿÿÿÿÿ¸"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027962  JNZ 0x14027c39   -> 14027c39  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027976  JGE 0x140279c2   -> 140279c2  ";ø|¿ÿÿÿÿÿÿ¸"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140279b7  JZ 0x14027968   -> 14027968  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140279c4  JL 0x140279cb   -> 140279cb  "ÿÿ¸"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140279ec  JZ 0x14027ad0   -> 14027ad0  "Ç;ø"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   140279f8  CALL 0x1405c088   -> 1405c088  "A4ÃA0Ã¡,ü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027a05  CALL 0x1405c08c   -> 1405c08c  "A0Ã¡,ü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027a11  JLE 0x14027aa5   -> 14027aa5  "h"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027a1a  JL 0x14027c09   -> 14027c09  "Uüô"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027a4e  JZ 0x14027c01   -> 14027c01  "]è}ìëUüô"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027a6c  JZ 0x14027c2e   -> 14027c2e  "]è}ìécÿÿÿEüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027a7c  JLE 0x14027a4b   -> 14027a4b  ";­"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027aa3  JL 0x14027a92   -> 14027a92  ";8þ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027b1a  JNZ 0x14027c20   -> 14027c20  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027b6f  JZ 0x14027b20   -> 14027b20  "Eüü"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027b86  JNZ 0x140279d4   -> 140279d4  "Uüô"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027bb7  JMP 0x14027ad0   -> 14027ad0  "Ç;ø"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027c1b  JMP 0x14027a84   -> 14027a84  "}ì}à	ÀÀ;8þ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027c42  JMP 0x140279c2   -> 140279c2  ";ø|¿ÿÿÿÿÿÿ¸"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027c61  CALL 0x14048160   -> 14048160  "USì"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027c83  CALL 0x14053644   -> 14053644  "UìQ¸¸"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027c8a  JNZ 0x14027ca6   -> 14027ca6  "MüWÿ¤"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027ca1  JMP 0x1402767d   -> 1402767d  "úÏ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027cc7  JMP 0x1402767d   -> 1402767d  "úÏ"  
+2026-10-27 00:06:55 INFO  DispatchDump.java>   14027cd5  JMP 0x14027574   -> 14027574  ";ø|¿ÿÿÿÿÿÿØ"  

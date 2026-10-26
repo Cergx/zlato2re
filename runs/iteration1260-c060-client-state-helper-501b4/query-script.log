@@ -1,0 +1,9 @@
+2026-10-27 00:21:01 INFO  DispatchDump.java> ### FUNCTION 120501b4 FUN_120501b4 body [[120501b4, 12050278]] size 197  
+2026-10-27 00:21:01 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-27 00:21:01 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-27 00:21:01 INFO  DispatchDump.java>   120501c5  JZ 0x120501ed   -> 120501ed  "¡ôô3"  
+2026-10-27 00:21:01 INFO  DispatchDump.java>   120501ca  JZ 0x120501ed   -> 120501ed  "¡ôô3"  
+2026-10-27 00:21:01 INFO  DispatchDump.java>   120501fb  JZ 0x120501d1   -> 120501d1  "Çô"  
+2026-10-27 00:21:01 INFO  DispatchDump.java>   1205021a  CALL 0x1203bd5c   -> 1203bd5c  "WUSé¡Tk"  
+2026-10-27 00:21:01 INFO  DispatchDump.java>   1205022d  CALL 0x1208c458   -> 1208c458  "ô3"  
+2026-10-27 00:21:01 INFO  DispatchDump.java>   12050245  JNZ 0x1205025f   -> 1205025f  "Çð"  

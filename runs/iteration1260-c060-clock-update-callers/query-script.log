@@ -1,0 +1,56 @@
+2026-10-27 00:03:43 INFO  FuncAt.java> === query for 1405bc84  
+2026-10-27 00:03:43 INFO  FuncAt.java> NO FUNCTION CONTAINING 1405bc84  
+2026-10-27 00:03:43 INFO  FuncAt.java> NEAREST PRECEDING FUNCTION: 1405b9b4 FUN_1405b9b4 body [[1405b9b4, 1405bb0a]]  
+2026-10-27 00:03:43 INFO  FuncAt.java> NEARBY LISTING 1405bc44 .. 1405bcc4:  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc44 SAR EDX,0x2  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc47 SUB EDX,EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc49 IMUL EAX,EDX,0x7  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc4c SUB ECX,EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc4e MOV dword ptr [EBP + 0x1c],ECX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc51 MOV ECX,EBP  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc53 CALL 0x1405b140  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc58 MOV ECX,EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc5a MOV EAX,0x92492493  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc5f IMUL ECX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc61 MOV EBX,ECX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc63 SAR EBX,0x1f  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc66 ADD EDX,ECX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc68 SAR EDX,0x2  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc6b SUB EDX,EBX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc6d IMUL EDX,EDX,0x7  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc70 SUB ECX,EDX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc72 MOV EDX,dword ptr [EBP + 0x1c]  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc75 SUB EDX,ECX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc77 ADD EDX,0x7  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc7a MOV dword ptr [EBP + 0x3c],EDX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc7d POP EBX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc7e POP EBP  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc7f RET 0x4  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc84 PUSH EBX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc85 MOV EBX,ESP  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc87 AND ESP,0xfffffff8  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc8a PUSH EDI  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc8b PUSH ESI  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc8c PUSH EBP  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc8d SUB ESP,0x5c  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc90 MOV ESI,ECX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc92 MOV EAX,dword ptr [ESI + 0x4]  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc95 TEST EAX,EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc97 JNZ 0x1405bca3  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc99 ADD ESP,0x5c  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc9c POP EBP  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc9d POP ESI  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc9e POP EDI  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bc9f MOV ESP,EBX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bca1 POP EBX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bca2 RET  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bca3 MOV EBP,dword ptr [ESI + 0xc]  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bca6 CALL dword ptr [0x14077158]  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcac LEA EDX,[ESP + 0x10]  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcb0 MOV dword ptr [ESI + 0xc],EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcb3 SUB EAX,EBP  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcb5 MOV dword ptr [ESP + 0x30],EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcb9 FILD dword ptr [ESP + 0x30]  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcbd ADD dword ptr [ESI + 0x40],EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcc0 ADD dword ptr [ESI + 0x44],EAX  
+2026-10-27 00:03:43 INFO  FuncAt.java>    1405bcc3 SHR EAX,0x1f  
