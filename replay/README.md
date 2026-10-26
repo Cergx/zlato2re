@@ -776,6 +776,9 @@ up the matching named `BT_PNAME` record and consumes its `BT_RGINF` and
 `BT_ENTS` chunks before resolving a `.sef` level path. The `.lvl` resource
 preview below is a separate PORT_ONLY visualization, not native save loading
 or a full saved-scene reconstruction.
+If a numeric save is unreadable or the configured `Saves` directory is missing,
+the viewer shows the error without opening a partial browser. After fixing the
+input, the ordinary browse button can be used again.
 
 When a matching packaged `.lvl` resource exists, “Preview packaged scene
 (PORT_ONLY)” renders that resource scene only. It does not reconstruct saved

@@ -1720,14 +1720,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             except tkinter.TclError:
                 pass
 
-        from tkinter import ttk
+        from tkinter import messagebox, ttk
         from pak_reader import Pak
         from save_browser import configured_save_slots
+        from save_reader import SavError
         from render_exits import load_exit_markers, overlay_exit_markers
         from scene_render import _appearance_paks, load_scene, render
         from ui_panel import render_save_load_preview
 
-        slots = configured_save_slots()
+        try:
+            slots = configured_save_slots()
+        except (OSError, SavError) as exc:
+            messagebox.showerror('Save slot browser', str(exc), parent=root)
+            return
         scene_scripts = scripts_pak
         scene_persons = persons_pak
         if scene_scripts is None or scene_persons is None:
