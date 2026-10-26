@@ -1,13 +1,17 @@
-<!-- re-reports {"cycle_id":"RE-C058","revision":1,"review_baseline":1235,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C058","revision":2,"review_baseline":1239,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C058r1/G1,N4,baseline/review1235,zero starts/reports.
-First unused1236;review by1239 or a standing early criterion.
-Outcome:explicit PORT_ONLY fresh admitted Kotar scenario restart at supported
-settled closed boundaries in the SAME viewer;atomic preparation/refusal,retired
-old callbacks and actual new progression. Not native New Game,world reset,
-dismissal,checkpoint restore or C056 owner/HUD acceptance retry.
+RE-C058r2/G1,N3,original baseline1235,review baseline1239. ALL four PARTIAL
+starts/reports1236–1239 preserved,4/10 consumed,six remain,no unfinished IDs.
+First unused1240;review by1242 or a standing early criterion. revise_approach:
+same explicit PORT_ONLY fresh admitted Kotar scenario restart outcome,not close.
+Original acceptance remains open;consolidate full frozen both-scale consumer
+route,including remaining identity/input/detail/boundary/clock obligations.
+Review:reviews/review-RE-C058-r1.md. Verbatim pre-revision reports and r1 plan:
+reviews/archive/RE-C058/;revision1-closure.json declares cycle_closed:false.
+Ready revision:reviews/transitions/RE-C058-r1-to-r2.json;default verifies/applies.
+No report-body edits/reset,closed-cycle reporter,native/world/C056 upgrade.
 
 C057 CLOSED COMPLETED finalr4/G6,acceptance_met:true,project_complete:false.
 ALL five canonical COMPLETED starts/reports1231–1235,no unfinished IDs;
@@ -33,12 +37,11 @@ Review:reviews/review-RE-C057-r4.md;decision:close_completed.
 Recovery:reviews/transitions/RE-C057-to-RE-C058.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C057-to-RE-C058.json.
 REQUIRED closed-cycle reporter inputs:reviews/archive/RE-C057/reporter-inputs.json.
-Default verifies actual bridge/agent_id,verify-transition,aligns STATE/sole NEXT
-at1235,activates C058 and completes ONE existing @task closed-C057 reporter with
-fresh parent-clock recorded_utc;verify unique complete result/bridge and
-acknowledge BEFORE1236. No duplicate review/reporter for superseded revisions.
-
-Common STOP/mode/single-primary/accounting/review/reporting gates unchanged.
+Historical C057 transition/reporting instructions above were fulfilled before1236;
+reporting is acknowledged and is not repeated for this in-cycle C058 revision.
+Default verifies the real C058 review bridge/agent_id and revision receipt,
+aligns STATE/sole NEXT at1239,then applies revise and checks live gates before1240.
+Common STOP/mode/single-primary/accounting gates unchanged;only operator clears STOP.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only blocker.
 STATE/status/RESULTS_RU/evidence/implementation/LOOP unchanged by reviewer.
 No runtime/RE/tests/builds/agents/driver/staging/commit or successor start.

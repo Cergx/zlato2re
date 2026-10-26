@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C058",
+  "status": "superseded-revision",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1235,
+  "old_review_baseline": 1235,
+  "old_N": 4,
+  "review_baseline": 1239,
+  "next_N": 3,
+  "started_iterations": [
+    1236,
+    1237,
+    1238,
+    1239
+  ],
+  "partial_iterations": [
+    1236,
+    1237,
+    1238,
+    1239
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "first_unused_iteration": 1240,
+  "review_by_iteration": 1242,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r1.md",
+      "sha256": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports-through-r1.md",
+      "sha256": "a57951f88bcbe23923680ff328b87d947e3f71d9532593a3d8f21370855e5d03"
+    }
+  ],
+  "note": "Verbatim r1 plan/report preambles still describe zero starts. Canonical starts/reports and STATE high-water establish four PARTIAL iterations, not zero. Failed harness attempts remain inside these starts; no failed iteration ID is erased."
+}

@@ -248,13 +248,20 @@ modeled RNG retention is not native RNG audit;audio cleanup is not cancellation.
 All six1233 failures and canonical bodies preserved;attempt1 restore failed.
 C056 stays PARTIAL;no old acceptance repair. Review:reviews/review-RE-C057-r4.md;
 verbatim final archives/closure:reviews/archive/RE-C057/. Optimization unmeasured.
-**RE-C058r1/G1,N4**,baseline/review1235,first unused1236/reviewby1239,zero starts.
-Distinct explicit PORT_ONLY settled-boundary fresh Kotar scenario restart in the
-same viewer. Reuse actual fresh owner/script/quest/diary/clock producers and
-existing ordinary consumers;prepare before mutation,preserve earned session on
-failure,retire old callbacks,then prove repeated fresh progression at both scales.
-Not native New Game,natural admission,dismissal,checkpoint restore or C056
-HUD/owner matrix. Required closed-C057 reporting BEFORE1236;project incomplete.
+**RE-C058r2/G1,N3**,baseline1235/review1239,first unused1240/reviewby1242.
+OPEN,acceptance_met:false,project_complete:false;ALL four PARTIAL starts/reports
+1236–1239 preserved,4/10 consumed,six remain,no unfinished IDs.1237 implements
+explicit PORT_ONLY settled-boundary fresh Kotar restart;1238 stale drained quest
+callback replay and1239 held-drain/exact-callable restoration pass both scales.
+Re-earned1019/current diary,repeat/pan/resize/second restart and clean Quit are
+supported,not native New Game/admission/world reset or C056 HUD acceptance.
+Review reviews/review-RE-C058-r1.md decides revise_approach:consolidate ORIGINAL
+consumer acceptance. Missing original-foreground mainloop/pre-restore checks,
+actual consumed-input/per-route failure pins,same-disposable-path restoration,
+visible replacement detail/selection,boundary refusals and clock receipts remain.
+No one-edge milestones/new native campaign;one frozen serial both-scale route.
+Archives/revision receipt preserve all accounting;no reset/close/reporter.
+Default verifies bridge and applies revision before1240;no user-only prerequisite.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

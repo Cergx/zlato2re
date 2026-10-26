@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C058",
+  "revision": 2,
+  "status": "verified-retained-artifacts-and-revision-structure",
+  "verification_scope": "Read-only hashes, artifact/metadata/accounting computations and selective reading. No tests/builds/RE/runtime/agents/lifecycle application. Parent runs official verify-revision after bridge verification.",
+  "archive_byte_equality": {
+    "reviews/archive/RE-C058/task-plan-r1.md": true,
+    "reviews/archive/RE-C058/iteration-reports-through-r1.md": true
+  },
+  "canonical_start_and_report_suffix_byte_identical": true,
+  "original_observable_acceptance_and_verification_text_byte_identical": true,
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239
+  ],
+  "outcomes": {
+    "1236": "partial",
+    "1237": "partial",
+    "1238": "partial",
+    "1239": "partial"
+  },
+  "review_budget": 3,
+  "review_baseline": 1239,
+  "baseline_iteration": 1235,
+  "cycle_closed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "retained_run": {
+    "path": "runs/iteration1239-c058-effect-connection/attempt4/acceptance-result.json",
+    "sha256": "015a310bd92434b9c7c6a01f6bebaf1260f2233df627a916730d51b70456713a",
+    "source_identity_count": 63,
+    "source_before_equals_after": true,
+    "source_current_mismatches": [],
+    "archive_count": 16,
+    "archive_before_equals_after": true,
+    "archive_current_mismatches": [],
+    "event_png_count": 20,
+    "event_png_sha256_verified": {
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/first-session-initial-page.png": "3519587c918da188d6b8ed7dc8e2210645d0542979c54867ef2a4b7b5fb5a7a7",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/ablation/ablation-quest-drain-pending.png": "7ebb827dc5af0da8d9d7632480cd371fbe0db2c334ebeaa44ba4fd5410b24faa",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/ablation/ablation-journal-empty.png": "31c110e611cf5bb4f2ca068264d316b50d52057bc80880e20dc042940ef255a4",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/restoration/restoration-quest-drain-connected.png": "6f6a84e81300e44946a94bdc446809dfa90baf0a6380fb01127b4646e04176aa",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/scale1-initial-closed-initial.png": "a8852a9476c634e4c8a9275d0fbe463a1869720481f2fc3e33ec43ceaa00b08b",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/fresh-start-initial-page.png": "9109e26c3b1d44b7cc1791b44a88dd7510214f038334b97984db24c65912cb92",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/scale1-fresh-reentry-closed-initial.png": "12f1011e9230cc95a4281f03c376f1d8e6f2fde6b4b9afb8ef193f1e6df0151d",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/re-earned-journal-visible.png": "ad1ea561e37236a4af434e1b0333c7677d34f1e3f1e92898cea5b5af2f13187b",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/closed-repeat.png": "a93072460bed42e447fe3c0a68d4212f0d65dce11043cee3c1d701730ec899c1",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale1/second-restart-fresh-initial-page.png": "bb17a89e5c562252273befe972c9e2401aecbdf15a6b086d28f95095a15b2ae5",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/first-session-initial-page.png": "3562bd393ea0cd77d55fde627c86995f7823a2fa3b0c6b79cea095aa100217d0",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/ablation/ablation-quest-drain-pending.png": "9f76dfdcc59c75a867989838964388beaf1488dd40f5a6afc4785e97c5c9d92a",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/ablation/ablation-journal-empty.png": "e4d4cb2cf1e4169f431dc7a31753f5fcd74a99d93e255701070494ab0ca48a28",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/restoration/restoration-quest-drain-connected.png": "d5d6643b667f5c5aa877d103d8e2f7d72eef698601145a84366e8bb1ed45a2cb",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/scale2-initial-closed-initial.png": "bd8d9675f04752b9ac5cfaceabdb0280370258abf93d1fb21f4251886a27462d",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/fresh-start-initial-page.png": "3299b3a97e587c4bc6ffeeefe43f7c40bec294f3d2800d4e1fa2d6f20759c786",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/scale2-fresh-reentry-closed-initial.png": "d7746786af18e9fa23a24f98e5b7bd7239b95a882a55e60b8f0b0b0a926fefde",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/re-earned-journal-visible.png": "56e11c456053920dfbdbfa7d55d976e8dfb9fda775954a3e89f6b22f69aece80",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/closed-repeat.png": "8fccf0aa4d25aa2f0b08c771a9b06d75609ee548e65d679463e5f3f5efa2cb7f",
+      "runs/iteration1239-c058-effect-connection/attempt4/scale2/second-restart-fresh-initial-page.png": "ff6d92ae562cd022e94c8e910ddf799b8ceeb473865b5becc8f26b6c46b1ea7b"
+    },
+    "guarded_clicks_count": 40,
+    "click_centers_inside_recorded_rectangles": true,
+    "recorded_foreground_target_and_PID_agree": true,
+    "foreground_post_restore_matches_pre_viewer": true,
+    "foreground_mainloop_and_pre_restore_revalidation": "MISSING; post-restore equality is not a substitute",
+    "same_path_missing_input_restore": "MISSING; swaps bad_scripts and good_scripts from distinct paths",
+    "normal_quit_root_destroy_and_single_timer_cancel": true,
+    "native_result": false
+  },
+  "failures": {
+    "attempt1": "early held callback assertion; pending_after1",
+    "attempt2": "early held callback assertion; empty after_idle_trace; pending_after1",
+    "attempt3": "early callback assertion with later callback trace; pending_after1",
+    "failure_after_pins": "not recorded; historical limitation retained"
+  },
+  "planning_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "9bc91191bde75aafc0c8602d8935b7bb37fe9f1b7b295160e8bb3b8969fa68e7",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1fe63e5de1f82c6677e2f9a47b0c6fc9c987bec59a0ea8fb3e54d8306bc42529",
+    "AUTONOMOUS_RE_REPORTS.md": "6a0e5194533bc33252caf473537b28f166c93cbbd9a2599d73155942287481b9",
+    "reviews/review-RE-C058-r1.md": "7ea106b1cf1b894deab908b169254fbbff79ac16c2d9c945504b1a8966856ebd"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C058",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C058-r1.md",
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r1.md",
+      "sha256": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports-through-r1.md",
+      "sha256": "a57951f88bcbe23923680ff328b87d947e3f71d9532593a3d8f21370855e5d03"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C058/revision1-closure.json",
+      "sha256": "4a3311212196063932647504783e0f59bc0c55d4c5d8700643a6ed3595a32640"
+    }
+  ],
+  "state_highwater": 1239,
+  "review_baseline": 1239,
+  "review_budget": 3,
+  "pending_review_must_remain_pending": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "prior_activation_receipt": "reviews/transitions/RE-C057-to-RE-C058.json",
+  "instructions": "Resume this revision from preserved bytes if interrupted; default alone verifies bridge, aligns STATE/NEXT, verifies/applies revision and updates pending status. No activation or cycle reporter."
+}

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C058-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C058",
+  "next_cycle": "RE-C058",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1239,
+  "preserved_iterations": [
+    1236,
+    1237,
+    1238,
+    1239
+  ],
+  "review_path": "reviews/review-RE-C058-r1.md",
+  "review_sha256": "7ea106b1cf1b894deab908b169254fbbff79ac16c2d9c945504b1a8966856ebd",
+  "next_plan_sha256": "65e3b6aa0b37650bbc5d7a5e80bd79e335633b2e56293586b114727b35f99d27",
+  "global_plan_sha256": "9bc91191bde75aafc0c8602d8935b7bb37fe9f1b7b295160e8bb3b8969fa68e7",
+  "user_actions_sha256": "1fe63e5de1f82c6677e2f9a47b0c6fc9c987bec59a0ea8fb3e54d8306bc42529",
+  "reports_sha256": "6a0e5194533bc33252caf473537b28f166c93cbbd9a2599d73155942287481b9",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C058/task-plan-r1.md",
+      "sha256": "e4e0433af68111356159b1839879328216125b461faadb0eaa9bb665532403b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C058/iteration-reports-through-r1.md",
+      "sha256": "a57951f88bcbe23923680ff328b87d947e3f71d9532593a3d8f21370855e5d03"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C058/revision1-closure.json",
+      "sha256": "4a3311212196063932647504783e0f59bc0c55d4c5d8700643a6ed3595a32640"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C058/revision1-closure.json",
+  "disposition_sha256": "4a3311212196063932647504783e0f59bc0c55d4c5d8700643a6ed3595a32640",
+  "verification_path": "reviews/archive/RE-C058/revision2-verification.json",
+  "verification_sha256": "73647d16ad17242a7436e7524af41ce2fbb87317d1651fa1c3db687ce5de0ac3",
+  "recovery_path": "reviews/transitions/RE-C058-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "915e5dda6648c48aa616f70ae6daabae1d1e1112ed8e538785f0b843af89a020",
+  "baseline_iteration": 1235,
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_started_iterations": 4,
+  "completed_iterations": [],
+  "partial_iterations": [
+    1236,
+    1237,
+    1238,
+    1239
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1240,
+  "review_by_iteration": 1242,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C057-to-RE-C058.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "acceptance_gaps": [
+    "Original foreground identity not revalidated at mainloop or before SetForegroundWindow.",
+    "63-source pin population omits actual consumed scenario JSONs; no per-route/failure after-pin receipts.",
+    "Missing-member guard/retry switches separate bad/pristine Pak objects, not restoration of the actual broken disposable path.",
+    "Current owner/detail and stale selected-row retirement not exercised visibly; refused/just-committed ready snapshots absent.",
+    "Active-page handler and changed-scene restart refusals not exercised.",
+    "Exact clock transaction preservation/fresh startup/progression and restart-observing regression need direct receipts."
+  ],
+  "state_alignment": [
+    "Keep high-water1239 and all four canonical PARTIAL starts/reports1236–1239,4/10 consumed,six remaining,no unfinished IDs.",
+    "Retain supported both-scale callback hold/exact-callable restoration,stale reply/drained callback safety,replacement owner/re-earned1019,current Journal,repeat/pan/resize/second restart and clean ordinary Quit.",
+    "Qualify exact source restoration as byte-identical alternate Pak source,not same-path restore;63 pins do not cover omitted scenario inputs. Do not rewrite canonical reports or evidence.",
+    "Sole NEXT after verified bridge and revision application:C058r2/G1,N3,baseline1235/review1239,first1240/reviewby1242;consolidate and freeze the original serial both-scale consumer route with all named missing gates.",
+    "Default binds actual verified agent_id and verifies/applies revision;keep review pending until then. No activate,closed-cycle reporter,report reset or duplicate review.",
+    "Keep C056 PARTIAL and all other prior verdicts;pass live STOP/mode/single-primary/accounting gates. No native New Game/world reset,STOP removal,driver/model change or user-only prerequisite."
+  ],
+  "default_commands": [
+    "After actual bridge role/definition/success/usage/result verification,bind this completed review to real agent_id under default status ownership.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C058-r1-to-r2.json",
+    "Align factual STATE and sole NEXT at1239 without rewriting strategist-owned files.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C058-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C058-r1.md",
+    "reviews/archive/RE-C058/task-plan-r1.md",
+    "reviews/archive/RE-C058/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C058/revision1-closure.json",
+    "reviews/transitions/RE-C058-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C058/revision2-verification.json",
+    "reviews/transitions/RE-C058-r1-to-r2.json"
+  ],
+  "report_metadata_note": "Only planning/transition preamble metadata and first machine header changed;canonical suffix from first re-start onward is byte-identical to archive. No reset.",
+  "verification_limits": "Read-only artifact rehashing and structural/accounting computations;20 event PNG hashes and40 recorded pointer geometries/PIDs verified. No tests/builds/runtime/game/debugger/research/agents/lifecycle application/staging/commit. PID absence is retained parent evidence,not a fresh reviewer process probe.",
+  "routing_usage_verification": "Parent independently verifies exact role invocation,specialist definition identity,successful execution,actual usage and nonempty result. Self-label is not proof."
+}
