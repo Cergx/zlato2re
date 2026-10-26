@@ -1,0 +1,6 @@
+{
+  "source": "runs\\iteration921-hero-baseline\\observe.py",
+  "source_sha256": "046f0ee998e24d56a9a8211acd72ca0214c6a3126be3830f3b9335a49cccb411",
+  "extension_sha256": "33bc2c5b02159642b6d32746ec677a321825f5592dd66b144d565afed6c31738",
+  "memory_access": "OpenProcess(0x410), ReadProcessMemory only; inherited fresh-start route and finally cleanup; bounded DIK_1 plus optional screenshot-gated DIK_2"
+}

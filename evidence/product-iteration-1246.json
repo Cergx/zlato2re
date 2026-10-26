@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "title": "C059 native top-row digit input selects current Kotar dialogue replies",
+  "cycle": "RE-C059 r1/G1",
+  "iteration": 1246,
+  "started_utc": "2026-10-26T03:34:13.677761+00:00",
+  "status": "NATIVE_DIGIT_1_AND_2_TRANSITIONS_OBSERVED; C059_ACCEPTANCE_REMAINS_OPEN",
+  "observation_status": "CAPTURED",
+  "missing_contract_resolution": "RESOLVED_BY_KEY2_APPROVAL; both gated native scancodes produced independently visible dialogue transitions.",
+  "outcome": "completed",
+  "checks": [
+    "Recovered the existing begin once; no duplicate begin. The earlier generic native-menu runner failed before any input with WinError 1400 (invalid HWND), restored HKCU, reset the disposable work tree, and left no game artifacts. The first derived-observer attempt also stopped before launch on a generated output-path error; corrected the run-local derivation rather than retrying the invalid-HWND route.",
+    "The configured base GoldenLand.ini binds DIK_1 to vk_dlghot_1 and DIK_2 to vk_dlghot_2. The run-local observer used SendInput KEYEVENTF_SCANCODE with top-row scan codes 0x02 and 0x03, one press/release each, held 0.15 seconds. It gated each send on a live foreground GX-Class window; no numpad key was tested.",
+    "Before DIK_1, the directly inspected screenshot showed Kotar's current one-row reply `1. Я слушаю.`; the row-region positive screenshot MAD was 0.0 and the setup negative MAD was 82.6644. Same-session read-only samples showed stable LastPhrase=0 and LastAnswer=0, a unique Client ID2 `Верховный Жрец Котар` joined to Server actor key2 `L1_3.P1_Kotar`, and stable owner keys. DIK_1 sent two scan events. Afterward the visible page contained two replies; LastPhrase changed to 16546 and LastAnswer to 13649, both stable, and the Kotar identity and owner keys remained stable in the same PID.",
+    "The DIK_2 page was visually rechecked immediately before input and contained exactly two current replies: `Мне все это не очень интересно. Лучше сразу скажите, зачем вызвали.` and `Да, конечно. Продолжайте, учитель.` The screenshot SHA-256 a187ad3c8be2665f45148284f80ad974404a26637d9df3d9ae29e279e2b8955c was bound to the approval. The observer revalidated the same page, named values, Kotar identity and foreground window, then sent one DIK_2 press/release. The visible page advanced to Kotar's continuation beginning `Перемены эти прошли не сразу...`; LastPhrase changed from 16546 to 12711 and LastAnswer from 13649 to 12717, stable in the same PID. Post-input read-only memory still joined Client ID2 to Server actor key2.",
+    "The intended native consumer result is independently visible and accompanied by changed LastAnswer values; this is not inferred from SendInput's return alone. The run-local observer derived from the retained Iteration934 observer (base SHA-256 1ac2ff88c87cd2d0cac916c32e13ff2e4b58afe5b2bbb234a7bca8f450bf93d1; derived SHA-256 33bc2c5b02159642b6d32746ec677a321825f5592dd66b144d565afed6c31738). No production/viewer code was changed."
+  ],
+  "limitations": [
+    "This proves two bounded top-row DirectInput scancode transitions on the fresh Kotar dialogue pages; it does not test numpad keys or claim general keyboard parity.",
+    "The numeric LastPhrase/LastAnswer values were observed, not decoded into serialized CScript node identities. The screenshot and next-page transition support the visible reply path but do not prove the callback/wire implementation or actor admission.",
+    "The probe used injected scan-code events, not a physical hardware keyboard. Player-facing Tk integration, both-scale acceptance, stale/focus refusal behavior, disconnection/restoration, and ordinary pointer choice acceptance remain pending under the active C059 plan.",
+    "This completes only Iteration1246's bounded native input milestone. RE-C059 remains open and the whole project remains incomplete."
+  ],
+  "verification": [
+    "Native run: runs/20261026T040108.209323Z-input-1142ca68/manifest.json reports COMPLETED, four steps with all four changed, focused=true, HKCU restored, no cleanup errors, disposable_reset_after=true, and no remaining processes.",
+    "Run wrapper: runs/iteration1246-c059-kotar-digit/observation.json reports CAPTURED with no error; its screenshots `digit1-before.png`, `digit1-after.png`, `digit2-before.png`, and `digit2-after.png` were directly inspected. `digit2-before.png` was bound to the screenshot approval; the post-DIK2 screen shows Kotar's subsequent dialogue.",
+    "Cleanup log: runs/iteration1246-c059-kotar-digit/harness-stdout.log records reset=true, baseline_hashes_match=true, work_root=runtime/disposable/work, external_writes=false, and harness status COMPLETED. The wrapper reports remaining_processes=[]; protected authoritative/legacy inputs were not targeted.",
+    "Input configuration: runtime/disposable/base/game/GoldenLand.ini lines 49-50 bind DIK_1/vk_dlghot_1 and DIK_2/vk_dlghot_2. The configured base is read-only in this experiment; the writable game tree was runtime/disposable/work and was restored from base."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1246
+  }
+}

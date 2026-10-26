@@ -1,0 +1,2826 @@
+{
+  "iteration": 1246,
+  "status": "CAPTURED",
+  "missing_contract": "screenshot/identity-gated top-row digit selection of the current Kotar reply",
+  "route": [
+    "DRAG@768:147",
+    "DRAG@847:724",
+    "SCAN:DIK_1",
+    "SCAN:DIK_2"
+  ],
+  "memory_access": "OpenProcess(0x410), ReadProcessMemory only; no debugger/writes",
+  "source_observer_sha256": "77d33e8a951679db0eb4529a8d09061cc7c6e70b178c1ce9c42937e455693d47",
+  "gates": [
+    {
+      "state": "setup",
+      "error": 0.0,
+      "accepted": true,
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\setup.png"
+    },
+    {
+      "state": "setup",
+      "error": 0.0,
+      "accepted": true,
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\setup.png"
+    },
+    {
+      "state": "gameplay",
+      "error": 0.0,
+      "accepted": true,
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\gameplay.png"
+    },
+    {
+      "state": "gameplay",
+      "error": 0.0,
+      "accepted": true,
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\gameplay.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "phase": "initial-dialogue-no-reply",
+      "memory_sample_monotonic_s": 326874.4921541,
+      "point_client_xy": null,
+      "pid": 21348,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x40c94d8",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe6748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1830,
+            310
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe71c0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2490,
+            400
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fd2b00",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10fd3578",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10fd3ff0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fdc4b8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fdcf30",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1902,
+            1273
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fdd9a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            810,
+            2515
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x1110d0a0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x10562d78",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1830,
+            310
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x10572a38",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2490,
+            400
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x106be938",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x10575610",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10b08100",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10afb6c8",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10debd90",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1902,
+            1273
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10f59888",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            810,
+            2515
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f527a8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f527a8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f0000000289218641a54f00ea64f31010a5c70410000000000000000010db1a0014db1a007ced1a0097b8ffff97b8ffff3a08000097b8ffff3c08000000000000a827f510c4f7ffff79050000d6b5ffff20007a04e8fe1a000000990320007a049e7b43000afc400000000000000200007f000000c000990300020000000200000000000000000000d82b000000000000000000004e0000000000a54f0000000000000000c072ff1001000000030000000001da007853f510a027f51000000000fc010000a027f5107b050000a54f00ea7f0000000000000003000000200001043c080000a827f510a31141007f0000007f000000a54f0000666574003c080000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x412d760",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x110ee1f8",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 58
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x412d760",
+          "count": 1000,
+          "table": "0x4135538",
+          "bitmap": "0x412d8d8",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 59
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 58,
+            "registry_bit_occupied": true,
+            "pointer": "0x11028598",
+            "global_current_item_pointer": "0x11028598",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "record_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "raw_0xC0": "48220914f8eb021112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000e04138040000000000000000000000000000000000000000a88256100000000000000000000000000000000056590e11a2590e1100000000000000006e73020000000000000000000b0000001f0000003a0000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\gameplay.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "inventory_name_region": {
+        "address": "0x10f55258",
+        "raw_264_bytes": "0072736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c312e776176006054890388708903d09e89032869890338d19903c0488903788c8903705d890320eb9903009a8903788d990328cb1204e04d890398b09903481999037062890310619903109d8903588999030000000000000000a90000200000000001000000736f756e64735c706572736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c322e776176005600400009002600270001005d0056001a004e00a300de00c20075008900a90084005200ecffe1ff350079008800eeffc5ff1c00faff0900f8ffebff3500deff98ffc9ff00000000",
+        "sha256": "1cc3e7da763ab5f47c1b56a05857244633dd6b0ec006fbedd0d95ab7bd613400",
+        "stable": true,
+        "inline_cp1251_until_nul": "",
+        "leading_u32_uninterpreted": 1869836800,
+        "plus4_cp1251_until_nul": "ns\\attack_sounds\\wood-throw\\flesh\\1.wav",
+        "equipment_owner_key_raw_plus_0x0c": 37,
+        "current_owner_key_raw_plus_0x10": 39
+      },
+      "initial_numeric_inputs": {
+        "provider": "0x412d648",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000f8fb1204",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L23_IvlisHome_HelpIvlis": {
+            "bucket": 68,
+            "node": "0x1045cd90",
+            "node_raw": "a8cd451078cd451018bc4410",
+            "slot": "0x1045cd78",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10464d88",
+            "node_raw": "a04d4610704d461068f74510",
+            "slot": "0x10464d70",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x10459668",
+            "node_raw": "809645105096451028a24410",
+            "slot": "0x10459650",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x10464dd0",
+            "node_raw": "e84d4610b84d4610d0474610",
+            "slot": "0x10464db8",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      }
+    },
+    {
+      "phase": "initial-dialogue-no-input-control",
+      "memory_sample_monotonic_s": 326876.7492209,
+      "point_client_xy": null,
+      "pid": 21348,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x40c94d8",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe6748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1830,
+            310
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe71c0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2490,
+            400
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fd2b00",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10fd3578",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10fd3ff0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fdc4b8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fdcf30",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1902,
+            1273
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fdd9a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            810,
+            2515
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x1110d0a0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x10562d78",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1830,
+            310
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x10572a38",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2490,
+            400
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x106be938",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x10575610",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10b08100",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10afb6c8",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10debd90",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1902,
+            1273
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10f59888",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            810,
+            2515
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f527a8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f527a8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f0000000289218641a54f00ea64f31010a5c70410000000000000000010db1a0014db1a007ced1a0097b8ffff97b8ffff3a08000097b8ffff3c08000000000000a827f510c4f7ffff79050000d6b5ffff20007a04e8fe1a000000990320007a049e7b43000afc400000000000000200007f000000c000990300020000000200000000000000000000d82b000000000000000000004e0000000000a54f0000000000000000c072ff1001000000030000000001da007853f510a027f51000000000fc010000a027f5107b050000a54f00ea7f0000000000000003000000200001043c080000a827f510a31141007f0000007f000000a54f0000666574003c080000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x412d760",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x110ee1f8",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 58
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x412d760",
+          "count": 1000,
+          "table": "0x4135538",
+          "bitmap": "0x412d8d8",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 59
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 58,
+            "registry_bit_occupied": true,
+            "pointer": "0x11028598",
+            "global_current_item_pointer": "0x11028598",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "record_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "raw_0xC0": "48220914f8eb021112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000e04138040000000000000000000000000000000000000000a88256100000000000000000000000000000000056590e11a2590e1100000000000000006e73020000000000000000000b0000001f0000003a0000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\gameplay.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "inventory_name_region": {
+        "address": "0x10f55258",
+        "raw_264_bytes": "0072736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c312e776176006054890388708903d09e89032869890338d19903c0488903788c8903705d890320eb9903009a8903788d990328cb1204e04d890398b09903481999037062890310619903109d8903588999030000000000000000a90000200000000001000000736f756e64735c706572736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c322e776176005600400009002600270001005d0056001a004e00a300de00c20075008900a90084005200ecffe1ff350079008800eeffc5ff1c00faff0900f8ffebff3500deff98ffc9ff00000000",
+        "sha256": "1cc3e7da763ab5f47c1b56a05857244633dd6b0ec006fbedd0d95ab7bd613400",
+        "stable": true,
+        "inline_cp1251_until_nul": "",
+        "leading_u32_uninterpreted": 1869836800,
+        "plus4_cp1251_until_nul": "ns\\attack_sounds\\wood-throw\\flesh\\1.wav",
+        "equipment_owner_key_raw_plus_0x0c": 37,
+        "current_owner_key_raw_plus_0x10": 39
+      },
+      "initial_numeric_inputs": {
+        "provider": "0x412d648",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000f8fb1204",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L23_IvlisHome_HelpIvlis": {
+            "bucket": 68,
+            "node": "0x1045cd90",
+            "node_raw": "a8cd451078cd451018bc4410",
+            "slot": "0x1045cd78",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10464d88",
+            "node_raw": "a04d4610704d461068f74510",
+            "slot": "0x10464d70",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x10459668",
+            "node_raw": "809645105096451028a24410",
+            "slot": "0x10459650",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x10464dd0",
+            "node_raw": "e84d4610b84d4610d0474610",
+            "slot": "0x10464db8",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      }
+    },
+    {
+      "phase": "digit1-before",
+      "memory_sample_monotonic_s": 326882.1567137,
+      "point_client_xy": null,
+      "pid": 21348,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x40c94d8",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe6748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1854,
+            310
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe71c0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2490,
+            400
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fd2b00",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10fd3578",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10fd3ff0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fdc4b8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fdcf30",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1843,
+            1299
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fdd9a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            789,
+            2525
+          ],
+          "action_dword_plus_0x24_raw": 5,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x1110d0a0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x10562d78",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1854,
+            310
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x10572a38",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2490,
+            400
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x106be938",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x10575610",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10b08100",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10afb6c8",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10debd90",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1843,
+            1299
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10f59888",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            789,
+            2525
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f527a8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f527a8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f0000000289218641a54f00ea64f31010a5c70410000000000000000010db1a0014db1a007ced1a0097b8ffff97b8ffff3a08000097b8ffff3c08000000000000a827f510c4f7ffff79050000d6b5ffff20007a04e8fe1a000000990320007a049e7b43000afc400000000000000200007f000000c000990300020000000200000000000000000000d82b000000000000000000004e0000000000a54f0000000000000000c072ff1001000000030000000001da007853f510a027f51000000000fc010000a027f5107b050000a54f00ea7f0000000000000003000000200001043c080000a827f510a31141007f0000007f000000a54f0000666574003c080000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x412d760",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x110ee1f8",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 58
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x412d760",
+          "count": 1000,
+          "table": "0x4135538",
+          "bitmap": "0x412d8d8",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 59
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 58,
+            "registry_bit_occupied": true,
+            "pointer": "0x11028598",
+            "global_current_item_pointer": "0x11028598",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "record_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "raw_0xC0": "48220914f8eb021112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000e04138040000000000000000000000000000000000000000a88256100000000000000000000000000000000056590e11a2590e1100000000000000006e73020000000000000000000b0000001f0000003a0000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit1-before.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "inventory_name_region": {
+        "address": "0x10f55258",
+        "raw_264_bytes": "0072736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c312e776176006054890388708903d09e89032869890338d19903c0488903788c8903705d890320eb9903009a8903788d990328cb1204e04d890398b09903481999037062890310619903109d8903588999030000000000000000a90000200000000001000000736f756e64735c706572736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c322e776176005600400009002600270001005d0056001a004e00a300de00c20075008900a90084005200ecffe1ff350079008800eeffc5ff1c00faff0900f8ffebff3500deff98ffc9ff00000000",
+        "sha256": "1cc3e7da763ab5f47c1b56a05857244633dd6b0ec006fbedd0d95ab7bd613400",
+        "stable": true,
+        "inline_cp1251_until_nul": "",
+        "leading_u32_uninterpreted": 1869836800,
+        "plus4_cp1251_until_nul": "ns\\attack_sounds\\wood-throw\\flesh\\1.wav",
+        "equipment_owner_key_raw_plus_0x0c": 37,
+        "current_owner_key_raw_plus_0x10": 39
+      },
+      "initial_numeric_inputs": {
+        "provider": "0x412d648",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000f8fb1204",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L23_IvlisHome_HelpIvlis": {
+            "bucket": 68,
+            "node": "0x1045cd90",
+            "node_raw": "a8cd451078cd451018bc4410",
+            "slot": "0x1045cd78",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10464d88",
+            "node_raw": "a04d4610704d461068f74510",
+            "slot": "0x10464d70",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x10459668",
+            "node_raw": "809645105096451028a24410",
+            "slot": "0x10459650",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x10464dd0",
+            "node_raw": "e84d4610b84d4610d0474610",
+            "slot": "0x10464db8",
+            "raw": "000000000000000001000000",
+            "double": 0.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      }
+    },
+    {
+      "phase": "digit1-after",
+      "memory_sample_monotonic_s": 326883.5875305,
+      "point_client_xy": null,
+      "pid": 21348,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x40c94d8",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe6748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1854,
+            310
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe71c0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2490,
+            400
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fd2b00",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10fd3578",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10fd3ff0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fdc4b8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fdcf30",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1843,
+            1299
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fdd9a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            671,
+            2586
+          ],
+          "action_dword_plus_0x24_raw": 5,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x1110d0a0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x10562d78",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1854,
+            310
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x10572a38",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2490,
+            400
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x106be938",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x10575610",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10b08100",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10afb6c8",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10debd90",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1843,
+            1299
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10f59888",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            671,
+            2586
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f527a8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f527a8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f0000000289218641a54f00ea64f31010a5c70410000000000000000010db1a0014db1a007ced1a0097b8ffff97b8ffff3a08000097b8ffff3c08000000000000a827f510c4f7ffff79050000d6b5ffff20007a04e8fe1a000000990320007a049e7b43000afc400000000000000200007f000000c000990300020000000200000000000000000000d82b000000000000000000004e0000000000a54f0000000000000000c072ff1001000000030000000001da007853f510a027f51000000000fc010000a027f5107b050000a54f00ea7f0000000000000003000000200001043c080000a827f510a31141007f0000007f000000a54f0000666574003c080000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x412d760",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x110ee1f8",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 58
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x412d760",
+          "count": 1000,
+          "table": "0x4135538",
+          "bitmap": "0x412d8d8",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 59
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 58,
+            "registry_bit_occupied": true,
+            "pointer": "0x11028598",
+            "global_current_item_pointer": "0x11028598",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "record_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "raw_0xC0": "48220914f8eb021112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000e04138040000000000000000000000000000000000000000a88256100000000000000000000000000000000056590e11a2590e1100000000000000006e73020000000000000000000b0000001f0000003a0000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit1-after.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "inventory_name_region": {
+        "address": "0x10f55258",
+        "raw_264_bytes": "0072736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c312e776176006054890388708903d09e89032869890338d19903c0488903788c8903705d890320eb9903009a8903788d990328cb1204e04d890398b09903481999037062890310619903109d8903588999030000000000000000a90000200000000001000000736f756e64735c706572736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c322e776176005600400009002600270001005d0056001a004e00a300de00c20075008900a90084005200ecffe1ff350079008800eeffc5ff1c00faff0900f8ffebff3500deff98ffc9ff00000000",
+        "sha256": "1cc3e7da763ab5f47c1b56a05857244633dd6b0ec006fbedd0d95ab7bd613400",
+        "stable": true,
+        "inline_cp1251_until_nul": "",
+        "leading_u32_uninterpreted": 1869836800,
+        "plus4_cp1251_until_nul": "ns\\attack_sounds\\wood-throw\\flesh\\1.wav",
+        "equipment_owner_key_raw_plus_0x0c": 37,
+        "current_owner_key_raw_plus_0x10": 39
+      },
+      "initial_numeric_inputs": {
+        "provider": "0x412d648",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000f8fb1204",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L23_IvlisHome_HelpIvlis": {
+            "bucket": 68,
+            "node": "0x1045cd90",
+            "node_raw": "a8cd451078cd451018bc4410",
+            "slot": "0x1045cd78",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10464d88",
+            "node_raw": "a04d4610704d461068f74510",
+            "slot": "0x10464d70",
+            "raw": "000000008028d04001000000",
+            "double": 16546.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x10459668",
+            "node_raw": "809645105096451028a24410",
+            "slot": "0x10459650",
+            "raw": "000000000000f03f00000000",
+            "double": 1.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x10464dd0",
+            "node_raw": "e84d4610b84d4610d0474610",
+            "slot": "0x10464db8",
+            "raw": "0000000080a8ca4001000000",
+            "double": 13649.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      }
+    },
+    {
+      "phase": "digit2-before",
+      "memory_sample_monotonic_s": 326961.928413,
+      "point_client_xy": null,
+      "pid": 21348,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x40c94d8",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe6748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1865,
+            319
+          ],
+          "action_dword_plus_0x24_raw": 5,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe71c0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2529,
+            445
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fd2b00",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10fd3578",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10fd3ff0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fdc4b8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fdcf30",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            2130,
+            1659
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fdd9a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            810,
+            2515
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x1110d0a0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x10562d78",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1865,
+            319
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x10572a38",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2529,
+            445
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x106be938",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x10575610",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10b08100",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10afb6c8",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10debd90",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            2130,
+            1659
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10f59888",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            810,
+            2515
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f527a8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f527a8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f0000000289218641a54f00ea64f31010a5c70410000000000000000010db1a0014db1a007ced1a0097b8ffff97b8ffff3a08000097b8ffff3c08000000000000a827f510c4f7ffff79050000d6b5ffff20007a04e8fe1a000000990320007a049e7b43000afc400000000000000200007f000000c000990300020000000200000000000000000000d82b000000000000000000004e0000000000a54f0000000000000000c072ff1001000000030000000001da007853f510a027f51000000000fc010000a027f5107b050000a54f00ea7f0000000000000003000000200001043c080000a827f510a31141007f0000007f000000a54f0000666574003c080000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x412d760",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x110ee1f8",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 58
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x412d760",
+          "count": 1000,
+          "table": "0x4135538",
+          "bitmap": "0x412d8d8",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 59
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 58,
+            "registry_bit_occupied": true,
+            "pointer": "0x11028598",
+            "global_current_item_pointer": "0x11028598",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "record_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "raw_0xC0": "48220914f8eb021112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000e04138040000000000000000000000000000000000000000a88256100000000000000000000000000000000056590e11a2590e1100000000000000006e73020000000000000000000b0000001f0000003a0000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit2-before.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "inventory_name_region": {
+        "address": "0x10f55258",
+        "raw_264_bytes": "0072736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c312e776176006054890388708903d09e89032869890338d19903c0488903788c8903705d890320eb9903009a8903788d990328cb1204e04d890398b09903481999037062890310619903109d8903588999030000000000000000a90000200000000001000000736f756e64735c706572736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c322e776176005600400009002600270001005d0056001a004e00a300de00c20075008900a90084005200ecffe1ff350079008800eeffc5ff1c00faff0900f8ffebff3500deff98ffc9ff00000000",
+        "sha256": "1cc3e7da763ab5f47c1b56a05857244633dd6b0ec006fbedd0d95ab7bd613400",
+        "stable": true,
+        "inline_cp1251_until_nul": "",
+        "leading_u32_uninterpreted": 1869836800,
+        "plus4_cp1251_until_nul": "ns\\attack_sounds\\wood-throw\\flesh\\1.wav",
+        "equipment_owner_key_raw_plus_0x0c": 37,
+        "current_owner_key_raw_plus_0x10": 39
+      },
+      "initial_numeric_inputs": {
+        "provider": "0x412d648",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000f8fb1204",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L23_IvlisHome_HelpIvlis": {
+            "bucket": 68,
+            "node": "0x1045cd90",
+            "node_raw": "a8cd451078cd451018bc4410",
+            "slot": "0x1045cd78",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10464d88",
+            "node_raw": "a04d4610704d461068f74510",
+            "slot": "0x10464d70",
+            "raw": "000000008028d04001000000",
+            "double": 16546.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x10459668",
+            "node_raw": "809645105096451028a24410",
+            "slot": "0x10459650",
+            "raw": "000000000000f03f00000000",
+            "double": 1.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x10464dd0",
+            "node_raw": "e84d4610b84d4610d0474610",
+            "slot": "0x10464db8",
+            "raw": "0000000080a8ca4001000000",
+            "double": 13649.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      }
+    },
+    {
+      "phase": "digit2-after",
+      "memory_sample_monotonic_s": 326963.3364183,
+      "point_client_xy": null,
+      "pid": 21348,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x40c94d8",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe6748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1866,
+            318
+          ],
+          "action_dword_plus_0x24_raw": 5,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe71c0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2529,
+            445
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fd2b00",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10fd3578",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10fd3ff0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fdc4b8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fdcf30",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            2130,
+            1659
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fdd9a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            810,
+            2515
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x1110d0a0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x10562d78",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1866,
+            318
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x10572a38",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2529,
+            445
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x106be938",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x10575610",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10b08100",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10afb6c8",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10debd90",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            2130,
+            1659
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10f59888",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            810,
+            2515
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f527a8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f527a8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f0000000289218641a54f00ea64f31010a5c70410000000000000000010db1a0014db1a007ced1a0097b8ffff97b8ffff3a08000097b8ffff3c08000000000000a827f510c4f7ffff79050000d6b5ffff20007a04e8fe1a000000990320007a049e7b43000afc400000000000000200007f000000c000990300020000000200000000000000000000d82b000000000000000000004e0000000000a54f0000000000000000c072ff1001000000030000000001da007853f510a027f51000000000fc010000a027f5107b050000a54f00ea7f0000000000000003000000200001043c080000a827f510a31141007f0000007f000000a54f0000666574003c080000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x412d760",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x110ee1f8",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 58
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x412d760",
+          "count": 1000,
+          "table": "0x4135538",
+          "bitmap": "0x412d8d8",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 59
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 58,
+            "registry_bit_occupied": true,
+            "pointer": "0x11028598",
+            "global_current_item_pointer": "0x11028598",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "record_sha256": "be91e1c807027fa7b65fba8b05339ba8c3381c17cacf2c0e0992cdd2fd2ebfe3",
+            "raw_0xC0": "48220914f8eb021112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000e04138040000000000000000000000000000000000000000a88256100000000000000000000000000000000056590e11a2590e1100000000000000006e73020000000000000000000b0000001f0000003a0000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit2-after.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "inventory_name_region": {
+        "address": "0x10f55258",
+        "raw_264_bytes": "0072736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c312e776176006054890388708903d09e89032869890338d19903c0488903788c8903705d890320eb9903009a8903788d990328cb1204e04d890398b09903481999037062890310619903109d8903588999030000000000000000a90000200000000001000000736f756e64735c706572736f6e735c61747461636b5f736f756e64735c776f6f642d7468726f775c666c6573685c322e776176005600400009002600270001005d0056001a004e00a300de00c20075008900a90084005200ecffe1ff350079008800eeffc5ff1c00faff0900f8ffebff3500deff98ffc9ff00000000",
+        "sha256": "1cc3e7da763ab5f47c1b56a05857244633dd6b0ec006fbedd0d95ab7bd613400",
+        "stable": true,
+        "inline_cp1251_until_nul": "",
+        "leading_u32_uninterpreted": 1869836800,
+        "plus4_cp1251_until_nul": "ns\\attack_sounds\\wood-throw\\flesh\\1.wav",
+        "equipment_owner_key_raw_plus_0x0c": 37,
+        "current_owner_key_raw_plus_0x10": 39
+      },
+      "initial_numeric_inputs": {
+        "provider": "0x412d648",
+        "vtable": "0x1408c410",
+        "registry_header": "90d708140001000008000000f8fb1204",
+        "bucket_count": 256,
+        "nodes_visited": 878,
+        "variables": {
+          "L23_IvlisHome_HelpIvlis": {
+            "bucket": 68,
+            "node": "0x1045cd90",
+            "node_raw": "a8cd451078cd451018bc4410",
+            "slot": "0x1045cd78",
+            "raw": "000000000000000000000000",
+            "double": 0.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastPhrase": {
+            "bucket": 113,
+            "node": "0x10464d88",
+            "node_raw": "a04d4610704d461068f74510",
+            "slot": "0x10464d70",
+            "raw": "0000000080d3c84001000000",
+            "double": 12711.0,
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "bucket": 218,
+            "node": "0x10459668",
+            "node_raw": "809645105096451028a24410",
+            "slot": "0x10459650",
+            "raw": "000000000000f03f00000000",
+            "double": 1.0,
+            "type_word": 0,
+            "stable": true
+          },
+          "LastAnswer": {
+            "bucket": 248,
+            "node": "0x10464dd0",
+            "node_raw": "e84d4610b84d4610d0474610",
+            "slot": "0x10464db8",
+            "raw": "0000000080d6c84001000000",
+            "double": 12717.0,
+            "type_word": 1,
+            "stable": true
+          }
+        },
+        "scope": "Read-only bounded registry traversal, named slots and raw12 bytes; no state writes, reply input or guessed absent defaults."
+      }
+    }
+  ],
+  "references": {
+    "setup": {
+      "path": "runs\\iteration852-startup-callback-single-session\\screenshots\\after-start-click.png",
+      "sha256": "674ce4a2795fe8904df850bc5d68fbf016a6d23204a38abd6eca07e0d27a4ed6",
+      "region": [
+        300,
+        50,
+        800,
+        610
+      ]
+    },
+    "gameplay": {
+      "path": "runs\\iteration852-startup-callback-single-session\\screenshots\\after-setup-confirm.png",
+      "sha256": "2cb99951dcd4de6b3321cdfb0e7697f0fb3b61e7fd9b457a54fd86102e86a738",
+      "region": [
+        230,
+        520,
+        700,
+        575
+      ]
+    }
+  },
+  "gameplay_negative_control_error": 71.32294003868472,
+  "argv": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@768:147,DRAG@847:724,SCAN:DIK_1,SCAN:DIK_2",
+    "--wait-seconds",
+    "100",
+    "--settle-seconds",
+    "2.5",
+    "--menu-colors",
+    "1800"
+  ],
+  "cwd": "C:\\re\\zlato2re",
+  "digit_probe": {
+    "key1": {
+      "input": {
+        "key": "DIK_1",
+        "scancode": "0x02",
+        "events": 2,
+        "count": 1
+      },
+      "scan_code": "0x02 (configured DIK_1)",
+      "press_release_hold_seconds": 0.15,
+      "screenshot_gate": {
+        "reference": "runs/iteration581-startup-row-repro/screenshots/row-plus-0.0s.png",
+        "row_region": [
+          230,
+          563,
+          390,
+          592
+        ],
+        "positive_mad": 0.0,
+        "negative_setup_mad": 82.66443965517242,
+        "passed": true
+      },
+      "before": {
+        "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit1-before.png",
+        "sha256": "6ab673ae77ade5facd39c28c1412f5b51ae3856e80edb21fd844755cc0056267",
+        "named_values": {
+          "LastPhrase": {
+            "double": 0.0,
+            "raw": "000000000000000001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "LastAnswer": {
+            "double": 0.0,
+            "raw": "000000000000000001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "double": 0.0,
+            "raw": "000000000000000000000000",
+            "type_word": 0,
+            "stable": true
+          }
+        },
+        "identity": {
+          "client_id2_matches": [
+            {
+              "slot": 2,
+              "entity_id": 2,
+              "pointer": "0x10fd2b00",
+              "vtable": "0x12125b28",
+              "resource_key_raw": 135,
+              "flags_raw": 66,
+              "position_raw": [
+                3414,
+                616
+              ],
+              "action_dword_plus_0x24_raw": 0,
+              "name_region_cp1251": "Верховный Жрец Котар"
+            }
+          ],
+          "server_key2": {
+            "slot": 2,
+            "pointer": "0x106be938",
+            "actor_key": 2,
+            "name_region_cp1251": "L1_3.P1_Kotar",
+            "position_raw": [
+              3414,
+              616
+            ],
+            "flags_raw": 66
+          },
+          "server_key2_count": 1
+        },
+        "hero_owner_keys": {
+          "equipment_owner_key_raw_plus_0x0c": 37,
+          "current_owner_key_raw_plus_0x10": 39
+        }
+      },
+      "after": {
+        "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit1-after.png",
+        "sha256": "a187ad3c8be2665f45148284f80ad974404a26637d9df3d9ae29e279e2b8955c",
+        "named_values": {
+          "LastPhrase": {
+            "double": 16546.0,
+            "raw": "000000008028d04001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "LastAnswer": {
+            "double": 13649.0,
+            "raw": "0000000080a8ca4001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "double": 1.0,
+            "raw": "000000000000f03f00000000",
+            "type_word": 0,
+            "stable": true
+          }
+        },
+        "identity": {
+          "client_id2_matches": [
+            {
+              "slot": 2,
+              "entity_id": 2,
+              "pointer": "0x10fd2b00",
+              "vtable": "0x12125b28",
+              "resource_key_raw": 135,
+              "flags_raw": 66,
+              "position_raw": [
+                3414,
+                616
+              ],
+              "action_dword_plus_0x24_raw": 0,
+              "name_region_cp1251": "Верховный Жрец Котар"
+            }
+          ],
+          "server_key2": {
+            "slot": 2,
+            "pointer": "0x106be938",
+            "actor_key": 2,
+            "name_region_cp1251": "L1_3.P1_Kotar",
+            "position_raw": [
+              3414,
+              616
+            ],
+            "flags_raw": 66
+          },
+          "server_key2_count": 1
+        },
+        "hero_owner_keys": {
+          "equipment_owner_key_raw_plus_0x0c": 37,
+          "current_owner_key_raw_plus_0x10": 39
+        }
+      },
+      "text_region_mad_before_vs_after": 13.294346978557504,
+      "named_values_changed": true,
+      "hero_owner_keys_stable": true,
+      "kotar_identity_stable": true,
+      "same_session_pid": true,
+      "key2_ready": {
+        "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit1-after.png",
+        "screenshot_sha256": "a187ad3c8be2665f45148284f80ad974404a26637d9df3d9ae29e279e2b8955c",
+        "named_values": {
+          "LastPhrase": {
+            "double": 16546.0,
+            "raw": "000000008028d04001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "LastAnswer": {
+            "double": 13649.0,
+            "raw": "0000000080a8ca4001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "double": 1.0,
+            "raw": "000000000000f03f00000000",
+            "type_word": 0,
+            "stable": true
+          }
+        },
+        "text_region_mad": 13.294346978557504,
+        "manual_two_choice_review_required": true
+      }
+    },
+    "key2": {
+      "status": "SENT",
+      "approval": {
+        "decision": "select_key2",
+        "screenshot_sha256": "a187ad3c8be2665f45148284f80ad974404a26637d9df3d9ae29e279e2b8955c",
+        "visible_choice_count": 2,
+        "choice_1_text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызвали.",
+        "choice_2_text": "Да, конечно. Продолжайте, учитель."
+      },
+      "input": {
+        "key": "DIK_2",
+        "scancode": "0x03",
+        "events": 2,
+        "count": 1
+      },
+      "scan_code": "0x03 (configured DIK_2)",
+      "press_release_hold_seconds": 0.15,
+      "before": {
+        "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit2-before.png",
+        "named_values": {
+          "LastPhrase": {
+            "double": 16546.0,
+            "raw": "000000008028d04001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "LastAnswer": {
+            "double": 13649.0,
+            "raw": "0000000080a8ca4001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "double": 1.0,
+            "raw": "000000000000f03f00000000",
+            "type_word": 0,
+            "stable": true
+          }
+        }
+      },
+      "after": {
+        "screenshot": "runs\\iteration1246-c059-kotar-digit\\digit2-after.png",
+        "named_values": {
+          "LastPhrase": {
+            "double": 12711.0,
+            "raw": "0000000080d3c84001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "LastAnswer": {
+            "double": 12717.0,
+            "raw": "0000000080d6c84001000000",
+            "type_word": 1,
+            "stable": true
+          },
+          "Kotar_povtor": {
+            "double": 1.0,
+            "raw": "000000000000f03f00000000",
+            "type_word": 0,
+            "stable": true
+          }
+        }
+      },
+      "text_region_mad_before_vs_after": 13.932202729044834,
+      "named_values_changed": true,
+      "same_session_pid": true
+    }
+  },
+  "harness_return_code": 0,
+  "harness_summary": {
+    "run": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68",
+    "status": "COMPLETED",
+    "result": {
+      "steps": 4,
+      "changed_steps": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "error": null
+  },
+  "remaining_processes": []
+}

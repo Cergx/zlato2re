@@ -1,0 +1,268 @@
+{
+  "kind": "menu-input-sequence",
+  "started_utc": "2026-10-26T04:01:08.210017+00:00",
+  "run_dir": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68",
+  "planned_steps": [
+    "DRAG@768:147",
+    "DRAG@847:724",
+    "SCAN:DIK_1",
+    "SCAN:DIK_2"
+  ],
+  "content_threshold": 0.05,
+  "steps": [
+    {
+      "index": 0,
+      "input": null,
+      "path": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68\\screenshots\\step-000-baseline.png",
+      "monotonic_s": 44.11,
+      "sampled_pixels": 3072,
+      "distinct_colors": 2740,
+      "black_ratio": 0.0,
+      "content_ratio": 1.0,
+      "max_channel": 207,
+      "mean_channel": 95.882
+    },
+    {
+      "index": 1,
+      "input": {
+        "key": "DRAG",
+        "screen_point": [
+          776,
+          178
+        ],
+        "client_point": [
+          768,
+          147
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68\\screenshots\\step-001-DRAG.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 81.87,
+      "delta_from_before_input": {
+        "changed_ratio": 1.0
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 1.0
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 2270,
+      "black_ratio": 0.000326,
+      "content_ratio": 0.999674,
+      "max_channel": 188,
+      "mean_channel": 82.635
+    },
+    {
+      "index": 2,
+      "input": {
+        "key": "DRAG",
+        "screen_point": [
+          855,
+          755
+        ],
+        "client_point": [
+          847,
+          724
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68\\screenshots\\step-002-DRAG.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 93.242,
+      "delta_from_before_input": {
+        "changed_ratio": 1.0
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 1.0
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1557,
+      "black_ratio": 0.23112,
+      "content_ratio": 0.76888,
+      "max_channel": 198,
+      "mean_channel": 45.868
+    },
+    {
+      "index": 3,
+      "input": {
+        "key": "DIK_1",
+        "scancode": "0x02",
+        "events": 2,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68\\screenshots\\step-003-SCAN_DIK_1.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 100.101,
+      "delta_from_before_input": {
+        "changed_ratio": 0.13444
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.13151
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1633,
+      "black_ratio": 0.23112,
+      "content_ratio": 0.76888,
+      "max_channel": 198,
+      "mean_channel": 44.84
+    },
+    {
+      "index": 4,
+      "input": {
+        "key": "DIK_2",
+        "scancode": "0x03",
+        "events": 2,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T040108.209323Z-input-1142ca68\\screenshots\\step-004-SCAN_DIK_2.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 179.815,
+      "delta_from_before_input": {
+        "changed_ratio": 0.150391
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.149414
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1602,
+      "black_ratio": 0.23112,
+      "content_ratio": 0.76888,
+      "max_channel": 198,
+      "mean_channel": 44.462
+    }
+  ],
+  "note": "records frame stats and deltas; does not classify game state",
+  "updated_utc": "2026-10-26T04:04:50.884215+00:00",
+  "hkcu_snapshot": {
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\ID": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 4,
+      "data": {
+        "encoding": "json",
+        "value": 1082357044
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Version": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "AAcAAA=="
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Id": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE408375340005B000"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\MostRecentStart": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "I1QTaoBg3QE="
+      }
+    }
+  },
+  "goldenland": {
+    "pid": 21348,
+    "hwnd": 16582642,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_dll": {
+      "name": "Client.dll",
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "validation": {
+      "polls": 3,
+      "loaded_module_count": 68
+    }
+  },
+  "focused": true,
+  "content_ready": {
+    "waited_s": 26.195,
+    "sampled_pixels": 3072,
+    "distinct_colors": 115,
+    "black_ratio": 0.0,
+    "content_ratio": 1.0,
+    "max_channel": 253,
+    "mean_channel": 251.118
+  },
+  "menu_gate": {
+    "criterion": "distinct_colors>=1800",
+    "waited_s": 44.025,
+    "sampled_pixels": 3072,
+    "distinct_colors": 2740,
+    "black_ratio": 0.0,
+    "content_ratio": 1.0,
+    "max_channel": 207,
+    "mean_channel": 95.882
+  },
+  "result": {
+    "steps": 4,
+    "changed_steps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "status": "COMPLETED",
+  "hkcu_restore_errors": [],
+  "hkcu_restored": true,
+  "game_artifacts": [],
+  "disposable_reset_after": true,
+  "cleanup_errors": []
+}

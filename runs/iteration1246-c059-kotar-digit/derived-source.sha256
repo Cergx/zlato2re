@@ -1,0 +1,8 @@
+{
+  "base_observer": "runs\\iteration934-initial-inputs\\observe.py",
+  "base_sha256": "1ac2ff88c87cd2d0cac916c32e13ff2e4b58afe5b2bbb234a7bca8f450bf93d1",
+  "derived_observer": "runs\\iteration1246-c059-kotar-digit\\observe_digit.py",
+  "derived_sha256": "33bc2c5b02159642b6d32746ec677a321825f5592dd66b144d565afed6c31738",
+  "scope": "One screenshot/identity/foreground-gated DIK_1 press-release; DIK_2 only after visual review of a two-choice page. ReadProcessMemory only; no debugger or writes.",
+  "previous_generic_runner_failure": "runs/20261026T034850.382024Z-input-8058ae9c/manifest.json: invalid HWND before any input; work reset and no process remained"
+}
