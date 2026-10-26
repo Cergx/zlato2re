@@ -25,3 +25,13 @@ aligns STATE/sole NEXT at1251,activates C060,verifies ONE fresh @task C059 resul
 and acknowledges reporting BEFORE first C060 RE. Recheck live STOP/mode/
 single-primary/accounting gates before begin1252. No new user approval.
 C053/C056/C058 stay PARTIAL;all other parked verdicts unchanged;project incomplete.
+
+<!-- re-start {"iteration": 1252, "iteration_id": "Iteration1252", "cycle_id": "RE-C060", "started_utc": "2026-10-26T14:11:34.051093+00:00"} -->
+
+<!-- re-report {"iteration": 1252, "iteration_id": "Iteration1252", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "37817346d22bf90b6a6b28dd1be099b2d1dc5d129d75a66f2ff4183e5ca68f46"} -->
+# Iteration 1252 — PARTIAL
+
+C060 began once at `2026-10-26T14:11:34.051093+00:00`. Static analysis recovered useful pause-related structure, but not the native user action or its calendar effect. A section-mapping defect in `tools/pe_map.py` had mapped a virtual-only `.data` address as file-backed and invalidated the initial `vk_menu_toggle` zero-xref result. The corrected mapper rejects virtual tails and cross-section reads; six focused tests pass. On the full Server.dll, `vk_menu_toggle` maps to raw offset `0x8114c` and has a registration reference at `0x140046b8`; `vk_diary_show` at `0x140048dd` is the positive control. Server `gv_pause` is registered and gates timing/update/movement paths, but no link from the configured menu-toggle action to that flag or an L1_3 calendar sample was established.
+
+Two bounded disposable runs failed to focus the validated GX-Class window before any planned input. Both restored HKCU and reset disposable work without cleanup errors or game artifacts. The native action/calendar contract remains unresolved; no pause, calendar-freeze, or project-acceptance claim is made. Full suite: 550 tests passed. See `evidence/product-iteration-1252.json` and retained run/query manifests.
+<!-- /re-report -->

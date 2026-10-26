@@ -47,21 +47,38 @@ class PeImage:
             rsize, raw = struct.unpack_from('<II', d, o + 16)
             self.sections.append((name, vsize, sva, rsize, raw))
 
-    def va2off(self, va):
-        """Map VA -> file offset. Raises on unmapped VA or out-of-range result."""
+    def _raw_span(self, va):
+        """Return file offset, available bytes, section raw start and name."""
         r = va - self.image_base
         for name, vsize, sva, rsize, raw in self.sections:
             if sva <= r < sva + max(vsize, rsize):
-                off = raw + (r - sva)
+                delta = r - sva
+                if delta >= rsize:
+                    raise ValueError(
+                        f'VA {va:#x} (rva {r:#x}) is not file-backed in section '
+                        f'{name} (raw size {rsize:#x})')
+                off = raw + delta
                 if not (0 <= off < len(self.data)):
                     raise ValueError(
                         f'VA {va:#x} -> offset {off:#x} outside file '
                         f'(len {len(self.data):#x}) in section {name}')
-                return off
+                available = min(rsize - delta, len(self.data) - off)
+                return off, available, raw, name
         raise ValueError(f'VA {va:#x} (rva {r:#x}) maps to no section; base {self.image_base:#x}')
 
+    def va2off(self, va, size=1):
+        """Map file-backed bytes at VA to an offset; reject virtual-only tails."""
+        if size < 1:
+            raise ValueError(f'file-backed byte size must be positive, got {size}')
+        off, available, _raw, name = self._raw_span(va)
+        if size > available:
+            raise ValueError(
+                f'VA {va:#x} size {size:#x} exceeds file-backed bytes '
+                f'in section {name} (available {available:#x})')
+        return off
+
     def u32(self, va):
-        return struct.unpack_from('<I', self.data, self.va2off(va))[0]
+        return struct.unpack_from('<I', self.data, self.va2off(va, 4))[0]
 
     def prev_insn_end_ok(self, va):
         """True if VA plausibly begins a function.
@@ -75,13 +92,13 @@ class PeImage:
         Candidates are harvested from real call targets in current analysis, so this
         is a secondary sanity check, not the definition of a function.
         """
-        o = self.va2off(va)
+        o, _available, raw_start, _name = self._raw_span(va)
         d = self.data
         # `c3` immediately before, or `c2` at o-3 (ret imm16 = 3 bytes), allowing nop padding
         for back in (1, 2, 3, 4, 5, 6):
-            k = o - back
-            if k < 0:
+            if back > o - raw_start:
                 break
+            k = o - back
             if d[k] == RET_N:
                 return True
             if d[k] == RET_IMM16 and back >= 3:
@@ -94,8 +111,8 @@ class PeImage:
         A leaf whose decode does NOT reach a ret is unclassified, not FIXED: the
         earlier 0x411554 miscount came from reading a truncated window as complete.
         """
-        o = self.va2off(va)
-        body = list(cs.disasm(self.data[o:o + max_bytes], va))
+        o, available, _raw, _name = self._raw_span(va)
+        body = list(cs.disasm(self.data[o:o + min(max_bytes, available)], va))
         for n, ins in enumerate(body[:max_insns], 1):
             if ins.mnemonic in ('ret', 'retn', 'retf'):
                 return body[:n], True

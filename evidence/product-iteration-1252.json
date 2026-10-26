@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "title": "C060 pause-related static path and native focus-gated attempt",
+  "cycle": "RE-C060 r1/G1",
+  "iteration": 1252,
+  "started_utc": "2026-10-26T14:11:34.051093+00:00",
+  "status": "SERVER_PAUSE_FLAG_GATES_RELATED_PATHS; NATIVE_ACTION_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "STATIC_PARTIAL_RUNTIME_FOCUS_GATE_FAILED_BEFORE_INPUT",
+  "missing_contract_resolution": "NO_USER_ACTION_TO_GV_PAUSE_JOIN_OR_MEASURED_L1_3_CALENDAR_TRANSITION",
+  "outcome": "partial",
+  "checks": [
+    "Iteration 1252 was begun exactly once; live workflow status showed RE-C060 r1/G1, N=4, baseline1251, one counted start [1252], no reporting gate, and next1253. Shared STOP was absent and untouched. The active OMP owner process matched runs/opencode-control/owner.json; no OpenCode or GoldenLand/DXWnd process was found. No continuation driver was started.",
+    "Corrected tools/pe_map.py so VA-to-file mapping requires the entire requested span to be file-backed inside the selected section; u32 reads and terminated decoding do not cross raw section boundaries, and previous-instruction checks do not scan before a section raw start. Six synthetic boundary tests exercise accepted final bytes and rejection of virtual tails, cross-section reads, decode spill, and section-start spill.",
+    "The first tests/test_pe_map.py run had four failures exposing the previous defect; after the fix, all six tests passed. Full python tests/run_all.py completed with TOTAL 550 tests OK. The Kotar preflight's source pin was updated to the observed current user-approved input-runner hash; the dialogue keyboard-choice suite received a four-test floor.",
+    "Configured and baseline Server.dll SHA256 matched: 418e256063748f2e90db35ae7c6abe6ac401fb86908cb5f27ebf565a21cc837. Correct mapping: vk_menu_toggle string VA 0x1408d14c -> raw offset 0x8114c, with one direct registration reference at 0x140046b8 in FUN_14003884. Positive control vk_diary_show VA 0x1408d2c0 -> raw offset 0x812c0, reference 0x140048dd. Bogus VA 0x1408114c is rejected as non-file-backed; the earlier zero-xref result from that VA is invalid and is not recorded as a binary negative.",
+    "The base GoldenLand.ini maps DIK_ESCAPE to vk_menu_toggle. Server FUN_14003884 registers gv_pause through DAT_1407fb84 with default 0 and flags 0x24. Corrected Ghidra references show gv_pause is read by timing reconciliation, update gating and movement paths; this supports flag-gated behavior only. It does not identify the user toggle or prove that the L1_3 calendar pauses.",
+    "Two bounded native attempts, runs/20261026T144349.283246Z-input-4e241dcd and runs/20261026T153530.442012Z-input-1cd527a7, failed with RuntimeError: could not focus the GX-Class window before any planned input. The second used the agreed startup-center-click flag but failed before the content gate, so no startup click occurred. Both manifests show steps=[], HKCU restored, disposable reset, no game artifacts, and cleanup_errors=[]. No native input or calendar measurement is claimed."
+  ],
+  "limitations": [
+    "No native user action was connected to Server gv_pause; the configured Escape-to-menu-toggle binding is not pause proof.",
+    "No same-instance native L1_3 calendar samples were captured across running, candidate-pause, and resume intervals. Timer/update/movement flag reads do not establish calendar scheduling or freeze all game systems.",
+    "Both runtime attempts stopped at the foreground gate. Repeating the same focus method would be equivalent; the next milestone must use a different in-plan route or first resolve a real foreground-ownership prerequisite. No native process-memory attachment was attempted.",
+    "C060 acceptance and whole-project completion remain false; no game preset, product behavior, model configuration, plan, or continuation driver was changed."
+  ],
+  "verification": [
+    "python tests/test_pe_map.py after the fix: 6 tests passed; the pre-fix run had four failures in the affected boundaries.",
+    "python tests/run_all.py: TOTAL 550 tests OK, including test_pe_map.py (6), test_kotar_reply_focus_preflight.py (7), and test_dialogue_keyboard_choices.py (4).",
+    "Corrected read-only Ghidra xref/dispatch queries passed their positive controls, project-copy hash checks and cleanup; see the listed run manifests.",
+    "Native run manifests independently report status FAILED at focus, zero planned steps, HKCU restoration, disposable reset, no game artifacts and no cleanup errors."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1252-c060-native-pause-measurement/iteration-report.md",
+    "run_wrapper": "runs/iteration1252-c060-native-pause-measurement/run_capture.py",
+    "failed_native_attempt_one": "runs/20261026T144349.283246Z-input-4e241dcd/manifest.json",
+    "failed_native_attempt_two": "runs/20261026T153530.442012Z-input-1cd527a7/manifest.json",
+    "corrected_toggle_xrefs": "runs/iteration1252-c060-server-toggle-xrefs-corrected/run-manifest.json",
+    "positive_control_diary_xrefs": "runs/iteration1252-c060-server-diaries-xrefs-corrected/run-manifest.json",
+    "pause_registration": "runs/iteration1252-c060-server-toggle-registration/run-manifest.json",
+    "pause_global_refs": "runs/iteration1252-c060-server-pause-global-refs-corrected/run-manifest.json",
+    "pause_timing_reader": "runs/iteration1252-c060-gvpause-14022848/run-manifest.json",
+    "pause_update_reader": "runs/iteration1252-c060-gvpause-1402a2a4/run-manifest.json",
+    "pause_movement_reader": "runs/iteration1252-c060-gvpause-14018350/run-manifest.json",
+    "pause_global_time_reader": "runs/iteration1252-c060-gvpause-14015eb0/run-manifest.json",
+    "pause_gated_update": "runs/iteration1252-c060-pause-gated-world-tick/run-manifest.json",
+    "mapper_source": "tools/pe_map.py",
+    "mapper_tests": "tests/test_pe_map.py",
+    "suite_floor": "tests/run_all.py",
+    "preflight_pin": "tools/kotar_reply_focus_preflight.py"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1252
+  }
+}

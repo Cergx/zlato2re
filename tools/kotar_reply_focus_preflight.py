@@ -42,7 +42,9 @@ SOURCE_HASHES = {
     "runs/iteration947-kotar-reentry/observe_reentry.py": "b40609011e0de37a2a4a92971d3d149f363d4ed0e82f90ea740586455fe05a38",
     "runs/iteration885-kotar-owner-bracket/observe.py": "f1a22ecaf17e3b99b6d2dba1bb2bbae35f385d50266e3ff56ed7273fb8ac16e6",
     "runs/iteration934-initial-inputs/observe.py": "1ac2ff88c87cd2d0cac916c32e13ff2e4b58afe5b2bbb234a7bca8f450bf93d1",
-    "tools/_native_menu_input.py": "ac86d7cea4c9b381a1bb649a45f66bd857ac7fdb4ea391de3a75459beb5c0a0d",
+    "tools/_native_menu_input.py": "75204c9a9baf350e22718a48815c7ba9104e9bfcc834917f75372fc5a1cdc7ab",
+    # Re-pinned 2026-10-26 to the current user-approved game input runner.
+    # Keep exact source-chain validation; this is not live runtime evidence.
     # Re-pinned 2026-10-21 (Iteration1049): the C008 baseline hash was left
     # behind when commit 8bcc2b6 changed automation/lifecycle.py, so this
     # guard failed on an unchanged-but-already-committed file. The pin still
