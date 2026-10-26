@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "title": "Client host-input service query mapped; pause action remains unjoined",
+  "cycle": "RE-C060 r2/G1",
+  "iteration": 1256,
+  "started_utc": "2026-10-26T16:53:20.945649+00:00",
+  "status": "CLIENT_INPUT_QUERY_TO_HOST_INPUT_SERVICE_SLOT_MAPPED; NATIVE_PAUSE_ACTION_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "READ_ONLY_GHIDRA_AND_AUTHORITATIVE_PE_DISASSEMBLY",
+  "missing_contract_resolution": "NO_PROVEN_USER_ACTION_TO_GV_PAUSE_OR_L1_3_CALENDAR_JOIN",
+  "outcome": "partial",
+  "input_binary": {
+    "path_key": "authoritative_zlato2/GoldenLand.exe",
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "image_base": "0x400000"
+  },
+  "related_input_binary": {
+    "path_key": "authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000"
+  },
+  "checks": [
+    "Workflow status before finish: RE-C060 r2/G1, N=3, review baseline1255, starts1252-1256 counted (5/10), one start since review, five remaining, current unfinished [1256], no pending reporting, next iteration1257. Iteration1256 resumed its existing begin exactly once at 2026-10-26T16:53:20.945649+00:00.",
+    "The configured authoritative Client.dll hash is fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16. Ghidra `GetClientAPI` copies host context fields `[EDX+0x90]` and `[EDX+0x94]` into Client globals DAT_12110F48 (input service) and DAT_12110F44 (command service). A separate Client update path in FUN_1204CB68 calls DAT_12110F48 vtable+0x14 with argument 0x2b in UI state branches 2 and 8; a true result selects FUN_12059DAC and FUN_120501B4.",
+    "Host Ghidra query of FUN_0042C350 assigns DAT_0046C290=DAT_00454808 and DAT_0046C294=DAT_00454800. These consecutive context fields align with the Client offsets +0x90/+0x94, but the exact cross-module call/argument identity has not been independently joined.",
+    "Host constructor FUN_0040B44C assigns vtable pointer 0x0047FCE0 and calls FUN_0040A808. The vtable +0x14 entry at 0x0047FCF4 contains target 0x0040A604. Authoritative GoldenLand.exe PE bytes show the preceding function ending with ret 4 at 0x0040A600, a padding NOP at 0x0040A603, then the vtable target. Capstone decodes the complete 43-byte target span and both return paths. The helper tools/fn_bounds.py's prologue-based search reports UNVALIDATED for this nonstandard entry; it is not claimed as a conventional prologue-validated function boundary.",
+    "The vtable target calls FUN_0040AC60; if it returns nonzero, the method returns zero. Otherwise it reads a byte from `[input_object+0xE08+event_id]` and returns the dword at `[input_object+0x208+byte_index*4]`. FUN_0040A808 zero-initializes 256 dwords at offsets +0x208, +0x608 and +0xA08. The population and semantics of the +0xE08 event-to-index table and the state dwords are not recovered.",
+    "The host constructor's DIK name/code map includes `DIK_BACKSLASH`=>0x2b and `DIK_ESCAPE`=>1. This does not establish that Client event argument 0x2b maps through the separate +0xE08 table to that DIK code or identifies the configured `vk_menu_toggle` action.",
+    "The distinct Client GUI event path FUN_1205625C calls FUN_12089F94 for event [0]==3 and [1]==0x27; FUN_12089F94 dispatches `gv_pause 1` through the command service. Menu deactivation FUN_1208A264 dispatches `gv_pause 0`. No recovered dataflow connects the 0x2b query branch to those GUI commands.",
+    "Previously recovered Server registration of `vk_menu_toggle` default 0x2b and `gv_pause` remains a numerical correlation only: this iteration did not establish a native action consumer, Server variable write caused by the Client query, visible pause/resume response, or same-instance L1_3 calendar effect.",
+    "No game was launched, no input or runtime memory sample was taken, and no product code or active plan was changed."
+  ],
+  "limitations": [
+    "The relationship between Client event number 0x2b, the host's DIK mapping, and configured `vk_menu_toggle` is not proven; the service method uses a separate event-index byte table whose population was not traced.",
+    "No proven link joins the Client event branch to `gv_pause 1/0`, the Server pause state, visible pause/resume behavior, or a same-instance L1_3 calendar transition.",
+    "The host method target is an indirect vtable target, but the project's prologue-based helper reports its standalone function boundary as UNVALIDATED. The exact vtable slot, preceding ret/padding, and complete byte span are recorded; no absence or stronger boundary claim is made.",
+    "C060 original acceptance remains unmet. No runtime, gameplay, input or intended-consumer behavior is claimed."
+  ],
+  "verification": [
+    "Read-only Ghidra VtableSlotDump at 0x0047FCE8 passed positive-control/query verification; disposable project content hashes were unchanged, logs stable, no copy locks or live processes remained, and cleanup was verified.",
+    "Read-only Ghidra DispatchDump at 0x0040A808 passed positive-control/query verification; disposable project content hashes were unchanged and cleanup was verified.",
+    "Read-only Ghidra DispatchDump at 0x0042C350 passed positive-control/query verification; disposable project content hashes were unchanged and cleanup was verified.",
+    "The authoritative PE cross-check resolved the executable using automation.host_paths, checked its exact SHA256 and image base, verified vtable slot 0x0047FCF4 targets 0x0040A604, and decoded all 43 target bytes plus the preceding ret/padding sequence with Capstone.",
+    "No runtime test or behavior change is claimed."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1256-c060-host-input-query-slot/iteration-report.md",
+    "client_authoritative_capstone": "runs/iteration1256-c060-client-menu-event/authoritative-span-capstone.txt",
+    "host_vtable_query_manifest": "runs/iteration1256-c060-host-input-query-slot/run-manifest.json",
+    "host_vtable_query_log": "runs/iteration1256-c060-host-input-query-slot/query-ghidra.log",
+    "host_input_initialization_manifest": "runs/iteration1256-c060-host-input-state-init/run-manifest.json",
+    "host_input_initialization_log": "runs/iteration1256-c060-host-input-state-init/query-ghidra.log",
+    "host_api_builder_manifest": "runs/iteration1256-c060-host-input-api-builder/run-manifest.json",
+    "host_api_builder_log": "runs/iteration1256-c060-host-input-api-builder/query-ghidra.log",
+    "host_global_service_refs_log": "runs/iteration1256-c060-host-input-service-refs/query-ghidra.log",
+    "host_service_constructor_log": "runs/iteration1256-c060-host-input-service-methods/query-ghidra.log",
+    "authoritative_host_vtable_method_capstone": "runs/iteration1256-c060-host-input-query-slot/authoritative-vtable-method-capstone.txt",
+    "authoritative_host_vtable_method_script": "runs/iteration1256-c060-host-input-query-slot/authoritative_vtable_method_capstone.py"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1256
+  }
+}

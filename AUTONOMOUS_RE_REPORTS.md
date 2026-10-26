@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C060","revision":1,"review_baseline":1251,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C060","revision":2,"review_baseline":1255,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -54,4 +54,34 @@ The base Escape binding is not proof that Escape sets `gv_pause`. No user action
 Iteration1254 began once at `2026-10-26T15:55:22.239269+00:00`. Read-only Ghidra `DispatchDump` labels `0x0040ac60` as `FUN_0040ac60` with body `0x0040ac60–0x0040ad01`: nine direct `GetAsyncKeyState` calls through IAT `0x00443184`; it returns 1 for VK combinations `9+0x12`, `0x1b+0x11`, `0x1b+0x12`, or `0x11+0x12+0x2e`, and 0 otherwise. The key-combination predicate is not linked to `gv_pause` or the calendar. IAT slot `0x0044318c` has one direct reference at `0x0040ae04` with unknown function owner; older evidence maps it to `GetCursorPos`, but that mapping was not reverified against this executable.
 
 Do not use the historical `0x40AD7C–0x40AFB3` range as a validated function boundary: Ghidra reports no function at/containing `0x0040ad7c`; `tools/fn_bounds.py` returns `UNVALIDATED` there (candidate prologue `0x0040a47c`, snap `0x900`). The same tool cannot independently validate Ghidra's `0x0040ac60` body (candidate prologue `0x0040a47c`, snap 2020 bytes). Neither failure proves absence of code or indirect consumers. No native pause action or same-instance L1_3 running→paused→running calendar samples were recovered. No game/input/runtime run, code change or continuation driver. Read-only Ghidra copies were cleaned with source-project hashes unchanged; the one Client callsite query that returned `NO FUNCTION` failed verification and is not evidence. Product usage/time unavailable. Next: continue a distinct registry-to-action dispatch trace; interval review is due by1255. Evidence: `evidence/product-iteration-1254.json`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1255, "iteration_id": "Iteration1255", "cycle_id": "RE-C060", "started_utc": "2026-10-26T16:29:22.087666+00:00"} -->
+
+<!-- re-report {"iteration": 1255, "iteration_id": "Iteration1255", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "fb05b7e678b8dc76e84b14d118aaaf9d08028361fc6109feac9ec1285dc5a35c"} -->
+# Iteration1255 — RE-C060 r1/G1 — PARTIAL
+
+Iteration1255 began once at `2026-10-26T16:29:22.087666+00:00`. Read-only Ghidra decompilation labels `FUN_0040a630` at `0x0040a630–0x0040a67a`: it gates on `FUN_0040ac60`, then scans 64 sixteen-byte records from `param_1+0x208` to `param_1+0x608`, returning true if any of four dwords in any record is nonzero. Record semantics are unknown. A Capstone decode of the exact 75-byte span from the configured authoritative `GoldenLand.exe` (SHA256 `7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff`, image base `0x400000`) decoded all 32 instructions and matched the Ghidra listing. `FuncAt` reports no direct callers and one DATA reference at `0x0047fcf8` with unknown owner; indirect dispatch is not excluded.
+
+This is an input-availability candidate, not a recovered pause action. It does not link to `vk_menu_toggle`, `gv_pause`, visible response or L1_3 calendar behavior. No game/input/runtime run, product-code or plan change. Both disposable Ghidra queries passed verification, source-project hash checks and cleanup. C060 remains unmet. This is start 4/4 since review baseline1251; mandatory independent review is due before any next RE start.
+
+Artifacts: `evidence/product-iteration-1255.json`; `runs/iteration1255-c060-native-hotkey-consumer/run-manifest.json`; `runs/iteration1255-c060-native-hotkey-consumer/query-ghidra.log`; `runs/iteration1255-c060-host-key-caller-listing/run-manifest.json`; `runs/iteration1255-c060-host-key-caller-listing/query-script.log`; `runs/iteration1255-c060-native-hotkey-consumer/authoritative-span-capstone.txt`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1256, "iteration_id": "Iteration1256", "cycle_id": "RE-C060", "started_utc": "2026-10-26T16:53:20.945649+00:00"} -->
+
+<!-- re-report {"iteration": 1256, "iteration_id": "Iteration1256", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "4a9a756a7c0afa64b47a20defb7e9baff16f9496813f9984bdc53aab15407c0d"} -->
+# Iteration1256 — RE-C060 r2/G1 — PARTIAL
+
+Iteration1256 resumed its existing begin from `2026-10-26T16:53:20.945649+00:00`. Read-only Client/Ghidra evidence shows that `GetClientAPI` copies context fields `+0x90/+0x94` into the Client input-service and command-service globals. Client `FUN_1204CB68` queries input-service vtable `+0x14` with event number `0x2b` in UI state branches 2 and 8. Host API setup assigns consecutive context fields to `DAT_00454808` (input service) and `DAT_00454800` (command service), consistent with those Client offsets; the exact cross-module argument identity is not yet joined.
+
+The host input-service constructor installs vtable `0x0047fce0`; its `+0x14` slot at `0x0047fcf4` points to `0x0040a604`. The method gates on `FUN_0040ac60`; when that returns nonzero it returns zero, otherwise it reads a byte from `[input+0xe08+event_id]` and returns the dword at `[input+0x208+byte_index*4]`. The initializer clears 256 dwords in the `+0x208`, `+0x608` and `+0xa08` tables. Their producers and semantics, including the separate `+0xe08` map, remain unresolved. The authoritative PE cross-check verifies the exact vtable pointer and completely decodes all 43 target bytes; a preceding `ret 4` and padding NOP support the entry boundary. The prologue-based `fn_bounds.py` helper reports `UNVALIDATED`, so no conventional function-bound validation is claimed.
+
+The host DIK name map has `DIK_BACKSLASH=>0x2b`, but no evidence shows that Client event number `0x2b` maps to that DIK code or to configured `vk_menu_toggle`. The separate Client GUI event path dispatches `gv_pause 1` on menu open and `gv_pause 0` on close; no recovered dataflow joins the `0x2b` query to those commands or to Server pause-state mutation. No visible pause/resume response or same-instance L1_3 calendar effect was measured. C060 acceptance remains unmet.
+
+No game or runtime was launched, no input was sent, and no product code or plan was changed. All three new disposable Ghidra queries passed positive-control/query verification and cleanup; the authoritative host method PE cross-check passed. This is start 1/3 since review baseline1255; review is due by1258. Five of ten cycle starts remain.
+
+Evidence: `evidence/product-iteration-1256.json`.
+
+Artifacts: `runs/iteration1256-c060-host-input-query-slot/run-manifest.json`; `runs/iteration1256-c060-host-input-query-slot/query-ghidra.log`; `runs/iteration1256-c060-host-input-query-slot/authoritative-vtable-method-capstone.txt`; `runs/iteration1256-c060-host-input-state-init/run-manifest.json`; `runs/iteration1256-c060-host-input-state-init/query-ghidra.log`; `runs/iteration1256-c060-host-input-api-builder/run-manifest.json`; `runs/iteration1256-c060-host-input-api-builder/query-ghidra.log`; `runs/iteration1256-c060-host-input-service-refs/query-ghidra.log`; `runs/iteration1256-c060-host-input-service-methods/query-ghidra.log`; `runs/iteration1256-c060-client-menu-event/authoritative-span-capstone.txt`.
 <!-- /re-report -->
