@@ -1,0 +1,7 @@
+{
+  "allow": true,
+  "visible_control": "Загрузить",
+  "client_point": [770, 235],
+  "reviewed_screenshot": "main-menu-before-load.png",
+  "reason": "The screenshot shows the expected main menu and the Load button centered at the gated point."
+}

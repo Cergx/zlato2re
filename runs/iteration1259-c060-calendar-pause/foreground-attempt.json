@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-10-26T18:13:09.154776+00:00",
+  "method": "existing automation.render_capture foreground-grant sequence",
+  "allow_set_foreground_window_target_pid": 19504,
+  "allow_set_foreground_window_returned": false,
+  "allow_set_foreground_window_last_error": 5,
+  "base_lifecycle_focus_returned": true,
+  "bring_window_to_top_returned": null,
+  "fallback_set_foreground_window_returned": null,
+  "initial_foreground_hwnd": 6818202,
+  "target_hwnd": 6818202,
+  "target_pid": 19504,
+  "final_foreground_hwnd": 6818202,
+  "final_foreground_pid": 19504,
+  "foreground_verified": true,
+  "disposable_image_match_count": 1
+}

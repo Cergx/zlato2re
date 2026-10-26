@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C060","revision":2,"review_baseline":1255,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C060","revision":3,"review_baseline":1258,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -102,4 +102,44 @@ All selected Ghidra queries passed disposable-copy verification and cleanup. The
 Evidence: `evidence/product-iteration-1257.json`.
 
 Artifacts: `runs/iteration1257-c060-host-field-candidates/host-input-field-candidates.txt`; `runs/iteration1257-c060-host-field-candidates/authoritative-binding-trace-capstone.txt`; `runs/iteration1257-c060-host-field-candidates/bind-label.txt`; `runs/iteration1257-c060-event-map-writer/run-manifest.json`; `runs/iteration1257-c060-event-map-writer/query-ghidra.log`; `runs/iteration1257-c060-map-update-callback-reg/run-manifest.json`; `runs/iteration1257-c060-map-update-callback-reg/query-ghidra.log`; `runs/iteration1257-c060-map-writer-callsite/run-manifest.json`; `runs/iteration1257-c060-map-writer-callsite/query-ghidra.log`; `runs/iteration1257-c060-client-event-refresh/query-ghidra.log`; `runs/iteration1257-c060-client-state-transition/query-ghidra.log`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1258, "iteration_id": "Iteration1258", "cycle_id": "RE-C060", "started_utc": "2026-10-26T17:45:33.433140+00:00"} -->
+
+<!-- re-report {"iteration": 1258, "iteration_id": "Iteration1258", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "7ba165701789c378cd05135ec236bb92a9b1bb69a82f73926a7126c2ba2b8152"} -->
+# Iteration1258 — RE-C060 r2/G1 — PARTIAL
+
+Iteration1258 began once at `2026-10-26T17:45:33.433140+00:00`. The current project disposable work-copy `runtime/disposable/work/game/GoldenLand.ini` contains the ASCII binding directive `bind DIK_ESCAPE, vk_menu_toggle`; the baseline and configured authoritative installation files also showed that directive in read-only inspection. This adds the actual supplied configuration text to the previously recovered host `bind` command, its +0xe08 key-map writer, and Server `vk_menu_toggle` default0x2b. It is consistent with the Client polling event index0x2b for the menu action, but does not prove that the parser maps the directive's action token to index0x2b, that the command executed in a native session, or that the menu action pauses/resumes the L1_3 calendar.
+
+A read-only Ghidra `GlobalDataRefs` query for host `DAT_00454814` passed in a disposable project copy and found 11 direct references, including the registered callback's read at 0x0041dd05 with owner UNKNOWN and writes/reads in host initialization. `DispatchDump` at initializer `FUN_0042ca7c` passed copy-integrity and cleanup checks but emitted no decompiled C; this does not identify the service's semantics. No absence inference was made. The work-copy key-binding file was not changed. A read-only process query found no running `GoldenLand.exe`; no game was launched, no input was sent, and no runtime memory or screenshot sample was taken.
+
+C060's native acceptance remains unmet. This completes the third start in the review interval (review baseline1255); the independent mandatory review is due now/by1258. Seven cycle starts are accounted, three of ten remain, and no pending reporting exists.
+
+Evidence: `evidence/product-iteration-1258.json`.
+
+Artifacts: `runs/iteration1258-c060-bind-action-service/run-manifest.json`; `runs/iteration1258-c060-bind-action-service/query-script.log`; `runs/iteration1258-c060-bind-action-service-init/run-manifest.json`; `runs/iteration1258-c060-bind-action-service-init/query-script.log`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1259, "iteration_id": "Iteration1259", "cycle_id": "RE-C060", "started_utc": "2026-10-26T18:01:48.390246+00:00"} -->
+
+<!-- re-report {"iteration": 1259, "iteration_id": "Iteration1259", "cycle_id": "RE-C060", "outcome": "partial", "body_sha256": "7f799f2ae1496894fcf03339e3400d9055b6e7902e36dee8599a449b47d53f68"} -->
+# Iteration1259 — RE-C060 r3/G1 — PARTIAL
+
+Iteration1259 resumed its existing durable start from `2026-10-26T18:01:48.390246+00:00`; no second begin was created. The retained Iteration1252 focus failure was addressed with the existing foreground-grant/focus sequence. For the sole disposable `GoldenLand.exe` PID19504 / HWND6818202, `AllowSetForegroundWindow` returned false with Win32 error5, but the target HWND/PID was already the actual foreground, the existing focus helper returned true, and final foreground verification matched the same target. This proves actual focus for this run, not that the foreground grant succeeded or that the historical failure cause is fully recovered.
+
+The screenshot-gated route loaded the populated slot0 fixture pinned as L1_3 (`slot0_sha256=6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438`; base `GoldenLand.ini` SHA256 `d4d17004e21334c14d9766cef126ef291728c405648b13122fd8c9459164d04b`). Row0 preview showed the Temple of the Great Heroes save at `06:52 11.05.1124`; the row highlight/negative-row gate passed and the load confirmation was clicked. The known delivery control was one scan-code J down/up (`0x24`, two SendInput events, 0.15s hold); it visibly opened the Journal whose entry date was `11.05.1124`, then the run closed the visible Journal X. No movement, drag, save operation, or persistent configuration change was made.
+
+The hash-pinned Server.dll in the disposable work process had SHA256 `418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837`, image base `0x14000000`, and loaded size638976. The read-only GameClock sample used the existing exact `ReadProcessMemory` helper, queried global `0x14088e14`, and repeatedly read the same object `0x0401d740` with vtable `0x14092b98`. Before the candidate, the eight calendar words advanced at measured approximately2s intervals on the same date `1124/5/11`: `15:41:11.340` → `15:43:11.400` → `15:45:14.400`; `active_word=1`, multiplier1.0. A fresh foreground check and screenshot still showed the same gameplay scene before candidate input.
+
+One screenshot-approved Escape scan-code down/up (`0x01`, two events, 0.15s hold, `2026-10-26T18:25:12.977315Z`) visibly opened the Save/Load/Settings/Menu/Exit/Back panel. Three read-only samples while that panel remained open retained the exact PID, module, GameClock pointer and vtable; the same date and live fields advanced `18:16:44.520` → `18:18:46.440` → `18:20:47.460` across measured approximately2s intervals, with `active_word=1`. Therefore this observed Escape/menu action did **not** hold the sampled native calendar in this context; it does not establish native pause/resume. It is not evidence that every menu or pause path behaves identically.
+
+The second released/repressed Escape was separately gated against the visible `Назад` panel and used only as an ordinary close action. Its screenshot returned to the same gameplay scene. A post-close memory-sampling attempt occurred after the capture runner had exited and reset the disposable runtime; PID19504 was absent. The saved `clock-samples-after.json` records this blocked read, not a zero clock value. No post-close advancement or resume claim is made. The runner manifest records 12 steps, successful completion, window alive through its last screenshot, HKCU restored, disposable reset, no game artifacts and no cleanup errors; its execution receipt also reported `external_writes=false`.
+
+The initial run contract said no memory attach. A supplementary run-local amendment records the later bounded read-only `OpenProcess(QUERY_INFORMATION|VM_READ)`/`ReadProcessMemory` observation: no debugger, INT3, process write, or code/configuration change. This clarification preserves the original run contract and accurately describes the completed capture.
+
+C060's native-backed pause/resume and intended-consumer acceptance remain unmet. This observed advancing baseline plus delivered menu action demonstrates no calendar hold, meeting the active plan's explicit early-review condition. Request one independent `re-strategist` review through OMP `@slow` before any new RE start; do not guess another key or claim a resume. The current run used one of ten C060 starts (eight total accounted after finish; two remain) and one start since review baseline1258.
+
+Evidence: `evidence/product-iteration-1259.json`.
+
+Artifacts: `runs/iteration1259-c060-calendar-pause/run-contract-amendment.json`; `runs/iteration1259-c060-calendar-pause/clock-samples-before.json`; `runs/iteration1259-c060-calendar-pause/clock-samples-candidate.json`; `runs/iteration1259-c060-calendar-pause/clock-samples-after.json`; `runs/iteration1259-c060-calendar-pause/foreground-attempt.json`; `runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/scan-events.jsonl`; `runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/gameplay-before-esc1.png`; `runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/menu-before-esc2.png`; `runs/20261026T181227.072094Z-input-605dacc1/manifest.json`; `runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-009-SCAN_ESC.png`; `runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-011-SCAN_ESC.png`.
 <!-- /re-report -->

@@ -1,0 +1,11 @@
+{
+  "allow": true,
+  "client_point": [618, 693],
+  "reviewed_screenshot": "slot0-selected.png",
+  "gate_metrics": {
+    "row0_text_dark_fraction": 0.078513,
+    "row0_green_outline_pixels_y171": 301,
+    "row1_negative_green_outline_pixels_y261": 0
+  },
+  "reason": "The screenshot shows populated slot0 selected with the calibrated positive outline and row1 negative control; confirm only this slot."
+}

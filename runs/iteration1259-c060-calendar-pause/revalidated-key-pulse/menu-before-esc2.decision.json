@@ -1,0 +1,12 @@
+{
+  "allow": true,
+  "reviewed_utc": "2026-10-26T18:26:18.260477+00:00",
+  "reason": "The gated screenshot shows the open pause/options panel and its visible Назад control. Same-instance timed clock samples in clock-samples-candidate.json show the calendar continued advancing while this panel was open, so Escape is not a pause for this route. This single second Escape is authorized only as the ordinary inverse/back action to restore gameplay and verify same-calendar resumption; it is not a repeated pause candidate.",
+  "evidence": [
+    "runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/menu-before-esc2.png",
+    "runs/iteration1259-c060-calendar-pause/clock-samples-candidate.json"
+  ],
+  "action": "close the visible menu via the already observed Escape/back behavior",
+  "press_number": 2,
+  "key_hold_seconds": 0.15
+}

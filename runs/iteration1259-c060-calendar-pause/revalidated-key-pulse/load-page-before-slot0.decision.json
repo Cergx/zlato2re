@@ -1,0 +1,7 @@
+{
+  "allow": true,
+  "visible_control": "slot0 / Quick save",
+  "client_point": [210, 142],
+  "reviewed_screenshot": "load-page-before-slot0.png",
+  "reason": "The first populated row is selected and its preview shows the expected L1_3 fixture context; one explicit row selection reaffirms slot0 before the separate load-confirmation gate."
+}

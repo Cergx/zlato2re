@@ -1,0 +1,28 @@
+{
+  "kind": "bounded-native-pause-screenshot-gated-run",
+  "created_utc": "2026-10-26T18:12:27.069565+00:00",
+  "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+  "slot0_fixture_identity": "L1_3 via retained BT_PNAME evidence for exact matching fixture",
+  "base_ini_sha256": "d4d17004e21334c14d9766cef126ef291728c405648b13122fd8c9459164d04b",
+  "planned_steps": [
+    "CLICK@770:235",
+    "CLICK@210:142",
+    "CLICK@618:693",
+    "HOVER@512:300",
+    "SCAN:J",
+    "HOVER@512:300",
+    "CLICK@0:0",
+    "HOVER@512:300",
+    "SCAN:ESC",
+    "HOVER@512:300",
+    "SCAN:ESC",
+    "HOVER@512:300"
+  ],
+  "timing": {
+    "settle_seconds": 1.0,
+    "hover_seconds": 15.0,
+    "key_hold_seconds": 0.15
+  },
+  "safety": "Only runtime/disposable/work; requires foreground validated GoldenLand HWND/PID; row0 highlight gate before load confirmation; screenshot approval before each key and the dynamically targeted visible Journal X; no memory attach, save write, gameplay movement, drag, or source/config edits.",
+  "cleanup": "delegated to the existing _native_menu_input runner"
+}

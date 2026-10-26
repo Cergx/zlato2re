@@ -1,0 +1,570 @@
+{
+  "kind": "menu-input-sequence",
+  "started_utc": "2026-10-26T18:12:27.073075+00:00",
+  "run_dir": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1",
+  "planned_steps": [
+    "CLICK@770:235",
+    "CLICK@210:142",
+    "CLICK@618:693",
+    "HOVER@512:300",
+    "SCAN:J",
+    "HOVER@512:300",
+    "CLICK@0:0",
+    "HOVER@512:300",
+    "SCAN:ESC",
+    "HOVER@512:300",
+    "SCAN:ESC",
+    "HOVER@512:300"
+  ],
+  "content_threshold": 0.05,
+  "settle_seconds": 1.0,
+  "startup_clicks": {
+    "start_condition": "content_ratio>0.05",
+    "content_ready_monotonic_s": 15.802,
+    "interval_target_s": 0.25,
+    "input_method": "6 MOUSEEVENTF_MOVE events, LEFTDOWN, 0.35 s hold, LEFTUP",
+    "move_events_per_click": 6,
+    "left_down_events_per_click": 1,
+    "left_up_events_per_click": 1,
+    "hold_s_per_click": 0.35,
+    "move_events_total": 18,
+    "left_down_events_total": 3,
+    "left_up_events_total": 3,
+    "client_point": [
+      512,
+      384
+    ],
+    "count": 3,
+    "first_monotonic_s": 17.107,
+    "last_monotonic_s": 20.185,
+    "first_click_started_after_content_ready_s": 0.0,
+    "first_click_completed_after_content_ready_s": 1.305,
+    "mean_interval_s": 1.539,
+    "min_interval_s": 1.538,
+    "max_interval_s": 1.54,
+    "stopped_at_menu_gate": true,
+    "menu_gate_monotonic_s": 20.219,
+    "all_clicks_pre_gate": true
+  },
+  "steps": [
+    {
+      "index": 0,
+      "input": null,
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-000-baseline.png",
+      "monotonic_s": 20.316,
+      "sampled_pixels": 3072,
+      "distinct_colors": 2760,
+      "black_ratio": 0.0,
+      "content_ratio": 1.0,
+      "max_channel": 207,
+      "mean_channel": 95.918
+    },
+    {
+      "index": 1,
+      "input": {
+        "key": "CLICK",
+        "screen_point": [
+          778,
+          266
+        ],
+        "client_point": [
+          770,
+          235
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-001-CLICK.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 55.203,
+      "delta_from_before_input": {
+        "changed_ratio": 1.0
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 1.0
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 2378,
+      "black_ratio": 0.041667,
+      "content_ratio": 0.958333,
+      "max_channel": 184,
+      "mean_channel": 90.154
+    },
+    {
+      "index": 2,
+      "input": {
+        "key": "CLICK",
+        "screen_point": [
+          218,
+          173
+        ],
+        "client_point": [
+          210,
+          142
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-002-CLICK.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 91.702,
+      "delta_from_before_input": {
+        "changed_ratio": 0.048503
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.048503
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 2367,
+      "black_ratio": 0.041667,
+      "content_ratio": 0.958333,
+      "max_channel": 184,
+      "mean_channel": 90.268
+    },
+    {
+      "index": 3,
+      "input": {
+        "key": "CLICK",
+        "screen_point": [
+          626,
+          724
+        ],
+        "client_point": [
+          618,
+          693
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-003-CLICK.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 105.338,
+      "delta_from_before_input": {
+        "changed_ratio": 0.958008
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.958008
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 371,
+      "black_ratio": 0.860026,
+      "content_ratio": 0.139974,
+      "max_channel": 177,
+      "mean_channel": 9.091
+    },
+    {
+      "index": 4,
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          520,
+          331
+        ],
+        "client_point": [
+          512,
+          300
+        ],
+        "duration_s": 15.0
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-004-HOVER.png",
+      "before_path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-004-before-hover.png",
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 121.542,
+      "delta_from_before_input": {
+        "changed_ratio": 0.680664
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.681315
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1499,
+      "black_ratio": 0.239258,
+      "content_ratio": 0.760742,
+      "max_channel": 177,
+      "mean_channel": 30.132
+    },
+    {
+      "index": 5,
+      "input": {
+        "key": "J",
+        "scancode": "0x24",
+        "events": 2,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-005-SCAN_J.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 168.735,
+      "delta_from_before_input": {
+        "changed_ratio": 1.0
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 1.0
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1036,
+      "black_ratio": 0.0,
+      "content_ratio": 1.0,
+      "max_channel": 178,
+      "mean_channel": 137.55
+    },
+    {
+      "index": 6,
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          520,
+          331
+        ],
+        "client_point": [
+          512,
+          300
+        ],
+        "duration_s": 15.0
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-006-HOVER.png",
+      "before_path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-006-before-hover.png",
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 185.063,
+      "delta_from_before_input": {
+        "changed_ratio": 0.0
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.0
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1036,
+      "black_ratio": 0.0,
+      "content_ratio": 1.0,
+      "max_channel": 178,
+      "mean_channel": 137.55
+    },
+    {
+      "index": 7,
+      "input": {
+        "key": "CLICK",
+        "screen_point": [
+          949,
+          755
+        ],
+        "client_point": [
+          941,
+          724
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-007-CLICK.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 437.329,
+      "delta_from_before_input": {
+        "changed_ratio": 1.0
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 1.0
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1502,
+      "black_ratio": 0.239258,
+      "content_ratio": 0.760742,
+      "max_channel": 177,
+      "mean_channel": 30.126
+    },
+    {
+      "index": 8,
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          520,
+          331
+        ],
+        "client_point": [
+          512,
+          300
+        ],
+        "duration_s": 15.0
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-008-HOVER.png",
+      "before_path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-008-before-hover.png",
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 453.583,
+      "delta_from_before_input": {
+        "changed_ratio": 0.032878
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.032552
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1491,
+      "black_ratio": 0.239258,
+      "content_ratio": 0.760742,
+      "max_channel": 177,
+      "mean_channel": 29.988
+    },
+    {
+      "index": 9,
+      "input": {
+        "key": "ESC",
+        "scancode": "0x01",
+        "events": 2,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-009-SCAN_ESC.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 728.359,
+      "delta_from_before_input": {
+        "changed_ratio": 0.196289
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.195964
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1735,
+      "black_ratio": 0.232747,
+      "content_ratio": 0.767253,
+      "max_channel": 221,
+      "mean_channel": 40.44
+    },
+    {
+      "index": 10,
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          520,
+          331
+        ],
+        "client_point": [
+          512,
+          300
+        ],
+        "duration_s": 15.0
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-010-HOVER.png",
+      "before_path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-010-before-hover.png",
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 744.653,
+      "delta_from_before_input": {
+        "changed_ratio": 0.004232
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.003581
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1736,
+      "black_ratio": 0.232747,
+      "content_ratio": 0.767253,
+      "max_channel": 221,
+      "mean_channel": 40.438
+    },
+    {
+      "index": 11,
+      "input": {
+        "key": "ESC",
+        "scancode": "0x01",
+        "events": 2,
+        "count": 1
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-011-SCAN_ESC.png",
+      "before_path": null,
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 826.125,
+      "delta_from_before_input": {
+        "changed_ratio": 0.195964
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.195964
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1489,
+      "black_ratio": 0.239258,
+      "content_ratio": 0.760742,
+      "max_channel": 177,
+      "mean_channel": 29.972
+    },
+    {
+      "index": 12,
+      "input": {
+        "key": "HOVER",
+        "screen_point": [
+          520,
+          331
+        ],
+        "client_point": [
+          512,
+          300
+        ],
+        "duration_s": 15.0
+      },
+      "path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-012-HOVER.png",
+      "before_path": "C:\\re\\zlato2re\\runs\\20261026T181227.072094Z-input-605dacc1\\screenshots\\step-012-before-hover.png",
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "monotonic_s": 842.388,
+      "delta_from_before_input": {
+        "changed_ratio": 0.032227
+      },
+      "delta_from_previous_step": {
+        "changed_ratio": 0.025065
+      },
+      "window_alive": true,
+      "sampled_pixels": 3072,
+      "distinct_colors": 1502,
+      "black_ratio": 0.239258,
+      "content_ratio": 0.760742,
+      "max_channel": 177,
+      "mean_channel": 30.126
+    }
+  ],
+  "note": "menu readiness uses a distinct-color gate; --settle-seconds is post-action and 0 captures immediately",
+  "updated_utc": "2026-10-26T18:27:43.979349+00:00",
+  "hkcu_snapshot": {
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\ID": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 4,
+      "data": {
+        "encoding": "json",
+        "value": 1082357044
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Version": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "AAcAAA=="
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Id": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE408375340005B000"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\MostRecentStart": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "qLuFARtl3QE="
+      }
+    }
+  },
+  "goldenland": {
+    "pid": 19504,
+    "hwnd": 6818202,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_dll": {
+      "name": "Client.dll",
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "validation": {
+      "polls": 3,
+      "loaded_module_count": 67
+    }
+  },
+  "focused": true,
+  "content_ready": {
+    "waited_s": 15.802,
+    "monotonic_s": 15.802,
+    "sampled_pixels": 3072,
+    "distinct_colors": 360,
+    "black_ratio": 0.0,
+    "content_ratio": 1.0,
+    "max_channel": 255,
+    "mean_channel": 249.926
+  },
+  "menu_gate": {
+    "criterion": "distinct_colors>=1800",
+    "waited_s": 20.219,
+    "sampled_pixels": 3072,
+    "distinct_colors": 2760,
+    "black_ratio": 0.0,
+    "content_ratio": 1.0,
+    "max_channel": 207,
+    "mean_channel": 95.918
+  },
+  "result": {
+    "steps": 12,
+    "changed_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  "status": "COMPLETED",
+  "hkcu_restore_errors": [],
+  "hkcu_restored": true,
+  "game_artifacts": [],
+  "disposable_reset_after": true,
+  "cleanup_errors": []
+}

@@ -1,0 +1,25 @@
+{
+  "label": "slot0-selected",
+  "captured_utc": "2026-10-26T18:14:37.857083+00:00",
+  "monotonic_s": 377976.0099459,
+  "hwnd": 6818202,
+  "pid": 19504,
+  "foreground_target": true,
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "screenshot": "C:\\re\\zlato2re\\runs\\iteration1259-c060-calendar-pause\\revalidated-key-pulse\\slot0-selected.png",
+  "frame_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 2367,
+    "black_ratio": 0.041667,
+    "content_ratio": 0.958333,
+    "max_channel": 184,
+    "mean_channel": 90.268
+  },
+  "details": {
+    "row0_text_dark_fraction": 0.078513,
+    "row0_green_outline_pixels_y171": 301,
+    "row1_negative_green_outline_pixels_y261": 0,
+    "gate": "row0 populated; green outline >=250; row1 negative control ==0",
+    "calibration": "positive/negative controls from retained Iteration1190 slot0 frame and current failed run screenshot"
+  }
+}

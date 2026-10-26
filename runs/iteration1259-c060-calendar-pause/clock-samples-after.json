@@ -1,0 +1,12 @@
+{
+  "schema": "zlato2re.iteration1259-live-clock-samples.v1",
+  "phase": "after",
+  "method": "exact read-only ReadProcessMemory of hash-pinned Server.dll GameClock global/object; same disposable PID/HWND; no debugger or process writes",
+  "static_contract_source": "evidence/product-iteration-926.json",
+  "sample_interval_seconds": 2.0,
+  "samples": [],
+  "errors": [
+    "RuntimeError('expected one exact disposable game PID 19504, found 0')"
+  ],
+  "status": "BLOCKED"
+}

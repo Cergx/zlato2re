@@ -1,0 +1,7 @@
+{
+  "allow": true,
+  "action": "click_visible_journal_X",
+  "client_point": [941, 724],
+  "reviewed_screenshot": "journal-before-close.png",
+  "reason": "The screenshot shows the Journal X control clearly at the supplied client point; this closes the read-only Journal view and returns to gameplay."
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "original_contract": "runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/run-contract.json",
+  "amendment": "After the initial contract was recorded, the planned live clock identity/sampling check required a bounded read-only process-memory observation. The process was opened with PROCESS_QUERY_INFORMATION | PROCESS_VM_READ and sampled only with exact ReadProcessMemory calls against the hash-pinned Server.dll global/object; no debugger, breakpoint, process write, code/configuration edit, save write, or additional input was used beyond the screenshot-gated route.",
+  "implementation": "runs/iteration1259-c060-calendar-pause/clock_sample.py",
+  "captured_samples": [
+    "runs/iteration1259-c060-calendar-pause/clock-samples-before.json",
+    "runs/iteration1259-c060-calendar-pause/clock-samples-candidate.json",
+    "runs/iteration1259-c060-calendar-pause/clock-samples-after.json"
+  ],
+  "purpose": "Clarify the actual bounded read-only capture without rewriting the pre-run contract."
+}

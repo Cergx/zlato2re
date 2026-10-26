@@ -1,0 +1,23 @@
+{
+  "label": "menu-before-esc2",
+  "captured_utc": "2026-10-26T18:25:30.752293+00:00",
+  "monotonic_s": 378628.9146911,
+  "hwnd": 6818202,
+  "pid": 19504,
+  "foreground_target": true,
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "screenshot": "C:\\re\\zlato2re\\runs\\iteration1259-c060-calendar-pause\\revalidated-key-pulse\\menu-before-esc2.png",
+  "frame_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 1736,
+    "black_ratio": 0.232747,
+    "content_ratio": 0.767253,
+    "max_channel": 221,
+    "mean_channel": 40.438
+  },
+  "details": {
+    "action": "configured DIK_ESCAPE -> vk_menu_toggle candidate",
+    "press_number": 2,
+    "key_hold_seconds": 0.15
+  }
+}

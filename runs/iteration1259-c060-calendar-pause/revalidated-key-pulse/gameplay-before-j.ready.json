@@ -1,0 +1,22 @@
+{
+  "label": "gameplay-before-j",
+  "captured_utc": "2026-10-26T18:15:07.643102+00:00",
+  "monotonic_s": 378005.7963982,
+  "hwnd": 6818202,
+  "pid": 19504,
+  "foreground_target": true,
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "screenshot": "C:\\re\\zlato2re\\runs\\iteration1259-c060-calendar-pause\\revalidated-key-pulse\\gameplay-before-j.png",
+  "frame_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 1496,
+    "black_ratio": 0.239258,
+    "content_ratio": 0.760742,
+    "max_channel": 177,
+    "mean_channel": 30.081
+  },
+  "details": {
+    "action": "known native DIK_J -> vk_diary_show positive control",
+    "key_hold_seconds": 0.15
+  }
+}

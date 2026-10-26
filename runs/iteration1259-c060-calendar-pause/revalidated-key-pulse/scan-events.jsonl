@@ -1,0 +1,3 @@
+{"key": "J", "started_utc": "2026-10-26T18:15:53.359034+00:00", "finished_utc": "2026-10-26T18:15:53.510049+00:00", "hold_seconds": 0.15, "sendinput_result": {"key": "J", "scancode": "0x24", "events": 2, "count": 1}}
+{"key": "ESC", "started_utc": "2026-10-26T18:25:12.977315+00:00", "finished_utc": "2026-10-26T18:25:13.129054+00:00", "hold_seconds": 0.15, "sendinput_result": {"key": "ESC", "scancode": "0x01", "events": 2, "count": 1}}
+{"key": "ESC", "started_utc": "2026-10-26T18:26:50.757898+00:00", "finished_utc": "2026-10-26T18:26:50.909010+00:00", "hold_seconds": 0.15, "sendinput_result": {"key": "ESC", "scancode": "0x01", "events": 2, "count": 1}}

@@ -1,0 +1,12 @@
+{
+  "allow": true,
+  "reviewed_utc": "2026-10-26T18:25:00.492051+00:00",
+  "reason": "Current foreground identity still matches the disposable GoldenLand HWND/PID; refreshed screenshot remains the loaded L1_3 gameplay scene. Read-only same-instance GameClock samples from clock-samples-before.json show stable pointer/vtable, active word 1, date 11.05.1124, and advancing calendar fields across measured intervals. This permits exactly the plan's single configured Escape press/release candidate; no repeat is authorized.",
+  "evidence": [
+    "runs/iteration1259-c060-calendar-pause/clock-samples-before.json",
+    "runs/iteration1259-c060-calendar-pause/gameplay-before-esc1-current.png"
+  ],
+  "candidate": "DIK_ESCAPE -> vk_menu_toggle",
+  "press_number": 1,
+  "key_hold_seconds": 0.15
+}

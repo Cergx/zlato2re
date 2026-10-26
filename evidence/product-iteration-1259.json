@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "title": "Screenshot-gated Escape opens menu while same native L1_3 calendar continues advancing",
+  "cycle": "RE-C060 r3/G1",
+  "iteration": 1259,
+  "started_utc": "2026-10-26T18:01:48.390246+00:00",
+  "status": "ESCAPE_MENU_OPENED; LIVE_CALENDAR_CONTINUED; NATIVE_PAUSE_UNPROVEN",
+  "observation_status": "SCREENSHOT_GATED_DISPOSABLE_RUN_AND_READ_ONLY_MEMORY",
+  "outcome": "partial",
+  "fixture": {
+    "identity": "L1_3 via retained BT_PNAME evidence for exact matching fixture",
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "base_ini_sha256": "d4d17004e21334c14d9766cef126ef291728c405648b13122fd8c9459164d04b",
+    "row_preview": "Temple of the Great Heroes, 06:52 11.05.1124"
+  },
+  "foreground": {
+    "pid": 19504,
+    "hwnd": 6818202,
+    "initial_foreground_matched": true,
+    "allow_set_foreground_window_returned": false,
+    "allow_set_foreground_window_last_error": 5,
+    "existing_focus_helper_returned": true,
+    "final_foreground_matched": true,
+    "disposable_image_match_count": 1
+  },
+  "known_delivery_control": {
+    "key": "J",
+    "scancode": "0x24",
+    "events": 2,
+    "hold_seconds": 0.15,
+    "visible_result": "Journal opened",
+    "journal_date": "11.05.1124",
+    "screenshot": "runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/journal-before-close.png"
+  },
+  "clock_identity": {
+    "server_path": "runtime/disposable/work/game/Server.dll",
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000",
+    "image_size": 638976,
+    "global_static_va": "0x14088e14",
+    "global_runtime_va": "0x14088e14",
+    "clock_object": "0x0401d740",
+    "clock_vtable": "0x14092b98",
+    "read_method": "OpenProcess(QUERY_INFORMATION|VM_READ), exact ReadProcessMemory only; no debugger, INT3 or process writes"
+  },
+  "baseline_calendar_samples": [
+    {"captured_utc": "2026-10-26T18:23:38.651557+00:00", "timeGetTime_ms": 378516781, "date": "1124/5/11", "time": "15:41:11.340", "active_word": 1},
+    {"captured_utc": "2026-10-26T18:23:40.673345+00:00", "timeGetTime_ms": 378518796, "date": "1124/5/11", "time": "15:43:11.400", "active_word": 1},
+    {"captured_utc": "2026-10-26T18:23:42.696318+00:00", "timeGetTime_ms": 378520826, "date": "1124/5/11", "time": "15:45:14.400", "active_word": 1}
+  ],
+  "escape_candidate": {
+    "configured_action": "DIK_ESCAPE -> vk_menu_toggle",
+    "down_up_events": 2,
+    "scancode": "0x01",
+    "hold_seconds": 0.15,
+    "started_utc": "2026-10-26T18:25:12.977315+00:00",
+    "finished_utc": "2026-10-26T18:25:13.129054+00:00",
+    "visible_result": "Save/Load/Settings/Menu/Exit/Back panel opened over gameplay",
+    "candidate_calendar_samples": [
+      {"captured_utc": "2026-10-26T18:26:14.219222+00:00", "timeGetTime_ms": 378672359, "date": "1124/5/11", "time": "18:16:44.520", "active_word": 1},
+      {"captured_utc": "2026-10-26T18:26:16.237393+00:00", "timeGetTime_ms": 378674378, "date": "1124/5/11", "time": "18:18:46.440", "active_word": 1},
+      {"captured_utc": "2026-10-26T18:26:18.260477+00:00", "timeGetTime_ms": 378676401, "date": "1124/5/11", "time": "18:20:47.460", "active_word": 1}
+    ],
+    "same_instance": true,
+    "same_visible_date": true,
+    "calendar_advanced": true,
+    "pause_effect_established": false
+  },
+  "close_action": {
+    "key": "Escape",
+    "events": 2,
+    "started_utc": "2026-10-26T18:26:50.757898+00:00",
+    "finished_utc": "2026-10-26T18:26:50.909010+00:00",
+    "use": "ordinary visible menu close only; not a second pause candidate",
+    "result_screenshot": "runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-011-SCAN_ESC.png"
+  },
+  "post_close_clock_sample": {
+    "status": "BLOCKED",
+    "reason": "The existing runner had exited and reset its disposable runtime before the external read-only sampler ran; exact process PID19504 was absent.",
+    "calendar_resumption_claimed": false
+  },
+  "runtime_cleanup": {
+    "capture_run": "runs/20261026T181227.072094Z-input-605dacc1",
+    "status": "COMPLETED",
+    "steps": 12,
+    "window_alive_through_last_screenshot": true,
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "game_artifacts": [],
+    "cleanup_errors": [],
+    "external_writes": false
+  },
+  "run_contract_amendment": "runs/iteration1259-c060-calendar-pause/run-contract-amendment.json",
+  "early_review_required": true,
+  "early_review_reason": "The active plan requires early review when an advancing baseline and delivered action demonstrate no hold; it prohibits guessing further keys from the remaining budget.",
+  "limitations": [
+    "The observed Escape action opened the menu but did not hold this sampled native Server GameClock in this context; another native pause action or menu behavior is not ruled out.",
+    "No direct post-close GameClock sample was captured because the bounded runner had already exited; no resume result is claimed.",
+    "No native pause/resume contract, PORT_ONLY integration, both-scale consumer acceptance, or whole-project completion is established."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1259-c060-calendar-pause/iteration-report.md",
+    "run_contract": "runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/run-contract.json",
+    "foreground_attempt": "runs/iteration1259-c060-calendar-pause/foreground-attempt.json",
+    "scan_events": "runs/iteration1259-c060-calendar-pause/revalidated-key-pulse/scan-events.jsonl",
+    "clock_sampler": "runs/iteration1259-c060-calendar-pause/clock_sample.py",
+    "baseline_samples": "runs/iteration1259-c060-calendar-pause/clock-samples-before.json",
+    "candidate_samples": "runs/iteration1259-c060-calendar-pause/clock-samples-candidate.json",
+    "blocked_after_sample": "runs/iteration1259-c060-calendar-pause/clock-samples-after.json",
+    "native_run_manifest": "runs/20261026T181227.072094Z-input-605dacc1/manifest.json",
+    "menu_open_screenshot": "runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-009-SCAN_ESC.png",
+    "menu_closed_screenshot": "runs/20261026T181227.072094Z-input-605dacc1/screenshots/step-011-SCAN_ESC.png"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1259
+  }
+}

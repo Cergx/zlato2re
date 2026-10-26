@@ -1,0 +1,25 @@
+{
+  "label": "load-page-before-slot0",
+  "captured_utc": "2026-10-26T18:14:01.315658+00:00",
+  "monotonic_s": 377939.4680056,
+  "hwnd": 6818202,
+  "pid": 19504,
+  "foreground_target": true,
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "screenshot": "C:\\re\\zlato2re\\runs\\iteration1259-c060-calendar-pause\\revalidated-key-pulse\\load-page-before-slot0.png",
+  "frame_stats": {
+    "sampled_pixels": 3072,
+    "distinct_colors": 2378,
+    "black_ratio": 0.041667,
+    "content_ratio": 0.958333,
+    "max_channel": 184,
+    "mean_channel": 90.154
+  },
+  "details": {
+    "action": "select the visible populated slot0 row",
+    "client_point": [
+      210,
+      142
+    ]
+  }
+}

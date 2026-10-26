@@ -1,0 +1,7 @@
+{
+  "allow": true,
+  "action": "known native DIK_J -> vk_diary_show positive control",
+  "client_point": null,
+  "reviewed_screenshot": "gameplay-before-j.png",
+  "reason": "The screenshot confirms the loaded target gameplay is visible with the validated foreground PID; J is the configured Journal UI control, not movement or a save-writing action."
+}
