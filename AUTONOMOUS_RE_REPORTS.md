@@ -152,3 +152,34 @@ OK. Product evidence: `evidence/product-iteration-1305.json`.
 Proposed action: Iteration1305 completed; RE-C075 at 3/10, 3/4 — review
 is due next (N=4). Whole project incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1306, "iteration_id": "Iteration1306", "cycle_id": "RE-C075", "started_utc": "2026-10-27T22:27:51.473278+00:00"} -->
+
+<!-- re-report {"iteration": 1306, "iteration_id": "Iteration1306", "cycle_id": "RE-C075", "outcome": "completed", "body_sha256": "3ae9ec9020676d3a588f3301277b87743d8412c856600c673b8927b4ed5a7036"} -->
+# Iteration1306 report (RE-C075 r2/G5/N3, first start)
+
+Intended outcome: complete the r1 review's missing arms on the same tree
+— ordinary code0→code1/retained-flag absence, ordinary publication
+refusal/retry, and same-env guarded refusal/restore/reunion.
+
+Actual result: accepted with no product-source change. The ordinary
+route applies code0, then code1 (flag retained), then 900 removal; the
+absent save keeps repeat4 with code1/flag1 and a distinct fresh reader
+reunites with full writer/file/reader field comparison. A one-shot
+os.replace disconnect after real temporary creation preserved snapshot,
+good bytes and cleanup; the exact callable was restored before same
+ordinary retry and fresh read. Guarded scripts.pak refusal, byte-exact
+same-path restore (all copies verified), and fresh reunion all ran under
+the same ZLATO2RE_AUTHORITATIVE_ZLATO2 override.
+
+New executable port behavior: none (one retained-absence regression).
+Native/static findings: none new.
+
+Meaningful verification: `runs/iteration1306-c075-r2-arms/attempt1/acceptance.json`
+14/14 actual-process checks with product/observer/resource-fingerprint
+pins matched. `python -B tests/run_all.py`: 604 tests OK (terminal 21,
+checkpoint 19). Product evidence: `evidence/product-iteration-1306.json`.
+
+Proposed action: Iteration1306 completed; RE-C075 r2 at 4/10, 1/3. Whole
+project incomplete.
+<!-- /re-report -->

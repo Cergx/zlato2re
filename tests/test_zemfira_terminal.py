@@ -1390,6 +1390,41 @@ class ZemfiraTerminalTests(unittest.TestCase):
             with open(checkpoint_path, 'rb') as stream:
                 self.assertEqual(stream.read(), absent_bytes)
 
+    def test_actual_process_saves_code1_retained_absence(self):
+        person = 'L2_1.P143_Zemfira'
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'absent-retained.json')
+            writer = _run_terminal(
+                '3\n2\n1\n%s\n3\n1\n1\n%s\n2\n1\ninspect\nsave\ninspect\nquit\n'
+                % (talk, talk),
+                '--checkpoint-path', checkpoint_path)
+            self.assertEqual(writer.returncode, 0,
+                             writer.stdout + writer.stderr)
+            self.assertEqual(writer.stderr, '')
+            self.assertIn('Applied generated reply 0x116E', writer.stdout)
+            self.assertIn('Applied generated reply 0x115B', writer.stdout)
+            self.assertIn('Applied generated reply 0x384', writer.stdout)
+            with open(checkpoint_path, 'rb') as stream:
+                document = json.loads(stream.read().decode('utf-8'))
+            self.assertEqual(document['party_members'], [])
+            self.assertEqual(document['session_overrides'],
+                             {'L23_zevfira_povtor': 4.0})
+            self.assertEqual(document['policies'], {person: 1})
+            self.assertEqual(document['policy_flags'], {person: 1})
+            reader = _run_terminal(
+                'inspect\ntalk 598 502\ninspect\nquit\n',
+                '--resume-checkpoint', checkpoint_path)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Admitted party roster: empty (companion count 0).',
+                          reader.stdout)
+            self.assertIn(
+                'Admitted party roster: L2_1.P143_Zemfira (companion count 1).',
+                reader.stdout)
+
     def test_absent_resume_refuses_stale_talk_then_reunites(self):
         probe = ZemfiraTerminalSession()
         probe._choose(2, io.StringIO())

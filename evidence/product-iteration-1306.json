@@ -1,0 +1,18 @@
+{
+  "accepted_consumer_run": {
+    "absent_retained_sha256": "72f17add655a4887cd04b158fe6c0b076ccbc106fa17c2b87c14f6d3d3cae331",
+    "acceptance": "runs/iteration1306-c075-r2-arms/attempt1/acceptance.json",
+    "checks_passed": 14,
+    "checks_total": 14
+  },
+  "cycle_id": "RE-C075",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "implemented_port_behavior": "No product change: Iteration1303 support already covers all boundaries. One new retained-absence regression.",
+  "intended_outcome": "Complete the r1 review missing arms: code0->code1-retained absence, ordinary publication refusal/retry, same-env guarded refusal/restore/reunion.",
+  "iteration": 1306,
+  "limits": "Calculated PORT_ONLY only; no native runtime/identity/save/world parity.",
+  "outcome": "completed",
+  "schema": 1,
+  "verification": "python -B tests/run_all.py: 604 tests OK (test_zemfira_terminal 21, test_rl5_checkpoint 19)."
+}

@@ -1479,6 +1479,16 @@ writes `HeroHasParty=2.0`), and may dismiss/walk/talk again while the
 same-process save retry, and guarded required-source restore keep working.
 Exact acceptance: `runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json`.
 
+Iteration1306 (RE-C075 r2) adds no new product behavior; it completes the
+r1 review's missing arms on the same tree. An ordinary
+code0→code1/retained-flag1→900 route saves while absent and a distinct
+fresh reader reunites with the order intact (full writer/file/reader
+field comparison). An ordinary progressed-save `os.replace` disconnect
+preserves snapshot/bytes/cleanup before same-process retry and fresh
+read. Guarded `scripts.pak` refusal, byte-exact same-path restore, and
+fresh reunion all run under the same `ZLATO2RE_AUTHORITATIVE_ZLATO2`
+override. Exact acceptance:
+`runs/iteration1306-c075-r2-arms/attempt1/acceptance.json`.
 
 
 
