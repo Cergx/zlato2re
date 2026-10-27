@@ -1324,6 +1324,17 @@ Evidence: `runs/iteration1292-c071-camera-navigation/acceptance.json` and
 results; entity ID 1 is the selected-HERO projection, not a Zemfira/native
 actor identity claim.
 
+`inspect` also emits the PORT_ONLY target marker JSON derived from the current
+camera. `talk <viewport-x> <viewport-y>` accepts unscaled viewport coordinates
+and enters only when they hit that current marker. The marker projects the
+retained capture at world `[774,796]` through the live camera; its 12-pixel
+hit region is a viewer convention, not recovered native geometry. It is not a
+live actor pose, proximity check, or proof of current native actor identity.
+After pan/follow changes the camera, inspect the new marker; a stale point can
+miss. Malformed, out-of-viewport, unsettled, active-page, and missed requests
+refuse without changing the complete supported snapshot. `talk` never falls
+back to movement.
+
 ### Zemfira terminal checkpoints (PORT_ONLY)
 
 The existing foreground-free Zemfira terminal reuses the RL_5 schema-2

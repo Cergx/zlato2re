@@ -53,3 +53,13 @@ unchanged;whole project incomplete. No user-only prerequisite/new approval.
 STOP/pause/mode/single-primary/ownership stand;only operator clears STOP.
 No driver/role/config/security change;LOOP unchanged.
 UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled.
+
+<!-- re-start {"iteration": 1297, "iteration_id": "Iteration1297", "cycle_id": "RE-C073", "started_utc": "2026-10-27T17:37:09.139814+00:00"} -->
+
+<!-- re-report {"iteration": 1297, "iteration_id": "Iteration1297", "cycle_id": "RE-C073", "outcome": "completed", "body_sha256": "6b598b928462772da94d6fc9d0dff27ed4c412a7bb7c832661eb238b4c11e350"} -->
+Iteration1297 COMPLETED — RE-C073 r1/G2, first start; existing begin preserved. Added `talk X Y` to the same Zemfira terminal through the existing current-camera marker/hit producer and staged entry path; `inspect` now emits the read-only camera-derived marker. Removed the `reenter` input pathway and migrated its CLI/test callers. Malformed, out-of-bounds, active, unsettled and stale-marker refusals preserve the full supported snapshot; misses do not move the hero.
+
+Actual CLI: camera `[176,294]` exposed marker `[598,502]`; `pan -20 0` changed camera to `[156,294]` and marker to `[618,502]`. The stale point refused unchanged; current `talk 618 502` opened source page `[15090,15088]` and admitted the supported one-member roster. `python -B -m unittest tests.test_zemfira_terminal`: 12 passed; actual-process tests include stale/current marker selection, party/order continuity and post-walk talk. A first test attempt used `pan +20` at the maximum camera clamp and failed two marker-movement assertions; retained in `attempt1.json`, corrected to `-20`, then passed. README updated. Evidence: `evidence/product-iteration-1297.json`, `runs/iteration1297-c073-current-marker/acceptance.json`.
+
+Limits: fixed captured PORT_ONLY marker only; no live pose, native proximity/identity/geometry, or native runtime claim. Next: continue C073 step2's ordinary process route through walk/pan/current-versus-stale hit and party continuation. Fresh-reader, fault-retry, guarded-loader and final pin acceptance remain open. Usage/time unavailable.
+<!-- /re-report -->

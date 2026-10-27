@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "iteration": 1297,
+  "status": "COMPLETED",
+  "title": "Zemfira current-camera talk targeting in the existing terminal",
+  "intended_outcome": "Replace unconditional closed-session entry with talk X Y using the existing current-camera PORT_ONLY target marker/hit producer and staged entry path; expose the current marker in read-only inspect output.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/zemfira_terminal.py: added validated talk viewport coordinates, current-camera hit testing before staged entry, complete-snapshot refusals, and read-only live marker inspection; removed the old input command branch.",
+    "tests/test_zemfira_terminal.py: migrated existing actual-process and closed-boundary callers to talk; added atomic invalid/stale/unsettled checks and actual CLI stale-versus-current marker coverage.",
+    "replay/README.md: documented current-camera coordinates, live marker projection, refusal invariants, and the fixed PORT_ONLY limitations."
+  ],
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1297-c073-current-marker/acceptance.json",
+    "actual_process_test": "tests/test_zemfira_terminal.py::ZemfiraTerminalTests.test_actual_process_uses_marker_after_camera_pan",
+    "test_suite": "python -B -m unittest tests.test_zemfira_terminal",
+    "test_suite_result": "12 passed",
+    "direct_cli_smoke": "python -B -m replay.zemfira_terminal with recorded stdin_lines in acceptance.json",
+    "actual_camera_before_pan": [176, 294],
+    "actual_marker_before_pan": [598, 502],
+    "actual_pan": [-20, 0],
+    "actual_camera_after_pan": [156, 294],
+    "actual_marker_after_pan": [618, 502],
+    "stale_point_refusal": "point misses the current target marker; state unchanged",
+    "current_point_source_page_keys": [15090, 15088],
+    "party_members_after_current_hit": ["L2_1.P143_Zemfira"]
+  },
+  "attempt_history": "Initial focused-suite attempt ran 12 tests and failed two marker-movement assertions because pan +20 was clamped at the fixture's maximum camera x=176. The failure and diagnosis are preserved in runs/iteration1297-c073-current-marker/attempt1.json. Changed the test pan to -20; focused suite then passed all 12 tests, and the actual CLI stale/current route was exercised directly.",
+  "actual_result": "The same actual terminal reports a marker from its live camera origin, preserves the full supported snapshot on active-page, malformed, out-of-viewport, unsettled and stale-point refusals, and enters only after a current marker hit. At camera [176,294], marker [598,502] was stale after pan to [156,294] and refused unchanged; marker [618,502] then opened the source page [15090,15088] with one admitted companion. No movement fallback occurred.",
+  "limitations": [
+    "The marker is the fixed retained capture at world [774,796] projected through the current camera; live actor pose is not tracked.",
+    "No native actor identity, proximity, sprite, hit radius, distance, camera, dialogue or save parity is claimed.",
+    "Calculated PORT_ONLY behavior only; no game/DXWnd/Tk/audio/native save run."
+  ],
+  "verification": [
+    "python -B -m unittest tests.test_zemfira_terminal: 12 tests passed, including actual subprocess stale-versus-current targeting, party/order continuity, and post-walk talk.",
+    "Direct actual CLI input through initial close, inspect, pan -20 0, stale talk, inspect and current talk: exit 0; stale point refused unchanged; current marker opened phrase key 15090 and retained one party member."
+  ],
+  "documentation_review": "replay/README.md documents current unscaled marker coordinates, camera-derived reinspection, stale miss and unchanged refusal behavior, no movement fallback, and explicit PORT_ONLY limits.",
+  "next_step": "Continue RE-C073 step2 in the same actual terminal through the supported order/party route, a genuine walk and camera change, stale-point refusal, current-marker entry and party continuation; then complete fresh-reader, fault recovery, guarded-loader and final pin acceptance. The whole autonomous RE project remains incomplete.",
+  "cycle_id": "RE-C073",
+  "cycle_revision": 1,
+  "global_milestone": "G2"
+}

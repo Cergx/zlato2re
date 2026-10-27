@@ -1,0 +1,69 @@
+{
+  "iteration": 1297,
+  "cycle_id": "RE-C073",
+  "cycle_revision": 1,
+  "status": "PASS_CURRENT_CAMERA_MARKER_TARGETING",
+  "scope": "C073 first-step terminal integration only; later walk/follow continuation, fresh-checkpoint route, connection-fault retry, guarded loader restoration and final finite pinning remain open.",
+  "verification": {
+    "command": "python -B -m unittest tests.test_zemfira_terminal",
+    "result": "PASS",
+    "tests_run": 12,
+    "elapsed_seconds": 14.501,
+    "tests": [
+      "test_talk_requires_current_marker_and_refuses_atomically",
+      "test_actual_process_uses_marker_after_camera_pan",
+      "test_actual_process_talks_to_party_repeat_without_duplicate",
+      "test_actual_process_runs_order_and_party_continuity_via_talk",
+      "test_actual_process_walks_and_preserves_mover_across_dialogue_changes"
+    ]
+  },
+  "actual_cli": {
+    "consumer": "python -B -m replay.zemfira_terminal",
+    "test_path": "tests/test_zemfira_terminal.py::ZemfiraTerminalTests.test_actual_process_uses_marker_after_camera_pan",
+    "stdin_lines": [
+      "2",
+      "1",
+      "inspect",
+      "pan -20 0",
+      "inspect",
+      "talk 598 502",
+      "inspect",
+      "talk 618 502",
+      "inspect",
+      "quit"
+    ],
+    "exit_code": 0,
+    "stderr_empty": true,
+    "camera_before_pan": [176, 294],
+    "stale_point": [598, 502],
+    "camera_after_pan": [156, 294],
+    "current_point": [618, 502],
+    "marker_world_position": [774, 796],
+    "marker_hit_radius": 12,
+    "stale_point_result": "Refused: point misses the current target marker; state unchanged.",
+    "current_point_result": {
+      "source_page_keys": [15090, 15088],
+      "source_phrase_key": 15090,
+      "phrase_occurrences_in_cli_output": 1,
+      "party_roster_after_entry": ["L2_1.P143_Zemfira"]
+    },
+    "inspection": "Target marker JSON reflected screen_point [598,502] before pan and [618,502] after pan; inspection preserved the supported snapshot."
+  },
+  "refusal_invariants": {
+    "full_snapshot_equal": true,
+    "cases": [
+      "valid hit while initial page is active",
+      "malformed coordinate",
+      "out-of-viewport coordinate",
+      "stale point after camera pan",
+      "unsettled movement boundary"
+    ],
+    "movement_fallback": false
+  },
+  "attempt_history": "The initial suite attempt and its camera-clamp diagnosis are preserved in attempt1.json. The final suite and actual-CLI stale/current route passed after changing the fixture pan from +20 (clamped at maximum camera x=176) to -20.",
+  "limitations": [
+    "Target geometry is the existing fixed captured PORT_ONLY marker transformed by the current camera, not a live actor pose.",
+    "No native proximity, actor identity, sprite, distance or hit-radius behavior is claimed.",
+    "Camera and mover behavior remain calculated PORT_ONLY; no game, DXWnd, Tk, audio or native save was used."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "iteration": 1297,
+  "cycle_id": "RE-C073",
+  "attempt": 1,
+  "status": "REJECTED_TEST_ASSUMPTION",
+  "command": "python -B -m unittest tests.test_zemfira_terminal",
+  "observed": {
+    "tests_run": 12,
+    "failures": 2,
+    "failed_tests": [
+      {
+        "name": "test_actual_process_uses_marker_after_camera_pan",
+        "assertion": "old and current screen points unexpectedly both equalled (598, 502)"
+      },
+      {
+        "name": "test_talk_requires_current_marker_and_refuses_atomically",
+        "assertion": "camera before/after pan unexpectedly both equalled (176, 294)"
+      }
+    ]
+  },
+  "diagnosis": "The fixture camera already sat at the admitted scene's maximum x origin (176); pan +20 was correctly clamped and did not move the marker.",
+  "correction": "Changed only the acceptance pan to -20, which moves the camera within its bounds; current-marker coordinates then differ from the stale point by 20 pixels, beyond the PORT_ONLY radius 12.",
+  "scope": "No production or user data was changed by this failed test attempt."
+}

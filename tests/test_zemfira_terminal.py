@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from replay.dialogue_entry import zemfira_target_marker
 from replay.zemfira_terminal import ZemfiraTerminalSession
 import replay.zemfira_terminal as terminal
 from ground_movement import CELL_SIZE
@@ -25,11 +26,19 @@ def _run_terminal(commands, *arguments):
         capture_output=True, text=True, encoding='utf-8', timeout=120)
 
 
+def _current_talk_command(session):
+    x, y = zemfira_target_marker(session.movement.camera)['screen_point']
+    return 'talk %d %d' % (x, y)
+
+
 class ZemfiraTerminalTests(unittest.TestCase):
-    def test_actual_process_runs_supported_party_reentry_without_duplicate(self):
-        completed = _run_terminal(
-            'inspect\n1\ninspect\n2\n1\ninspect\n1\nreenter\n'
-            'inspect\n1\ndismiss\nreenter\ninspect\ndismiss\nquit\n')
+    def test_actual_process_talks_to_party_repeat_without_duplicate(self):
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        commands = (
+            'inspect\n1\ninspect\n2\n1\ninspect\n1\n%s\n'
+            'inspect\n1\ndismiss\n%s\ninspect\ndismiss\nquit\n'
+        ) % (talk, talk)
+        completed = _run_terminal(commands)
         self.assertEqual(completed.returncode, 0,
                          completed.stdout + completed.stderr)
         self.assertEqual(completed.stderr, '')
@@ -52,11 +61,13 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertIn('reply 0x3AF0] [not offered:', output)
         self.assertIn('Page dismissed by explicit PORT_ONLY policy', output)
 
-    def test_actual_process_runs_order_and_party_continuity(self):
+    def test_actual_process_runs_order_and_party_continuity_via_talk(self):
+        talk = _current_talk_command(ZemfiraTerminalSession())
         commands = (
-            'inspect\n3\ninspect\n1\ninspect\n1\nreenter\ninspect\n'
-            '2\ninspect\n1\ninspect\nreenter\ninspect\n1\ndismiss\n'
-            'reenter\ninspect\nquit\n')
+            'inspect\n3\ninspect\n1\ninspect\n1\n%s\ninspect\n'
+            '2\ninspect\n1\ninspect\n%s\ninspect\n1\ndismiss\n'
+            '%s\ninspect\nquit\n'
+        ) % (talk, talk, talk)
         completed = _run_terminal(commands)
         self.assertEqual(completed.returncode, 0,
                          completed.stdout + completed.stderr)
@@ -125,6 +136,96 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertIsNone(page_records[5])
         self.assertEqual(page_records[6]['keys'], [15090, 15088])
         self.assertEqual(page_records[7]['keys'], [15090, 15088])
+
+
+    def test_talk_requires_current_marker_and_refuses_atomically(self):
+        session = ZemfiraTerminalSession()
+        stream = io.StringIO()
+
+        active = session.snapshot()
+        session._talk(_current_talk_command(session), stream)
+        self.assertEqual(session.snapshot(), active)
+        session._talk('talk 598 nope', stream)
+        self.assertEqual(session.snapshot(), active)
+        session._talk('talk 1024 502', stream)
+        self.assertEqual(session.snapshot(), active)
+
+        session._choose(2, stream)
+        session._choose(1, stream)
+        closed = session.snapshot()
+        camera_before_pan = tuple(session.movement.camera)
+        original_marker = zemfira_target_marker(session.movement.camera)
+        session._print_inspection(stream)
+        self.assertEqual(session.snapshot(), closed)
+        self.assertIn(
+            'Target marker (PORT_ONLY; derived from current camera): %s.' %
+            json.dumps(original_marker, ensure_ascii=False, sort_keys=True),
+            stream.getvalue())
+
+        session._camera_command('pan -20 0', stream)
+        self.assertNotEqual(tuple(session.movement.camera), camera_before_pan)
+        current_marker = zemfira_target_marker(session.movement.camera)
+        self.assertNotEqual(original_marker['screen_point'],
+                            current_marker['screen_point'])
+        before_stale = session.snapshot()
+        old_x, old_y = original_marker['screen_point']
+        session._talk('talk %d %d' % (old_x, old_y), stream)
+        self.assertEqual(session.snapshot(), before_stale)
+
+        session.movement.moving = True
+        unsettled = session.snapshot()
+        x, y = current_marker['screen_point']
+        session._talk('talk %d %d' % (x, y), stream)
+        self.assertEqual(session.snapshot(), unsettled)
+        session.movement.moving = False
+
+        before_entry = session.snapshot()
+        session._talk('talk %d %d' % (x, y), stream)
+        entered = session.snapshot()
+        self.assertEqual(entered['page_keys'], (15090, 15088))
+        self.assertEqual(entered['party_members'],
+                         ('L2_1.P143_Zemfira',))
+        self.assertEqual(entered['movement'], before_entry['movement'])
+        output = stream.getvalue()
+        self.assertIn('talk coordinates must be signed decimal integers',
+                      output)
+        self.assertIn('coordinates outside the captured 1024x720 viewport',
+                      output)
+        self.assertIn('talk requires a closed, settled supported boundary',
+                      output)
+        self.assertIn('point misses the current target marker; state unchanged.',
+                      output)
+
+    def test_actual_process_uses_marker_after_camera_pan(self):
+        probe = ZemfiraTerminalSession()
+        probe._choose(2, io.StringIO())
+        probe._choose(1, io.StringIO())
+        old_x, old_y = zemfira_target_marker(
+            probe.movement.camera)['screen_point']
+        probe._camera_command('pan -20 0', io.StringIO())
+        current = _current_talk_command(probe)
+        current_x, current_y = zemfira_target_marker(
+            probe.movement.camera)['screen_point']
+        self.assertNotEqual((old_x, old_y), (current_x, current_y))
+
+        commands = (
+            '2\n1\ninspect\npan -20 0\ninspect\n'
+            'talk %d %d\ninspect\n%s\ninspect\nquit\n'
+        ) % (old_x, old_y, current)
+        completed = _run_terminal(commands)
+        self.assertEqual(completed.returncode, 0,
+                         completed.stdout + completed.stderr)
+        self.assertEqual(completed.stderr, '')
+        output = completed.stdout
+        self.assertIn('Refused: point misses the current target marker; '
+                      'state unchanged.', output)
+        self.assertEqual(output.count('Phrase 0x3AF2:'), 1)
+
+        marker_json = json.dumps(
+            zemfira_target_marker(probe.movement.camera),
+            ensure_ascii=False, sort_keys=True)
+        self.assertIn('Target marker (PORT_ONLY; derived from current camera): '
+                      '%s.' % marker_json, output)
 
     def test_target_policy_effect_ablation_is_atomic_and_retryable(self):
         session = ZemfiraTerminalSession()
@@ -206,7 +307,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
         session._choose(1, stream)  # Closed pages have no selectable rows.
         self.assertEqual(session.snapshot(), closed)
 
-        session._enter(stream=stream)
+        session._talk(_current_talk_command(session), stream)
         reentry = session.snapshot()
         self.assertEqual(reentry['page_keys'], (15090, 15088))
         self.assertEqual(reentry['offered_keys'], ())
@@ -215,13 +316,15 @@ class ZemfiraTerminalTests(unittest.TestCase):
 
 
     def test_actual_process_walks_and_preserves_mover_across_dialogue_changes(self):
+        talk = _current_talk_command(ZemfiraTerminalSession())
         commands = (
             'inspect\nwalk 514 331\ninspect\n'
             '3\n1\n1\ninspect\n'
             'walk 514 nope\nwalk 1024 331\nwalk 586 349\nwalk 0 0\n'
-            'inspect\nwalk 514 331\ninspect\nreenter\ninspect\n'
-            '2\n1\ninspect\nreenter\ninspect\n'
-            'dismiss\nwalk 538 340\ninspect\nreenter\ninspect\nquit\n')
+            'inspect\nwalk 514 331\ninspect\n%s\ninspect\n'
+            '2\n1\ninspect\n%s\ninspect\n'
+            'dismiss\nwalk 538 340\ninspect\n%s\ninspect\nquit\n'
+        ) % (talk, talk, talk)
         completed = _run_terminal(commands)
         self.assertEqual(completed.returncode, 0,
                          completed.stdout + completed.stderr)
@@ -360,7 +463,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertEqual(tuple(session.hero_party_members),
                          ('L2_1.P143_Zemfira',))
 
-        session._enter(stream=stream)
+        session._talk(_current_talk_command(session), stream)
         self.assertIs(session.movement, mover)
         self.assertEqual(session.snapshot()['movement'], moved)
         session._choose(2, stream)
@@ -368,7 +471,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertEqual(tuple(session.hero_party_members), ())
         self.assertEqual(session.snapshot()['movement'], moved)
         self.assertEqual(session.snapshot()['policy_state']['policy_code'], 1)
-        session._enter(stream=stream)
+        session._talk(_current_talk_command(session), stream)
         self.assertIs(session.movement, mover)
         self.assertEqual(tuple(session.hero_party_members),
                          ('L2_1.P143_Zemfira',))
@@ -513,13 +616,13 @@ class ZemfiraTerminalTests(unittest.TestCase):
                          non_camera_state(before_follow_off))
 
         retained_movement = follow_off['movement']
-        session._enter(stream=stream)
+        session._talk(_current_talk_command(session), stream)
         self.assertEqual(session.snapshot()['movement'], retained_movement)
         session._choose(2, stream)
         session._choose(1, stream)
         self.assertEqual(tuple(session.hero_party_members), ())
         self.assertEqual(session.snapshot()['movement'], retained_movement)
-        session._enter(stream=stream)
+        session._talk(_current_talk_command(session), stream)
         self.assertEqual(tuple(session.hero_party_members),
                          ('L2_1.P143_Zemfira',))
         self.assertEqual(session.snapshot()['movement'], retained_movement)
@@ -585,7 +688,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertTrue(session._save_checkpoint(output))
             first_checkpoint = checkpoint_bytes()
 
-            session._enter(stream=output)
+            session._talk(_current_talk_command(session), output)
             active = session.snapshot()
             self.assertFalse(session._save_checkpoint(output))
             self.assertEqual(session.snapshot(), active)
@@ -652,7 +755,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertFalse(reader.movement.moving)
             self.assertFalse(reader.movement.turning)
             self.assertIsNone(reader.movement.route_error)
-            reader._enter(stream=output)
+            reader._talk(_current_talk_command(reader), output)
             self.assertEqual(reader.snapshot()['page_keys'],
                              (886, 892, 6645, 4391))
             self.assertEqual(reader.snapshot()['party_members'],
@@ -662,7 +765,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
             reader._choose(1, output)
             self.assertEqual(reader.snapshot()['session_state'],
                              {'L23_zevfira_povtor': 4.0})
-            reader._enter(stream=output)
+            reader._talk(_current_talk_command(reader), output)
             self.assertEqual(reader.snapshot()['page_keys'], (15090, 15088))
             self.assertEqual(reader.snapshot()['party_members'],
                              ('L2_1.P143_Zemfira',))
@@ -689,7 +792,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
                              party_writer['session_state'])
             self.assertEqual(party_restored['policy_state']['policy_code'], 1)
             self.assertIsNone(party_restored['policy_state']['state_flag'])
-            party_reader._enter(stream=output)
+            party_reader._talk(_current_talk_command(party_reader), output)
             repeat_page = party_reader.snapshot()
             self.assertEqual(repeat_page['page_keys'], (15090, 15088))
             self.assertEqual(repeat_page['party_members'],

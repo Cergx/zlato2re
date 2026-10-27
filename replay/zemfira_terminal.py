@@ -22,7 +22,7 @@ from dialogue_entry import (
     ZEMFIRA_DIALOGUE_MEMBER, ZEMFIRA_LEVEL, ZEMFIRA_PARTY_FLAG,
     ZEMFIRA_PERSON_ID, ZEMFIRA_RESOURCE, authored_dialogue,
     configured_area_save_rows, verify_ally_cross_reference,
-    zemfira_entry_state,
+    zemfira_entry_state, zemfira_target_hit, zemfira_target_marker,
 )
 from host_data import pak_data_dir
 from interaction import DialoguePresentation
@@ -648,17 +648,18 @@ class ZemfiraTerminalSession:
         }
 
     def _print_help(self, stream):
-        print('Commands: a current offered row, inspect, reenter, dismiss, '
-              'walk <viewport-x> <viewport-y>, pan <dx> <dy>, '
-              'follow on|off, save, help, quit.', file=stream)
+        print('Commands: a current offered row, inspect, talk <viewport-x> '
+              '<viewport-y>, dismiss, walk <viewport-x> <viewport-y>, '
+              'pan <dx> <dy>, follow on|off, save, help, quit.', file=stream)
         print('walk uses unscaled viewport pixels and requires a closed dialogue; '
               'it synchronously advances the captured mover.', file=stream)
         print('pan uses signed unscaled viewport/world-pixel deltas. follow is '
               'opt-in, uses the unobscured min(630, viewport height) band, and '
               'manual pan disables it. Camera commands require a closed dialogue.',
               file=stream)
-        print('reenter is available after supported 568 close or 900 party write; '
-              'dismiss is explicitly PORT_ONLY.', file=stream)
+        print('talk uses unscaled current-camera coordinates, requires a closed, '
+              'settled supported boundary, and hits only the current PORT_ONLY '
+              'marker; dismiss is explicitly PORT_ONLY.', file=stream)
         print('Use save explicitly at a supported settled close; quit/EOF never save.',
               file=stream)
         print('Checkpoint path: %s (PORT_ONLY; not a native save).' %
@@ -679,9 +680,8 @@ class ZemfiraTerminalSession:
             print('%d) %s [reply 0x%X]%s' % (row, text, key, kind), file=stream)
         print('Name source: %s; raw source lines are retained separately.' %
               page.get('hero_name_source', 'unavailable'), file=stream)
-        print('Enter a current offered row, or inspect/reenter/dismiss after '
-              'close; walk/pan/follow require a closed dialogue; help/quit.',
-              file=stream)
+        print('Enter a current offered row, or inspect/talk/dismiss after close; '
+              'walk/pan/follow require a closed dialogue; help/quit.', file=stream)
 
     def _print_inspection(self, stream):
         session = self.zemfira_session_state or {}
@@ -702,6 +702,10 @@ class ZemfiraTerminalSession:
         print('Movement (read-only): %s.' % json.dumps(
             self._movement_snapshot(), ensure_ascii=False, sort_keys=True),
               file=stream)
+        print('Target marker (PORT_ONLY; derived from current camera): %s.' %
+              json.dumps(
+                  zemfira_target_marker(self.movement.camera),
+                  ensure_ascii=False, sort_keys=True), file=stream)
         print('Movement diagnostic (not gameplay state): %s.' %
               (self.movement.route_error or 'none'), file=stream)
         print('Delivery: active=%s generation=%s; presentation closed=%s '
@@ -728,6 +732,61 @@ class ZemfiraTerminalSession:
         })
         print('Current page payload: %s' % json.dumps(
             page_payload, ensure_ascii=False, sort_keys=True), file=stream)
+
+    def _refuse_talk_command(self, before, reason, stream):
+        detail = ('state unchanged' if self.snapshot() == before else
+                  'state changed unexpectedly')
+        print('Refused: %s; %s.' % (reason, detail), file=stream)
+
+    def _talk(self, command, stream):
+        before = self.snapshot()
+        parts = command.split()
+        if len(parts) != 3 or parts[0].casefold() != 'talk':
+            self._refuse_talk_command(
+                before, 'use "talk <viewport-x> <viewport-y>"', stream)
+            return
+
+        coordinates = []
+        for token in parts[1:]:
+            digits = token[1:] if token[:1] in ('-', '+') else token
+            if (not token.isascii() or len(token) > 11
+                    or not digits or not digits.isdecimal()):
+                self._refuse_talk_command(
+                    before, 'talk coordinates must be signed decimal integers',
+                    stream)
+                return
+            coordinates.append(int(token, 10))
+
+        x, y = coordinates
+        width, height = self.movement.scenario['viewport_extent']
+        if not (0 <= x < width and 0 <= y < height):
+            self._refuse_talk_command(
+                before, 'coordinates outside the captured %dx%d viewport'
+                % (width, height), stream)
+            return
+        if (self.page is not None or self.delivery is None
+                or self.delivery.active or not self.presentation.closed
+                or self.movement.moving or self.movement.turning
+                or self.movement.route_error is not None):
+            self._refuse_talk_command(
+                before, 'talk requires a closed, settled supported boundary',
+                stream)
+            return
+        try:
+            hit = zemfira_target_hit(x, y, self.movement.camera)
+        except (OSError, ValueError, KeyError) as error:
+            self._refuse_talk_command(
+                before, 'current target check failed (%s)' % error, stream)
+            return
+        if not hit:
+            self._refuse_talk_command(
+                before, 'point misses the current target marker', stream)
+            return
+        try:
+            self._enter(stream=stream)
+        except (OSError, ValueError, KeyError) as error:
+            self._refuse_talk_command(
+                before, 'target entry failed (%s)' % error, stream)
 
     def _refuse_camera_command(self, before, reason, stream):
         detail = ('state unchanged' if self.snapshot() == before else
@@ -927,11 +986,8 @@ class ZemfiraTerminalSession:
                 self._walk(command, stdout)
             elif command.split(maxsplit=1)[0].casefold() in ('pan', 'follow'):
                 self._camera_command(command, stdout)
-            elif command.casefold() == 'reenter':
-                try:
-                    self._enter(stream=stdout)
-                except (OSError, ValueError, KeyError) as error:
-                    print('Refused: %s; state unchanged.' % error, file=stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'talk':
+                self._talk(command, stdout)
             elif command.isascii() and command.isdecimal() and len(command) <= 10:
                 self._choose(int(command, 10), stdout)
             else:
