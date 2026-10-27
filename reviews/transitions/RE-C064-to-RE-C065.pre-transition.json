@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C064-to-RE-C065",
+  "status": "archives_verified_before_owner_replacement",
+  "old_cycle": "RE-C064",
+  "next_cycle": "RE-C065",
+  "state_highwater": 1282,
+  "state_sha256": "4b34f13d12e0462b2f2987a3c2a0849ab6947728f13cc7725d140770810d08bd",
+  "workflow_status_sha256": "49b4b6d62a05771c696b012abdaf55548d1c0a3eab83241fd2db684da78e85c9",
+  "owner_file_sha256_before": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7b4f577d399a545fe3a0c211afe4b6d811b67ed7a60d4910445b35d2b341f73b",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "52a46d2cc2f0a6c7eea64a65a18f6eb61dd053243548cd701596f753d73f9f23",
+    "AUTONOMOUS_RE_REPORTS.md": "a5afd5f25dcebb15efe3b085c8284a972e78b1648c22d1627d91b0c9ea6d5132",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4a33985a51283f4bb1462cc98c60eec85906db862c6b30dcac1245d28a2b02e9"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C064/task-plan-r1.md",
+      "sha256": "7b4f577d399a545fe3a0c211afe4b6d811b67ed7a60d4910445b35d2b341f73b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C064/iteration-reports.md",
+      "sha256": "a5afd5f25dcebb15efe3b085c8284a972e78b1648c22d1627d91b0c9ea6d5132"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C064/closure.json",
+      "sha256": "a0fb255b5878e075af2cb7df4f3aa882d97225db990b7476f730f4ec912e0b80"
+    }
+  ],
+  "preserved_iterations": [
+    1280,
+    1281,
+    1282
+  ]
+}

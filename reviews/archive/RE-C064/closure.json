@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C064",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1280,
+    1282
+  ],
+  "iterations": [
+    1280,
+    1281,
+    1282
+  ],
+  "counted_starts": 3,
+  "finalized_reports": 3,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1282
+  ],
+  "partial_iteration_ids": [
+    1280,
+    1281
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1280,
+      "iteration_id": "Iteration1280",
+      "cycle_id": "RE-C064",
+      "started_utc": "2026-10-27T04:06:48.965656+00:00"
+    },
+    {
+      "iteration": 1281,
+      "iteration_id": "Iteration1281",
+      "cycle_id": "RE-C064",
+      "started_utc": "2026-10-27T05:23:51.338604+00:00"
+    },
+    {
+      "iteration": 1282,
+      "iteration_id": "Iteration1282",
+      "cycle_id": "RE-C064",
+      "started_utc": "2026-10-27T05:47:42.994425+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1280": "partial",
+    "1281": "partial",
+    "1282": "completed"
+  },
+  "baseline_iteration": 1279,
+  "review_baseline": 1279,
+  "N": 3,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 0,
+  "unused_cycle_starts": 7,
+  "outcome": "Independently useful actual-process PORT_ONLY calculated Kotar terminal accepted: standard and source-distinct branches, same owner/item1019 and dated Journal, retained repeat, invalid/EOF, connection withheld-effects/exact-callable restore/same-process retry and separate real required-source refusal/exact same-path restore/fresh-process retry. Native game/world/callback/audio/save parity unsupported; project incomplete.",
+  "review_path": "reviews/review-RE-C064-r1.md",
+  "review_sha256": "32214328f75cb2ee55fe31b5bc4ec613113e835d9e6d144607483f22fdb0c8f1",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C064/task-plan-r1.md",
+      "sha256": "7b4f577d399a545fe3a0c211afe4b6d811b67ed7a60d4910445b35d2b341f73b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C064/iteration-reports.md",
+      "sha256": "a5afd5f25dcebb15efe3b085c8284a972e78b1648c22d1627d91b0c9ea6d5132"
+    }
+  ],
+  "failed_attempts_not_accepted": {
+    "1281": [
+      "attempt1",
+      "attempt2"
+    ],
+    "1282": [
+      "attempt1",
+      "attempt2"
+    ]
+  },
+  "reporter_required": true,
+  "next_cycle": "RE-C065"
+}

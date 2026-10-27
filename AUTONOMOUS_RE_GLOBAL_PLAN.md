@@ -336,22 +336,36 @@ C061 remains SUPERSEDED BEFORE EXECUTION/zero starts/result acknowledged;
 C062 and every earlier verdict/report stay unchanged. Review:
 reviews/review-RE-C063-r3.md; final archives/closure:reviews/archive/RE-C063/.
 
-**Selected RE-C064r1/G1,N3**, baseline/review1279, zero starts,
-first eligible1280, review by1282 or standing early criterion. Independently useful
-foreground-free TERMINAL play of the existing admitted calculated Kotar session:
-shared supported producers/callers → line-oriented choices/owner/item/Journal →
-actual process stdin/stdout progression/refusal/ablation/restoration/clean exit.
-This new intended consumer addresses the observed desktop-access bottleneck;
-it is NOT a fixture or replacement acceptance for the closed GUI/save-browser
-outcome. Reuse/extract minimum session logic with all Tk callers migrated,
-not a copied evaluator, new VM, hardcoded transcript or generic framework.
-Admission and controls PORT_ONLY; no new native parity or C062 movement work.
-Ready genuine-cycle receipt:reviews/transitions/RE-C063-to-RE-C064.json.
-Default verifies bridge/transition, aligns sole NEXT, activates and completes ONE
-closed-C063 reporter before substantive successor work; inputs:
-reviews/archive/RE-C063/reporter-inputs.json. No new user prerequisite/approval
-gate/driver/role. STOP/pause/single-primary rules stand; LOOP unchanged.
-Optimization UNMEASURED; whole project incomplete.
+**RE-C064 CLOSED COMPLETED finalr1/G1**, acceptance_met:true,1280–1282=3/10.
+Canonical1280/1281 reports PARTIAL,1282 COMPLETED; none unfinished,7 ceiling
+starts unused. The actual foreground-free terminal consumer reaches generated
+standard and source-distinct dialogue, same-owner item1019/1 and dated Journal482,
+one retained321A repeat, effect-free invalid/EOF and clean exits.1282 joins
+connection-only withheld effects/exact callable restoration/same-process retry
+and separate guarded real scripts.pak refusal/exact same-path restoration/fresh
+process retry. Attempts1/2 stay NOT_ACCEPTED; original archives/code pins match.
+Shared non-UI close/drain preserves existing Tk caller ordering; no fresh GUI
+acceptance is claimed. Native actor/callback/world/audio/save parity unsupported,
+admission/control/owner/RNG PORT_ONLY. Recorded parent576-test/evidence-validation
+results were not rerun by reviewer. Review:reviews/review-RE-C064-r1.md;
+verbatim final plan/all three reports/closure:reviews/archive/RE-C064/.
+C063/C062/C060 and all earlier verdicts/reporting remain unchanged.
+
+**Selected RE-C065r1/G5,N3**, baseline/review1282,zero starts,first eligible1283,
+review by1285 or standing early criterion. Foreground-free TERMINAL cross-process
+continuity of the newly accepted Kotar session: existing strict Kotar checkpoint
+codec/resource/path producers → explicit save/startup resume → earned owner/item/
+dated Journal → retained repeat → second save/fresh closed-repeat reopen,
+with no regrant and separate connection/source restoration and refused-save
+preservation. No new schema/serializer or general native-save subsystem.
+This is a new intended consumer of existing calculated continuity,not C042 RL_5
+acceptance,C058 restart,C063 GUI repair or a renamed exhausted campaign.
+Ready transition:reviews/transitions/RE-C064-to-RE-C065.json; ONE closed-C064
+reporter input:reviews/archive/RE-C064/reporter-inputs.json. Default verifies
+bridge/transition,aligns sole NEXT,activates and acknowledges the verified result
+before successor RE. No user prerequisite/approval/driver/role change.
+STOP/pause/single-primary gates stand; LOOP unchanged. Optimization UNMEASURED;
+whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

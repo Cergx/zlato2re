@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C064-to-RE-C065",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C064",
+  "next_cycle": "RE-C065",
+  "review_path": "reviews/review-RE-C064-r1.md",
+  "review_sha256": "32214328f75cb2ee55fe31b5bc4ec613113e835d9e6d144607483f22fdb0c8f1",
+  "next_plan_sha256": "1571b726343d53986c2493abaf13ad1a5f13200794e1e522fe30fd547d2f9212",
+  "global_plan_sha256": "466a814bc7dc575a2e847c6cdf9bbd44804d86dd1831bc5798d208376d592690",
+  "user_actions_sha256": "12b8a2dffc165b3bfcd5437a0eeb25d7312054f7c10b0308d7c8c91c346d6e6c",
+  "reports_sha256": "9465dd9979c87b5b829c89b3f7d1a9157039dd871345978c48098910e0568548",
+  "closure_path": "reviews/archive/RE-C064/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C064/task-plan-r1.md",
+      "sha256": "7b4f577d399a545fe3a0c211afe4b6d811b67ed7a60d4910445b35d2b341f73b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C064/iteration-reports.md",
+      "sha256": "a5afd5f25dcebb15efe3b085c8284a972e78b1648c22d1627d91b0c9ea6d5132"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C064/closure.json",
+      "sha256": "a0fb255b5878e075af2cb7df4f3aa882d97225db990b7476f730f4ec912e0b80"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C064/reporter-inputs.json",
+  "reporter_inputs_sha256": "6c77693e4ea959d3f0e9fa0dc2dae71bebb131886db3701455e9f9483f4be75f",
+  "pre_transition_path": "reviews/transitions/RE-C064-to-RE-C065.pre-transition.json",
+  "pre_transition_sha256": "8bd37b628e0489949462ea05b1d10159e1ff53fa55da3e72b744f87adb0303d0",
+  "pre_reset_verification_path": "reviews/archive/RE-C064/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "07c7b5f45611aa5765251792739f1f4e88fbdbc7022c783f1389c681e357bf47",
+  "post_reset_verification_path": "reviews/archive/RE-C064/post-reset-verification.json",
+  "post_reset_verification_sha256": "9b5952605e6e84bd65b572afff5524120f971422101b5bc2bcc7ef3734638402",
+  "review_verification_path": "reviews/archive/RE-C064/review-verification.json",
+  "review_verification_sha256": "009b456dc279999b8bd4a63e72c41b2bf0c01e142b7d68f2fb54cf38a9a7a087",
+  "acceptance_met": true,
+  "project_complete": false,
+  "closed_cycle_starts": [
+    1280,
+    1281,
+    1282
+  ],
+  "closed_cycle_unused_ceiling_starts": 7,
+  "successor_review_budget": 3,
+  "successor_review_baseline": 1282,
+  "application_owner": "default",
+  "application_performed": false
+}

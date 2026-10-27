@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C064-to-RE-C065",
+  "status": "verified_after_reports_reset",
+  "next_cycle": "RE-C065",
+  "next_report_header": {
+    "cycle_id": "RE-C065",
+    "revision": 1,
+    "review_baseline": 1282,
+    "N": 3
+  },
+  "next_starts": [],
+  "next_reports": [],
+  "closed_starts_and_reports": [
+    1280,
+    1281,
+    1282
+  ],
+  "verbatim_archives_still_match_pre_reset": true,
+  "closure_sha256": "a0fb255b5878e075af2cb7df4f3aa882d97225db990b7476f730f4ec912e0b80",
+  "next_plan_sha256": "1571b726343d53986c2493abaf13ad1a5f13200794e1e522fe30fd547d2f9212",
+  "active_reports_sha256": "9465dd9979c87b5b829c89b3f7d1a9157039dd871345978c48098910e0568548",
+  "review_sha256": "32214328f75cb2ee55fe31b5bc4ec613113e835d9e6d144607483f22fdb0c8f1",
+  "state_and_pending_status_unchanged": true,
+  "activation_performed": false
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C064",
+  "kind": "strategic_retained_artifact_verification",
+  "retained_file_sha256": {
+    "replay/kotar_terminal.py": "fef782d24947ed59e3efcfb7debc088fc156bf5783379eb4f5fca97e36af2ea9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "evidence/scenarios/startup-kotar.json": "e146ed0fe518157ee4b045f9bb3e8911c3a76a7ad488b0f7c4b6982a41daa55c",
+    "evidence/scenarios/kotar-stage2-selection.json": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+    "evidence/scenarios/kotar-farewell-0x3b2f.json": "514bedacd85e33375d7edf8cec0f768caea211443d5411da28fc65a562742dfa",
+    "evidence/scenarios/kotar-dialogue-clear.json": "af6d7397cd2e97e8e6da6903d54c602a4eb9f3861f6aaffb8a889f0a65578276",
+    "evidence/client-dialogue-cs-20261004.json": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+    "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-027-kotar-stage3-reply-31b7-before.png": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+    "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-028-kotar-stage4-after-31b7.png": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+    "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-036-kotar-stage4-scroll-08-after.png": "2f78e9f3e6bbe408f22c13455213ab86bed0ea3221fde0eff440ae174b9118ab",
+    "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-038-kotar-stage5-after-31c9.png": "0345b9c1fbfb338bd29cf4744161dc4eb17a94934ccc1fe6c8092335f6a8cd2f",
+    "runs/kotar-type12-phrase31ca-iter548/screenshots/step-037-kotar-stage5-after-31c9.png": "7eba2ecaeb451f08477ae0ae8dff7202e6d725a2990f2aad458336e3e602b2da",
+    "runs/kotar-type12-phrase31ca-iter548/screenshots/step-039-kotar-stage6-after-3583.png": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/connection-disconnect-retry.stdout.txt": "5b87e42ce4a4da06dafa640f927859ce3a53a8465ccbf989c1d51d97675fb13f",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/connection-disconnect-retry.stderr.txt": "acb62f6d9e9bbc95ff47283084cdcbf023c9251ddabe55534709d35cd0976a2a",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/required-source-missing.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/required-source-missing.stderr.txt": "d3851b61a8a627e0d0b3941c3c96d6ae105de0f2aa416fb2505d8333f8475703",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/restored-standard-retry.stdout.txt": "a3c26939e157a48e64ca57936d713b1df076eac4a9197f1d02a5afba102df48f",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/restored-standard-retry.stderr.txt": "f6cabc29811a31adbb0999934bf6bf266363dc9a4ff049b9e26c68569830b06e",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/restored-alternate-branch.stdout.txt": "7ab2c33a1c940950f65273416dc85cb7607dec40e84a8022b6da08a6bb02947c",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/restored-alternate-branch.stderr.txt": "36786ca885f628075df3e0e69274b33c8ec5c723b1a1c807ee48ee7c25d970ba",
+    "runs/iteration1282-c064-kotar-failure-gates/sitecustomize.py": "d62cdf976a1ce9ec8e20de69939dd1da5b54d3abbfee0e25ad6e599d6e2c1034",
+    "runs/iteration1282-c064-kotar-failure-gates/acceptance.py": "0c6b0745389e134b887a154b917f61b829f7eccb7f4456faa9e002fe927ef822"
+  },
+  "configured_archive_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "configured_and_guarded_current_archives_match": true,
+  "before_after_snapshots_equal": true,
+  "process_exit_codes": [
+    0,
+    2,
+    0,
+    0
+  ],
+  "tk_absent_in_retained_1282_import_traces": true,
+  "new_experiment_or_tests_run": false,
+  "recorded_parent_test_claims": {
+    "1280": {
+      "focused": 27,
+      "suite": 576,
+      "evidence_files": 1580
+    },
+    "1281": {
+      "suite": 576,
+      "evidence_files": 1581
+    },
+    "1282": {
+      "suite": 576,
+      "evidence_files": 1582
+    },
+    "evidence_failures": 0
+  },
+  "test_claim_limit": "Recorded parent results only; no separate retained full-suite or validator stdout found in assigned run directories. Reviewer did not rerun tests.",
+  "review_path": "reviews/review-RE-C064-r1.md",
+  "review_sha256": "32214328f75cb2ee55fe31b5bc4ec613113e835d9e6d144607483f22fdb0c8f1"
+}
