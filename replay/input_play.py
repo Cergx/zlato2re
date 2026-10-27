@@ -1752,8 +1752,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.title('Save slot browser — READ_ONLY / PORT_ONLY')
         disclaimer = (
             'READ_ONLY / PORT_ONLY: reads configured authoritative slot files. '
-            'Shows verified BT_SCRN tags, BT_PNAME names, and the saved area key '
-            'from BT_INFO. Packaged-scene preview is separate from loading. In '
+            'Shows verified BT_SCRN tags, BT_PNAME names, the saved area key '
+            'and the stored cp1251 user name and caption from BT_INFO. Packaged-scene '
+            'preview is separate from loading. In '
             'non-RL_5 viewer mode, a slot with an exact matching BT_PNAME and '
             'levels.pak resource can enter the active PORT_ONLY debug mover '
             'only after you supply source-pixel start coordinates. This does '
@@ -1775,14 +1776,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         detail = tkinter.Frame(body)
         detail.pack(side='left', padx=(10, 0), anchor='n')
         table = ttk.Treeview(
-            detail, columns=('world', 'records'), show='tree headings',
-            height=9)
+            detail, columns=('world', 'records', 'name', 'caption'),
+            show='tree headings', height=9)
         table.heading('#0', text='Slot file')
         table.heading('world', text='World record')
         table.heading('records', text='BT_PNAME count')
+        table.heading('name', text='Stored name')
+        table.heading('caption', text='Stored caption')
         table.column('#0', width=115, stretch=False)
         table.column('world', width=120, stretch=False)
         table.column('records', width=125, stretch=False)
+        table.column('name', width=110, stretch=False)
+        table.column('caption', width=220, stretch=False)
         table_scroll = tkinter.Scrollbar(
             detail, orient='vertical', command=table.yview)
         table.configure(yscrollcommand=table_scroll.set)
@@ -2046,7 +2051,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         for slot in slots:
             table.insert(
                 '', 'end', iid=slot.file_name, text=slot.file_name,
-                values=(slot.world_tag, len(slot.level_record_names)))
+                values=(slot.world_tag, len(slot.level_record_names),
+                        slot.user_name, slot.caption))
 
         def show_slot_names(_event=None):
             selected = table.selection()
@@ -2056,9 +2062,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             slot = by_file[selected[0]]
             wallet_button.configure(state='normal')
             names_label.configure(
-                text='%s: %s world record; %d BT_PNAME records' %
+                text='%s: %s world record; %d BT_PNAME records; '
+                'stored name %r; caption %r' %
                 (slot.file_name, slot.world_tag,
-                 len(slot.level_record_names)))
+                 len(slot.level_record_names), slot.user_name,
+                 slot.caption))
             names_text.configure(state='normal')
             names_text.delete('1.0', 'end')
             names_text.insert(

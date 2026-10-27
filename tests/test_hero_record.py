@@ -195,7 +195,7 @@ class TestHeroRecordSource(unittest.TestCase):
         """The L1_2 save holds another user, so it is not the RL_5 Hero."""
         path = SAVES / 'slot8.sav'
         _tag, world = load_world(path.read_bytes())
-        user_name, area_key = load_info_fields(world)
+        user_name, _caption, area_key = load_info_fields(world)
         self.assertEqual(area_key, 'L1_2')
         self.assertNotEqual(user_name.decode('cp1251'), 'Cergx')
 

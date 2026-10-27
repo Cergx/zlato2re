@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "iteration": 1272,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "title": "Source-backed save name/caption readout in the existing browser",
+  "status": "PARTIAL",
+  "intended_outcome": "C063 step 1: exact name/caption boundaries, decoding, meaning, integrated readout.",
+  "actual_result": "BT_INFO layout pinned across all 10 configured saves: length-prefixed user name, 36 fixed bytes, length-prefixed caption, ASCII area key, 12 trailing bytes. cp1251 decoding verified (slot0 Вертас/Храм Великих Героев., slot1 Cergx/Случайная встреча). Meaning: name = stored hero name (cross-checked by hero_record admission + Вертас.hero sheet), caption = location description matching the native load-menu preview. Parser returns (name, caption, area); model extended; browser shows Stored name/caption columns + selection detail; real-Tk acceptance passed (slot0/slot1/return, no stale text, visible quit, zero callback errors). Refusal: truncated/non-cp1251 inputs raise SavError; unreadable files stay named. Browser reads immutable inputs only, so no live-file refusal exists.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/save_reader.py",
+    "replay/save_browser.py",
+    "replay/input_play.py"
+  ],
+  "tests": [
+    "tests/test_save_identity.py (6 tests)",
+    "hero/save suites 42/42",
+    "smoke passed"
+  ],
+  "acceptance": "runs/iteration1272-c063-save-identity/attempt1/scale1/manifest.json: passed",
+  "remaining_limits": "Native row-header source (Quick save flag?) unresolved; no load/save action; caption fixed-field semantics unmodeled; steps 2-3 open.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1272
+  }
+}

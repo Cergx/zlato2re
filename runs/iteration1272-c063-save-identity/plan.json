@@ -1,0 +1,10 @@
+{
+  "iteration": 1272,
+  "cycle": "RE-C063 r1/G5",
+  "goal": "Recover exact save name/caption boundaries, decoding and meaning",
+  "steps": [
+    "Read save_reader framing + stream evidence + native fixture joins",
+    "Hex-dump BT_INFO records of slot0/slot1, pin name/caption bytes",
+    "Establish decoding (cp1251?) and native meaning"
+  ]
+}

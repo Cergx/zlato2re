@@ -14,6 +14,8 @@ class SaveSlot(NamedTuple):
     world_tag: str
     level_record_names: tuple[str, ...]
     saved_area_key: str
+    user_name: str
+    caption: str
 
 
 class SlotProgress(NamedTuple):
@@ -64,8 +66,15 @@ def visited_and_saved_area(slots):
         for slot in slots)
 
 
+def _decode_identity_text(raw, field, file_name):
+    try:
+        return raw.decode('cp1251')
+    except UnicodeDecodeError as exc:
+        raise SavError('%s BT_INFO %s is not cp1251' % (file_name, field)) from exc
+
+
 def configured_save_slots():
-    """Read verified per-level records and the native BT_INFO area key."""
+    """Read verified per-level records plus BT_INFO area/name/caption identity."""
     save_dir = resolve_host_path(
         'authoritative_zlato2', must_exist=True) / 'Saves'
     if not save_dir.is_dir():
@@ -94,8 +103,15 @@ def configured_save_slots():
                 raise SavError('%s record %r is not BT_PNAME'
                                % (path.name, record_name))
             names.append(record_name)
-        area_key = load_info_area_key(world)
+        from save_reader import load_info_fields
+        try:
+            raw_name, raw_caption, area_key = load_info_fields(world)
+            user_name = _decode_identity_text(raw_name, 'user name', path.name)
+            caption = _decode_identity_text(raw_caption, 'caption', path.name)
+        except SavError as exc:
+            raise SavError('%s has no usable BT_INFO identity: %s'
+                           % (path.name, exc)) from exc
         summaries.append(SaveSlot(
             number, path.name, world_tag.decode('ascii'), tuple(names),
-            area_key))
+            area_key, user_name, caption))
     return tuple(summaries)

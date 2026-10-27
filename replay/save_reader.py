@@ -54,7 +54,7 @@ def _read_length_prefixed_bytes(data, off, end, field, max_length=None):
 
 
 def load_info_fields(world):
-    """Return (user name, area key) from the unique, exactly framed BT_INFO.
+    """Return (user-name bytes, caption bytes, area key) from the unique BT_INFO.
 
     Server's save reader skips each top-level [8-byte tag][u32 size][payload]
     until BT_INFO, then passes its area-key string to the per-level loader.
@@ -87,21 +87,21 @@ def load_info_fields(world):
     if off + 36 > end:
         raise SavError('BT_INFO fixed fields are truncated')
     off += 4 + 32
-    _caption, off = _read_length_prefixed_bytes(
+    caption, off = _read_length_prefixed_bytes(
         body, off, end, 'BT_INFO caption')
     area_key, off = _read_length_prefixed_bytes(
         body, off, end, 'BT_INFO area key', max_length=0x104)
     if off + 12 != end:
         raise SavError('BT_INFO trailing fixed fields do not close payload')
     try:
-        return user_name, area_key.decode('ascii')
+        return user_name, caption, area_key.decode('ascii')
     except UnicodeDecodeError as exc:
         raise SavError('BT_INFO area key is not ASCII') from exc
 
 
 def load_info_area_key(world):
     """Return the area key from the unique, exactly framed top-level BT_INFO."""
-    return load_info_fields(world)[1]
+    return load_info_fields(world)[2]
 
 
 def load_hero(world):
