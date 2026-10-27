@@ -1,215 +1,131 @@
-<!-- re-plan {"cycle_id":"RE-C062","revision":3,"status":"active","type":"Bounded movement-to-progression gameplay integration","global_milestone":"G2","baseline_iteration":1261,"review_baseline":1268,"N":3,"latest_review":"reviews/review-RE-C062-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C063","revision":1,"status":"active","type":"Source-backed read-only selected-save identity","global_milestone":"G5","baseline_iteration":1271,"review_baseline":1271,"N":3,"latest_review":"reviews/review-RE-C062-r3.md"} -->
 
-# RE-C062 — Walk, use admitted Kotar, keep the earned owner and Journal
+# RE-C063 — Identify the selected save without changing the playable session
 
-## Coherent player outcome and accounting
+## Coherent outcome and accounting
 
-In the ordinary `python -m replay.input_play --play` L1_3 session, command a
-bounded world-position mover, use the EXISTING explicitly admitted Kotar
-controls, earn the supported item/dated diary, move again, and inspect that
-same owner and Journal without restarting, refilling or duplicating progression.
-This joins movement and existing progression in one runnable consumer; a
-terrain dump, captured route, standalone viewer or fixture is not the outcome.
-Walking does not establish proximity-triggered dialogue or native admission.
+In the existing ordinary READ_ONLY save browser, select a save and read its
+supported stored user-name and caption, select another source-distinct save,
+then return to the first without stale text or gameplay mutation. Establish
+exact stored-byte framing/encoding/native meaning first; publish through the
+existing parser, slot model and selected-row consumer, not a parallel viewer.
+This is independently useful read-only selection, not native loading, saved-world
+restore or live actor identity. It deliberately reselects C061's UNEXECUTED
+outcome; C061 remains CLOSED SUPERSEDED BEFORE EXECUTION, zero starts/reports,
+its acknowledged result unchanged. No C062 continuation is authorized.
 
-C062r3/G2/N3, original baseline1261, review baseline1268. R1 spent4/4 starts
-1262–1265; r2 spent3/3 starts1266–1268. All seven canonical reports PARTIAL;
-cycle7/10, no unfinished IDs. Preserve every start/report, including qualifications.
-The final available interval permits at most3 starts1269–1271; review by1271
-or a standing early criterion. At10/10 close honestly, never extend or rename.
-N is a dependent-work interval, not a quota; failed/interrupted starts count.
+C063r1/G5/N3, baseline/review1271, zero starts/reports, first eligible1272,
+review by1274 or a standing early criterion. N is one dependent interval, not
+three query-sized tasks or a quota. Hard maximum10 unique substantive starts,
+including failed/interrupted/research-only work; preserve all across revisions.
 
-C061r1/G5 is CLOSED SUPERSEDED BEFORE EXECUTION: zero starts/reports, range:null,
-original caption/name criteria archived, no RE/implementation/acceptance claim.
-Genuine outcome replacement requires C061 activation/reporting protocol even
-with zero starts; not an in-cycle revision or bootstrap. C060 reporting is
-acknowledged; preserve all recovery failures and its PARTIAL1252–1261 verdict.
+C062 CLOSED PARTIAL finalr3/G2: all ten starts1262–1271 PARTIAL, no unfinished
+IDs, acceptance_met:false, project_complete:false. Original baseline1261,
+intervals4+3+3. Calculated mover/scale repair and handler/invoke-path farewell/
+dated-Journal chain are real, but required movement inputs, connected second/
+post-earn leg, item inspection, pan and full consumer acceptance remain unmet.
+No r4, gap bridge, renamed movement producer/acceptance campaign or upgrading
+old claims. Preserve r1/r2 and1271 qualifications and all earlier verdicts.
 
-This deliberately revisits C020's unresolved L1_3 movement dependency, not a
-newly discovered terrain contract. C020 stays CLOSED PARTIAL with all eight
-research-only starts976–983 and its unchanged acceptance. Its final review
-permits a justified discriminating native experiment, specified below. Do not
-resume its Client widget/provider census under a new cycle name, transfer its
-old starts into new reports, or reset/upgrade any historical accounting.
+## Necessary producers and reuse
 
-## R2 review: producer-to-continuation first, not another one-leg observer
+- `replay/save_reader.py:load_info_fields` exactly frames one BT_INFO, reads
+  raw user-name, skips36 fixed bytes, reads/discards caption, then ASCII area
+  and exact trailing closure. Reuse its framing and SavError contract; recover
+  supported decoding/meaning, not merely plausible Russian strings. Change the
+  return contract only with complete caller/test migration, no aliases/shims.
+- `replay/save_browser.py:SaveSlot/configured_save_slots` binds numeric configured
+  files to technical record/area identity. Extend this existing model. Stored
+  text does not identify the currently controlled actor or restore its state.
+- `replay/input_play.py:open_save_browser/show_slot_names` is the real consumer.
+  Preserve selection, technical metadata, resource preview, read-only wallet/
+  Hero inspection, close/reopen and current scene-load restrictions. No extra UI
+  application, timestamp/thumbnail feature, save path or full BT_INFO model.
+- Start from `evidence/save-record-stream-20261003.json` and
+  `evidence/client-save-subsystem-20261003.json`, not assumed caption semantics.
+  Existing native slot0 selection captures1259/1262/1269/1270 and slot1 capture909
+  are comparison candidates only after exact fixture/module/text identity joins.
+  If retained sources cannot establish publication, obtain only the missing
+  bounded ordinary native menu selection. No load/save/movement action needed.
+- Use existing host-path/configured-input, text and Tk input/capture conventions.
+  Real source refusal uses the existing guarded project-local copy/configuration
+  mechanism, never protected save writes, synthetic metadata or private cache reset.
 
-Decision `revise_approach`; original outcome and acceptance remain unmet.
-1266 pruned unsupported edges, separated sampled/admitted pairings, repaired
-part of the click join and labelled RL_5 cadence PORT_ONLY. This is useful
-prototype repair, NOT independently recovered L1_3 terrain/query input.
-The default start279/71 can only command280/71; that endpoint has no outgoing
-edge. Repeated same-cell commands are no-op success, not a second arrival.
-Post-earn movement/retarget therefore needs an actual connected supported subset,
-not reintroducing the pruned reverse or resetting the mover.
+## One dependent producer → caller → intended-consumer effort
 
-1266/1267 exercise the bound mapping handler, but retain direct-handler fallback;
-Kotar and Quit use Button.invoke. Scale2 records widget x967 outside its displayed
-roughly495px image: world coordinates were combined with scale-divided crop units.
-Repair production scale/image/crop/world conversion and reject non-image ground
-points; final input must be actual target-bound delivery, never handler fallback.
-The post-entry refusal is gated by active dialogue, not a terrain-domain control.
-1266's restored advance completes a pending command without a fresh retry.
-1268 improves command-disconnect/retry at scale1, but real-file corruption is
-RL_5 timing JSON construction failure before any session/window; its summary
-contains no captured error and only a placeholder for restored bytes.
-It does not satisfy required L1_3 source refusal with preserved live state.
-No owner/item/Journal/pan chain, final both-scale matrix or complete input/
-foreground/cleanup pins has been established. Preserve the passing intermediate
-manifests and their limits; do not rewrite canonical reports as accepted.
+1. Recover exact name/caption boundaries, native/storage meaning and decoding;
+   reconcile raw bytes with independently pinned selected native fixture/text.
+   Integrate supported values through the existing parser/model/renderer and
+   every affected caller. Refuse invalid/unsupported text explicitly without
+   inventing a title, user or live identity; retain technical selection.
+2. Extend one retained observer with unique attempt paths. On one final revision,
+   serial fitted scales1/2 through actual target/foreground-gated input: open the
+   ordinary browser, select two source-distinct slots, return to the first,
+   close/reopen and show readable current-slot details. Compare displayed values
+   to independently derived stored-byte/native references, not observer literals.
+   Preserve host owner/script/quest/diary/dialogue and earned state. Continue an
+   existing admitted Kotar/ordinary control after close; no full farewell matrix.
+3. In that SAME consumer, disconnect only new selected-text publication; real
+   selection/technical metadata must remain usable. Observe text loss, exact
+   callable restore and ordinary reselection recovery. Separately remove/corrupt
+   a real required source in the guarded copy: readable refusal, no previous-slot
+   text leak, preserved host session, exact same-path bytes restore and ordinary
+   close/reopen/reselection retry without private cache reset. Final BOTH-scale
+   route joins these controls; a fixture is intermediate, not acceptance.
 
-## Required producers, reuse and honest admission
-
-- Native setup is a prerequisite, not an assumed loaded world. Reuse the
-  screenshot-gated disposable slot0 recipe exercised in1259; first revalidate
-  exact save/module identities, scene, closed gameplay/input context and one
-  controlled actor in the SAME instance. product-iteration-1259.json pins
-  slot0 SHA256 6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438.
-  Its Journal/calendar observations prove neither movement inputs nor actor
-  identity. No native save write, character creation or world-wide census.
-- Port setup is the existing resource-backed L1_3 launch, NOT native save/world
-  restoration. Establish a separate explicit bounded mover admission from
-  supported L1_3 inputs. Keep the existing calculated owner/script/quest/diary
-  identities; do not inject a native captured owner or replay result.
-- replay/input_play.py constructs GroundMovement only for RL_5; its L1_3
-  debug Player/void-mask path is not a terrain model. replay/scene_render.py
-  explicitly has no established walkability predicate. Brightness, tile
-  presence, equal grid quotients and display flags cannot become passability.
-- Reuse replay/ground_movement.py command/advance/refusal and camera separation
-  and replay/ground_routes.py algorithms only where supported. Their terrain,
-  occupancy, actor/profile and timing provenance are RL_5-specific. Recover
-  actual L1_3 inputs before reuse; migrate affected callers, no alias/shim or
-  duplicate mover/viewer. Do not generalize APIs beyond this real consumer.
-- Reuse current Kotar start/choices/farewell, current-owner item1019 inspection,
-  quest/diary draining and Journal. Explicit Start remains PORT_ONLY; no new
-  native distance/trigger/identity claim. Gate movement against active dialogue
-  consistently with supported input context, without consuming a reply.
-- Captured finite terrain/state/occupancy may remain explicitly ADMITTED.
-  Terrain-only motion and unproven cadence/visual/follow policies may remain
-  visibly PORT_ONLY; NPC collision and natural actor admission are unsupported.
-  Full occupancy/planner/AI recovery is not required for a proven bounded subset.
-  Recorded native routes/positions are comparisons, NEVER movement instructions.
-
-## Dependent work and decision gates
-
-1. **Obtain a connected finite producer-backed subset before more UI acceptance.**
-   Reuse retained1262/1263 actor/cursor/arrival evidence and local query helpers;
-   follow the actual movement-side caller/input contract, not the Client display
-   census. Resolve only the finite inputs needed for two distinct arrivals and
-   later post-earn continuation. Full planner/AI/occupancy recovery is unnecessary.
-   If fresh runtime is needed, use the pinned slot0 recipe, wait for rally motion
-   to settle, deliver independently mapped clear commands and a reachable rejected
-   control in the SAME instance. Capture actual L1_3 terrain/state/query inputs
-   around actor/destinations; the old RL_5 crop and sampled adjacency are not
-   substitutes. Separate delivery, dialogue and terrain/occupancy responses.
-   Join inputs to settled outputs without turning output routes into instructions.
-   No automatic reverse, endpoint-only edge admission, mover reset or teleport.
-   Replace misleading “native-proven” labels covering admitted edges. Keep cadence
-   explicitly PORT_ONLY; its file can test cadence failure, not L1_3 source support.
-   Consume the actual finite required source through the ordinary caller and
-   existing guarded project-local mechanism so live refusal/restoration is real.
-   In the SAME dependent effort repair scaled crop→world and image-hit boundaries;
-   validate targets inside the live PhotoImage before input at each scale.
-   Repeated equivalent failures without a useful in-plan alternative justify
-   early review with the exact missing producer; no further one-leg fixture polish.
-2. **Integrate the supported bounded mover into ordinary L1_3 play.** Calculate
-   route/advance/arrival from admitted inputs and destination, keeping camera
-   separate. Restrict commands to the independently proven domain and required
-   source/context; blocked/unknown/outside-domain input must not corrupt an
-   accepted command or owner/session. Preserve RL_5's existing behavior. Use the
-   existing explicit Kotar entry after walking; do not invent proximity logic.
-   Retain the SAME owner/progression through dialogue and subsequent movement.
-3. **Prove intended play, not a fixture.** On one final production/observer
-   revision, serial actual-Tk fitted scales1/2: fresh normal L1_3 launch and
-   explicit admission, two distinct supported arrivals, return or retarget,
-   nonzero pan and world-correct subsequent command; ordinary Kotar route,
-   settled earned1019/dated diary, post-earn movement, item inspection and
-   Journal close/reopen. No duplicate grant/refill/reset. Readable whole-client
-   images must show movement and the actual earned consumers. Compare native
-   route/arrival outputs only where corresponding inputs are independently
-   joined; mark remaining calculated/admitted/PORT_ONLY differences.
-4. **Join causal/source refusal and recovery into that consumer.** Disconnect
-   only the new movement command/advance connection, leaving input, camera and
-   unrelated ordinary controls operational; observe loss, exact restoration and
-   ordinary retry/arrival. Separately remove/corrupt an actual required L1_3
-   input via the existing guarded project-local copy/configured-input mechanism.
-   Show readable refusal with command/session preserved, exact same-path byte
-   restoration and ordinary retry without private cache reset. Neither a
-   synthetic resolver replacement nor old subsystem acceptance repairs suffice.
-
-The final three-start interval is one producer→connected caller→earned-consumer
-effort, not three reserved mini-tasks. Extend one retained observer with unique
-attempt paths; remove stale unexercised claims, do not clone it per missing edge.
-Final delivery uses foreground/target-gated pointer/key input with receipts;
-synthetic events/direct handler calls/Button.invoke remain intermediate only.
-Record movement refusal in closed gameplay separately from active-dialogue refusal,
-and visibly exercise unrelated controls during movement-only disconnection.
-Follow local dependencies/query/harness fixes without review. All original
-acceptance below remains; do not require an entire subsystem or shrink the outcome.
+Local query/parser/harness/input repair and dependent method changes stay in-plan.
+No review per local obstacle. Early review only on achieved outcome, material
+route/scope invalidation, necessary protected-file change, or repeated equivalent
+failures with no useful in-plan alternative. Do not spend one start per field.
 
 ## Observable acceptance and verification
 
-- Independent command-time evidence establishes a finite L1_3 domain, actual
-  required movement inputs, actor/coordinate join and positive/rejected controls.
-  The port calculates world-position progression/arrival, not camera motion or
-  route playback. Unknown cells and unsupported inputs fail closed.
-- Final ordinary fitted-scale1/2 play demonstrates the linked movement/Kotar/
-  earned-owner/item/dated-Journal sequence, return/retarget and current-camera
-  continuation. Same modeled owner/script/quest/diary survives; expected clock
-  advancement and the supported one-time earning are not invariant failures.
-- Movement-only ablation/exact restore/ordinary retry and separate real-source
-  refusal/exact-byte restore/ordinary retry are visibly observed at both scales;
-  refused commands preserve accepted motion and session state. Active-dialogue
-  or stale-context input cannot steal a reply or mutate an unrelated session.
-- Pin finite ACTUALLY consumed project/save/resource and observer inputs BEFORE
-  use and after every attempted route, including failure finalization. Distinguish
-  generated outputs. No new whole-host/import/OS-loader audit framework.
-- Record original foreground HWND/thread/PID/image identity before UI/input,
-  revalidate at mainloop/pre-restore and match afterward. Every input is target/
-  foreground gated; use serial unique paths and readable captures. Ordinary
-  visible Quit must return the saved mainloop, destroy windows/root, leave zero
-  callback/harness errors and no ordinary timer; account for audio, cursor and
-  foreground cleanup. Native runs additionally clean owned runtime/instrumentation
-  and reset disposable state. No native audio-stop claim.
+- Independent evidence joins exact supported bytes, decoding/native meaning and
+  current slot to readable ordinary selected name/caption at both fitted scales.
+  Missing/invalid/unsupported source never publishes stale or invented identity.
+- Two source-distinct selections, return, close/reopen, publication-only loss/
+  exact restore/retry and separate real-file refusal/exact bytes restore/retry
+  occur on one final production/observer revision at both scales.
+- Read-only actions preserve modeled host identities/state and earned quantities;
+  normal clock advancement is allowed. Post-close ordinary host control works.
+  No world-wide invariant, actor admission, native restoration or C062 upgrade.
+- Pin finite ACTUALLY consumed source/save/resource/observer inputs BEFORE use,
+  check after every attempted route including failure finalization, and distinguish
+  generated outputs. Reuse existing finite access/pin mechanisms; no new whole-host
+  import/OS-loader audit framework.
+- Capture full original foreground HWND/thread/PID/image identity before UI/input,
+  revalidate at mainloop/pre-restore, match afterward. Gate every actual input
+  against target/foreground; no synthetic handler fallback or Button.invoke
+  acceptance. Use readable whole-client images and serial unique attempt paths.
+  Reachable ordinary Close/Quit returns saved mainloop, destroys windows/root,
+  leaves zero callback/harness errors/no ordinary timer; account for audio/cursor/
+  foreground cleanup. Native work additionally verifies owned cleanup/disposable
+  reset. No native audio-stop claim.
 
-Default exercises the changed consumer, runs relevant existing behavioral
-contracts and updates replay/README.md with actual inputs/launch/domain/limits.
-Permanent tests only for consumer-visible boundaries, not wiring or source text.
-Optimization UNMEASURED; no framework/benchmark/telemetry objective.
+Default exercises intended consumer and relevant existing behavioral contracts,
+adds permanent tests only for meaningful consumer boundaries, and updates
+`replay/README.md` with supported text/inputs/launch/limits. Optimization UNMEASURED;
+no benchmark, telemetry or infrastructure objective.
 
-## Review, boundaries and parent application
+## Boundaries, transition and parent application
 
-Review by1271/N3 or early only on achieved outcome, materially invalidated route/
-scope, necessary protected-file change, or repeated equivalent failures with no
-useful in-plan alternative. Cycle is7/10 before this interval; hard maximum10.
-At10/10 close with the actual outcome and select genuinely different useful work.
-No renamed producer/acceptance continuation or dropped1262–1268 accounting.
-No C060 pause-input, C020 provider census, C017 natural-admission campaign,
-C052/C053/C056/C058/C042 matrix repair, caption feature, native save/world restore,
-equipment/combat/trade/travel, appearance or full collision/AI subsystem.
+No C062/C020 movement/query/gap/pan campaign; no C060 pause/calendar continuation,
+C017 natural admission, C052/C053/C056/C058/C042 old matrix/receipt repair,
+appearance/equipment/combat/trade/travel, native save load/create/overwrite/delete
+or full world model. Resolve paths through automation.host_paths; intentional
+writes only project_root/outside protected roots, runtime only disposable/work.
+Shared STOP/pause/mode/single-primary/accounting/review/reporting gates unchanged;
+only operator clears STOP. No new driver/watcher/role/config/user approval gate.
+UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
 
-Resolve all paths through automation.host_paths; intentional writes remain under
-project_root/outside protected roots and runtime changes only disposable/work.
-Shared STOP/mode/single-primary/accounting/review/reporting gates unchanged; only
-operator clears STOP. No new driver, loop, watcher, role/config change or user
-permission gate. UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
-
-Current review: reviews/review-RE-C062-r2.md.
-Verbatim superseded-r2 plan/reports and revision disposition:
-reviews/archive/RE-C062/. This is NOT a cycle closure.
-Ready revision receipt: reviews/transitions/RE-C062-r2-to-r3.json.
-Recovery record: reviews/transitions/RE-C062-r2-to-r3.pre-revision.json.
-No closed-cycle reporter input or new reporter; prior C061 activation and its
-acknowledged zero-start result stay historical, not reset or repeated.
-
-Default independently verifies actual specialist bridge role/identity/success/
-usage/result, then verify-revision and revise using that receipt; never activate
-or verify-transition. Align STATE/sole NEXT at1268: C062r3/G2/N3, original baseline
-1261, review1268, seven preserved PARTIAL starts1262–1268, first unused1269,
-review by1271/hard ceiling. First connected actual-input producer and scale join,
-then original earned-owner/Journal consumer; acceptance remains unmet.
-Remove the stale second Current NEXT at1262 and retain one factual NEXT.
-Qualify1266–1268 ordinary-input/producer/source-recovery claims explicitly without
-rewriting canonical reports. Preserve prior verdicts/reporting and live STOP/
-pause/single-primary gates. Administrative revision starts no RE and does not
-itself resume an explicitly paused driver.
+Final C062 review: `reviews/review-RE-C062-r3.md`.
+Verbatim final C062 inputs/closure: `reviews/archive/RE-C062/`.
+Ready genuine-cycle receipt: `reviews/transitions/RE-C062-to-RE-C063.json`.
+Closed-C062 reporter input: `reviews/archive/RE-C062/reporter-inputs.json`.
+Default independently verifies actual bridge role/definition/success/usage/result,
+then verify-transition, aligns factual STATE/sole NEXT at1271 and activates C063.
+Complete ONE verified closed-C062 @task cycle_result with fresh parent-clock
+recorded_utc and acknowledge it BEFORE begin1272; no C061/C060/C059 duplicate or
+reporter for r1/r2 supersession. Administrative planning starts no RE.
+Reviewer does not edit STATE/status/RESULTS_RU/evidence/implementation/tests/LOOP
+or run game/debugger/research/tests/builds/agents/continuation/staging/commit.

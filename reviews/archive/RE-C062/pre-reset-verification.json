@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C062",
+  "next_cycle": "RE-C063",
+  "status": "verified-before-reset",
+  "archive_bytes_equal_final_live_preimages": true,
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C062/task-plan-r3.md",
+      "sha256": "4b1a1276924966d75df6b4186735fbba98cfec4b0b6f2bfea06a9260dc07c9ac"
+    },
+    {
+      "path": "reviews/archive/RE-C062/iteration-reports.md",
+      "sha256": "8c963cd926347e7146f27856700fdb3d545365b9fd5f6a775e69de9bc0a6367e"
+    },
+    {
+      "path": "reviews/archive/RE-C062/global-plan-before-close.md",
+      "sha256": "7a7d582b987b5ac9714223da69ee462035969e224682060fbaafcdea3ea06187"
+    },
+    {
+      "path": "reviews/archive/RE-C062/user-actions-before-close.md",
+      "sha256": "a06bd2f7152c38ad854328624834fafd453ac6df5f4e299d78f65f9efdfb44e1"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C062/closure.json",
+  "closure_sha256": "b00f9077b0f620a2668ae24d3e62de07b100abbb9b1731d39421d5244da5e72a",
+  "review_path": "reviews/review-RE-C062-r3.md",
+  "review_sha256": "469673a0ec96ea917d9f5c3041322d60d9d1d25765fa16192a1d3d097ffb4b9e",
+  "next_plan_metadata": {
+    "cycle_id": "RE-C063",
+    "revision": 1,
+    "status": "active",
+    "type": "Source-backed read-only selected-save identity",
+    "global_milestone": "G5",
+    "baseline_iteration": 1271,
+    "review_baseline": 1271,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C062-r3.md"
+  },
+  "next_plan_sha256": "1731771aaf9cf84e90a2841fb71c5a118486a78a536d3615c56e59b290af0fc2",
+  "global_plan_sha256": "3d87c630d70bdf82521fc24a0b69afd404e4266e802e20a0687b511c61defd40",
+  "user_actions_sha256": "263913f2d731600d8536e918da9b2445be99cc363333eccbe0e6ba5c4b48a1f0",
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "partial_iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271
+  ],
+  "unfinished_iterations": [],
+  "prior_revision_archives_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C062/task-plan-r1.md",
+      "sha256": "f84651de9b31505b46d602008974ead838af559822c5c6f96b55ed09f87f0588"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C062/iteration-reports-through-r1.md",
+      "sha256": "cf6b6b49001e47acc8dacc936e96c71b2dfa1a9699ee1a4273459e7709a2e9e7"
+    },
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C062/task-plan-r2.md",
+      "sha256": "df87284b96f0ef10b6adcca55743ec53393d639751037d8a430cc73f2e53ba43"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C062/iteration-reports-through-r2.md",
+      "sha256": "289a18fcf1bbe92a12a8e8f18a7ef20f3d4061c0dc74c7fc11bbd4f1b89e6091"
+    }
+  ],
+  "protected_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "bcec70a19b4a0ab3ff5a60b9f0fec394b26545cb0c1521ac30403c94d94af2dd",
+    "reviews/workflow-status.json": "954f699bb0390590110b6b4dd8f9ac16396b005eadb11dd5f009d649bf0d472e",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66"
+  },
+  "limits": "Selective review reads and byte/hash/accounting checks only. No bridge role verification, lifecycle application, research, native runtime, tests/builds or commit."
+}

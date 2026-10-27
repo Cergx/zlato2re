@@ -300,32 +300,36 @@ No RE or implementation attempted,no gameplay added. Original plan/reports/
 criteria archived verbatim:reviews/archive/RE-C061/. Genuine outcome replacement,
 not bootstrap or in-cycle revision;its required unique closed-C061 result is acknowledged.
 
-**Active RE-C062r3/G2,N3**, original baseline1261, review baseline1268.
-R1 spent4/4 starts1262–1265; r2 spent3/3 starts1266–1268, all seven PARTIAL;
-cycle7/10, no unfinished IDs. Final available interval at most1269–1271,
-review by1271 or standing early criterion; at10/10 honest closure, no rename.
-Same ordinary L1_3 movement→admitted Kotar→earned owner/item/dated Journal
-outcome and original acceptance. 1266's edge pruning/provenance split and mapping
-repair are useful PORT_ONLY prototype corrections, not recovered terrain/query
-inputs. Default279/71→280/71 ends at a dead end; post-earn movement needs a
-connected independently supported subset, not guessed reverse/reset/teleport.
-1266–1268 handler-path mainloops pass limited internal checks, but retain synthetic
-input/direct-handler fallback and Button.invoke. Scale2 recorded x967 is outside
-the roughly495px displayed image; production crop/world scale join needs repair.
-1268 adds scale1 command-disconnect/restore/retry; its corrupted RL_5 cadence
-file stops construction before a session, not live L1_3 source refusal/recovery.
-Owner/item/Journal/pan chain, second distinct arrival and final both-scale matrix
-remain unmet. Revise approach: actual finite connected producer/caller first,
-then one retained actual-input consumer through earning and continuation.
-No full navigation subsystem, renamed C020 census or acceptance reduction.
-Native admission/identity, world restoration, occupancy/AI and proximity entry
-remain unsupported. Prior1264/1265 and r2 evidence qualifications are preserved.
-Review:reviews/review-RE-C062-r2.md; verbatim r2 inputs/disposition:
-reviews/archive/RE-C062/. Ready revision:reviews/transitions/RE-C062-r2-to-r3.json.
-Default verifies bridge then verify-revision/revise; no activate, report reset
-or closed-cycle reporter. C061/C060/C059 acknowledged reporting stays historical.
-All prior verdicts/accounting and STOP/pause/single-primary gates unchanged.
-No user prerequisite; optimization UNMEASURED; LOOP unchanged.
+**RE-C062 CLOSED PARTIAL finalr3/G2**,acceptance_met:false,1262–1271=10/10.
+All ten canonical reports PARTIAL,no unfinished IDs;intervals4+3+3,
+original baseline1261,final review1268/N3. Native same-actor command/arrival
+observations and sampled-domain expansion do not supply actual L1_3 movement
+query/terrain inputs. Calculated mover and1269 scaled-photo/world repair are
+useful;default279/71→280/71 still dead-ends,287/80→291/86 remains unclaimed.
+1271 both-scale handler/invoke chain reaches calculated farewell,cleared
+choices and readable dated road Journal,then close/refusal/Quit command with
+returned mainloop,destroyed root and no recorded callback exceptions.
+Synthetic Button-1/direct-handler fallback and Button.invoke are NOT actual
+target-gated input acceptance. No same-owner/item-detail/no-duplicate proof,
+second/post-earn arrival,pan/current-camera continuation,Journal reopen or
+final causal/source/provenance/cleanup matrix. R1/r2 qualifications stand;
+RL_5 cadence remains PORT_ONLY,not L1_3 source support. Original acceptance
+parked at hard ceiling,no r4 or renamed producer/gap/acceptance campaign.
+Review:reviews/review-RE-C062-r3.md;verbatim final inputs/closure:
+reviews/archive/RE-C062/. Whole project incomplete;optimization UNMEASURED.
+
+**Selected RE-C063r1/G5,N3**,baseline/review1271,zero starts,first1272,
+reviewby1274: source-backed stored selected-save user-name/caption in the
+existing READ_ONLY browser. Explicit reselection of C061's UNEXECUTED useful
+outcome,not C062 continuation;C061 stays superseded/zero-start/report acknowledged.
+Join exact bytes/decoding/native meaning,extend existing parser/model/caller,
+then actual both-scale selection/reselection and source/publication recovery
+with preserved gameplay. No actor/world restoration or old matrix repair.
+Ready close receipt:reviews/transitions/RE-C062-to-RE-C063.json.
+Default verifies bridge/transition,aligns STATE/sole NEXT,activates,completes
+ONE verified closed-C062 result from reviews/archive/RE-C062/reporter-inputs.json
+and acknowledges before1272. Prior reporting/verdicts/STOP/pause/single-primary
+gates unchanged. No user prerequisite;LOOP unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -416,7 +420,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1265; parent aligns stale C062r1/zero-start NEXT to C062r2/G2/N3 after verified same-cycle revision, preserving starts1262–1265 and all acknowledged reporting.
+STATE retains sole NEXT/high-water1271; parent records C062 CLOSED PARTIAL/all ten PARTIAL starts, then aligns C063r1/G5/N3 baseline/review1271,zero starts,first1272/reviewby1274 after verified close transition and before required closed-C062 reporting/continuation.
 
 ## Objective and completion criteria
 
@@ -490,10 +494,12 @@ finite pre-consumption input pins,causal restoration/refusals and attributable
 timer/audio cleanup. General native input/admission remains unknown. C060
 closes PARTIAL at10/10 without native pause/calendar or intended-consumer
 acceptance;no renamed continuation. C061's unstarted read-only caption outcome
-is superseded,not accepted. C062 selects bounded ordinary L1_3 movement through
-existing admitted Kotar earning/owner/Journal,conditional on discriminating
-native movement-input production;not restored world,natural interaction or
-parked subsystem-matrix repair. Other verdicts unchanged;project incomplete.
+stays superseded,not accepted. C062 CLOSED PARTIAL at10/10 added calculated
+movement/scale repair and handler/invoke-path dated-Journal integration,not
+connected native-input-backed post-earn movement or its original acceptance.
+C063 explicitly reselects the unexecuted stored-name/caption outcome as useful
+independent read-only save selection,not C062 continuation. Other verdicts
+unchanged;project incomplete.
 
 ## Strategy and major blockers
 
@@ -537,14 +543,14 @@ Explicit PORT_ONLY terrain-only movement remains a useful future subset once its
 domain/mapping and required inputs are established; full occupancy/planner/native
 click parity need not block it. Its actual consumer acceptance is still unmet.
 
-**C062 selected after administrative C061 supersession:** the prior C020 verdict
-above remains historical and unchanged. Its explicit justified-native-experiment
-condition permits the command-time actor-side input/mapping/rejection experiment
-in C062's active plan. This is a deliberate dependency revisit,not a relabelled
-provider census or evidence that terrain was recovered. Required finite inputs
-must be produced before ordinary L1_3 mover/Kotar/owner/Journal integration;
-unsupported attribution means no guessed movement. No C020 accounting reset,
-acceptance upgrade or automatic continuation at C062's own hard maximum.
+**C062 CLOSED PARTIAL after its justified discriminating native experiments:**
+C020's verdict/accounting remains historical and unchanged. Actor-side
+commands/arrivals yielded sampled outputs,not actual required terrain/query
+inputs;calculated prototype support and handler/invoke evidence do not close
+the original movement/owner/Journal outcome. At10/10 park the exact missing
+producer/connected continuation/final consumer acceptance;no gap-bridge campaign,
+provider census or further samples under a renamed cycle. C063 instead selects
+independently useful stored save text with existing producers/callers.
 
 **C021 completed bounded native-backed early-farewell conformance984–986,3/4.**
 The screenshot/state-gated ordinary52/3AAD reply produced the Marvia/Aldan response

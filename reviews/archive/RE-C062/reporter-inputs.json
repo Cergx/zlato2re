@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C062",
+  "cycle_closed": true,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "final_revision": 3,
+  "iteration_range": [
+    1262,
+    1271
+  ],
+  "iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "partial_iteration_ids": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271
+  ],
+  "unfinished_iterations": [],
+  "archived_plan_path": "reviews/archive/RE-C062/task-plan-r3.md",
+  "archived_plan_sha256": "4b1a1276924966d75df6b4186735fbba98cfec4b0b6f2bfea06a9260dc07c9ac",
+  "archived_reports_path": "reviews/archive/RE-C062/iteration-reports.md",
+  "archived_reports_sha256": "8c963cd926347e7146f27856700fdb3d545365b9fd5f6a775e69de9bc0a6367e",
+  "closure_path": "reviews/archive/RE-C062/closure.json",
+  "closure_sha256": "b00f9077b0f620a2668ae24d3e62de07b100abbb9b1731d39421d5244da5e72a",
+  "review_path": "reviews/review-RE-C062-r3.md",
+  "review_sha256": "469673a0ec96ea917d9f5c3041322d60d9d1d25765fa16192a1d3d097ffb4b9e",
+  "evidence_paths": [
+    "evidence/product-iteration-1262.json",
+    "evidence/product-iteration-1263.json",
+    "evidence/product-iteration-1264.json",
+    "evidence/product-iteration-1265.json",
+    "evidence/product-iteration-1266.json",
+    "evidence/product-iteration-1267.json",
+    "evidence/product-iteration-1268.json",
+    "evidence/product-iteration-1269.json",
+    "evidence/product-iteration-1270.json",
+    "evidence/product-iteration-1271.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1271-c062-final-link/acceptance.py",
+    "runs/iteration1271-c062-final-link/attempt1/scale1/manifest.json",
+    "runs/iteration1271-c062-final-link/attempt1/scale2/manifest.json"
+  ],
+  "next_cycle": "RE-C063",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "1731771aaf9cf84e90a2841fb71c5a118486a78a536d3615c56e59b290af0fc2",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C062 CLOSED PARTIAL finalr3/G2 at hard maximum10/10 unique starts1262–1271, all ten PARTIAL, none unfinished. Original movement/Kotar/earned-owner/post-earn-motion/dated-Journal acceptance unmet; project incomplete. No r4 or renamed continuation.",
+    "Concrete port gain: calculated bounded L1_3 mover, unsupported-edge pruning and scaled image/world correction. Native same-actor destination/arrival and additional sampled adjacency are observations, not recovered L1_3 terrain/query/occupancy or native navigation parity; RL_5 cadence remains PORT_ONLY and Kotar entry explicitly admitted.",
+    "1271 at fitted scales1/2 joins one handler-path arrival, five calculated reply actions, farewell close and a readable live dated road Journal row11.05.1124, Journal close and Quit command/mainloop/root with zero recorded callback errors. This is useful calculated progression, not a complete playable/native route.",
+    "Explicit qualification: synthetic Button-1/direct-handler fallback and Button.invoke are NOT actual target/foreground-gated input acceptance. Missing connected second/post-earn movement, item inspection/same-owner/no-duplicate proof, pan/current-camera continuation and Journal reopen remain. No final joined causal/real-L1_3-source-refusal/recovery/provenance/cleanup acceptance;1268 RL_5 timing construction refusal is not that source contract.",
+    "Original reports/revisions and failed or qualified approaches preserved verbatim; earlier closed verdicts/reporting unchanged. Refer to reviews/review-RE-C062-r3.md. Optimization UNMEASURED; no performance improvement claim.",
+    "Direction only: C063r1/G5/N3 baseline/review1271 selects independently useful source-backed read-only selected-save name/caption, explicitly reselecting C061 unexecuted outcome without changing C061 superseded/zero-start verdict. Not C062 gap/producer/matrix continuation, native save/world restore or an already delivered successor feature."
+  ],
+  "dispatch_requirements": [
+    "Only after default verifies actual strategist bridge role/definition/success/usage/result and this transition, aligns STATE and activates C063. Dispatch ONE fresh existing re-results-reporter @task via tools/omp_specialist_bridge.py; reviewer does not dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Only RESULTS_RU and allowed artifacts; no plans/STATE/status/evidence/code/research/game/tests/agents/git.",
+    "Parent checks existing unique complete C062 cycle_result, samples system UTC immediately before dispatch and supplies recorded_utc in current assignment. Reporter never invents timestamp or substitutes immutable archive time.",
+    "One complete Russian C062 block; normally60–120 words but complete required semantic coverage takes precedence. Preserve every outside byte. Parent independently verifies all six bridge fields, unique complete marker, timestamp, preservation and semantic coverage before reported --cycle RE-C062.",
+    "No reporting for r1/r2 revisions, no repeated C061/C060/C059 result or promotion of prior PARTIAL. On failure retain pending and use existing bounded editorial recovery, never retry-spin. No1272 until verified reporting acknowledgement."
+  ]
+}

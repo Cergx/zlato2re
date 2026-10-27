@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "verified-after-reset",
+  "closed_cycle": "RE-C062",
+  "next_cycle": "RE-C063",
+  "archives_still_byte_exact": true,
+  "preserved_iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "all_outcomes": "partial",
+  "unfinished_iterations": [],
+  "active_reports_metadata": {
+    "cycle_id": "RE-C063",
+    "revision": 1,
+    "review_baseline": 1271,
+    "N": 3
+  },
+  "active_reports_starts": 0,
+  "active_reports_finalized": 0,
+  "reports_sha256": "790eb257802d1f0ced2091e15eac9a8acdb740977405040324f570aee152ee69",
+  "plan_sha256": "1731771aaf9cf84e90a2841fb71c5a118486a78a536d3615c56e59b290af0fc2",
+  "review_sha256": "469673a0ec96ea917d9f5c3041322d60d9d1d25765fa16192a1d3d097ffb4b9e",
+  "closure_sha256": "b00f9077b0f620a2668ae24d3e62de07b100abbb9b1731d39421d5244da5e72a",
+  "reporter_inputs_sha256": "c1ae13e1be1bb9b9b50aa2c0de159ca57bef7987ac4816ea5071cb6e25696f27",
+  "protected_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "bcec70a19b4a0ab3ff5a60b9f0fec394b26545cb0c1521ac30403c94d94af2dd",
+    "reviews/workflow-status.json": "954f699bb0390590110b6b4dd8f9ac16396b005eadb11dd5f009d649bf0d472e",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66"
+  },
+  "limits": "Selective reads plus byte/hash/accounting checks. Parent owns bridge/transition verification, STATE/status alignment, activation and required closed-cycle reporting. No tests or runtime verification performed."
+}
