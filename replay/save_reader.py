@@ -31,6 +31,48 @@ def _decompress(buf, off, dl, cl, what):
         raise SavError('%s length %d != %d' % (what, len(out), dl))
     return out
 
+class SaveHeader(NamedTuple):
+    year: int
+    month: int
+    day_of_week: int
+    day: int
+    hour: int
+    minute: int
+    second: int
+    millis: int
+    row_tag: bytes
+
+
+def load_header(buf):
+    """Return the 104-byte file header's row-display fields.
+
+    Layout (pinned across all 10 configured saves, Iteration1273): 19-byte
+    magic, 1 variant byte at 19, u16 version 17 at 20, u16 zero at 22, u16
+    year at 24, calendar u16s at 26..40 (month, day-of-week Monday=1,
+    day, hour, minute, second, millis), a 10-byte ASCII row tag at
+    40..50 ('Quick save' or zeros), zeros to 104. The native load menu shows
+    the tag (when non-empty) plus the STORED time (which differs from file
+    mtime, e.g. slot0 stored :37 vs mtime :38).
+    """
+    if len(buf) < HEADER_LEN:
+        raise SavError('short header')
+    if buf[:19] != b'Goldenland II save ':
+        raise SavError('bad save magic')
+    (version, _pad, year, month, dow, day, hour, minute, second,
+     millis) = struct.unpack_from('<10H', buf, 20)
+    if version != 17 or _pad != 0:
+        raise SavError('header version/pad mismatch')
+    if not (1 <= month <= 12 and 1 <= dow <= 7 and 1 <= day <= 31
+            and hour < 24 and minute < 60 and second < 62):
+        raise SavError('header timestamp is outside calendar range')
+    tag = bytes(buf[40:50])
+    if any(byte > 0x7e or (byte < 0x20 and byte != 0) for byte in tag):
+        raise SavError('header row tag is not ASCII/zeros')
+    if tag.strip(b'\0') and tag.strip(b'\0') != b'Quick save':
+        raise SavError('header row tag is not Quick save or empty')
+    return SaveHeader(year, month, dow, day, hour, minute, second, millis,
+                      tag)
+
 
 def load_world(buf):
     """(magic, decompressed world bytes)."""

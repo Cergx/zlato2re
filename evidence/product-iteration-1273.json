@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "iteration": 1273,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "title": "Native row-header source: header row tag and stored clock",
+  "status": "PARTIAL",
+  "intended_outcome": "C063 step 2: row-header source and fixed-field semantics.",
+  "actual_result": "104-byte header layout pinned on all 10 saves: 19-byte magic, variant byte @19, u16 version 17 @20, u16 zero @22, u16 year @24, calendar u16s @26..40 (month, dow Monday=1, day, hour, minute, second, millis), 10-byte ASCII row tag @40..50 ('Quick save' on slot0/slot8, zeros elsewhere), zeros to 104. Native row timestamp == STORED clock (slot0 :37 vs mtime :38 proves filesystem independence). Row header == tag field. Browser shows Row tag + Stored time columns and selection detail. Real-Tk acceptance passed (slot0/slot1/slot8/return, visible quit, zero callback errors). BT_INFO 36 fixed words + 12 trailing: enumerated, semantics unresolved except w1==game-year hypothesis (all 0x464 except slot1 0x465, the furthest-progressed save).",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/save_reader.py",
+    "replay/save_browser.py",
+    "replay/input_play.py"
+  ],
+  "tests": [
+    "tests/test_save_identity.py (9 tests)",
+    "save suites 51/51",
+    "smoke passed"
+  ],
+  "acceptance": "runs/iteration1273-c063-row-header/attempt1/scale1/manifest.json: passed",
+  "remaining_limits": "BT_INFO fixed-word semantics unmodeled; final both-scale matrix open; step 3 (final consumer acceptance) open.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1273
+  }
+}

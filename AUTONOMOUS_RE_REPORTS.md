@@ -63,3 +63,31 @@ the browser reads immutable inputs only.
 Tests 6/6 new; suites 42/42; smoke passed. Evidence `product-iteration-1272.json`.
 No native game; no save writes.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1273, "iteration_id": "Iteration1273", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:29:50.291380+00:00"} -->
+
+<!-- re-report {"iteration": 1273, "iteration_id": "Iteration1273", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "f195251d6d42c9611a481512c5e313c4aec14f548042e574ead71050a03e25bc"} -->
+# Iteration1273 — RE-C063 r1/G5 — PARTIAL (row-header source + readout)
+
+Durable begin `2026-10-27T03:29:50Z`, second C063 start (2/3 interval, 2/10 cycle).
+
+## Producer
+
+Header layout pinned on all 10 saves: magic/variant/version/zero/year/calendar
+u16s/row-tag/zeros. Row timestamp = stored clock (mtime-independence proven by
+slot0 :37 vs :38). Row header = 10-byte tag (`Quick save` on slot0/slot8).
+Weekday is Monday=1 (not Win32 Sunday=1). BT_INFO fixed words enumerated;
+semantics unresolved (w1=game-year hypothesis only).
+
+## Integration
+
+`load_header` + model `row_tag`/`saved_time` + browser columns/detail.
+Restored an accidentally deleted `load_world` def (verified byte-identical
+behavior via full save suites). 9/9 tests; suites 51/51; smoke passed.
+
+## Acceptance (scale 1, passed, zero callback errors)
+
+slot0/slot1/slot8/return with row tag + stored time, visible quit, destroyed
+root. Screenshot shows full table with both Quick-save rows. No native game;
+no save writes.
+<!-- /re-report -->

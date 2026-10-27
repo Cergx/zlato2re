@@ -9,10 +9,13 @@ from save_browser import configured_save_slots
 from automation.host_paths import resolve_host_path
 
 
-def _slot_bytes(number):
-    path = (resolve_host_path('authoritative_zlato2', must_exist=True)
+def _slot_path(number):
+    return (resolve_host_path('authoritative_zlato2', must_exist=True)
             / 'Saves' / ('slot%d.sav' % number))
-    return path.read_bytes()
+
+
+def _slot_bytes(number):
+    return _slot_path(number).read_bytes()
 
 
 class TestSaveIdentityReadout(unittest.TestCase):
@@ -52,6 +55,34 @@ class TestSaveIdentityReadout(unittest.TestCase):
         world = load_world(_slot_bytes(0))[1]
         with self.assertRaises(SavError):
             load_info_fields(world[:20])
+
+    def test_row_tag_and_stored_time_are_source_backed(self):
+        slots = {slot.number: slot for slot in configured_save_slots()}
+        self.assertEqual(slots[0].row_tag, 'Quick save')
+        self.assertEqual(slots[8].row_tag, 'Quick save')
+        self.assertEqual(slots[1].row_tag, '')
+        self.assertEqual(slots[0].saved_time, (2026, 9, 9, 14, 23, 37))
+        self.assertEqual(slots[1].saved_time, (2025, 2, 6, 19, 30, 31))
+
+    def test_stored_time_is_not_file_mtime(self):
+        # slot0's stored seconds (:37) differ from its file mtime (:38):
+        # the native row clock comes from the header, not the filesystem.
+        # (The stored clock is local wall time; compare in local time.)
+        import os
+        import time
+        slots = {slot.number: slot for slot in configured_save_slots()}
+        mtime = time.localtime(os.stat(_slot_path(0)).st_mtime)
+        stored = slots[0].saved_time
+        self.assertEqual((mtime.tm_year, mtime.tm_mon, mtime.tm_mday,
+                          mtime.tm_hour, mtime.tm_min), stored[:5])
+        self.assertNotEqual(mtime.tm_sec, stored[5])
+
+    def test_bad_header_refuses_closed(self):
+        from save_reader import SavError, load_header
+        with self.assertRaises(SavError):
+            load_header(_slot_bytes(0)[:40])
+        with self.assertRaises(SavError):
+            load_header(b'X' * 104)
 
     def test_non_cp1251_caption_refuses_closed(self):
         import struct

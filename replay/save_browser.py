@@ -16,6 +16,8 @@ class SaveSlot(NamedTuple):
     saved_area_key: str
     user_name: str
     caption: str
+    row_tag: str
+    saved_time: tuple[int, ...]
 
 
 class SlotProgress(NamedTuple):
@@ -103,7 +105,7 @@ def configured_save_slots():
                 raise SavError('%s record %r is not BT_PNAME'
                                % (path.name, record_name))
             names.append(record_name)
-        from save_reader import load_info_fields
+        from save_reader import load_header, load_info_fields
         try:
             raw_name, raw_caption, area_key = load_info_fields(world)
             user_name = _decode_identity_text(raw_name, 'user name', path.name)
@@ -111,7 +113,15 @@ def configured_save_slots():
         except SavError as exc:
             raise SavError('%s has no usable BT_INFO identity: %s'
                            % (path.name, exc)) from exc
+        try:
+            header = load_header(path.read_bytes())
+        except SavError as exc:
+            raise SavError('%s has no usable header row fields: %s'
+                           % (path.name, exc)) from exc
         summaries.append(SaveSlot(
             number, path.name, world_tag.decode('ascii'), tuple(names),
-            area_key, user_name, caption))
+            area_key, user_name, caption,
+            header.row_tag.rstrip(b'\0').decode('ascii'),
+            (header.year, header.month, header.day,
+             header.hour, header.minute, header.second)))
     return tuple(summaries)

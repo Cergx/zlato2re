@@ -1776,18 +1776,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         detail = tkinter.Frame(body)
         detail.pack(side='left', padx=(10, 0), anchor='n')
         table = ttk.Treeview(
-            detail, columns=('world', 'records', 'name', 'caption'),
+            detail, columns=('world', 'records', 'name', 'caption',
+                             'row_tag', 'saved_time'),
             show='tree headings', height=9)
         table.heading('#0', text='Slot file')
         table.heading('world', text='World record')
         table.heading('records', text='BT_PNAME count')
         table.heading('name', text='Stored name')
         table.heading('caption', text='Stored caption')
+        table.heading('row_tag', text='Row tag')
+        table.heading('saved_time', text='Stored time')
         table.column('#0', width=115, stretch=False)
         table.column('world', width=120, stretch=False)
         table.column('records', width=125, stretch=False)
         table.column('name', width=110, stretch=False)
         table.column('caption', width=220, stretch=False)
+        table.column('row_tag', width=90, stretch=False)
+        table.column('saved_time', width=150, stretch=False)
         table_scroll = tkinter.Scrollbar(
             detail, orient='vertical', command=table.yview)
         table.configure(yscrollcommand=table_scroll.set)
@@ -2049,10 +2054,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
 
         for slot in slots:
+            time_text = '%04d-%02d-%02d %02d:%02d' % (
+                slot.saved_time[0], slot.saved_time[1], slot.saved_time[2],
+                slot.saved_time[3], slot.saved_time[4])
             table.insert(
                 '', 'end', iid=slot.file_name, text=slot.file_name,
                 values=(slot.world_tag, len(slot.level_record_names),
-                        slot.user_name, slot.caption))
+                        slot.user_name, slot.caption, slot.row_tag,
+                        time_text))
 
         def show_slot_names(_event=None):
             selected = table.selection()
@@ -2063,10 +2072,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wallet_button.configure(state='normal')
             names_label.configure(
                 text='%s: %s world record; %d BT_PNAME records; '
-                'stored name %r; caption %r' %
+                'stored name %r; caption %r; row tag %r; stored time %r' %
                 (slot.file_name, slot.world_tag,
                  len(slot.level_record_names), slot.user_name,
-                 slot.caption))
+                 slot.caption, slot.row_tag, slot.saved_time))
             names_text.configure(state='normal')
             names_text.delete('1.0', 'end')
             names_text.insert(
