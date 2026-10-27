@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "iteration": 1287,
+  "cycle_id": "RE-C066",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "title": "Owned-item inspection and guarded recovery",
+  "status": "COMPLETED",
+  "intended_outcome": "Let the user of python -m replay.kotar_terminal inspect only the same current-owner item earned through the supported calculated Kotar conversation, before and after fresh-process checkpoint resume, using existing guarded localized-name, detail and weight producers. Preserve ordinary owner/Journal inspection and prove read-only state plus independent detail-call and required-source recovery.",
+  "actual_result": "Added inspect <owned-reference> to the existing terminal. Actual owner records are resolved at command time; invalid and unowned references are refused. Currency812 reports raw kind/reference/amount and guarded name without inventing detail; earned1019 reports the guarded name, exact packaged description and computed weight line. Read-only inspection preserved supported session state across fresh inspection, resumed owner and retained321A repeat. A unique actual-process attempt passed both failure/recovery legs and all pinned gates.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/kotar_terminal.py: strict ASCII decimal uint32 inspect argument; current-owner membership gate; raw record output; guarded item_catalog name/detail/weight calls; explicit PORT_ONLY and STRONG_INFERENCE limits; ordinary inspect and Journal retained.",
+    "tests/test_kotar_terminal_checkpoint.py: observing regression covers current-owner refusal, two supported records, invalid/unowned references, repeated read-only inspections, checkpoint resume, one-shot detail-call failure and ordinary retry.",
+    "tests/run_all.py: kotar terminal checkpoint floor raised from4 to5."
+  ],
+  "documentation": [
+    "replay/README.md: documents inspect [owned-reference], ownership/source refusal, read-only behavior and PORT_ONLY/native limits."
+  ],
+  "test_harness": [
+    "runs/iteration1287-c066-owned-item-inspection/acceptance.py: finite pre/post pins and six ordinary stdin/stdout child processes, with structured supported-state snapshots and exact transcripts.",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json: accepted process and recovery record; attempt1/attempt2 artifacts retained but did not count as separate substantive starts."
+  ],
+  "smoke": {
+    "script": "runs/iteration1287-c066-owned-item-inspection/acceptance.py",
+    "attempt": "attempt3",
+    "acceptance": "runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json",
+    "status": "PASS_OWNED_ITEM_INSPECTION_READ_ONLY_AND_RECOVERY",
+    "child_process_count": 6,
+    "child_processes": [
+      {"name": "fresh-owned-inspection-save", "returncode": 0},
+      {"name": "detail-disconnect-and-ordinary-retry", "returncode": 0},
+      {"name": "fresh-resume-retained-repeat-save", "returncode": 0},
+      {"name": "fresh-repeat-resume-no-autosave", "returncode": 0},
+      {"name": "missing-required-sdb-startup-refusal", "returncode": 2},
+      {"name": "restored-required-sdb-ordinary-retry", "returncode": 0}
+    ],
+    "pins_unchanged": true,
+    "configuration_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "observer_code_sha256": {
+      "runs/iteration1287-c066-owned-item-inspection/acceptance.py": "9666819fbd04e97afaf7f9dc38758d9bc10e12d8d8c29a74e06fcf72d2b8d35a",
+      "tests/run_all.py": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+      "tests/test_kotar_terminal_checkpoint.py": "d3d0ec84f31b06c9c8db63300124fc652a28b3ce4bb2fb922db5ad590f0325d6"
+    },
+    "documentation_sha256": "364901a4b6d726612bcf9c8025be5d92cb80d097f93f522b9318edbea7be86e9",
+    "reference_checkpoint": {
+      "path": "runs/iteration1287-c066-owned-item-inspection/attempt3/reference-closed-initial.json",
+      "sha256": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3"
+    },
+    "fresh_closed_initial_checkpoint_sha256": "81fca25a45046dbfbdf8fd6d0f4a3f126de2407e856603744841e719072f8a36",
+    "closed_repeat_checkpoint_sha256": "7cc8d57824e7b8557f34141c1fa0bffbe7239069d16e9f68cca4709fb3022900",
+    "read_only_comparisons": {
+      "fresh_inspections": 9,
+      "detail_disconnect_and_retry": 2,
+      "resumed_repeat_inspections": 3,
+      "clock_fields": ["year", "month", "day", "weekday", "hour", "minute", "active", "weekday_bias"],
+      "owner_equals_closed_repeat_owner": true,
+      "journal_equals_closed_repeat_journal": true
+    },
+    "detail_call_edge_recovery": {
+      "injection_hits": 1,
+      "unavailable_reported": true,
+      "raw_kind_reference_amount_preserved": true,
+      "exact_callable_restored_before_exception_and_retry": true,
+      "ordinary_retry_recovered_detail": true,
+      "checkpoint_bytes_unchanged": true,
+      "full_resolver_replaced": false,
+      "private_cache_reset": false
+    },
+    "required_source_recovery": {
+      "archive": "sdb.pak",
+      "guarded_path": "runs/iteration1287-c066-owned-item-inspection/attempt3/guarded-input/Data/sdb.pak",
+      "missing_path_startup_returncode": 2,
+      "missing_path_stdout_empty": true,
+      "missing_path_named_in_refusal": true,
+      "same_path_restored": true,
+      "restored_bytes_exact": true,
+      "restored_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "ordinary_fresh_process_retry_recovered_detail": true,
+      "protected_source_archives_mutated": false
+    },
+    "content_oracles": {
+      "names": "evidence/product-iteration-975.json: kind0x12/reference812 Деньги; kind0x19/reference1019 Браслет Алдана",
+      "description": "evidence/product-iteration-988.json: exact-key packaged description, matching one native hover",
+      "weight": "evidence/product-iteration-1028.json: native 0.1kg unit and packaged part41 line Вес: 0.1 кг"
+    },
+    "claim_limits": [
+      "Name association remains STRONG_INFERENCE; native lookup is unproven.",
+      "Description content matches one native hover; selector/general lookup semantics are unknown.",
+      "Terminal presentation and dialogue/item state remain calculated PORT_ONLY behavior.",
+      "No equipment, trade, loot, native save, or native world-parity claim."
+    ],
+    "attempt_history": [
+      "attempt1: harness comparator included clock second/millisecond fields outside the established supported comparison; no acceptance process run.",
+      "attempt2: Windows path-string assertion failed before acceptance; guarded local source copy was restored immediately to the exact pinned bytes.",
+      "attempt3: corrected observer/comparison passed; prior attempts and artifacts retained."
+    ],
+    "protection": {
+      "protected_input_mutation": false,
+      "private_cache_reset": false,
+      "full_resolver_replaced": false,
+      "native_game_or_dxwnd_started": false,
+      "tkinter_imported": false,
+      "empty_child_working_directory_after_last_process": true
+    }
+  },
+  "tests": [
+    "python -B tests/test_kotar_terminal_checkpoint.py: 5 tests passed.",
+    "python -B tests/run_all.py: 581 tests passed."
+  ],
+  "verification": [
+    "Fresh stdin/stdout process refused inspect1019 before earning, inspected owned812 as raw kind18/reference812/amount1000 with guarded name Деньги and no 1019 description, then earned through generated choices and inspected kind25/reference1019/amount1 with name Браслет Алдана, exact packaged detail and computed Вес: 0.1 кг. Invalid, overflow, extra-argument and unowned requests were refused; repeated inspections did not duplicate the owner/Journal output.",
+    "Structured state was equal immediately before/after every observed inspect: 9 first-process, 2 detail-disconnect/retry, and 3 resumed-repeat inspections. The same owner and Journal were preserved across explicit save, fresh resume and one retained321A repeat; the final fresh process quit without autosaving and left checkpoint bytes unchanged.",
+    "A one-shot ConnectionError was injected only at item_catalog.resolve_item_inspection_detail. Unavailable detail was reported while raw owner data and state remained unchanged; the exact callable was restored before exception/retry, and the ordinary retry returned the real detail.",
+    "A guarded project-local sdb.pak removal caused actual startup refusal (exit2, empty stdout, exact missing path); exact bytes were restored at the same path and an ordinary fresh process recovered detail and weight. This is separate from the already-live detail-call failure.",
+    "Names, description and weight were checked against independent evidence/product-iteration-975.json, evidence/product-iteration-988.json and evidence/product-iteration-1028.json. Configuration, product/observer/documentation pins, four configured source archives and reference checkpoint matched before/after.",
+    "No Tk import, native game/DXWnd process, protected input mutation, resolver replacement or private-cache reset."
+  ],
+  "code_sha256": {
+    "replay/kotar_terminal.py": "d6eee2a94d67841b26ca799087545ad26f175f9827075c0a6a6cdcdafc735d6f",
+    "tests/test_kotar_terminal_checkpoint.py": "d3d0ec84f31b06c9c8db63300124fc652a28b3ce4bb2fb922db5ad590f0325d6",
+    "tests/run_all.py": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+    "replay/README.md": "364901a4b6d726612bcf9c8025be5d92cb80d097f93f522b9318edbea7be86e9",
+    "runs/iteration1287-c066-owned-item-inspection/acceptance.py": "9666819fbd04e97afaf7f9dc38758d9bc10e12d8d8c29a74e06fcf72d2b8d35a"
+  },
+  "input_sha256": {
+    "reference_closed_initial_checkpoint": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+    "generated_closed_initial_checkpoint": "81fca25a45046dbfbdf8fd6d0f4a3f126de2407e856603744841e719072f8a36",
+    "closed_repeat_checkpoint": "7cc8d57824e7b8557f34141c1fa0bffbe7239069d16e9f68cca4709fb3022900"
+  },
+  "source_sha256": {
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1287
+  }
+}

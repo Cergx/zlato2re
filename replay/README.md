@@ -1187,11 +1187,29 @@ python -m replay.kotar_terminal
 ```
 
 It reads the configured `levels.pak`, `scripts.pak`, `sdb.pak`, and `items.pak`
-and offers current calculated selectable row numbers plus `inspect`, `journal`,
-`repeat`, `save`, `help`, and `quit`. It uses the same close/drain transition;
-`repeat` is available once after initial close. `save` is explicit and only
-writes at a supported settled boundary; EOF and quit never autosave. It does not
-import Tk or launch the native game.
+and offers current calculated selectable row numbers plus `inspect`,
+`inspect <owned-reference>`, `journal`, `repeat`, `save`, `help`, and `quit`.
+`inspect` without an argument retains the owner/Journal summary.
+`inspect <owned-reference>` checks the current owner's actual records at command
+time. `inspect 812` shows the guarded currency name and raw kind/reference/amount
+without borrowing item1019 detail. Owned `inspect 1019` adds its guarded name,
+packaged description, and `Вес: 0.1 кг`. Invalid,
+ambiguous, unsupported, and unowned requests are refused without synthetic
+records. A supported owner row remains visible when an optional resource read
+fails; that field reports the source/resolver failure. Inspection does not
+advance the clock or mutate owner, script, quest, Journal, phase, admission, or
+delivery state. The name join remains STRONG_INFERENCE with native lookup
+unproven; the description text matches one native hover, not a recovered general
+selector. Terminal presentation remains PORT_ONLY, not native item or save
+parity. It uses the same close/drain transition; `repeat` is available once after
+initial close. `save` is explicit and only writes at a supported settled
+boundary; EOF and quit never autosave. It does not import Tk or launch the
+native game.
+
+The owned-item consumer route, detail-resolution retry, guarded required-source
+refusal/restoration, state comparisons, and finite input pins are recorded in
+`runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json` and
+`evidence/product-iteration-1287.json`.
 
 Iteration1281 exercised the actual process over stdin/stdout. The standard
 route selected generated keys `0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9,

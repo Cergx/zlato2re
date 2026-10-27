@@ -59,6 +59,30 @@ def _launch_save_failure_child(checkpoint, commands, cwd=ROOT):
     return completed, record
 
 
+def _launch_owned_inspection_child(
+        checkpoint, commands, *, resume=False, disconnect_detail=False):
+    environment = os.environ.copy()
+    environment['PYTHONIOENCODING'] = 'utf-8'
+    command = [
+        sys.executable, '-B', os.path.abspath(__file__),
+        '--owned-item-inspection-child', os.fspath(checkpoint)]
+    if resume:
+        command.append('--resume')
+    if disconnect_detail:
+        command.append('--disconnect-detail-once')
+    completed = subprocess.run(
+        command, input=commands, cwd=ROOT, env=environment,
+        capture_output=True, text=True, encoding='utf-8', timeout=120)
+    console_stderr, marker, payload = completed.stderr.rpartition(
+        '\n__KOTAR_INSPECTION_RECORD__=')
+    if not marker:
+        return completed, None
+    record = json.loads(payload.rstrip('\r\n'))
+    record['console_stderr'] = console_stderr
+    completed.stderr = console_stderr
+    return completed, record
+
+
 def _live_terminal_snapshot(session):
     import replay.kotar_terminal as terminal
     from kotar_checkpoint import encode_checkpoint
@@ -83,6 +107,101 @@ def _live_terminal_snapshot(session):
         'session': document['session'],
         'resource_sha256': document['resource_sha256'],
     }
+
+def _owned_inspection_state_snapshot(session):
+    from dataclasses import asdict
+
+    return {
+        'admission': session.admission,
+        'phase': session.phase,
+        'resumed': session.resumed,
+        'page': repr(session.page),
+        'owner': asdict(session.current_person_owner),
+        'script_state': dict(session.script_state),
+        'quests': asdict(session.quests),
+        'diary': asdict(session.diary),
+        'clock': asdict(session.clock),
+        'delivery': asdict(session.delivery),
+    }
+
+
+def _exercise_owned_inspection_child(checkpoint, *, resume, disconnect_detail):
+    import replay.kotar_terminal as terminal
+    import item_catalog
+
+    original_detail = item_catalog.resolve_item_inspection_detail
+    original_run = terminal.KotarTerminalSession.run
+    record = {'injection_hits': 0, 'observations': []}
+
+    def disconnect_once(*arguments, **keywords):
+        record['injection_hits'] += 1
+        item_catalog.resolve_item_inspection_detail = original_detail
+        record['detail_callable_restored_before_exception'] = (
+            item_catalog.resolve_item_inspection_detail is original_detail)
+        raise ConnectionError(
+            'injected connection-only detail-resolution failure')
+
+    if disconnect_detail:
+        item_catalog.resolve_item_inspection_detail = disconnect_once
+
+    class ObservedInput:
+        def __init__(self, source, session):
+            self.source = source
+            self.session = session
+            self.pending = None
+
+        def readline(self):
+            if self.pending is not None:
+                command, before = self.pending
+                after = _owned_inspection_state_snapshot(self.session)
+                record['observations'].append({
+                    'command': command,
+                    'before': before,
+                    'after': after,
+                    'unchanged': before == after,
+                })
+                if (record['injection_hits']
+                        and 'exact_callable_restored_before_retry' not in record):
+                    record['exact_callable_restored_before_retry'] = (
+                        item_catalog.resolve_item_inspection_detail
+                        is original_detail)
+                self.pending = None
+
+            line = self.source.readline()
+            if line:
+                command = line.strip()
+                words = command.split()
+                if words and words[0].casefold() == 'inspect':
+                    self.pending = (
+                        command, _owned_inspection_state_snapshot(self.session))
+            return line
+
+    def observe_run(session, stdin=None, stdout=None):
+        source = sys.stdin if stdin is None else stdin
+        output = sys.stdout if stdout is None else stdout
+        return original_run(
+            session, ObservedInput(source, session), output)
+
+    terminal.KotarTerminalSession.run = observe_run
+    arguments = (
+        ['--resume-checkpoint', os.fspath(checkpoint)] if resume
+        else ['--checkpoint-path', os.fspath(checkpoint)])
+    try:
+        returncode = terminal.main(arguments)
+    finally:
+        item_catalog.resolve_item_inspection_detail = original_detail
+        terminal.KotarTerminalSession.run = original_run
+
+    record.update({
+        'returncode': returncode,
+        'detail_callable_restored_after_consumer': (
+            item_catalog.resolve_item_inspection_detail is original_detail),
+        'run_callable_restored_after_consumer': (
+            terminal.KotarTerminalSession.run is original_run),
+        'tkinter_imported': 'tkinter' in sys.modules,
+    })
+    return record
+
 
 
 def _exercise_save_failure_child(checkpoint):
@@ -448,6 +567,132 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 result['checkpoint_sha256_before'])
             self.assertFalse(result['tkinter_imported'])
 
+
+    def test_owned_item_inspection_is_guarded_read_only_and_retryable(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-owned-inspection-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            commands = (
+                'inspect 1019\ninspect 812\ninspect 999999\ninspect nope\n'
+                'inspect 1019 extra\ninspect 4294967296\n1\n1\n1\n'
+                'inspect 1019\ninspect 1019\ninspect\nsave\nquit\n')
+            first, first_record = _launch_owned_inspection_child(
+                checkpoint, commands, resume=False, disconnect_detail=False)
+            self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+            self.assertIsNotNone(first_record)
+            self.assertEqual(first_record['returncode'], 0)
+            self.assertEqual(first_record['injection_hits'], 0)
+            self.assertTrue(first_record['tkinter_imported'] is False)
+            self.assertTrue(all(
+                row['unchanged'] for row in first_record['observations']))
+            self.assertEqual(len(first_record['observations']), 9)
+            self.assertIn(
+                'Refused: item reference 1019 is not present in the current owner',
+                first.stdout)
+            self.assertIn(
+                'Owned item (kind/reference/amount): 18 / 812 / 1000',
+                first.stdout)
+            self.assertIn('Name: Деньги', first.stdout)
+            self.assertIn('Refused: owned-reference is outside the supported',
+                          first.stdout)
+            self.assertEqual(first.stdout.count('Refused: use inspect alone'), 2)
+            self.assertEqual(first.stdout.count('Name: Браслет Алдана'), 2)
+            self.assertEqual(first.stdout.count('Description: '), 2)
+            self.assertEqual(first.stdout.count('Вес: 0.1 кг'), 2)
+            self.assertEqual(first.stdout.count('key 482 | 11.05.1124'), 1)
+
+            earned = _checkpoint_session(checkpoint)
+            self.assertEqual(earned['admission_phase'], 'closed_initial')
+            initial_items = {
+                row['item_reference']: row
+                for row in earned['owner']['current_owner']['items']}
+            self.assertEqual(initial_items[812]['amount'], 1000)
+            self.assertEqual(initial_items[1019]['amount'], 1)
+            self.assertEqual(len(earned['diary']['roots']), 1)
+            self.assertEqual(earned['diary']['roots'][0]['key'], 482)
+            self.assertEqual(earned['diary']['roots'][0]['children'], [483])
+
+            import replay.kotar_terminal as terminal
+            data = terminal.pak_data_dir()
+            sdb = terminal.Pak(os.path.join(data, 'sdb.pak'))
+            items = terminal.Pak(os.path.join(data, 'items.pak'))
+            expected_detail = terminal.item_catalog.resolve_item_inspection_detail(
+                sdb, 0x19, 1019).description
+            expected_weight = terminal.item_catalog.resolve_item_weight(items, 1019)
+            expected_weight_line = terminal.item_catalog.resolve_item_weight_line(
+                sdb, expected_weight)
+            self.assertEqual(
+                first.stdout.count('Description: ' + expected_detail), 2)
+            self.assertEqual(first.stdout.count(expected_weight_line), 2)
+
+            saved_bytes = _checkpoint_bytes(checkpoint)
+            injected, injection_record = _launch_owned_inspection_child(
+                checkpoint, 'inspect 1019\ninspect 1019\nquit\n',
+                resume=True, disconnect_detail=True)
+            self.assertEqual(
+                injected.returncode, 0, injected.stdout + injected.stderr)
+            self.assertIsNotNone(injection_record)
+            self.assertEqual(injection_record['injection_hits'], 1)
+            self.assertTrue(
+                injection_record['detail_callable_restored_before_exception'])
+            self.assertTrue(
+                injection_record['exact_callable_restored_before_retry'])
+            self.assertTrue(
+                injection_record['detail_callable_restored_after_consumer'])
+            self.assertTrue(
+                injection_record['run_callable_restored_after_consumer'])
+            self.assertEqual(len(injection_record['observations']), 2)
+            self.assertTrue(all(
+                row['unchanged'] for row in injection_record['observations']))
+            self.assertIn(
+                'Description unavailable: source/read failure: injected '
+                'connection-only detail-resolution failure.',
+                injected.stdout)
+            self.assertEqual(
+                injected.stdout.count('Description: ' + expected_detail), 1)
+            self.assertEqual(_checkpoint_bytes(checkpoint), saved_bytes)
+
+            repeated, repeat_record = _launch_owned_inspection_child(
+                checkpoint,
+                'inspect\ninspect 1019\nrepeat\n1\ninspect 1019\nsave\nquit\n',
+                resume=True, disconnect_detail=False)
+            self.assertEqual(
+                repeated.returncode, 0, repeated.stdout + repeated.stderr)
+            self.assertIsNotNone(repeat_record)
+            self.assertEqual(len(repeat_record['observations']), 3)
+            self.assertTrue(all(
+                row['unchanged'] for row in repeat_record['observations']))
+            self.assertIn('Selected generated reply 0x321A', repeated.stdout)
+            self.assertIn('Session settled: closed_repeat', repeated.stdout)
+            self.assertEqual(
+                repeated.stdout.count('key 482 | 11.05.1124'), 1)
+            self.assertEqual(
+                repeated.stdout.count('Description: ' + expected_detail), 2)
+            closed_repeat = _checkpoint_session(checkpoint)
+            self.assertEqual(closed_repeat['admission_phase'], 'closed_repeat')
+            self.assertEqual(closed_repeat['owner'], earned['owner'])
+            self.assertEqual(closed_repeat['quests'], earned['quests'])
+            self.assertEqual(closed_repeat['diary'], earned['diary'])
+            self.assertEqual(
+                closed_repeat['script_state']['Kotar_povtor'], 2.0)
+
+            repeat_bytes = _checkpoint_bytes(checkpoint)
+            resumed, resumed_record = _launch_owned_inspection_child(
+                checkpoint, 'inspect 1019\ninspect\nquit\n',
+                resume=True, disconnect_detail=False)
+            self.assertEqual(
+                resumed.returncode, 0, resumed.stdout + resumed.stderr)
+            self.assertIsNotNone(resumed_record)
+            self.assertEqual(len(resumed_record['observations']), 2)
+            self.assertTrue(all(
+                row['unchanged'] for row in resumed_record['observations']))
+            self.assertEqual(
+                resumed.stdout.count('Description: ' + expected_detail), 1)
+            self.assertEqual(
+                resumed.stdout.count('key 482 | 11.05.1124'), 1)
+            self.assertEqual(_checkpoint_bytes(checkpoint), repeat_bytes)
+
     def test_resume_outside_project_refuses_before_terminal_admission(self):
         outside = os.path.join(
             os.path.dirname(ROOT), 'zlato2re-outside-terminal-checkpoint.json')
@@ -464,5 +709,19 @@ if __name__ == '__main__':
         sys.stdout.write(
             '\n__KOTAR_SAVE_FAILURE_RECORD__='
             + json.dumps(record, ensure_ascii=False, sort_keys=True) + '\n')
+    elif (len(sys.argv) >= 3
+            and sys.argv[1] == '--owned-item-inspection-child'):
+        checkpoint = sys.argv[2]
+        options = sys.argv[3:]
+        if any(option not in ('--resume', '--disconnect-detail-once')
+               for option in options):
+            raise SystemExit('unknown owned-item-inspection-child option')
+        record = _exercise_owned_inspection_child(
+            checkpoint, resume='--resume' in options,
+            disconnect_detail='--disconnect-detail-once' in options)
+        sys.stderr.write(
+            '\n__KOTAR_INSPECTION_RECORD__='
+            + json.dumps(record, ensure_ascii=False, sort_keys=True) + '\n')
+        raise SystemExit(record['returncode'])
     else:
         unittest.main()

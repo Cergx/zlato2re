@@ -15,6 +15,8 @@ _REPLAY = os.path.dirname(os.path.abspath(__file__))
 if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
+import item_catalog
+
 from dialogue_delivery import DialogueDelivery
 from game_clock import GameClock
 from host_data import pak_data_dir
@@ -142,8 +144,8 @@ class KotarTerminalSession:
                 delivery.page(calculated['keys'][0], calculated['keys'][1:])[0])
 
     def _print_help(self, stream):
-        print('Commands: a selectable row number, inspect, journal, save, help, quit.',
-              file=stream)
+        print('Commands: a selectable row number, inspect [owned-reference], '
+              'journal, save, help, quit.', file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
         print('Use save explicitly after a supported close; quit/EOF never autosave.',
@@ -220,6 +222,90 @@ class KotarTerminalSession:
             for item in current.items:
                 print('  %d / %d / %d' % (
                     item.kind, item.item_reference, item.amount), file=stream)
+
+    def _print_owned_item(self, reference, stream):
+        owner = self.current_person_owner
+        if owner is None:
+            print('Refused: current owner unavailable; state unchanged.', file=stream)
+            return
+
+        matched = None
+        for item in owner.current_owner.items:
+            if item.item_reference == reference:
+                if matched is not None:
+                    print(
+                        'Refused: item reference %d is ambiguous in the current owner; '
+                        'state unchanged.' % reference, file=stream)
+                    return
+                matched = item
+        if matched is None:
+            print(
+                'Refused: item reference %d is not present in the current owner; '
+                'state unchanged.' % reference, file=stream)
+            return
+
+        print('Owned item inspection: PORT_ONLY guarded packaged-resource join.',
+              file=stream)
+        print('Owned item (kind/reference/amount): %d / %d / %d' % (
+            matched.kind, matched.item_reference, matched.amount), file=stream)
+
+        detail = None
+        detail_failure = None
+        try:
+            detail = item_catalog.resolve_item_inspection_detail(
+                self.sdb, matched.kind, matched.item_reference)
+        except (OSError, KeyError) as error:
+            detail_failure = 'source/read failure: %s' % error
+        except ValueError as error:
+            detail_failure = 'guarded resolver rejected detail: %s' % error
+
+        display_name = detail.name if detail is not None else None
+        name_failure = None
+        if display_name is None:
+            try:
+                display_name = item_catalog.resolve_item_display_name(
+                    self.sdb, matched.kind, matched.item_reference)
+            except (OSError, KeyError) as error:
+                name_failure = 'source/read failure: %s' % error
+            except ValueError as error:
+                name_failure = 'guarded resolver rejected name: %s' % error
+
+        if display_name is None:
+            print('Name unavailable: %s.' % name_failure, file=stream)
+        else:
+            print('Name: %s (%s).' % (
+                display_name.text, display_name.evidence_level), file=stream)
+
+        if detail is None:
+            print('Description unavailable: %s.' % detail_failure, file=stream)
+        else:
+            print('Description: %s' % detail.description, file=stream)
+
+        if display_name is None:
+            return
+        try:
+            weight = item_catalog.resolve_item_weight(
+                self.items, matched.item_reference)
+        except (OSError, KeyError) as error:
+            print('Weight unavailable: source/read failure: %s.' % error,
+                  file=stream)
+            return
+        except ValueError as error:
+            print('Weight unavailable: guarded resolver rejected record: %s.' %
+                  error, file=stream)
+            return
+        if weight.raw_units == 0:
+            return
+        try:
+            weight_line = item_catalog.resolve_item_weight_line(self.sdb, weight)
+        except (OSError, KeyError) as error:
+            print('Weight unavailable: source/read failure: %s.' % error,
+                  file=stream)
+        except ValueError as error:
+            print('Weight unavailable: guarded resolver rejected template: %s.' %
+                  error, file=stream)
+        else:
+            print(weight_line, file=stream)
 
     def _print_journal(self, stream):
         rows = self.diary.storyline_rows(self.catalog)
@@ -341,6 +427,21 @@ class KotarTerminalSession:
             elif command.casefold() == 'inspect':
                 self._print_owner(stdout)
                 self._print_journal(stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'inspect':
+                parts = command.split()
+                if (len(parts) == 2 and parts[1].isascii()
+                        and parts[1].isdecimal() and len(parts[1]) <= 10):
+                    reference = int(parts[1], 10)
+                    if reference <= 0xffffffff:
+                        self._print_owned_item(reference, stdout)
+                    else:
+                        print(
+                            'Refused: owned-reference is outside the supported '
+                            'unsigned 32-bit range; state unchanged.', file=stdout)
+                else:
+                    print(
+                        'Refused: use inspect alone or inspect <owned-reference>; '
+                        'state unchanged.', file=stdout)
             elif command.casefold() == 'journal':
                 self._print_journal(stdout)
             elif command.casefold() == 'save':
