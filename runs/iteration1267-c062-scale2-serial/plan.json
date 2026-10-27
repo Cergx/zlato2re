@@ -1,0 +1,10 @@
+{
+  "iteration": 1267,
+  "cycle": "RE-C062 r2/G2",
+  "goal": "Scale-2 ordinary-path acceptance + serial Kotar/owner/Journal consumer on repaired mover",
+  "steps": [
+    "Scale-2 ordinary-path run (same harness, SCALE=2)",
+    "Serial consumer: walk -> Kotar entry -> walk -> Journal via ordinary paths",
+    "Both flicker-free, zero callback errors, visible quit"
+  ]
+}

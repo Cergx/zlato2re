@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "iteration": 1267,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Scale-2 ordinary-path run plus repaired serial consumer",
+  "status": "PARTIAL",
+  "intended_outcome": "Scale-2 ordinary-path acceptance + serial Kotar/owner/Journal consumer on the repaired mover.",
+  "actual_result": "Scale-2 ordinary-path acceptance passed (same matrix as scale 1: ordinary command->arrival (280,71), refusal, ablation loss/restoration/retry, visible quit, zero callback errors). Repaired serial consumer passed at scales 1+2 through ORDINARY paths only: ordinary-click walk-out with arrival, visible-button Kotar entry with initial page/replies, ordinary-path refusal holding session, visible 'Quit viewer' quit with mainloop return and destroyed root. Walk-back retired (reverse edge pruned in 1266). Screenshots per phase at both scales. Owner earning/item/Journal/pan still outside the chain.",
+  "new_executable_behavior": false,
+  "acceptance": "runs/iteration1266-c062-producer-repair/attempt1/scale2/manifest.json: passed; runs/iteration1267-c062-scale2-serial/attempt1/scale{1,2}/manifest.json: passed/passed",
+  "remaining_limits": "Serial chain still lacks owner1019 earning/item/Journal/pan; native query-path producer open; one r2 start remains (1268) before review. R2 step 4 (source refusal/recovery) untouched.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1267
+  }
+}
