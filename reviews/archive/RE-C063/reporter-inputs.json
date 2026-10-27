@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C063",
+  "cycle_closed": true,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "final_revision": 3,
+  "iteration_range": [
+    1272,
+    1279
+  ],
+  "iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "counted_starts": 8,
+  "finalized_reports": 8,
+  "partial_iteration_ids": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "unfinished_iterations": [],
+  "unused_cycle_starts": 2,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C063/task-plan-r3.md",
+  "archived_plan_sha256": "a5ef572923c8aac48646b2c19df723f63023808334677ea8b78a4a634d619fcf",
+  "archived_reports_path": "reviews/archive/RE-C063/iteration-reports.md",
+  "archived_reports_sha256": "90fad06dcbbdac0fe3ca65efd65fb484974e591f1df0a97a426f723e71984b12",
+  "closure_path": "reviews/archive/RE-C063/closure.json",
+  "closure_sha256": "3610634abda9a793c4d8401bfecf50e1203a5ee3d5ddd90fdfae1023c09ef89f",
+  "review_path": "reviews/review-RE-C063-r3.md",
+  "review_sha256": "a64aa3c9f8483d0c2f49e89ee1f57dae65e4e9b403725e9c449d099d3db20867",
+  "evidence_paths": [
+    "evidence/product-iteration-1272.json",
+    "evidence/product-iteration-1273.json",
+    "evidence/product-iteration-1274.json",
+    "evidence/product-iteration-1275.json",
+    "evidence/product-iteration-1276.json",
+    "evidence/product-iteration-1277.json",
+    "evidence/product-iteration-1278.json",
+    "evidence/product-iteration-1279.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1278-c063-r3-observer/acceptance.py",
+    "runs/iteration1278-c063-r3-observer/iteration-report.md",
+    "runs/iteration1279-c063-r3-disposition/iteration-report.md"
+  ],
+  "next_cycle": "RE-C064",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "7b4f577d399a545fe3a0c211afe4b6d811b67ed7a60d4910445b35d2b341f73b",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C063 CLOSED PARTIAL finalr3/G5,1272–1279 eight unique starts all PARTIAL, none unfinished; intervals3+3+2, two ceiling starts unused, not a hard-max close. Original full acceptance unmet and project incomplete.",
+    "Concrete result: existing parser/model/ordinary READ_ONLY save browser publishes supported stored name/caption plus row tag/stored calendar time. Useful inspection, not native load/world restore, live actor identity or newly playable progression.",
+    "1278 reports background-safe headless-verified observer helpers and54/54 regression, no GUI run;1279 zero-input probe confirms still attended, no GUI inputs/tree change. Preserve reports verbatim; review qualifies completion: image checks non-enforcing, row/model ablation/refusal not actual publication-callable/same-browser retry, missing post-input pin/host continuation/foreground cleanup contract. Do not certify headless legs as final both-scale acceptance.",
+    "Repeated attendance-only/topmost1279 did not advance gates despite r2 prohibition; preserve as counted PARTIAL. No unsafe delivered click alleged; no forced foreground, waiting/attendance-only extension or renamed GUI acceptance.1274 overwritten-scale1/widget-path qualification remains.",
+    "Fixed/trailing BT_INFO semantics remain UNRESOLVED;w1==game-year hypothesis not a dependency. C061 remains superseded BEFORE execution,zero starts/result acknowledged. C062 and earlier verdicts/reporting unchanged. Optimization UNMEASURED; reference reviews/review-RE-C063-r3.md.",
+    "Direction only: C064r1/G1/N3 selects independently useful foreground-free terminal play/inspection of existing admitted calculated Kotar session, not already implemented, native parity or replacement certification of C063. No user action currently required; terminal successor only after lifecycle/reporting gates."
+  ],
+  "dispatch_requirements": [
+    "Default verifies actual strategist bridge role/definition/success/usage/nonempty result and ready transition, aligns STATE and activates successor before ONE fresh existing re-results-reporter @task bridge dispatch. Reviewer does not dispatch or apply activation.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Only RESULTS_RU/allowed artifacts; no code/evidence/STATE/plans/status/research/runtime/GUI/tests/git/agents.",
+    "Parent checks unique existing C063 cycle_result first, samples current system UTC immediately before the single dispatch and supplies recorded_utc in the current assignment. No timestamp invented or taken from this immutable file.",
+    "Normally60–120 Russian words but all semantic coverage takes precedence. Preserve opening metadata/outside bytes and exactly one complete block; parent verifies real bridge receipt, uniqueness/preservation/content before reported --cycle RE-C063.",
+    "No reporter for r1/r2 superseded revisions or duplicate C061/C062 result; failure remains pending with existing bounded editorial recovery. No successor substantive start1280 until reporting acknowledged."
+  ]
+}

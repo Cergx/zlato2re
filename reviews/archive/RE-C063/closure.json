@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C063",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1272,
+    1279
+  ],
+  "iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "counted_starts": 8,
+  "finalized_reports": 8,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [],
+  "partial_iteration_ids": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1272,
+      "iteration_id": "Iteration1272",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:08:06.534353+00:00"
+    },
+    {
+      "iteration": 1273,
+      "iteration_id": "Iteration1273",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:29:50.291380+00:00"
+    },
+    {
+      "iteration": 1274,
+      "iteration_id": "Iteration1274",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:39:15.686788+00:00"
+    },
+    {
+      "iteration": 1275,
+      "iteration_id": "Iteration1275",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:46:52.504050+00:00"
+    },
+    {
+      "iteration": 1276,
+      "iteration_id": "Iteration1276",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:50:16.523584+00:00"
+    },
+    {
+      "iteration": 1277,
+      "iteration_id": "Iteration1277",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:51:17.074117+00:00"
+    },
+    {
+      "iteration": 1278,
+      "iteration_id": "Iteration1278",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:56:49.068755+00:00"
+    },
+    {
+      "iteration": 1279,
+      "iteration_id": "Iteration1279",
+      "cycle_id": "RE-C063",
+      "started_utc": "2026-10-27T03:58:16.130238+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1272": "partial",
+    "1273": "partial",
+    "1274": "partial",
+    "1275": "partial",
+    "1276": "partial",
+    "1277": "partial",
+    "1278": "partial",
+    "1279": "partial"
+  },
+  "baseline_iteration": 1271,
+  "review_baseline": 1277,
+  "N": 2,
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 0,
+  "unused_cycle_starts": 2,
+  "revision_intervals": [
+    {
+      "revision": 1,
+      "review_baseline": 1271,
+      "N": 3,
+      "starts": [
+        1272,
+        1273,
+        1274
+      ]
+    },
+    {
+      "revision": 2,
+      "review_baseline": 1274,
+      "N": 3,
+      "starts": [
+        1275,
+        1276,
+        1277
+      ]
+    },
+    {
+      "revision": 3,
+      "review_baseline": 1277,
+      "N": 2,
+      "starts": [
+        1278,
+        1279
+      ]
+    }
+  ],
+  "outcome": "Useful integrated read-only stored save identity/header inspection plus reported headless observer helper preparation. Original BOTH-scale actual-input consumer, publication-callable ablation, same-browser real-source recovery, host continuation, input pins and foreground/cleanup acceptance unmet.1278 readiness qualified by selective code review;1279 attendance-only start counted. Close honestly with two ceiling starts unused, not a fourth preparation interval. Fixed/trailing word semantics unresolved/not a dependency; C061 remains superseded before execution.",
+  "review_path": "reviews/review-RE-C063-r3.md",
+  "review_sha256": "a64aa3c9f8483d0c2f49e89ee1f57dae65e4e9b403725e9c449d099d3db20867",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r3.md",
+      "sha256": "a5ef572923c8aac48646b2c19df723f63023808334677ea8b78a4a634d619fcf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports.md",
+      "sha256": "90fad06dcbbdac0fe3ca65efd65fb484974e591f1df0a97a426f723e71984b12"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C064",
+  "parent_reports_reset_authorization": "Parent Main explicitly superseded assignment prohibition only for genuine-cycle archive-before-reset/new header, per AGENTS ownership and recorded C028 precedent."
+}

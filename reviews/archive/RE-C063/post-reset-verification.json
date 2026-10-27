@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "verified_after_reset_before_ready_receipt",
+  "closed_cycle": "RE-C063",
+  "next_cycle": "RE-C064",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r3.md",
+      "sha256": "a5ef572923c8aac48646b2c19df723f63023808334677ea8b78a4a634d619fcf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports.md",
+      "sha256": "90fad06dcbbdac0fe3ca65efd65fb484974e591f1df0a97a426f723e71984b12"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C063/closure.json",
+      "sha256": "3610634abda9a793c4d8401bfecf50e1203a5ee3d5ddd90fdfae1023c09ef89f"
+    }
+  ],
+  "archived_original_plan_and_reports_byte_identical": true,
+  "all_eight_starts_and_partial_reports_preserved": true,
+  "new_report_header": {
+    "cycle_id": "RE-C064",
+    "revision": 1,
+    "review_baseline": 1279,
+    "N": 3
+  },
+  "new_starts": [],
+  "new_reports": [],
+  "reporter_inputs_path": "reviews/archive/RE-C063/reporter-inputs.json",
+  "reporter_inputs_sha256": "ffbfc9c380c03d408724ba298ff705b20c737218c3d32de9bca6b6182d98e81f",
+  "review_sha256": "a64aa3c9f8483d0c2f49e89ee1f57dae65e4e9b403725e9c449d099d3db20867",
+  "next_plan_sha256": "7b4f577d399a545fe3a0c211afe4b6d811b67ed7a60d4910445b35d2b341f73b",
+  "global_plan_sha256": "52a46d2cc2f0a6c7eea64a65a18f6eb61dd053243548cd701596f753d73f9f23",
+  "user_actions_sha256": "4a33985a51283f4bb1462cc98c60eec85906db862c6b30dcac1245d28a2b02e9",
+  "reports_sha256": "17360f6ecf0d28e3dd42caf07af0b420c2d8c7a74d59eda9fd01489e7de7b986",
+  "application_performed": false,
+  "ready_receipt_written_next": true
+}

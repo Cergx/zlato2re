@@ -318,33 +318,40 @@ parked at hard ceiling,no r4 or renamed producer/gap/acceptance campaign.
 Review:reviews/review-RE-C062-r3.md;verbatim final inputs/closure:
 reviews/archive/RE-C062/. Whole project incomplete;optimization UNMEASURED.
 
-**Selected RE-C063r3/G5,N2**, `extend_budget`, same outcome and original
-baseline1271, new review1277. Preserve ALL six starts1272–1277, canonically
-PARTIAL, none unfinished; r1/r2 each3/3, cycle6/10. At most1278–1279,
-review by1279 or standing early criterion; hard ceiling10 unchanged.
-Supported stored name/caption and row tag/time remain useful read-only gains,
-not current actor identity, native load/world restore or new progression.
-Fixed/trailing words UNRESOLVED; w1==game-year hypothesis is not a dependency.
-1274 scale1 remains observed-but-overwritten, not final BOTH-scale evidence.
-1275 guarded-copy override and1276 model-level/headless publication/ablation/
-file-refusal restoration are intermediate. 1275 refused before input;1277
-adds only a zero-input attended-session probe. No acceptance upgrade.
-Retained1275 draft still lacks per-event identity enforcement/image identity,
-joined consumer ablation/real-file retry, host continuation and finite pre/post
-input pins; “observer ready” does not mean consumer-ready. Complete these
-dependent seams background-safely, then run the unchanged BOTH-scale matrix
-only when session facts permit. No start solely to poll attendance, topmost
-probe, forced foreground or renamed positive-only/headless acceptance.
-If useful preparation ends while foreground stays unsafe, use standing early
-review for honest disposition, not equivalent blocked retries or indefinite wait.
-C061 remains CLOSED SUPERSEDED BEFORE EXECUTION/zero starts/report acknowledged;
-C062 and every earlier verdict remain unchanged. Review:
-reviews/review-RE-C063-r2.md; verbatim revision archives:reviews/archive/RE-C063/.
-Ready same-cycle receipt:reviews/transitions/RE-C063-r2-to-r3.json.
-Parent verifies bridge/revision, aligns sole NEXT and applies revise;
-no closed-cycle reporter/reset. No new user prerequisite/driver/approval gate.
-STOP/pause/single-primary rules stand. Optimization UNMEASURED;LOOP unchanged;
-whole project incomplete.
+**RE-C063 CLOSED PARTIAL finalr3/G5**, acceptance_met:false,1272–1279=8/10.
+All eight starts/reports PARTIAL, none unfinished; intervals3+3+2,
+original baseline1271, final review1277/N2; two ceiling starts intentionally unused.
+Stored name/caption and row tag/time remain useful integrated READ_ONLY inspection,
+not native load/world restore, actor identity or new playable progression.
+Fixed/trailing words UNRESOLVED; w1==game-year hypothesis is NOT a dependency.
+1274 overwritten-scale1/widget qualifications remain.1278 reports headless
+observer completion/no GUI run; selective review finds image checks non-enforcing,
+row/model interventions not actual consumer-edge/source retry, incomplete final
+pins/host continuation/foreground cleanup. Do not certify headless legs as final.
+1279 zero-input attended-session probe is counted, but contradicts r2's ban on
+attendance-only/topmost starts; it advances no consumer gate. No unsafe input
+alleged. Original BOTH-scale real-input acceptance remains unmet. Close honestly,
+not another preparation/attendance interval or renamed C063 campaign.
+C061 remains SUPERSEDED BEFORE EXECUTION/zero starts/result acknowledged;
+C062 and every earlier verdict/report stay unchanged. Review:
+reviews/review-RE-C063-r3.md; final archives/closure:reviews/archive/RE-C063/.
+
+**Selected RE-C064r1/G1,N3**, baseline/review1279, zero starts,
+first eligible1280, review by1282 or standing early criterion. Independently useful
+foreground-free TERMINAL play of the existing admitted calculated Kotar session:
+shared supported producers/callers → line-oriented choices/owner/item/Journal →
+actual process stdin/stdout progression/refusal/ablation/restoration/clean exit.
+This new intended consumer addresses the observed desktop-access bottleneck;
+it is NOT a fixture or replacement acceptance for the closed GUI/save-browser
+outcome. Reuse/extract minimum session logic with all Tk callers migrated,
+not a copied evaluator, new VM, hardcoded transcript or generic framework.
+Admission and controls PORT_ONLY; no new native parity or C062 movement work.
+Ready genuine-cycle receipt:reviews/transitions/RE-C063-to-RE-C064.json.
+Default verifies bridge/transition, aligns sole NEXT, activates and completes ONE
+closed-C063 reporter before substantive successor work; inputs:
+reviews/archive/RE-C063/reporter-inputs.json. No new user prerequisite/approval
+gate/driver/role. STOP/pause/single-primary rules stand; LOOP unchanged.
+Optimization UNMEASURED; whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -435,7 +442,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE high-water stays1277; default preserves all six PARTIAL starts1272–1277, qualifies1274 overwritten-scale1/widget evidence and1275 “observer ready”, and replaces duplicate Current NEXTs with C063r3/G5/N2 original baseline1271/review1277,6/10 consumed,next1278/reviewby1279 after verified revision. Background-safe missing observer dependencies first, actual unchanged BOTH-scale acceptance only with safe unattended foreground; no attendance-only start. Historical facts stay archived. No STATE edit by strategist or new reporting.
+STATE high-water stays1279; default preserves all eight PARTIAL starts1272–1279 and records C063 CLOSED PARTIAL finalr3/G5, acceptance unmet, two ceiling starts unused. Qualify1278 prospective observer readiness and1279 attendance-only deviation without rewriting canonical reports. Replace duplicate stale Current NEXT entries with ONE C064r1/G1/N3 baseline/review1279,zero starts,first1280/reviewby1282: minimum shared supported Kotar session/caller extraction → foreground-free terminal play/inspection → actual-process acceptance, only after verified genuine-cycle transition and closed-C063 reporting acknowledgement. C061 supersession and earlier verdicts stay explicit; historical facts/lessons preserved. No STATE edit by strategist.
 
 ## Objective and completion criteria
 
