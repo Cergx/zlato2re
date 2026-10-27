@@ -75,12 +75,14 @@ def _decode_identity_text(raw, field, file_name):
         raise SavError('%s BT_INFO %s is not cp1251' % (file_name, field)) from exc
 
 
-def configured_save_slots():
-    """Read verified per-level records plus BT_INFO area/name/caption identity."""
-    save_dir = resolve_host_path(
-        'authoritative_zlato2', must_exist=True) / 'Saves'
-    if not save_dir.is_dir():
-        raise FileNotFoundError('configured Saves directory is missing')
+def configured_save_slots(save_dir=None):
+    """Read verified per-level records plus BT_INFO area/name/caption identity.
+
+    `save_dir` is a guarded test/refusal override: callers pass a project-local
+    directory of copied saves. Default reads the configured authoritative tree.
+    """
+    save_dir = save_dir or (resolve_host_path(
+        'authoritative_zlato2', must_exist=True) / 'Saves')
 
     paths = []
     for path in save_dir.iterdir():

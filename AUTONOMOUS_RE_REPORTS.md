@@ -110,3 +110,18 @@ No tree change: harness is the 1273 flow plus `I1274_SCALE` and a reopen leg
 (a hardcoded `scale1` output dir was fixed mid-iteration; scale2 rerun after).
 Evidence `product-iteration-1274.json`. N=3 interval complete; review due.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1275, "iteration_id": "Iteration1275", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:46:52.504050+00:00"} -->
+
+<!-- re-report {"iteration": 1275, "iteration_id": "Iteration1275", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "8f2580d777992efe8fe15df99609aa5ce9cb9519b29fe39dcc16191f066a73ce"} -->
+{
+  "iteration": 1275,
+  "cycle": "RE-C063 r2/G5",
+  "goal": "r2 observer: target-gated pointer input + publication ablation + guarded-copy refusal",
+  "steps": [
+    "Inspect host_paths override + pointer-input prior art + browser structure",
+    "Add save_dir override to configured_save_slots (default authoritative)",
+    "Build observer with real clicks, ablation leg, refusal leg; run scale1"
+  ]
+}
+<!-- /re-report -->

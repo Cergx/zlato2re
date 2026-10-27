@@ -1,0 +1,10 @@
+{
+  "iteration": 1275,
+  "cycle": "RE-C063 r2/G5",
+  "goal": "r2 observer: target-gated pointer input + publication ablation + guarded-copy refusal",
+  "steps": [
+    "Inspect host_paths override + pointer-input prior art + browser structure",
+    "Add save_dir override to configured_save_slots (default authoritative)",
+    "Build observer with real clicks, ablation leg, refusal leg; run scale1"
+  ]
+}

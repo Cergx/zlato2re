@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "iteration": 1275,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "title": "r2 observer built; run BLOCKED on attended-session foreground",
+  "status": "PARTIAL",
+  "intended_outcome": "r2 gates: real target-gated input + ablation + guarded refusal.",
+  "actual_result": "save_dir override added and proven (guarded copy refuses NAMED, auth intact). r2 observer built (real clicks, real wheel, foreground capture, on-screen guards). Run BLOCKED: operator session attended, foreground gate correctly refused, zero inputs delivered. No production commit; override is working-copy only.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "tests": [
+    "tests/test_save_identity.py 9/9 (override is backward compatible)"
+  ],
+  "acceptance": "BLOCKED: runs/iteration1275-c063-r2-observer/attempt1/scale1/manifest.json records gate refusal",
+  "remaining_limits": "Retry only when unattended or with explicit clearance; do not weaken the gate.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1275
+  }
+}
