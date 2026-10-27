@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "iteration": 1268,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Source refusal and recovery joined into the ordinary consumer",
+  "status": "PARTIAL",
+  "intended_outcome": "R2 step 4: causal/source refusal and recovery in the consumer.",
+  "actual_result": "Serial consumer extended with movement command-disconnect FIRST (only the command connection breaks; input/camera/unrelated controls operational): ordinary click shows loss (cell held, settled), exact restore, ordinary-click retry arrives at (280,71). Then walk, Kotar entry, ordinary-path refusal, visible Quit — all passed at scale 1 with zero callback errors. Real required-input refusal: corrupted evidence/scenarios/slot1-rl5-movement.json (actually consumed by L13Movement construction on the ordinary command path) fails the viewer closed with rc=1 and a readable JSONDecodeError at construction, no window; exact same-path byte restoration (sha match, no cache reset) followed by a passed post-restore serial. Source file left byte-identical.",
+  "new_executable_behavior": false,
+  "acceptance": "runs/iteration1268-c062-source-refusal/attempt1/scale1/manifest.json: passed; source-refusal.json",
+  "remaining_limits": "Owner1019 earning/item/Journal/pan still outside the chain; native query-path producer open; r2 interval spent (3/3) — mandatory review due before any 1269.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1268
+  }
+}

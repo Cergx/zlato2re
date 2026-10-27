@@ -1,0 +1,9 @@
+{
+  "iteration": 1268,
+  "cycle": "RE-C062 r2/G2",
+  "goal": "Step 4: causal/source refusal and recovery in the ordinary consumer",
+  "tracks": [
+    "A. Movement disconnect: advance/command break with ordinary retry (extends 1266 ablation to consumer)",
+    "B. Real required-input refusal: remove/corrupt an actually-consumed L1_3 input, exact restore, retry"
+  ]
+}

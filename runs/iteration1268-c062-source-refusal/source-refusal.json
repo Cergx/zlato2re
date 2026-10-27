@@ -1,0 +1,14 @@
+{
+  "refusal": {
+    "corrupted": "evidence/scenarios/slot1-rl5-movement.json (invalid JSON)",
+    "viewer_rc": 1,
+    "error": "json.decoder.JSONDecodeError at L13Movement construction",
+    "fail_closed": true,
+    "no_window": true
+  },
+  "restoration": {
+    "same_path_bytes": "...",
+    "sha_match": true,
+    "cache_reset": false
+  }
+}
