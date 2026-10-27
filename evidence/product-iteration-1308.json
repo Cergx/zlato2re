@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "iteration": 1308,
+  "cycle_id": "RE-C075",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "outcome": "completed",
+  "implemented_port_behavior": "No product source change; accepted existing terminal and checkpoint behavior at the original integrated boundary.",
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1308-c075-r2/attempt4/acceptance.json",
+    "checks_passed": 11,
+    "checks_total": 11,
+    "finalizer_exit": 0
+  },
+  "verified_arms": [
+    "Ordinary code0-to-code1/retained-flag1-to-900 removal saved absent; a distinct ordinary reader walked, panned, followed and saved the progressed absence.",
+    "A separate real session loop received ordinary stdin walk/pan/follow/save commands. The fault fired only at os.replace after the actual temporary file existed. Full immediate session snapshots and the prior checkpoint digest/size matched; the temporary was cleaned, the exact os.replace callable identity was restored, and the same save command retried in the same process.",
+    "A fresh reader restored every serialized session field and fresh movement counters, then reunited via the restored camera marker exactly once while retaining the named policy.",
+    "Guarded scripts.pak refusal, byte-exact restoration at the same path, and a fresh absent-reader reunion used the same explicit configured root.",
+    "The ordinary bounded terminal route reached repeat page 15090 with no offered row; two attempts were refused across dismissal/re-entry. This proves no second 900 through these supported controls, not native or whole-graph unreachability."
+  ],
+  "verification": "Integrated actual-consumer acceptance 11/11; python -B tests/run_all.py: 604 tests OK (test_zemfira_terminal 21, test_rl5_checkpoint 19).",
+  "state_integrity": {
+    "recorded_at_iteration": 1308,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "limits": "Calculated PORT_ONLY only; no native game, actor identity, AI, native save or whole-world parity claim.",
+  "failed_attempts_preserved": [
+    "runs/iteration1308-c075-r2/attempt1/",
+    "runs/iteration1308-c075-r2/attempt2/",
+    "runs/iteration1308-c075-r2/attempt3/"
+  ]
+}

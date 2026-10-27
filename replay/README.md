@@ -1495,6 +1495,22 @@ controls; it does not establish native or whole-graph unreachability.
 The observer did not compare every represented field or capture process IDs.
 Run evidence: `runs/iteration1307-c075-r2-honesty/attempt1/acceptance.json`.
 
+Iteration1308 completes the integrated RE-C075 r2 acceptance with no product
+source change. Actual ordinary processes reach code0→code1/flag1→900 absence,
+then a distinct reader walks, pans, follows and saves; a third process resumes
+the absent checkpoint, walks/pans/follows, faults only the real `os.replace`
+after temporary creation, proves full immediate session-snapshot equality and
+unchanged prior checkpoint bytes, restores the identical callable, and retries
+the same ordinary `save` in-process. A fresh reader compares every checkpoint
+state field and fresh movement counters, then reunites exactly once. Guarded
+source refusal, same-path byte-exact restore and fresh reunion use one explicit
+configuration. `15090` offers no reply through the bounded terminal; two
+supported row attempts are refused across dismissal/re-entry. This is not a
+native or whole-graph unreachability claim. Attempt4 passed 11/11; actual argv,
+PIDs, stdin/stdout/stderr, resource/input pins and runner exit are retained:
+`runs/iteration1308-c075-r2/attempt4/acceptance.json`. Attempts1–3, including
+the initial crash and assertion-only failure, remain preserved.
+
 
 
 
