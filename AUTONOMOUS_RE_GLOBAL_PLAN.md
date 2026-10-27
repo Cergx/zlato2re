@@ -318,18 +318,24 @@ parked at hard ceiling,no r4 or renamed producer/gap/acceptance campaign.
 Review:reviews/review-RE-C062-r3.md;verbatim final inputs/closure:
 reviews/archive/RE-C062/. Whole project incomplete;optimization UNMEASURED.
 
-**Selected RE-C063r1/G5,N3**,baseline/review1271,zero starts,first1272,
-reviewby1274: source-backed stored selected-save user-name/caption in the
-existing READ_ONLY browser. Explicit reselection of C061's UNEXECUTED useful
-outcome,not C062 continuation;C061 stays superseded/zero-start/report acknowledged.
-Join exact bytes/decoding/native meaning,extend existing parser/model/caller,
-then actual both-scale selection/reselection and source/publication recovery
-with preserved gameplay. No actor/world restoration or old matrix repair.
-Ready close receipt:reviews/transitions/RE-C062-to-RE-C063.json.
-Default verifies bridge/transition,aligns STATE/sole NEXT,activates,completes
-ONE verified closed-C062 result from reviews/archive/RE-C062/reporter-inputs.json
-and acknowledges before1272. Prior reporting/verdicts/STOP/pause/single-primary
-gates unchanged. No user prerequisite;LOOP unchanged.
+**Selected RE-C063r2/G5,N3**,same outcome,original baseline1271,review1274.
+R1 consumed1272–1274=3/3,all PARTIAL;cycle3/10,none unfinished. R2 permits
+1275–1277,review by1277 or standing early criterion;hard ceiling10 unchanged.
+Stored selected name/caption and row tag/time are integrated read-only gains,
+not actor identity or native load/world restore. Fixed/trailing words remain
+UNRESOLVED;w1==game-year is hypothesis only,not a reason for speculative recovery.
+1274's retained scale1 manifest says scale2:overwritten scale1 is uncertified.
+Button.invoke/selection_set demonstrate handler/widget paths,not actual gated
+input. Original publication-loss/restore,real-file refusal/exact restore/retry,
+host continuation and foreground/finite-pin gates remain open. R2 changes the
+consumer method to join them at both scales on one final revision,not the outcome.
+C061 stays CLOSED SUPERSEDED BEFORE EXECUTION/zero starts/report acknowledged;
+no C062 continuation or upgrade. Review:reviews/review-RE-C063-r1.md.
+Revision archives:reviews/archive/RE-C063/;ready same-cycle receipt:
+reviews/transitions/RE-C063-r1-to-r2.json. Parent verifies bridge and revision,
+aligns sole NEXT,then applies revise;no closed-cycle reporter or REPORTS reset.
+No user prerequisite;prior verdicts/reporting/STOP/pause/single-primary gates
+unchanged. Optimization UNMEASURED;LOOP unchanged;whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -420,7 +426,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1271; parent records C062 CLOSED PARTIAL/all ten PARTIAL starts, then aligns C063r1/G5/N3 baseline/review1271,zero starts,first1272/reviewby1274 after verified close transition and before required closed-C062 reporting/continuation.
+STATE retains sole NEXT/high-water1274; parent qualifies overwritten scale1/handler-path claims, preserves three PARTIAL starts1272–1274, and aligns C063r2/G5/N3 original baseline1271/review1274,3/10 consumed,next1275/reviewby1277 after verified revision. No STATE edit by strategist and no new reporting.
 
 ## Objective and completion criteria
 

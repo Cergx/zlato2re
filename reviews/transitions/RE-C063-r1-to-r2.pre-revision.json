@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C063",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1272,
+    1273,
+    1274
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r1.md",
+      "sha256": "1731771aaf9cf84e90a2841fb71c5a118486a78a536d3615c56e59b290af0fc2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports-through-r1.md",
+      "sha256": "34b81d998894384d42c9552b5757df351726e31b1074c8efecb3a69fd9596357"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C063/revision1-closure.json",
+      "sha256": "6b12a95d0190f942cca79873f338d3dfb4f55e787b8b9df1f6da751ba1258324"
+    }
+  ],
+  "pre_revision_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "1731771aaf9cf84e90a2841fb71c5a118486a78a536d3615c56e59b290af0fc2",
+    "AUTONOMOUS_RE_REPORTS.md": "34b81d998894384d42c9552b5757df351726e31b1074c8efecb3a69fd9596357",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3d87c630d70bdf82521fc24a0b69afd404e4266e802e20a0687b511c61defd40",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "263913f2d731600d8536e918da9b2445be99cc363333eccbe0e6ba5c4b48a1f0",
+    "AUTONOMOUS_RE_STATE.md": "36e10629466d33c09f78ccc48790576b04017407552dc0b6fffbefff44fecb9b",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2745686bf80eb267db09f78cc2f74e23d09e06b32d65723d3bc00fd08cf64a7d",
+    "reviews/workflow-status.json": "1335dfbfa62ca5f886f54e8e0d607f6e0586ceb46dca0dde39521fda779917a0",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66"
+  },
+  "accounting": "Three starts and three PARTIAL reports; r1 interval1272-1274 spent3/3, cycle3/10; no unfinished IDs. Preserve every active REPORTS byte after its first metadata line; no reset.",
+  "pending_review_preserved": true,
+  "application_owner": "default"
+}

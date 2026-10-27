@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C063","revision":1,"status":"active","type":"Source-backed read-only selected-save identity","global_milestone":"G5","baseline_iteration":1271,"review_baseline":1271,"N":3,"latest_review":"reviews/review-RE-C062-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C063","revision":2,"status":"active","type":"Source-backed read-only selected-save identity","global_milestone":"G5","baseline_iteration":1271,"review_baseline":1274,"N":3,"latest_review":"reviews/review-RE-C063-r1.md"} -->
 
 # RE-C063 — Identify the selected save without changing the playable session
 
@@ -14,10 +14,11 @@ restore or live actor identity. It deliberately reselects C061's UNEXECUTED
 outcome; C061 remains CLOSED SUPERSEDED BEFORE EXECUTION, zero starts/reports,
 its acknowledged result unchanged. No C062 continuation is authorized.
 
-C063r1/G5/N3, baseline/review1271, zero starts/reports, first eligible1272,
-review by1274 or a standing early criterion. N is one dependent interval, not
-three query-sized tasks or a quota. Hard maximum10 unique substantive starts,
-including failed/interrupted/research-only work; preserve all across revisions.
+C063r2/G5/N3, original baseline1271, review baseline1274. Preserve starts
+1272–1274, all PARTIAL, 3/10 cycle starts; none unfinished. R1 spent3/3.
+R2 permits at most1275–1277, review by1277 or a standing early criterion.
+N is a dependent interval, not a quota; hard maximum10 unique cycle starts,
+including failed/interrupted/research-only work. No report reset or reporter.
 
 C062 CLOSED PARTIAL finalr3/G2: all ten starts1262–1271 PARTIAL, no unfinished
 IDs, acceptance_met:false, project_complete:false. Original baseline1261,
@@ -26,6 +27,35 @@ dated-Journal chain are real, but required movement inputs, connected second/
 post-earn leg, item inspection, pan and full consumer acceptance remain unmet.
 No r4, gap bridge, renamed movement producer/acceptance campaign or upgrading
 old claims. Preserve r1/r2 and1271 qualifications and all earlier verdicts.
+
+## R1 result and r2 method correction
+
+1272/1273 integrated stored name/caption and row tag/time into the existing
+parser/model/ordinary browser. These are useful read-only values, not restored
+actors/worlds. Fixed-word/trailing semantics remain UNRESOLVED; w1==game-year
+is a hypothesis only. Their full recovery is NOT a dependency for this outcome.
+No speculative fixed-word hunt, additional metadata feature or native load/save.
+
+1274 retains a passing scale2 handler-path readout/reopen and clean root exit;
+its scale1 directory was overwritten by a pre-fix scale2 attempt (manifest says
+scale2). Observed-but-overwritten scale1 stdout is not certified final evidence.
+Button.invoke and Treeview.selection_set exercise real widgets, not actual
+target-gated input. Publication ablation, actual-file refusal/retry, host-state
+continuation, original foreground identity and finite pre/post inputs remain
+unverified. Preserve original reports and qualify them through the r1 review.
+
+R2 changes the acceptance method, not the outcome or its original gates:
+use one retained observer with unique immutable attempt/scale directories and
+actual foreground/target-bound pointer input. First make the supported selected
+text publication load-bearing and its required real-source failure/recovery
+observable in the SAME browser; preserve technical selection and host state.
+Only bounded parser/model/caller repairs necessary for these existing gates are
+in scope. Protected inputs being immutable does not preclude guarded local-copy
+source refusal. Do not substitute whole-resolver exceptions or private cache reset.
+Then join positive/reselect/reopen, separate ablation/recovery and real-file
+refusal/exact restore/retry with post-close ordinary admitted host control on one
+final production/observer revision at BOTH serial fitted scales. A partial old
+matrix or direct-widget pass is intermediate, not consumer acceptance.
 
 ## Necessary producers and reuse
 
@@ -118,14 +148,14 @@ Shared STOP/pause/mode/single-primary/accounting/review/reporting gates unchange
 only operator clears STOP. No new driver/watcher/role/config/user approval gate.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
 
-Final C062 review: `reviews/review-RE-C062-r3.md`.
-Verbatim final C062 inputs/closure: `reviews/archive/RE-C062/`.
-Ready genuine-cycle receipt: `reviews/transitions/RE-C062-to-RE-C063.json`.
-Closed-C062 reporter input: `reviews/archive/RE-C062/reporter-inputs.json`.
-Default independently verifies actual bridge role/definition/success/usage/result,
-then verify-transition, aligns factual STATE/sole NEXT at1271 and activates C063.
-Complete ONE verified closed-C062 @task cycle_result with fresh parent-clock
-recorded_utc and acknowledge it BEFORE begin1272; no C061/C060/C059 duplicate or
-reporter for r1/r2 supersession. Administrative planning starts no RE.
+Latest review: `reviews/review-RE-C063-r1.md` (`revise_approach`, acceptance unmet).
+Verbatim r1 plan/reports and revision disposition: `reviews/archive/RE-C063/`.
+Ready in-cycle receipt: `reviews/transitions/RE-C063-r1-to-r2.json`.
+Parent verifies bridge role/definition/success/actual usage/nonempty result, then
+`verify-revision --receipt reviews/transitions/RE-C063-r1-to-r2.json`, aligns
+STATE/sole NEXT at1274, and applies `revise --receipt` to the same path.
+No activate/verify-transition, cycle close, closed-cycle reporter or report reset.
+Historical C062 closure/reporting and C061 supersession remain unchanged.
 Reviewer does not edit STATE/status/RESULTS_RU/evidence/implementation/tests/LOOP
 or run game/debugger/research/tests/builds/agents/continuation/staging/commit.
+REPORTS change is authorized first-line metadata only; all bodies stay verbatim.

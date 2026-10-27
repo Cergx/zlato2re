@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C063-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C063",
+  "next_cycle": "RE-C063",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "reviewed_revision": 1,
+  "next_revision": 2,
+  "next_type": "Source-backed read-only selected-save identity",
+  "global_milestone": "G5",
+  "baseline_iteration": 1271,
+  "review_budget": 3,
+  "review_baseline": 1274,
+  "preserved_iterations": [
+    1272,
+    1273,
+    1274
+  ],
+  "partial_iterations": [
+    1272,
+    1273,
+    1274
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "prior_review_interval_starts": [
+    1272,
+    1273,
+    1274
+  ],
+  "prior_interval_budget": 3,
+  "unused_prior_interval_starts": 0,
+  "first_unused_iteration": 1275,
+  "review_by_iteration": 1277,
+  "review_path": "reviews/review-RE-C063-r1.md",
+  "review_sha256": "dbb91de2e032d4a26fc2317c71724ad8731d2685a50ba6005e15807a037cc330",
+  "disposition_path": "reviews/archive/RE-C063/revision1-closure.json",
+  "disposition_sha256": "6b12a95d0190f942cca79873f338d3dfb4f55e787b8b9df1f6da751ba1258324",
+  "next_plan_sha256": "6abee35bf145945abec503d10a3918e4bd092346c92c733c1fde2dfb77755cda",
+  "global_plan_sha256": "1017f2c852488d37e0669cbdb6ec1bca4225319675d2fdfee80bad243237a6f4",
+  "user_actions_sha256": "eb01a210c8e4002cad2b4c07cb4481bb1abcad50d9616cf3021aa25a3178fcb1",
+  "reports_sha256": "6890a48a2822ac594f70473d31815fd25f9fb5f703bb1f3e85be6c70ab48d757",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r1.md",
+      "sha256": "1731771aaf9cf84e90a2841fb71c5a118486a78a536d3615c56e59b290af0fc2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports-through-r1.md",
+      "sha256": "34b81d998894384d42c9552b5757df351726e31b1074c8efecb3a69fd9596357"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C063/revision1-closure.json",
+      "sha256": "6b12a95d0190f942cca79873f338d3dfb4f55e787b8b9df1f6da751ba1258324"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C063-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "6881618ae589c2519faf33555a7245a4d320adafe1c35d735dab9f43de7c7cbb",
+  "report_reset": false,
+  "reports_edit": "Only metadata first line; every remaining byte matches archived r1 reports; expressly authorized by Main.",
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "application_owner": "default",
+  "unresolved_user_blocker": null,
+  "unresolved_acceptance_gates": [
+    "Actual target/foreground-gated input, not Button.invoke/selection_set",
+    "Independent selected-byte/native reference joins and finite pre/post consumed inputs",
+    "Publication-only loss/exact restoration/reselection",
+    "Separate actual-file refusal/no stale text/exact same-path restore/ordinary retry",
+    "Modeled host-state preservation and post-close ordinary admitted control",
+    "One final retained BOTH-scale joined matrix with full foreground/lifecycle cleanup"
+  ],
+  "fixed_word_semantics": "UNRESOLVED; w1==game-year remains hypothesis only; not an acceptance prerequisite",
+  "c061": "CLOSED SUPERSEDED BEFORE EXECUTION, zero starts/reports; acknowledged result unchanged",
+  "state_alignment": [
+    "Keep high-water1274 and all three PARTIAL starts1272-1274.",
+    "Sole NEXT C063r2/G5/N3, original baseline1271/review1274,3/10 consumed,next1275,reviewby1277.",
+    "Qualify1274 scale1 as observed-but-overwritten/uncertified and retained route as widget-path evidence, not actual gated input.",
+    "Remove obsolete duplicate Current NEXT entries, including historical C062 command; retain historical facts in existing archives.",
+    "No reporter or old-cycle upgrade; respect live STOP/pause/single-primary gates."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C063-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C063-r1-to-r2.json"
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md (metadata line only)"
+  ],
+  "created_paths": [
+    "reviews/review-RE-C063-r1.md",
+    "reviews/archive/RE-C063/task-plan-r1.md",
+    "reviews/archive/RE-C063/iteration-reports-through-r1.md",
+    "reviews/archive/RE-C063/revision1-closure.json",
+    "reviews/transitions/RE-C063-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C063-r1-to-r2.json"
+  ],
+  "unchanged_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "36e10629466d33c09f78ccc48790576b04017407552dc0b6fffbefff44fecb9b",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2745686bf80eb267db09f78cc2f74e23d09e06b32d65723d3bc00fd08cf64a7d",
+    "reviews/workflow-status.json": "1335dfbfa62ca5f886f54e8e0d607f6e0586ceb46dca0dde39521fda779917a0",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66"
+  },
+  "verification": {
+    "archive_bytes_match_pre_revision": true,
+    "archive_hashes_verified": true,
+    "reports_after_first_line_verbatim": true,
+    "accounting_starts": [
+      1272,
+      1273,
+      1274
+    ],
+    "accounting_outcomes": [
+      "partial",
+      "partial",
+      "partial"
+    ],
+    "read_only_initial_workflow_status": "review_pending",
+    "no_runtime_re_tests_builds_git_or_application": true
+  },
+  "role_proof": "Not role-execution proof. Parent verifies actual bridge role invocation, definition identity, successful execution, actual usage and nonempty result independently."
+}
