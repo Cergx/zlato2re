@@ -700,8 +700,9 @@ class ZemfiraTerminalTests(unittest.TestCase):
             party_reader._choose(1, output)
             self.assertEqual(party_reader.snapshot(), before_unoffered_repeat)
 
+            corrupt_bytes = b'{"format":'
             with open(corrupt_path, 'wb') as stream:
-                stream.write(b'{"format":')
+                stream.write(corrupt_bytes)
             with self.assertRaises(ValueError):
                 ZemfiraTerminalSession(
                     resume_checkpoint_path=corrupt_path)
@@ -711,6 +712,8 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(refused.returncode, 2)
             self.assertEqual(refused.stdout, '')
             self.assertIn('Zemfira terminal refused:', refused.stderr)
+            with open(corrupt_path, 'rb') as stream:
+                self.assertEqual(stream.read(), corrupt_bytes)
 
     def test_restore_application_failure_refuses_then_retries_same_process(self):
         import rl5_checkpoint

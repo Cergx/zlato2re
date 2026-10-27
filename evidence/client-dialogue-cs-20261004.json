@@ -23018,5 +23018,35 @@
     "focused_tests": "10 passed",
     "full_suite": "591 passed",
     "pre_post_pins_equal": true
+  },
+  "RL5_ITERATION1296_FINAL_LOADER_MATRIX": {
+    "iteration": 1296,
+    "cycle_id": "RE-C072",
+    "status": "COMPLETED",
+    "product_record": "evidence/product-iteration-1296.json",
+    "acceptance": "runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json",
+    "acceptance_sha256": "05e30b691025557af569c9af33f78bee7d2cae5ec7a66c71cc7e4f8e0db4ac32",
+    "checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "required_source": "guarded project copy of Saves/slot1.sav",
+    "source_sha256_restored": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "process_ids": [
+      20188,
+      16020,
+      4384,
+      3256,
+      21800,
+      7208
+    ],
+    "exit_codes": [
+      2,
+      0,
+      2,
+      0,
+      2,
+      0
+    ],
+    "pre_post_pins_equal": true,
+    "callable_identities_unchanged": true,
+    "interpretation": "Actual CLI refusal and exact same-path restore followed by fresh ordinary supported continuation; calculated PORT_ONLY only, with no production behavior change."
   }
 }

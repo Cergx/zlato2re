@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "iteration": 1296,
+  "status": "COMPLETED",
+  "title": "Zemfira final checkpoint and required-source loader refusal matrix",
+  "intended_outcome": "Complete Step5 with one final finite pre/post-pinned actual-CLI matrix: reject corrupt and truncated checkpoint bytes and one actually required configured source in a guarded project copy; restore exact checkpoint/source bytes at their original paths; and verify fresh ordinary readers complete the supported continuation.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "runs/iteration1296-c072-final-loader-matrix/acceptance.py: retained the bounded six-process CLI acceptance and exact guarded-copy restoration checks; no production code change.",
+    "tests/test_zemfira_terminal.py: the existing malformed-checkpoint CLI refusal regression now asserts the candidate bytes remain unchanged.",
+    "replay/README.md: documented the actual corrupt/truncated-checkpoint and guarded required-source refusal/restoration matrix and linked its accepted run."
+  ],
+  "accepted_consumer_run": {
+    "script": "runs/iteration1296-c072-final-loader-matrix/acceptance.py",
+    "acceptance": "runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json",
+    "acceptance_sha256": "05e30b691025557af569c9af33f78bee7d2cae5ec7a66c71cc7e4f8e0db4ac32",
+    "status": "PASS_CORRUPT_TRUNCATED_AND_REQUIRED_SOURCE_REFUSAL_RESTORE_RETRY",
+    "source_checkpoint": "runs/iteration1294-c072-party-checkpoint/attempt3/source568-party-repeat.json",
+    "source_checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "process_ids": [20188, 16020, 4384, 3256, 21800, 7208],
+    "exit_codes": [2, 0, 2, 0, 2, 0],
+    "reader_stderr_empty": true,
+    "pre_post_pins_equal": true,
+    "callable_identities_unchanged": true,
+    "checkpoint_refusals": [
+      {
+        "kind": "profile-corrupt",
+        "corrupted_sha256": "d8ed1e3b2690a8397fe1b50d76881b441396089f03ba129990b3b5095e5c8aa3",
+        "stderr": "Zemfira terminal refused: unsupported RL_5 checkpoint profile",
+        "stdout_empty": true,
+        "corrupt_candidate_bytes_unchanged": true,
+        "restored_checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa"
+      },
+      {
+        "kind": "truncated",
+        "corrupted_sha256": "06439cf3cdea731d7689728c6934732592fee4b1b7e0405e4e9368f22a1ec5f1",
+        "stderr": "Zemfira terminal refused: Unterminated string starting at: line 1 column 624 (char 623)",
+        "stdout_empty": true,
+        "truncated_candidate_bytes_unchanged": true,
+        "restored_checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa"
+      }
+    ],
+    "required_source_refusal": {
+      "configured_source": "runs/iteration1296-c072-guarded-authoritative-copy-attempt3/Saves/slot1.sav",
+      "original_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "corrupted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Zemfira terminal refused: slot1.sav is unreadable: short header",
+      "stdout_empty": true,
+      "restored_same_path_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "all_guarded_inputs_restored": true
+    },
+    "fresh_reader_continuation": {
+      "reader_count": 3,
+      "target_cell_after_current_camera_walk": [59, 71],
+      "source_reply_keys": [15090, 15088],
+      "source_reply_keys_hex": ["0x3AF2", "0x3AF0"],
+      "unoffered_row_refused_without_state_change": true,
+      "represented_writer_reader_comparison": "runs/iteration1294-c072-party-checkpoint/attempt3/acceptance.json"
+    }
+  },
+  "harness_history": "Attempt1 reached the expected corrupt-checkpoint refusal and ordinary reader continuation, then exposed that the reused subprocess helper did not retain child PIDs; its failure manifest records exact checkpoint and guarded-source restoration. Attempt2 completed all six behavioral arms but exited1 because the JSON round-trip assertion compared Python tuples with decoded lists; the passing behavioral data is retained. The runner now captures PIDs directly and compares JSON-normalized records. Attempt3 passed and retained the final pins. No failed attempt overwrote earlier output.",
+  "actual_result": "The actual terminal CLI refused both a profile-corrupt checkpoint and a separately truncated checkpoint with exit2 and empty stdout; each corrupted candidate remained byte-identical across refusal. The exact accepted checkpoint was restored at the same path after each case, and a distinct fresh ordinary reader completed the supported current-camera walk and party-repeat continuation. In a sibling guarded project copy, the actually required Saves/slot1.sav was truncated to zero bytes; the actual loader refused it with the short-header diagnostic, no admission output, and exit2. The exact source bytes and every other copied input were restored and hash-checked at their original paths; a fresh reader through the restored guarded copy completed the same continuation. All six child PIDs were distinct, pre/post product/observer/configuration/resource/checkpoint pins matched, and load_checkpoint plus GroundMovement.restore_position identities were unchanged. Prior Iter1295 injected-callable restoration checks and Iter1294 writer/reader field comparisons were retained. This is calculated PORT_ONLY behavior, not native save or world restoration.",
+  "verification": [
+    "Final actual-CLI acceptance attempt3: PASS_CORRUPT_TRUNCATED_AND_REQUIRED_SOURCE_REFUSAL_RESTORE_RETRY; six processes exited [2,0,2,0,2,0], with distinct PIDs and matching pre/post pins.",
+    "python -B -m unittest tests.test_zemfira_terminal: 10 tests passed.",
+    "python -B tests/run_all.py: 591 tests passed."
+  ],
+  "documentation_review": "replay/README.md records both actual loader refusal paths, byte-exact restoration, fresh-reader continuation, matching pins and the final acceptance path. The text explicitly limits the result to calculated PORT_ONLY behavior.",
+  "next_step": "Complete the mandatory RE-C072 N4 interval review before Iteration1297. The whole autonomous RE project remains incomplete.",
+  "remaining_cycle_acceptance": [
+    "Dispatch one fresh verified re-strategist review through OMP @slow; apply its executable extend, revise or close-and-reselect decision without dropping starts or resetting accounting.",
+    "Continue the authorized autonomous RE workflow after review/reporting gates settle; do not treat this milestone as completion of the whole project."
+  ],
+  "cycle_id": "RE-C072",
+  "cycle_revision": 1,
+  "global_milestone": "G5"
+}

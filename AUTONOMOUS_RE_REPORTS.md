@@ -81,3 +81,11 @@ Attempt1's restore hook targeted a separate `replay.ground_movement.GroundMoveme
 
 NEXT: Iteration1296 step5, the final finite-pinned actual-loader matrix for corrupt/truncated checkpoint bytes and one required configured-source refusal/restoration in guarded project copies, followed by fresh ordinary readers. Mandatory interval review is due after Iteration1296.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1296, "iteration_id": "Iteration1296", "cycle_id": "RE-C072", "started_utc": "2026-10-27T16:23:42.401769+00:00"} -->
+
+<!-- re-report {"iteration": 1296, "iteration_id": "Iteration1296", "cycle_id": "RE-C072", "outcome": "completed", "body_sha256": "feb8a385e6c52241e9b7ec1d5e1e3ba164b9d98b6f5d464da4720475dc13a568"} -->
+Iteration1296 COMPLETED (RE-C072 r1/G5/N4; preserved begin `2026-10-27T16:23:42.401769+00:00`). Step5 passed in `runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json`. Actual CLI refused a profile-corrupt and a separately truncated checkpoint with exit2 and empty stdout; each candidate stayed byte-identical, the accepted SHA-256 `a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa` was restored at the same path, and a distinct fresh reader completed supported continuation after each restore. In a guarded project copy, actual loader refusal of truncated required `Saves/slot1.sav` was followed by byte-exact same-path restoration of that source and every copied input, then a fresh reader completed the same current-camera walk to [59,71] and party-repeat route [15090,15088]. Six child PIDs were distinct and all pre/post pins matched.
+
+Added the permanent unchanged-corrupt-bytes assertion and documented this boundary in `tests/test_zemfira_terminal.py` and `replay/README.md`. Focused terminal tests: 10 passed; full suite: 591 passed. No production behavior change; calculated PORT_ONLY only, with no native game/Tk/audio run or authoritative-input mutation. Attempts1–2 retain harness-only failures; final attempt3 passed. Mandatory N4 review is pending before Iteration1297; the whole project remains incomplete.
+<!-- /re-report -->

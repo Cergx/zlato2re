@@ -1357,6 +1357,17 @@ or session publication; after restoring the injected callable, the same
 consumer process retries ordinary resume successfully. Exact acceptance:
 `runs/iteration1295-c072-checkpoint-faults/attempt4/acceptance.json`.
 
+The Iter1296 final loader matrix separately refused a profile-corrupt and a
+truncated checkpoint in the actual CLI, then restored the accepted checkpoint
+byte-for-byte at the same path and resumed each through a fresh ordinary reader.
+It also truncated only the guarded project copy of required `Saves/slot1.sav`,
+observed the short-header refusal, restored every copied input and resumed
+through the restored copy. All six CLI processes had distinct PIDs; the
+pre/post product, observer, host configuration, resource and checkpoint pins
+matched. This remains calculated PORT_ONLY behavior. Exact acceptance:
+`runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json`.
+
+
 
 
 
