@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "prepared_before_owner_replacement",
+  "closed_cycle": "RE-C071",
+  "next_cycle": "RE-C072",
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "state_high_water": 1292,
+  "preserved_iterations": [
+    1292
+  ],
+  "review_path": "reviews/review-RE-C071-r1.md",
+  "review_sha256": "45c4419a70f3577a44255ad203d9353b81fb30b4d33f548fe32c86bddd324167",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C071/task-plan-r1.md",
+      "sha256": "1e38f8a26b100ba9196a99d26f76815da597ad09e086de422a45bdbdc02735df"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C071/iteration-reports.md",
+      "sha256": "39e5be064c56b7712551a7083cb255bb299eefa3edfa2d63b77856b60300ba26"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C071/closure.json",
+  "workflow_status_before_sha256": "890a57b297331632deeb0585cef72822476a832eb821faad6a10ec39a46340b9",
+  "state_before_sha256": "e74b53a01ca905513b1294cbde35ddfaab4ae74eb702107db05a90dbd91a6d65",
+  "owner_files_before_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "1e38f8a26b100ba9196a99d26f76815da597ad09e086de422a45bdbdc02735df",
+    "AUTONOMOUS_RE_REPORTS.md": "39e5be064c56b7712551a7083cb255bb299eefa3edfa2d63b77856b60300ba26",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "c6800779ed2f709baffc2e8e388af7b24f1b1e8353333b1e70d5c3614badf1f4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "0108e22549b7097a35d4c75deb47c34265aac1896da93111a33d5630b57b4d2f"
+  },
+  "ready_receipt": "reviews/transitions/RE-C071-to-RE-C072.json",
+  "reporter_inputs": "reviews/archive/RE-C071/reporter-inputs.json",
+  "recovery": "Exact final plan and complete active starts/reports archived and hashed before replacement; review remains pending until default verifies bridge and transition and activates. No new RE before required closed-C071 reporting."
+}

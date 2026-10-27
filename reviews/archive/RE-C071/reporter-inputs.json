@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C071",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1292,
+    1292
+  ],
+  "iterations": [
+    1292
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "completed_iteration_ids": [
+    1292
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C071/task-plan-r1.md",
+  "archived_plan_sha256": "1e38f8a26b100ba9196a99d26f76815da597ad09e086de422a45bdbdc02735df",
+  "archived_reports_path": "reviews/archive/RE-C071/iteration-reports.md",
+  "archived_reports_sha256": "39e5be064c56b7712551a7083cb255bb299eefa3edfa2d63b77856b60300ba26",
+  "closure_path": "reviews/archive/RE-C071/closure.json",
+  "closure_sha256": "72bed688c5839031fc34f97f916e07c10be5ebdb32e5ce06182a85170f700539",
+  "review_path": "reviews/review-RE-C071-r1.md",
+  "review_sha256": "45c4419a70f3577a44255ad203d9353b81fb30b4d33f548fe32c86bddd324167",
+  "evidence_paths": [
+    "evidence/product-iteration-1292.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1292-c071-camera-navigation/acceptance.json",
+    "runs/iteration1292-c071-camera-navigation/acceptance.py",
+    "runs/iteration1292-c071-camera-navigation/iteration-report.md",
+    "reviews/archive/RE-C071/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C072",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "4a1771a6558cbadb31cec5ed023e2acb33f5a1e425ad600643b9c613ad04f2d4",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C071 CLOSED COMPLETED finalr1/G2;one unique completed start/report1292,none unfinished;two interval/nine ceiling starts unused. Three failed harness attempts within1292 preserved;not accepted runs or additional durable starts. Whole project incomplete.",
+    "Same actual configured foreground-free Zemfira terminal now exposes pan DX DY and follow on|off using existing GroundMovement camera APIs. Three current-camera walks settle[57,69],[59,70],[59,72] with genuine moving intermediates and follow camera tracking. Retains same mover,code1 order and one-member party across authored close,re-entry,removal/add-back and PORT_ONLY dismissal.",
+    "Refusal messages follow live production FULL supported-snapshot equality. Ordinary observer also compares movement/policy/page/roster;do not claim raw full snapshots for each ordinary refusal. Retained regression checks full boundaries.",
+    "Independent pan_camera PRE-publication disconnect retains raw FULL equality;EXACT callable restored,SAME command/SAME process completes route. Guarded actual-loader truncated slot1 refuses before admission exit2/empty stdout/short header;exact SAME-path bytes restored,FRESH complete route exit0. Four exits0,0,2,0;all13 guarded inputs currently restored.",
+    "All37 finite execution pre/post pins match:16 product,3 observer,2 config/name,3 movement sources,13 PAK/save. Current36/37 agree;README result-only post-run edit matches final evidence. Parent focused8/full589 in294.51s recorded,not reviewer rerun or measured speedup. Optimization UNMEASURED.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY;HERO projection ID1 is NOT Zemfira/speaker/native actor identity. Fixed occupancy,camera/follow,manual re-entry and dialogue gates are not native AI/formation/proximity/world/save parity. General rollback after partial mutation unsupported;pre-publication fault only. Prior PARTIAL verdicts unchanged. Cite reviews/review-RE-C071-r1.md.",
+    "Optional user check:python -m replay.zemfira_terminal,offered rows and inspect;closed-dialogue walk/pan/follow per replay/README.md. No desktop release,new approval or help required.",
+    "Successor C072r1/G5/N4 baseline/review1292:explicit same-terminal settled checkpoint/fresh-process continuation using EXISTING RL_5 schema2 codec. New terminal capability NOT implemented/accepted yet,not C042 retrospective GUI acceptance or native save. Direction context only."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge and transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task. Strategist does not activate or dispatch.",
+    "Reporter must explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Writes only RESULTS_RU and allowed own artifacts;no runtime/tests/agents/git/other owner edits.",
+    "Check unique C071 result;parent supplies fresh system UTC recorded_utc immediately before dispatch. Normally60–120 Russian words;complete factual caveats control.",
+    "Parent verifies exact role/definition/success/actual usage/nonempty result and complete unique cycle_result before reported --cycle RE-C071. Failed reporting remains pending;no retry spin.",
+    "No begin1293 until required closed-C071 reporting acknowledged. Do not repeat C070 reporting or repair unrelated historical C059 dispatch. Preserve STOP/mode/single-primary/accounting."
+  ]
+}

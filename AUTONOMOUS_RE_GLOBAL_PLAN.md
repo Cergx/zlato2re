@@ -438,24 +438,45 @@ dynamic occupancy/AI/formation/native camera/world/save parity. Pre-publication
 fault proof is not general rollback after partial mutation. Project incomplete.
 Review:`reviews/review-RE-C070-r1.md`;archive:`reviews/archive/RE-C070/`.
 
-**Selected RE-C071r1/G2,N3**,baseline/review1291,zero starts,next1292/by1294.
-Add ordinary manual pan and opt-in follow to SAME foreground-free terminal using
-EXISTING GroundMovement pan_camera/set_camera_follow/update_camera_follow and
-current-camera screen_to_world/command_screen. Camera-only actions must not move
-hero/advance clock/reset session. Actual ordinary loop:order/source-close,pan,
-current-camera walk/intermediate/settled arrival,follow and further arrival,
-party remove/add-back with retained mover/camera/order,manual pan disables follow
-and another current-camera walk. Preserve bounds/clamping and full refusal state;
-independent real camera-edge disconnect/exact same-command SAME-process retry,
-plus guarded configured-input refusal/exact same-path restore/fresh full route.
-New supported viewport-navigation capability,not another mover/planner/renderer/
-terminal/native camera or parked C062/C038/C042 acceptance. Pin finite actual
-consumed inputs;no desktop/native/attendance campaign or new route quadrant.
-Ready receipt:`reviews/transitions/RE-C070-to-RE-C071.json`;default verifies
+**RE-C071 CLOSED COMPLETED finalr1/G2**,acceptance_met:true,1292=1/10.
+ONE canonical COMPLETED start/report,no unfinished IDs;baseline/review1291,N3,
+two interval/nine ceiling starts intentionally unused. Actual same terminal pans,
+clamps,opts follow on/off and settles three current-camera targets(57,69),(59,70),
+(59,72),with moving intermediates and follow tracking;retains mover/code1 and
+one-member party through removal/add-back/dismissal/re-entry. Actual ordinary
+refusal messages follow production FULL snapshot equality;observer separately
+compares movement/policy/page/roster,retained regression covers full boundaries.
+Real pan_camera pre-publication fault retains raw FULL equality/exact-callable
+SAME-process SAME-command retry;guarded configured-loader slot1 refusal/exact
+SAME-path restore/FRESH full route accepted. Four exits0,0,2,0. All37 finite
+execution pre/post pins agree;current36/37,README result-only exception matches
+final product. Three harness failures within1292 preserved,not extra starts.
+Parent focused8/full589 in294.51s recorded,not reviewer rerun or speedup.
+Captured HERO projection1 is NOT Zemfira/speaker/native identity;fixed occupancy,
+camera/follow/dialogue gates/manual re-entry remain PORT_ONLY. No dynamic world/
+AI/formation/native camera/save parity or general post-mutation rollback.
+Review:`reviews/review-RE-C071-r1.md`;archive:`reviews/archive/RE-C071/`.
+
+**Selected RE-C072r1/G5,N4**,baseline/review1292,zero starts,next1293/by1296.
+Explicit save/FRESH-process resume of SAME foreground-free companion terminal:
+existing RL_5 schema2 codec and atomic writer,exact required-input producer,
+supported one-member settled source568 and nonempty post-party boundaries.
+Persist represented world/fraction/cell/heading/camera/follow,roster/overrides/
+named order/flags;actual separate readers continue movement and dialogue without
+reset/duplicate. Reuse GroundMovement.restore_position and existing terminal
+path/CLI conventions,share resource producer rather than copy;no new serializer/
+schema. Fresh counters/clocks/transient route are documented,not false exact
+snapshot parity. Refused active/save-edge preserves FULL live state and good
+bytes;restore-edge pre-publication refusal/exact callable SAME-process retry,
+separate real corrupt-checkpoint/guarded-source refusal/exact restoration/FRESH
+continuation. Finite final pins and actual process evidence,not codec fixtures.
+New terminal capability,NOT reopened C042 viewer acceptance or native saves;
+old PARTIAL verdicts unchanged. No desktop/native/attendance campaign.
+Ready receipt:`reviews/transitions/RE-C071-to-RE-C072.json`;default verifies
 actual bridge/transition,aligns sole NEXT,activates and completes ONE verified
-closed-C070 result using `reviews/archive/RE-C070/reporter-inputs.json`
-BEFORE begin1292. Role/driver/STOP unchanged,no new user prerequisite/approval.
-LOOP unchanged;UA IDs retained. Optimization UNMEASURED;prior verdicts stand.
+closed-C071 result using `reviews/archive/RE-C071/reporter-inputs.json`
+BEFORE begin1293. Role/driver/STOP unchanged,no new user prerequisite/approval.
+LOOP unchanged;UA IDs retained. Optimization UNMEASURED;whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

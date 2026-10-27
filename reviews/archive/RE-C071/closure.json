@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C071",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1292,
+    1292
+  ],
+  "iterations": [
+    1292
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1292
+  ],
+  "partial_iteration_ids": [],
+  "durable_starts": [
+    {
+      "iteration": 1292,
+      "iteration_id": "Iteration1292",
+      "cycle_id": "RE-C071",
+      "started_utc": "2026-10-27T13:32:15.009213+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1292": "completed"
+  },
+  "baseline_iteration": 1291,
+  "review_baseline": 1291,
+  "N": 3,
+  "interval_started_iterations": [
+    1292
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "failed_harness_attempts_within_iteration": {
+    "1292": [
+      "Unbound source-contract variable",
+      "Initial direct-target assumption for [59,72]",
+      "Incorrect final re-entry-page expectation"
+    ]
+  },
+  "outcome": "Accepted same-terminal manual pan/opt-in follow, three current-camera walks through intermediates/settled arrivals, retained mover/code1/party continuity, same-process pre-publication camera-edge full-equality/exact-callable retry, and guarded real-loader refusal/exact same-path restoration/fresh route. All37 execution-time pre/post pins match;current36/37,README documentation-only exception matches final evidence. Captured/admitted calculated PORT_ONLY,not native actor/camera/world/save parity. Whole project incomplete.",
+  "review_path": "reviews/review-RE-C071-r1.md",
+  "review_sha256": "45c4419a70f3577a44255ad203d9353b81fb30b4d33f548fe32c86bddd324167",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C071/task-plan-r1.md",
+      "sha256": "1e38f8a26b100ba9196a99d26f76815da597ad09e086de422a45bdbdc02735df"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C071/iteration-reports.md",
+      "sha256": "39e5be064c56b7712551a7083cb255bb299eefa3edfa2d63b77856b60300ba26"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C072"
+}

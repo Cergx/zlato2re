@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "verified_before_reports_reset",
+  "closed_cycle": "RE-C071",
+  "next_cycle": "RE-C072",
+  "verbatim_archives_verified": true,
+  "preserved_iterations": [
+    1292
+  ],
+  "completed_report_ids": [
+    1292
+  ],
+  "unfinished_iterations": [],
+  "all_canonical_body_hashes_verified": true,
+  "review_sha256": "45c4419a70f3577a44255ad203d9353b81fb30b4d33f548fe32c86bddd324167",
+  "closure_sha256": "72bed688c5839031fc34f97f916e07c10be5ebdb32e5ce06182a85170f700539",
+  "next_plan": {
+    "cycle_id": "RE-C072",
+    "revision": 1,
+    "status": "active",
+    "type": "Foreground-free settled companion session checkpoint and continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1292,
+    "review_baseline": 1292,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C071-r1.md"
+  },
+  "next_plan_sha256": "4a1771a6558cbadb31cec5ed023e2acb33f5a1e425ad600643b9c613ad04f2d4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C071/task-plan-r1.md",
+      "sha256": "1e38f8a26b100ba9196a99d26f76815da597ad09e086de422a45bdbdc02735df"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C071/iteration-reports.md",
+      "sha256": "39e5be064c56b7712551a7083cb255bb299eefa3edfa2d63b77856b60300ba26"
+    }
+  ],
+  "state_and_status_untouched": true,
+  "verification": "Read-only archive bytes/hash/accounting and plan metadata checks;no tests/builds/runtime."
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C071",
+  "revision": 1,
+  "verification_kind": "Offline retained-record, source/caller, accounting and finite SHA-256 inspection; no runtime or test rerun",
+  "pre_post_pins_equal": true,
+  "finite_pin_count": 37,
+  "pin_group_counts": {
+    "product": 16,
+    "observer": 3,
+    "configuration_name": 2,
+    "movement_input": 3,
+    "configured_pak_save": 13
+  },
+  "current_agreement_count": 36,
+  "current_exception": {
+    "replay/README.md": {
+      "run": "72833867c3fe7abd6044c984e6c24d90d325757a0ca70a5d35c7298e01766449",
+      "current": "f7f19a474653f9d8df39932fd41684ce1e220596395b36cd8c8231ef59665481"
+    }
+  },
+  "readme_exception_matches_final_product_evidence": true,
+  "current_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/README.md": "f7f19a474653f9d8df39932fd41684ce1e220596395b36cd8c8231ef59665481",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+    "replay/zemfira_terminal.py": "116985bc8ac7e2c4c519a22ef969b92d1d5c195c2019ad6df1ed3486516f6931",
+    "tests/run_all.py": "110bc61bf9a7bb0b924ae30230a879264384c9712f639685d4bc11d221d32747",
+    "tests/test_zemfira_terminal.py": "422c208b27ae588091eaa487312c8765220ae36260fbe3afee28f807dd8adff7",
+    "runs/iteration1291-c070-ground-movement/acceptance.py": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb",
+    "runs/iteration1292-c071-camera-navigation/acceptance.py": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "evidence/scenarios/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+    "C:\\re\\zlato2game\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "C:\\re\\zlato2game\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "C:\\re\\zlato2game\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "C:\\re\\zlato2game\\Saves\\slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "C:\\re\\zlato2game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "C:\\re\\zlato2game\\Saves\\slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "C:\\re\\zlato2game\\Saves\\slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "C:\\re\\zlato2game\\Saves\\slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "C:\\re\\zlato2game\\Saves\\slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "C:\\re\\zlato2game\\Saves\\slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "C:\\re\\zlato2game\\Saves\\slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "C:\\re\\zlato2game\\Saves\\slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "C:\\re\\zlato2game\\Saves\\slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "all_final_product_and_observer_hashes_match": true,
+  "guarded_inputs_restored_count": 13,
+  "child_exits": [
+    0,
+    0,
+    2,
+    0
+  ],
+  "full_fault_snapshots_equal": true,
+  "exact_callable_restored": true,
+  "canonical_starts": [
+    {
+      "iteration": 1292,
+      "iteration_id": "Iteration1292",
+      "cycle_id": "RE-C071",
+      "started_utc": "2026-10-27T13:32:15.009213+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1292,
+      "iteration_id": "Iteration1292",
+      "cycle_id": "RE-C071",
+      "outcome": "completed",
+      "body_sha256": "866a2d39c31f090e7caef74d1497b4823465444b5d23fa76c5eb24b1a33651d6"
+    }
+  ],
+  "parent_checks_not_rerun": {
+    "focused": 8,
+    "full": 589,
+    "full_seconds": 294.51
+  },
+  "claim_qualifications": [
+    "Ordinary refusal messages are emitted after a production full-supported-snapshot equality comparison; ordinary observer compares movement/policy/page/roster, not raw complete snapshots for each command. The retained regression checks full refusal and camera-only state boundaries. Raw full snapshots are retained for the injected edge.",
+    "README result paragraph changed after the consumer run; all37 run pins before/after match,36/37 match current and final README matches final evidence.",
+    "Pre-publication fault only; general rollback after partial mutation unestablished.",
+    "Captured/admitted calculated PORT_ONLY; selected HERO projection ID1 is not Zemfira/speaker/native identity."
+  ]
+}
