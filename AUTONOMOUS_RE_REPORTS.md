@@ -68,3 +68,17 @@ Verification: `python tests/test_kotar_terminal_checkpoint.py` — 3 passed; `py
 
 Next: start Iteration1285 from the active C065 plan, exercise the connection-only checkpoint-application failure/withheld publication, restore the exact callable and prove retry. Complete the mandatory review by1285; continue according to the strategist's verified decision. Project remains incomplete; no native save/world parity is claimed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1285, "iteration_id": "Iteration1285", "cycle_id": "RE-C065", "started_utc": "2026-10-27T07:25:37.649170+00:00"} -->
+
+<!-- re-report {"iteration": 1285, "iteration_id": "Iteration1285", "cycle_id": "RE-C065", "outcome": "completed", "body_sha256": "3278a8318ba6eab9b081263dc4daaa61bf0907d243738ee527578b4fd072a62e"} -->
+# Iteration 1285 — RE-C065 checkpoint application-edge withholding and retry
+
+Outcome: COMPLETED for the planned C065 r1/G5 acceptance gate. The mandatory interval review is due; C065 is not formally closed until its verified decision is applied.
+
+One actual child process exercised the same valid `closed_initial` checkpoint twice. The first ordinary `main()` call injected a one-shot connection-only failure in `_restore` after strict decode but before publication of owner, clock, quest, diary, script, delivery, phase, or admission state; it returned2 with empty stdout. The wrapper restored the exact original callable before raising. The same process retried through ordinary `main()`, returned0, and inspected Hero/money1000/item1019/1 and exactly one Journal482 row dated `11.05.1124`. Checkpoint bytes were unchanged. Configured PAK and pinned code hashes matched before/after; no cache reset, resolver replacement, Tk import, native game/DXWnd process, or foreign-working-directory write occurred; the temporary directory was removed.
+
+No new product behavior; the terminal remains calculated PORT_ONLY, not a native save or world restore. Focused checkpoint tests:4 passed; `python tests/run_all.py`:580 passed. Evidence validator:1585 files, zero failures. Evidence: `evidence/product-iteration-1285.json`; process record: `runs/iteration1285-c065-kotar-application-edge/attempt1/acceptance.json`.
+
+Next: request the due review through the verified `re-strategist` @slow bridge, apply its executable decision, and complete the required @task report if C065 closes. Project remains incomplete. Measured usage/time: unavailable.
+<!-- /re-report -->

@@ -1,9 +1,13 @@
+import contextlib
+import hashlib
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -33,6 +37,84 @@ def _checkpoint_session(path):
 def _checkpoint_bytes(path):
     with open(path, 'rb') as stream:
         return stream.read()
+
+
+def _exercise_restore_application_edge(checkpoint):
+    import replay.kotar_terminal as terminal
+
+    with open(checkpoint, 'rb') as stream:
+        checkpoint_bytes = stream.read()
+    checkpoint_hash = hashlib.sha256(checkpoint_bytes).hexdigest()
+    original_restore = terminal.KotarTerminalSession._restore
+    injected = []
+    record = {}
+    publication_fields = (
+        'current_person_owner', 'clock', 'quests', 'diary', 'script_state',
+        'delivery', 'phase', 'admission')
+
+    def disconnect_once(candidate, restored):
+        injected.append(True)
+        owner = restored.current_person_owner
+        current = owner.current_owner
+        record.update({
+            'decoded_phase': restored.admission_phase,
+            'decoded_owner': owner.person_name,
+            'decoded_money': current.money,
+            'decoded_item1019': current.count_reference(1019),
+            'candidate_publication_fields_present': {
+                name: name in candidate.__dict__ for name in publication_fields
+            },
+        })
+        terminal.KotarTerminalSession._restore = original_restore
+        record['exact_callable_restored_before_error'] = (
+            terminal.KotarTerminalSession._restore is original_restore)
+        raise ConnectionError(
+            'injected connection-only checkpoint application disconnect')
+
+    first_stdout = io.StringIO()
+    first_stderr = io.StringIO()
+    terminal.KotarTerminalSession._restore = disconnect_once
+    try:
+        with (contextlib.redirect_stdout(first_stdout),
+              contextlib.redirect_stderr(first_stderr),
+              patch('sys.stdin', io.StringIO())):
+            first_code = terminal.main([
+                '--resume-checkpoint', os.fspath(checkpoint)])
+    finally:
+        terminal.KotarTerminalSession._restore = original_restore
+
+    record.update({
+        'injection_hits': len(injected),
+        'first_returncode': first_code,
+        'first_stdout': first_stdout.getvalue(),
+        'first_stderr': first_stderr.getvalue(),
+        'exact_callable_restored_after_error': (
+            terminal.KotarTerminalSession._restore is original_restore),
+        'checkpoint_sha256_before': checkpoint_hash,
+        'checkpoint_sha256_after_failure': hashlib.sha256(
+            _checkpoint_bytes(checkpoint)).hexdigest(),
+    })
+
+    retry_stdout = io.StringIO()
+    retry_stderr = io.StringIO()
+    record['retry_uses_original_callable'] = (
+        terminal.KotarTerminalSession._restore is original_restore)
+    with (contextlib.redirect_stdout(retry_stdout),
+          contextlib.redirect_stderr(retry_stderr),
+          patch('sys.stdin', io.StringIO('inspect\nquit\n'))):
+        retry_code = terminal.main([
+            '--resume-checkpoint', os.fspath(checkpoint)])
+    record.update({
+        'retry_returncode': retry_code,
+        'retry_stdout': retry_stdout.getvalue(),
+        'retry_stderr': retry_stderr.getvalue(),
+        'checkpoint_sha256_after_retry': hashlib.sha256(
+            _checkpoint_bytes(checkpoint)).hexdigest(),
+        'checkpoint_bytes_unchanged': (
+            _checkpoint_bytes(checkpoint) == checkpoint_bytes),
+        'tkinter_imported': 'tkinter' in sys.modules,
+    })
+    return record
 
 
 class KotarTerminalCheckpointProcessTests(unittest.TestCase):
@@ -140,6 +222,53 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertIn('Restored settled phase: closed_initial.', resumed.stdout)
             self.assertIn('Item reference 1019 count: 1', resumed.stdout)
             self.assertEqual(_checkpoint_bytes(checkpoint), saved_bytes)
+
+    def test_restore_application_edge_withholds_state_then_exact_retry(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restore-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            earned = _run_terminal(
+                '1\n1\n1\nsave\nquit\n', '--checkpoint-path', checkpoint)
+            self.assertEqual(earned.returncode, 0, earned.stdout + earned.stderr)
+            good_bytes_hash = hashlib.sha256(_checkpoint_bytes(checkpoint)).hexdigest()
+
+            result = _exercise_restore_application_edge(checkpoint)
+            self.assertEqual(result['checkpoint_sha256_before'], good_bytes_hash)
+
+            self.assertEqual(result['injection_hits'], 1)
+            self.assertEqual(result['decoded_phase'], 'closed_initial')
+            self.assertEqual(result['decoded_owner'], 'Hero')
+            self.assertEqual(result['decoded_money'], 1000)
+            self.assertEqual(result['decoded_item1019'], 1)
+            self.assertTrue(result['exact_callable_restored_before_error'])
+            self.assertTrue(result['exact_callable_restored_after_error'])
+            self.assertTrue(result['retry_uses_original_callable'])
+            self.assertEqual(result['first_returncode'], 2)
+            self.assertEqual(result['first_stdout'], '')
+            self.assertIn('Kotar terminal refused: injected connection-only',
+                          result['first_stderr'])
+            self.assertEqual(
+                result['candidate_publication_fields_present'],
+                {name: False for name in (
+                    'current_person_owner', 'clock', 'quests', 'diary',
+                    'script_state', 'delivery', 'phase', 'admission')})
+            self.assertEqual(
+                result['checkpoint_sha256_before'],
+                result['checkpoint_sha256_after_failure'])
+            self.assertEqual(result['retry_returncode'], 0,
+                             result['retry_stdout'] + result['retry_stderr'])
+            self.assertEqual(result['retry_stderr'], '')
+            self.assertIn('Current owner: Hero', result['retry_stdout'])
+            self.assertIn('Money: 1000', result['retry_stdout'])
+            self.assertIn('Item reference 1019 count: 1', result['retry_stdout'])
+            self.assertEqual(
+                result['retry_stdout'].count('key 482 | 11.05.1124'), 1)
+            self.assertTrue(result['checkpoint_bytes_unchanged'])
+            self.assertEqual(
+                result['checkpoint_sha256_after_retry'],
+                result['checkpoint_sha256_before'])
+            self.assertFalse(result['tkinter_imported'])
 
     def test_resume_outside_project_refuses_before_terminal_admission(self):
         outside = os.path.join(

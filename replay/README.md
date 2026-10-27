@@ -1268,8 +1268,21 @@ authoritative archive hashes and all guarded copies matched before and after;
 neither private caches nor the resolver were reset/replaced. Five child-process
 records, commands, exits, stdout/stderr hashes and field checks:
 `runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json`.
-C065's checkpoint-application connection-only failure/restore/retry gate remains
-pending.
+Iteration1285 exercised the remaining C065 connection-only application edge in a
+separate Python process from an empty foreign working directory. After strict
+loading decoded the valid `closed_initial` checkpoint, a one-shot disconnect at
+the terminal `_restore` call edge made the first `main()` return2 with empty
+stdout and no owner/clock/Journal fields published on its failed candidate. The
+checkpoint bytes remained unchanged. Before raising, the injector restored the
+exact original `_restore` function object. An ordinary second `main()` call in
+the same process used that callable to resume and inspect Hero, money1000,
+item1019/1 and exactly one Journal482 row dated `11.05.1124`; no autosave or
+duplicate row. The child process exited0 after completing the retry. All four
+source PAK, pinned code and checkpoint hashes matched before/after; no cache
+reset, resolver replacement, Tk import or native game. Process/field record:
+`runs/iteration1285-c065-kotar-application-edge/attempt1/acceptance.json`.
+All C065 r1/G5 acceptance gates now pass; the mandatory review is due after
+Iteration1285. Calculated PORT_ONLY only; no native save or whole-world parity.
 
 Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
 only after its argument gate and with a non-null active script. The selected-reply

@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "iteration": 1285,
+  "cycle_id": "RE-C065",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "title": "Checkpoint application-edge withholding and retry",
+  "status": "COMPLETED",
+  "intended_outcome": "Prove a connection-only checkpoint application failure does not publish persisted state as success; restore the exact callable and verify an ordinary retry exposes the same earned owner and Journal without duplicate effects.",
+  "actual_result": "The strict loader decoded the valid closed_initial checkpoint and source-derived resources. A one-shot failure at the KotarTerminalSession._restore application edge made the first terminal main call return2 with empty stdout; the failed candidate had no published owner, clock, quest, diary, script, delivery, phase or admission fields. The exact original callable was restored before raising. A second ordinary main call in the same actual child process used that callable, returned0 and inspected Hero/money1000/item1019/1 plus one Journal482 row dated 11.05.1124. The checkpoint was unchanged.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "documentation": [
+    "replay/README.md: records Iteration1285 connection-only application-edge failure, exact callable restoration, same-process ordinary retry, process evidence path and PORT_ONLY boundary."
+  ],
+  "test_harness": [
+    "tests/test_kotar_terminal_checkpoint.py: permanent regression creates a real saved closed_initial checkpoint, invokes terminal.main with a one-shot application-edge failure, checks refusal before publication, restores the exact method object and retries through ordinary terminal.main inspection.",
+    "runs/iteration1285-c065-kotar-application-edge/acceptance.py copied the accepted checkpoint to a guarded project-local path, pinned all configured source PAK and relevant code hashes, and launched application_edge_driver.py in one fresh Python process from an empty foreign working directory.",
+    "attempt1/acceptance.json records commands, exits, captured terminal output, exact callable identity, absent pre-publication fields, owner/Journal observations, checkpoint/source/code pins and cleanup."
+  ],
+  "tests": [
+    "python tests/test_kotar_terminal_checkpoint.py: 4 tests passed after the final checkpoint-input hash assertion.",
+    "python tests/run_all.py: all 580 tests passed with no floor warnings."
+  ],
+  "verification": [
+    "Before the injected failure, the actual decoder produced `closed_initial`, Hero, money1000 and item1019/1 from the pinned saved checkpoint; resource identity validation used the existing resolver and source packages.",
+    "The one-shot `_restore` application-edge wrapper restored the exact original function object before raising ConnectionError. The first terminal `main()` call returned2 and emitted no stdout; all eight persisted-session publication fields were absent from the failed candidate. No checkpoint byte changed.",
+    "The same child process called the ordinary terminal `main()` again after verifying callable identity. Retry returned0, inspected Hero/money1000/item1019/1 and exactly one Journal482 row dated `11.05.1124`, then quit without autosave. The saved checkpoint remained byte-identical.",
+    "All four configured source PAK and all pinned terminal/checkpoint/path/test code SHA-256 values matched before/after. No private cache reset, resolver replacement, Tk import, native game/DXWnd process or foreign-CWD write occurred; the temporary cwd was removed.",
+    "The C065 r1/G5 plan acceptance gates are complete across iterations1283–1285; the mandatory interval review is due before further cycle work. No native `.sav`/whole-world parity or project completion is claimed."
+  ],
+  "smoke": {
+    "script": "runs/iteration1285-c065-kotar-application-edge/acceptance.py",
+    "child_driver": "runs/iteration1285-c065-kotar-application-edge/application_edge_driver.py",
+    "transcript": "runs/iteration1285-c065-kotar-application-edge/attempt1/acceptance.json",
+    "attempt": "attempt1",
+    "started_utc": "2026-10-27T07:34:59.773522+00:00",
+    "scope": "One actual separate Python consumer process calls replay.kotar_terminal.main twice: a one-shot connection-only _restore application-edge disconnect is refused before output, the exact callable is restored before raising, and the ordinary main path retries the same valid checkpoint and inspects it.",
+    "child_process": {
+      "command": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-X",
+        "importtime",
+        "C:\\re\\zlato2re\\runs\\iteration1285-c065-kotar-application-edge\\application_edge_driver.py",
+        "C:\\re\\zlato2re\\runs\\iteration1285-c065-kotar-application-edge\\attempt1\\resume-checkpoint.json"
+      ],
+      "returncode": 0,
+      "stderr_path": "runs/iteration1285-c065-kotar-application-edge/attempt1/connection-retry.stderr.txt",
+      "stderr_sha256": "08f628fdceb380d288ab1b059ca2c1f209e82ad8f6b8e70d38691cfe6eb7bf97",
+      "stdout_path": "runs/iteration1285-c065-kotar-application-edge/attempt1/connection-retry.stdout.txt",
+      "stdout_sha256": "f167b781d407feff46965d199ddcae4193bb9fdb4e2806f0d2d3843d82cf4cbe",
+      "tkinter_imported": false,
+      "working_directory": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1285-uih4tvcy"
+    },
+    "connection_only_application_edge": {
+      "candidate_publication_fields_present": {
+        "admission": false,
+        "clock": false,
+        "current_person_owner": false,
+        "delivery": false,
+        "diary": false,
+        "phase": false,
+        "quests": false,
+        "script_state": false
+      },
+      "checkpoint_bytes_unchanged": true,
+      "checkpoint_sha256_after_failure": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "checkpoint_sha256_after_retry": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "checkpoint_sha256_before": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "decoded_item1019": 1,
+      "decoded_money": 1000,
+      "decoded_owner": "Hero",
+      "decoded_phase": "closed_initial",
+      "exact_callable_restored_after_error": true,
+      "exact_callable_restored_before_error": true,
+      "first_returncode": 2,
+      "first_stderr": "Kotar terminal refused: injected connection-only checkpoint application disconnect\n",
+      "first_stdout": "",
+      "injection_hits": 1,
+      "retry_returncode": 0,
+      "retry_stderr": "",
+      "retry_stdout": "Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.\nRestored settled phase: closed_initial.\nAudio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.\nCommands: a selectable row number, inspect, journal, save, help, quit.\nAfter the initial close, repeat starts the one supported retained repeat.\nUse save explicitly after a supported close; quit/EOF never autosave.\nCheckpoint path: C:\\re\\zlato2re\\runs\\iteration1285-c065-kotar-application-edge\\attempt1\\resume-checkpoint.json\nAll dialogue and state are PORT_ONLY/calculated; audio is disabled.\nsession> Current owner: Hero (PORT_ONLY calculated binding).\nMoney: 1000\nItem reference 1019 count: 1\nItems (kind/reference/amount):\n  18 / 812 / 1000\n  25 / 1019 / 1\nJournal: this calculated session.\n  key 482 | 11.05.1124 | Дорога в Марвию | value 0\n    Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. \nsession> Session closed; no autosave performed.\n",
+      "retry_uses_original_callable": true,
+      "tkinter_imported": false
+    },
+    "checkpoint": {
+      "bytes_equal_source_after_retry": true,
+      "copy_sha256_after": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "copy_sha256_before": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "guarded_project_path": "runs/iteration1285-c065-kotar-application-edge/attempt1/resume-checkpoint.json",
+      "source_path": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/closed-initial-copy.json",
+      "source_sha256_after": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "source_sha256_before_copy": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3"
+    },
+    "configured_pak_data_dir": "C:\\re\\zlato2game\\Data",
+    "source_sha256_before": {
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "source_sha256_after": {
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "code_sha256_before": {
+      "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "tests/run_all.py": "27e5c17859e5725f5a2b1168bbc33b940b32ddbc80e792021dd7d0b62cc612e0",
+      "tests/test_kotar_terminal_checkpoint.py": "a45efdad7f44a0e85e2de8da81ca2956e93db0eaae47360d8ee65f56f0d62e1a"
+    },
+    "code_sha256_after": {
+      "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "tests/run_all.py": "27e5c17859e5725f5a2b1168bbc33b940b32ddbc80e792021dd7d0b62cc612e0",
+      "tests/test_kotar_terminal_checkpoint.py": "a45efdad7f44a0e85e2de8da81ca2956e93db0eaae47360d8ee65f56f0d62e1a"
+    },
+    "private_cache_reset": false,
+    "resolver_replaced": false,
+    "native_game_process_started": false,
+    "foreign_working_directory": {
+      "empty_before": true,
+      "entries_after_child": [],
+      "outside_project": true,
+      "path": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1285-uih4tvcy",
+      "removed_after_run": true
+    }
+  },
+  "source_sha256": {
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+  },
+  "input_sha256": {
+    "closed_initial_checkpoint": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3"
+  },
+  "code_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "tests/run_all.py": "27e5c17859e5725f5a2b1168bbc33b940b32ddbc80e792021dd7d0b62cc612e0",
+    "tests/test_kotar_terminal_checkpoint.py": "a45efdad7f44a0e85e2de8da81ca2956e93db0eaae47360d8ee65f56f0d62e1a"
+  },
+  "documentation_sha256": {
+    "replay/README.md": "9757c85fe05f23f898d2606f115c141ed1a165f0c1951a6410208e144aad6ced"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1285
+  },
+  "acceptance": "RE-C065 r1/G5 plan acceptance is met after the checkpoint continuity chain, exact corrupt-checkpoint and required-input restoration gates, and this actual connection-only failure/withheld-publication/exact-callable-retry gate. Mandatory interval review is due; the cycle is not formally closed until its verified review decision is applied. Project remains incomplete; the terminal is calculated PORT_ONLY, not a native save or whole-world restore."
+}
