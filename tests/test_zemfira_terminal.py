@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,11 +16,11 @@ import replay.zemfira_terminal as terminal
 from ground_movement import CELL_SIZE
 
 
-def _run_terminal(commands):
+def _run_terminal(commands, *arguments):
     environment = os.environ.copy()
     environment['PYTHONIOENCODING'] = 'utf-8'
     return subprocess.run(
-        [sys.executable, '-B', '-m', 'replay.zemfira_terminal'],
+        [sys.executable, '-B', '-m', 'replay.zemfira_terminal', *arguments],
         input=commands, cwd=ROOT, env=environment,
         capture_output=True, text=True, encoding='utf-8', timeout=120)
 
@@ -554,6 +555,121 @@ class ZemfiraTerminalTests(unittest.TestCase):
                       transcript)
         self.assertIn('camera command failed (test-only shared camera command '
                       'edge disconnect); state unchanged.', transcript)
+
+
+    def test_checkpoint_save_resume_boundaries_and_failure_retry(self):
+        import rl5_checkpoint
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'zemfira-rl5.json')
+            corrupt_path = os.path.join(directory, 'corrupt.json')
+            output = io.StringIO()
+
+            def checkpoint_bytes():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            initial = session.snapshot()
+            self.assertEqual(session.run(io.StringIO('quit\n'), output), 0)
+            self.assertEqual(session.snapshot(), initial)
+            self.assertFalse(os.path.exists(checkpoint_path))
+            self.assertFalse(session._save_checkpoint(output))
+            self.assertEqual(session.snapshot(), initial)
+            self.assertEqual(session.run(io.StringIO(''), output), 0)
+            self.assertEqual(session.snapshot(), initial)
+            self.assertFalse(os.path.exists(checkpoint_path))
+
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            first_checkpoint = checkpoint_bytes()
+
+            session._enter(stream=output)
+            active = session.snapshot()
+            self.assertFalse(session._save_checkpoint(output))
+            self.assertEqual(session.snapshot(), active)
+            self.assertEqual(checkpoint_bytes(), first_checkpoint)
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            session._camera_command('pan -1 0', output)
+
+            session.movement.moving = True
+            unsettled = session.snapshot()
+            self.assertFalse(session._save_checkpoint(output))
+            self.assertEqual(session.snapshot(), unsettled)
+            self.assertEqual(checkpoint_bytes(), first_checkpoint)
+            session.movement.moving = False
+
+            admitted_members = session.hero_party_members
+            session.hero_party_members = ()
+            unsupported = session.snapshot()
+            self.assertFalse(session._save_checkpoint(output))
+            self.assertEqual(session.snapshot(), unsupported)
+            self.assertEqual(checkpoint_bytes(), first_checkpoint)
+            session.hero_party_members = admitted_members
+
+            before_failure = session.snapshot()
+            real_save = rl5_checkpoint.save_checkpoint
+            failure_calls = []
+
+            def fail_once(path, saved_session, resource_blobs):
+                failure_calls.append((path, saved_session, resource_blobs))
+                raise OSError('test-only one-shot checkpoint writer failure')
+
+            rl5_checkpoint.save_checkpoint = fail_once
+            try:
+                self.assertFalse(session._save_checkpoint(output))
+                self.assertEqual(session.snapshot(), before_failure)
+                self.assertEqual(checkpoint_bytes(), first_checkpoint)
+            finally:
+                rl5_checkpoint.save_checkpoint = real_save
+            self.assertIs(rl5_checkpoint.save_checkpoint, real_save)
+            self.assertEqual(len(failure_calls), 1)
+            self.assertTrue(session._save_checkpoint(output))
+
+            writer = session.snapshot()
+            reader = ZemfiraTerminalSession(
+                resume_checkpoint_path=checkpoint_path)
+            restored = reader.snapshot()
+            for field in ('world_position', 'float_world', 'current_cell',
+                          'heading', 'camera', 'camera_follow_enabled'):
+                self.assertEqual(restored['movement'][field],
+                                 writer['movement'][field])
+            self.assertEqual(restored['party_members'], writer['party_members'])
+            self.assertEqual(restored['session_state'] or {},
+                             writer['session_state'] or {})
+            self.assertEqual(restored['policy_state']['policy_code'], 1)
+            self.assertIsNone(restored['policy_state']['state_flag'])
+            self.assertEqual(restored['delivery'],
+                             {'generation': 0, 'active': False})
+            self.assertEqual(restored['entry_count'], 0)
+            self.assertIsNone(reader.movement.tick_clock)
+            self.assertEqual(restored['movement']['route'], ())
+            self.assertEqual(restored['movement']['route_index'], 0)
+            self.assertEqual(restored['movement']['route_retry'], 0)
+            self.assertEqual(restored['movement']['driver_clock_ms'], 0)
+            self.assertFalse(reader.movement.moving)
+            self.assertFalse(reader.movement.turning)
+            self.assertIsNone(reader.movement.route_error)
+            reader._enter(stream=output)
+            self.assertEqual(reader.snapshot()['page_keys'],
+                             (886, 892, 6645, 4391))
+            self.assertEqual(reader.snapshot()['party_members'],
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(reader.snapshot()['policy_state']['policy_code'], 1)
+
+            with open(corrupt_path, 'wb') as stream:
+                stream.write(b'{"format":')
+            with self.assertRaises(ValueError):
+                ZemfiraTerminalSession(
+                    resume_checkpoint_path=corrupt_path)
+
+            refused = _run_terminal(
+                'quit\n', '--resume-checkpoint', corrupt_path)
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, '')
+            self.assertIn('Zemfira terminal refused:', refused.stderr)
 
 
 if __name__ == '__main__':

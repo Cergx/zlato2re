@@ -1324,6 +1324,32 @@ Evidence: `runs/iteration1292-c071-camera-navigation/acceptance.json` and
 results; entity ID 1 is the selected-HERO projection, not a Zemfira/native
 actor identity claim.
 
+### Zemfira terminal checkpoints (PORT_ONLY)
+
+The existing foreground-free Zemfira terminal reuses the RL_5 schema-2
+`Rl5SessionCheckpoint` codec and atomic writer. The default explicit-save path
+is `runs/port-checkpoints/zemfira-rl5-v1.json`; `--checkpoint-path PATH`
+selects another project-local destination. Start a separate process with
+`--resume-checkpoint PATH` to resume it. Without an explicit save, quit and EOF
+never write a checkpoint. A rejected resume exits instead of starting a fresh
+dialogue.
+
+```text
+python -B -m replay.zemfira_terminal --checkpoint-path runs/port-checkpoints/zemfira-rl5-v1.json
+python -B -m replay.zemfira_terminal --resume-checkpoint runs/port-checkpoints/zemfira-rl5-v1.json
+```
+
+Save requires a closed dialogue and settled movement at the supported
+one-member source-568 return or post-add-back party-repeat boundary. Resume
+checks the configured save, PAKs, admitted name capture, movement and terrain
+sources, and the exact occupancy snapshot file/id. It restores the represented
+position/fraction/cell, heading, camera/follow mode, roster, session overrides,
+and stored policy through `GroundMovement.restore_position`. Delivery
+generation, entry count, mover tick clock, route bookkeeping and diagnostics
+start fresh at a closed boundary. This is calculated PORT_ONLY continuity, not
+a native `.sav`, actor identity, or whole-world restore.
+
+
 
 
 

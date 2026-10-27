@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "title": "Zemfira terminal source568 checkpoint and fresh-process continuation",
+  "status": "PARTIAL",
+  "cycle_id": "RE-C072",
+  "cycle_revision": 1,
+  "iteration": 1293,
+  "global_milestone": "G5",
+  "intended_outcome": "Add explicit schema-2 checkpoint save and fresh-process resume to the existing foreground-free Zemfira terminal; retain the supported settled source568 session projection and continue ordinary current-camera movement and dialogue/party behavior.",
+  "actual_result": "The existing terminal now shares the RL_5 resource-identity producer, accepts an explicit project-local checkpoint destination, saves only supported settled source568 or party-repeat/dismiss boundaries, and resumes a strict schema-2 checkpoint into a fresh closed session. A configured actual writer process completed 4391→4394→4443→9741/568, camera pan/follow and two settled current-view walks, then explicitly saved. A distinct fresh reader process restored every represented field to the live writer values, initialized delivery generation/entry count/tick clock/driver clock/route bookkeeping fresh, walked using the changed current camera to [59,72], and completed ordinary source re-entry without party duplication. Calculated PORT_ONLY behavior only; native save/world/AI parity and broader project goals remain unproven.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/input_play.py: extracted the existing RL_5 checkpoint resource producer to a shared module-level helper; producer binds configured PAKs/save, admitted name capture, movement/terrain inputs, occupancy file and selected occupancy identity; migrated both existing callers.",
+    "replay/zemfira_terminal.py: added explicit --checkpoint-path and --resume-checkpoint; uses the existing schema-2 codec and atomic writer; refuses implicit quit/EOF save, active/unsettled or unsupported boundaries, and unsupported decoded semantic subsets; restore uses GroundMovement.restore_position before publishing state and has no fresh-start fallback.",
+    "tests/test_zemfira_terminal.py and tests/run_all.py: added consumer regressions for no implicit save, accepted/refused boundaries, unchanged state/checkpoint on save failure, exact callable restore/retry, represented-field restore, fresh counters, corruption rejection and CLI no-fallback; registered terminal test floor raised from 8 to 9.",
+    "replay/README.md: documented explicit checkpoint options, schema-2 identity, supported boundaries, fresh process-local counters, no implicit save, and PORT_ONLY limits."
+  ],
+  "accepted_consumer_run": {
+    "script": "runs/iteration1293-c072-checkpoint/acceptance.py",
+    "acceptance": "runs/iteration1293-c072-checkpoint/attempt2/acceptance.json",
+    "status": "PASS_SOURCE568_FRESH_PROCESS_RESTORE_AND_CONTINUATION",
+    "checkpoint_path": "runs/iteration1293-c072-checkpoint/attempt2/source568.json",
+    "checkpoint_sha256": "30b941781c1507a40022cfce60b0f33c32e47ea0723d1b027510463903ebca21",
+    "checkpoint_size": 1223,
+    "process_ids_distinct": true,
+    "writer_and_reader_exit_codes": [0, 0],
+    "represented_fields_equal_to_live_writer": [
+      "position/world and fractional coordinates",
+      "cell and heading",
+      "camera and follow",
+      "one-member roster",
+      "empty overrides",
+      "named code-1 order with absent policy-state flag"
+    ],
+    "writer_settled_walk_cells": [[57, 69], [59, 70]],
+    "reader_restored_cell": [59, 70],
+    "reader_fresh_boundary": {
+      "delivery_generation": 0,
+      "entry_count": 0,
+      "tick_clock": null,
+      "driver_clock_ms": 0,
+      "route": [],
+      "route_index": 0,
+      "route_retry": 0
+    },
+    "reader_post_pan_camera": [166, 319],
+    "reader_current_camera_cell": [59, 72],
+    "reader_stale_camera_cell_would_be": [60, 72],
+    "reader_reentry_page": [886, 892, 6645, 4391],
+    "pre_post_pins_equal": true,
+    "pin_detail": "Exact product/observer/configuration/resource SHA-256 pins are recorded in the acceptance JSON; selected slot1 save, levels/scripts/sdb PAKs, name capture, movement, terrain-routing and occupancy inputs are included."
+  },
+  "harness_history": [
+    "An initial harness invocation failed importing automation before launching children; the harness sys.path was corrected.",
+    "The first actual writer/reader pair exited 0, but the harness parser rejected prompt-prefixed walk output; its failed artifact remains at runs/iteration1293-c072-checkpoint/acceptance.json.",
+    "The corrected parser run is attempt2 and is the accepted result; no product code was changed after its pinned run."
+  ],
+  "verification": [
+    "python -B -m unittest tests.test_zemfira_terminal: 9 tests passed.",
+    "python -B tests/run_all.py: 590 tests passed (276.72 seconds).",
+    "Actual separate OS writer and reader processes passed the documented source568, represented-field comparison, fresh-boundary, current-camera movement and ordinary re-entry assertions; both exited 0 with empty stderr.",
+    "All acceptance pre/post source and code pins matched. No configured save or authoritative/legacy input was written; no Tk, audio, native game or DXWnd process was used."
+  ],
+  "remaining_cycle_acceptance": [
+    "The second settled boundary with non-empty session overrides and a changed camera/position, second fresh reader, party-repeat continuation, and duplicate-member check remain open.",
+    "Actual same-process save-failure and restore-application failure gates remain open.",
+    "Final corrupt-checkpoint and required-source refusal/restoration matrix remains open."
+  ]
+}

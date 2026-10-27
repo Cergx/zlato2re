@@ -55,3 +55,9 @@ rollback. Prior PARTIAL/GUI/native verdicts unchanged;whole project incomplete.
 STOP/pause/mode/single-primary/ownership stand;only operator clears STOP.
 No driver/role/config/security change,new approval or user prerequisite.
 LOOP unchanged;UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled.
+
+<!-- re-start {"iteration": 1293, "iteration_id": "Iteration1293", "cycle_id": "RE-C072", "started_utc": "2026-10-27T14:28:12.245402+00:00"} -->
+
+<!-- re-report {"iteration": 1293, "iteration_id": "Iteration1293", "cycle_id": "RE-C072", "outcome": "partial", "body_sha256": "65afbeb16bd421c8a7719dc9e9af21e2dc91ea0a3b482a98204a35a50a6a7ff2"} -->
+Iteration1293 PARTIAL (RE-C072 r1/G5, first start; preserved begin `2026-10-27T14:28:12.245402+00:00`). Added explicit schema-2 checkpoint save/resume to the existing Zemfira terminal and shared the RL_5 source-identity producer. A real configured writer completed 4391→4394→4443→9741/568, pan/follow and two settled walks, then saved the supported closed boundary. A distinct fresh reader restored every represented field to the live writer, began with fresh process-local delivery/entry/clock/route counters, walked under the changed current camera to [59,72] (stale-camera expectation [60,72]), and completed ordinary re-entry without a duplicate member. Acceptance `runs/iteration1293-c072-checkpoint/attempt2/acceptance.json`; checkpoint SHA-256 `30b941781c1507a40022cfce60b0f33c32e47ea0723d1b027510463903ebca21`; all pre/post pins matched. One initial harness setup failure and one parser-only failed acceptance remain retained; the corrected attempt2 passed. Focused terminal tests: 9 passed. Full suite: 590 passed (276.72s). No Tk, audio, native game/DXWnd or configured-save writes. Calculated PORT_ONLY only. C072 remains open: second override-bearing fresh-resume boundary, same-process save/restore failure gates, and final corrupt/required-source refusal matrix remain.
+<!-- /re-report -->

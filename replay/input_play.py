@@ -692,43 +692,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     resumed_session = None
     resumed_rl5_session = None
 
-    def _rl5_checkpoint_resource_blobs():
-        """The identity of the inputs the RL_5 session was calculated from.
-
-        The identity binds the three archives AND the actual session inputs:
-        the selected save, the native occupancy snapshot (its file and the
-        admitted snapshot id) and the admitted hero-name capture. A restore
-        whose inputs differ is refused.
-        """
-        blobs = {}
-        from automation.host_paths import resolve_host_path
-        for name in ('levels.pak', 'scripts.pak', 'sdb.pak'):
-            path = os.path.join(pak_data_dir(), name)
-            with open(path, 'rb') as stream:
-                blobs[name] = stream.read()
-        project = resolve_host_path('project_root', must_exist=True)
-        # the SELECTED save of this session's area
-        from save_browser import configured_save_slots
-        slots = [slot for slot in configured_save_slots()
-                 if slot.saved_area_key == 'RL_5']
-        if len(slots) != 1:
-            raise ValueError('expected one configured RL_5 save, found %d'
-                             % len(slots))
-        save_path = (resolve_host_path('authoritative_zlato2', must_exist=True)
-                     / 'Saves' / slots[0].file_name)
-        blobs['save:' + slots[0].file_name] = save_path.read_bytes()
-        # the native occupancy snapshot: its file and the admitted id
-        snapshot_file = (project / 'evidence' / 'scenarios'
-                         / 'slot1-rl5-terrain-detours.json')
-        blobs['snapshot:slot1-rl5-terrain-detours.json'] = (
-            snapshot_file.read_bytes())
-        snapshot_id = native_snapshot_id or 'default'
-        blobs['snapshot-id'] = str(snapshot_id).encode('utf-8')
-        # the admitted hero-name capture
-        from dialogue_text import ADMITTED_CAPTURE_PATH
-        blobs['capture:' + ADMITTED_CAPTURE_PATH] = (
-            project / ADMITTED_CAPTURE_PATH).read_bytes()
-        return blobs
 
     if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
         # RE-C042: the calculated RL_5 session's own strict PORT_ONLY
@@ -737,7 +700,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from rl5_checkpoint import load_checkpoint as _load_rl5_checkpoint
 
         resumed_rl5_session = _load_rl5_checkpoint(
-            resume_checkpoint_path, _rl5_checkpoint_resource_blobs)
+            resume_checkpoint_path,
+            lambda: _rl5_checkpoint_resource_blobs(native_snapshot_id))
     if dialogue_pages and not port_only_mode:
         from inventory import (bind_fresh_hero_current_owner,
                                initialize_fresh_hero_inventory)
@@ -3104,7 +3068,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'policy_flags': flags,
         }
         try:
-            blobs = _rl5_checkpoint_resource_blobs()
+            blobs = _rl5_checkpoint_resource_blobs(native_snapshot_id)
             path = _project_output_dir(checkpoint_path)
             length = _save_rl5_checkpoint(path, session, blobs)
         except (OSError, ValueError, KeyError) as error:
@@ -4416,6 +4380,51 @@ def _kotar_script_nodes(pak_levels, pak_scripts, level='l1_3'):
             or parsed['out_of_range_links']):
         raise ValueError('Kotar CScript graph is not a closed Tier-A stream')
     return parsed['nodes']
+
+
+def _rl5_checkpoint_resource_blobs(native_snapshot_id=None):
+    """Identity of the exact configured inputs used by an RL_5 session."""
+    import json
+    from automation.host_paths import resolve_host_path
+    from save_browser import configured_save_slots
+
+    blobs = {}
+    data = pak_data_dir()
+    for name in ('levels.pak', 'scripts.pak', 'sdb.pak'):
+        with open(os.path.join(data, name), 'rb') as stream:
+            blobs[name] = stream.read()
+
+    project = resolve_host_path('project_root', must_exist=True)
+    slots = [slot for slot in configured_save_slots()
+             if slot.saved_area_key == 'RL_5']
+    if len(slots) != 1:
+        raise ValueError('expected one configured RL_5 save, found %d'
+                         % len(slots))
+    save_path = (resolve_host_path('authoritative_zlato2', must_exist=True)
+                 / 'Saves' / slots[0].file_name)
+    blobs['save:' + slots[0].file_name] = save_path.read_bytes()
+
+    movement_name = 'slot1-rl5-movement.json'
+    terrain_name = 'slot1-rl5-terrain-routing.json'
+    snapshot_name = 'slot1-rl5-terrain-detours.json'
+    scenario_dir = project / 'evidence' / 'scenarios'
+    blobs['movement:' + movement_name] = (
+        scenario_dir / movement_name).read_bytes()
+    blobs['terrain:' + terrain_name] = (
+        scenario_dir / terrain_name).read_bytes()
+    snapshot_bytes = (scenario_dir / snapshot_name).read_bytes()
+    blobs['snapshot:' + snapshot_name] = snapshot_bytes
+    selected_snapshot_id = (
+        native_snapshot_id
+        or json.loads(snapshot_bytes.decode('utf-8'))[
+            'viewer_occupancy_snapshot_id'])
+    blobs['snapshot-id'] = str(selected_snapshot_id).encode('utf-8')
+
+    from dialogue_text import ADMITTED_CAPTURE_PATH
+    blobs['capture:' + ADMITTED_CAPTURE_PATH] = (
+        project / ADMITTED_CAPTURE_PATH).read_bytes()
+    return blobs
+
 
 
 def _kotar_checkpoint_resource_blobs(levels_pak, scripts_pak, sdb_pak,

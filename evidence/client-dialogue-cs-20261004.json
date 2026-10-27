@@ -22980,5 +22980,19 @@
     "outcome": "PARTIAL",
     "finding": "The actual Tk observer retained the first session’s scheduled pull_quest_registrations callback, allowed normal drain, and replayed that exact callable after successful restart at fitted scales1/2. The replacement session remained unchanged and empty; fresh root482/child483 quest/diary state then appeared in the current Journal. The restart gate refuses while old requests are pending, so this is PORT_ONLY stale-call replay evidence, not delayed native callback timing.",
     "evidence": "evidence/product-iteration-1238.json; runs/iteration1238-c058-quest-callback/attempt1/acceptance-result.json"
+  },
+  "PRODUCT_ITERATION_1293_C072_SOURCE568_CHECKPOINT": {
+    "status": "PARTIAL",
+    "cycle": "RE-C072 r1/G5/N4",
+    "iteration": 1293,
+    "finding": "Explicit schema-2 save and fresh-process resume are integrated into the existing foreground-free Zemfira terminal. Actual configured writer and distinct reader passed the source568 route, exact represented-field comparison, fresh-boundary checks, current-camera walk, and ordinary re-entry. Calculated PORT_ONLY only; cycle acceptance remains open.",
+    "product_evidence": "evidence/product-iteration-1293.json",
+    "accepted_run": "runs/iteration1293-c072-checkpoint/attempt2/acceptance.json",
+    "failed_harness_artifacts": [
+      "runs/iteration1293-c072-checkpoint/acceptance.json"
+    ],
+    "checkpoint_sha256": "30b941781c1507a40022cfce60b0f33c32e47ea0723d1b027510463903ebca21",
+    "focused_tests": "9 passed",
+    "full_suite": "590 passed"
   }
 }

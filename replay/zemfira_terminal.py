@@ -1,7 +1,8 @@
 """Foreground-free line consumer for the admitted calculated Zemfira D143 route.
 
 Run with ``python -m replay.zemfira_terminal``. This is a bounded PORT_ONLY
-consumer; it does not admit a native actor/reply, play audio, or persist state.
+consumer; it supports only explicit project-local RL_5 checkpoint saves and
+fresh-process resumes, not native save or actor/reply behavior.
 """
 import argparse
 import copy
@@ -56,6 +57,8 @@ _OFFERED_REPLIES = {
     4394: (4443,),
     9741: (568,),
 }
+_DEFAULT_CHECKPOINT_PATH = os.path.join(
+    _REPO, 'runs', 'port-checkpoints', 'zemfira-rl5-v1.json')
 
 # Kept as module-level call edges so a bounded connection-only acceptance can
 # disconnect and restore the exact shared producer without replacing it.
@@ -64,11 +67,19 @@ apply_zemfira_branch = input_play.apply_zemfira_branch
 
 
 class ZemfiraTerminalSession:
-    """One configured RL_5 source/session projection, without a GUI or save."""
+    """One configured RL_5 source/session projection, without a GUI or native save."""
 
-    def __init__(self):
+    def __init__(self, checkpoint_path=None, resume_checkpoint_path=None):
         if 'tkinter' in sys.modules:
             raise ValueError('Zemfira terminal refuses a process that imported Tk')
+
+        if checkpoint_path is None:
+            checkpoint_path = (
+                resume_checkpoint_path or _DEFAULT_CHECKPOINT_PATH)
+        self.checkpoint_path = input_play._project_output_dir(checkpoint_path)
+        resume_path = (
+            input_play._project_output_dir(resume_checkpoint_path)
+            if resume_checkpoint_path is not None else None)
 
         data = pak_data_dir()
         self.levels = Pak(os.path.join(data, 'levels.pak'))
@@ -94,11 +105,150 @@ class ZemfiraTerminalSession:
         self.save_rows = None
         self.entry_count = 0
         self._reentry_kind = None
+        self._resume_boundary = False
+        self.resumed = False
         self.movement = GroundMovement(use_native_occupancy=True)
         self._follow_ground_band_height = min(
             630, self.movement.scenario['viewport_extent'][1])
         self._movement_now_ms = 0
-        self._enter(initial=True)
+
+        if resume_path is None:
+            self._enter(initial=True)
+        else:
+            self._restore_checkpoint(resume_path)
+
+    @staticmethod
+    def _checkpoint_reentry_kind(party_members, session_overrides,
+                                 policies, policy_flags):
+        if tuple(party_members) != (ZEMFIRA_PERSON_ID,):
+            raise ValueError('checkpoint roster is outside the supported one-member boundary')
+        if dict(policies) != {
+                ZEMFIRA_PERSON_ID: POLICY_CODES[_TARGET_POLICY_NAME]}:
+            raise ValueError('checkpoint must retain the named code-1 ally order')
+        if dict(policy_flags):
+            raise ValueError('checkpoint policy flags are outside the supported boundary')
+
+        overrides = dict(session_overrides)
+        if not overrides:
+            return 'authored_return'
+        if (set(overrides) == {
+                'L23_zevfira_povtor', ZEMFIRA_PARTY_FLAG}
+                and type(overrides['L23_zevfira_povtor']) is float
+                and overrides['L23_zevfira_povtor'] == 4.0
+                and type(overrides[ZEMFIRA_PARTY_FLAG]) is float
+                and overrides[ZEMFIRA_PARTY_FLAG] == 2.0):
+            return 'party_repeat'
+        raise ValueError('checkpoint overrides are outside the supported close boundaries')
+
+    def _restore_checkpoint(self, path):
+        from rl5_checkpoint import load_checkpoint
+
+        restored = load_checkpoint(
+            path,
+            lambda: input_play._rl5_checkpoint_resource_blobs(
+                self.movement.native_snapshot_id))
+        admitted_members = tuple(self.hero_party_members or ())
+        if len(admitted_members) != 1 or tuple(
+                restored.party_members) != admitted_members:
+            raise ValueError('checkpoint roster differs from the admitted RL_5 roster')
+        reentry_kind = self._checkpoint_reentry_kind(
+            restored.party_members, restored.session_overrides,
+            restored.policies, restored.policy_flags)
+        rows = configured_area_save_rows('RL_5')
+        if (zemfira_entry_state(rows)[ZEMFIRA_PARTY_FLAG]
+                != native_party_result(admitted_members)):
+            raise ValueError('configured party flag disagrees with the admitted roster')
+        policies = AllyPolicyState(
+            dict(restored.policies), dict(restored.policy_flags))
+
+        self.movement.restore_position(
+            restored.world_position, restored.float_world, restored.camera,
+            restored.heading, restored.camera_follow_enabled)
+        if (tuple(self.movement.controlled.world_position)
+                != tuple(restored.world_position)
+                or tuple(self.movement.controlled.float_world)
+                != tuple(restored.float_world)
+                or tuple(self.movement.current_cell) != tuple(restored.cell)
+                or tuple(self.movement.camera) != tuple(restored.camera)
+                or self.movement.heading != restored.heading
+                or self.movement.camera_follow_enabled
+                is not restored.camera_follow_enabled):
+            raise ValueError('movement restore did not apply the complete checkpoint position')
+
+        self.hero_party_members = tuple(restored.party_members)
+        self.zemfira_session_state = dict(restored.session_overrides)
+        self.zemfira_policies = policies
+        self.save_rows = rows
+        self.delivery = DialogueDelivery(0, False)
+        self.presentation = DialoguePresentation(None)
+        self.page = None
+        self.offered_keys = ()
+        self.entry_count = 0
+        self._reentry_kind = reentry_kind
+        self._resume_boundary = True
+        self.resumed = True
+
+    def _checkpoint_session(self):
+        if (self.page is not None or self.delivery is None
+                or self.delivery.active or not self.presentation.closed):
+            raise ValueError('checkpoint requires closed dialogue')
+        if (self.movement.moving or self.movement.turning
+                or self.movement.route_error is not None):
+            raise ValueError('checkpoint requires settled movement')
+
+        policies = {}
+        flags = {}
+        stored = self.zemfira_policies
+        if stored is not None:
+            if not isinstance(stored, AllyPolicyState):
+                raise ValueError('checkpoint ally state has an unsupported representation')
+            # Read the named member even while removed; never filter retained
+            # policy or state-flag data through the current roster.
+            code = stored.policy_of(ZEMFIRA_PERSON_ID)
+            flag = stored.flag_of(ZEMFIRA_PERSON_ID)
+            if code is not None:
+                policies[ZEMFIRA_PERSON_ID] = int(code)
+            if flag is not None:
+                flags[ZEMFIRA_PERSON_ID] = int(flag)
+
+        session = {
+            'camera': tuple(int(value) for value in self.movement.camera),
+            'world_position': tuple(
+                int(value) for value in self.movement.controlled.world_position),
+            'float_world': tuple(self.movement.controlled.float_world),
+            'cell': tuple(int(value) for value in self.movement.current_cell),
+            'heading': int(self.movement.heading),
+            'camera_follow_enabled': self.movement.camera_follow_enabled,
+            'party_members': list(self.hero_party_members or ()),
+            'session_overrides': dict(self.zemfira_session_state or {}),
+            'policies': policies,
+            'policy_flags': flags,
+        }
+        reentry_kind = self._checkpoint_reentry_kind(
+            session['party_members'], session['session_overrides'],
+            session['policies'], session['policy_flags'])
+        if reentry_kind != self._reentry_kind:
+            raise ValueError('checkpoint requires a supported source-close boundary')
+        return session
+
+    def _save_checkpoint(self, stream):
+        before = self.snapshot()
+        try:
+            session = self._checkpoint_session()
+            from rl5_checkpoint import save_checkpoint
+            blobs = input_play._rl5_checkpoint_resource_blobs(
+                self.movement.native_snapshot_id)
+            path = input_play._project_output_dir(self.checkpoint_path)
+            length = save_checkpoint(path, session, blobs)
+        except (OSError, ValueError, KeyError) as error:
+            detail = ('state unchanged' if self.snapshot() == before else
+                      'state changed unexpectedly')
+            print('Checkpoint refused: not saved (%s); %s.' % (error, detail),
+                  file=stream)
+            return False
+        print('Saved %d-byte calculated RL_5 session to %s '
+              '(PORT_ONLY; not a native save).' % (length, path), file=stream)
+        return True
 
     def _effect_candidate(self):
         return {
@@ -208,7 +358,7 @@ class ZemfiraTerminalSession:
             raise ValueError('re-entry requires a closed dialogue; state unchanged')
         reentry_kind = self._reentry_kind
         if not initial:
-            if self.entry_count < 1:
+            if self.entry_count < 1 and not self._resume_boundary:
                 raise ValueError('re-entry requires a prior admitted page')
             if reentry_kind not in ('authored_return', 'party_repeat'):
                 raise ValueError('re-entry requires a supported source close')
@@ -246,6 +396,7 @@ class ZemfiraTerminalSession:
         self.offered_keys = page['offered_keys']
         self.save_rows = rows
         self.entry_count += 1
+        self._resume_boundary = False
         if reentry_kind == 'authored_return':
             self._reentry_kind = None
         if stream is not None:
@@ -499,17 +650,20 @@ class ZemfiraTerminalSession:
     def _print_help(self, stream):
         print('Commands: a current offered row, inspect, reenter, dismiss, '
               'walk <viewport-x> <viewport-y>, pan <dx> <dy>, '
-              'follow on|off, help, quit.', file=stream)
+              'follow on|off, save, help, quit.', file=stream)
         print('walk uses unscaled viewport pixels and requires a closed dialogue; '
               'it synchronously advances the captured mover.', file=stream)
-        print('pan uses signed unscaled viewport/world-pixel deltas; follow is '
+        print('pan uses signed unscaled viewport/world-pixel deltas. follow is '
               'opt-in, uses the unobscured min(630, viewport height) band, and '
               'manual pan disables it. Camera commands require a closed dialogue.',
               file=stream)
         print('reenter is available after supported 568 close or 900 party write; '
               'dismiss is explicitly PORT_ONLY.', file=stream)
-        print('Audio is disabled. Quit and EOF do not save or persist this session.',
+        print('Use save explicitly at a supported settled close; quit/EOF never save.',
               file=stream)
+        print('Checkpoint path: %s (PORT_ONLY; not a native save).' %
+              self.checkpoint_path, file=stream)
+        print('Audio is disabled.', file=stream)
 
     def _print_page(self, stream):
         page = self.page
@@ -736,24 +890,30 @@ class ZemfiraTerminalSession:
         print('Admission: configured RL_5 save, packaged Zemfira D143 and party '
               'input; movement is selected HERO projection ID 1, not the '
               'Zemfira/speaker.', file=stdout)
-        print('PORT_ONLY calculated session; no Tk, audio, game process or save writes.',
-              file=stdout)
+        print('PORT_ONLY calculated session; no Tk, audio, game process or native '
+              'save writes.', file=stdout)
+        if self.resumed:
+            print('Checkpoint resumed at a fresh closed boundary; delivery, '
+                  'entry counter, movement tick clock and route diagnostics start '
+                  'fresh.', file=stdout)
         self._print_help(stdout)
-        self._print_page(stdout)
+        if self.page is not None:
+            self._print_page(stdout)
 
         while True:
             stdout.write('choice> ' if self.page is not None else 'session> ')
             stdout.flush()
             raw = stdin.readline()
             if raw == '':
-                print('EOF: no further choice or command; no persistence performed.',
-                      file=stdout)
+                print('EOF: no further choice or command; no implicit checkpoint '
+                      'save performed.', file=stdout)
                 return 0
             command = raw.strip()
             if not command:
                 print('Refused: enter a command or current row number.', file=stdout)
             elif command.casefold() in ('quit', 'exit'):
-                print('Session closed; no persistence performed.', file=stdout)
+                print('Session closed; no implicit checkpoint save performed.',
+                      file=stdout)
                 return 0
             elif command.casefold() == 'help':
                 self._print_help(stdout)
@@ -761,6 +921,8 @@ class ZemfiraTerminalSession:
                 self._print_inspection(stdout)
             elif command.casefold() == 'dismiss':
                 self._dismiss(stdout)
+            elif command.casefold() == 'save':
+                self._save_checkpoint(stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'walk':
                 self._walk(command, stdout)
             elif command.split(maxsplit=1)[0].casefold() in ('pan', 'follow'):
@@ -779,9 +941,21 @@ class ZemfiraTerminalSession:
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Foreground-free PORT_ONLY calculated Zemfira D143 consumer.')
-    parser.parse_args(argv)
+    parser.add_argument(
+        '--checkpoint-path', default=None,
+        help='project-local destination for explicit saves (default: %s)'
+             % _DEFAULT_CHECKPOINT_PATH)
+    parser.add_argument(
+        '--resume-checkpoint',
+        help='resume a validated settled PORT_ONLY RL_5 checkpoint')
+    args = parser.parse_args(argv)
+    checkpoint_path = args.checkpoint_path
+    if checkpoint_path is None:
+        checkpoint_path = args.resume_checkpoint or _DEFAULT_CHECKPOINT_PATH
     try:
-        session = ZemfiraTerminalSession()
+        session = ZemfiraTerminalSession(
+            checkpoint_path=checkpoint_path,
+            resume_checkpoint_path=args.resume_checkpoint)
     except (OSError, ValueError, KeyError) as error:
         print('Zemfira terminal refused: %s' % error, file=sys.stderr)
         return 2
