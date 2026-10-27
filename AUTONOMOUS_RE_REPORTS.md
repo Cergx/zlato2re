@@ -149,3 +149,33 @@ Kotar/owner/Journal not yet linked to walking; steps 3 (serial consumer) and 4
 
 No native game launched for integration. Evidence `product-iteration-1264.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1265, "iteration_id": "Iteration1265", "cycle_id": "RE-C062", "started_utc": "2026-10-27T02:06:36.013558+00:00"} -->
+
+<!-- re-report {"iteration": 1265, "iteration_id": "Iteration1265", "cycle_id": "RE-C062", "outcome": "partial", "body_sha256": "023976698819b1df6a040803898b567cd9f9b4614c1f75ac112078928ea431fb"} -->
+# Iteration1265 — RE-C062 r1/G2 — PARTIAL (linked walk/Kotar session, both scales)
+
+Durable begin `2026-10-27T02:06:36Z`, fourth start (4/4 interval, 4/10 cycle).
+
+## Consumer result (real-Tk fitted scales 1+2, passed/passed)
+
+One serial session per scale: walk `(279,71)`→`(280,71)` with mover arrival;
+admitted Kotar entry with visible initial page (`Доброе утро, Вертас...`) and
+reply rows (`Я слушаю.`); walk-back `(280,71)`→`(279,71)` with arrival while
+dialogue state persists; visible quit, destroyed root, mainloop returned, zero
+callback exceptions. Screenshots per phase at both scales.
+
+## Why PARTIAL
+
+Owner1019 earning, item inspection, Journal open/close and pan are not yet in
+the serial chain; source-refusal step 4 is open. C062 acceptance remains open.
+
+## Interval close
+
+N=4 interval is spent (1262–1265). Mandatory independent `re-strategist`
+review is now due before any 1266: request review, await the verified
+revision/transition decision, apply it, then continue.
+
+Evidence: `evidence/product-iteration-1265.json`. Harness: `acceptance.py`.
+No production change; no native game.
+<!-- /re-report -->

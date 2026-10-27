@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "iteration": 1265,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Linked walk/Kotar/return consumer in one serial session",
+  "status": "PARTIAL",
+  "intended_outcome": "Plan step 3 (partial): walk linked to admitted Kotar in one session.",
+  "actual_result": "Real-Tk fitted L1_3 sessions at scales 1+2 passed serially: walk (279,71)->(280,71) with mover arrival; admitted Kotar entry with visible initial page and reply rows ('Доброе утро, Вертас...', 'Я слушаю.'); walk-back (280,71)->(279,71) with arrival while dialogue state persists; visible quit with destroyed root and mainloop return; zero callback exceptions. Owner earning, item inspection, Journal cycle and pan are NOT yet in the serial chain; source-refusal step 4 is open.",
+  "new_executable_behavior": false,
+  "acceptance": "runs/iteration1265-c062-linked-consumer/attempt1/scale{1,2}/manifest.json: passed/passed",
+  "remaining_limits": "Serial chain lacks owner1019 earning/item/Journal/pan; step 4 refusal/recovery open; mandatory N=4 interval review now due (4/4 starts).",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1265
+  }
+}
