@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "iteration": 1309,
+  "cycle_id": "RE-C075",
+  "cycle_revision": 3,
+  "global_milestone": "G5",
+  "outcome": "completed",
+  "intended_outcome": "Complete the original RE-C075 integrated absent-companion checkpoint and authored-reunion acceptance in the existing foreground-free terminal.",
+  "new_executable_behavior": false,
+  "implemented_port_behavior": "No product-source changes. The retained run-local observer now joins both absent boundaries, old one-member and post-reunion save/read paths, refusal arms, and recovery in one actual-consumer acceptance.",
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1309-c075-r3-integrated/attempt5/acceptance.json",
+    "supervisor": "runs/iteration1309-c075-r3-integrated/attempt5/supervisor.json",
+    "checks_passed": 37,
+    "checks_total": 37,
+    "child_processes": 20,
+    "runner_exit": 0,
+    "finalizer_pid": 11480,
+    "finalizer_exit": 0,
+    "pre_first_post_last_pins_match": true
+  },
+  "verified_arms": [
+    "Distinct ordinary code0/flag1 and code1/flag1 absent writers match every serialized checkpoint session field; distinct fresh readers match all represented fields, fresh process-local counters, and unchanged checkpoint bytes.",
+    "A progressed absent writer saves settled movement/camera/follow state. A distinct resumed session refuses its stale target with full snapshot equality, reunites once through the current marker, dismisses/re-enters without duplication, and continues movement.",
+    "A post-reunion one-member checkpoint with both reached overrides is saved and consumed by a distinct fresh reader. The prior code1/no-flag one-member boundary also saves, restores, and continues its ordinary order/close path.",
+    "Five invalid checkpoint boundaries refuse before admission with their exact errors and preserve the valid checkpoint. Live unknown, out-of-range row, visible-but-unoffered row, active-dialogue movement, and stale-target commands preserve full snapshots and good checkpoint bytes.",
+    "The ordinary publication fault reaches os.replace only after a nonempty temporary file exists. Full immediate session snapshots and prior good checkpoint bytes match; the owned temporary is removed; the exact callable is restored; the same ordinary save retries in the same process and a distinct fresh reader matches and reunites.",
+    "A guarded same-configuration project copy refuses an actually required missing scripts.pak, restores exact bytes at the same path, then a fresh reader using the same environment resumes absence and reunites.",
+    "All product, observer, host/name/save/PAK, movement, terrain, and occupancy pins match before the first and after the last child."
+  ],
+  "failed_attempts_preserved": [
+    {
+      "path": "runs/iteration1309-c075-r3-integrated/attempt1/",
+      "classification": "Harness launch passed the complete terminal Popen argv to the observer as CLI arguments; the child refused parsing before creating a session."
+    },
+    {
+      "path": "runs/iteration1309-c075-r3-integrated/attempt2/",
+      "classification": "The writer checkpoint was valid; the harness incorrectly compared save_inputs rather than the serialized session_state projection."
+    },
+    {
+      "path": "runs/iteration1309-c075-r3-integrated/attempt3/",
+      "classification": "Writer joins passed; the fresh-reader predicate incorrectly required delivery=None instead of allowing the observed fresh generation-0 inactive delivery object."
+    },
+    {
+      "path": "runs/iteration1309-c075-r3-integrated/attempt4/",
+      "classification": "Earlier arms passed; the harness expected the visible-but-unoffered-row message for out-of-range row 99. Attempt5 checks both separate refusal cases."
+    }
+  ],
+  "verification": [
+    "Final actual-consumer attempt5: 37/37 checks passed, runner exit0, independent finalizer child exit0; 14 ordinary children exited0 and five invalid-checkpoint plus one guarded-source refusal child exited2 as expected.",
+    "python -B tests/run_all.py: 604 tests OK (TOTAL 604 tests OK)."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1309,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "limits": "Calculated PORT_ONLY behavior only. No native game, native save, AI, actor identity, or whole-graph unreachability claim. The whole autonomous RE project remains incomplete.",
+  "next_step": "The original C075 outcome is achieved; request an early fresh strategist review and apply its verified extend, revise, or close-and-reselect decision without resetting cycle accounting."
+}

@@ -1517,6 +1517,26 @@ resource/input pins and runner exit are retained:
 `runs/iteration1308-c075-r2/attempt4/acceptance.json`. Attempts1–3, including
 the initial crash and assertion-only failure, remain preserved.
 
+Iteration1309 (RE-C075 r3/G5/N3) completes the original integrated acceptance
+without product-source changes. Final attempt5 passed 37/37 checks across20
+actual CLI child processes; runner and independently observed finalizer exited0.
+Distinct code0/flag1 and code1/flag1 absent writers/readers, progressed movement,
+full stale-refusal equality, current-marker reunion/continued movement,
+post-reunion save/fresh read, the old one-member path, five invalid-checkpoint
+refusals, and live malformed/out-of-range/unoffered/active/stale refusals passed.
+The actual publication fault preserved the full immediate snapshot and prior
+good file, cleaned its temporary, restored the exact `os.replace` callable,
+retried the same ordinary save, and passed a distinct fresh-reader join.
+Guarded required-source refusal, exact same-path restore and same-environment
+fresh continuation passed. Pre-first/post-last product/observer/input pins
+matched; `python -B tests/run_all.py` passed all604 tests. Exact evidence:
+`runs/iteration1309-c075-r3-integrated/attempt5/acceptance.json`.
+Attempts1–4 remain preserved as harness-only invocation/assertion corrections.
+This is calculated PORT_ONLY evidence, not native behavior or whole-graph
+unreachability. The original outcome is achieved and requires an early fresh
+review; the whole autonomous RE project remains incomplete.
+
+
 
 
 
