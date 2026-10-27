@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C072",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1293,
+    1296
+  ],
+  "iterations": [
+    1293,
+    1294,
+    1295,
+    1296
+  ],
+  "counted_starts": 4,
+  "finalized_reports": 4,
+  "completed_iteration_ids": [
+    1296
+  ],
+  "partial_iteration_ids": [
+    1293,
+    1294,
+    1295
+  ],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 0,
+  "unused_cycle_starts": 6,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C072/task-plan-r1.md",
+  "archived_plan_sha256": "4a1771a6558cbadb31cec5ed023e2acb33f5a1e425ad600643b9c613ad04f2d4",
+  "archived_reports_path": "reviews/archive/RE-C072/iteration-reports.md",
+  "archived_reports_sha256": "fe62e526852e81d4b9c1ddca209338fc28d8ceac05c4b7dc79143760f9fc9e85",
+  "closure_path": "reviews/archive/RE-C072/closure.json",
+  "closure_sha256": "1ce98997defcaaf474ee6750f2f7d627f0b0460cb3a606bb48526ab88d411975",
+  "review_path": "reviews/review-RE-C072-r1.md",
+  "review_sha256": "d6e51e11a063ba3ffa1f0c67252616f27f706c2dd11b4399618340afe338b1d8",
+  "evidence_paths": [
+    "evidence/product-iteration-1293.json",
+    "evidence/product-iteration-1294.json",
+    "evidence/product-iteration-1295.json",
+    "evidence/product-iteration-1296.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1293-c072-checkpoint/attempt2/acceptance.json",
+    "runs/iteration1294-c072-party-checkpoint/attempt3/acceptance.json",
+    "runs/iteration1295-c072-checkpoint-faults/attempt4/acceptance.json",
+    "runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json",
+    "reviews/archive/RE-C072/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C073",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "395d2909a7c10b3406eaa46aa678707599e7208a8a275ca62ebbcf58dc5aa0d1",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C072 CLOSED COMPLETED finalr1/G5,acceptance_met:true;four starts1293–1296:PARTIAL1293–1295,COMPLETED1296,none unfinished;six cycle starts unused. Failed harness attempts remain within original starts. Whole project incomplete.",
+    "The same existing foreground-free Zemfira terminal now explicitly saves/resumes supported settled sessions through the EXISTING RL_5 schema2 codec/profile/atomic writer/shared actual-resource identity;no implicit save or fresh-start fallback. Two actual live writers/distinct fresh readers retain world/fraction/cell/heading/camera/follow,one member,named code1/absent flag and nonempty post-party overrides;continue current-camera walks and source dialogue without duplication.",
+    "Active-page save and real os.replace one-shot failure preserve FULL live state/good checkpoint and clean temp;EXACT callable restored,ordinary SAME-process retry and FRESH reader pass. Strict decoder reaches actual restore_position PRE-publication failure;return2/empty stdout/unchanged candidate and bytes;EXACT callable restored,SAME-process ordinary main retry completes continuation. Not general post-mutation rollback.",
+    "Final actual CLI attempt3 has six distinct children/exits[2,0,2,0,2,0];corrupt/truncated checkpoints and guarded required slot1 refuse;exact SAME-path bytes restore;three FRESH readers complete current-camera[59,71]/page[15090,15088]. All accepted execution pre/post pins match. Current39 checked FILE pins37 match;post-run regression/README exceptions disclosed,production/executed observers match. Parent focused10/full591 recorded,not reviewer rerun or measured speedup. Optimization UNMEASURED.",
+    "Attempt1 missing PID failure retained;attempt2 wrote behavioral PASS JSON then process exited1 on tuple/list finalizer assertion,not accepted final run.1295 first hook targeted wrong module object. No production behavior change in1294–1296,no native runtime;1293 implemented persistence.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY;HERO1 not captured target2 or native identity. Fixed occupancy/manual entry/dismissal,process-local fresh clocks/counters and schema-only settled projection are not native world/AI/formation/save parity. C042 and other prior PARTIAL remain unchanged. Cite reviews/review-RE-C072-r1.md.",
+    "Successor C073r1/G2/N3 baseline/review1296:existing marker/hit producer→current-camera talk selection→same-terminal movement/party/checkpoint continuation. New terminal targeting is NOT implemented/accepted yet;direction only. No user help/desktop release/new approval needed. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge and transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task. Reviewer does not activate/dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md;writes RESULTS_RU and allowed own artifacts only,no runtime/tests/agents/git/other owner edits.",
+    "Parent supplies fresh system UTC recorded_utc immediately before dispatch;verify unique complete C072 cycle_result plus exact role/definition/success/actual usage/nonempty result,then reported --cycle RE-C072. Normally60–120 Russian words;complete factual caveats control.",
+    "Failed reporting stays durably pending,no retry spin or silent skip. No begin1297 before acknowledged closed-C072 reporting. Do not repeat C071 or repair unrelated unconfirmed historical C059 dispatch. Preserve STOP/mode/single-primary/accounting."
+  ]
+}

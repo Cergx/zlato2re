@@ -1,135 +1,120 @@
-<!-- re-plan {"cycle_id":"RE-C072","revision":1,"status":"active","type":"Foreground-free settled companion session checkpoint and continuation","global_milestone":"G5","baseline_iteration":1292,"review_baseline":1292,"N":4,"latest_review":"reviews/review-RE-C071-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C073","revision":1,"status":"active","type":"Foreground-free current-camera actor targeting and companion continuation","global_milestone":"G2","baseline_iteration":1296,"review_baseline":1296,"N":3,"latest_review":"reviews/review-RE-C072-r1.md"} -->
 
-# RE-C072 — Keep the calculated companion session across terminal processes
+# RE-C073 — Select the companion through the current terminal camera
 
 ## Coherent outcome and accounting
 
-Add explicit save/fresh-process resume to the EXISTING foreground-free Zemfira
-terminal. A player must retain the supported settled hero position/fraction,
-heading, camera/follow, one-member roster, session overrides and named code1
-order, then continue ordinary current-camera walking and dialogue/party behavior
-after an actual process boundary. Reuse the EXISTING RL_5 schema2/profile and
-atomic writer; no parallel codec, new terminal or native-save interpretation.
+Replace unconditional closed-session `reenter` with `talk X Y` in the EXISTING
+foreground-free Zemfira terminal. A player reads the captured target marker,
+walks/pans/follows, selects it using CURRENT unscaled viewport coordinates and
+continues the existing staged dialogue/party/order session, including after a
+fresh checkpoint resume. This is a new terminal interaction capability, not a
+native proximity/actor-pose claim or a new viewer/terminal/targeting framework.
 
-C072r1/G5/N4,baseline/review1292,zero starts/reports;first1293,reviewby1296.
-N budgets one interval,not a quota;normally3–5 dependent starts,hard max10 unique
+C073r1/G2/N3,baseline/review1296,zero starts/reports;first1297,reviewby1299.
+N is one interval,not a quota;normally3–5 dependent starts,hard max10 unique
 starts including failed/interrupted work. Source/caller and actual required-input
-producers→supported integration→intended consumer are ONE outcome,not one cycle
-per query,fixture or missing acceptance edge. Keep every substantive begin.
+producers→supported integration→intended consumer form ONE outcome. Preserve
+every substantive begin and report;no cycle per query,fixture or missing edge.
 
-C071 CLOSED COMPLETED finalr1/G2:ONE completed start/report1292,none unfinished;
-1/3 interval,1/10 cycle,two interval/nine ceiling starts intentionally unused.
-Same-terminal manual pan/follow,three current-camera walks,party/order continuity
-and both independent recovery gates accepted. All37 execution pre/post pins agree;
-current36/37,README result-only exception matches final evidence. Three harness
-failures remain within1292. Captured/admitted PORT_ONLY;project incomplete.
+C072 CLOSED COMPLETED finalr1/G5:four starts1293–1296,PARTIAL1293–1295,
+COMPLETED1296,none unfinished;4/4 interval,4/10 cycle,six ceiling starts unused.
+Both settled writer/fresh-reader boundaries,nonempty overrides,save/restore
+fault recovery and final actual-loader refusal/restoration accepted. Final
+execution pins match pre/post;current39 checked file pins:37 agree,post-run
+test/README changes disclosed. Failed harness attempts remain within their
+original iterations. Calculated PORT_ONLY;whole project incomplete.
 
 ## Necessary producers and reuse
 
-- `replay/zemfira_terminal.py`: existing admission,staged effect/page publication,
-  source568 and party-repeat boundaries,persistent mover,read-only inspection.
-  Preserve offered/unoffered choices,current commands and no implicit save.
-- `replay/rl5_checkpoint.py`: schema2 `Rl5SessionCheckpoint`,strict
-  encode/decode/load/save,exact resource identity and atomic replacement.
-  Keep format/schema/profile intact; do not create a second serializer.
-- `replay/input_play.py`: existing nested `_rl5_checkpoint_resource_blobs`,
-  `rl5_checkpoint_ready`/`save_rl5_checkpoint`,resume admission and
-  `GroundMovement.restore_position` caller contracts. Extract only the needed
-  shared resource producer into an existing suitable module and migrate its
-  current caller if necessary; do not duplicate it or launch Tk to reuse it.
-- `replay/kotar_terminal.py`: existing explicit `save`,`--checkpoint-path`,
-  `--resume-checkpoint`,project-local path guarding and no-fallback conventions.
-- Existing configured save/name/PAK producers,GroundMovement default
-  movement759-distinct-detour-command and all consumed movement/terrain sources.
-  Identity must bind actual selected save,archives,name capture,occupancy file/id
-  and all other consumed movement inputs. Inspect actual APIs before choosing
-  resource keys; no hardcoded host paths or synthetic route world.
+- `replay/dialogue_entry.py`: EXISTING zemfira_target_marker(camera) and
+  zemfira_target_hit(x,y,camera),captured world/cell/entity/resource/provenance,
+  PORT_ONLY radius/viewport. The target is a fixed captured marker,not a sprite,
+  live actor pose,native hit radius or native talk distance.
+- `replay/input_play.py`: existing current-camera marker derivation and ordinary
+  click→hit→open_zemfira_dialogue path as caller reference. Do not copy geometry.
+- `replay/zemfira_terminal.py`: staged _enter,existing target-independent source
+  admission and shared effects,full snapshot,retained GroundMovement,camera
+  methods,party-repeat/authored-return distinction and strict checkpoint resume.
+  Add target readout to ordinary inspection;derive it from the live camera,
+  never persist a second marker/camera or confuse HERO1 with captured target2.
+- Existing configured save/name/PAKs and actual movement/terrain/occupancy sources;
+  retain their strict loader and path guards. No synthetic movement world.
 
-The existing codec is a SETTLED projection,not the complete terminal snapshot.
-Persist only its represented fields. Fresh delivery generation,entry counter,
-driver/tick clocks,idle route bookkeeping and diagnostics are process-local:
-define and document their fresh closed-boundary behavior,not fake exact restore.
-Represent only supported one-member source568/authored-return or post-add-back
-party-repeat/dismissed boundaries. Refuse other boundaries,including removed
-member with retained policy; never silently filter/drop retained policy/flags.
-Missing policy/flag remains missing,not code0/flag1. No native lifecycle inference.
+Inspect actual API and coordinate contracts first. Reuse supported producer;
+if it lacks a necessary input,produce/admit that input within this same outcome
+before implementation. Do not invent natural identity,proximity or pose.
 
-## Dependent work and observable consumer acceptance
+## Dependent work and observable intended-consumer acceptance
 
-1. Inspect codec/resource/restore and terminal boundary contracts; integrate an
-   explicit project-local checkpoint destination and resume option in the SAME
-   CLI. Without explicit save,quit/EOF must not write. Resume failure must not
-   publish a partial/fresh admitted session or fall back to ordinary startup.
-   Prepare and validate every representable component before publication.
-   Keep active dialogue and unsettled movement fail-closed for save. Reject a
-   decoded checkpoint outside the terminal's supported semantic subset.
-2. Actual configured stdin/stdout WRITER:run4391→4394→4443→9741/568,pan/follow
-   and walk through genuine intermediate to settled supported arrival. Explicitly
-   save at that source-close boundary. Actual FRESH READER of those bytes must
-   inspect identical represented position/fraction/cell/heading/camera/follow,
-   roster,overrides and code1/absent flag,then use current-camera walking and
-   ordinary re-entry. Restore through GroundMovement,not manual coordinate writes.
-3. Continue the reader through6645→899→900 remove/session4,15090 add-back and
-   PORT_ONLY dismiss. Save a SECOND settled one-member boundary with genuinely
-   nonempty session overrides and a changed camera/position. A SECOND FRESH
-   READER must retain those values and the named order,then walk and re-enter the
-   correct party-repeat page without duplicate member or reset. Compare each
-   represented field to the live writer,not a codec self-roundtrip. Record fresh
-   counter/clock behavior separately. No flag fabrication or AI-state consequence.
-4. While progressed state and an existing good checkpoint exist,an active-page
-   save and a one-shot real save-call failure must refuse with FULL supported
-   live snapshot equality and unchanged checkpoint bytes. Restore EXACT callable
-   and retry SAME ordinary save in SAME process;fresh reader must consume it.
-   Also disconnect ONLY the real restore-application edge BEFORE publication
-   in an actual terminal consumer process. Strict decoding remains active;refuse
-   without admission,restore EXACT callable,and retry ordinary resume in SAME
-   process before completing an intended-consumer continuation. Not merely
-   bypassing a setter,printing success or swapping the decoder/resolver.
-5. On ONE final finite pre/post-pinned product/observer/input revision,the actual
-   CLI loader must separately refuse corrupt/truncated checkpoint bytes and one
-   actually required configured source in GUARDED PROJECT COPIES. Preserve good
-   checkpoint bytes;restore exact bytes at SAME paths and use FRESH ordinary
-   readers to complete the supported continuation. No private-cache reset or
-   whole-resolver replacement. Retain actual argv/stdin/stdout/stderr/exits,
-   checkpoint digests,writer/reader field comparisons,full immediate refusal
-   comparisons,source reply keys and both callable identities.
+1. Integrate explicit `talk X Y` and current marker inspection in the SAME CLI.
+   Coordinates match existing `walk` unscaled viewport space. Use existing hit
+   producer with live movement.camera before ordinary staged _enter. Require a
+   closed/settled supported boundary;active-page,malformed,out-of-viewport and
+   genuine marker misses must refuse with FULL supported snapshot equality.
+   Miss must not turn into movement or an unconditional entry. Remove obsolete
+   `reenter` command/help/callers/contracts rather than keep a bypass alias.
+   Fresh initial startup admission stays explicit,not a natural-start claim.
+2. Actual configured stdin/stdout process:reach4391→4394→4443→9741/568,walk
+   through genuine intermediate/settled arrival,pan by enough that OLD marker
+   coordinates genuinely miss the current radius,inspect updated marker,refuse
+   that stale point unchanged,and hit the CURRENT marker to re-enter correctly
+   with code1/one member retained. Continue6645→899→900,hit through the ordinary
+   target path to15090 add-back,PORT_ONLY-dismiss,walk/follow and target again.
+   No duplicate member,reset order or fabricated policy flag. Compare actual
+   source reply keys and current-camera geometry,not literal success messages.
+3. Explicitly save a supported settled boundary,then a DISTINCT fresh ordinary
+   reader consumes those bytes,derives marker from restored camera,changes
+   camera and targets through `talk` to the correct source page. Compare live
+   represented writer/reader values;target readout must not mutate state.
+   Persistence codec/schema/profile remain unchanged;fresh counters stay fresh.
+4. In a progressed actual terminal consumer,disconnect ONLY the real hit/entry
+   connection BEFORE publication,retaining real source decoder and resolver.
+   Capture FULL immediate refusal snapshot equality;restore EXACT callable and
+   retry SAME ordinary talk command in SAME process through supported dialogue/
+   party continuation. Independently make the actual loader refuse one required
+   configured source ONLY in a GUARDED project copy;restore exact bytes at SAME
+   path and run a FRESH ordinary target route. No whole-resolver replacement,
+   private-cache reset,manual actor placement or state-seeding workaround.
+5. Join these dependent routes on one final finite product/observer/input
+   revision:retain actual argv/stdin/stdout/stderr/exits/PIDs,marker/current/stale
+   points,cameras,full refusal equality,source keys,callable identities and
+   checkpoint/source digests. Pin before FIRST and after LAST child the actual
+   product/observer/configuration/name/save/PAK and all consumed movement/
+   terrain/occupancy inputs. Keep failed attempts,unique outputs and honest
+   post-run documentation/test exceptions. Helpers/codec fixtures alone are
+   intermediate,not intended-consumer acceptance.
 
-Pin finite product/observer/configuration/name/selected-save/PAK/checkpoint and
-all consumed movement/terrain/occupancy inputs before FIRST and after LAST child.
-One-member supported boundaries suffice;empty roster,active-page persistence,
-whole snapshot or unmodeled world restore are NOT requirements. Helpers/tests
-alone are intermediate. Add only useful uncertain-boundary regressions,update
-affected contracts and replay/README.md;parent runs checks after owner work.
-No benchmark,import census,provenance framework or new continuation driver.
+These are dependent checkpoints,not five compulsory iterations. Default may
+repair local observer/query issues and follow dependencies within boundaries
+without review-per-obstacle. Add only useful uncertain-boundary regressions,
+migrate affected callers/tests and update replay/README.md. Parent runs checks
+after owners finish. No benchmark/import census/provenance framework.
 
-## Scope, review and safety
+## Scope, review, safety and lifecycle
 
-New foreground-free persistence capability on completed C071,not reopened C042
-original Tk both-scale/unconfigured/flag acceptance,not checkpoint-polishing its
-old matrix. C042 remains PARTIAL;C038 downstream AI,C041 native close,C062 L1_3,
-C063 save GUI,trade/travel/equipment/VM/audio and native identity stay parked.
-No schema/profile expansion,new serializer,Tk/desktop/attendance probe,native
-game/debugger,capture,role/driver/security change or new user approval gate.
-Selected HERO projection ID1 is not Zemfira/speaker;fixed captured occupancy and
-manual re-entry remain PORT_ONLY,not native camera/world/AI/formation/save parity.
+New foreground-free actor-selection interaction on completed C072,not renamed
+C033/C034/C041 native reply/close acceptance,C038 downstream AI,C042 checkpoint
+GUI matrix,C062 L1_3 movement or C063 save GUI. Prior verdicts remain unchanged.
+No native game/debugger,Tk/desktop/attendance probe,live actor tracking,AI/
+formation/combat/trade/travel/VM/audio or native save/world parity.
 
 Review early only on achieved outcome,materially invalidated route/scope,
 necessary protected-file change or repeated equivalent failures without useful
-in-plan alternative;mandatory before N/hard ceiling exceeded. Default may repair
-local harness/query issues and follow dependencies within target without
-review-per-obstacle. Optimization UNMEASURED,no benchmark objective.
+in-plan alternative;mandatory before N/hard ceiling exceeded. Optimization
+UNMEASURED. No user-only prerequisite or new authorization gate.
 
-Resolve paths through automation.host_paths;guard every intentional destination
-inside project_root,outside authoritative/legacy roots. Input interventions only
-guarded project copies;no runtime changes. STOP/pause/mode/single-primary/
-ownership/accounting/reporting stand;only operator clears STOP.
-UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled;no user prerequisite.
+Resolve through automation.host_paths;guard each intentional destination inside
+project_root,outside authoritative/legacy roots. Input interventions ONLY guarded
+project copies;no runtime changes. STOP/pause/mode/single-primary/accounting/
+reporting/ownership and selected native driver stand;only operator clears STOP.
+UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled;LOOP unchanged.
 
-Latest review:`reviews/review-RE-C071-r1.md` (`close_completed`).
-Verbatim C071r1 plan/ALL starts/reports and closure:`reviews/archive/RE-C071/`.
-Ready receipt:`reviews/transitions/RE-C071-to-RE-C072.json`. Default verifies
-actual strategist bridge and verify-transition,aligns sole factual NEXT at1292,
-activates,then completes ONE verified closed-C071 @task result from
-`reviews/archive/RE-C071/reporter-inputs.json` and acknowledges BEFORE begin1293.
+Latest review:`reviews/review-RE-C072-r1.md` (`close_completed`).
+Verbatim C072r1 plan/ALL starts/reports/closure:`reviews/archive/RE-C072/`.
+Ready receipt:`reviews/transitions/RE-C072-to-RE-C073.json`. Default verifies
+actual strategist bridge and verify-transition,aligns ONE factual NEXT at1296,
+activates,then completes/acknowledges ONE verified closed-C072 @task result from
+`reviews/archive/RE-C072/reporter-inputs.json` BEFORE begin1297.
 Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,activate,dispatch,
-start RE,run tests/builds/game or stage/commit. LOOP intentionally unchanged.
+start RE,run tests/builds/game or stage/commit. Whole project incomplete.

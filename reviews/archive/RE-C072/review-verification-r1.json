@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C072",
+  "review_path": "reviews/review-RE-C072-r1.md",
+  "review_sha256": "d6e51e11a063ba3ffa1f0c67252616f27f706c2dd11b4399618340afe338b1d8",
+  "method": "Offline structured artifact/hash review only; no tests/builds/game/research start. Execution claims are retained parent/consumer evidence, not reviewer reruns.",
+  "iterations": [
+    1293,
+    1294,
+    1295,
+    1296
+  ],
+  "recorded_outcomes": {
+    "1293": "partial",
+    "1294": "partial",
+    "1295": "partial",
+    "1296": "completed"
+  },
+  "canonical_report_body_sha256_verified_ids": [
+    1293,
+    1294,
+    1295,
+    1296
+  ],
+  "canonical_report_hash_method": "UTF-8 report body.strip(), universal newline read_text semantics, as workflow finish uses; verbatim archive preserves original bytes.",
+  "accepted_artifacts": [
+    {
+      "iteration": 1293,
+      "path": "runs/iteration1293-c072-checkpoint/attempt2/acceptance.json",
+      "sha256": "e08f2762d2a9de59fbeb2cc8d3b108aa2c339ed92adec916bc2d18291465ca9b",
+      "status": "PASS_SOURCE568_FRESH_PROCESS_RESTORE_AND_CONTINUATION",
+      "execution_pre_post_pins_equal": true
+    },
+    {
+      "iteration": 1294,
+      "path": "runs/iteration1294-c072-party-checkpoint/attempt3/acceptance.json",
+      "sha256": "a76fbc6e11f046efc836db9955fb199ef365c2bd0e2195c4a96b9c4c5faf0158",
+      "status": "PASS_SECOND_OVERRIDE_BOUNDARY_FRESH_PROCESS_RESTORE_AND_PARTY_REPEAT",
+      "execution_pre_post_pins_equal": true
+    },
+    {
+      "iteration": 1295,
+      "path": "runs/iteration1295-c072-checkpoint-faults/attempt4/acceptance.json",
+      "sha256": "a78883a9054849708ae052557769b38a1475e56af881ca83db908417403d0919",
+      "status": "PASS_SAVE_REFUSAL_ATOMIC_FAILURE_RETRY_AND_RESTORE_EDGE_RETRY",
+      "execution_pre_post_pins_equal": true
+    },
+    {
+      "iteration": 1296,
+      "path": "runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json",
+      "sha256": "05e30b691025557af569c9af33f78bee7d2cae5ec7a66c71cc7e4f8e0db4ac32",
+      "status": "PASS_CORRUPT_TRUNCATED_AND_REQUIRED_SOURCE_REFUSAL_RESTORE_RETRY",
+      "execution_pre_post_pins_equal": true
+    }
+  ],
+  "final_matrix_exit_codes": [
+    2,
+    0,
+    2,
+    0,
+    2,
+    0
+  ],
+  "final_matrix_process_ids": [
+    20188,
+    16020,
+    4384,
+    3256,
+    21800,
+    7208
+  ],
+  "current_file_pin_population": "Final1296 product/test, observers, configuration, extra observer/docs, checkpoints and guarded input file maps; resource virtual identities excluded from this current-file count.",
+  "current_file_pin_count": 39,
+  "current_file_pin_matches": 37,
+  "current_file_pin_checks": [
+    {
+      "category": "product_code_sha256",
+      "path": "automation/host_paths.py",
+      "expected_sha256": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "actual_sha256": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/cs_dialogue.py",
+      "expected_sha256": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "actual_sha256": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/dialogue_delivery.py",
+      "expected_sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "actual_sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/dialogue_entry.py",
+      "expected_sha256": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "actual_sha256": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/dialogue_text.py",
+      "expected_sha256": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "actual_sha256": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/ground_movement.py",
+      "expected_sha256": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "actual_sha256": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/ground_routes.py",
+      "expected_sha256": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+      "actual_sha256": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/host_data.py",
+      "expected_sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "actual_sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/input_play.py",
+      "expected_sha256": "a02aa2a5670f4f3a9c720d86e14b0f7cd7e64703dd36a9c1f4f437a625cf625e",
+      "actual_sha256": "a02aa2a5670f4f3a9c720d86e14b0f7cd7e64703dd36a9c1f4f437a625cf625e",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/interaction.py",
+      "expected_sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "actual_sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/pak_reader.py",
+      "expected_sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "actual_sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/party.py",
+      "expected_sha256": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "actual_sha256": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/rl5_checkpoint.py",
+      "expected_sha256": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+      "actual_sha256": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/save_reader.py",
+      "expected_sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "actual_sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "replay/zemfira_terminal.py",
+      "expected_sha256": "7a6d1b9515e095f4391ee1f97edc31b70366c0afc79115d3af31a212a90a1228",
+      "actual_sha256": "7a6d1b9515e095f4391ee1f97edc31b70366c0afc79115d3af31a212a90a1228",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "tests/run_all.py",
+      "expected_sha256": "43379524ab42de552f7a1b795fee49eb32f2f3adc6787fab1b09814362083cfe",
+      "actual_sha256": "43379524ab42de552f7a1b795fee49eb32f2f3adc6787fab1b09814362083cfe",
+      "matches": true
+    },
+    {
+      "category": "product_code_sha256",
+      "path": "tests/test_zemfira_terminal.py",
+      "expected_sha256": "17268be4d22f61ed58754abddfe29ff2debb982e2de3022719bac49d31c54522",
+      "actual_sha256": "d1b5a186fc51a65631a3c884bf4b573a2e0bc2fb67d278ddd864f2f7932e8be7",
+      "matches": false
+    },
+    {
+      "category": "observer_code_sha256",
+      "path": "runs/iteration1293-c072-checkpoint/acceptance.py",
+      "expected_sha256": "5a96ea0d38310c09f68a03a151154e7955d42786a12d09a2fbf798511b88e3ae",
+      "actual_sha256": "5a96ea0d38310c09f68a03a151154e7955d42786a12d09a2fbf798511b88e3ae",
+      "matches": true
+    },
+    {
+      "category": "observer_code_sha256",
+      "path": "runs/iteration1294-c072-party-checkpoint/acceptance.py",
+      "expected_sha256": "ca50bac110772d92e09e024b9a7aa49e332af10cfc3e0847bca4fabbfa6b87c3",
+      "actual_sha256": "ca50bac110772d92e09e024b9a7aa49e332af10cfc3e0847bca4fabbfa6b87c3",
+      "matches": true
+    },
+    {
+      "category": "observer_code_sha256",
+      "path": "runs/iteration1295-c072-checkpoint-faults/acceptance.py",
+      "expected_sha256": "49eb8dbeefe15d4b2ae87499519641a96200b1c4d475035c23b6b38f19fd6c10",
+      "actual_sha256": "49eb8dbeefe15d4b2ae87499519641a96200b1c4d475035c23b6b38f19fd6c10",
+      "matches": true
+    },
+    {
+      "category": "configuration_sha256",
+      "path": "local/host.json",
+      "expected_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "actual_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "matches": true
+    },
+    {
+      "category": "observer_extra_sha256",
+      "path": "replay/README.md",
+      "expected_sha256": "a32c3ca6e5c09e9df0a47e25b53e0a9a4c71b8c2fcc7a4b0333870f3fe71fec9",
+      "actual_sha256": "a0d77e961d93d867644075a8f87ec31b6419408ffe87e120c4265bed91dfe70b",
+      "matches": false
+    },
+    {
+      "category": "observer_extra_sha256",
+      "path": "runs/iteration1292-c071-camera-navigation/acceptance.py",
+      "expected_sha256": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+      "actual_sha256": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+      "matches": true
+    },
+    {
+      "category": "observer_extra_sha256",
+      "path": "runs/iteration1296-c072-final-loader-matrix/acceptance.py",
+      "expected_sha256": "675d65d39e2e235dadae97983396546a73c044216873bc52ed3c25d9d3d57bc7",
+      "actual_sha256": "675d65d39e2e235dadae97983396546a73c044216873bc52ed3c25d9d3d57bc7",
+      "matches": true
+    },
+    {
+      "category": "checkpoint_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-final-loader-matrix\\attempt3\\party-repeat-checkpoint.json",
+      "expected_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+      "actual_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+      "matches": true
+    },
+    {
+      "category": "checkpoint_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-final-loader-matrix\\attempt3\\preserved-good-checkpoint.json",
+      "expected_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+      "actual_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Data\\levels.pak",
+      "expected_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "actual_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Data\\scripts.pak",
+      "expected_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "actual_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Data\\sdb.pak",
+      "expected_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "actual_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot0.sav",
+      "expected_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "actual_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot1.sav",
+      "expected_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "actual_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot2.sav",
+      "expected_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "actual_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot3.sav",
+      "expected_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "actual_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot4.sav",
+      "expected_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "actual_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot5.sav",
+      "expected_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "actual_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot6.sav",
+      "expected_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "actual_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot7.sav",
+      "expected_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "actual_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot8.sav",
+      "expected_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "actual_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "matches": true
+    },
+    {
+      "category": "guarded_input_sha256",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1296-c072-guarded-authoritative-copy-attempt3\\Saves\\slot9.sav",
+      "expected_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "actual_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "matches": true
+    }
+  ],
+  "exceptions": {
+    "tests/test_zemfira_terminal.py": "Documented post-run unchanged-corrupt-candidate regression; not a changed production implementation or executed observer.",
+    "replay/README.md": "Documented post-run result/acceptance entry."
+  },
+  "fault_gate_verification": {
+    "save_event_kinds": [
+      "active_page",
+      "atomic_replace_failure",
+      "ordinary_retry"
+    ],
+    "save_real_callable_unchanged": true,
+    "save_exact_replace_restored": true,
+    "restore_first_main_returncode": 2,
+    "restore_first_stdout_empty": true,
+    "restore_candidate_snapshot_equal": true,
+    "restore_exact_callable_before_retry": true,
+    "restore_retry_returncode": 0,
+    "prior_callable_identity_checks": {
+      "os.replace_exact_callable_restored_after_run": true,
+      "save_callable_identity_unchanged": true,
+      "GroundMovement.restore_position_restored_before_retry": true,
+      "GroundMovement.restore_position_restored_after_run": true,
+      "load_checkpoint_identity_unchanged_before_retry": true,
+      "load_checkpoint_identity_unchanged_after_run": true
+    }
+  },
+  "failed_final_attempts": {
+    "attempt1": {
+      "path": "runs/iteration1296-c072-final-loader-matrix/attempt1/acceptance.json",
+      "sha256": "f92eaaab569b36a16f07257b55497df0564835978d9996b54e226708bc959aa8",
+      "artifact_status": "FAIL",
+      "reason": "Missing PID KeyError after first refusal/recovery; cleanup retained."
+    },
+    "attempt2": {
+      "path": "runs/iteration1296-c072-final-loader-matrix/attempt2/acceptance.json",
+      "sha256": "ff68ee5d5e2472ade51e4cdc4f239bc39f3ed5f900bd57ca99906d93f8737a6c",
+      "artifact_status": "PASS_CORRUPT_TRUNCATED_AND_REQUIRED_SOURCE_REFUSAL_RESTORE_RETRY",
+      "process_outcome": "Parent-recorded exit1 after writing PASS artifact; tuple/list JSON finalizer failure. Not accepted final run."
+    }
+  },
+  "acceptance_met": true,
+  "project_complete": false,
+  "optimization": "UNMEASURED"
+}

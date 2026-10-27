@@ -457,26 +457,42 @@ camera/follow/dialogue gates/manual re-entry remain PORT_ONLY. No dynamic world/
 AI/formation/native camera/save parity or general post-mutation rollback.
 Review:`reviews/review-RE-C071-r1.md`;archive:`reviews/archive/RE-C071/`.
 
-**Selected RE-C072r1/G5,N4**,baseline/review1292,zero starts,next1293/by1296.
-Explicit save/FRESH-process resume of SAME foreground-free companion terminal:
-existing RL_5 schema2 codec and atomic writer,exact required-input producer,
-supported one-member settled source568 and nonempty post-party boundaries.
-Persist represented world/fraction/cell/heading/camera/follow,roster/overrides/
-named order/flags;actual separate readers continue movement and dialogue without
-reset/duplicate. Reuse GroundMovement.restore_position and existing terminal
-path/CLI conventions,share resource producer rather than copy;no new serializer/
-schema. Fresh counters/clocks/transient route are documented,not false exact
-snapshot parity. Refused active/save-edge preserves FULL live state and good
-bytes;restore-edge pre-publication refusal/exact callable SAME-process retry,
-separate real corrupt-checkpoint/guarded-source refusal/exact restoration/FRESH
-continuation. Finite final pins and actual process evidence,not codec fixtures.
-New terminal capability,NOT reopened C042 viewer acceptance or native saves;
-old PARTIAL verdicts unchanged. No desktop/native/attendance campaign.
-Ready receipt:`reviews/transitions/RE-C071-to-RE-C072.json`;default verifies
-actual bridge/transition,aligns sole NEXT,activates and completes ONE verified
-closed-C071 result using `reviews/archive/RE-C071/reporter-inputs.json`
-BEFORE begin1293. Role/driver/STOP unchanged,no new user prerequisite/approval.
-LOOP unchanged;UA IDs retained. Optimization UNMEASURED;whole project incomplete.
+**RE-C072 CLOSED COMPLETED finalr1/G5**,acceptance_met:true,1293–1296=4/10.
+PARTIAL1293–1295,COMPLETED1296;four starts/reports,none unfinished;baseline/
+review1292,N4,4/4 interval,six ceiling starts unused. SAME foreground-free
+terminal uses EXISTING RL_5 schema2/profile/atomic writer and shared actual-input
+identity. Two actual settled writers/FRESH readers retain represented position/
+fraction/cell/heading/camera/follow,one member,code1/absent flag and nonempty
+post-party overrides;continue current-camera walking/re-entry without duplicate.
+Active-save and real os.replace failure preserve FULL live snapshot/good bytes;
+EXACT callable restored,SAME-process ordinary save retry/FRESH reader accepted.
+Strict decode→actual restore_position pre-publication fault returns2/no admission,
+EXACT restore/SAME-process ordinary resume retry continues. Final six actual CLI
+children exit[2,0,2,0,2,0]:corrupt/truncated checkpoints and guarded required slot1
+refuse;exact SAME-path bytes restored;three FRESH readers continue[59,71]/15090.
+All accepted execution pre/post pins match;current39 checked FILE pins:37 match,
+documented post-run test/README exceptions. Production/observers match. Parent
+focused10/full591 recorded,not reviewer rerun/speedup. Retained harness failures
+include wrong import-object fault hook,missing PID and JSON tuple/list finalizer;
+attempt2 behavioral PASS artifact is NOT a successful finalizer exit.
+Calculated CAPTURED/ADMITTED/PORT_ONLY,not native identity/world/AI/save parity;
+C042 and other PARTIAL verdicts unchanged. Whole project incomplete.
+Review:`reviews/review-RE-C072-r1.md`;archive:`reviews/archive/RE-C072/`.
+
+**Selected RE-C073r1/G2,N3**,baseline/review1296,zero starts,next1297/by1299.
+SAME companion terminal replaces unconditional reenter with current-camera
+`talk X Y`,reusing EXISTING dialogue_entry.zemfira_target_marker/hit and staged
+entry/effects. Inspect fixed captured marker with explicit PORT_ONLY geometry;
+walk/pan/follow→stale miss/current hit→party continuation→save/FRESH reader
+targeting is ONE outcome. Full unchanged refusal,connection-only exact-callable
+SAME-command retry and independent guarded real-loader SAME-path restoration/
+FRESH route join actual terminal consumer proof on finite final pins. No new
+codec/marker persistence/native proximity/actor tracking or retrospective GUI
+acceptance. Role/driver/STOP unchanged,no new user prerequisite/approval.
+Ready receipt:`reviews/transitions/RE-C072-to-RE-C073.json`;default verifies bridge/
+transition,aligns ONE NEXT at1296,activates,then completes ONE verified closed-C072
+result from `reviews/archive/RE-C072/reporter-inputs.json` BEFORE begin1297.
+LOOP unchanged;UA IDs retained. Optimization UNMEASURED;project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

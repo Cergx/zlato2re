@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C072",
+  "active_cycle": "RE-C073",
   "last_transition": {
-    "id": "RE-C071-to-RE-C072",
-    "receipt": "reviews/transitions/RE-C071-to-RE-C072.json"
+    "id": "RE-C072-to-RE-C073",
+    "receipt": "reviews/transitions/RE-C072-to-RE-C073.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C072",
-    "reason": "N4 interval exhausted after Iteration1296; final Step5 acceptance passed, and an independent executable cycle decision is required before Iteration1297.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

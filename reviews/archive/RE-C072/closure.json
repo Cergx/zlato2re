@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C072",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1293,
+    1296
+  ],
+  "iterations": [
+    1293,
+    1294,
+    1295,
+    1296
+  ],
+  "counted_starts": 4,
+  "finalized_reports": 4,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1296
+  ],
+  "partial_iteration_ids": [
+    1293,
+    1294,
+    1295
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1293,
+      "iteration_id": "Iteration1293",
+      "cycle_id": "RE-C072",
+      "started_utc": "2026-10-27T14:28:12.245402+00:00"
+    },
+    {
+      "iteration": 1294,
+      "iteration_id": "Iteration1294",
+      "cycle_id": "RE-C072",
+      "started_utc": "2026-10-27T15:30:07.091793+00:00"
+    },
+    {
+      "iteration": 1295,
+      "iteration_id": "Iteration1295",
+      "cycle_id": "RE-C072",
+      "started_utc": "2026-10-27T15:51:42.919659+00:00"
+    },
+    {
+      "iteration": 1296,
+      "iteration_id": "Iteration1296",
+      "cycle_id": "RE-C072",
+      "started_utc": "2026-10-27T16:23:42.401769+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1293": "partial",
+    "1294": "partial",
+    "1295": "partial",
+    "1296": "completed"
+  },
+  "baseline_iteration": 1292,
+  "review_baseline": 1292,
+  "N": 4,
+  "interval_started_iterations": [
+    1293,
+    1294,
+    1295,
+    1296
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 0,
+  "unused_cycle_starts": 6,
+  "stale_preamble_reconciliation": "Verbatim archived plan/report preambles retain their historical zero-start snapshot; canonical starts/final reports above are the actual closure population.",
+  "failed_harness_attempts_within_iteration": {
+    "1293": [
+      "Setup import path failure before children",
+      "Prompt-prefixed output parser failure after writer/reader exit0"
+    ],
+    "1294": [
+      "Wrong expected refusal diagnostic; actual writer/reader completed"
+    ],
+    "1295": [
+      "Attempt1 patched replay.ground_movement rather than exact terminal.GroundMovement; real restore not disconnected"
+    ],
+    "1296": [
+      "Attempt1 missing child PID KeyError; partial route/cleanup retained",
+      "Attempt2 six behavioral arms passed and PASS JSON written, but process finalizer exited1 on tuple/list comparison; NOT accepted final run"
+    ]
+  },
+  "failed_review_dispatch": "Prior bridge20261027T165642Z-5a02d293 timed out exit124 with no verified result; assignment reports no surviving process/children and no owner edits. This fresh review resumes the same pending checkpoint, not an RE start.",
+  "outcome": "Accepted explicit settled checkpoint/fresh-process continuation in the existing companion terminal through the existing RL_5 schema2 codec. Both live-writer/fresh-reader boundaries, nonempty party overrides, full-state/good-byte save failures and exact same-process retry, real strict-decode/restore-application refusal and exact same-process retry, final corrupt/truncated and guarded required-source refusals/exact same-path restoration/three fresh continuations supported. All accepted execution pre/post pins match; current39 checked file pins37 match with documented post-run test/README exceptions. Captured/admitted calculated PORT_ONLY,not native world/AI/identity/save parity. Whole project incomplete.",
+  "review_path": "reviews/review-RE-C072-r1.md",
+  "review_sha256": "d6e51e11a063ba3ffa1f0c67252616f27f706c2dd11b4399618340afe338b1d8",
+  "verification_path": "reviews/archive/RE-C072/review-verification-r1.json",
+  "verification_sha256": "4bcbb3311785f821288515e5abb132cb0db7223dc2bc718ba2342cc293f660a1",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C072/task-plan-r1.md",
+      "sha256": "4a1771a6558cbadb31cec5ed023e2acb33f5a1e425ad600643b9c613ad04f2d4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C072/iteration-reports.md",
+      "sha256": "fe62e526852e81d4b9c1ddca209338fc28d8ceac05c4b7dc79143760f9fc9e85"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C073"
+}

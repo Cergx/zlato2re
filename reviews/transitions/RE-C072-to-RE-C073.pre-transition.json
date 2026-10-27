@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "archives_verified_successor_written_reports_not_reset_yet",
+  "transition_id": "RE-C072-to-RE-C073",
+  "closed_cycle": "RE-C072",
+  "next_cycle": "RE-C073",
+  "review_path": "reviews/review-RE-C072-r1.md",
+  "review_sha256": "d6e51e11a063ba3ffa1f0c67252616f27f706c2dd11b4399618340afe338b1d8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C072/task-plan-r1.md",
+      "sha256": "4a1771a6558cbadb31cec5ed023e2acb33f5a1e425ad600643b9c613ad04f2d4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C072/iteration-reports.md",
+      "sha256": "fe62e526852e81d4b9c1ddca209338fc28d8ceac05c4b7dc79143760f9fc9e85"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C072/closure.json",
+      "sha256": "1ce98997defcaaf474ee6750f2f7d627f0b0460cb3a606bb48526ab88d411975"
+    }
+  ],
+  "pre_reset_verification": "reviews/archive/RE-C072/pre-reset-verification.json",
+  "pre_reset_sha256": "b9169b71432b1d2a13aee71cf18f9b94da89b6d8d120d241bce54bdca05dc1e7",
+  "state_high_water": 1296,
+  "pending_review_preserved": true,
+  "reporting_not_created_by_reviewer": true,
+  "next_plan_sha256": "395d2909a7c10b3406eaa46aa678707599e7208a8a275ca62ebbcf58dc5aa0d1",
+  "recovery": "Archives are immutable and verified. Finish successor reports initialization, then write ready receipt last. Default alone verifies/applies activation and dispatches one closed-cycle reporter."
+}
