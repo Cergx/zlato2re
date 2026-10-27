@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C062-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C062",
+  "next_cycle": "RE-C062",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "reviewed_revision": 2,
+  "next_revision": 3,
+  "next_type": "Bounded movement-to-progression gameplay integration",
+  "global_milestone": "G2",
+  "baseline_iteration": 1261,
+  "review_budget": 3,
+  "review_baseline": 1268,
+  "preserved_iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268
+  ],
+  "partial_iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 3,
+  "prior_review_interval_starts": [
+    1266,
+    1267,
+    1268
+  ],
+  "prior_interval_budget": 3,
+  "unused_prior_interval_starts": 0,
+  "first_unused_iteration": 1269,
+  "review_by_iteration": 1271,
+  "review_path": "reviews/review-RE-C062-r2.md",
+  "review_sha256": "60ad9b0d12ba462c141f948da9f25716c884fc9a8e4da49511791d3a7c772e36",
+  "disposition_path": "reviews/archive/RE-C062/revision2-closure.json",
+  "disposition_sha256": "3a2bb969d0a1660027989822d85cf5f717a041aa05c0883e764540df5b8782df",
+  "next_plan_sha256": "4b1a1276924966d75df6b4186735fbba98cfec4b0b6f2bfea06a9260dc07c9ac",
+  "global_plan_sha256": "7a7d582b987b5ac9714223da69ee462035969e224682060fbaafcdea3ea06187",
+  "user_actions_sha256": "a06bd2f7152c38ad854328624834fafd453ac6df5f4e299d78f65f9efdfb44e1",
+  "reports_sha256": "806cafbc505caa6cb52db3eb2cc16a140c7c94fefafec206fdfded35e1bf8269",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C062/task-plan-r2.md",
+      "sha256": "df87284b96f0ef10b6adcca55743ec53393d639751037d8a430cc73f2e53ba43"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C062/iteration-reports-through-r2.md",
+      "sha256": "289a18fcf1bbe92a12a8e8f18a7ef20f3d4061c0dc74c7fc11bbd4f1b89e6091"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C062/revision2-closure.json",
+      "sha256": "3a2bb969d0a1660027989822d85cf5f717a041aa05c0883e764540df5b8782df"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C062-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "6ad0271a8e7207b93fa6df68d8d68f5953828411202560d219a2dc9b443560f6",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "application_owner": "default",
+  "unresolved_user_blocker": null,
+  "unresolved_acceptance_gates": [
+    "Actual finite L1_3 terrain/state/query input and connected supported movement subset",
+    "Production image/crop/world scale conversion and target-reachable ordinary delivery at both scales",
+    "Same-owner earned1019/dated Journal/post-earn movement/item/pan final serial consumer",
+    "Movement-only loss/exact restoration/fresh retry and real L1_3 live-source refusal/exact-byte restore/retry at both scales",
+    "Complete finite consumed-input pins and foreground/timer/audio/cursor finalization"
+  ],
+  "state_alignment": [
+    "Keep factual high-water1268 and all seven PARTIAL starts1262-1268; original baseline1261.",
+    "Sole NEXT C062r3/G2/N3, review1268, cycle7/10, next1269, review by1271/hard ceiling: connected finite actual producer and scale join first, then original earned consumer.",
+    "Remove stale second Current NEXT at1262; qualify r2 producer/ordinary input/scale2/Quit/source recovery without rewriting canonical reports.",
+    "Preserve prior partial verdicts and acknowledged reporting, pending review until parent verification/application, and live STOP/pause/single-primary gates."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C062-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C062-r2-to-r3.json"
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md"
+  ],
+  "created_paths": [
+    "reviews/review-RE-C062-r2.md",
+    "reviews/archive/RE-C062/task-plan-r2.md",
+    "reviews/archive/RE-C062/iteration-reports-through-r2.md",
+    "reviews/archive/RE-C062/revision2-closure.json",
+    "reviews/transitions/RE-C062-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C062-r2-to-r3.json"
+  ],
+  "unchanged_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9a06af1eb0783a5dc7c3d5e923e85f88f4d73a5d204d4d9027260f781a73a848",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "e0864f25a9fcc40ff8afd132139d53d11bc1937f2f7b9c3c3a4c53fc531b63b5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "e76f7cafdb769321102af220e6ebc432c653feb0fc3d2bd7710bf18637ca12e6",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66",
+    "replay/l13_movement.py": "d3c8fcc279ef202614cda38b781bbc0ee9104963e759cc242ecb22c9f0ee24b1",
+    "replay/input_play.py": "660dfee4a36f99b0c8d82d55948b6db5adbe46c5f6c38cbc86c90f44d3d93c13",
+    "replay/README.md": "24a489005d6d6bea4850d310879ad652b4d8b3b7dc20b0a70f8f057cff02a250",
+    "evidence/product-iteration-1266.json": "9e92fae3a8dc3544e467bb27d0269f98b19ca85d3082bf879734afb62dd8ae40",
+    "evidence/product-iteration-1267.json": "fb5f73ec13ca55e3c5a4cdf527edb56283f68e3b3adac63f9b313f0fd3d0aa3a",
+    "evidence/product-iteration-1268.json": "8c19a748ead4195df14eab1158305bd468e5af7e557695cac6c91360c36b1029"
+  },
+  "verification": {
+    "verbatim_archives_match_pre_revision_hashes": true,
+    "reports_after_metadata_byte_identical": true,
+    "seven_unique_starts_and_partial_reports_preserved": true,
+    "no_unfinished_iterations": true,
+    "plan_report_budget_baseline_revision_agree": true,
+    "source_preimage_matches_current_timing_file": true,
+    "workflow_status_observed": "review_pending",
+    "selected_artifacts_source_screenshots_read": true,
+    "tests_builds_formatters_run": false,
+    "game_debugger_or_new_re_started": false,
+    "workflow_revision_applied": false,
+    "git_staging_or_commit": false
+  },
+  "role_proof": "This receipt is not role-execution proof. Parent independently verifies actual bridge role invocation, specialist definition identity, successful execution, actual usage and nonempty result."
+}

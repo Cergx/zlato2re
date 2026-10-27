@@ -300,32 +300,32 @@ No RE or implementation attempted,no gameplay added. Original plan/reports/
 criteria archived verbatim:reviews/archive/RE-C061/. Genuine outcome replacement,
 not bootstrap or in-cycle revision;its required unique closed-C061 result is acknowledged.
 
-**Active RE-C062r2/G2,N3**, original baseline1261, review baseline1265.
-R1 spent4/4 starts1262–1265, all PARTIAL; cycle4/10, no unfinished IDs.
-Next interval at most1266–1268; review by1268 or standing early criterion.
-Same coherent ordinary L1_3 movement→admitted Kotar→earned owner/item/dated
-Journal outcome; original acceptance unchanged, no cycle rename or reporting.
-Native1262/1263 give same-actor accepted post-rally destinations, not a recovered
-terrain producer or arbitrary direct/reverse adjacency. The command-time crop
-still uses RL_5 coordinates outside the L1_3 actor. Current mover hardcodes
-edges and imports RL_5 timing; bounded calculated motion exists as a PORT_ONLY
-prototype, not supported native movement integration. Native admission/identity,
-world restoration, occupancy/planner/AI and proximity-triggered entry stay open.
-1264/1265 real-Tk manifests pass their internal checks, but observers issue
-direct mover calls;1265 invokes Kotar programmatically, and both destroy roots
-while marking quit_clicked. Ordinary input mapping/dialogue guards/visible
-Quit and final linked earning/item/Journal/pan/source-recovery remain unverified.
-Revise approach: repair actual finite movement-input/domain/mapping join first,
-remove unsupported edges/labels, then exercise supported caller integration and
-the complete serial both-scale ordinary consumer. Bounded terrain-only support
-is sufficient; no entire navigation subsystem or renamed C020 provider census.
-Review:reviews/review-RE-C062-r1.md; verbatim r1 inputs/disposition:
-reviews/archive/RE-C062/. Ready in-cycle receipt:
-reviews/transitions/RE-C062-r1-to-r2.json. Default verifies bridge then
-verify-revision/revise; no activate, report reset or closed-cycle reporter.
-C061 zero-start supersession/C060/C059 reporting remains acknowledged.
-All earlier verdicts/accounting, STOP/pause/single-primary/authorization gates
-unchanged. No user prerequisite; optimization UNMEASURED; LOOP unchanged.
+**Active RE-C062r3/G2,N3**, original baseline1261, review baseline1268.
+R1 spent4/4 starts1262–1265; r2 spent3/3 starts1266–1268, all seven PARTIAL;
+cycle7/10, no unfinished IDs. Final available interval at most1269–1271,
+review by1271 or standing early criterion; at10/10 honest closure, no rename.
+Same ordinary L1_3 movement→admitted Kotar→earned owner/item/dated Journal
+outcome and original acceptance. 1266's edge pruning/provenance split and mapping
+repair are useful PORT_ONLY prototype corrections, not recovered terrain/query
+inputs. Default279/71→280/71 ends at a dead end; post-earn movement needs a
+connected independently supported subset, not guessed reverse/reset/teleport.
+1266–1268 handler-path mainloops pass limited internal checks, but retain synthetic
+input/direct-handler fallback and Button.invoke. Scale2 recorded x967 is outside
+the roughly495px displayed image; production crop/world scale join needs repair.
+1268 adds scale1 command-disconnect/restore/retry; its corrupted RL_5 cadence
+file stops construction before a session, not live L1_3 source refusal/recovery.
+Owner/item/Journal/pan chain, second distinct arrival and final both-scale matrix
+remain unmet. Revise approach: actual finite connected producer/caller first,
+then one retained actual-input consumer through earning and continuation.
+No full navigation subsystem, renamed C020 census or acceptance reduction.
+Native admission/identity, world restoration, occupancy/AI and proximity entry
+remain unsupported. Prior1264/1265 and r2 evidence qualifications are preserved.
+Review:reviews/review-RE-C062-r2.md; verbatim r2 inputs/disposition:
+reviews/archive/RE-C062/. Ready revision:reviews/transitions/RE-C062-r2-to-r3.json.
+Default verifies bridge then verify-revision/revise; no activate, report reset
+or closed-cycle reporter. C061/C060/C059 acknowledged reporting stays historical.
+All prior verdicts/accounting and STOP/pause/single-primary gates unchanged.
+No user prerequisite; optimization UNMEASURED; LOOP unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
