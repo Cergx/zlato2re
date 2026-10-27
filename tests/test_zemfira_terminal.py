@@ -78,8 +78,6 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertIn('Applied generated reply 0x238', output)
         self.assertIn('Phrase 0x112A: Конечно. Что ты хотел?', output)
         self.assertIn('Phrase 0x260D: Хорошо, я так и сделаю.', output)
-        self.assertIn('reply 0x116E] [not offered:', output)
-        self.assertIn('reply 0x1196] [not offered:', output)
         self.assertIn('Phrase 0x383: Как скажешь, Cergx . Только возвращайся, ладно?',
                       output)
         self.assertEqual(output.count('Phrase 0x376:'), 2)
@@ -137,6 +135,74 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertEqual(page_records[6]['keys'], [15090, 15088])
         self.assertEqual(page_records[7]['keys'], [15090, 15088])
 
+
+    def test_actual_process_orders_cancel_and_party_continuity_after_movement(self):
+        probe = ZemfiraTerminalSession()
+        stream = io.StringIO()
+        for row in (3, 1, 1):
+            probe._choose(row, stream)
+        probe._walk('walk 514 331', stream)
+        probe._camera_command('pan -20 0', stream)
+        talk = _current_talk_command(probe)
+        commands = (
+            '3\n1\n1\nwalk 514 331\npan -20 0\ninspect\n%s\n'
+            '3\n2\ninspect\n1\ninspect\n%s\n3\n3\ninspect\n'
+            '%s\n3\n1\ninspect\n1\ninspect\n%s\n2\n1\ninspect\n'
+            '%s\ninspect\ndismiss\n%s\ninspect\ndismiss\ninspect\nquit\n'
+        ) % (talk, talk, talk, talk, talk, talk)
+        completed = _run_terminal(commands)
+        self.assertEqual(completed.returncode, 0,
+                         completed.stdout + completed.stderr)
+        self.assertEqual(completed.stderr, '')
+        self.assertIn('Walk settled arrival (PORT_ONLY): ', completed.stdout)
+        self.assertIn('Applied generated reply 0x116E', completed.stdout)
+        self.assertIn('Applied generated reply 0x1196', completed.stdout)
+        self.assertIn('Applied generated reply 0x115B', completed.stdout)
+
+        def records(label, trailing_period=False):
+            result = []
+            for line in completed.stdout.splitlines():
+                if label not in line:
+                    continue
+                payload = line.split(label, 1)[1]
+                if trailing_period:
+                    self.assertTrue(payload.endswith('.'), payload)
+                    payload = payload[:-1]
+                result.append(json.loads(payload))
+            return result
+
+        policies = records('Stored policy/readback: ', True)
+        pages = records('Current page payload: ')
+        movement = records('Movement (read-only): ', True)
+        self.assertEqual([len(policies), len(pages), len(movement)], [10, 10, 10])
+        self.assertIsNone(pages[0])
+        self.assertEqual(pages[1]['keys'], [4512, 568])
+        self.assertIsNone(pages[2])
+        self.assertIsNone(pages[3])
+        self.assertEqual(pages[4]['keys'], [9741, 568])
+        self.assertIsNone(pages[5])
+        self.assertIsNone(pages[6])
+        self.assertEqual(pages[7]['keys'], [15090, 15088])
+        self.assertEqual(pages[8]['keys'], [15090, 15088])
+        self.assertIsNone(pages[9])
+        self.assertEqual(policies[1]['policy_code'], 0)
+        self.assertEqual(policies[1]['state_flag'], 1)
+        self.assertEqual(policies[1]['readback']['readback'], 'NO_POLICY')
+        self.assertEqual(policies[1]['readback']['decision'], 'FLEE')
+        self.assertEqual(policies[3]['policy_code'], 0)
+        self.assertEqual(policies[3]['state_flag'], 1)
+        self.assertEqual(policies[4]['policy_code'], 1)
+        self.assertEqual(policies[4]['state_flag'], 1)
+        self.assertEqual(policies[4]['readback']['readback'], 'POLICY_SET')
+        self.assertFalse(policies[4]['readback']['decision_supported'])
+        self.assertEqual(policies[6]['active_in_roster'], False)
+        self.assertTrue(policies[7]['active_in_roster'])
+        self.assertEqual(policies[7]['state_flag'], 1)
+        self.assertTrue(policies[8]['active_in_roster'])
+        self.assertEqual(policies[8]['state_flag'], 1)
+        self.assertEqual(movement[0]['current_cell'], [57, 69])
+        self.assertEqual(movement[0]['camera'], [156, 294])
+        self.assertFalse(movement[0]['moving'])
 
     def test_talk_requires_current_marker_and_refuses_atomically(self):
         session = ZemfiraTerminalSession()
@@ -324,15 +390,99 @@ class ZemfiraTerminalTests(unittest.TestCase):
         session._print_help(stream)
         self.assertEqual(session.snapshot(), read_only)
 
-    def test_other_authored_targeting_rows_remain_unoffered_atomically(self):
+    def test_do_not_fight_effect_ablation_is_atomic_and_retryable(self):
         session = ZemfiraTerminalSession()
         stream = io.StringIO()
         session._choose(3, stream)
-        self.assertEqual(session.offered_keys, (4443,))
         before = session.snapshot()
-        for row in (2, 3):  # 4462 and 4502 are visible, not offered.
-            session._choose(row, stream)
+        original = terminal.apply_zemfira_branch
+        disconnected = []
+
+        def without_policy_effect(candidate, calculated):
+            if calculated.get('policy_commands'):
+                disconnected.append(calculated)
+                return None
+            return original(candidate, calculated)
+
+        terminal.apply_zemfira_branch = without_policy_effect
+        try:
+            session._choose(2, stream)
             self.assertEqual(session.snapshot(), before)
+            self.assertEqual(len(disconnected), 1)
+            self.assertEqual(
+                disconnected[0]['policy_commands'][0]['policy'],
+                'CMD_ALLY_DO_NOT_FIGHT')
+        finally:
+            terminal.apply_zemfira_branch = original
+        self.assertIs(terminal.apply_zemfira_branch, original)
+
+        session._choose(2, stream)
+        after_retry = session.snapshot()
+        self.assertEqual(after_retry['page_keys'], (4512, 568))
+        self.assertEqual(after_retry['policy_state']['policy_code'], 0)
+        self.assertEqual(after_retry['policy_state']['state_flag'], 1)
+        self.assertEqual(after_retry['decisions'],
+                         {'L2_1.P143_Zemfira': 'FLEE'})
+
+    def test_authored_order_rows_switch_and_cancel_preserve_state(self):
+        session = ZemfiraTerminalSession()
+        stream = io.StringIO()
+
+        def retained(snapshot):
+            return {key: snapshot[key] for key in (
+                'session_state', 'party_members', 'policy_state',
+                'policy_result', 'decisions', 'movement', 'save_inputs')}
+
+        session._choose(3, stream)
+        self.assertEqual(session.snapshot()['page_keys'],
+                         (4394, 4443, 4462, 4502))
+        self.assertEqual(session.offered_keys, (4443, 4462, 4502))
+        session._choose(2, stream)
+        zero_page = session.snapshot()
+        self.assertEqual(zero_page['page_keys'], (4512, 568))
+        self.assertEqual(zero_page['offered_keys'], (568,))
+        self.assertEqual(zero_page['policy_state']['policy_code'], 0)
+        self.assertEqual(zero_page['policy_state']['state_flag'], 1)
+        self.assertEqual(
+            zero_page['policy_state']['readback']['readback'], 'NO_POLICY')
+        self.assertEqual(
+            zero_page['policy_state']['readback']['decision'], 'FLEE')
+        self.assertEqual(
+            zero_page['decisions'], {'L2_1.P143_Zemfira': 'FLEE'})
+
+        before_invalid = session.snapshot()
+        session._choose(2, stream)
+        self.assertEqual(session.snapshot(), before_invalid)
+        session._choose(1, stream)
+        acknowledged = session.snapshot()
+        self.assertIsNone(acknowledged['page'])
+        self.assertFalse(acknowledged['delivery']['active'])
+        self.assertTrue(acknowledged['presentation']['closed'])
+        self.assertEqual(retained(acknowledged), retained(zero_page))
+
+        session._enter(stream=stream)
+        session._choose(3, stream)
+        before_cancel = session.snapshot()
+        session._choose(3, stream)
+        cancelled = session.snapshot()
+        self.assertIsNone(cancelled['page'])
+        self.assertFalse(cancelled['delivery']['active'])
+        self.assertTrue(cancelled['presentation']['closed'])
+        self.assertEqual(retained(cancelled), retained(before_cancel))
+
+        session._enter(stream=stream)
+        session._choose(3, stream)
+        session._choose(1, stream)
+        retained_order = session.snapshot()
+        self.assertEqual(retained_order['page_keys'], (9741, 568))
+        self.assertEqual(retained_order['policy_state']['policy_code'], 1)
+        self.assertEqual(retained_order['policy_state']['state_flag'], 1)
+        self.assertEqual(
+            retained_order['policy_state']['readback']['readback'],
+            'POLICY_SET')
+        self.assertFalse(
+            retained_order['policy_state']['readback']['decision_supported'])
+        self.assertEqual(retained_order['decisions'], {})
 
     def test_unoffered_and_closed_choices_preserve_live_state(self):
         session = ZemfiraTerminalSession()
@@ -1050,6 +1200,122 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(reader_markers[4], reader_markers[3])
             with open(checkpoint_path, 'rb') as stream:
                 self.assertEqual(stream.read(), checkpoint_bytes)
+
+    def test_actual_process_checkpoint_restores_zero_flag_and_retained_order(self):
+        person = 'L2_1.P143_Zemfira'
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'order-state.json')
+
+            def records(output, label, trailing_period=False):
+                result = []
+                for line in output.splitlines():
+                    if label not in line:
+                        continue
+                    payload = line.split(label, 1)[1]
+                    if trailing_period:
+                        self.assertTrue(payload.endswith('.'), payload)
+                        payload = payload[:-1]
+                    result.append(json.loads(payload))
+                return result
+
+            def assert_reentry_refused(document, filename, expected_error):
+                invalid_path = os.path.join(directory, filename)
+                with open(invalid_path, 'w', encoding='utf-8') as stream:
+                    json.dump(document, stream, sort_keys=True)
+                refused = _run_terminal(
+                    'quit\n', '--resume-checkpoint', invalid_path)
+                self.assertEqual(
+                    refused.returncode, 2, refused.stdout + refused.stderr)
+                self.assertEqual(refused.stdout, '')
+                self.assertIn(expected_error, refused.stderr)
+
+            writer = _run_terminal(
+                '3\n2\ninspect\n1\ninspect\nsave\ninspect\nquit\n',
+                '--checkpoint-path', checkpoint_path)
+            self.assertEqual(writer.returncode, 0, writer.stdout + writer.stderr)
+            self.assertEqual(writer.stderr, '')
+            self.assertIn('Applied generated reply 0x116E', writer.stdout)
+            writer_policies = records(
+                writer.stdout, 'Stored policy/readback: ', True)
+            writer_pages = records(writer.stdout, 'Current page payload: ')
+            self.assertEqual(len(writer_policies), 3)
+            self.assertEqual(len(writer_pages), 3)
+            self.assertEqual(writer_pages[0]['keys'], [4512, 568])
+            self.assertEqual(writer_pages[1:], [None, None])
+            self.assertTrue(all(
+                row['policy_code'] == 0 and row['state_flag'] == 1
+                and row['readback']['decision'] == 'FLEE'
+                for row in writer_policies))
+            with open(checkpoint_path, 'rb') as stream:
+                zero_bytes = stream.read()
+            zero_document = json.loads(zero_bytes.decode('utf-8'))
+
+            invalid_zero = dict(zero_document)
+            invalid_zero['policy_flags'] = {}
+            assert_reentry_refused(
+                invalid_zero, 'code0-without-flag.json',
+                'code-0 checkpoint must retain its supported flag 1')
+
+            self.assertEqual(zero_document['policies'], {person: 0})
+            self.assertEqual(zero_document['policy_flags'], {person: 1})
+
+            reader_commands = (
+                'inspect\n%s\n3\n1\ninspect\n1\ninspect\nsave\n'
+                'inspect\nquit\n') % talk
+            reader = _run_terminal(
+                reader_commands, '--resume-checkpoint', checkpoint_path)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Checkpoint resumed at a fresh closed boundary',
+                          reader.stdout)
+            self.assertIn('Applied generated reply 0x115B', reader.stdout)
+            reader_policies = records(
+                reader.stdout, 'Stored policy/readback: ', True)
+            reader_pages = records(reader.stdout, 'Current page payload: ')
+            self.assertEqual(len(reader_policies), 4)
+            self.assertEqual(reader_pages[0], None)
+            self.assertEqual(reader_pages[1]['keys'], [9741, 568])
+            self.assertEqual(reader_pages[2:], [None, None])
+            self.assertEqual(reader_policies[0]['policy_code'], 0)
+            self.assertEqual(reader_policies[0]['state_flag'], 1)
+            self.assertTrue(all(
+                row['policy_code'] == 1 and row['state_flag'] == 1
+                and row['readback']['readback'] == 'POLICY_SET'
+                for row in reader_policies[1:]))
+            with open(checkpoint_path, 'rb') as stream:
+                one_bytes = stream.read()
+            one_document = json.loads(one_bytes.decode('utf-8'))
+            self.assertEqual(one_document['policies'], {person: 1})
+            self.assertEqual(one_document['policy_flags'], {person: 1})
+            self.assertNotEqual(one_bytes, zero_bytes)
+
+            invalid_one = dict(one_document)
+            invalid_one['policy_flags'] = {person: 2}
+            assert_reentry_refused(
+                invalid_one, 'code1-with-flag2.json',
+                'code-1 checkpoint may retain only supported flag 1')
+
+            restored = _run_terminal(
+                'inspect\n%s\n3\n3\ninspect\nquit\n' % talk,
+                '--resume-checkpoint', checkpoint_path)
+            self.assertEqual(restored.returncode, 0,
+                             restored.stdout + restored.stderr)
+            self.assertEqual(restored.stderr, '')
+            self.assertIn('Applied generated reply 0x1196', restored.stdout)
+            restored_policies = records(
+                restored.stdout, 'Stored policy/readback: ', True)
+            restored_pages = records(
+                restored.stdout, 'Current page payload: ')
+            self.assertEqual(len(restored_policies), 2)
+            self.assertEqual(restored_pages, [None, None])
+            self.assertTrue(all(
+                row['policy_code'] == 1 and row['state_flag'] == 1
+                for row in restored_policies))
+            with open(checkpoint_path, 'rb') as stream:
+                self.assertEqual(stream.read(), one_bytes)
 
     def test_restore_application_failure_refuses_then_retries_same_process(self):
         import rl5_checkpoint

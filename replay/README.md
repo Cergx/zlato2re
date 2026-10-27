@@ -1372,11 +1372,15 @@ python -B -m replay.zemfira_terminal --resume-checkpoint runs/port-checkpoints/z
 ```
 
 Save requires a closed dialogue and settled movement at the supported
-one-member source-568 return or post-add-back party-repeat boundary. Resume
-checks the configured save, PAKs, admitted name capture, movement and terrain
-sources, and the exact occupancy snapshot file/id. It restores the represented
-position/fraction/cell, heading, camera/follow mode, roster, session overrides,
-and stored policy through `GroundMovement.restore_position`. Delivery
+one-member source-return boundary (acknowledged order pages close via `568`;
+the authored order-menu cancel is `4502`) or post-add-back party-repeat
+boundary. Code `0` is admitted only with its supported flag `1`; code `1`
+retains either an absent flag or the flag `1` reached after code `0`. Other
+order/flag combinations remain refused. Resume checks the configured save, PAKs,
+admitted name capture, movement and terrain sources, and the exact occupancy
+snapshot file/id. It restores the represented position/fraction/cell, heading,
+camera/follow mode, roster, session overrides, and stored policy through
+`GroundMovement.restore_position`. Delivery
 generation, entry count, mover tick clock, route bookkeeping and diagnostics
 start fresh at a closed boundary. This is calculated PORT_ONLY continuity, not
 a native `.sav`, actor identity, or whole-world restore.
@@ -1441,6 +1445,26 @@ Iteration1301 completed C073 step5 in integrated actual-consumer attempt2 (`runs
 Attempt1 remains retained: all consumer and pin checks passed, but a harness finalizer mislabeled the complete run `INTERRUPTED`; corrected finalization and a full rerun passed in attempt2. This is calculated PORT_ONLY behavior, not native runtime, live actor identity/proximity, native save parity or whole-world restoration.
 
 The final harness passed `python -B -m py_compile runs/iteration1301-c073-final-integrated/acceptance.py` and `python -B tests/run_all.py` (595 tests, including14 terminal tests; floor14).
+
+Iteration1302 added the remaining authored Zemfira order rows to the same
+foreground-free CLI: reply4462 stores code0 (`CMD_ALLY_DO_NOT_FIGHT`) and
+acknowledges through4512/568; reply4502 closes without changing policy, flag,
+party, overrides, or movement. Actual stdin/stdout runs also switched back to
+code1, preserved its supported flag1, removed/re-added the companion without
+duplication, and exercised current-versus-stale marker targeting. A settled
+code0/flag1 schema-2 checkpoint was saved by one process and consumed by a
+fresh reader; code1-after-code0 retained flag1 and was saved/read again.
+Malformed code0/no-flag and code1/flag2 checkpoints refused with exit2 and no
+stdout. Disconnecting the code0 effect edge preserved the full snapshot; after
+restoring the exact callable, the same row retried successfully. A guarded
+project copy refused a missing `Data/scripts.pak`, then restored it byte-exactly
+at the same path and passed a fresh order/cancel route. All pre-first/post-last
+product, observer, host/name/configuration, PAK/save, movement, terrain and
+occupancy pins matched. Attempts and exact streams are retained under
+`runs/iteration1302-c074-order-menu/`; product evidence is
+`evidence/product-iteration-1302.json`. This remains calculated PORT_ONLY
+behavior, not native dialogue/actor identity, AI motion, or native save/world
+parity.
 
 
 

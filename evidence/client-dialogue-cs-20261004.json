@@ -23189,5 +23189,43 @@
     "full_suite_tests": 595,
     "terminal_tests": 14,
     "interpretation": "Integrated calculated PORT_ONLY consumer arms and finite pin gate passed. No product-source behavior changed; no native runtime, actor identity/proximity, native save parity or whole-world restoration claim."
+  },
+  "PRODUCT_ITERATION_1302_C074_ORDER_MENU": {
+    "iteration": 1302,
+    "cycle_id": "RE-C074",
+    "cycle_revision": 1,
+    "outcome": "completed",
+    "product_evidence": "evidence/product-iteration-1302.json",
+    "accepted_run": "runs/iteration1302-c074-order-menu/attempt4/acceptance.json",
+    "accepted_status": "PASS_C074_ORDER_MENU_ACTUAL_CONSUMER",
+    "checks": {
+      "passed": 23,
+      "total": 23,
+      "pins_equal_before_first_after_last_child": true
+    },
+    "source": {
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "member_sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "person_id": "L2_1.P143_Zemfira",
+      "appearance_resource": "L0.P1044_Zemfira"
+    },
+    "implemented_behavior": "Authored reply4462 selects do-not-fight/code0 with acknowledgement; reply4502 cancels with no effects; code1 retains supported flag1. Actual checkpoint writer/fresh-reader, malformed-boundary refusals, same-process effect recovery, guarded required-source refusal/byte-exact restoration and fresh route all passed.",
+    "verification": {
+      "focused": "17 tests passed",
+      "full_suite": "598 tests passed",
+      "scope": "Calculated PORT_ONLY; no native runtime, GUI/input, actor identity, AI, native save or whole-world restore."
+    },
+    "retained_attempts": {
+      "attempt1": "Harness missing source_resource_contract helper.",
+      "attempt2": "Harness path-comparison error; child refusal itself returned2 with empty stdout.",
+      "attempt3": "Accepted before final documentation/test stabilization.",
+      "attempt4": "Final accepted run; one preliminary record-count assertion was corrected against retained actual output."
+    },
+    "durable_begin_utc": "2026-10-27T20:17:15.091012+00:00",
+    "cycle_count": "1/10",
+    "starts_since_review": "1/3",
+    "early_review_due": true,
+    "usage_and_time": "unavailable",
+    "project_complete": false
   }
 }

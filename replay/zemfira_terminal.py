@@ -37,24 +37,38 @@ import input_play
 
 # These are the only published reply edges in this consumer. Other authored
 # rows remain visible as source text, but are deliberately not offered.
-_TARGET_POLICY_NAME = 'CMD_ALLY_ALL_TARGET'
-_TARGET_POLICY_COMMAND = {
-    'command_id': POLICY_COMMAND,
-    'person': ZEMFIRA_PERSON_ID,
-    'policy': _TARGET_POLICY_NAME,
+_DO_NOT_FIGHT_CODE = POLICY_CODES['CMD_ALLY_DO_NOT_FIGHT']
+_ALL_TARGET_CODE = POLICY_CODES['CMD_ALLY_ALL_TARGET']
+_ORDER_REPLY_CODES = {
+    4443: _ALL_TARGET_CODE,
+    4462: _DO_NOT_FIGHT_CODE,
+}
+_ORDER_PAGE_CODES = {
+    9741: _ALL_TARGET_CODE,
+    4512: _DO_NOT_FIGHT_CODE,
+}
+_SUPPORTED_POLICY_COMMANDS = {
+    code: {
+        'command_id': POLICY_COMMAND,
+        'person': ZEMFIRA_PERSON_ID,
+        'policy': POLICY_NAMES[code],
+    }
+    for code in (_DO_NOT_FIGHT_CODE, _ALL_TARGET_CODE)
 }
 _EXPECTED_REPLIES = {
     886: (892, 6645, 4391),
     899: (900,),
     15090: (15088,),
     4394: (4443, 4462, 4502),
+    4512: (568,),
     9741: (568,),
 }
 _OFFERED_REPLIES = {
     886: (6645, 4391),
     899: (900,),
     15090: (),
-    4394: (4443,),
+    4394: (4443, 4462, 4502),
+    4512: (568,),
     9741: (568,),
 }
 _DEFAULT_CHECKPOINT_PATH = os.path.join(
@@ -122,11 +136,17 @@ class ZemfiraTerminalSession:
                                  policies, policy_flags):
         if tuple(party_members) != (ZEMFIRA_PERSON_ID,):
             raise ValueError('checkpoint roster is outside the supported one-member boundary')
-        if dict(policies) != {
-                ZEMFIRA_PERSON_ID: POLICY_CODES[_TARGET_POLICY_NAME]}:
-            raise ValueError('checkpoint must retain the named code-1 ally order')
-        if dict(policy_flags):
-            raise ValueError('checkpoint policy flags are outside the supported boundary')
+        policy_state = dict(policies)
+        flag_state = dict(policy_flags)
+        policy_code = policy_state.get(ZEMFIRA_PERSON_ID)
+        if (policy_state != {ZEMFIRA_PERSON_ID: policy_code}
+                or policy_code not in (_DO_NOT_FIGHT_CODE, _ALL_TARGET_CODE)):
+            raise ValueError('checkpoint must retain a supported named ally order')
+        if policy_code == _DO_NOT_FIGHT_CODE:
+            if flag_state != {ZEMFIRA_PERSON_ID: 1}:
+                raise ValueError('code-0 checkpoint must retain its supported flag 1')
+        elif flag_state not in ({}, {ZEMFIRA_PERSON_ID: 1}):
+            raise ValueError('code-1 checkpoint may retain only supported flag 1')
 
         overrides = dict(session_overrides)
         if not overrides:
@@ -285,17 +305,20 @@ class ZemfiraTerminalSession:
                      for name, value in calculated.get('state_writes', ()))
 
     @staticmethod
-    def _has_supported_target_order(calculated):
-        return tuple(calculated.get('policy_commands', ())) == (
-            _TARGET_POLICY_COMMAND,)
+    def _has_supported_policy_command(calculated, expected_code):
+        expected = _SUPPORTED_POLICY_COMMANDS.get(expected_code)
+        return (expected is not None
+                and tuple(calculated.get('policy_commands', ())) == (expected,))
 
     @classmethod
-    def _require_bounded_effects(cls, calculated, allow_target_order=False):
+    def _require_bounded_effects(cls, calculated, expected_policy_code=None):
         policies = tuple(calculated.get('policy_commands', ()))
         if (calculated.get('item_commands')
                 or calculated.get('deferred_commands')
-                or (policies and (not allow_target_order
-                                  or not cls._has_supported_target_order(calculated)))):
+                or (policies and (
+                    expected_policy_code is None
+                    or not cls._has_supported_policy_command(
+                        calculated, expected_policy_code)))):
             raise ValueError('dialogue branch leaves the bounded party route')
         if calculated.get('audio_playbacks'):
             raise ValueError('audio playback is outside the terminal consumer')
@@ -308,10 +331,12 @@ class ZemfiraTerminalSession:
         if not isinstance(keys, (list, tuple)) or not keys:
             raise ValueError('calculated dialogue page has no authored phrase key')
         phrase = keys[0]
-        cls._require_bounded_effects(
-            calculated, allow_target_order=(phrase == 9741))
-        if phrase == 9741 and not cls._has_supported_target_order(calculated):
-            raise ValueError('9741 page lacks its authored supported ally order')
+        expected_policy_code = _ORDER_PAGE_CODES.get(phrase)
+        cls._require_bounded_effects(calculated, expected_policy_code)
+        if (expected_policy_code is not None
+                and not cls._has_supported_policy_command(
+                    calculated, expected_policy_code)):
+            raise ValueError('authored order page lacks its supported policy command')
         replies = tuple(keys[1:])
         if replies != _EXPECTED_REPLIES.get(phrase):
             raise ValueError('calculated dialogue page is outside the admitted route')
@@ -403,8 +428,9 @@ class ZemfiraTerminalSession:
             self._print_page(stream)
 
     def _validate_reply_result(self, selected, calculated):
+        expected_policy_code = _ORDER_REPLY_CODES.get(selected)
         self._require_bounded_effects(
-            calculated, allow_target_order=(selected == 4443))
+            calculated, expected_policy_code=expected_policy_code)
         keys = tuple(calculated.get('keys', ()))
         if selected == 6645:
             if (calculated.get('close_requested')
@@ -421,19 +447,40 @@ class ZemfiraTerminalSession:
                 raise ValueError('reply 4391 did not produce the admitted 4394 page')
             return 'page'
         if selected == 4443:
-            if (calculated.get('close_requested')
+            if (tuple(self.page['keys']) != (4394, 4443, 4462, 4502)
+                    or calculated.get('close_requested')
                     or keys != (9741, 568)
                     or self._writes_signature(calculated)
                     or self._party_signature(calculated)
-                    or not self._has_supported_target_order(calculated)):
+                    or not self._has_supported_policy_command(
+                        calculated, _ALL_TARGET_CODE)):
                 raise ValueError('reply 4443 did not produce its bounded policy page')
             return 'page'
+        if selected == 4462:
+            if (tuple(self.page['keys']) != (4394, 4443, 4462, 4502)
+                    or calculated.get('close_requested')
+                    or keys != (4512, 568)
+                    or self._writes_signature(calculated)
+                    or self._party_signature(calculated)
+                    or not self._has_supported_policy_command(
+                        calculated, _DO_NOT_FIGHT_CODE)):
+                raise ValueError('reply 4462 did not produce its authored acknowledgement')
+            return 'page'
         if selected == 568:
-            if (not calculated.get('close_requested')
+            if (tuple(self.page['keys']) not in ((9741, 568), (4512, 568))
+                    or not calculated.get('close_requested')
                     or keys
                     or self._writes_signature(calculated)
                     or self._party_signature(calculated)):
                 raise ValueError('reply 568 did not produce the admitted source close')
+            return 'close'
+        if selected == 4502:
+            if (tuple(self.page['keys']) != (4394, 4443, 4462, 4502)
+                    or not calculated.get('close_requested')
+                    or keys
+                    or self._writes_signature(calculated)
+                    or self._party_signature(calculated)):
+                raise ValueError('reply 4502 did not produce the authored no-effect close')
             return 'close'
         if selected == 900:
             expected_writes = (('L23_zevfira_povtor', 4.0),)
@@ -448,26 +495,42 @@ class ZemfiraTerminalSession:
         raise ValueError('selected reply is outside the bounded dialogue route')
 
     @staticmethod
-    def _validate_applied_target_order(candidate, previous_policy_state):
+    def _validate_applied_policy(candidate, previous_policy_state, expected_code):
         stored = candidate.get('zemfira_policies')
         if (not isinstance(stored, AllyPolicyState)
                 or stored is previous_policy_state):
             raise ValueError('shared ally-policy effect did not update stored state')
         person = ZEMFIRA_PERSON_ID
-        expected_code = POLICY_CODES[_TARGET_POLICY_NAME]
         if stored.policy_of(person) != expected_code:
             raise ValueError('stored ally-policy code differs from the authored order')
         previous_flag = (previous_policy_state.flag_of(person)
                          if isinstance(previous_policy_state, AllyPolicyState)
                          else None)
+        expected_flag = (1 if expected_code == _DO_NOT_FIGHT_CODE
+                         else previous_flag)
+        expected_readback = ('NO_POLICY' if expected_code == _DO_NOT_FIGHT_CODE
+                             else 'POLICY_SET')
+        expected_name = POLICY_NAMES[expected_code]
+        expected_decision = ('FLEE' if expected_code == _DO_NOT_FIGHT_CODE
+                             else None)
         readback = stored.readback(person)
-        if (stored.flag_of(person) != previous_flag
-                or readback.get('readback') != 'POLICY_SET'
+        if (stored.flag_of(person) != expected_flag
+                or readback.get('readback') != expected_readback
                 or readback.get('policy_code') != expected_code
-                or readback.get('policy_name') != _TARGET_POLICY_NAME
-                or readback.get('state_flag') != previous_flag
-                or readback.get('decision_supported') is not False):
+                or readback.get('policy_name') != expected_name
+                or readback.get('state_flag') != expected_flag
+                or readback.get('decision') != expected_decision
+                or readback.get('decision_supported')
+                is not (expected_code == _DO_NOT_FIGHT_CODE)):
             raise ValueError('stored ally-policy reader did not confirm the bounded order')
+        decisions = candidate.get('zemfira_decisions') or {}
+        if expected_decision is not None:
+            if decisions.get(person) != expected_decision:
+                raise ValueError(
+                    'stored ally-policy decision differs from its supported result')
+        elif person in decisions:
+            raise ValueError(
+                'stored ally-policy decision differs from its supported result')
 
     def _choose(self, row, stream):
         if (self.page is None or self.delivery is None or not self.delivery.active
@@ -514,9 +577,10 @@ class ZemfiraTerminalSession:
             # This is the shared Tk/terminal effect producer. It stages all
             # branch writes before it updates only the private candidate.
             apply_zemfira_branch(candidate, calculated)
-            if selected == 4443:
-                self._validate_applied_target_order(
-                    candidate, previous_policy_state)
+            if selected in _ORDER_REPLY_CODES:
+                self._validate_applied_policy(
+                    candidate, previous_policy_state,
+                    _ORDER_REPLY_CODES[selected])
         except (OSError, ValueError, KeyError) as error:
             print('Refused: %s; state unchanged.' % error, file=stream)
             return
