@@ -658,6 +658,47 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(reader.snapshot()['party_members'],
                              ('L2_1.P143_Zemfira',))
             self.assertEqual(reader.snapshot()['policy_state']['policy_code'], 1)
+            reader._choose(2, output)
+            reader._choose(1, output)
+            self.assertEqual(reader.snapshot()['session_state'],
+                             {'L23_zevfira_povtor': 4.0})
+            reader._enter(stream=output)
+            self.assertEqual(reader.snapshot()['page_keys'], (15090, 15088))
+            self.assertEqual(reader.snapshot()['party_members'],
+                             ('L2_1.P143_Zemfira',))
+            reader._dismiss(output)
+            party_writer = reader.snapshot()
+            self.assertEqual(party_writer['session_state'], {
+                'L23_zevfira_povtor': 4.0,
+                'HeroHasParty': 2.0,
+            })
+            self.assertTrue(reader._save_checkpoint(output))
+            party_checkpoint = checkpoint_bytes()
+            self.assertNotEqual(party_checkpoint, first_checkpoint)
+
+            party_reader = ZemfiraTerminalSession(
+                resume_checkpoint_path=checkpoint_path)
+            party_restored = party_reader.snapshot()
+            for field in ('world_position', 'float_world', 'current_cell',
+                          'heading', 'camera', 'camera_follow_enabled'):
+                self.assertEqual(party_restored['movement'][field],
+                                 party_writer['movement'][field])
+            self.assertEqual(party_restored['party_members'],
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(party_restored['session_state'],
+                             party_writer['session_state'])
+            self.assertEqual(party_restored['policy_state']['policy_code'], 1)
+            self.assertIsNone(party_restored['policy_state']['state_flag'])
+            party_reader._enter(stream=output)
+            repeat_page = party_reader.snapshot()
+            self.assertEqual(repeat_page['page_keys'], (15090, 15088))
+            self.assertEqual(repeat_page['party_members'],
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(repeat_page['session_state'],
+                             party_writer['session_state'])
+            before_unoffered_repeat = party_reader.snapshot()
+            party_reader._choose(1, output)
+            self.assertEqual(party_reader.snapshot(), before_unoffered_repeat)
 
             with open(corrupt_path, 'wb') as stream:
                 stream.write(b'{"format":')

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "title": "Zemfira party-repeat checkpoint second fresh-process continuation",
+  "status": "PARTIAL",
+  "cycle_id": "RE-C072",
+  "cycle_revision": 1,
+  "iteration": 1294,
+  "global_milestone": "G5",
+  "intended_outcome": "Continue the admitted source568 checkpoint through party removal/re-add-back, save a second settled checkpoint with nonempty session overrides and changed camera/position, then restore and continue it in a second distinct fresh process.",
+  "actual_result": "A configured writer resumed the unchanged source568 checkpoint, moved from cell [59,70] to [59,72] while panning camera [176,319] to [166,319], selected 6645→899→900, wrote session-only repeat4, re-entered phrase15090 to add one member/HeroHasParty2, explicitly PORT_ONLY-dismissed, and saved. A second OS process restored every represented field, one-member roster, code1 order, absent policy flag and both overrides; process-local counters started fresh. It panned to [156,319], walked to [59,71] under the current camera (stale-camera target [60,71]), re-entered [15090,15088] without duplication, and refused the unoffered row without state changes. Calculated PORT_ONLY only; remaining C072 gates are open.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "tests/test_zemfira_terminal.py: extended the existing checkpoint boundary regression to save/resume the nonempty party-repeat boundary, retain one member and policy code1 with absent flag, re-enter the party-repeat page, and prove an unoffered reply leaves the complete snapshot unchanged."
+  ],
+  "documentation_review": "replay/README.md already documents the supported source568 and post-add-back party-repeat boundaries, represented fields, fresh process-local state and PORT_ONLY limits; no documentation change was needed.",
+  "accepted_consumer_run": {
+    "script": "runs/iteration1294-c072-party-checkpoint/acceptance.py",
+    "acceptance": "runs/iteration1294-c072-party-checkpoint/attempt3/acceptance.json",
+    "status": "PASS_SECOND_OVERRIDE_BOUNDARY_FRESH_PROCESS_RESTORE_AND_PARTY_REPEAT",
+    "source_checkpoint": "runs/iteration1293-c072-checkpoint/attempt2/source568.json",
+    "source_checkpoint_sha256": "30b941781c1507a40022cfce60b0f33c32e47ea0723d1b027510463903ebca21",
+    "second_checkpoint": "runs/iteration1294-c072-party-checkpoint/attempt3/source568-party-repeat.json",
+    "second_checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "second_checkpoint_size": 1267,
+    "session_overrides": {
+      "L23_zevfira_povtor": 4.0,
+      "HeroHasParty": 2.0
+    },
+    "writer_boundary": {
+      "cell": [
+        59,
+        72
+      ],
+      "camera": [
+        166,
+        319
+      ],
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ],
+      "policy_code": 1,
+      "policy_state_flag": null
+    },
+    "fresh_reader_boundary": {
+      "restored_cell": [
+        59,
+        72
+      ],
+      "restored_camera": [
+        166,
+        319
+      ],
+      "delivery_generation": 0,
+      "entry_count": 0,
+      "tick_clock": null,
+      "driver_clock_ms": 0,
+      "route": [],
+      "route_index": 0,
+      "route_retry": 0
+    },
+    "reader_current_camera_walk": {
+      "post_pan_camera": [
+        156,
+        319
+      ],
+      "settled_cell": [
+        59,
+        71
+      ],
+      "stale_camera_cell_would_be": [
+        60,
+        71
+      ],
+      "moving_intermediate_and_settled_arrival": true
+    },
+    "party_repeat_reentry_page": [
+      15090,
+      15088
+    ],
+    "unoffered_row_refused_without_state_change": true,
+    "writer_reader_process_ids": [
+      16360,
+      23124
+    ],
+    "writer_reader_exit_codes": [
+      0,
+      0
+    ],
+    "stderr_empty": true,
+    "all_represented_fields_equal_to_live_writer": true,
+    "pre_post_pins_equal": true,
+    "pin_detail": "Exact product, observer, configuration, name, selected-save, packaged archive, movement, terrain, occupancy-file and occupancy-ID SHA-256 pins are in acceptance.json."
+  },
+  "harness_history": [
+    "Attempt1 preserved at runs/iteration1294-c072-party-checkpoint/acceptance.json: both actual child processes exited0 and completed the route, but the harness expected the wrong refusal diagnostic. Captured output instead reported that the current row was outside the bounded supported route; no product failure occurred.",
+    "Attempt2 corrected that single harness assertion and passed at runs/iteration1294-c072-party-checkpoint/attempt2/acceptance.json.",
+    "Attempt3 used a distinct output directory, pinned the final regression-test revision, and passed all assertions; the original source checkpoint stayed byte-identical."
+  ],
+  "verification": [
+    "python -B -m unittest tests.test_zemfira_terminal: 9 tests passed (9.742 seconds).",
+    "python -B tests/run_all.py: 590 tests passed (271.46 seconds).",
+    "Actual separate OS writer and reader processes both exited0 with empty stderr; the process boundary, exact live-writer field comparison, fresh counters, post-pan movement, party-repeat re-entry and refusal-state equality passed.",
+    "Attempt3 product/observer/configuration/resource pre/post pins matched. No native game, Tk, audio, configured-save write, or authoritative/legacy input mutation occurred."
+  ],
+  "remaining_cycle_acceptance": [
+    "Actual same-process active-page save refusal and one-shot real save-call failure with full snapshot/checkpoint equality, exact callable restoration, ordinary retry and fresh-reader consumption; disconnect/restore the real resume-application edge before publication and complete intended-consumer retry.",
+    "Final finite-pinned corrupt/truncated-checkpoint and actually required configured-source refusal/restoration matrix with fresh ordinary readers."
+  ],
+  "next_step": "Iteration1295: implement and exercise the plan's actual save-failure and restore-application failure/retry gates."
+}

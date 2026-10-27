@@ -22994,5 +22994,17 @@
     "checkpoint_sha256": "30b941781c1507a40022cfce60b0f33c32e47ea0723d1b027510463903ebca21",
     "focused_tests": "9 passed",
     "full_suite": "590 passed"
+  },
+  "PRODUCT_ITERATION_1294_C072_PARTY_REPEAT_CHECKPOINT": {
+    "status": "PARTIAL",
+    "cycle": "RE-C072 r1/G5/N4",
+    "iteration": 1294,
+    "finding": "A configured writer and distinct fresh reader passed the second override-bearing party-repeat checkpoint boundary, exact represented field comparison, process-local reset, current-camera walk and no-duplicate re-entry/refusal checks. Calculated PORT_ONLY only; remaining C072 acceptance is open.",
+    "product_evidence": "evidence/product-iteration-1294.json",
+    "accepted_run": "runs/iteration1294-c072-party-checkpoint/attempt3/acceptance.json",
+    "checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "focused_tests": "9 passed",
+    "full_suite": "590 passed",
+    "pre_post_pins_equal": true
   }
 }
