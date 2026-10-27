@@ -1390,6 +1390,100 @@ class ZemfiraTerminalTests(unittest.TestCase):
             with open(checkpoint_path, 'rb') as stream:
                 self.assertEqual(stream.read(), absent_bytes)
 
+    def test_absent_resume_refuses_stale_talk_then_reunites(self):
+        probe = ZemfiraTerminalSession()
+        probe._choose(2, io.StringIO())
+        probe._choose(1, io.StringIO())
+        stale = zemfira_target_marker(
+            probe.movement.camera)['screen_point']
+        probe._camera_command('pan -20 0', io.StringIO())
+        current = _current_talk_command(probe)
+        self.assertNotEqual(tuple(stale), tuple(
+            zemfira_target_marker(
+                probe.movement.camera)['screen_point']))
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'absent.json')
+            writer = _run_terminal(
+                '3\n2\n1\n%s\n2\n1\ninspect\nsave\ninspect\nquit\n' % talk,
+                '--checkpoint-path', checkpoint_path)
+            self.assertEqual(writer.returncode, 0,
+                             writer.stdout + writer.stderr)
+            with open(checkpoint_path, 'rb') as stream:
+                absent_bytes = stream.read()
+
+            def payloads(output, label, trailing_period=False):
+                result = []
+                for line in output.splitlines():
+                    if label not in line:
+                        continue
+                    payload = line.split(label, 1)[1]
+                    if trailing_period:
+                        self.assertTrue(payload.endswith('.'), payload)
+                        payload = payload[:-1]
+                    result.append(json.loads(payload))
+                return result
+
+            reader = _run_terminal(
+                '3\n2\n1\ninspect\npan -20 0\ninspect\n'
+                'talk %d %d\ninspect\n%s\ninspect\nquit\n'
+                % (stale[0], stale[1], current),
+                '--resume-checkpoint', checkpoint_path)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Refused: point misses the current target marker; '
+                          'state unchanged.', reader.stdout)
+            movements = payloads(
+                reader.stdout, 'Movement (read-only): ', True)
+            pages = payloads(reader.stdout, 'Current page payload: ')
+            self.assertEqual(pages[0], None)
+            self.assertEqual(pages[1], None)
+            self.assertEqual(pages[2], None)
+            self.assertEqual(movements[2], movements[3])
+            self.assertEqual(pages[-1]['keys'], [15090, 15088])
+            with open(checkpoint_path, 'rb') as stream:
+                self.assertEqual(stream.read(), absent_bytes)
+
+    def test_absent_checkpoint_invalid_boundaries_refuse(self):
+        person = 'L2_1.P143_Zemfira'
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'member.json')
+            writer = _run_terminal(
+                '3\n1\n1\nwalk 514 331\npan -20 0\ninspect\nsave\ninspect\nquit\n',
+                '--checkpoint-path', checkpoint_path)
+            self.assertEqual(writer.returncode, 0,
+                             writer.stdout + writer.stderr)
+            with open(checkpoint_path, 'rb') as stream:
+                document = json.loads(stream.read().decode('utf-8'))
+            cases = [
+                ({'party_members': [], 'session_overrides': {},
+                  'policies': {person: 1}, 'policy_flags': {}},
+                 'checkpoint roster is outside the supported boundary'),
+                ({'session_overrides': {'L23_zevfira_povtor': 3.0}},
+                 'checkpoint overrides are outside the supported close '
+                 'boundaries'),
+                ({'session_overrides': {'L23_zevfira_povtor': 4.0}},
+                 'checkpoint roster is outside the supported boundary'),
+                ({'policies': {'L2_1.P143_Other': 1}},
+                 'a stored policy names a member outside the roster'),
+            ]
+            for index, (mutate, expected) in enumerate(cases):
+                bad = dict(document)
+                bad.update(mutate)
+                invalid_path = os.path.join(
+                    directory, 'invalid-%d.json' % index)
+                with open(invalid_path, 'w', encoding='utf-8') as stream:
+                    json.dump(bad, stream, sort_keys=True)
+                refused = _run_terminal(
+                    'quit\n', '--resume-checkpoint', invalid_path)
+                self.assertEqual(refused.returncode, 2,
+                                 refused.stdout + refused.stderr)
+                self.assertEqual(refused.stdout, '')
+                self.assertIn(expected, refused.stderr)
+
     def test_restore_application_failure_refuses_then_retries_same_process(self):
         import rl5_checkpoint
 

@@ -1,0 +1,21 @@
+{
+  "accepted_consumer_run": {
+    "absent_code0_sha256": "7bf786aef522f63c0cbc10bbd8108f6d380d09eb7ea0d528a32f004e78fa216a",
+    "acceptance": "runs/iteration1304-c075-gap-closure/attempt1/acceptance.json",
+    "checks_passed": 20,
+    "checks_total": 20,
+    "member_sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+    "reunited_sha256": "d7bbc86137061914546a3da1dce16d2bf190f7a0aae690c31cf0569046b52164"
+  },
+  "cycle_id": "RE-C075",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "implemented_port_behavior": "No product change: Iteration1303 support already admits all covered boundaries. This iteration adds only regression coverage and acceptance.",
+  "intended_outcome": "Close the C075 plan gaps left by Iteration1303: stale-talk refusal, post-reunion save/read, one-member validity, invalid boundaries, malformed commands.",
+  "iteration": 1304,
+  "limits": "Calculated PORT_ONLY only; no native runtime/identity/save/world parity.",
+  "outcome": "completed",
+  "schema": 1,
+  "source_contract": "Stale marker talk refuses with full snapshot equality; current-camera talk reunites via 15090. Post-reunion dismiss/save keeps one member with both overrides. One-member code1/no-flag route still valid. Invalid roster/override/policy boundaries refuse before admission.",
+  "verification": "python -B tests/run_all.py: 603 tests OK (test_zemfira_terminal 20, test_rl5_checkpoint 19)."
+}

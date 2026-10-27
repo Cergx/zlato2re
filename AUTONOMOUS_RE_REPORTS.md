@@ -92,3 +92,34 @@ and superseded attempt2 harness retained as history.
 Proposed action: close Iteration1303 completed; continue RE-C075 toward
 review (due by 1306 or on achieved outcome). Whole project incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1304, "iteration_id": "Iteration1304", "cycle_id": "RE-C075", "started_utc": "2026-10-27T22:02:52.353050+00:00"} -->
+
+<!-- re-report {"iteration": 1304, "iteration_id": "Iteration1304", "cycle_id": "RE-C075", "outcome": "completed", "body_sha256": "b7cae4385c5e4d4b5a02b73a8baf59d9f60a6d56a8c2b742008b20e47aa77ea9"} -->
+# Iteration1304 report (RE-C075 r1/G5/N4, second start)
+
+Intended outcome: close the C075 plan gaps Iteration1303 left open (stale
+refusal, post-reunion save/read, one-member validity, invalid boundaries,
+malformed commands) with no new product behavior.
+
+Actual result: accepted with no product-source change. Stale marker talk
+refuses with full supported snapshot equality, then current-camera talk
+reunites via 15090 exactly once. Post-reunion dismiss/save keeps one
+member with both overrides and a fresh reader re-enters 15090. The
+ordinary one-member code1/no-flag route still saves/resumes/continues.
+Five invalid checkpoint boundaries refuse before admission (exit2, empty
+stdout); malformed live commands preserve snapshot and good bytes.
+
+New executable port behavior: none (regression + acceptance only).
+Native/static findings: none new; 15090 sticks while HeroHasParty=2.0,
+pan requires a prior walk to move the marker (camera clamp), member
+checkpoints restore camera [156,294]/marker [618,502].
+
+Meaningful verification: `runs/iteration1304-c075-gap-closure/attempt1/acceptance.json`
+20/20 actual-process checks with product/observer/resource pins matched.
+`python -B tests/run_all.py`: 603 tests OK (terminal 20, checkpoint 19).
+Product evidence: `evidence/product-iteration-1304.json`.
+
+Proposed action: Iteration1304 completed; continue RE-C075 (2/10, 2/4;
+review by 1306 or on achieved outcome). Whole project incomplete.
+<!-- /re-report -->
