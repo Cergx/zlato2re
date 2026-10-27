@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "iteration": 1282,
+  "cycle_id": "RE-C064",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Completed terminal recovery gates",
+  "status": "COMPLETED",
+  "intended_outcome": "Exercise a connection-only progression-edge disconnect/exact restore/retry and a separate guarded actual required-source refusal/exact same-path restore/fresh-process retry while preserving accepted terminal paths and source pins.",
+  "actual_result": "Attempt3 passed both recovery gates in actual foreground-free Python processes. A run-local one-shot disconnect at replay.kotar_terminal.prepare_calculated_kotar_close left owner item1019 count0 and Journal empty; the exact callable was restored before the exception, and same-process retry settled exactly once (item1019/1; Journal key482 dated 11.05.1124). With a separate host config and guarded project-local copies, disconnecting the configured scripts.pak path caused real startup refusal (exit2 before session admission); exact bytes were restored at the same path and a fresh process completed the standard/repeat route and the source-distinct 3AAD branch. Configured archive and product-code pins were unchanged. No product code changed.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "documentation": [
+    "replay/README.md: documented Iteration1282 connection-edge refusal/retry and guarded-source refusal/restore/fresh-process retry, with artifact path."
+  ],
+  "test_harness": [
+    "runs/iteration1282-c064-kotar-failure-gates/acceptance.py launched four actual python -X importtime -m replay.kotar_terminal processes with piped stdin/stdout, unique temporary foreign cwd, retained complete inputs and transcripts.",
+    "runs/iteration1282-c064-kotar-failure-gates/sitecustomize.py disconnected only the imported close-helper call edge once, restored the exact original function object before raising, and did not patch Pak.read, modify archives, or reset private caches.",
+    "runs/iteration1282-c064-kotar-failure-gates/attempt3/acceptance.json records process PIDs, commands, exit codes, stdout/stderr paths and SHA-256, source/code pins, guarded-copy restoration and acceptance gates. Attempt1/2 harness failures are retained but not accepted; attempt3 is the passing matrix."
+  ],
+  "tests": [
+    "Actual subprocess acceptance: connection-only failure with same-process retry; required-source startup refusal with exact same-path restore and fresh process; restored standard/repeat route and 3AAD branch.",
+    "python tests/run_all.py: 576 tests OK."
+  ],
+  "verification": [
+    "Connection gate: generated reply 0x3583 was disconnected once; pre-retry item1019 count0 and Journal row count0; original function object restored; same-process retry produced exactly one item1019 and Journal key482 dated 11.05.1124.",
+    "Required-source gate: guarded scripts.pak was absent at its configured path; actual process exited2 before session admission and named that path; byte-exact archive restored to the same path; fresh process without prior session cache passed standard/repeat route.",
+    "Restored alternate 0x3AAD branch passed. All configured PAK hashes and product-code hashes matched before/after; every guarded archive matched its original bytes after restoration; all four child working directories were empty after each process and the temporary directory was removed.",
+    "Every retained -X importtime stderr trace lacked tkinter; product code and the native game/DXWnd were not launched or modified.",
+    "Full regression suite: 576 tests passed."
+  ],
+  "smoke": {
+    "script": "runs/iteration1282-c064-kotar-failure-gates/acceptance.py",
+    "transcript": "runs/iteration1282-c064-kotar-failure-gates/attempt3/acceptance.json",
+    "attempt": 3,
+    "scope": "Actual foreground-free Python process with stdin/stdout; no Tk or native game launch.",
+    "process_exit_codes": {
+      "connection-disconnect-retry": 0,
+      "required-source-missing": 2,
+      "restored-standard-retry": 0,
+      "restored-alternate-branch": 0
+    },
+    "connection_only_close_edge": {
+      "status": "PASS",
+      "process": "connection-disconnect-retry",
+      "target": "replay.kotar_terminal.prepare_calculated_kotar_close",
+      "one_shot_disconnect_hit": true,
+      "consumer_reference_restored_to_original_object": true,
+      "resolver_or_archive_modified": false,
+      "private_cache_reset": false,
+      "failed_close_item_count": 0,
+      "failed_close_journal_rows": 0,
+      "retry_item_reference1019_count": 1,
+      "retry_journal_key482_date": "11.05.1124",
+      "selected_generated_reply_keys": [
+        "0x3551",
+        "0x31AD",
+        "0x31B4",
+        "0x31B7",
+        "0x31C9",
+        "0x3583",
+        "0x3583"
+      ]
+    },
+    "guarded_required_source_refusal_and_restore": {
+      "status": "PASS",
+      "required_source": "runs/iteration1282-c064-kotar-failure-gates/attempt3/guarded-input/Data/scripts.pak",
+      "source_archive": "scripts.pak",
+      "missing_path_refused_before_session_admission": true,
+      "refusal_exit_code": 2,
+      "refusal_named_exact_guarded_path": true,
+      "detached_copy_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "restored_same_path_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "fresh_retry_process_pid": 1548,
+      "fresh_retry_selected_generated_reply_keys": [
+        "0x3551",
+        "0x31AD",
+        "0x31B4",
+        "0x31B7",
+        "0x31C9",
+        "0x3583",
+        "0x321A"
+      ],
+      "restore_process_has_no_prior_session_cache": true
+    },
+    "restored_standard_consumer": {
+      "status": "PASS",
+      "selected_generated_reply_keys": [
+        "0x3551",
+        "0x31AD",
+        "0x31B4",
+        "0x31B7",
+        "0x31C9",
+        "0x3583",
+        "0x321A"
+      ],
+      "owner_item_reference1019_amount": 1,
+      "journal_key": 482,
+      "journal_date": "11.05.1124",
+      "retained_repeat_reply": "0x321A",
+      "exit_code": 0
+    },
+    "restored_source_distinct_branch": {
+      "status": "PASS",
+      "selected_generated_reply_keys": [
+        "0x3551",
+        "0x31AD",
+        "0x31B4",
+        "0x3AAD",
+        "0x3583"
+      ],
+      "owner_item_reference1019_amount": 1,
+      "journal_key": 482,
+      "journal_date": "11.05.1124",
+      "exit_code": 0
+    },
+    "tk_imported": false,
+    "native_game_process_started": false,
+    "source_unchanged": true,
+    "guarded_archives_restored": true,
+    "foreign_working_directory_empty_and_removed": true
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "input_sha256": {
+    "configured_source_archives_before": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "configured_source_archives_after": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "guarded_local_archives_before": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "guarded_local_archives_after_exact_restore": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "attempt3_manifest_sha256": "a62ea0dbc952272613cb5ecaaa2e81112c57e5b761754e620a3535541309212a"
+  },
+  "code_sha256": {
+    "replay/kotar_terminal.py": "fef782d24947ed59e3efcfb7debc088fc156bf5783379eb4f5fca97e36af2ea9",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "runs/iteration1282-c064-kotar-failure-gates/acceptance.py": "0c6b0745389e134b887a154b917f61b829f7eccb7f4456faa9e002fe927ef822",
+    "runs/iteration1282-c064-kotar-failure-gates/sitecustomize.py": "d62cdf976a1ce9ec8e20de69939dd1da5b54d3abbfee0e25ad6e599d6e2c1034"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1282
+  },
+  "acceptance": "C064 r1/G1 plan acceptance is met across iterations1280-1282: actual documented consumer success paths, invalid/EOF, repeat and pins from Iteration1281; both recovery gates and exact restores from Iteration1282. Mandatory interval review is due and formal cycle disposition remains pending. Project remains incomplete."
+}

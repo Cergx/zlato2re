@@ -1203,6 +1203,21 @@ dialogue or side-effect parity. Transcripts, exact archive/member pins,
 evidence/screenshot pins, and exit checks:
 `runs/iteration1281-c064-kotar-terminal/attempt3/acceptance.json`.
 
+Iteration1282 completed both recovery gates in actual foreground-free processes.
+The connection arm selected generated `0x3583`, disconnected only the
+`prepare_calculated_kotar_close` call edge, observed item1019 count0 and no
+Journal before settlement, restored the exact function object, and retried in
+the same process; one close then yielded item1019/1 and Journal key482 dated
+`11.05.1124`. Separately, a run-local host config pointed at guarded project
+copies. Temporarily disconnecting `guarded-input/Data/scripts.pak` caused a
+readable startup refusal (exit2, no admission); its exact bytes were restored
+at the same path, and a fresh process completed the standard route/repeat and
+separate `0x3AAD` branch. All four configured archives were hash-identical
+before/after, and the foreign working directory stayed empty. Complete inputs,
+exits, transcripts and hashes:
+`runs/iteration1282-c064-kotar-failure-gates/attempt3/acceptance.json`. No Tk
+or native game was launched.
+
 Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
 only after its argument gate and with a non-null active script. The selected-reply
 consumer `1402C6A4` checks its keyed caller against context `+0x2D4` before

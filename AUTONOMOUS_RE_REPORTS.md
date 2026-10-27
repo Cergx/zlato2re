@@ -62,3 +62,13 @@ Added `replay/kotar_terminal.py` and documented the ordinary launch in `replay/R
 
 Attempt1 failed in harness setup before product launch. Attempt2 used row numbers that selected the early branch and is retained but not accepted; attempt3 asserts exact reply-key sequences. Regression: `tests/run_all.py` passed 576 tests; evidence validation found 1,581 files and zero failures. This is PORT_ONLY calculated behavior, not native parity. Evidence: `evidence/product-iteration-1281.json`. C064 remains open on connection-only progression-edge disconnect/exact-restore/retry and separate guarded required-source refusal/exact same-path restore/fresh-process retry. Next: iteration1282. Usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1282, "iteration_id": "Iteration1282", "cycle_id": "RE-C064", "started_utc": "2026-10-27T05:47:42.994425+00:00"} -->
+
+<!-- re-report {"iteration": 1282, "iteration_id": "Iteration1282", "cycle_id": "RE-C064", "outcome": "completed", "body_sha256": "9f8531d78935d1eaf399dc65fc1c4009ef9c5ff0301467145905617a0e45ba10"} -->
+C064 r1/G1 iteration1282 (third of three interval starts) — COMPLETED.
+
+The corrected actual-process matrix passed both remaining recovery gates. With generated final reply `0x3583`, the run-local injector disconnected only the imported `prepare_calculated_kotar_close` call edge and restored the exact function object before raising. Before retry, item1019 count was0 and Journal rows0; same-process retry settled once, producing item1019/1 and Journal key482 dated `11.05.1124`. Separately, with a host config targeting guarded project-local copies, temporarily disconnecting the configured `scripts.pak` path caused actual startup refusal (exit2 before session admission). Exact bytes were restored at the same path; a fresh process completed the standard route/repeat, and another passed the `3AAD` branch. Configured PAK and product-code pins matched before/after. No Tk import appeared in child traces; no native game launched. Attempts1–2 remain preserved as harness failures, not acceptance.
+
+Updated `replay/README.md`. `tests/run_all.py`: 576 tests passed. `tools/validate_evidence.py`: 1,582 files, zero failures. Full process transcripts and hashes: `runs/iteration1282-c064-kotar-failure-gates/attempt3/acceptance.json`; product evidence: `evidence/product-iteration-1282.json`. C064 plan acceptance is met; mandatory interval review is due and formal cycle disposition is pending. Project remains incomplete. Iteration-wide usage/time unavailable.
+<!-- /re-report -->
