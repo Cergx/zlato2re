@@ -19,9 +19,10 @@ def _run(m, limit_ms=120000, tick=53):
 
 class TestL13Movement(unittest.TestCase):
     def test_sampled_edges_are_adjacent_traversals(self):
-        # 15 directed legs from consecutive distinct native samples (1262: 8
-        # cells, 1263: 15 cells/38 rows); every leg is 8-neighborhood adjacent.
-        self.assertEqual(len(SAMPLED_EDGES), 15)
+        # 22 directed legs from consecutive distinct native samples (1262/1263
+        # plus 1270 rally-continuation transit and commanded returns); every
+        # leg is 8-neighborhood adjacent.
+        self.assertEqual(len(SAMPLED_EDGES), 22)
         for src, dst in SAMPLED_EDGES:
             self.assertLessEqual(abs(src[0] - dst[0]), 1)
             self.assertLessEqual(abs(src[1] - dst[1]), 1)
@@ -51,6 +52,21 @@ class TestL13Movement(unittest.TestCase):
             self.assertIn(cell, PROVEN_CELLS)
         for cell in ((279, 71), (280, 71)):
             self.assertIn(cell, PROVEN_CELLS)
+        for cell in ((291, 86), (294, 89), (293, 89), (292, 89)):
+            self.assertIn(cell, PROVEN_CELLS)
+
+    def test_extension_chain_is_connected(self):
+        # The 1270 rally-continuation chain links without gaps from (291,86).
+        chain = [(291, 86), (292, 86), (292, 87), (293, 88), (294, 88),
+                 (294, 89), (293, 89), (292, 89)]
+        for src, dst in zip(chain, chain[1:]):
+            self.assertIn((src, dst), SAMPLED_EDGES)
+
+    def test_return_legs_are_commanded_and_accepted(self):
+        m = L13Movement((294, 89))
+        self.assertTrue(m.command((293, 89), 0))
+        m2 = L13Movement((293, 89))
+        self.assertTrue(m2.command((292, 89), 0))
 
     def test_accepted_command_arrives_and_settles(self):
         m = L13Movement()

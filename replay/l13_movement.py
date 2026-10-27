@@ -26,6 +26,10 @@ SAMPLED_CELLS = frozenset({
     (282, 76), (283, 77), (284, 78), (285, 78), (285, 79), (286, 79), (287, 80),
     (281, 76), (281, 75), (280, 75), (279, 74), (279, 73), (278, 72), (278, 71),
     (280, 72),
+    # Iteration1270 adaptive run: rally-continuation transit plus two
+    # commanded+accepted returns. Entry into (291,86) unobserved (gap).
+    (291, 86), (292, 86), (292, 87), (293, 88), (294, 88), (294, 89),
+    (293, 89), (292, 89),
 })
 ADMITTED_ENTRY_CELLS = frozenset({
     (279, 71), (280, 71), (279, 72),
@@ -45,6 +49,12 @@ SAMPLED_EDGES = frozenset({
     ((279, 74), (279, 73)), ((279, 73), (278, 72)),
     ((278, 72), (278, 71)),
     ((279, 73), (280, 72)), ((280, 72), (280, 71)),
+    # Iteration1270: adjacent consecutive samples under live destinations.
+    # (287,80)->(291,86) entry is an unsampled gap and is NOT claimed.
+    ((291, 86), (292, 86)), ((292, 86), (292, 87)),
+    ((292, 87), (293, 88)), ((293, 88), (294, 88)),
+    ((294, 88), (294, 89)),
+    ((294, 89), (293, 89)), ((293, 89), (292, 89)),
 })
 # Admitted command pairings: commanded in 1262/1263 with destination acceptance
 # observed at least once ((278,71) accepted post-arrival; (280,71) accepted in

@@ -1,0 +1,45 @@
+def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
+    """Move the cursor to a target and click; a bare click may be swallowed entirely."""
+    from automation.render_capture import _MOUSEINPUT
+
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
+    user32.SendInput.restype = W.UINT
+    user32.GetForegroundWindow.restype = W.HWND
+    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
+    user32.ClientToScreen.restype = W.BOOL
+    if user32.GetForegroundWindow() != hwnd:
+        raise RuntimeError("refusing input: target window is not foreground")
+    origin = W.POINT(0, 0)
+    user32.ClientToScreen(hwnd, C.byref(origin))
+    start = W.POINT(origin.x + 8, origin.y + 8)
+    end = W.POINT(origin.x + (x or 0), origin.y + (y or 0))
+
+    def move(dx, dy):
+        item = _INPUT()
+        item.type = 0
+        item.mi = _MOUSEINPUT(dx, dy, 0, 0x0001, 0, 0)
+        return item
+
+    def button(down):
+        item = _INPUT()
+        item.type = 0
+        item.mi = _MOUSEINPUT(0, 0, 0, 0x0002 if down else 0x0004, 0, 0)
+        return item
+
+    user32.SetCursorPos(start.x, start.y)
+    time.sleep(0.2)
+    moved = 0
+    for index in range(1, steps + 1):
+        dx = (end.x - start.x) // steps
+        dy = (end.y - start.y) // steps
+        moved += user32.SendInput(1, C.pointer(move(dx, dy)), C.sizeof(_INPUT))
+        time.sleep(0.08)
+    user32.SetCursorPos(end.x, end.y)
+    time.sleep(0.25)
+    pressed = user32.SendInput(1, C.pointer(button(True)), C.sizeof(_INPUT))
+    time.sleep(hold)
+    released = user32.SendInput(1, C.pointer(button(False)), C.sizeof(_INPUT))
+    return {"key": "CLICK", "screen_point": [end.x, end.y],
+            "client_point": [x or 0, y or 0], "move_events": moved,
+            "down_events": pressed, "up_events": released, "hold_s": hold, "count": 1}

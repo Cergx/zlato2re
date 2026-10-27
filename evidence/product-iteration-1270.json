@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "iteration": 1270,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Adaptive from-new-cell mapping extends the sampled domain",
+  "status": "PARTIAL",
+  "intended_outcome": "R3: from-new-cell native mapping for the connected second leg.",
+  "actual_result": "Adaptive 8-round native run (same actor 22, COMPLETED, cleanup ok): rally auto-move again confirmed (delayed start noted); probes (280,71)/(279,72) rejected with rally vectors; (278,71) accepted again; rally-continuation transit sampled adjacently (291,86)->(292,86)->(292,87)->(293,88)->(294,88)->(294,89) under live destination; commanded+accepted returns (294,89)->(293,89)->(292,89) with before/after join. Domain extended: 23 sampled cells, 22 sampled directed edges (all 8-adjacent), 2 admitted pairings. Entry (287,80)->(291,86) remains an unsampled gap and is explicitly unclaimed. Mover/tests/README updated; ordinary-path scale-1 acceptance re-passed; unit 12/12, ground 32/32, smoke passed.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "replay/l13_movement.py",
+    "replay/README.md"
+  ],
+  "tests": [
+    "tests/test_l13_movement.py (12 tests incl. chain + return legs)"
+  ],
+  "acceptance": "runs/iteration1270-c062-second-leg/adaptive-run: COMPLETED clean; ordinary-path scale-1 re-passed",
+  "remaining_limits": "Second connected leg still needs a bridge across the (287,80)->(291,86) gap or a session starting beyond it; owner/item/Journal chain and query-path producer open; ONE r3 start remains (1271).",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1270
+  }
+}

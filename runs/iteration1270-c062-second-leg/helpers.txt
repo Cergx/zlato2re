@@ -1,0 +1,95 @@
+samples = []
+events = []
+errors = []
+
+def record(handle, label):
+    row = route_mod.capture(handle, label)
+    samples.append(row)
+    return row
+
+def actor_join(handle):
+    """Server player[0] -> registry -> actor, joined to Client selected ID."""
+    row = m.capture(handle, "actor-join")
+    world = m.u32(handle, 0x14088DC4)
+    if m.u32(handle, world) != 0x14092EA0:
+        raise RuntimeError("Server world vtable mismatch")
+    players = m.u32(handle, world + 0x1CF4)
+    player = m.u32(handle, players)
+    entity_id = m.u32(handle, player)
+    table = m.u32(handle, world + 0x2564)
+    bitmap = m.u32(handle, m.u32(handle, world + 0x2568))
+    capacity = m.u32(handle, world + 0x256C)
+    if capacity > 4096 or entity_id >= capacity:
+        raise RuntimeError("controlled entity outside registry")
+    if not (m.read(handle, bitmap + entity_id // 8, 1)[0] & (1 << (entity_id % 8))):
+        raise RuntimeError("controlled entity not occupied")
+    actor = m.u32(handle, table + 4 * entity_id)
+    if m.u32(handle, actor + 4) != entity_id:
+        raise RuntimeError("player/actor ID mismatch")
+    if entity_id != row["selected_entity_id"]:
+        raise RuntimeError("Server actor/Client selected ID mismatch")
+    pos = list(struct.unpack("<2i", m.read(handle, actor + 0x18, 8)))
+    blob = m.read(handle, actor, 0x650)
+    cell = list(struct.unpack_from("<2i", blob, 0x604))
+    dest = list(struct.unpack_from("<2i", blob, 0x60C))
+    return {"entity_id": entity_id, "actor": hex(actor),
+            "vtable": hex(m.u32(handle, actor)),
+            "position": pos, "current_cell": cell, "destination": dest,
+            "selected_entity_id": row["selected_entity_id"]}
+
+def occupancy_frame(handle):
+    """Capture one command-time occupancy/world frame via the route chain."""
+    row = route_mod.capture(handle, "command-time-frame")
+    key = row.get("world_frame")
+    frame = route_mod.world_frames.get(key)
+    if not frame:
+        raise RuntimeError("no world frame captured")
+    raw = bytes.fromhex(frame["occupancy_le_i32_hex"])
+    if hashlib.sha256(raw).hexdigest() != key:
+        raise RuntimeError("frame identity mismatch")
+    return {"frame_key": key, "bounds": frame["bounds"],
+            "width": frame["width"], "height": frame["height"],
+            "nav_identity": route_mod.nav_identity,
+            "route": row["server"].get("route"),
+            "camera": row.get("camera_fields_9590"),
+            "viewport": row.get("viewport_95bc")}
+
+def ground_command(handle, hwnd, target, label):
+    """One bounded delivered-or-rejected ground command with read-only sampling."""
+    from automation.render_capture import _MOUSEINPUT
+    user = C.WinDLL("user32", use_last_error=True)
+    user.GetForegroundWindow.restype = W.HWND
+    if int(user.GetForegroundWindow() or 0) != hwnd:
+        raise RuntimeError("owned foreground lost before command input")
+    before = route_mod.capture(handle, label + "-before")
+    pre_cell = before["server"]["route"]["current_cell"]
+    # Resolve client point from camera/viewport using the 12x9 cell mapping.
+    cam = before.get("camera_fields_9590", [0, 0])[:2]
+    view = before.get("viewport_95bc", [0, 0])[:2]
+    cx = target[0] * 12 + 6 - cam[0] + view[0]
+    cy = target[1] * 9 + 4 - cam[1] + view[1]
+    if not (10 <= cx < 1000 and 20 <= cy < 620):
+        return {"label": label, "target": list(target), "status": "rejected_offscreen",
+                "client": [cx, cy], "before_cell": pre_cell}
+    sent = m.base.menu._move_and_click(hwnd, int(cx), int(cy))
+    time.sleep(0.6)
+    post = route_mod.capture(handle, label + "-after")
+    dest = post["server"]["route"]["destination"]
+    accepted = (dest == list(target))
+    return {"label": label, "target": list(target), "client": [int(cx), int(cy)],
+            "status": "accepted" if accepted else "rejected_no_destination",
+            "before_cell": pre_cell, "after_destination": dest,
+            "after_current_cell": post["server"]["route"]["current_cell"],
+            "click": {"move_events": sent.get("move_events"),
+                      "down_events": sent.get("down_events"),
+                      "up_events": sent.get("up_events")}}
+
+def settled(handle,label,timeout=10):
+ global phase
+ phase=label;deadline=time.monotonic()+timeout;stable=0;last=None
+ while time.monotonic()<deadline:
+  row=record(handle, label);mv=row['server']['movement'];value=(tuple(mv['previous_float']),mv['action'])
+  stable=stable+1 if value==last and mv['action']==0 and mv['velocity']==[0.0,0.0] else 0;last=value
+  if stable>=4:return row
+  time.sleep(.06)
+ raise RuntimeError('bounded native arrival/idle gate did not settle')

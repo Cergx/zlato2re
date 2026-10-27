@@ -1,0 +1,7 @@
+{
+  "iteration": 1270,
+  "cycle": "RE-C062 r3/G2",
+  "goal": "From-new-cell native mapping: command FROM settled new cells to connect the second leg",
+  "method": "Extension driver with adaptive probing: after each settle, probe neighbors of CURRENT cell",
+  "target": "At least one sampled adjacent traversal out of (278,71), (279,70), (280,72), (278,70) or (280,71)"
+}

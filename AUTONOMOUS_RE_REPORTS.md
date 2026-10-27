@@ -296,3 +296,32 @@ chain and query-path producer open. Two r3 starts remain.
 Evidence: `evidence/product-iteration-1269.json`. No test change (mapping is
 viewer behavior covered by acceptance, not unit scope).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1270, "iteration_id": "Iteration1270", "cycle_id": "RE-C062", "started_utc": "2026-10-27T02:48:09.023375+00:00"} -->
+
+<!-- re-report {"iteration": 1270, "iteration_id": "Iteration1270", "cycle_id": "RE-C062", "outcome": "partial", "body_sha256": "f61d541c04f2564199be739a230f34a0ab6b2c2b20f63ed40042a6bd922f101b"} -->
+# Iteration1270 — RE-C062 r3/G2 — PARTIAL (adaptive extension, no new gaps hidden)
+
+Durable begin `2026-10-27T02:48:09Z`, second r3 start (2/3 interval, 9/10 cycle).
+
+## Adaptive native run (`adaptive-run/`, COMPLETED, cleanup ok, inputs intact)
+
+8-round current-cell probing, same actor 22. Rally auto-move confirmed again
+(with delayed start). `(278,71)` accepted again. Rally-continuation transit
+sampled adjacently `(291,86)`→…→`(294,89)` under live destination; commanded
+returns `(294,89)`→`(293,89)`→`(292,89)` with before/after join.
+
+## Domain extension (honest)
+
+23 sampled cells, 22 sampled directed edges (all 8-adjacent verified), 2 admitted
+pairings unchanged. Entry `(287,80)`→`(291,86)` explicitly unclaimed gap.
+Mover/tests/README updated; ordinary-path scale-1 re-passed; 12/12, 32/32, smoke.
+
+## Why PARTIAL
+
+Connected second leg still needs the gap bridged; owner/item/Journal chain and
+query-path producer open. ONE r3 start remains (1271) before the hard-max review.
+
+Evidence: `evidence/product-iteration-1270.json`. Driver: `drive.py` + adaptive
+sampling. No other production change.
+<!-- /re-report -->

@@ -452,12 +452,15 @@ native controlled actor.
 ### Bounded L1_3 movement on the sampled traversal domain (RE-C062 r2, PORT_ONLY)
 
 The ordinary `l1_3` viewer constructs `l13_movement.L13Movement`: a calculated
-mover on 15 sampled cells plus 3 admitted entry cells from the bounded slot0
-runs of Iterations1262/1263 (actor entity 22; evidence `product-iteration-1262.json`,
-`product-iteration-1263.json`, repair `product-iteration-1266.json`). 15 directed
-sampled edges come from consecutive distinct native samples; 2 admitted command
-pairings (`(279,71)`→`(280,71)`, `(287,80)`→`(278,71)`) have observed destination
-acceptance. Reverse legs, commanded-but-unrouted pairs and the `(287,80)`→`(282,76)`
+mover on 23 sampled cells plus 3 admitted entry cells from the bounded slot0
+runs of Iterations1262/1263/1270 (actor entity 22; evidence `product-iteration-1262.json`,
+`product-iteration-1263.json`, repair `product-iteration-1266.json`, extension
+`product-iteration-1270.json`). 22 directed sampled edges come from consecutive
+distinct native samples, including the 1270 rally-continuation chain
+`(291,86)`→…→`(294,89)` and commanded returns `(294,89)`→`(293,89)`→`(292,89)`;
+the `(287,80)`→`(291,86)` entry is an unsampled gap and is not claimed. 2 admitted
+command pairings (`(279,71)`→`(280,71)`, `(287,80)`→`(278,71)`) have observed
+destination acceptance. Reverse legs, commanded-but-unrouted pairs and the `(287,80)`→`(282,76)`
 sample gap are NOT claimed. Cadence reuses RL_5 scenario constants as explicit
 PORT_ONLY policy (L1_3 cadence unmeasured); world↔cell geometry is the shared 12x9
 mapping, verified exact for actor 22. No `NativeRouteWorld` reuse, no planner, no
