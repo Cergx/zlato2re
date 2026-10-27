@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C068",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1289,
+    1289
+  ],
+  "iterations": [
+    1289
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1289
+  ],
+  "partial_iteration_ids": [],
+  "durable_starts": [
+    {
+      "iteration": 1289,
+      "iteration_id": "Iteration1289",
+      "cycle_id": "RE-C068",
+      "started_utc": "2026-10-27T10:49:34.452899+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1289": "completed"
+  },
+  "baseline_iteration": 1288,
+  "review_baseline": 1288,
+  "N": 4,
+  "interval_started_iterations": [
+    1289
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 3,
+  "unused_cycle_starts": 9,
+  "outcome": "Accepted actual configured foreground-free Zemfira terminal: source886/6645/899/900 remove-session4-close; ordinary15090/15088 add-back, explicit PORT_ONLY dismiss and second re-entry, one member/persisted10, strict scoped Cergx/raw-token retention, bounded refusal invariants, shared900 connection failure/exact callable same-row retry and guarded actual configured save refusal/exact same-path restore/fresh retry. All31 finite pre/post/current pins agree. Calculated CAPTURED/ADMITTED/PORT_ONLY only,not native reply/actor/speaker/close,movement/AI or persistence parity. Archived zero-start preambles are historical;actual accounting is one completed start/report1289.",
+  "review_path": "reviews/review-RE-C068-r1.md",
+  "review_sha256": "e57a370b4aadc988a4c6e8ec3162785372afa6d752c8592ed2d7798c3fa7501f",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C068/task-plan-r1.md",
+      "sha256": "518aee6d7ccb4dcb9250887c87e22685198354a6e1dabd32021fef17e7643963"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C068/iteration-reports.md",
+      "sha256": "a44e19eb346292687ce48172794a65d2e43d009d06a7a4cd96216e2f9f7b3560"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C069"
+}

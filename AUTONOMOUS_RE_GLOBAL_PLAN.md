@@ -393,20 +393,34 @@ README alone differs and matches final evidence. No earned-live formatter fault,
 native identity/speaker/reply/effects/save/world or GUI acceptance claim.
 Review:reviews/review-RE-C067-r1.md;final archives:reviews/archive/RE-C067/.
 
-**Selected RE-C068r1/G2,N4**,baseline/review1288,zero starts,next1289/by1292.
-Actual foreground-free Земфира terminal:existing source-generated886/topic6645/
-899/900 removal→closed session4/empty companion roster→ordinary session re-entry
-15090/15088/add-back with one companion and HeroHasParty2. Reuse real configured
-RL_5 saved inputs,packaged D143/person/party binding,scoped admitted Cergx and
-shared strict calculation/effect/delivery;inspect live roster/session,refuse
-invalid/unsupported choices and prove independent connection/real-input recovery.
-No copied graph interpreter or synthetic saved rows. Distinct runnable consumer,
-not C034/native892,C038/AI,C042 checkpoint,C045 removal or movement campaign.
-Ready receipt:reviews/transitions/RE-C067-to-RE-C068.json;default verifies actual
-bridge/transition,aligns sole NEXT,activates and completes ONE verified closed-C067
-result using reviews/archive/RE-C067/reporter-inputs.json BEFORE begin1289.
-No native/GUI/input/attendance campaign,role/driver/STOP change or user prerequisite.
-LOOP unchanged. Optimization UNMEASURED;whole project incomplete;prior verdicts stand.
+**RE-C068 CLOSED COMPLETED finalr1/G2**,acceptance_met:true,1289=1/10.
+ONE canonical COMPLETED start/report,no unfinished IDs;baseline/review1288,N4,
+three interval/nine ceiling starts unused. Actual foreground-free configured
+Zemfira886/6645/899/900 remove→closed/session4→15090/15088 add-back plus
+PORT_ONLY dismiss/re-entry retained one member/HeroHasParty2 and persisted10.
+Strict scoped Cergx/raw-token retention,bounded refusal invariants,shared900
+application-edge failure/exact callable same-row retry and real guarded save
+startup refusal/exact same-path restore/fresh full-route retry accepted.
+All31 finite before/after/current pins match;parent focused2/full583 recorded,
+not rerun by reviewer. No native reply/actor/speaker/close,movement/AI or save
+parity. Review:reviews/review-RE-C068-r1.md;archive:reviews/archive/RE-C068/.
+
+**Selected RE-C069r1/G2,N3**,baseline/review1289,zero starts,next1290/by1292.
+Extend SAME foreground-free Zemfira consumer with existing authored
+4391→4394→4443→9741/568 ALL_TARGET/code1 and bounded stored-policy readback,
+568 close/re-entry then C068 removal/add-back with same named policy retained.
+Reuse actual configured/admitted inputs,shared calculation/application and
+AllyPolicyState reader;no direct dictionary setter or command-echo oracle.
+Independent policy-edge refusal/exact callable same-choice retry and real
+required-input refusal/same-path restoration/fresh full mixed-route proof.
+This is integrated stored order/party-session continuity,NOT C038 AI decision,
+new zero-order4462/4502 branch quota,native actor lifecycle or parked acceptance.
+Ready receipt:reviews/transitions/RE-C068-to-RE-C069.json;default verifies actual
+bridge/transition,aligns sole NEXT,activates and completes ONE verified closed-C068
+result using reviews/archive/RE-C068/reporter-inputs.json BEFORE begin1290.
+No Tk/native/desktop/attendance campaign,role/driver/STOP change,user prerequisite
+or renewed approval gate. LOOP unchanged;UA IDs retained. Optimization UNMEASURED;
+whole project incomplete;all prior verdicts/reporting/accounting stand.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

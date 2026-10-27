@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C068",
+  "method": "offline retained record, source, SHA-256 and accounting inspection only; no product run/tests/native runtime by reviewer",
+  "before_after_pins_equal": true,
+  "pin_population": {
+    "product": 14,
+    "observer": 2,
+    "configuration_and_name": 2,
+    "configured_paks_and_saves": 13,
+    "total": 31
+  },
+  "current_pin_mismatches": [],
+  "process_exits": [
+    0,
+    0,
+    2,
+    0
+  ],
+  "connection_snapshot_equality": true,
+  "actual_post_refusal_inspection_equal": true,
+  "exact_callable_restored": true,
+  "guarded_copy_current_hashes_match": true,
+  "starts": [
+    {
+      "iteration": 1289,
+      "iteration_id": "Iteration1289",
+      "cycle_id": "RE-C068",
+      "started_utc": "2026-10-27T10:49:34.452899+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1289,
+      "iteration_id": "Iteration1289",
+      "cycle_id": "RE-C068",
+      "outcome": "completed",
+      "body_sha256": "cf7e451888e5ef99c37f0edb087f3d5e1086b3758ee828ccd712b4f6624590ef"
+    }
+  ],
+  "archived_plan_sha256": "518aee6d7ccb4dcb9250887c87e22685198354a6e1dabd32021fef17e7643963",
+  "archived_reports_sha256": "a44e19eb346292687ce48172794a65d2e43d009d06a7a4cd96216e2f9f7b3560"
+}

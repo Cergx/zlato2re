@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "closed_cycle": "RE-C068",
+  "next_cycle": "RE-C069",
+  "cycle_closed": true,
+  "archived_plan": "reviews/archive/RE-C068/task-plan-r1.md",
+  "archived_plan_sha256": "518aee6d7ccb4dcb9250887c87e22685198354a6e1dabd32021fef17e7643963",
+  "archived_reports": "reviews/archive/RE-C068/iteration-reports.md",
+  "archived_reports_sha256": "a44e19eb346292687ce48172794a65d2e43d009d06a7a4cd96216e2f9f7b3560",
+  "preserved_iterations": [
+    1289
+  ],
+  "state_high_water": 1289,
+  "workflow_review_remains_pending": true,
+  "reporting_required_after_activation": true
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C068",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1289,
+    1289
+  ],
+  "iterations": [
+    1289
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "completed_iteration_ids": [
+    1289
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 3,
+  "unused_cycle_starts": 9,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C068/task-plan-r1.md",
+  "archived_plan_sha256": "518aee6d7ccb4dcb9250887c87e22685198354a6e1dabd32021fef17e7643963",
+  "archived_reports_path": "reviews/archive/RE-C068/iteration-reports.md",
+  "archived_reports_sha256": "a44e19eb346292687ce48172794a65d2e43d009d06a7a4cd96216e2f9f7b3560",
+  "closure_path": "reviews/archive/RE-C068/closure.json",
+  "closure_sha256": "c37584500e97dcda4b0f876a0c8543ef3c80382a3af6712a9bf07c61ae0886ce",
+  "review_path": "reviews/review-RE-C068-r1.md",
+  "review_sha256": "e57a370b4aadc988a4c6e8ec3162785372afa6d752c8592ed2d7798c3fa7501f",
+  "evidence_paths": [
+    "evidence/product-iteration-1289.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1289-c068-zemfira-terminal/acceptance.json",
+    "runs/iteration1289-c068-zemfira-terminal/iteration-report.md",
+    "reviews/archive/RE-C068/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C069",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "4534a6deb7fabc8745cd2af74dbfcffb5f5267b64b5031cb4f5f4812625d2a68",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C068 CLOSED COMPLETED finalr1/G2;ONE completed unique start/report1289,none unfinished;three interval/nine ceiling starts unused;project incomplete.",
+    "New actual foreground-free terminal python -m replay.zemfira_terminal uses configured RL_5 save,packaged D143 and admitted party/name. Generated886/topic6645/899/900 removes companion,writes session-only repeat4 and closes;re-entry15090/15088 adds back exactly one member/HeroHasParty2;explicit PORT_ONLY dismissal and second re-entry preserve one member while persisted repeat input stays10.15088 is displayed but unoffered/unselected.",
+    "Strict formatter presents scoped RL_5/slot1 Cergx while raw %%HeroName lines are retained;not Kotar Вертас or source owner Hero.",
+    "Independent shared900 application-edge ConnectionError preserves supported state and actual next inspection;exact callable restored,SAME ordinary row retry in SAME process completes loop. Separate real configured loader rejects truncated guarded-copy slot1.sav with exit2/empty stdout;exact same-path bytes restored,fresh full-route child exits0. Four actual child exits0,0,2,0.",
+    "31 finite before/after/current pins match:14 product,2 observer,2 configuration/name,13 configured PAK/save. Guarded copies restored,authoritative inputs unchanged. Parent focused2/full583 tests and287.57s full-suite wall time are recorded,not rerun by reviewer. Optimization UNMEASURED.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY only. No native reply/actor identity/speaker/close,movement/formation/AI,world/save persistence or GUI parity. No Tk/audio/native process or durable save writes. All earlier PARTIAL verdicts unchanged. Cite reviews/review-RE-C068-r1.md.",
+    "Optional user check:documented python -m replay.zemfira_terminal,offered rows and inspect/reenter;no desktop release or user help required.",
+    "Direction only:C069r1/G2/N3 integrates already-supported authored ALL_TARGET/code1 and actual bounded stored-policy readback into SAME terminal,with568 close/re-entry then party removal/add-back continuity. Not yet implemented/accepted;not new AI,zero-order branch or parked-cycle upgrade."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge/transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task;strategist never activates or dispatches.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md;writes only RESULTS_RU/allowed artifacts,no research/runtime/tests/agents/git/owner edits.",
+    "Check unique C068 result before insertion. Parent samples fresh system UTC immediately before dispatch and supplies immutable recorded_utc;normally60–120 Russian words.",
+    "Parent verifies exact role/definition/success/actual usage/nonempty result and complete unique cycle_result before reported --cycle RE-C068. Failed reporting remains pending,no retry spin.",
+    "No begin1290 before closed-C068 reporting acknowledgement;do not repeat C067 reporting or repair unrelated unconfirmed C059 dispatch. Preserve STOP/mode/owner/accounting gates."
+  ]
+}
