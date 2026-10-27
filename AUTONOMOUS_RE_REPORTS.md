@@ -91,3 +91,22 @@ slot0/slot1/slot8/return with row tag + stored time, visible quit, destroyed
 root. Screenshot shows full table with both Quick-save rows. No native game;
 no save writes.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1274, "iteration_id": "Iteration1274", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:39:15.686788+00:00"} -->
+
+<!-- re-report {"iteration": 1274, "iteration_id": "Iteration1274", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "6352fd2e024961efd929585a3893aac4c8571641edb492e4725efff148876cd2"} -->
+# Iteration1274 — RE-C063 r1/G5 — PARTIAL (final matrix, no tree change)
+
+Durable begin `2026-10-27T03:39:15Z`, third C063 start (3/3 interval, 3/10 cycle).
+
+## Matrix
+
+Frozen readout (1273 tree) passed serially at scales 1+2: slot0/slot1/slot8,
+return, close/reopen with slot0 stable, visible quit, destroyed root, zero
+callback errors both scales, 5 screenshots each. Scale-2 reopen shot shows the
+full table with both `Quick save` rows.
+
+No tree change: harness is the 1273 flow plus `I1274_SCALE` and a reopen leg
+(a hardcoded `scale1` output dir was fixed mid-iteration; scale2 rerun after).
+Evidence `product-iteration-1274.json`. N=3 interval complete; review due.
+<!-- /re-report -->

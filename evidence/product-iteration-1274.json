@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "iteration": 1274,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "title": "Final both-scale matrix: slot select, reselect, second-source, return, close/reopen",
+  "status": "PARTIAL",
+  "intended_outcome": "C063 step 3: final both-scale ordinary consumer matrix.",
+  "actual_result": "Frozen readout matrix passed serially at fitted scales 1 and 2: slot0/slot1/slot8 selection with source-backed name/caption/row-tag/stored-time asserted live, return to slot0 with no stale text, browser close + reopen with slot0 stable, visible quit, destroyed root, zero callback errors on both scales (5 screenshots each). No code change in this iteration (1273 harness + SCALE param + reopen leg only). N=3 interval complete; review due.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "tests": [
+    "save suites 51/51 (unchanged tree, rerun via 1273 state)"
+  ],
+  "acceptance": "runs/iteration1274-c063-final-matrix/attempt1/scale1+scale2 manifests: both passed; scale2 reopen screenshot shows full table with both Quick-save rows",
+  "remaining_limits": "BT_INFO fixed-word semantics unmodeled; no native load action; cycle acceptance verdict belongs to the interval review.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1274
+  }
+}
