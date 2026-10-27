@@ -16,23 +16,7 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C066",
-    "kind": "cycle_result",
-    "agent_id": "20261027T094022Z-cb8338a3",
-    "input_receipt": "reviews/transitions/RE-C066-to-RE-C067.json",
-    "recorded_utc_required": true,
-    "last_attempt": {
-      "status": "execution_completed_content_incomplete",
-      "agent_id": "20261027T094022Z-cb8338a3",
-      "result_file": "runs/opencode-migration/20261027T094022Z-cb8338a3-result.md",
-      "word_count_whitespace": 279,
-      "cyrillic_word_count": 236,
-      "required_cyrillic_word_range": [60, 120],
-      "reason": "The one verified @task reporter completed with all substantive required content, but its C066 block exceeded the assignment's 60–120 Russian-word limit. Preserve the attempt and block acknowledgment; do not retry-spin."
-    }
-  },
+  "reporting": null,
   "last_review": {
     "cycle_id": "RE-C066",
     "revision": 1,
