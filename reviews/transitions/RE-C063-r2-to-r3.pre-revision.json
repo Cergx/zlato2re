@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C063-r2-to-r3",
+  "cycle_id": "RE-C063",
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r2.md",
+      "sha256": "6abee35bf145945abec503d10a3918e4bd092346c92c733c1fde2dfb77755cda"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports-through-r2.md",
+      "sha256": "c95d1ea94a3c905810507e9aba769974b429cad99acaa1d52476ee54195b7643"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C063/revision2-closure.json",
+      "sha256": "30639ae65776dc5c9e9b7c18503e72bf31f36721dee61be2ab7864bc01cee9c9"
+    }
+  ],
+  "original_active_plan_sha256": "6abee35bf145945abec503d10a3918e4bd092346c92c733c1fde2dfb77755cda",
+  "original_reports_sha256": "c95d1ea94a3c905810507e9aba769974b429cad99acaa1d52476ee54195b7643",
+  "unchanged_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "535da667d84d04abd53e9ee551a9c2f07a58fcfb55ee001f79781a1f3b552521",
+    "reviews/workflow-status.json": "6690a5e6105ebf43fecae5bff61d04b1391398630add06b0684746d2ca10cec0",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2745686bf80eb267db09f78cc2f74e23d09e06b32d65723d3bc00fd08cf64a7d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66",
+    "evidence/product-iteration-1275.json": "67e5a3ee84aa8e7c314fa21377df28731bec8c170717cb32acff73d4ab758779",
+    "evidence/product-iteration-1276.json": "6f2d2238b413b709824637ab33e0acf618fca3bc37a4dffbb7388df2ab15e4cb",
+    "evidence/product-iteration-1277.json": "633669e3dbe64d860415b6085c7d0e1813f63d9fd29341c9f17b6593716fcd11"
+  },
+  "preserved_iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277
+  ],
+  "reports_edit_authorization": "Main explicitly authorizes ONLY first-line metadata; every subsequent byte must remain unchanged. Default owns application.",
+  "new_review_budget": 2,
+  "new_review_baseline": 1277
+}

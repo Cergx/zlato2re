@@ -318,24 +318,33 @@ parked at hard ceiling,no r4 or renamed producer/gap/acceptance campaign.
 Review:reviews/review-RE-C062-r3.md;verbatim final inputs/closure:
 reviews/archive/RE-C062/. Whole project incomplete;optimization UNMEASURED.
 
-**Selected RE-C063r2/G5,N3**,same outcome,original baseline1271,review1274.
-R1 consumed1272–1274=3/3,all PARTIAL;cycle3/10,none unfinished. R2 permits
-1275–1277,review by1277 or standing early criterion;hard ceiling10 unchanged.
-Stored selected name/caption and row tag/time are integrated read-only gains,
-not actor identity or native load/world restore. Fixed/trailing words remain
-UNRESOLVED;w1==game-year is hypothesis only,not a reason for speculative recovery.
-1274's retained scale1 manifest says scale2:overwritten scale1 is uncertified.
-Button.invoke/selection_set demonstrate handler/widget paths,not actual gated
-input. Original publication-loss/restore,real-file refusal/exact restore/retry,
-host continuation and foreground/finite-pin gates remain open. R2 changes the
-consumer method to join them at both scales on one final revision,not the outcome.
-C061 stays CLOSED SUPERSEDED BEFORE EXECUTION/zero starts/report acknowledged;
-no C062 continuation or upgrade. Review:reviews/review-RE-C063-r1.md.
-Revision archives:reviews/archive/RE-C063/;ready same-cycle receipt:
-reviews/transitions/RE-C063-r1-to-r2.json. Parent verifies bridge and revision,
-aligns sole NEXT,then applies revise;no closed-cycle reporter or REPORTS reset.
-No user prerequisite;prior verdicts/reporting/STOP/pause/single-primary gates
-unchanged. Optimization UNMEASURED;LOOP unchanged;whole project incomplete.
+**Selected RE-C063r3/G5,N2**, `extend_budget`, same outcome and original
+baseline1271, new review1277. Preserve ALL six starts1272–1277, canonically
+PARTIAL, none unfinished; r1/r2 each3/3, cycle6/10. At most1278–1279,
+review by1279 or standing early criterion; hard ceiling10 unchanged.
+Supported stored name/caption and row tag/time remain useful read-only gains,
+not current actor identity, native load/world restore or new progression.
+Fixed/trailing words UNRESOLVED; w1==game-year hypothesis is not a dependency.
+1274 scale1 remains observed-but-overwritten, not final BOTH-scale evidence.
+1275 guarded-copy override and1276 model-level/headless publication/ablation/
+file-refusal restoration are intermediate. 1275 refused before input;1277
+adds only a zero-input attended-session probe. No acceptance upgrade.
+Retained1275 draft still lacks per-event identity enforcement/image identity,
+joined consumer ablation/real-file retry, host continuation and finite pre/post
+input pins; “observer ready” does not mean consumer-ready. Complete these
+dependent seams background-safely, then run the unchanged BOTH-scale matrix
+only when session facts permit. No start solely to poll attendance, topmost
+probe, forced foreground or renamed positive-only/headless acceptance.
+If useful preparation ends while foreground stays unsafe, use standing early
+review for honest disposition, not equivalent blocked retries or indefinite wait.
+C061 remains CLOSED SUPERSEDED BEFORE EXECUTION/zero starts/report acknowledged;
+C062 and every earlier verdict remain unchanged. Review:
+reviews/review-RE-C063-r2.md; verbatim revision archives:reviews/archive/RE-C063/.
+Ready same-cycle receipt:reviews/transitions/RE-C063-r2-to-r3.json.
+Parent verifies bridge/revision, aligns sole NEXT and applies revise;
+no closed-cycle reporter/reset. No new user prerequisite/driver/approval gate.
+STOP/pause/single-primary rules stand. Optimization UNMEASURED;LOOP unchanged;
+whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -426,7 +435,7 @@ contract or production/audio change; its final review/archives remain immutable.
 C023 remains closed blocked989–998,10/10, not reopened. C022 completed987–988,2/4;
 C021 completed984–986,3/4 research-only; C020 partial976–983,8/8; C019 completed975;
 C017 partial966–973 (verified against reviews/archive/RE-C017/closure.json).
-STATE retains sole NEXT/high-water1274; parent qualifies overwritten scale1/handler-path claims, preserves three PARTIAL starts1272–1274, and aligns C063r2/G5/N3 original baseline1271/review1274,3/10 consumed,next1275/reviewby1277 after verified revision. No STATE edit by strategist and no new reporting.
+STATE high-water stays1277; default preserves all six PARTIAL starts1272–1277, qualifies1274 overwritten-scale1/widget evidence and1275 “observer ready”, and replaces duplicate Current NEXTs with C063r3/G5/N2 original baseline1271/review1277,6/10 consumed,next1278/reviewby1279 after verified revision. Background-safe missing observer dependencies first, actual unchanged BOTH-scale acceptance only with safe unattended foreground; no attendance-only start. Historical facts stay archived. No STATE edit by strategist or new reporting.
 
 ## Objective and completion criteria
 

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C063-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C063",
+  "next_cycle": "RE-C063",
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "project_complete": false,
+  "reviewed_revision": 2,
+  "next_revision": 3,
+  "next_type": "Source-backed read-only selected-save identity",
+  "global_milestone": "G5",
+  "baseline_iteration": 1271,
+  "review_budget": 2,
+  "review_baseline": 1277,
+  "preserved_iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277
+  ],
+  "partial_iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 4,
+  "prior_review_interval_starts": [
+    1275,
+    1276,
+    1277
+  ],
+  "prior_interval_budget": 3,
+  "unused_prior_interval_starts": 0,
+  "first_unused_iteration": 1278,
+  "review_by_iteration": 1279,
+  "review_path": "reviews/review-RE-C063-r2.md",
+  "review_sha256": "9dd07b76d2718705710e6ba1a1e83006939b379875d4f309189f215d9cffb98b",
+  "disposition_path": "reviews/archive/RE-C063/revision2-closure.json",
+  "disposition_sha256": "30639ae65776dc5c9e9b7c18503e72bf31f36721dee61be2ab7864bc01cee9c9",
+  "next_plan_sha256": "a5ef572923c8aac48646b2c19df723f63023808334677ea8b78a4a634d619fcf",
+  "global_plan_sha256": "daf31b6a1a4ee80197daa15e6cb3950ab2c699a96a45290a6a93d546b6793708",
+  "user_actions_sha256": "5cacef80294a26e7e532c1ac76ec5f2da83a1e9efa982dc71c12b0ad60a3a950",
+  "reports_sha256": "dde48b258be00c197ab75ab3c14e5fbbac1cff7f53b979288ecbc5970641ec22",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r2.md",
+      "sha256": "6abee35bf145945abec503d10a3918e4bd092346c92c733c1fde2dfb77755cda"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports-through-r2.md",
+      "sha256": "c95d1ea94a3c905810507e9aba769974b429cad99acaa1d52476ee54195b7643"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C063/revision2-closure.json",
+      "sha256": "30639ae65776dc5c9e9b7c18503e72bf31f36721dee61be2ab7864bc01cee9c9"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C063-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "1ccfaed6ee9f511a71104807249efb5ca92c1cce0f9b1e01e26685f08652d6e0",
+  "report_reset": false,
+  "reports_edit": "ONLY first-line metadata under explicit Main authorization; every subsequent byte checked identical to archived pre-revision REPORTS.",
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "application_owner": "default",
+  "unresolved_user_blocker": null,
+  "unresolved_acceptance_gates": [
+    "complete retained observer with per-event HWND/TID/PID/image checks, finite before/after consumed pins and source-derived expectations",
+    "same-consumer publication-only callable ablation/exact restore/ordinary reselection",
+    "separate guarded actual-file refusal/no stale text/exact same-path restore/ordinary retry",
+    "modeled host-state preservation and post-close admitted control",
+    "unchanged joined actual-input BOTH-scale final-revision matrix and lifecycle/foreground cleanup; safe unattended foreground unavailable in reviewed attempts"
+  ],
+  "fixed_word_semantics": "UNRESOLVED; w1==game-year remains hypothesis only; not an acceptance prerequisite",
+  "c061": "CLOSED SUPERSEDED BEFORE EXECUTION, zero starts/reports; acknowledged result unchanged",
+  "state_alignment": [
+    "high-water1277 unchanged; preserve ALL six PARTIAL starts1272–1277, none unfinished",
+    "one Current NEXT: C063r3/G5/N2 original baseline1271/review1277,6/10 consumed,next1278,reviewby1279; background-safe missing observer dependencies first",
+    "actual BOTH-scale consumer verification only with safe unattended foreground; no attendance-only starts or positive-only substitutions",
+    "qualify1274 overwritten-scale1/widget evidence and1275 observer-ready language; preserve historical facts",
+    "fixed-word semantics unresolved; C061 supersession and all earlier verdicts/reporting unchanged"
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C063-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C063-r2-to-r3.json"
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md"
+  ],
+  "created_paths": [
+    "reviews/review-RE-C063-r2.md",
+    "reviews/archive/RE-C063/task-plan-r2.md",
+    "reviews/archive/RE-C063/iteration-reports-through-r2.md",
+    "reviews/archive/RE-C063/revision2-closure.json",
+    "reviews/transitions/RE-C063-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C063-r2-to-r3.json"
+  ],
+  "unchanged_surface_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "535da667d84d04abd53e9ee551a9c2f07a58fcfb55ee001f79781a1f3b552521",
+    "reviews/workflow-status.json": "6690a5e6105ebf43fecae5bff61d04b1391398630add06b0684746d2ca10cec0",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2745686bf80eb267db09f78cc2f74e23d09e06b32d65723d3bc00fd08cf64a7d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66",
+    "evidence/product-iteration-1275.json": "67e5a3ee84aa8e7c314fa21377df28731bec8c170717cb32acff73d4ab758779",
+    "evidence/product-iteration-1276.json": "6f2d2238b413b709824637ab33e0acf618fca3bc37a4dffbb7388df2ab15e4cb",
+    "evidence/product-iteration-1277.json": "633669e3dbe64d860415b6085c7d0e1813f63d9fd29341c9f17b6593716fcd11"
+  },
+  "verification": {
+    "archives_byte_identical_to_original_inputs": true,
+    "archives_hashes_verified_before_replacement": true,
+    "reports_after_first_line_byte_identical": true,
+    "all_six_start_report_ids_preserved": true,
+    "protected_surface_hashes_unchanged": true,
+    "owner_files_selectively_read": true,
+    "research_runtime_gui_tests_builds_formatters_git_agents_not_run": true,
+    "lifecycle_application_not_run": true
+  },
+  "role_proof": "Not role-execution proof. Parent independently verifies actual bridge role invocation, specialist identity, successful execution, actual usage and nonempty result."
+}

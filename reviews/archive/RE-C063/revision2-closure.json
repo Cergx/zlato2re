@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C063",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1271,
+  "iteration_range": [
+    1272,
+    1277
+  ],
+  "counted_iterations": 6,
+  "interval_iterations": [
+    1275,
+    1276,
+    1277
+  ],
+  "interval_starts": 3,
+  "interval_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277
+  ],
+  "partial_iterations": [
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277
+  ],
+  "completed_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_baseline": 1277,
+  "next_review_budget": 2,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C063/task-plan-r2.md",
+      "sha256": "6abee35bf145945abec503d10a3918e4bd092346c92c733c1fde2dfb77755cda"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C063/iteration-reports-through-r2.md",
+      "sha256": "c95d1ea94a3c905810507e9aba769974b429cad99acaa1d52476ee54195b7643"
+    }
+  ],
+  "review_path": "reviews/review-RE-C063-r2.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "fixed_word_semantics": "UNRESOLVED; w1==game-year is hypothesis only, not a dependency",
+  "c061": "CLOSED SUPERSEDED BEFORE EXECUTION; zero starts/reports; acknowledged result unchanged"
+}
