@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "iteration": 1299,
+  "status": "COMPLETED",
+  "title": "Zemfira fresh-process checkpoint reader and restored-camera target acceptance",
+  "intended_outcome": "Save the supported settled terminal boundary, consume it in a distinct ordinary reader, confirm represented state and fresh process-local counters, derive the target from restored camera state, and verify inspection, refusal and subsequent target entry without checkpoint mutation.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "No product-source behavior changed. Added a permanent actual-process regression in tests/test_zemfira_terminal.py for writer-to-distinct-reader resume, restored-camera target inspection, stale-target refusal, and checkpoint immutability.",
+    "runs/iteration1299-c073-fresh-reader/acceptance.py launches the configured CLI in separate writer/reader processes, checks actual streams and state, and retains every attempt; runs/iteration1299-c073-fresh-reader/invocation-attempts.json records the initial caller-path failure.",
+    "replay/README.md documents the accepted boundary and calculated PORT_ONLY limits."
+  ],
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json",
+    "actual_process_test": "tests.test_zemfira_terminal.ZemfiraTerminalTests.test_actual_process_checkpoint_resume_uses_restored_camera_target",
+    "invocation_cwd": "C:\\Windows\\Temp",
+    "working_directory": "C:\\re\\zlato2re",
+    "processes": [
+      {
+        "role": "writer",
+        "pid": 16544,
+        "exit_code": 0,
+        "stderr_empty": true,
+        "stdin_sha256": "cc24233f891cedc3b75b1ef7d1c30bda2873964914b665678752377eaf1c0992",
+        "stdout_sha256": "f21daa4741d9bfd3b679f9bb4309b2be2b83dfd94be3500392db9b5e3a7e95dc",
+        "stdout_bytes": 9732,
+        "stdin_stream": "runs/iteration1299-c073-fresh-reader/attempt3/writer.stdin.txt",
+        "stdout_stream": "runs/iteration1299-c073-fresh-reader/attempt3/writer.stdout.txt",
+        "stderr_stream": "runs/iteration1299-c073-fresh-reader/attempt3/writer.stderr.txt"
+      },
+      {
+        "role": "reader",
+        "pid": 22964,
+        "exit_code": 0,
+        "stderr_empty": true,
+        "stdin_sha256": "f0ed2da97fdc5e6b1b9a773cd6c96c810f16f9ce6c42182e2db418a6f84ac54b",
+        "stdout_sha256": "4adcedb4dcc34ba9582d493f0bee9fe5c07537d72facfba7a8d38fe5bd42b693",
+        "stdout_bytes": 23057,
+        "stdin_stream": "runs/iteration1299-c073-fresh-reader/attempt3/reader.stdin.txt",
+        "stdout_stream": "runs/iteration1299-c073-fresh-reader/attempt3/reader.stdout.txt",
+        "stderr_stream": "runs/iteration1299-c073-fresh-reader/attempt3/reader.stderr.txt"
+      }
+    ],
+    "checkpoint": {
+      "size_bytes": 1230,
+      "sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+      "format": "zlato2re-port-rl5-checkpoint",
+      "schema": 2,
+      "profile": "calculated-rl5-settled-session-v2",
+      "scene": "RL_5",
+      "unchanged_after_reader": true
+    },
+    "writer_settled_state": {
+      "source_reply_keys_decimal": [4391, 4443, 568],
+      "cell": [57, 69],
+      "camera": [156, 294],
+      "world_position": [692, 627],
+      "float_world": [692.15087890625, 627.2039794921875],
+      "heading": 1,
+      "camera_follow_enabled": false,
+      "party_members": ["L2_1.P143_Zemfira"],
+      "session_overrides": {},
+      "policies": {"L2_1.P143_Zemfira": 1},
+      "policy_flags": {}
+    },
+    "reader_restored_state": {
+      "source_reply_keys_decimal": [4391, 4443, 568],
+      "cell": [57, 69],
+      "camera": [156, 294],
+      "world_position": [692, 627],
+      "float_world": [692.15087890625, 627.2039794921875],
+      "heading": 1,
+      "camera_follow_enabled": false,
+      "party_members": ["L2_1.P143_Zemfira"],
+      "session_overrides": {},
+      "policies": {"L2_1.P143_Zemfira": 1},
+      "policy_flags": {},
+      "movement_driver_clock_ms": 0,
+      "movement_route": [],
+      "movement_route_index": 0,
+      "movement_route_retry": 0,
+      "dialogue_delivery_generation": 0
+    },
+    "target_points": {
+      "restored_camera": [156, 294],
+      "restored_marker": [618, 502],
+      "camera_after_pan": [176, 294],
+      "current_marker_after_pan": [598, 502]
+    },
+    "refusal_and_target_entry": {
+      "stale_target": [618, 502],
+      "stale_target_refused": true,
+      "parsed_inspection_equal_before_after_refusal": true,
+      "current_target": [598, 502],
+      "current_target_opened_page_decimal": [886, 892, 6645, 4391],
+      "reader_source_reply_keys_decimal": [4391, 4443, 568],
+      "subsequent_pages_decimal": [[4394, 4443, 4462, 4502], [9741, 568], []],
+      "reader_inspection_read_only": true
+    },
+    "entry_count_visibility": "The CLI does not expose entry_count; existing in-process session coverage separately asserts its reset to zero.",
+    "foreign_cwd": {
+      "path": "C:\\Windows\\Temp\\zlato2re-iter1299-cwd-fw9irlnb",
+      "empty_after_run": true,
+      "removed_after_run": true
+    }
+  },
+  "attempt_history": {
+    "initial_invocation": "From C:\\Windows\\Temp, an initial relative script-path invocation was mangled by the shell; Python could not open the script and no CLI child launched. Exact error and invocation are in invocation-attempts.json.",
+    "attempt1": "Both actual CLI processes succeeded, but the harness expected route_error inside movement JSON although the real diagnostic is a separate output; assertion failed. Full streams and harness failure are retained under attempt1/.",
+    "attempt2": "Functional assertions passed, but the report omitted its explicit checks object and claimed foreign-temp cleanup before verifying it; retained under attempt2/.",
+    "attempt3": "Canonical acceptance passed all 13 checks; actual streams, process metadata, checkpoint, inspection snapshots and source/page records are retained under attempt3/.",
+    "attempts_index": "runs/iteration1299-c073-fresh-reader/invocation-attempts.json"
+  },
+  "actual_result": "A distinct ordinary reader restored the exact supported schema-2 boundary, matched all represented writer values, and started fresh process-local counters. Repeated inspection was read-only. A camera pan changed the current marker, the old point refused with parsed inspection equality, the current point traversed the expected source pages, and the checkpoint remained byte-identical. This is calculated PORT_ONLY session continuity, not a native save or whole-world restore.",
+  "verification": [
+    "python -B -m unittest tests.test_zemfira_terminal — 13 passed.",
+    "python -B tests/run_all.py — 594 passed; floor 13 met with no floor warning."
+  ],
+  "documentation_review": "replay/README.md records both actual process IDs, checkpoint size/digest, restored state, camera-derived marker and calculated PORT_ONLY limits.",
+  "next_step": "Mandatory RE-C073 N3 interval review is due after Iteration1299. Await and apply the verified strategist decision before any later start. Fault-retry/guarded-loader and final finite pin gates remain open; whole project incomplete.",
+  "cycle_id": "RE-C073",
+  "cycle_revision": 1,
+  "global_milestone": "G2"
+}

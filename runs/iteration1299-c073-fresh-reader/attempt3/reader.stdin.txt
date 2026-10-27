@@ -1,0 +1,15 @@
+inspect
+inspect
+pan 20 0
+inspect
+talk 618 502
+inspect
+talk 598 502
+inspect
+3
+inspect
+1
+inspect
+1
+inspect
+quit

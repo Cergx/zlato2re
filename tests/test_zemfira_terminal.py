@@ -818,6 +818,181 @@ class ZemfiraTerminalTests(unittest.TestCase):
             with open(corrupt_path, 'rb') as stream:
                 self.assertEqual(stream.read(), corrupt_bytes)
 
+    def test_actual_process_checkpoint_resume_uses_restored_camera_target(self):
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'settled.json')
+            writer_commands = (
+                '3\n1\n1\nwalk 514 331\npan -20 0\n'
+                'inspect\nsave\ninspect\nquit\n')
+            writer = _run_terminal(
+                writer_commands, '--checkpoint-path', checkpoint_path)
+            self.assertEqual(writer.returncode, 0,
+                             writer.stdout + writer.stderr)
+            self.assertEqual(writer.stderr, '')
+            self.assertIn('Walk intermediate state (PORT_ONLY): ', writer.stdout)
+            self.assertIn('Walk settled arrival (PORT_ONLY): ', writer.stdout)
+            for reply in ('0x1127', '0x115B', '0x238'):
+                self.assertIn('Applied generated reply ' + reply, writer.stdout)
+
+            with open(checkpoint_path, 'rb') as stream:
+                checkpoint_bytes = stream.read()
+            document = json.loads(checkpoint_bytes.decode('utf-8'))
+            self.assertEqual(document['format'], 'zlato2re-port-rl5-checkpoint')
+            self.assertEqual(document['schema'], 2)
+            self.assertEqual(document['profile'],
+                             'calculated-rl5-settled-session-v2')
+            self.assertEqual(document['scene'], 'RL_5')
+            self.assertEqual(document['party_members'],
+                             ['L2_1.P143_Zemfira'])
+            self.assertEqual(document['session_overrides'], {})
+            self.assertEqual(document['policies'], {'L2_1.P143_Zemfira': 1})
+            self.assertEqual(document['policy_flags'], {})
+
+            def json_records(output, label, trailing_period=False):
+                result = []
+                for line in output.splitlines():
+                    if label not in line:
+                        continue
+                    payload = line.split(label, 1)[1]
+                    if trailing_period:
+                        self.assertTrue(payload.endswith('.'), payload)
+                        payload = payload[:-1]
+                    result.append(json.loads(payload))
+                return result
+
+            writer_movement = json_records(
+                writer.stdout, 'Movement (read-only): ', True)
+            writer_markers = json_records(
+                writer.stdout,
+                'Target marker (PORT_ONLY; derived from current camera): ',
+                True)
+            writer_policy = json_records(
+                writer.stdout, 'Stored policy/readback: ', True)
+            writer_pages = json_records(
+                writer.stdout, 'Current page payload: ')
+            self.assertEqual(len(writer_movement), 2)
+            self.assertEqual(len(writer_markers), 2)
+            self.assertEqual(len(writer_policy), 2)
+            self.assertEqual(len(writer_pages), 2)
+            self.assertEqual(writer_movement[0], writer_movement[1])
+            self.assertEqual(writer_markers[0], writer_markers[1])
+            self.assertEqual(writer_policy[0], writer_policy[1])
+            self.assertEqual(writer_pages, [None, None])
+            self.assertEqual(writer_movement[0]['camera'], document['camera'])
+            self.assertEqual(writer_movement[0]['world_position'],
+                             document['world_position'])
+            self.assertEqual(writer_movement[0]['float_world'],
+                             document['float_world'])
+            self.assertEqual(writer_movement[0]['current_cell'], document['cell'])
+            self.assertEqual(writer_movement[0]['heading'], document['heading'])
+            self.assertEqual(writer_movement[0]['camera_follow_enabled'],
+                             document['camera_follow_enabled'])
+            self.assertEqual(writer_movement[0]['current_cell'], [57, 69])
+            self.assertEqual(writer_movement[0]['camera'], [156, 294])
+            self.assertFalse(writer_movement[0]['moving'])
+            self.assertFalse(writer_movement[0]['turning'])
+            self.assertEqual(writer_markers[0]['screen_point'], [618, 502])
+            self.assertTrue(all(row['policy_code'] == 1
+                                and row['state_flag'] is None
+                                for row in writer_policy))
+            self.assertEqual(writer.stdout.count('Session overrides: {}.'), 2)
+            self.assertEqual(
+                writer.stdout.count(
+                    'Admitted party roster: L2_1.P143_Zemfira '
+                    '(companion count 1).'), 2)
+
+            saved_point = tuple(zemfira_target_marker(
+                tuple(document['camera']))['screen_point'])
+            self.assertEqual(saved_point, tuple(writer_markers[0]['screen_point']))
+            restored_camera_after_pan = (
+                document['camera'][0] + 20, document['camera'][1])
+            current_point = tuple(zemfira_target_marker(
+                restored_camera_after_pan)['screen_point'])
+            self.assertNotEqual(saved_point, current_point)
+            reader_commands = (
+                'inspect\ninspect\npan 20 0\ninspect\n'
+                'talk %d %d\ninspect\ntalk %d %d\ninspect\n'
+                '3\ninspect\n1\ninspect\n1\ninspect\nquit\n'
+            ) % (saved_point[0], saved_point[1],
+                 current_point[0], current_point[1])
+            reader = _run_terminal(
+                reader_commands, '--resume-checkpoint', checkpoint_path)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Checkpoint resumed at a fresh closed boundary',
+                          reader.stdout)
+
+            reader_movement = json_records(
+                reader.stdout, 'Movement (read-only): ', True)
+            reader_markers = json_records(
+                reader.stdout,
+                'Target marker (PORT_ONLY; derived from current camera): ',
+                True)
+            reader_policy = json_records(
+                reader.stdout, 'Stored policy/readback: ', True)
+            reader_pages = json_records(
+                reader.stdout, 'Current page payload: ')
+            self.assertEqual(
+                [len(reader_movement), len(reader_markers), len(reader_policy),
+                 len(reader_pages)], [8, 8, 8, 8])
+            self.assertEqual(reader_movement[0], reader_movement[1])
+            self.assertEqual(reader_markers[0], reader_markers[1])
+            self.assertEqual(reader_policy[0], reader_policy[1])
+            self.assertEqual(reader_pages[0], reader_pages[1])
+            restored = reader_movement[0]
+            for output_key, document_key in (
+                    ('camera', 'camera'), ('world_position', 'world_position'),
+                    ('float_world', 'float_world'), ('current_cell', 'cell'),
+                    ('heading', 'heading'),
+                    ('camera_follow_enabled', 'camera_follow_enabled')):
+                self.assertEqual(restored[output_key], document[document_key])
+            self.assertIsNone(restored['tick_clock'])
+            self.assertEqual(restored['driver_clock_ms'], 0)
+            self.assertEqual(restored['route'], [])
+            self.assertEqual(restored['route_index'], 0)
+            self.assertEqual(restored['route_retry'], 0)
+            self.assertEqual(reader_markers[0], writer_markers[0])
+            self.assertIn(
+                'Delivery: active=False generation=0; presentation closed=True '
+                'cached_id=None mirror_id=None.', reader.stdout)
+            self.assertEqual(reader.stdout.count('Session overrides: {}.'), 8)
+            self.assertEqual(
+                reader.stdout.count(
+                    'Admitted party roster: L2_1.P143_Zemfira '
+                    '(companion count 1).'), 8)
+            self.assertEqual(reader.stdout.count(
+                'Delivery: active=False generation=0; presentation closed=True '
+                'cached_id=None mirror_id=None.'), 4)
+            self.assertTrue(all(row['policy_code'] == 1
+                                and row['state_flag'] is None
+                                for row in reader_policy))
+            self.assertEqual(reader_movement[2]['camera'],
+                             list(restored_camera_after_pan))
+            self.assertEqual(reader_markers[2]['screen_point'],
+                             list(current_point))
+            self.assertIn(
+                'Refused: point misses the current target marker; state unchanged.',
+                reader.stdout)
+            for before, after in (
+                    (reader_movement[2], reader_movement[3]),
+                    (reader_markers[2], reader_markers[3]),
+                    (reader_policy[2], reader_policy[3]),
+                    (reader_pages[2], reader_pages[3])):
+                self.assertEqual(before, after)
+            self.assertEqual(reader_pages[4]['keys'], [886, 892, 6645, 4391])
+            self.assertEqual(reader_pages[5]['keys'],
+                             [4394, 4443, 4462, 4502])
+            self.assertEqual(reader_pages[6]['keys'], [9741, 568])
+            self.assertIsNone(reader_pages[7])
+            for reply in ('0x1127', '0x115B', '0x238'):
+                self.assertIn('Applied generated reply ' + reply, reader.stdout)
+            self.assertEqual(reader_movement[4], reader_movement[3])
+            self.assertEqual(reader_markers[4], reader_markers[3])
+            with open(checkpoint_path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+
     def test_restore_application_failure_refuses_then_retries_same_process(self):
         import rl5_checkpoint
 

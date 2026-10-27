@@ -1,0 +1,77 @@
+{
+  "iteration": 1299,
+  "cycle_id": "RE-C073",
+  "attempt": 1,
+  "status": "FAIL",
+  "root": "C:\\re\\zlato2re",
+  "invocation_cwd": "C:\\Windows\\Temp",
+  "foreign_empty_cwd": null,
+  "processes": [
+    {
+      "label": "writer",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\settled-boundary.json"
+      ],
+      "stdin": "3\n1\n1\nwalk 514 331\npan -20 0\ninspect\nsave\ninspect\nquit\n",
+      "stdin_sha256": "cc24233f891cedc3b75b1ef7d1c30bda2873964914b665678752377eaf1c0992",
+      "stdout_sha256": "b8f512f0a5fa72f86e56dc9bc35cbbd838dacd054e2915d57758b0ffc7ad1139",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 9732,
+      "stderr_bytes": 0,
+      "returncode": 0,
+      "pid": 17284,
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "timed_out": false,
+      "streams": {
+        "stdin": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\writer.stdin.txt",
+        "stdout": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\writer.stdout.txt",
+        "stderr": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\writer.stderr.txt"
+      }
+    },
+    {
+      "label": "reader",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\settled-boundary.json"
+      ],
+      "stdin": "inspect\ninspect\npan 20 0\ninspect\ntalk 618 502\ninspect\ntalk 598 502\ninspect\n3\ninspect\n1\ninspect\n1\ninspect\nquit\n",
+      "stdin_sha256": "f0ed2da97fdc5e6b1b9a773cd6c96c810f16f9ce6c42182e2db418a6f84ac54b",
+      "stdout_sha256": "2b2d74b720677b7fb42095dd96bf57973ecb680dc7243f50115e0b3a62580aee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 23057,
+      "stderr_bytes": 0,
+      "returncode": 0,
+      "pid": 21216,
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "timed_out": false,
+      "streams": {
+        "stdin": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\reader.stdin.txt",
+        "stdout": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\reader.stdout.txt",
+        "stderr": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt1\\reader.stderr.txt"
+      }
+    }
+  ],
+  "checks": {},
+  "limits": [
+    "Checkpoint format/profile and save/load codec remain unchanged.",
+    "This is calculated PORT_ONLY continuity, not a native save or whole-world restore.",
+    "The CLI does not expose entry_count; the focused session test checks that local counter reset separately."
+  ],
+  "error": "KeyError: 'route_error'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\acceptance.py\", line 301, in main\n    and restored_readout['route_error'] is None,\n        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nKeyError: 'route_error'\n"
+}

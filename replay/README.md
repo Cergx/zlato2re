@@ -1399,6 +1399,23 @@ pre/post product, observer, host configuration, resource and checkpoint pins
 matched. This remains calculated PORT_ONLY behavior. Exact acceptance:
 `runs/iteration1296-c072-final-loader-matrix/attempt3/acceptance.json`.
 
+Iteration1299 exercised the configured terminal save path in an actual writer
+process (PID16544) and a distinct fresh ordinary reader (PID22964); both exited
+0 with empty stderr. The writer reached source reply keys `[4391, 4443, 568]`,
+settled at `[57,69]`, and saved the existing schema-2/profile checkpoint
+(1230 bytes, SHA-256
+`18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c`). The
+reader restored camera `[156,294]`, cell `[57,69]`, and the one-member code-1
+party. Repeated inspection did not mutate the boundary; pan moved the
+camera-derived marker `[618,502]` to `[598,502]`, the stale target refused
+unchanged, and the current target traversed the expected source pages. The
+checkpoint bytes remained unchanged. Fresh movement/delivery counters were
+zero; the CLI does not expose entry count, separately asserted by the session
+test. This remains calculated PORT_ONLY behavior, not a native save or
+whole-world restore. Exact acceptance:
+`runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json`.
+
+
 
 
 

@@ -23048,5 +23048,48 @@
     "pre_post_pins_equal": true,
     "callable_identities_unchanged": true,
     "interpretation": "Actual CLI refusal and exact same-path restore followed by fresh ordinary supported continuation; calculated PORT_ONLY only, with no production behavior change."
+  },
+  "RL5_ITERATION1299_FRESH_READER": {
+    "iteration": 1299,
+    "cycle_id": "RE-C073",
+    "status": "COMPLETED",
+    "product_record": "evidence/product-iteration-1299.json",
+    "acceptance": "runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json",
+    "acceptance_sha256": "e3f92f1a4c0a45ac0968e510300a3eac7c359696118ed17e863194896f90b889",
+    "checkpoint_sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+    "checkpoint_bytes": 1230,
+    "process_ids": [
+      16544,
+      22964
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "source_reply_keys_decimal": [
+      4391,
+      4443,
+      568
+    ],
+    "saved_camera": [
+      156,
+      294
+    ],
+    "restored_marker": [
+      618,
+      502
+    ],
+    "reader_camera_after_pan": [
+      176,
+      294
+    ],
+    "current_marker_after_pan": [
+      598,
+      502
+    ],
+    "stale_target_refused_unchanged": true,
+    "inspection_read_only": true,
+    "checkpoint_unchanged_after_reader": true,
+    "interpretation": "Actual configured CLI writer and distinct fresh ordinary reader passed the supported schema-2 boundary and current-camera target route; calculated PORT_ONLY session continuity only, not a native save or whole-world restore."
   }
 }

@@ -1,0 +1,13 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "harness invocation",
+      "cwd": "C:\\Windows\\Temp",
+      "submitted_command": "python -B C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\acceptance.py",
+      "observed": "Python received C:\\Windows\\Temp\\rezlato2rerunsiteration1299-c073-fresh-readeracceptance.py and exited 2: file not found.",
+      "consumer_process_started": false,
+      "effect": "No CLI process or output artifact was created; the script path needs forward slashes."
+    }
+  ]
+}

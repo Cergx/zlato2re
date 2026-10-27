@@ -1,0 +1,1291 @@
+{
+  "iteration": 1299,
+  "cycle_id": "RE-C073",
+  "attempt": 2,
+  "status": "PASS_CROSS_PROCESS_FRESH_RESTORE_CAMERA_TARGET",
+  "root": "C:\\re\\zlato2re",
+  "invocation_cwd": "C:\\Windows\\Temp",
+  "foreign_empty_cwd": {
+    "path": "C:\\Windows\\Temp\\zlato2re-iter1299-cwd-ges6zmh9",
+    "empty_after_run": true,
+    "removed_after_run": true
+  },
+  "processes": [
+    {
+      "label": "writer",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\settled-boundary.json"
+      ],
+      "stdin": "3\n1\n1\nwalk 514 331\npan -20 0\ninspect\nsave\ninspect\nquit\n",
+      "stdin_sha256": "cc24233f891cedc3b75b1ef7d1c30bda2873964914b665678752377eaf1c0992",
+      "stdout_sha256": "f3615f2bad53aa1d2adefefdf31232eaf549b21756b689de881a07103a3dbde5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 9732,
+      "stderr_bytes": 0,
+      "returncode": 0,
+      "pid": 15000,
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "timed_out": false,
+      "streams": {
+        "stdin": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\writer.stdin.txt",
+        "stdout": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\writer.stdout.txt",
+        "stderr": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\writer.stderr.txt"
+      }
+    },
+    {
+      "label": "reader",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\settled-boundary.json"
+      ],
+      "stdin": "inspect\ninspect\npan 20 0\ninspect\ntalk 618 502\ninspect\ntalk 598 502\ninspect\n3\ninspect\n1\ninspect\n1\ninspect\nquit\n",
+      "stdin_sha256": "f0ed2da97fdc5e6b1b9a773cd6c96c810f16f9ce6c42182e2db418a6f84ac54b",
+      "stdout_sha256": "765d3aca8ae7b2c51661f4eb8457cc41d9345f35a6d76e12a00a248f37339cf2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 23057,
+      "stderr_bytes": 0,
+      "returncode": 0,
+      "pid": 10468,
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "timed_out": false,
+      "streams": {
+        "stdin": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\reader.stdin.txt",
+        "stdout": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\reader.stdout.txt",
+        "stderr": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\reader.stderr.txt"
+      }
+    }
+  ],
+  "checks": {},
+  "limits": [
+    "Checkpoint format/profile and save/load codec remain unchanged.",
+    "This is calculated PORT_ONLY continuity, not a native save or whole-world restore.",
+    "The CLI does not expose entry_count; the focused session test checks that local counter reset separately."
+  ],
+  "checkpoint": {
+    "path": "C:\\re\\zlato2re\\runs\\iteration1299-c073-fresh-reader\\attempt2\\settled-boundary.json",
+    "size": 1230,
+    "sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+    "unchanged_after_fresh_reader": true,
+    "document": {
+      "camera": [
+        156,
+        294
+      ],
+      "camera_follow_enabled": false,
+      "cell": [
+        57,
+        69
+      ],
+      "float_world": [
+        692.15087890625,
+        627.2039794921875
+      ],
+      "format": "zlato2re-port-rl5-checkpoint",
+      "heading": 1,
+      "party_members": [
+        "L2_1.P143_Zemfira"
+      ],
+      "policies": {
+        "L2_1.P143_Zemfira": 1
+      },
+      "policy_flags": {},
+      "profile": "calculated-rl5-settled-session-v2",
+      "resources": {
+        "capture:evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+        "movement:slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+        "save:slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "snapshot-id": "f131fbd3af2af5aba7b12d187840b286b2b7574c62c815866fcaa2e42ed828f6",
+        "snapshot:slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+        "terrain:slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942"
+      },
+      "scene": "RL_5",
+      "schema": 2,
+      "session_overrides": {},
+      "world_position": [
+        692,
+        627
+      ]
+    }
+  },
+  "writer_inspections": {
+    "movement": [
+      {
+        "camera": [
+          156,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": [
+          57,
+          69
+        ],
+        "driver_clock_ms": 2256,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": [
+          57,
+          69
+        ],
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [
+          [
+            63,
+            77
+          ],
+          [
+            57,
+            69
+          ],
+          [
+            57,
+            69
+          ]
+        ],
+        "route_index": 2,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": 2241,
+        "tick_ms": 71,
+        "turn_sign": 1,
+        "turn_target": 13,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          156,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": [
+          57,
+          69
+        ],
+        "driver_clock_ms": 2256,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": [
+          57,
+          69
+        ],
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [
+          [
+            63,
+            77
+          ],
+          [
+            57,
+            69
+          ],
+          [
+            57,
+            69
+          ]
+        ],
+        "route_index": 2,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": 2241,
+        "tick_ms": 71,
+        "turn_sign": 1,
+        "turn_target": 13,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      }
+    ],
+    "marker": [
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          618,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          618,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      }
+    ],
+    "policy": [
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      }
+    ],
+    "page": [
+      null,
+      null
+    ],
+    "overrides": [
+      {},
+      {}
+    ],
+    "roster": [
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira"
+    ],
+    "delivery": [
+      {
+        "active": false,
+        "generation": 4,
+        "presentation_closed": true,
+        "cached_id": 4,
+        "mirror_id": 4
+      },
+      {
+        "active": false,
+        "generation": 4,
+        "presentation_closed": true,
+        "cached_id": 4,
+        "mirror_id": 4
+      }
+    ]
+  },
+  "reader_inspections": {
+    "movement": [
+      {
+        "camera": [
+          156,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          156,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      },
+      {
+        "camera": [
+          176,
+          294
+        ],
+        "camera_follow_enabled": false,
+        "cell_pending": false,
+        "controlled_entity_id": 1,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination": null,
+        "driver_clock_ms": 0,
+        "float_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "heading": 1,
+        "intermediate_target": null,
+        "moving": false,
+        "next_cell": [
+          57,
+          69
+        ],
+        "next_world": [
+          692.15087890625,
+          627.2039794921875
+        ],
+        "route": [],
+        "route_index": 0,
+        "route_retry": 0,
+        "snapshot_id": "movement759-distinct-detour-command",
+        "stop_world": [
+          692,
+          627
+        ],
+        "tick_clock": null,
+        "tick_ms": 71,
+        "turn_sign": 0,
+        "turn_target": null,
+        "turning": false,
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "world_position": [
+          692,
+          627
+        ]
+      }
+    ],
+    "marker": [
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          618,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          618,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          598,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          598,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          598,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          598,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          598,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      },
+      {
+        "cell": [
+          64,
+          88
+        ],
+        "display_name": "Земфира",
+        "entity_id": 2,
+        "hit_radius": 12,
+        "label": "Земфира (PORT_ONLY target marker)",
+        "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.",
+        "resource": "L0.P1044_Zemfira",
+        "screen_point": [
+          598,
+          502
+        ],
+        "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+        "world_position": [
+          774,
+          796
+        ]
+      }
+    ],
+    "policy": [
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      }
+    ],
+    "page": [
+      null,
+      null,
+      null,
+      null,
+      {
+        "keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "offered_keys": [
+          6645,
+          4391
+        ],
+        "presented_lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ],
+        "source_lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ]
+      },
+      {
+        "keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "offered_keys": [
+          4443
+        ],
+        "presented_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "source_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ]
+      },
+      {
+        "keys": [
+          9741,
+          568
+        ],
+        "offered_keys": [
+          568
+        ],
+        "presented_lines": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ],
+        "source_lines": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ]
+      },
+      null
+    ],
+    "overrides": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "roster": [
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira",
+      "L2_1.P143_Zemfira"
+    ],
+    "delivery": [
+      {
+        "active": false,
+        "generation": 0,
+        "presentation_closed": true,
+        "cached_id": null,
+        "mirror_id": null
+      },
+      {
+        "active": false,
+        "generation": 0,
+        "presentation_closed": true,
+        "cached_id": null,
+        "mirror_id": null
+      },
+      {
+        "active": false,
+        "generation": 0,
+        "presentation_closed": true,
+        "cached_id": null,
+        "mirror_id": null
+      },
+      {
+        "active": false,
+        "generation": 0,
+        "presentation_closed": true,
+        "cached_id": null,
+        "mirror_id": null
+      },
+      {
+        "active": true,
+        "generation": 1,
+        "presentation_closed": false,
+        "cached_id": 1,
+        "mirror_id": 1
+      },
+      {
+        "active": true,
+        "generation": 2,
+        "presentation_closed": false,
+        "cached_id": 2,
+        "mirror_id": 2
+      },
+      {
+        "active": true,
+        "generation": 3,
+        "presentation_closed": false,
+        "cached_id": 3,
+        "mirror_id": 3
+      },
+      {
+        "active": false,
+        "generation": 4,
+        "presentation_closed": true,
+        "cached_id": 4,
+        "mirror_id": 4
+      }
+    ]
+  },
+  "source_reply_keys": {
+    "writer_decimal": [
+      4391,
+      4443,
+      568
+    ],
+    "reader_decimal": [
+      4391,
+      4443,
+      568
+    ]
+  },
+  "target_points": {
+    "saved_camera": [
+      156,
+      294
+    ],
+    "restored_marker": [
+      618,
+      502
+    ],
+    "reader_camera_after_pan": [
+      176,
+      294
+    ],
+    "reader_current_marker": [
+      598,
+      502
+    ]
+  },
+  "process_ids_distinct": true,
+  "cwd_independent": true
+}

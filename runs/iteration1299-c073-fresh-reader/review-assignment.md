@@ -1,0 +1,15 @@
+# RE-C073 r1 interval review — Iter1299
+
+Before work, explicitly read `AGENTS.md` and `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`. Then read `AUTONOMOUS_RE_STATE.md`, `AUTONOMOUS_RE_LOOP.md`, `AUTONOMOUS_RE_GLOBAL_PLAN.md`, `AUTONOMOUS_RE_TASK_PLAN.md`, `AUTONOMOUS_RE_REPORTS.md`, `reviews/workflow-status.json`, the latest C072 review, and the Iter1297–1299 reports/evidence selectively.
+
+## Review basis
+
+The N=3 interval is spent: baseline/review1296, starts1297–1299, cycle count3/10, no unfinished or unreported iteration. Current cycle is RE-C073 r1/G2. Steps1–3 are accepted: actual configured current-camera target path; composed actual stdin/stdout order/walk/pan/party route; and Iter1299's actual distinct writer/fresh-reader schema-2 checkpoint, restored-camera marker, fresh counters, stale-refusal equality, read-only inspection and unchanged bytes. Iter1299 evidence: `evidence/product-iteration-1299.json`, central ledger `RL5_ITERATION1299_FRESH_READER`, `runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json`, and `runs/iteration1299-c073-fresh-reader/iteration-report.md`. Tests: focused13; full594 with test floor13; validator1599 files/failures0. All harness attempts remain retained. This is calculated PORT_ONLY behavior; no native save, whole-world restore, live actor identity/pose/proximity, or product-source change is claimed in Iter1299.
+
+Plan steps4–5 remain open: same-process fault/refusal/retry for the real target-entry connection and guarded required-source refusal/restoration followed by a fresh ordinary route; then the final finite pre/post-pinned composed acceptance.
+
+## Decision required
+
+Independently judge whether the coherent C073 outcome remains achievable and choose exactly one protocol-valid executable decision: `extend_budget` in the same cycle with a finite N and review baseline1299; `revise_approach` in the same cycle while preserving every start/report; or honestly close (`completed`, `partial`, `blocked`, or `superseded`) and select a useful successor only if evidence supports closure. Do not weaken consumer acceptance, rename the cycle, erase starts, or claim the project complete. Standing authorization remains active; do not request renewed permission. No Iter1300 begin until the verified decision is applied.
+
+For an in-cycle decision, own the required review/plan/revision receipt, ready last, and preserve active reports. For a genuine close, follow archive-before-reset, closure, successor and ready-transition protocol; reporter dispatch is only for a genuine close. Return the review path, decision, finite budget or successor, modified paths/receipt, and factual STATE/NEXT alignment. Respect strategist ownership: do not edit STATE, workflow status, RESULTS_RU, code, tests or evidence; do not commit/stage or run tests/build/game. Do not spawn agents/advisors or use another primary.
