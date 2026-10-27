@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C074",
+  "next_cycle": "RE-C075",
+  "status": "verified_before_active_report_reset",
+  "archive_plan_matches_original_bytes": true,
+  "archive_reports_match_original_bytes": true,
+  "canonical_started_ids": [
+    1302
+  ],
+  "canonical_report_ids": [
+    1302
+  ],
+  "all_reported": true,
+  "old_active_reports_sha256": "af4945ed8b5698b46ecfb24adf4de28b4ae0a0edb045d21b7a443af08587570f",
+  "next_plan_sha256": "1d13b7416756b7121cd6abc83f20194edc19ae7d8f3b78ad8285b8d3de9f61b1",
+  "next_plan_metadata": {
+    "cycle_id": "RE-C075",
+    "revision": 1,
+    "status": "active",
+    "type": "Foreground-free absent-companion checkpoint and authored reunion continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1302,
+    "review_baseline": 1302,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C074-r1.md"
+  },
+  "review_sha256": "adf08019eaa6a461cc4dbd87467ac6c405efce253007131857755e7e78731d73",
+  "closure_sha256": "1f21a0e67e2064085d94dcc48e60e31b2eb279a4006ce818b635e134178463ae",
+  "reporter_inputs_sha256": "bf7ccca57beca23e8e30866beaee1967134744ed2b468529c9f98c53a0bcc80d",
+  "unchanged_surface_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "96258b34f6dc21aa221b06a47f4f3b1aa21037e8f11eedd14917c8455cabdac1",
+    "reviews/workflow-status.json": "443ed4c18a61f2dd15eb0025c56db69375257640ec2ab45d896687cd06a9ff3c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "827cf86f8d079a4d7f67340b23d16c7fef9878c62c939ea185e36985673041b2",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/zemfira_terminal.py": "3da4512017e77a277e0b7854da843a867005fcf2191f3f50f80603380765ef1b",
+    "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+    "tests/test_zemfira_terminal.py": "8f73303db1de190747cc0b7002d411ab92a621bfb3b6c5ec619144835d8fb55a",
+    "evidence/product-iteration-1302.json": "a069bb2b59a2e9846b3b934c1a199eb66479b71d31676cdd29caff8d3e5de9ce",
+    "evidence/client-dialogue-cs-20261004.json": "aafa329324515c7736ab50431b2b9fa3aa39968ef72139a4345b27645367ff02"
+  },
+  "reviewer_applied_transition": false
+}

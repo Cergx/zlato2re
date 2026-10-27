@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C073",
+  "active_cycle": "RE-C075",
   "last_transition": {
-    "id": "RE-C073-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C073-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C074-to-RE-C075",
+    "receipt": "reviews/transitions/RE-C074-to-RE-C075.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C073",
-    "reason": "RE-C073 r2/G2 step5 achieved in Iteration1301: the integrated actual-consumer run passed all22 checks with matching pre-first/post-last pins; mandatory early N3 review before Iteration1302.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

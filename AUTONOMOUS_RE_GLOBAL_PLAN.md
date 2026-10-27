@@ -479,30 +479,65 @@ Calculated CAPTURED/ADMITTED/PORT_ONLY,not native identity/world/AI/save parity;
 C042 and other PARTIAL verdicts unchanged. Whole project incomplete.
 Review:`reviews/review-RE-C072-r1.md`;archive:`reviews/archive/RE-C072/`.
 
-**Active RE-C073r2/G2,N3**,original baseline1296,review1299;EXTEND SAME outcome.
-Three COMPLETED canonical starts/reports1297–1299 preserved,none unfinished;
-3/10 cycle,seven ceiling starts remain;new interval0/3,first1300/by1302 or
-achieved-outcome review. Steps1–3 supported:current-camera `talk X Y` replaces
-unconditional input;actual order/walk/pan/stale-current/party/follow route;
-distinct writer16544/FRESH reader22964 restore represented schema2 state,
-derive marker from saved camera,reset local counters,refuse stale point unchanged
-and retain read-only inspect/checkpoint bytes. Parent focused13/full594 recorded.
-SAME captured marker/hit and staged entry/effects,not native pose/proximity/
-identity,AI,world/save parity or retrospective GUI acceptance. Entry count is not
-CLI-visible;its reset has separate in-process coverage. Original steps4–5 OPEN:
-real target-entry pre-publication disconnect/FULL equality/EXACT callable/SAME
-process SAME-talk retry;independent guarded required-source refusal/EXACT SAME
-path restore/FRESH ordinary target route;ALL positive/fresh-reader/recovery arms
-on ONE finite revision pinned before FIRST/after LAST actual child. No weaker
-acceptance,new framework or cycle per missing edge. Setup/key/format/cleanup
-assumptions are the observed harness bottleneck;retain all failed attempts.
-Review:`reviews/review-RE-C073-r1.md`;verbatim r1 plan/reports and revision-only
-closure:`reviews/archive/RE-C073/` (`cycle_closed:false`). Active reports preserved.
-Ready revision:`reviews/transitions/RE-C073-r1-to-r2.json`;default verifies actual
-bridge/`verify-revision`,aligns ONE NEXT at1299,r2/N3,3/10 consumed,then `revise`
-before1300. Never closed-cycle activate/reporter;C072 acknowledgement unchanged.
-LOOP/role/driver/STOP unchanged;no user-only prerequisite/new approval;UA IDs
-retained. Optimization UNMEASURED;whole project and prior PARTIAL verdicts unchanged.
+**RE-C073 CLOSED COMPLETED finalr2/G2**,acceptance_met:true,1297–1301=5/10.
+Five canonical COMPLETED starts/reports,none unfinished;original baseline1296,
+final review1299/N3;r1 used3/3,r2 used2/3,one interval/five ceiling starts unused.
+Existing foreground-free CLI now selects the fixed captured marker with
+current-camera `talk X Y`,retains order/movement/pan/follow/party and resumes
+through distinct checkpoint writer/FRESH reader. Final integrated1301 attempt2
+joins actual route19144,writer22664/reader464,same-process target fault17248,
+guarded required-source refusal5260 and fresh restored route23288;all22 checks
+true. Exact callable/SAME-talk retry,FULL immediate failure snapshot equality,
+byte-exact SAME-path scripts.pak restoration and all13 copied PAK/save hashes
+accepted. Pre-first/post-last finite pins match. Current70 pinned-file comparisons
+69 match,README-only post-result exception;all24 retained child streams,checkpoint
+and13 guarded-copy hashes checked. Attempt1 INTERRUPTED finalizer defect retained,
+not accepted or another start;attempt2 reran all arms. Parent focused14/full595
+recorded,not reviewer rerun/speedup. Calculated CAPTURED/ADMITTED/PORT_ONLY,
+not native actor identity/proximity/pose,AI,camera/save/world or GUI parity;
+all prior PARTIAL verdicts stand. Review:`reviews/review-RE-C073-r2.md`;
+verbatim final plan/all five reports/closure:`reviews/archive/RE-C073/`.
+Earlier r1 revision archives remain immutable and cycle_closed:false.
+
+**RE-C074 CLOSED COMPLETED finalr1/G2**,acceptance_met:true,1302=1/10.
+One canonical COMPLETED start/report,no unfinished;baseline/review1301,N3,
+interval1/3,two interval/nine ceiling starts unused. Existing terminal now offers
+source4462→4512/568 do-not-fight/code0 and4502 no-effect cancel;code1-after0
+retains flag1. Ordinary movement/pan/stale-current marker,party removal/add-back,
+distinct checkpoint writer/fresh readers,malformed-boundary refusals,exact
+apply-callable/SAME-row/SAME-process recovery and guarded required-source
+refusal/EXACT SAME-path restoration/FRESH ordinary route accepted. Final actual
+attempt4 all23 checks and pre-FIRST/post-LAST pins match. Offline all41 current
+file comparisons,27 retained child streams and13 copied input hashes verified
+before transition. Attempts1/2 observer failures,attempt3 pre-stabilization pass
+and corrected preliminary inspection-count assertion retained. Parent focused17/
+full598 recorded,not reviewer rerun/speedup. Calculated CAPTURED/ADMITTED/
+PORT_ONLY;FLEE/readback is not downstream actor AI. Native identity/save/world/
+GUI parity unclaimed;all prior verdicts stand. Review:reviews/review-RE-C074-r1.md;
+verbatim final plan/all reports/closure:reviews/archive/RE-C074/.
+
+**Selected RE-C075r1/G5,N4**,baseline/review1302,zero starts/reports;first1303,
+reviewby1306 or earlier on achieved outcome. DISTINCT next player capability:
+save AFTER authored900 removal with companion actually absent and named order/
+flag retained;FRESH ordinary reader restores that absence,walks/pans and uses
+CURRENT marker talk for source15090 exactly-one add-back without order loss.
+Terminal checkpoint roster guards and BOTH shared rl5_checkpoint encode/decode
+off-roster-policy checks are actual required dependencies. Resolve supported
+named retained-state/boundary semantics consistently across shared callers,
+preserving old valid checkpoints and strict resource/profile admission;do not
+drop inactive orders,force re-add before save,seed state or add a parallel codec.
+Cover code0/flag1,code1/retained-flag,repeated removal/nonempty overrides,old
+one-member continuation,earned-live writer refusal/EXACT callable/SAME-save
+retry and guarded actual-source refusal/EXACT restoration/FRESH reunion in one
+finite pre-first/post-last consumer pin envelope. No new consumer/framework,
+native AI/save/world claim or renamed C034/C038/C041/C042 acceptance.
+Ready genuine-cycle receipt:reviews/transitions/RE-C074-to-RE-C075.json.
+Default verifies actual @slow bridge/transition,aligns ONE NEXT at1302,activates,
+then verifies/acknowledges ONE closed-C074 @task reporter BEFORE1303.
+Reporter inputs:reviews/archive/RE-C074/reporter-inputs.json. Review stays
+pending until actual receipt/result verify;reviewer does not apply/dispatch or
+edit STATE/status/RESULTS_RU. LOOP/role/driver/STOP unchanged;no user-only
+prerequisite/new approval;UA IDs retained. Optimization UNMEASURED;project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

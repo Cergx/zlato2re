@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C074",
+  "revision": 1,
+  "verification_kind": "offline retained-artifact/code review; no test/build/consumer/native rerun",
+  "acceptance_path": "runs/iteration1302-c074-order-menu/attempt4/acceptance.json",
+  "acceptance_sha256": "cec34af2c5078081da2e828dee918721b167d1a3907d67616cce5c32710c33d3",
+  "accepted_checks": {
+    "ordinary_actual_process_completed": true,
+    "ordinary_process_records_complete": true,
+    "stale_marker_refused_without_inspection_change": true,
+    "current_marker_and_movement_route": true,
+    "authored_order_ack_cancel_and_code1_switch": true,
+    "zero_flag_and_retained_code1_readback": true,
+    "cancel_preserved_policy_party_session_and_movement": true,
+    "party_removal_addback_kept_order_without_duplication": true,
+    "effect_fault_reached_and_full_snapshot_preserved": true,
+    "exact_effect_callable_restored_before_same_row_retry": true,
+    "actual_code0_writer_saves_settled_flag_boundary": true,
+    "fresh_reader_code1_checkpoint_retains_flag": true,
+    "fresh_reader_matches_writer_and_starts_local_counters": true,
+    "refuses_code0-without-flag_checkpoint_boundary": true,
+    "refuses_code1-with-unsupported-flag_checkpoint_boundary": true,
+    "fresh_code1_reader_cancels_without_checkpoint_mutation": true,
+    "guarded_required_source_refused_before_admission": true,
+    "only_required_guarded_source_disconnected": true,
+    "guarded_source_restored_at_same_path_byte_exactly": true,
+    "fresh_guarded_route_passes_after_exact_restore": true,
+    "guarded_copy_inputs_match_before_and_after": true,
+    "all_actual_child_processes_recorded": true,
+    "all_product_observer_configuration_and_input_pins_unchanged": true
+  },
+  "run_completed": true,
+  "execution_pins_match": true,
+  "current_pin_comparisons_before_transition": [
+    {
+      "group": "product_sha256",
+      "path": "automation/host_paths.py",
+      "expected": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "actual": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/README.md",
+      "expected": "4ab47a1569605aa03283c76977e5000a095cbf4ed1ee33afe45a17f57c4daf21",
+      "actual": "4ab47a1569605aa03283c76977e5000a095cbf4ed1ee33afe45a17f57c4daf21"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/cs_dialogue.py",
+      "expected": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "actual": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_delivery.py",
+      "expected": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "actual": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_entry.py",
+      "expected": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "actual": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_text.py",
+      "expected": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "actual": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/ground_movement.py",
+      "expected": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "actual": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/ground_routes.py",
+      "expected": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+      "actual": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/host_data.py",
+      "expected": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "actual": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/input_play.py",
+      "expected": "a02aa2a5670f4f3a9c720d86e14b0f7cd7e64703dd36a9c1f4f437a625cf625e",
+      "actual": "a02aa2a5670f4f3a9c720d86e14b0f7cd7e64703dd36a9c1f4f437a625cf625e"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/interaction.py",
+      "expected": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "actual": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/pak_reader.py",
+      "expected": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "actual": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/party.py",
+      "expected": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "actual": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/save_reader.py",
+      "expected": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "actual": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/zemfira_terminal.py",
+      "expected": "3da4512017e77a277e0b7854da843a867005fcf2191f3f50f80603380765ef1b",
+      "actual": "3da4512017e77a277e0b7854da843a867005fcf2191f3f50f80603380765ef1b"
+    },
+    {
+      "group": "product_sha256",
+      "path": "tests/run_all.py",
+      "expected": "ffb2dd6649d592780261ed47125c459e073e0e083fef52361d9804cbd0e71e4e",
+      "actual": "ffb2dd6649d592780261ed47125c459e073e0e083fef52361d9804cbd0e71e4e"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/rl5_checkpoint.py",
+      "expected": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+      "actual": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "tests/test_zemfira_terminal.py",
+      "expected": "8f73303db1de190747cc0b7002d411ab92a621bfb3b6c5ec619144835d8fb55a",
+      "actual": "8f73303db1de190747cc0b7002d411ab92a621bfb3b6c5ec619144835d8fb55a"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1291-c070-ground-movement/acceptance.py",
+      "expected": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb",
+      "actual": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1292-c071-camera-navigation/acceptance.py",
+      "expected": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+      "actual": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1302-c074-order-menu/acceptance.py",
+      "expected": "b84727140437427745b26fcade5de598b36f0a3c69a52a075a4a52e861939052",
+      "actual": "b84727140437427745b26fcade5de598b36f0a3c69a52a075a4a52e861939052"
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-movement.json",
+      "expected": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "actual": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-terrain-routing.json",
+      "expected": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "actual": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942"
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "expected": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "actual": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "expected": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "actual": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "expected": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "actual": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "expected": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "actual": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "expected": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "actual": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "expected": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "actual": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "expected": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "actual": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "expected": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "actual": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "expected": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "actual": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "expected": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "actual": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "expected": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "actual": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "expected": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "actual": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "expected": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "actual": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "expected": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "actual": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    },
+    {
+      "group": "source_evidence_sha256",
+      "path": "evidence/product-iteration-807.json",
+      "expected": "4feba7b1c33857f50c7537ea9ee7d23d1958bbb5773350be07a593a7243ad210",
+      "actual": "4feba7b1c33857f50c7537ea9ee7d23d1958bbb5773350be07a593a7243ad210"
+    },
+    {
+      "group": "configuration",
+      "path": "local/host.json",
+      "expected": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "actual": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    {
+      "group": "configuration",
+      "path": "evidence/rl5-hero-name-capture.json",
+      "expected": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "actual": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+    },
+    {
+      "group": "task_plan",
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "expected": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633",
+      "actual": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633"
+    }
+  ],
+  "stream_files_verified": [
+    {
+      "label": "ordinary-order-movement-cancel",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/ordinary-order-movement-cancel.stdin.txt",
+      "sha256": "dfe3cd4c57745139ac40ee5562677a503f0fc894a9def7fd1d1bb4c8d9e54fbe",
+      "bytes": 257
+    },
+    {
+      "label": "ordinary-order-movement-cancel",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/ordinary-order-movement-cancel.stdout.txt",
+      "sha256": "724540d9ccb05219899c0fc79eab2db2d32aaecca5f3b86ae91012b19b3757d2",
+      "bytes": 44179
+    },
+    {
+      "label": "ordinary-order-movement-cancel",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/ordinary-order-movement-cancel.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "same-process-do-not-fight-effect-retry",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/same-process-do-not-fight-effect-retry.stdin.txt",
+      "sha256": "2f5346383b1fdb2ef87c908df05847f7d23b8515b79b454f673150315d326b0d",
+      "bytes": 13
+    },
+    {
+      "label": "same-process-do-not-fight-effect-retry",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/same-process-do-not-fight-effect-retry.stdout.txt",
+      "sha256": "c9714c433ae10f46655f18f25d8295d397817008921bd28decdfb2f7630cd5e6",
+      "bytes": 3567
+    },
+    {
+      "label": "same-process-do-not-fight-effect-retry",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/same-process-do-not-fight-effect-retry.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "code0-checkpoint-writer",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-checkpoint-writer.stdin.txt",
+      "sha256": "77c053d5f886022fcf35a0d7fcc2cdd0cbadc3308cf1f0cf53357665cb882572",
+      "bytes": 40
+    },
+    {
+      "label": "code0-checkpoint-writer",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-checkpoint-writer.stdout.txt",
+      "sha256": "d6e22bd89212d3dcfcdce9686735df056e9462b7335f4dbb8fa3f6b6de70237f",
+      "bytes": 10562
+    },
+    {
+      "label": "code0-checkpoint-writer",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-checkpoint-writer.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "code0-fresh-reader-code1-save",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-fresh-reader-code1-save.stdin.txt",
+      "sha256": "0eb3ff66e0c8ca39f7b8638bbf3e8dafa4e33abaac135e72c85175e71eb49bb2",
+      "bytes": 61
+    },
+    {
+      "label": "code0-fresh-reader-code1-save",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-fresh-reader-code1-save.stdout.txt",
+      "sha256": "4eda2222b6ac2b6707cc53cf5edec6a4d2cfeaf66c57d70414fc6b9d9e8ef8a3",
+      "bytes": 12703
+    },
+    {
+      "label": "code0-fresh-reader-code1-save",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-fresh-reader-code1-save.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "code0-without-flag",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-without-flag.stdin.txt",
+      "sha256": "0a7b6a054f4637f0b3077c3427e3a0491812cda612eadf6a94ccfa11398564b6",
+      "bytes": 5
+    },
+    {
+      "label": "code0-without-flag",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-without-flag.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "code0-without-flag",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code0-without-flag.stderr.txt",
+      "sha256": "52bca2ccb0cdbe72acc324f396e6426c1fc9179c4c6dedb68d660d99ec4466f9",
+      "bytes": 77
+    },
+    {
+      "label": "code1-with-unsupported-flag",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code1-with-unsupported-flag.stdin.txt",
+      "sha256": "0a7b6a054f4637f0b3077c3427e3a0491812cda612eadf6a94ccfa11398564b6",
+      "bytes": 5
+    },
+    {
+      "label": "code1-with-unsupported-flag",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code1-with-unsupported-flag.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "code1-with-unsupported-flag",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code1-with-unsupported-flag.stderr.txt",
+      "sha256": "84e70eea606065b49b17d0826764823d08c38856ed75f6a58deb5cdb7ed6255c",
+      "bytes": 77
+    },
+    {
+      "label": "code1-retained-flag-fresh-reader-cancel",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code1-retained-flag-fresh-reader-cancel.stdin.txt",
+      "sha256": "1d6ec9ba00e9aa4e0548685be4a9536192366e98e9a2abe1225d84ae26f042c4",
+      "bytes": 38
+    },
+    {
+      "label": "code1-retained-flag-fresh-reader-cancel",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code1-retained-flag-fresh-reader-cancel.stdout.txt",
+      "sha256": "d07101e38848f74c639a28e7a30523ab1813112bce1851e73d39bfc17685bf83",
+      "bytes": 7378
+    },
+    {
+      "label": "code1-retained-flag-fresh-reader-cancel",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/code1-retained-flag-fresh-reader-cancel.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "guarded-missing-scripts-pak",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/guarded-missing-scripts-pak.stdin.txt",
+      "sha256": "0a7b6a054f4637f0b3077c3427e3a0491812cda612eadf6a94ccfa11398564b6",
+      "bytes": 5
+    },
+    {
+      "label": "guarded-missing-scripts-pak",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/guarded-missing-scripts-pak.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "label": "guarded-missing-scripts-pak",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/guarded-missing-scripts-pak.stderr.txt",
+      "sha256": "31972d5dedefe9716305fc1567af2ad65102842ae3892f31a90b0a0d48d4fe68",
+      "bytes": 176
+    },
+    {
+      "label": "fresh-ordinary-route-after-source-restore",
+      "kind": "stdin",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/fresh-ordinary-route-after-source-restore.stdin.txt",
+      "sha256": "e16a624c4cb1546bc397d6b34edad8349524f75afe0b055296817cb6a8448871",
+      "bytes": 36
+    },
+    {
+      "label": "fresh-ordinary-route-after-source-restore",
+      "kind": "stdout",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/fresh-ordinary-route-after-source-restore.stdout.txt",
+      "sha256": "ee8c37f56edec08cd7d5e40d11bf28c21cf69e544dc086fa5e29acd4d97e4505",
+      "bytes": 7544
+    },
+    {
+      "label": "fresh-ordinary-route-after-source-restore",
+      "kind": "stderr",
+      "path": "runs/iteration1302-c074-order-menu/attempt4/fresh-ordinary-route-after-source-restore.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "guarded_copy_hashes_verified": [
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Data\\levels.pak",
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Data\\scripts.pak",
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Data\\sdb.pak",
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot0.sav",
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot2.sav",
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot3.sav",
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot4.sav",
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot5.sav",
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot6.sav",
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot7.sav",
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot8.sav",
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1302-c074-order-menu\\attempt4\\guarded-authoritative-copy\\Saves\\slot9.sav",
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  ],
+  "fault_full_snapshot_equal": true,
+  "fault_exact_callable_restored": true,
+  "checkpoint_current_bytes": 1229,
+  "checkpoint_current_sha256": "651449c06040758ec94e3cce19d103e9cf55f32218a63b685ce88d9d399bb01f",
+  "retained_attempts": {
+    "1": {
+      "status": "FAIL",
+      "error": "AttributeError: module 'iter1302_input_helper' has no attribute 'source_resource_contract'",
+      "checks": 12,
+      "checks_true": 12
+    },
+    "2": {
+      "status": "FAIL",
+      "error": "AssertionError: actual terminal did not refuse the missing guarded scripts.pak",
+      "checks": 18,
+      "checks_true": 17
+    },
+    "3": {
+      "status": "PASS_C074_ORDER_MENU_ACTUAL_CONSUMER",
+      "error": null,
+      "checks": 23,
+      "checks_true": 23
+    }
+  },
+  "preliminary_test_attempts": [
+    {
+      "command": "python -B tests/test_zemfira_terminal.py ZemfiraTerminalTests.test_actual_process_orders_cancel_and_party_continuity_after_movement",
+      "result": "FAIL_ASSERTION_ONLY",
+      "observed": "The actual child produced10 inspection records; the first assertion expected12 before the page/state checks ran.",
+      "resolution": "Parsed the retained process route and corrected the test's observed record count/indexes; the same targeted test then passed."
+    }
+  ],
+  "starts": [
+    {
+      "iteration": 1302,
+      "iteration_id": "Iteration1302",
+      "cycle_id": "RE-C074",
+      "started_utc": "2026-10-27T20:17:15.091012+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1302,
+      "iteration_id": "Iteration1302",
+      "cycle_id": "RE-C074",
+      "outcome": "completed",
+      "body_sha256": "66d9b10518f4b5f54aa48dbbc240e8b8b348326304950e444eade8791cd889df"
+    }
+  ],
+  "reported_parent_checks": {
+    "focused": 17,
+    "full": 598,
+    "rerun_by_reviewer": false
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

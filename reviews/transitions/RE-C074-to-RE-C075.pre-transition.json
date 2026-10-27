@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C074-to-RE-C075",
+  "status": "archives_verified_before_owner_replacement",
+  "closed_cycle": "RE-C074",
+  "next_cycle": "RE-C075",
+  "state_highwater": 1302,
+  "preserved_iterations": [
+    1302
+  ],
+  "original_active_plan_sha256": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633",
+  "original_active_reports_sha256": "af4945ed8b5698b46ecfb24adf4de28b4ae0a0edb045d21b7a443af08587570f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C074/task-plan-r1.md",
+      "sha256": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C074/iteration-reports.md",
+      "sha256": "af4945ed8b5698b46ecfb24adf4de28b4ae0a0edb045d21b7a443af08587570f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C074/closure.json",
+      "sha256": "1f21a0e67e2064085d94dcc48e60e31b2eb279a4006ce818b635e134178463ae"
+    }
+  ],
+  "review_path": "reviews/review-RE-C074-r1.md",
+  "review_sha256": "adf08019eaa6a461cc4dbd87467ac6c405efce253007131857755e7e78731d73",
+  "unchanged_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "96258b34f6dc21aa221b06a47f4f3b1aa21037e8f11eedd14917c8455cabdac1",
+    "reviews/workflow-status.json": "443ed4c18a61f2dd15eb0025c56db69375257640ec2ab45d896687cd06a9ff3c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "827cf86f8d079a4d7f67340b23d16c7fef9878c62c939ea185e36985673041b2",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/zemfira_terminal.py": "3da4512017e77a277e0b7854da843a867005fcf2191f3f50f80603380765ef1b",
+    "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+    "tests/test_zemfira_terminal.py": "8f73303db1de190747cc0b7002d411ab92a621bfb3b6c5ec619144835d8fb55a",
+    "evidence/product-iteration-1302.json": "a069bb2b59a2e9846b3b934c1a199eb66479b71d31676cdd29caff8d3e5de9ce",
+    "evidence/client-dialogue-cs-20261004.json": "aafa329324515c7736ab50431b2b9fa3aa39968ef72139a4345b27645367ff02"
+  },
+  "default_actions_required": [
+    "Verify actual specialist bridge receipt/result",
+    "verify-transition after ready receipt",
+    "Align sole factual STATE/NEXT",
+    "activate",
+    "One verified closed-C074 reporter then reported acknowledgement before1303"
+  ],
+  "applied_by_reviewer": false
+}

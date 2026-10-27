@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C074",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1302,
+    1302
+  ],
+  "iterations": [
+    1302
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "partial_iteration_ids": [],
+  "completed_iteration_ids": [
+    1302
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1302,
+      "iteration_id": "Iteration1302",
+      "cycle_id": "RE-C074",
+      "started_utc": "2026-10-27T20:17:15.091012+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1302": "completed"
+  },
+  "baseline_iteration": 1301,
+  "review_baseline": 1301,
+  "N": 3,
+  "interval_started_iterations": [
+    1302
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "stale_preamble_reconciliation": "Zero-start plan/report preambles describe selection time; canonical markers establish one completed start1302. All verbatim original bytes retained.",
+  "failed_harness_attempts_within_iteration": {
+    "1302": "Attempts1/2 observer helper/path assertion failures retained,attempt3 passed before stabilization,final4 passed23/23 and retains corrected preliminary inspection-count assertion; no additional RE start."
+  },
+  "outcome": "Original foreground-free authored order-menu switching/cancel outcome met:4462/code0 with4512/568,4502 no-effect close,code1 retained flag1,movement/party/current-camera continuation,distinct checkpoint writers/fresh readers,malformed-boundary refusals,full-snapshot exact-callable same-row same-process recovery,guarded required-source refusal/exact same-path restoration/fresh ordinary route,all23 checks and pre-first/post-last pins match. Offline all41 current file comparisons,27 child streams and13 copied inputs verified. Calculated PORT_ONLY; no native actor/AI/save/world/GUI parity.",
+  "review_path": "reviews/review-RE-C074-r1.md",
+  "review_sha256": "adf08019eaa6a461cc4dbd87467ac6c405efce253007131857755e7e78731d73",
+  "verification_path": "reviews/archive/RE-C074/review-verification-r1.json",
+  "verification_sha256": "e153541ef87248b87dd0c272d373e777e0974022c1adbaa7ff7427978c0ec6ba",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C074/task-plan-r1.md",
+      "sha256": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C074/iteration-reports.md",
+      "sha256": "af4945ed8b5698b46ecfb24adf4de28b4ae0a0edb045d21b7a443af08587570f"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C075"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C074",
+  "next_cycle": "RE-C075",
+  "status": "verified_after_archive_first_reset",
+  "empty_active_next_cycle_reports": true,
+  "old_plan_and_reports_verbatim": true,
+  "preserved_started_and_finalized_iteration_ids": [
+    1302
+  ],
+  "new_plan": {
+    "cycle_id": "RE-C075",
+    "revision": 1,
+    "status": "active",
+    "type": "Foreground-free absent-companion checkpoint and authored reunion continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1302,
+    "review_baseline": 1302,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C074-r1.md"
+  },
+  "active_reports_sha256": "2a34e1c8102eb10311ff8ecaae509482c53090eb4a2786543d23ccca19999414",
+  "unchanged_surface_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "96258b34f6dc21aa221b06a47f4f3b1aa21037e8f11eedd14917c8455cabdac1",
+    "reviews/workflow-status.json": "443ed4c18a61f2dd15eb0025c56db69375257640ec2ab45d896687cd06a9ff3c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "827cf86f8d079a4d7f67340b23d16c7fef9878c62c939ea185e36985673041b2",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/zemfira_terminal.py": "3da4512017e77a277e0b7854da843a867005fcf2191f3f50f80603380765ef1b",
+    "replay/rl5_checkpoint.py": "bb3c2fc6767bfb9d0b0eaafbc3b460697a0a8aff07e04ab5b8616331d4761c99",
+    "tests/test_zemfira_terminal.py": "8f73303db1de190747cc0b7002d411ab92a621bfb3b6c5ec619144835d8fb55a",
+    "evidence/product-iteration-1302.json": "a069bb2b59a2e9846b3b934c1a199eb66479b71d31676cdd29caff8d3e5de9ce",
+    "evidence/client-dialogue-cs-20261004.json": "aafa329324515c7736ab50431b2b9fa3aa39968ef72139a4345b27645367ff02"
+  },
+  "review_pending_unchanged": true,
+  "activation_performed": false,
+  "reporter_dispatched": false
+}
