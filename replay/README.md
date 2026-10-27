@@ -1436,6 +1436,12 @@ failure:
 `runs/iteration1300-c073-target-recovery/attempt5/acceptance.json`,
 `runs/iteration1300-c073-target-recovery/invocation-attempts.json`, and sibling
 attempt directories.
+Iteration1301 completed C073 step5 in integrated actual-consumer attempt2 (`runs/iteration1301-c073-final-integrated/attempt2/acceptance.json`). The ordinary CLI PID19144 exited0 with source keys `[4391,4443,568,4391,4443,568,6645,900]`; current-camera targeting moved from stale `[598,502]` to `[618,502]`, then to `[598,460]` after the progressed walk. A distinct configured writer/reader pair (PIDs22664/464) both exited0 on the unchanged supported checkpoint (1230 bytes; SHA-256 `18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c`); all nine checkpoint resource identities matched the pre-child pins. At the closed party-repeat boundary, the injected target-hit failure in PID17248 preserved the complete supported snapshot and exact callable, then retried the identical talk (source keys `[6645,900]`). The actual guarded loader PID5260 refused the required missing project-copy `scripts.pak` (exit2, empty stdout); SHA-256 `25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` was restored byte-exactly at the same path. Fresh ordinary CLI PID23288 then exited0 with keys `[4391,4443,568,6645,900]` and two party-repeat pages. All pre-first/post-last product, observer, host configuration, name, PAK, save, movement, terrain and occupancy pins matched.
+
+Attempt1 remains retained: all consumer and pin checks passed, but a harness finalizer mislabeled the complete run `INTERRUPTED`; corrected finalization and a full rerun passed in attempt2. This is calculated PORT_ONLY behavior, not native runtime, live actor identity/proximity, native save parity or whole-world restoration.
+
+The final harness passed `python -B -m py_compile runs/iteration1301-c073-final-integrated/acceptance.py` and `python -B tests/run_all.py` (595 tests, including14 terminal tests; floor14).
+
 
 
 

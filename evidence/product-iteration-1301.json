@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "iteration": 1301,
+  "status": "COMPLETED",
+  "title": "C073 final integrated actual-consumer and pin gate",
+  "intended_outcome": "Run the dependent order/target route, fresh writer-reader checkpoint route, target-fault retry, guarded required-source refusal/restoration, and post-restore ordinary route under one pre-first/post-last input and product pin envelope.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "No product-source behavior changed. Added runs/iteration1301-c073-final-integrated/acceptance.py to drive the dependent actual-consumer arms and retain argv, stdin/stdout/stderr, exits, process IDs, checkpoint/source identities, refusal details, and before/after pins.",
+    "The run uses the configured host-path resolver and a disposable project copy for the guarded missing-source intervention; no authoritative input was modified."
+  ],
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1301-c073-final-integrated/attempt2/acceptance.json",
+    "acceptance_sha256": "4e181b8a873905baeb53e4bccb94333aef653e0bcf7833bfd96ae2d848771dbf",
+    "status": "PASS_C073_FINAL_INTEGRATED_ACTUAL_CONSUMER",
+    "parent_pid": 22836,
+    "invocation_cwd": "C:\\Windows\\Temp",
+    "attempt": 2,
+    "actual_child_processes": [
+      {"label": "step2 actual CLI", "pid": 19144, "exit": 0},
+      {"label": "step2 wrapper", "pid": 21040, "exit": 0},
+      {"label": "fresh writer", "pid": 22664, "exit": 0},
+      {"label": "fresh reader", "pid": 464, "exit": 0},
+      {"label": "fresh-reader wrapper", "pid": 23060, "exit": 0},
+      {"label": "same-process target fault and retry", "pid": 17248, "exit": 0},
+      {"label": "guarded missing-source loader", "pid": 5260, "exit": 2},
+      {"label": "fresh route after source restore", "pid": 23288, "exit": 0}
+    ],
+    "ordinary_route": {
+      "source_reply_keys_decimal": [4391, 4443, 568, 4391, 4443, 568, 6645, 900],
+      "stale_marker": [598, 502],
+      "current_marker_after_pan": [618, 502],
+      "final_marker_after_walk": [598, 460],
+      "stale_refusal_scope": "The helper reports only its observed unchanged fields; complete supported snapshot equality is independently asserted by the fault arm."
+    },
+    "checkpoint": {
+      "size_bytes": 1230,
+      "sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+      "matches_accepted_iter1299_boundary": true,
+      "reader_left_bytes_unchanged": true,
+      "all_nine_resource_and_snapshot_id_matches": true
+    },
+    "target_fault_retry": {
+      "full_supported_snapshot_equal_before_after_failure": true,
+      "exact_target_callable_restored_before_retry": true,
+      "same_ordinary_talk_retried_in_same_process": true,
+      "source_reply_keys_decimal": [6645, 900]
+    },
+    "guarded_source_refusal": {
+      "required_source": "Data/scripts.pak in the project-local guarded input copy",
+      "exit": 2,
+      "stdout_empty": true,
+      "stderr_names_required_path": true,
+      "sha256_before_and_held_during_child_and_after_restore": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "restored_byte_exactly_at_same_path": true,
+      "all_guarded_pak_and_save_inputs_match_after_last_child": true
+    },
+    "fresh_route_after_restore": {
+      "source_reply_keys_decimal": [4391, 4443, 568, 6645, 900],
+      "party_repeat_page_count": 2,
+      "exit": 0
+    },
+    "pin_gate": {
+      "captured_before_first_and_after_last_child": true,
+      "equal": true,
+      "product_observer_host_configuration_name_PAK_save_movement_terrain_occupancy": true,
+      "prior_source_artifacts_pinned": 26
+    },
+    "acceptance_checks": {"passed": 22, "failed": 0}
+  },
+  "attempt_history": {
+    "attempt1": "Retained at runs/iteration1301-c073-final-integrated/attempt1/acceptance.json. Every recorded consumer and pin check passed, but the harness finalizer converted RUNNING to INTERRUPTED before its PASS decision; this was a harness status bug, not a failed consumer arm.",
+    "attempt2": "Corrected run-completion finalization, reran all dependent arms, and passed all22 checks with equal pre-first/post-last pins. No attempt output was overwritten."
+  },
+  "actual_result": "The integrated calculated PORT_ONLY consumer route, distinct writer/fresh reader, checkpoint/source continuity, full-snapshot target fault and same-command retry, guarded required-source refusal and exact same-path restoration, post-restore route, and complete pin gate all passed. This does not establish native runtime behavior, live actor identity/proximity, native save parity, or whole-world restoration.",
+  "verification": [
+    "python -B -m py_compile runs/iteration1301-c073-final-integrated/acceptance.py — passed.",
+    "python -B tests/run_all.py — 595 tests passed, including14 terminal tests; terminal floor14 met.",
+    "Actual integrated consumer acceptance — attempt2 PASS_C073_FINAL_INTEGRATED_ACTUAL_CONSUMER; all22 checks true."
+  ],
+  "documentation_review": "replay/README.md records the accepted process/source/checkpoint results, attempt1 harness-only finalizer issue, test result, and calculated PORT_ONLY limits.",
+  "next_step": "Request the mandatory early RE-C073 strategist review because step5 was achieved. Cycle count is5/10; starts since review are2/3. Do not begin Iteration1302 until the review decision is verified and applied. The whole project remains incomplete.",
+  "cycle_id": "RE-C073",
+  "cycle_revision": 2,
+  "global_milestone": "G2"
+}

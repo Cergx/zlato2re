@@ -23136,5 +23136,58 @@
     "fresh_route_stderr_empty": true,
     "full_suite_tests": 595,
     "interpretation": "Actual consumer target-disconnect/same-talk retry and guarded-loader refusal/restoration passed in calculated PORT_ONLY behavior only. No product-source behavior changed; C073 step5 integrated pre/post pins remain open."
+  },
+  "RL5_ITERATION1301_FINAL_INTEGRATED": {
+    "iteration": 1301,
+    "cycle_id": "RE-C073",
+    "status": "COMPLETED",
+    "product_record": "evidence/product-iteration-1301.json",
+    "acceptance": "runs/iteration1301-c073-final-integrated/attempt2/acceptance.json",
+    "acceptance_sha256": "4e181b8a873905baeb53e4bccb94333aef653e0bcf7833bfd96ae2d848771dbf",
+    "process_ids": [
+      19144,
+      21040,
+      22664,
+      464,
+      23060,
+      17248,
+      5260,
+      23288
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "checkpoint_sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+    "checkpoint_bytes": 1230,
+    "all_nine_checkpoint_resource_identities_match": true,
+    "target_fault_full_snapshot_equal": true,
+    "target_callable_restored_before_same_talk_retry": true,
+    "fault_retry_source_reply_keys_decimal": [
+      6645,
+      900
+    ],
+    "guarded_required_source": "Data/scripts.pak",
+    "guarded_source_sha256_before_and_after": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "guarded_source_restored_at_same_path": true,
+    "fresh_route_source_reply_keys_decimal": [
+      4391,
+      4443,
+      568,
+      6645,
+      900
+    ],
+    "integrated_acceptance_checks_passed": 22,
+    "pre_first_post_last_pins_equal": true,
+    "prior_source_artifacts_pinned": 26,
+    "full_suite_tests": 595,
+    "terminal_tests": 14,
+    "interpretation": "Integrated calculated PORT_ONLY consumer arms and finite pin gate passed. No product-source behavior changed; no native runtime, actor identity/proximity, native save parity or whole-world restoration claim."
   }
 }
