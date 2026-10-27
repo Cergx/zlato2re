@@ -189,3 +189,24 @@ Helpers + leg structure verified headlessly; regression 54/54. The full GUI
 route was NOT run (session attended) and is not claimed. Evidence
 `product-iteration-1278.json`. One r3 start remains (1279).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1279, "iteration_id": "Iteration1279", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:58:16.130238+00:00"} -->
+
+<!-- re-report {"iteration": 1279, "iteration_id": "Iteration1279", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "c2f1cd672860ce99e358e5d6346571df1ada783242dd8085129703dfbbc0082d"} -->
+# Iteration1279 — RE-C063 r3/G5 — PARTIAL (still attended, review due)
+
+Durable begin `2026-10-27T03:58:16Z`, second r3 start (8/10 cycle).
+
+## Probe
+
+One topmost Tk probe, zero input, clean exit: Chrome still holds foreground.
+No GUI attempt, no polling loop — the correct gated outcome per plan.
+
+## Interval record
+
+- 1278: observer completion, headless-verified.
+- 1279: still-attended confirmation.
+
+N=2 interval complete; mandatory review due. No tree change; no save writes.
+Evidence `product-iteration-1279.json`.
+<!-- /re-report -->

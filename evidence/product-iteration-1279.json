@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "iteration": 1279,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 3,
+  "global_milestone": "G5",
+  "title": "Final budgeted start: still attended, GUI correctly not attempted",
+  "status": "PARTIAL",
+  "intended_outcome": "r3 step 2: GUI attempt iff unattended, else early-review disposition.",
+  "actual_result": "Single topmost probe (zero input, clean exit) confirms the session is STILL attended — Chrome holds foreground. Per the r2 review's own condition and thesame-turn NEXT, no GUI input was attempted and no attendance-only polling loop was entered. r3 interval record: 1278 background-safe observer completion (headless-verified) + 1279 still-attended confirmation. N=2 interval complete; mandatory review due. No tree change in this iteration.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "tests": [],
+  "acceptance": "not met on the record: full both-scale real-input route needs unattended foreground",
+  "remaining_limits": "verdict belongs to the r3 interval review (extend/close)",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1279
+  }
+}
