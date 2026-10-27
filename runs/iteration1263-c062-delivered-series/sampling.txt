@@ -1,0 +1,48 @@
+
+  # i1263: ESC dismiss FIRST (dialogue blocks ground input), then serial delivered series.
+  _h = C.WinDLL('kernel32', use_last_error=True).OpenProcess(0x410, False, game_pid)
+  if not _h:
+      raise RuntimeError('read-only OpenProcess failed')
+  try:
+      _join = actor_join(_h)
+      manifest['i1263_actor_join'] = _join
+      save()
+      _frame = occupancy_frame(_h)
+      manifest['i1263_command_time_frame'] = {
+          'frame_key': _frame['frame_key'], 'bounds': _frame['bounds'],
+          'width': _frame['width'], 'height': _frame['height'],
+          'nav_identity': _frame['nav_identity'], 'route': _frame['route']}
+      save()
+      _esc = menu._send_scan('ESC', 1)
+      manifest['i1263_esc_dismiss'] = _esc
+      save()
+      time.sleep(2)
+      _post_esc = route_mod.capture(_h, 'i1263-post-esc')
+      _esc_cell = tuple(_post_esc['server']['route']['current_cell'])
+      manifest['i1263_post_esc_cell'] = list(_esc_cell)
+      save()
+      _series = []
+      _anchors = [(_esc_cell[0] + 1, _esc_cell[1]), (_esc_cell[0], _esc_cell[1] + 1), (_esc_cell[0] - 1, _esc_cell[1])]
+      for _n, _t in enumerate(_anchors):
+          _r = ground_command(_h, hwnd, _t, 'i1263-series-%d' % _n)
+          _series.append(_r)
+          save()
+          _set = settled(_h, 'i1263-settle-%d' % _n, timeout=15)
+          _r['settled_cell'] = _set['server']['route']['current_cell']
+          save()
+          time.sleep(1)
+      manifest['i1263_series'] = _series
+      save()
+      _far = ground_command(_h, hwnd, (_esc_cell[0] + 60, _esc_cell[1] + 60), 'i1263-blocked-far')
+      manifest['i1263_blocked_far'] = _far
+      save()
+  finally:
+      C.WinDLL('kernel32', use_last_error=True).CloseHandle(_h)
+  (run / 'samples.json').write_text(json.dumps(
+      {'samples': samples, 'errors': errors,
+       'instrumentation': 'ReadProcessMemory only; no debugger, breakpoint or process writes'},
+      ensure_ascii=False, indent=2), encoding='utf-8')
+  (run / 'commands.json').write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding='utf-8')
+  (run / 'world-frames.json').write_text(json.dumps(
+      {'identity': route_mod.nav_identity, 'frames': route_mod.world_frames},
+      ensure_ascii=False, indent=2), encoding='utf-8')

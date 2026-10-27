@@ -1,0 +1,11 @@
+{
+  "iteration": 1263,
+  "cycle": "RE-C062 r1/G2",
+  "goal": "Repeat delivered L1_3 commands for robustness + map the auto-move producer",
+  "steps": [
+    "Same driver: slot0 load, actor join, command-time frame",
+    "ESC dismiss dialogue FIRST, then send 3 adjacent delivered commands serially",
+    "Record per-command destination/route/mid-flight/settled cells",
+    "Compare auto-move vector vs commanded vectors; identify producer"
+  ]
+}

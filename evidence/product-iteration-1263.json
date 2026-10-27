@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "iteration": 1263,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "L1_3 slot0 delivered movement series with auto-move producer mapping",
+  "status": "PARTIAL",
+  "intended_outcome": "Repeat delivered L1_3 commands for robustness and map the auto-move producer.",
+  "actual_result": "ESC-first series in a second bounded slot0 run (same actor entity 22, start cell [279,71]): command [280,71] did NOT take destination but the actor traversed [282,76]->[287,80] and settled there; command [279,72] likewise ended at [287,80]; command [278,71] was ACCEPTED with full traversal [282,76]->[281,76]->...->[278,71] and settled exactly. The [279,71]->[287,80] vector is the engine's own auto-move (trigger-dialogue dismissal pathing to a scripted rally cell), NOT a response to the rejected commands: identical vector appeared in 1262 after ESC with no intervening accepted command. Two of three serial commands delivered with per-sample traversal; far command rejected offscreen.",
+  "new_executable_behavior": false,
+  "native_runtime": {
+    "run_dir": "runs/iteration1263-c062-delivered-series/live-run",
+    "actor": {
+      "entity_id": 22,
+      "start_cell": [
+        279,
+        71
+      ]
+    },
+    "series": [
+      {
+        "target": [
+          280,
+          71
+        ],
+        "destination_read": [
+          287,
+          80
+        ],
+        "path": "[282,76]->[287,80]",
+        "settled": [
+          287,
+          80
+        ]
+      },
+      {
+        "target": [
+          279,
+          72
+        ],
+        "destination_read": [
+          287,
+          80
+        ],
+        "settled": [
+          287,
+          80
+        ]
+      },
+      {
+        "target": [
+          278,
+          71
+        ],
+        "status": "accepted",
+        "path": "[282,76]->...->[278,71]",
+        "settled": [
+          278,
+          71
+        ]
+      }
+    ],
+    "auto_move_producer": "ESC-dismissed Kotar trigger dialogue paths the actor to scripted cell [287,80]; adjacent clicks during transit do not retarget until arrival",
+    "cleanup_ok": true,
+    "input_integrity": {
+      "authoritative_zlato2": true,
+      "authoritative_dxwnd": true,
+      "legacy_zlato2": true
+    }
+  },
+  "remaining_limits": "Producer query path still unresolved; mover/Kotar/owner/Journal integration open; no port change.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1263
+  }
+}
