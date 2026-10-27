@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C065",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 2,
+  "iteration_range": [
+    1283,
+    1286
+  ],
+  "iterations": [
+    1283,
+    1284,
+    1285,
+    1286
+  ],
+  "counted_starts": 4,
+  "finalized_reports": 4,
+  "partial_iteration_ids": [
+    1283,
+    1284
+  ],
+  "completed_iteration_ids": [
+    1285,
+    1286
+  ],
+  "unfinished_iterations": [],
+  "unused_cycle_starts": 6,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C065/task-plan-r2.md",
+  "archived_plan_sha256": "145af6e9186cd0cbe9a650d06d3cd6388bb423696a95a3812993ed4ee5499297",
+  "archived_reports_path": "reviews/archive/RE-C065/iteration-reports.md",
+  "archived_reports_sha256": "d18a8dbf620a0835762fc1d3e69b05f9848ae74f099903772e0d51473421a2ec",
+  "closure_path": "reviews/archive/RE-C065/closure.json",
+  "closure_sha256": "92e5f142b1e2e0ba34ec3bcce13d81b8921d3409adfbf221dba5e34f0afb6a60",
+  "review_path": "reviews/review-RE-C065-r2.md",
+  "review_sha256": "fc53a5232b9c0890f2879fb06ea7a915ec68f3df6f5b217e69a9d5cfa53cf772",
+  "evidence_paths": [
+    "evidence/product-iteration-1283.json",
+    "evidence/product-iteration-1284.json",
+    "evidence/product-iteration-1285.json",
+    "evidence/product-iteration-1286.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1286-c065-earned-save-preservation/attempt1/acceptance.json",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json",
+    "runs/iteration1285-c065-kotar-application-edge/attempt1/acceptance.json",
+    "reviews/archive/RE-C065/review-verification-r2.json"
+  ],
+  "next_cycle": "RE-C066",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C065 CLOSED COMPLETED finalr2/G5; four unique starts1283–1286,1283/1284 PARTIAL and1285/1286 COMPLETED; none unfinished,6 ceiling starts intentionally unused. Whole project incomplete.",
+    "New executable user behavior across the cycle: python -m replay.kotar_terminal supports explicit save at closed_initial/closed_repeat and fresh-process resume of the same Hero, money1000,item1019/1,script,dated Journal482/483 and delivery state; one retained321A repeat does not duplicate the grant/road. Quit/EOF do not autosave. Existing strict codec/resource identities reused.",
+    "1286 closes both r1 gaps with matching finite pre/post product/observer/config/four-source/reference pins around five real processes and an earned-live explicit-save ConnectionError that preserves supported state/good checkpoint bytes; exact callable/method restoration precedes ordinary save retry.1284 corrupt checkpoint and actual missing scripts.pak same-path byte restoration/fresh resume and1285 pre-publication application-edge retry are retained on matching recorded product/source pins.",
+    "Calculated PORT_ONLY continuity, not native actor/reply/callback/save/world parity. Monotonic tick rebased on resume, downtime not native elapsed time; audio disabled.1286 itself adds observing regression/evidence,not another runtime feature. No fresh Tk acceptance or prior PARTIAL upgrade. Cite reviews/review-RE-C065-r2.md. Optimization UNMEASURED.",
+    "Meaningful user check if useful: run documented terminal checkpoint commands from replay/README.md,earn,save,quit,and reopen with --resume-checkpoint. Paths must be project-local and outside protected roots; no current user action required.",
+    "Direction only:C066r1/G3/N3 selects same-terminal current-owned-item names/1019 description/weight inspection reusing existing catalogue,not implemented/accepted yet; no equipment/trade or reopened parked HUD/native campaign."
+  ],
+  "dispatch_requirements": [
+    "Only after default verifies actual strategist bridge and ready transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task bridge invocation. Reviewer does not activate or dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; writes only RESULTS_RU/allowed artifacts,no research/tests/runtime/agents/git or owner-file edits.",
+    "Parent checks unique existing C065 result first,then samples system UTC immediately before dispatch and supplies recorded_utc in its assignment; this immutable file provides no insertion timestamp. Normally60–120 Russian words; cover actual result and limits.",
+    "Parent verifies actual bridge role/definition/execution/usage/nonempty result and unique complete preserved cycle_result block before reported --cycle RE-C065. Failed reporting remains pending,no retry spin.",
+    "No reporter for historical C065r1→r2 revision or duplicate older result. No substantive begin1287 before required closed-C065 reporting acknowledged."
+  ]
+}

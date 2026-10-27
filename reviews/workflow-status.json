@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C065",
+  "active_cycle": "RE-C066",
   "last_transition": {
-    "id": "RE-C065-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C065-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C065-to-RE-C066",
+    "receipt": "reviews/transitions/RE-C065-to-RE-C066.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C065",
-    "reason": "Iteration1286 completed all C065 r2/G5 acceptance gates; request early review on the achieved outcome before the interval boundary.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

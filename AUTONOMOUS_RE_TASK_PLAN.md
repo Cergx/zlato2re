@@ -1,144 +1,125 @@
-<!-- re-plan {"cycle_id":"RE-C065","revision":2,"status":"active","type":"Foreground-free Kotar terminal checkpoint continuity","global_milestone":"G5","baseline_iteration":1282,"review_baseline":1285,"N":3,"latest_review":"reviews/review-RE-C065-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C066","revision":1,"status":"active","type":"Foreground-free earned-item inspection","global_milestone":"G3","baseline_iteration":1286,"review_baseline":1286,"N":3,"latest_review":"reviews/review-RE-C065-r2.md"} -->
 
-# RE-C065 — Keep the earned terminal Kotar session across processes
+# RE-C066 — Read the item actually earned in the terminal session
 
 ## Coherent outcome and accounting
 
-Let a user of `python -m replay.kotar_terminal` explicitly save the EXISTING
-supported settled Kotar session, quit, reopen that same earned state in a fresh
-foreground-free process, perform its one supported retained repeat, save again
-and reopen the terminal closed-repeat state. Preserve the same modeled Hero,
-money/items, script values, quest/diary date/linkage, closed delivery generation
-and supported clock state. Resume must not re-run the initial grant or register
-the road again. This is independently useful terminal-session continuity,
-explicitly calculated PORT_ONLY; not a native save or whole-world restore.
+Let a user of `python -m replay.kotar_terminal` identify and inspect the SAME
+current-owner item earned through the supported calculated Kotar conversation,
+including after fresh-process checkpoint resume. Extend the existing `inspect`
+surface with an explicit owned-reference request (for example `inspect 1019`),
+retaining ordinary owner/Journal inspection. Show guarded localized names for
+the supported owned records and1019's packaged description and weight. Do not
+turn a requested template ID into proof of ownership.
 
-C065r2/G5/N3, original baseline1282, review baseline1285. Preserve all three
-starts/reports1283–1285:1283/1284 PARTIAL,1285 COMPLETED; none unfinished.
-Cycle3/10; seven ceiling starts remain. First eligible1286, review by1288 or
-standing early criterion. N budgets the new interval, not a reset of the cycle.
-Normally3–5 dependent starts; N is a maximum, not a quota. Preserve every start,
-failed attempt and canonical report. Combine remaining work; do not manufacture
-three milestones or rename the cycle to gain budget.
+C066r1/G3/N3, baseline/review1286,zero starts/reports. First eligible1287;
+review by1289 or standing early criterion. N budgets an interval, not a quota;
+normally3–5 dependent starts,hard maximum10 unique starts including failed or
+interrupted work. Combine source/caller work, implementation and consumer proof
+when practical; do not manufacture3 milestones or rename an unresolved edge.
 
-1283 delivered actual earn/save/fresh-resume/repeat/closed-repeat continuity;
-1284 delivered real corrupt-checkpoint and guarded-source exact restoration;
-1285 delivered connection-only pre-publication refusal/exact-callable retry.
-These remain supported. Original acceptance is NOT yet complete:1283's code
-pins were taken only after its chain, and its refused-save case observes a fresh
-active owner, not failed-save preservation of already earned live state. Review:
-`reviews/review-RE-C065-r1.md`. This same-outcome revision adds no product scope.
-
-C064 CLOSED COMPLETED finalr1/G1: three starts1280–1282,1280/1281 PARTIAL and
-1282 COMPLETED; none unfinished,7 ceiling starts unused. Its actual terminal
-standard/alternate/invalid/EOF/repeat and separate connection/source recovery
-acceptance is met. Admission/control/owner/RNG remain calculated PORT_ONLY,
-audio unavailable, no native actor/callback/world/save parity. This new outcome
-does not alter C063/C062/C060 or older verdicts. C042 RL_5 checkpoint acceptance
-remains CLOSED PARTIAL; C058 restart is not resumed. Whole project incomplete.
+C065 CLOSED COMPLETED finalr2/G5: four starts1283–1286,1283/1284 PARTIAL,
+1285/1286 COMPLETED; none unfinished. R1 used3/3,r2 used1/3; six ceiling starts
+intentionally unused.1286 closes the r1 pre/post-pin and earned-live failed-save
+preservation gaps;1284/1285 recovery retained on matching recorded product/source
+pins. This does not upgrade C042/C058/C063/C062/C060 or other earlier verdicts.
+Whole project incomplete; calculated PORT_ONLY, not native save/world parity.
 
 ## Necessary existing producers and caller reuse
 
-- Read `replay/kotar_checkpoint.py`, its actual Tk save/load callers in
-  `replay/input_play.py`, `_kotar_checkpoint_resource_blobs`,
-  `_kotar_checkpoint_ready`, the current `KotarTerminalSession`, and
-  `tests/test_kotar_session_checkpoint.py` before selecting a shared seam.
-- Reuse the existing strict `KotarSessionCheckpoint`, encode/decode/load/save,
-  atomic replace and exact packaged resource/item-template identity checks.
-  Preserve the current format/profile and supported `closed_initial` /
-  `closed_repeat` boundaries; no second serializer, terminal-only schema,
-  permissive fallback, duplicated validator or general save/command framework.
-- Reuse the existing PAK resolver and source-derived resource-binding producer.
-  If extracting shared non-UI session conversion/path/resource code is necessary,
-  migrate every affected Tk/terminal caller/test and remove obsolete duplicates.
-  Do not import/instantiate Tk or construct fake Tk/presentation widgets.
-- The codec has synchronized closed presentation/cache fields; represent the
-  terminal's nonvisual closed delivery honestly, preserving the same generation
-  invariant. Do not fabricate active GUI state or weaken validation to fit it.
-- Resolve host inputs with `automation.host_paths`; validate every checkpoint
-  read/write destination against project/protected roots before I/O. Checkpoints
-  and controlled outputs stay project-local. No native `.sav` write or use of
-  configured authoritative/legacy roots as output; no game/DXWnd changes.
+- Read `replay/kotar_terminal.py` (`_print_owner`, command parsing, save/resume),
+  `replay/item_catalog.py` and `replay/input_play.py`'s current
+  `select_inventory_record` caller before editing. Reuse
+  `resolve_item_display_name`, `resolve_item_inspection_detail`,
+  `resolve_item_weight` and `resolve_item_weight_line`; do not duplicate SDB,
+  CP1251/XOR, exact-key, description-hash or item-tail decoding.
+- Existing guarded names support owned tuples kind0x12/reference812 and
+  kind0x19/reference1019. Only1019 has the supported description. Native hover
+  corroborates that description content, not general lookup/selection semantics.
+  The weight producer returns native0.1kg units and packaged part41 formatting.
+  Name join remains STRONG_INFERENCE; terminal presentation is PORT_ONLY.
+- Resolve a request from the actual `ScriptPersonOwnerBinding.current_owner`
+  records at command time. Refuse unowned/unsupported requests without synthetic
+  rows or side effects. Currency812 remains a useful named no-description
+  control; do not relabel missing data as a successful detailed inspection.
+  Preserve raw kind/reference/amount when a supported optional field cannot
+  resolve, and distinguish unavailable source from unavailable owned record.
+- Reuse configured PAKs through `automation.host_paths` and the existing resolver.
+  No fake Tk objects or Tk import, second catalogue, generic command framework,
+  new inventory model, checkpoint schema/profile/serializer or broad cache layer.
+  Inspecting is read-only: do not update clock, inventory, script, quest/diary,
+  phase, admission or delivery as a side effect. Existing save clock policy stands.
+- Existing Tk callers/contracts are intentionally unchanged unless a genuinely
+  shared producer defect requires their migration. Do not extract an abstraction
+  merely to share terminal wording. No fresh GUI acceptance claim without a GUI run.
 
-## Dependent verification of the remaining original requirements
+## Dependent work and observable acceptance
 
-1. Reuse the implemented terminal controls and strict codec; inspect the1283
-   continuity observer and1284/1285 pin/recovery patterns. Prepare a uniquely
-   named foreground-free attempt with finite product, observer, configuration,
-   source/archive and initial-checkpoint pins BEFORE the first child. Verify
-   those same pins AFTER the last child. Pin the actual consumed shared
-   calculation/close path, not just the CLI module; no universal import audit.
-2. On that frozen revision run ordinary real stdin/stdout processes:
-   earn→save closed_initial→quit; fresh resume→inspect same Hero/item1019/1,
-   money1000/root482/child483/date→one repeat321A→save closed_repeat→quit;
-   fresh reopen→inspect→refuse more repeat/selection→quit. Preserve default
-   startup, invalid/EOF/no-autosave behavior. Compare supported structured
-   owner/script/quest/diary/delivery and clock fields with the checkpoint and
-   existing source-backed references, not just stdout literals or file presence.
-3. In an already EARNED live session, fail an explicit save while a known-good
-   checkpoint exists. A controlled save-I/O call-edge exception is sufficient;
-   no protected-input mutation, permission/security change or fake success.
-   Compare the supported live owner/script/quest/diary/clock/delivery/phase and
-   previous file bytes immediately before/after refusal. Restore the exact
-   callable and retry through ordinary `save`. Preserve unique commands,
-   transcripts, exit codes, comparisons and before/after pins.
-4. Retain1284's actual corruption/required-source restoration and1285's
-   connection-only pre-publication refusal/exact-callable retry. Reuse them
-   when their consumed product/input pins still match the frozen revision;
-   rerun only affected legs if code/input changes. No blanket acceptance
-   replay of unchanged GUI/native behavior. Update relevant documentation
-   and observing behavioral regression only when required by the actual result.
+1. Establish the exact current-owner→catalogue source contract and available
+   fields using existing products975/988/1028 and current code. Implement the
+   smallest command/output addition in the existing terminal, with useful help.
+   No native research is required to reuse already supported data.
+2. Through ordinary actual stdin/stdout processes, first attempt1019 inspection
+   before earning (refuse), inspect owned812 (name/raw amount, no1019 description),
+   earn through generated choices, inspect the now-owned1019 (exact source name,
+   description and computed `Вес: 0.1 кг`), inspect again and exercise invalid/
+   unowned requests. Prove supported state is equal immediately around read-only
+   commands, not just that output appeared. Continue the SAME owner through
+   ordinary explicit save, quit, fresh resume, inspection and retained321A repeat;
+   show no duplicate item/Journal registration, stale output or implicit save.
+3. On the final finite pre/post-pinned product/observer/config/source revision,
+   prove independent connection and required-source recovery for the new path:
+   disconnect only the detail-resolution call edge, observe an honest unavailable/
+   refusal result and unchanged live supported state, restore the EXACT callable,
+   retry through the ordinary command and recover the real detail. Separately
+   use an actual guarded project-local required source/member failure, exact
+   same-path byte restoration and ordinary fresh-process retry. A required PAK
+   startup refusal is valid for that separate input leg; it is not evidence of
+   an already-live query failure. Do not replace the entire resolver or reset
+   private caches. Reuse C065 process legs only where consumed pins still match;
+   they do not prove the new catalogue/detail path. Local observer repairs do
+   not create extra starts or require a review by themselves.
 
-Methods/checkpoints may be combined or locally repaired. The expected result is
-one coherent final consumer proof, not three artificially separated chores.
-Fixtures, codec tests and same-process object roundtrips do not replace actual
-process boundaries. Local parser/observer fixes need no new review/begin IDs.
+Retain unique attempt paths, exact commands, UTF-8 stdout/stderr, exit codes,
+structured supported-state comparisons and before/after pins for the actual
+terminal/catalogue/owner dependencies, source archives and checkpoint reference.
+Use existing independent description/native-weight evidence as the content oracle,
+not a second copy of terminal literals. No universal import audit or blanket replay
+of unchanged GUI/native campaigns. Tests alone/object fixtures are not consumer
+acceptance. Add only observing behavioral regression for a plausible user-visible
+boundary; update affected existing contracts and `replay/README.md` with exact
+syntax, ownership/source refusal, read-only and PORT_ONLY limits.
 
-## Observable acceptance and boundaries
+## Boundaries and review gates
 
-- Ordinary documented terminal controls themselves deliver the complete
-  cross-process chain, no Tk, native game, desktop capture/input or foreground
-  manipulation. Both closed phases survive and unsupported progression refuses
-  without duplicate item, quest, diary, grant or synthetic dialogue.
-- Resume preserves supported calendar fields and uses the EXISTING PORT_ONLY
-  monotonic-tick rebase policy; process downtime is not charged as native time.
-  Clock update at save must be intentional and documented, not silently reset.
-- Refusal is distinguishable from success before admission/publication. A missing
-  or bad checkpoint never becomes an implicitly fresh successful session.
-  Failed explicit save and quit/EOF preserve previously saved bytes.
-- Actual OS process boundaries, clean exits, separate dependency/source recovery,
-  exact restorations and unchanged immutable originals are evidenced. No cache
-  reset, prerecorded output, mocked-only consumer or claimed GUI equivalence.
-- Update `replay/README.md` with exact controls, paths, supported boundaries,
-  source/profile compatibility, EOF/refusal/audio/time/admission limits and
-  exercised verification. Existing affected Tk contracts remain unchanged;
-  actual GUI work is gated by real attendance and is not needed to certify
-  earlier PARTIALs. Report any shared-change visual limit explicitly.
-
-No new native saves, RL_5 restore acceptance, restart/new-game semantics, movement,
-trade/combat/travel/equipment, actor admission, new VM branches, native audio or
-unresolved BT_INFO research. No re-opening exhausted acceptance campaigns.
+This is a new integrated read-only terminal surface, not a renamed C056 HUD
+acceptance campaign or completion of C031 rarity/C039 carry/C040 actor admission.
+No item use/equip/transfer, rarity/modifiers, carry total/capacity, trading,
+combat/loot, movement/travel, new NPC/VM branches, native save/world restore,
+restart/new-game, native audio or reopened exhausted acceptance campaigns.
+No fresh native game/DXWnd/debugger/desktop capture/input or attendance probe.
 Optimization UNMEASURED; no benchmark/infrastructure objective.
+
+All implementation and controlled outputs stay under resolved project_root;
+all source interventions use guarded project-local copies. Before each mutation
+validate destination against project/protected roots; game/runtime writes, if
+ever separately authorized, are restricted to runtime/disposable/work. Configured
+authoritative/legacy roots remain immutable. No security/permission-policy change.
 
 Review early only on achieved outcome, materially invalidated route/scope,
 necessary protected-file change or repeated equivalent failures with no useful
-in-plan alternative; always review before N exhausted/hard ceiling exceeded.
-STOP/pause/mode/single-primary/review/reporting gates stand; only operator clears
-STOP. No driver/role/config change, second primary, watcher, new approval gate,
-attendance-only start or foreground poll. Safe independent background work is
-available; UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
+in-plan alternative; always review before N/hard ceiling exceeded. STOP/pause/
+mode/single-primary/reporting gates stand; only operator clears STOP. No driver/
+role/config change, second primary, watcher or renewed user-approval gate.
+User help not required; UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C065-r1.md` (`revise_approach`).
-Verbatim superseded r1 plan and pre-revision reports:
-`reviews/archive/RE-C065/task-plan-r1.md`,
-`reviews/archive/RE-C065/iteration-reports-through-r1.md`.
-Disposition: `reviews/archive/RE-C065/revision1-closure.json`,
-`cycle_closed:false`; ready revision:
-`reviews/transitions/RE-C065-r1-to-r2.json`.
-Default verifies actual strategist bridge and `verify-revision`, qualifies the
-1285 all-gates-complete claim in STATE without rewriting evidence/reports, keeps
-sole NEXT at C065r2/review1285/3 consumed, and applies `revise --receipt ...`.
-No activate, REPORTS reset, closed-cycle reporter, role/driver/STOP change or
-renewed user approval. Historical C064 reporting stays acknowledged.
-Reviewer does not apply revision, edit STATE/status/results/code/evidence/tests,
-run tests/RE/game, dispatch agents or commit. No substantive start in this review.
+Latest review: `reviews/review-RE-C065-r2.md` (`close_completed`).
+Verbatim final C065r2 plan and all four reports/closure:
+`reviews/archive/RE-C065/`. Ready genuine-cycle receipt:
+`reviews/transitions/RE-C065-to-RE-C066.json`. Default verifies actual strategist
+bridge and verify-transition, aligns factual STATE/sole NEXT without rewriting
+owner edits, activates, then completes ONE verified closed-C065 @task result
+using `reviews/archive/RE-C065/reporter-inputs.json` and acknowledges it BEFORE
+begin1287. No reporter for the historical r1→r2 revision or duplicate older result.
+Reviewer does not edit STATE/status/RESULTS_RU/code/evidence, apply activation,
+dispatch agents, start substantive work, run tests/builds/game or commit.

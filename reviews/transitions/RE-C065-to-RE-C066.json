@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C065-to-RE-C066",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C065",
+  "next_cycle": "RE-C066",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C065-r2.md",
+  "review_sha256": "fc53a5232b9c0890f2879fb06ea7a915ec68f3df6f5b217e69a9d5cfa53cf772",
+  "next_plan_sha256": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a",
+  "global_plan_sha256": "d8880430f67c30ecf9ca332e22c165a0cd87b82a821ade9c83d1a5acda8052cd",
+  "user_actions_sha256": "d3526202d26e8eefd9c31acf15bd0d9965fc9e76b226b6e26f8fac138d6efa61",
+  "reports_sha256": "a080734a7a976ce13508b99eaac1fab333d7add8975d52c5f3f259f0610c41bc",
+  "closure_path": "reviews/archive/RE-C065/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C065/task-plan-r2.md",
+      "sha256": "145af6e9186cd0cbe9a650d06d3cd6388bb423696a95a3812993ed4ee5499297"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C065/iteration-reports.md",
+      "sha256": "d18a8dbf620a0835762fc1d3e69b05f9848ae74f099903772e0d51473421a2ec"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C065/closure.json",
+      "sha256": "92e5f142b1e2e0ba34ec3bcce13d81b8921d3409adfbf221dba5e34f0afb6a60"
+    }
+  ],
+  "reporter_input_path": "reviews/archive/RE-C065/reporter-inputs.json",
+  "reporter_input_sha256": "73f37f043203e54338d16187d2aa721a32d08dbbaed13f068f56475d068f23d2",
+  "preserved_iterations": [
+    1283,
+    1284,
+    1285,
+    1286
+  ],
+  "next_cycle_type": "Foreground-free earned-item inspection",
+  "next_cycle_global_milestone": "G3",
+  "review_budget": 3,
+  "review_baseline": 1286,
+  "pre_transition_path": "reviews/transitions/RE-C065-to-RE-C066.pre-transition.json",
+  "verification_path": "reviews/archive/RE-C065/review-verification-r2.json",
+  "default_alignment": "Keep Iteration1286 and all lessons/history; record C065 CLOSED COMPLETED finalr2/G5,4/10 starts,1283/1284 PARTIAL,1285/1286 COMPLETED,none unfinished. Sole Current NEXT:C066r1/G3/N3 baseline/review1286,zero starts,first1287/by1289 or early criterion. Verify actual bridge and transition,activate,complete/acknowledge one verified closed-C065 @task result before begin1287. Calculated PORT_ONLY,project incomplete; STOP/owner/driver/role unchanged."
+}
