@@ -1,0 +1,20 @@
+{
+  "accepted_consumer_run": {
+    "absent_code0_sha256": "7bf786aef522f63c0cbc10bbd8108f6d380d09eb7ea0d528a32f004e78fa216a",
+    "absent_progressed_sha256": "0811b79145c573ebb2c0969a3b1cc38dc7400f8680efc6d9239363d3eb3b547d",
+    "acceptance": "runs/iteration1305-c075-final-matrix/attempt1/acceptance.json",
+    "checks_passed": 14,
+    "checks_total": 14
+  },
+  "cycle_id": "RE-C075",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "implemented_port_behavior": "No product change: Iteration1303 support covers all boundaries. This iteration is acceptance only.",
+  "intended_outcome": "Final C075 matrix: walk/pan/follow while absent, progressed absent save, fresh reunion through restored marker, post-reunion continuation.",
+  "iteration": 1305,
+  "limits": "Calculated PORT_ONLY only; no native runtime/identity/save/world parity.",
+  "outcome": "completed",
+  "schema": 1,
+  "source_contract": "Ordinary 900 removal + repeat4 close; 15090 re-add with HeroHasParty=2.0; retained named code0/flag1.",
+  "verification": "Focused 39 OK (terminal 20, checkpoint 19); attempt1 14/14 with pins matched."
+}

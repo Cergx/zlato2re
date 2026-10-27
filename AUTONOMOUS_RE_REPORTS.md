@@ -123,3 +123,32 @@ Product evidence: `evidence/product-iteration-1304.json`.
 Proposed action: Iteration1304 completed; continue RE-C075 (2/10, 2/4;
 review by 1306 or on achieved outcome). Whole project incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1305, "iteration_id": "Iteration1305", "cycle_id": "RE-C075", "started_utc": "2026-10-27T22:19:31.502205+00:00"} -->
+
+<!-- re-report {"iteration": 1305, "iteration_id": "Iteration1305", "cycle_id": "RE-C075", "outcome": "completed", "body_sha256": "b86657772d3da9b546a256d17d74906bbf785a66563197c2a15d4b66045b1b46"} -->
+# Iteration1305 report (RE-C075 r1/G5/N4, third start)
+
+Intended outcome: final C075 matrix proving walk/pan/follow while absent,
+a progressed absent save, fresh reunion through the restored marker, and
+post-reunion continuation — with no new product behavior.
+
+Actual result: accepted with no product-source change. Writer saved
+absent code0/flag1; a distinct fresh reader walked to [57,69], panned to
+[156,294], enabled follow (camera [176,312]), and saved the progressed
+absence with order intact. A second fresh reader reunited exactly once
+via marker [598,484], dismissed, walked (camera [176,327]), and re-talked
+via marker [598,469] without duplication or order reset.
+
+New executable port behavior: none (acceptance only).
+Native/static findings: none new; follow-on walk moves the camera, so the
+second talk needs the post-walk marker derived the same way.
+
+Meaningful verification: `runs/iteration1305-c075-final-matrix/attempt1/acceptance.json`
+14/14 actual-process checks with product/observer/resource pins matched.
+Focused `tests.test_zemfira_terminal` + `tests.test_rl5_checkpoint`: 39
+OK. Product evidence: `evidence/product-iteration-1305.json`.
+
+Proposed action: Iteration1305 completed; RE-C075 at 3/10, 3/4 — review
+is due next (N=4). Whole project incomplete.
+<!-- /re-report -->
