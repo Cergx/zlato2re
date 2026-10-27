@@ -479,20 +479,30 @@ Calculated CAPTURED/ADMITTED/PORT_ONLY,not native identity/world/AI/save parity;
 C042 and other PARTIAL verdicts unchanged. Whole project incomplete.
 Review:`reviews/review-RE-C072-r1.md`;archive:`reviews/archive/RE-C072/`.
 
-**Selected RE-C073r1/G2,N3**,baseline/review1296,zero starts,next1297/by1299.
-SAME companion terminal replaces unconditional reenter with current-camera
-`talk X Y`,reusing EXISTING dialogue_entry.zemfira_target_marker/hit and staged
-entry/effects. Inspect fixed captured marker with explicit PORT_ONLY geometry;
-walk/pan/follow→stale miss/current hit→party continuation→save/FRESH reader
-targeting is ONE outcome. Full unchanged refusal,connection-only exact-callable
-SAME-command retry and independent guarded real-loader SAME-path restoration/
-FRESH route join actual terminal consumer proof on finite final pins. No new
-codec/marker persistence/native proximity/actor tracking or retrospective GUI
-acceptance. Role/driver/STOP unchanged,no new user prerequisite/approval.
-Ready receipt:`reviews/transitions/RE-C072-to-RE-C073.json`;default verifies bridge/
-transition,aligns ONE NEXT at1296,activates,then completes ONE verified closed-C072
-result from `reviews/archive/RE-C072/reporter-inputs.json` BEFORE begin1297.
-LOOP unchanged;UA IDs retained. Optimization UNMEASURED;project incomplete.
+**Active RE-C073r2/G2,N3**,original baseline1296,review1299;EXTEND SAME outcome.
+Three COMPLETED canonical starts/reports1297–1299 preserved,none unfinished;
+3/10 cycle,seven ceiling starts remain;new interval0/3,first1300/by1302 or
+achieved-outcome review. Steps1–3 supported:current-camera `talk X Y` replaces
+unconditional input;actual order/walk/pan/stale-current/party/follow route;
+distinct writer16544/FRESH reader22964 restore represented schema2 state,
+derive marker from saved camera,reset local counters,refuse stale point unchanged
+and retain read-only inspect/checkpoint bytes. Parent focused13/full594 recorded.
+SAME captured marker/hit and staged entry/effects,not native pose/proximity/
+identity,AI,world/save parity or retrospective GUI acceptance. Entry count is not
+CLI-visible;its reset has separate in-process coverage. Original steps4–5 OPEN:
+real target-entry pre-publication disconnect/FULL equality/EXACT callable/SAME
+process SAME-talk retry;independent guarded required-source refusal/EXACT SAME
+path restore/FRESH ordinary target route;ALL positive/fresh-reader/recovery arms
+on ONE finite revision pinned before FIRST/after LAST actual child. No weaker
+acceptance,new framework or cycle per missing edge. Setup/key/format/cleanup
+assumptions are the observed harness bottleneck;retain all failed attempts.
+Review:`reviews/review-RE-C073-r1.md`;verbatim r1 plan/reports and revision-only
+closure:`reviews/archive/RE-C073/` (`cycle_closed:false`). Active reports preserved.
+Ready revision:`reviews/transitions/RE-C073-r1-to-r2.json`;default verifies actual
+bridge/`verify-revision`,aligns ONE NEXT at1299,r2/N3,3/10 consumed,then `revise`
+before1300. Never closed-cycle activate/reporter;C072 acknowledgement unchanged.
+LOOP/role/driver/STOP unchanged;no user-only prerequisite/new approval;UA IDs
+retained. Optimization UNMEASURED;whole project and prior PARTIAL verdicts unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

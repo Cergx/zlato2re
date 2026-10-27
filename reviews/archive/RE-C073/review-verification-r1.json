@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "strategist_offline_revision_verification",
+  "cycle_id": "RE-C073",
+  "decision": "extend_budget",
+  "checks": {
+    "verbatim_r1_plan_archive": true,
+    "verbatim_pre_revision_reports_archive": true,
+    "active_reports_changed_only_metadata": true,
+    "all_three_start_report_pairs_preserved": true,
+    "original_five_acceptance_groups_byte_identical": true,
+    "protected_owner_product_test_evidence_hashes_unchanged": true,
+    "fresh_reader_six_stream_hashes_match": true,
+    "fresh_reader_checkpoint_size_and_hash_match": true,
+    "recorded_fresh_reader_checks_all_true": true
+  },
+  "preserved_iterations": [1297, 1298, 1299],
+  "reviewed_consumer_artifact": "runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json",
+  "checkpoint_sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+  "protected_hashes_before_and_after": {
+    "AUTONOMOUS_RE_STATE.md": "2bb5c162d673d5406c16dbece43b612cc61dc3dd30afee03be9e3970dfa985f7",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "3d96c9c6fd89023768c5f4e84b8c6f15df6baf046d4180f81bddc1142de1baf8",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "9190c8edfe9866314cc4233dd6f8160a31369fb5597d9215892e2cbfef2437f9",
+    "replay/zemfira_terminal.py": "688a748ae264ff0c8001f7054c578c365c7e758d64d74eb1f6017db16eb6a8d8",
+    "tests/test_zemfira_terminal.py": "a0ba5f05315c8fa5119584043a8ff60cbd7dd4e1d7699a186d844e3fd1b78c28",
+    "replay/README.md": "04fb0b239897af8eee4759c7514062b153063a520f5f1dfd62c98777bc89eacb",
+    "evidence/product-iteration-1297.json": "b0358a02a36528d2d36e8579f85f163c901a4d13a88f720e420e61c7e40100b1",
+    "evidence/product-iteration-1298.json": "2c4fb09d26f51f64b1217dc9aa8526f14e6a79b7075508245e1b4912768a9e0b",
+    "evidence/product-iteration-1299.json": "8614eb6ce150d70d3ec98e71fb3083a80c2ae8b5a248758083d35319ae4a1892"
+  },
+  "runtime_tests_builds_game_agents_staging_commits_run": false,
+  "reporter_required": false,
+  "application_performed": false
+}

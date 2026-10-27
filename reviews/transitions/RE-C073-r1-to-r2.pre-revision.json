@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C073",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "preserved_iterations": [1297, 1298, 1299],
+  "counted_cycle_starts": 3,
+  "active_reports_reset": false,
+  "reporter_required": false,
+  "prior_active_plan_sha256": "395d2909a7c10b3406eaa46aa678707599e7208a8a275ca62ebbcf58dc5aa0d1",
+  "prior_active_reports_sha256": "271dd4eba57c10d6783c6a39b337ca8a01e75eea461460981961ba14bc6cf37e",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C073/task-plan-r1.md","sha256":"395d2909a7c10b3406eaa46aa678707599e7208a8a275ca62ebbcf58dc5aa0d1"},
+    {"kind":"reports","path":"reviews/archive/RE-C073/iteration-reports-through-r1.md","sha256":"271dd4eba57c10d6783c6a39b337ca8a01e75eea461460981961ba14bc6cf37e"}
+  ],
+  "archive_bytes_verified_before_replacement": true,
+  "review_path": "reviews/review-RE-C073-r1.md",
+  "disposition_path": "reviews/archive/RE-C073/revision1-closure.json",
+  "next_review_baseline": 1299,
+  "next_review_budget": 3,
+  "application_owner": "default",
+  "application_performed": false,
+  "recovery_instruction": "Resume this same r1-to-r2 revision from byte-identical archives. Preserve every active start/report, original baseline1296 and cycle accounting. Do not reset REPORTS, close/rename cycle, activate or dispatch reporter. Default verifies the completed bridge and ready revision receipt before revise and any Iter1300 begin."
+}

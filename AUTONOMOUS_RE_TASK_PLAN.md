@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C073","revision":1,"status":"active","type":"Foreground-free current-camera actor targeting and companion continuation","global_milestone":"G2","baseline_iteration":1296,"review_baseline":1296,"N":3,"latest_review":"reviews/review-RE-C072-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C073","revision":2,"status":"active","type":"Foreground-free current-camera actor targeting and companion continuation","global_milestone":"G2","baseline_iteration":1296,"review_baseline":1299,"N":3,"latest_review":"reviews/review-RE-C073-r1.md"} -->
 
 # RE-C073 — Select the companion through the current terminal camera
 
@@ -11,11 +11,13 @@ continues the existing staged dialogue/party/order session, including after a
 fresh checkpoint resume. This is a new terminal interaction capability, not a
 native proximity/actor-pose claim or a new viewer/terminal/targeting framework.
 
-C073r1/G2/N3,baseline/review1296,zero starts/reports;first1297,reviewby1299.
-N is one interval,not a quota;normally3–5 dependent starts,hard max10 unique
-starts including failed/interrupted work. Source/caller and actual required-input
-producers→supported integration→intended consumer form ONE outcome. Preserve
-every substantive begin and report;no cycle per query,fixture or missing edge.
+C073r2/G2/N3,original baseline1296,review baseline1299;EXTEND SAME outcome.
+Preserve three COMPLETED starts/reports1297–1299,none unfinished;3/10 cycle,
+seven ceiling starts remain. New interval0/3,first1300,reviewby1302 or earlier
+on achieved outcome under existing policy. N is a maximum,not a quota;hard max10
+unique starts including failed/interrupted work. Source/caller and actual required
+inputs→supported integration→intended consumer remain ONE outcome. No cycle per
+query,fixture or missing edge;no report reset or closed-cycle reporter.
 
 C072 CLOSED COMPLETED finalr1/G5:four starts1293–1296,PARTIAL1293–1295,
 COMPLETED1296,none unfinished;4/4 interval,4/10 cycle,six ceiling starts unused.
@@ -24,6 +26,28 @@ fault recovery and final actual-loader refusal/restoration accepted. Final
 execution pins match pre/post;current39 checked file pins:37 agree,post-run
 test/README changes disclosed. Failed harness attempts remain within their
 original iterations. Calculated PORT_ONLY;whole project incomplete.
+
+R1 review accepts steps1–3:current-camera talk integration;actual process order/
+walk/pan/stale-current/party/follow route;distinct writer/FRESH reader with
+represented schema2 state,restored-camera marker,fresh counters,read-only inspect
+and unchanged checkpoint bytes. Iter1299 writer16544/reader22964 both exit0;
+checkpoint1230 bytes,SHA-256
+18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c.
+Entry count is NOT CLI-visible;separate in-process coverage only. These accepted
+routes do NOT close remaining recovery/final pin gates. Parent focused13/full594
+recorded;no reviewer rerun or comparative optimization.
+
+R2 priority:complete original steps4–5 below. In a progressed actual consumer,
+reach the real target-hit/entry edge,disconnect only that pre-publication
+connection,compare FULL immediate snapshot,restore EXACT callable and retry
+SAME ordinary talk in SAME process. Independently refuse a required source in
+a GUARDED project copy,restore exact bytes at SAME path and execute a FRESH
+ordinary target route. Compose ALL dependent positive/fresh-reader/recovery
+arms on one finite revision pinned before FIRST and after LAST child. Consolidate
+checkpoints where useful;do not manufacture a start per arm or repeat fixtures.
+Retain every failed attempt. Observer setup/key/format/cleanup assumptions were
+the observed bottleneck,not an established production fault;read actual contracts
+and hook the consumer's exact imported callable rather than a wrong module copy.
 
 ## Necessary producers and reuse
 
@@ -110,11 +134,18 @@ project copies;no runtime changes. STOP/pause/mode/single-primary/accounting/
 reporting/ownership and selected native driver stand;only operator clears STOP.
 UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled;LOOP unchanged.
 
-Latest review:`reviews/review-RE-C072-r1.md` (`close_completed`).
-Verbatim C072r1 plan/ALL starts/reports/closure:`reviews/archive/RE-C072/`.
-Ready receipt:`reviews/transitions/RE-C072-to-RE-C073.json`. Default verifies
-actual strategist bridge and verify-transition,aligns ONE factual NEXT at1296,
-activates,then completes/acknowledges ONE verified closed-C072 @task result from
-`reviews/archive/RE-C072/reporter-inputs.json` BEFORE begin1297.
-Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,activate,dispatch,
+Latest review:`reviews/review-RE-C073-r1.md` (`extend_budget`,cycle remains open).
+Verbatim superseded r1 plan/pre-edit reports and revision-only closure:
+`reviews/archive/RE-C073/task-plan-r1.md`,
+`reviews/archive/RE-C073/iteration-reports-through-r1.md`,
+`reviews/archive/RE-C073/revision1-closure.json` (`cycle_closed:false`).
+Recovery:`reviews/transitions/RE-C073-r1-to-r2.pre-revision.json`.
+Ready revision receipt LAST:`reviews/transitions/RE-C073-r1-to-r2.json`.
+Default verifies actual specialist bridge and `verify-revision`,keeps factual
+Iteration1299 and ONE NEXT aligned to r2/G2/N3,review1299,3/10 consumed,0/3 new
+interval,first1300/by1302,then applies `revise` BEFORE begin1300. Never `activate`;
+no reporter or new result block. Prior C072 transition/report acknowledgement
+remain historical and untouched. Active reports:metadata-only change,all starts/
+report bodies preserved verbatim;their r1 preamble remains historical.
+Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,apply,dispatch,
 start RE,run tests/builds/game or stage/commit. Whole project incomplete.
