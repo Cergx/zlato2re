@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "iteration": 1280,
+  "cycle_id": "RE-C064",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Shared non-UI Kotar close and registration transition",
+  "status": "PARTIAL",
+  "intended_outcome": "Trace the supported calculated Kotar session lifecycle and extract its close/registration progression from Tk closures for reuse by the planned terminal consumer.",
+  "actual_result": "Added replay/kotar_session.py with atomic close preparation and exactly-once quest/diary drain; migrated the Tk close and idle-drain callers. A foreground-free process loaded configured PAKs and source-derived initial text, selected generated reply IDs 0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9, 0x3583, and reached the supported farewell close. The same owner gained exactly one item1019; two deferred road registrations drained to Journal key482 dated 11.05.1124. The retained repeat wrote Kotar_povtor=2 without another item or notification. No Tk module or native process was used. This is producer/transition evidence, not the terminal consumer.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/kotar_session.py",
+    "replay/input_play.py"
+  ],
+  "documentation": [
+    "replay/README.md: records the extracted shared transition boundary and clarifies that the direct-helper smoke is not a terminal consumer."
+  ],
+  "test_harness": [
+    "tests/test_save_identity.py: added repository root to sys.path before importing automation.host_paths; direct run passes 9/9.",
+    "tests/run_all.py: recorded observed floors for test_l13_movement.py (12), test_save_identity.py (9), and test_save_r2_legs.py (3). The first run exposed missing floors and the save-identity import path failure; after correction the full suite passes."
+  ],
+  "tests": [
+    "tests/test_cscript_dialogue_subset.py: 27 passed; includes generated initial-to-farewell flow, atomic refusal before close, one-item owner transition, dated Journal drain, retained-repeat close, and no duplicate effects",
+    "tests/test_save_identity.py: 9 passed after fixing import path"
+  ],
+  "verification": [
+    "tests/run_all.py: 576 tests pass.",
+    "python tools/validate_evidence.py: 1580 evidence files, 0 failures.",
+    "Source and code SHA-256 pins match the smoke manifest and current implementation."
+  ],
+  "smoke": {
+    "script": "runs/iteration1280-c064-kotar-transition/acceptance.py",
+    "transcript": "runs/iteration1280-c064-kotar-transition/acceptance.json",
+    "scope": "Direct calls to existing calculated resource producers and the extracted non-UI transition. Not a launched interactive terminal consumer.",
+    "tk_imported": false,
+    "native_process_started": false
+  },
+  "acceptance": "C064 acceptance not met: interactive process stdin/stdout, a second source-distinct branch, connection-only disconnect/exact-restore/retry, separate guarded required-source refusal/exact-restore/fresh-process retry, EOF/invalid-choice behavior, consumed-input pins, and terminal-consumer usage documentation in replay/README remain open.",
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "code_sha256": {
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1280
+  }
+}

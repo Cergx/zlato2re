@@ -1173,6 +1173,17 @@ computed header to `DialoguePresentation.receive`; drawing and dialogue guards
 use the resulting closed presentation, not a separate local-hide flag. Inventory,
 script state and dated quest/diary state survive the transition.
 
+Iteration1280 extracted `replay.kotar_session.prepare_calculated_kotar_close`
+and `drain_calculated_quest_registrations` as a shared non-UI progression
+boundary. The first validates the supported calculated terminal result and
+prepares delivery close, clock update, deferred registrations, owner and script
+state before the Tk caller commits presentation clearing. The second consumes
+the counted registration batch into the same session diary. `input_play.py`
+uses both, so another consumer can reuse these transitions rather than duplicate
+them. Evidence exercises the helpers against packaged L1_3 resources; it does
+not expose a terminal process or interactive consumer, and makes no native
+parity claim.
+
 Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
 only after its argument gate and with a non-null active script. The selected-reply
 consumer `1402C6A4` checks its keyed caller against context `+0x2D4` before

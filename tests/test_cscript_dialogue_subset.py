@@ -12,6 +12,12 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
+from dialogue_delivery import DialogueDelivery
+from game_clock import GameClock
+from kotar_session import (
+    drain_calculated_quest_registrations, prepare_calculated_kotar_close)
+from quest_registration import (
+    DiaryRegistrations, QuestCatalog, QuestRegistrations)
 from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
     _calculated_kotar_farewell_choice, _calculated_kotar_page,
@@ -786,6 +792,110 @@ class TestKotarCscriptSubset(unittest.TestCase):
                                         {'LastPhrase': 0, 'LastAnswer': 0, 'L21_1_state': 0.0})
 
 
+    def test_shared_kotar_close_and_drain_keeps_same_owner_and_journal(self):
+        import struct
+        owner = bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                self.scripts, self.sdb, self.items,
+                world_level=0, rng_seed=1))
+        page = _initial_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes,
+            _kotar_initial_world_inputs(self.scripts),
+            current_person_owner=owner, items_pak=self.items)
+        self.assertEqual(page['keys'], [0x40A2, 0x3551])
+        delivery = DialogueDelivery(0, True)
+        delivery, _header = delivery.page(page['keys'][0], page['keys'][1:])
+
+        terminal = None
+        for reply in (0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9, 0x3583):
+            calculated = _calculated_kotar_page(
+                self.levels, self.sdb, 'l1_3', self.nodes, page,
+                selected_reply_key=reply,
+                current_person_owner=page['current_person_owner'],
+                items_pak=self.items)
+            if calculated['close_requested']:
+                terminal = calculated
+                break
+            page = calculated
+            delivery, _header = delivery.page(
+                page['keys'][0], page['keys'][1:])
+        self.assertIsNotNone(terminal)
+        self.assertEqual(owner.current_owner.count_reference(1019), 0)
+        self.assertEqual(
+            terminal['current_person_owner'].current_owner.count_reference(1019),
+            1)
+        self.assertEqual(terminal['current_person_owner'].current_owner.money, 1000)
+
+        clock = GameClock.fresh(tick_ms=1000)
+        quests = QuestRegistrations()
+        diary = DiaryRegistrations()
+        catalog = QuestCatalog.from_pak(self.sdb)
+        with self.assertRaisesRegex(ValueError, 'quest catalog'):
+            prepare_calculated_kotar_close(
+                admission='initial', delivery=delivery, calculated=terminal,
+                clock=clock, quests=quests, catalog=None, tick_ms=1000)
+        self.assertTrue(delivery.active)
+        self.assertEqual(quests.notification_count, 0)
+        self.assertEqual(clock.snapshot()[:3], (1124, 5, 11))
+
+        transition = prepare_calculated_kotar_close(
+            admission='initial', delivery=delivery, calculated=terminal,
+            clock=clock, quests=quests, catalog=catalog, tick_ms=1000)
+        self.assertEqual(transition.admission_phase, 'closed_initial')
+        self.assertEqual(transition.delivery.generation, delivery.generation + 1)
+        self.assertFalse(transition.delivery.active)
+        self.assertEqual(
+            transition.close_header,
+            struct.pack('<III', transition.delivery.generation, 0, 0))
+        self.assertEqual(transition.clock.snapshot()[:3], (1124, 5, 11))
+        self.assertEqual(transition.quests.notification_count, 2)
+        self.assertEqual(transition.quests.roots, ())
+        self.assertEqual(
+            transition.current_person_owner.current_owner.count_reference(1019),
+            1)
+        self.assertEqual(owner.current_owner.count_reference(1019), 0)
+
+        settled_quests, settled_diary, notifications = (
+            drain_calculated_quest_registrations(
+                transition.quests, diary))
+        self.assertEqual(len(notifications), 2)
+        self.assertEqual(settled_quests.pending, ())
+        self.assertEqual(settled_quests.roots, settled_diary.roots)
+        row, = settled_diary.storyline_rows(catalog)
+        self.assertEqual(
+            (row.key, row.title, row.descriptions, row.date_text),
+            (482, catalog.text[482], (catalog.text[483],), '11.05.1124'))
+        repeated = drain_calculated_quest_registrations(
+            settled_quests, settled_diary)
+        self.assertEqual(
+            repeated, (settled_quests, settled_diary, ()))
+        repeat_page = _calculated_retained_kotar_repeat(
+            self.levels, self.sdb, 'l1_3', self.nodes,
+            transition.script_state,
+            current_person_owner=transition.current_person_owner,
+            items_pak=self.items)
+        repeat_delivery = DialogueDelivery(0, True)
+        repeat_delivery, _header = repeat_delivery.page(
+            repeat_page['keys'][0], repeat_page['keys'][1:])
+        repeat_close = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, repeat_page,
+            selected_reply_key=0x321A,
+            current_person_owner=transition.current_person_owner,
+            items_pak=self.items)
+        repeat_transition = prepare_calculated_kotar_close(
+            admission='retained_repeat', delivery=repeat_delivery,
+            calculated=repeat_close, clock=transition.clock,
+            quests=settled_quests, catalog=catalog, tick_ms=1000)
+        self.assertEqual(repeat_transition.admission_phase, 'closed_repeat')
+        self.assertEqual(repeat_transition.script_state['Kotar_povtor'], 2.0)
+        self.assertEqual(repeat_transition.quests.notification_count, 0)
+        self.assertEqual(
+            repeat_transition.current_person_owner.current_owner.count_reference(
+                1019), 1)
+        repeat_settled = drain_calculated_quest_registrations(
+            repeat_transition.quests, settled_diary)
+        self.assertEqual(
+            repeat_settled, (settled_quests, settled_diary, ()))
 
 
 if __name__ == '__main__':

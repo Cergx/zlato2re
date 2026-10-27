@@ -4,6 +4,7 @@ import sys
 import unittest
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, _ROOT)
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
 from save_browser import configured_save_slots
 from automation.host_paths import resolve_host_path

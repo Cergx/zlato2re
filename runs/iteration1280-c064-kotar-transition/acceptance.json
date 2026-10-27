@@ -1,0 +1,189 @@
+{
+  "iteration": 1280,
+  "cycle": "RE-C064",
+  "scope": "foreground-free calculated producer/transition smoke; not terminal consumer acceptance",
+  "admission": "PORT_ONLY/calculated L1_3 Kotar",
+  "tk_module_imported": false,
+  "native_process_started": false,
+  "selected_reply_ids": [
+    13649,
+    12717,
+    12724,
+    12727,
+    12745,
+    13699
+  ],
+  "resource_pages": [
+    {
+      "phase": "initial",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        16546,
+        13649
+      ],
+      "resource_text": [
+        "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+        "Я слушаю."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 0.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      }
+    },
+    {
+      "phase": "reply",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        12711,
+        15021,
+        12717
+      ],
+      "resource_text": [
+        "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "Да, конечно. Продолжайте, учитель."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      }
+    },
+    {
+      "phase": "reply",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        12723,
+        12724,
+        15021
+      ],
+      "resource_text": [
+        "Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. ",
+        "И я - один из этих трех да?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      }
+    },
+    {
+      "phase": "reply",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        82,
+        12727,
+        15021
+      ],
+      "resource_text": [
+        "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, %%HeroName ...",
+        "Меня?! Но почему меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      }
+    },
+    {
+      "phase": "reply",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        10869,
+        12745
+      ],
+      "resource_text": [
+        "Я могу только догадываться, почему Светлые Боги избрали именно тебя. Но как бы то ни было, ты все равно должен отправится в путешествие - самое важное путешествие всей твоей жизни. Кроме того, Светлые Боги приказали отдать тебе вещь Великих Героев, которая хранится в запасниках Храма - браслет Алдана. Вот, держи его и постарайся не потерять, эта вещь обладает огромной магической силой. Теперь тебе надо отправиться на поиски Шурба-Хала, в Марвию. Как ты, наверное, знаешь, путь в Марвию был потерян, и тебе надо будет найти его самостоятельно. Теперь иди, время не ждет.",
+        "Все это так неожиданно... Но раз надо... Пожелайте мне удачи, учитель."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      }
+    },
+    {
+      "phase": "reply",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        12746,
+        13699
+      ],
+      "resource_text": [
+        "Удачи тебе, %%HeroName ...",
+        "Прощайте."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      }
+    }
+  ],
+  "close": {
+    "admission_phase": "closed_initial",
+    "delivery_generation": 7,
+    "owner_item1019_count": 1,
+    "owner_money": 1000,
+    "pending_registration_count": 2,
+    "drained_notifications": 2,
+    "quest_diary_roots_equal": true,
+    "journal": [
+      {
+        "key": 482,
+        "title": "Дорога в Марвию",
+        "descriptions": [
+          "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+        ],
+        "date": "11.05.1124"
+      }
+    ]
+  },
+  "retained_repeat": {
+    "page": {
+      "phase": "retained_repeat",
+      "source": "CSCRIPT_CALCULATED",
+      "phrase_and_reply_ids": [
+        12803,
+        12826
+      ],
+      "resource_text": [
+        "Не задерживайся здесь. ",
+        "Да, учитель..."
+      ],
+      "generated_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0,
+        "L1_Svetlograd_s1_MainQuest": 1.0
+      }
+    },
+    "close_state": {
+      "L1_Svetlograd_n1_GetWeapon": 0.0,
+      "Kotar_povtor": 2.0,
+      "L23_IvlisHome_HelpIvlis": 0.0,
+      "L1_Svetlograd_s1_MainQuest": 1.0
+    },
+    "item1019_count": 1,
+    "new_notifications": 0,
+    "journal_unchanged": true
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "code_sha256": {
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b"
+  }
+}

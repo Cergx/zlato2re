@@ -2938,15 +2938,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def pull_quest_registrations():
         if state['done'] or state['current_quests'] is None:
             return
-        quests = state['current_quests']
-        # Separate non-consuming count and consuming fill, as in native
-        # ordinary processing. Only the registration projection is modeled.
-        count = quests.notification_count
-        if not count:
+        from kotar_session import drain_calculated_quest_registrations
+        quests, diary, notifications = (
+            drain_calculated_quest_registrations(
+                state['current_quests'], state['current_diary']))
+        if not notifications:
             refresh_kotar_admission_button()
             return
-        state['current_quests'], notifications = quests.consume()
-        state['current_diary'] = state['current_diary'].receive(notifications)
+        state['current_quests'] = quests
+        state['current_diary'] = diary
+        count = len(notifications)
         update_quest_journal()
         if deferred_command_label is not None:
             keys = ', '.join(str(row.key) for row in
@@ -3266,19 +3267,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 or delivery.generation != presentation.cached_id):
             raise ValueError('calculated close lacks a synchronized active dialogue')
         closed_admission = state['dialogue_admission']
-        next_delivery, close_header = delivery.close()
-        next_clock = state['game_clock'].update(int(time.monotonic() * 1000))
-        queued_quests = state['current_quests'].enqueue(
-            calculated['deferred_commands'], quest_catalog, next_clock)
-        if presentation.receive(close_header, lambda _record: None) != 'CLEARED':
+        from kotar_session import prepare_calculated_kotar_close
+        transition = prepare_calculated_kotar_close(
+            admission=closed_admission,
+            delivery=delivery,
+            calculated=calculated,
+            clock=state['game_clock'],
+            quests=state['current_quests'],
+            catalog=quest_catalog,
+            tick_ms=int(time.monotonic() * 1000))
+        if presentation.receive(
+                transition.close_header, lambda _record: None) != 'CLEARED':
             raise ValueError('calculated close header did not clear presentation')
-        state['game_clock'] = next_clock
-        state['current_person_owner'] = calculated['current_person_owner']
-        state['script_state'] = calculated['script_state']
-        state['current_quests'] = queued_quests
-        state['dialogue_delivery'] = next_delivery
-        state['dialogue_admission'] = (
-            'closed_initial' if closed_admission == 'initial' else 'closed_repeat')
+        state['game_clock'] = transition.clock
+        state['current_person_owner'] = transition.current_person_owner
+        state['script_state'] = transition.script_state
+        state['current_quests'] = transition.quests
+        state['dialogue_delivery'] = transition.delivery
+        state['dialogue_admission'] = transition.admission_phase
         clear_dialogue_choice_buttons()
         state['dialogue_index'] = None
         state['dialogue_page_kind'] = None
@@ -3297,7 +3303,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'Calculated close prefix delivered through the presentation cache; '
                     'full Type12 payload and host/event-turn timing remain unsupported.'
                     % (state['script_state']['L1_Svetlograd_s1_MainQuest'],
-                       queued_quests.notification_count)))
+                       transition.quests.notification_count)))
             pack_dialogue_control(deferred_command_label)
         if state['inventory_visible']:
             inventory_status_label.configure(text=inventory_caption())
