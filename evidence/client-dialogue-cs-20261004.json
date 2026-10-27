@@ -23006,5 +23006,17 @@
     "focused_tests": "9 passed",
     "full_suite": "590 passed",
     "pre_post_pins_equal": true
+  },
+  "PRODUCT_ITERATION_1295_C072_CHECKPOINT_FAILURE_RECOVERY": {
+    "status": "PARTIAL",
+    "cycle": "RE-C072 r1/G5/N4",
+    "iteration": 1295,
+    "finding": "Active-page save refusal and a one-shot failure at the real os.replace commit edge preserved the complete supported session snapshot and original checkpoint bytes; the atomic writer removed its temporary file. After exact callable restoration, ordinary save retry succeeded and a distinct reader matched every represented field from the resulting 1267-byte checkpoint. In a separate actual terminal process, strict decode reached GroundMovement.restore_position, whose injected pre-mutation failure made main return2 with empty stdout and no admission/publication; the candidate snapshot and checkpoint bytes remained unchanged. Restoring the exact method allowed ordinary main retry in the same process, followed by current-camera walk to [59,71], party-repeat page [15090,15088], and unoffered-row refusal. Calculated PORT_ONLY only; no native runtime or production behavior change.",
+    "product_evidence": "evidence/product-iteration-1295.json",
+    "accepted_run": "runs/iteration1295-c072-checkpoint-faults/attempt4/acceptance.json",
+    "checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "focused_tests": "10 passed",
+    "full_suite": "591 passed",
+    "pre_post_pins_equal": true
   }
 }

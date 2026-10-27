@@ -1349,6 +1349,14 @@ generation, entry count, mover tick clock, route bookkeeping and diagnostics
 start fresh at a closed boundary. This is calculated PORT_ONLY continuity, not
 a native `.sav`, actor identity, or whole-world restore.
 
+The Iter1295 fault acceptance injects a one-shot `os.replace` failure into the
+real atomic writer and a failure at the actual `restore_position` application
+edge. Save failure preserves the full session snapshot and prior checkpoint
+bytes, and removes the temporary file. Restore failure exits before admission
+or session publication; after restoring the injected callable, the same
+consumer process retries ordinary resume successfully. Exact acceptance:
+`runs/iteration1295-c072-checkpoint-faults/attempt4/acceptance.json`.
+
 
 
 

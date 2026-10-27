@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "iteration": 1295,
+  "status": "PARTIAL",
+  "title": "Zemfira checkpoint save and restore fault recovery",
+  "intended_outcome": "Prove fail-closed active-page save refusal, real atomic-writer failure/retry and fresh-reader consumption; then inject a failure at the actual restore-application edge before session publication and retry ordinary resume in the same consumer process.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "tests/test_zemfira_terminal.py: added an actual terminal.main regression for restore_position failure, no admission/publication, exact callable restoration, unchanged checkpoint bytes and same-process ordinary resume retry.",
+    "tests/run_all.py: raised the terminal test floor from 9 to 10.",
+    "replay/README.md: documented the accepted save and restore failure boundaries and linked the final consumer acceptance. No production behavior change was needed."
+  ],
+  "accepted_consumer_run": {
+    "script": "runs/iteration1295-c072-checkpoint-faults/acceptance.py",
+    "acceptance": "runs/iteration1295-c072-checkpoint-faults/attempt4/acceptance.json",
+    "status": "PASS_SAVE_REFUSAL_ATOMIC_FAILURE_RETRY_AND_RESTORE_EDGE_RETRY",
+    "source_checkpoint": "runs/iteration1294-c072-party-checkpoint/attempt3/source568-party-repeat.json",
+    "source_checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "retry_checkpoint": "runs/iteration1295-c072-checkpoint-faults/attempt4/party-repeat.json",
+    "retry_checkpoint_sha256": "a4d04f813cfc5f0e441636dc522d96aa143e5744997a20c53178959f679d19fa",
+    "retry_checkpoint_size": 1267,
+    "process_ids": [
+      21084,
+      9964,
+      23128
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "stderr_empty": true,
+    "pre_post_pins_equal": true,
+    "assertions": [
+      "active party-repeat page save refused with full snapshot equality and original checkpoint bytes",
+      "actual schema-2 atomic writer reached os.replace, failed once, preserved state/checkpoint and cleaned its temp file",
+      "exact os.replace callable was restored before the ordinary same-process save retry",
+      "a distinct OS process consumed the exact post-retry checkpoint and matched every represented field",
+      "strict decoding reached the real restore_position call edge before any session publication",
+      "first main returned2 with empty stdout; full candidate snapshot stayed equal and checkpoint bytes stayed unchanged",
+      "exact restore_position callable was restored before same-process ordinary main retry",
+      "retry restored the party-repeat boundary, walked under current camera, re-entered and refused an unoffered row"
+    ]
+  },
+  "harness_history": "Attempt1 did not inject the restore edge: its hook patched replay.ground_movement.GroundMovement, while the terminal used terminal.GroundMovement from the top-level ground_movement import. The failed artifact is retained. The hook was corrected to the consumer's exact class; attempts2–4 passed, with attempt4 carrying the final product/observer/input pins.",
+  "actual_result": "Active-page save refusal and a one-shot failure at the real os.replace commit edge preserved the complete supported session snapshot and original checkpoint bytes; the atomic writer removed its temporary file. After exact callable restoration, ordinary save retry succeeded and a distinct reader matched every represented field from the resulting 1267-byte checkpoint. In a separate actual terminal process, strict decode reached GroundMovement.restore_position, whose injected pre-mutation failure made main return2 with empty stdout and no admission/publication; the candidate snapshot and checkpoint bytes remained unchanged. Restoring the exact method allowed ordinary main retry in the same process, followed by current-camera walk to [59,71], party-repeat page [15090,15088], and unoffered-row refusal. Calculated PORT_ONLY only; no native runtime or production behavior change.",
+  "verification": [
+    "python -B -m unittest tests.test_zemfira_terminal: 10 tests passed.",
+    "python -B tests/run_all.py: 591 tests passed (271.97 seconds) after the terminal suite floor was raised to 10.",
+    "Final attempt4 acceptance: three consumer processes exited0 with empty stderr; save and restore recovery assertions passed; exact checkpoint SHA-256 and pre/post pins matched."
+  ],
+  "documentation_review": "replay/README.md now describes the active-page refusal, real atomic replacement failure cleanup and pre-publication restore failure behavior, with the final attempt4 acceptance path. The text distinguishes the calculated PORT_ONLY terminal from native save/actor/world behavior.",
+  "next_step": "Iteration1296 step5: on one final finite pre/post-pinned product/observer/input revision, make the actual CLI loader separately refuse corrupt/truncated checkpoint bytes and one actually required configured-source failure in guarded project copies; preserve the good checkpoint, restore exact bytes at the same paths, and use fresh ordinary readers to complete the supported continuation.",
+  "remaining_cycle_acceptance": [
+    "Complete the plan's final finite-pinned corrupt/truncated-checkpoint and required-configured-source refusal/restoration matrix with fresh ordinary readers and exact callable/path restoration.",
+    "After Iteration1296, dispatch and verify the mandatory RE-C072 interval review, apply its executable decision, and continue the authorized workflow."
+  ],
+  "cycle_id": "RE-C072",
+  "cycle_revision": 1,
+  "global_milestone": "G5"
+}

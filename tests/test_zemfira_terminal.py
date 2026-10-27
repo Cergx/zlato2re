@@ -712,6 +712,99 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(refused.stdout, '')
             self.assertIn('Zemfira terminal refused:', refused.stderr)
 
+    def test_restore_application_failure_refuses_then_retries_same_process(self):
+        import rl5_checkpoint
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'restore-edge.json')
+            output = io.StringIO()
+            writer = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 1, 1):
+                writer._choose(row, output)
+            self.assertTrue(writer._save_checkpoint(output))
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            checkpoint_bytes = read_checkpoint()
+            document = json.loads(checkpoint_bytes.decode('utf-8'))
+
+            original_init = terminal.ZemfiraTerminalSession.__init__
+            original_restore = terminal.GroundMovement.restore_position
+            original_loader = rl5_checkpoint.load_checkpoint
+            instances = []
+            failures = []
+
+            def capture_init(session, *args, **kwargs):
+                instances.append(session)
+                return original_init(session, *args, **kwargs)
+
+            def fail_restore(movement, world_position, float_world, camera,
+                             heading, camera_follow_enabled):
+                failures.append({
+                    'world_position': list(world_position),
+                    'float_world': list(float_world),
+                    'camera': list(camera),
+                    'heading': heading,
+                    'camera_follow_enabled': camera_follow_enabled,
+                    'snapshot': instances[-1].snapshot(),
+                })
+                raise OSError('test-only restore application edge failure')
+
+            def invoke(commands):
+                old = (sys.argv, sys.stdin, sys.stdout, sys.stderr)
+                stdout, stderr = io.StringIO(), io.StringIO()
+                sys.argv = [
+                    'replay.zemfira_terminal', '--resume-checkpoint',
+                    checkpoint_path]
+                sys.stdin, sys.stdout, sys.stderr = (
+                    io.StringIO(commands), stdout, stderr)
+                try:
+                    status = terminal.main()
+                finally:
+                    sys.argv, sys.stdin, sys.stdout, sys.stderr = old
+                return {'returncode': status, 'stdout': stdout.getvalue(),
+                        'stderr': stderr.getvalue()}
+
+            terminal.ZemfiraTerminalSession.__init__ = capture_init
+            terminal.GroundMovement.restore_position = fail_restore
+            try:
+                refused = invoke('')
+                self.assertEqual(refused['returncode'], 2)
+                self.assertEqual(refused['stdout'], '')
+                self.assertIn('Zemfira terminal refused:', refused['stderr'])
+                self.assertEqual(len(failures), 1)
+                self.assertEqual(failures[0]['snapshot'], instances[-1].snapshot())
+                for field in ('world_position', 'float_world', 'camera',
+                              'heading', 'camera_follow_enabled'):
+                    self.assertEqual(failures[0][field], document[field])
+                self.assertIs(rl5_checkpoint.load_checkpoint, original_loader)
+                self.assertEqual(read_checkpoint(), checkpoint_bytes)
+
+                terminal.GroundMovement.restore_position = original_restore
+                self.assertIs(terminal.GroundMovement.restore_position,
+                              original_restore)
+                resumed = invoke('inspect\\nquit\\n')
+                self.assertEqual(resumed['returncode'], 0,
+                                 resumed['stdout'] + resumed['stderr'])
+                self.assertEqual(resumed['stderr'], '')
+                self.assertIn('Admission: configured RL_5 save',
+                              resumed['stdout'])
+                self.assertIn('Checkpoint resumed at a fresh closed boundary',
+                              resumed['stdout'])
+                restored = instances[-1].snapshot()
+                self.assertEqual(
+                    restored['movement']['world_position'],
+                    tuple(document['world_position']))
+                self.assertEqual(restored['party_members'],
+                                 tuple(document['party_members']))
+                self.assertEqual(restored['policy_state']['policy_code'], 1)
+                self.assertIsNone(restored['policy_state']['state_flag'])
+                self.assertIs(rl5_checkpoint.load_checkpoint, original_loader)
+                self.assertEqual(read_checkpoint(), checkpoint_bytes)
+            finally:
+                terminal.GroundMovement.restore_position = original_restore
+                terminal.ZemfiraTerminalSession.__init__ = original_init
 
 if __name__ == '__main__':
     unittest.main()
