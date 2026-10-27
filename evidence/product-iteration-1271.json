@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "iteration": 1271,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Full walk/Kotar-earn/Journal/refusal serial on the connected subset",
+  "status": "PARTIAL",
+  "intended_outcome": "R3: bridge the gap or chain owner/item/Journal on the connected subset.",
+  "actual_result": "Full serial chain passed at fitted scales 1+2 through ordinary paths only: ordinary-click walk (279,71)->(280,71) with arrival; Kotar entry; all five visible reply buttons in order (0x3551/0x31AD/0x31B4/0x3AAD/0x3583, incl. calculated-PORT_ONLY farewell variants); farewell close clearing choice buttons; Journal open with live-read earned dated row '11.05.1124 Дорога в Марвию' from the Text widget plus close; ordinary-path refusal holding session; visible Quit with mainloop return and destroyed root; zero callback exceptions. Screenshots per phase at both scales. No pan, no post-earn second leg (graph dead-ends at 280/71), native query-path producer still open.",
+  "new_executable_behavior": false,
+  "acceptance": "runs/iteration1271-c062-final-link/attempt1/scale{1,2}/manifest.json: passed/passed",
+  "remaining_limits": "Pan continuation, post-earn second leg (needs gap bridge), and native query-path producer remain; cycle hits hard max 10/10 — honest closure review now due.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1271
+  }
+}

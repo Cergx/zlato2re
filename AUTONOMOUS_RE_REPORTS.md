@@ -325,3 +325,27 @@ query-path producer open. ONE r3 start remains (1271) before the hard-max review
 Evidence: `evidence/product-iteration-1270.json`. Driver: `drive.py` + adaptive
 sampling. No other production change.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1271, "iteration_id": "Iteration1271", "cycle_id": "RE-C062", "started_utc": "2026-10-27T02:54:15.264306+00:00"} -->
+
+<!-- re-report {"iteration": 1271, "iteration_id": "Iteration1271", "cycle_id": "RE-C062", "outcome": "partial", "body_sha256": "2a840733c8efac937c91babe8164aa21bbe2415135cc277cb0c19820c245cbe4"} -->
+# Iteration1271 — RE-C062 r3/G2 — PARTIAL (full earn chain; cycle at hard max)
+
+Durable begin `2026-10-27T02:54:15Z`, third r3 start (3/3 interval, 10/10 cycle).
+
+## Serial consumer (real-Tk fitted scales 1+2, passed/passed, zero callback errors)
+
+Ordinary-click walk with arrival; Kotar entry; all five visible reply buttons
+in order through the farewell earn; close clearing choices; Journal open with
+live-read earned dated row `11.05.1124 Дорога в Марвию` plus close; refusal;
+visible Quit with mainloop return and destroyed root. Screenshots per phase.
+
+## Why PARTIAL
+
+Pan, post-earn second leg (graph dead-ends at 280/71; gap unbridged) and the
+native query-path producer remain open. Cycle C062 consumed 10/10 unique starts;
+honest closure review is now mandatory — no r4, no renamed continuation.
+
+Evidence: `evidence/product-iteration-1271.json`. Harness: `acceptance.py`.
+No production change; no native game.
+<!-- /re-report -->

@@ -1,0 +1,12 @@
+{
+  "iteration": 1271,
+  "cycle": "RE-C062 r3/G2",
+  "goal": "Chain owner/item/Journal onto the connected mover subset in one ordinary serial session",
+  "note": "LAST start (10/10); hard-max review follows regardless. No new native run: use the connected domain + admitted Kotar/owner/Journal paths.",
+  "sequence": [
+    "Walk (279,71)->(280,71) ordinary arrival",
+    "Kotar entry, progress replies toward owner1019 earning",
+    "Item inspection, dated Journal open/close",
+    "Refusal + visible quit, both scales"
+  ]
+}
