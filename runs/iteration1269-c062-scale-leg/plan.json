@@ -1,0 +1,10 @@
+{
+  "iteration": 1269,
+  "cycle": "RE-C062 r3/G2",
+  "goal": "Fix scaled crop/world mapping and connect the second arrival leg",
+  "steps": [
+    "Repair on_l13_ground_click scale-unit conversion + reject non-image points",
+    "Re-derive widget mapping in harnesses from the same corrected math",
+    "Second arrival: connect (280,71) onward via supported producer or retire honestly"
+  ]
+}

@@ -3968,23 +3968,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if event.y * scale >= 630:
             return
-        # Crop-zoom mapping: the view shows the viewport crop region enlarged
-        # back to the frame. Widget pixels scale into crop pixels, then shift
-        # by the live crop offset into world pixels. No camera transform.
+        # Crop-zoom mapping in consistent units: the display shows the crop
+        # region (scale-divided units) enlarged to the device photo. Widget
+        # pixels scale into crop pixels, shift by the crop offset, then scale
+        # BACK up to full-resolution world pixels. Points outside the live
+        # photo are rejected before commanding.
         frame_size = holder.get('display_size')
         if frame_size is None:
+            return
+        if not (0 <= event.x < frame_size[0] and 0 <= event.y < frame_size[1]):
             return
         crop_w, crop_h, _, _ = viewport_geometry(viewport_size)
         disp_w, disp_h = frame_size
         if disp_w < 1 or disp_h < 1:
             return
-        crop_x = event.x * crop_w / disp_w
-        crop_y = event.y * crop_h / disp_h
-        off = viewport['offset']
-        if off is not None:
-            crop_x += off[0]
-            crop_y += off[1]
-        target = (int(crop_x) // 12, int(crop_y) // 9)
+        crop_x = (event.x * crop_w / disp_w
+                  + (viewport['offset'][0] if viewport['offset'] else 0))
+        crop_y = (event.y * crop_h / disp_h
+                  + (viewport['offset'][1] if viewport['offset'] else 0))
+        target = (int(crop_x * scale) // 12, int(crop_y * scale) // 9)
         if l13_movement.command(target, int(time.monotonic() * 1000)):
             viewport_command_notice_label.pack_forget()
             refresh()

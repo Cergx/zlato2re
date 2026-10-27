@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "iteration": 1269,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "title": "Scale-unit mapping fix plus post-rally extension probes",
+  "status": "PARTIAL",
+  "intended_outcome": "R3: fix scaled crop/world mapping; connect a second leg.",
+  "actual_result": "Scale-unit bug FIXED in production (crop math now scales back to full-res world px; outside-photo clicks rejected): scale-2 arrival now via a REAL in-photo click at widget (451,50) instead of the accidental out-of-image (967,149) hit; scale-1 regression passed with the refusal probe moved to on-photo off-domain cell (200,100). Extension native run (same actor 22, rally settled [279,71] this run): probes (280,71)/(279,72) rejected with rally vector [287,80] again; (278,71) accepted+settled (2nd independent confirmation); NEW cells (279,70),(280,72),(278,70) destination-accepted and settled-exactly with transit unobserved — recorded as admitted entry cells, NOT traversed edges. No new edges; second-leg graph still dead-ends at (280,71).",
+  "new_executable_behavior": false,
+  "implementation": [
+    "replay/input_play.py (crop-zoom *scale + photo guard)"
+  ],
+  "acceptance": "runs/iteration1269-c062-scale-leg/probe.py scale-2 geometry proof; runs/iteration1269-c062-scale-leg/extension-run: COMPLETED, cleanup ok",
+  "remaining_limits": "Second connected leg still needs a native run commanding FROM a new cell; owner/Journal chain and query-path producer open; 2 r3 starts remain.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1269
+  }
+}

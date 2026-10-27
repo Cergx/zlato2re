@@ -1,0 +1,48 @@
+
+  # i1269 extension: post-rally neighbor probing from the settled rally cell.
+  _h = C.WinDLL('kernel32', use_last_error=True).OpenProcess(0x410, False, game_pid)
+  if not _h:
+      raise RuntimeError('read-only OpenProcess failed')
+  try:
+      _join = actor_join(_h)
+      manifest['i1269_actor_join'] = _join
+      save()
+      _esc = menu._send_scan('ESC', 1)
+      manifest['i1269_esc_dismiss'] = _esc
+      save()
+      _rally = settled(_h, 'i1269-rally-settle', timeout=30)
+      _rcell = tuple(_rally['server']['route']['current_cell'])
+      manifest['i1269_rally_cell'] = list(_rcell)
+      save()
+      _frame = occupancy_frame(_h)
+      manifest['i1269_command_time_frame'] = {
+          'frame_key': _frame['frame_key'], 'bounds': _frame['bounds'],
+          'width': _frame['width'], 'height': _frame['height'],
+          'nav_identity': _frame['nav_identity'], 'route': _frame['route']}
+      save()
+      _outcomes = []
+      _probes = [(_rcell[0]+dx, _rcell[1]+dy) for dx, dy in ((1,0),(0,1),(-1,0),(0,-1),(1,1),(-1,-1))]
+      for _n, _t in enumerate(_probes):
+          _r = ground_command(_h, hwnd, _t, 'i1269-probe-%d' % _n)
+          _outcomes.append(_r)
+          save()
+          try:
+              _s = settled(_h, 'i1269-probe-settle-%d' % _n, timeout=15)
+              _r['settled_cell'] = _s['server']['route']['current_cell']
+          except RuntimeError as _e:
+              _r['settled_cell'] = None
+              _r['settle_note'] = str(_e)[:120]
+          save()
+          time.sleep(1)
+      manifest['i1269_probes'] = _outcomes
+      save()
+  finally:
+      C.WinDLL('kernel32', use_last_error=True).CloseHandle(_h)
+  (run / 'samples.json').write_text(json.dumps(
+      {'samples': samples, 'errors': errors,
+       'instrumentation': 'ReadProcessMemory only; no debugger, breakpoint or process writes'},
+      ensure_ascii=False, indent=2), encoding='utf-8')
+  (run / 'commands.json').write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding='utf-8')
+  (run / 'world-frames.json').write_text(json.dumps(
+      {'identity': route_mod.nav_identity, 'frames': route_mod.world_frames},
+      ensure_ascii=False, indent=2), encoding='utf-8')
