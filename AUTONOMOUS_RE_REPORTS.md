@@ -42,3 +42,5 @@ Optimization UNMEASURED. STOP/pause/mode/single-primary/ownership gates stand;
 only operator clears STOP. No driver/role/config/security change,new approval
 or user prerequisite. LOOP unchanged;UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled.
+
+<!-- re-start {"iteration": 1290, "iteration_id": "Iteration1290", "cycle_id": "RE-C069", "started_utc": "2026-10-27T11:39:04.473802+00:00"} -->
