@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C070",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1291,
+    1291
+  ],
+  "iterations": [
+    1291
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "completed_iteration_ids": [
+    1291
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 3,
+  "unused_cycle_starts": 9,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C070/task-plan-r1.md",
+  "archived_plan_sha256": "9daaf6be09de579d13707b1df5f872885820889c141ac6bd4999b442d1b5f600",
+  "archived_reports_path": "reviews/archive/RE-C070/iteration-reports.md",
+  "archived_reports_sha256": "0d44e9b2824083d7e95e7c597d2e7761f5d4b847c789edc0af91d94e3b698677",
+  "closure_path": "reviews/archive/RE-C070/closure.json",
+  "closure_sha256": "93fd6df088687a0656c8bd6c0f08e3610fd733e926b33c23810149b9347af908",
+  "review_path": "reviews/review-RE-C070-r1.md",
+  "review_sha256": "df39d38848e0562c01f7938449610012540fdeb1191817586997476e5c23b52e",
+  "evidence_paths": [
+    "evidence/product-iteration-1291.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1291-c070-ground-movement/acceptance.json",
+    "runs/iteration1291-c070-ground-movement/acceptance.py",
+    "runs/iteration1291-c070-ground-movement/iteration-report.md",
+    "reviews/archive/RE-C070/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C071",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "1e38f8a26b100ba9196a99d26f76815da597ad09e086de422a45bdbdc02735df",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C070 CLOSED COMPLETED finalr1/G2;ONE completed unique start/report1291,none unfinished;three interval/nine ceiling starts unused;project incomplete.",
+    "Same actual configured foreground-free python -m replay.zemfira_terminal now joins authored order4391→4394→4443→9741/568 source-close,walk514 331 to(57,69),manual re-entry,6645→899→900 removal/session4,15090/15088 one-member add-back,PORT_ONLY dismissal,walk538 340 to(59,70) and re-entry. Both walks show genuine moving intermediates then settled arrival through existing shared GroundMovement,not coordinate writes.",
+    "Same mover and stored named code1 CMD_ALLY_ALL_TARGET retained across dialogue/party transitions;readback POLICY_SET/decision_supported:false,initial order unknown. HeroHasParty2,one companion,persisted L23 remains10. Selected HERO projection ID1 is not Zemfira/speaker/native identity.",
+    "Active-dialogue,malformed,outside viewport,blocked/out-of-domain walks refuse. Retained focused regression checks each full supported snapshot;ordinary stdout groups invalid samples and compares movement/policy/page,not each full snapshot.",
+    "Independent actual command_screen pre-publication disconnect has FULL before/after equality;EXACT callable restored,SAME ordinary command/SAME process finishes full route. Guarded actual-loader truncated slot1 refusal exit2/empty stdout/short header;EXACT SAME-path bytes restored,FRESH full-route child exit0. Four exits0,0,2,0.",
+    "All36 finite before/after/current pins match:16 product,2 observer,2 configuration/name,3 movement/terrain/occupancy producers,13 configured PAK/save. All13 guarded copies restored;authoritative inputs unchanged. No metadata correction required. Parent focused7/full588 (314.40s) recorded,not rerun by reviewer;single-run time is not a speedup;optimization UNMEASURED.",
+    "Captured/admitted calculated PORT_ONLY;fixed occupancy not dynamic simulation;manual re-entry and active-dialogue movement gate not native. Native actor/speaker/proximity,AI/formation/companion movement,camera/world/save parity unsupported. General rollback after partial mutation not established;fault gate before publication. No Tk/audio/game/DXWnd or durable save write reported. Prior PARTIAL verdicts unchanged;cite reviews/review-RE-C070-r1.md.",
+    "Optional user check:documented existing terminal/offered rows/inspect/reenter/walk only after dialogue closes;no desktop release/help/renewed approval needed.",
+    "Direction only:C071r1/G2/N3 adds ordinary camera pan/opt-in follow/current-camera walking to SAME terminal using existing shared camera APIs,retaining mover/order/party. Not implemented/accepted yet;no new renderer/planner/native camera claim or C062/C038/C042 repair."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge and transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task. Strategist does not activate/dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md;writes only RESULTS_RU/allowed artifacts,no runtime/tests/agents/git/owner edits.",
+    "Check unique C070 result before insertion;parent supplies fresh system UTC recorded_utc immediately before dispatch;normally60–120 Russian words but completeness controls.",
+    "Parent verifies exact role/definition/success/actual usage/nonempty result and unique complete cycle_result before reported --cycle RE-C070. Failed reporting stays pending;no retry spin.",
+    "No begin1292 before closed-C070 reporting acknowledged. Preserve STOP/mode/single-primary/accounting. Do not repeat C069 reporting or repair unrelated historical C059 dispatch."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C070",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1291,
+    1291
+  ],
+  "iterations": [
+    1291
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1291
+  ],
+  "partial_iteration_ids": [],
+  "durable_starts": [
+    {
+      "iteration": 1291,
+      "iteration_id": "Iteration1291",
+      "cycle_id": "RE-C070",
+      "started_utc": "2026-10-27T12:40:14.581819+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1291": "completed"
+  },
+  "baseline_iteration": 1290,
+  "review_baseline": 1290,
+  "N": 4,
+  "interval_started_iterations": [
+    1291
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 3,
+  "unused_cycle_starts": 9,
+  "outcome": "Accepted same foreground-free terminal order/source-close, walk through real intermediate to settled(57,69), re-entry, companion removal/add-back, second settled walk(59,70) and re-entry with same mover and stored code1. Real command_screen pre-publication disconnect/full equality/exact-callable same-process retry and guarded actual-loader refusal/exact same-path restoration/fresh full-route retry accepted. All36 finite pre/post/current pins match. Captured/admitted PORT_ONLY only; project incomplete.",
+  "review_path": "reviews/review-RE-C070-r1.md",
+  "review_sha256": "df39d38848e0562c01f7938449610012540fdeb1191817586997476e5c23b52e",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C070/task-plan-r1.md",
+      "sha256": "9daaf6be09de579d13707b1df5f872885820889c141ac6bd4999b442d1b5f600"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C070/iteration-reports.md",
+      "sha256": "0d44e9b2824083d7e95e7c597d2e7761f5d4b847c789edc0af91d94e3b698677"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C071"
+}

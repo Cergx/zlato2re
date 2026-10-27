@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C070",
+  "active_cycle": "RE-C071",
   "last_transition": {
-    "id": "RE-C069-to-RE-C070",
-    "receipt": "reviews/transitions/RE-C069-to-RE-C070.json"
+    "id": "RE-C070-to-RE-C071",
+    "receipt": "reviews/transitions/RE-C070-to-RE-C071.json"
   },
   "review": null,
   "unconfirmed_review_dispatches": [
@@ -32,7 +32,9 @@
       "review_budget": 3,
       "review_baseline": 1289,
       "cycle_hard_max": 10,
-      "starts_preserved": [1290]
+      "starts_preserved": [
+        1290
+      ]
     }
   }
 }

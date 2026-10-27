@@ -420,24 +420,42 @@ acceptance/current input pins agree. Calculated PORT_ONLY,not native identity/
 reply/close/AI/actor lifecycle/world/save parity. Prior PARTIAL verdicts unchanged.
 Review:`reviews/review-RE-C069-r1.md`;archive:`reviews/archive/RE-C069/`.
 
-**Selected RE-C070r1/G2,N4**,baseline/review1290,zero starts,next1291/by1294.
-Connect EXISTING admitted GroundMovement/NativeRouteWorld producers to SAME
-foreground-free terminal:order→source568 close→walk to actual settled arrival→
-manual re-entry→remove/add-back→second supported walk/re-entry with same mover,
-named policy and party session retained. Inspect/pin actual scenario,terrain,
-occupancy and configured dialogue inputs;no copied planner or coordinate writes.
-Movement controls the admitted hero projection,not Zemfira. Active-dialogue
-movement refusal and explicit re-entry are PORT_ONLY policies,not natural
-actor/proximity/native gating. Require actual ordinary stdin/stdout loop plus
-independent movement-edge failure/exact same-command same-process retry and
-real configured-input refusal/exact same-path restore/fresh complete loop.
-This is NOT C062's parked L1_3 native acceptance,C038 AI or C042 checkpoint.
-Ready receipt:`reviews/transitions/RE-C069-to-RE-C070.json`;default verifies
+**RE-C070 CLOSED COMPLETED finalr1/G2**,acceptance_met:true,1291=1/10.
+ONE canonical COMPLETED start/report,no unfinished IDs;baseline/review1290,N4,
+three interval/nine ceiling starts unused. Same actual foreground-free terminal
+stores code1/source568 close,walks through genuine intermediate to settled(57,69),
+re-enters,removes/session4/adds one companion,walks again to(59,70) and re-enters,
+retaining same mover/order/party session. Active/malformed/viewport/blocked/domain
+refusals preserve supported state;retained regression compares full snapshots.
+Actual shared command_screen disconnect before publication/full equality/exact
+callable SAME-process SAME-command retry and guarded real-loader refusal/exact
+same-path bytes/fresh complete route accepted. All36 finite before/after/current
+pins agree:16 product,2 observer,2 configuration/name,3 movement sources,13 PAK/save.
+Parent focused7/full588 recorded,not rerun by reviewer. No correction required.
+Captured selected HERO projection1 is NOT Zemfira/speaker/native actor admission;
+fixed occupancy,manual re-entry and active-page gating remain PORT_ONLY. No
+dynamic occupancy/AI/formation/native camera/world/save parity. Pre-publication
+fault proof is not general rollback after partial mutation. Project incomplete.
+Review:`reviews/review-RE-C070-r1.md`;archive:`reviews/archive/RE-C070/`.
+
+**Selected RE-C071r1/G2,N3**,baseline/review1291,zero starts,next1292/by1294.
+Add ordinary manual pan and opt-in follow to SAME foreground-free terminal using
+EXISTING GroundMovement pan_camera/set_camera_follow/update_camera_follow and
+current-camera screen_to_world/command_screen. Camera-only actions must not move
+hero/advance clock/reset session. Actual ordinary loop:order/source-close,pan,
+current-camera walk/intermediate/settled arrival,follow and further arrival,
+party remove/add-back with retained mover/camera/order,manual pan disables follow
+and another current-camera walk. Preserve bounds/clamping and full refusal state;
+independent real camera-edge disconnect/exact same-command SAME-process retry,
+plus guarded configured-input refusal/exact same-path restore/fresh full route.
+New supported viewport-navigation capability,not another mover/planner/renderer/
+terminal/native camera or parked C062/C038/C042 acceptance. Pin finite actual
+consumed inputs;no desktop/native/attendance campaign or new route quadrant.
+Ready receipt:`reviews/transitions/RE-C070-to-RE-C071.json`;default verifies
 actual bridge/transition,aligns sole NEXT,activates and completes ONE verified
-closed-C069 result using `reviews/archive/RE-C069/reporter-inputs.json`
-BEFORE begin1291. No Tk/native/desktop/attendance campaign,role/driver/STOP
-change,user prerequisite or renewed approval gate. LOOP unchanged;UA IDs
-retained. Optimization UNMEASURED;whole project incomplete;prior accounting stands.
+closed-C070 result using `reviews/archive/RE-C070/reporter-inputs.json`
+BEFORE begin1292. Role/driver/STOP unchanged,no new user prerequisite/approval.
+LOOP unchanged;UA IDs retained. Optimization UNMEASURED;prior verdicts stand.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
