@@ -134,8 +134,9 @@ class ZemfiraTerminalSession:
     @staticmethod
     def _checkpoint_reentry_kind(party_members, session_overrides,
                                  policies, policy_flags):
-        if tuple(party_members) != (ZEMFIRA_PERSON_ID,):
-            raise ValueError('checkpoint roster is outside the supported one-member boundary')
+        members = tuple(party_members)
+        if members not in ((), (ZEMFIRA_PERSON_ID,)):
+            raise ValueError('checkpoint roster is outside the supported boundary')
         policy_state = dict(policies)
         flag_state = dict(policy_flags)
         policy_code = policy_state.get(ZEMFIRA_PERSON_ID)
@@ -150,7 +151,15 @@ class ZemfiraTerminalSession:
 
         overrides = dict(session_overrides)
         if not overrides:
+            if members != (ZEMFIRA_PERSON_ID,):
+                raise ValueError('checkpoint roster is outside the supported boundary')
             return 'authored_return'
+        if (set(overrides) == {'L23_zevfira_povtor'}
+                and type(overrides['L23_zevfira_povtor']) is float
+                and overrides['L23_zevfira_povtor'] == 4.0):
+            if members:
+                raise ValueError('checkpoint roster is outside the supported boundary')
+            return 'party_repeat'
         if (set(overrides) == {
                 'L23_zevfira_povtor', ZEMFIRA_PARTY_FLAG}
                 and type(overrides['L23_zevfira_povtor']) is float
@@ -168,8 +177,8 @@ class ZemfiraTerminalSession:
             lambda: input_play._rl5_checkpoint_resource_blobs(
                 self.movement.native_snapshot_id))
         admitted_members = tuple(self.hero_party_members or ())
-        if len(admitted_members) != 1 or tuple(
-                restored.party_members) != admitted_members:
+        if (len(admitted_members) != 1
+                or tuple(restored.party_members) not in ((), admitted_members)):
             raise ValueError('checkpoint roster differs from the admitted RL_5 roster')
         reentry_kind = self._checkpoint_reentry_kind(
             restored.party_members, restored.session_overrides,

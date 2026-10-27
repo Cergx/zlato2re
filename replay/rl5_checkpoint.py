@@ -164,9 +164,11 @@ def _document(session, resource_blobs):
             raise ValueError('party roster has an invalid member')
     if len(set(members)) != len(members):
         raise ValueError('party roster has a duplicate member')
+    if any(member not in {'L2_1.P143_Zemfira'} for member in members):
+        raise ValueError('party roster names a member outside the admitted roster')
     policies = _int_map(session['policies'], 'policy codes', MAX_PARTY_MEMBERS)
     flags = _int_map(session['policy_flags'], 'policy flags', MAX_PARTY_MEMBERS)
-    roster = set(members)
+    roster = set(members) | {'L2_1.P143_Zemfira'}
     for person in list(policies) + list(flags):
         if person not in roster:
             raise ValueError('a stored policy names a member outside the roster')
@@ -228,9 +230,11 @@ def _session_from_json(value):
             raise ValueError('party roster has an invalid member')
     if len(set(members)) != len(members):
         raise ValueError('party roster has a duplicate member')
+    if any(member not in {'L2_1.P143_Zemfira'} for member in members):
+        raise ValueError('party roster names a member outside the admitted roster')
     policies = _int_map(value['policies'], 'policy codes', MAX_PARTY_MEMBERS)
     flags = _int_map(value['policy_flags'], 'policy flags', MAX_PARTY_MEMBERS)
-    roster = set(members)
+    roster = set(members) | {'L2_1.P143_Zemfira'}
     for person in list(policies) + list(flags):
         if person not in roster:
             raise ValueError('a stored policy names a member outside the roster')

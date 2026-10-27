@@ -59,6 +59,23 @@ class TestRl5Checkpoint(unittest.TestCase):
         with self.assertRaises(ValueError):
             encode_checkpoint(session, BLOBS)
 
+    def test_absent_roster_retains_the_named_order(self):
+        session = dict(SESSION)
+        session['party_members'] = []
+        payload = encode_checkpoint(session, BLOBS)
+        restored = decode_checkpoint(payload, lambda: BLOBS)
+        self.assertEqual(restored.party_members, ())
+        self.assertEqual(restored.policies, {'L2_1.P143_Zemfira': 1})
+        self.assertEqual(restored.policy_flags, {'L2_1.P143_Zemfira': 0})
+
+    def test_a_roster_member_outside_the_admission_is_refused(self):
+        session = dict(SESSION)
+        session['party_members'] = ['L2_1.P143_Other']
+        session['policies'] = {}
+        session['policy_flags'] = {}
+        with self.assertRaises(ValueError):
+            encode_checkpoint(session, BLOBS)
+
     def test_a_tampered_payload_is_refused(self):
         import json
         document = json.loads(encode_checkpoint(SESSION, BLOBS).decode('utf-8'))

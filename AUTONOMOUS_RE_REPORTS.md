@@ -59,3 +59,36 @@ No user-only prerequisite/new approval. STOP/pause/mode/single-primary/
 ownership/protected inputs stand;only operator clears STOP.
 LOOP/driver/role/config/security unchanged. UA-C023-ATTACH optional/dormant;
 UA-OMO-VERSION fulfilled.
+
+<!-- re-start {"iteration": 1303, "iteration_id": "Iteration1303", "cycle_id": "RE-C075", "started_utc": "2026-10-27T21:30:51.041980+00:00"} -->
+
+<!-- re-report {"iteration": 1303, "iteration_id": "Iteration1303", "cycle_id": "RE-C075", "outcome": "completed", "body_sha256": "2207300973c779b38a013a85c4f1ed0922323ade6c8814e9adfd27db3de8cac6"} -->
+# Iteration1303 report (RE-C075 r1/G5/N4, first start)
+
+Intended outcome: explicit save AFTER ordinary 900 removal with Zemfira
+absent and named order/flag retained; distinct fresh ordinary reader
+restores the absence and reunites exactly once via current-camera 15090.
+
+Actual result: implemented and accepted. The shared `rl5_checkpoint` codec
+admits an empty roster while retaining only the admitted named order/flag;
+the terminal admits the absent `party_repeat` (repeat4-only) boundary and
+restores it; the Tk viewer saves the retained named order while absent.
+Foreign roster members and foreign off-roster policy keys still refuse.
+
+New executable port behavior: absent-companion save/resume/reunion for
+code0/flag1, code1/no-flag and code1/flag1 through the existing CLI.
+Native/static findings: ordinary 900 writes session-only repeat4 and
+removes the member; 15090 re-adds exactly once and writes HeroHasParty=2.0,
+then sticks while the flag reads 2.0. No native identity/motion/save parity.
+
+Meaningful verification: `runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json`
+24/24 actual-process checks (absent code0 writer/fresh reunion/dismiss/walk,
+code1 writer/reader, same-process save refusal/retry, guarded source
+refusal/byte-exact restore/fresh route; pins matched). `python -B
+tests/run_all.py`: 601 tests OK (terminal 18, checkpoint 19). Product
+evidence: `evidence/product-iteration-1303.json`. Baseline attempt1 refusal
+and superseded attempt2 harness retained as history.
+
+Proposed action: close Iteration1303 completed; continue RE-C075 toward
+review (due by 1306 or on achieved outcome). Whole project incomplete.
+<!-- /re-report -->

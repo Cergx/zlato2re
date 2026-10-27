@@ -1466,6 +1466,18 @@ occupancy pins matched. Attempts and exact streams are retained under
 behavior, not native dialogue/actor identity, AI motion, or native save/world
 parity.
 
+Iteration1303 keeps the same foreground-free CLI and admits one new
+calculated boundary: an explicit save AFTER ordinary `900` removal with an
+empty roster, the reached `L23_zevfira_povtor=4.0` session override, and the
+retained named order/flag (`code0/flag1`, `code1/no-flag`, or
+`code1/flag1`). The shared codec still refuses foreign roster members and
+foreign off-roster policy keys; only the admitted `L2_1.P143_Zemfira` order
+may be retained while absent. A distinct fresh ordinary reader restores the
+absence, reunites exactly once through current-camera `15090` talk (which
+writes `HeroHasParty=2.0`), and may dismiss/walk/talk again while the
+`15090` repeat sticks. One-member checkpoints, invalid-boundary refusals,
+same-process save retry, and guarded required-source restore keep working.
+Exact acceptance: `runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json`.
 
 
 

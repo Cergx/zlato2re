@@ -913,7 +913,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
             session.movement.moving = False
 
             admitted_members = session.hero_party_members
-            session.hero_party_members = ()
+            session.hero_party_members = ('L2_1.P143_Other',)
             unsupported = session.snapshot()
             self.assertFalse(session._save_checkpoint(output))
             self.assertEqual(session.snapshot(), unsupported)
@@ -1316,6 +1316,79 @@ class ZemfiraTerminalTests(unittest.TestCase):
                 for row in restored_policies))
             with open(checkpoint_path, 'rb') as stream:
                 self.assertEqual(stream.read(), one_bytes)
+
+    def test_actual_process_saves_absent_companion_and_reunites_once(self):
+        person = 'L2_1.P143_Zemfira'
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'absent.json')
+
+            def records(output, label, trailing_period=False):
+                result = []
+                for line in output.splitlines():
+                    if label not in line:
+                        continue
+                    payload = line.split(label, 1)[1]
+                    if trailing_period:
+                        self.assertTrue(payload.endswith('.'), payload)
+                        payload = payload[:-1]
+                    result.append(json.loads(payload))
+                return result
+
+            writer = _run_terminal(
+                '3\n2\n1\n%s\n2\n1\ninspect\nsave\ninspect\nquit\n' % talk,
+                '--checkpoint-path', checkpoint_path)
+            self.assertEqual(writer.returncode, 0, writer.stdout + writer.stderr)
+            self.assertEqual(writer.stderr, '')
+            self.assertIn('Applied generated reply 0x116E', writer.stdout)
+            self.assertIn('Applied generated reply 0x384', writer.stdout)
+            self.assertIn('Admitted party roster: empty (companion count 0).',
+                          writer.stdout)
+            self.assertIn('Saved ', writer.stdout)
+            writer_policies = records(
+                writer.stdout, 'Stored policy/readback: ', True)
+            self.assertTrue(all(
+                row['policy_code'] == 0 and row['state_flag'] == 1
+                and row['active_in_roster'] is False
+                for row in writer_policies[-2:]))
+            with open(checkpoint_path, 'rb') as stream:
+                absent_bytes = stream.read()
+            absent_document = json.loads(absent_bytes.decode('utf-8'))
+            self.assertEqual(absent_document['party_members'], [])
+            self.assertEqual(absent_document['session_overrides'],
+                             {'L23_zevfira_povtor': 4.0})
+            self.assertEqual(absent_document['policies'], {person: 0})
+            self.assertEqual(absent_document['policy_flags'], {person: 1})
+
+            reader = _run_terminal(
+                'inspect\n%s\ninspect\ndismiss\n%s\ninspect\nquit\n'
+                % (talk, talk),
+                '--resume-checkpoint', checkpoint_path)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Checkpoint resumed at a fresh closed boundary',
+                          reader.stdout)
+            reader_policies = records(
+                reader.stdout, 'Stored policy/readback: ', True)
+            reader_pages = records(reader.stdout, 'Current page payload: ')
+            self.assertEqual(len(reader_pages), 3)
+            self.assertEqual(reader_pages[0], None)
+            self.assertEqual(reader_pages[1]['keys'], [15090, 15088])
+            self.assertEqual(reader_pages[2]['keys'], [15090, 15088])
+            self.assertEqual(reader_policies[0]['policy_code'], 0)
+            self.assertEqual(reader_policies[0]['state_flag'], 1)
+            self.assertFalse(reader_policies[0]['active_in_roster'])
+            self.assertTrue(all(
+                row['active_in_roster'] for row in reader_policies[1:]))
+            self.assertIn('Admitted party roster: empty (companion count 0).',
+                          reader.stdout)
+            self.assertIn(
+                'Admitted party roster: L2_1.P143_Zemfira (companion count 1).',
+                reader.stdout)
+            with open(checkpoint_path, 'rb') as stream:
+                self.assertEqual(stream.read(), absent_bytes)
 
     def test_restore_application_failure_refuses_then_retries_same_process(self):
         import rl5_checkpoint

@@ -3043,17 +3043,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                      'dialogue closed.')
             return
         from rl5_checkpoint import save_checkpoint as _save_rl5_checkpoint
+        from dialogue_entry import ZEMFIRA_PERSON_ID
         stored = state.get('zemfira_policies')
         policies = {}
         flags = {}
         if stored is not None:
-            for person in state['hero_party_members'] or ():
-                code = stored.policy_of(person)
-                flag = stored.flag_of(person)
-                if code is not None:
-                    policies[person] = int(code)
-                if flag is not None:
-                    flags[person] = int(flag)
+            # Read the named member even while removed; never filter retained
+            # policy or state-flag data through the current roster.
+            code = stored.policy_of(ZEMFIRA_PERSON_ID)
+            flag = stored.flag_of(ZEMFIRA_PERSON_ID)
+            if code is not None:
+                policies[ZEMFIRA_PERSON_ID] = int(code)
+            if flag is not None:
+                flags[ZEMFIRA_PERSON_ID] = int(flag)
         session = {
             'camera': tuple(int(value) for value in movement.camera),
             'world_position': tuple(

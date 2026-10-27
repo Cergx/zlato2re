@@ -1,0 +1,22 @@
+{
+  "accepted_consumer_run": {
+    "absent_code0_bytes": 1234,
+    "absent_code0_sha256": "7bf786aef522f63c0cbc10bbd8108f6d380d09eb7ea0d528a32f004e78fa216a",
+    "absent_code1_bytes": 1213,
+    "absent_code1_sha256": "5bef3a55288c41f30e7e09c919e11b7e3e16451c370f79d2c7cd19287d0da386",
+    "acceptance": "runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json",
+    "checks_passed": 24,
+    "checks_total": 24
+  },
+  "cycle_id": "RE-C075",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "implemented_port_behavior": "Shared rl5_checkpoint codec admits empty roster with retained admitted named order/flag; terminal admits absent party_repeat (repeat4-only) and restores it; Tk viewer saves retained named order while absent. Foreign roster/policy refused.",
+  "intended_outcome": "Save while the companion is absent; resume and reunite (RE-C075).",
+  "iteration": 1303,
+  "limits": "Calculated PORT_ONLY only; no native runtime/identity/save/world parity.",
+  "outcome": "completed",
+  "schema": 1,
+  "source_contract": "Ordinary 900 removal writes session-only L23_zevfira_povtor=4.0, removes L2_1.P143_Zemfira, closes; retained named order/flag survives removal. Current-camera 15090 talk re-adds exactly once and writes HeroHasParty=2.0.",
+  "verification": "python -B tests/run_all.py: 601 tests OK (test_zemfira_terminal 18, test_rl5_checkpoint 19)."
+}
