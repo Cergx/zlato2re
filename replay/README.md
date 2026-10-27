@@ -1231,6 +1231,20 @@ path; a fresh standard consumer retry then passed. Product, observer, config,
 capture, configured-PAK and checkpoint-reference pins matched before/after. No
 Tk or native game/DXWnd process was used.
 
+Iteration1289 adds `python -m replay.zemfira_terminal` as a foreground-free
+stdin/stdout consumer for the bounded configured RL_5 Zemfira D143 route. It
+admits the packaged `L2_1.P143_Zemfira` binding and configured RL_5 roster,
+retains raw generated lines while expanding token-bearing text with the scoped
+admitted `Cergx` capture, and publishes only calculated choice `0x19F5` then
+`0x384`. The second page displays `0x3AF0` but offers no choice. The supported
+`0x384` result writes session-only `L23_zevfira_povtor=4`, removes Zemfira, and
+closes the PORT_ONLY delivery; repeat entry applies `HeroHasParty=2` and adds
+one roster member. Explicit PORT_ONLY dismissal, quit, and EOF never persist or
+claim native close/audio/actor parity. Validation and recovery records are in
+`runs/iteration1289-c068-zemfira-terminal/acceptance.json` and
+`evidence/product-iteration-1289.json`.
+
+
 
 Iteration1281 exercised the actual process over stdin/stdout. The standard
 route selected generated keys `0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9,

@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "iteration": 1289,
+  "cycle_id": "RE-C068",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Foreground-free source-backed Zemfira D143 terminal",
+  "status": "COMPLETED",
+  "intended_outcome": "Execute the supported configured RL_5 Zemfira D143 party exchange through an actual foreground-free stdin/stdout consumer, including both independent recovery gates and repeated session re-entry.",
+  "actual_result": "Implemented and ran the configured source-backed D143 terminal. The ordinary process offered only 6645 on initial 886, selected 6645→899 then 900, removed the admitted companion, wrote session-only L23_zevfira_povtor=4 and closed the calculated delivery. Re-entry showed 15090/15088 with 15088 unoffered, one roster member and HeroHasParty=2; PORT_ONLY dismissal and a second re-entry retained one member while persisted L23 remained 10. Strict RL_5/slot1 capture Cergx expanded token-bearing presentation while raw source lines remained available separately. Both recovery gates passed. This is calculated PORT_ONLY behavior, not native parity; project completion is not claimed.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/zemfira_terminal.py: configured RL_5 and packaged D143 admission; bounded offered rows; strict scoped name presentation; staged session/party, delivery and presentation transitions; explicit PORT_ONLY dismissal; no Tk/audio/native process/save writes.",
+    "tests/test_zemfira_terminal.py: actual CLI route and refusal/state-equality checks, including raw source versus admitted-name presentation.",
+    "tests/run_all.py: register the two new terminal regressions."
+  ],
+  "documentation": [
+    "replay/README.md: document the bounded route, session-only party transition, repeated re-entry and native-parity limits."
+  ],
+  "test_harness": [
+    "runs/iteration1289-c068-zemfira-terminal/acceptance.py",
+    "runs/iteration1289-c068-zemfira-terminal/acceptance.json"
+  ],
+  "smoke": {
+    "script": "runs/iteration1289-c068-zemfira-terminal/acceptance.py",
+    "acceptance": "runs/iteration1289-c068-zemfira-terminal/acceptance.json",
+    "status": "PASS_SOURCE_BACKED_TERMINAL_AND_BOTH_RECOVERY_GATES",
+    "accepted_processes": [
+      {
+        "kind": "ordinary configured-input terminal route",
+        "exit": 0
+      },
+      {
+        "kind": "connection-only failure, exact restoration and same-process retry",
+        "exit": 0
+      },
+      {
+        "kind": "corrupt guarded configured save refusal",
+        "exit": 2
+      },
+      {
+        "kind": "fresh process after exact same-path save restoration",
+        "exit": 0
+      }
+    ],
+    "pre_post_pins_equal": true,
+    "pin_counts": {
+      "product_files": 14,
+      "observer_files": 2,
+      "configured_paks_and_saves": 13
+    },
+    "connection_recovery": {
+      "edge": "replay.zemfira_terminal.apply_zemfira_branch before commit",
+      "selected_reply_key": 900,
+      "exact_callable_restored_before_raise": true,
+      "immediate_supported_state_equal": true,
+      "same_process_completed": true
+    },
+    "required_input_recovery": {
+      "actual_configured_loader_refused": true,
+      "refusal_exit": 2,
+      "same_path_restored": true,
+      "original_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "restored_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "fresh_process_retry_exit": 0
+    },
+    "protection": {
+      "authoritative_or_legacy_input_mutated": false,
+      "configured_saves_modified": false,
+      "run_local_guarded_slot1_temporarily_mutated": true,
+      "guarded_slot1_restored_byte_exact_at_same_path": true,
+      "configured_paks_unchanged": true,
+      "private_cache_or_resolver_reset": false,
+      "game_or_dxwnd_process_started": false,
+      "tkinter_imported": false,
+      "audio_playback": false
+    },
+    "claim_limits": [
+      "PORT_ONLY calculated dialogue and party projection; no native selected-reply, close, actor identity, speaker attribution, audio, movement, AI or save/persistence parity.",
+      "15088 is displayed but never offered or selected; no unsupported deeper branch is claimed."
+    ]
+  },
+  "tests": [
+    "python -B tests/test_zemfira_terminal.py: 2 tests passed.",
+    "python -B tests/run_all.py: 583 tests passed (observed wall time 287.57 seconds)."
+  ],
+  "verification": [
+    "The actual ordinary process rendered opening phrase 886, exposed only the bounded 6645 choice, selected 6645→899→900, and inspected closed delivery, empty roster and session repeat4.",
+    "The actual process re-entered from session state to 15090/15088, refused 15088 without mutation, used explicit PORT_ONLY dismissal and re-entered again with one member and persisted save input L23=10 unchanged.",
+    "The token-bearing line kept raw source \"Как скажешь, %%HeroName . Только возвращайся, ладно?\" and presented \"Как скажешь, Cergx . Только возвращайся, ладно?\" from the admitted RL_5/slot1 capture.",
+    "The one-shot connection failure at the shared 900 effect-application edge preserved the complete supported snapshot; the exact callable was restored before raising and the same ordinary row retry completed the route.",
+    "A copied configured slot1.sav was corrupted only under runs/, rejected by the real configured save loader, restored byte-exact at the same path, then accepted by a fresh full-route process.",
+    "The finite before/after product, observer, configuration, admitted name capture, configured PAK and save pins matched. Import-time tracing did not load Tk; no game/DXWnd process, audio playback or durable save write was performed."
+  ],
+  "code_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/README.md": "adb492dcf26ea6fc783cbd451a5abdc429535321c376ffdaad189354ae21bc33",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/save_browser.py": "72bb9a7916484ae910658529c73d77f26a35a07180455d5ab1b140e0b201f790",
+    "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+    "replay/zemfira_terminal.py": "76b7b972bd75dc3f9f5ff2bedba61a99d89628f2faec77e74a427242f9e5e4fa",
+    "tests/run_all.py": "2612af9134caffa7c469711058d137d4810e0c4719a35b1bb8b744367dce71a1"
+  },
+  "observer_code_sha256": {
+    "tests/test_zemfira_terminal.py": "e09fcc00a38e8d5116d1cb9e82683287158f8802a1c5ee3e0f29999213788c89",
+    "runs/iteration1289-c068-zemfira-terminal/acceptance.py": "dc885a2b058bc5b5cd4f6654a0d8d4108a476ee77cddf9db584f2c367bf3f938"
+  },
+  "configuration_sha256": {
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1289
+  }
+}
