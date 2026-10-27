@@ -5,7 +5,12 @@
     "id": "RE-C068-to-RE-C069",
     "receipt": "reviews/transitions/RE-C068-to-RE-C069.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C069",
+    "reason": "RE-C069 r1 acceptance achieved in Iteration1290: the actual mixed consumer and both exact-recovery gates passed; strategic decision required before another start.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

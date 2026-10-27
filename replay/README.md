@@ -1244,6 +1244,25 @@ claim native close/audio/actor parity. Validation and recovery records are in
 `runs/iteration1289-c068-zemfira-terminal/acceptance.json` and
 `evidence/product-iteration-1289.json`.
 
+Iteration1290 extends the same configured terminal through the authored
+`4391 → 4394 → 4443 → 9741/568` route. The three policy-branch replies,
+`4391`, `4443`, and `568`, are offered only at their respective source pages.
+`892`, `4462`, `4502`, and `15088` remain visible-but-unoffered; the existing
+C068 `6645 → 899/900` removal path is unchanged.
+The shared policy producer stores `CMD_ALLY_ALL_TARGET` (code 1) for the
+admitted named companion, and `inspect` reads the stored policy afresh:
+`POLICY_SET`, `decision_supported=false`. Reply `568` closes the calculated
+dialogue; the same session re-enters at `886` without resetting the policy.
+
+The actual mixed stdin/stdout route then exercises C068's `6645 → 899 → 900`
+remove/close and `15090` add-back. The stored order remains readable while the
+companion is absent and after the repeated PORT_ONLY dismissal/re-entry, with
+one roster member. `inspect` retains raw source lines separately from presented
+lines. These are calculated PORT_ONLY transitions, not native reply, identity,
+close, actor-lifecycle, combat-decision, or save-persistence parity.
+Acceptance and recovery artifacts: `runs/iteration1290-c069-terminal-policy/`
+and `evidence/product-iteration-1290.json`.
+
 
 
 Iteration1281 exercised the actual process over stdin/stdout. The standard

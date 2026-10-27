@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "title": "Source-backed Zemfira ALL_TARGET order and stored-policy continuity",
+  "status": "COMPLETED",
+  "cycle_id": "RE-C069",
+  "cycle_revision": 1,
+  "iteration": 1290,
+  "global_milestone": "G2",
+  "intended_outcome": "Extend the existing foreground-free configured RL_5 Zemfira terminal through its authored ALL_TARGET order, read the actual stored policy, and preserve that named policy through source close/re-entry and C068 party removal/add-back in one stdin/stdout consumer.",
+  "actual_result": "Implemented and accepted the bounded route 4391→4394→4443→9741/568 using the shared ALL_TARGET/code-1 producer and fresh AllyPolicyState reader. Initial order is unknown, not code 0; after the actual setter inspect reports CMD_ALLY_ALL_TARGET, POLICY_SET, decision_supported=false. Source reply 568 closes the calculated page; same-session re-entry, C068 6645→899→900 removal/session4 close, 15090 add-back, explicit PORT_ONLY dismissal and a further re-entry retained exactly one member and the same policy. Configured save values remained unchanged. This is calculated PORT_ONLY behavior, not native parity or whole-project completion.",
+  "new_executable_behavior": true,
+  "code_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/README.md": "8494ed432cafbb138c2cfe5805da236bde9f9274371bdd76afb87a34d9d3ed9e",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+    "replay/zemfira_terminal.py": "970b9eddd278feef05be6672e8a968d977dde5531cd4bd0926f256eca62d98d7",
+    "tests/run_all.py": "342f4ea6374d2857acae69b4fc7515c3ec48ada8a60d8693eb1fe3aab818fcdd"
+  },
+  "observer_code_sha256": {
+    "tests/test_zemfira_terminal.py": "74c005655d94780f9ae3bec4ddc98a3c0e3882bf38e9db4296d3c511085cd523",
+    "runs/iteration1290-c069-terminal-policy/acceptance.py": "97c6ab1eab875af4a41ab6bd66bc4133e74a7afaea9b04b1b11dfce26b597554",
+    "runs/iteration1290-c069-terminal-policy/acceptance_attempt2.py": "7f65e602ab14063488adea915845021c78f56fb9d3c04d76945d6cb4ac10b676"
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "slot2.sav": "6bec4c76178a8183b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+  },
+  "configuration_sha256": {
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "implementation": [
+    "replay/zemfira_terminal.py: reuse the shared calculated page/effect producer and AllyPolicyState; offer only the authored 4391/4443/568 order path; stage and validate the actual code-1 policy before page/state publication; expose fresh structured readback and distinguish stored policy from roster membership.",
+    "tests/test_zemfira_terminal.py: actual ordinary process route, exact raw/presented source, unoffered-row refusal and complete state equality; shared policy-edge ablation/refusal/exact callable restoration/same-session retry; five focused regressions total.",
+    "tests/run_all.py: raise the terminal regression floor to five so dropped/new tests fail the whole-suite gate.",
+    "replay/README.md: document source-backed order, stored-policy limits, party continuity and native-parity exclusions."
+  ],
+  "verification": [
+    "Actual configured stdin/stdout process selected 4391→4394→4443→9741/568; initial policy stayed unknown/null, and fresh inspection after the shared setter read code1 CMD_ALLY_ALL_TARGET as POLICY_SET with decision_supported=false and state_flag null.",
+    "The same ordinary process selected source-close 568 and re-entered 886; then completed C068 6645→899→900 removal/session4 close and 15090 add-back. Policy readback persisted while the roster was empty and after add-back; the later PORT_ONLY dismissal/re-entry did not duplicate the member or reset policy. Persisted L23=10 and HeroHasParty=2 stayed unchanged.",
+    "Raw source 'Как скажешь, %%HeroName . Только возвращайся, ладно?' and presented 'Как скажешь, Cergx . Только возвращайся, ладно?' remained separate. Rows 892, 4462, 4502 and 15088 were displayed but unoffered.",
+    "A one-shot suppression of the shared apply_zemfira_branch policy edge at reply4443 produced refusal before 9741 publication; complete immediate snapshot equality held. The exact callable was restored and the same process retried the same row through the full route.",
+    "A copied configured slot1.sav was truncated only at the run-local guarded path; the real configured loader refused it (exit2, short header). Exact bytes were restored at the same path, every guarded input hash matched its source again, and a fresh ordinary full-route child passed.",
+    "Finite before/after product, observer, host configuration, admitted name capture, configured PAK and save pins matched. No authoritative/legacy/configured save mutation, Tk import, audio playback or game/DXWnd process occurred; no resolver/cache replacement was used."
+  ],
+  "tests": [
+    "python -B tests/test_zemfira_terminal.py: 5 tests passed.",
+    "python -B tests/run_all.py: 586 tests passed (283.25 seconds)."
+  ],
+  "smoke": {
+    "script": "runs/iteration1290-c069-terminal-policy/acceptance_attempt2.py",
+    "acceptance": "runs/iteration1290-c069-terminal-policy/attempt2/acceptance.json",
+    "status": "PASS_SOURCE_BACKED_POLICY_ORDER_AND_BOTH_RECOVERY_GATES",
+    "accepted_processes": [
+      {
+        "kind": "ordinary configured-input full mixed route",
+        "exit": 0
+      },
+      {
+        "kind": "shared policy-edge suppression, exact restoration and same-process retry through the full route",
+        "exit": 0
+      },
+      {
+        "kind": "corrupt guarded configured slot1 loader refusal",
+        "exit": 2
+      },
+      {
+        "kind": "fresh process after exact same-path slot1 restoration",
+        "exit": 0
+      }
+    ],
+    "pre_post_pins_equal": true,
+    "pin_counts": {
+      "product_files": 14,
+      "observer_files": 3,
+      "configured_paks_and_saves": 13
+    },
+    "connection_recovery": {
+      "edge": "replay.zemfira_terminal.apply_zemfira_branch before candidate commit",
+      "selected_reply_key": 4443,
+      "exact_callable_restored_before_retry": true,
+      "immediate_supported_state_equal": true,
+      "refusal_before_9741_publication": true,
+      "same_process_completed_full_route": true
+    },
+    "required_input_recovery": {
+      "actual_configured_loader_refused": true,
+      "refusal_exit": 2,
+      "refusal": "slot1.sav is unreadable: short header",
+      "run_local_path": "runs/iteration1290-c069-terminal-policy/attempt2/guarded-authoritative-copy/Saves/slot1.sav",
+      "original_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "corrupted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "same_path_restored": true,
+      "fresh_process_retry_exit": 0
+    },
+    "protection": {
+      "authoritative_or_legacy_input_mutated": false,
+      "configured_saves_modified": false,
+      "run_local_guarded_slot1_temporarily_mutated": true,
+      "guarded_slot1_restored_byte_exact_at_same_path": true,
+      "configured_paks_unchanged": true,
+      "private_cache_or_resolver_reset": false,
+      "game_or_dxwnd_process_started": false,
+      "tkinter_imported": false,
+      "audio_playback": false,
+      "durable_save_write": false
+    },
+    "claim_limits": [
+      "The native command lookup's dialogue-partner-group context is not the same as the port's admitted named hero-roster member.",
+      "Code1 reports POLICY_SET only; native attack/AI decision, LIFE threshold, target, state flag semantics, native identity/reply/close/actor lifecycle, movement and save-persistence parity remain unsupported.",
+      "15088 and the deeper authored policy rows remain visible but unoffered; this acceptance adds no native gameplay claim."
+    ]
+  },
+  "test_harness": [
+    "runs/iteration1290-c069-terminal-policy/acceptance.py",
+    "runs/iteration1290-c069-terminal-policy/acceptance.json",
+    "runs/iteration1290-c069-terminal-policy/acceptance_attempt2.py",
+    "runs/iteration1290-c069-terminal-policy/attempt2/acceptance.json",
+    "tests/test_zemfira_terminal.py"
+  ],
+  "documentation": [
+    "replay/README.md: document the bounded policy branch, actual stored readback, C068 party route and native-parity limits."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1290
+  }
+}

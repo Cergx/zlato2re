@@ -44,3 +44,11 @@ or user prerequisite. LOOP unchanged;UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled.
 
 <!-- re-start {"iteration": 1290, "iteration_id": "Iteration1290", "cycle_id": "RE-C069", "started_utc": "2026-10-27T11:39:04.473802+00:00"} -->
+
+<!-- re-report {"iteration": 1290, "iteration_id": "Iteration1290", "cycle_id": "RE-C069", "outcome": "completed", "body_sha256": "53a00a6336b4771a66e50384183804d4274db36c5a75924bb2bd5c3bf61e8988"} -->
+Iteration 1290 completed; RE-C069’s bounded acceptance was achieved. The existing foreground-free terminal now follows authored 4391→4394→4443→9741/568 and reads the shared stored code-1 `CMD_ALLY_ALL_TARGET` policy as `POLICY_SET`, `decision_supported:false`; unknown initial policy remains null. One actual configured stdin/stdout route retained it through 568 close/re-entry, C068 6645→899→900 removal/session4 close, 15090 add-back, and PORT_ONLY dismissal/re-entry without duplication. Raw `%%HeroName` and presented Cergx remain separate.
+
+The 4443 shared-effect ablation refused before success publication with full state equality; the exact callable was restored and the same process completed the route. The guarded real-loader slot1 refusal (exit 2), byte-exact same-path restoration and fresh full-route child (exit 0) passed. Final product/observer/configuration/13-input pins matched. Focused tests: 5; full suite: 586. Evidence: `evidence/product-iteration-1290.json`; final acceptance: `runs/iteration1290-c069-terminal-policy/attempt2/acceptance.json`.
+
+This is calculated PORT_ONLY behavior. Native partner-group lookup is not equivalent to the port’s admitted named roster; native identity, reply/close, actor lifecycle, combat decision, AI, movement and save parity remain unsupported. No native gameplay/process, Tk, audio or durable save write. Project remains incomplete. Request early strategic review now on achieved outcome and continue via its executable decision and all transition/reporting gates. Optimization unmeasured; measured wall time: focused 3.22s, final acceptance 5.55s, full suite 283.25s; model usage unavailable.
+<!-- /re-report -->

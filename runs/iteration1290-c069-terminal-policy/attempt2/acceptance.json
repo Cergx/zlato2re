@@ -1,0 +1,1746 @@
+{
+  "schema": "c069-zemfira-terminal-policy-acceptance-v1",
+  "iteration": 1290,
+  "cycle": "RE-C069",
+  "scope": "configured RL_5, packaged Zemfira D143, foreground-free PORT_ONLY terminal",
+  "source_route": {
+    "4391_to": [
+      4394,
+      4443,
+      4462,
+      4502
+    ],
+    "offered_from_4394": [
+      4443
+    ],
+    "4443_to": [
+      9741,
+      568
+    ],
+    "policy_command_id": "0x0400000A",
+    "person": "L2_1.P143_Zemfira",
+    "policy": "CMD_ALLY_ALL_TARGET",
+    "stored_code": 1,
+    "readback": "POLICY_SET",
+    "decision_supported": false,
+    "568_requests_close": true
+  },
+  "before_pins": {
+    "product_sha256": {
+      "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "replay/README.md": "8494ed432cafbb138c2cfe5805da236bde9f9274371bdd76afb87a34d9d3ed9e",
+      "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "replay/zemfira_terminal.py": "970b9eddd278feef05be6672e8a968d977dde5531cd4bd0926f256eca62d98d7",
+      "tests/run_all.py": "342f4ea6374d2857acae69b4fc7515c3ec48ada8a60d8693eb1fe3aab818fcdd"
+    },
+    "observer_sha256": {
+      "tests/test_zemfira_terminal.py": "74c005655d94780f9ae3bec4ddc98a3c0e3882bf38e9db4296d3c511085cd523",
+      "runs/iteration1290-c069-terminal-policy/acceptance.py": "97c6ab1eab875af4a41ab6bd66bc4133e74a7afaea9b04b1b11dfce26b597554",
+      "runs/iteration1290-c069-terminal-policy/acceptance_attempt2.py": "7f65e602ab14063488adea915845021c78f56fb9d3c04d76945d6cb4ac10b676"
+    },
+    "configuration": {
+      "host_config": "local/host.json",
+      "host_config_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "authoritative_root": "C:\\re\\zlato2game",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "save_dir": "C:\\re\\zlato2game\\Saves",
+      "name_capture": "evidence/rl5-hero-name-capture.json",
+      "name_capture_sha256": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+    },
+    "input_sha256": {
+      "C:\\re\\zlato2game\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "C:\\re\\zlato2game\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "C:\\re\\zlato2game\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "C:\\re\\zlato2game\\Saves\\slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "C:\\re\\zlato2game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "C:\\re\\zlato2game\\Saves\\slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "C:\\re\\zlato2game\\Saves\\slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "C:\\re\\zlato2game\\Saves\\slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "C:\\re\\zlato2game\\Saves\\slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "C:\\re\\zlato2game\\Saves\\slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "C:\\re\\zlato2game\\Saves\\slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "C:\\re\\zlato2game\\Saves\\slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "C:\\re\\zlato2game\\Saves\\slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  },
+  "after_pins": {
+    "product_sha256": {
+      "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "replay/README.md": "8494ed432cafbb138c2cfe5805da236bde9f9274371bdd76afb87a34d9d3ed9e",
+      "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "replay/zemfira_terminal.py": "970b9eddd278feef05be6672e8a968d977dde5531cd4bd0926f256eca62d98d7",
+      "tests/run_all.py": "342f4ea6374d2857acae69b4fc7515c3ec48ada8a60d8693eb1fe3aab818fcdd"
+    },
+    "observer_sha256": {
+      "tests/test_zemfira_terminal.py": "74c005655d94780f9ae3bec4ddc98a3c0e3882bf38e9db4296d3c511085cd523",
+      "runs/iteration1290-c069-terminal-policy/acceptance.py": "97c6ab1eab875af4a41ab6bd66bc4133e74a7afaea9b04b1b11dfce26b597554",
+      "runs/iteration1290-c069-terminal-policy/acceptance_attempt2.py": "7f65e602ab14063488adea915845021c78f56fb9d3c04d76945d6cb4ac10b676"
+    },
+    "configuration": {
+      "host_config": "local/host.json",
+      "host_config_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "authoritative_root": "C:\\re\\zlato2game",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "save_dir": "C:\\re\\zlato2game\\Saves",
+      "name_capture": "evidence/rl5-hero-name-capture.json",
+      "name_capture_sha256": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+    },
+    "input_sha256": {
+      "C:\\re\\zlato2game\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "C:\\re\\zlato2game\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "C:\\re\\zlato2game\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "C:\\re\\zlato2game\\Saves\\slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "C:\\re\\zlato2game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "C:\\re\\zlato2game\\Saves\\slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "C:\\re\\zlato2game\\Saves\\slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "C:\\re\\zlato2game\\Saves\\slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "C:\\re\\zlato2game\\Saves\\slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "C:\\re\\zlato2game\\Saves\\slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "C:\\re\\zlato2game\\Saves\\slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "C:\\re\\zlato2game\\Saves\\slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "C:\\re\\zlato2game\\Saves\\slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  },
+  "pins_unchanged": true,
+  "ordinary_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-X",
+      "importtime",
+      "-m",
+      "replay.zemfira_terminal"
+    ],
+    "stdin": "inspect\n3\ninspect\n1\ninspect\n1\nreenter\ninspect\n2\ninspect\n1\ninspect\nreenter\ninspect\n1\ndismiss\nreenter\ninspect\nquit\n",
+    "cwd": "C:\\re\\zlato2re",
+    "environment_overrides": {},
+    "returncode": 0,
+    "stdout": "Admission: configured RL_5 save, packaged Zemfira D143 and admitted party record; no native actor/reply claim.\nPORT_ONLY calculated session; no Tk, audio, game process or save writes.\nCommands: a current offered row number, inspect, reenter, dismiss, help, quit.\nreenter is available after the supported 568 close or 900 party write; dismiss is explicitly PORT_ONLY.\nAudio is disabled. Quit and EOF do not save or persist this session.\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x376: О чем ты хотел поговорить?\n1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]\n2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]\n3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).\nCurrent page payload: {\"keys\": [886, 892, 6645, 4391], \"offered_keys\": [6645, 4391], \"presented_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"], \"source_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"]}\nchoice> Applied generated reply 0x1127 (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x112A: Конечно. Что ты хотел?\n1) Я хотел, чтобы ты атаковала любых врагов, каких только захочешь. [reply 0x115B] [calculated PORT_ONLY choice]\n2) Я хочу, чтобы ты избегала драк. [reply 0x116E] [not offered: outside the bounded supported route]\n3) Ничего, я передумал. [reply 0x1196] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (4394, 4443, 4462, 4502); calculated selectable keys: (4443, 4462, 4502); offered keys: (4443,).\nCurrent page payload: {\"keys\": [4394, 4443, 4462, 4502], \"offered_keys\": [4443], \"presented_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"], \"source_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"]}\nchoice> Applied generated reply 0x115B (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x260D: Хорошо, я так и сделаю.\n1) *уйти* [reply 0x238] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=3; presentation closed=False cached_id=3 mirror_id=3.\nCurrent page keys: (9741, 568); calculated selectable keys: (568,); offered keys: (568,).\nCurrent page payload: {\"keys\": [9741, 568], \"offered_keys\": [568], \"presented_lines\": [\"Хорошо, я так и сделаю.\", \"*уйти*\"], \"source_lines\": [\"Хорошо, я так и сделаю.\", \"*уйти*\"]}\nchoice> Applied generated reply 0x238 (PORT_ONLY calculated).\nSession settled: reply 0x238 closed the calculated page; native close parity is not claimed.\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x376: О чем ты хотел поговорить?\n1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]\n2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]\n3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).\nCurrent page payload: {\"keys\": [886, 892, 6645, 4391], \"offered_keys\": [6645, 4391], \"presented_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"], \"source_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"]}\nchoice> Applied generated reply 0x19F5 (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x383: Как скажешь, Cergx . Только возвращайся, ладно?\n1) Я не надолго. [reply 0x384] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (899, 900); calculated selectable keys: (900,); offered keys: (900,).\nCurrent page payload: {\"keys\": [899, 900], \"offered_keys\": [900], \"presented_lines\": [\"Как скажешь, Cergx . Только возвращайся, ладно?\", \"Я не надолго.\"], \"source_lines\": [\"Как скажешь, %%HeroName . Только возвращайся, ладно?\", \"Я не надолго.\"]}\nchoice> Applied generated reply 0x384 (PORT_ONLY calculated).\nSession settled: reply 0x384 closed the calculated page; native close parity is not claimed.\nsession> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=<not overridden>.\nAdmitted party roster: empty (companion count 0).\nStored policy/readback: {\"active_in_roster\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=False generation=3; presentation closed=True cached_id=3 mirror_id=3.\nCurrent page: none; offered keys: none.\nCurrent page payload: null\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\n1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=2.0.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().\nCurrent page payload: {\"keys\": [15090, 15088], \"offered_keys\": [], \"presented_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"], \"source_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"]}\nchoice> Refused: current row is outside the bounded supported route; state unchanged.\nchoice> Page dismissed by explicit PORT_ONLY policy; native close behavior is unknown.\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\n1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=2.0.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().\nCurrent page payload: {\"keys\": [15090, 15088], \"offered_keys\": [], \"presented_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"], \"source_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"]}\nchoice> Session closed; no persistence performed.\n",
+    "stderr": "import time: self [us] | cumulative | imported package\nimport time:       102 |        102 | winreg\nimport time:       178 |        178 |   _io\nimport time:        35 |         35 |   marshal\nimport time:       220 |        220 |   nt\nimport time:       720 |       1152 | _frozen_importlib_external\nimport time:       650 |        650 |   time\nimport time:       284 |        933 | zipimport\nimport time:        49 |         49 |     _codecs\nimport time:       551 |        599 |   codecs\nimport time:       993 |        993 |   encodings.aliases\nimport time:      1447 |       3039 | encodings\nimport time:       571 |        571 | encodings.utf_8\nimport time:        76 |         76 | _signal\nimport time:        43 |         43 |     _abc\nimport time:       240 |        283 |   abc\nimport time:       206 |        488 | io\nimport time:        68 |         68 |       _stat\nimport time:       184 |        252 |     stat\nimport time:       984 |        984 |     _collections_abc\nimport time:       114 |        114 |       genericpath\nimport time:       126 |        126 |       _winapi\nimport time:       405 |        644 |     ntpath\nimport time:       763 |       2642 |   os\nimport time:       102 |        102 |   _sitebuiltins\nimport time:        61 |         61 |   errno\nimport time:       520 |        520 |   encodings.utf_8_sig\nimport time:       924 |        924 |   _distutils_hack\nimport time:       332 |        332 |   sitecustomize\nimport time:       195 |        195 |   usercustomize\nimport time:      1937 |       6710 | site\nimport time:       771 |        771 |     importlib\nimport time:       118 |        889 |   importlib.machinery\nimport time:       553 |        553 |     importlib._abc\nimport time:       589 |        589 |     types\nimport time:       279 |       1420 |   importlib.util\nimport time:       285 |       2593 | runpy\nimport time:       348 |        348 | replay\nimport time:       205 |        205 |           itertools\nimport time:       548 |        548 |           keyword\nimport time:       121 |        121 |             _operator\nimport time:       775 |        895 |           operator\nimport time:       571 |        571 |           reprlib\nimport time:        99 |         99 |           _collections\nimport time:      2308 |       4623 |         collections\nimport time:        74 |         74 |         _functools\nimport time:      1283 |       5979 |       functools\nimport time:      1920 |       7899 |     enum\nimport time:        86 |         86 |       _sre\nimport time:       550 |        550 |         re._constants\nimport time:       743 |       1293 |       re._parser\nimport time:       640 |        640 |       re._casefix\nimport time:      1021 |       3039 |     re._compiler\nimport time:       506 |        506 |     copyreg\nimport time:      1120 |      12563 |   re\nimport time:      1157 |       1157 |   gettext\nimport time:      1429 |      15148 | argparse\nimport time:       638 |        638 |     _weakrefset\nimport time:       869 |       1507 |   weakref\nimport time:       642 |       2148 | copy\nimport time:        88 |         88 |       _json\nimport time:       761 |        849 |     json.scanner\nimport time:      1038 |       1887 |   json.decoder\nimport time:       741 |        741 |   json.encoder\nimport time:       968 |       3595 | json\nimport time:       873 |        873 |         _ast\nimport time:       879 |        879 |         contextlib\nimport time:      2338 |       4089 |       ast\nimport time:        52 |         52 |           _opcode\nimport time:       569 |        569 |           _opcode_metadata\nimport time:       941 |       1562 |         opcode\nimport time:      1294 |       2855 |       dis\nimport time:       617 |        617 |       linecache\nimport time:       744 |        744 |         token\nimport time:        60 |         60 |         _tokenize\nimport time:      1486 |       2289 |       tokenize\nimport time:        61 |         61 |         _typing\nimport time:      3372 |       3433 |       typing\nimport time:      2946 |      16226 |     inspect\nimport time:      1246 |      17471 |   dataclasses\nimport time:        86 |         86 |     _struct\nimport time:       728 |        814 |   struct\nimport time:      1126 |      19411 | dialogue_delivery\nimport time:        85 |         85 |   math\nimport time:       566 |        566 |     automation\nimport time:       611 |        611 |     __future__\nimport time:       289 |        289 |               posix\nimport time:       274 |        274 |               posix\nimport time:       330 |        893 |             posixpath\nimport time:       649 |       1541 |           fnmatch\nimport time:       997 |       2538 |         glob\nimport time:      1005 |       3542 |       pathlib._abc\nimport time:       752 |        752 |         warnings\nimport time:       324 |        324 |         pwd\nimport time:       265 |        265 |         grp\nimport time:      1422 |       2761 |       pathlib._local\nimport time:       680 |       6983 |     pathlib\nimport time:       985 |       9142 |   automation.host_paths\nimport time:       604 |       9830 | dialogue_entry\nimport time:       337 |        337 | host_data\nimport time:       365 |        365 |     cs_reader\nimport time:       130 |        130 |       zlib\nimport time:       426 |        556 |     pak_reader\nimport time:       431 |       1351 |   dialogue_render\nimport time:       578 |       1929 | interaction\nimport time:       855 |        855 | party\nimport time:      3455 |       3455 |       _hashlib\nimport time:       122 |        122 |       _blake2\nimport time:      1294 |       4870 |     hashlib\nimport time:      2512 |       7382 |   entity_presentation\nimport time:       444 |        444 |     lvl_reader\nimport time:      1372 |       1816 |   scene_render\nimport time:      2068 |      11265 | input_play\nimport time:        66 |         66 |   _locale\nimport time:      1800 |       1865 | locale\nimport time:       667 |        667 |     _compression\nimport time:       960 |        960 |     _bz2\nimport time:       865 |       2491 |   bz2\nimport time:      1107 |       1107 |     _lzma\nimport time:      1046 |       2153 |   lzma\nimport time:      1320 |       5963 | shutil\nimport time:       994 |        994 | encodings.cp1251\nimport time:       757 |        757 | sef_text\nimport time:       361 |        361 | sdb_text\nimport time:      1155 |       1155 |   save_reader\nimport time:      1999 |       3153 | save_browser\nimport time:       966 |        966 | cs_dialogue\nimport time:       847 |        847 | dialogue_text\n"
+  },
+  "ordinary_observations": {
+    "policy_records": [
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": null,
+        "policy_name": null,
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": "NO_POLICY",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "unknown"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": null,
+        "policy_name": null,
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": "NO_POLICY",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "unknown"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": false,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      },
+      {
+        "active_in_roster": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 1,
+        "policy_name": "CMD_ALLY_ALL_TARGET",
+        "readback": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "state_flag": null,
+        "status": "stored"
+      }
+    ],
+    "page_records": [
+      {
+        "keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "offered_keys": [
+          6645,
+          4391
+        ],
+        "presented_lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ],
+        "source_lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ]
+      },
+      {
+        "keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "offered_keys": [
+          4443
+        ],
+        "presented_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "source_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ]
+      },
+      {
+        "keys": [
+          9741,
+          568
+        ],
+        "offered_keys": [
+          568
+        ],
+        "presented_lines": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ],
+        "source_lines": [
+          "Хорошо, я так и сделаю.",
+          "*уйти*"
+        ]
+      },
+      {
+        "keys": [
+          886,
+          892,
+          6645,
+          4391
+        ],
+        "offered_keys": [
+          6645,
+          4391
+        ],
+        "presented_lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ],
+        "source_lines": [
+          "О чем ты хотел поговорить?",
+          "Ни о чем. Пойдем дальше.",
+          "Я хотел, что бы ты подождала меня здесь.",
+          "Я хотел бы поговорить о твоей манере боя."
+        ]
+      },
+      {
+        "keys": [
+          899,
+          900
+        ],
+        "offered_keys": [
+          900
+        ],
+        "presented_lines": [
+          "Как скажешь, Cergx . Только возвращайся, ладно?",
+          "Я не надолго."
+        ],
+        "source_lines": [
+          "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+          "Я не надолго."
+        ]
+      },
+      null,
+      {
+        "keys": [
+          15090,
+          15088
+        ],
+        "offered_keys": [],
+        "presented_lines": [
+          "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+          "Конечно. Я буду рад видеть тебя рядом с собой."
+        ],
+        "source_lines": [
+          "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+          "Конечно. Я буду рад видеть тебя рядом с собой."
+        ]
+      },
+      {
+        "keys": [
+          15090,
+          15088
+        ],
+        "offered_keys": [],
+        "presented_lines": [
+          "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+          "Конечно. Я буду рад видеть тебя рядом с собой."
+        ],
+        "source_lines": [
+          "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+          "Конечно. Я буду рад видеть тебя рядом с собой."
+        ]
+      }
+    ]
+  },
+  "connection_only_recovery": {
+    "process": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\acceptance.py",
+        "--policy-edge-child"
+      ],
+      "stdin": "inspect\n3\ninspect\n1\ninspect\n1\ninspect\n1\nreenter\ninspect\n2\ninspect\n1\ninspect\nreenter\ninspect\n1\ndismiss\nreenter\ninspect\nquit\n",
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {},
+      "returncode": 0,
+      "stdout": "Admission: configured RL_5 save, packaged Zemfira D143 and admitted party record; no native actor/reply claim.\nPORT_ONLY calculated session; no Tk, audio, game process or save writes.\nCommands: a current offered row number, inspect, reenter, dismiss, help, quit.\nreenter is available after the supported 568 close or 900 party write; dismiss is explicitly PORT_ONLY.\nAudio is disabled. Quit and EOF do not save or persist this session.\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x376: О чем ты хотел поговорить?\n1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]\n2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]\n3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).\nCurrent page payload: {\"keys\": [886, 892, 6645, 4391], \"offered_keys\": [6645, 4391], \"presented_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"], \"source_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"]}\nchoice> Applied generated reply 0x1127 (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x112A: Конечно. Что ты хотел?\n1) Я хотел, чтобы ты атаковала любых врагов, каких только захочешь. [reply 0x115B] [calculated PORT_ONLY choice]\n2) Я хочу, чтобы ты избегала драк. [reply 0x116E] [not offered: outside the bounded supported route]\n3) Ничего, я передумал. [reply 0x1196] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (4394, 4443, 4462, 4502); calculated selectable keys: (4443, 4462, 4502); offered keys: (4443,).\nCurrent page payload: {\"keys\": [4394, 4443, 4462, 4502], \"offered_keys\": [4443], \"presented_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"], \"source_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"]}\nchoice> Refused: shared ally-policy effect did not update stored state; state unchanged.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (4394, 4443, 4462, 4502); calculated selectable keys: (4443, 4462, 4502); offered keys: (4443,).\nCurrent page payload: {\"keys\": [4394, 4443, 4462, 4502], \"offered_keys\": [4443], \"presented_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"], \"source_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"]}\nchoice> Applied generated reply 0x115B (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x260D: Хорошо, я так и сделаю.\n1) *уйти* [reply 0x238] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=3; presentation closed=False cached_id=3 mirror_id=3.\nCurrent page keys: (9741, 568); calculated selectable keys: (568,); offered keys: (568,).\nCurrent page payload: {\"keys\": [9741, 568], \"offered_keys\": [568], \"presented_lines\": [\"Хорошо, я так и сделаю.\", \"*уйти*\"], \"source_lines\": [\"Хорошо, я так и сделаю.\", \"*уйти*\"]}\nchoice> Applied generated reply 0x238 (PORT_ONLY calculated).\nSession settled: reply 0x238 closed the calculated page; native close parity is not claimed.\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x376: О чем ты хотел поговорить?\n1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]\n2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]\n3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).\nCurrent page payload: {\"keys\": [886, 892, 6645, 4391], \"offered_keys\": [6645, 4391], \"presented_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"], \"source_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"]}\nchoice> Applied generated reply 0x19F5 (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x383: Как скажешь, Cergx . Только возвращайся, ладно?\n1) Я не надолго. [reply 0x384] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (899, 900); calculated selectable keys: (900,); offered keys: (900,).\nCurrent page payload: {\"keys\": [899, 900], \"offered_keys\": [900], \"presented_lines\": [\"Как скажешь, Cergx . Только возвращайся, ладно?\", \"Я не надолго.\"], \"source_lines\": [\"Как скажешь, %%HeroName . Только возвращайся, ладно?\", \"Я не надолго.\"]}\nchoice> Applied generated reply 0x384 (PORT_ONLY calculated).\nSession settled: reply 0x384 closed the calculated page; native close parity is not claimed.\nsession> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=<not overridden>.\nAdmitted party roster: empty (companion count 0).\nStored policy/readback: {\"active_in_roster\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=False generation=3; presentation closed=True cached_id=3 mirror_id=3.\nCurrent page: none; offered keys: none.\nCurrent page payload: null\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\n1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=2.0.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().\nCurrent page payload: {\"keys\": [15090, 15088], \"offered_keys\": [], \"presented_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"], \"source_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"]}\nchoice> Refused: current row is outside the bounded supported route; state unchanged.\nchoice> Page dismissed by explicit PORT_ONLY policy; native close behavior is unknown.\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\n1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=2.0.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().\nCurrent page payload: {\"keys\": [15090, 15088], \"offered_keys\": [], \"presented_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"], \"source_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"]}\nchoice> Session closed; no persistence performed.\n",
+      "stderr": ""
+    },
+    "connection_record": {
+      "after": {
+        "decisions": {},
+        "delivery": {
+          "active": true,
+          "generation": 2
+        },
+        "entry_count": 1,
+        "offered_keys": [
+          4443
+        ],
+        "page": {
+          "audio_commands": [],
+          "audio_playbacks": [],
+          "calculated_only_selectable_keys": [
+            4443,
+            4462,
+            4502
+          ],
+          "close_requested": false,
+          "deferred_commands": [],
+          "display_keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "hero_name_source": "evidence/rl5-hero-name-capture.json#admitted_capture",
+          "item_commands": [],
+          "keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "offered_keys": [
+            4443
+          ],
+          "party_commands": [],
+          "policy_commands": [],
+          "script_state": {
+            "HeroHasParty": 2.0,
+            "L23_IvlisHome_HelpIvlis": 26.0,
+            "L23_zevfira_povtor": 10.0
+          },
+          "selectable_keys": [
+            4443,
+            4462,
+            4502
+          ],
+          "selected_reply_key": 4391,
+          "source": "CSCRIPT_CALCULATED",
+          "source_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "speaker": "Земфира",
+          "state_writes": [],
+          "title": "calculated from compiled Zemfira CScript"
+        },
+        "page_keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "page_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "page_selectable_keys": [
+          4443,
+          4462,
+          4502
+        ],
+        "page_source_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ],
+        "policy_result": null,
+        "policy_state": {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        "presentation": {
+          "cached_id": 2,
+          "closed": false,
+          "content": {
+            "audio_commands": [],
+            "audio_playbacks": [],
+            "calculated_only_selectable_keys": [
+              4443,
+              4462,
+              4502
+            ],
+            "close_requested": false,
+            "deferred_commands": [],
+            "display_keys": [
+              4394,
+              4443,
+              4462,
+              4502
+            ],
+            "hero_name_source": "evidence/rl5-hero-name-capture.json#admitted_capture",
+            "item_commands": [],
+            "keys": [
+              4394,
+              4443,
+              4462,
+              4502
+            ],
+            "lines": [
+              "Конечно. Что ты хотел?",
+              "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+              "Я хочу, чтобы ты избегала драк.",
+              "Ничего, я передумал."
+            ],
+            "offered_keys": [
+              4443
+            ],
+            "party_commands": [],
+            "policy_commands": [],
+            "script_state": {
+              "HeroHasParty": 2.0,
+              "L23_IvlisHome_HelpIvlis": 26.0,
+              "L23_zevfira_povtor": 10.0
+            },
+            "selectable_keys": [
+              4443,
+              4462,
+              4502
+            ],
+            "selected_reply_key": 4391,
+            "source": "CSCRIPT_CALCULATED",
+            "source_lines": [
+              "Конечно. Что ты хотел?",
+              "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+              "Я хочу, чтобы ты избегала драк.",
+              "Ничего, я передумал."
+            ],
+            "speaker": "Земфира",
+            "state_writes": [],
+            "title": "calculated from compiled Zemfira CScript"
+          },
+          "content_keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "mirror_id": 2,
+          "unsupported": null
+        },
+        "reentry_kind": null,
+        "save_inputs": {
+          "HeroHasParty": 2.0,
+          "L23_zevfira_povtor": 10.0
+        },
+        "session_state": {}
+      },
+      "before": {
+        "decisions": {},
+        "delivery": {
+          "active": true,
+          "generation": 2
+        },
+        "entry_count": 1,
+        "offered_keys": [
+          4443
+        ],
+        "page": {
+          "audio_commands": [],
+          "audio_playbacks": [],
+          "calculated_only_selectable_keys": [
+            4443,
+            4462,
+            4502
+          ],
+          "close_requested": false,
+          "deferred_commands": [],
+          "display_keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "hero_name_source": "evidence/rl5-hero-name-capture.json#admitted_capture",
+          "item_commands": [],
+          "keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "offered_keys": [
+            4443
+          ],
+          "party_commands": [],
+          "policy_commands": [],
+          "script_state": {
+            "HeroHasParty": 2.0,
+            "L23_IvlisHome_HelpIvlis": 26.0,
+            "L23_zevfira_povtor": 10.0
+          },
+          "selectable_keys": [
+            4443,
+            4462,
+            4502
+          ],
+          "selected_reply_key": 4391,
+          "source": "CSCRIPT_CALCULATED",
+          "source_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "speaker": "Земфира",
+          "state_writes": [],
+          "title": "calculated from compiled Zemfira CScript"
+        },
+        "page_keys": [
+          4394,
+          4443,
+          4462,
+          4502
+        ],
+        "page_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "page_selectable_keys": [
+          4443,
+          4462,
+          4502
+        ],
+        "page_source_lines": [
+          "Конечно. Что ты хотел?",
+          "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+          "Я хочу, чтобы ты избегала драк.",
+          "Ничего, я передумал."
+        ],
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ],
+        "policy_result": null,
+        "policy_state": {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        "presentation": {
+          "cached_id": 2,
+          "closed": false,
+          "content": {
+            "audio_commands": [],
+            "audio_playbacks": [],
+            "calculated_only_selectable_keys": [
+              4443,
+              4462,
+              4502
+            ],
+            "close_requested": false,
+            "deferred_commands": [],
+            "display_keys": [
+              4394,
+              4443,
+              4462,
+              4502
+            ],
+            "hero_name_source": "evidence/rl5-hero-name-capture.json#admitted_capture",
+            "item_commands": [],
+            "keys": [
+              4394,
+              4443,
+              4462,
+              4502
+            ],
+            "lines": [
+              "Конечно. Что ты хотел?",
+              "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+              "Я хочу, чтобы ты избегала драк.",
+              "Ничего, я передумал."
+            ],
+            "offered_keys": [
+              4443
+            ],
+            "party_commands": [],
+            "policy_commands": [],
+            "script_state": {
+              "HeroHasParty": 2.0,
+              "L23_IvlisHome_HelpIvlis": 26.0,
+              "L23_zevfira_povtor": 10.0
+            },
+            "selectable_keys": [
+              4443,
+              4462,
+              4502
+            ],
+            "selected_reply_key": 4391,
+            "source": "CSCRIPT_CALCULATED",
+            "source_lines": [
+              "Конечно. Что ты хотел?",
+              "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+              "Я хочу, чтобы ты избегала драк.",
+              "Ничего, я передумал."
+            ],
+            "speaker": "Земфира",
+            "state_writes": [],
+            "title": "calculated from compiled Zemfira CScript"
+          },
+          "content_keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "mirror_id": 2,
+          "unsupported": null
+        },
+        "reentry_kind": null,
+        "save_inputs": {
+          "HeroHasParty": 2.0,
+          "L23_zevfira_povtor": 10.0
+        },
+        "session_state": {}
+      },
+      "effect_edge_suppressed": true,
+      "final_snapshot": {
+        "decisions": {},
+        "delivery": {
+          "active": true,
+          "generation": 1
+        },
+        "entry_count": 4,
+        "offered_keys": [],
+        "page": {
+          "audio_commands": [
+            "Zemfira\\rada_tebja_videt.ogg"
+          ],
+          "audio_playbacks": [],
+          "calculated_only_selectable_keys": [
+            15088
+          ],
+          "close_requested": false,
+          "deferred_commands": [],
+          "display_keys": [
+            15090,
+            15088
+          ],
+          "hero_name_source": "evidence/rl5-hero-name-capture.json#admitted_capture",
+          "item_commands": [],
+          "keys": [
+            15090,
+            15088
+          ],
+          "lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ],
+          "offered_keys": [],
+          "party_commands": [
+            {
+              "command_id": 67108871,
+              "person": "L2_1.P143_Zemfira",
+              "result": 2.0
+            }
+          ],
+          "policy_commands": [],
+          "script_state": {
+            "HeroHasParty": 2.0,
+            "L23_IvlisHome_HelpIvlis": 26.0,
+            "L23_zevfira_povtor": 4.0
+          },
+          "selectable_keys": [
+            15088
+          ],
+          "selected_reply_key": null,
+          "source": "CSCRIPT_CALCULATED",
+          "source_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ],
+          "speaker": "Земфира",
+          "state_writes": [
+            [
+              "HeroHasParty",
+              2.0
+            ]
+          ],
+          "title": "calculated from compiled Zemfira CScript"
+        },
+        "page_keys": [
+          15090,
+          15088
+        ],
+        "page_lines": [
+          "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+          "Конечно. Я буду рад видеть тебя рядом с собой."
+        ],
+        "page_selectable_keys": [
+          15088
+        ],
+        "page_source_lines": [
+          "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+          "Конечно. Я буду рад видеть тебя рядом с собой."
+        ],
+        "party_members": [
+          "L2_1.P143_Zemfira"
+        ],
+        "policy_result": {
+          "decision": null,
+          "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+          "decision_supported": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": "POLICY_SET",
+          "state_flag": null
+        },
+        "policy_state": {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        "presentation": {
+          "cached_id": 1,
+          "closed": false,
+          "content": {
+            "audio_commands": [
+              "Zemfira\\rada_tebja_videt.ogg"
+            ],
+            "audio_playbacks": [],
+            "calculated_only_selectable_keys": [
+              15088
+            ],
+            "close_requested": false,
+            "deferred_commands": [],
+            "display_keys": [
+              15090,
+              15088
+            ],
+            "hero_name_source": "evidence/rl5-hero-name-capture.json#admitted_capture",
+            "item_commands": [],
+            "keys": [
+              15090,
+              15088
+            ],
+            "lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "offered_keys": [],
+            "party_commands": [
+              {
+                "command_id": 67108871,
+                "person": "L2_1.P143_Zemfira",
+                "result": 2.0
+              }
+            ],
+            "policy_commands": [],
+            "script_state": {
+              "HeroHasParty": 2.0,
+              "L23_IvlisHome_HelpIvlis": 26.0,
+              "L23_zevfira_povtor": 4.0
+            },
+            "selectable_keys": [
+              15088
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "source_lines": [
+              "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+              "Конечно. Я буду рад видеть тебя рядом с собой."
+            ],
+            "speaker": "Земфира",
+            "state_writes": [
+              [
+                "HeroHasParty",
+                2.0
+              ]
+            ],
+            "title": "calculated from compiled Zemfira CScript"
+          },
+          "content_keys": [
+            15090,
+            15088
+          ],
+          "mirror_id": 1,
+          "unsupported": null
+        },
+        "reentry_kind": "party_repeat",
+        "save_inputs": {
+          "HeroHasParty": 2.0,
+          "L23_zevfira_povtor": 10.0
+        },
+        "session_state": {
+          "HeroHasParty": 2.0,
+          "L23_zevfira_povtor": 4.0
+        }
+      },
+      "injection_count": 1,
+      "restored_exact_callable": true,
+      "returncode": 0
+    },
+    "observations": {
+      "policy_records": [
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        }
+      ],
+      "page_records": [
+        {
+          "keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "offered_keys": [
+            6645,
+            4391
+          ],
+          "presented_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ],
+          "source_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ]
+        },
+        {
+          "keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "offered_keys": [
+            4443
+          ],
+          "presented_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "source_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ]
+        },
+        {
+          "keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "offered_keys": [
+            4443
+          ],
+          "presented_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "source_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ]
+        },
+        {
+          "keys": [
+            9741,
+            568
+          ],
+          "offered_keys": [
+            568
+          ],
+          "presented_lines": [
+            "Хорошо, я так и сделаю.",
+            "*уйти*"
+          ],
+          "source_lines": [
+            "Хорошо, я так и сделаю.",
+            "*уйти*"
+          ]
+        },
+        {
+          "keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "offered_keys": [
+            6645,
+            4391
+          ],
+          "presented_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ],
+          "source_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ]
+        },
+        {
+          "keys": [
+            899,
+            900
+          ],
+          "offered_keys": [
+            900
+          ],
+          "presented_lines": [
+            "Как скажешь, Cergx . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "source_lines": [
+            "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+            "Я не надолго."
+          ]
+        },
+        null,
+        {
+          "keys": [
+            15090,
+            15088
+          ],
+          "offered_keys": [],
+          "presented_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ],
+          "source_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ]
+        },
+        {
+          "keys": [
+            15090,
+            15088
+          ],
+          "offered_keys": [],
+          "presented_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ],
+          "source_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ]
+        }
+      ]
+    }
+  },
+  "required_input_refusal_restoration_retry": {
+    "guarded_root": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy",
+    "configured_override": {
+      "ZLATO2RE_AUTHORITATIVE_ZLATO2": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy"
+    },
+    "copied_inputs": {
+      "C:\\re\\zlato2game\\Data\\levels.pak": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Data\\levels.pak",
+        "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "C:\\re\\zlato2game\\Data\\scripts.pak": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Data\\scripts.pak",
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+      },
+      "C:\\re\\zlato2game\\Data\\sdb.pak": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Data\\sdb.pak",
+        "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot0.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot0.sav",
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot1.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot1.sav",
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot2.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot2.sav",
+        "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot3.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot3.sav",
+        "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot4.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot4.sav",
+        "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot5.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot5.sav",
+        "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot6.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot6.sav",
+        "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot7.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot7.sav",
+        "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot8.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot8.sav",
+        "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+      },
+      "C:\\re\\zlato2game\\Saves\\slot9.sav": {
+        "guarded_path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot9.sav",
+        "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+      }
+    },
+    "corrupt_file": {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot1.sav",
+      "original_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "corrupted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "same_path_restored": true
+    },
+    "refusal_process": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal"
+      ],
+      "stdin": "quit\n",
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy"
+      },
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Zemfira terminal refused: slot1.sav is unreadable: short header\n"
+    },
+    "fresh_retry_process": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal"
+      ],
+      "stdin": "inspect\n3\ninspect\n1\ninspect\n1\nreenter\ninspect\n2\ninspect\n1\ninspect\nreenter\ninspect\n1\ndismiss\nreenter\ninspect\nquit\n",
+      "cwd": "C:\\re\\zlato2re",
+      "environment_overrides": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy"
+      },
+      "returncode": 0,
+      "stdout": "Admission: configured RL_5 save, packaged Zemfira D143 and admitted party record; no native actor/reply claim.\nPORT_ONLY calculated session; no Tk, audio, game process or save writes.\nCommands: a current offered row number, inspect, reenter, dismiss, help, quit.\nreenter is available after the supported 568 close or 900 party write; dismiss is explicitly PORT_ONLY.\nAudio is disabled. Quit and EOF do not save or persist this session.\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x376: О чем ты хотел поговорить?\n1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]\n2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]\n3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).\nCurrent page payload: {\"keys\": [886, 892, 6645, 4391], \"offered_keys\": [6645, 4391], \"presented_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"], \"source_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"]}\nchoice> Applied generated reply 0x1127 (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x112A: Конечно. Что ты хотел?\n1) Я хотел, чтобы ты атаковала любых врагов, каких только захочешь. [reply 0x115B] [calculated PORT_ONLY choice]\n2) Я хочу, чтобы ты избегала драк. [reply 0x116E] [not offered: outside the bounded supported route]\n3) Ничего, я передумал. [reply 0x1196] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": {\"decision\": null, \"decision_limit\": \"the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": null, \"policy_name\": null, \"readback\": \"NO_POLICY\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"unknown\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (4394, 4443, 4462, 4502); calculated selectable keys: (4443, 4462, 4502); offered keys: (4443,).\nCurrent page payload: {\"keys\": [4394, 4443, 4462, 4502], \"offered_keys\": [4443], \"presented_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"], \"source_lines\": [\"Конечно. Что ты хотел?\", \"Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\", \"Я хочу, чтобы ты избегала драк.\", \"Ничего, я передумал.\"]}\nchoice> Applied generated reply 0x115B (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x260D: Хорошо, я так и сделаю.\n1) *уйти* [reply 0x238] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=3; presentation closed=False cached_id=3 mirror_id=3.\nCurrent page keys: (9741, 568); calculated selectable keys: (568,); offered keys: (568,).\nCurrent page payload: {\"keys\": [9741, 568], \"offered_keys\": [568], \"presented_lines\": [\"Хорошо, я так и сделаю.\", \"*уйти*\"], \"source_lines\": [\"Хорошо, я так и сделаю.\", \"*уйти*\"]}\nchoice> Applied generated reply 0x238 (PORT_ONLY calculated).\nSession settled: reply 0x238 closed the calculated page; native close parity is not claimed.\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x376: О чем ты хотел поговорить?\n1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]\n2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]\n3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).\nCurrent page payload: {\"keys\": [886, 892, 6645, 4391], \"offered_keys\": [6645, 4391], \"presented_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"], \"source_lines\": [\"О чем ты хотел поговорить?\", \"Ни о чем. Пойдем дальше.\", \"Я хотел, что бы ты подождала меня здесь.\", \"Я хотел бы поговорить о твоей манере боя.\"]}\nchoice> Applied generated reply 0x19F5 (PORT_ONLY calculated).\nPORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x383: Как скажешь, Cergx . Только возвращайся, ладно?\n1) Я не надолго. [reply 0x384] [calculated PORT_ONLY choice]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {}.\nSession L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.\nCurrent page keys: (899, 900); calculated selectable keys: (900,); offered keys: (900,).\nCurrent page payload: {\"keys\": [899, 900], \"offered_keys\": [900], \"presented_lines\": [\"Как скажешь, Cergx . Только возвращайся, ладно?\", \"Я не надолго.\"], \"source_lines\": [\"Как скажешь, %%HeroName . Только возвращайся, ладно?\", \"Я не надолго.\"]}\nchoice> Applied generated reply 0x384 (PORT_ONLY calculated).\nSession settled: reply 0x384 closed the calculated page; native close parity is not claimed.\nsession> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=<not overridden>.\nAdmitted party roster: empty (companion count 0).\nStored policy/readback: {\"active_in_roster\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=False generation=3; presentation closed=True cached_id=3 mirror_id=3.\nCurrent page: none; offered keys: none.\nCurrent page payload: null\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\n1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=2.0.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().\nCurrent page payload: {\"keys\": [15090, 15088], \"offered_keys\": [], \"presented_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"], \"source_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"]}\nchoice> Refused: current row is outside the bounded supported route; state unchanged.\nchoice> Page dismissed by explicit PORT_ONLY policy; native close behavior is unknown.\nsession> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.\nSpeaker label: Земфира (authored level label; native speaker attribution is not claimed).\nPhrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\n1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]\nName source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.\nEnter a current offered row, or inspect/reenter/dismiss/help/quit.\nchoice> Inspection: current calculated session; read-only.\nPersisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.\nSession overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.\nSession L23_zevfira_povtor=4.0; HeroHasParty=2.0.\nAdmitted party roster: L2_1.P143_Zemfira (companion count 1).\nStored policy/readback: {\"active_in_roster\": true, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": {\"decision\": null, \"decision_limit\": \"the native reader decides with the LIFE threshold and the current target, which this port does not model\", \"decision_supported\": false, \"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"policy_name\": \"CMD_ALLY_ALL_TARGET\", \"readback\": \"POLICY_SET\", \"state_flag\": null}, \"state_flag\": null, \"status\": \"stored\"}.\nDelivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.\nCurrent page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().\nCurrent page payload: {\"keys\": [15090, 15088], \"offered_keys\": [], \"presented_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"], \"source_lines\": [\"Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\", \"Конечно. Я буду рад видеть тебя рядом с собой.\"]}\nchoice> Session closed; no persistence performed.\n",
+      "stderr": ""
+    },
+    "fresh_retry_observations": {
+      "policy_records": [
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": null,
+          "policy_name": null,
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native order field of a member without a stored order is unknown to this port, and the native decision also depends on the LIFE threshold and the referenced object, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": null,
+            "policy_name": null,
+            "readback": "NO_POLICY",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "unknown"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": false,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        },
+        {
+          "active_in_roster": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "policy_name": "CMD_ALLY_ALL_TARGET",
+          "readback": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": null
+          },
+          "state_flag": null,
+          "status": "stored"
+        }
+      ],
+      "page_records": [
+        {
+          "keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "offered_keys": [
+            6645,
+            4391
+          ],
+          "presented_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ],
+          "source_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ]
+        },
+        {
+          "keys": [
+            4394,
+            4443,
+            4462,
+            4502
+          ],
+          "offered_keys": [
+            4443
+          ],
+          "presented_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ],
+          "source_lines": [
+            "Конечно. Что ты хотел?",
+            "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.",
+            "Я хочу, чтобы ты избегала драк.",
+            "Ничего, я передумал."
+          ]
+        },
+        {
+          "keys": [
+            9741,
+            568
+          ],
+          "offered_keys": [
+            568
+          ],
+          "presented_lines": [
+            "Хорошо, я так и сделаю.",
+            "*уйти*"
+          ],
+          "source_lines": [
+            "Хорошо, я так и сделаю.",
+            "*уйти*"
+          ]
+        },
+        {
+          "keys": [
+            886,
+            892,
+            6645,
+            4391
+          ],
+          "offered_keys": [
+            6645,
+            4391
+          ],
+          "presented_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ],
+          "source_lines": [
+            "О чем ты хотел поговорить?",
+            "Ни о чем. Пойдем дальше.",
+            "Я хотел, что бы ты подождала меня здесь.",
+            "Я хотел бы поговорить о твоей манере боя."
+          ]
+        },
+        {
+          "keys": [
+            899,
+            900
+          ],
+          "offered_keys": [
+            900
+          ],
+          "presented_lines": [
+            "Как скажешь, Cergx . Только возвращайся, ладно?",
+            "Я не надолго."
+          ],
+          "source_lines": [
+            "Как скажешь, %%HeroName . Только возвращайся, ладно?",
+            "Я не надолго."
+          ]
+        },
+        null,
+        {
+          "keys": [
+            15090,
+            15088
+          ],
+          "offered_keys": [],
+          "presented_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ],
+          "source_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ]
+        },
+        {
+          "keys": [
+            15090,
+            15088
+          ],
+          "offered_keys": [],
+          "presented_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ],
+          "source_lines": [
+            "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.",
+            "Конечно. Я буду рад видеть тебя рядом с собой."
+          ]
+        }
+      ]
+    },
+    "restored_guarded_copy_sha256": {
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  },
+  "side_effects": {
+    "authoritative_inputs_modified": false,
+    "legacy_inputs_modified": false,
+    "configured_durable_saves_modified": false,
+    "game_or_dxwnd_process_started": false,
+    "tk_loaded": false,
+    "audio_playback": false,
+    "intentional_mutation": "C:\\re\\zlato2re\\runs\\iteration1290-c069-terminal-policy\\attempt2\\guarded-authoritative-copy\\Saves\\slot1.sav",
+    "intentional_mutation_scope": "run-local guarded copy; exact same-path bytes restored"
+  }
+}
