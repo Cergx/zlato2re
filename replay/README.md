@@ -1254,9 +1254,22 @@ Journal root482 with child483 dated `11.05.1124`. A second resume selected
 repeat/current-row input, quit, and EOF left the checkpoint bytes unchanged.
 The active-dialogue save refusal also preserved an existing good checkpoint and
 the fresh live owner. Process transcripts and structured checkpoint:
-`runs/iteration1283-c065-terminal-checkpoint-continuity/`; permanent consumer
-test: `tests/test_kotar_terminal_checkpoint.py`. C065's real corrupt-checkpoint
-and guarded required-input restoration gates remain pending.
+`runs/iteration1283-c065-terminal-checkpoint-continuity/`; permanent consumer test: `tests/test_kotar_terminal_checkpoint.py`.
+
+Iteration1284 exercised two actual refusal/restoration gates with a persisted
+`closed_initial` checkpoint and guarded project-local PAK copies. Truncating the
+checkpoint at its guarded path caused exit2 with no stdout/session; restoring its
+original bytes at the same path allowed a fresh process to inspect Hero,
+money1000, item1019/1 and Journal482 dated `11.05.1124`. Separately, moving only
+guarded `Data/scripts.pak` away caused exit2, no admission, and named the exact
+missing path. Restoring the archive byte-exactly to that path allowed a fresh
+process to resume and inspect the same owner/Journal. All four configured
+authoritative archive hashes and all guarded copies matched before and after;
+neither private caches nor the resolver were reset/replaced. Five child-process
+records, commands, exits, stdout/stderr hashes and field checks:
+`runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json`.
+C065's checkpoint-application connection-only failure/restore/retry gate remains
+pending.
 
 Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
 only after its argument gate and with a non-null active script. The selected-reply

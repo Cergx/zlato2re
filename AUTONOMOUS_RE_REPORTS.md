@@ -54,3 +54,17 @@ Iteration1283 is PARTIAL. `replay/kotar_terminal.py` now exposes explicit closed
 
 C065 remains open. The checkpoint-application connection-only withholding/restore/retry leg and actual corrupt/truncated checkpoint plus guarded required-input refusal/exact-restoration/fresh-process retry remain unverified. No native save or whole-world parity is claimed; project incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1284, "iteration_id": "Iteration1284", "cycle_id": "RE-C065", "started_utc": "2026-10-27T07:07:36.718558+00:00"} -->
+
+<!-- re-report {"iteration": 1284, "iteration_id": "Iteration1284", "cycle_id": "RE-C065", "outcome": "partial", "body_sha256": "2fb0a0dadc00f0dd90ae762a023dfc7cf92d8b113a7dd63a8e3994ab56df5703"} -->
+# Iteration 1284 — RE-C065 checkpoint recovery gates
+
+Outcome: PARTIAL. Both planned actual-process refusal/restoration gates passed; the C065 checkpoint-application connection-only failure/restore/retry gate remains for the final interval start.
+
+The corrupt/truncated checkpoint process refused before admission (exit 2, empty stdout). The original valid checkpoint bytes were restored at the exact same guarded project path; a new process resumed `closed_initial` and inspected Hero, money1000, item1019/1 and Journal482 dated `11.05.1124`. In a separate guarded host configuration, moving only `Data/scripts.pak` away caused an exit-2 refusal with empty stdout and the exact missing path named. Restoring the archive byte-for-byte to that same configured path allowed a new process to resume and inspect the same owner/Journal. All four authoritative PAK hashes, guarded-copy hashes after restore, and pinned code hashes matched before/after. No cache reset, resolver replacement, Tk import, native game/DXWnd launch or foreign-CWD writes; the temporary foreign working directory was removed.
+
+Verification: `python tests/test_kotar_terminal_checkpoint.py` — 3 passed; `python tests/run_all.py` — all 579 passed. Acceptance record: `runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json`. Product evidence: `evidence/product-iteration-1284.json`. README updated at `replay/README.md`.
+
+Next: start Iteration1285 from the active C065 plan, exercise the connection-only checkpoint-application failure/withheld publication, restore the exact callable and prove retry. Complete the mandatory review by1285; continue according to the strategist's verified decision. Project remains incomplete; no native save/world parity is claimed.
+<!-- /re-report -->

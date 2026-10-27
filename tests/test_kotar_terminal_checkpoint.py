@@ -112,6 +112,35 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(eof.returncode, 0, eof.stdout + eof.stderr)
             self.assertEqual(_checkpoint_bytes(checkpoint), settled_bytes)
 
+    def test_corrupt_checkpoint_refuses_then_exact_restore_resumes(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-corrupt-checkpoint-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            earned = _run_terminal(
+                '1\n1\n1\nsave\nquit\n', '--checkpoint-path', checkpoint)
+            self.assertEqual(earned.returncode, 0, earned.stdout + earned.stderr)
+            saved_bytes = _checkpoint_bytes(checkpoint)
+
+            corrupt_bytes = b'{"format":'
+            with open(checkpoint, 'wb') as stream:
+                stream.write(corrupt_bytes)
+            refused = _run_terminal('', '--resume-checkpoint', checkpoint)
+            self.assertEqual(refused.returncode, 2, refused.stdout + refused.stderr)
+            self.assertEqual(refused.stdout, '')
+            self.assertIn('Kotar terminal refused:', refused.stderr)
+            self.assertEqual(_checkpoint_bytes(checkpoint), corrupt_bytes)
+
+            with open(checkpoint, 'wb') as stream:
+                stream.write(saved_bytes)
+            self.assertEqual(_checkpoint_bytes(checkpoint), saved_bytes)
+            resumed = _run_terminal(
+                'inspect\nquit\n', '--resume-checkpoint', checkpoint)
+            self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
+            self.assertIn('Restored settled phase: closed_initial.', resumed.stdout)
+            self.assertIn('Item reference 1019 count: 1', resumed.stdout)
+            self.assertEqual(_checkpoint_bytes(checkpoint), saved_bytes)
+
     def test_resume_outside_project_refuses_before_terminal_admission(self):
         outside = os.path.join(
             os.path.dirname(ROOT), 'zlato2re-outside-terminal-checkpoint.json')

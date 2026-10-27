@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "iteration": 1284,
+  "cycle_id": "RE-C065",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "title": "Checkpoint corruption and required-source recovery",
+  "status": "PARTIAL",
+  "intended_outcome": "Refuse corrupt/truncated checkpoints and real missing required packaged inputs before admission; restore exact bytes at the same guarded paths and prove fresh-process resume without fallback, cache reset or resolver replacement.",
+  "actual_result": "Both actual-process recovery gates passed. The truncated checkpoint was refused with exit2/no stdout, restored byte-exactly at the same project-local path, and successfully resumed in a fresh process. Removing only guarded Data/scripts.pak caused exit2/no admission and named the missing path; the exact archive was restored at the same path and a fresh process resumed the same checkpoint. The C065 checkpoint-application connection-only gate remains open.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "documentation": [
+    "replay/README.md: records Iteration1284 checkpoint and required-input refusal/restoration results, exact process acceptance path and the remaining C065 connection-only gate."
+  ],
+  "test_harness": [
+    "tests/test_kotar_terminal_checkpoint.py: added an actual subprocess truncated-checkpoint refusal, exact same-path byte restoration, and fresh-process resume contract.",
+    "runs/iteration1284-c065-kotar-restore-gates/acceptance.py used the existing host-path resolver, copied all four PAKs byte-identically to a guarded project-local Data directory, and launched five separate terminal processes from a fresh foreign working directory.",
+    "attempt1/acceptance.json records exact commands/stdin, exit codes, stdout/stderr paths and hashes, checkpoint/source/code pins, same-path restorations, fresh-process fields, and external working-directory cleanup."
+  ],
+  "tests": [
+    "python tests/test_kotar_terminal_checkpoint.py: 3 tests passed.",
+    "python tests/run_all.py: all 579 tests passed with no floor warnings."
+  ],
+  "verification": [
+    "Truncated bytes 7b22666f726d6174223a at the guarded resume-checkpoint path caused exit2, empty stdout and the specific 'checkpoint is not complete UTF-8 JSON' refusal; the valid checkpoint bytes/hash were restored at the exact same path, then a fresh process resumed closed_initial and inspected Hero, money1000, item1019/1 and Journal482/11.05.1124.",
+    "The guarded host config resolved Data to runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-input/Data; all four copied PAK archive hashes matched their configured authoritative source hashes before intervention.",
+    "Moving only guarded scripts.pak away caused exit2, empty stdout, no admission, and a readable refusal naming the exact guarded path. Its exact SHA-256 was restored to the same path; a fresh process with the same config/checkpoint resumed and inspected the same closed_initial owner and Journal.",
+    "All four authoritative PAK SHA-256 values matched before/after; all four guarded copies matched after restoration. The checkpoint resource-member fingerprints remained tied to the saved profile. No private cache reset, resolver replacement, Tk import, native game/DXWnd launch or foreign-cwd writes occurred; the temporary foreign cwd was removed.",
+    "Product, test and path/resolver code hashes matched before/after the acceptance run."
+  ],
+  "smoke": {
+    "script": "runs/iteration1284-c065-kotar-restore-gates/acceptance.py",
+    "transcript": "runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json",
+    "attempt": "attempt1",
+    "started_utc": "2026-10-27T07:12:56.998195+00:00",
+    "scope": "Actual fresh python -X importtime -m replay.kotar_terminal processes; all package mutation confined to guarded project-local copies; no Tk or native game/DXWnd launch.",
+    "process_exit_codes": {
+      "guarded-positive-control-before-faults": 0,
+      "truncated-checkpoint-refusal": 2,
+      "truncated-checkpoint-same-path-restored-resume": 0,
+      "required-scripts-pak-missing-refusal": 2,
+      "required-scripts-pak-same-path-restored-resume": 0
+    },
+    "processes": [
+      {
+        "name": "guarded-positive-control-before-faults",
+        "command": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-X",
+          "importtime",
+          "-m",
+          "replay.kotar_terminal",
+          "--resume-checkpoint",
+          "C:\\re\\zlato2re\\runs\\iteration1284-c065-kotar-restore-gates\\attempt1\\resume-checkpoint.json"
+        ],
+        "cwd": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1284-j5ep2ikl",
+        "host_config": "runs/iteration1284-c065-kotar-restore-gates/attempt1/host-guarded-copy.json",
+        "checkpoint_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json",
+        "pid": 19476,
+        "input": "inspect\nquit\n",
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.627,
+        "stdout_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-positive-control-before-faults.stdout.txt",
+        "stderr_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-positive-control-before-faults.stderr.txt",
+        "stdout_sha256": "0d66d35e8d5c7c0f81ce809ace33e9fce6e06d9ac76d19e5242b30040cd08f9c",
+        "stderr_sha256": "c20c4bef559897deacf8fbf72900d2d11b381f97941ee00d0ff69300ecb18c34",
+        "tkinter_imported": false,
+        "foreign_cwd_entries_after": []
+      },
+      {
+        "name": "truncated-checkpoint-refusal",
+        "command": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-X",
+          "importtime",
+          "-m",
+          "replay.kotar_terminal",
+          "--resume-checkpoint",
+          "C:\\re\\zlato2re\\runs\\iteration1284-c065-kotar-restore-gates\\attempt1\\resume-checkpoint.json"
+        ],
+        "cwd": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1284-j5ep2ikl",
+        "host_config": "runs/iteration1284-c065-kotar-restore-gates/attempt1/host-guarded-copy.json",
+        "checkpoint_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json",
+        "pid": 3188,
+        "input": "",
+        "exit_code": 2,
+        "timed_out": false,
+        "elapsed_seconds": 0.614,
+        "stdout_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-refusal.stdout.txt",
+        "stderr_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-refusal.stderr.txt",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "1ba6b37dc4cf635a4a95b6c6e9039cdbe69e26c8ac463a3a8166feb85b12c778",
+        "tkinter_imported": false,
+        "foreign_cwd_entries_after": []
+      },
+      {
+        "name": "truncated-checkpoint-same-path-restored-resume",
+        "command": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-X",
+          "importtime",
+          "-m",
+          "replay.kotar_terminal",
+          "--resume-checkpoint",
+          "C:\\re\\zlato2re\\runs\\iteration1284-c065-kotar-restore-gates\\attempt1\\resume-checkpoint.json"
+        ],
+        "cwd": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1284-j5ep2ikl",
+        "host_config": "runs/iteration1284-c065-kotar-restore-gates/attempt1/host-guarded-copy.json",
+        "checkpoint_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json",
+        "pid": 20920,
+        "input": "inspect\nquit\n",
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.566,
+        "stdout_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-same-path-restored-resume.stdout.txt",
+        "stderr_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-same-path-restored-resume.stderr.txt",
+        "stdout_sha256": "0d66d35e8d5c7c0f81ce809ace33e9fce6e06d9ac76d19e5242b30040cd08f9c",
+        "stderr_sha256": "2fc59b9314b17c28dbf83cef0148f159791113331e11152a77578409131c98d8",
+        "tkinter_imported": false,
+        "foreign_cwd_entries_after": []
+      },
+      {
+        "name": "required-scripts-pak-missing-refusal",
+        "command": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-X",
+          "importtime",
+          "-m",
+          "replay.kotar_terminal",
+          "--resume-checkpoint",
+          "C:\\re\\zlato2re\\runs\\iteration1284-c065-kotar-restore-gates\\attempt1\\resume-checkpoint.json"
+        ],
+        "cwd": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1284-j5ep2ikl",
+        "host_config": "runs/iteration1284-c065-kotar-restore-gates/attempt1/host-guarded-copy.json",
+        "checkpoint_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json",
+        "pid": 23268,
+        "input": "",
+        "exit_code": 2,
+        "timed_out": false,
+        "elapsed_seconds": 0.336,
+        "stdout_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-missing-refusal.stdout.txt",
+        "stderr_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-missing-refusal.stderr.txt",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "3aa050ebe252406a73407e30d55c2d54a4e22d2a7fbd267fe2086a3d1b8dcdf0",
+        "tkinter_imported": false,
+        "foreign_cwd_entries_after": []
+      },
+      {
+        "name": "required-scripts-pak-same-path-restored-resume",
+        "command": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-X",
+          "importtime",
+          "-m",
+          "replay.kotar_terminal",
+          "--resume-checkpoint",
+          "C:\\re\\zlato2re\\runs\\iteration1284-c065-kotar-restore-gates\\attempt1\\resume-checkpoint.json"
+        ],
+        "cwd": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1284-j5ep2ikl",
+        "host_config": "runs/iteration1284-c065-kotar-restore-gates/attempt1/host-guarded-copy.json",
+        "checkpoint_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json",
+        "pid": 21600,
+        "input": "inspect\nquit\n",
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.566,
+        "stdout_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-same-path-restored-resume.stdout.txt",
+        "stderr_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-same-path-restored-resume.stderr.txt",
+        "stdout_sha256": "0d66d35e8d5c7c0f81ce809ace33e9fce6e06d9ac76d19e5242b30040cd08f9c",
+        "stderr_sha256": "3426742afe8933b114fa663b4cc5316b84543a3a705114b9d6d0909989377c7e",
+        "tkinter_imported": false,
+        "foreign_cwd_entries_after": []
+      }
+    ],
+    "checkpoint_corruption": {
+      "status": "PASS",
+      "checkpoint_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json",
+      "initial_valid_sha256": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "truncated_bytes_hex": "7b22666f726d6174223a",
+      "truncated_sha256": "a4e54678ffcc21fb5b8e89f26ad975d3e07e9b282b211fdcf057f4ff49623e83",
+      "refusal_exit_code": 2,
+      "refusal_stdout_empty": true,
+      "refusal_specific_error": "checkpoint is not complete UTF-8 JSON",
+      "restored_same_path_sha256": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "restored_bytes_equal_original": true,
+      "fresh_process_resume_exit_code": 0,
+      "fresh_process_fields_checked": [
+        "closed_initial",
+        "Hero",
+        "money1000",
+        "item1019/1",
+        "Journal482/11.05.1124"
+      ]
+    },
+    "required_source_missing_restore": {
+      "status": "PASS",
+      "configured_host_root": "runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-input",
+      "required_source_archive": "scripts.pak",
+      "required_source_path": "runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-input/Data/scripts.pak",
+      "source_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "guarded_copy_sha256_before": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "detached_same_bytes_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "refusal_exit_code": 2,
+      "refusal_stdout_empty": true,
+      "refusal_named_exact_guarded_path": true,
+      "restored_same_path_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "fresh_process_resume_exit_code": 0,
+      "fresh_process_fields_checked": [
+        "closed_initial",
+        "Hero",
+        "money1000",
+        "item1019/1",
+        "Journal482/11.05.1124"
+      ],
+      "private_cache_reset": false,
+      "whole_resolver_replaced": false
+    },
+    "source_sha256_before": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "source_sha256_after": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "guarded_copy_sha256_before": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "guarded_copy_sha256_after": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    "code_sha256_before": {
+      "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+      "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "tests/test_kotar_terminal_checkpoint.py": "396b7a81eabe9669a3a4404dda706295b01805d687cfeea67ba1a4d011cc8dfb",
+      "tests/run_all.py": "d9eead4ee311a62eb0ff353aeec02026b10936ee35e1d2f8e545037ad02307e4"
+    },
+    "code_sha256_after": {
+      "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+      "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "tests/test_kotar_terminal_checkpoint.py": "396b7a81eabe9669a3a4404dda706295b01805d687cfeea67ba1a4d011cc8dfb",
+      "tests/run_all.py": "d9eead4ee311a62eb0ff353aeec02026b10936ee35e1d2f8e545037ad02307e4"
+    },
+    "foreign_working_directory": {
+      "path": "C:\\Users\\serfe\\AppData\\Local\\Temp\\zlato2re-c065-iter1284-j5ep2ikl",
+      "outside_project": true,
+      "empty_before": true,
+      "empty_after_each_child": true,
+      "removed_after_run": true,
+      "final_entries": []
+    },
+    "cache_reset": false,
+    "resolver_replaced": false,
+    "tk_imported": false,
+    "native_game_process_started": false
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "input_sha256": {
+    "items:items\\data\\1019.itm": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+    "items:items\\data\\812.itm": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+    "levels:levels\\lvl\\l1_3.lvl": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+    "scripts:scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+    "scripts:scripts\\inventory\\hero_items.inv": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+    "sdb:sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+    "sdb:sdb\\diary\\single_quest_lit.sdb": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16",
+    "sdb:sdb\\diary\\single_quest_tech.sdb": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+    "sdb:sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796"
+  },
+  "code_sha256": {
+    "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "tests/test_kotar_terminal_checkpoint.py": "396b7a81eabe9669a3a4404dda706295b01805d687cfeea67ba1a4d011cc8dfb",
+    "tests/run_all.py": "d9eead4ee311a62eb0ff353aeec02026b10936ee35e1d2f8e545037ad02307e4"
+  },
+  "documentation_sha256": {
+    "replay/README.md": "688b8bb20f578d013da1e15a8f399aa633a427341daab6b495f7e218096d7aeb"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1284
+  },
+  "acceptance": "RE-C065 r1/G5 remains PARTIAL after its second start. Corrupt/truncated checkpoint refusal and guarded required scripts.pak refusal/exact-restoration/fresh-process resume are proven. The checkpoint-application connection-only withholding/exact restore/retry gate remains for the final interval start and mandatory review; no native save/world parity is claimed, and the whole project remains incomplete."
+}
