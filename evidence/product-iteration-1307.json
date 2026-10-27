@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "iteration": 1307,
+  "cycle_id": "RE-C075",
+  "cycle_revision": 2,
+  "outcome": "partial",
+  "observation": "In the bounded terminal, a reunited checkpoint was saved and restored; page 15090 appeared twice, and its unoffered row was refused twice across dismissal and re-entry. This is not a native or whole-graph unreachability claim.",
+  "observer": "runs/iteration1307-c075-r2-honesty/attempt1/acceptance.json",
+  "observer_checks_passed": 11,
+  "observer_checks_total": 11,
+  "limitations": "The observer did not capture child PIDs or all command streams, pin itself, or compare all represented fields. The original integrated C075 r2 acceptance remains open. Iteration1306's broad missing-arms-closed claim is superseded: its atomic failure arm used private session methods instead of ordinary stdin.",
+  "verification": "python -B -m unittest tests.test_zemfira_terminal tests.test_rl5_checkpoint: 40 tests passed",
+  "state_integrity": {
+    "recorded_at_iteration": 1307,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

@@ -1479,16 +1479,21 @@ writes `HeroHasParty=2.0`), and may dismiss/walk/talk again while the
 same-process save retry, and guarded required-source restore keep working.
 Exact acceptance: `runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json`.
 
-Iteration1306 (RE-C075 r2) adds no new product behavior; it completes the
-r1 review's missing arms on the same tree. An ordinary
-code0→code1/retained-flag1→900 route saves while absent and a distinct
-fresh reader reunites with the order intact (full writer/file/reader
-field comparison). An ordinary progressed-save `os.replace` disconnect
-preserves snapshot/bytes/cleanup before same-process retry and fresh
-read. Guarded `scripts.pak` refusal, byte-exact same-path restore, and
-fresh reunion all run under the same `ZLATO2RE_AUTHORITATIVE_ZLATO2`
-override. Exact acceptance:
+Iteration1306 (RE-C075 r2) exercised code0→code1/retained-flag1→900
+and a fresh reader, plus an atomic `os.replace` failure and guarded-source
+recovery. **Superseded qualification:** the fault arm called private session
+methods rather than ordinary stdin, and the observer did not compare every
+represented field or capture all required child identities and inputs.
+The original integrated acceptance remains open. Historical observer:
 `runs/iteration1306-c075-r2-arms/attempt1/acceptance.json`.
+
+Iteration1307 exercised the post-reunion settled save/read boundary.
+In the bounded terminal, `15090` offers no reply: after dismissal and
+re-entry, it appears again, and two attempts to select row 1 were refused.
+This establishes no route to a second `900` through those supported
+controls; it does not establish native or whole-graph unreachability.
+The observer did not compare every represented field or capture process IDs.
+Run evidence: `runs/iteration1307-c075-r2-honesty/attempt1/acceptance.json`.
 
 
 

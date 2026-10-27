@@ -11,6 +11,7 @@
   "implemented_port_behavior": "No product change: Iteration1303 support already covers all boundaries. One new retained-absence regression.",
   "intended_outcome": "Complete the r1 review missing arms: code0->code1-retained absence, ordinary publication refusal/retry, same-env guarded refusal/restore/reunion.",
   "iteration": 1306,
+  "acceptance_qualification": "SUPERSEDED completeness claim: fault arm invoked private session methods rather than ordinary stdin; observer did not compare all represented fields or retain all required child identities and input pins. The integrated C075 r2 acceptance remains open. The 14 checks are narrower observations, not proof that all review arms closed.",
   "limits": "Calculated PORT_ONLY only; no native runtime/identity/save/world parity.",
   "outcome": "completed",
   "schema": 1,

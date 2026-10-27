@@ -183,3 +183,13 @@ checkpoint 19). Product evidence: `evidence/product-iteration-1306.json`.
 Proposed action: Iteration1306 completed; RE-C075 r2 at 4/10, 1/3. Whole
 project incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1307, "iteration_id": "Iteration1307", "cycle_id": "RE-C075", "started_utc": "2026-10-27T22:36:17.790114+00:00"} -->
+
+<!-- re-report {"iteration": 1307, "iteration_id": "Iteration1307", "cycle_id": "RE-C075", "outcome": "partial", "body_sha256": "b2be1bf662bb3850178b2f757bacd5a4d90ac942e738ed51d6724d13f8aeb993"} -->
+# Iteration1307 — RE-C075 r2
+
+Partial: an ordinary CLI writer saved an absent code0/flag1 checkpoint; a separate CLI invocation reunited, dismissed and saved the one-member repeat boundary; another invocation restored it. Two attempts to select the unoffered row at page 15090 were refused, with dismissal/re-entry returning to the same page. This is a bounded terminal result, not proof of native or whole-graph unreachability.
+
+Attempt1 reports 11/11 observer checks and retained streams at `runs/iteration1307-c075-r2-honesty/attempt1/acceptance.json`. The observer checks only a subset of represented movement fields; it does not record child PIDs, all command streams, or the executing observer pin. Therefore it does not satisfy the integrated r2 acceptance. Focused terminal/checkpoint suites: 40 tests passed. No product change; README documents the bounded observation. Preserve the start and prior reports. Remaining: one integrated acceptance with actual stdin save fault at atomic publication, complete immediate snapshots, same guarded configuration, full field comparisons, child identities and pre/post pins, per active plan. Calculated PORT_ONLY; no native parity claimed.
+<!-- /re-report -->
