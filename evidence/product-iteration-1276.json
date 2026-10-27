@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "iteration": 1276,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "title": "Foreground-free r2 legs: ablation + guarded refusal matrix",
+  "status": "PARTIAL",
+  "intended_outcome": "r2 sub-gates that need no foreground: publication ablation, refusal/retry.",
+  "actual_result": "Headless-Tk legs pass (withdrawn root, zero input, zero foreground): positive publication of slot0 identity to live Treeview values + Label; ablation blanks identity while technical metadata stays usable, exact delete+republish restores full text; guarded-copy matrix: corrupted slot1 refuses NAMED, exact same-path restore re-reads identical identity, removed slot0 absent without leaking into other rows, authoritative tree byte-identical throughout. Session still attended — real-click observer retry stays gated. Ablation is model-level, not widget-click-path; recorded honestly as intermediate, not consumer acceptance.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "tests/test_save_r2_legs.py"
+  ],
+  "tests": [
+    "3/3 new",
+    "save regression 54/54"
+  ],
+  "acceptance": "unit-level only; GUI observer retry pending unattended session",
+  "remaining_limits": "target-gated clicks, close/reopen matrix, host/pin discipline still need foreground",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1276
+  }
+}

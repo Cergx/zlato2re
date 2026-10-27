@@ -125,3 +125,22 @@ Evidence `product-iteration-1274.json`. N=3 interval complete; review due.
   ]
 }
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1276, "iteration_id": "Iteration1276", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:50:16.523584+00:00"} -->
+
+<!-- re-report {"iteration": 1276, "iteration_id": "Iteration1276", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "372e5cae5add28e673f0f782728c8536a47b47e7fd359f472bc633c02e86b244"} -->
+# Iteration1276 — RE-C063 r2/G5 — PARTIAL (foreground-free legs)
+
+Durable begin `2026-10-27T03:50:16Z`, second r2 start (5/10 cycle).
+
+## Legs (headless Tk, no input, no foreground)
+
+- Positive publication to live widget values.
+- Ablation: blanked identity, technical intact, exact restore.
+- Guarded refusal matrix: corrupt/refuse/restore/remove/intact-auth.
+
+3/3 new tests; save regression 54/54. Session still attended, so the
+real-click observer retry remains gated. These legs are intermediate, not
+consumer acceptance. Evidence `product-iteration-1276.json`.
+No production change; no save writes.
+<!-- /re-report -->
