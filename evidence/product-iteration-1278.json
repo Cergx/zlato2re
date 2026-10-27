@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "iteration": 1278,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 3,
+  "global_milestone": "G5",
+  "title": "Background-safe observer completion (code, headless-verified)",
+  "status": "PARTIAL",
+  "intended_outcome": "r3 step 1: finish missing observer dependencies without foreground.",
+  "actual_result": "Hardened the retained 1275 observer into runs/iteration1278-c063-r3-observer/acceptance.py: image identity (whole-client hash+size) joined to HWND/PID/TID/title; per-event check_identity refusal on every click/wheel/row with post-event drift abort; scroll/row/click helpers gated; consumed-input pins (10 saves + 2 evidence refs) recorded before use; publication ablation leg joined in-drive (blank/loss/technical-intact/exact restore/reselect); guarded-copy refusal leg joined in-drive (named refusal, exact restore, auth byte-identical); no ungated acceptance clicks remain. Headless-verified (pins, identity helpers, leg structure); full GUI run still needs unattended foreground and is NOT claimed.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "tests": [
+    "save regression 54/54 (tree unchanged)"
+  ],
+  "acceptance": "code-complete, headless-verified; GUI run pending unattended session",
+  "remaining_limits": "GUI execution + host continuation + early-review check remain for 1279",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1278
+  }
+}

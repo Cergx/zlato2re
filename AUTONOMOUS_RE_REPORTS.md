@@ -168,3 +168,24 @@ of the observer.
 N=3 interval complete; mandatory review due. No tree change; no save writes.
 Evidence `product-iteration-1277.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1278, "iteration_id": "Iteration1278", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:56:49.068755+00:00"} -->
+
+<!-- re-report {"iteration": 1278, "iteration_id": "Iteration1278", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "5a09bc1208f4add582e147eb6e492a0284a20447aaa9fd11106824456341e3bf"} -->
+# Iteration1278 — RE-C063 r3/G5 — PARTIAL (observer completion, no GUI run)
+
+Durable begin `2026-10-27T03:56:49Z`, first r3 start (7/10 cycle).
+
+## Completion (background-safe, headless-verified)
+
+- Per-event identity: HWND/PID/TID/title + whole-client image hash/size;
+  `check_identity` refusal pre-event, drift abort post-event, on every
+  click/wheel/row. No ungated acceptance clicks remain.
+- Pins: 10 saves + 2 evidence refs recorded before use.
+- Ablation leg joined in-drive; refusal leg joined in-drive with same-path
+  restore + auth-intact check.
+
+Helpers + leg structure verified headlessly; regression 54/54. The full GUI
+route was NOT run (session attended) and is not claimed. Evidence
+`product-iteration-1278.json`. One r3 start remains (1279).
+<!-- /re-report -->
