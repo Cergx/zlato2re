@@ -1,0 +1,12 @@
+{
+  "iteration": 1262,
+  "cycle": "RE-C062 r1/G2",
+  "goal": "Discriminating native command-time movement experiment in L1_3 slot0",
+  "steps": [
+    "Load slot0 (L1_3) via _native_menu_input with same 3-click prefix as 1259",
+    "Read-only same-actor world position via Server player[0]->registry join",
+    "Two delivered movement commands + one blocked/rejected command",
+    "Capture command-time query/response, terrain inputs, settled outputs"
+  ],
+  "gates": ["slot0 SHA pinned", "same-instance actor join", "foreground owned", "cleanup verified"]
+}

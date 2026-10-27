@@ -1,0 +1,48 @@
+
+  # i1262: read-only actor join + command-time occupancy frame + bounded commands.
+  _h = C.WinDLL('kernel32', use_last_error=True).OpenProcess(0x410, False, game_pid)
+  if not _h:
+      raise RuntimeError('read-only OpenProcess failed')
+  try:
+      _join = actor_join(_h)
+      manifest['i1262_actor_join'] = _join
+      save()
+      _frame = occupancy_frame(_h)
+      manifest['i1262_command_time_frame'] = {
+          'frame_key': _frame['frame_key'], 'bounds': _frame['bounds'],
+          'width': _frame['width'], 'height': _frame['height'],
+          'nav_identity': _frame['nav_identity'], 'route': _frame['route']}
+      save()
+      _start = tuple(_join['current_cell'])
+      _outcomes = []
+      for _n, _t in enumerate([(_start[0] + 1, _start[1]), (_start[0], _start[1] + 1)]):
+          _outcomes.append(ground_command(_h, hwnd, _t, 'i1262-delivered-%d' % _n))
+          save()
+          time.sleep(2)
+      _outcomes.append(ground_command(_h, hwnd, (_start[0] + 60, _start[1] + 60), 'i1262-blocked-far'))
+      save()
+      manifest['i1262_commands'] = _outcomes
+      save()
+      _esc = menu._send_scan('ESC', 1)
+      manifest['i1262_esc_dismiss'] = _esc
+      save()
+      time.sleep(2)
+      _post_esc = route_mod.capture(_h, 'i1262-post-esc')
+      manifest['i1262_post_esc_cell'] = _post_esc['server']['route']['current_cell']
+      save()
+      _retry = ground_command(_h, hwnd, (_start[0] + 1, _start[1]), 'i1262-retry-post-esc')
+      manifest['i1262_retry'] = _retry
+      save()
+      _settle_row = settled(_h, 'i1262-settle', timeout=15)
+      manifest['i1262_settled_cell'] = _settle_row['server']['route']['current_cell']
+      save()
+  finally:
+      C.WinDLL('kernel32', use_last_error=True).CloseHandle(_h)
+  (run / 'samples.json').write_text(json.dumps(
+      {'samples': samples, 'errors': errors,
+       'instrumentation': 'ReadProcessMemory only; no debugger, breakpoint or process writes'},
+      ensure_ascii=False, indent=2), encoding='utf-8')
+  (run / 'commands.json').write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding='utf-8')
+  (run / 'world-frames.json').write_text(json.dumps(
+      {'identity': route_mod.nav_identity, 'frames': route_mod.world_frames},
+      ensure_ascii=False, indent=2), encoding='utf-8')

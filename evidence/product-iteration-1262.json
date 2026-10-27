@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "iteration": 1262,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "L1_3 slot0 native command-time movement discrimination",
+  "status": "PARTIAL",
+  "intended_outcome": "Same-actor position, independent mapping, two delivered + one blocked command in freshly gated L1_3 slot0.",
+  "actual_result": "One bounded disposable slot0 run loaded the pinned L1_3 fixture, joined Server player[0]->registry actor entity 22 (vtable 0x1408e4a8) to Client selected ID 22 in the same instance, and captured one command-time occupancy frame (348x348, key 0dfc4a3d...). Two adjacent ground commands were REJECTED while the indoor Kotar trigger dialogue was open (destination stayed [0,0]); after one delivered ESC dismissal the actor auto-moved [279,71]->[287,80], and a retried adjacent command was ACCEPTED with destination [280,71], mid-flight cell [282,76], settled cell [280,71]. Far command correctly rejected offscreen. This discriminates dialogue-blocked rejection from terrain rejection and proves ordinary delivered ground movement in L1_3 slot0 with a same-instance actor/position join.",
+  "new_executable_behavior": false,
+  "native_runtime": {
+    "run_dir": "runs/iteration1262-c062-native-discrimination/live-run",
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "actor_join": {
+      "entity_id": 22,
+      "vtable": "0x1408e4a8",
+      "position": [
+        3354,
+        643
+      ],
+      "cell": [
+        279,
+        71
+      ],
+      "selected_match": true
+    },
+    "command_time_frame": {
+      "key": "0dfc4a3d6b303cbbeec36630c3be1dc0534ad7d17b1e67502d6b32ba6230a61e",
+      "size": [
+        348,
+        348
+      ]
+    },
+    "rejected_while_dialogue_open": [
+      {
+        "target": [
+          280,
+          71
+        ]
+      },
+      {
+        "target": [
+          279,
+          72
+        ]
+      }
+    ],
+    "esc_dismissal": {
+      "scancode": "0x01",
+      "events": 2
+    },
+    "auto_move_after_esc": {
+      "from": [
+        279,
+        71
+      ],
+      "to": [
+        287,
+        80
+      ]
+    },
+    "accepted_retry": {
+      "target": [
+        280,
+        71
+      ],
+      "mid_cell": [
+        282,
+        76
+      ],
+      "settled": [
+        280,
+        71
+      ]
+    },
+    "cleanup_ok": true,
+    "owned_orphans_absent": true,
+    "input_integrity": {
+      "authoritative_zlato2": true,
+      "authoritative_dxwnd": true,
+      "legacy_zlato2": true
+    }
+  },
+  "remaining_limits": "Producer attribution (terrain vs occupancy vs dialogue-gate query path) unresolved; only one delivered command; no Kotar use/owner/Journal integration yet; no port change.",
+  "artifacts": {
+    "iteration_report": "runs/iteration1262-c062-native-discrimination/iteration-report.md",
+    "manifest": "runs/iteration1262-c062-native-discrimination/live-run/runtime-observation.json",
+    "commands": "runs/iteration1262-c062-native-discrimination/live-run/commands.json",
+    "world_frames": "runs/iteration1262-c062-native-discrimination/live-run/world-frames.json",
+    "driver": "runs/iteration1262-c062-native-discrimination/drive.py"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1262
+  }
+}

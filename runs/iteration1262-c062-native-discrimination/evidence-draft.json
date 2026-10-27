@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "iteration": 1262,
+  "cycle": "RE-C062 r1/G2",
+  "status": "PARTIAL",
+  "native_run": "runs/iteration1262-c062-native-discrimination/live-run",
+  "slot0": {"sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438", "pinned": true},
+  "actor_join": {"entity_id": 22, "vtable": "0x1408e4a8", "position": [3354, 643], "cell": [279, 71], "selected_match": true},
+  "command_time_frame": {"key": "0dfc4a3d6b303cbbeec36630c3be1dc0534ad7d17b1e67502d6b32ba6230a61e", "size": [348, 348], "route_initialized": 0},
+  "commands": [
+    {"target": [280, 71], "status": "rejected_no_destination", "dest": [0, 0], "cell_unchanged": [279, 71]},
+    {"target": [279, 72], "status": "rejected_no_destination", "dest": [0, 0], "cell_unchanged": [279, 71]},
+    {"target": [339, 131], "status": "rejected_offscreen"}
+  ],
+  "dialogue_block": "Kotar panel visible post-command: 'Верховный Жрец Котар: Не задерживайся здесь.' / '1. Да, учитель...'",
+  "cleanup": {"ok": true, "orphans_absent": true, "inputs_intact": true},
+  "limit": "No delivered movement; indoor trigger dialogue blocks ground commands. Producer discrimination inconclusive."
+}
