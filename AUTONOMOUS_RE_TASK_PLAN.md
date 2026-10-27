@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C075","revision":1,"status":"active","type":"Foreground-free absent-companion checkpoint and authored reunion continuation","global_milestone":"G5","baseline_iteration":1302,"review_baseline":1302,"N":4,"latest_review":"reviews/review-RE-C074-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C075","revision":2,"status":"active","type":"Foreground-free absent-companion checkpoint and authored reunion continuation","global_milestone":"G5","baseline_iteration":1302,"review_baseline":1305,"N":3,"latest_review":"reviews/review-RE-C075-r1.md"} -->
 
 # RE-C075 — Save while the companion is absent; resume and reunite
 
@@ -12,9 +12,11 @@ camera talk to execute the source15090 add-back exactly once without losing
 the retained order. This is one new persistence/party-continuation capability,
 not another order-menu row, native AI or a new consumer.
 
-C075r1/G5/N4,baseline/review1302,zero starts/reports;first1303,reviewby1306 or
-earlier on achieved outcome under existing policy. N is a maximum,not a quota;
-hard max10 unique substantive starts including failed/interrupted work.
+C075r2/G5/N3,original baseline1302,review baseline1305;EXTEND SAME outcome.
+Preserve COMPLETED starts/reports1303/1304/1305,none unfinished/failed;3/10
+cycle,seven ceiling starts remain. R1 consumed3/4,NOT4/4;no fictitious fourth start.
+New interval0/3,first1306,reviewby1308 or earlier on achieved outcome.
+N is a maximum,not a quota;hard max10 unique starts including failed/interrupted.
 Required source/boundary,shared codec/caller work,implementation and actual
 intended-consumer verification form ONE outcome. No cycle/start per query,
 fixture,harness arm or missing edge. Default may repair local observers and
@@ -29,7 +31,52 @@ observer failures,attempt3 pre-stabilization pass and attempt4 corrected
 preliminary assertion retained. Parent focused17/full598 recorded,not reviewer
 reruns or speedup. Calculated PORT_ONLY;whole project incomplete.
 
-## Necessary producers and concrete missing capability
+## R1 review: supported capability, original acceptance still open
+
+1303 implemented absent-companion persistence in the shared codec,terminal and
+viewer writer. Recorded1303 attempt3=24/24,1304 attempt1=20/20,1305 attempt1=14/14;
+these are narrower process/helper observations,not completed cycle acceptance.
+Supported:absent code0/flag1 and code1/no-flag save/read/reunion,old one-member
+and post-reunion checkpoints,invalid-boundary refusal,absent walk/pan/follow.
+1305 progressed absence:cell[57,69],camera[176,312],1255bytes,SHA-256
+0811b79145c573ebb2c0969a3b1cc38dc7400f8680efc6d9239363d3eb3b547d.
+Parent full601/full603/focused39 recorded;no reviewer rerun or optimization.
+
+Complete the ORIGINAL acceptance groups below,prioritizing these missing parts:
+
+- Reach code0→code1/retained-flag1→900 absence through ordinary commands,save
+  and resume/reunite in a DISTINCT fresh consumer. Code1/no-flag is useful
+  extra coverage,not a substitute. Compare ALL represented writer/file/reader
+  fields and fresh local counters;do not rely only on success substrings.
+- The1303 fault arm directly calls private session methods,never walks/pans
+  there,and replaces the WHOLE save_checkpoint before the real writer runs.
+  Exercise ordinary stdin save at an actually progressed absent boundary;
+  disconnect ONLY actual atomic publication after real temporary creation,
+  capture FULL immediate snapshots/good bytes/temporary cleanup,restore EXACT
+  callable and retry SAME ordinary save in SAME process,then FRESH reader.
+  Retain a run-local observer;no product telemetry or broad fault framework.
+- The1303 refused loader uses a guarded-source environment,but its fresh retry
+  uses run_cli's default os.environ,not that override. Preserve the same explicit
+  guarded configuration for refusal,EXACT SAME-path restoration and FRESH
+  absent checkpoint/read/current-marker reunion. No private-cache reset.
+- Join the supported routes and missing arms on ONE finite revision. Pin the
+  executing attempt observer and actual consumed product/config/name/save/PAK/
+  movement/terrain/occupancy inputs BEFORE FIRST and AFTER LAST child;three
+  product modules plus three TEST files labelled observer are insufficient.
+  Retain actual argv/PIDs/stdin/stdout/stderr/exits,full fault snapshots,
+  callable identity,checkpoint/source digests and finalizer EXIT. Persist
+  resource fingerprints,not just names and a transient equality result.
+
+Reuse the existing successful1302/1301 actual-process/pin helpers/conventions;
+repair local observer code and consolidate arms without a new framework.
+The bottleneck is acceptance fragmentation,not a demonstrated product fault:
+one implementation start followed by two acceptance-only starts. Do not
+manufacture a start per arm or require new native research for this outcome.
+15090 sticks while HeroHasParty=2.0;another900 removal is required ONLY where
+actually source-reachable. Establish/report that boundary honestly,no seeding
+or invented choice. No forced product change if existing behavior passes.
+
+## Necessary producers and implemented dependency contract
 
 - `replay/zemfira_terminal.py`: ordinary6645→899/900 already removes the named
   companion,writes session repeat4 and closes. Subsequent source15090 adds one
@@ -37,21 +84,19 @@ reruns or speedup. Calculated PORT_ONLY;whole project incomplete.
   Derive the EXACT reached overrides before/after first and repeated removal
   from actual packaged source/shared effect and live snapshots;do not assume
   the stored configured party scalar equals current active membership.
-- `_checkpoint_reentry_kind` currently demands a one-member roster and named
-  code0/1;`_restore_checkpoint` also requires equality with admitted members.
-  Distinguish configured initial admission from legitimate session absence,
-  preserving configured-source identity checks and fresh-process counters.
+- `_checkpoint_reentry_kind` now admits empty/singleton named rosters with
+  supported code0/1 and flags;`_restore_checkpoint` distinguishes session absence
+  from configured initial membership. Preserve configured-source identity and
+  fresh-process counters;no need to reimplement the1303 admission change.
   Reuse `_reentry_kind`,staged entry/effects and current-camera talk;do not
   force an add-back to make the absent checkpoint admissible.
-- `replay/rl5_checkpoint.py` BOTH `_document` and `_session_from_json` reject
-  retained policy/flag keys outside the active roster. The live terminal
-  deliberately retains this state. Resolve that shared semantic dependency
-  explicitly before claiming support;do not drop inactive orders or bypass
-  decode. Existing schema2 fields can represent roster separately from named
-  policy maps;prefer a bounded supported identity/boundary contract over a
-  new codec,parallel saved-state sidecar or permissive arbitrary off-roster data.
-  Inspect/migrate every affected writer,reader and behavioral test;retain valid
-  old one-member code1/no-flag,code0/flag1 and code1/flag1 checkpoints.
+- `replay/rl5_checkpoint.py` BOTH `_document` and `_session_from_json` now
+  retain policies/flags for the admitted named identity even off-roster and
+  reject foreign roster/policy identities. Keep schema2 roster separate from
+  named policy maps;the terminal applies the stricter source-close semantics.
+  Preserve affected writer/reader behavior,including the1303 viewer writer
+  change and old one-member code1/no-flag,code0/flag1 and code1/flag1 checkpoints.
+  No parallel codec,sidecar,decode bypass or arbitrary off-roster admission.
 - Existing `party.py` AllyPolicyState/readback,named scoped command and
   `input_play.apply_zemfira_branch`/resource identity producers. Code0 is not
   absent;code1 after0 retains supported flag1. FLEE/readback is not actor motion.
@@ -131,17 +176,21 @@ STOP/pause/mode/single-primary/ownership/selected native driver/accounting/
 reporting stand. Only operator clears STOP;no role/config/driver/security change.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;LOOP unchanged.
 
-Latest review:`reviews/review-RE-C074-r1.md`.
-Verbatim final C074r1 plan/ALL canonical starts/reports and honest closure:
-`reviews/archive/RE-C074/task-plan-r1.md`,
-`reviews/archive/RE-C074/iteration-reports.md`,
-`reviews/archive/RE-C074/closure.json`.
-Offline check:`reviews/archive/RE-C074/review-verification-r1.json`.
-Recovery:`reviews/transitions/RE-C074-to-RE-C075.pre-transition.json`.
-Ready genuine-cycle receipt LAST:`reviews/transitions/RE-C074-to-RE-C075.json`.
-ONE closed-C074 reporter input:`reviews/archive/RE-C074/reporter-inputs.json`.
-Default verifies actual @slow bridge and transition,aligns factual Iteration1302/
-ONE NEXT,activates,then verifies/acknowledges ONE closed-C074 @task reporter
-BEFORE begin1303. Review stays pending until actual receipt/result verified.
-Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,apply,dispatch,
-start RE,run tests/builds/game or stage/commit. Whole project incomplete.
+Latest review:`reviews/review-RE-C075-r1.md` (`extend_budget`,cycle remains open).
+Verbatim superseded r1 plan/ALL pre-edit starts/reports and revision closure:
+`reviews/archive/RE-C075/task-plan-r1.md`,
+`reviews/archive/RE-C075/iteration-reports-through-r1.md`,
+`reviews/archive/RE-C075/revision1-closure.json` (`cycle_closed:false`).
+Offline verification:`reviews/archive/RE-C075/review-verification-r1.json`.
+Recovery:`reviews/transitions/RE-C075-r1-to-r2.pre-revision.json`.
+Ready revision receipt LAST:`reviews/transitions/RE-C075-r1-to-r2.json`.
+Default verifies actual @slow bridge and `verify-revision`,keeps factual
+Iteration1305 and all three COMPLETED reports,compacts duplicate Current NEXT
+to ONE r2/G5/N3 entry,original baseline1302/review1305,3/10 consumed,0/3 new
+interval,first1306/by1308,then `revise` BEFORE begin1306. Correct the erroneous
+N4-spent claim;cycle acceptance remains open. No `activate`,REPORTS reset,
+closed-cycle reporter or new result block. C074 reporting remains acknowledged.
+REPORTS metadata only;all starts/report bodies and historical preamble retained.
+Review stays pending until actual receipt/result verified. Reviewer does not
+edit STATE/status/RESULTS_RU/code/evidence,apply,dispatch,start RE,run tests/
+builds/game or stage/commit. Whole project incomplete.

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C075",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305
+  ],
+  "counted_cycle_starts": 3,
+  "active_reports_reset": false,
+  "reporter_required": false,
+  "prior_active_plan_sha256": "1d13b7416756b7121cd6abc83f20194edc19ae7d8f3b78ad8285b8d3de9f61b1",
+  "prior_active_reports_sha256": "5d09d3d9327f07c6d35a78b05b80d745a8326bfb347fc552c47d20bfe997331a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r1.md",
+      "sha256": "1d13b7416756b7121cd6abc83f20194edc19ae7d8f3b78ad8285b8d3de9f61b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports-through-r1.md",
+      "sha256": "5d09d3d9327f07c6d35a78b05b80d745a8326bfb347fc552c47d20bfe997331a"
+    }
+  ],
+  "archive_bytes_verified_before_replacement": true,
+  "review_path": "reviews/review-RE-C075-r1.md",
+  "review_sha256": "ab0f57bc0c38aa668c47192c07a6c440921b10ddec3070518ba6fbd8c5742a6d",
+  "disposition_path": "reviews/archive/RE-C075/revision1-closure.json",
+  "disposition_sha256": "c1279115f42d6dc34e179691ee5d808e97c2578a024bd71fc99b57f49063ddf8",
+  "next_review_baseline": 1305,
+  "next_review_budget": 3,
+  "application_owner": "default",
+  "application_performed": false,
+  "recovery_instruction": "Resume this same r1-to-r2 extension from byte-identical archives. Preserve original baseline1302 and all three starts/reports. Reports metadata only; no reset, cycle close, rename, activate or reporter. Default verifies actual specialist bridge and ready revision receipt, aligns factual Iteration1305 and sole NEXT, then revise before1306."
+}

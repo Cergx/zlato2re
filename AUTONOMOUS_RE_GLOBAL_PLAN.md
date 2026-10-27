@@ -516,28 +516,39 @@ PORT_ONLY;FLEE/readback is not downstream actor AI. Native identity/save/world/
 GUI parity unclaimed;all prior verdicts stand. Review:reviews/review-RE-C074-r1.md;
 verbatim final plan/all reports/closure:reviews/archive/RE-C074/.
 
-**Selected RE-C075r1/G5,N4**,baseline/review1302,zero starts/reports;first1303,
-reviewby1306 or earlier on achieved outcome. DISTINCT next player capability:
-save AFTER authored900 removal with companion actually absent and named order/
-flag retained;FRESH ordinary reader restores that absence,walks/pans and uses
-CURRENT marker talk for source15090 exactly-one add-back without order loss.
-Terminal checkpoint roster guards and BOTH shared rl5_checkpoint encode/decode
-off-roster-policy checks are actual required dependencies. Resolve supported
-named retained-state/boundary semantics consistently across shared callers,
-preserving old valid checkpoints and strict resource/profile admission;do not
-drop inactive orders,force re-add before save,seed state or add a parallel codec.
-Cover code0/flag1,code1/retained-flag,repeated removal/nonempty overrides,old
-one-member continuation,earned-live writer refusal/EXACT callable/SAME-save
-retry and guarded actual-source refusal/EXACT restoration/FRESH reunion in one
-finite pre-first/post-last consumer pin envelope. No new consumer/framework,
-native AI/save/world claim or renamed C034/C038/C041/C042 acceptance.
-Ready genuine-cycle receipt:reviews/transitions/RE-C074-to-RE-C075.json.
-Default verifies actual @slow bridge/transition,aligns ONE NEXT at1302,activates,
-then verifies/acknowledges ONE closed-C074 @task reporter BEFORE1303.
-Reporter inputs:reviews/archive/RE-C074/reporter-inputs.json. Review stays
-pending until actual receipt/result verify;reviewer does not apply/dispatch or
-edit STATE/status/RESULTS_RU. LOOP/role/driver/STOP unchanged;no user-only
-prerequisite/new approval;UA IDs retained. Optimization UNMEASURED;project incomplete.
+**Selected RE-C075r2/G5,N3**,original baseline1302,review baseline1305;
+EXTEND SAME outcome,acceptance_met:false,cycle_closed:false,project incomplete.
+Preserve three COMPLETED starts/reports1303–1305,none unfinished/failed;
+3/10 cycle,r1 used3/4 NOT4/4,new interval0/3,first1306/reviewby1308 or achieved
+outcome. The real absent-companion capability is implemented:shared codec/
+terminal/viewer writer retain admitted named orders off-roster;code0/flag1
+and code1/no-flag absence/reunion,post-reunion/old member checkpoints and
+absent walk/pan/follow supported. Declared24/24,20/20,14/14 are narrower
+observers,not completed ORIGINAL acceptance. Parent full601/full603/focused39
+recorded,not reviewer reruns. Seven current checkpoint digest entries match;
+nine product comparisons match,earlier test-pin drift disclosed in review.
+
+Complete original retained-code1/flag1 absent writer/FRESH reader and ALL
+represented-state comparisons;progressed ordinary SAME-process save failure
+through real atomic publication/temp cleanup/EXACT callable restore/SAME-save
+retry;guarded source refusal/EXACT SAME-path restore/FRESH reunion using SAME
+explicit guarded configuration;and ONE joined finite full product/ACTUAL
+observer/input pin envelope with structured child identity/streams/exits.
+1303's helper-level whole-writer replacement is narrower;its guarded fresh
+retry reverts to default environment.1305's three positive children omit the
+recovery arms;test files are not the executing observer. Fix local harness/
+coverage without a framework,new native dependency or forced product change.
+No renamed cycle per missing edge.15090 sticking is not another900 removal;
+repeat removal required only where actually source-reachable,no seeding.
+
+Review:reviews/review-RE-C075-r1.md;verbatim r1 plan/reports and revision-only
+closure:reviews/archive/RE-C075/. Ready in-cycle receipt LAST:
+reviews/transitions/RE-C075-r1-to-r2.json. Default verifies actual @slow bridge/
+verify-revision,aligns factual1305/ONE NEXT,then revise before1306;NEVER activate,
+reset reports or dispatch closed-cycle reporter. C074 reporting stays settled.
+Calculated CAPTURED/ADMITTED/PORT_ONLY;no native identity/AI/save/world/GUI
+claim or prior-verdict upgrade. No user-only prerequisite/new approval;
+UA IDs retained,LOOP/role/driver/STOP unchanged. Optimization UNMEASURED.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

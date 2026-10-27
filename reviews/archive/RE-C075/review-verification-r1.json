@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "kind": "strategist_offline_revision_verification",
+  "cycle_id": "RE-C075",
+  "decision": "extend_budget",
+  "checks": {
+    "verbatim_r1_plan_archive": true,
+    "verbatim_pre_revision_reports_archive": true,
+    "active_reports_changed_only_metadata": true,
+    "all_three_start_report_pairs_preserved": true,
+    "original_five_acceptance_groups_byte_identical": true,
+    "protected_owner_product_test_evidence_hashes_unchanged": true,
+    "seven_recorded_checkpoint_digests_match": true,
+    "final_progressed_absence_and_reunion_streams_parsed": true,
+    "guarded_scripts_current_bytes_match_configured_authoritative": true,
+    "guarded_held_aside_path_absent": true
+  },
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305
+  ],
+  "interval_accounting": {
+    "r1_consumed": 3,
+    "r1_N": 4,
+    "r1_exhausted": false,
+    "r2_review_baseline": 1305,
+    "r2_N": 3,
+    "cycle_count": 3,
+    "cycle_hard_max": 10
+  },
+  "reviewed_artifacts": [
+    {
+      "path": "runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json",
+      "sha256": "65a096a3a30c1b351db7fb59647722a11ba291e4d31958307641fbc89f0a3f61",
+      "declared_checks": 24,
+      "declared_true": 24,
+      "product_pin_pre_post_equal": true,
+      "observer_pin_pre_post_equal": true,
+      "current_pin_comparisons": [
+        {
+          "path": "replay\\zemfira_terminal.py",
+          "matches": true
+        },
+        {
+          "path": "replay\\rl5_checkpoint.py",
+          "matches": true
+        },
+        {
+          "path": "replay\\input_play.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\test_zemfira_terminal.py",
+          "matches": false
+        },
+        {
+          "path": "tests\\test_rl5_checkpoint.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\run_all.py",
+          "matches": false
+        }
+      ],
+      "checkpoints": [
+        {
+          "path": "runs/iteration1303-c075-absent-boundary/attempt3/absent-code0.json",
+          "sha256": "7bf786aef522f63c0cbc10bbd8108f6d380d09eb7ea0d528a32f004e78fa216a",
+          "matches": true,
+          "bytes": 1234
+        },
+        {
+          "path": "runs/iteration1303-c075-absent-boundary/attempt3/absent-code1.json",
+          "sha256": "5bef3a55288c41f30e7e09c919e11b7e3e16451c370f79d2c7cd19287d0da386",
+          "matches": true,
+          "bytes": 1213
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1304-c075-gap-closure/attempt1/acceptance.json",
+      "sha256": "04301739b465526becbefd3ebb336c9621a8e3c692cd57c7b797027420ec70b7",
+      "declared_checks": 20,
+      "declared_true": 20,
+      "product_pin_pre_post_equal": true,
+      "observer_pin_pre_post_equal": true,
+      "current_pin_comparisons": [
+        {
+          "path": "replay\\zemfira_terminal.py",
+          "matches": true
+        },
+        {
+          "path": "replay\\rl5_checkpoint.py",
+          "matches": true
+        },
+        {
+          "path": "replay\\input_play.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\test_zemfira_terminal.py",
+          "matches": false
+        },
+        {
+          "path": "tests\\test_rl5_checkpoint.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\run_all.py",
+          "matches": false
+        }
+      ],
+      "checkpoints": [
+        {
+          "path": "runs/iteration1304-c075-gap-closure/attempt1/absent-code0.json",
+          "sha256": "7bf786aef522f63c0cbc10bbd8108f6d380d09eb7ea0d528a32f004e78fa216a",
+          "matches": true,
+          "bytes": 1234
+        },
+        {
+          "path": "runs/iteration1304-c075-gap-closure/attempt1/member.json",
+          "sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+          "matches": true,
+          "bytes": 1230
+        },
+        {
+          "path": "runs/iteration1304-c075-gap-closure/attempt1/reunited.json",
+          "sha256": "d7bbc86137061914546a3da1dce16d2bf190f7a0aae690c31cf0569046b52164",
+          "matches": true,
+          "bytes": 1272
+        }
+      ]
+    },
+    {
+      "path": "runs/iteration1305-c075-final-matrix/attempt1/acceptance.json",
+      "sha256": "ba6c5e48bc9b38ab4c46c5f06b9ea704132a297cacbd7c85d47816334ea8ce85",
+      "declared_checks": 14,
+      "declared_true": 14,
+      "product_pin_pre_post_equal": true,
+      "observer_pin_pre_post_equal": true,
+      "current_pin_comparisons": [
+        {
+          "path": "replay\\zemfira_terminal.py",
+          "matches": true
+        },
+        {
+          "path": "replay\\rl5_checkpoint.py",
+          "matches": true
+        },
+        {
+          "path": "replay\\input_play.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\test_zemfira_terminal.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\test_rl5_checkpoint.py",
+          "matches": true
+        },
+        {
+          "path": "tests\\run_all.py",
+          "matches": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "path": "runs/iteration1305-c075-final-matrix/attempt1/absent-code0.json",
+          "sha256": "7bf786aef522f63c0cbc10bbd8108f6d380d09eb7ea0d528a32f004e78fa216a",
+          "matches": true,
+          "bytes": 1234
+        },
+        {
+          "path": "runs/iteration1305-c075-final-matrix/attempt1/absent-progressed.json",
+          "sha256": "0811b79145c573ebb2c0969a3b1cc38dc7400f8680efc6d9239363d3eb3b547d",
+          "matches": true,
+          "bytes": 1255
+        }
+      ]
+    }
+  ],
+  "protected_hashes_before_and_after": {
+    "AUTONOMOUS_RE_STATE.md": "9d7350a1edd2829caf5e39509081c284b4aba573362e8bb82fbe23f80c779b48",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "05b75a756db3594ec47357ec90bc7dd8dabd1ea160bf4889643a0e92a6b48f2e",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "407f966fc5989e2e86e480aa8a2470a47706e0d6f6c1cd0bf62b9f89c1cdfdfd",
+    "replay/zemfira_terminal.py": "8356981a64816359f3afb45d9d562b32dfca25a8cebda583c85bbd87ce1fc184",
+    "replay/rl5_checkpoint.py": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+    "replay/input_play.py": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+    "replay/README.md": "893465d83b78e4410afc66b97fb163cbb30b6af787e26636292e62807acbf04b",
+    "tests/test_zemfira_terminal.py": "9fbebaa8a8391e46378c7ef8602434e1736d842e8ef8d3cce799ec2e7daca930",
+    "tests/test_rl5_checkpoint.py": "1b73aaa88b5dc1da16d8223d0b606d7f2c4a547066a2074f57566b840d6c5e77",
+    "tests/run_all.py": "7e80b34cc66f2081d9fa6a6a239a01a47c8113cb3d397143af37ad6b47e19552",
+    "evidence/product-iteration-1303.json": "115f7305dd9c089be643e36df5e99457b9a60d9a1e5a4b777dab93adb00ae138",
+    "evidence/product-iteration-1304.json": "0a469e4eec55797ffcd863b04f9fa9203d49680f480b9c11ff8126a43f7b9113",
+    "evidence/product-iteration-1305.json": "eee8481f4ca53e4ef275953f60cdc8573500c66b6fb89a072d6fea988ae3fdd4"
+  },
+  "source_findings": {
+    "writer_fault_source": "runs/iteration1303-c075-absent-boundary/attempt3.py:239-280",
+    "writer_fault_is_observer_private_calls": true,
+    "writer_fault_replaces_whole_save_checkpoint": true,
+    "writer_fault_does_not_reach_atomic_replace_or_temp_cleanup": true,
+    "guarded_refusal_environment": "override",
+    "guarded_fresh_retry_environment": "run_cli os.environ.copy(); override not passed",
+    "actual_attempt_observer_not_in_recorded_pin_lists": true,
+    "code1_absent_actual_route_has_no_flag": true,
+    "source_required_repeated_removal_only_if_reachable": true
+  },
+  "runtime_tests_builds_game_agents_staging_commits_run": false,
+  "reporter_required": false,
+  "application_performed": false
+}

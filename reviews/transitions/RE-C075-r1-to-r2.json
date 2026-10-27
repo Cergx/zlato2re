@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C075-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C075",
+  "next_cycle": "RE-C075",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 1305,
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305
+  ],
+  "review_path": "reviews/review-RE-C075-r1.md",
+  "review_sha256": "ab0f57bc0c38aa668c47192c07a6c440921b10ddec3070518ba6fbd8c5742a6d",
+  "disposition_path": "reviews/archive/RE-C075/revision1-closure.json",
+  "disposition_sha256": "c1279115f42d6dc34e179691ee5d808e97c2578a024bd71fc99b57f49063ddf8",
+  "next_plan_sha256": "259b3c9133afec5461b7bd6272faff9b2bc444ca3e164797a6bd6a0daaf015cd",
+  "global_plan_sha256": "545768950e3faf6d89085c78570ea997ced93e67ec5e45d44c3df6b1dc7e7511",
+  "user_actions_sha256": "9a28e047aa0d20621a923805bb159b3a9dbde581a8ba228e01d0fc710852f5e7",
+  "reports_sha256": "374ed600887a04614ca74e80b94cba534510c436431f09864ea5600926ada896",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r1.md",
+      "sha256": "1d13b7416756b7121cd6abc83f20194edc19ae7d8f3b78ad8285b8d3de9f61b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports-through-r1.md",
+      "sha256": "5d09d3d9327f07c6d35a78b05b80d745a8326bfb347fc552c47d20bfe997331a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C075/revision1-closure.json",
+      "sha256": "c1279115f42d6dc34e179691ee5d808e97c2578a024bd71fc99b57f49063ddf8"
+    }
+  ],
+  "pre_revision_path": "reviews/transitions/RE-C075-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "82f4466a19eb2ed17acd86140e4395adb8aa3de45a73e888325d549bd41dc7a3",
+  "review_verification_path": "reviews/archive/RE-C075/review-verification-r1.json",
+  "review_verification_sha256": "63dc8d864a5822bc76cd0078192cb2e926ef97ce5ea5b3710be465794b6101fd",
+  "canonical_start_report_tail_byte_identical": true,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "counted_cycle_starts": 3,
+  "cycle_hard_max": 10,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "application_owner": "default",
+  "application_performed": false,
+  "required_default_alignment": "Keep factual Iteration1305 and all three COMPLETED milestone reports. Qualify cycle acceptance as still open. Compact duplicate Current NEXT to ONE C075r2/G5/N3, original baseline1302/review1305,3/10 consumed,0/3 new interval,first1306,reviewby1308 or achieved outcome. Correct r1 spent-N4 wording: only3/4 consumed. Original progressed ordinary atomic-save failure/retry/temp cleanup, SAME guarded-source environment recovery, retained-code1/flag1 absent route/full represented comparisons and final joined finite pin/identity/stream matrix remain. Verify actual specialist bridge and verify-revision, then revise; never activate/reset reports/dispatch a reporter."
+}

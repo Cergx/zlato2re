@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1302,
+  "review_baseline": 1302,
+  "iteration_range": [
+    1303,
+    1305
+  ],
+  "counted_iterations": 3,
+  "interval_iterations": [
+    1303,
+    1304,
+    1305
+  ],
+  "interval_starts": 3,
+  "interval_budget": 4,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305
+  ],
+  "completed_iterations": [
+    1303,
+    1304,
+    1305
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_baseline": 1305,
+  "next_review_budget": 3,
+  "next_interval_first_iteration": 1306,
+  "next_review_by_iteration": 1308,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r1.md",
+      "sha256": "1d13b7416756b7121cd6abc83f20194edc19ae7d8f3b78ad8285b8d3de9f61b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports-through-r1.md",
+      "sha256": "5d09d3d9327f07c6d35a78b05b80d745a8326bfb347fc552c47d20bfe997331a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C075-r1.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "supported_behavior": "Absent code0/flag1 and code1/no-flag save/resume/reunion, progressed absent movement/camera, post-reunion and old one-member continuation; no native parity.",
+  "remaining_acceptance": [
+    "Original code1/retained-flag absent writer/fresh-reader route and complete represented-state comparison",
+    "Progressed ordinary same-process save failure at actual atomic publication; exact restore/retry and temporary cleanup",
+    "Fresh ordinary recovery through the same restored guarded-source configuration",
+    "Original joined actual-consumer matrix with actual observer, finite full consumed inputs, child identity/streams/exits and finalizer exit"
+  ],
+  "accounting_correction": "Only 3/4 r1 starts consumed; not N4 exhausted. Preserve all three completed milestone reports."
+}
