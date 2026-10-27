@@ -67,7 +67,7 @@ branch novelty. That button is an explicit, calculable port input, not a
 proven native selection mapping.
 **Numbered dialogue choices (PORT_ONLY).** In the fitted `l1_3` Tk viewer, unmodified top-row `1` and `2` map to displayed positions 1 and 2, respectively, only when that exact current row is selectable; a nonselectable row is not skipped or renumbered. The labels identify these shortcuts as `PORT_ONLY`. Selection uses the current page's generated reply ID and the same guarded callback/epoch path as the visible choice control; unavailable or stale pages, other digits, modifiers, editable focus, secondary-window focus, and held-key repeats do not select another reply.
 
-This is a Tk keysym mapping, not physical keyboard/scan-code or layout parity. Numpad keys, other scenes and native callback/wire semantics are unsupported. Iteration1246 directly observed native top-row `DIK_1`/`DIK_2` changing visible Kotar pages; Iteration1247 exercised only the PORT_ONLY fitted viewer at scale1. Actual Win32 keyboard input, scale2 and the longer owner/quest/diary/Journal acceptance route remain open. Evidence: `evidence/product-iteration-1246.json`, `evidence/product-iteration-1247.json`, and `runs/iteration1247-c059-numbered-dialogue/attempt2/`.
+This is a Tk keysym mapping, not general physical-keyboard, scan-code or layout parity. Numpad keys, other scenes and native callback/wire semantics are unsupported. Iteration1246 directly observed native top-row `DIK_1`/`DIK_2` changing visible Kotar pages; Iteration1247 integrated the mapping in the PORT_ONLY fitted viewer. Iteration1248 exercised actual Win32 key1 at both scales; Iteration1249 observed Win32 key2 at scale1 but failed the visible Journal check before scale2. Iteration1250 completed the bounded real-Tk consumer route at scales1/2, including actual Win32 key2 on current row `0x31AD`, the existing pointer positive control, key-edge ablation/restoration/refusals, and the earned Journal opening/reopening. These calculated consumer results remain PORT_ONLY: no native callback/wire semantics, actor admission, general keyboard-layout parity or numpad mapping are established. Evidence: `evidence/product-iteration-1246.json`, `evidence/product-iteration-1247.json`, `evidence/product-iteration-1248.json`, `evidence/product-iteration-1249.json`, `evidence/product-iteration-1250.json`, and `runs/iteration1250-c059-joined-observer/attempt6/`.
 
 
 On the calculated `0x31B3` page, the native screenshot anchors only visible
@@ -448,6 +448,21 @@ separate PORT_ONLY debug-player nudge.
 The 16-frame-pixel step, crop fraction, and bounds are PORT_ONLY choices; this
 control does not claim native camera parity or prove the port sprite is the
 native controlled actor.
+
+### Bounded L1_3 movement on the native-traversed domain (RE-C062, PORT_ONLY)
+
+The ordinary `l1_3` viewer constructs `l13_movement.L13Movement`: a calculated
+mover on the 17 cells the native engine demonstrably traversed in the bounded
+slot0 runs of Iterations1262/1263 (actor entity 22: `[279,71]` start,
+`[287,80]` scripted rally cell, full traversal paths; evidence
+`product-iteration-1262.json`, `product-iteration-1263.json`). The domain IS the
+proof: no `NativeRouteWorld` reuse (RL_5 provenance), no planner, no occupancy
+model. Direct single-cell steps along natively traversed edges only; anything
+else fails closed with `route_error` and preserves motion/session state.
+Ground clicks route to the mover after the dialogue/HUD guards; the 16ms tick
+advances it; the view draws the domain outline, entity dot and destination
+marker. Native route parity is NOT claimed; trigger-dialogue gating and the
+ESC-dismissal auto-move remain native-only observations, not port behavior.
 
 
 The `l1_3` and movement `rl_5` viewers render a static `PORT_ONLY` HUD layer from

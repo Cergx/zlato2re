@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "iteration": 1264,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "title": "Bounded L1_3 mover integrated into ordinary play with Tk acceptance",
+  "status": "PARTIAL",
+  "intended_outcome": "Plan step 2: supported bounded mover in ordinary L1_3 play.",
+  "actual_result": "New replay/l13_movement.py L13Movement executes direct steps on the 17 native-traversed cells (1262/1263 samples) with fail-closed domain/edge guards; no NativeRouteWorld reuse. Wired into ordinary l1_3 play(): ground-click commands after dialogue/HUD guards, 16ms tick advance, domain/entity/destination overlay. Real-Tk acceptance passed at fitted scales 1+2: proven command (279,71)->(280,71) with arrival at world (3370,643); outside-domain refusal preserves session; advance-ablation shows loss with exact restoration and retry arrival at (279,71); zero callback exceptions; visible quit with destroyed root. Mover unit tests 7/7; ground-movement suite 32/32; viewer smoke passed. Domain outline visibly renders on the native stone (proof crop).",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/l13_movement.py",
+    "replay/input_play.py (L1_3 branch only)",
+    "replay/README.md"
+  ],
+  "tests": [
+    "tests/test_l13_movement.py (7 new boundary tests)"
+  ],
+  "acceptance": "runs/iteration1264-c062-mover-integration/attempt1/scale{1,2}/manifest.json: passed/passed",
+  "remaining_limits": "PORT_ONLY calculated motion, not native route parity; Kotar use/owner earning not yet linked to walking; trigger-dialogue gating native-only; C062 steps 3-4 open.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1264
+  }
+}

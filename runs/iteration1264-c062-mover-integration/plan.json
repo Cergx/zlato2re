@@ -1,0 +1,12 @@
+{
+  "iteration": 1264,
+  "cycle": "RE-C062 r1/G2",
+  "goal": "Bounded L1_3 mover: admitted-cell executor reusing GroundMovement advance/arrival",
+  "design": [
+    "New replay/l13_movement.py: L13Movement with PROVEN domain = {(279,71),(280,71),(278,71),(287,80),(282,76)} plus traversed cells",
+    "No NativeRouteWorld reuse (RL_5 provenance); direct single-cell steps only, fail-closed outside domain",
+    "Reuse GroundMovement.advance/arrival timing? No — separate minimal stepper with same tick constants",
+    "Tk acceptance at both fitted scales in ordinary L1_3 play; Kotar/owner/Journal untouched"
+  ],
+  "admission": "PORT_ONLY calculated mover on native-proven cells; native route parity NOT claimed"
+}

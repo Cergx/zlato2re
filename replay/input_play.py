@@ -624,10 +624,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if dialogue_pages and not port_only_mode:
         checkpoint_path = _project_output_dir(checkpoint_path)
     movement = None
+    l13_movement = None
     if scene.name.casefold() == 'rl_5':
         from ground_movement import GroundMovement
         movement = GroundMovement(use_native_occupancy=True,
                                   native_snapshot_id=native_snapshot_id)
+    elif scene.name.casefold() == 'l1_3' and not port_only_mode:
+        from l13_movement import L13Movement
+        l13_movement = L13Movement()
     if port_only_mode:
         from interaction import REACH
         steps = (REACH + 24) // Player.STEP
@@ -2334,12 +2338,36 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=close_spell_effect_preview).pack(pady=(3, 8))
         window.protocol('WM_DELETE_WINDOW', close_spell_effect_preview)
 
+    def compose_l13_movement_view():
+        from PIL import ImageDraw
+        from l13_movement import PROVEN_CELLS as _L13_PROVEN_CELLS
+        img = compose(scene, player, sprite, scale,
+                      viewport_offset=viewport['offset'])
+        draw = ImageDraw.Draw(img)
+        div = scale or 1
+        for column, row in _L13_PROVEN_CELLS:
+            x, y = column * 12 // div, row * 9 // div
+            draw.rectangle((x, y, x + 11 // div, y + 8 // div),
+                           outline=(54, 136, 106))
+        wx, wy = l13_movement.controlled.world_position
+        x, y = wx // div, wy // div
+        draw.ellipse((x - 4, y - 4, x + 4, y + 4), outline=(255, 220, 0),
+                     width=2)
+        if l13_movement.destination is not None:
+            dx, dy = (l13_movement.destination[0] * 12 + 6) // div, (
+                l13_movement.destination[1] * 9 + 4) // div
+            draw.line((dx - 4, dy, dx + 4, dy), fill=(255, 220, 0))
+            draw.line((dx, dy - 4, dx, dy + 4), fill=(255, 220, 0))
+        return img
+
     def compose_world_view():
         if movement is not None:
             markers = (state['zemfira_target'],) if state['zemfira_target'] else ()
             return compose_movement_view(scene, movement, sprite, scale,
                                          presentation=entity_presentation,
                                          target_markers=markers)
+        if l13_movement is not None:
+            return compose_l13_movement_view()
         return compose(scene, player, sprite, scale,
                        viewport_offset=viewport['offset'])
 
@@ -3925,7 +3953,39 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return 'break'
         if movement is not None:
             return on_ground_click(event)
+        if l13_movement is not None:
+            return on_l13_ground_click(event)
         return None
+
+    def on_l13_ground_click(event):
+        import time
+        if state['inventory_visible'] or not presentation.closed:
+            return
+        if any(state[name] is not None for name in (
+                'global_map_window', 'trade_window', 'save_window',
+                'save_scene_window', 'spell_window',
+                'saved_owner_items_window')):
+            return
+        if event.y * scale >= 630:
+            return
+        # Same mapping as the RL_5 ground handler: widget pixels scaled to
+        # source pixels, plus the viewport crop offset (L1_3 has no camera
+        # transform; crop offset is the only view shift).
+        screen_x, screen_y = event.x * scale, event.y * scale
+        off = viewport['offset']
+        if off is not None:
+            screen_x += off[0] * scale
+            screen_y += off[1] * scale
+        target = (int(screen_x) // 12, int(screen_y) // 9)
+        if l13_movement.command(target, int(time.monotonic() * 1000)):
+            viewport_command_notice_label.pack_forget()
+            refresh()
+        else:
+            detail = (l13_movement.route_error
+                      or 'Target is outside the native-proven L1_3 domain')
+            viewport_command_notice_label.configure(
+                text='Unsupported target: no command sent. ' + detail)
+            viewport_command_notice_label.pack(before=viewport_controls)
 
     def toggle_route_control():
         enabled = not movement.route_world.frozen_occupancy_enabled
@@ -3964,17 +4024,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         else:
             state['movement_after_id'] = None
 
+    def l13_movement_tick():
+        import time
+        if state['done'] or not root_alive():
+            state['movement_after_id'] = None
+            return
+        now_ms = int(time.monotonic() * 1000)
+        if l13_movement.advance(now_ms):
+            refresh()
+        if not state['done'] and root_alive():
+            state['movement_after_id'] = root.after(16, l13_movement_tick)
+        else:
+            state['movement_after_id'] = None
+
     root.bind_all('<Key>', on_key)
     root.bind_all('<KeyRelease>', on_dialogue_key_release, add='+')
     root.bind_all('<FocusOut>', on_dialogue_focus_out, add='+')
     if journal_hud_rect is not None:
         label.bind('<Motion>', on_image_motion)
         label.bind('<Leave>', on_image_leave)
-    if (movement is not None or journal_hud_rect is not None
+    if (movement is not None or l13_movement is not None
+            or journal_hud_rect is not None
             or inventory_hud_rect is not None):
         label.bind('<Button-1>', on_image_click)
     if movement is not None:
         state['movement_after_id'] = root.after(16, movement_tick)
+    elif l13_movement is not None:
+        state['movement_after_id'] = root.after(16, l13_movement_tick)
     for text, dx, dy in (
             ('Pan view left', -VIEWPORT_STEP, 0),
             ('Pan view right', VIEWPORT_STEP, 0),
