@@ -372,10 +372,25 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(
                 prefix='kotar-terminal-checkpoint-', dir=runs) as directory:
             checkpoint = os.path.join(directory, 'session.json')
+            from replay.kotar_terminal import KotarTerminalSession
+            probe = KotarTerminalSession(checkpoint_path=checkpoint)
+            self.assertEqual(
+                probe.page['source_lines'][0],
+                'Доброе утро, %%HeroName . Слушай меня внимательно. '
+                'То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ')
+            self.assertEqual(
+                probe.page['lines'][0],
+                'Доброе утро, Вертас . Слушай меня внимательно. '
+                'То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ')
+            self.assertEqual(probe.current_person_owner.person_name, 'Hero')
             first = _run_terminal(
                 'unknown\n0\n1\n1\n1\nsave\nquit\n',
                 '--checkpoint-path', checkpoint)
             self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+            self.assertIn(
+                'Верховный Жрец Котар: Доброе утро, Вертас .', first.stdout)
+            self.assertNotIn('%%HeroName', first.stdout)
+            self.assertNotIn('Cergx', first.stdout)
             self.assertTrue(os.path.isfile(checkpoint))
 
             earned = _checkpoint_session(checkpoint)
@@ -412,6 +427,8 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 checkpoint,
                 'inspect\nrepeat\n1\nsave\nsave\ninspect\nquit\n')
             self.assertEqual(repeat.returncode, 0, repeat.stdout + repeat.stderr)
+            self.assertNotIn('%%HeroName', repeat.stdout)
+            self.assertNotIn('Cergx', repeat.stdout)
             self.assertIsNotNone(failure)
             self.assertEqual(failure['terminal_returncode'], 0)
             self.assertEqual(failure['injection_hits'], 1)

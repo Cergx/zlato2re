@@ -119,6 +119,7 @@ class KotarTerminalSession:
     def _prepare_page(self, calculated, delivery, retained_repeat=False):
         if retained_repeat:
             page = calculated
+            anchor = None
         else:
             page, anchor = _anchor_calculated_kotar_page(
                 calculated, self.anchors)
@@ -138,9 +139,30 @@ class KotarTerminalSession:
                 or not page.get('selectable_keys')
                 or len(display_keys) != len(page.get('lines', ()))):
             raise ValueError('Kotar terminal page lacks exact source-backed choices')
-        # The anchor controls supported rows; terminal wording always comes from
-        # the active compiled calculation, never captured screenshot text.
-        return ({**page, 'lines': [line_by_key[key] for key in display_keys]},
+
+        source_lines = [line_by_key[key] for key in display_keys]
+        presented_lines = list(source_lines)
+        from dialogue_text import (UnsupportedDialogueToken,
+                                   expand_native_lines, token_names)
+        if any(token_names(line) for line in source_lines):
+            captured_name = (
+                anchor.get('captured_player_name') if anchor is not None else None)
+            if (not captured_name or not any(
+                    captured_name in text
+                    for text in anchor.get('visible_text', ()))):
+                raise ValueError(
+                    'Kotar native anchor lacks its scoped captured display name')
+            try:
+                presented_lines = expand_native_lines(
+                    source_lines, captured_name)
+            except UnsupportedDialogueToken as error:
+                raise ValueError(
+                    'Kotar packaged dialogue text is not expandable: %s'
+                    % error) from error
+
+        # Keep compiled source text untouched beside its strict presentation.
+        return ({**page, 'source_lines': source_lines,
+                 'lines': presented_lines},
                 delivery.page(calculated['keys'][0], calculated['keys'][1:])[0])
 
     def _print_help(self, stream):

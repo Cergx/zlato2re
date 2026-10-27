@@ -1,0 +1,560 @@
+{
+  "root": "C:\\re\\zlato2re",
+  "working_directory_when_launched": "C:\\Windows\\Temp",
+  "output_root": "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5",
+  "configured_pak_data_dir": "C:\\re\\zlato2game\\Data",
+  "pins_before": {
+    "configuration": {
+      "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "product_observer_documentation": {
+      "replay/kotar_terminal.py": "7986c5f3c60ca05bd01fa5aef27005e9e2b1c1ba847816a5dd6468d0fa6c502c",
+      "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+      "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+      "tests/test_kotar_terminal_checkpoint.py": "5f83a9e99687e208a93848b0f4511136cd3e8688c4cdd61136a0c1d995def268",
+      "tests/test_dialogue_text.py": "8e5c54037e98909cb4b35ff1575661e6a19d823a0c3b973c7d88793e22d72fde",
+      "tests/run_all.py": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+      "replay/README.md": "bbe539f917c68036dcd54b7a612a8853b10936e886e4b2b5bbb7ed1bd6693198",
+      "runs/iteration1288-c067-captured-name/attempt5/recovery_acceptance.py": "49ebe8a77b82435690833a4529ed5965015f27db0e98eebb77694814c72bcf71",
+      "runs/iteration1288-c067-captured-name/attempt5/formatter_recovery_child.py": "9a34eb4c7385082673ef29f58958e2337e57fd304b3f488fb2522f7ef1d2955a"
+    },
+    "capture_and_fixture_inputs": {
+      "evidence/client-dialogue-cs-20261004.json": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+      "evidence/scenarios/kotar-stage2-selection.json": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "runs/kotar-probe-lifetime-preflight-iter545/manifest.json": "ba3ed89ca055345cb898da51626a039bc8c63f864effc78c5e1b7187b1199899",
+      "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json": "8161d620ecabae8302a887d2599c1d048c5bf374232c79838dec6b3a310be499",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+      "runs/kotar-type12-phrase52-iter546-retry1/probe_type12.py": "190b62e45d374e9159cb68eca4c9b09564e56de15b440e29761dcdefb16ddfc3",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-026-kotar-stage3-after-31b4.png": "b6a1ee59e027f9eae8109106d107c5814ffd60f599bbac8cffdfb2ea5bc1ee9b",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-027-kotar-stage3-reply-31b7-before.png": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-028-kotar-stage4-after-31b7.png": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+      "runtime/disposable/work/game/Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "configured_paks": {
+      "engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+      "engineres.update.3.pak": "1274ea8bb071e3e333ffba2b59f265c9bdfcfd4a93c5bf30846c3336998da255",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "items.update.3.pak": "6bdad0451ba0f597ed24735a4221963ff7db05a46996448fbbd680d49946022a",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "levels.update.3.pak": "7a502a9b99d10e14d47211ecb2bcd51d4f6740401676249a51dc88f31deae63d",
+      "magic.pak": "6a5b8a2f944d62de45e97b783d9bc118ab8a124f27bb336e9830e894eed0015a",
+      "music.pak": "9c28e57b7c186fd71249a49af307abcbe902494623af661eb0f2c2c80745f3ce",
+      "persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "scripts.update.3.pak": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "sdb.update.3.pak": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+      "sounds.pak": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+      "sounds.update.3.pak": "796787787822f26b6c340c62ef4c75644d359c8aaf743a7697c9c67a813a328d",
+      "wear.pak": "95fc162a6df906908160779f748ced235e4a028c7e7320e901e5289eb579df96"
+    },
+    "checkpoint_references": {
+      "runs/iteration1288-c067-captured-name/attempt4/standard.json": "3dfa2e67d84b3796b21b9577d7c4b0bcd506dec9569a042a50371d82e4bd74c1",
+      "runs/iteration1288-c067-captured-name/attempt3/early-farewell.json": "359611e7a60e605e51fe72cf8492248beff91a17ef4f8a740e9f6376677472b9"
+    }
+  },
+  "pins_after": {
+    "configuration": {
+      "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "product_observer_documentation": {
+      "replay/kotar_terminal.py": "7986c5f3c60ca05bd01fa5aef27005e9e2b1c1ba847816a5dd6468d0fa6c502c",
+      "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+      "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+      "tests/test_kotar_terminal_checkpoint.py": "5f83a9e99687e208a93848b0f4511136cd3e8688c4cdd61136a0c1d995def268",
+      "tests/test_dialogue_text.py": "8e5c54037e98909cb4b35ff1575661e6a19d823a0c3b973c7d88793e22d72fde",
+      "tests/run_all.py": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+      "replay/README.md": "bbe539f917c68036dcd54b7a612a8853b10936e886e4b2b5bbb7ed1bd6693198",
+      "runs/iteration1288-c067-captured-name/attempt5/recovery_acceptance.py": "49ebe8a77b82435690833a4529ed5965015f27db0e98eebb77694814c72bcf71",
+      "runs/iteration1288-c067-captured-name/attempt5/formatter_recovery_child.py": "9a34eb4c7385082673ef29f58958e2337e57fd304b3f488fb2522f7ef1d2955a"
+    },
+    "capture_and_fixture_inputs": {
+      "evidence/client-dialogue-cs-20261004.json": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+      "evidence/scenarios/kotar-stage2-selection.json": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "runs/kotar-probe-lifetime-preflight-iter545/manifest.json": "ba3ed89ca055345cb898da51626a039bc8c63f864effc78c5e1b7187b1199899",
+      "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json": "8161d620ecabae8302a887d2599c1d048c5bf374232c79838dec6b3a310be499",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+      "runs/kotar-type12-phrase52-iter546-retry1/probe_type12.py": "190b62e45d374e9159cb68eca4c9b09564e56de15b440e29761dcdefb16ddfc3",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-026-kotar-stage3-after-31b4.png": "b6a1ee59e027f9eae8109106d107c5814ffd60f599bbac8cffdfb2ea5bc1ee9b",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-027-kotar-stage3-reply-31b7-before.png": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-028-kotar-stage4-after-31b7.png": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+      "runtime/disposable/work/game/Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "configured_paks": {
+      "engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+      "engineres.update.3.pak": "1274ea8bb071e3e333ffba2b59f265c9bdfcfd4a93c5bf30846c3336998da255",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "items.update.3.pak": "6bdad0451ba0f597ed24735a4221963ff7db05a46996448fbbd680d49946022a",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "levels.update.3.pak": "7a502a9b99d10e14d47211ecb2bcd51d4f6740401676249a51dc88f31deae63d",
+      "magic.pak": "6a5b8a2f944d62de45e97b783d9bc118ab8a124f27bb336e9830e894eed0015a",
+      "music.pak": "9c28e57b7c186fd71249a49af307abcbe902494623af661eb0f2c2c80745f3ce",
+      "persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "scripts.update.3.pak": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "sdb.update.3.pak": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+      "sounds.pak": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+      "sounds.update.3.pak": "796787787822f26b6c340c62ef4c75644d359c8aaf743a7697c9c67a813a328d",
+      "wear.pak": "95fc162a6df906908160779f748ced235e4a028c7e7320e901e5289eb579df96"
+    },
+    "checkpoint_references": {
+      "runs/iteration1288-c067-captured-name/attempt4/standard.json": "3dfa2e67d84b3796b21b9577d7c4b0bcd506dec9569a042a50371d82e4bd74c1",
+      "runs/iteration1288-c067-captured-name/attempt3/early-farewell.json": "359611e7a60e605e51fe72cf8492248beff91a17ef4f8a740e9f6376677472b9"
+    }
+  },
+  "formatter_child_process": {
+    "label": "formatter-call-disconnect-retry",
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\formatter_recovery_child.py",
+      "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\formatter-recovery.checkpoint.json"
+    ],
+    "stdin": "",
+    "returncode": 0,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"checks\": {\n    \"one_injected_call\": true,\n    \"exact_callable_restored_before_retry\": true,\n    \"refusal_and_supported_state_unchanged\": true,\n    \"same_choice_retry_and_close\": true,\n    \"ordinary_retry_expanded_farewell\": true,\n    \"every_visible_line_matches_strict_source_expansion\": true,\n    \"no_token_lines_are_byte_identical\": true,\n    \"earned_owner_and_journal_preserved\": true,\n    \"explicit_checkpoint_saved\": true\n  },\n  \"artifact\": \"C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1288-c067-captured-name\\\\attempt5\\\\formatter-recovery.json\"\n}\n",
+    "stderr": ""
+  },
+  "formatter_recovery": {
+    "commands": "1\n1\n1\n1\nsave\nquit\n",
+    "returncode": 0,
+    "captured_name_from_required_input": "Вертас",
+    "injection_hits": 1,
+    "failed_source_lines": [
+      "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, %%HeroName . Пусть твой путь будет легким. ",
+      "Прощайте."
+    ],
+    "failed_name": "Вертас",
+    "formatter_restored_at_failure": true,
+    "formatter_restored_before_retry": true,
+    "refusal_seen_before_retry": true,
+    "before_failure": {
+      "admission": "initial",
+      "phase": "initial",
+      "page": "{'title': 'calculated from compiled Kotar CScript', 'speaker': 'Верховный Жрец Котар', 'lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.'], 'keys': [12711, 15021, 12717], 'display_keys': [12711, 15021, 12717], 'selected_reply_key': None, 'source': 'CSCRIPT_CALCULATED', 'audio_commands': ('Kotar\\\\tak_vot.ogg',), 'deferred_commands': (), 'audio_playbacks': (), 'script_state': {'L1_Svetlograd_n1_GetWeapon': 0.0, 'Kotar_povtor': 1.0, 'L23_IvlisHome_HelpIvlis': 0.0}, 'state_writes': (('Kotar_povtor', 1.0),), 'item_commands': (), 'current_person_owner': ScriptPersonOwnerBinding(person_name='Hero', current_owner=CurrentInventory(items=(CurrentItem(kind=18, item_reference=812, amount=1000, raw_flags=3221225472, stack_limit=100000000),), world_level=0, rng_state_after_fill=3357800067)), 'close_requested': False, 'selectable_keys': [15021, 12717], 'source_lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.']}",
+      "owner": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      },
+      "quests": {
+        "roots": [],
+        "pending": []
+      },
+      "diary": {
+        "roots": []
+      },
+      "clock": {
+        "year": 1124,
+        "month": 5,
+        "day": 11,
+        "weekday": 0,
+        "hour": 6,
+        "minute": 12,
+        "second": 0,
+        "millisecond": 0,
+        "last_tick": 435886834,
+        "active": true,
+        "weekday_bias": 1
+      },
+      "delivery": {
+        "generation": 2,
+        "active": true
+      }
+    },
+    "after_failure": {
+      "admission": "initial",
+      "phase": "initial",
+      "page": "{'title': 'calculated from compiled Kotar CScript', 'speaker': 'Верховный Жрец Котар', 'lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.'], 'keys': [12711, 15021, 12717], 'display_keys': [12711, 15021, 12717], 'selected_reply_key': None, 'source': 'CSCRIPT_CALCULATED', 'audio_commands': ('Kotar\\\\tak_vot.ogg',), 'deferred_commands': (), 'audio_playbacks': (), 'script_state': {'L1_Svetlograd_n1_GetWeapon': 0.0, 'Kotar_povtor': 1.0, 'L23_IvlisHome_HelpIvlis': 0.0}, 'state_writes': (('Kotar_povtor', 1.0),), 'item_commands': (), 'current_person_owner': ScriptPersonOwnerBinding(person_name='Hero', current_owner=CurrentInventory(items=(CurrentItem(kind=18, item_reference=812, amount=1000, raw_flags=3221225472, stack_limit=100000000),), world_level=0, rng_state_after_fill=3357800067)), 'close_requested': False, 'selectable_keys': [15021, 12717], 'source_lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.']}",
+      "owner": {
+        "person_name": "Hero",
+        "current_owner": {
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "world_level": 0,
+          "rng_state_after_fill": 3357800067
+        }
+      },
+      "script_state": {
+        "L1_Svetlograd_n1_GetWeapon": 0.0,
+        "Kotar_povtor": 1.0,
+        "L23_IvlisHome_HelpIvlis": 0.0
+      },
+      "quests": {
+        "roots": [],
+        "pending": []
+      },
+      "diary": {
+        "roots": []
+      },
+      "clock": {
+        "year": 1124,
+        "month": 5,
+        "day": 11,
+        "weekday": 0,
+        "hour": 6,
+        "minute": 12,
+        "second": 0,
+        "millisecond": 0,
+        "last_tick": 435886834,
+        "active": true,
+        "weekday_bias": 1
+      },
+      "delivery": {
+        "generation": 2,
+        "active": true
+      }
+    },
+    "snapshots_equal": true,
+    "presentations": [
+      {
+        "display_keys": [
+          16546,
+          13649
+        ],
+        "selectable_keys": [
+          13649
+        ],
+        "source_lines": [
+          "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "presented_lines": [
+          "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "expected_lines_from_scoped_capture": [
+          "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "token_names": [
+          [
+            "HeroName"
+          ],
+          []
+        ],
+        "source_unchanged_for_plain_lines": true,
+        "matches_shared_strict_formatter": true
+      },
+      {
+        "display_keys": [
+          12711,
+          15021,
+          12717
+        ],
+        "selectable_keys": [
+          15021,
+          12717
+        ],
+        "source_lines": [
+          "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+          "Да, конечно. Продолжайте, учитель."
+        ],
+        "presented_lines": [
+          "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+          "Да, конечно. Продолжайте, учитель."
+        ],
+        "expected_lines_from_scoped_capture": [
+          "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+          "Да, конечно. Продолжайте, учитель."
+        ],
+        "token_names": [
+          [],
+          [],
+          []
+        ],
+        "source_unchanged_for_plain_lines": true,
+        "matches_shared_strict_formatter": true
+      },
+      {
+        "display_keys": [
+          15151,
+          13699
+        ],
+        "selectable_keys": [
+          13699
+        ],
+        "source_lines": [
+          "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, %%HeroName . Пусть твой путь будет легким. ",
+          "Прощайте."
+        ],
+        "presented_lines": [
+          "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. ",
+          "Прощайте."
+        ],
+        "expected_lines_from_scoped_capture": [
+          "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. ",
+          "Прощайте."
+        ],
+        "token_names": [
+          [
+            "HeroName"
+          ],
+          []
+        ],
+        "source_unchanged_for_plain_lines": true,
+        "matches_shared_strict_formatter": true
+      }
+    ],
+    "stdout": "Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.\nAudio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.\nCommands: a selectable row number, inspect [owned-reference], journal, save, help, quit.\nAfter the initial close, repeat starts the one supported retained repeat.\nUse save explicitly after a supported close; quit/EOF never autosave.\nCheckpoint path: C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\formatter-recovery.checkpoint.json\nAll dialogue and state are PORT_ONLY/calculated; audio is disabled.\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. \n1) Я слушаю. [reply 0x3551]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3551 (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?\n1) Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали. [reply 0x3AAD]\n2) Да, конечно. Продолжайте, учитель. [reply 0x31AD]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3AAD (PORT_ONLY).\nRefused: Kotar packaged dialogue text is not expandable: injected formatter call-edge failure; state unchanged.\nchoice> Selected generated reply 0x3AAD (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. \n1) Прощайте. [reply 0x3583] [calculated PORT_ONLY choice]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3583 (PORT_ONLY).\nSession settled: closed_initial (PORT_ONLY calculated); 2 registrations drained.\nsession> Saved 2121-byte calculated Kotar session to C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\formatter-recovery.checkpoint.json (PORT_ONLY; not a native save).\nsession> Session closed; no autosave performed.\n",
+    "phase_after_retry_and_close": "closed_initial",
+    "owner_person_name": "Hero",
+    "owner_items": {
+      "812": 1000,
+      "1019": 1
+    },
+    "diary_roots": [
+      {
+        "key": 482,
+        "value_word": 0,
+        "flag_word": 1,
+        "selector": 255,
+        "date_words": [
+          1124,
+          5,
+          11
+        ],
+        "children": [
+          483
+        ],
+        "completed_children": [],
+        "end_date_words": null
+      }
+    ],
+    "checkpoint_exists": true,
+    "checkpoint_sha256": "cfc4e318b6ab4f638bafc30c547a68236e260d9c7a6ab19f4360a893aa6cc752",
+    "selected_keys": [
+      "0x3551",
+      "0x3AAD",
+      "0x3AAD",
+      "0x3583"
+    ],
+    "checks": {
+      "one_injected_call": true,
+      "exact_callable_restored_before_retry": true,
+      "refusal_and_supported_state_unchanged": true,
+      "same_choice_retry_and_close": true,
+      "ordinary_retry_expanded_farewell": true,
+      "every_visible_line_matches_strict_source_expansion": true,
+      "no_token_lines_are_byte_identical": true,
+      "earned_owner_and_journal_preserved": true,
+      "explicit_checkpoint_saved": true
+    },
+    "status": "passed"
+  },
+  "required_input_intervention": {
+    "path": "C:\\re\\zlato2re\\evidence\\scenarios\\kotar-stage2-selection.json",
+    "backup": "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\captured-input-original.json",
+    "original_sha256": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+    "mutated_sha256": "bb493398bb82fc12a6e1e85dd50776f4f26edad2455b2f3c9707ebd88aef04e5",
+    "startup_refusal": {
+      "label": "missing-captured-name-startup-refusal",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.kotar_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\missing-capture-refusal.json"
+      ],
+      "stdin": "1\nquit\n",
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Kotar terminal refused: Kotar captured-name substitution lacks runtime provenance\n"
+    },
+    "refusal_checkpoint_exists": false,
+    "restored_at_same_path": true,
+    "restored_sha256": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+    "backup_sha256": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30"
+  },
+  "fresh_retry_process": {
+    "label": "fresh-standard-process-after-exact-restore",
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.kotar_terminal",
+      "--checkpoint-path",
+      "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\restored-standard.json"
+    ],
+    "stdin": "1\n2\n1\n1\n1\n1\nsave\nquit\n",
+    "returncode": 0,
+    "stdout": "Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.\nAudio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.\nCommands: a selectable row number, inspect [owned-reference], journal, save, help, quit.\nAfter the initial close, repeat starts the one supported retained repeat.\nUse save explicitly after a supported close; quit/EOF never autosave.\nCheckpoint path: C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\restored-standard.json\nAll dialogue and state are PORT_ONLY/calculated; audio is disabled.\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. \n1) Я слушаю. [reply 0x3551]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3551 (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?\n1) Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали. [reply 0x3AAD]\n2) Да, конечно. Продолжайте, учитель. [reply 0x31AD]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x31AD (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. \n1) И я - один из этих трех да? [reply 0x31B4]\n2) Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали. [reply 0x3AAD] [calculated PORT_ONLY choice]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x31B4 (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, Вертас ...\n1) Меня?! Но почему меня? [reply 0x31B7]\n2) Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали. [reply 0x3AAD] [calculated PORT_ONLY choice]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x31B7 (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Я могу только догадываться, почему Светлые Боги избрали именно тебя. Но как бы то ни было, ты все равно должен отправится в путешествие - самое важное путешествие всей твоей жизни. Кроме того, Светлые Боги приказали отдать тебе вещь Великих Героев, которая хранится в запасниках Храма - браслет Алдана. Вот, держи его и постарайся не потерять, эта вещь обладает огромной магической силой. Теперь тебе надо отправиться на поиски Шурба-Хала, в Марвию. Как ты, наверное, знаешь, путь в Марвию был потерян, и тебе надо будет найти его самостоятельно. Теперь иди, время не ждет.\n1) Все это так неожиданно... Но раз надо... Пожелайте мне удачи, учитель. [reply 0x31C9]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x31C9 (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Удачи тебе, Вертас ...\n1) Прощайте. [reply 0x3583]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3583 (PORT_ONLY).\nSession settled: closed_initial (PORT_ONLY calculated); 2 registrations drained.\nsession> Saved 2120-byte calculated Kotar session to C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\restored-standard.json (PORT_ONLY; not a native save).\nsession> Session closed; no autosave performed.\n",
+    "stderr": ""
+  },
+  "fresh_retry_keys": [
+    "0x3551",
+    "0x31AD",
+    "0x31B4",
+    "0x31B7",
+    "0x31C9",
+    "0x3583"
+  ],
+  "fresh_retry_session": {
+    "admission_phase": "closed_initial",
+    "clock": {
+      "active": true,
+      "day": 11,
+      "hour": 6,
+      "millisecond": 40,
+      "minute": 12,
+      "month": 5,
+      "second": 17,
+      "weekday": 0,
+      "weekday_bias": 1,
+      "year": 1124
+    },
+    "delivery": {
+      "active": false,
+      "generation": 7
+    },
+    "diary": {
+      "roots": [
+        {
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "end_date_words": null,
+          "flag_word": 1,
+          "key": 482,
+          "selector": 255,
+          "value_word": 0
+        }
+      ]
+    },
+    "owner": {
+      "current_owner": {
+        "items": [
+          {
+            "amount": 1000,
+            "item_reference": 812,
+            "kind": 18,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "amount": 1,
+            "item_reference": 1019,
+            "kind": 25,
+            "raw_flags": 40,
+            "stack_limit": 1
+          }
+        ],
+        "rng_state_after_fill": 3357800067,
+        "world_level": 0
+      },
+      "person_name": "Hero"
+    },
+    "presentation": {
+      "cached_id": 7,
+      "closed": true,
+      "mirror_id": 7
+    },
+    "quests": {
+      "pending": [],
+      "roots": [
+        {
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "end_date_words": null,
+          "flag_word": 1,
+          "key": 482,
+          "selector": 255,
+          "value_word": 0
+        }
+      ]
+    },
+    "scene": "l1_3",
+    "script_state": {
+      "Kotar_povtor": 1.0,
+      "L1_Svetlograd_n1_GetWeapon": 0.0,
+      "L1_Svetlograd_s1_MainQuest": 1.0,
+      "L23_IvlisHome_HelpIvlis": 0.0
+    }
+  },
+  "checks": {
+    "pre_post_product_observer_config_source_pins_equal": true,
+    "pre_pin_matches_backed_up_capture": true,
+    "formatter_child_succeeded": true,
+    "formatter_failure_left_state_unchanged_and_restored_callable": true,
+    "formatter_same_choice_retry_preserved_earned_owner_journal": true,
+    "missing_required_capture_refused_before_publication": true,
+    "capture_restored_byte_exact_at_same_path": true,
+    "fresh_ordinary_retry_after_restore_succeeded": true,
+    "restored_retry_kept_owner_and_journal": true,
+    "restored_retry_expanded_name_without_raw_or_foreign_alias": true,
+    "protected_inputs_and_checkpoint_references_unchanged": true
+  },
+  "status": "passed",
+  "protection": {
+    "authoritative_or_legacy_input_mutated": false,
+    "project_local_capture_temporarily_mutated": true,
+    "project_local_capture_restored_exactly": true,
+    "native_game_or_dxwnd_started": false,
+    "tkinter_imported": false,
+    "full_resolver_replaced": false,
+    "private_cache_reset": false
+  }
+}

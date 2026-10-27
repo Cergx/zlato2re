@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "-B",
+    "-m",
+    "replay.kotar_terminal",
+    "--checkpoint-path",
+    "C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt1\\checkpoint.json"
+  ],
+  "cwd": "C:\\re\\zlato2re",
+  "stdin": "quit\\n",
+  "returncode": 0,
+  "stdout": "Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.\nAudio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.\nCommands: a selectable row number, inspect [owned-reference], journal, save, help, quit.\nAfter the initial close, repeat starts the one supported retained repeat.\nUse save explicitly after a supported close; quit/EOF never autosave.\nCheckpoint path: C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt1\\checkpoint.json\nAll dialogue and state are PORT_ONLY/calculated; audio is disabled.\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. \n1) Я слушаю. [reply 0x3551]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Session closed; no autosave performed.\n",
+  "stderr": ""
+}

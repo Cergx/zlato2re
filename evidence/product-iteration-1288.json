@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "iteration": 1288,
+  "cycle_id": "RE-C067",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Captured-name-aware Kotar dialogue presentation",
+  "status": "COMPLETED",
+  "intended_outcome": "Present the exact generated L1_3 Kotar dialogue through the existing strict native-token formatter using only the validated, scoped Kotar captured display name, while preserving raw source lines, reply identity, owner effects, checkpoint continuity, and explicit refusal/recovery behavior.",
+  "actual_result": "Integrated the strict shared formatter into Kotar terminal page preparation. Pages retain exact calculated source_lines beside expanded lines. The only admitted name is Вертас from the validated Kotar stage-two capture/anchor; owner.person_name remains Hero and the foreign RL_5 value Cergx is never used. Standard, early-farewell, fresh-resume, retained-repeat, formatter-call refusal/retry, and missing-capture input refusal/restoration consumers passed. C067 acceptance is achieved; whole-project completion is not claimed.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/kotar_terminal.py: preserve exact calculated source lines; call dialogue_text.expand_native_lines only for token-bearing displayed pages and require the matched anchor's captured name to appear in its validated visible text; reject missing/unsupported values before page, delivery, script, or owner publication.",
+    "tests/test_kotar_terminal_checkpoint.py: verify the raw source greeting, exact Вертас presentation, and unchanged Hero owner key through the real terminal/checkpoint process test.",
+    "replay/README.md: document the capture provenance and PORT_ONLY/identity limits, standard and early branches, and both recovery gates."
+  ],
+  "documentation": [
+    "replay/README.md: captured L1_3 value Вертас comes from evidence/scenarios/kotar-stage2-selection.json; captured phrases are not output, Hero is the separate owner key, and RL_5 Cergx is excluded."
+  ],
+  "test_harness": [
+    "runs/iteration1288-c067-captured-name/attempt1/baseline.json: real foreground-free process reproduced the visible raw %%HeroName defect before the fix.",
+    "runs/iteration1288-c067-captured-name/attempt3/early-acceptance.json: separate actual generated 0x3AAD -> 0x3583 early-farewell route.",
+    "runs/iteration1288-c067-captured-name/attempt4/standard-acceptance.json: exact standard route, fresh-process resume, owner/Journal inspection, and retained 0x321A repeat.",
+    "runs/iteration1288-c067-captured-name/attempt5/recovery-acceptance.json and formatter-recovery.json: finite pre/post-pinned formatter-call and required captured-input refusal/recovery."
+  ],
+  "smoke": {
+    "script": "runs/iteration1288-c067-captured-name/attempt5/recovery_acceptance.py",
+    "attempt": "attempt5",
+    "acceptance": "runs/iteration1288-c067-captured-name/attempt5/recovery-acceptance.json",
+    "status": "PASS_CAPTURED_NAME_PRESENTATION_AND_BOTH_RECOVERY_GATES",
+    "accepted_processes": [
+      {"name": "standard-generated-route-and-explicit-save", "returncode": 0},
+      {"name": "fresh-resume-owner-journal-inspect-and-retained-321A-repeat", "returncode": 0},
+      {"name": "separate-generated-3AAD-early-farewell", "returncode": 0},
+      {"name": "one-shot-formatter-disconnect-state-refusal-and-same-choice-retry", "returncode": 0},
+      {"name": "missing-captured-name-startup-refusal", "returncode": 2},
+      {"name": "fresh-standard-process-after-exact-capture-restore", "returncode": 0}
+    ],
+    "pre_post_pins_equal": true,
+    "configuration_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "code_sha256": {
+      "replay/kotar_terminal.py": "7986c5f3c60ca05bd01fa5aef27005e9e2b1c1ba847816a5dd6468d0fa6c502c",
+      "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "tests/test_kotar_terminal_checkpoint.py": "5f83a9e99687e208a93848b0f4511136cd3e8688c4cdd61136a0c1d995def268",
+      "tests/test_dialogue_text.py": "8e5c54037e98909cb4b35ff1575661e6a19d823a0c3b973c7d88793e22d72fde",
+      "tests/run_all.py": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+      "replay/README.md": "bbe539f917c68036dcd54b7a612a8853b10936e886e4b2b5bbb7ed1bd6693198",
+      "README_pin_note": "The preceding README hash is the attempt5 run-time pre/post pin. After that run, the README was updated with its recovery-artifact/results note; the final current README hash is recorded at top-level code_sha256."
+    },
+    "observer_code_sha256": {
+      "runs/iteration1288-c067-captured-name/attempt5/recovery_acceptance.py": "49ebe8a77b82435690833a4529ed5965015f27db0e98eebb77694814c72bcf71",
+      "runs/iteration1288-c067-captured-name/attempt5/formatter_recovery_child.py": "9a34eb4c7385082673ef29f58958e2337e57fd304b3f488fb2522f7ef1d2955a"
+    },
+    "reference_checkpoints": {
+      "runs/iteration1288-c067-captured-name/attempt4/standard.json": "3dfa2e67d84b3796b21b9577d7c4b0bcd506dec9569a042a50371d82e4bd74c1",
+      "runs/iteration1288-c067-captured-name/attempt3/early-farewell.json": "359611e7a60e605e51fe72cf8492248beff91a17ef4f8a740e9f6376677472b9"
+    },
+    "capture_and_fixture_sha256": {
+      "evidence/scenarios/kotar-stage2-selection.json": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "evidence/client-dialogue-cs-20261004.json": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b"
+    },
+    "source_sha256": {
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "read_only_comparisons": {
+      "formatter_failure_active_state_delivery_snapshots_equal": true,
+      "exact_formatter_callable_restored_before_same_choice_retry": true,
+      "presented_page_lines_equal_strict_expansion_of_source_lines": true,
+      "plain_no_token_lines_byte_identical": true,
+      "owner_name_remained_Hero": true,
+      "item1019_amount_after_standard_close": 1,
+      "journal_root482_date": "11.05.1124",
+      "journal_child483": true,
+      "retained_repeat_did_not_duplicate_owner_or_journal": true
+    },
+    "required_source_recovery": {
+      "guarded_project_local_input": "evidence/scenarios/kotar-stage2-selection.json",
+      "temporary_missing_name_sha256": "bb493398bb82fc12a6e1e85dd50776f4f26edad2455b2f3c9707ebd88aef04e5",
+      "startup_refusal_returncode": 2,
+      "startup_refusal_stdout_empty": true,
+      "original_sha256": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "exact_bytes_restored_at_same_path": true,
+      "fresh_standard_retry_returncode": 0,
+      "fresh_retry_reply_keys": ["0x3551", "0x31AD", "0x31B4", "0x31B7", "0x31C9", "0x3583"]
+    },
+    "claim_limits": [
+      "The display name is captured/admitted L1_3 evidence used only in the foreground-free PORT_ONLY terminal; no native generic identity lookup or setter was recovered.",
+      "The independent captured anchor validates one selected dialogue edge/visible-row context; it does not establish general speaker identity, native reply selection, native side effects, native save, or world parity.",
+      "Owner binding Hero remains a different source key; RL_5 Cergx is not accepted for Kotar.",
+      "No Tk, native game, DXWnd, debugger, desktop input, or captured screenshot text was used as generated dialogue."
+    ],
+    "attempt_history": [
+      "attempt1: a real process proved raw %%HeroName before the fix; an initial shell path invocation failed before opening the target and was corrected to a forward-slash path before the accepted baseline.",
+      "attempt2: actual outputs included the initial corrected greeting and a fresh resume, but the chosen rows followed the 0x3AAD branch rather than the intended standard route; retained as a non-accepting harness attempt.",
+      "attempt3: corrected separate 0x3AAD -> 0x3583 early-farewell route passed.",
+      "attempt4: exact standard sequence and fresh-resume 0x321A repeat passed with owner/Journal state checks.",
+      "attempt5: both independent refusal/recovery gates passed with exact restoration and same-path/source pins."
+    ],
+    "protection": {
+      "authoritative_or_legacy_input_mutated": false,
+      "project_local_capture_temporarily_mutated": true,
+      "project_local_capture_restored_byte_exact": true,
+      "configured_paks_unchanged": true,
+      "reference_checkpoints_unchanged": true,
+      "full_resolver_replaced": false,
+      "private_cache_reset": false,
+      "native_game_or_dxwnd_started": false,
+      "tkinter_imported": false
+    }
+  },
+  "tests": [
+    "python -B tests/test_kotar_terminal_checkpoint.py: 5 tests passed.",
+    "python -B tests/test_dialogue_text.py: 12 tests passed.",
+    "python -B tests/run_all.py: 581 tests passed."
+  ],
+  "verification": [
+    "The pre-fix terminal visibly emitted raw %%HeroName. After the fix, the standard initial page and 0x3AAD farewell printed Вертас while retaining the exact post-token whitespace and punctuation.",
+    "The standard actual process selected 0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9, 0x3583; owner Hero retained money1000/item1019 amount1 and Journal482 dated 11.05.1124 with child483. Fresh resume inspected the same owner/Journal, then one 0x321A repeat left item and Journal state unduplicated.",
+    "The separate actual early-farewell process selected 0x3551, 0x3AAD, 0x3583 and reached the same supported closed owner/Journal state. It explicitly saved and quit; no implicit save was exercised.",
+    "A one-shot failure at the shared formatter call while preparing the token-bearing 0x3AAD farewell page produced a refusal with identical pre/post session, page, delivery, owner, script, quest, diary and clock snapshots. The exact original formatter callable was restored before retrying the same ordinary row; the retry displayed Вертас and settled the expected owner/Journal once.",
+    "Temporarily clearing the required captured-name field in the guarded project-local Kotar capture caused real startup refusal (exit2, stdout empty, no checkpoint). Original bytes were restored at the same path; a fresh ordinary standard route then passed.",
+    "The complete finite pre/post pin set matched across product/observer/configuration, validated capture/fixture inputs, configured archives and reference checkpoints. The only temporary mutation was the explicitly restored project-local capture file."
+  ],
+  "code_sha256": {
+    "replay/kotar_terminal.py": "7986c5f3c60ca05bd01fa5aef27005e9e2b1c1ba847816a5dd6468d0fa6c502c",
+    "tests/test_kotar_terminal_checkpoint.py": "5f83a9e99687e208a93848b0f4511136cd3e8688c4cdd61136a0c1d995def268",
+    "replay/README.md": "92ba406c661b38ea5594a59ecbd3d3fc32a612976fd6d6b676a9f75c041f9bec"
+  },
+  "input_sha256": {
+    "kotar_stage2_capture": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+    "stage3_capture_ledger": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+    "standard_closed_repeat_checkpoint": "3dfa2e67d84b3796b21b9577d7c4b0bcd506dec9569a042a50371d82e4bd74c1",
+    "early_farewell_checkpoint": "359611e7a60e605e51fe72cf8492248beff91a17ef4f8a740e9f6376677472b9"
+  },
+  "source_sha256": {
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1288
+  }
+}

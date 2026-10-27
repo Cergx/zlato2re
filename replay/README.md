@@ -1211,6 +1211,27 @@ refusal/restoration, state comparisons, and finite input pins are recorded in
 `runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json` and
 `evidence/product-iteration-1287.json`.
 
+Iteration1288 keeps Kotar's packaged generated lines in `source_lines` and
+passes their presentation through the shared strict `dialogue_text` formatter.
+The `HeroName` input is the captured L1_3 name `Вертас` admitted by the validated
+Kotar stage-two anchor in `evidence/scenarios/kotar-stage2-selection.json`;
+captured phrase bodies are not used as dialogue. The source-owner key `Hero` is
+separate, and the RL_5 capture `Cergx` is not a Kotar fallback. Unsupported
+tokens or missing anchor-scoped names fail before the new page is published.
+This is captured/PORT_ONLY text presentation, not a recovered native identity
+lookup or broader name service. Actual standard, fresh-resume/retained-repeat,
+and separate generated `0x3AAD` process results are in
+`runs/iteration1288-c067-captured-name/attempt4/standard-acceptance.json` and
+`runs/iteration1288-c067-captured-name/attempt3/early-acceptance.json`; the
+`runs/iteration1288-c067-captured-name/attempt5/recovery-acceptance.json`
+records the independent formatter-call failure (unchanged active state/delivery,
+exact callable restoration and same-choice retry) plus a guarded missing-name
+input refusal. The captured-input file was restored byte-for-byte at the same
+path; a fresh standard consumer retry then passed. Product, observer, config,
+capture, configured-PAK and checkpoint-reference pins matched before/after. No
+Tk or native game/DXWnd process was used.
+
+
 Iteration1281 exercised the actual process over stdin/stdout. The standard
 route selected generated keys `0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9,
 0x3583`; it retained owner item reference1019/amount1 and Journal key482 dated

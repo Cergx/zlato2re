@@ -1,0 +1,253 @@
+{
+  "commands": "1\n1\n1\n1\nsave\nquit\n",
+  "returncode": 0,
+  "captured_name_from_required_input": "Вертас",
+  "injection_hits": 1,
+  "failed_source_lines": [
+    "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, %%HeroName . Пусть твой путь будет легким. ",
+    "Прощайте."
+  ],
+  "failed_name": "Вертас",
+  "formatter_restored_at_failure": true,
+  "formatter_restored_before_retry": true,
+  "refusal_seen_before_retry": true,
+  "before_failure": {
+    "admission": "initial",
+    "phase": "initial",
+    "page": "{'title': 'calculated from compiled Kotar CScript', 'speaker': 'Верховный Жрец Котар', 'lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.'], 'keys': [12711, 15021, 12717], 'display_keys': [12711, 15021, 12717], 'selected_reply_key': None, 'source': 'CSCRIPT_CALCULATED', 'audio_commands': ('Kotar\\\\tak_vot.ogg',), 'deferred_commands': (), 'audio_playbacks': (), 'script_state': {'L1_Svetlograd_n1_GetWeapon': 0.0, 'Kotar_povtor': 1.0, 'L23_IvlisHome_HelpIvlis': 0.0}, 'state_writes': (('Kotar_povtor', 1.0),), 'item_commands': (), 'current_person_owner': ScriptPersonOwnerBinding(person_name='Hero', current_owner=CurrentInventory(items=(CurrentItem(kind=18, item_reference=812, amount=1000, raw_flags=3221225472, stack_limit=100000000),), world_level=0, rng_state_after_fill=3357800067)), 'close_requested': False, 'selectable_keys': [15021, 12717], 'source_lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.']}",
+    "owner": {
+      "person_name": "Hero",
+      "current_owner": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      }
+    },
+    "script_state": {
+      "L1_Svetlograd_n1_GetWeapon": 0.0,
+      "Kotar_povtor": 1.0,
+      "L23_IvlisHome_HelpIvlis": 0.0
+    },
+    "quests": {
+      "roots": [],
+      "pending": []
+    },
+    "diary": {
+      "roots": []
+    },
+    "clock": {
+      "year": 1124,
+      "month": 5,
+      "day": 11,
+      "weekday": 0,
+      "hour": 6,
+      "minute": 12,
+      "second": 0,
+      "millisecond": 0,
+      "last_tick": 435886834,
+      "active": true,
+      "weekday_bias": 1
+    },
+    "delivery": {
+      "generation": 2,
+      "active": true
+    }
+  },
+  "after_failure": {
+    "admission": "initial",
+    "phase": "initial",
+    "page": "{'title': 'calculated from compiled Kotar CScript', 'speaker': 'Верховный Жрец Котар', 'lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.'], 'keys': [12711, 15021, 12717], 'display_keys': [12711, 15021, 12717], 'selected_reply_key': None, 'source': 'CSCRIPT_CALCULATED', 'audio_commands': ('Kotar\\\\tak_vot.ogg',), 'deferred_commands': (), 'audio_playbacks': (), 'script_state': {'L1_Svetlograd_n1_GetWeapon': 0.0, 'Kotar_povtor': 1.0, 'L23_IvlisHome_HelpIvlis': 0.0}, 'state_writes': (('Kotar_povtor', 1.0),), 'item_commands': (), 'current_person_owner': ScriptPersonOwnerBinding(person_name='Hero', current_owner=CurrentInventory(items=(CurrentItem(kind=18, item_reference=812, amount=1000, raw_flags=3221225472, stack_limit=100000000),), world_level=0, rng_state_after_fill=3357800067)), 'close_requested': False, 'selectable_keys': [15021, 12717], 'source_lines': ['Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?', 'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.', 'Да, конечно. Продолжайте, учитель.']}",
+    "owner": {
+      "person_name": "Hero",
+      "current_owner": {
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          }
+        ],
+        "world_level": 0,
+        "rng_state_after_fill": 3357800067
+      }
+    },
+    "script_state": {
+      "L1_Svetlograd_n1_GetWeapon": 0.0,
+      "Kotar_povtor": 1.0,
+      "L23_IvlisHome_HelpIvlis": 0.0
+    },
+    "quests": {
+      "roots": [],
+      "pending": []
+    },
+    "diary": {
+      "roots": []
+    },
+    "clock": {
+      "year": 1124,
+      "month": 5,
+      "day": 11,
+      "weekday": 0,
+      "hour": 6,
+      "minute": 12,
+      "second": 0,
+      "millisecond": 0,
+      "last_tick": 435886834,
+      "active": true,
+      "weekday_bias": 1
+    },
+    "delivery": {
+      "generation": 2,
+      "active": true
+    }
+  },
+  "snapshots_equal": true,
+  "presentations": [
+    {
+      "display_keys": [
+        16546,
+        13649
+      ],
+      "selectable_keys": [
+        13649
+      ],
+      "source_lines": [
+        "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+        "Я слушаю."
+      ],
+      "presented_lines": [
+        "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+        "Я слушаю."
+      ],
+      "expected_lines_from_scoped_capture": [
+        "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+        "Я слушаю."
+      ],
+      "token_names": [
+        [
+          "HeroName"
+        ],
+        []
+      ],
+      "source_unchanged_for_plain_lines": true,
+      "matches_shared_strict_formatter": true
+    },
+    {
+      "display_keys": [
+        12711,
+        15021,
+        12717
+      ],
+      "selectable_keys": [
+        15021,
+        12717
+      ],
+      "source_lines": [
+        "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "Да, конечно. Продолжайте, учитель."
+      ],
+      "presented_lines": [
+        "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "Да, конечно. Продолжайте, учитель."
+      ],
+      "expected_lines_from_scoped_capture": [
+        "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "Да, конечно. Продолжайте, учитель."
+      ],
+      "token_names": [
+        [],
+        [],
+        []
+      ],
+      "source_unchanged_for_plain_lines": true,
+      "matches_shared_strict_formatter": true
+    },
+    {
+      "display_keys": [
+        15151,
+        13699
+      ],
+      "selectable_keys": [
+        13699
+      ],
+      "source_lines": [
+        "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, %%HeroName . Пусть твой путь будет легким. ",
+        "Прощайте."
+      ],
+      "presented_lines": [
+        "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. ",
+        "Прощайте."
+      ],
+      "expected_lines_from_scoped_capture": [
+        "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. ",
+        "Прощайте."
+      ],
+      "token_names": [
+        [
+          "HeroName"
+        ],
+        []
+      ],
+      "source_unchanged_for_plain_lines": true,
+      "matches_shared_strict_formatter": true
+    }
+  ],
+  "stdout": "Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.\nAudio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.\nCommands: a selectable row number, inspect [owned-reference], journal, save, help, quit.\nAfter the initial close, repeat starts the one supported retained repeat.\nUse save explicitly after a supported close; quit/EOF never autosave.\nCheckpoint path: C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\formatter-recovery.checkpoint.json\nAll dialogue and state are PORT_ONLY/calculated; audio is disabled.\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. \n1) Я слушаю. [reply 0x3551]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3551 (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?\n1) Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали. [reply 0x3AAD]\n2) Да, конечно. Продолжайте, учитель. [reply 0x31AD]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3AAD (PORT_ONLY).\nRefused: Kotar packaged dialogue text is not expandable: injected formatter call-edge failure; state unchanged.\nchoice> Selected generated reply 0x3AAD (PORT_ONLY).\nPORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.\nВерховный Жрец Котар: Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. \n1) Прощайте. [reply 0x3583] [calculated PORT_ONLY choice]\nEnter a current selectable row number, or inspect/journal/help/quit.\nchoice> Selected generated reply 0x3583 (PORT_ONLY).\nSession settled: closed_initial (PORT_ONLY calculated); 2 registrations drained.\nsession> Saved 2121-byte calculated Kotar session to C:\\re\\zlato2re\\runs\\iteration1288-c067-captured-name\\attempt5\\formatter-recovery.checkpoint.json (PORT_ONLY; not a native save).\nsession> Session closed; no autosave performed.\n",
+  "phase_after_retry_and_close": "closed_initial",
+  "owner_person_name": "Hero",
+  "owner_items": {
+    "812": 1000,
+    "1019": 1
+  },
+  "diary_roots": [
+    {
+      "key": 482,
+      "value_word": 0,
+      "flag_word": 1,
+      "selector": 255,
+      "date_words": [
+        1124,
+        5,
+        11
+      ],
+      "children": [
+        483
+      ],
+      "completed_children": [],
+      "end_date_words": null
+    }
+  ],
+  "checkpoint_exists": true,
+  "checkpoint_sha256": "cfc4e318b6ab4f638bafc30c547a68236e260d9c7a6ab19f4360a893aa6cc752",
+  "selected_keys": [
+    "0x3551",
+    "0x3AAD",
+    "0x3AAD",
+    "0x3583"
+  ],
+  "checks": {
+    "one_injected_call": true,
+    "exact_callable_restored_before_retry": true,
+    "refusal_and_supported_state_unchanged": true,
+    "same_choice_retry_and_close": true,
+    "ordinary_retry_expanded_farewell": true,
+    "every_visible_line_matches_strict_source_expansion": true,
+    "no_token_lines_are_byte_identical": true,
+    "earned_owner_and_journal_preserved": true,
+    "explicit_checkpoint_saved": true
+  },
+  "status": "passed"
+}

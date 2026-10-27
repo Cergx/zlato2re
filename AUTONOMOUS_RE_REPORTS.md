@@ -41,3 +41,15 @@ C056/C058/C060/C062/C063 and all previous verdicts/reporting unchanged; whole
 project incomplete. STOP/pause/mode/single-primary gates stand; no driver/role/
 config or renewed approval gate. LOOP unchanged. UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled; no user help required.
+
+<!-- re-start {"iteration": 1288, "iteration_id": "Iteration1288", "cycle_id": "RE-C067", "started_utc": "2026-10-27T09:54:26.797377+00:00"} -->
+
+<!-- re-report {"iteration": 1288, "iteration_id": "Iteration1288", "cycle_id": "RE-C067", "outcome": "completed", "body_sha256": "0a6a78a5e6b7b38b6936f94b80484b264d7ca339346c0a33b2302bcf77215852"} -->
+Intended outcome: expand generated Kotar `%%HeroName` only through the shared strict formatter and the validated scoped captured display name, preserving source rows, choices, effects and recovery behavior.
+
+Actual result: implemented presentation from captured/admitted L1_3 `Вертас`; raw `source_lines` remain exact, owner `Hero` stays separate, and RL_5 `Cergx` is excluded. Standard keys `3551,31AD,31B4,31B7,31C9,3583`, explicit save/quit, fresh resume and one retained `321A` repeat passed; separate early `3551,3AAD,3583` farewell passed. Formatter-call failure refused without state change; exact callable restoration enabled same-choice retry. Missing captured-name input refused before publication; exact source bytes restored at the same path and a fresh standard route passed.
+
+Native/static meaning: captured/admitted text in the foreground-free PORT_ONLY terminal only; no native identity or native dialogue behavior established. No Tk/native game/DXWnd.
+
+Attempt2 selected the early branch instead of its intended standard route; retained as a harness misroute, not product failure. Attempts3–5 passed. Full suite: 581 tests. Final finite pre/post pins matched. Evidence: `evidence/product-iteration-1288.json`; run outputs: `runs/iteration1288-c067-captured-name/`. G1 achieved; request early review before another start. Wall time for full suite: 284.12s; model/tool usage unavailable.
+<!-- /re-report -->

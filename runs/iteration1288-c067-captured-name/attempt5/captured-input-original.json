@@ -1,0 +1,84 @@
+{
+  "status": "PROVEN_RUNTIME",
+  "scope": "RECORD_BACKED / LIMITED: one selected edge; not VM/state execution",
+  "derived_from": [
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009",
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png",
+    "runs/kotar-probe-lifetime-preflight-iter545/manifest.json",
+    "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json"
+  ],
+  "artifact_sha256": {
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+    "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+    "runs/kotar-probe-lifetime-preflight-iter545/manifest.json": "ba3ed89ca055345cb898da51626a039bc8c63f864effc78c5e1b7187b1199899",
+    "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json": "8161d620ecabae8302a887d2599c1d048c5bf374232c79838dec6b3a310be499"
+  },
+  "run_id": "kotar-probe-lifetime-preflight-iter545",
+  "record": {
+    "record_prefix_hex": "03000000b3310000020000000200000010000000",
+    "reply_entries_hex": "b4310000ad3a0000",
+    "phrase_key": "0x31b3",
+    "reply_keys_offered": [
+      "0x31b4",
+      "0x3aad"
+    ],
+    "selected_reply_key": "0x31b4",
+    "selection_transition": {
+      "transition_verified": true
+    }
+  },
+  "next_record": {
+    "record_prefix_hex": "0400000052000000020000000200000010000000",
+    "reply_entries_hex": "b7310000ad3a0000",
+    "phrase_key": "0x52",
+    "reply_keys_offered": [
+      "0x31b7",
+      "0x3aad"
+    ],
+    "selected_reply_key": null,
+    "visible_reply_rows": [
+      {
+        "reply_key": "0x31b7",
+        "text": "Меня?! Но почему меня?"
+      },
+      {
+        "reply_key": "0x3aad",
+        "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+      }
+    ],
+    "visible_reply_evidence": {
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png",
+      "sha256": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+      "sdb_resource": "sdb\\dialogs\\dialogsphrases.sdb",
+      "sdb_payload_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+    }
+  },
+  "visible_reply_text": "И я - один из этих трех да?",
+  "next_visible_phrase": "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт.",
+  "captured_player_name": "Вертас",
+  "selection_utc": "2026-10-09T07:49:26.191590+00:00",
+  "post_record_hits": [
+    {
+      "address": "0x120c706c",
+      "utc": "2026-10-09T07:49:27.190703+00:00",
+      "record_ptr": "0x1af184"
+    },
+    {
+      "address": "0x120a0f9c",
+      "utc": "2026-10-09T07:49:27.191443+00:00",
+      "record_ptr": "0x1af184"
+    }
+  ],
+  "post_screen_utc": "2026-10-09T07:49:33.624364+00:00",
+  "sdb_payload_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+  "phrase_text": "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, %%HeroName ...",
+  "unsupported": [
+    "stage3 reply selections",
+    "VM execution",
+    "native state effects",
+    "deterministic scroll count"
+  ]
+}
