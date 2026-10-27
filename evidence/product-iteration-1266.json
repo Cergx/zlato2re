@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "iteration": 1266,
+  "cycle_id": "RE-C062",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "title": "Producer/domain/coordinate repair with ordinary-path acceptance",
+  "status": "PARTIAL",
+  "intended_outcome": "R2 step 1: repair the finite producer/domain/coordinate join.",
+  "actual_result": "Audited 1262 (8 cells) + 1263 (15 cells/38 rows) traversal adjacency: all sampled legs are 8-neighborhood adjacent except the (287,80)->(282,76) sample gap (repositioning blind spot, not an edge). Pruned 6 unsupported pairings from PROVEN_EDGES (command/return (279,71)<->(282,76), reverse (280,71)->(279,71), (279,71)->(279,72)+reverse, long (278,71)->(287,80)); kept 15 sampled directed edges + 2 admitted pairings with destination acceptance. Coordinate join settled: world<->cell 12x9 exact (3354//12=279, 643//9=71); cursor->world per-command convergence; camera transform UNKNOWN but unused by the consumer. Fixed the viewer click mapping to crop-zoom math (crop enlarged to frame; prior full-scene mapping targeted wrong cells) and the missing L1_3 notice label. Real-Tk acceptance now drives the ORDINARY consumer path (captured bound on_image_click with live crop geometry, visible 'Quit viewer' button): command->arrival (280,71)/world (3370,643), outside-domain refusal, advance ablation loss/restoration/retry, zero callback errors. RL_5 timing kept as explicit PORT_ONLY policy.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "replay/l13_movement.py",
+    "replay/input_play.py",
+    "replay/README.md"
+  ],
+  "tests": [
+    "tests/test_l13_movement.py (10 tests: adjacency, labels, pruning, arrival, refusal)"
+  ],
+  "acceptance": "runs/iteration1266-c062-producer-repair/attempt1/scale1/manifest.json: passed",
+  "remaining_limits": "Query-path producer (which native side rejects) still open; scale-2 ordinary-path run not yet done; serial Kotar/owner/Journal consumer on repaired mover open; steps 2-4 continue.",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1266
+  }
+}

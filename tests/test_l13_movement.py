@@ -1,11 +1,12 @@
-"""Bounded L1_3 mover on the native-proven traversed domain (RE-C062)."""
+"""Sampled-adjacency L1_3 mover with admitted command pairings (RE-C062 r2)."""
 import os
 import sys
 import unittest
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
-from l13_movement import L13Movement, PROVEN_CELLS, PROVEN_EDGES
+from l13_movement import (ADMITTED_EDGES, L13Movement, PROVEN_CELLS,
+                          PROVEN_EDGES, SAMPLED_EDGES)
 
 
 def _run(m, limit_ms=120000, tick=53):
@@ -17,10 +18,38 @@ def _run(m, limit_ms=120000, tick=53):
 
 
 class TestL13Movement(unittest.TestCase):
-    def test_proven_cells_traversed_natively(self):
-        # Every cell/edge below was traversed by actor 22 in the 1262/1263
-        # bounded slot0 runs; the domain is the proof, not a model.
-        for cell in ((279, 71), (280, 71), (278, 71), (287, 80), (282, 76)):
+    def test_sampled_edges_are_adjacent_traversals(self):
+        # 15 directed legs from consecutive distinct native samples (1262: 8
+        # cells, 1263: 15 cells/38 rows); every leg is 8-neighborhood adjacent.
+        self.assertEqual(len(SAMPLED_EDGES), 15)
+        for src, dst in SAMPLED_EDGES:
+            self.assertLessEqual(abs(src[0] - dst[0]), 1)
+            self.assertLessEqual(abs(src[1] - dst[1]), 1)
+            self.assertNotEqual(src, dst)
+
+    def test_admitted_edges_are_explicitly_labelled(self):
+        # Only two commanded pairings with observed destination acceptance;
+        # reverse legs and commanded-but-unrouted pairs are NOT admitted.
+        self.assertEqual(ADMITTED_EDGES,
+                         frozenset({((279, 71), (280, 71)),
+                                    ((287, 80), (278, 71))}))
+        self.assertEqual(PROVEN_EDGES, SAMPLED_EDGES | ADMITTED_EDGES)
+
+    def test_pruned_pairs_fail_closed(self):
+        m = L13Movement()
+        # Commanded but never routed natively (dialogue-blocked in 1262).
+        self.assertFalse(m.command((279, 72), 0))
+        self.assertIn('edge', m.route_error)
+        # Reverse legs were never sampled in that direction.
+        back = L13Movement((280, 71))
+        self.assertFalse(back.command((279, 71), 0))
+        self.assertIn('edge', back.route_error)
+        self.assertTrue(back.settled)
+
+    def test_proven_cells_are_sampled_or_admitted_entries(self):
+        for cell in ((282, 76), (287, 80), (278, 71), (280, 72)):
+            self.assertIn(cell, PROVEN_CELLS)
+        for cell in ((279, 71), (280, 71)):
             self.assertIn(cell, PROVEN_CELLS)
 
     def test_accepted_command_arrives_and_settles(self):

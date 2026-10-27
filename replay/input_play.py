@@ -1208,7 +1208,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         wraplength=max(260, frame_width))
     viewport_status_label.pack(before=label)
     viewport_command_notice_label = None
-    if movement is not None:
+    if movement is not None or l13_movement is not None:
         viewport_command_notice_label = tkinter.Label(
             root, text='', wraplength=max(260, frame_width))
         viewport_command_notice_label.pack_forget()
@@ -3968,15 +3968,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if event.y * scale >= 630:
             return
-        # Same mapping as the RL_5 ground handler: widget pixels scaled to
-        # source pixels, plus the viewport crop offset (L1_3 has no camera
-        # transform; crop offset is the only view shift).
-        screen_x, screen_y = event.x * scale, event.y * scale
+        # Crop-zoom mapping: the view shows the viewport crop region enlarged
+        # back to the frame. Widget pixels scale into crop pixels, then shift
+        # by the live crop offset into world pixels. No camera transform.
+        frame_size = holder.get('display_size')
+        if frame_size is None:
+            return
+        crop_w, crop_h, _, _ = viewport_geometry(viewport_size)
+        disp_w, disp_h = frame_size
+        if disp_w < 1 or disp_h < 1:
+            return
+        crop_x = event.x * crop_w / disp_w
+        crop_y = event.y * crop_h / disp_h
         off = viewport['offset']
         if off is not None:
-            screen_x += off[0] * scale
-            screen_y += off[1] * scale
-        target = (int(screen_x) // 12, int(screen_y) // 9)
+            crop_x += off[0]
+            crop_y += off[1]
+        target = (int(crop_x) // 12, int(crop_y) // 9)
         if l13_movement.command(target, int(time.monotonic() * 1000)):
             viewport_command_notice_label.pack_forget()
             refresh()

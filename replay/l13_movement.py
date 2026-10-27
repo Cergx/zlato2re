@@ -1,14 +1,15 @@
-"""Bounded L1_3 movement on the native-proven traversed domain (RE-C062).
+"""Bounded L1_3 movement on the natively sampled traversal domain (RE-C062).
 
 PORT_ONLY calculated mover: executes direct single-cell steps between cells the
-native engine demonstrably traversed in Iteration1262/1263's bounded slot0 runs
-(entity 22: [279,71] <-> ... <-> [287,80], 14 distinct cells). No NativeRouteWorld
-reuse (RL_5 provenance), no planner, no occupancy model: the domain IS the proof.
-Anything outside fails closed without mutating session state.
+native engine demonstrably occupied in adjacent samples in Iteration1262/1263's
+bounded slot0 runs (entity 22). No NativeRouteWorld reuse (RL_5 provenance), no
+planner, no occupancy model. Anything outside the sampled adjacency fails closed
+without mutating session state.
 
-Step arithmetic reuses the proven per-tick segment constants from
-evidence/scenarios/slot1-rl5-movement.json (profile step, tick cadence,
-direction thresholds); cell geometry is the shared 12x9 mapping.
+Step arithmetic reuses the per-tick segment constants from
+evidence/scenarios/slot1-rl5-movement.json as explicit PORT_ONLY cadence policy
+(RL_5 provenance; L1_3 cadence unmeasured); cell geometry is the shared 12x9
+mapping, verified exact for actor 22 ([3354,643] at [279,71]).
 """
 from dataclasses import dataclass
 import json
@@ -17,19 +18,25 @@ from pathlib import Path
 
 CELL_SIZE = (12, 9)
 
-# Native-traversed cells, Iteration1263 live-run samples.json (38 rows), in order:
-# (282,76)->(283,77)->(284,78)->(285,78)->(285,79)->(286,79)->(287,80) and
-# (282,76)->(281,76)->(281,75)->(280,75)->(279,74)->(279,73)->(278,72)->(278,71),
-# plus commanded starts (279,71),(280,71),(279,72) joined in both runs.
-PROVEN_CELLS = frozenset({
-    (279, 71), (280, 71), (279, 72),
+# Cells occupied in adjacent native samples, Iteration1262 (8 distinct) and
+# Iteration1263 (15 distinct, 38 rows) live-run samples.json. Commanded-only
+# starts (279,71),(280,71),(279,72) are joined actor positions, not traversed
+# cells; they are ADMITTED entry points, explicitly labelled as such below.
+SAMPLED_CELLS = frozenset({
     (282, 76), (283, 77), (284, 78), (285, 78), (285, 79), (286, 79), (287, 80),
     (281, 76), (281, 75), (280, 75), (279, 74), (279, 73), (278, 72), (278, 71),
+    (280, 72),
 })
+ADMITTED_ENTRY_CELLS = frozenset({
+    (279, 71), (280, 71), (279, 72),
+})
+PROVEN_CELLS = SAMPLED_CELLS | ADMITTED_ENTRY_CELLS
 
-# Step adjacency observed natively (8-neighborhood moves seen in traversal).
-PROVEN_EDGES = frozenset({
-    ((279, 71), (282, 76)), ((282, 76), (279, 71)),  # command/return pairing
+# Adjacent-cell transitions observed in consecutive distinct native samples.
+# Reverse directions are NOT claimed: the engine traversed each leg once, in the
+# sampled direction. The (287,80)->(282,76) sample gap is a repositioning blind
+# spot, not a traversed edge. Commanded-but-unrouted pairs are excluded.
+SAMPLED_EDGES = frozenset({
     ((282, 76), (283, 77)), ((283, 77), (284, 78)),
     ((284, 78), (285, 78)), ((285, 78), (285, 79)),
     ((285, 79), (286, 79)), ((286, 79), (287, 80)),
@@ -37,10 +44,16 @@ PROVEN_EDGES = frozenset({
     ((281, 75), (280, 75)), ((280, 75), (279, 74)),
     ((279, 74), (279, 73)), ((279, 73), (278, 72)),
     ((278, 72), (278, 71)),
-    ((279, 71), (280, 71)), ((280, 71), (279, 71)),
-    ((279, 71), (279, 72)), ((279, 72), (279, 71)),
-    ((287, 80), (278, 71)), ((278, 71), (287, 80)),  # accepted long legs, both runs
+    ((279, 73), (280, 72)), ((280, 72), (280, 71)),
 })
+# Admitted command pairings: commanded in 1262/1263 with destination acceptance
+# observed at least once ((278,71) accepted post-arrival; (280,71) accepted in
+# 1262 retry). These are explicitly ADMITTED, not sampled traversals.
+ADMITTED_EDGES = frozenset({
+    ((279, 71), (280, 71)),
+    ((287, 80), (278, 71)),
+})
+PROVEN_EDGES = SAMPLED_EDGES | ADMITTED_EDGES
 
 
 def _load_timing():

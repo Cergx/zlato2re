@@ -1,0 +1,10 @@
+{
+  "iteration": 1266,
+  "cycle": "RE-C062 r2/G2",
+  "goal": "Repair the finite producer/domain/coordinate join from retained 1262/1263 evidence",
+  "tracks": [
+    "A. Static: movement-side caller/input contract via Ghidra (Server movement funcs, command queue, dialogue-gate query)",
+    "B. Domain audit: prune unsupported PROVEN_EDGES against sampled traversal adjacency",
+    "C. Coordinate join: settle the 12x9 mapping vs cursor-world convergence for actor 22"
+  ]
+}

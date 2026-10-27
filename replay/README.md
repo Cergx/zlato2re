@@ -449,20 +449,23 @@ The 16-frame-pixel step, crop fraction, and bounds are PORT_ONLY choices; this
 control does not claim native camera parity or prove the port sprite is the
 native controlled actor.
 
-### Bounded L1_3 movement on the native-traversed domain (RE-C062, PORT_ONLY)
+### Bounded L1_3 movement on the sampled traversal domain (RE-C062 r2, PORT_ONLY)
 
 The ordinary `l1_3` viewer constructs `l13_movement.L13Movement`: a calculated
-mover on the 17 cells the native engine demonstrably traversed in the bounded
-slot0 runs of Iterations1262/1263 (actor entity 22: `[279,71]` start,
-`[287,80]` scripted rally cell, full traversal paths; evidence
-`product-iteration-1262.json`, `product-iteration-1263.json`). The domain IS the
-proof: no `NativeRouteWorld` reuse (RL_5 provenance), no planner, no occupancy
-model. Direct single-cell steps along natively traversed edges only; anything
-else fails closed with `route_error` and preserves motion/session state.
-Ground clicks route to the mover after the dialogue/HUD guards; the 16ms tick
-advances it; the view draws the domain outline, entity dot and destination
-marker. Native route parity is NOT claimed; trigger-dialogue gating and the
-ESC-dismissal auto-move remain native-only observations, not port behavior.
+mover on 15 sampled cells plus 3 admitted entry cells from the bounded slot0
+runs of Iterations1262/1263 (actor entity 22; evidence `product-iteration-1262.json`,
+`product-iteration-1263.json`, repair `product-iteration-1266.json`). 15 directed
+sampled edges come from consecutive distinct native samples; 2 admitted command
+pairings (`(279,71)`→`(280,71)`, `(287,80)`→`(278,71)`) have observed destination
+acceptance. Reverse legs, commanded-but-unrouted pairs and the `(287,80)`→`(282,76)`
+sample gap are NOT claimed. Cadence reuses RL_5 scenario constants as explicit
+PORT_ONLY policy (L1_3 cadence unmeasured); world↔cell geometry is the shared 12x9
+mapping, verified exact for actor 22. No `NativeRouteWorld` reuse, no planner, no
+occupancy model. Anything outside fails closed with `route_error`, preserving
+motion/session state. Ground clicks route to the mover after the dialogue/HUD
+guards; the 16ms tick advances it; the view draws the domain outline, entity dot
+and destination marker. Native route parity is NOT claimed; trigger-dialogue
+gating and the ESC-dismissal auto-move remain native-only observations.
 
 
 The `l1_3` and movement `rl_5` viewers render a static `PORT_ONLY` HUD layer from
