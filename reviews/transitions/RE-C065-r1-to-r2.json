@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C065-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C065",
+  "next_cycle": "RE-C065",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1285,
+  "preserved_iterations": [
+    1283,
+    1284,
+    1285
+  ],
+  "review_path": "reviews/review-RE-C065-r1.md",
+  "review_sha256": "cd5e5805abf2831a83f3ff1a1120015854c20a2f38d95827b88a9d36d314e2b2",
+  "disposition_path": "reviews/archive/RE-C065/revision1-closure.json",
+  "disposition_sha256": "707e09768f74661d99278dfe54fcc743c2a3773d9fd921487c62d6e7bb3f5824",
+  "next_plan_sha256": "145af6e9186cd0cbe9a650d06d3cd6388bb423696a95a3812993ed4ee5499297",
+  "global_plan_sha256": "af99f6046de3a1f3d5d42a51aa16f5073769ce3f99dea11bd3780c9febb2eddd",
+  "user_actions_sha256": "88693059fe5235bf8bcce577137c486749276d8942bc067769768eabfd9ab713",
+  "reports_sha256": "73faba3d046a4a9f01b8e7417cb5f6bf7acd53928909931c7ee2274e4d3cc5b2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C065/task-plan-r1.md",
+      "sha256": "1571b726343d53986c2493abaf13ad1a5f13200794e1e522fe30fd547d2f9212"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C065/iteration-reports-through-r1.md",
+      "sha256": "3f8c4031f17ab356616b645be891a447f5b510afc2c51f09c002036694c2261f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C065/revision1-closure.json",
+      "sha256": "707e09768f74661d99278dfe54fcc743c2a3773d9fd921487c62d6e7bb3f5824"
+    }
+  ],
+  "pre_revision_path": "reviews/transitions/RE-C065-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "8fabe411463df9bba8c12d7d53f5f6cb94c063d493668821965f1f6fea1e7f8d",
+  "review_verification_path": "reviews/archive/RE-C065/review-verification-r1.json",
+  "review_verification_sha256": "c26580ec297486bdd37166fb63e943adb6795f2c123360c2379c55db1d8f2fc2",
+  "canonical_start_report_tail_byte_identical": true,
+  "active_reports_reset": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "counted_cycle_starts": 3,
+  "cycle_hard_max": 10,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "application_owner": "default",
+  "application_performed": false,
+  "required_default_alignment": "Keep Iteration1285 and all canonical outcomes; qualify full-cycle acceptance, set sole NEXT to C065r2/G5/N3 review1285,3/10 consumed,first1286,review by1288 or achieved outcome. Verify actual specialist bridge and verify-revision; then revise, never activate. No reporter."
+}

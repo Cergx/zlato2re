@@ -351,21 +351,26 @@ results were not rerun by reviewer. Review:reviews/review-RE-C064-r1.md;
 verbatim final plan/all three reports/closure:reviews/archive/RE-C064/.
 C063/C062/C060 and all earlier verdicts/reporting remain unchanged.
 
-**Selected RE-C065r1/G5,N3**, baseline/review1282,zero starts,first eligible1283,
-review by1285 or standing early criterion. Foreground-free TERMINAL cross-process
-continuity of the newly accepted Kotar session: existing strict Kotar checkpoint
-codec/resource/path producers → explicit save/startup resume → earned owner/item/
-dated Journal → retained repeat → second save/fresh closed-repeat reopen,
-with no regrant and separate connection/source restoration and refused-save
-preservation. No new schema/serializer or general native-save subsystem.
-This is a new intended consumer of existing calculated continuity,not C042 RL_5
-acceptance,C058 restart,C063 GUI repair or a renamed exhausted campaign.
-Ready transition:reviews/transitions/RE-C064-to-RE-C065.json; ONE closed-C064
-reporter input:reviews/archive/RE-C064/reporter-inputs.json. Default verifies
-bridge/transition,aligns sole NEXT,activates and acknowledges the verified result
-before successor RE. No user prerequisite/approval/driver/role change.
-STOP/pause/single-primary gates stand; LOOP unchanged. Optimization UNMEASURED;
-whole project incomplete.
+**Selected RE-C065r2/G5,N3**, original baseline1282, review1285; SAME terminal
+checkpoint continuity outcome,3/10 starts preserved1283–1285. Canonical
+1283/1284 PARTIAL,1285 COMPLETED, none unfinished; seven ceiling starts remain.
+Actual foreground-free earn/save/fresh-resume/repeat/closed-repeat behavior and
+separate corrupt-checkpoint/source exact restoration plus application-edge
+pre-publication refusal/exact-callable retry are supported. Original acceptance
+is not complete:1283's code pins are post-chain only; its save refusal uses a
+fresh active owner rather than proving earned-live failed-save preservation.
+Review:reviews/review-RE-C065-r1.md. Retain successes; qualify the all-gates-met
+assertion, not the canonical completed1285 gate report. Remaining coherent proof:
+finite pre/post execution pins around the final ordinary process chain plus
+earned-live save refusal preserving supported state/good bytes, exact restore
+and ordinary retry. Reuse1284/1285 if consumed pins match; no general framework.
+Ready SAME-CYCLE revision:reviews/transitions/RE-C065-r1-to-r2.json.
+First eligible1286,review by1288 or achieved outcome. Default verifies bridge/
+revision,aligns sole NEXT and applies revise; no activate, REPORTS reset or
+closed-cycle reporter. C064 stays COMPLETED; C042/C058/C063/C062/C060 verdicts
+unchanged. This is not a renamed exhausted campaign or a native-save subsystem.
+No user prerequisite/approval/driver/role change; STOP/pause/single-primary stand.
+LOOP unchanged. Optimization UNMEASURED; whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
@@ -484,7 +489,7 @@ Whole-game scope: `FULL_GAME_SCOPE.md` and `AUTONOMOUS_RE_LOOP.md`.
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | Captured/admitted movement; natural admission/player-world identity open. C026/C028 bounded movement accepted scales1/2. C032 PARTIAL1039–1048,10/10 with historical teardown errors. C033 COMPLETED1049–1053,5/10 initial-page target/dismiss/resume. C034 PARTIAL1054–1061,8/10; native892 acceptance unmet. C035 COMPLETED1062–1064,3/10: calculated900/remove/write/close/session15090/add-back and controls accepted. C036 COMPLETED finalr5,1065–1073,9/10: bounded native-backed/admitted Cergx-to-render/continuation acceptance. C037 COMPLETED finalr2,1074–1077,4/10: authored4443 stored-policy/readback and composed effect/input recovery accepted. C038 CLOSED PARTIAL finalr3,1078–1087,10/10: explicit4462/code0 session flag and production decision publication supported;no downstream native-state consequence,original acceptance unmet;ally-state work parked. C041 CLOSED PARTIAL finalr2,1108–1112,5/10:4502 close/post-cancel re-entry/readback/movement,close ablation/restore and injected-source retry supported;full original acceptance unmet. No renamed4502 matrix or native AI/reply upgrade. C043 CLOSED COMPLETED finalr4,1123–1126=4/10:original bounded native-backed SE route/integration and frozen scale1/2 actual-input recovery/visible refusal/restored arrival/follow/current-camera continuation/normal clean Quit accepted. Scale1 Quit pointer accessibility unproven;not general navigation. C044 CLOSED PARTIAL finalr3,1127–1136=10/10,all PARTIAL:one native nonquadrant route/settled arrival and snapshot-loader correction;no structural route admission or original consumer matrix. Segment-entry inputs absent;gate retained,crossing work parked. |
 | G3 | Owned item actions, combat and loot/trade | Live-owner rows/art959, calculated grant958/974, resource names975, C022 description/selection. C030 weight/part41 integrated; C031 CLOSED PARTIAL1029–1038,10/10,rarity consumer UNKNOWN. C039 CLOSED PARTIAL1088–1097,10/10:native weight×amount implemented,original consumer gaps remain,maximum outside acceptance. C040 CLOSED PARTIAL finalr3,1098–1107=10/10:stored saved-Hero sheet supported/live-arbitrated;proxy inputs captured/model computes8/15,NOT native-arbitrated or published;full admission/lifecycle and original effective-consumer acceptance unmet. Native-output hunt parked;no capacity/C039 repair. C012/C013/P382 paused. C045 CLOSED PARTIAL finalr4,1137–1146=10/10,ten PARTIAL reports:static source/removal/open-reset/evaluation/host-caller contracts,NO executable removal/live-owner/UI or causal branch. Ordinary P387 trigger/lifecycle and consumer remain UNKNOWN;no impossibility claim or renamed continuation. Original acceptance false;parked. |
 | G4 | Travel/quests connect playable areas through ending | Existing L1_3→L1_2 resource switch discards owner/quest session and has no destination actor. C023 closed blocked10/10 (989–998), final r4 archived; no live T11/Client/delivery/continuity or new destination consumer/gameplay. No extension or renamed continuation. Full landing/general travel was unnecessary for its unmet logical subset. C016 partial965 still lacks eligible Ivlis invocation/call-time state/completion. |
-| G5 | Save/load resumes integrated progression | C014/C015 bounded Kotar checkpoint retained. C042 CLOSED PARTIAL finalr3,1113–1122=10/10:eight completed milestones,1118 partial,1122 interrupted. Schema2 ordered RL_5 PORT_ONLY resume,movement-only ablation/recovery and actual corrupt/wrong-source refusal/recovery supported;original unconfigured/nonempty-state/refused-save/final-matrix gates unmet. Park checkpoint acceptance;not native world restoration. C043 completed G2 route,C044 partial route domain,C045 partial removal and C046 active-command replacement do not repair checkpoint acceptance. |
+| G5 | Save/load resumes integrated progression | C014/C015 bounded Kotar checkpoint retained. C042 CLOSED PARTIAL finalr3,1113–1122=10/10:eight completed milestones,1118 partial,1122 interrupted. Schema2 ordered RL_5 PORT_ONLY resume,movement-only ablation/recovery and actual corrupt/wrong-source refusal/recovery supported;original unconfigured/nonempty-state/refused-save/final-matrix gates unmet. Park checkpoint acceptance;not native world restoration. C043 completed G2 route,C044 partial route domain,C045 partial removal and C046 active-command replacement do not repair checkpoint acceptance. C065r2/G5,3/10 consumed: actual terminal Kotar cross-process continuity/recovery supported; execution-bracketed continuity pins and earned-live failed-save preservation remain, not native save/world parity. |
 | G6 | Whole-game fidelity and usable presentation | Incomplete. C024 blocked; bounded camera/locomotion/recovery from C025–C028 retained. C029 CLOSED PARTIAL at10/10 starts1015–1024: native actor appearance join unrecovered; explicit fail-closed PORT_ONLY Siger stand-in remains. Appearance work parked. C047 CLOSED COMPLETED finalr2,1157–1158=2/10: ordinary RL_5 desktop accessibility, labelled preview and pointer Quit at scales1/2 on1920×1032; not native UI parity. C048 CLOSED COMPLETED finalr2,1159 PARTIAL/1160 COMPLETED=2/10: native-backed object5 HUD action reaches the calculated live diary at actual fitted scales1/2 with pan/refusal/ablation/restoration/exit acceptance. Native panel, general input gates and native diary causality remain unknown. |
 
 Current bounded play is explicitly admitted. Captured limited row/name bindings

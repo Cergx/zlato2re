@@ -1,16 +1,21 @@
-<!-- re-reports {"cycle_id":"RE-C065","revision":1,"review_baseline":1282,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C065","revision":2,"review_baseline":1285,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C065r1/G5/N3, baseline/review1282, zero starts/reports; first eligible1283,
-mandatory interval review by1285 or standing early criterion. Foreground-free
-terminal cross-process continuity of the EXISTING supported calculated Kotar
-session: reuse strict Kotar checkpoint/resource/path producers → explicit save
-and startup resume → same earned owner/item/dated Journal → retained repeat →
-second save/fresh closed-repeat reopen. No duplicate grant/registration.
-Actual process acceptance includes refused-save preservation and SEPARATE
-connection-only and real required-input refusal/exact-restoration/retry legs.
-No second serializer/schema, native save/world parity or GUI fallback.
+RE-C065r2/G5/N3, original baseline1282, review1285;3/10 starts1283–1285
+preserved:1283/1284 PARTIAL,1285 COMPLETED, none unfinished. First eligible1286,
+review by1288 or achieved outcome. SAME foreground-free terminal checkpoint
+continuity outcome; no cycle close/reset/reporter.1283 continuity,1284 exact
+corrupt/source recovery and1285 application-edge retry remain supported.
+Review reviews/review-RE-C065-r1.md qualifies full acceptance:1283 recorded only
+post-chain code pins; its save refusal observed a fresh active owner, not an
+earned live session. Remaining work: bracket the final cross-process chain
+with actual finite pre/post pins and prove earned-live failed-save preservation
+of supported state/good bytes with exact restoration/ordinary retry. Reuse
+unchanged recovery legs; no new serializer, native save/world claim or GUI work.
+Verbatim r1 plan/reports and revision disposition are in reviews/archive/RE-C065/;
+ready revision reviews/transitions/RE-C065-r1-to-r2.json. All start/report bytes
+below remain unchanged;1285's COMPLETED gate is not a cycle-closure claim.
 
 C064 CLOSED COMPLETED finalr1/G1: three unique starts1280–1282;1280/1281 PARTIAL,
 1282 COMPLETED, none unfinished. N3 interval spent,7/10 ceiling starts unused.

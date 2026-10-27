@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C065","revision":1,"status":"active","type":"Foreground-free Kotar terminal checkpoint continuity","global_milestone":"G5","baseline_iteration":1282,"review_baseline":1282,"N":3,"latest_review":"reviews/review-RE-C064-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C065","revision":2,"status":"active","type":"Foreground-free Kotar terminal checkpoint continuity","global_milestone":"G5","baseline_iteration":1282,"review_baseline":1285,"N":3,"latest_review":"reviews/review-RE-C065-r1.md"} -->
 
 # RE-C065 — Keep the earned terminal Kotar session across processes
 
@@ -13,11 +13,21 @@ and supported clock state. Resume must not re-run the initial grant or register
 the road again. This is independently useful terminal-session continuity,
 explicitly calculated PORT_ONLY; not a native save or whole-world restore.
 
-C065r1/G5/N3, baseline/review1282; zero starts/reports. First eligible1283,
-mandatory interval review by1285 or standing early criterion. Normally3–5
-dependent starts; N is a maximum, not a quota. Hard ceiling10 unique cycle starts,
-including failed/interrupted/research-only work. Preserve every start/report and
-failed attempt across any same-outcome revision; do not manufacture three steps.
+C065r2/G5/N3, original baseline1282, review baseline1285. Preserve all three
+starts/reports1283–1285:1283/1284 PARTIAL,1285 COMPLETED; none unfinished.
+Cycle3/10; seven ceiling starts remain. First eligible1286, review by1288 or
+standing early criterion. N budgets the new interval, not a reset of the cycle.
+Normally3–5 dependent starts; N is a maximum, not a quota. Preserve every start,
+failed attempt and canonical report. Combine remaining work; do not manufacture
+three milestones or rename the cycle to gain budget.
+
+1283 delivered actual earn/save/fresh-resume/repeat/closed-repeat continuity;
+1284 delivered real corrupt-checkpoint and guarded-source exact restoration;
+1285 delivered connection-only pre-publication refusal/exact-callable retry.
+These remain supported. Original acceptance is NOT yet complete:1283's code
+pins were taken only after its chain, and its refused-save case observes a fresh
+active owner, not failed-save preservation of already earned live state. Review:
+`reviews/review-RE-C065-r1.md`. This same-outcome revision adds no product scope.
 
 C064 CLOSED COMPLETED finalr1/G1: three starts1280–1282,1280/1281 PARTIAL and
 1282 COMPLETED; none unfinished,7 ceiling starts unused. Its actual terminal
@@ -50,39 +60,39 @@ remains CLOSED PARTIAL; C058 restart is not resumed. Whole project incomplete.
   and controlled outputs stay project-local. No native `.sav` write or use of
   configured authoritative/legacy roots as output; no game/DXWnd changes.
 
-## Dependent implementation → actual consumer verification
+## Dependent verification of the remaining original requirements
 
-1. Trace actual closed-session/resource/path producers and caller ownership.
-   Share the minimum supported conversion needed by the terminal. Preserve
-   existing Tk serialization, close/drain timing, audio and admission contracts;
-   exercise affected behavioral regressions. This is not broad VM/UI cleanup.
-2. Add documented explicit terminal checkpoint save and startup resume controls
-   using the existing path/codec contracts. Fresh launch keeps C064 behavior;
-   resume validates everything before publishing state and starts settled, not
-   at a fresh initial page. Missing configuration, active dialogue, wrong phase,
-   pending effects or invalid input refuse readably without fresh-session fallback.
-   Save failure preserves live earned state and any existing checkpoint bytes.
-   Quit/EOF do not autosave or alter a checkpoint implicitly.
-3. On one final product revision, launch actual processes with real stdin/stdout:
-   earn→save closed_initial→quit; fresh resume→inspect same owner/item1019/1,
-   money1000 and dated root482/child483→one repeat321A→save closed_repeat→quit;
-   another fresh resume→inspect→refuse further repeat/current selection→quit.
-   Check supported fields against the persisted structured session and existing
-   source-backed references, not output literals or file existence alone.
-   Confirm default no-resume, invalid commands and EOF remain effect-free.
-4. Join a connection-only restore/application-edge disconnect showing persisted
-   earned state is not published as success, exact callable restore and ordinary
-   retry. Separately refuse a real corrupt/truncated checkpoint AND a real
-   missing/foreign required packaged input using guarded project-local copies;
-   exact same-path restoration must allow fresh-process resume without private
-   cache reset or whole-resolver replacement. Exercise refused save over an
-   existing good checkpoint and prove its bytes/live state remain unchanged.
-   Preserve unique attempt transcripts, commands, exit codes, actual field
-   comparisons and finite consumed-code/input/checkpoint pins before/after.
+1. Reuse the implemented terminal controls and strict codec; inspect the1283
+   continuity observer and1284/1285 pin/recovery patterns. Prepare a uniquely
+   named foreground-free attempt with finite product, observer, configuration,
+   source/archive and initial-checkpoint pins BEFORE the first child. Verify
+   those same pins AFTER the last child. Pin the actual consumed shared
+   calculation/close path, not just the CLI module; no universal import audit.
+2. On that frozen revision run ordinary real stdin/stdout processes:
+   earn→save closed_initial→quit; fresh resume→inspect same Hero/item1019/1,
+   money1000/root482/child483/date→one repeat321A→save closed_repeat→quit;
+   fresh reopen→inspect→refuse more repeat/selection→quit. Preserve default
+   startup, invalid/EOF/no-autosave behavior. Compare supported structured
+   owner/script/quest/diary/delivery and clock fields with the checkpoint and
+   existing source-backed references, not just stdout literals or file presence.
+3. In an already EARNED live session, fail an explicit save while a known-good
+   checkpoint exists. A controlled save-I/O call-edge exception is sufficient;
+   no protected-input mutation, permission/security change or fake success.
+   Compare the supported live owner/script/quest/diary/clock/delivery/phase and
+   previous file bytes immediately before/after refusal. Restore the exact
+   callable and retry through ordinary `save`. Preserve unique commands,
+   transcripts, exit codes, comparisons and before/after pins.
+4. Retain1284's actual corruption/required-source restoration and1285's
+   connection-only pre-publication refusal/exact-callable retry. Reuse them
+   when their consumed product/input pins still match the frozen revision;
+   rerun only affected legs if code/input changes. No blanket acceptance
+   replay of unchanged GUI/native behavior. Update relevant documentation
+   and observing behavioral regression only when required by the actual result.
 
-Methods/checkpoints may be combined or locally repaired. Fixtures, codec tests
-and same-process object roundtrips are intermediate, not cross-process acceptance.
-Do not turn local parser/observer errors into review or extra begin IDs.
+Methods/checkpoints may be combined or locally repaired. The expected result is
+one coherent final consumer proof, not three artificially separated chores.
+Fixtures, codec tests and same-process object roundtrips do not replace actual
+process boundaries. Local parser/observer fixes need no new review/begin IDs.
 
 ## Observable acceptance and boundaries
 
@@ -118,13 +128,17 @@ STOP. No driver/role/config change, second primary, watcher, new approval gate,
 attendance-only start or foreground poll. Safe independent background work is
 available; UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C064-r1.md` (`close_completed`).
-Verbatim C064 finalr1 plan, all starts/reports and closure:
-`reviews/archive/RE-C064/`; transition:
-`reviews/transitions/RE-C064-to-RE-C065.json`; ONE closed-C064 reporter input:
-`reviews/archive/RE-C064/reporter-inputs.json`. Default verifies actual strategist
-bridge and transition, aligns STATE/sole NEXT at1282, activates, then completes
-verified closed-C064 @task result and acknowledges BEFORE begin1283.
-Reviewer does not apply activation, edit STATE/status/results/code/evidence/tests,
-run tests/RE/game, dispatch agents or commit. No substantive successor work starts
-through this planning transition.
+Latest review: `reviews/review-RE-C065-r1.md` (`revise_approach`).
+Verbatim superseded r1 plan and pre-revision reports:
+`reviews/archive/RE-C065/task-plan-r1.md`,
+`reviews/archive/RE-C065/iteration-reports-through-r1.md`.
+Disposition: `reviews/archive/RE-C065/revision1-closure.json`,
+`cycle_closed:false`; ready revision:
+`reviews/transitions/RE-C065-r1-to-r2.json`.
+Default verifies actual strategist bridge and `verify-revision`, qualifies the
+1285 all-gates-complete claim in STATE without rewriting evidence/reports, keeps
+sole NEXT at C065r2/review1285/3 consumed, and applies `revise --receipt ...`.
+No activate, REPORTS reset, closed-cycle reporter, role/driver/STOP change or
+renewed user approval. Historical C064 reporting stays acknowledged.
+Reviewer does not apply revision, edit STATE/status/results/code/evidence/tests,
+run tests/RE/game, dispatch agents or commit. No substantive start in this review.

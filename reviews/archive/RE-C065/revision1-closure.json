@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C065",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1283,
+    1285
+  ],
+  "iterations": [
+    1283,
+    1284,
+    1285
+  ],
+  "counted_starts": 3,
+  "finalized_reports": 3,
+  "durable_starts": [
+    {
+      "iteration": 1283,
+      "iteration_id": "Iteration1283",
+      "cycle_id": "RE-C065",
+      "started_utc": "2026-10-27T06:38:02.185682+00:00"
+    },
+    {
+      "iteration": 1284,
+      "iteration_id": "Iteration1284",
+      "cycle_id": "RE-C065",
+      "started_utc": "2026-10-27T07:07:36.718558+00:00"
+    },
+    {
+      "iteration": 1285,
+      "iteration_id": "Iteration1285",
+      "cycle_id": "RE-C065",
+      "started_utc": "2026-10-27T07:25:37.649170+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1283": "partial",
+    "1284": "partial",
+    "1285": "completed"
+  },
+  "partial_iteration_ids": [
+    1283,
+    1284
+  ],
+  "completed_iteration_ids": [
+    1285
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "unfinished_iterations": [],
+  "baseline_iteration": 1282,
+  "superseded_review_baseline": 1282,
+  "superseded_N": 3,
+  "successor_review_baseline": 1285,
+  "successor_N": 3,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 7,
+  "review_path": "reviews/review-RE-C065-r1.md",
+  "review_sha256": "cd5e5805abf2831a83f3ff1a1120015854c20a2f38d95827b88a9d36d314e2b2",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C065/task-plan-r1.md",
+      "sha256": "1571b726343d53986c2493abaf13ad1a5f13200794e1e522fe30fd547d2f9212"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C065/iteration-reports-through-r1.md",
+      "sha256": "3f8c4031f17ab356616b645be891a447f5b510afc2c51f09c002036694c2261f"
+    }
+  ],
+  "remaining_original_gates": [
+    "Execution-bracketed finite product/input pins around final cross-process continuity chain.",
+    "Failed explicit save preserves already earned live supported state and good checkpoint bytes."
+  ],
+  "reporter_required": false,
+  "next_cycle": "RE-C065"
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C065",
+  "revision": 1,
+  "purpose": "Administrative retained-input review; no product or test execution",
+  "checked_files": {
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/earn-and-save-initial.stdout.txt": "98ff2a196bb2ebde79cbc88c5551a9227b461c99a2f187357c4c0ada07762882",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/earn-and-save-initial.stderr.txt": "7b8abc724a9d1e0dfe1f679291f822eeda1f41d187d5ba70807383e8f7f3a118",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/refuse-active-save-preserve-good-checkpoint.stdout.txt": "84ba93c104c7df0b2ca74ba573dc78a6a08ddb9fbd5d510aec1894f68fbf36cb",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/refuse-active-save-preserve-good-checkpoint.stderr.txt": "90013efe5953eba44b9a006d251bce61768d77dd6a3f1428411d611109e410dd",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-initial-repeat-page-eof.stdout.txt": "f6652fe6ba977a8a07cd898919cd932ddd5b82a0d2b827a3d62618af8ea2a871",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-initial-repeat-page-eof.stderr.txt": "7d12d5bade65419c6db3ca709a1cf1599abeebf0ef7aff1a18b4f1ada0490e8d",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-repeat-save-closed.stdout.txt": "ac4ffd61333aa2f4bce91e71404792432483ad120d00ba922c21565b2a451124",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-repeat-save-closed.stderr.txt": "52a7605d1de824e190cf8748deb132f2a22012916b3b6e5b14f0cc50c915a569",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-closed-repeat-refuse-more-input.stdout.txt": "2d6046fc7d7766e72046577c328b19114faa899663755efa20c0b6fbda82ec34",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-closed-repeat-refuse-more-input.stderr.txt": "0006fd2c61d9c38e5df4d871abb6fa8040e8c70351d1a0c41ad73fad45a9d1a6",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-closed-repeat-eof-no-autosave.stdout.txt": "7f32d60c5b288b7ade22a3215f1c5c015232b346bf79323764cfd0230bfe787d",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/resume-closed-repeat-eof-no-autosave.stderr.txt": "9232b6e60135021cb0ab38d5d4500eb25cfc649a9d8c0b3755be304a1d4a1c29",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-positive-control-before-faults.stdout.txt": "0d66d35e8d5c7c0f81ce809ace33e9fce6e06d9ac76d19e5242b30040cd08f9c",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/guarded-positive-control-before-faults.stderr.txt": "c20c4bef559897deacf8fbf72900d2d11b381f97941ee00d0ff69300ecb18c34",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-refusal.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-refusal.stderr.txt": "1ba6b37dc4cf635a4a95b6c6e9039cdbe69e26c8ac463a3a8166feb85b12c778",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-same-path-restored-resume.stdout.txt": "0d66d35e8d5c7c0f81ce809ace33e9fce6e06d9ac76d19e5242b30040cd08f9c",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/truncated-checkpoint-same-path-restored-resume.stderr.txt": "2fc59b9314b17c28dbf83cef0148f159791113331e11152a77578409131c98d8",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-missing-refusal.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-missing-refusal.stderr.txt": "3aa050ebe252406a73407e30d55c2d54a4e22d2a7fbd267fe2086a3d1b8dcdf0",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-same-path-restored-resume.stdout.txt": "0d66d35e8d5c7c0f81ce809ace33e9fce6e06d9ac76d19e5242b30040cd08f9c",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/required-scripts-pak-same-path-restored-resume.stderr.txt": "3426742afe8933b114fa663b4cc5316b84543a3a705114b9d6d0909989377c7e",
+    "runs/iteration1285-c065-kotar-application-edge/attempt1/connection-retry.stdout.txt": "f167b781d407feff46965d199ddcae4193bb9fdb4e2806f0d2d3843d82cf4cbe",
+    "runs/iteration1285-c065-kotar-application-edge/attempt1/connection-retry.stderr.txt": "08f628fdceb380d288ab1b059ca2c1f209e82ad8f6b8e70d38691cfe6eb7bf97",
+    "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/closed-initial-copy.json": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/resume-checkpoint.json": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+    "runs/iteration1285-c065-kotar-application-edge/attempt1/resume-checkpoint.json": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/closed-initial.json": "6d088322783075676f71a74b9cf8f08d9367cf4455ac6d16635fc40b1fb0aad8"
+  },
+  "checked_file_count": 35,
+  "manifest_hashes": {
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/acceptance.json": "3e99a259d19731643acc3651573f9a07a5b3ee6ec7f2bd5aff14aff0dcea5a98",
+    "runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json": "596150a47122f8940e8ebde58866ffa6cc9091781446c257d31b621613a15523",
+    "runs/iteration1285-c065-kotar-application-edge/attempt1/acceptance.json": "c97da49e78adcb8537747466b78adbea2deef258079e0b3307a49e90fc18621f"
+  },
+  "recorded_recovery_pre_post_code_maps_equal": true,
+  "continuity_pre_execution_code_pins_present": false,
+  "continuity_pin_timing_source": "runs/iteration1283-c065-terminal-checkpoint-continuity/acceptance.py:118-209",
+  "active_save_refusal_observed_owner_item1019": 0,
+  "earned_live_session_failed_save_preservation_demonstrated": false,
+  "tests_builds_game_debugger_research_executed": false,
+  "required_explicit_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    ".omp/agents/re-strategist.md"
+  ],
+  "protected_owner_file_hashes_before": {
+    "AUTONOMOUS_RE_STATE.md": "55d6e0f3a57de0915a17914938e160e12db3e17d7a8ec2c6e4df4449a9250f90",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "b01168008c12455264a581dfeddbf17836287ffcf018cb0610bec1e6ab143ead",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "dc550505c920048f1e2e9d6206f512b1fd7bb33666d312c6bb9e4c8c0f787fb5"
+  },
+  "limits": [
+    "Current finite hashes do not reconstruct missing historical pre-execution pins.",
+    "Recorded suite/validator results were not rerun by reviewer."
+  ]
+}
