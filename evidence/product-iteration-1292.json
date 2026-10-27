@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "title": "Same-session Zemfira terminal camera navigation",
+  "status": "COMPLETED",
+  "cycle_id": "RE-C071",
+  "cycle_revision": 1,
+  "iteration": 1292,
+  "global_milestone": "G2",
+  "intended_outcome": "Add manual pan and opt-in camera follow to the existing foreground-free Zemfira terminal, preserving the same captured HERO movement projection, order and party session while walks use the current camera.",
+  "actual_result": "The same terminal session now exposes pan <dx> <dy> and explicit follow on|off through GroundMovement's existing camera APIs. One configured stdin/stdout process retained code-1 order, one-member party state and the same mover across the authored 4391→4394→4443→9741/568 route, walks, re-entry, removal/add-back, PORT_ONLY dismissal and final re-entry. Three actual walks settled at [57,69], [59,70] and [59,72] using the current camera rather than a distinct stale-camera transform; follow tracked actual intermediate and settled movement. One same-process pre-publication pan_camera disconnect preserved the full supported snapshot, restored the exact callable and retried the same command. The actual configured loader refused a truncated slot1 only in guarded run-local copies; exact bytes were restored at the same path and a fresh complete route passed. This remains calculated PORT_ONLY behavior; entity ID 1 is the selected HERO projection, not Zemfira or native actor identity.",
+  "new_executable_behavior": true,
+  "code_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/README.md": "f7f19a474653f9d8df39932fd41684ce1e220596395b36cd8c8231ef59665481",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+    "replay/zemfira_terminal.py": "116985bc8ac7e2c4c519a22ef969b92d1d5c195c2019ad6df1ed3486516f6931",
+    "tests/run_all.py": "110bc61bf9a7bb0b924ae30230a879264384c9712f639685d4bc11d221d32747"
+  },
+  "observer_code_sha256": {
+    "tests/test_zemfira_terminal.py": "422c208b27ae588091eaa487312c8765220ae36260fbe3afee28f807dd8adff7",
+    "runs/iteration1291-c070-ground-movement/acceptance.py": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb",
+    "runs/iteration1292-c071-camera-navigation/acceptance.py": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033"
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+  },
+  "configuration_sha256": {
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "movement_input_sha256": {
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "evidence/scenarios/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+  },
+  "implementation": [
+    "replay/zemfira_terminal.py: add pan <dx> <dy> and explicit follow on|off to the existing command loop; require a closed dialogue boundary and compare the complete supported snapshot before reporting refusal as unchanged.",
+    "replay/zemfira_terminal.py: reuse pan_camera, set_camera_follow and update_camera_follow; preserve the persistent mover and call advance before follow update on each synchronous walk tick using min(630, viewport height).",
+    "tests/test_zemfira_terminal.py and tests/run_all.py: add the consumer-visible camera/current-view/follow/party-continuity regression and raise the registered floor from seven to eight.",
+    "replay/README.md: document camera units, shared API behavior, refusal contract, PORT_ONLY limits and iteration1292 acceptance evidence."
+  ],
+  "verification": [
+    "One ordinary configured stdin/stdout process completed the authored 4391→4394→4443→9741/568 order, preserved the initially unknown then stored code-1 policy, and retained the same mover through re-entry, companion removal/add-back, explicit PORT_ONLY dismissal and final 15090/15088 re-entry.",
+    "Three current-camera walks settled at [57,69], [59,70] and [59,72], with actual intermediate and settled states. Current-camera transforms differed from stale-camera transforms: [116,324] vs [176,342], [176,312] vs [116,324], and [166,319] vs [176,319]. Follow tracked a real intermediate camera [176,314] and settled camera [176,319].",
+    "Active-dialogue and malformed pan/follow commands preserved the complete supported session snapshot. Manual pan disabled follow and scene limits clamped. Camera-only operations left non-camera movement/session state unchanged.",
+    "The same-process pan_camera pre-publication disconnect was called once for [-60,-18]. Before-failure, after-failure and retry-before snapshots were equal; the exact original bound callable was restored; the identical command and linked full route completed in that process.",
+    "A project-local guarded copy of all configured PAK/save inputs was byte-identical to its sources. The actual configured loader refused its truncated slot1.sav before admission (exit 2, 'short header'); its exact bytes were restored at the same path and a fresh full-route process exited 0. All guarded copies matched their source hashes.",
+    "The accepted consumer run's 37 finite pins matched before and after: 16 product, 3 observer, 2 configuration/name, 3 movement/terrain/occupancy sources and 13 configured PAK/save inputs. The README gained only this result-reference paragraph after the consumer run; its final hash is recorded separately above. No authoritative/legacy input changed, no configured save was written, and no Tk/audio/game/DXWnd process was used.",
+    "Three earlier harness attempts exposed independent harness assumptions (an unbound source-contract variable, treating [59,72] as an initial direct-route target, and the wrong final re-entry page expectation). The final acceptance used the captured NativeRouteWorld for the post-party route and passed; the guarded mutation did not occur in the failed attempts."
+  ],
+  "tests": [
+    "python -B tests/test_zemfira_terminal.py: 8 tests passed.",
+    "python -B tests/run_all.py: 589 tests passed (294.51 seconds)."
+  ],
+  "smoke": {
+    "script": "runs/iteration1292-c071-camera-navigation/acceptance.py",
+    "acceptance": "runs/iteration1292-c071-camera-navigation/acceptance.json",
+    "status": "PASS_CONFIGURED_CAMERA_NAVIGATION_AND_BOTH_RECOVERY_GATES",
+    "accepted_processes": [
+      {"kind": "ordinary configured-input complete camera/dialogue/party route", "exit": 0},
+      {"kind": "same-process pan_camera disconnect, exact restoration, same-command retry and full route", "exit": 0},
+      {"kind": "actual configured-loader refusal for truncated guarded slot1.sav", "exit": 2},
+      {"kind": "fresh complete-route process after exact same-path restoration", "exit": 0}
+    ],
+    "pre_post_pins_equal": true,
+    "pin_counts": {
+      "product_files": 16,
+      "observer_files": 3,
+      "host_configuration_and_name": 2,
+      "movement_inputs": 3,
+      "configured_paks_and_saves": 13
+    },
+    "movement": {
+      "snapshot_id": "movement759-distinct-detour-command",
+      "controlled_entity_id": 1,
+      "accepted_target_cells": [[57, 69], [59, 70], [59, 72]],
+      "same_mover_retained_across_camera/dialogue/party_transitions": true,
+      "all_three_walks_had_intermediate_and_arrival": true,
+      "camera_transforms": {
+        "first_current": {"viewport": [574, 301], "camera": [116, 324], "world": [690, 625], "cell": [57, 69]},
+        "first_stale": {"viewport": [574, 301], "camera": [176, 342], "world": [750, 643], "cell": [62, 71]},
+        "follow_current": {"viewport": [538, 324], "camera": [176, 312], "world": [714, 636], "cell": [59, 70]},
+        "follow_stale": {"viewport": [538, 324], "camera": [116, 324], "world": [654, 648], "cell": [54, 72]},
+        "post_party_current": {"viewport": [548, 333], "camera": [166, 319], "world": [714, 652], "cell": [59, 72]},
+        "post_party_stale": {"viewport": [548, 333], "camera": [176, 319], "world": [724, 652], "cell": [60, 72]}
+      },
+      "follow_intermediate_camera": [176, 314],
+      "follow_arrival_camera": [176, 319],
+      "post_party_source_route": [[59, 72], [59, 72]]
+    },
+    "connection_recovery": {
+      "edge": "GroundMovement.pan_camera before camera publication",
+      "edge_call_arguments": [[-60, -18]],
+      "matching_commands_observed": 3,
+      "exact_callable_restored_before_retry": true,
+      "immediate_full_supported_snapshot_equal": true,
+      "same_process_completed_full_route": true
+    },
+    "required_input_recovery": {
+      "actual_configured_loader_refused": true,
+      "refusal_exit": 2,
+      "refusal": "slot1.sav is unreadable: short header",
+      "corrupted_only_in_run_local_guarded_copy": true,
+      "exact_bytes_restored_at_same_path": true,
+      "fresh_process_retry_exit": 0,
+      "all_13_guarded_inputs_restored_to_source_hashes": true
+    },
+    "protection": {
+      "authoritative_or_legacy_input_mutated": false,
+      "configured_saves_modified": false,
+      "run_local_guarded_slot1_temporarily_mutated": true,
+      "guarded_slot1_restored_byte_exact_at_same_path": true,
+      "game_or_dxwnd_process_started": false,
+      "tkinter_imported": false,
+      "audio_playback": false,
+      "durable_save_write": false
+    },
+    "claim_limits": [
+      "The mover is captured selected HERO projection ID 1, not Zemfira, the dialogue speaker, or a newly admitted native actor.",
+      "Camera, follow, movement, active-dialogue refusal and dismissal are calculated PORT_ONLY behavior; native camera, dialogue gates, actor/proximity identity, dynamic occupancy, AI/formation and save parity remain unsupported.",
+      "The acceptance uses captured terrain and default movement759-distinct-detour-command occupancy; no synthetic route-world or new native capture was used."
+    ]
+  },
+  "test_harness": [
+    "runs/iteration1292-c071-camera-navigation/acceptance.py",
+    "runs/iteration1292-c071-camera-navigation/acceptance.json",
+    "tests/test_zemfira_terminal.py"
+  ],
+  "documentation": [
+    "replay/README.md: document pan/follow syntax, unscaled pixel units, shared movement APIs, snapshot-based refusal, actual current-camera walk results and PORT_ONLY limits."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1292
+  }
+}

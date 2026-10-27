@@ -95,6 +95,8 @@ class ZemfiraTerminalSession:
         self.entry_count = 0
         self._reentry_kind = None
         self.movement = GroundMovement(use_native_occupancy=True)
+        self._follow_ground_band_height = min(
+            630, self.movement.scenario['viewport_extent'][1])
         self._movement_now_ms = 0
         self._enter(initial=True)
 
@@ -495,10 +497,14 @@ class ZemfiraTerminalSession:
         }
 
     def _print_help(self, stream):
-        print('Commands: a current offered row number, inspect, reenter, dismiss, '
-              'walk <viewport-x> <viewport-y>, help, quit.', file=stream)
-        print('walk uses unscaled 1024x720 RL_5 viewport pixels and requires a '
-              'closed dialogue; it synchronously advances the captured mover.',
+        print('Commands: a current offered row, inspect, reenter, dismiss, '
+              'walk <viewport-x> <viewport-y>, pan <dx> <dy>, '
+              'follow on|off, help, quit.', file=stream)
+        print('walk uses unscaled viewport pixels and requires a closed dialogue; '
+              'it synchronously advances the captured mover.', file=stream)
+        print('pan uses signed unscaled viewport/world-pixel deltas; follow is '
+              'opt-in, uses the unobscured min(630, viewport height) band, and '
+              'manual pan disables it. Camera commands require a closed dialogue.',
               file=stream)
         print('reenter is available after supported 568 close or 900 party write; '
               'dismiss is explicitly PORT_ONLY.', file=stream)
@@ -519,8 +525,9 @@ class ZemfiraTerminalSession:
             print('%d) %s [reply 0x%X]%s' % (row, text, key, kind), file=stream)
         print('Name source: %s; raw source lines are retained separately.' %
               page.get('hero_name_source', 'unavailable'), file=stream)
-        print('Enter a current offered row, or inspect/reenter/dismiss/walk after '
-              'close/help/quit.', file=stream)
+        print('Enter a current offered row, or inspect/reenter/dismiss after '
+              'close; walk/pan/follow require a closed dialogue; help/quit.',
+              file=stream)
 
     def _print_inspection(self, stream):
         session = self.zemfira_session_state or {}
@@ -567,6 +574,66 @@ class ZemfiraTerminalSession:
         })
         print('Current page payload: %s' % json.dumps(
             page_payload, ensure_ascii=False, sort_keys=True), file=stream)
+
+    def _refuse_camera_command(self, before, reason, stream):
+        detail = ('state unchanged' if self.snapshot() == before else
+                  'state changed unexpectedly')
+        print('Refused: %s; %s.' % (reason, detail), file=stream)
+
+    def _camera_command(self, command, stream):
+        before = self.snapshot()
+        if (self.page is not None
+                or (self.delivery is not None and self.delivery.active)
+                or not self.presentation.closed):
+            self._refuse_camera_command(
+                before, 'camera command requires a closed dialogue page', stream)
+            return
+
+        parts = command.split()
+        kind = parts[0].casefold()
+        if kind == 'pan':
+            if len(parts) != 3:
+                self._refuse_camera_command(
+                    before, 'use "pan <dx> <dy>" with signed decimal pixel deltas',
+                    stream)
+                return
+            deltas = []
+            for token in parts[1:]:
+                digits = token[1:] if token[:1] in ('-', '+') else token
+                if (not token.isascii() or len(token) > 11
+                        or not digits or not digits.isdecimal()):
+                    self._refuse_camera_command(
+                        before, 'pan deltas must be signed decimal integers',
+                        stream)
+                    return
+                deltas.append(int(token, 10))
+            try:
+                self.movement.pan_camera(*deltas)
+            except (OSError, ValueError, KeyError) as error:
+                self._refuse_camera_command(
+                    before, 'camera command failed (%s)' % error, stream)
+                return
+        else:
+            if (len(parts) != 2
+                    or parts[1].casefold() not in ('on', 'off')):
+                self._refuse_camera_command(
+                    before, 'use "follow on" or "follow off"', stream)
+                return
+            enabled = parts[1].casefold() == 'on'
+            try:
+                self.movement.set_camera_follow(
+                    enabled, self._follow_ground_band_height)
+            except (OSError, ValueError, KeyError) as error:
+                self._refuse_camera_command(
+                    before, 'camera command failed (%s)' % error, stream)
+                return
+
+        movement = self._movement_snapshot()
+        print('Camera command complete (PORT_ONLY): camera=%s; follow=%s; '
+              'state_changed=%s.' % (
+                  movement['camera'],
+                  'on' if movement['camera_follow_enabled'] else 'off',
+                  self.snapshot() != before), file=stream)
 
     def _walk(self, command, stream):
         if (self.page is not None
@@ -637,6 +704,8 @@ class ZemfiraTerminalSession:
         for _ in range(10000):
             self._movement_now_ms += 16
             self.movement.advance(self._movement_now_ms)
+            self.movement.update_camera_follow(
+                self._follow_ground_band_height)
             if (intermediate is None and self.movement.moving
                     and self.movement.controlled.float_world != start_float):
                 intermediate = self._movement_snapshot()
@@ -694,6 +763,8 @@ class ZemfiraTerminalSession:
                 self._dismiss(stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'walk':
                 self._walk(command, stdout)
+            elif command.split(maxsplit=1)[0].casefold() in ('pan', 'follow'):
+                self._camera_command(command, stdout)
             elif command.casefold() == 'reenter':
                 try:
                     self._enter(stream=stdout)

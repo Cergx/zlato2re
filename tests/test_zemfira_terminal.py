@@ -1,3 +1,4 @@
+import copy
 import io
 import json
 import os
@@ -11,6 +12,7 @@ if ROOT not in sys.path:
 
 from replay.zemfira_terminal import ZemfiraTerminalSession
 import replay.zemfira_terminal as terminal
+from ground_movement import CELL_SIZE
 
 
 def _run_terminal(commands):
@@ -375,6 +377,183 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertIn('movement requires a closed dialogue page', transcript)
         self.assertIn('movement command failed (test-only shared movement edge '
                       'disconnect); state unchanged.', transcript)
+
+
+    def test_terminal_camera_controls_preserve_session_and_walk_in_current_view(self):
+        session = ZemfiraTerminalSession()
+        mover = session.movement
+        stream = io.StringIO()
+
+        def non_camera_state(snapshot):
+            copied = copy.deepcopy(snapshot)
+            copied['movement'].pop('camera')
+            copied['movement'].pop('camera_follow_enabled')
+            return copied
+
+        def target_cell(camera, viewport):
+            return tuple((viewport[index] + camera[index]) // CELL_SIZE[index]
+                         for index in range(2))
+
+        active = session.snapshot()
+        for command in ('pan -60 -18', 'follow on'):
+            session._camera_command(command, stream)
+            self.assertEqual(session.snapshot(), active)
+        self.assertIs(session.movement, mover)
+
+        session._choose(3, stream)
+        session._choose(1, stream)
+        session._choose(1, stream)
+        self.assertIsNone(session.page)
+        closed = session.snapshot()
+        for command in ('pan nope 1', 'follow maybe'):
+            session._camera_command(command, stream)
+            self.assertEqual(session.snapshot(), closed)
+
+        session._camera_command('follow on', stream)
+        followed = session.snapshot()
+        scene = mover.scenario['scene_size']
+        viewport_extent = mover.scenario['viewport_extent']
+        max_camera = (scene[0] - viewport_extent[0],
+                      scene[1] - viewport_extent[1])
+        self.assertEqual(followed['movement']['camera'], max_camera)
+        self.assertTrue(followed['movement']['camera_follow_enabled'])
+        self.assertEqual(non_camera_state(followed),
+                         non_camera_state(closed))
+
+        exact_pan = mover.pan_camera
+        disconnected_calls = []
+
+        def disconnected_pan(dx, dy):
+            disconnected_calls.append((dx, dy))
+            raise OSError('test-only shared camera command edge disconnect')
+
+        mover.pan_camera = disconnected_pan
+        try:
+            session._camera_command('pan -60 -18', stream)
+            self.assertEqual(session.snapshot(), followed)
+        finally:
+            mover.pan_camera = exact_pan
+        self.assertIs(mover.pan_camera, exact_pan)
+        self.assertEqual(disconnected_calls, [(-60, -18)])
+
+        session._camera_command('pan -60 -18', stream)
+        manually_panned = session.snapshot()
+        self.assertEqual(manually_panned['movement']['camera'],
+                         (max_camera[0] - 60, max_camera[1] - 18))
+        self.assertFalse(manually_panned['movement']['camera_follow_enabled'])
+        self.assertEqual(non_camera_state(manually_panned),
+                         non_camera_state(followed))
+        session._camera_command('pan 99999 99999', stream)
+        self.assertEqual(session.snapshot()['movement']['camera'], max_camera)
+        session._camera_command('pan -60 -18', stream)
+        manually_panned = session.snapshot()
+
+        first_viewport = (574, 301)
+        first_camera = manually_panned['movement']['camera']
+        first_target = target_cell(first_camera, first_viewport)
+        stale_target = target_cell(max_camera, first_viewport)
+        self.assertNotEqual(first_target, stale_target)
+        self.assertIn(first_target, mover.supported_cells)
+        session._walk('walk 574 301', stream)
+        first_arrival = session.snapshot()
+        self.assertEqual(first_arrival['movement']['current_cell'], first_target)
+        self.assertEqual(first_arrival['movement']['destination'], first_target)
+        self.assertFalse(first_arrival['movement']['moving'])
+        self.assertEqual(first_arrival['movement']['camera'], first_camera)
+
+        before_follow = session.snapshot()
+        session._camera_command('follow on', stream)
+        following = session.snapshot()
+        self.assertEqual(non_camera_state(following),
+                         non_camera_state(before_follow))
+        self.assertTrue(following['movement']['camera_follow_enabled'])
+        self.assertNotEqual(following['movement']['camera'], first_camera)
+
+        second_viewport = (538, 324)
+        second_camera = following['movement']['camera']
+        second_target = target_cell(second_camera, second_viewport)
+        second_stale_target = target_cell(first_camera, second_viewport)
+        self.assertNotEqual(second_target, second_stale_target)
+        self.assertIn(second_target, mover.supported_cells)
+        session._walk('walk 538 324', stream)
+        second_arrival = session.snapshot()
+        self.assertEqual(second_arrival['movement']['current_cell'], second_target)
+        self.assertEqual(second_arrival['movement']['destination'], second_target)
+        self.assertFalse(second_arrival['movement']['moving'])
+        intermediate = [
+            json.loads(line.split(
+                'Walk intermediate state (PORT_ONLY): ', 1)[1])
+            for line in stream.getvalue().splitlines()
+            if 'Walk intermediate state (PORT_ONLY): ' in line
+        ]
+        arrivals = [
+            json.loads(line.split(
+                'Walk settled arrival (PORT_ONLY): ', 1)[1])
+            for line in stream.getvalue().splitlines()
+            if 'Walk settled arrival (PORT_ONLY): ' in line
+        ]
+        self.assertEqual(len(intermediate), 2)
+        self.assertEqual(len(arrivals), 2)
+        self.assertTrue(intermediate[1]['moving'])
+        self.assertNotEqual(intermediate[1]['camera'], second_camera)
+        self.assertNotEqual(arrivals[1]['camera'], second_camera)
+        for record in (intermediate[1], arrivals[1]):
+            camera = record['camera']
+            self.assertTrue(0 <= camera[0] <= max_camera[0])
+            self.assertTrue(0 <= camera[1] <= max_camera[1])
+
+        before_follow_off = session.snapshot()
+        session._camera_command('follow off', stream)
+        follow_off = session.snapshot()
+        self.assertEqual(follow_off['movement']['camera'],
+                         before_follow_off['movement']['camera'])
+        self.assertFalse(follow_off['movement']['camera_follow_enabled'])
+        self.assertEqual(non_camera_state(follow_off),
+                         non_camera_state(before_follow_off))
+
+        retained_movement = follow_off['movement']
+        session._enter(stream=stream)
+        self.assertEqual(session.snapshot()['movement'], retained_movement)
+        session._choose(2, stream)
+        session._choose(1, stream)
+        self.assertEqual(tuple(session.hero_party_members), ())
+        self.assertEqual(session.snapshot()['movement'], retained_movement)
+        session._enter(stream=stream)
+        self.assertEqual(tuple(session.hero_party_members),
+                         ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.snapshot()['movement'], retained_movement)
+        session._dismiss(stream)
+        self.assertEqual(session.snapshot()['movement'], retained_movement)
+
+        stale_camera = tuple(mover.camera)
+        session._camera_command('pan -10 0', stream)
+        current_camera = tuple(mover.camera)
+        self.assertEqual(current_camera, (stale_camera[0] - 10,
+                                          stale_camera[1]))
+        self.assertFalse(mover.camera_follow_enabled)
+        final_viewport = (548, 333)
+        final_target = target_cell(current_camera, final_viewport)
+        final_stale_target = target_cell(stale_camera, final_viewport)
+        self.assertNotEqual(final_target, final_stale_target)
+        self.assertNotEqual(final_target, mover.current_cell)
+        self.assertIn(final_target, mover.supported_cells)
+        session._walk('walk 548 333', stream)
+        final = session.snapshot()
+        self.assertEqual(final['movement']['current_cell'], final_target)
+        self.assertEqual(final['movement']['destination'], final_target)
+        self.assertFalse(final['movement']['moving'])
+        self.assertIs(session.movement, mover)
+        self.assertEqual(final['party_members'], ('L2_1.P143_Zemfira',))
+        self.assertEqual(final['policy_state']['policy_code'], 1)
+        transcript = stream.getvalue()
+        self.assertIn('camera command requires a closed dialogue page; '
+                      'state unchanged.', transcript)
+        self.assertIn('pan deltas must be signed decimal integers; '
+                      'state unchanged.', transcript)
+        self.assertIn('use "follow on" or "follow off"; state unchanged.',
+                      transcript)
+        self.assertIn('camera command failed (test-only shared camera command '
+                      'edge disconnect); state unchanged.', transcript)
 
 
 if __name__ == '__main__':

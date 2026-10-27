@@ -1283,6 +1283,48 @@ parity are unsupported. No Tk, audio, game process, or save writes are used.
 Acceptance and guarded-input recovery: `runs/iteration1291-c070-ground-movement/`;
 product evidence: `evidence/product-iteration-1291.json`.
 
+### Zemfira terminal camera navigation (PORT_ONLY)
+
+The existing foreground-free terminal accepts `pan <dx> <dy>` and explicit
+`follow on|off` camera commands only while the calculated dialogue is closed.
+Pan deltas are signed, unscaled viewport/world pixels. The command reuses
+`GroundMovement.pan_camera`, which clamps to the admitted scene and disables
+follow. `follow on` opts into the existing `set_camera_follow` policy using
+`min(630, viewport height)` as its unobscured ground band; `follow off` leaves
+the camera origin in place. Read-only `inspect` already reports the live camera
+origin and follow state.
+
+`walk` continues to accept the same unscaled viewport coordinates. Each
+synchronous movement tick calls `advance` and then the existing
+`update_camera_follow`, matching the RL_5 viewer's caller order. Thus a walk
+after pan/follow converts its viewport target through the current camera origin,
+and follow tracks actual intermediate and settled mover positions without
+assigning the hero position or resetting route/clock state. Camera commands
+refuse malformed or active-dialogue requests; the terminal reports unchanged
+state only after comparing the complete supported session snapshot. This is a
+PORT_ONLY terminal/view policy, not native camera or dialogue-gate behavior.
+Iteration1292's actual configured stdin/stdout acceptance settled three walks
+through the changing camera: `[57,69]` used current `[116,324]` instead of stale
+`[176,342]`; `[59,70]` used current `[176,312]` instead of stale `[116,324]`;
+and post-party `[59,72]` used `[166,319]` instead of stale `[176,319]`.
+Follow tracked the second walk's real intermediate camera `[176,314]` and
+settled camera `[176,319]`. The same session retained code-1 order and the
+one-member roster through removal/add-back, explicit PORT_ONLY dismissal and
+final 15090/15088 re-entry. All three walks exposed real intermediate and
+settled states.
+
+The same-process `pan_camera` pre-publication disconnect preserved the full
+supported snapshot, restored the exact callable, and accepted the same command
+on retry before completing the route. A separate configured loader refused a
+truncated slot1 only in guarded run-local copies (exit 2); exact bytes were
+restored at the same path and a fresh process completed the route. All 37
+finite product/observer/configuration/input hashes matched across consumer runs.
+Evidence: `runs/iteration1292-c071-camera-navigation/acceptance.json` and
+`evidence/product-iteration-1292.json`. These remain calculated PORT_ONLY
+results; entity ID 1 is the selected-HERO projection, not a Zemfira/native
+actor identity claim.
+
+
 
 
 Iteration1281 exercised the actual process over stdin/stdout. The standard
