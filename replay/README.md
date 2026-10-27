@@ -1263,6 +1263,26 @@ close, actor-lifecycle, combat-decision, or save-persistence parity.
 Acceptance and recovery artifacts: `runs/iteration1290-c069-terminal-policy/`
 and `evidence/product-iteration-1290.json`.
 
+Iteration1291 integrates the existing `GroundMovement(use_native_occupancy=True)`
+into the same foreground-free `python -m replay.zemfira_terminal` consumer.
+`walk X Y` accepts unscaled 1024x720 viewport pixels only while the calculated
+dialogue is closed, calls the captured `command_screen`, and synchronously drains
+real `advance` ticks. Read-only `inspect` exposes the selected HERO movement
+projection (entity ID 1), route, intermediate/world position, cell, camera,
+clock, and the fixed `movement759-distinct-detour-command` occupancy snapshot;
+route diagnostics remain separate from gameplay state. A walk reports arrival
+only after the mover settles at its requested cell.
+
+One ordinary stdin/stdout process preserves that exact mover and stored policy
+across the 568 source-close, 886 re-entry, 6645→899→900 removal, 15090 add-back,
+PORT_ONLY dismissal, a second walk, and another re-entry. Active-dialogue walk
+refusal is a terminal policy, not a native gameplay gate. These routes remain
+PORT_ONLY calculations over captured terrain and fixed occupancy: dynamic NPC
+movement, actor/proximity identity, native AI/formation behavior, and save
+parity are unsupported. No Tk, audio, game process, or save writes are used.
+Acceptance and guarded-input recovery: `runs/iteration1291-c070-ground-movement/`;
+product evidence: `evidence/product-iteration-1291.json`.
+
 
 
 Iteration1281 exercised the actual process over stdin/stdout. The standard

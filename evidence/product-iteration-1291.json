@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "title": "Same-session Zemfira terminal movement and party continuity",
+  "status": "COMPLETED",
+  "cycle_id": "RE-C070",
+  "cycle_revision": 1,
+  "iteration": 1291,
+  "global_milestone": "G2",
+  "intended_outcome": "Connect the existing admitted RL_5 GroundMovement into the same foreground-free Zemfira terminal, preserving mover, stored policy, roster and position through order/source close, a settled walk, manual re-entry, companion removal/add-back, a second walk and re-entry.",
+  "actual_result": "The same terminal session now uses its persistent GroundMovement instance with the captured default movement759-distinct-detour-command occupancy. One real stdin/stdout process completed the source-backed order and 568 close, walked to cell (57,69), re-entered, removed the companion through 6645→899→900, re-entered 15090/15088 and restored exactly one member, dismissed that PORT_ONLY page, walked to (59,70), and re-entered again. Policy code 1 remained stored; movement position and route remained unchanged across dialogue/party transitions. This is calculated PORT_ONLY behavior; entity ID 1 is the selected HERO movement projection, not a native actor or Zemfira identity claim.",
+  "new_executable_behavior": true,
+  "code_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/README.md": "69d96130c6c162aa22193d8ae1c424663f90ce3bf1094eae65046e1dce47416f",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/dialogue_text.py": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/ground_routes.py": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+    "replay/zemfira_terminal.py": "ee8905b4772b0fb59ad987583d0538d7f860725f495b19cffa003934a734330b",
+    "tests/run_all.py": "3a1037c4b5745afea0b6c15981bfc8fecec8a1c4c732b2230b1ae3d6900827a4"
+  },
+  "observer_code_sha256": {
+    "tests/test_zemfira_terminal.py": "ee4c2147f0335203d90b765d5f437108bbcc59cfb6ab2328213151c04282172d",
+    "runs/iteration1291-c070-ground-movement/acceptance.py": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb"
+  },
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+  },
+  "configuration_sha256": {
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "movement_input_sha256": {
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+    "evidence/scenarios/slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+    "evidence/scenarios/slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+  },
+  "implementation": [
+    "replay/zemfira_terminal.py: construct one persistent GroundMovement(use_native_occupancy=True) for the terminal session; expose a read-only movement snapshot; permit signed-decimal walk commands only after page, delivery and presentation are closed; use the real command_screen and 16 ms advance ticks, refusing invalid/unaccepted routes and only reporting arrival after settled target-cell state.",
+    "tests/test_zemfira_terminal.py: cover the actual integrated stdin/stdout consumer route, intermediate and settled movement states, invalid/active-dialogue refusal equality, party/policy/mover continuity, real command_screen edge disconnect, exact callable restoration and same-process same-command recovery.",
+    "tests/run_all.py: raise the required terminal regression floor from five to seven.",
+    "replay/README.md: document walk coordinates, closed-dialogue contract, persistent mover, supported route, captured occupancy and PORT_ONLY limits."
+  ],
+  "verification": [
+    "One ordinary configured-input consumer process executed the authored 4391→4394→4443→9741/568 order, closed the calculated page, and accepted walk 514 331 using the same GroundMovement instance. The mover recorded an actual moving intermediate on route [[63,77],[57,69],[57,69]] and settled at cell [57,69], float world [692.15087890625,627.2039794921875].",
+    "The same process refused an active-page walk, malformed coordinates, x=1024 outside the 1024x720 viewport, native-terrain blocked cell (586,349), and target (0,0) outside the captured terrain patch. Immediate inspections preserved supported state on refusal.",
+    "The same process re-entered, removed the companion through 6645→899→900, observed an empty roster and retained policy/order/movement, re-entered 15090/15088 and restored exactly one member, explicitly dismissed the PORT_ONLY page, then walked 538 340 to settled cell [59,70] with an actual moving intermediate and re-entered without changing mover state.",
+    "A child process disconnected the real shared GroundMovement.command_screen edge once for arguments [514,331,0]. Full supported before/after snapshots were equal; the exact original callable was restored before retry; the same command and remaining complete route passed in that process.",
+    "A copied configured input tree under the run directory was selected only through the process environment override. The actual loader rejected truncated guarded slot1.sav with exit 2, empty stdout, and 'short header'; exact bytes were restored to the same path and a fresh complete-route process exited 0. Guarded-input hashes returned to source values.",
+    "Pre/post pins matched: 16 product files, 2 observer files, configured host/name hashes, all 3 movement/terrain/occupancy sources, and all 13 configured PAK/save inputs. No authoritative/legacy/configured source was mutated. No Tk import, audio, game/DXWnd process, or persistent save write occurred."
+  ],
+  "tests": [
+    "python -B tests/test_zemfira_terminal.py: 7 tests passed.",
+    "python -B tests/run_all.py: 588 tests passed (314.40 seconds)."
+  ],
+  "smoke": {
+    "script": "runs/iteration1291-c070-ground-movement/acceptance.py",
+    "acceptance": "runs/iteration1291-c070-ground-movement/acceptance.json",
+    "status": "PASS_SAME_SESSION_MOVEMENT_AND_BOTH_RECOVERY_GATES",
+    "accepted_processes": [
+      {"kind": "ordinary configured-input full movement/dialogue/party route", "exit": 0},
+      {"kind": "real shared command_screen edge disconnect, exact callable restore, same-process retry and full route", "exit": 0},
+      {"kind": "truncated guarded configured slot1 loader refusal before admission", "exit": 2},
+      {"kind": "fresh full-route process after exact same-path slot1 restoration", "exit": 0}
+    ],
+    "pre_post_pins_equal": true,
+    "pin_counts": {
+      "product_files": 16,
+      "observer_files": 2,
+      "host_configuration_and_name": 2,
+      "movement_inputs": 3,
+      "configured_paks_and_saves": 13
+    },
+    "movement": {
+      "snapshot_id": "movement759-distinct-detour-command",
+      "same_mover_retained_across_dialogue_and_party_transitions": true,
+      "first_settled_cell": [57, 69],
+      "first_route": [[63, 77], [57, 69], [57, 69]],
+      "second_settled_cell": [59, 70],
+      "active_dialogue_refusal": true,
+      "malformed_viewport_blocked_and_out_of_domain_refusals": true
+    },
+    "connection_recovery": {
+      "edge": "GroundMovement.command_screen before command publication",
+      "edge_call_arguments": [[514, 331, 0]],
+      "exact_callable_restored_before_retry": true,
+      "immediate_supported_state_equal": true,
+      "same_process_completed_full_route": true
+    },
+    "required_input_recovery": {
+      "actual_configured_loader_refused": true,
+      "refusal_exit": 2,
+      "refusal": "slot1.sav is unreadable: short header",
+      "corrupted_only_in_run_local_guarded_copy": true,
+      "exact_bytes_restored_at_same_path": true,
+      "fresh_process_retry_exit": 0
+    },
+    "protection": {
+      "authoritative_or_legacy_input_mutated": false,
+      "configured_saves_modified": false,
+      "run_local_guarded_slot1_temporarily_mutated": true,
+      "guarded_slot1_restored_byte_exact_at_same_path": true,
+      "configured_paks_unchanged": true,
+      "game_or_dxwnd_process_started": false,
+      "tkinter_imported": false,
+      "audio_playback": false,
+      "durable_save_write": false
+    },
+    "claim_limits": [
+      "The moveable is selected HERO projection ID 1, not Zemfira, the dialogue speaker, or a newly admitted native actor.",
+      "Movement, active-dialogue refusal, party route and page close are calculated PORT_ONLY behavior; this does not establish native movement gates, speaker/actor/proximity identity, dynamic occupancy, AI/formation behavior, or save parity.",
+      "The acceptance uses captured terrain and the default movement759-distinct-detour-command occupancy, not synthetic slot1-rl5-route-world.json."
+    ]
+  },
+  "test_harness": [
+    "runs/iteration1291-c070-ground-movement/acceptance.py",
+    "runs/iteration1291-c070-ground-movement/acceptance.json",
+    "tests/test_zemfira_terminal.py"
+  ],
+  "documentation": [
+    "replay/README.md: document walk <viewport-x> <viewport-y>, closed-dialogue refusal, actual shared movement calls, persistent mover and PORT_ONLY limits."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1291
+  }
+}

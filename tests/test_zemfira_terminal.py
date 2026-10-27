@@ -211,5 +211,171 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertEqual(session.snapshot(), reentry)
 
 
+    def test_actual_process_walks_and_preserves_mover_across_dialogue_changes(self):
+        commands = (
+            'inspect\nwalk 514 331\ninspect\n'
+            '3\n1\n1\ninspect\n'
+            'walk 514 nope\nwalk 1024 331\nwalk 586 349\nwalk 0 0\n'
+            'inspect\nwalk 514 331\ninspect\nreenter\ninspect\n'
+            '2\n1\ninspect\nreenter\ninspect\n'
+            'dismiss\nwalk 538 340\ninspect\nreenter\ninspect\nquit\n')
+        completed = _run_terminal(commands)
+        self.assertEqual(completed.returncode, 0,
+                         completed.stdout + completed.stderr)
+        self.assertEqual(completed.stderr, '')
+        output = completed.stdout
+
+        for refusal in (
+                'movement requires a closed dialogue page',
+                'walk coordinates must be signed decimal integers',
+                'coordinates outside the captured 1024x720 viewport',
+                'Native terrain marks this destination blocked',
+                'Target lies outside the captured terrain patch'):
+            self.assertIn(refusal, output)
+
+        def json_records(prefix, trailing_period=False):
+            records = []
+            for line in output.splitlines():
+                if prefix in line:
+                    payload = line.split(prefix, 1)[1]
+                    if trailing_period:
+                        self.assertTrue(payload.endswith('.'), payload)
+                        payload = payload[:-1]
+                    records.append(json.loads(payload))
+            return records
+
+        movement_records = json_records('Movement (read-only): ',
+                                        trailing_period=True)
+        policy_records = json_records('Stored policy/readback: ',
+                                      trailing_period=True)
+        page_records = json_records('Current page payload: ')
+        intermediate_records = json_records(
+            'Walk intermediate state (PORT_ONLY): ')
+        arrival_records = json_records('Walk settled arrival (PORT_ONLY): ')
+        roster_records = [
+            line.split('Admitted party roster: ', 1)[1][:-1]
+            for line in output.splitlines()
+            if 'Admitted party roster: ' in line]
+
+        self.assertEqual(len(movement_records), 10)
+        self.assertEqual(len(policy_records), 10)
+        self.assertEqual(len(page_records), 10)
+        self.assertEqual(len(roster_records), 10)
+        self.assertEqual(len(intermediate_records), 2)
+        self.assertEqual(len(arrival_records), 2)
+
+        self.assertEqual(movement_records[0]['current_cell'], [73, 81])
+        self.assertEqual(movement_records[0], movement_records[1])
+        self.assertEqual(movement_records[2], movement_records[3])
+        self.assertEqual(movement_records[4]['current_cell'], [57, 69])
+        for index in (5, 6, 7):
+            self.assertEqual(movement_records[index], movement_records[4])
+        self.assertEqual(movement_records[8]['current_cell'], [59, 70])
+        self.assertEqual(movement_records[8], movement_records[9])
+        self.assertEqual(movement_records[4]['snapshot_id'],
+                         'movement759-distinct-detour-command')
+
+        first_intermediate, second_intermediate = intermediate_records
+        self.assertTrue(first_intermediate['moving'])
+        self.assertNotEqual(first_intermediate['float_world'], [882.0, 733.0])
+        self.assertEqual(first_intermediate['route'],
+                         [[63, 77], [57, 69], [57, 69]])
+        self.assertTrue(second_intermediate['moving'])
+        self.assertNotEqual(second_intermediate['float_world'],
+                            arrival_records[0]['float_world'])
+        self.assertEqual(arrival_records[0]['current_cell'], [57, 69])
+        self.assertEqual(arrival_records[0]['route'],
+                         [[63, 77], [57, 69], [57, 69]])
+        self.assertEqual(arrival_records[1]['current_cell'], [59, 70])
+        self.assertEqual(arrival_records[1]['route'], [[59, 70], [59, 70]])
+
+        self.assertEqual(
+            [record['status'] for record in policy_records[:2]],
+            ['unknown', 'unknown'])
+        self.assertEqual(
+            [record['active_in_roster'] for record in policy_records],
+            [True, True, True, True, True, True, False, True, True, True])
+        self.assertEqual(roster_records[6], 'empty (companion count 0)')
+        self.assertEqual(roster_records[7],
+                         'L2_1.P143_Zemfira (companion count 1)')
+        for record in policy_records[2:]:
+            self.assertEqual(record['policy_code'], 1)
+            self.assertEqual(record['readback']['readback'], 'POLICY_SET')
+            self.assertFalse(record['readback']['decision_supported'])
+
+        self.assertEqual(page_records[2], None)
+        self.assertEqual(page_records[3], None)
+        self.assertEqual(page_records[4], None)
+        self.assertEqual(page_records[5]['keys'], [886, 892, 6645, 4391])
+        self.assertEqual(page_records[6], None)
+        self.assertEqual(page_records[7]['keys'], [15090, 15088])
+        self.assertEqual(page_records[8], None)
+        self.assertEqual(page_records[9]['keys'], [15090, 15088])
+
+    def test_movement_refusals_disconnect_and_retry_preserve_same_mover(self):
+        session = ZemfiraTerminalSession()
+        mover = session.movement
+        stream = io.StringIO()
+
+        active_page = session.snapshot()
+        session._walk('walk 514 331', stream)
+        self.assertEqual(session.snapshot(), active_page)
+
+        session._choose(3, stream)
+        session._choose(1, stream)
+        session._choose(1, stream)
+        self.assertIsNone(session.page)
+        closed = session.snapshot()
+        for command in ('walk 514 nope', 'walk 1024 331',
+                        'walk 586 349', 'walk 0 0'):
+            session._walk(command, stream)
+            self.assertEqual(session.snapshot(), closed)
+
+        original_edge = mover.command_screen
+        disconnected_calls = []
+
+        def disconnected_edge(x, y, now_ms):
+            disconnected_calls.append((x, y, now_ms))
+            raise OSError('test-only shared movement edge disconnect')
+
+        mover.command_screen = disconnected_edge
+        try:
+            session._walk('walk 514 331', stream)
+            self.assertEqual(session.snapshot(), closed)
+        finally:
+            mover.command_screen = original_edge
+
+        self.assertIs(mover.command_screen, original_edge)
+        self.assertEqual(disconnected_calls, [(514, 331, 0)])
+        session._walk('walk 514 331', stream)
+        moved = session.snapshot()['movement']
+        self.assertIs(session.movement, mover)
+        self.assertEqual(moved['current_cell'], (57, 69))
+        self.assertEqual(moved['destination'], (57, 69))
+        self.assertFalse(moved['moving'])
+        self.assertEqual(session.snapshot()['policy_state']['policy_code'], 1)
+        self.assertEqual(tuple(session.hero_party_members),
+                         ('L2_1.P143_Zemfira',))
+
+        session._enter(stream=stream)
+        self.assertIs(session.movement, mover)
+        self.assertEqual(session.snapshot()['movement'], moved)
+        session._choose(2, stream)
+        session._choose(1, stream)
+        self.assertEqual(tuple(session.hero_party_members), ())
+        self.assertEqual(session.snapshot()['movement'], moved)
+        self.assertEqual(session.snapshot()['policy_state']['policy_code'], 1)
+        session._enter(stream=stream)
+        self.assertIs(session.movement, mover)
+        self.assertEqual(tuple(session.hero_party_members),
+                         ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.snapshot()['movement'], moved)
+
+        transcript = stream.getvalue()
+        self.assertIn('movement requires a closed dialogue page', transcript)
+        self.assertIn('movement command failed (test-only shared movement edge '
+                      'disconnect); state unchanged.', transcript)
+
+
 if __name__ == '__main__':
     unittest.main()

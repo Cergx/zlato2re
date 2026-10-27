@@ -31,6 +31,7 @@ from party import (
     admitted_hero_party, native_party_result, AllyPolicyState,
     POLICY_CODES, POLICY_COMMAND, POLICY_NAMES,
 )
+from ground_movement import GroundMovement
 import input_play
 
 # These are the only published reply edges in this consumer. Other authored
@@ -93,6 +94,8 @@ class ZemfiraTerminalSession:
         self.save_rows = None
         self.entry_count = 0
         self._reentry_kind = None
+        self.movement = GroundMovement(use_native_occupancy=True)
+        self._movement_now_ms = 0
         self._enter(initial=True)
 
     def _effect_candidate(self):
@@ -417,6 +420,40 @@ class ZemfiraTerminalSession:
             'readback': reader_state.readback(ZEMFIRA_PERSON_ID),
         }
 
+    def _movement_snapshot(self):
+        mover = self.movement
+        return {
+            'controlled_entity_id': mover.controlled.entity_id,
+            'world_position': mover.controlled.world_position,
+            'float_world': mover.controlled.float_world,
+            'current_cell': mover.current_cell,
+            'next_cell': mover.next_cell,
+            'destination': mover.destination,
+            'route': tuple(mover.route),
+            'route_index': mover.route_index,
+            'intermediate_target': mover.intermediate_target,
+            'velocity': mover.velocity,
+            'moving': mover.moving,
+            'turning': mover.turning,
+            'heading': mover.heading,
+            'tick_ms': mover.tick_ms,
+            'tick_clock': mover.tick_clock,
+            'driver_clock_ms': self._movement_now_ms,
+            'camera': mover.camera,
+            'camera_follow_enabled': mover.camera_follow_enabled,
+            'route_retry': mover.route_retry,
+            'turn_target': mover._turn_target,
+            'turn_sign': mover._turn_sign,
+            'next_world': mover._next_world,
+            'stop_world': mover._stop_world,
+            'cell_pending': mover._cell_pending,
+            'snapshot_id': (
+                (mover.native_snapshot_id or
+                 'movement759-distinct-detour-command')
+                if mover.use_native_occupancy else None),
+        }
+
+
     def snapshot(self):
         page = self.page or {}
         content = self.presentation.content
@@ -429,6 +466,7 @@ class ZemfiraTerminalSession:
             'policy_result': (None if self.zemfira_policy_result is None else
                               dict(self.zemfira_policy_result)),
             'decisions': dict(self.zemfira_decisions or {}),
+            'movement': self._movement_snapshot(),
             'save_inputs': {
                 'L23_zevfira_povtor': rows.get('L23_zevfira_povtor'),
                 ZEMFIRA_PARTY_FLAG: rows.get(ZEMFIRA_PARTY_FLAG),
@@ -458,9 +496,12 @@ class ZemfiraTerminalSession:
 
     def _print_help(self, stream):
         print('Commands: a current offered row number, inspect, reenter, dismiss, '
-              'help, quit.', file=stream)
-        print('reenter is available after the supported 568 close or 900 party '
-              'write; dismiss is explicitly PORT_ONLY.', file=stream)
+              'walk <viewport-x> <viewport-y>, help, quit.', file=stream)
+        print('walk uses unscaled 1024x720 RL_5 viewport pixels and requires a '
+              'closed dialogue; it synchronously advances the captured mover.',
+              file=stream)
+        print('reenter is available after supported 568 close or 900 party write; '
+              'dismiss is explicitly PORT_ONLY.', file=stream)
         print('Audio is disabled. Quit and EOF do not save or persist this session.',
               file=stream)
 
@@ -478,8 +519,8 @@ class ZemfiraTerminalSession:
             print('%d) %s [reply 0x%X]%s' % (row, text, key, kind), file=stream)
         print('Name source: %s; raw source lines are retained separately.' %
               page.get('hero_name_source', 'unavailable'), file=stream)
-        print('Enter a current offered row, or inspect/reenter/dismiss/help/quit.',
-              file=stream)
+        print('Enter a current offered row, or inspect/reenter/dismiss/walk after '
+              'close/help/quit.', file=stream)
 
     def _print_inspection(self, stream):
         session = self.zemfira_session_state or {}
@@ -497,6 +538,11 @@ class ZemfiraTerminalSession:
         print('Stored policy/readback: %s.' % json.dumps(
             self._policy_inspection(), ensure_ascii=False, sort_keys=True),
               file=stream)
+        print('Movement (read-only): %s.' % json.dumps(
+            self._movement_snapshot(), ensure_ascii=False, sort_keys=True),
+              file=stream)
+        print('Movement diagnostic (not gameplay state): %s.' %
+              (self.movement.route_error or 'none'), file=stream)
         print('Delivery: active=%s generation=%s; presentation closed=%s '
               'cached_id=%s mirror_id=%s.' % (
                   self.delivery.active if self.delivery else None,
@@ -522,11 +568,105 @@ class ZemfiraTerminalSession:
         print('Current page payload: %s' % json.dumps(
             page_payload, ensure_ascii=False, sort_keys=True), file=stream)
 
+    def _walk(self, command, stream):
+        if (self.page is not None
+                or (self.delivery is not None and self.delivery.active)
+                or not self.presentation.closed):
+            print('Refused: movement requires a closed dialogue page; '
+                  'state unchanged.', file=stream)
+            return
+        parts = command.split()
+        if len(parts) != 3 or parts[0].casefold() != 'walk':
+            print('Refused: use "walk <viewport-x> <viewport-y>"; '
+                  'state unchanged.', file=stream)
+            return
+        coordinates = []
+        for token in parts[1:]:
+            digits = token[1:] if token[:1] in ('-', '+') else token
+            if (not token.isascii() or len(token) > 11
+                    or not digits or not digits.isdecimal()):
+                print('Refused: walk coordinates must be signed decimal '
+                      'integers; state unchanged.', file=stream)
+                return
+            coordinates.append(int(token, 10))
+
+        x, y = coordinates
+        width, height = self.movement.scenario['viewport_extent']
+        inside_viewport = 0 <= x < width and 0 <= y < height
+        command_before = self._movement_snapshot()
+        try:
+            accepted = self.movement.command_screen(
+                x, y, self._movement_now_ms)
+        except (OSError, ValueError, KeyError) as error:
+            changed = self._movement_snapshot() != command_before
+            detail = ('movement state changed unexpectedly' if changed
+                      else 'state unchanged')
+            print('Refused: movement command failed (%s); %s.' %
+                  (error, detail), file=stream)
+            return
+        command_after = self._movement_snapshot()
+        if not accepted:
+            if command_after != command_before:
+                print('Refused: movement API changed state unexpectedly; '
+                      'state retained as observed, no arrival claimed.',
+                      file=stream)
+            else:
+                reason = (
+                    'coordinates outside the captured %dx%d viewport'
+                    % (width, height) if not inside_viewport else
+                    self.movement.route_error or
+                    'captured movement inputs reject this destination')
+                print('Refused: %s; movement state unchanged.' % reason,
+                      file=stream)
+            return
+        if command_after == command_before:
+            print('No walk started: command already targets the current cell; '
+                  'movement unchanged, no arrival claimed.', file=stream)
+            return
+
+        target = self.movement.destination
+        if not self.movement.moving and not self.movement.turning:
+            print('No walk needed: entity %d already occupies %s; '
+                  'no arrival claimed.' %
+                  (self.movement.controlled.entity_id,
+                   self.movement.current_cell), file=stream)
+            return
+
+        start_float = self.movement.controlled.float_world
+        intermediate = None
+        for _ in range(10000):
+            self._movement_now_ms += 16
+            self.movement.advance(self._movement_now_ms)
+            if (intermediate is None and self.movement.moving
+                    and self.movement.controlled.float_world != start_float):
+                intermediate = self._movement_snapshot()
+            if not self.movement.moving and not self.movement.turning:
+                break
+        else:
+            print('Walk did not settle within the bounded synchronous advance; '
+                  'movement state retained, no arrival claimed.', file=stream)
+            return
+
+        if (self.movement.current_cell != tuple(target)
+                or self.movement.route_error is not None):
+            print('Walk stopped before the requested destination; '
+                  'movement state retained, no arrival claimed.', file=stream)
+            return
+        if intermediate is None:
+            print('Walk intermediate state: not observed.', file=stream)
+        else:
+            print('Walk intermediate state (PORT_ONLY): %s' % json.dumps(
+                intermediate, ensure_ascii=False, sort_keys=True), file=stream)
+        print('Walk settled arrival (PORT_ONLY): %s' % json.dumps(
+            self._movement_snapshot(), ensure_ascii=False, sort_keys=True),
+              file=stream)
+
     def run(self, stdin=None, stdout=None):
         stdin = sys.stdin if stdin is None else stdin
         stdout = sys.stdout if stdout is None else stdout
-        print('Admission: configured RL_5 save, packaged Zemfira D143 and admitted '
-              'party record; no native actor/reply claim.', file=stdout)
+        print('Admission: configured RL_5 save, packaged Zemfira D143 and party '
+              'input; movement is selected HERO projection ID 1, not the '
+              'Zemfira/speaker.', file=stdout)
         print('PORT_ONLY calculated session; no Tk, audio, game process or save writes.',
               file=stdout)
         self._print_help(stdout)
@@ -552,6 +692,8 @@ class ZemfiraTerminalSession:
                 self._print_inspection(stdout)
             elif command.casefold() == 'dismiss':
                 self._dismiss(stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'walk':
+                self._walk(command, stdout)
             elif command.casefold() == 'reenter':
                 try:
                     self._enter(stream=stdout)

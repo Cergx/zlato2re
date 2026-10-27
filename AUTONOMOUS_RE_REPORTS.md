@@ -49,3 +49,13 @@ All prior verdicts/reporting/accounting unchanged;G2/project incomplete.
 STOP/pause/mode/single-primary/ownership stand;only operator clears STOP.
 No driver/role/config/security change,new approval or user prerequisite.
 LOOP unchanged;UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled.
+
+<!-- re-start {"iteration": 1291, "iteration_id": "Iteration1291", "cycle_id": "RE-C070", "started_utc": "2026-10-27T12:40:14.581819+00:00"} -->
+
+<!-- re-report {"iteration": 1291, "iteration_id": "Iteration1291", "cycle_id": "RE-C070", "outcome": "completed", "body_sha256": "7a22f74450a8e81e86b6fd63312b8be09a3edff380897435c36afe5d7f101b35"} -->
+Iteration 1291 completed the RE-C070 bounded same-session movement loop. The existing `GroundMovement(use_native_occupancy=True)` now serves the same foreground-free terminal: authored order/source close, actual viewport command and timed advance to arrival, explicit re-entry, companion removal/add-back, a second walk, and retained mover/order state. Movement belongs to selected HERO projection ID 1, not a Zemfira/native-speaker identity claim.
+
+The ordinary process refused active-dialogue, malformed, out-of-viewport, blocked, and out-of-domain walks without publishing movement state. It settled at cells (57,69) and (59,70) with observed moving intermediates. A one-shot disconnect of the real `command_screen` edge preserved the complete supported snapshot; the exact callable was restored and the same command completed in the same process. A guarded project copy made the actual loader refuse truncated slot1 (exit 2), then restored the exact bytes at the same path; a fresh full-route process passed (exit 0). All 16 product, 2 observer, 2 configuration/name, 3 movement-input, and 13 configured PAK/save pins matched before/after.
+
+Focused terminal regressions: 7 passed. Full suite: 588 passed in 314.40 seconds. No native game/DXWnd, Tk, audio, authoritative-input mutation, or persistent save write. This remains PORT_ONLY calculated behavior; native identity, dynamic occupancy, AI, and save parity are unsupported. Evidence: `evidence/product-iteration-1291.json`; acceptance: `runs/iteration1291-c070-ground-movement/acceptance.json`. Optimization unmeasured. Request early strategic review on achieved outcome and continue by its executable decision.
+<!-- /re-report -->
