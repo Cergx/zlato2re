@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C062",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1262,
+    1265
+  ],
+  "counted_iterations": 4,
+  "interval_starts": 4,
+  "interval_budget": 4,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1262,
+    1263,
+    1264,
+    1265
+  ],
+  "partial_iterations": [
+    1262,
+    1263,
+    1264,
+    1265
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "next_review_baseline": 1265,
+  "next_review_budget": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C062/task-plan-r1.md",
+      "sha256": "f84651de9b31505b46d602008974ead838af559822c5c6f96b55ed09f87f0588"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C062/iteration-reports-through-r1.md",
+      "sha256": "cf6b6b49001e47acc8dacc936e96c71b2dfa1a9699ee1a4273459e7709a2e9e7"
+    }
+  ],
+  "review_path": "reviews/review-RE-C062-r1.md",
+  "report_reset": false,
+  "reporter_required": false
+}

@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C062","revision":1,"status":"active","type":"Bounded movement-to-progression gameplay integration","global_milestone":"G2","baseline_iteration":1261,"review_baseline":1261,"N":4,"latest_review":"reviews/review-RE-C061.md"} -->
+<!-- re-plan {"cycle_id":"RE-C062","revision":2,"status":"active","type":"Bounded movement-to-progression gameplay integration","global_milestone":"G2","baseline_iteration":1261,"review_baseline":1265,"N":3,"latest_review":"reviews/review-RE-C062-r1.md"} -->
 
 # RE-C062 — Walk, use admitted Kotar, keep the earned owner and Journal
 
@@ -12,10 +12,11 @@ This joins movement and existing progression in one runnable consumer; a
 terrain dump, captured route, standalone viewer or fixture is not the outcome.
 Walking does not establish proximity-triggered dialogue or native admission.
 
-C062r1/G2/N4, baseline/review1261, zero starts/reports, first eligible1262,
-review by1265 or a standing early criterion. N is one dependent-work interval,
-not four isolated queries or a quota. Hard maximum10 unique substantive starts
-includes failed/research-only/interrupted work; revisions preserve every start.
+C062r2/G2/N3, original baseline1261, review baseline1265. R1 spent4/4 starts
+1262–1265, all PARTIAL; cycle4/10, no unfinished IDs. Preserve every start/report.
+The next interval permits at most3 starts1266–1268; review by1268 or a standing
+early criterion. N is a dependent-work interval, not a quota. Hard maximum10
+unique substantive starts includes failed/research-only/interrupted work.
 
 C061r1/G5 is CLOSED SUPERSEDED BEFORE EXECUTION: zero starts/reports, range:null,
 original caption/name criteria archived, no RE/implementation/acceptance claim.
@@ -29,6 +30,28 @@ research-only starts976–983 and its unchanged acceptance. Its final review
 permits a justified discriminating native experiment, specified below. Do not
 resume its Client widget/provider census under a new cycle name, transfer its
 old starts into new reports, or reset/upgrade any historical accounting.
+
+## R1 review: correct the route, not the outcome
+
+Decision `revise_approach`; acceptance remains unmet. Native1262/1263 establish
+same-instance actor22, two accepted post-rally destinations across two runs and
+automatic-movement observations, not arbitrary adjacent or reverse edges. Offscreen
+refusal is a delivery-domain control, not native terrain rejection. The captured
+occupancy crop still uses RL_5 coordinates54–80/64–90, outside actor279/71.
+Required finite L1_3 inputs and their query/response attribution remain open.
+
+Current `L13Movement` is a PORT_ONLY prototype: hardcoded endpoints/edges, straight
+interpolation and RL_5 timing input are not recovered L1_3 walkability or cadence.
+Do not use “domain IS the proof”, target membership or recorded positions as the
+movement producer. Audit/remove unsupported “proven” edges and labels; retain
+only independently supported motion after the producer gate below.
+
+1264/1265 ran actual Tk mainloops, but called `mover.command` directly;
+1265 used `Button.invoke`, and both observers set `quit_clicked` then directly
+destroyed the root. They do not establish ordinary ground mapping, dialogue
+refusal, visible Quit or the complete linked progression. Preserve these runs
+as intermediate evidence, not final acceptance. Repair the observer to drive
+the actual consumer; do not manufacture a passing flag or bypass context guards.
 
 ## Required producers, reuse and honest admission
 
@@ -64,21 +87,25 @@ old starts into new reports, or reset/upgrade any historical accounting.
 
 ## Dependent work and decision gates
 
-1. **Discriminate the missing producer before implementing.** In a freshly
-   gated native L1_3 instance, establish same-actor world position and independent
-   image/world mapping; observe two ordinary delivered clear movement commands
-   and one blocked/rejected command. Capture command-time movement-side query/
-   response, actual finite terrain/state inputs and settled output. Use a
-   successful delivered command as input control; distinguish terrain rejection,
-   occupancy and unsupported coordinates from missed delivery. Starting actor,
-   command and arrival must join in the same instance. Reuse existing actor-side
-   samplers/query tools; bounded necessary caller recovery is in-plan.
-   This is the justified NEW experiment required by C020 review:53–62, not
-   evidence the producer is already recovered. No Client map-widget/provider
-   dump campaign, guessed luminance terrain or RL_5 input substitution.
-   If attribution/mapping/required inputs remain unsupported, do not publish
-   guessed movement. Record the exact missing producer and reassess under the
-   standing early-review criterion if no useful in-plan alternative remains.
+1. **Repair the required-input join before extending the prototype.** Reuse
+   retained1262/1263 actor/cursor/arrival evidence and local query helpers; inspect
+   the actual movement-side caller/input contract, not the Client display census.
+   If a fresh runtime is necessary, use the same pinned slot0 recipe, wait for
+   the automatic rally movement to settle, then independently map and deliver
+   two clear commands plus a reachable blocked/rejected control in that instance.
+   Capture actual bounded L1_3 terrain/state/query inputs covering the actor and
+   destinations, not the old RL_5 crop. Distinguish offscreen delivery failure,
+   dialogue refusal and terrain/occupancy response. Join command-time inputs to
+   settled outputs; observed endpoints do not prove direct/reverse adjacency.
+   A finite terrain-only calculated subset is sufficient once its input/domain/
+   mapping are independently established: no full planner/AI/occupancy recovery.
+   Remove unsupported prototype edges and isolate timing as explicit PORT_ONLY
+   policy unless L1_3 provenance supports it; no RL_5 producer substitution.
+   Required source must be actually consumed by the ordinary command path so
+   separate real-file refusal/restoration can observe it. No dummy gate on an
+   unrelated file and no native-route playback. If no useful in-plan alternative
+   remains after equivalent failures, request early review with the exact missing
+   producer; do not spend all three starts polishing a fixture.
 2. **Integrate the supported bounded mover into ordinary L1_3 play.** Calculate
    route/advance/arrival from admitted inputs and destination, keeping camera
    separate. Restrict commands to the independently proven domain and required
@@ -104,9 +131,10 @@ old starts into new reports, or reset/upgrade any historical accounting.
    restoration and ordinary retry without private cache reset. Neither a
    synthetic resolver replacement nor old subsystem acceptance repairs suffice.
 
-Local source/query/harness repairs remain in-plan; no review per query. A native
-observation is intermediate. Do not spend the interval on fixture scaffolding
-without a supported path to the ordinary consumer, or silently shrink acceptance.
+The three-start interval is one producer→supported caller integration→final serial
+consumer effort, not three reserved mini-tasks. Follow local dependencies and fix
+queries/harness issues without review; combine checkpoints when possible. Native
+observations and fixtures remain intermediate; all original acceptance below stays.
 
 ## Observable acceptance and verification
 
@@ -140,9 +168,10 @@ Optimization UNMEASURED; no framework/benchmark/telemetry objective.
 
 ## Review, boundaries and parent application
 
-Review by1265/N4 or early only on achieved outcome, materially invalidated route/
+Review by1268/N3 or early only on achieved outcome, materially invalidated route/
 scope, necessary protected-file change, or repeated equivalent failures with no
-useful in-plan alternative. Hard maximum10; no renamed adjacent-producer campaign.
+useful in-plan alternative. Cycle remains4/10 before this interval; hard maximum10.
+No renamed adjacent-producer campaign or dropped1262–1265 accounting.
 No C060 pause-input, C020 provider census, C017 natural-admission campaign,
 C052/C053/C056/C058/C042 matrix repair, caption feature, native save/world restore,
 equipment/combat/trade/travel, appearance or full collision/AI subsystem.
@@ -153,14 +182,19 @@ Shared STOP/mode/single-primary/accounting/review/reporting gates unchanged; onl
 operator clears STOP. No new driver, loop, watcher, role/config change or user
 permission gate. UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled.
 
-Final review: reviews/review-RE-C061.md.
-Verbatim closed-C061 inputs/closure: reviews/archive/RE-C061/.
-Ready genuine-cycle receipt: reviews/transitions/RE-C061-to-RE-C062.json.
-Required CLOSED-C061 reporter input: reviews/archive/RE-C061/reporter-inputs.json.
+Current review: reviews/review-RE-C062-r1.md.
+Verbatim superseded-r1 plan/reports and revision disposition:
+reviews/archive/RE-C062/. This is NOT a cycle closure.
+Ready revision receipt: reviews/transitions/RE-C062-r1-to-r2.json.
+Recovery record: reviews/transitions/RE-C062-r1-to-r2.pre-revision.json.
+No closed-cycle reporter input or new reporter; prior C061 activation and its
+acknowledged zero-start result stay historical, not reset or repeated.
 
-Default verifies this bridge and transition, aligns STATE/sole NEXT at1261,
-activates C062, obtains ONE fresh verified @task C061 zero-start supersession
-result with parent-clock recorded_utc and acknowledges it BEFORE any1262.
-C060/C059 reports stay acknowledged; no reporter for superseded plan revisions.
-This administrative review starts no iteration. STATE/status/RESULTS are left
-to their owners; re-read live gates before any substantive continuation.
+Default independently verifies the actual specialist bridge role/identity/success/
+usage/result, then `verify-revision --receipt` and `revise --receipt` using the
+receipt above; never `activate`/`verify-transition`. Align STATE/sole NEXT at1265:
+C062r2/G2/N3, original baseline1261, review1265, four preserved starts1262–1265,
+first unused1266/review by1268, original consumer acceptance unmet. Correct the
+1264/1265 ordinary-input/visible-Quit overclaims explicitly without rewriting
+canonical reports. Administrative revision starts no RE. Respect live STOP/pause/
+single-primary/accounting gates; it does not itself resume a paused driver.
