@@ -144,3 +144,27 @@ real-click observer retry remains gated. These legs are intermediate, not
 consumer acceptance. Evidence `product-iteration-1276.json`.
 No production change; no save writes.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1277, "iteration_id": "Iteration1277", "cycle_id": "RE-C063", "started_utc": "2026-10-27T03:51:17.074117+00:00"} -->
+
+<!-- re-report {"iteration": 1277, "iteration_id": "Iteration1277", "cycle_id": "RE-C063", "outcome": "partial", "body_sha256": "a29bf12c6da7607de5d39425d79949b3e2e2ed85844bf6591e732ef8217aad15"} -->
+# Iteration1277 — RE-C063 r2/G5 — PARTIAL (gate probe, no tree change)
+
+Durable begin `2026-10-27T03:51:17Z`, third r2 start (6/10 cycle).
+
+## Probe
+
+A dedicated topmost Tk probe window (zero input, clean exit) could not take
+foreground from the operator's Chrome session. The session is still attended;
+no GUI input was attempted. This is the correct gated outcome, not a failure
+of the observer.
+
+## Interval record
+
+- 1275: observer ready, run blocked on the gate, override proven.
+- 1276: foreground-free legs landed (ablation + refusal matrix).
+- 1277: probe confirms still-attended.
+
+N=3 interval complete; mandatory review due. No tree change; no save writes.
+Evidence `product-iteration-1277.json`.
+<!-- /re-report -->

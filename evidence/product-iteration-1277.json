@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "iteration": 1277,
+  "cycle_id": "RE-C063",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "title": "GUI retry gated: session still attended; r2 review requested",
+  "status": "PARTIAL",
+  "intended_outcome": "r2 GUI retry if foreground attainable; else honest interval review.",
+  "actual_result": "Foreground probe (dedicated topmost Tk window, zero input, clean exit) confirms the operator session is STILL attended: Chrome keeps foreground even against a topmost window. No GUI input attempted — correctly gated. r2 interval record: 1275 observer-ready/blocked, 1276 unit legs landed, 1277 gate-probe confirms still-attended. N=3 interval complete; review due. No tree change in this iteration.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "tests": [],
+  "acceptance": "not met on the record: real-click matrix + host/pin discipline need foreground",
+  "remaining_limits": "verdict belongs to the r2 interval review",
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1277
+  }
+}
